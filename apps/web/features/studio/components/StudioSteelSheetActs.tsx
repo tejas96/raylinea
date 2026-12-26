@@ -148,7 +148,7 @@ export function StudioSteelSheetActs({
       ) : null}
       {acts.kind === 'rafter' ? shape : null}
       {acts.kind === 'rail' ? (
-        <Tool glyph="ruler" label={words.steel.rails.supports.act} onPress={onSupports} />
+        <Tool glyph="resize" label={words.steel.rails.supports.act} onPress={onSupports} />
       ) : null}
       {acts.kind === 'join' ? (
         <JoinActs acts={acts} moves={moves} words={words} barM={barM} />

@@ -1,7 +1,7 @@
 /* Tip — the one tooltip on the web: a control whose words are not drawn (an icon segment, a folded
    rail's item) shows them on hover and on focus. The element takes the class `hg-tip` and its words
    in `data-tip`; `data-tip-side="end"` sets them beside it instead of above. The words are already the
-   control's accessible name; a bar of icons that lets a held finger ask for them sets `data-said`. */
+   control's accessible name; a surface that lets a held finger ask for them sets `data-said`. */
 
 .hg-tip {
   position: relative;

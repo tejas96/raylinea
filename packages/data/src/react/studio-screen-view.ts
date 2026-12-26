@@ -20,8 +20,6 @@ import type {
   StudioDocument,
   StudioView,
   SunChart,
-  SunFigure,
-  SunlightKey,
   SunShadeFar,
   SunShadeShown,
 } from '@raylinea/domain';
@@ -44,7 +42,7 @@ import type { HeightLayer } from './site-layer';
 import type { SteelDrawn } from './steel-drawn';
 import type { SteelHeldAsk } from './steel-held-ask';
 import type { SteelScreen } from './steel-screen-view';
-import type { StreetSunlight } from './street-sunlight-view';
+import type { StreetSunlight, SunlightKeyShown } from './street-sunlight-view';
 import type { SkyFacts, StudioEditing, StudioPicture } from './studio-document-state';
 import type { HeldView } from './studio-held-view';
 import type { StudioPointing } from './studio-pointing';
@@ -128,7 +126,7 @@ export interface StudioScreen
    * The site's height data and what did not answer, and the height map's
    * read of each drawn roof — `null` until it is read, or with no map.
    */
-  readonly site: {
+  readonly site: SunlightKeyShown & {
     readonly read: Read<SiteDataWire>;
     readonly reads: SiteReads | null;
     /** The site's buildings and eaves as the magnet reads them. */
@@ -146,12 +144,6 @@ export interface StudioScreen
     readonly sunlight: Readonly<Record<string, RoofSunlight>> | null;
     /** Sunlight on the whole street, as it fills in (S2.6); `null` while Sunlight is off. */
     readonly street: StreetSunlight | null;
-    /** The Sunlight key's ends as shares, for the colours; `null` until every roof cell is in. */
-    readonly sunlightKey: SunlightKey | null;
-    /** The same ends in Sunlight's one unit (kWh/kWp, else the share), for the key's words. */
-    readonly sunlightEnds: { readonly low: SunFigure; readonly high: SunFigure } | null;
-    /** Sunlight is asked and its roof cells are still on their way. */
-    readonly sunlightComing: boolean;
     /** Sunlight's sky light is PVGIS's for the place: its credit stands with the key. */
     readonly sunlightByPvgis: boolean;
     /** The sun chart seen from roof `roof` as drawn, on the one shade model. */

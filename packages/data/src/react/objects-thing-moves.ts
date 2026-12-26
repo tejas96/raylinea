@@ -1,4 +1,5 @@
 import {
+  copyBeside,
   type DrawnFrom,
   type GroundPoint,
   type HandleCorner,
@@ -20,7 +21,9 @@ import {
   objectTaken,
   objectTurned,
   objectTyped,
+  type RoofFacts,
   type RoofScene,
+  type RoomFor,
   resizedBy,
   type SiteObject,
   type StudioDocument,
@@ -28,7 +31,7 @@ import {
   thingOutline,
 } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
-import { COPY_GAP_M, derived, type FoundRead, type HeldNumber, turned } from './objects-screen-of';
+import { COPY_GAP_M, derived, type FoundRead, type HeldNumber } from './objects-screen-of';
 import type { ObjectShown, ToRoof } from './objects-screen-view';
 
 /** Turn 90°, the bar's own turn (owner 2026-12-05: a thing turns from beside it). */
@@ -51,6 +54,7 @@ export interface ThingContext {
   readonly setHeld: (held: HeldNumber | null) => void;
   readonly found: FoundRead;
   readonly scene: RoofScene;
+  readonly facts: RoofFacts;
   /** The things as shown: the picked one's place and size, as the person sees it. */
   readonly shown: readonly ObjectShown[];
   /**
@@ -58,10 +62,12 @@ export interface ThingContext {
    * `false` when the Roof step could not start drawing (a sheet that would not close).
    */
   readonly toRoof: ToRoof;
+  /** Whether a copy of the thing has room, on its roof or on the ground. */
+  readonly roomFor: (document: StudioDocument, object: SiteObject) => RoomFor;
 }
 
 export function thingMoves(context: ThingContext) {
-  const { present, commit, dispatch, state, held, setHeld, found } = context;
+  const { present, commit, dispatch, state, held, setHeld, found, facts } = context;
   const pickedObject = context.picked;
   const withPicked = (next: (doc: StudioDocument, object: SiteObject) => StudioDocument) => {
     const doc = present();
@@ -76,13 +82,12 @@ export function thingMoves(context: ThingContext) {
       const doc = present();
       const object = pickedObject();
       if (doc === null || object === null) return;
-      const step = turned(object.width.metres + COPY_GAP_M, 0, object.turnDeg);
-      const { found: _key, ...plain } = object;
-      const copy = objectReseated(doc, {
-        ...plain,
-        id: aKey(),
-        at: { east: object.at.east + step.east, north: object.at.north + step.north },
-      });
+      const beside = copyBeside(object, aKey(), COPY_GAP_M, context.roomFor(doc, object));
+      if (beside === null) {
+        dispatch({ type: 'say', what: 'no_copy' });
+        return;
+      }
+      const copy = objectReseated(doc, beside, facts);
       if (commit(objectsAdded(doc, [copy]))) {
         dispatch({ type: 'placed', id: copy.id, kind: objectKindOf(copy.kind) });
       }
@@ -109,7 +114,7 @@ export function thingMoves(context: ThingContext) {
     dropHeld: () => setHeld(null),
     keep: () => {
       const now = held.current;
-      if (now !== null) withPicked((doc, object) => keptOf(doc, object, now));
+      if (now !== null) withPicked((doc, object) => keptOf(doc, object, now, facts));
       setHeld(null);
     },
     set: (number: ObjectNumber, metres: number) =>
@@ -160,11 +165,16 @@ export function thingMoves(context: ThingContext) {
  * The design with what was held kept: a handle's size and middle, a turn, or a number — one let go
  * where it stood keeps nothing, so the size stays who set it.
  */
-function keptOf(doc: StudioDocument, object: SiteObject, held: HeldNumber): StudioDocument {
+function keptOf(
+  doc: StudioDocument,
+  object: SiteObject,
+  held: HeldNumber,
+  facts: RoofFacts,
+): StudioDocument {
   if (held.number === 'size') {
     const { width, depth, moved } = held;
     const at = { east: object.at.east + moved.east, north: object.at.north + moved.north };
-    return objectResized(doc, object.id, { width, depth, at });
+    return objectResized(doc, object.id, { width, depth, at }, facts);
   }
   if ('degrees' in held) return objectTurned(doc, object.id, held.degrees);
   const now = held.number === 'keepClear' ? objectKeepClearOf(object) : object[held.number].metres;

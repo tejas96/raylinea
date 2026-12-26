@@ -3,7 +3,14 @@ import type { GroundPoint } from './ground';
 import { handFaceAt } from './roof-hand-faces';
 import { roofKindOf } from './roof-kind';
 import { type RoofFacts, roofShapeNow } from './roof-levels';
-import type { ModelPoint, RoofHit, RoofScene, ScenePrism, SightAt } from './roof-scene';
+import {
+  type ModelPoint,
+  type RoofHit,
+  type RoofScene,
+  type ScenePrism,
+  type SightAt,
+  tallestTopM,
+} from './roof-scene';
 import { innerPoint, pointInside } from './roof-shape';
 import { farFrom, onFace, onWall, SAME_M, type Sight, sightAt, sightEnds } from './roof-sight';
 import type { RoofsWorked } from './roof-worked';
@@ -205,7 +212,7 @@ export function roofPointOn(
   const rises = to.up - from.up;
   if (Math.abs(rises) < SAME_M) return null;
   // From the camera to the far end of the model: over its highest top, or under its ground.
-  const highest = Math.max(0, ...scene.levels.map((level) => level.topM)) + ABOVE_M;
+  const highest = tallestTopM(scene) + ABOVE_M;
   const end = rises > 0 ? Math.max(highest, from.up + ABOVE_M) : Math.min(0, from.up - ABOVE_M);
   const sight: Sight = { from, to: { ...sightAt({ from, to }, end), up: end } };
   const first = metAll(document, scene, sight).reduce<Met | null>(
@@ -303,8 +310,7 @@ export function roofHitOf(
   beside: SightAt,
   open: number | null = null,
 ): RoofHit | null {
-  const highest = Math.max(0, ...scene.levels.map((level) => level.topM)) + ABOVE_M;
-  const ends = sightEnds(at, highest);
+  const ends = sightEnds(at, tallestTopM(scene) + ABOVE_M);
   const near = ends === null ? null : at(ends.near);
   const far = ends === null ? null : at(ends.far);
   if (ends === null || near === null || far === null) return null;

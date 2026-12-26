@@ -1,5 +1,5 @@
 'use client';
-import type { SteelPartsDrawn } from '@raylinea/data/react';
+import { roofsTopM, type SteelPartsDrawn } from '@raylinea/data/react';
 import type { GroundPoint, RoofScene, SceneMotion, StudioView } from '@raylinea/domain';
 import { type ThemePalette, theme } from '@raylinea/theme';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -236,7 +236,7 @@ export const StudioRoofs = memo(function StudioRoofs({
   const map = useMemo(() => (top === null ? null : topOf(top)), [top]);
   useEffect(() => () => map?.dispose(), [map]);
   const playing = usePlayed(motion, model, view, still, invalidate);
-  const highest = Math.max(0, ...model.levels.map((level) => level.topM));
+  const highest = roofsTopM(model);
   const boxes = useMemo(() => {
     const found = steel === null ? null : steelBoxesOf(steel, model);
     return found === null || found.size === 0 ? null : found;

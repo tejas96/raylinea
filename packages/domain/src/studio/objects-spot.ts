@@ -1,5 +1,5 @@
 import type { GroundPoint } from './ground';
-import type { ModelPoint, RoofScene, SightAt } from './roof-scene';
+import { type ModelPoint, type RoofScene, type SightAt, tallestTopM } from './roof-scene';
 import { pointInside } from './roof-shape';
 import { facePlane, onFace, overFace, type Sight, sightAt } from './roof-sight';
 
@@ -82,15 +82,18 @@ function faceUpAt(corners: readonly ModelPoint[], at: GroundPoint): number | nul
 }
 
 /**
- * Where a tap's line of sight first meets a roof top, a face or the ground; `null` off the map, or
- * where it meets a house's wall first.
+ * Where a tap's line of sight first meets a roof top, a face or the ground, and the place on the plan of
+ * a house's wall it meets before that; `null` off the map.
  */
-export function objectSpotAt(scene: RoofScene, sight: SightAt): ObjectSpot | null {
-  const highest = Math.max(0, ...scene.levels.map((level) => level.topM)) + ABOVE_M;
+function sightMet(
+  scene: RoofScene,
+  sight: SightAt,
+): { readonly spot: ObjectSpot; readonly wall: GroundPoint | null } | null {
+  const highest = tallestTopM(scene) + ABOVE_M;
   const from = sight(highest);
   const to = sight(0);
   if (to === null) return null;
-  if (from === null) return { at: to, roof: null, upM: 0 };
+  if (from === null) return { spot: { at: to, roof: null, upM: 0 }, wall: null };
   const line: Sight = { from: { ...from, up: highest }, to: { ...to, up: 0 } };
   let best: ObjectSpot = { at: to, roof: null, upM: 0 };
   const { flat, faces } = tops(scene);
@@ -106,7 +109,26 @@ export function objectSpotAt(scene: RoofScene, sight: SightAt): ObjectSpot | nul
     const at = sightAt(line, up);
     if (!face.holes.some((hole) => pointInside(at, hole))) best = { at, roof: face.roof, upM: up };
   }
-  return wallMet(scene, line) > best.upM ? null : best;
+  const wallUp = wallMet(scene, line);
+  return { spot: best, wall: wallUp > best.upM ? sightAt(line, wallUp) : null };
+}
+
+/**
+ * Where a tap's line of sight first meets a roof top, a face or the ground; `null` off the map, or
+ * where it meets a house's wall first.
+ */
+export function objectSpotAt(scene: RoofScene, sight: SightAt): ObjectSpot | null {
+  const met = sightMet(scene, sight);
+  return met === null || met.wall !== null ? null : met.spot;
+}
+
+/**
+ * The place a tap means where it looks for a roof's side: a wall it meets first stands under its side,
+ * so the wall's own place counts. `null` off the map.
+ */
+export function sideSpotAt(scene: RoofScene, sight: SightAt): GroundPoint | null {
+  const met = sightMet(scene, sight);
+  return met === null ? null : (met.wall ?? met.spot.at);
 }
 
 /**

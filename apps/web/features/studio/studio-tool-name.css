@@ -1,0 +1,54 @@
+/* What a round tool of the studio says of itself: that it is on, and its name. */
+
+/* On: the primary fill, in every bar and column, so on and off read at a glance. */
+.hg-studio .hg-icon-button[aria-pressed="true"] {
+  background: var(--action-primary);
+  color: var(--text-inverse);
+}
+
+/* A bare switch inside a card (type a number, slide it) keeps the card's calm: the control fill. */
+.hg-studio .hg-icon-button[data-variant="ghost"][aria-pressed="true"] {
+  background: var(--fill);
+  color: var(--text-primary);
+}
+
+.hg-studio .hg-icon-button[aria-pressed="true"] .hg-shell-glyph[data-tone] {
+  color: inherit;
+}
+
+/* The name (`StudioToolName`): an unseen box over the tool, whose words the shared tip draws. It stands
+   against that box by plain insets: nothing clips it there, and Safari reads an anchor on it wrong. */
+.hg-studio .hg-tool-name {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hg-studio .hg-tool-name[data-tip][data-said]::after {
+  position: absolute;
+  bottom: calc(100% + var(--sp-2));
+  left: 50%;
+}
+
+/* A held finger covers its tool and a little over it: the name stands clear of the finger, at once. */
+.hg-studio .hg-tool-name[data-tip][data-held="true"]::after {
+  bottom: calc(100% + var(--sp-6));
+  animation-delay: 0ms;
+}
+
+/* By a side of the screen the words start, or end, with their tool. */
+.hg-studio .hg-tool-name[data-tip][data-at="start"]::after {
+  left: 0;
+  translate: 0 0;
+}
+
+.hg-studio .hg-tool-name[data-tip][data-at="end"]::after {
+  right: 0;
+  left: auto;
+  translate: 0 0;
+}
+
+.hg-studio .hg-tool-name[data-tip][data-below="true"]::after {
+  top: calc(100% + var(--sp-2));
+  bottom: auto;
+}

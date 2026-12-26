@@ -1,0 +1,69 @@
+/* Rows' pill (`StudioObjectPill`): how many across and down, the gap, and what it cannot place. */
+
+.hg-studio-object-count {
+  display: flex;
+  align-items: center;
+}
+
+.hg-studio-object-count-value {
+  min-inline-size: var(--sp-6);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.hg-studio-object-gap {
+  inline-size: calc(var(--sp-24) * 2);
+}
+
+/* What Rows says of the copies it cannot place: a line of its own under its numbers. */
+.hg-studio-object-bar[data-rows] {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hg-studio-object-rows-note {
+  flex-basis: 100%;
+  order: 1;
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* On a phone the pill takes the foot's whole width, as the tools step aside: its counts with ×, then the
+   gap with Place, then what it cannot place. */
+@media (width < 968px) {
+  .hg-studio-bar[data-kind="pill"]:has(.hg-studio-object-bar[data-rows]) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    border-radius: var(--r-lg);
+  }
+
+  .hg-studio-bar[data-kind="pill"]:has(.hg-studio-object-bar[data-rows]) .hg-studio-bar-acts,
+  .hg-studio-bar[data-kind="pill"] .hg-studio-bar-acts > .hg-studio-object-bar[data-rows] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .hg-studio-object-bar[data-rows] {
+    justify-content: space-between;
+    gap: var(--sp-1) var(--sp-2);
+    padding-inline-start: var(--sp-2);
+  }
+
+  .hg-studio-object-bar[data-rows] > .hg-icon-button {
+    order: 1;
+  }
+
+  .hg-studio-object-gap {
+    flex: 1 1 calc(var(--sp-24) * 2);
+    order: 2;
+  }
+
+  .hg-studio-object-bar[data-rows] > .hg-button {
+    order: 3;
+  }
+
+  .hg-studio-object-rows-note {
+    order: 4;
+  }
+}

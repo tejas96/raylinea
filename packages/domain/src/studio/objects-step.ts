@@ -1,3 +1,4 @@
+import type { GroundPoint } from './ground';
 import type { ObjectTab } from './object-kind-facts';
 import { type ObjectKind, objectTileOf } from './site-objects';
 
@@ -23,8 +24,12 @@ export type ObjectsPanel = 'kinds' | 'list' | 'sheet' | 'settings' | 'rows' | 'l
  */
 export type ObjectsJob =
   | { readonly kind: 'placing'; readonly what: ObjectKind }
-  | { readonly kind: 'mirror' }
+  /** `tap`: where the last tap meant a line, on the map; absent until there is one. */
+  | { readonly kind: 'mirror'; readonly tap?: GroundPoint }
   | { readonly kind: 'best' };
+
+/** What the foot says of an act just refused: the thing dragged is locked, or its copy has no room. */
+export type ObjectSaid = 'locked' | 'no_copy';
 
 export interface ObjectsStepState {
   readonly picked: ObjectPick | null;
@@ -35,9 +40,9 @@ export interface ObjectsStepState {
   readonly types: ObjectKind | null;
   /** The tiles placed last, newest first — a tank of any type as the one Water tank: shown first. */
   readonly recent: readonly ObjectKind[];
-  /** Check one by one: the place in the list of found things, while it runs. */
-  readonly checking: number | null;
-  /** The Found note was answered or closed: it shows once. */
+  /** Check one by one runs: an answer goes on to the next find by itself. */
+  readonly checking: boolean;
+  /** The Found note was closed, or its check runs: it is not shown again. */
   readonly foundSeen: boolean;
   /** The gap the length box types: its side, by its place in the thing's sides, and its length. */
   readonly length: { readonly side: number; readonly metres: number } | null;
@@ -45,6 +50,8 @@ export interface ObjectsStepState {
   readonly hidden: boolean;
   /** The roofs' edge lengths show (the POC's Dims). */
   readonly lengths: boolean;
+  /** An act just refused, which the foot says until the next act; `null` with none. */
+  readonly said: ObjectSaid | null;
 }
 
 export const OBJECTS_STEP_START: ObjectsStepState = {
@@ -54,11 +61,12 @@ export const OBJECTS_STEP_START: ObjectsStepState = {
   tab: 'roof',
   types: null,
   recent: [],
-  checking: null,
+  checking: false,
   foundSeen: false,
   length: null,
   hidden: false,
   lengths: false,
+  said: null,
 };
 
 /** How many kinds the + list keeps as last used. */
@@ -81,8 +89,11 @@ export type ObjectsStepEvent =
   | { readonly type: 'placed'; readonly id: string; readonly kind: ObjectKind }
   | { readonly type: 'pick'; readonly pick: ObjectPick | null }
   | { readonly type: 'start'; readonly job: 'mirror' | 'best' }
+  /** Mirror's tap, on the map; `null` where it met no roof and no ground. */
+  | { readonly type: 'mirror_tap'; readonly at: GroundPoint | null }
   | { readonly type: 'stop' }
-  | { readonly type: 'check'; readonly at: number | null }
+  /** Check one by one starts, or ends with nothing left to answer. */
+  | { readonly type: 'check'; readonly on: boolean }
   | { readonly type: 'found_seen' }
   /** Hide or show the things; hidden, nothing is picked or in hand. */
   | { readonly type: 'toggle_hidden' }
@@ -93,7 +104,9 @@ export type ObjectsStepEvent =
   | { readonly type: 'lidar_opened' }
   /** Show or hide the roofs' edge lengths. */
   | { readonly type: 'toggle_lengths' }
-  /** The step left, or Undo took the picked thing away: nothing is picked or open. */
+  /** An act was refused, and why; `null` once the design changed since. */
+  | { readonly type: 'say'; readonly what: ObjectSaid | null }
+  /** The step left: nothing is picked or open. A check with a find in hand is kept, to go on from. */
   | { readonly type: 'reset' };
 
 /** The panels: the + list, the Objects list, a picked thing's sheet or rows, and their tab. */
@@ -102,7 +115,10 @@ function panelAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsSt
     case 'open_kinds':
       return event.change === true
         ? { ...state, panel: 'kinds', job: null, types: null }
-        : { ...state, panel: 'kinds', job: null, types: null, picked: null, checking: null };
+        : {
+            ...{ ...state, panel: 'kinds', job: null, types: null },
+            ...{ picked: null, checking: false },
+          };
     case 'open_list':
       return { ...state, panel: 'list', job: null };
     case 'open_sheet':
@@ -129,7 +145,12 @@ export function objectsStepAfter(
   state: ObjectsStepState,
   event: ObjectsStepEvent,
 ): ObjectsStepState {
-  const next = stepAfter(state, event);
+  // Any next act takes the note away. Its × takes only this note, and leaves the Found note unanswered.
+  if (event.type === 'say')
+    return state.said === event.what ? state : { ...state, said: event.what };
+  if (state.said !== null && event.type === 'found_seen') return { ...state, said: null };
+  const after = stepAfter(state, event);
+  const next = after.said === null ? after : { ...after, said: null };
   // The + list's type question lasts only while the list is open.
   return next.panel === 'kinds' || next.types === null ? next : { ...next, types: null };
 }
@@ -146,7 +167,7 @@ function viewAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsSte
             picked: null,
             panel: null,
             job: null,
-            checking: null,
+            checking: false,
           };
     case 'toggle_lengths':
       return { ...state, lengths: !state.lengths };
@@ -159,9 +180,26 @@ function viewAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsSte
   }
 }
 
+/** Mirror and Best spot: started for the thing picked, Mirror's tap, and any job in hand stopped. */
+function jobAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsStepState | null {
+  switch (event.type) {
+    case 'start':
+      return state.picked?.kind === 'placed'
+        ? { ...state, job: { kind: event.job }, panel: null }
+        : state;
+    case 'mirror_tap':
+      if (state.job?.kind !== 'mirror') return state;
+      return { ...state, job: { kind: 'mirror', ...(event.at === null ? {} : { tap: event.at }) } };
+    case 'stop':
+      return state.job === null ? state : { ...state, job: null };
+    default:
+      return null;
+  }
+}
+
 function stepAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsStepState {
-  const panel = panelAfter(state, event) ?? viewAfter(state, event);
-  if (panel !== null) return panel;
+  const own = panelAfter(state, event) ?? viewAfter(state, event) ?? jobAfter(state, event);
+  if (own !== null) return own;
   switch (event.type) {
     case 'pick_kind':
       // A kind picked closes the list and waits for the tap that places it (3 taps: +, kind, place).
@@ -191,14 +229,9 @@ function stepAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsSte
         panel: state.panel === 'list' ? 'list' : null,
         hidden: event.pick === null ? state.hidden : false,
       };
-    case 'start':
-      return state.picked?.kind === 'placed'
-        ? { ...state, job: { kind: event.job }, panel: null }
-        : state;
-    case 'stop':
-      return state.job === null ? state : { ...state, job: null };
     case 'check':
-      return { ...state, checking: event.at, foundSeen: true, panel: null, job: null };
+      // Ended, every find is answered: one that Undo brings back is told of again.
+      return { ...state, checking: event.on, foundSeen: event.on, panel: null, job: null };
     case 'found_seen':
       return state.foundSeen ? state : { ...state, foundSeen: true };
     default:
@@ -208,6 +241,8 @@ function stepAfter(state: ObjectsStepState, event: ObjectsStepEvent): ObjectsSte
         recent: state.recent,
         foundSeen: state.foundSeen,
         lengths: state.lengths,
+        // Left with a find in hand, the check goes on from it once the step is back.
+        checking: state.checking && state.picked?.kind === 'found',
       };
   }
 }

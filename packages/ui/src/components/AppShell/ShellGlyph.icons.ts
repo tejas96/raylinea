@@ -117,6 +117,8 @@ export const SHELL_GLYPHS = {
   'list-bullet': Lucide.ListIcon,
   'list-number': Lucide.ListOrderedIcon,
   lock: Lucide.LockIcon,
+  /** Not locked: it can move. */
+  'lock-open': Lucide.LockOpenIcon,
   map: Lucide.MapIcon,
   megaphone: Lucide.MegaphoneIcon,
   /** A dial: the electricity meter. */
@@ -146,10 +148,11 @@ export const SHELL_GLYPHS = {
   redo: Lucide.Redo2Icon,
   retry: Lucide.RotateCwIcon,
   ring: Lucide.CircleIcon,
-  ruler: Lucide.RulerIcon,
-  /** A length between two points: Measure, a plain ruler, never a dimension line. */
+  /** A box pulled at its corner: a size a person can change. */
+  resize: Lucide.ScalingIcon,
+  /** A plain ruler: Measure, and a note about a distance or a thickness. */
   measure: Lucide.RulerIcon,
-  /** The sizes written on the parts (the Structure step's *Sizes*): a dimension line. */
+  /** A dimension line: the lengths written on the parts or the roofs. */
   sizes: Lucide.RulerDimensionLineIcon,
   rupee: Lucide.IndianRupeeIcon,
   /** A dish on its arm: a satellite dish's mark on the studio's plan. */

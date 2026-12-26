@@ -3,7 +3,6 @@ import type {
   GroundPoint,
   GuideSpan,
   HandleCorner,
-  MirrorRefusal,
   ObjectDrawn,
   ObjectForm,
   ObjectGroup,
@@ -21,6 +20,7 @@ import type {
   ThingFrame,
 } from '@raylinea/domain';
 import type { ObjectsNote } from './objects-note-view';
+import type { BestRests, ObjectsPreview } from './objects-preview';
 import type { PointerScale } from './roof-step-view';
 import type { ObjectShadeCut } from './site-layer';
 
@@ -171,11 +171,10 @@ export interface ObjectsMoves {
    */
   readonly setLength: (metres: number) => GapStop | null;
   readonly pick: (id: string | null) => void;
-  /**
-   * A press on the picked thing takes hold of it, to drag (frame 10): `true` when it did, and the
-   * camera then holds still. A press anywhere else is the camera's.
-   */
-  readonly grab: (sight: SightAt) => boolean;
+  /** A press on the picked thing takes hold of it, to drag (frame 10). */
+  readonly grab: (sight: SightAt) => Grabbed;
+  /** That press on a locked thing moved: the foot says why the thing stayed. */
+  readonly sayLocked: () => void;
   /** The thing held follows the pointer, standing on what is under it, pulled to walls and edges. */
   readonly dragTo: (sight: SightAt, scale?: PointerScale) => void;
   /** Let go: the thing stays where it was dragged, one Undo step. */
@@ -227,7 +226,7 @@ export interface ObjectsMoves {
   readonly checkOneByOne: () => void;
   /** Check one by one, or a picked found thing: keep it (it becomes real) or remove it. */
   readonly keepFound: () => void;
-  /** Change kind: the found thing is kept as another kind, at its size from the scan. */
+  /** Change kind: the found thing is kept as this kind, at its size from the scan; as a stair room it is drawn in the Roof step. */
   readonly keepFoundAs: (kind: ObjectKind) => void;
   readonly removeFound: () => void;
   readonly closeNote: () => void;
@@ -242,6 +241,12 @@ export interface ObjectsMoves {
   /** Mirror's copy or Best spot's place becomes real. */
   readonly placePreview: () => void;
 }
+
+/**
+ * What a press took: `held`, the thing goes with the pointer and the camera holds still; `locked`, a
+ * locked thing under it; `none`. The last two are the camera's press.
+ */
+export type Grabbed = 'held' | 'locked' | 'none';
 
 /**
  * Where the thing in hand stands (the POC's Height info), the copy waiting to be placed or the picked
@@ -276,9 +281,11 @@ export interface ObjectsScreen {
   readonly groups: readonly ObjectGroup[];
   /** The things on the design. */
   readonly count: number;
-  /** The design holds as many things as it can (`OBJECTS_MAX`): no act that adds one is offered. */
+  /** The design holds as many things as it can (`OBJECTS_MAX`): each act that adds one rests, and says why. */
   readonly atCap: boolean;
   readonly state: ObjectsStepState;
+  /** The + list is Change kind: a tile is what the found thing picked is. */
+  readonly changing: boolean;
   /** The + list's kinds in the tab in hand, the last used first. */
   readonly kinds: readonly ObjectKind[];
   readonly picked: ObjectPicked | null;
@@ -286,10 +293,10 @@ export interface ObjectsScreen {
   readonly stands: ObjectStands | null;
   readonly note: ObjectsNote | null;
   readonly rows: ObjectRows;
-  /** The glass copies shown before they are placed. */
-  readonly previewCount: number;
-  /** Mirror's last tap was refused, and why: its copy would not stand where the thing does. */
-  readonly mirrorRefused: MirrorRefusal | null;
+  /** The glass copies shown before they are placed, and why there is none. */
+  readonly preview: ObjectsPreview;
+  /** Why Best spot rests for the picked thing; `null` where it can look. */
+  readonly bestRests: BestRests | null;
   /** A kind waits to be placed and its glass copy stands on the model: the pill's act may place it. */
   readonly aimed: boolean;
   /** A neighbour waits over a scan building: that building's height, which its pill says. */

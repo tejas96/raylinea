@@ -25,7 +25,7 @@ const NOTE_GLYPH: Readonly<Record<SteelNoteKind, ShellGlyphName>> = {
   no_steel: 'hammer',
   beams: 'columns',
   tall: 'steps',
-  slab: 'ruler',
+  slab: 'measure',
   cyclones: 'wind',
   blocks: 'grid',
   moved: 'move',

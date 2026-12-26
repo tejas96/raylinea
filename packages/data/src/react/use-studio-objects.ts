@@ -87,6 +87,7 @@ export function useStudioObjects(input: {
     here,
     shows: input.steps.withThings,
     scene: input.scene,
+    facts: input.facts,
     shownRoofs,
     ground,
     found,

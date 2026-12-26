@@ -1,4 +1,5 @@
 import type { Roof, StudioDocument } from './document';
+import { objectsSettled, objectTaken } from './objects-edit';
 import { ROOF_HEIGHT_MAX_M, ROOF_HEIGHT_MIN_M } from './roof-height';
 import { roofPlaceOf } from './roof-kind';
 import { type RoofFacts, roofFloorM } from './roof-levels';
@@ -15,6 +16,8 @@ export type DrawnFrom =
       readonly as: Extract<RoofKind, 'stair_room'>;
       /** The size a stair room usually has: what Type the size opens at. */
       readonly size?: { readonly length: number; readonly width: number };
+      /** The found thing it is drawn from, by the finder's key: it is answered only as the roof closes. */
+      readonly find?: string;
     }
   | {
       readonly as: Extract<RoofKind, 'upper_floor'>;
@@ -26,9 +29,21 @@ export type DrawnFrom =
       readonly overM: number;
     };
 
-/** The thing a roof is drawn from, by id. */
-export const thingOf = (from: DrawnFrom | undefined): string | undefined =>
-  from?.as === 'upper_floor' ? from.thing : undefined;
+/**
+ * What a shape begun anew is drawn from: no longer the thing it was, so that thing stays. A stair room is
+ * one still, and opens at a stair room's size.
+ */
+export function drawnAnew(from: DrawnFrom | undefined): DrawnFrom | undefined {
+  if (from?.as !== 'stair_room') return undefined;
+  const { find: _was, ...room } = from;
+  return room;
+}
+
+/** The document once that roof stands: what it was drawn from is on it no more, in the same change. */
+export function drawnTaken(document: StudioDocument, from: DrawnFrom | undefined): StudioDocument {
+  if (from?.as === 'upper_floor') return objectTaken(document, from.thing);
+  return from?.find === undefined ? document : objectsSettled(document, [from.find]);
+}
 
 /** How a roof drawn from the Objects step meets the others: as what it is, never joined with one by itself. */
 export function meetingDrawn(meeting: RoofMeeting, from: DrawnFrom | undefined): RoofMeeting {

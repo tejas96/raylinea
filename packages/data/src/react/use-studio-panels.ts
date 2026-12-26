@@ -15,6 +15,7 @@ import {
   showsSteel,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
+import { panelRingsOf } from './panel-rings';
 import type { PanelsDrawn } from './panels-drawn';
 import type { ChangeAt, PanelsScreen } from './panels-screen-view';
 import { panelsDrawnOf, rowsHeldStanding, rowsStanding, withCuts } from './panels-shown';
@@ -94,6 +95,8 @@ export function useStudioPanels(input: {
   const { withPanels } = steps;
   const onScreen = withPanels ? shown : null;
   const stands = useMemo(() => rowsStanding(onScreen, scene), [onScreen, scene]);
+  const early = withPanels ? null : shown;
+  const rings = useMemo(() => panelRingsOf(early, scene), [early, scene]);
   const { roofsOff } = input.site;
   const heightsInDoubt = useMemo(
     () => (document === null || roofsOff === null ? null : heightsInDoubtOf(document, roofsOff)),
@@ -142,9 +145,9 @@ export function useStudioPanels(input: {
     ],
   );
   const drawn = useMemo((): PanelsDrawn => {
-    if (hand === null) return { ...steady, hand };
+    if (hand === null) return { ...steady, rings, hand };
     const [row = hand.row] = withCuts([hand.row], marked);
-    return { ...steady, hand: { ...hand, row } };
-  }, [steady, hand, marked]);
+    return { ...steady, rings, hand: { ...hand, row } };
+  }, [steady, rings, hand, marked]);
   return { screen, drawn, ground, suns, sun };
 }

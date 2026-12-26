@@ -1,7 +1,6 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { SetMetres } from './roof-parts';
-import { pointInside } from './roof-shape';
 import {
   OBJECT_HEIGHT_MAX_M,
   OBJECT_HEIGHT_MIN_M,
@@ -278,17 +277,4 @@ export function objectSlideEnds(number: ObjectNumber, metres: number): readonly 
     Math.max(low, Math.min(leastLow, metres * (1 - SLIDE_SHARE))),
     Math.min(high, Math.max(leastHigh, metres * (1 + SLIDE_SHARE))),
   ];
-}
-
-/**
- * A copy seated where it lands: on the roof whose outline holds it — its first roof
- * when that still does — else on the ground, so it never floats past a roof's edge.
- */
-export function objectReseated(document: StudioDocument, object: SiteObject): SiteObject {
-  const holds = (corners: readonly GroundPoint[]) => pointInside(object.at, corners);
-  const first = document.roofs.find((roof) => roof.id === object.on);
-  if (first !== undefined && holds(first.corners)) return object;
-  const under = [...document.roofs].reverse().find((roof) => holds(roof.corners));
-  const { on: _was, ...rest } = object;
-  return under === undefined ? rest : { ...rest, on: under.id };
 }

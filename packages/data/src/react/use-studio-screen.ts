@@ -189,7 +189,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
       ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
       ...{ history, system, toRoof: draw, asking: steelAsk !== null },
       ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
-      ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting },
+      ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting, lidar },
       roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),
       openRoof: roofOpenerOf({ latest, roof: roof.moves, place, sheet }),
     },

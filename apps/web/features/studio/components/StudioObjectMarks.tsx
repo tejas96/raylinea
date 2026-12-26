@@ -1,5 +1,4 @@
 'use client';
-import type { TranslatedText } from '@raylinea/contracts';
 import type { ObjectShown } from '@raylinea/data/react';
 import type { GuideSpan } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
@@ -7,10 +6,11 @@ import { Html, Line } from '@react-three/drei';
 import { useEffect, useMemo, useRef } from 'react';
 import { type Camera, DoubleSide, type Object3D, Path, Shape, ShapeGeometry, Vector3 } from 'three';
 import { clearOf, clearOfKnob, figureOf, outFrom } from './object-gap-figures';
-import type { ObjectLengthInScene } from './objects-bar-note';
+import type { ObjectLengthInScene, ObjectsInScene } from './objects-bar-note';
+import { inLayer } from './row-marks-layer';
 import { StudioLengthLabel } from './StudioLengthLabel';
 
-/** The marks on the things in 3D: rings, the keep-clear band, the Sun label. */
+/** The marks on the things in 3D: rings, the keep-clear band, the lengths to the sides. */
 
 const RING_GAP_M = 0.25;
 const RING_LIFT_M = 0.05;
@@ -23,8 +23,6 @@ const DEGREES = 180;
 const RING_ORDER = 4;
 const BAND_ORDER = 3;
 const BAND_OPACITY = 0.32;
-/** The Sun label stands this far over the thing's top. */
-const LABEL_LIFT_M = 0.6;
 
 /** A ring round a thing's foot: white when sure, amber dashes to check, blue when picked. */
 export function Ring({ thing, palette }: { thing: ObjectShown; palette: ThemePalette }) {
@@ -98,27 +96,6 @@ export function KeepClearBand({ thing, palette }: { thing: ObjectShown; palette:
   );
 }
 
-/** The Sun label on the picked thing, over its top. */
-export function SunLabel({
-  things,
-  label,
-}: {
-  things: readonly ObjectShown[];
-  label: TranslatedText | null;
-}) {
-  const picked = things.find((thing) => thing.ring === 'picked');
-  if (label === null || picked === undefined) return null;
-  return (
-    <Html
-      position={[picked.at.east, picked.footM + picked.height + LABEL_LIFT_M, -picked.at.north]}
-      zIndexRange={[2, 0]}
-    >
-      {/* Its foot over the thing's top, a step up the screen: clear of the lengths at its foot. */}
-      <span className="hg-studio-glass hg-studio-object-sun">{label}</span>
-    </Html>
-  );
-}
-
 /** A length's line stands this far over the thing's foot, clear of the roof's top. */
 const LENGTH_LIFT_M = 0.08;
 const LENGTH_WIDTH_PX = 2;
@@ -143,16 +120,16 @@ function screenOfPoint(
   return [(projected.x + 1) * (size.width / 2), (1 - projected.y) * (size.height / 2)] as const;
 }
 
-/** A length's figure sits over the Sun label's (2), under the page's own parts. */
-const LENGTH_ABOVE = 3;
-const LENGTH_Z: [number, number] = [LENGTH_ABOVE, 0];
+/** A figure in the scene's own box sits over the scene's other words (2), under the page's own parts. */
+const FIGURE_ABOVE = 3;
+const FIGURE_Z: [number, number] = [FIGURE_ABOVE, 0];
 
 /** How a length is drawn, for Measure's line to be drawn the same (`StudioMeasureMark`). */
 export const lengthLook = {
   liftM: LENGTH_LIFT_M,
   widthPx: LENGTH_WIDTH_PX,
   order: LENGTH_ORDER,
-  z: LENGTH_Z,
+  z: FIGURE_Z,
 } as const;
 
 /**
@@ -163,12 +140,14 @@ export function SideLengths({
   lengths,
   palette,
   onOpen,
+  layer,
   knobAt,
 }: {
   lengths: readonly ObjectLengthInScene[];
   palette: ThemePalette;
   /** A tap on a length opens its box to type the gap; `null` for a reader. */
   onOpen: ((side: number) => void) | null;
+  layer: ObjectsInScene['layer'];
   /** Where the turn knob stands on the screen this frame, in the top view. */
   knobAt?: () => { readonly x: number; readonly y: number } | null;
 }) {
@@ -191,7 +170,7 @@ export function SideLengths({
         <Html
           position={middle}
           center
-          zIndexRange={LENGTH_Z}
+          {...inLayer(layer)}
           calculatePosition={(el, camera, size) => {
             const out = outFrom(screenOfPoint(el, from, camera, size), screenOf(el, camera, size));
             const beside =
@@ -255,27 +234,22 @@ export function PullGuides({
   ));
 }
 
-/** The marks round the thing in hand, in 3D and flat alike: its band, its Sun label, its lengths and guides. */
+/** The marks round the thing in hand, in 3D and flat alike: its band, its lengths and guides. */
 export function ThingMarks({
   things,
   palette,
-  sunLabel,
   lengths,
   openLength,
   guides,
   guidesUpM,
+  layer,
   knobAt,
 }: {
   things: readonly ObjectShown[];
   palette: ThemePalette;
-  sunLabel: TranslatedText | null;
-  lengths: readonly ObjectLengthInScene[];
-  openLength: ((side: number) => void) | null;
-  guides: readonly GuideSpan[];
-  guidesUpM: number;
   /** Where the turn knob stands on the screen this frame, in the top view. */
   knobAt?: () => { readonly x: number; readonly y: number } | null;
-}) {
+} & Pick<ObjectsInScene, 'lengths' | 'openLength' | 'guides' | 'guidesUpM' | 'layer'>) {
   return (
     <>
       {things.map((thing) =>
@@ -283,8 +257,7 @@ export function ThingMarks({
           <KeepClearBand key={`band:${thing.id}`} thing={thing} palette={palette} />
         ),
       )}
-      <SunLabel things={things} label={sunLabel} />
-      <SideLengths lengths={lengths} palette={palette} onOpen={openLength} knobAt={knobAt} />
+      <SideLengths {...{ lengths, palette, layer, knobAt }} onOpen={openLength} />
       <PullGuides guides={guides} upM={guidesUpM} palette={palette} />
     </>
   );

@@ -98,12 +98,6 @@
   display: flex;
 }
 
-/* The magnet is pressed while on: the primary fill, so on and off read at a glance. */
-.hg-studio-magnet .hg-icon-button[aria-pressed="true"] {
-  background: var(--action-primary);
-  color: var(--text-inverse);
-}
-
 .hg-studio-magnet .hg-icon-button[aria-pressed="false"] {
   color: var(--text-secondary);
 }

@@ -5,7 +5,6 @@ import {
   findsLeft,
   type History,
   historyAfter,
-  type MirrorRefusal,
   OBJECT_LINE_KINDS,
   OBJECT_ROWS_START,
   OBJECTS_MAX,
@@ -16,6 +15,7 @@ import {
   objectsOf,
   objectsStepAfter,
   type Roof,
+  type RoofFacts,
   type RoofScene,
   type SiteObject,
   type StudioDocument,
@@ -27,6 +27,7 @@ import { handMoves, useHeldNow } from './objects-hand-moves';
 import { kindsMoves } from './objects-kinds-moves';
 import { objectGuidesOf, objectLengthsOf } from './objects-lengths';
 import { noteOf } from './objects-note-of';
+import { bestRestsOf, previewFor, roomForCopiesOf } from './objects-previewed';
 import {
   type DragSpot,
   type FoundRead,
@@ -42,6 +43,7 @@ import { stepMoves } from './objects-step-moves';
 import { thingMoves } from './objects-thing-moves';
 import { standsOf, viewMoves } from './objects-view-moves';
 import { useStableMoves } from './stable-moves';
+import { useCheckResumed } from './use-check-resumed';
 import type { BuildingReader, BumpReader, GroundReader } from './use-found-objects';
 
 export interface ObjectsInput {
@@ -59,6 +61,7 @@ export interface ObjectsInput {
   readonly shows: boolean;
   /** The 3D model as drawn, at the places on screen. */
   readonly scene: RoofScene;
+  readonly facts: RoofFacts;
   readonly shownRoofs: readonly Roof[];
   /** Where a thing on the ground shows on the picture on screen (LiDAR: Straight-down). */
   readonly ground: GroundShift;
@@ -75,7 +78,7 @@ export interface ObjectsInput {
   readonly closeFull: () => void;
   /** The site's place, for the sun Best spot reads. */
   readonly place: Coordinate | null;
-  /** The time strip is open: the picked thing's Sun label shows. */
+  /** The time strip is open: the picked thing's bar has its Sun line. */
   readonly sunOpen: boolean;
 }
 
@@ -94,8 +97,6 @@ export function useObjectsStep(input: ObjectsInput): {
   const { shown: held, now: heldNow, set: setHeld } = useHeldNow<HeldNumber>();
   const [full, setFull] = useState(false);
   const [rows, setRows] = useState<ObjectRows>(OBJECT_ROWS_START);
-  const [preview, setPreview] = useState<readonly SiteObject[]>([]);
-  const [refused, setRefused] = useState<MirrorRefusal | null>(null);
   const [checkTotal, setCheckTotal] = useState(0);
   const objects = useMemo(() => (document === null ? NO_THINGS : objectsOf(document)), [document]);
   // A bump a tap named (frame 8) stands with the finds, glass, until it is added or let go: a
@@ -108,9 +109,15 @@ export function useObjectsStep(input: ObjectsInput): {
     return [...finds, ...findsLeft([bump], added)];
   }, [document, found, bump, objects]);
 
+  useCheckResumed(here, state, { found, offered }, dispatch);
+
   // A thing taken away by Undo, or by a roof that went, is no longer picked.
   const pick = state.picked;
-  const pickedGone = pick?.kind === 'placed' && !objects.some((object) => object.id === pick.id);
+  const object = useMemo(
+    () => (pick?.kind === 'placed' ? objects.find(({ id }) => id === pick.id) : null) ?? null,
+    [pick, objects],
+  );
+  const pickedGone = pick?.kind === 'placed' && object === null;
   // The bump goes once something else is picked, or once it is answered.
   const bumpLetGo = bump !== null && (pick?.kind !== 'found' || pick.key !== bump.key);
   useEffect(() => {
@@ -122,18 +129,26 @@ export function useObjectsStep(input: ObjectsInput): {
   useEffect(() => {
     if (!pickedGone) return;
     setDrag(null);
-    setPreview([]);
     dispatch({ type: 'pick', pick: null });
   }, [pickedGone, setDrag]);
 
-  const { groundAt, ground } = input;
+  // The design changed since an act was refused: what the foot said of it is over.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the change is the reason, whoever made it
+  useEffect(() => dispatch({ type: 'say', what: null }), [document]);
+
+  const { groundAt, ground, place } = input;
+  const { panel, job } = state;
+  const preview = useMemo(
+    () => previewFor({ document, object, panel, job, rows, place, drawn: { scene, shownRoofs } }),
+    [document, object, panel, job, rows, place, scene, shownRoofs],
+  );
   const shown = useMemo(
     () =>
       document === null || state.hidden || !input.shows
         ? []
         : shownOf({
             ...{ document, shownRoofs, scene, objects, offered, state },
-            ...{ held, hover, preview, drag, groundAt, ground },
+            ...{ held, hover, preview: preview.things, drag, groundAt, ground },
           }),
     // biome-ignore format: one line per group of what the drawing reads
     [document, shownRoofs, ground, scene, objects, offered, state, held, hover, preview, drag, groundAt, input.shows],
@@ -166,14 +181,16 @@ export function useObjectsStep(input: ObjectsInput): {
     ...{ present, commit, dispatch, state, here, editable, scene, shownRoofs, ground, shown },
     ...{ hover, setHover, drag: dragNow, setDrag, lengths, buildingAt: input.buildingAt },
   });
+  const bestRests = bestRestsOf(object, place);
   const copies = copiesMoves({
-    ...{ present, picked: pickedObject, commit, dispatch, rows, setRows, preview, setPreview },
-    setRefused,
-    ...{ scene, place: input.place },
+    ...{ present, picked: pickedObject, commit, dispatch, setRows, preview, bestRests },
+    ...{ scene, facts: input.facts },
   });
-  const finds = foundMoves({ present, commit, dispatch, state, offered, setCheckTotal });
+  const finds = foundMoves({
+    ...{ present, commit, dispatch, state, offered, setCheckTotal, toRoof: input.toRoof },
+  });
   const things = thingMoves({
-    ...{ present, commit, dispatch, state, picked: pickedObject },
+    ...{ present, commit, dispatch, state, picked: pickedObject, facts: input.facts },
     ...{
       removeFound: finds.removeFound,
       held: heldNow,
@@ -182,20 +199,18 @@ export function useObjectsStep(input: ObjectsInput): {
       scene,
       shown,
       toRoof: input.toRoof,
+      roomFor: roomForCopiesOf({ scene, shownRoofs }),
     },
   });
   const { placeAt, ...handOwn } = hand;
   const view = viewMoves({ dispatch });
   const listMoves = kindsMoves({
     ...{ state, dispatch, toRoof: input.toRoof, keepFoundAs: finds.keepFoundAs },
-    clearPreview: () => setPreview([]),
     clearHover: () => setHover(null),
   });
   const own = stepMoves({
-    ...{ state, dispatch, here, editable, scene, shown, offered, present, setBump },
+    ...{ state, dispatch, here, editable, scene, shown, present, setBump },
     ...{ placeAt, mirrorAt: copies.mirrorAt, bumpAt: input.bumpAt },
-    toRoof: input.toRoof,
-    clearPreview: () => setPreview([]),
     clearHover: () => setHover(null),
     clearFull: () => setFull(false),
     closeFull: input.closeFull,
@@ -225,7 +240,6 @@ export function useObjectsStep(input: ObjectsInput): {
   // No shade cut in a step that shows no thing: the Roof step shows the scan's shade as it is.
   const shadeCuts = input.shows ? cuts : NO_CUTS;
   const count = objects.length;
-  const previewCount = preview.length;
   const aimed = state.job?.kind === 'placing' && hover !== null;
   const aimedBlockM = aimed ? (hover?.block?.height ?? null) : null;
   const groups = useMemo(() => objectGroupsOf(document), [document]);
@@ -236,13 +250,14 @@ export function useObjectsStep(input: ObjectsInput): {
     count,
     atCap,
     state,
+    changing: panel === 'kinds' && pick?.kind === 'found',
     kinds,
     picked,
     stands,
     note,
     rows,
-    previewCount,
-    mirrorRefused: state.job?.kind === 'mirror' ? refused : null,
+    preview,
+    bestRests,
     aimed,
     aimedBlockM,
     sunShare,

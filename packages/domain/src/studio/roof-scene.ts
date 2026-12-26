@@ -109,6 +109,10 @@ export interface RoofScene {
   readonly skins: readonly RoofSkin[];
 }
 
+/** The top of the tallest roof; 0 with none. */
+export const tallestTopM = ({ levels }: Pick<RoofScene, 'levels'>): number =>
+  Math.max(0, ...levels.map((level) => level.topM));
+
 export const NO_ROOF_SCENE: RoofScene = { prisms: [], faces: [], walls: [], levels: [], skins: [] };
 
 /**

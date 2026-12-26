@@ -3,7 +3,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { RowInBar, RowMoves } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
-import { useHeldWord } from '../hooks/use-held-word';
 
 interface BarFacts {
   readonly row: RowInBar;
@@ -91,7 +90,7 @@ function actsOf({ row, moves, words, picking }: BarFacts & { picking: boolean })
       ? [{ label: words.pickAll, glyph: 'check-check', onClick: moves.pickAll } as const]
       : []),
     ...(one ? [{ ...panels, onClick: () => moves.setMode('panels') }] : []),
-    { label: words.rowNumbers, glyph: 'ruler', disabled, onClick: () => moves.setMode('numbers') },
+    { label: words.rowNumbers, glyph: 'resize', disabled, onClick: () => moves.setMode('numbers') },
     { label: words.rowOther, glyph: 'solar-panel', disabled, onClick: moves.otherPanel },
     { label: words.rowTurn, glyph: 'turn', disabled, onClick: moves.quarterTurn },
     { label: words.rowCopy, glyph: 'copy', onClick: moves.copyRow },
@@ -103,7 +102,7 @@ function actsOf({ row, moves, words, picking }: BarFacts & { picking: boolean })
     // Last, under a phone's ×: a finger that misses × never deletes a row.
     {
       label: words.rowLock,
-      glyph: 'lock',
+      glyph: disabled ? 'lock' : 'lock-open',
       pressed: disabled,
       onClick: () => moves.lockRow(!disabled),
     },
@@ -113,8 +112,8 @@ function actsOf({ row, moves, words, picking }: BarFacts & { picking: boolean })
 /**
  * The row in hand at the foot: how many panels, what size and tilt, how the roof
  * holds them, and every act a hand on the model does not do — its panels one by one, another panel, a
- * quarter turn, a copy, a split, Delete and the lock. Of several rows (S31) each act is for them all. A
- * held finger says an act's word and does nothing. On a phone the tools are away: Undo stands here.
+ * quarter turn, a copy, a split, Delete and the lock. Of several rows (S31) each act is for them all.
+ * On a phone the tools are away: Undo stands here.
  */
 export function StudioRowBar(
   facts: BarFacts & {
@@ -127,12 +126,11 @@ export function StudioRowBar(
 ) {
   const { row, words, undo } = facts;
   const format = useFormat();
-  const spoken = useHeldWord();
   if (row.mode === 'panels' || row.holds !== null) return <RowLine {...facts} />;
   const name = rowsName(row, words);
   const kwp = format.number(row.kwp);
   return (
-    <fieldset className="hg-studio-object-bar hg-row-bar" aria-label={name} data-acts {...spoken}>
+    <fieldset className="hg-studio-object-bar hg-row-bar" aria-label={name} data-acts>
       <span className="hg-row-bar-head">
         {undo === null ? null : (
           <IconButton label={undo.label} variant="ghost" onClick={undo.onPress}>
@@ -152,11 +150,9 @@ export function StudioRowBar(
         </span>
       </span>
       {actsOf(facts).map(({ glyph, ...act }) => (
-        <span key={glyph} className="hg-tip" data-tip={act.label}>
-          <IconButton {...act}>
-            <ShellGlyph name={glyph} size="md" />
-          </IconButton>
-        </span>
+        <IconButton key={glyph} {...act}>
+          <ShellGlyph name={glyph} size="md" />
+        </IconButton>
       ))}
       <span className="hg-row-bar-close">
         <IconButton label={facts.close} variant="ghost" onClick={facts.onClose}>

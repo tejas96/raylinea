@@ -5,6 +5,7 @@ import {
   objectGapSet,
   objectReach,
   offParapets,
+  sidesOnRoof,
 } from './objects-sides';
 import { type ObjectSpot, objectSpotAt, ringCrossings } from './objects-spot';
 import type { RoofScene } from './roof-scene';
@@ -31,10 +32,9 @@ const along = (at: GroundPoint, way: GroundPoint, metres: number): GroundPoint =
 /** How far the box may still go the way `way` points: to the first wall face, edge or hole of its roof. */
 function roomTo(scene: RoofScene, roof: number, box: ObjectBox, way: GroundPoint): number {
   const far = along(box.at, way, FAR_M);
-  const met = scene.prisms
-    .filter(({ roof: on, part }) => on === roof && (part === 'body' || part === 'parapet'))
-    .flatMap(({ outer, holes }) => [outer, ...holes])
-    .flatMap((ring) => ringCrossings(box.at, far, ring));
+  const met = sidesOnRoof(scene, roof).flatMap((side) =>
+    ringCrossings(box.at, far, [side.from, side.to]),
+  );
   return (met.length === 0 ? 0 : Math.min(...met) * FAR_M) - objectReach(box, way);
 }
 

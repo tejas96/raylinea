@@ -268,22 +268,24 @@ export function barMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[
   const { studio, words } = facts;
   if (facts.part === 'hidden') return [];
   const { say, sayWaits } = studio.own;
-  const moment =
+  // What Undo said goes by itself, and what the step has to say shows again behind it.
+  const moments =
     say !== null
-      ? message('own', { tone: 'info', line: words.ownSay(say), fades: !sayWaits })
-      : (walkedMessage(facts) ?? STEP_MOMENT[studio.step](facts, editing.kind === 'editor'));
+      ? [message('own', { tone: 'info', line: words.ownSay(say), fades: !sayWaits })]
+      : [walkedMessage(facts), STEP_MOMENT[studio.step](facts, editing.kind === 'editor')].filter(
+          (moment) => moment !== null,
+        );
   // A question in hand (a new roof's kind, the stairs) keeps the bar: the site's own question
   // waits, and shows once it is answered.
-  const site =
-    moment?.asks === true
-      ? null
-      : siteBarMessage(studio, words, facts.format, editing.kind === 'editor');
+  const site = moments.some(({ asks }) => asks)
+    ? null
+    : siteBarMessage(studio, words, facts.format, editing.kind === 'editor');
   // The line-up's note on the straight-down picture, said once; Match a corner's two steps.
   const lined = lineUpNote(studio, words, editing);
   const messages = [
     ...noteMessages(facts),
     ...(lined === null ? [] : [message(lined.tag, lined)]),
-    ...(moment === null ? [] : [moment]),
+    ...moments,
     ...(site === null ? [] : [message(site.tag, site)]),
   ];
   if (editing.kind === 'editor' && facts.part !== 'status') return messages;
@@ -292,9 +294,12 @@ export function barMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[
 
 /**
  * While a job holds the foot (drawing, the size card, a roof's sheet), only what must not wait is
- * said, above it: someone saved first, the lead is closed, a pick that did not save.
+ * said, above it: someone saved first, the lead is closed, a pick that did not save, and in the Objects
+ * step why the act just pressed did nothing.
  */
 export function alertMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[] {
+  const answer = facts.studio.step === 'objects' ? objectsMessage(facts) : null;
   const alerts = noteMessages(facts).filter((shown) => shown.tone !== 'info');
+  if (answer?.answers === true) alerts.push(answer);
   return editing.kind === 'editor' ? alerts : wordsOnly(alerts);
 }

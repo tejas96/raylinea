@@ -1,5 +1,5 @@
 'use client';
-import { type FootHolder, type StudioScreen, useRoadSight } from '@raylinea/data/react';
+import { type FootHolder, roofsTopM, type StudioScreen, useRoadSight } from '@raylinea/data/react';
 import type { CameraAsk } from '@raylinea/domain';
 import { type RefObject, useEffect, useMemo } from 'react';
 import type { GroundBox, SceneFit } from '../components/camera-poses';
@@ -281,7 +281,7 @@ function steelCardAt(steel: StudioScreen['steel'], holder: FootHolder): string |
 function aimHeightOf(studio: StudioScreen, later: boolean, close: boolean): number {
   if (!later) return studio.fitUpM;
   if (close && studio.view === 'top') return 0;
-  return Math.max(0, ...studio.scene.levels.map((level) => level.topM));
+  return roofsTopM(studio.scene);
 }
 
 /**

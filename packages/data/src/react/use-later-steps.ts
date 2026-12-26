@@ -68,6 +68,8 @@ export function useLaterSteps(
       /** The design with its changes: only the BOM's window reads it, which says what an Undo took back. */
       readonly history: History<StudioDocument> | null;
       readonly see: (view: StudioView) => void;
+      /** Another step has a view of its own: LiDAR closed there gives back none from before it opened. */
+      readonly lidar: { readonly viewPicked: () => void };
       /** The roofs a person has still to check. */
       readonly roofsWaiting: number;
       /** A roof's sheet, or the number of it that is to change. */
@@ -175,7 +177,10 @@ export function useLaterSteps(
         return true;
       },
     },
-    input.see,
+    (to) => {
+      input.lidar.viewPicked();
+      input.see(to);
+    },
   );
   /** `false` where the step in hand stays. */
   const toStep = (next: StepInHand): boolean => {

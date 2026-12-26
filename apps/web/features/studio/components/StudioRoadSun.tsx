@@ -129,7 +129,7 @@ export function RoadSunTool({
   useFocusBack(sun.sky !== null, toTool);
   if (sun.tool === 'hidden') return null;
   return (
-    // The studio's round tool that is on or off: the primary fill while on (`studio-focus.css`).
+    // The studio's round tool that is on or off: the primary fill while on (`studio-tool-name.css`).
     <span ref={at} className="hg-studio-magnet hg-road-sun-tool" data-at={where}>
       <IconButton
         label={words.sun}

@@ -67,7 +67,7 @@ export function useWiringLost(
     const strings = stringsBefore(held);
     const off = panelsOff(held.before, held.after);
     return {
-      panelsDrawn: { ...NO_PANELS_DRAWN, rows, hand: null },
+      panelsDrawn: { ...NO_PANELS_DRAWN, rows, rings: [], hand: null },
       wiringDrawn: { ...NO_WIRING_DRAWN, here: true, boxes, strings, off },
     };
   }, [held, rows, boxes]);

@@ -1,8 +1,7 @@
 import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { objectTaken } from './objects-edit';
 import { draftClose } from './roof-draw';
-import { meetingDrawn, thingOf } from './roof-drawn-from';
+import { drawnTaken, meetingDrawn } from './roof-drawn-from';
 import { withoutRoof } from './roof-gone';
 import { belongsTo, roofKindOf } from './roof-kind';
 import type { RoofFacts } from './roof-levels';
@@ -138,9 +137,7 @@ export function closed(
   if (state.kind !== 'drawing') return stay(state);
   const outcome = roofClosed(state, event, document);
   const { commit } = outcome;
-  const thing = thingOf(state.from);
-  if (commit === null || thing === undefined) return outcome;
-  return { ...outcome, commit: objectTaken(commit, thing) };
+  return commit === null ? outcome : { ...outcome, commit: drawnTaken(commit, state.from) };
 }
 
 /**

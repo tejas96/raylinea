@@ -12,6 +12,7 @@ import { studioLidarWords } from './studio-lidar';
 import { studioLineUpWords } from './studio-line-up';
 import { studioMeasureWords } from './studio-measure';
 import { studioObjectsWords } from './studio-objects';
+import { studioObjectsCopiesWords } from './studio-objects-copies';
 import { studioObjectsListWords } from './studio-objects-list';
 import { studioPanelsWords } from './studio-panels';
 import { studioPictureWords } from './studio-picture';
@@ -215,6 +216,7 @@ export function studioCanvasWords(t: T) {
     ...studioStairsWords(t),
     ...objects,
     ...studioObjectsListWords(t, objects.objectKind, objects.objectsTab('ground')),
+    ...studioObjectsCopiesWords(t),
     ...studioFacesWords(t),
     ...studioHeightWords(t),
     ...studioPictureWords(t),

@@ -1,5 +1,5 @@
 'use client';
-import type { StudioScreen } from '@raylinea/data/react';
+import { roofsTopM, type StudioScreen } from '@raylinea/data/react';
 import { useMemo, useState } from 'react';
 import type { Reveal } from '../components/camera-reveal';
 import type { SteelSplitFrame } from './use-steel-split-frame';
@@ -31,7 +31,7 @@ function useRoofTopsFrame(
   else if (!open && held?.open === true) setHeld({ ask: held.ask, open: false });
   else if (!here && held !== null) setHeld(null);
   const roofs = studio.shown?.roofs;
-  const { levels } = studio.scene;
+  const { scene } = studio;
   const ask = held?.ask ?? null;
   const frame = useMemo(() => {
     const corners = roofs?.flatMap((roof) => roof.corners) ?? [];
@@ -44,8 +44,8 @@ function useRoofTopsFrame(
       south: Math.min(...norths),
       north: Math.max(...norths),
     };
-    return { ask, box, upM: Math.max(0, ...levels.map((level) => level.topM)) };
-  }, [ask, roofs, levels]);
+    return { ask, box, upM: roofsTopM(scene) };
+  }, [ask, roofs, scene]);
   const reveal = useMemo(
     () => (frame === null ? null : { on: frame.ask, box: frame.box, upM: frame.upM }),
     [frame],

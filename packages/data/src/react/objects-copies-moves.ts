@@ -1,151 +1,82 @@
 import {
   type GroundPoint,
   type GuideSpan,
-  type MirrorRefusal,
-  mirroredOf,
   mirrorLinesOf,
-  mirrorRefusalOf,
-  mirrorRoofAt,
   type ObjectRows,
   type ObjectsStepEvent,
   type ObjectsStepState,
-  objectKeepClearOf,
   objectKindsListed,
   objectMoved,
   objectReseated,
-  objectSpotAt,
   objectsAdded,
   objectsOf,
   objectTypesOf,
   type Roof,
+  type RoofFacts,
   type RoofScene,
-  rowsCount,
-  rowsOf,
-  rowsUntaken,
   type SightAt,
   type SiteObject,
   type StudioDocument,
+  sideSpotAt,
 } from '@raylinea/domain';
-import { bestSpotOf, objectShadeOf, sunTakenMostOf } from '@raylinea/domain/studio-kernel';
+import { objectShadeOf, sunTakenMostOf } from '@raylinea/domain/studio-kernel';
 import { useDeferredValue, useMemo } from 'react';
 import { aKey } from '../client/creation-key';
+import type { BestRests, ObjectsPreview } from './objects-preview';
 import type { ObjectShadeCut } from './site-layer';
 
 /**
- * Rows, Mirror and Best spot (chunk 5): each shows its glass copies first; one act
- * places them, one Undo takes them back.
+ * Rows, Mirror and Best spot: each shows its glass copies first (`previewFor`); one act places them, one
+ * Undo takes them back.
  */
 export interface CopiesContext {
   readonly present: () => StudioDocument | null;
   readonly picked: () => SiteObject | null;
   readonly commit: (next: StudioDocument | null) => boolean;
   readonly dispatch: (event: ObjectsStepEvent) => void;
-  readonly rows: ObjectRows;
   readonly setRows: (rows: ObjectRows) => void;
-  readonly preview: readonly SiteObject[];
-  readonly setPreview: (preview: readonly SiteObject[]) => void;
-  /** Mirror's tap refused, and why; `null` lets go of it. */
-  readonly setRefused: (refused: MirrorRefusal | null) => void;
+  readonly preview: ObjectsPreview;
+  readonly bestRests: BestRests | null;
   readonly scene: RoofScene;
-  readonly place: { readonly latitude: number; readonly longitude: number } | null;
-}
-
-/** The copies rows would make now, as glass: none where a thing of its kind already stands. */
-export function rowsPreview(
-  object: SiteObject,
-  rows: ObjectRows,
-  document: StudioDocument | null,
-): SiteObject[] {
-  const ids = Array.from({ length: rowsCount(rows) }, (_, i) => `ghost:${i}`);
-  return rowsUntaken(rowsOf(object, rows, ids), document === null ? [] : objectsOf(document));
+  readonly facts: RoofFacts;
 }
 
 export function copiesMoves(context: CopiesContext) {
-  const { present, picked, commit, dispatch, setPreview } = context;
-  const roofOf = (object: SiteObject): readonly GroundPoint[] | null =>
-    present()?.roofs.find((roof) => roof.id === object.on)?.corners ?? null;
+  const { present, picked, commit, dispatch, preview } = context;
+  /** The glass copies made real: one Undo step. */
+  const placed = (doc: StudioDocument, copies: readonly SiteObject[]) =>
+    commit(
+      objectsAdded(
+        doc,
+        copies.map((copy) => objectReseated(doc, { ...copy, id: aKey() }, context.facts)),
+      ),
+    );
   return {
-    openRows: () => {
-      const object = picked();
-      if (object === null) return;
-      dispatch({ type: 'open_rows' });
-      setPreview(rowsPreview(object, context.rows, present()));
-    },
-    setRows: (rows: ObjectRows) => {
-      const object = picked();
-      context.setRows(rows);
-      if (object !== null) setPreview(rowsPreview(object, rows, present()));
-    },
+    openRows: () => dispatch({ type: 'open_rows' }),
+    setRows: context.setRows,
     placeRows: () => {
       const doc = present();
-      const object = picked();
-      if (doc === null || object === null) return;
-      const ids = Array.from({ length: rowsCount(context.rows) }, () => aKey());
-      const copies = rowsUntaken(rowsOf(object, context.rows, ids), objectsOf(doc)).map((copy) =>
-        objectReseated(doc, copy),
-      );
-      if (copies.length === 0) return;
-      if (commit(objectsAdded(doc, copies))) {
-        setPreview([]);
-        dispatch({ type: 'close_panel' });
-      }
+      if (doc === null || preview.job !== 'rows' || !preview.canPlace) return;
+      if (placed(doc, preview.things)) dispatch({ type: 'close_panel' });
     },
-    mirror: () => {
-      setPreview([]);
-      context.setRefused(null);
-      dispatch({ type: 'start', job: 'mirror' });
-    },
-    /**
-     * While Mirror waits: a tap on a roof side or a middle line shows the glass copy — across the
-     * thing's own roof, or for a thing on the ground the roof tapped or nearest. A copy that would
-     * not stand where the thing does is refused, and the pill says why.
-     */
-    mirrorAt: (sight: SightAt) => {
-      const doc = present();
-      const object = picked();
-      const spot = objectSpotAt(context.scene, sight);
-      if (doc === null || object === null || spot === null) return;
-      const own = roofOf(object);
-      const roofs = doc.roofs.map((roof) => roof.corners);
-      const across = own ?? roofs[mirrorRoofAt(roofs, spot.at) ?? -1] ?? null;
-      if (across === null) return;
-      const copy = mirroredOf(object, across, spot.at, 'ghost:mirror');
-      const refused = mirrorRefusalOf(copy, own, roofs);
-      context.setRefused(refused);
-      setPreview(refused === null ? [copy] : []);
-    },
+    mirror: () => dispatch({ type: 'start', job: 'mirror' }),
+    /** While Mirror waits: a tap on a roof side, the wall under it or a middle line shows the glass copy. */
+    mirrorAt: (sight: SightAt) =>
+      dispatch({ type: 'mirror_tap', at: sideSpotAt(context.scene, sight) }),
     bestSpot: () => {
-      const object = picked();
-      const corners = object === null ? null : roofOf(object);
-      if (object === null || corners === null || context.place === null) return;
-      dispatch({ type: 'start', job: 'best' });
-      const best = bestSpotOf({
-        at: object.at,
-        halfWidth: object.width.metres / 2,
-        halfDepth: object.depth.metres / 2,
-        heightM: object.height.metres,
-        keepClearM: objectKeepClearOf(object),
-        roof: corners,
-        place: context.place,
-        year: new Date().getUTCFullYear(),
-      });
-      setPreview(best === null ? [] : [{ ...object, id: 'ghost:best', at: best }]);
+      if (context.bestRests === null) dispatch({ type: 'start', job: 'best' });
     },
-    /** The glass copies of Mirror or Best spot become real: one Undo step. */
+    /** The glass copy of Mirror or Best spot becomes real: one Undo step. */
     placePreview: () => {
       const doc = present();
       const object = picked();
-      const [first] = context.preview;
+      const [first] = preview.things;
       if (doc === null || object === null || first === undefined) return;
-      const next =
-        first.id === 'ghost:best'
-          ? objectMoved(doc, object.id, { at: first.at, on: object.on ?? null })
-          : objectsAdded(doc, [objectReseated(doc, { ...first, id: aKey() })]);
-      if (commit(next)) {
-        setPreview([]);
-        context.setRefused(null);
-        dispatch({ type: 'stop' });
-      }
+      const done =
+        preview.job === 'best'
+          ? commit(objectMoved(doc, object.id, { at: first.at, on: object.on ?? null }))
+          : placed(doc, [first]);
+      if (done) dispatch({ type: 'stop' });
     },
   };
 }
@@ -169,12 +100,10 @@ export function mirrorGuidesOf(
   return roofs.flatMap((roof) => mirrorLinesOf(roof.corners));
 }
 
-/** A thing as the scene shows it: where it stands, its size, its foot above the datum, its roof. */
+/** A thing as the scene shows it: where it stands, its height, its foot above the datum, its roof. */
 interface ThingStanding {
   readonly id: string;
   readonly at: GroundPoint;
-  readonly width: number;
-  readonly depth: number;
   readonly height: number;
   readonly footM: number;
   readonly roof: number | null;
@@ -195,24 +124,22 @@ export function useSunTaken(
   const found = thing !== undefined;
   const east = thing?.at.east ?? 0;
   const north = thing?.at.north ?? 0;
-  const width = thing?.width ?? 0;
-  const depth = thing?.depth ?? 0;
   const footM = thing?.footM ?? 0;
   const heightM = thing?.height ?? 0;
   const on = thing?.roof ?? null;
   const id = found ? pickedId : null;
   const standing = useMemo(
-    () => (id === null ? null : { id, at: { east, north }, width, depth, footM, heightM, on }),
-    [id, east, north, width, depth, footM, heightM, on],
+    () => (id === null ? null : { id, at: { east, north }, footM, heightM, on }),
+    [id, east, north, footM, heightM, on],
   );
   const later = useDeferredValue(standing);
   const { shown: drawn, levels } = roofs;
   const share = useMemo(() => {
     if (later === null || place === null) return null;
-    const { id: _, width: w, depth: d, ...rest } = later;
+    const { id: _, ...rest } = later;
     return sunTakenMostOf({
       ...rest,
-      ...{ halfWidth: w / 2, halfDepth: d / 2, roofs: drawn, levels, place },
+      ...{ roofs: drawn, levels, place },
       year: new Date().getUTCFullYear(),
     });
   }, [later, drawn, levels, place]);
@@ -223,7 +150,7 @@ export function useSunTaken(
 /** No cut: one list for every render. */
 export const NO_CUTS: readonly ObjectShadeCut[] = [];
 
-/** What the step reads off the design each change: the + list's kinds, the shade cuts, the Sun label. */
+/** What the step reads off the design each change: the + list's kinds, the shade cuts, the bar's Sun line. */
 export function useObjectsReads(
   state: ObjectsStepState,
   document: StudioDocument | null,

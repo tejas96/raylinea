@@ -55,6 +55,7 @@ const OBJECTS = {
   gapPastRoof: /*i18n*/ { id: 'The roof ends before that. The most here is {length}.' },
   gapNoRoof: /*i18n*/ { id: 'The roof ends before that.' },
   full: /*i18n*/ { id: 'This design is full. Remove a thing to add another.' },
+  locked: /*i18n*/ { id: 'It is locked. Unlock it to move it.' },
   designFull: /*i18n*/ {
     id: 'This design is full. Put the rest in a second design on this lead.',
   },
@@ -88,18 +89,8 @@ const OBJECTS = {
   sunShare: /*i18n*/ { id: 'Takes {share} of the roof’s sun' },
   sunGained: /*i18n*/ { id: 'Casts no shadow: the roof gets {share} more sun' },
   turnQuarter: /*i18n*/ { id: 'Turn 90°' },
-  mirrorTap: /*i18n*/ { id: 'Tap a roof side or its middle line' },
-  mirrorOffRoof: /*i18n*/ { id: 'Its mirror would stand off the roof. Tap another line.' },
-  mirrorOnRoof: /*i18n*/ { id: 'Its mirror would stand on a roof. Tap another line.' },
   sizeWideTall: /*i18n*/ { id: '{width} wide · {height} tall' },
   sizeWideTallAt: /*i18n*/ { id: '{where} · {width} wide · {height} tall' },
-  place: /*i18n*/ { id: 'Place' },
-  moveHere: /*i18n*/ { id: 'Move it here' },
-  bestNone: /*i18n*/ { id: 'It already stands where it shades the roof least.' },
-  across: /*i18n*/ { id: 'Across' },
-  down: /*i18n*/ { id: 'Down' },
-  gap: /*i18n*/ { id: 'Gap' },
-  rowsPlace: /*i18n*/ { id: '{count, plural, one {Place # copy} other {Place # copies}}' },
 } as const;
 
 const TABS = {
@@ -243,6 +234,8 @@ export function studioObjectsWords(t: T) {
       most === null ? t(OBJECTS.gapNoRoof) : t(OBJECTS.gapPastRoof, { length: most }),
     objectOverRoof: t(OBJECTS.overRoof),
     objectsFull: t(OBJECTS.full),
+    /** A locked thing was dragged: it stays. */
+    objectLockedHeld: t(OBJECTS.locked),
     /** A change refused in any step: its save would pass the size a design may have. */
     designFull: t(OBJECTS.designFull),
     objectSize: t(OBJECTS.size),
@@ -275,21 +268,10 @@ export function studioObjectsWords(t: T) {
     objectTurnQuarter: t(OBJECTS.turnQuarter),
     /** With Casts shadow off, what the roof gains (frame 15). */
     objectSunGained: (share: string) => t(OBJECTS.sunGained, { share }),
-    objectsMirrorTap: t(OBJECTS.mirrorTap),
-    /** Mirror refused a tap: its copy would not stand where the thing does. */
-    objectsMirrorRefused: (offRoof: boolean): TranslatedText =>
-      t(offRoof ? OBJECTS.mirrorOffRoof : OBJECTS.mirrorOnRoof),
     /** The picked thing's bar: where it stands, and what its two numbers are. */
     objectWideTall: (where: string | null, width: string, height: string) =>
       where === null
         ? t(OBJECTS.sizeWideTall, { width, height })
         : t(OBJECTS.sizeWideTallAt, { where, width, height }),
-    objectsPlace: t(OBJECTS.place),
-    objectsMoveHere: t(OBJECTS.moveHere),
-    objectsBestNone: t(OBJECTS.bestNone),
-    objectRowsAcross: t(OBJECTS.across),
-    objectRowsDown: t(OBJECTS.down),
-    objectRowsGap: t(OBJECTS.gap),
-    objectRowsPlace: (count: number) => t(OBJECTS.rowsPlace, { count }),
   };
 }

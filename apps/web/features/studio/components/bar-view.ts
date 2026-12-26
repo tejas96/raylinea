@@ -62,7 +62,7 @@ type Candidate = Pick<BarView, 'tone' | 'line'> &
     readonly fades?: boolean;
     /** What an act just did (`PassingMessage.once`): shown once, when it happens. */
     readonly once?: boolean;
-    /** What a press of Undo or Redo did elsewhere (`PassingMessage.answers`): before a warning. */
+    /** The answer to a press just made (`PassingMessage.answers`): before a warning. */
     readonly answers?: boolean;
   };
 

@@ -85,6 +85,19 @@ export function roofFloorM(document: StudioDocument, index: number, facts: RoofF
   return part < 0 ? 0 : Math.max(roofFloorM(document, part, facts) - facts.storeyHeightM, 0);
 }
 
+/** A floor this little above what a roof stands on is no floor of its own. */
+const NO_FLOOR_M = 1e-3;
+
+/**
+ * Whether a hole is open right through its roof, down to what that roof stands on: the roof is no
+ * higher than a storey, so there is no floor below it to stop at.
+ */
+export function holeOpensThrough(document: StudioDocument, hole: Roof, facts: RoofFacts): boolean {
+  const owner = document.roofs[roofPlaceOf(document, hole.partOf)];
+  if (owner === undefined) return true;
+  return roofOwnHeightM(document, owner, facts) - facts.storeyHeightM < NO_FLOOR_M;
+}
+
 /**
  * A roof's height once it stands on something else (`now`), counted from there, so its top stays where
  * it was, up to the highest a roof may stand; none where that leaves no height, and the roof stands as

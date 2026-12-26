@@ -1,8 +1,10 @@
 import type { Coordinate } from '../format/areas';
 import type { Roof } from './document';
 import type { GroundPoint } from './ground';
+import type { NoBetter, RoomFor } from './objects-copies';
 import { roofKindOf } from './roof-kind';
 import { pointInside } from './roof-shape';
+import { objectKeepClearOf, type SiteObject } from './site-objects';
 import { sunAt } from './sun';
 
 /**
@@ -11,14 +13,10 @@ import { sunAt } from './sun';
  * 17:00 — kept a half-size and its keep-clear gap in from the roof's edge.
  */
 
-export interface BestSpotInput {
-  /** The thing's place, its footprint's half sizes and its height above its foot. */
+/** A thing's shade on one roof: where it stands, its height above its foot, the roof's outline, the sun. */
+interface ShadeInput {
   readonly at: GroundPoint;
-  readonly halfWidth: number;
-  readonly halfDepth: number;
   readonly heightM: number;
-  readonly keepClearM: number;
-  /** The roof it stands on: its outline. */
   readonly roof: readonly GroundPoint[];
   readonly place: Coordinate;
   readonly year: number;
@@ -26,7 +24,7 @@ export interface BestSpotInput {
 
 /** The roof is tried every this many metres. */
 const STEP_M = 0.5;
-/** A spot must take at least this share less shade than where the thing stands to be offered. */
+/** A spot is offered only where its shade is under this share of the shade the thing casts now. */
 const BETTER_SHARE = 0.9;
 
 interface Sun {
@@ -53,10 +51,19 @@ function sunsOfYear(place: Coordinate, year: number): Sun[] {
   return suns;
 }
 
-/** How much of its roof a thing at `at` shades over the year: its shadow's samples on the roof. */
-function shadeOn(at: GroundPoint, input: BestSpotInput, suns: readonly Sun[]): number {
+/**
+ * How much of its roof a thing at `at` shades over the year: its shadow's samples on the roof, counted no
+ * farther than `most`.
+ */
+function shadeOn(
+  at: GroundPoint,
+  input: ShadeInput,
+  suns: readonly Sun[],
+  most = Number.POSITIVE_INFINITY,
+): number {
   let shade = 0;
   for (const sun of suns) {
+    if (shade >= most) return shade;
     const reach = input.heightM * sun.runPerM;
     for (let d = STEP_M; d <= reach; d += STEP_M) {
       if (pointInside({ east: at.east - sun.e * d, north: at.north - sun.n * d }, input.roof))
@@ -66,67 +73,74 @@ function shadeOn(at: GroundPoint, input: BestSpotInput, suns: readonly Sun[]): n
   return shade;
 }
 
-/** Each corner of the footprint, with its keep-clear gap, stands on the roof. */
-function fits(at: GroundPoint, input: BestSpotInput): boolean {
-  const w = input.halfWidth + input.keepClearM;
-  const d = input.halfDepth + input.keepClearM;
-  return [
-    [-w, -d],
-    [w, -d],
-    [w, d],
-    [-w, d],
-  ].every(([e, n]) =>
-    pointInside({ east: at.east + (e ?? 0), north: at.north + (n ?? 0) }, input.roof),
-  );
-}
-
-/** The best spot on the roof, or `null` when the thing already stands about as well as it can. */
-export function bestSpotOf(input: BestSpotInput): GroundPoint | null {
-  const suns = sunsOfYear(input.place, input.year);
-  const now = shadeOn(input.at, input, suns);
-  const east = input.roof.map((p) => p.east);
-  const north = input.roof.map((p) => p.north);
-  let best: { at: GroundPoint; shade: number } | null = null;
+/** Every place tried on a roof: one each `STEP_M`, over the box round its outline. */
+function placesOver(roof: readonly GroundPoint[]): readonly GroundPoint[] {
+  const east = roof.map((p) => p.east);
+  const north = roof.map((p) => p.north);
+  const places: GroundPoint[] = [];
   for (let e = Math.min(...east); e <= Math.max(...east); e += STEP_M) {
     for (let n = Math.min(...north); n <= Math.max(...north); n += STEP_M) {
-      const at = { east: e, north: n };
-      if (!fits(at, input)) continue;
-      const shade = shadeOn(at, input, suns);
-      if (best === null || shade < best.shade) best = { at, shade };
+      places.push({ east: e, north: n });
     }
   }
-  if (best === null || best.shade >= now * BETTER_SHARE) return null;
-  return best.at;
+  return places;
+}
+
+/** Where a thing shades its roof least: a better place, or why there is none. */
+export type BestSpot =
+  | { readonly kind: 'at'; readonly at: GroundPoint }
+  | { readonly kind: NoBetter };
+
+/**
+ * The best spot on the roof for a thing, its keep-clear gap round it. `roomFor` says what stands in the
+ * way, and is asked only where the shade is less than the least so far.
+ */
+export function bestSpotOf(
+  thing: SiteObject,
+  roof: readonly GroundPoint[],
+  { place, year, roomFor }: Pick<ShadeInput, 'place' | 'year'> & { readonly roomFor: RoomFor },
+): BestSpot {
+  const gapM = objectKeepClearOf(thing);
+  const input: ShadeInput = { at: thing.at, heightM: thing.height.metres, roof, place, year };
+  const suns = sunsOfYear(place, year);
+  const places = placesOver(roof).filter((at) => pointInside(at, roof));
+  const noRoomAt = (at: GroundPoint) => roomFor({ ...thing, at }, gapM);
+  let least = shadeOn(input.at, input, suns) * BETTER_SHARE;
+  let best: GroundPoint | null = null;
+  let isTaken = false;
+  for (const at of places) {
+    const shade = shadeOn(at, input, suns, least);
+    if (shade >= least) continue;
+    const none = noRoomAt(at);
+    if (none === null) {
+      best = at;
+      least = shade;
+    } else if (none === 'taken') isTaken = true;
+  }
+  if (best !== null) return { kind: 'at', at: best };
+  if (isTaken) return { kind: 'taken' };
+  return { kind: places.some((at) => noRoomAt(at) === null) ? 'here' : 'no_room' };
 }
 
 /** The share of one roof's sun a thing takes, with the year's suns worked out once. */
-function takenWith(input: BestSpotInput, suns: readonly Sun[]): number {
-  const east = input.roof.map((p) => p.east);
-  const north = input.roof.map((p) => p.north);
-  let cells = 0;
-  for (let e = Math.min(...east); e <= Math.max(...east); e += STEP_M) {
-    for (let n = Math.min(...north); n <= Math.max(...north); n += STEP_M) {
-      if (pointInside({ east: e, north: n }, input.roof)) cells += 1;
-    }
-  }
+function takenWith(input: ShadeInput, suns: readonly Sun[]): number {
+  const cells = placesOver(input.roof).filter((at) => pointInside(at, input.roof)).length;
   if (cells === 0 || suns.length === 0) return 0;
   return Math.min(1, shadeOn(input.at, input, suns) / (cells * suns.length));
 }
 
 /**
- * The share of the roof's sun over a year a thing takes (frame 14, the Sun label):
+ * The share of the roof's sun over a year a thing takes (frame 14, the bar's Sun line):
  * the hours its shadow lies on the roof, over the hours of sun the whole roof gets — each sampled
  * every half metre. Shade the roof already has is not taken off, so it reads a little high there.
  */
-export function sunTakenOf(input: BestSpotInput): number {
+export function sunTakenOf(input: ShadeInput): number {
   return takenWith(input, sunsOfYear(input.place, input.year));
 }
 
 /** A thing anywhere — on a roof, on the ground beside one, found by the scan — and the roofs. */
 export interface SunTakenInput {
   readonly at: GroundPoint;
-  readonly halfWidth: number;
-  readonly halfDepth: number;
   /** Where its foot stands, above the datum the roofs' levels are measured from, and its height. */
   readonly footM: number;
   readonly heightM: number;
@@ -140,7 +154,7 @@ export interface SunTakenInput {
 }
 
 /**
- * The Sun label's share (frames 14 and 15): the most of any one roof's yearly sun the
+ * The Sun line's share (frames 14 and 15): the most of any one roof's yearly sun the
  * thing takes. On its own roof all of it shades that roof, on a slope too; any other roof only
  * the part of it above that roof's top can shade, so a tree no taller than a roof takes none of
  * it. A hole is not a roof of its own.
@@ -153,7 +167,7 @@ export function sunTakenMostOf(input: SunTakenInput): number {
     const top = input.levels[i]?.topM ?? Number.POSITIVE_INFINITY;
     const heightM = i === input.on ? input.heightM : input.footM + input.heightM - top;
     if (heightM <= 0) return;
-    const roofInput = { ...input, heightM, keepClearM: 0, roof: roof.corners };
+    const roofInput = { ...input, heightM, roof: roof.corners };
     most = Math.max(most, takenWith(roofInput, suns));
   });
   return most;

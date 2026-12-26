@@ -26,6 +26,8 @@ function noteInHand(
 ): ObjectsNote | null {
   if (full) return { kind: 'full' };
   if (state.job?.kind === 'placing') return { kind: 'placing', what: state.job.what };
+  if (state.said === 'no_copy') return { kind: 'no_copy' };
+  if (state.said === 'locked' && picked?.locked === true) return { kind: 'locked' };
   if (picked?.found !== true) return null;
   if (OBJECT_KIND_FACTS[picked.kind].inRoofStep === true) {
     return { kind: 'roof_part', what: picked.kind };
@@ -34,7 +36,7 @@ function noteInHand(
     const { kind, width, height } = picked;
     return { kind: 'bump', what: kind, widthM: width.metres, heightM: height.metres };
   }
-  if (state.checking === null) return null;
+  if (!state.checking) return null;
   const thing = offered.find((each) => `found:${each.key}` === picked.id);
   // Each answer takes one from the offered: the one in hand is the next of the total.
   const of = Math.max(checkTotal, offered.length);

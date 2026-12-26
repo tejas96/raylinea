@@ -1,6 +1,8 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { acrossSet, objectChanged, objectReseated } from './objects-edit';
+import { acrossSet, objectChanged } from './objects-edit';
+import { objectReseated } from './objects-seat';
+import type { RoofFacts } from './roof-levels';
 import { OBJECT_SIZE_MAX_M, OBJECT_SIZE_MIN_M } from './site-objects';
 
 /**
@@ -142,11 +144,12 @@ export function objectResized(
   document: StudioDocument,
   id: string,
   { width, depth, at }: Resized,
+  facts: RoofFacts,
 ): StudioDocument {
   return objectChanged(document, id, (object) => {
     const along = { metres: held(depth), setBy: 'person' as const };
     const across = { metres: held(width), setBy: 'person' as const };
     // A middle moved off its roof stands where it now is, as a drag leaves it.
-    return objectReseated(document, acrossSet({ ...object, at, depth: along }, across));
+    return objectReseated(document, acrossSet({ ...object, at, depth: along }, across), facts);
   });
 }

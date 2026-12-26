@@ -154,10 +154,16 @@ const FULL_SUN = 1;
 
 /**
  * The Sunlight key (the LiDAR board, L5, L21): from the roof cells' low — the lowest twentieth left
- * out, rounded down to the whole per cent — to the place's full sun. `null` until every roof cell
+ * out, or the lowest drawn roof's own share where that is less, so its figure stands on the key;
+ * rounded down to the whole per cent — to the place's full sun. `null` until every roof cell
  * is in (`complete`), so the key and the colours never move while the cells come, and with none.
  */
-export function sunlightKeyOf(roofCells: ArrayLike<number>, complete: boolean): SunlightKey | null {
+export function sunlightKeyOf(
+  roofCells: ArrayLike<number>,
+  complete: boolean,
+  /** Each drawn roof's share, the mean of its cells. */
+  drawnRoofs: readonly number[] = [],
+): SunlightKey | null {
   if (!complete) return null;
   const known: number[] = [];
   for (let i = 0; i < roofCells.length; i += 1) {
@@ -166,7 +172,8 @@ export function sunlightKeyOf(roofCells: ArrayLike<number>, complete: boolean): 
   }
   if (known.length === 0) return null;
   known.sort((a, b) => a - b);
-  const low = known[Math.round(KEY_LOW_SHARE * (known.length - 1))] as number;
+  const cell = known[Math.round(KEY_LOW_SHARE * (known.length - 1))] as number;
+  const low = Math.min(cell, ...drawnRoofs);
   // A whole per cent under full sun at the most: a key with no span would colour every roof at its
   // shade end.
   const lowest = (FULL_SUN * PER_CENT - 1) / PER_CENT;
