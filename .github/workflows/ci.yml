@@ -30,7 +30,7 @@ jobs:
       android: ${{ steps.lanes.outputs.android }}
       ios: ${{ steps.lanes.outputs.ios }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: lanes
@@ -110,13 +110,13 @@ jobs:
       DATABASE_URL: postgres://app_runtime:app_runtime@localhost:5432/raylinea_ci
       DATABASE_ADMIN_URL: postgres://app_admin:app_admin@localhost:5432/raylinea_ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history: gitleaks scans every commit, check:openapi's breaking-change compare
           # reads origin/main, and the migration guard reads origin/<base>.
           fetch-depth: 0
       - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITLEAKS_CONFIG: .gitleaks.toml
@@ -135,12 +135,12 @@ jobs:
             exit 1
           fi
           echo "migrations append-only: OK"
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           # Keyed by JOB as well as commit. A cache key is write-once, so three ubuntu jobs
           # sharing one meant whichever finished first decided what the other two restored,
@@ -201,13 +201,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           # Keyed by JOB as well as commit. A cache key is write-once, so three ubuntu jobs
           # sharing one meant whichever finished first decided what the other two restored,
@@ -247,19 +247,19 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL
           df -h /
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: pnpm install --frozen-lockfile
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: ndk-cache
         with:
           path: /usr/local/lib/android/sdk/ndk/27.1.12297006
@@ -272,7 +272,7 @@ jobs:
         if: steps.ndk-cache.outputs.cache-hit != 'true'
         run: echo y | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.1.12297006"
       # The key is what autolinking, codegen and the theme's resources read.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: apk-cache
         with:
           path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
@@ -287,7 +287,7 @@ jobs:
         if: steps.apk-cache.outputs.cache-hit != 'true'
         working-directory: apps/mobile/android
         run: ./gradlew assembleDebug --no-daemon
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: steps.apk-cache.outputs.cache-hit != 'true'
         with:
           path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
@@ -310,9 +310,9 @@ jobs:
       # Bundler in charge; the lock's resolution is unchanged and still honoured.
       BUNDLE_VERSION: system
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -331,7 +331,7 @@ jobs:
           # Installs the Gemfile.lock's CocoaPods into vendor/bundle and caches it by lockfile
           # hash — the pinned version React Native's template expects, not whatever `gem` finds.
           bundler-cache: true
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: apps/mobile/ios/Pods
           key: pods-${{ runner.os }}-${{ hashFiles('apps/mobile/ios/Podfile.lock') }}
