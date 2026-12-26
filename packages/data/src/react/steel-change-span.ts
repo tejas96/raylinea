@@ -9,7 +9,7 @@ import {
   type StudioDocument,
   type StudioSteel,
 } from '@raylinea/domain';
-import { openAmongOf } from './steel-card-keys';
+import { openAmongOf, picksOffered } from './steel-card-keys';
 import { type CardLeads, steelOnLine } from './steel-card-leads';
 import type { SteelChangeView, SteelLead } from './steel-change-view';
 import { steelLengthOf } from './steel-number-of';
@@ -76,7 +76,7 @@ export function actedLineOf(
 ): ActedLine | null {
   const line = lines.length === 1 ? (lines[0] ?? null) : openAmongOf(lines, open);
   if (line === null) return null;
-  const pick = picks[line.key];
+  const pick = picksOffered([line], picks)[line.key];
   if (pick === undefined) return { line, legs: leads?.fewerOn.has(line.key) === true };
   return { line, legs: 'ready' in pick && frameOnLegs(pick.ready) };
 }

@@ -46,6 +46,7 @@ export const flat3 = (a: V3): V3 => unit3([a[0], a[1], 0]);
 /** Straight up. */
 export const UP: V3 = [0, 0, 1];
 
+export { legEndCode, legEndOf, NO_LINE } from './steel-leg-code';
 // The small parts' kinds, and the codes and sets bars and small parts are read by, kept apart: one
 // list, read from here. The bars' own list is on the index (`steel-parts.ts`), and is read from there
 // alone.
@@ -54,8 +55,6 @@ export {
   barKindOf,
   FOOT_SPOT_KINDS,
   LYING_RAILS,
-  legEndCode,
-  legEndOf,
   OPENING_BARS,
   OVERHEAD_BARS,
   PLATE_SPOT_KINDS,
@@ -70,8 +69,7 @@ export {
   spotKindOf,
 } from './steel-maker-kinds';
 
-/** No line, no key: the part stands on no leg line, or has no section, foot or bolt of its own. */
-export const NO_LINE = 0xffff;
+/** No key: the part has no section, foot or bolt of its own. */
 export const NO_KEY = 0xffff;
 
 declare const SIZE_KEY: unique symbol;
@@ -148,6 +146,11 @@ export interface SteelRowMade {
   /** Distances between neighbouring lines of one run. */
   readonly spans: readonly number[];
   readonly legs: number;
+  /**
+   * The row whose posts it stands on: a pergola's rows stand on the posts of the first of them (its id);
+   * none for a row with its own.
+   */
+  readonly postsOf?: string;
   /** Whether a hand's leg lines place its legs: a tilted frame's; a pergola's or a weights frame's never. */
   readonly handLines: boolean;
   /** The lowest steel over the floor under it, m; `null` with no steel. */

@@ -1,10 +1,11 @@
 'use client';
 import type { SteelCardLine, SteelTile, SteelTileFigures } from '@raylinea/data/react';
-import type { CardFrame } from '@raylinea/domain';
+import type { CardFrame, CodeSizes } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { SteelSectionGlyph, SteelTileArt, sectionShown } from './StudioSteelArt';
+import { codeShort } from './steel-code-short';
 import { holdsWord } from './steel-holds-word';
 
 /**
@@ -167,22 +168,35 @@ export function useTileSaid(words: Words) {
   };
 }
 
+/** The amber line of a steel under the market's sizes for its height; `null` for any other. */
+export function underLine(sizes: CodeSizes | null, words: Words, code: string | null) {
+  if (sizes !== 'under' || code === null) return null;
+  return (
+    <span className="hg-steel-tile-says" data-tone="warns">
+      {words.roofs.underCode(code)}
+    </span>
+  );
+}
+
 /**
- * A ready frame's honest words, in amber: under the market's sizes for its height, it says so first;
- * else the first its roof says of it — a roof garden's wet soil with its kilos at its depth (`soil`).
+ * A frame's honest words, in amber: under the market's sizes for its height, it says so first; else the
+ * first its roof says of a ready frame — a roof garden's wet soil with its kilos at its depth (`soil`).
  */
 export function TileSays({
   tile,
   words,
+  code,
   soil,
 }: {
   tile: SteelTile;
   words: Words;
+  /** `SteelCardView.sizesCode`. */
+  code: string | null;
   soil: SteelCardLine['soil'];
 }) {
   const format = useFormat();
-  if (tile.kind !== 'ready' || tile.off !== null) return null;
-  const [said] = tile.says;
+  if (tile.kind === 'ready' && tile.off !== null) return null;
+  const [said] = tile.kind === 'ready' ? tile.says : [];
   const soilSaid =
     soil === null
       ? undefined
@@ -190,24 +204,47 @@ export function TileSays({
           kg: format.withUnit(Math.round(soil.kgM2), 'kg'),
           depth: format.withUnit(soil.mm, 'mm'),
         };
-  const line =
-    tile.under !== null
-      ? words.roofs.underCode(tile.under)
-      : said === undefined
-        ? null
-        : words.roofs.says(said, soilSaid);
-  if (line === null) return null;
+  const under = underLine(tile.sizes, words, code);
+  if (under !== null || said === undefined) return under;
   return (
     <span className="hg-steel-tile-says" data-tone="warns">
-      {line}
+      {words.roofs.says(said, soilSaid)}
     </span>
   );
 }
 
-/** A ready frame says *Lightest*; a company frame says *Saved*, and when it is past a signed limit. */
-export function TileTags({ tile, words }: { tile: SteelTile; words: Words }) {
-  if (tile.kind === 'ready')
-    return tile.lightest ? <span className="hg-steel-tag">{words.lightest}</span> : null;
+/**
+ * *Lightest*, on the tile that is, naming the market's table where it meets it: a lighter tile beside it
+ * is under that table, or of a shape it does not name.
+ */
+export function LightestTag({
+  tile,
+  words,
+  code,
+}: {
+  tile: Pick<SteelTile, 'lightest' | 'sizes'>;
+  words: Words;
+  /** `SteelCardView.sizesCode`. */
+  code: string | null;
+}) {
+  if (!tile.lightest) return null;
+  const met = tile.sizes === 'meets' && code !== null ? codeShort(code) : null;
+  return <span className="hg-steel-tag">{words.lightest(met)}</span>;
+}
+
+/** A frame says *Lightest*; a company frame also *Saved*, and when it is past a signed limit. */
+export function TileTags({
+  tile,
+  words,
+  code,
+}: {
+  tile: SteelTile;
+  words: Words;
+  /** `SteelCardView.sizesCode`. */
+  code: string | null;
+}) {
+  const lightest = <LightestTag tile={tile} words={words} code={code} />;
+  if (tile.kind === 'ready') return lightest;
   return (
     <>
       {tile.past > 0 ? (
@@ -215,6 +252,7 @@ export function TileTags({ tile, words }: { tile: SteelTile; words: Words }) {
           {words.card.ownPast}
         </span>
       ) : null}
+      {lightest}
       <span className="hg-steel-tag">{words.follow.frames.saved}</span>
     </>
   );
@@ -229,6 +267,8 @@ export interface TileLead extends TileShown {
   readonly picked: boolean;
   /** It weighs least of the tiles that may be picked: *Lightest*. */
   readonly lightest: boolean;
+  /** As a frame's tile (`SteelTile.sizes`). */
+  readonly sizes: CodeSizes | null;
   readonly pick: () => void;
   /** Its own words for a screen reader; else "Use {name}: {kg}, {holds}". */
   readonly spoken?: Spoken;

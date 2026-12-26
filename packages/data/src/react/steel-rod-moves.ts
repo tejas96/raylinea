@@ -19,6 +19,8 @@ export function steelRodMoves(context: {
   readonly document: () => StudioDocument | null;
   /** The floor it may move on. */
   readonly rodFloor: RodFloor;
+  /** The rods that stand lower than the panels (`rodsLowOf`): the first of them opens before the others. */
+  readonly rodsLow: readonly string[];
 }): Pick<SteelRowsMoves, 'rodBy' | 'rodHeight' | 'rodDrop' | 'openRod'> {
   const { state, dispatch, commit } = context;
   const id = state.foot?.kind === 'rod' ? state.foot.id : null;
@@ -32,7 +34,7 @@ export function steelRodMoves(context: {
         dispatch({ type: 'close' });
     },
     openRod: (picked) => {
-      const rod = picked ?? firstRodOf(context.document());
+      const rod = picked ?? context.rodsLow[0] ?? firstRodOf(context.document());
       if (rod !== null) dispatch({ type: 'open_rod', id: rod });
     },
   };

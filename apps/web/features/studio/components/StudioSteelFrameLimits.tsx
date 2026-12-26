@@ -35,9 +35,11 @@ function figureOf(
   }
 }
 
-/** The two sides of one line: what was signed, and this roof's fact. */
+/** The two sides of one line: what was signed or named, and this roof's fact. */
 function sidesOf(
   line: LimitLine,
+  /** Someone signed the frame; else its limits are only named. */
+  signed: boolean,
   words: StudioCanvasWords,
   format: MarketFormat,
   units: MeasurementSystem,
@@ -45,7 +47,7 @@ function sidesOf(
   const said = words.steel.follow.frames;
   if (line.key === 'edgeStrip') {
     return {
-      signed: said.strip(line.signed),
+      signed: signed ? said.strip(line.signed) : said.stripNamed(line.signed),
       here: line.here === null ? said.notKnown : said.panels(line.here),
     };
   }
@@ -78,13 +80,13 @@ export function StudioSteelFrameLimits({
       <thead>
         <tr>
           <td />
-          <th scope="col">{said.headSigned}</th>
+          <th scope="col">{said.headLimits(frame.signed !== null)}</th>
           <th scope="col">{said.headHere}</th>
         </tr>
       </thead>
       <tbody>
         {frame.lines.map((line) => {
-          const sides = sidesOf(line, words, format, units);
+          const sides = sidesOf(line, frame.signed !== null, words, format, units);
           return (
             <tr key={line.key}>
               <th scope="row">{said.limit(line.key)}</th>

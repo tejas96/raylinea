@@ -4,6 +4,7 @@ import type {
   SteelAwayNumbers,
   SteelFrameId,
   SteelListedFault,
+  SteelMarkedGroup,
   SteelTiedWhy,
   SteelUse,
   SteelWalk,
@@ -35,10 +36,8 @@ export interface SteelFollowScreen {
 }
 
 export interface EngineerPlace {
-  /** The code's wind, its code and the edition of its table. */
-  readonly codeWind: PlaceFact<
-    CodeWindRange & { readonly code: string; readonly version: string | null }
-  >;
+  /** The code's wind, and its code by name and year. */
+  readonly codeWind: PlaceFact<CodeWindRange & { readonly code: string }>;
   /** Cyclones within 100 km, the nearest first. */
   readonly cyclones: PlaceFact<{
     readonly count: number;
@@ -50,7 +49,14 @@ export interface EngineerPlace {
   }>;
   /** How far the sea is; `far`: only that it is farther than `km`. */
   readonly sea: PlaceFact<{ readonly km: number; readonly far: boolean }>;
-  readonly quake: PlaceFact<{ readonly zones: readonly string[]; readonly code: string }>;
+  /**
+   * The code's zones in the site's district, each with its share of it in per cent: which one the house
+   * stands in, the table does not say.
+   */
+  readonly quake: PlaceFact<{
+    readonly zones: readonly { readonly zone: string; readonly share: number }[];
+    readonly code: string;
+  }>;
   /** What a person said of a factory within 1 km; `null`: not said. */
   readonly factory: boolean | null;
   /**
@@ -69,7 +75,7 @@ export interface EngineerPlace {
   readonly storms: SteelTiedWhy | null;
 }
 
-/** Where a line of the engineer's list flies to (`E25`): a frame's rows, a walkway, or the roofs. */
+/** Where a line of the engineer's list flies to: a frame's rows, a walkway, or the roofs. */
 export type EngineerLookAt =
   | { readonly kind: 'frame'; readonly id: SteelFrameId }
   | { readonly kind: 'walk'; readonly number: number }
@@ -78,10 +84,10 @@ export type EngineerLookAt =
   | { readonly kind: 'roofs' };
 
 /**
- * A mark of the checker as the list names it (`E25`): the fault, and the panel rows a tap flies to.
+ * A line of the checker's marks: those that read alike, and the panel rows a tap flies to.
  */
 export interface EngineerFault {
-  readonly fault: SteelListedFault;
+  readonly marks: SteelMarkedGroup<SteelListedFault>;
   readonly rows: readonly string[];
 }
 

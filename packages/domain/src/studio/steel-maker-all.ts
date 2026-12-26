@@ -189,6 +189,7 @@ export function steelMadeOf(
       stubbed: table.stubbed,
       spans: table.spans,
       legs: table.legs,
+      ...(table.postsOf !== undefined && { postsOf: table.postsOf }),
       handLines: table.handLines,
       lowestM: null,
       notes: table.notes,

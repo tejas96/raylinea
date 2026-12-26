@@ -4,6 +4,7 @@ import {
   floorOn,
   lineBlocked,
   type PanelRow,
+  type ReadyAsk,
   ribsShownOf,
   roofNameOf,
   STEEL_PANEL_FRAME_START_MM,
@@ -37,6 +38,15 @@ function clampBoltsOf(
   return boltsAt(STEEL_PANEL_FRAME_START_MM).length === 0 ? null : boltsAt;
 }
 
+/** The questions about the panel itself: their answer is said of no roof. */
+const OF_PANEL: ReadonlySet<ReadyAsk> = new Set(['frame_mm', 'clamp_range']);
+
+/** The roofs a question's answer is said of, by name; none in a design of one roof. */
+const roofsAsked = (document: StudioDocument, ask: ReadyAsk, line: CardLine) =>
+  document.roofs.length < 2 || OF_PANEL.has(ask)
+    ? []
+    : line.roofs.flatMap((at) => roofNameOf(document, at) ?? []);
+
 /**
  * A question the card asked, as its sheet shows it, and what it shows on its line's roofs of a tap
  * that answers it; both `null` with none.
@@ -51,15 +61,14 @@ export function steelAskOf(
   const facts = source.formats.steel;
   const lines = cardLinesOf(document, cardFactsOf(source, document));
   const line = lines.find((each) => each.key === foot.line);
-  const first = line?.roofs[0];
-  if (line === undefined || first === undefined) return NOT_ASKED;
+  if (line === undefined || line.roofs.length === 0) return NOT_ASKED;
   const rows = document.panels?.rows.filter((row) => line.rows.includes(row.id)) ?? [];
   const spec = document.panels?.kinds.find((kind) => kind.id === rows[0]?.kind)?.spec;
   const floor = floorOn(document, line.roofIds[0] ?? '') ?? null;
   const starts = steelAskStartsOf(facts, line.material);
   const view: SteelAskView = {
     ...{ ask: foot.ask, line: line.key, material: line.material, floor, starts },
-    roof: roofNameOf(document, first),
+    roofs: roofsAsked(document, foot.ask, line),
     clamp: {
       fromMm: spec?.clampFromMm ?? null,
       toMm: spec?.clampToMm ?? null,

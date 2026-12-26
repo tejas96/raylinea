@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
+import { clipBoxOf } from '../../primitives/clip-box';
 import { fieldBox } from '../../primitives/FieldBox';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../MarketProvider/market-context';
@@ -42,7 +43,11 @@ export function DatePicker({
 }: WebDatePickerProps) {
   const mkt = useFormat();
   const [open, setOpen] = useState(false);
+  /* How far the calendar stands from the field's start, in px: back from the edge that would cut it;
+     `null` until it is measured. */
+  const [shift, setShift] = useState<number | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const popRef = useRef<HTMLDivElement>(null);
   useOverlayLayer(open);
 
   useEffect(() => {
@@ -57,6 +62,8 @@ export function DatePicker({
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        // This Esc is the calendar's: the form it stands on stays open.
+        event.preventDefault();
         setOpen(false);
       }
     };
@@ -67,6 +74,30 @@ export function DatePicker({
       document.removeEventListener('keydown', onKey);
     };
   }, [open]);
+
+  // Measured before the first paint, so an open calendar never shows where an edge cuts it.
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const pop = popRef.current;
+    if (!open || wrap === null || pop === null) {
+      setShift(null);
+      return;
+    }
+    const field = wrap.getBoundingClientRect();
+    const clip = clipBoxOf(wrap, 'overflowX');
+    const start = Math.max(0, clip?.left ?? 0);
+    const end = Math.min(window.innerWidth, clip?.right ?? window.innerWidth);
+    const spare = end - start - pop.offsetWidth;
+    // In less room than it is wide it stands in the middle: only its padding is cut, never a day.
+    const left =
+      spare < 0 ? start + spare / 2 : Math.max(start, Math.min(field.left, end - pop.offsetWidth));
+    setShift(left - field.left);
+  }, [open]);
+
+  // A form that scrolls brings it up from its foot, once it stands where no edge cuts it.
+  useLayoutEffect(() => {
+    if (shift !== null) popRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [shift]);
 
   const text = triggerText(mode, value, mkt, words);
 
@@ -101,28 +132,32 @@ export function DatePicker({
       )}
       {open ? (
         <div
+          ref={popRef}
           className="hg-date-picker-popover"
+          style={{ left: shift ?? 0 }}
           role="dialog"
           aria-label={label ?? words.chooseDate}
         >
-          <Calendar
-            words={words}
-            value={value}
-            onChange={(next) => {
-              onChange?.(next);
-              if (closesPicker(mode, next)) {
-                setOpen(false);
-              }
-            }}
-            mode={mode}
-            min={min}
-            max={max}
-            markers={markers}
-            disabledDates={disabledDates}
-            lockedDates={lockedDates}
-            onBlocked={onBlocked}
-            density={density}
-          />
+          <div className="hg-date-picker-card">
+            <Calendar
+              words={words}
+              value={value}
+              onChange={(next) => {
+                onChange?.(next);
+                if (closesPicker(mode, next)) {
+                  setOpen(false);
+                }
+              }}
+              mode={mode}
+              min={min}
+              max={max}
+              markers={markers}
+              disabledDates={disabledDates}
+              lockedDates={lockedDates}
+              onBlocked={onBlocked}
+              density={density}
+            />
+          </div>
         </div>
       ) : null}
     </div>

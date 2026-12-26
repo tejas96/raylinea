@@ -83,7 +83,6 @@ export function useSteelCard(
   },
 ): SteelCardOffered {
   const { document, cardShown, formats, facts, makers, owns, tied, spans, takeBack } = source;
-  const { ready: picks, own: ownPicks } = useMemo(() => picksApart(source.picks), [source.picks]);
   const card = useMemo(
     (): CardSource => ({ document, formats, facts, makers, owns, tied, spans, takeBack }),
     [document, formats, facts, makers, owns, tied, spans, takeBack],
@@ -92,6 +91,10 @@ export function useSteelCard(
     () =>
       document === null || !cardShown ? [] : cardLinesOf(document, cardFactsOf(card, document)),
     [document, cardShown, card],
+  );
+  const { ready: picks, own: ownPicks } = useMemo(
+    () => picksApart(lines, source.picks),
+    [lines, source.picks],
   );
   // Every steel of the card is the one the yes would write: made over the rows it takes back.
   const base = useMemo(

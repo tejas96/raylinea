@@ -94,6 +94,7 @@ export function useSteelRoofs(input: {
   readonly commitPanels: PanelsCommit;
   readonly toStep: (step: StepInHand) => boolean;
   readonly toRow: (row: string) => void;
+  readonly toRod: () => void;
 }): {
   readonly roofs: SteelRoofsScreen;
   readonly open: boolean;
@@ -198,7 +199,7 @@ export function useSteelRoofs(input: {
       source: () => source,
       commitSteel: input.commitSteel,
       commitPanels: input.commitPanels,
-      ...{ toStep: input.toStep, toRow: input.toRow },
+      ...{ toStep: input.toStep, toRow: input.toRow, toRod: input.toRod },
       makers: input.makers,
       askLine: foot?.kind === 'ask' ? foot.line : null,
       floorRoof: floor?.roof ?? null,

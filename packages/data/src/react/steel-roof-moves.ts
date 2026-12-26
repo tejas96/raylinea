@@ -50,6 +50,8 @@ export interface RoofMovesContext {
   readonly toStep: (step: StepInHand) => boolean;
   /** Into the Panels step with that panel row picked; the way back leads here again. */
   readonly toRow: (row: string) => void;
+  /** Into the Panels step with a lightning rod to put up; its *Done* leads here again. */
+  readonly toRod: () => void;
   readonly makers: SteelMakers;
   /** The line of the question open, by its key; `null` with none. */
   readonly askLine: string | null;
@@ -229,6 +231,7 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
     useRails: () => railsOffered(context),
     toPanels: () => void context.toStep('panels'),
     toRow: (row) => context.toRow(row),
+    toRod: () => context.toRod(),
     engineerDraws: (rows) => void context.commitSteel((now) => steelByEngineer(now, rows)),
     lookFeet: () => {
       const moved = firstNote(context.own(), 'moved');

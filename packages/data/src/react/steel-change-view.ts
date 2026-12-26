@@ -1,4 +1,4 @@
-import type { CardFrame, SteelHoldsShown, SteelLegsAre } from '@raylinea/domain';
+import type { CardFrame, CodeSizes, SteelHoldsShown, SteelLegsAre } from '@raylinea/domain';
 import type { SteelTileFigures } from './steel-figures-view';
 import type { SteelLengthView } from './steel-sizes-view';
 
@@ -87,7 +87,9 @@ export interface SteelChangeView {
    * (*Lightest*); `null`: a frame's own tile does.
    */
   readonly lightest: SteelLead | null;
+  /** Each lead's sections against the market's table for their height, as a tile's (`SteelTile.sizes`). */
+  readonly sizes: Readonly<Record<SteelLead, CodeSizes | null>>;
 }
 
 /** The card over steel that stands as the step works it out, before its tiles are weighed. */
-export type SteelChangeMade = Omit<SteelChangeView, 'lightest'>;
+export type SteelChangeMade = Omit<SteelChangeView, 'lightest' | 'sizes'>;

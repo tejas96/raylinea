@@ -1,6 +1,7 @@
 import {
   type CardFrame,
   type CardLine,
+  type CardLinePick,
   lineBlocked,
   lineStartOf,
   type RoofLineKey,
@@ -55,14 +56,33 @@ export const leadKeyOf = (line: RoofLineKey, lead: SteelLead): SteelLeadKey => `
 /** What the Lightest tag stands on: a frame's tile or a lead, each of the line it was weighed on. */
 export type SteelLightest = SteelKey | SteelLeadKey;
 
+const offers = (line: CardLine, ready: CardFrame): boolean =>
+  line.offers.some((offer) => offer.ready === ready && offer.off === null);
+
 /** A line's frame now: the person's pick where the line still offers it, else its start. */
-export function linePickOf(
+export const linePickOf = (
   line: CardLine,
   picks: Readonly<Record<RoofLineKey, CardFrame>>,
-): CardFrame | null {
+): CardFrame | null => {
   const pick = picks[line.key];
-  const open = line.offers.some((offer) => offer.ready === pick && offer.off === null);
-  return open && pick !== undefined ? pick : lineStartOf(line);
+  return pick !== undefined && offers(line, pick) ? pick : lineStartOf(line);
+};
+
+/**
+ * The picks without the ready frames their line no longer offers. A roof that changed under the open
+ * card (an *Undo*) may take other frames: its pick is gone then, and over steel that stands the line is
+ * *As now* again, never on a frame nobody picked.
+ */
+export function picksOffered(
+  lines: readonly CardLine[],
+  picks: Readonly<Record<RoofLineKey, CardLinePick>>,
+): Readonly<Record<RoofLineKey, CardLinePick>> {
+  const kept: Record<RoofLineKey, CardLinePick> = {};
+  for (const line of lines) {
+    const pick = picks[line.key];
+    if (pick !== undefined && ('own' in pick || offers(line, pick.ready))) kept[line.key] = pick;
+  }
+  return kept;
 }
 
 /** The lines that take steel with the yes: a roof with no word of its own and no blocking question. */

@@ -1,4 +1,5 @@
 import type { WalkId } from './steel';
+import type { FootReach } from './steel-floor-asks';
 import type { SteelClash } from './steel-said';
 
 /**
@@ -96,10 +97,11 @@ export type SteelFault =
     }
   /** A hold the roof does not allow. */
   | { readonly kind: 'hold'; readonly row: number }
-  /** A table's bolted feet: anchors deeper in the slab than its share allows, the deepest and the most, mm. */
+  /** A table's feet: anchors, or a tied block's bars, deeper in the slab than its share allows, the deepest and the most, mm. */
   | {
       readonly kind: 'anchor_deep';
       readonly row: number;
+      readonly of: FootReach;
       readonly mm: number;
       readonly mostMm: number;
     }

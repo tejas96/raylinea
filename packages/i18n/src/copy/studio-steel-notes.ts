@@ -2,13 +2,16 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type {
   SteelCardNote,
   SteelNoteAnswer,
+  SteelNoteRoof,
   SteelStormNote,
   SteelUnweighed,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { nameInLine } from './in-line';
 import { type CodeWindFigures, codeWindSentence, codeWindSpeeds } from './studio-code-wind';
 import { markedLine } from './studio-steel-checked';
 import { rowsHeldLine } from './studio-steel-holds';
+import { SAID_ROWS, saidRoofsOf } from './studio-steel-rows-named';
 import { type NoteFigures, saidLine } from './studio-steel-said';
 import { saidWhy } from './studio-steel-said-why';
 
@@ -44,7 +47,7 @@ const NOTE = {
   tallWhy: /*i18n*/ { id: 'An engineer draws a frame this tall.' },
   slab: /*i18n*/ { id: 'Slab thickness not known' },
   slabWhy: /*i18n*/ {
-    id: 'A bolt may go only part of the way into the slab. Measure it before anyone drills.',
+    id: 'A bolt or a glued bar may go only part of the way into the slab. Measure it before anyone drills.',
   },
   blocks: /*i18n*/ {
     id: '{count, plural, one {# block puts {kg} on the roof} other {# blocks put {kg} on the roof}}',
@@ -126,6 +129,14 @@ function stormWhy(t: T, note: SteelStormNote, figures: NoteFigures): TranslatedT
   return note.why.kind === 'storms' ? t(NOTE.cyclonesNear) : codeWindSentence(t, windOf(figures));
 }
 
+/** "Roof 2: beams below not known": a note of a roof's floor, its roofs named where there are several. */
+function onRoofs(t: T, roofs: readonly SteelNoteRoof[], line: TranslatedText): TranslatedText {
+  const named = roofs.flatMap(({ name }) => name ?? []);
+  return named.length === 0
+    ? line
+    : t(SAID_ROWS.at, { rows: saidRoofsOf(t, named), line: nameInLine(line) });
+}
+
 /** A note's own line, with the figures already in the reader's format. */
 function noteLine(t: T, note: SteelCardNote, figures: NoteFigures): TranslatedText {
   const figure = figures.figure ?? '';
@@ -139,11 +150,11 @@ function noteLine(t: T, note: SteelCardNote, figures: NoteFigures): TranslatedTe
     case 'no_steel':
       return t(NOTE.noSteel, { count: note.rows });
     case 'beams':
-      return t(NOTE.beams);
+      return onRoofs(t, note.roofs, t(NOTE.beams));
     case 'tall':
       return t(NOTE.tall, { count: note.rows, height: figure });
     case 'slab':
-      return t(NOTE.slab);
+      return onRoofs(t, note.roofs, t(NOTE.slab));
     case 'blocks':
       return t(NOTE.blocks, { count: note.count, kg: figure });
     case 'moved':
@@ -153,9 +164,9 @@ function noteLine(t: T, note: SteelCardNote, figures: NoteFigures): TranslatedTe
     case 'not_made':
       return t(NOTE.notMade, { count: note.rows });
     case 'floor_level':
-      return t(NOTE.level);
+      return onRoofs(t, note.roofs, t(NOTE.level));
     case 'coat':
-      return t(NOTE.coat);
+      return onRoofs(t, note.roofs, t(NOTE.coat));
     case 'cyclones':
       return stormLine(t, note, figures);
     case 'marked': {

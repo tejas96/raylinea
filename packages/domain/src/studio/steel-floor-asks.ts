@@ -1,5 +1,5 @@
 import type { RoofMaterial } from './roof-material';
-import type { FOOT_KINDS, FootKind } from './steel-frame';
+import type { FOOT_KINDS, FootKind, SteelFoot } from './steel-frame';
 import type { SteelFloor } from './steel-ground';
 
 /**
@@ -70,6 +70,23 @@ export const slabUndrilled = (
 const DRILLED: ReadonlySet<FootKind> = new Set<(typeof FOOT_KINDS)[number]>(['bolt', 'tied']);
 export const footDrills = (kind: FootKind | undefined): kind is FootKind =>
   kind !== undefined && DRILLED.has(kind);
+
+/** What a foot puts into its slab: a plate's anchors, or a tied block's bars. */
+export const FOOT_REACHES = ['anchors', 'bars'] as const;
+export type FootReach = (typeof FOOT_REACHES)[number];
+
+/** What a foot of its kind puts into its slab, and how deep it goes, mm; `null`: it does not go in. */
+export function footReachOf(
+  foot: Pick<SteelFoot, 'kind' | 'anchorMm' | 'bars'>,
+): { readonly of: FootReach; readonly mm: number } | null {
+  if (foot.kind === 'tied')
+    return foot.bars === undefined ? null : { of: 'bars', mm: foot.bars.deepMm };
+  return foot.kind === 'bolt' ? { of: 'anchors', mm: foot.anchorMm } : null;
+}
+
+/** The most a bolt may reach into a slab this thick: the pack's share of it, mm. */
+export const slabReachMostMm = (slabMm: number, share: number): number =>
+  Math.round(slabMm * share);
 
 /** The slabs whose slope holds its rails on hanger bolts: its thickness is asked first, and a bolt reaches at most its share. */
 const HANGS: ReadonlySet<RoofMaterial> = new Set(['rcc', 'tiles_on_rcc']);

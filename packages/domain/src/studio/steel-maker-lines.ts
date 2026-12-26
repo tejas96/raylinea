@@ -126,13 +126,15 @@ export function beamLines(
     noteOnce(notes, { kind: 'beams_unknown' });
     return null;
   }
+  // Nobody said how far apart they stand: nothing is found wrong with them.
+  if (beams.ours) noteOnce(notes, { kind: 'beams_taken', m: beams.every });
   const across = beamsAcross(beams, stretch.table, stretch.x0, stretch.x1);
   if (across === 'along') {
-    noteOnce(notes, { kind: 'beams_along' });
+    if (!beams.ours) noteOnce(notes, { kind: 'beams_along' });
     return null;
   }
   const snapped = across.length > 0 ? onBeams(across, stretch) : null;
-  if (snapped === null) noteOnce(notes, { kind: 'beams_apart' });
+  if (snapped === null && !beams.ours) noteOnce(notes, { kind: 'beams_apart' });
   return snapped;
 }
 

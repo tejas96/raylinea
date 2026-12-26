@@ -56,6 +56,12 @@ export interface SteelMakers {
 const NO_RETRY = () => undefined;
 const NO_FRAMES: readonly OwnFrameTaken[] = [];
 
+/** A company frame as a design takes it. */
+export const ownFrameOf = ({ id, name, frame, signed }: SteelFrameRow): OwnFrameTaken => ({
+  ...{ id, name, frame },
+  signed: signed !== null,
+});
+
 /** The first maker of a kind among the company's frames; `null` with none typed. */
 function makerOf<Block>(
   rows: readonly SteelFrameRow[],
@@ -137,10 +143,7 @@ export function useSteelMakers(wanted: boolean, facts: SteelMarketFacts): SteelM
     () => ({
       cable: rows === undefined ? null : makerOf(rows, (row) => row.frame.cable),
       inRoof: rows === undefined ? null : makerOf(rows, (row) => row.frame.inRoof),
-      frames:
-        rows === undefined
-          ? NO_FRAMES
-          : rows.map((row) => ({ id: row.id, name: row.name, frame: row.frame })),
+      frames: rows === undefined ? NO_FRAMES : rows.map(ownFrameOf),
     }),
     [rows],
   );

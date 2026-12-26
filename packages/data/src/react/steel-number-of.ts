@@ -8,7 +8,7 @@ import {
   type StructureFoot,
   type StudioDocument,
 } from '@raylinea/domain';
-import type { SteelMade } from '@raylinea/domain/studio-kernel';
+import type { SteelMade, SteelRowMade } from '@raylinea/domain/studio-kernel';
 import { steelLengthIn } from './steel-length-typing';
 import { rowEndsOf } from './steel-marks-of';
 import type { SteelLengthView, SteelNumberView } from './steel-sizes-view';
@@ -24,6 +24,15 @@ const SLIDE: Readonly<Record<SteelRowNumber, SteelRange>> = {
   span: { min: 1, max: 3 },
   end: { min: 0, max: 1 },
 };
+
+/** A row's number as the list says it: its table's place, from 1. */
+export const rowNameOf = (table: number): number => table + 1;
+
+/** The number of the row whose posts a table stands on, in one pergola (`SteelRowMade.postsOf`). */
+export function postsRowOf(made: SteelMade, { postsOf }: SteelRowMade): number | null {
+  const at = postsOf === undefined ? -1 : made.rows.findIndex(({ rows }) => rows[0] === postsOf);
+  return at < 0 ? null : rowNameOf(at);
+}
 
 /** The steel row a table leads with, and its frame; `null` where the design has none of it. */
 export function steelRowAt(document: StudioDocument | null, made: SteelMade | null, table: number) {

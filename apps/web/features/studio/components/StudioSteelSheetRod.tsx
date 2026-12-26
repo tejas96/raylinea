@@ -118,15 +118,14 @@ export function StudioSteelSheetRod({
   const title = own.rodName(rod.n);
   const sub = own.rodSaid(far);
   const overSaid =
-    rod.overM === null
+    rod.over === null
       ? null
-      : own.rodOver(format.steelLength(Math.abs(rod.overM), studio.units), rod.overM < 0);
-  const lower = rod.overM !== null && rod.overM < 0;
+      : own.rodOver(format.steelLength(Math.abs(rod.over.m), studio.units), rod.over.low);
   const inWalk = rod.walk === null ? null : own.rodWalk(rod.walk);
   if (on === 'pill') {
     const over = (
       <>
-        {overSaid === null ? null : <small data-warn={lower}>{overSaid}</small>}
+        {overSaid === null ? null : <small data-warn={rod.over?.low === true}>{overSaid}</small>}
         {inWalk === null ? null : <small data-warn={true}>{inWalk}</small>}
       </>
     );
@@ -149,7 +148,7 @@ export function StudioSteelSheetRod({
       {...{ studio, words, footRef }}
     >
       {overSaid === null ? null : (
-        <p className="hg-steel-hand-line" data-warn={lower}>
+        <p className="hg-steel-hand-line" data-warn={rod.over?.low === true}>
           {overSaid}
         </p>
       )}

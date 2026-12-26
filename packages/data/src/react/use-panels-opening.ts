@@ -1,9 +1,10 @@
 'use client';
-import type {
-  PanelsFoot,
-  PanelsStepEvent,
-  PanelsStepState,
-  StudioDocument,
+import {
+  footAsker,
+  type PanelsFoot,
+  type PanelsStepEvent,
+  type PanelsStepState,
+  type StudioDocument,
 } from '@raylinea/domain';
 import { useEffect, useRef, useState } from 'react';
 
@@ -12,9 +13,9 @@ export const cardWaits = ({ waits, card }: PanelsStepState, document: StudioDocu
   waits && (card.on === null || document?.roofs.some(({ id }) => id === card.on) === true);
 
 /**
- * What stands open as the Panels step is taken in hand: the card it was left with, a
- * finished offer where the design has no panel yet, its question where some panels no longer fit, else
- * nothing.
+ * What stands open as the Panels step is taken in hand: the rod the Structure step asked for, the card
+ * it was left with, a finished offer where the design has no panel yet, its question where some panels no
+ * longer fit, else nothing.
  */
 export function usePanelsOpening(input: {
   readonly here: boolean;
@@ -32,15 +33,16 @@ export function usePanelsOpening(input: {
 }): void {
   const { here, editable, empty, cuts, asksCut, foot, inHand, waits, dispatch } = input;
   const isCut = cuts > 0;
+  const asked = footAsker(foot) !== null;
   const opened = useRef(false);
   useEffect(() => {
     const first = here && !opened.current;
     opened.current = here;
-    if (!first || !editable) return;
+    if (!first || !editable || asked) return;
     if (waits && !isCut) dispatch({ type: 'card_back' });
     else if (empty) dispatch({ type: 'open_card', on: null });
     else if (isCut) dispatch({ type: 'open_cut' });
-  }, [here, editable, empty, isCut, waits, dispatch]);
+  }, [here, editable, empty, isCut, waits, asked, dispatch]);
   // A new cut while the step is in hand — an area kept free or a rod put where panels stand, a panel's
   // newer size, an Undo — opens the question at once, where nothing else is in the person's hand.
   const asks = here && editable && (foot?.kind === 'draw' || (foot === null && !inHand));

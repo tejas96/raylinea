@@ -5,9 +5,10 @@
 
 export * from './empty-why';
 export * from './panel-card';
+export * from './panel-card-state';
 export * from './panel-energy';
 export { rowsHeldWrong } from './panel-held';
-export { risesOver, tallIn } from './panel-holds';
+export { risesOver, TALL_FRAME_M, tallIn, walkedUnder } from './panel-holds';
 export * from './panel-kept';
 export * from './panel-layout';
 export * from './panel-need';
@@ -30,4 +31,5 @@ export * from './panels-step';
 export * from './panels-year';
 export { roofMaterialNow, roofShapeNow, roofSloped } from './roof-levels';
 export * from './row-hand';
+export { readyOfRow } from './steel-row-ready';
 export * from './sun-ramp';

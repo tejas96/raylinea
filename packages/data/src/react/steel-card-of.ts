@@ -140,7 +140,9 @@ export function steelCardOf(input: CardInput): SteelCardView | null {
   // The question the card puts first stands in its own row, so its note is not said twice.
   const written = yesKeyOf(input.change?.lead);
   const writes = input.offers.get(written) ?? null;
-  const notes = (input.figures.get(written)?.notes ?? []).filter(
+  const all = input.figures.get(written)?.notes ?? [];
+  const onBlocks = all.some(({ kind }) => kind === 'blocks');
+  const notes = all.filter(
     (note) => (note.kind === 'asked' ? note.fact : note.kind) !== first?.ask,
   );
   return {
@@ -155,13 +157,15 @@ export function steelCardOf(input: CardInput): SteelCardView | null {
     code: codeOf(writes),
     codeWind: input.codeWind,
     tied: input.tied,
-    storm: input.storm,
+    // Only blocks start plain or tied: on any other feet a storm fact not in changes nothing.
+    storm: onBlocks ? input.storm : null,
     yes,
     yesState: yesStateOf(input, { taking, yes, turning, coming }),
     framesPast: steelFramesPast(writes),
     ownsFailed: input.makers.read === 'failed' && kit === null,
     turn: turnOf(document, turning),
     kit,
-    change: changeWeighed(input.change, openLine?.key, lightest),
+    change: changeWeighed(input, openLine?.key, lightest),
+    sizesCode: input.code,
   };
 }

@@ -86,8 +86,19 @@ export type SteelSaidNote =
       readonly roofs: readonly string[];
       readonly bare: boolean;
     }
-  | { readonly kind: 'engineer'; readonly say: SteelSaidEngineer; readonly rows: SteelRowNumbers }
-  | { readonly kind: 'said'; readonly say: SteelSaidPlain; readonly rows: SteelRowNumbers };
+  /** `roofs`: the roofs of those rows, by id. */
+  | {
+      readonly kind: 'engineer';
+      readonly say: SteelSaidEngineer;
+      readonly rows: SteelRowNumbers;
+      readonly roofs: readonly string[];
+    }
+  | {
+      readonly kind: 'said';
+      readonly say: SteelSaidPlain;
+      readonly rows: SteelRowNumbers;
+      readonly roofs: readonly string[];
+    };
 
 /** What a table of the maker's answer gives the lines: its notes, its panel rows, and its parts. */
 export interface SaidTable {
@@ -103,8 +114,8 @@ const ENGINEER_KINDS: ReadonlySet<string> = new Set(STEEL_SAID_ENGINEER);
 const isEngineer = (note: SteelMakerSaid): note is SteelSaidEngineer =>
   ENGINEER_KINDS.has(note.kind);
 
-/** Notes of one kind that say different things stay apart: a different reason, part or edge. */
-function keyOf(note: SteelMakerSaid): string {
+/** Notes of one kind that say different things stay apart: a different reason, part, edge or figure. */
+export function steelSaidKeyOf(note: SteelMakerSaid): string {
   switch (note.kind) {
     case 'no_frame':
     case 'engineer':
@@ -116,8 +127,12 @@ function keyOf(note: SteelMakerSaid): string {
       return `${note.kind}:${note.part}`;
     case 'joined_own':
       return `${note.kind}:${note.what}`;
+    case 'beams_taken':
+      return `${note.kind}:${note.m}`;
     case 'crosses':
       return `${note.kind}:${note.edge}`;
+    case 'anchor_deep':
+      return `${note.kind}:${note.of}`;
     default:
       return note.kind;
   }
@@ -187,40 +202,54 @@ interface Asked {
   bare: boolean;
 }
 
+/** The roof each panel row stands on, by the row's id. */
+type RoofOf = (row: string) => string | undefined;
+
+/** The roofs of a table's rows, among those named before. */
+function addRoofs(roofs: Set<string>, table: Pick<SaidTable, 'rows'>, roofOf: RoofOf) {
+  for (const row of table.rows) {
+    const roof = roofOf(row);
+    if (roof !== undefined) roofs.add(roof);
+  }
+}
+
 /** A fact asked of a table: its row, its roofs, and whether the table stands bare for it. */
 function addAsked(
   asked: Map<RoofAsked, Asked>,
   fact: RoofAsked,
   table: SaidTable,
   number: number,
-  roofOf: (row: string) => string | undefined,
+  roofOf: RoofOf,
 ) {
   const now = asked.get(fact) ?? { rows: [], roofs: new Set(), bare: false };
   if (!now.rows.includes(number)) now.rows.push(number);
-  for (const row of table.rows) {
-    const roof = roofOf(row);
-    if (roof !== undefined) now.roofs.add(roof);
-  }
+  addRoofs(now.roofs, table, roofOf);
   now.bare ||= bareOf(table);
   asked.set(fact, now);
 }
 
+interface Said {
+  say: SteelMakerSaid;
+  readonly rows: number[];
+  readonly roofs: Set<string>;
+}
+
 /** A note said of a table: joined to the same note of the tables before it. */
 function addSaid(
-  said: Map<string, { say: SteelMakerSaid; rows: number[] }>,
+  said: Map<string, Said>,
   say: SteelMakerSaid,
+  table: SaidTable,
   number: number,
+  roofOf: RoofOf,
 ) {
   // A pergola's beams with no size: its sheet and the engineer's pergola line say it.
   if (say.kind === 'engineer' && say.why === 'beams') return;
-  const key = keyOf(say);
-  const was = said.get(key);
-  if (was === undefined) {
-    said.set(key, { say, rows: [number] });
-    return;
-  }
-  was.say = worse(was.say, say);
-  if (!was.rows.includes(number)) was.rows.push(number);
+  const key = steelSaidKeyOf(say);
+  const now = said.get(key) ?? { say, rows: [], roofs: new Set<string>() };
+  now.say = worse(now.say, say);
+  if (!now.rows.includes(number)) now.rows.push(number);
+  addRoofs(now.roofs, table, roofOf);
+  said.set(key, now);
 }
 
 /**
@@ -230,11 +259,11 @@ function addSaid(
  */
 export function steelSaidOf(
   tables: readonly SaidTable[],
-  roofOf: (row: string) => string | undefined,
+  roofOf: RoofOf,
   marked: ReadonlySet<string> = NO_ROWS,
 ): readonly SteelSaidNote[] {
   const asked = new Map<RoofAsked, Asked>();
-  const said = new Map<string, { say: SteelMakerSaid; rows: number[] }>();
+  const said = new Map<string, Said>();
   tables.forEach((table, at) => {
     const drawn = tableByEngineer(table, marked);
     for (const note of table.notes) {
@@ -244,7 +273,9 @@ export function steelSaidOf(
         addSaid(
           said,
           drawn && note.kind === 'cable_cannot' ? DRAWN : (note as SteelMakerSaid),
+          table,
           at + 1,
+          roofOf,
         );
     }
   });
@@ -259,10 +290,10 @@ export function steelSaidOf(
       }),
     ),
     ...[...said.values()].map(
-      ({ say, rows }): SteelSaidNote =>
+      ({ say, rows, roofs }): SteelSaidNote =>
         isEngineer(say)
-          ? { kind: 'engineer', say, rows }
-          : { kind: 'said', say: say as SteelSaidPlain, rows },
+          ? { kind: 'engineer', say, rows, roofs: [...roofs] }
+          : { kind: 'said', say: say as SteelSaidPlain, rows, roofs: [...roofs] },
     ),
   ];
 }

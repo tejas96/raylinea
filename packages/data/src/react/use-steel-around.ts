@@ -55,13 +55,14 @@ export function useSteelAround(input: {
   const framesOpen = here && foot?.kind === 'frames';
   const codeWind = site.codeWind;
   const rule = formats.steel.edgeStrip;
+  const made = own.answer?.made ?? null;
   // This roof's facts are worked out while the frames' sheet is open: the edge strip reads the roofs.
   const roofHere = useMemo(
     () =>
       framesOpen && document !== null
-        ? roofHereOf({ document, scene, facts, rule, codeWind })
+        ? roofHereOf({ document, scene, facts, rule, codeWind, made })
         : NO_HERE,
-    [framesOpen, document, scene, facts, rule, codeWind],
+    [framesOpen, document, scene, facts, rule, codeWind, made],
   );
   const frames = useSteelFrames({
     open: framesOpen,
@@ -70,6 +71,7 @@ export function useSteelAround(input: {
     editable: input.editable,
     commit: input.commit,
     here: roofHere,
+    land: formats.steel.land,
     close: moves.close,
     engineer: () => moves.openOwn('engineer'),
   });

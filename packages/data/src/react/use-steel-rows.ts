@@ -20,6 +20,7 @@ import { useStableMoves } from './stable-moves';
 import type { HeatC } from './steel-acts-shown';
 import { partActsOf } from './steel-acts-shown';
 import { STANDING } from './steel-card-keys';
+import { givenUpOf } from './steel-change-anew';
 import type { ActedLine } from './steel-change-span';
 import type { RodFoot } from './steel-drawn';
 import { steelInHandOf } from './steel-in-hand';
@@ -30,7 +31,7 @@ import { gapOffOf, steelPartExtraMoves } from './steel-part-extra-moves';
 import { steelPartPullOf } from './steel-part-pull';
 import { steelRailMoves } from './steel-rail-moves';
 import { steelRailsOf } from './steel-rails-of';
-import { firstRodOf, openRodFloorOf, rodActsOf } from './steel-rod-of';
+import { firstRodOf, openRodFloorOf, rodActsOf, rodsLowOf } from './steel-rod-of';
 import type { SteelStormSaid } from './steel-roofs-view';
 import { steelRowMoves } from './steel-row-moves';
 import { rowSheetOf } from './steel-row-sheet-of';
@@ -76,9 +77,9 @@ function moreOf(document: StudioDocument | null) {
 /** The rows of the card's line a hand changed: what *Keep the rows I changed* counts; none with no line. */
 function changedOn(document: StudioDocument | null, line: CardLine | null): number {
   if (line === null) return 0;
-  const rows = new Set(line.rows);
-  return (document?.steel?.rows ?? []).filter((one) => one.hand !== undefined && rows.has(one.row))
-    .length;
+  const steel = document?.steel;
+  if (document === null || steel === undefined) return 0;
+  return givenUpOf(document, steel, new Set(line.rows)).length;
 }
 
 /**
@@ -143,6 +144,7 @@ export function useSteelRows(input: {
     ),
   );
   const { heat, roofFacts } = input;
+  const rodsLow = useMemo(() => rodsLowOf(document, scene), [document, scene]);
   const rodFloor = useMemo(
     () => openRodFloorOf(document, roofFacts, foot),
     [document, roofFacts, foot],
@@ -166,7 +168,7 @@ export function useSteelRows(input: {
   };
   const sourceNow = () => ({ document: input.latest.current?.present ?? null, made, facts, scene });
   const moves = useStableMoves({
-    ...steelRowMoves({ ...context, source: sourceNow, rodFloor }),
+    ...steelRowMoves({ ...context, source: sourceNow, rodFloor, rodsLow }),
     ...steelSplitMoves({ ...context, source: sourceNow, offered: () => split }),
     ...steelManyMoves({ ...context, source: sourceNow }),
     ...steelPartExtraMoves({ ...context, source: sourceNow, room: () => room }),
@@ -212,6 +214,7 @@ export function useSteelRows(input: {
       open,
       slopeRoof,
       rod,
+      rodsLow: rodsLow.length,
       rowsCount,
       change,
       inHand,
@@ -232,6 +235,7 @@ export function useSteelRows(input: {
       open,
       slopeRoof,
       rod,
+      rodsLow,
       rowsCount,
       change,
       inHand,

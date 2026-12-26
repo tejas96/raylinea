@@ -175,7 +175,7 @@ function RowNumbers({
 /** What holds the row; a rail-less one says how many clamp points, on the ribs or on the seams. */
 function heldWord(held: SteelRowHeldView, words: StudioCanvasWords): TranslatedText | null {
   const own = words.steel.rows.row;
-  if (held.bracket === null) return holdsWord(held, held.ready, words.steel);
+  if (held.bracket === null) return holdsWord(held, held.ready, words.steel, held.postsOf);
   return held.bracket.seam ? own.seamClampsEach(held.seamClamps) : own.bracketsEach(held.brackets);
 }
 

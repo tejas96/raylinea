@@ -1,4 +1,5 @@
-import type { CardLine, SteelRow, StudioSteel } from '@raylinea/domain';
+import type { CardLine, SteelRow, StudioDocument, StudioSteel } from '@raylinea/domain';
+import { steelTablesOf } from '@raylinea/domain/studio-kernel';
 import { STANDING } from './steel-card-keys';
 import type { SteelChangeView } from './steel-change-view';
 import { lineShareOf } from './steel-line-share';
@@ -13,9 +14,20 @@ import type { StepSteels } from './use-steel-made';
 const standingOn = (steels: StepSteels, line: CardLine) =>
   steels.coming.has(STANDING) ? null : lineShareOf(steels.answers.get(STANDING), line);
 
-/** The rows a hand changed whose changes the yes takes back. */
-export const givenUpOf = (steel: StudioSteel, back: ReadonlySet<string>): readonly SteelRow[] =>
-  steel.rows.filter((row) => row.hand !== undefined && back.has(row.row));
+/**
+ * The rows of `back` a hand changed, whose changes a yes would take back: only those that lead their
+ * table, for a row joined to another stands on that one's steel, its own changes in no use.
+ */
+export function givenUpOf(
+  document: StudioDocument,
+  steel: StudioSteel,
+  back: ReadonlySet<string>,
+): readonly SteelRow[] {
+  const own = steel.rows.filter((row) => row.hand !== undefined && back.has(row.row));
+  if (own.length === 0) return own;
+  const { leadOf } = steelTablesOf(document, steel);
+  return own.filter((row) => !leadOf.has(row.row));
+}
 
 /**
  * The same frame made new there, for a row's own changes are taken back, with what stands now to weigh it

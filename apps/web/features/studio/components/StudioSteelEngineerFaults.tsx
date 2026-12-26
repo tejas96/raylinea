@@ -7,7 +7,7 @@ import { EngineerGroup, EngineerLine, lookOf } from './StudioSteelEngineerLines'
 import { faultFiguresOf } from './steel-note-line';
 
 /**
- * The checker's marks at the head of the engineer's list (`E25`, plan §7.5): each place by
+ * The checker's marks at the head of the engineer's list: each place by
  * its row (and leg), what is there and what the rule asks; the same places stand orange on the steel
  * while the list is open, and a tap flies to the row.
  */
@@ -28,13 +28,13 @@ export function StudioSteelEngineerFaults({
   return (
     <EngineerGroup head={said.group}>
       {faults.map((one, i) => {
-        const { fault } = one;
+        const { fault } = one.marks;
         const past = fault.kind === 'span' && fault.m > sagRodM;
         const figures = { ...faultFiguresOf(fault, format, units), sag };
-        const [fact, from] = said.fault(fault, figures, past);
+        const [fact, from] = said.fault(one.marks, figures, past);
         return (
           <EngineerLine
-            // A row may hold two marks of a kind: the place in the list keeps each its own.
+            // A row may hold two lines of a kind: the place in the list keeps each its own.
             // biome-ignore lint/suspicious/noArrayIndexKey: the checker's marks have no id of their own
             key={i}
             glyph="alert-triangle"

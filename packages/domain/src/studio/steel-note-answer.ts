@@ -45,6 +45,7 @@ export function steelNoteSetOf(note: SteelCardNote): SteelNoteAnswer | null {
     case 'engineer':
       return note.say.kind === 'no_rib' ? 'ribs' : null;
     case 'said':
+      if (note.say.kind === 'beams_taken') return 'beams';
       return note.say.kind === 'run_long' ? 'split' : null;
     case 'hold':
       return note.fits ? 'card' : null;

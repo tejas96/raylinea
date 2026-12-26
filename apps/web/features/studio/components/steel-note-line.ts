@@ -46,7 +46,7 @@ export function noteFiguresOf(
   if (note.kind === 'tall') return { figure: format.steelLength(TALL_FRAME_M, units) };
   if (note.kind === 'cyclones')
     return note.why.kind === 'wind' ? { ...codeWindFigures(format, note.why) } : {};
-  if (note.kind === 'marked') return faultFiguresOf(note.worst, format, units);
+  if (note.kind === 'marked') return faultFiguresOf(note.worst.fault, format, units);
   if (note.kind !== 'engineer' && note.kind !== 'said') return {};
   const { say } = note;
   if (say.kind === 'bolt_deep' || say.kind === 'anchor_deep')

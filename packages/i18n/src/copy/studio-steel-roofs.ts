@@ -13,6 +13,7 @@ import type { Translator } from '../runtime';
 import { roofNameWord } from './studio-roof-kinds';
 import { roofMaterialWord } from './studio-roof-list';
 import { KIT_FRAME } from './studio-steel-kits';
+import { saidRoofsOf } from './studio-steel-rows-named';
 import { studioSteelSheetsWords } from './studio-steel-sheets';
 
 type T = Translator['t'];
@@ -110,8 +111,8 @@ export const READY_ASK: Readonly<Record<ReadyAsk, { id: string }>> = {
   frame_mm: /*i18n*/ { id: 'How tall is the panel’s frame?' },
 };
 
-/** A frame on legs whose sections are smaller than the market's table for its height (`codeSizesOf`). */
-const UNDER_CODE = /*i18n*/ { id: 'Sizes from its maker, under {code}’s for this height' };
+/** A frame on legs with a section smaller than the market's table names for its height (`steelCodeSizesOf`). */
+const UNDER_CODE = /*i18n*/ { id: 'Sizes under {code}’s for this height' };
 
 export const ASK_SAID = {
   waits: /*i18n*/ { id: 'Not known yet: set it before your yes.' },
@@ -201,11 +202,13 @@ export function studioSteelRoofsWords(t: T) {
     material,
     /** "Roof 1", "Stair room". */
     roofName: (name: RoofName) => roofNameWord(t, name),
+    /** The roofs a question is asked of: "Roof 1 and Roof 3". */
+    roofNames: (names: readonly RoofName[]) => saidRoofsOf(t, names),
     roofFrame,
     /** A frame's honest words; the wet soil's figures already in the reader's format. */
     says: (word: ReadyWord, soil?: { readonly kg: string; readonly depth: string }) =>
       t(READY_SAYS[word], soil ?? {}),
-    /** "Sizes from its maker, under MNRE 318/17/2024’s for this height": `code` as the pack names it. */
+    /** "Sizes under MNRE 318/17/2024’s for this height": `code` as the pack names it. */
     underCode: (code: string) => t(UNDER_CODE, { code }),
     off: (off: ReadyOff) => t(READY_OFF[off]),
     ask: (ask: ReadyAsk) => t(READY_ASK[ask]),

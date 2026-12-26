@@ -15,7 +15,7 @@ import {
   spotCodeOf,
   tableHoldsOf,
 } from '@raylinea/domain/studio-kernel';
-import { steelRowAt } from './steel-number-of';
+import { postsRowOf, steelRowAt } from './steel-number-of';
 import { steelPickOfBar } from './steel-pick';
 import type { SteelRowHeldView } from './steel-rows-view';
 
@@ -105,6 +105,7 @@ export function rowHeldOf(asked: RowAsked, table: number): SteelRowHeldView | nu
     kind: 'held',
     ...holds,
     ready: at.frame.ready,
+    postsOf: postsRowOf(made, row),
     bracket:
       at.frame.railless === undefined || clampedTo === 0
         ? null

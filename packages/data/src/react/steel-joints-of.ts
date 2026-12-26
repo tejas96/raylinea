@@ -1,7 +1,7 @@
 import {
-  boltDepthMm,
   concreteKgOf,
   footDrills,
+  footReachOf,
   MM_PER_M,
   PART_SCOPES,
   type SteelFloor,
@@ -10,6 +10,7 @@ import {
   type SteelStepEvent,
   type StructureFoot,
   type StudioDocument,
+  slabReachMostMm,
   slabUndrilled,
   steelAskStartsOf,
 } from '@raylinea/domain';
@@ -118,6 +119,7 @@ export function feetOf(
   const startMm = starts.slabMm;
   const slabMm = floor?.slabMm?.value ?? null;
   const share = facts.foot.slabDepthShare;
+  const reach = footReachOf(now);
   return {
     kind: now.kind,
     choices: onSlab ? STEEL_FEET_CHOICES : [],
@@ -129,13 +131,14 @@ export function feetOf(
     shared: blockShared(made, foot.pick, now),
     tiedBars: now.bars?.n ?? facts.foot.tiedBars.n,
     slab:
-      now.kind === 'bolt'
+      reach !== null
         ? {
+            of: reach.of,
             mm: slabMm,
             startMm,
             has: floor?.slabHas ?? null,
-            depthMm: boltDepthMm(now.anchorMm, slabMm ?? startMm, share),
-            anchorMm: now.anchorMm,
+            depthMm: reach.mm,
+            mostMm: slabMm === null ? null : slabReachMostMm(slabMm, share),
             sharePct: Math.round(share * PERCENT),
           }
         : null,

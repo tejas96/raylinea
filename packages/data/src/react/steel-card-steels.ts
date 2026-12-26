@@ -160,7 +160,7 @@ export function cardSteelOf(
   keep: boolean,
 ): StudioSteel | null {
   const base = cardBaseOf(document, source, lines);
-  const { ready: picks, own } = picksApart(linePicks);
+  const { ready: picks, own } = picksApart(lines, linePicks);
   const owned = ownedPicks(cardOwnsOf(base, source, lines).owns, own);
   if (keep || asNowOf(base, source.spans, picks, owned)) return base.steel ?? null;
   return togetherOf(base, source, lines, picks, owned).steel;

@@ -133,7 +133,7 @@ export function StudioSteelEngineer({
                 glyph="frame-side"
                 fact={said.frame(frameNameOf(frame, words), frame.rows)}
                 more={said.limits(limitsOf(frame))}
-                from={said.frameFrom(frame.rule)}
+                from={said.frameFrom(frame, list.code)}
                 tag={frame.own === null ? null : said.company}
                 onLook={lookOf(engineer, { kind: 'frame', id: frame.id })}
               />

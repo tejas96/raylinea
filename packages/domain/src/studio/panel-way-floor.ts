@@ -1,7 +1,7 @@
-import type { PanelMarketFacts } from '../format/panel-facts';
 import type { Roof } from './document';
 import { type GroundBox, type GroundPoint, ringBox } from './ground';
 import { objectsOf } from './objects-edit';
+import { walkedUnder } from './panel-holds';
 import type { Quad } from './panel-quads';
 import { type RoomInput, standsUnderRow, thingRing } from './panel-room-blocks';
 import { filledCells, panelCorners, panelSizeOf, rowLayOf } from './panel-rows';
@@ -10,6 +10,7 @@ import { eachNear, openAt, squareAt, type WayGrid, wayGrid } from './panel-way-g
 import type { PanelKind, PanelRow } from './panels';
 import { roofKindOf, standsOn } from './roof-kind';
 import { objectKindOf, type SiteObject } from './site-objects';
+import { readyOfRow } from './steel-row-ready';
 import { boxThingsOn } from './wiring-things';
 
 /**
@@ -144,9 +145,13 @@ export const servedOn = (input: RoomInput, roof: Roof): readonly SiteObject[] =>
     (object) => object.on === roof.id && standsUnderRow(objectKindOf(object.kind)),
   );
 
-/** Whether a panel can be walked up to at all: not one a raised row or a frame holds over a head. */
-export const walkedBeside = (hold: string, lowM: number, facts: PanelMarketFacts): boolean =>
-  hold !== 'walk_under' && lowM < facts.walkUnderM - WALKED_UNDER_M;
+/** Which rows of a design, or only offered in it, are walked up to: not one a raised row or a frame holds over a head. */
+export function walkedBesideIn({ document, panel }: Pick<RoomInput, 'document' | 'panel'>) {
+  const readyOf = readyOfRow(document);
+  return (row: Parameters<typeof readyOf>[0] & Pick<PanelRow, 'hold' | 'low'>): boolean =>
+    !walkedUnder(row.hold, row.low.metres, readyOf(row)) &&
+    row.low.metres < panel.walkUnderM - WALKED_UNDER_M;
+}
 /** A row this much lower than a frame people walk under is still walked beside. */
 const WALKED_UNDER_M = 0.6;
 

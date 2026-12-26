@@ -1,5 +1,6 @@
+import type { SteelMarketFacts } from '../format/steel-facts';
 import type { StudioDocument } from './document';
-import { roofMaterialLike, roofOnSlab } from './panel-holds';
+import { roofMaterialLike, walkedUnder } from './panel-holds';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import type { RoofMaterial } from './roof-material';
@@ -7,8 +8,10 @@ import type { SteelFrame, SteelFrameId, SteelLimits, SteelReady, StudioSteel } f
 import { SOIL_START_MM, STUB_START_MM } from './steel-ask-starts';
 import { steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
+import { type CodePart, steelCodeSizesOf } from './steel-code-sizes';
 import { frameOfRow } from './steel-edit-rows';
 import type { EngineerLeg, EngineerNote, EngineerRod } from './steel-engineer-notes';
+import { type EngineerStart, startsOf } from './steel-engineer-starts';
 import { handSidesOf } from './steel-hand-side';
 import { lowEdgeShort, takesShield } from './steel-made-by';
 import type { SteelCardNote } from './steel-notes';
@@ -22,20 +25,6 @@ import { steelTablesOf, tablesCount } from './steel-tables';
  * the facts of the place, the weight on the feet. It judges nothing: never safe, never enough.
  * Nothing is signed, printed or sent from it.
  */
-
-/** A start value of the product's own or the pack's that a person left as it came: ours, confirm. */
-export const ENGINEER_STARTS = [
-  'sizes',
-  'spacing',
-  'clamp',
-  'blocks',
-  'bolts',
-  'braces',
-  'zinc',
-  'level',
-  'coat',
-] as const;
-export type EngineerStart = (typeof ENGINEER_STARTS)[number];
 
 /**
  * A steel as its name is read, one shape for the bar, a line of the card and a frame of a list: the kind
@@ -90,8 +79,20 @@ export const engineerFrameOf = (
   rows: counts.get(frame.id) ?? 0,
 });
 
+/** A frame of the list, with how its sizes stand now: its source names only where they started. */
+export interface EngineerListFrame extends EngineerFrame {
+  /** A person changed a section of it, on the frame or on one of its rows. */
+  readonly byHand: boolean;
+  /** The parts smaller than the market's table names for the height they stand at. */
+  readonly under: readonly CodePart[];
+  /** The parts whose shape that table does not name, so they are not compared with it. */
+  readonly otherShape: readonly CodePart[];
+}
+
 export interface EngineerList {
-  readonly frames: readonly EngineerFrame[];
+  readonly frames: readonly EngineerListFrame[];
+  /** The market's table of sizes the frames are read against; `null` where the market has none. */
+  readonly code: string | null;
   readonly starts: readonly EngineerStart[];
   /** The torque the pack's table gives the frame's main joint, Nm; `null`: the maker's value. */
   readonly torqueNm: number | null;
@@ -100,6 +101,8 @@ export interface EngineerList {
 
 /** What the list reads besides the design. */
 export interface EngineerInput {
+  /** The market's steel facts: its table of sizes by height. */
+  readonly market: SteelMarketFacts;
   /** The card's notes of the design's own steel, as the maker answered it. */
   readonly notes: readonly SteelCardNote[];
   /** The market asks a wind shield on this job (an Indian subsidy job). */
@@ -121,8 +124,6 @@ export interface EngineerInput {
   readonly tables: readonly (readonly string[])[];
 }
 
-/** The feet that are blocks cast on site, whose size is a start value. */
-const BLOCKS: readonly string[] = ['block', 'tied', 'raised'];
 /** Soil's kilos are given for each this many mm of it. */
 const SOIL_PER_MM = 100;
 
@@ -131,35 +132,6 @@ const SOIL_PER_MM = 100;
  * the one figure the card's tile and the engineer's list both say.
  */
 export const soilKgM2Of = (mm: number, perKg: number): number => (mm / SOIL_PER_MM) * perKg;
-
-/** Every value of a frame that came with it, nobody changed: the list's start values. */
-function startsOf(frames: readonly SteelFrame[], document: StudioDocument): EngineerStart[] {
-  const steel = document.steel;
-  const rows = steelRowsStanding(document);
-  const system = (set: { readonly setBy: string } | null) => set !== null && set.setBy === 'system';
-  const handed = (key: 'sizes' | 'feet' | 'bolts' | 'braces') =>
-    rows.some((row) => row.hand && handSidesOf(row.hand).some((side) => side[key] !== undefined));
-  // A level floor and bare concrete are a slab's own starts: a sheet or tiled roof has neither.
-  const onSteel = new Set(rows.map((row) => row.row));
-  const steelRoofs = new Set(
-    panelsOf(document).rows.flatMap((row) => (onSteel.has(row.id) ? [row.on] : [])),
-  );
-  const slabs = document.roofs
-    .filter((roof) => steelRoofs.has(roof.id) && roofOnSlab(roof, steel?.floors))
-    .map((roof) => floorOn(document, roof.id));
-  const has: Record<EngineerStart, boolean> = {
-    sizes: !handed('sizes') && frames.some((frame) => Object.values(frame.parts).some(system)),
-    spacing: frames.some((frame) => system(frame.spanM)),
-    clamp: frames.some((frame) => system(frame.clampShare)),
-    blocks: !handed('feet') && frames.some((frame) => BLOCKS.includes(frame.foot.kind)),
-    bolts: !handed('bolts'),
-    braces: !handed('braces'),
-    zinc: frames.some((frame) => frame.zincUm !== null),
-    level: slabs.length > 0 && slabs.every((floor) => floor?.fallIn === undefined),
-    coat: slabs.length > 0 && slabs.every((floor) => floor?.coat === undefined),
-  };
-  return frames.length === 0 ? [] : ENGINEER_STARTS.filter((start) => has[start]);
-}
 
 /** The notes the rows raise: low edges under the market's least, rows people walk under, no shield where one fits. */
 function rowNotes(document: StudioDocument, input: EngineerInput): EngineerNote[] {
@@ -182,7 +154,9 @@ function rowNotes(document: StudioDocument, input: EngineerInput): EngineerNote[
   const named = input.tables.flatMap((table, at) =>
     table.some((row) => lowIds.has(row)) ? [at + 1] : [],
   );
-  const under = rows.filter((row) => row.hold === 'walk_under');
+  const under = framed
+    .filter(({ row, frame }) => walkedUnder(row.hold, row.low.metres, frame.ready))
+    .map(({ row }) => row);
   // A table's leading row holds its frame and every change of it.
   const unshielded = framed.filter(
     ({ row, frame }) =>
@@ -285,16 +259,44 @@ function roundNotes(document: StudioDocument, input: EngineerInput): EngineerNot
   ];
 }
 
+/** A frame of the list: how its sizes stand now, with what a hand changed on the rows it leads. */
+function listFrameOf(
+  document: StudioDocument,
+  steel: StudioSteel,
+  frame: SteelFrame,
+  input: EngineerInput,
+  counts: ReadonlyMap<SteelFrameId, number>,
+): EngineerListFrame {
+  const { leadOf } = steelTablesOf(document, steel);
+  const onRows = steelRowsStanding(document).some(
+    ({ row, frame: on, hand }) =>
+      on === frame.id &&
+      !leadOf.has(row) &&
+      hand !== undefined &&
+      handSidesOf(hand).some((side) => (side.sizes ?? []).length > 0),
+  );
+  // *All rows* writes the size on the frame, a company's frame too: its source no longer holds for it.
+  const onFrame = Object.values(frame.parts).some((size) => size?.setBy === 'person');
+  const { under, other } = steelCodeSizesOf(steel, document, input.market, frame.id);
+  return {
+    ...engineerFrameOf(document, steel, frame, counts),
+    byHand: onRows || onFrame,
+    under,
+    otherShape: other,
+  };
+}
+
 /** The list of the design's steel; empty with no steel chosen. */
 export function engineerListOf(document: StudioDocument, input: EngineerInput): EngineerList {
   const steel = document.steel;
   if (steel === undefined || steel.rows.length === 0)
-    return { frames: [], starts: [], torqueNm: null, notes: [] };
+    return { frames: [], code: null, starts: [], torqueNm: null, notes: [] };
   const counts = rowsOnFrames(document);
   const used = steel.frames.filter((frame) => (counts.get(frame.id) ?? 0) > 0);
   const main = used[0];
   return {
-    frames: used.map((frame) => engineerFrameOf(document, steel, frame, counts)),
+    frames: used.map((frame) => listFrameOf(document, steel, frame, input, counts)),
+    code: input.market.bandsSource,
     starts: startsOf(used, document),
     torqueNm: main?.bolts.rafter_purlin.torqueNm ?? main?.bolts.leg_rafter.torqueNm ?? null,
     notes: [

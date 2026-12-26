@@ -1,3 +1,4 @@
+import type { SteelMarketFacts } from '../format/steel-facts';
 import type { StudioDocument } from './document';
 import { roofMaterialLike } from './panel-holds';
 import type { RoofMaterial } from './roof-material';
@@ -11,7 +12,7 @@ import {
 } from './steel';
 import { steelRowsStanding } from './steel-away';
 import { LEG_FRAMES } from './steel-ready';
-import { steelTablesOf, tablesCount } from './steel-tables';
+import { steelTablesOf } from './steel-tables';
 
 /**
  * A company's own frames in a design: a frame kept once for every design
@@ -28,6 +29,8 @@ export interface OwnFrameTaken {
   readonly id: string;
   readonly name: string;
   readonly frame: OwnFrameSteel;
+  /** Someone signed it: only then does a roof go past its limits. */
+  readonly signed: boolean;
 }
 
 /** The limits a signer names, in the order the frame's sheet lists them. */
@@ -57,6 +60,13 @@ export interface RoofHere {
   readonly ground: string | null;
 }
 
+/** How a frame's limits are read: whether someone signed it, and the market's land classes by their names. */
+export interface LimitsRead {
+  readonly signed: boolean;
+  /** The most open land first, as the market's wind code lists them (`SteelMarketFacts.land`). */
+  readonly land: readonly string[];
+}
+
 /** One limit beside this roof's fact. `past`: the roof goes past what was signed, drawn orange. */
 export type LimitLine =
   | {
@@ -82,8 +92,37 @@ export type LimitLine =
 /** A fact this close to its limit is at it: a number read to the centimetre is never past by a hair. */
 const SLACK = 1e-6;
 
-/** Each limit beside this roof's fact, in the sheet's order. */
-export function limitLinesOf(limits: SteelLimits, here: RoofHere): readonly LimitLine[] {
+/** The market's land classes by their names, in the code's order; none where its code names none. */
+export const landNamesOf = ({ land }: Pick<SteelMarketFacts, 'land'>): readonly string[] =>
+  land?.classes.map(({ short }) => short) ?? [];
+
+/** A class of land by its number alone, as a paper may say it: "3", "Category 3", "Terrain category 3". */
+const LAND_NUMBER = /^(?:terrain\s*)?(?:(?:category|class|cat)\.?\s*)?(\d+)$/;
+
+/**
+ * A land as typed, by its place among the market's classes: by the class's own name, or by its number;
+ * `null` where it names none of them, so it is shown as typed and never judged.
+ */
+export function landClassAt(text: string | null, classes: readonly string[]): number | null {
+  const typed = text?.trim().toLowerCase() ?? '';
+  const names = classes.map((name) => name.toLowerCase());
+  const named = names.indexOf(typed);
+  if (named >= 0) return named;
+  const number = LAND_NUMBER.exec(typed)?.[1];
+  const at =
+    number === undefined ? -1 : names.findIndex((name) => LAND_NUMBER.exec(name)?.[1] === number);
+  return at < 0 ? null : at;
+}
+
+/**
+ * Each limit beside this roof's fact, in the sheet's order. A frame nobody signed has limits its source
+ * names and none a roof goes past.
+ */
+export function limitLinesOf(
+  limits: SteelLimits,
+  here: RoofHere,
+  read: LimitsRead,
+): readonly LimitLine[] {
   const number = (key: Exclude<OwnLimitKey, 'edgeStrip' | 'ground'>): LimitLine => {
     const signed = (key === 'windMs' ? limits.windMs : limits[key]) ?? null;
     const fact = here[key];
@@ -91,22 +130,23 @@ export function limitLinesOf(limits: SteelLimits, here: RoofHere): readonly Limi
       key,
       signed,
       here: fact,
-      past: signed !== null && fact !== null && fact > signed + SLACK,
+      past: read.signed && signed !== null && fact !== null && fact > signed + SLACK,
     };
   };
   const strip = limits.edgeStrip === true;
   const ground = limits.ground ?? null;
-  const known = (text: string | null) => (text === null ? null : text.trim().toLowerCase());
+  const [landSigned, landHere] = [ground, here.ground].map((land) => landClassAt(land, read.land));
   return OWN_LIMIT_KEYS.map((key): LimitLine => {
     if (key === 'edgeStrip')
       return {
         key,
         signed: strip,
         here: here.edgeStrip,
-        past: !strip && (here.edgeStrip ?? 0) > 0,
+        past: read.signed && !strip && (here.edgeStrip ?? 0) > 0,
       };
     if (key === 'ground') {
-      const past = ground !== null && here.ground !== null && known(ground) !== known(here.ground);
+      // More open land takes more wind than the signer named; more built up takes less.
+      const past = read.signed && landSigned != null && landHere != null && landHere < landSigned;
       return { key, signed: ground, here: here.ground, past };
     }
     return number(key);
@@ -114,16 +154,15 @@ export function limitLinesOf(limits: SteelLimits, here: RoofHere): readonly Limi
 }
 
 /**
- * How many rows of steel stand on each of the design's frames, the rows of one table as one: a row whose
- * panels are gone stands on none.
+ * How many rows of steel stand on each of the design's frames, the rows of one table as one, on the frame
+ * its leading row holds: a row joined to another stands on that one's frame, and one whose panels are gone
+ * on none.
  */
 export function rowsOnFrames(document: StudioDocument): ReadonlyMap<SteelFrameId, number> {
   const frames = document.steel?.frames ?? [];
   const tables = document.steel === undefined ? null : steelTablesOf(document, document.steel);
-  const standing = steelRowsStanding(document);
-  const on = (id: SteelFrameId) =>
-    standing.flatMap(({ frame, row }) => (frame === id ? [row] : []));
-  return new Map(frames.map(({ id }) => [id, tables === null ? 0 : tablesCount(tables, on(id))]));
+  const leading = steelRowsStanding(document).filter(({ row }) => !tables?.leadOf.has(row));
+  return new Map(frames.map(({ id }) => [id, leading.filter(({ frame }) => frame === id).length]));
 }
 
 /**

@@ -1,5 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
 import { STEEL_SPAN_M } from '../format/steel-ranges';
+import { walkedUnder } from './panel-holds';
 import type { KnownHold } from './panel-layout';
 import type { SteelFrame } from './steel';
 import { cutMmOf } from './steel-cuts';
@@ -162,7 +163,8 @@ function tableFaults(
   const lowest = row.lowestM;
   // A pergola's beams with no size reach an unknown depth: its head room is not judged until sized.
   const unsized = pergola !== undefined && pergola.beams === null;
-  if (ask.hold === 'walk_under' && !unsized && lowest !== null && lowest < free - 1e-6)
+  const under = walkedUnder(ask.hold, ask.lowM, frame.ready);
+  if (under && !unsized && lowest !== null && lowest < free - 1e-6)
     out.push({ kind: 'head_room', row: row.index, m: lowest });
   if (!(input.holdsOf(ask.roof) as readonly string[]).includes(ask.hold))
     out.push({ kind: 'hold', row: row.index });

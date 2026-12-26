@@ -53,6 +53,8 @@ export interface SteelRowSheetView {
 export interface SteelRowHeldView extends SteelHoldsCounted {
   readonly kind: 'held';
   readonly ready: SteelReady;
+  /** The number of the row whose posts it stands on, in one pergola; `null`: its own. */
+  readonly postsOf: number | null;
   /** A rail-less row: the screws in each bracket, the ribs apart, and its panel's clamp range. */
   readonly bracket: {
     readonly screws: number;
@@ -130,6 +132,8 @@ export interface SteelRowLine extends SteelHoldsCounted {
   /** Changed by hand. */
   readonly changed: boolean;
   readonly size: SteelShown | null;
+  /** The number of the row whose posts it stands on, in one pergola; `null`: its own. */
+  readonly postsOf: number | null;
 }
 
 /** All steel, rows grouped by roof, and the rows picked. */
@@ -288,6 +292,8 @@ export interface SteelRowsScreen {
   readonly slopeRoof: string | null;
   /** The design has a lightning rod: More shows it on its own foot. */
   readonly rod: boolean;
+  /** How many of its rods stand lower than the panels of their roof: counted on More's own line. */
+  readonly rodsLow: number;
   /** Rows with steel: what More says of All steel. */
   readonly rowsCount: number;
   /**

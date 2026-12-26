@@ -305,7 +305,8 @@ export interface SteelMarketFacts {
   readonly tieFromWindMs: number;
   /**
    * The land round a house as the market's wind code sorts it, asked once (`SteelLand.terrain` keeps a
-   * class's `short`, the code's own term): the code, and each class with words a person knows it by.
+   * class's `short`, the code's own term): the code, and each class with words a person knows it by, the
+   * most open land first, where the wind is strongest.
    * `null`: the pack names none, and the land is not asked.
    */
   readonly land: {

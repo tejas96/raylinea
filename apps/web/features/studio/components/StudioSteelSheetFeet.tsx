@@ -2,6 +2,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { STEEL_FEET_CHOICES, type SteelFeetChoice, type SteelFeetView } from '@raylinea/data/react';
 import {
+  type FootReach,
   type MeasurementSystem,
   STEEL_SLAB_MM,
   type SteelStormNote,
@@ -34,16 +35,18 @@ const dimPath = (x: number, from: number, to: number) =>
   `M${x - DIM.tick} ${from}H${x + DIM.tick}M${x} ${from}V${to}M${x - DIM.tick} ${to}H${x + DIM.tick}`;
 
 /**
- * The slab with the bolt in it, true to size: its thickness and the bolt's depth, each by its size
- * line and its words — "125 mm", "75 mm" — and the plate on top.
+ * The slab with the bolts or the bars in it, true to size: its thickness and their depth, each by its
+ * size line and its words — "125 mm", "75 mm" — and the plate on top, or the block the bars run up into.
  */
 function SlabPicture({
+  of,
   slabMm,
   depthMm,
   slabSaid,
   depthSaid,
   said,
 }: {
+  of: FootReach;
   slabMm: number;
   depthMm: number;
   slabSaid: string;
@@ -57,6 +60,8 @@ function SlabPicture({
   const left = (VIEW.w - BOLTS_APART) / 2;
   const right = left + BOLTS_APART;
   const deep = right + PLATE_PAST + DIM.past;
+  const bars = of === 'bars';
+  const tall = bars ? top - VIEW.edge : PLATE;
   const head = top - PLATE - HEAD.up;
   return (
     <svg className="hg-steel-slab" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-label={said}>
@@ -68,17 +73,17 @@ function SlabPicture({
         height={slab}
       />
       <rect
-        className="hg-steel-slab-plate"
+        className={bars ? 'hg-steel-slab-body' : 'hg-steel-slab-plate'}
         x={left - PLATE_PAST}
-        y={top - PLATE}
+        y={top - tall}
         width={right - left + PLATE_PAST * 2}
-        height={PLATE}
+        height={tall}
       />
       {[left, right].map((x) => (
         <path
           key={x}
           className="hg-steel-slab-bolt"
-          d={`M${x - HEAD.wide} ${head}H${x + HEAD.wide}M${x} ${head}V${top + bolt}`}
+          d={`${bars ? '' : `M${x - HEAD.wide} ${head}H${x + HEAD.wide}`}M${x} ${head}V${top + bolt}`}
         />
       ))}
       <path className="hg-steel-slab-dim" d={dimPath(DIM.in, top, top + slab)} />
@@ -135,7 +140,30 @@ function Blocks({
   );
 }
 
-/** The slab the bolts go into: drawn true to size, its thickness, and cables or hollows in it. */
+/** How deep the bolts or the bars go, against the most the slab takes; a slab with no thickness said takes no verdict. */
+function SlabDepth({
+  slab: { of, depthMm, mostMm, sharePct },
+  words,
+}: {
+  slab: NonNullable<SteelFeetView['slab']>;
+  words: StudioCanvasWords['steel']['rows']['feet'];
+}) {
+  const format = useFormat();
+  const mm = (value: number) => format.withUnit(value, 'mm');
+  const deep = mm(depthMm);
+  if (mostMm === null) return <p className="hg-steel-hand-line">{words.depthNotSaid(of, deep)}</p>;
+  const past = depthMm > mostMm;
+  return (
+    <p className="hg-steel-hand-line" data-warn={past}>
+      {past ? <ShellGlyph name="alert-triangle" size="sm" tone="current" /> : null}
+      {past
+        ? words.depthPast(of, deep, mm(mostMm), format.withUnit(sharePct, '%'))
+        : words.depthFits(of, deep, mm(mostMm))}
+    </p>
+  );
+}
+
+/** The slab the foot goes into: drawn true to size, its thickness, and cables or hollows in it. */
 function Slab({
   slab,
   studio,
@@ -155,16 +183,14 @@ function Slab({
   return (
     <>
       <SlabPicture
+        of={slab.of}
         slabMm={thick}
         depthMm={slab.depthMm}
         slabSaid={mm(thick)}
         depthSaid={mm(slab.depthMm)}
-        said={words.slabPicture(mm(thick), mm(slab.depthMm))}
+        said={words.slabPicture(slab.of, mm(thick), mm(slab.depthMm))}
       />
-      <p className="hg-steel-hand-line" data-warn={slab.depthMm < slab.anchorMm}>
-        <ShellGlyph name="alert-triangle" size="sm" tone="current" />
-        {words.depth(mm(slab.depthMm), format.withUnit(slab.sharePct, '%'))}
-      </p>
+      <SlabDepth slab={slab} words={words} />
       <StudioSteelAskNumber
         name={words.thickness}
         value={thick}
@@ -267,8 +293,8 @@ function useCountSaid(
 
 /**
  * What a leg stands on: blocks, tied blocks or bolts, a block's size and
- * its own weight; on bolts the slab drawn with the bolt in true size, its thickness, and whether
- * cables or hollows run in it — then bolts go and blocks are offered. *This foot · This row · All 11
+ * its own weight; on bolts or tied blocks the slab drawn with them in true size, its thickness, and whether
+ * cables or hollows run in it — then plain blocks are offered. *This foot · This row · All 11
  * rows*; blocks or bolts for a row or all write the row's hold with its steel.
  */
 export function StudioSteelSheetFeet({

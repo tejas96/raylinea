@@ -5,8 +5,6 @@ import {
   type SteelCardNote,
   type SteelStepEvent,
   type StudioDocument,
-  steelNoteIsSet,
-  steelNoteRows,
   steelNoteSetOf,
 } from '@raylinea/domain';
 import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
@@ -23,25 +21,12 @@ interface NoteContext {
   readonly standing: () => SteelAnswer | null;
 }
 
-/** The rows a note speaks of, as they stand in the design now, and what was said of their floors. */
-function noteRowsOf(document: StudioDocument) {
-  return {
-    rows: (document.panels?.rows ?? []).map((row) => ({
-      roof: row.on,
-      hold: row.hold,
-      lowM: row.low.metres,
-    })),
-    floors: document.steel?.floors ?? [],
-  };
-}
-
-/** The roof a note a person answers is about: an asked fact's first roof, else its first row's. */
-function noteRoofOf(document: StudioDocument, note: SteelCardNote): string | undefined {
-  if (note.kind === 'asked') return note.roofs[0];
+/** The roof a note a person answers is about, the first where it is about several. */
+function noteRoofOf(note: SteelCardNote): string | undefined {
+  if (note.kind === 'asked' || note.kind === 'said' || note.kind === 'engineer')
+    return note.roofs[0];
   if (note.kind === 'hold' || note.kind === 'no_steel') return note.roof;
-  return steelNoteIsSet(note.kind)
-    ? steelNoteRows(note.kind, noteRowsOf(document))[0]?.roof
-    : undefined;
+  return 'roofs' in note ? note.roofs[0].id : undefined;
 }
 
 /** The feet's sheet on a foot that goes into a slab with cables, over the feet its note counts. */
@@ -67,7 +52,7 @@ export function noteSet(context: NoteContext, note: SteelCardNote) {
   if (document === null || set === null || set === 'split') return;
   if (set === 'feet') return drilledOpened(context);
   if (set === 'ribs') return dispatch({ type: 'open_frame', frame: 'ribs' });
-  const roof = noteRoofOf(document, note);
+  const roof = noteRoofOf(note);
   if (roof === undefined) return;
   if (set === 'floor') {
     context.setFloorRoof(roof);

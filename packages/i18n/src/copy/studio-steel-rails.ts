@@ -29,6 +29,7 @@ const SUPPORTS = {
   edges: /*i18n*/ { id: 'Apart near the edges' },
   same: /*i18n*/ { id: 'Same spacing everywhere' },
   why: /*i18n*/ { id: 'Closer near the edges: the wind pulls harder there.' },
+  advice: /*i18n*/ { id: 'Take it closer near the edges: the wind pulls harder there.' },
   whyOpen: /*i18n*/ { id: 'Why? The table and its source' },
   stripFrom: /*i18n*/ { id: 'Where the edge strip lies: {source}' },
   spacingFrom: /*i18n*/ { id: 'The spacings: {source}' },
@@ -63,7 +64,8 @@ export function studioSteelRailsWords(t: T) {
       middle: t(SUPPORTS.middle),
       edges: t(SUPPORTS.edges),
       same: t(SUPPORTS.same),
-      why: t(SUPPORTS.why),
+      /** Under the edges' spacing: that it is closer, or, while it is not, to take it closer. */
+      why: (closer: boolean) => t(closer ? SUPPORTS.why : SUPPORTS.advice),
       whyOpen: t(SUPPORTS.whyOpen),
       stripFrom: (source: string) => t(SUPPORTS.stripFrom, { source }),
       /** Where the spacings come from: a maker's table or a code, else the app's own start. */

@@ -60,8 +60,8 @@ const stepThatChanges = (at: ChangeAt): StepInHand => {
  */
 export function useLaterSteps(
   input: Objects &
-    Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack' | 'customer'> &
-    Omit<Steel, 'toStep' | 'toRow' | 'ground' | 'customer'> &
+    Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack' | 'rodDone' | 'customer'> &
+    Omit<Steel, 'toStep' | 'toRow' | 'toRod' | 'ground' | 'customer'> &
     Omit<Wiring, 'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
       readonly steps: StepsInHand;
@@ -95,6 +95,10 @@ export function useLaterSteps(
       if ('roof' in at) input.openRoof(at);
     },
     comeBack: () => toStep(sentBy ?? 'panels'),
+    rodDone: () => {
+      const rod = input.document?.panels?.safety.rods.at(-1);
+      if (toStep('structure') && rod !== undefined) steel.screen.hand.moves.openRod(rod.id);
+    },
   });
   const steel = useStudioSteel({
     ...input,
@@ -105,6 +109,10 @@ export function useLaterSteps(
       if (!toStep('panels')) return;
       setSentBy(from);
       panels.screen.rowMoves.pickRow(row);
+    },
+    toRod: () => {
+      if (toStep('panels'))
+        panels.screen.safetyMoves.drawSafety({ what: 'rod', back: 'structure' });
     },
   });
   const wiring = useStudioWiring({
@@ -133,7 +141,7 @@ export function useLaterSteps(
     ...{ view: input.view, grids: site.grids, lineUp: site.lineUp, scene: input.scene },
     ...{ lidarOn: input.lidarOn, scan: input.scan, shown: input.shown, step: steps.step },
     closeOthers: () => {
-      panels.screen.moves.close();
+      panels.screen.moves.clear();
       measureClears({ ...roofStep(), here: steps.step, objects: objects.screen.moves });
     },
   });

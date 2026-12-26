@@ -144,6 +144,7 @@ export type * from './steel-held-ask';
 export type * from './steel-legs-view';
 export {
   type SteelLengthTyping,
+  steelLandPicked,
   steelLengthTypingOf,
   steelWindTyping,
 } from './steel-length-typing';
