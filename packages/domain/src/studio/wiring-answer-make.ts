@@ -13,6 +13,7 @@ import { BEST_PERCENT, type MakerBox, makerBoxOf } from './wiring-maker-box';
 import type { RoofPanels } from './wiring-maker-groups';
 import { smallOfferOf, smallPlanOf } from './wiring-maker-lines';
 import {
+  boxHere,
   fewestPanelsOf,
   type OfferedModel,
   type OffersAsk,
@@ -253,23 +254,25 @@ export function choicesOf(ground: WiringGround, ask: WiringAskOf<'choices'>): re
     );
     return [...strings, ...small].sort((a, b) => suitsAs(a) - suitsAs(b));
   }
-  const makerOf = (spec: InverterModel['spec'] | undefined) =>
-    spec?.kind === 'inverter' ? makerBoxOf(spec, { sorts: panels.sorts, air, rules }) : null;
+  const madeOf = (spec: InverterModel['spec']) =>
+    spec.kind === 'inverter' ? boxHere(spec, { panels, air, rules }) : 'no_sheet';
   // Those of one model are one to the maker: what it learns of one goes for all.
-  const ofModel = new Map(wiring.models.map(({ id, spec }) => [id, makerOf(spec)]));
-  const standing = wiring.boxes.map(({ model }) => ofModel.get(model) ?? null);
+  const ofModel = new Map(wiring.models.map(({ id, spec }) => [id, madeOf(spec)]));
+  const standing = wiring.boxes.map(({ model }) => ofModel.get(model) ?? 'no_sheet');
   // Small ones stand under panels: none of them takes the place of an inverter among others.
   const others = models.filter(({ spec }) => !isSmall(spec));
   const lines = others.map(({ key, spec }): ModelLine => {
     if (spec.kind !== 'inverter') return { key, why: 'no_sheet' };
     const why = offGrid ? null : supplyRefuses(spec, site, rules.facts.supply);
     if (why !== null) return { key, why };
-    const boxes = standing.map((box, at) => (at === one ? makerOf(spec) : box));
-    if (boxes.some((box) => box === null)) return { key, why: 'no_sheet' };
-    const answer = wiringPlanOf(
-      panels,
-      boxes.flatMap((box) => box ?? []),
-    );
+    const mine = madeOf(spec);
+    if (typeof mine === 'string') return { key, why: mine };
+    const boxes = standing.flatMap((box, at) => {
+      if (at === one) return mine;
+      return typeof box === 'string' ? [] : box;
+    });
+    if (boxes.length < standing.length) return { key, why: 'others_unfit' };
+    const answer = wiringPlanOf(panels, boxes);
     return answer.ok ? lineOf(key, 1, answer.plan, one) : { key, why: answer.why };
   });
   return lines.sort((a, b) => suitsAs(a) - suitsAs(b));

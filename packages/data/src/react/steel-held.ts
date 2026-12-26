@@ -5,7 +5,6 @@ import {
   historyEveryState,
   type StudioDocument,
   steelFramedNew,
-  steelHandsTakenBackOn,
   steelLostAnswered,
   steelMarkedHere,
   type WalksCovered,
@@ -20,6 +19,8 @@ import {
   type SteelChangeSaid,
   type SteelHeldAsk,
   type SteelHeldQuestion,
+  type SteelWorkGiven,
+  withoutGiven,
 } from './steel-held-ask';
 import { pathChanged } from './steel-walks-changes';
 
@@ -45,6 +46,8 @@ export interface SteelHeld {
   readonly shown: History<StudioDocument>;
   /** A quiet write went into `before` while the question waited: × saves it. */
   readonly wrote?: true;
+  /** What the change's own yes gave up: no question after this one asks of it. */
+  readonly given?: SteelWorkGiven;
 }
 
 /**
@@ -99,8 +102,10 @@ export function steelGuarded(
       return { kind: saved ? 'back' : 'go', history: next };
     }
     // A Redo onto a change put away unasked asks its question again, and saves nothing.
-    if (unasked !== null && next.present === unasked.shown.present)
-      return { kind: 'held', held: { ask: unasked.ask, before, shown: next } };
+    if (unasked !== null && next.present === unasked.shown.present) {
+      const { wrote: _saved, ...asked } = unasked;
+      return { kind: 'held', held: { ...asked, before, shown: next } };
+    }
     return { kind: 'go', history: next };
   }
   return held !== null ? { kind: 'wait' } : changeGuarded(before, next, rules, said);
@@ -113,12 +118,8 @@ function changeGuarded(
   rules: WiringRules,
   said: SteelChangeSaid | undefined,
 ): SteelGuarded {
-  // What the yes gave up itself is neither kept nor asked of.
-  const given = said?.kind === 'given' ? said.rows : null;
-  const was =
-    given === null
-      ? before.present
-      : steelHandsTakenBackOn(before.present, (row) => given.has(row));
+  const given = said?.kind === 'given' ? said : null;
+  const was = withoutGiven(before.present, given);
   // What a hand changed goes with its row where the row left its table.
   const carried = handsCarried(was, steelFramedNew(was, next.present));
   // A row this page changed is marked so, so the step's note never says an older app took its steel.
@@ -128,7 +129,7 @@ function changeGuarded(
   const ask = questionOf(was, shown.present, rules) ?? own;
   return ask === null
     ? { kind: 'go', history: shown }
-    : { kind: 'held', held: { ask, before, shown } };
+    : { kind: 'held', held: { ask, before, shown, ...(given === null ? {} : { given }) } };
 }
 
 /**
@@ -255,8 +256,9 @@ export function useSteelHeld(
       setHistory(next);
       // One answered, what else the change breaks asks next: strings made by hand, then a covered walkway.
       const { kind } = asked.ask;
-      const after = kind === 'bay' ? null : questionOf(asked.before.present, present, rules, kind);
-      if (after !== null) put({ ask: after, before: asked.before, shown: next });
+      const was = withoutGiven(asked.before.present, asked.given ?? null);
+      const after = kind === 'bay' ? null : questionOf(was, present, rules, kind);
+      if (after !== null) put({ ...asked, ask: after, shown: next });
       else queue.put(next.present);
     },
     [waiting, put, setHistory, queue, rules],

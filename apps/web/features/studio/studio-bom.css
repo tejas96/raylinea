@@ -174,4 +174,9 @@
   .hg-bom-body > .hg-result-note {
     padding: var(--sp-3);
   }
+
+  /* No room beside its title. */
+  .hg-result-note-said > * {
+    display: block;
+  }
 }

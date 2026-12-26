@@ -1,7 +1,7 @@
 import type { WiringFault } from '@raylinea/domain';
 
-/** What is wrong with one inverter. */
-type OfBox = Extract<WiringFault, { readonly box: number }>['kind'];
+/** What is wrong with one inverter; a missing number is one of its model, so it is never counted. */
+type OfBox = Exclude<Extract<WiringFault, { readonly box: number }>['kind'], 'guessed'>;
 
 /**
  * The same thing wrong with three inverters or more: one line that counts them, and what follows
@@ -54,10 +54,6 @@ export const BOXES: Readonly<Record<OfBox, readonly [{ id: string }, { id: strin
   other_volts: [
     /*i18n*/ { id: '{count, number} inverters do not give the volts of the street' },
     /*i18n*/ { id: 'They need a transformer' },
-  ],
-  guessed: [
-    /*i18n*/ { id: 'One number of {count, number} inverters is missing' },
-    /*i18n*/ { id: 'Most current for a short circuit. The datasheet says it' },
   ],
 };
 

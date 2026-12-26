@@ -9,6 +9,9 @@ import type { PanelsCommit } from './panels-commit';
 import { type CardSource, cardFactsOf, cardSteelOf } from './steel-card-steels';
 import type { SteelMoves, SteelPlace } from './steel-screen-view';
 
+/** The steel card gives up no string. */
+const NO_STRINGS: ReadonlySet<never> = new Set();
+
 /**
  * The Structure step's acts: the card's pick and yes, its ×, More and the notes, and
  * the ways on when the maker fails. The yes is one change, one Undo step; nothing else is saved.
@@ -49,7 +52,7 @@ export function steelOfferMoves(context: {
       if (!context.yesOpen()) return;
       const source = context.source();
       // Worked out again from the newest design, as the card's own steel is: what it showed, it writes.
-      const said = { kind: 'given', rows: context.given() } as const;
+      const said = { kind: 'given', rows: context.given(), strings: NO_STRINGS } as const;
       const used = context.commit((now) => {
         const lines = cardLinesOf(now, cardFactsOf(source, now));
         const steel = cardSteelOf(now, source, lines, state.picks, context.asNow());

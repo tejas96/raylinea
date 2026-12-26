@@ -10,6 +10,10 @@ export const STRING: Readonly<Record<StringFault, readonly [{ id: string }, { id
     /*i18n*/ { id: 'String {string} is too long for this cold place' },
     /*i18n*/ { id: 'It has more volts than the rule allows' },
   ],
+  short_over: [
+    /*i18n*/ { id: 'String {string} is too strong for its input in a short circuit' },
+    /*i18n*/ { id: 'It gives {gives}. This inverter takes {takes}' },
+  ],
   stops: [
     /*i18n*/ { id: 'String {string} is too short' },
     /*i18n*/ { id: 'The inverter stops on a hot day' },
@@ -52,6 +56,19 @@ export const STRING: Readonly<Record<StringFault, readonly [{ id: string }, { id
   ],
 };
 
+/** The second line of `short_over` where the inverter's datasheet does not say what it takes. */
+export const SHORT_GUESSED = /*i18n*/ {
+  id: 'It gives {gives}. We guess that this inverter takes {takes}',
+};
+
+/** The same of several strings at once. */
+export const SHORT_GUESSED_MANY = {
+  title: /*i18n*/ {
+    id: '{count, number} strings may be too strong for their inputs in a short circuit',
+  },
+  line: /*i18n*/ { id: 'We guess what their inverter takes. Type the real number' },
+} as const;
+
 /** Some panels of a string stand in shade for much of the day (`E04`). */
 export const SHADE = {
   title: /*i18n*/ {
@@ -65,6 +82,9 @@ export const STRINGS: Readonly<Record<StringFault | 'loses' | 'shaded', { id: st
   shaded: /*i18n*/ { id: 'Shade pulls {count, number} strings down' },
   breaks: /*i18n*/ { id: '{count, number} strings are too long for this cold place' },
   over_limit: /*i18n*/ { id: '{count, number} strings are too long for this cold place' },
+  short_over: /*i18n*/ {
+    id: '{count, number} strings are too strong for their inputs in a short circuit',
+  },
   stops: /*i18n*/ { id: '{count, number} strings are too short' },
   two_models: /*i18n*/ { id: '{count, number} strings have two kinds of panel' },
   unequal: /*i18n*/ {
@@ -87,5 +107,6 @@ export const STRINGS: Readonly<Record<StringFault | 'loses' | 'shaded', { id: st
 /** What follows for several of them, where one of them says a number of its own. */
 export const STRINGS_WHY: Partial<Record<keyof typeof STRINGS, { id: string }>> = {
   shaded: /*i18n*/ { id: 'Each of them makes less power' },
+  short_over: /*i18n*/ { id: 'Pick an inverter that takes more current' },
   loses: /*i18n*/ { id: 'A thicker cable loses less, and so does a nearer inverter' },
 };

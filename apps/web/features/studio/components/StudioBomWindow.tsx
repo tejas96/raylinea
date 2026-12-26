@@ -1,6 +1,6 @@
 'use client';
 import type { BomMoves, BomShown, ResultScreen } from '@raylinea/data/react';
-import type { BomGroupName, ShownBom, ShownGroup } from '@raylinea/domain';
+import type { BomGroupName, MeasurementSystem, ShownBom, ShownGroup } from '@raylinea/domain';
 import type { BomFigures, StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
@@ -105,6 +105,7 @@ export function StudioBomWindow({
   acts,
   tools,
   words,
+  units,
   phone,
   footRef,
 }: {
@@ -113,6 +114,7 @@ export function StudioBomWindow({
   acts: BomMoves;
   tools: BomTools | null;
   words: StudioCanvasWords;
+  units: MeasurementSystem;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
 }) {
@@ -136,7 +138,7 @@ export function StudioBomWindow({
         </div>
         <div className="hg-bom-body">
           {notes.map((note) => (
-            <ResultBomNote key={`${note.kind}|${note.step}`} {...{ note, words, moves }} />
+            <ResultBomNote key={`${note.kind}|${note.step}`} {...{ note, words, units, moves }} />
           ))}
           {bom === null ? (
             <p className="hg-bom-wait" role="status">

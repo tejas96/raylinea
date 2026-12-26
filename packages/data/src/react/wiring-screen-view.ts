@@ -3,7 +3,6 @@ import type {
   CableName,
   CablePoint,
   EarthWork,
-  FaultTone,
   GroundPoint,
   InHand,
   OfferPick,
@@ -32,6 +31,7 @@ import type {
   HybridView,
 } from './wiring-battery-shown';
 import type { BoardView } from './wiring-boards-shown';
+import type { ChecksView } from './wiring-checks-shown';
 import type { PitDrawn } from './wiring-drawn';
 import type { InverterNamed } from './wiring-inverter-name';
 import type { ModelRow, OfferView } from './wiring-offer-shown';
@@ -39,7 +39,6 @@ import type {
   BoxCardView,
   BoxesView,
   CableCardView,
-  FaultRow,
   FaultShown,
   MoveView,
   NumberView,
@@ -94,14 +93,6 @@ export type WiringSaid =
   /** The panels in shade of a string have a part under them since just now (`E13`). */
   | { readonly kind: 'parts'; readonly count: number; readonly string: StringChip };
 
-/** A check, and whether a press on it leads this person anywhere. */
-export interface CheckRow {
-  /** Amber where the number is one to look at again; `null`: as it should be. */
-  readonly tone: FaultTone | null;
-  readonly check: WiringCheck;
-  readonly leads: boolean;
-}
-
 export type WiringFootShown =
   | ({
       readonly kind: 'meter';
@@ -145,14 +136,7 @@ export type WiringFootShown =
   | { readonly kind: 'hybrid'; readonly hybrid: HybridView }
   | { readonly kind: 'board'; readonly board: BoardView }
   | { readonly kind: 'shut_off'; readonly shutOff: ShutOffView }
-  /** `count`: so many inverters stand, so one alone is not numbered. */
-  | {
-      /** In `faults` the checks are only the air a person typed: it may be what made a string too long. */
-      readonly kind: 'faults' | 'checks';
-      readonly checks: readonly CheckRow[];
-      readonly faults: readonly FaultRow[];
-      readonly count: number;
-    }
+  | ChecksView
   /** `has` null: nobody told yet. */
   | { readonly kind: 'diesel'; readonly has: boolean | null }
   | { readonly kind: 'earth'; readonly earth: EarthWork }
@@ -237,7 +221,9 @@ export interface WiringMoves {
   readonly take: (string: StringId) => void;
   readonly makeHere: () => void;
   readonly remove: (how: 'share' | 'away' | 'bigger') => void;
-  readonly freePut: (how: 'join' | 'more' | 'bigger' | 'small' | 'leave' | 'away') => void;
+  readonly freePut: (
+    how: 'join' | 'empty' | 'more' | 'bigger' | 'small' | 'leave' | 'away',
+  ) => void;
   /** The shade on a string: a free input of its inverter, a part under each panel in shade, more inverters, or it stays so. */
   readonly shadePut: (how: 'own' | 'parts' | 'more' | 'leave') => void;
   readonly cableSize: (mm2: number | null) => void;

@@ -5,10 +5,13 @@ import {
   type RenewFor,
   type StringId,
   type StudioWiring,
+  stringHolds,
   type WiredBattery,
+  type WiringRead,
 } from '@raylinea/domain';
 import type { AskedBox, WiringAskOf, WiringOn } from '@raylinea/domain/studio-kernel';
 import type { InverterOffered } from './inverter-kind-of';
+import type { RenewView } from './wiring-ask-shown';
 import { handTaken } from './wiring-bar-view';
 
 type CountAsk = WiringAskOf<'count'>;
@@ -50,10 +53,26 @@ function goingOf(
   return go.slice(0, Math.max(0, last.length - count));
 }
 
-/** The strings a person made that may stay through an act: those whose inverter it does not take away. */
-export function handStaying(wiring: StudioWiring | null, then: RenewFor): readonly StringId[] {
+/** Why a string that a person made does not stay: its inverter goes, or all of them stay and it is red on them. */
+export const lostBy = ({ to }: RenewFor): RenewView['lost'] =>
+  to === 'offer' || to === 'share' ? 'red' : 'box';
+
+/**
+ * The strings a person made that may stay through an act: those whose inverter it does not take away, and
+ * where all of them stay the ones that are right as they are.
+ */
+export function handStaying(
+  wiring: StudioWiring | null,
+  then: RenewFor,
+  read: Pick<WiringRead, 'strings'> | null,
+): readonly StringId[] {
   if (wiring === null) return [];
-  const hand = handTaken(wiring, then);
+  const red = new Set(
+    (lostBy(then) === 'red' ? (read?.strings ?? []) : []).flatMap(({ string, faults: [worst] }) =>
+      worst !== undefined && stringHolds(worst) ? [string.id] : [],
+    ),
+  );
+  const hand = handTaken(wiring, then).filter((id) => !red.has(id));
   const gone = new Set(then.to === 'without' ? [then.box] : boxesTaken(wiring, then, true));
   const on = new Map(wiring.strings.map(({ id, to }) => [id, endsOnBox(to) ? to.box : null]));
   return hand.filter((id) => {
@@ -69,8 +88,6 @@ function boxesTaken(wiring: StudioWiring, then: RenewFor, keep: boolean): readon
   switch (then.to) {
     case 'offer':
       return keep ? [] : all;
-    case 'fewer':
-      return all;
     case 'small':
       return then.free ? [] : all;
     case 'count':
@@ -99,7 +116,7 @@ export function batteriesTaken(
 /**
  * The roof shared anew over the inverters a person asked for: one more or one less, another
  * size, one that goes, or the same ones once more. The strings in `stays` are left as they are. `null`
- * where the size asked is not in the catalog any more, and for an offer with fewer panels, which is made anew.
+ * where the size asked is not in the catalog any more.
  */
 export function shareAskOf(
   on: WiringOn,
@@ -123,7 +140,6 @@ export function shareAskOf(
   };
   switch (then.to) {
     // Small ones are laid on lines: an ask of its own (`linesAskOf`).
-    case 'fewer':
     case 'small':
       return null;
     case 'offer':

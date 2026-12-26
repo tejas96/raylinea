@@ -2,12 +2,14 @@ import type {
   BoxId,
   BoxPlaceRead,
   CableName,
+  CablePick,
   FactPath,
   FaultTone,
   InHand,
   NotLaid,
   NumberTyped,
   PlaceRefusal,
+  ShortOver,
   StringFault,
   StringFix,
   StringId,
@@ -21,6 +23,7 @@ import type {
 } from '@raylinea/domain';
 import type { BoardRow, BoxRow } from './wiring-boards-shown';
 import type { InverterNamed } from './wiring-inverter-name';
+import type { StringOut } from './wiring-string-out';
 
 /**
  * What each part over the bar of the Wiring step shows, as values: the page says the words. A
@@ -35,6 +38,8 @@ export interface FaultShown {
   readonly all: boolean;
   /** So many strings, or inverters, have it in the same way: from 3 on it is one line that names none. */
   readonly many: number;
+  /** The inverter model it is about, where another one has the same fault: each has its own line. */
+  readonly of: InverterNamed | null;
 }
 
 /** A string by its number, in its colour. */
@@ -74,6 +79,11 @@ export interface StringCardView extends StringChip {
   /** After a change: every string, or of many only those that gave or took a panel, and how many more did. */
   readonly all: { readonly chips: readonly StringChip[]; readonly more: number } | null;
   readonly fix: StringFix | null;
+  /** Where it is red and no length puts it right: what does. */
+  readonly out: StringOut | null;
+  /** What else is wrong with it, after `fault`; `null` with nothing more. */
+  readonly also: { readonly fault: StringFault; readonly tone: FaultTone } | null;
+  readonly short: ShortOver | null;
   /**
    * Its ends, by their numbers in the string, where an engineer opened it from *Checks*; `null` elsewhere:
    * the maker picks the ends that need the least cable.
@@ -90,6 +100,8 @@ export interface StringCardView extends StringChip {
 export interface StringRow extends StringChip {
   /** `null` for a line of small inverters. */
   readonly where: StringWhere | null;
+  /** The phase of a 3-phase meter that a line is on; `null` for one on all of them, and for a string. */
+  readonly phase: WiringPhase | null;
   readonly metres: number | null;
 }
 
@@ -213,6 +225,8 @@ export interface CableCardView {
   readonly to: 'meter' | 'board' | 'inverter' | 'battery' | null;
   readonly metres: number | null;
   readonly lossPercent: number | null;
+  /** So thick a battery cable that a person must look whether the inverter's battery port takes it. */
+  readonly askPort: CablePick | null;
   readonly sizes: readonly CableSizeView[];
   /** A person bent it. */
   readonly bent: boolean;

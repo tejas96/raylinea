@@ -3,7 +3,10 @@ import type { PanelSpot } from './panel-spots';
 import type { BoxDrawn, DrawnTone, ThingDrawn, WiringDrawn } from './wiring-drawn';
 
 /** An inverter as its tag names it. */
-export interface BoxTagged extends Pick<BoxDrawn, 'id' | 'nth' | 'kw'> {}
+export interface BoxTagged extends Pick<BoxDrawn, 'id' | 'nth' | 'kw'> {
+  /** It goes inside the house. */
+  readonly inside: boolean;
+}
 
 /** What a mark over the house says: the page has the words. */
 export type WiringMarkSaid =
@@ -19,6 +22,7 @@ export type WiringMarkSaid =
       readonly of: 'box';
       readonly boxes: readonly BoxTagged[];
       readonly all: number;
+      /** The one it stands over goes inside: it hangs on no wall that a person sees. */
       readonly inside: boolean;
       readonly number: boolean;
       /** Some others share one tag: this one is told by its name, for "8 · 20 kW" beside "7 × 20 kW" reads as 15. */

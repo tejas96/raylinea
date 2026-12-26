@@ -142,15 +142,22 @@ export function acBoardsOf(wiring: StudioWiring, supply: SupplyRules): readonly 
   return [{ ...first, from: joined ? [...first.from, 'ac'] : first.from }, ...more];
 }
 
+/** The AC boards that end at each main one; none where one AC board takes all. */
+export const boardsByMain = (boards: readonly AcBoard[]): readonly (readonly AcBoard[])[] =>
+  boards.length < 2
+    ? []
+    : [...new Set(boards.map(({ main }) => main))].map((main) =>
+        boards.filter((each) => each.main === main),
+      );
+
 /**
  * The main boards: none where one AC board takes all, one for each transformer on a site past one. One that
  * no inverter ends at has a number, from 0.
  */
 export function mainBoardsOf(boards: readonly AcBoard[]): readonly Omit<WiredBoard, 'place'>[] {
-  if (boards.length < 2) return [];
   let nth = 0;
-  return [...new Set(boards.map(({ main }) => main))].map((main) => {
-    const boxes = boards.filter((each) => each.main === main).flatMap(({ board }) => board.boxes);
+  return boardsByMain(boards).map((group) => {
+    const boxes = group.flatMap(({ board }) => board.boxes);
     return { kind: 'main', boxes, ...(boxes.length === 0 ? { nth: nth++ } : {}) };
   });
 }

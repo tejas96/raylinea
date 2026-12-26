@@ -4,7 +4,15 @@ import type { Translator } from '../runtime';
 import { BATTERY_FAULT } from './studio-wiring-fault-battery';
 import { ALL, ALL_WHY, BOXES } from './studio-wiring-fault-boxes';
 import { CABLE, cableSaid } from './studio-wiring-fault-cables';
-import { SHADE, STRING, STRINGS, STRINGS_WHY } from './studio-wiring-fault-strings';
+import { SITE } from './studio-wiring-fault-site';
+import {
+  SHADE,
+  SHORT_GUESSED,
+  SHORT_GUESSED_MANY,
+  STRING,
+  STRINGS,
+  STRINGS_WHY,
+} from './studio-wiring-fault-strings';
 import type { WiringFigures } from './studio-wiring-figures';
 import { wiringGoneSaid } from './studio-wiring-place';
 
@@ -97,33 +105,8 @@ const LOAD = {
   gap: /*i18n*/ { id: 'The 3 phases are not even' },
   gapWhy: /*i18n*/ { id: 'One of them carries {kw} more' },
   guessed: /*i18n*/ { id: 'One number is missing: most current for a short circuit' },
+  guessedOf: /*i18n*/ { id: '{inverter}: one number is missing, most current for a short circuit' },
   guessedWhy: /*i18n*/ { id: 'We guess {amps}. Its datasheet says the real one' },
-} as const;
-
-const SITE = {
-  onePhase: /*i18n*/ { id: 'Too big for a 1-phase meter' },
-  onePhaseWhy: /*i18n*/ { id: 'It takes less than {most}. You have {kw}' },
-  free: /*i18n*/ {
-    id: '{count, plural, one {# panel is on no string} other {# panels are on no string}}',
-  },
-  freeWhy: /*i18n*/ { id: '{count, plural, one {It makes no power} other {They make no power}}' },
-  cold: /*i18n*/ { id: 'We guess {temperature} for the coldest dawn' },
-  coldFar: /*i18n*/ { id: 'The nearest weather station is {km} away' },
-  coldNone: /*i18n*/ { id: 'No weather station is near' },
-  load: /*i18n*/ { id: 'The bill allows {load}. You have {kw}' },
-  loadWhy: /*i18n*/ { id: 'Ask for more, or use fewer panels' },
-  noBattery: /*i18n*/ { id: 'Nothing gives power at night' },
-  noBatteryWhy: /*i18n*/ { id: 'Add a battery, or say that there is a meter' },
-  smallBattery: /*i18n*/ { id: 'The battery is too small for this much sun' },
-  smallBatteryWhy: /*i18n*/ {
-    id: '{panels} of panels, {battery} of battery. What is not used or stored is lost',
-  },
-  shutOff: /*i18n*/ { id: 'Each panel needs a shut-off part here' },
-  shutOffWhy: /*i18n*/ { id: 'It goes under the panel, on the roof' },
-  transformer: /*i18n*/ { id: 'Above {kw} the line is high voltage' },
-  transformerWhy: /*i18n*/ {
-    id: 'A transformer stands between your boards and the line. An engineer draws it',
-  },
 } as const;
 
 /** Several strings of these kinds are one line of the list. */
@@ -154,6 +137,22 @@ const coldSaid = (t: T, { coldC, km }: OfKind<'cold_guess'>, say: WiringFigures)
     km === null ? t(SITE.coldNone) : t(SITE.coldFar, { km: say.km(km) }),
   );
 
+function stringSaid(
+  t: T,
+  { string, fault, short }: OfKind<'string'>,
+  say: WiringFigures,
+): FaultSaid {
+  const [title, line] = STRING[fault];
+  if (short === null || fault !== 'short_over') return pair(t(title, { string }), t(line));
+  return pair(
+    t(title, { string }),
+    t(short.guessed ? SHORT_GUESSED : line, {
+      gives: say.amps(short.givesA),
+      takes: say.amps(short.takesA),
+    }),
+  );
+}
+
 type Say = {
   readonly [Kind in WiringFault['kind']]: (
     t: T,
@@ -166,7 +165,7 @@ type Say = {
 
 /** The two lines of each kind. */
 const SAID: Say = {
-  string: (t, { string, fault }) => pair(t(STRING[fault][0], { string }), t(STRING[fault][1])),
+  string: (t, fault, _nth, say) => stringSaid(t, fault, say),
   gone: (t, { from }, nth) =>
     pair(t(from === 'wall' ? PLACE.gone : PLACE.goneRoof, { nth }), t(PLACE.goneWhy)),
   meter_gone: (t, { of, from }) => pair(wiringGoneSaid(t, of, from), t(PLACE.goneWhy)),
@@ -223,15 +222,23 @@ const SAID: Say = {
 
 const LIST = {
   title: /*i18n*/ { id: '{count, plural, one {# thing to look at} other {# things to look at}}' },
-  red: /*i18n*/ { id: 'Red holds Done. The others do not.' },
+  red: /*i18n*/ { id: 'Fix the red ones first. The others can wait.' },
   amber: /*i18n*/ { id: 'You can go on with these.' },
 } as const;
+
+/** An inverter by its maker and its model. */
+interface InverterToSay {
+  readonly brand: string;
+  readonly model: string;
+}
 
 /** A fault as a list shows it: every inverter has it, or so many strings or inverters in the same way. */
 export interface FaultToSay {
   readonly fault: WiringFault;
   readonly all: boolean;
   readonly many: number;
+  /** The inverter model it is about, where others have the same fault. */
+  readonly of: InverterToSay | null;
 }
 
 /** The number of the inverter it is about; 0: of none. */
@@ -242,12 +249,15 @@ function numberOf(fault: WiringFault): number {
 
 /** So many strings, inverters or combiner boxes with the same fault: one line that counts them. */
 function manySaid(t: T, fault: WiringFault, count: number, one: FaultSaid): FaultSaid {
-  if ('box' in fault) {
+  if ('box' in fault && fault.kind !== 'guessed') {
     const [title, line] = BOXES[fault.kind];
     return pair(t(title, { count }), line === null ? one.line : t(line));
   }
   if (fault.kind === 'loses' && fault.string === null) {
     return pair(t(CABLE.losesCombiners, { count }), one.line);
+  }
+  if (fault.kind === 'string' && fault.short?.guessed === true) {
+    return pair(t(SHORT_GUESSED_MANY.title, { count }), t(SHORT_GUESSED_MANY.line));
   }
   const like = fault.kind === 'string' ? fault.fault : fault.kind;
   if (!isLike(like)) return one;
@@ -258,7 +268,7 @@ function manySaid(t: T, fault: WiringFault, count: number, one: FaultSaid): Faul
 export function studioWiringFaultWords(t: T) {
   return {
     /** A fault in two lines; `count` inverters stand, so one alone is not numbered. */
-    said: ({ fault, all, many }: FaultToSay, count: number, say: WiringFigures): FaultSaid => {
+    said: ({ fault, all, many, of }: FaultToSay, count: number, say: WiringFigures): FaultSaid => {
       const nth = count === 1 ? 0 : numberOf(fault);
       // One function a kind: the fault's own kind picks the one that takes it.
       const line = SAID[fault.kind] as (
@@ -268,6 +278,9 @@ export function studioWiringFaultWords(t: T) {
         say: WiringFigures,
       ) => FaultSaid;
       const said = line(t, fault, nth, say);
+      if (fault.kind === 'guessed' && of !== null) {
+        return pair(t(LOAD.guessedOf, { inverter: `${of.brand} ${of.model}` }), said.line);
+      }
       const why = ALL_WHY[fault.kind];
       if (all) {
         return pair(

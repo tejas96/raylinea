@@ -1,10 +1,11 @@
+import { LEAK_GUARDS } from './device-sheets';
 import type { ChecksAsk, WiringCheck } from './wiring-check-kinds';
-import { dcBoxesOf, surgeInside } from './wiring-guards';
+import { acSurgeWaysOf, dcBoxesOf, leakBoardsOf, leakGuardOf, surgeInside } from './wiring-guards';
 import { surgeAskedOf } from './wiring-protect';
 
 type ChecksMade = NonNullable<ChecksAsk['made']>;
 
-/** The lines of *Checks* on what guards an inverter: its SPDs, its DC box and its DC isolators. */
+/** The lines of *Checks* on what guards the wiring: its SPDs, its DC boxes and isolators, and what opens on a leak. */
 
 /**
  * The panels' side. A DC box holds the isolator and the SPD, so an inverter with one has no line for its own
@@ -47,13 +48,27 @@ export function acSurgeCheck(
 ): WiringCheck {
   const asked = surgeAskedOf(worked);
   const specs = new Map(read.boxes.map(({ box, spec }) => [box.id, spec]));
-  const far = worked.boxes.filter(({ surgeAcBoth }) => surgeAcBoth);
-  const inside = far.every(({ box }) => surgeInside(specs.get(box)?.surgeAc, asked));
+  const { far, unknown } = acSurgeWaysOf(wiring, worked, rules.facts);
+  const boxes = worked.boxes.filter(({ box }) => far.has(box));
+  const inside = boxes.every(({ box }) => surgeInside(specs.get(box)?.surgeAc, asked));
+  const own = inside ? 'inside' : 'beside';
+  const farEnd = boxes.length === 0 ? 'board' : own;
   return {
     kind: 'surge_ac',
     type: asked,
     pastM: rules.facts.surge.bothEndsPastM,
     at: wiring.grid === 'none' ? 'board' : 'meter',
-    inverter: far.length === 0 ? null : inside ? 'inside' : 'beside',
+    inverter: far.size > 0 ? farEnd : null,
+    unknown,
   };
+}
+
+/** What opens on a leak to earth in the ACDBs, each kind once: an RCCB, and past its largest a relay. */
+export function leakChecks({ wiring, rules }: ChecksAsk): readonly WiringCheck[] {
+  const guards = new Set(
+    leakBoardsOf(wiring, rules.facts).map((from) => leakGuardOf(wiring, rules.facts, from)),
+  );
+  return LEAK_GUARDS.flatMap((guard) =>
+    guards.has(guard) ? [{ kind: 'leak', guard } as const] : [],
+  );
 }

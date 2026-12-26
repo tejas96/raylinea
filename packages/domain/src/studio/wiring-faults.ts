@@ -13,7 +13,7 @@ import type { StringWork, WiringWorked } from './wiring-protect';
 import { partList } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 import { panelKey } from './wiring-runs';
-import { STRING_FAULTS, stringVoltsOf } from './wiring-string-reads';
+import { STRING_FAULTS, type StringFault, stringHolds, stringVoltsOf } from './wiring-string-reads';
 import { supplyRefuses } from './wiring-supply';
 import { BOX_FRONT_M, onBoxesOf } from './wiring-things';
 
@@ -46,13 +46,13 @@ export interface FaultsAsk {
 
 function stringFaults({ read, lost }: FaultsAsk): readonly WiringFault[] {
   return read.strings.flatMap((each): readonly WiringFault[] => {
-    const { nth, panels, faults, string } = each;
+    const { nth, panels, faults, string, short } = each;
     const volts = stringVoltsOf(each);
     const [fault] = faults;
     return [
       ...(fault === undefined
         ? []
-        : [{ kind: 'string' as const, string: nth, fault, panels: panels.length, volts }]),
+        : [{ kind: 'string' as const, string: nth, fault, panels: panels.length, volts, short }]),
       ...(lost?.lost.includes(string.id) ? [{ kind: 'no_way' as const, string: nth }] : []),
     ];
   });
@@ -106,6 +106,8 @@ function placeFaults({ places, document }: FaultsAsk, load: BoxLoad): readonly W
   ];
 }
 
+const holds = (worst: StringFault | undefined): boolean => stringHolds(worst ?? null);
+
 /** What is wrong with what an inverter carries, and with how it joins the site's supply. */
 function loadFaults(
   { read, wiring, supply, rules }: FaultsAsk,
@@ -131,15 +133,24 @@ function loadFaults(
       return [{ kind: 'over_panels', box: nth, panelKw, mostKw: mostOnBox(spec, rules).sheetKw }];
     }
     if (percent === null || (percent >= from && percent <= to)) return [];
-    const big = percent < BIT_BIG_PERCENT ? 'too_big' : 'big';
-    return [{ kind: percent > to ? 'full' : big, box: nth, percent }];
+    if (percent > to) return [{ kind: 'full', box: nth, percent }];
+    // Its words say "it works": not while a string of it does not.
+    const stuck = read.strings.some(({ box, faults: [worst] }) => box === nth && holds(worst));
+    return stuck
+      ? []
+      : [{ kind: percent < BIT_BIG_PERCENT ? 'too_big' : 'big', box: nth, percent }];
   };
   return [
     ...(refused === null ? [] : [joins[refused]]),
     ...carries(),
     ...(guessed === undefined
       ? []
-      : [{ kind: 'guessed' as const, box: nth, amps: guessed.input.shortCircuitA }]),
+      : [
+          {
+            ...{ kind: 'guessed' as const, box: nth },
+            ...{ amps: guessed.input.shortCircuitA, limit: guessed.input.limit },
+          },
+        ]),
   ];
 }
 

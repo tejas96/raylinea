@@ -2,6 +2,7 @@
 import type { AloneView, OfferView } from '@raylinea/data/react';
 import { AllBatteries, batteryChoices, batteryKey, RoomNote } from './StudioWiringBattery';
 import { WiringChoices, type WiringFacts } from './StudioWiringCard';
+import { OfferOff } from './StudioWiringOfferOff';
 import { WiringAct, WiringNote } from './StudioWiringParts';
 import { inverterName } from './wiring-name';
 
@@ -41,13 +42,19 @@ export function AloneCard({
   const { battery, offer: said, bar, marks } = words.wiring;
   const { figures } = offer;
   const picked = offer.tiles.find((tile) => tile.picked);
-  const tiles = aloneChoices(alone, facts);
+  const { note, ...tiles } = aloneChoices(alone, facts);
   return (
     <WiringChoices
       facts={facts}
       part="alone"
       title={battery.alone.title}
       {...tiles}
+      note={
+        <>
+          <OfferOff {...{ facts, offer }} />
+          {note}
+        </>
+      }
       hint={
         figures === null || picked === undefined
           ? null

@@ -13,7 +13,14 @@ import type { WiringAirRead } from './wiring-air-read';
 import type { AloneView } from './wiring-battery-shown';
 import { faultShown } from './wiring-fault-shown';
 import { inverterNamed } from './wiring-inverter-name';
-import type { ModelRow, OfferFigures, OfferTile, OfferView, OfferWhy } from './wiring-offer-shown';
+import type {
+  ModelRow,
+  OfferFigures,
+  OfferTile,
+  OfferView,
+  OfferWhy,
+  OwnGoes,
+} from './wiring-offer-shown';
 import { footOfOffered } from './wiring-open-acts';
 
 /** The models a list has first: what stands of each, or `null` for one that is only offered. */
@@ -171,6 +178,7 @@ function eachOf(
 export function offerViewOf(input: {
   readonly panels: number;
   readonly off: number;
+  readonly own: OwnGoes | null;
   readonly over: boolean;
   readonly bare: boolean;
   readonly air: WiringAirRead;
@@ -182,10 +190,10 @@ export function offerViewOf(input: {
   /** The battery of a house no line comes to; `null` for any other. */
   readonly alone: AloneView | null;
 }): OfferView {
-  const { panels, off, over, bare, air, models, offer, works, phases, alone } = input;
+  const { panels, off, own, over, bare, air, models, offer, works, phases, alone } = input;
   const shown = models ?? [];
   const tiles = tilesOf(offer, shown);
-  const base = { panels, off, over, bare, tiles, all: models?.length ?? null };
+  const base = { panels, off, own, over, bare, tiles, all: models?.length ?? null };
   const wiring = offer.laid === null ? null : works;
   const { note, noteOpens } = noteBefore(wiring);
   const figures = figuresOf(wiring, phases);

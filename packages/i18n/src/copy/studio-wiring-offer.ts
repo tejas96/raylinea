@@ -20,6 +20,15 @@ const OFFER = {
   fewer: /*i18n*/ {
     id: '{count, plural, one {# panel comes off when you say yes. Undo puts it back.} other {# panels come off when you say yes. Undo puts them back.}}',
   },
+  /* What a person made themself that goes with those panels. */
+  ownString: /*i18n*/ { id: 'String {nth}, made by hand, goes' },
+  ownStrings: /*i18n*/ {
+    id: '{count, plural, other {The # strings you made by hand go}}',
+  },
+  ownLegs: /*i18n*/ {
+    id: '{count, plural, one {# line of legs, set by hand, goes} other {# lines of legs, set by hand, go}}',
+  },
+  ownSteel: /*i18n*/ { id: 'Steel that you changed by hand goes' },
   use: /*i18n*/ { id: 'Use this wiring' },
   /** Said once a first offer takes longer than a moment. */
   slow: /*i18n*/ { id: 'We are making the strings. A big site takes some seconds.' },
@@ -90,6 +99,10 @@ const RENEW = {
   keepGone: /*i18n*/ {
     id: '{count, plural, one {# of them goes with its inverter} other {# of them go with their inverters}}',
   },
+  /* Strings made by hand that do not work as they are. */
+  keepRed: /*i18n*/ {
+    id: '{count, plural, one {# of them does not work, so it is made new} other {# of them do not work, so they are made new}}',
+  },
   all: /*i18n*/ { id: 'Make all new' },
   allWhy: /*i18n*/ { id: 'Undo brings yours back' },
   newWiring: /*i18n*/ { id: 'New wiring' },
@@ -117,6 +130,33 @@ const batteriesSaid = (t: T, { count, kwh }: BatteriesSaid): TranslatedText =>
 const withBattery = (t: T, line: TranslatedText, batteries: BatteriesSaid): TranslatedText =>
   batteries.count === 0 ? line : sentencesOf(t, line, batteriesSaid(t, batteries));
 
+/** What of a person's own work an offer for fewer panels takes: each its own short sentence; `null` for none. */
+function ownSaid(t: T, { strings, legLines, batteries }: OwnToSay): TranslatedText | null {
+  const [only, ...more] = strings;
+  const said = [
+    ...(only === undefined
+      ? []
+      : [
+          more.length === 0
+            ? t(OFFER.ownString, { nth: only })
+            : t(OFFER.ownStrings, { count: strings.length }),
+        ]),
+    ...(legLines === null
+      ? []
+      : [legLines === 0 ? t(OFFER.ownSteel) : t(OFFER.ownLegs, { count: legLines })]),
+    ...(batteries.count === 0 ? [] : [batteriesSaid(t, batteries)]),
+  ];
+  const [first, ...rest] = said;
+  return first === undefined ? null : rest.reduce((all, next) => sentencesOf(t, all, next), first);
+}
+
+/** Their strings by their numbers, the lines of legs a hand set (0: other steel it changed), the batteries. */
+export interface OwnToSay {
+  readonly strings: readonly number[];
+  readonly legLines: number | null;
+  readonly batteries: BatteriesSaid;
+}
+
 export function studioWiringOfferWords(t: T) {
   return {
     title: (panels: number) => t(OFFER.title, { count: panels }),
@@ -130,6 +170,9 @@ export function studioWiringOfferWords(t: T) {
     heights: t(OFFER.heights),
     /** What an offer for fewer panels takes off, said before its yes. */
     fewer: (count: number) => t(OFFER.fewer, { count }),
+    /** What goes with them of a person's own work, named before the yes. */
+    own: (goes: OwnToSay) => ownSaid(t, goes),
+    goOn: t(RENEW.goOn),
     use: t(OFFER.use),
     /** `phase` `null`: nobody said which meter it is, and the press asks. */
     figures: (
@@ -173,10 +216,11 @@ export function studioWiringOfferWords(t: T) {
     renew: {
       title: (count: number) => t(RENEW.title, { count }),
       keep: (count: number) => t(RENEW.keep, { count }),
-      /** Each says it where a battery goes with its inverter; `gone`: the strings that go with theirs. */
-      keepWhy: (batteries: BatteriesSaid, gone: number) => {
+      /** Each says it where a battery goes with its inverter; `lost`: so many strings do not stay, and why. */
+      keepWhy: (batteries: BatteriesSaid, lost: number, why: 'red' | 'box') => {
         const line = t(RENEW.keepWhy);
-        const said = gone === 0 ? line : sentencesOf(t, line, t(RENEW.keepGone, { count: gone }));
+        const others = t(why === 'red' ? RENEW.keepRed : RENEW.keepGone, { count: lost });
+        const said = lost === 0 ? line : sentencesOf(t, line, others);
         return withBattery(t, said, batteries);
       },
       all: t(RENEW.all),

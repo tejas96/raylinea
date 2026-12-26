@@ -3,9 +3,12 @@ import {
   type LegBayRule,
   rowsTakenOf,
   type SteelLost,
+  type StringId,
   type StudioDocument,
+  steelHandsTakenBackOn,
   steelLostOf,
   steelWalksCoveredOf,
+  stringsTakenBackOn,
   type WalksCovered,
   type WiringLost,
   type WiringRules,
@@ -22,14 +25,30 @@ export interface SteelBayQuestion {
   readonly rule: LegBayRule;
 }
 
-/** Rows changed by hand that the card's yes gave up (*Keep the rows I changed* off): it asks of them no more. */
-export interface SteelRowsGiven {
+/**
+ * What a hand made that the card's yes gave up already, so nobody asks of it again: rows of steel (*Keep the
+ * rows I changed* off, or legs that a card named), and strings that a card named.
+ */
+export interface SteelWorkGiven {
   readonly kind: 'given';
   readonly rows: ReadonlySet<string>;
+  readonly strings: ReadonlySet<StringId>;
 }
 
+/** The design without what the yes gave up: it is neither kept nor asked of. */
+export const withoutGiven = (
+  document: StudioDocument,
+  given: SteelWorkGiven | null,
+): StudioDocument =>
+  given === null
+    ? document
+    : stringsTakenBackOn(
+        steelHandsTakenBackOn(document, (row) => given.rows.has(row)),
+        given.strings,
+      );
+
 /** What a step says of its own change: a question it asks of it, or what its yes gave up already. */
-export type SteelChangeSaid = SteelBayQuestion | SteelRowsGiven;
+export type SteelChangeSaid = SteelBayQuestion | SteelWorkGiven;
 
 /**
  * What a held change asks: steel a hand changed would go, glass now lies over a walkway (`failed`:

@@ -106,9 +106,11 @@ export interface FuseRule extends Sourced {
 export interface BreakerRule extends Sourced {
   readonly times: number;
   readonly sizesA: readonly number[];
-  /** The small kind up to this size, a moulded case above it. */
+  /** The small kind (MCB) up to this size, a moulded case (MCCB) above it. */
   readonly smallToA: number;
-  /** A switch stands beside the box where its breaker is farther than this. */
+  /** A moulded case up to this size, an air breaker (ACB) above it. */
+  readonly mouldedToA: number;
+  /** A switch stands beside the inverter where its breaker is farther than this, or out of sight. */
   readonly switchPastM: number;
 }
 
@@ -117,8 +119,12 @@ export interface SurgeRule extends Sourced {
   readonly bothEndsPastM: number;
 }
 
-/** The switch that opens on a leak to earth, on the AC side; `null` where the market asks for none. */
+/**
+ * The switch that opens on a leak to earth, on the AC side, where the inverter has none inside; `null` where
+ * the market asks for none.
+ */
 export interface LeakSwitchRule extends Sourced {
+  /** Only for releases that still print it: the inverter's manual gives the real one. */
   readonly mA: number;
 }
 

@@ -130,6 +130,7 @@ const shape = {
       times: times.default(D.breaker.times),
       sizesA: sizes.default([...D.breaker.sizesA]),
       smallToA: amps.default(D.breaker.smallToA),
+      mouldedToA: amps.default(D.breaker.mouldedToA),
       switchPastM: metres.default(D.breaker.switchPastM),
       source: source(D.breaker.source),
     })

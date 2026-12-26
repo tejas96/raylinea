@@ -2,7 +2,7 @@
 
 /* The card: as wide as the Panels step's, four frames in one row on a laptop. */
 .hg-panels-card.hg-steel-card {
-  inline-size: min(100%, calc(var(--sp-24) * 8.9));
+  inline-size: min(var(--hg-studio-wide), calc(var(--sp-24) * 8.9));
 }
 
 /* Its frames and its note scroll inside when the card is taller than its room (large text); the title

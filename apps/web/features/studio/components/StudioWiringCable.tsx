@@ -4,7 +4,7 @@ import { IconButton, Pressable, ShellGlyph } from '@raylinea/ui';
 import { useRef } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
 import { DoneButton, WiringCard, type WiringFacts } from './StudioWiringCard';
-import { StringDot } from './StudioWiringParts';
+import { StringDot, WiringNote } from './StudioWiringParts';
 
 /** The copper's radius in the picture, and the sheath round it. */
 const COPPER = { least: 4, grows: 2.6, most: 17, sheath: 5 } as const;
@@ -62,7 +62,7 @@ export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: C
   const { studio, words, say } = facts;
   const { moves, editable } = studio.wiring;
   const said = words.wiring.place.cable;
-  const { string, where, to, metres, lossPercent, sizes, bent, sized, of } = view;
+  const { string, where, to, metres, lossPercent, askPort, sizes, bent, sized, of } = view;
   const title = said.title(metres === null ? null : say.metres(metres));
   const lost = lossPercent === null ? null : say.percent(lossPercent);
   const way = to === null ? null : said.to(to, lost, say);
@@ -99,6 +99,9 @@ export function StudioWiringCable({ facts, view }: { facts: WiringFacts; view: C
         act: <DoneButton facts={facts} />,
       }}
     >
+      {askPort === null ? null : (
+        <WiringNote tone="amber" title={words.wiring.checks.port(askPort, say)} line={null} />
+      )}
       {sizes.length === 0 ? null : (
         <div
           ref={row}

@@ -32,7 +32,10 @@ function boxMarks({ boxes, hand }: WiringDrawn): readonly Laid[] {
   const middle = held[Math.floor((held.length - 1) / 2)];
   // A whole row in hand has one name: it goes as one.
   if (held.length > 1 && middle !== undefined) {
-    const named = held.map(({ id, nth, kw }) => ({ id, nth, kw }));
+    const named = held.map(({ id, nth, kw, pose }) => ({
+      ...{ id, nth, kw },
+      inside: pose.inside,
+    }));
     const { pose, tone } = middle;
     return [
       {
@@ -46,13 +49,14 @@ function boxMarks({ boxes, hand }: WiringDrawn): readonly Laid[] {
   }
   return (held.length > 0 ? held : boxes).map((box) => {
     const { id, nth, kw, tone, picked, pose } = box;
-    const said = { of: 'box' as const, boxes: [{ id, nth, kw }], all: boxes.length };
+    const { inside } = pose;
+    const said = { of: 'box' as const, boxes: [{ id, nth, kw, inside }], all: boxes.length };
     return {
       ...{ ...BARE, key: `box:${id}`, at: overCase(box), face: pose.middle, tone, picked },
       said: {
         ...said,
-        inside: pose.inside,
-        number: !pose.inside && boxes.length >= NUMBERS_FROM,
+        inside,
+        number: !inside && boxes.length >= NUMBERS_FROM,
         beside: false,
       },
     };

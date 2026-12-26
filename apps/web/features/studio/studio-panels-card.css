@@ -1,7 +1,7 @@
 /* The card that offers a layout: its pictures, how the roof holds the
    panels, how many, what they make and the yes. */
 .hg-panels-card[data-part="card"] {
-  inline-size: min(100%, calc(var(--sp-24) * 8.9));
+  inline-size: min(var(--hg-studio-wide), calc(var(--sp-24) * 8.9));
 }
 
 .hg-panels-card[data-part="card"][data-narrow="true"] {

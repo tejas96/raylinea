@@ -1,4 +1,5 @@
 import type { ModelLine, ModelRefusal, NoOffer, OfferPick } from '@raylinea/domain';
+import type { BatteriesGo } from './wiring-ask-shown';
 import type { AloneView } from './wiring-battery-shown';
 import type { InverterNamed } from './wiring-inverter-name';
 import type { FaultShown } from './wiring-parts-shown';
@@ -63,6 +64,15 @@ export type OfferState =
   /** No station is in reach: a person types the coldest dawn first. */
   | 'no_air';
 
+/** What a person made themself that goes with the yes to an offer for fewer panels: its card names it. */
+export interface OwnGoes {
+  /** Their strings by their numbers, from 1. */
+  readonly strings: readonly number[];
+  /** The lines of legs a hand set on rows that go, 0 for other steel it changed; `null` where none goes. */
+  readonly legLines: number | null;
+  readonly batteries: BatteriesGo;
+}
+
 export interface OfferView {
   readonly state: OfferState;
   /** What stands is of the ask before: the numbers are quiet and the yes waits. */
@@ -72,6 +82,8 @@ export interface OfferView {
   readonly panels: number;
   /** Panels that come off with the yes: an offer for fewer. */
   readonly off: number;
+  /** What a person made themself that goes with them; `null`: nothing. */
+  readonly own: OwnGoes | null;
   /** It stands over a wiring that stays until the yes. */
   readonly over: boolean;
   /** The panels were laid anew, and no string was left. */

@@ -81,6 +81,8 @@ const REMOVE = {
   shareOne: /*i18n*/ { id: 'Share it over' },
   shareMany: /*i18n*/ { id: 'Share over the others' },
   bigger: /*i18n*/ { id: 'Change to one {kw}' },
+  evenly: /*i18n*/ { id: 'Share evenly' },
+  evenlyWhy: /*i18n*/ { id: 'It has no string. Share the panels over all inverters' },
 } as const;
 
 /** Why the panels of one inverter stand in amber or red, in the least words, under its picture. */
@@ -161,6 +163,9 @@ export function studioWiringBoxesWords(t: T) {
       away: t(REMOVE.away),
       shareIt: (others: number) => t(others === 1 ? REMOVE.shareOne : REMOVE.shareMany),
       bigger: (kw: string) => t(REMOVE.bigger, { kw }),
+      /** Of one with no string: it stays, and the panels are shared over all of them. */
+      evenly: t(REMOVE.evenly),
+      evenlyWhy: t(REMOVE.evenlyWhy),
     },
   };
 }

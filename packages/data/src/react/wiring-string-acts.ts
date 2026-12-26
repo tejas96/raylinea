@@ -1,4 +1,5 @@
 import {
+  emptyFilled,
   endsSwapped,
   freeJoined,
   type GroundUnderRow,
@@ -90,12 +91,12 @@ export function wiringStringActs(
   };
 }
 
-/** *Leave it*, *Join it* and *Take it away* for the panels on no string. */
+/** *Leave it*, *Join it*, *Use inverter 2* and *Take it away* for the panels on no string. */
 export function freeActs(
   acts: WiringActs,
   free: readonly PanelAt[],
   groundUnder: GroundUnderRow,
-): Readonly<Record<'join' | 'leave' | 'away', () => void>> {
+): Readonly<Record<'join' | 'empty' | 'leave' | 'away', () => void>> {
   const { commit, dispatch, rules } = acts;
   const done = (changed: boolean) => {
     if (changed) dispatch({ type: 'close' });
@@ -106,6 +107,13 @@ export function freeActs(
         wiringChange(
           acts,
           (wiring, document) => freeJoined(document, wiring, free, rules)?.wiring ?? null,
+        ),
+      ),
+    empty: () =>
+      done(
+        wiringChange(
+          acts,
+          (wiring, document) => emptyFilled(document, wiring, free, rules)?.wiring ?? null,
         ),
       ),
     leave: () =>

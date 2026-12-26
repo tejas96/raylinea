@@ -270,6 +270,7 @@ export {
 export type * from './wiring-ask-shown';
 export type * from './wiring-battery-shown';
 export type * from './wiring-boards-shown';
+export type * from './wiring-checks-shown';
 export type * from './wiring-drawn';
 export type { InverterNamed } from './wiring-inverter-name';
 export * from './wiring-look-at';

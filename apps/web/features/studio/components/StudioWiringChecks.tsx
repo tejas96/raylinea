@@ -1,18 +1,19 @@
 'use client';
-import type { CheckRow, FaultRow } from '@raylinea/data/react';
+import type { ChecksView } from '@raylinea/data/react';
 import type { EarthWork, WiringCheck } from '@raylinea/domain';
 import { Button, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
-import { WiringCard, WiringChoices, type WiringFacts } from './StudioWiringCard';
-import { WiringRow } from './StudioWiringParts';
+import { WiringCard, WiringChoices, type WiringFacts, WiringFailed } from './StudioWiringCard';
+import { WiringNote, WiringRow } from './StudioWiringParts';
 
 /** What each check is about. */
 const CHECK_GLYPH: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
   cold: 'snowflake',
   volts: 'bolt',
   input: 'inverter',
+  small: 'inverter',
   parts: 'box',
   fuse: 'bolt',
   dc_cable: 'cable',
@@ -58,12 +59,7 @@ const lead = (glyph: ShellGlyphName): ReactNode => (
 );
 const onward = <ShellGlyph name="chevron-right" size="sm" tone="current" />;
 
-interface FaultFacts {
-  readonly facts: WiringFacts;
-  readonly faults: readonly FaultRow[];
-  /** So many inverters stand, so one alone is not numbered. */
-  readonly count: number;
-}
+type FaultFacts = { readonly facts: WiringFacts } & Pick<ChecksView, 'faults' | 'count'>;
 
 /** Each fault as a row; a press leads to where a person puts it right. */
 function Faults({ faults, facts, count }: FaultFacts) {
@@ -86,9 +82,7 @@ function Faults({ faults, facts, count }: FaultFacts) {
   });
 }
 
-interface ChecksFacts extends FaultFacts {
-  readonly checks: readonly CheckRow[];
-}
+type ChecksFacts = FaultFacts & Pick<ChecksView, 'checks'>;
 
 /** Each check as a row; a press leads to where its number is changed. */
 function Checks({ checks, facts }: Pick<ChecksFacts, 'checks' | 'facts'>) {
@@ -131,8 +125,19 @@ export function StudioWiringFaults({ checks, ...props }: ChecksFacts) {
   );
 }
 
+/** The list is short while its cables are worked out, or could not be: it says so. */
+function Waits({ facts, waits }: { facts: WiringFacts; waits: ChecksView['waits'] }) {
+  if (waits === null) return null;
+  if (waits === 'failed') return <WiringFailed facts={facts} />;
+  return <WiringNote tone="info" title={facts.words.wiring.checks.coming} line={null} />;
+}
+
 /** Each number an engineer looks at, with where it is from (`E24`): what is wrong first, the earth last. */
-export function StudioWiringChecks({ checks, ...props }: ChecksFacts) {
+export function StudioWiringChecks({
+  checks,
+  waits,
+  ...props
+}: ChecksFacts & Pick<ChecksView, 'waits'>) {
   const { facts } = props;
   const { words, studio } = facts;
   const said = words.wiring.checks;
@@ -147,6 +152,7 @@ export function StudioWiringChecks({ checks, ...props }: ChecksFacts) {
       onClose={studio.wiring.moves.close}
       foot={{ hint: said.foot }}
     >
+      <Waits {...{ facts, waits }} />
       <ul className="hg-wiring-list" data-columns>
         <Faults {...props} />
         <Checks checks={checks} facts={facts} />

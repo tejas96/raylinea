@@ -1,7 +1,7 @@
 import type { FormatPack } from '../format/pack';
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import type { PanelFacts, PanelRow } from './panels';
-import type { InverterFacts, WiringAir } from './wiring';
+import type { FactPath, InverterFacts, WiringAir } from './wiring';
 
 /**
  * How many panels a string may have, and how many strings an input takes. A panel gives the most volts at the coldest dawn and the least on the hottest day: too many
@@ -146,6 +146,8 @@ export interface InverterInput {
   readonly strings: number;
   readonly maxA: number;
   readonly shortCircuitA: number;
+  /** The fact of the datasheet that says it. */
+  readonly limit: FactPath;
   /** The datasheet gives no short-circuit limit: it is taken from the current one. */
   readonly guessed: boolean;
 }
@@ -159,11 +161,15 @@ export function inverterInputsOf(
   { facts }: WiringRules,
 ): readonly InverterInput[] {
   if (mppt == null) return [];
-  const inputOf = (from: {
-    readonly stringsPerMppt: number;
-    readonly maxCurrentA: number;
-    readonly maxShortCircuitA?: number;
-  }): InverterInput => ({
+  const inputOf = (
+    from: {
+      readonly stringsPerMppt: number;
+      readonly maxCurrentA: number;
+      readonly maxShortCircuitA?: number;
+    },
+    limit: FactPath,
+  ): InverterInput => ({
+    limit,
     strings: from.stringsPerMppt,
     maxA: from.maxCurrentA,
     shortCircuitA: from.maxShortCircuitA ?? from.maxCurrentA * facts.strings.shortCircuitTimes,
@@ -171,8 +177,10 @@ export function inverterInputsOf(
   });
   const small = Math.min(smallInputs?.count ?? 0, mppt.count);
   return [
-    ...Array.from({ length: mppt.count - small }, () => inputOf(mppt)),
-    ...(smallInputs == null ? [] : Array.from({ length: small }, () => inputOf(smallInputs))),
+    ...Array.from({ length: mppt.count - small }, () => inputOf(mppt, 'mppt.maxShortCircuitA')),
+    ...(smallInputs == null
+      ? []
+      : Array.from({ length: small }, () => inputOf(smallInputs, 'smallInputs.maxShortCircuitA'))),
   ];
 }
 

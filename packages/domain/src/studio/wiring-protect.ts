@@ -4,7 +4,8 @@ import type { SurgeAsked } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { PanelFacts } from './panels';
 import { rodsOf } from './panels-safety';
-import type { StudioWiring } from './wiring';
+import { between } from './roof-shape';
+import type { StudioWiring, WirePlace } from './wiring';
 import {
   type CablePick,
   type CableWork,
@@ -23,6 +24,7 @@ import { type CombinerWork, combinersWorked } from './wiring-protect-combiner';
 import { caseEarthMm2, type EarthWork, earthWorked } from './wiring-protect-earth';
 import { type CableState, type GridPart, gridPartsOf, SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
+import { turnBetween } from './wiring-site';
 import type { StringRead } from './wiring-string-reads';
 
 /**
@@ -53,15 +55,13 @@ export interface BoxWork {
   readonly nth: number;
   /** What its whole way to where solar joins loses, in percent. */
   readonly lossPercent: number;
-  readonly acWayM: number;
-  /** Surge parts at both ends of its panels' way, and of its way to the grid. */
+  /** Surge parts at both ends of its panels' way. */
   readonly surgeDcBoth: boolean;
-  readonly surgeAcBoth: boolean;
   /** A switch of its own for the panels' side: its datasheet names none inside. */
   readonly dcSwitch: boolean;
   /** One more where the cable enters the house. */
   readonly insideSwitch: boolean;
-  /** Its breaker stands too far to be a switch for it. */
+  /** Its breaker stands out of sight or too far, so it is no switch for it. */
   readonly acSwitch: boolean;
   /** Its own earth wire. */
   readonly earthMm2: number;
@@ -193,28 +193,40 @@ function stringsWorked(
   });
 }
 
+/** Two things on walls that look the same way to within this are taken as on one wall. */
+const ONE_WALL_DEG = 10;
+
+/** Whether a person at one place sees and reaches the other: on one wall, roof or ground, and not far. */
+function atHand(from: WirePlace, to: WirePlace, mostM: number): boolean {
+  if (from.on !== to.on) return false;
+  if (from.on === 'roof' && to.on === 'roof' && from.roof !== to.roof) return false;
+  const walls = 'upM' in from && 'upM' in to;
+  if (walls && turnBetween(from.faceDeg, to.faceDeg) > ONE_WALL_DEG) return false;
+  // Not by the cable: that goes down from one case and up to the next.
+  const higherM = walls ? to.upM - from.upM : 0;
+  return Math.hypot(between(from.at, to.at), higherM) <= mostM;
+}
+
 /** What stands with one inverter, once its cables are known. */
 function boxWorked(
   { box, nth, spec, strings }: BoxLoad,
   worked: readonly StringWork[],
   grid: readonly GridPart[],
+  board: WirePlace | null,
   facts: WiringMarketFacts,
 ): BoxWork {
   const way = grid.filter(({ from }) => from.includes(box.id));
   const toBoard = way.find(({ goes }) => goes === 'to_board');
-  const acWayM = way.reduce((sum, { metres }) => sum + metres / SPARE_TIMES, 0);
   const mine = worked.filter((each) => strings.includes(each.nth));
   const { bothEndsPastM } = facts.surge;
   return {
     box: box.id,
     nth,
-    acWayM,
     lossPercent: way.reduce((sum, part) => sum + part.lossPercent, 0),
     surgeDcBoth: mine.some(({ wayM }) => wayM > bothEndsPastM),
-    surgeAcBoth: acWayM > bothEndsPastM,
     dcSwitch: spec?.dcSwitch !== 'yes',
     insideSwitch: box.place.on === 'inside',
-    acSwitch: (toBoard?.metres ?? 0) / SPARE_TIMES > facts.breaker.switchPastM,
+    acSwitch: board !== null && !atHand(box.place, board, facts.breaker.switchPastM),
     earthMm2: caseEarthMm2(toBoard?.pick.mm2, facts.earth),
   };
 }
@@ -240,7 +252,10 @@ export function wiringWorkedOf(
   const picks = [...grid, ...batteries, ...combiners];
   return {
     ...{ strings, grid, rod, combiners, batteries, earthMm2 },
-    boxes: read.boxes.map((load) => boxWorked(load, strings, grid, facts)),
+    boxes: read.boxes.map((load) => {
+      const board = cables.stands.boards.find(({ from }) => from.includes(load.box.id));
+      return boxWorked(load, strings, grid, board?.place ?? null, facts);
+    }),
     earth: earthWorked(cables.earth, earthMm2, picks, facts.earth),
   };
 }

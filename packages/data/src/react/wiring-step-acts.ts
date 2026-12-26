@@ -12,9 +12,11 @@ import {
   stringAlone,
   type WiringFoot,
 } from '@raylinea/domain';
+import type { SteelWorkGiven } from './steel-held-ask';
 import type { useSupplySave } from './use-supply-save';
 import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringShare } from './use-wiring-share';
+import type { WiringWorks } from './use-wiring-works';
 import { handTaken } from './wiring-bar-view';
 import { type WiringActs, wiringChange } from './wiring-now';
 import type { ModelRow } from './wiring-offer-shown';
@@ -58,14 +60,16 @@ function staysAsIs(row: ModelRow, one: BoxId | null, wiring: StudioWiring | null
 
 /**
  * The acts of the offer and of a new share of the roof. Strings a person made themself are
- * never taken by one in silence: the act waits while a card asks which stay (`renew`), or for an offer with
- * fewer panels, whether they go.
+ * never taken by one in silence: the act waits while a card asks which stay (`renew`), and an offer with
+ * fewer panels names those that go.
  */
 export function wiringStepActs(input: {
   readonly acts: WiringActs;
   readonly document: StudioDocument | null;
   /** The design an offer for fewer panels leaves; `null`: every panel stays. */
   readonly fewer: StudioDocument | null;
+  /** What its card named of a person's own work, which goes with the yes. */
+  readonly given: SteelWorkGiven;
   /** The offer a yes saves; `null` while it is worked out. */
   readonly laid: StudioWiring | null;
   readonly offering: boolean;
@@ -76,6 +80,8 @@ export function wiringStepActs(input: {
   readonly foot: WiringFootShown | null;
   /** The same part as the step holds it: × closes it. */
   readonly top: WiringFoot | null;
+  /** The wiring on the screen. */
+  readonly works: WiringWorks | null;
   /** What *Try again* reads once more: each that failed. */
   readonly again: readonly ((() => void) | null)[];
   readonly letGo: () => void;
@@ -84,14 +90,16 @@ export function wiringStepActs(input: {
   const { dispatch, commit, state, rules } = acts;
   const wiring = document?.wiring ?? null;
   const boxes = wiring?.boxes ?? [];
+  const anew = () => {
+    // *Try again* is of the offer from here on, not of a share that failed before it.
+    share.forget();
+    dispatch({ type: 'renew' });
+  };
   const run = (then: RenewFor, stays: readonly StringId[]) => {
     // A new offer keeps nothing; with strings that stay, the inverters stay too.
-    if (then.to === 'fewer' || (then.to === 'offer' && stays.length === 0)) {
-      // *Try again* is of the offer from here on, not of a share that failed before it.
-      share.forget();
-      dispatch({ type: 'renew' });
-      if (then.to === 'fewer') dispatch({ type: 'fewer', panels: then.panels });
-      else if (then.onMeter) dispatch({ type: 'off_grid', offGrid: false });
+    if (then.to === 'offer' && stays.length === 0) {
+      anew();
+      if (then.onMeter) dispatch({ type: 'off_grid', offGrid: false });
     } else share.run(then.to === 'offer' ? { to: 'share' } : then, stays);
   };
   const asked = (then: RenewFor) => {
@@ -101,10 +109,10 @@ export function wiringStepActs(input: {
   };
   const model = (key: string, count: number, one: BoxId | null) =>
     asked({ to: 'model', key, count, one });
-  /** An offer that leaves panels off the roof: of the one that stands, its strings are asked about already. */
+  /** An offer that leaves panels off the roof: its card names what goes of a person's own, before its yes. */
   const fewerThan = (panels: number) => {
-    if (offering) dispatch({ type: 'fewer', panels });
-    else asked({ to: 'fewer', panels });
+    if (!offering) anew();
+    dispatch({ type: 'fewer', panels });
   };
   const over = state.feet.at(-1);
   /** Another model of the list for the whole roof, or for one inverter of several. */
@@ -125,16 +133,22 @@ export function wiringStepActs(input: {
   };
   return {
     choose: () => dispatch({ type: 'choose' }),
-    renew: () => asked({ to: 'offer' }),
+    renew: () => {
+      // The list of strings says it where nothing came of it; the card of one string does not.
+      if (foot?.kind === 'string') dispatch({ type: 'open', foot: { kind: 'strings' } });
+      asked({ to: 'offer' });
+    },
     closeOffer: () => dispatch({ type: 'offer_closed' }),
     pick: (pick) => dispatch({ type: 'pick', pick }),
     use: () => {
       if (laid === null) return;
-      const done = commit((now) =>
-        // The offer is of the design it was made on: a change since then makes a new one first.
-        now.panels !== document?.panels || now.wiring !== document?.wiring
-          ? now
-          : { ...now, ...(fewer === null ? {} : { ...fewer }), wiring: laid },
+      const done = commit(
+        (now) =>
+          // The offer is of the design it was made on: a change since then makes a new one first.
+          now.panels !== document?.panels || now.wiring !== document?.wiring
+            ? now
+            : { ...now, ...(fewer === null ? {} : { ...fewer }), wiring: laid },
+        input.given,
       );
       if (done) dispatch({ type: 'taken' });
     },
@@ -169,7 +183,11 @@ export function wiringStepActs(input: {
       asked({ to: 'count', count });
     },
     keepSize: (key) => model(key, boxes.length, null),
-    shareEvenly: () => asked({ to: 'share' }),
+    shareEvenly: () => {
+      // The card of all inverters waits for it and says what came of it.
+      if (foot?.kind === 'remove') dispatch({ type: 'open', foot: { kind: 'boxes' } });
+      asked({ to: 'share' });
+    },
     model: (key) => {
       if (foot?.kind !== 'models' || over?.kind !== 'models') return;
       const row = foot.models?.find((each) => each.key === key);
@@ -240,7 +258,7 @@ export function wiringStepActs(input: {
     renewKeep: (keep) => {
       if (over?.kind !== 'renew') return;
       dispatch({ type: 'close' });
-      run(over.then, keep ? handStaying(wiring, over.then) : []);
+      run(over.then, keep ? handStaying(wiring, over.then, input.works?.read ?? null) : []);
     },
     leave: () => {
       letGo();

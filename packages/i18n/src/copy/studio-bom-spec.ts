@@ -1,5 +1,12 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { BomBreaker, BomSpec, CableMetal, SteelCoat, SurgeAsked } from '@raylinea/domain';
+import type {
+  BomBreaker,
+  BomSpec,
+  CableMetal,
+  LeakGuard,
+  SteelCoat,
+  SurgeAsked,
+} from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
 import type { StudioSteelWords } from './studio-steel';
@@ -26,6 +33,8 @@ const SPEC = {
   switch: /*i18n*/ { id: '{amps} isolator' },
   out: /*i18n*/ { id: 'main {breaker}' },
   poles: /*i18n*/ { id: '{poles}-pole' },
+  rccb: /*i18n*/ { id: 'RCCB if the inverter has none inside (size: its manual)' },
+  relay: /*i18n*/ { id: 'earth leakage relay (an engineer sets it)' },
   weight: /*i18n*/ { id: '{kg} each. Not checked against wind lift' },
   bag: /*i18n*/ { id: '{kg} bag, under each block' },
   copper: /*i18n*/ { id: 'Copper' },
@@ -47,6 +56,7 @@ const SURGE_AT = {
   inverter: SPEC.atInverter,
   meter: SPEC.atMeter,
 } as const;
+const LEAK: Readonly<Record<LeakGuard, MessageRef>> = { rccb: SPEC.rccb, relay: SPEC.relay };
 const COAT: Readonly<Record<SteelCoat, string>> = { hot_dip: 'HDG', zam: 'ZAM' };
 
 /** How the BOM gets its figures: in the reader's own format, each with its unit, which is never translated. */
@@ -54,7 +64,7 @@ export interface BomFigures {
   readonly number: (value: number) => string;
   readonly of: (
     value: number,
-    unit: 'W' | 'V' | 'A' | 'mA' | 'kW' | 'kWh' | 'kg' | 'm',
+    unit: 'W' | 'V' | 'A' | 'kW' | 'kWh' | 'kg' | 'm',
     digits?: number,
   ) => string;
   readonly names: MarketNames;
@@ -134,10 +144,10 @@ const FACTS: {
     spdSaid(surge),
     known(switchA, (each) => t(SPEC.switch, { amps: say.of(each, 'A') })),
   ],
-  acdb: (t, { breakers, out, leakMa, surge }, say) => [
+  acdb: (t, { breakers, out, leak, surge }, say) => [
     ...breakers.map((each) => breakerSaid(each, say)),
     known(out, (each) => t(SPEC.out, { breaker: breakerSaid(each, say) })),
-    known(leakMa, (each) => `RCCB ${say.of(each, 'mA')}`),
+    known(leak, (each) => t(LEAK[each])),
     spdSaid(surge),
   ],
   switch: (t, { amps, poles }, say) => [

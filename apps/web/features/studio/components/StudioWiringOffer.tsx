@@ -7,6 +7,7 @@ import { StudioPanelsNotice } from './StudioPanelsNotice';
 import { AloneCard } from './StudioWiringAlone';
 import { WiringCard, type WiringFacts } from './StudioWiringCard';
 import { NoneFits, noticeOf, type OfferFacts } from './StudioWiringNone';
+import { OfferOff } from './StudioWiringOfferOff';
 import { InverterArt, WiringNote } from './StudioWiringParts';
 import { StudioWiringFew } from './StudioWiringSmall';
 import { stringsAndLines } from './StudioWiringStrings';
@@ -212,7 +213,7 @@ function OfferCard(props: OfferFacts) {
         ),
       }}
     >
-      {offer.off > 0 ? <WiringNote tone="info" title={said.fewer(offer.off)} line={null} /> : null}
+      <OfferOff facts={facts} offer={offer} />
       {offer.off === 0 && offer.bare ? (
         <WiringNote tone="info" title={said.bare} line={null} />
       ) : null}

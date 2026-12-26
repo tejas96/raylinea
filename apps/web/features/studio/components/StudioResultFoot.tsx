@@ -14,7 +14,7 @@ export function StudioResultFoot({
   phone,
   footRef: given,
 }: {
-  studio: Pick<StudioScreen, 'result' | 'canUndo' | 'moves' | 'editing'>;
+  studio: Pick<StudioScreen, 'result' | 'canUndo' | 'moves' | 'editing' | 'units'>;
   words: StudioCanvasWords;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
@@ -28,5 +28,6 @@ export function StudioResultFoot({
   if (list === null) return null;
   const undo = footUndoOf(studio, words.undo, studio.editing.kind === 'editor');
   const tools = undo === null ? null : { undo, onRedo: studio.moves.redo };
-  return <StudioBomWindow {...{ list, moves, acts, tools, words, phone, footRef }} />;
+  const { units } = studio;
+  return <StudioBomWindow {...{ list, moves, acts, tools, words, units, phone, footRef }} />;
 }

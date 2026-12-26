@@ -44,23 +44,55 @@ export const unitsUnder = (
 export const unitsOf = (spec: Pick<SmallFacts, 'panels'>, runs: readonly PanelRun[]): number =>
   unitsUnder(spec, panelsOfRuns(runs));
 
-/** Whether a panel works on a small inverter: its power, its amps, and its volts on the coldest dawn. */
-export function smallTakes(
+/** A panel on a small inverter: its volts on the coldest dawn and its short-circuit amps, beside the most it takes. */
+export interface SmallFit {
+  readonly coldV: number;
+  readonly shortA: number;
+  /** `null` while the inverter's datasheet does not say. */
+  readonly mostV: number | null;
+  readonly mostShortA: number | null;
+  /** What of the panel does not suit it; `null`: it works. */
+  readonly over: 'volts' | 'short' | 'power' | null;
+}
+
+/** `null` while the panel's datasheet does not say its power, its volts or its amps. */
+export function smallFitOf(
   spec: SmallFacts,
   panel: PanelFacts,
   hold: PanelRow['hold'],
   air: Pick<WiringAir, 'coldC' | 'hotC'>,
   rules: WiringRules,
-): boolean {
-  const { watt, iscA } = panel;
+): SmallFit | null {
+  const { watt, iscA: shortA } = panel;
   const volts = panelVoltsOf(panel, hold, air, rules);
-  if (watt === null || iscA === null || volts === null) return false;
-  return (
-    watt >= (spec.minPanelW ?? 0) &&
-    watt <= (spec.maxPanelW ?? Number.POSITIVE_INFINITY) &&
-    volts.coldV <= (spec.maxDcV ?? Number.POSITIVE_INFINITY) &&
-    iscA <= (spec.maxShortCircuitA ?? Number.POSITIVE_INFINITY)
+  if (watt === null || shortA === null || volts === null) return null;
+  const { coldV } = volts;
+  const [mostV, mostShortA] = [spec.maxDcV ?? null, spec.maxShortCircuitA ?? null];
+  const fit = { coldV, shortA, mostV, mostShortA };
+  if (coldV > (mostV ?? Number.POSITIVE_INFINITY)) return { ...fit, over: 'volts' };
+  if (shortA > (mostShortA ?? Number.POSITIVE_INFINITY)) return { ...fit, over: 'short' };
+  const suits =
+    watt >= (spec.minPanelW ?? 0) && watt <= (spec.maxPanelW ?? Number.POSITIVE_INFINITY);
+  return { ...fit, over: suits ? null : 'power' };
+}
+
+/** How much of what a small inverter takes a panel uses: the nearer of its two limits. */
+const smallShare = ({ coldV, shortA, mostV, mostShortA }: SmallFit): number =>
+  Math.max(
+    coldV / (mostV ?? Number.POSITIVE_INFINITY),
+    shortA / (mostShortA ?? Number.POSITIVE_INFINITY),
   );
+
+/** The one to look at first: one that does not work, one with a limit nobody says, then the nearest to a limit. */
+export function smallFirst(fits: readonly SmallFit[]): SmallFit | null {
+  const rank = ({ over, mostV, mostShortA }: SmallFit) => {
+    if (over !== null) return 2;
+    return mostV === null || mostShortA === null ? 1 : 0;
+  };
+  const [first = null] = [...fits].sort(
+    (a, b) => rank(b) - rank(a) || smallShare(b) - smallShare(a),
+  );
+  return first;
 }
 
 /** An AC line of small inverters, with the model under its panels and its phase. */

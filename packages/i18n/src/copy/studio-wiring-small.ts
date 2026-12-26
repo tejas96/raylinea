@@ -28,6 +28,7 @@ const SMALL = {
     id: '{count, plural, one {A string needs # panel or more here} other {A string needs # panels or more here}}',
   },
   line: /*i18n*/ { id: 'Line {nth}' },
+  lineOnPhase: /*i18n*/ { id: 'Line {nth}, on phase {phase, number}' },
   lineMost: /*i18n*/ {
     id: '{count, plural, one {# panel is the most here} other {# panels are the most here}}',
   },
@@ -71,7 +72,9 @@ export function studioWiringSmallWords(t: T) {
     big: (count: number) => t(SMALL.big, { count }),
     more: t(SMALL.more),
     moreWhy: (count: number) => t(SMALL.moreWhy, { count }),
-    line: (nth: number) => t(SMALL.line, { nth }),
+    /** `phase`: of a 3-phase meter; `null` for a line on all of them. */
+    line: (nth: number, phase: number | null) =>
+      phase === null ? t(SMALL.line, { nth }) : t(SMALL.lineOnPhase, { nth, phase }),
     lineMost: (count: number) => t(SMALL.lineMost, { count }),
   };
 }

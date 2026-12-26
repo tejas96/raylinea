@@ -49,7 +49,7 @@ const NOTE = {
   phasesWhy: /*i18n*/ { id: 'Look at the meter, then tell us here' },
   noRule: /*i18n*/ { id: 'We know no volt limit for this country' },
   noRuleWhy: /*i18n*/ { id: 'We use what the inverter and the panels take. Ask your engineer' },
-  heat: /*i18n*/ { id: 'Panel in the heat: we guess {percent} a degree' },
+  heat: /*i18n*/ { id: 'Panel in the heat: we guess {number} % a degree' },
   volts: /*i18n*/ { id: 'Panel: we guess {volts} V at most' },
   sheet: /*i18n*/ { id: 'Its datasheet does not say it' },
   combiners: /*i18n*/ {
@@ -64,6 +64,7 @@ const NOTE = {
   batteryFuseIn: /*i18n*/ { id: 'Its fuse is inside the battery. {amps} flow' },
   batteryFuseNone: /*i18n*/ { id: 'No fuse is big enough for {amps}. An engineer splits it' },
   batteryGuess: /*i18n*/ { id: 'We worked the current out from its kW' },
+  batteryPort: /*i18n*/ { id: 'Check that the battery port of the inverter takes {size}' },
   batteryPlace: /*i18n*/ { id: 'Where the battery never stands' },
   batteryPlaceWhy: /*i18n*/ {
     id: 'In a bedroom or living room, under the stairs or on the way out',
@@ -115,6 +116,10 @@ export function sizesSaid(t: T, picks: readonly CablePick[], say: WiringFigures)
   return assembled(said.join(', '));
 }
 
+/** No datasheet of ours says how thick a cable an inverter's battery port takes. */
+export const portAsked = (t: T, pick: CablePick, say: WiringFigures): TranslatedText =>
+  t(NOTE.batteryPort, { size: sizesSaid(t, [pick], say) });
+
 type NoteOf<Kind extends WiringCheck['kind']> = WiringCheck & { readonly kind: Kind };
 interface Note {
   readonly title: TranslatedText;
@@ -133,7 +138,7 @@ export const CHECK_NOTES = {
   panel_guess: (t: T, { of, value }: NoteOf<'panel_guess'>, say: WiringFigures): Note => ({
     title:
       of === 'heat'
-        ? t(NOTE.heat, { percent: say.percent(value) })
+        ? t(NOTE.heat, { number: say.number(value) })
         : t(NOTE.volts, { volts: say.number(value) }),
     line: t(NOTE.sheet),
   }),
@@ -153,7 +158,7 @@ export const CHECK_NOTES = {
         : t(NOTE.combinersWhy, { amps: say.amps(switchA), size: sizesSaid(t, picks, say) }),
   }),
   battery_cable: (t: T, check: NoteOf<'battery_cable'>, say: WiringFigures): Note => {
-    const { fuseA, guessed, pick, lossPercent } = check;
+    const { fuseA, guessed, pick, lossPercent, askPort } = check;
     const amps = say.amps(check.amps);
     const size = sizesSaid(t, [pick], say);
     const fuse =
@@ -164,7 +169,10 @@ export const CHECK_NOTES = {
           : t(NOTE.batteryFuse, { fuse: say.amps(fuseA), amps });
     return {
       title: t(NOTE.battery, { size, percent: say.percent(lossPercent) }),
-      line: guessed ? sentencesOf(t, fuse, t(NOTE.batteryGuess)) : fuse,
+      line: [
+        ...(askPort ? [portAsked(t, pick, say)] : []),
+        ...(guessed ? [t(NOTE.batteryGuess)] : []),
+      ].reduce((all, next) => sentencesOf(t, all, next), fuse),
     };
   },
   battery_place: (t: T, { air }: NoteOf<'battery_place'>): Note => ({

@@ -17,7 +17,7 @@ function StringLine({ row, facts }: { row: StringRow; facts: WiringFacts }) {
   const { say } = facts;
   const { string, small } = facts.words.wiring;
   const { tone, where } = row;
-  const at = where === null ? small.line(row.nth) : string.where(where.box, where.input);
+  const at = where === null ? small.line(row.nth, row.phase) : string.where(where.box, where.input);
   return (
     <WiringRow
       lead={<StringDot nth={row.nth} size="lg" />}
@@ -123,6 +123,7 @@ export function StudioWiringRenew({
   facts,
   strings,
   stay,
+  lost,
   batteries,
 }: { facts: WiringFacts } & RenewView) {
   const { moves } = facts.studio.wiring;
@@ -158,7 +159,7 @@ export function StudioWiringRenew({
     {
       key: 'keep',
       title: renew.keep(stay.length),
-      line: renew.keepWhy(batteriesSaid(batteries.keep, facts), own - stay.length),
+      line: renew.keepWhy(batteriesSaid(batteries.keep, facts), own - stay.length, lost),
       art: <StringDots strings={stay} />,
     },
     { key: 'all', title: renew.all, line: renew.allWhy(all) },
@@ -175,15 +176,23 @@ export function StudioWiringRenew({
   );
 }
 
-type FreeWay = 'join' | 'more' | 'bigger' | 'small' | 'leave' | 'away';
+type FreeWay = 'join' | 'empty' | 'more' | 'bigger' | 'small' | 'leave' | 'away';
+
+/** Another inverter, or one that stands, puts all of them to work. */
+const boxWorks = ({ empty, one, bigger, small, panels }: FreeView): boolean =>
+  empty?.panels === panels || one !== null || bigger !== null || small !== null;
 
 /** The ways that put free panels to work, or leave them, the best one first. */
 function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeWay>[] {
   const { say } = facts;
   const { free: words } = facts.words.wiring.string;
   const { small: under } = facts.words.wiring;
-  const { join, one, bigger, small, panels, all, count, stay, stayKw } = free;
+  const { join, empty, one, bigger, small, panels, all, count, stay, stayKw } = free;
   const ways: WiringChoice<FreeWay>[] = [];
+  if (empty !== null) {
+    const { nth } = empty;
+    ways.push({ key: 'empty', title: words.empty(nth), line: words.emptyWhy(empty.panels) });
+  }
   if (join !== null) {
     const more = join.moreM === null ? null : say.metres(join.moreM);
     ways.push({ key: 'join', title: words.join, line: words.joinTo(join.nth, more) });
@@ -199,7 +208,7 @@ function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeW
   if (small !== null) ways.push({ key: 'small', title: under.name, line: under.free });
   ways.push({ key: 'leave', title: words.leave(panels), line: words.leaveWhy(panels) });
   // Taking panels off the roof is not offered where another inverter puts them to work, and never picked before.
-  if (stay > 0 && (join !== null || (one === null && bigger === null && small === null))) {
+  if (stay > 0 && (join !== null || !boxWorks(free))) {
     ways.push({
       key: 'away',
       title: words.away(panels),

@@ -31,6 +31,11 @@ const MODELS = {
   over: /*i18n*/ { id: 'More panels than its datasheet allows' },
   tooFew: /*i18n*/ { id: 'Too few panels to start it' },
   noLength: /*i18n*/ { id: 'No string length works on it here' },
+  shortOver: /*i18n*/ { id: 'This panel is too strong for its inputs' },
+  shortGuess: /*i18n*/ { id: 'We guess that this panel is too strong for its inputs' },
+  othersUnfit: /*i18n*/ {
+    id: 'Another inverter here does not take this panel. Change all of them',
+  },
   three: /*i18n*/ { id: 'It is 3-phase. This meter is 1-phase' },
   single: /*i18n*/ { id: 'It is 1-phase. This site needs 3-phase' },
   volts: /*i18n*/ { id: 'It gives other volts than the street' },
@@ -52,6 +57,9 @@ const WHY = {
   no_sheet: MODELS.noSheet,
   needs_grid: MODELS.noGrid,
   no_length: MODELS.noLength,
+  short_over: MODELS.shortOver,
+  short_guess: MODELS.shortGuess,
+  others_unfit: MODELS.othersUnfit,
   too_few: MODELS.tooFew,
   too_many: MODELS.small,
 } as const;

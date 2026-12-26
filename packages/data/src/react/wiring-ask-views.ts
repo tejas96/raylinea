@@ -36,7 +36,7 @@ import type {
 import { chipOf, chipsOf, handTaken } from './wiring-bar-view';
 import { type InverterNamed, inverterNamed } from './wiring-inverter-name';
 import type { PartsOffered } from './wiring-parts-shown';
-import { batteriesTaken, handStaying } from './wiring-share-ask';
+import { batteriesTaken, handStaying, lostBy } from './wiring-share-ask';
 
 /** The questions of the step that change more than one thing: each says all it changes before its yes. */
 
@@ -146,7 +146,7 @@ function bentOn({ wiring, read }: WiringWorks, box: BoxId): boolean {
 }
 
 /** The batteries that go, as a card says them. */
-function batteriesGo(batteries: readonly WiredBattery[]): BatteriesGo {
+export function batteriesGo(batteries: readonly WiredBattery[]): BatteriesGo {
   const [only, ...others] = batteries;
   const one = only !== undefined && others.length === 0;
   return one ? { count: 1, kwh: batteryHoldsKwh(only) } : { count: batteries.length, kwh: null };
@@ -178,11 +178,12 @@ export function renewViewOf({ wiring, read }: WiringWorks, then: RenewFor): Rene
     const nths = read.strings.flatMap((each) => (hand.has(each.string.id) ? [each.nth] : []));
     return chipsOf(read, nths);
   };
-  const anew = then.to === 'fewer' || then.to === 'small' || (then.to === 'offer' && then.onMeter);
+  const anew = then.to === 'small' || (then.to === 'offer' && then.onMeter);
   const goes = (keep: boolean) => batteriesGo(batteriesTaken(wiring, then, keep));
   return {
     strings: chips(handTaken(wiring, then)),
-    stay: anew || wiring.boxes.length === 0 ? [] : chips(handStaying(wiring, then)),
+    stay: anew || wiring.boxes.length === 0 ? [] : chips(handStaying(wiring, then, read)),
+    lost: lostBy(then),
     batteries: { keep: goes(true), all: goes(false) },
   };
 }
@@ -191,6 +192,7 @@ export function freeViewOf(
   works: WiringWorks,
   /** The string that takes them all, looked for once: on a big site that takes a while. */
   joined: JoinedRead | null,
+  empty: FreeView['empty'],
   /** The roof shared over one inverter more. */
   more: Shared,
   bigger: Bigger,
@@ -201,12 +203,13 @@ export function freeViewOf(
   const kwEach = read.panels === 0 ? 0 : read.panelKw / read.panels;
   const stay = read.panels - read.free.length;
   const [chip] = mine === undefined ? [] : chipsOf(read, [mine.nth]);
-  // Where a string takes them, no other inverter is a question.
-  const asked =
-    joined === null || chip === undefined ? more : { working: false, failed: joined.failed };
+  // Where a string takes them all, or an inverter that stands, no other inverter is a question.
+  const known = empty?.panels === read.free.length || (joined !== null && chip !== undefined);
+  const asked = known ? { working: false, failed: joined?.failed === true } : more;
   return {
     ...{ panels: read.free.length, all: read.panels, stay, stayKw: stay * kwEach },
     join: chip === undefined ? null : { ...chip, moreM: joined?.moreM ?? null },
+    empty,
     count: read.boxes.length,
     one: more.counted?.answer.ok && more.counted.answer.laid.plan.left.length === 0 ? 'more' : null,
     ...{ bigger, small },

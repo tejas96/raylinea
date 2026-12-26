@@ -4,7 +4,7 @@
 }
 
 .hg-wiring-card[data-wide="true"] {
-  inline-size: min(100%, calc(var(--sp-24) * 9));
+  inline-size: min(var(--hg-studio-wide), calc(var(--sp-24) * 9));
 }
 
 /* The title at the start, what is said beside it at the end; with no room it goes under the title. */

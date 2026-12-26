@@ -40,7 +40,12 @@ export interface BatteryWork {
   readonly hotKind: boolean;
   readonly cable: CableName;
   readonly state: CableState;
+  /** So thick that the inverter's battery port may not take it: no datasheet of ours says how much it does. */
+  readonly askPort: boolean;
 }
+
+/** From this much copper on each pole: a port for 100 A may take 35 mm² at most (GoodWe's ES manual). */
+const ASK_PORT_MM2 = 50;
 
 const W_PER_KW = 1000;
 
@@ -95,6 +100,7 @@ function workedOf(
     fuseA: battery.spec.dcBreaker === 'yes' ? 'inside' : size,
     ...{ cable: name, hotKind: needsHotKind(list, work.heatC) },
     state: carriesIt(list, pick, work) ? good : 'cannot',
+    askPort: pick.mm2 * pick.sideBySide >= ASK_PORT_MM2,
   };
 }
 

@@ -146,6 +146,8 @@ const allPoints = ({ wiringDrawn, panelsDrawn }: StudioScreen) =>
  * the empty roof round them, and never the way to a gate far off.
  */
 export function houseFrame(studio: StudioScreen): Frame {
+  // With no panels an inverter alone would be one wall: the whole house says more.
+  if (studio.panelsDrawn.rows.length === 0) return noFrame;
   const { boxes, things } = studio.wiringDrawn;
   const points = allPoints(studio);
   const { west, east, south, north } = boxRound(points, METER_NEAR_M);

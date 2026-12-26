@@ -32,7 +32,12 @@ interface Reads extends Readonly<Record<CountedStep, StepRead<unknown>>> {
 const noMeterOf = (wiring: Reads['wiring']): boolean =>
   wiring.kind === 'made' && wiring.value.wired.wiring.grid === 'none';
 
-/** What each step before says of itself, the most serious first: panels that no longer fit, rows their roof does not hold, what Structure has to check, faults, a step that failed, one not done, panels left over, a house with no meter. */
+/** The warnings of the site, all in one note: one press puts any of them right. */
+function siteNoteOf([first, ...more]: WiringCounted['warns']): readonly ResultNote[] {
+  return first === undefined ? [] : [{ kind: 'site', step: 'wiring', faults: [first, ...more] }];
+}
+
+/** What each step before says of itself, the most serious first: panels that no longer fit, rows their roof does not hold, what Structure has to check, faults, a step that failed, one not done, panels left over, what the site still needs, a house with no meter. */
 function notesOf(
   reads: Reads,
   {
@@ -61,6 +66,7 @@ function notesOf(
     ...failed,
     ...notDone,
     ...wiring('free', wired?.free ?? 0),
+    ...siteNoteOf(wired?.warns ?? []),
     ...(noMeterOf(reads.wiring) ? [{ kind: 'no_meter', step: 'wiring' } as const] : []),
   ];
 }
