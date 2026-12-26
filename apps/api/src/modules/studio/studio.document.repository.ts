@@ -20,7 +20,8 @@ import { and, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
-import { type LeadReader, leadScopeWhere, lockLeadInScope, memberNameOf } from '../crm/crm.public';
+import { type LeadReader, lockLeadInScope, memberNameOf } from '../crm/crm.public';
+import { designReadWhere } from './studio.design-read.repository';
 
 const saver = alias(userAccount, 'document_saver');
 const editor = alias(userAccount, 'document_editor');
@@ -126,7 +127,7 @@ async function leadIdOf(tx: DbTransaction, tenantId: string, designId: string) {
 }
 
 /**
- * The design document's reads and writes on the runtime pool. Every read is narrowed to the leads
+ * The design document's reads and writes on the runtime pool. Every read is narrowed to the designs
  * the reader's presets reach; every write locks the design's lead first — the one lock order a
  * lead write takes — then the document's row, and reads both after the locks.
  */
@@ -147,11 +148,7 @@ export class StudioDocumentRepository {
         .from(design)
         .innerJoin(lead, and(eq(lead.id, design.leadId), eq(lead.tenantId, design.tenantId)))
         .where(
-          and(
-            eq(design.tenantId, tenantId),
-            eq(design.id, designId),
-            leadScopeWhere(reader.scope, reader.actorId),
-          ),
+          and(eq(design.tenantId, tenantId), eq(design.id, designId), designReadWhere(reader)),
         );
       if (seen === undefined) return undefined;
       return rowOf(tx, tenantId, designId, false);

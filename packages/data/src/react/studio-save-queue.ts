@@ -21,6 +21,16 @@ export type StudioSaveState =
   | { readonly kind: 'closed' }
   | { readonly kind: 'refused' };
 
+/** A change is not saved yet, also one in flight: leaving now would lose it. */
+export const isUnsent = ({ kind }: StudioSaveState): boolean =>
+  kind === 'offline' || kind === 'failed' || kind === 'saving';
+
+/** Where the saves beside the document stand: a rate, or the items new designs have. */
+export type SideSaving = 'saved' | 'saving' | 'offline' | 'failed';
+const WORST_FIRST = ['failed', 'offline', 'saving'] as const satisfies readonly SideSaving[];
+export const worstSaving = (all: readonly SideSaving[]): SideSaving =>
+  WORST_FIRST.find((each) => all.includes(each)) ?? 'saved';
+
 interface QueueWiring {
   /** Sends one save, made by `opening` — this studio opening's own random id. */
   send(baseVersion: number, document: StudioDocument, opening: string): Promise<SavedDocument>;

@@ -1,5 +1,7 @@
-import type { BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
+import type { BomLeft, BomOwn, CountedStep, StepInHand } from '@raylinea/domain';
+import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
+import type { SideSaving } from './studio-save-queue';
 import type { FaultShown } from './wiring-parts-shown';
 
 /**
@@ -54,6 +56,19 @@ export interface BomShown extends BomHeld {
   /** A change since is still counted. */
   readonly coming: boolean;
   readonly notes: readonly ResultNote[];
+  /** What it costs to buy; `null` for a person without the right to money. */
+  readonly money: BomMoney | null;
+  readonly items: BomItems;
+}
+
+/** What a person does in the BOM's window: to the list, to its rates, and to what every new design has. */
+export interface BomActs extends Omit<BomMoves, 'add'>, BomRateMoves {
+  /** A new item; `priced`: with its rate, `every`: every new design has it too. */
+  readonly add: (
+    item: Omit<BomOwn, 'id'>,
+    more?: { readonly priced: BomPriced | null; readonly every: boolean },
+  ) => void;
+  readonly setEvery: (item: Omit<BomOwn, 'id'>, every: boolean) => void;
 }
 
 /** What stands over a step: the question before the customer's view, or that view. */
@@ -84,9 +99,13 @@ export interface ResultScreen {
   readonly list: BomShown | null;
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
-  readonly bomActs: BomMoves;
+  readonly bomActs: BomActs;
   /** The BOM, or what the customer sees, holds the foot. */
   readonly footOpen: boolean;
+  /** A rate, or an item for new designs, is not saved yet; or it waits for its card to close. */
+  readonly unsent: boolean;
+  /** Where those stand; what waits for its card is not on its way yet. */
+  readonly saving: SideSaving;
   readonly moves: {
     readonly openBom: () => void;
     readonly closeBom: () => void;
@@ -94,6 +113,10 @@ export interface ResultScreen {
     /** To where a note is put right. */
     readonly toNote: (note: ResultNote) => void;
     readonly leave: () => void;
+    /** What is not saved goes out again; one that was changed elsewhere opens, for the person to decide. */
+    readonly sendAgain: () => void;
+    /** The person leaves without what is not saved. */
+    readonly letGo: () => void;
     /** What is open closes; `false` with nothing open. */
     readonly back: () => boolean;
   };

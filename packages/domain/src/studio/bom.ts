@@ -195,6 +195,8 @@ export interface BomLine {
   readonly name: BomName;
   /** The maker, where the design names one. */
   readonly make: string | null;
+  /** The catalog item it is, by its id; `null` for what comes from no catalog, or was typed in the design. */
+  readonly item: string | null;
   readonly spec: BomSpec | null;
   /** What the drawing needs before it is rounded up, and what is bought more of that. */
   readonly amount: number;

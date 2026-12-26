@@ -139,7 +139,7 @@ export type {
 } from './lead-qualify';
 export { QUALIFY_CHOICES, QUALIFY_QUESTIONS, qualifyCardOf, qualifyEditOf } from './lead-qualify';
 export type { LeadReach, LeadScope } from './lead-scope';
-export { LEAD_REACHES, leadScopeOf } from './lead-scope';
+export { designScopeOf, LEAD_REACHES, leadScopeOf } from './lead-scope';
 export type { LeadSiteFacts, LeadSiteView } from './lead-site-view';
 export { leadSiteViewOf } from './lead-site-view';
 export type {

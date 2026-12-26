@@ -210,7 +210,7 @@ function keptItem(gone: Extract<ShownLine, { readonly from: 'gone' }>, id: strin
     holds === null
       ? { order: gone.order, unit: gone.unit }
       : { order: inRange(gone.order * holds), unit: ownUnit };
-  return { id, group, ...counted, ...named, ...metal, ...words };
+  return { id, group, part: gone.change.seen.part, ...counted, ...named, ...metal, ...words };
 }
 
 function actedOn(hand: BomHand, shown: ShownLine, act: BomAct, newId: () => string): BomHand {

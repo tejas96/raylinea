@@ -79,6 +79,9 @@ export const PRICE_BOOK = {
   steelTwice: /*i18n*/ {
     id: "The version wasn't saved: it holds one price for a kg of steel, and {names} is a second. Give it another basis.",
   },
+  newer: /*i18n*/ {
+    id: "The version wasn't saved: another one came in force after you opened this. Close this and start from the new one.",
+  },
   unreadRefused: /*i18n*/ {
     id: "The version wasn't saved: a rate this app can't show was refused. Update the app first.",
   },
@@ -135,6 +138,8 @@ export function priceBookProblemOf(t: Translator['t'], problem: PriceBookPublish
   switch (problem.kind) {
     case 'steel_twice':
       return t(PRICE_BOOK.steelTwice, { names: problem.names.join(', ') });
+    case 'newer':
+      return t(PRICE_BOOK.newer);
     case 'unread':
       return t(PRICE_BOOK.unreadRefused);
     case 'refused':

@@ -1,4 +1,12 @@
-import { type CapabilityRow, DENIED, GRANTED } from './cells';
+import {
+  type CapabilityRow,
+  DENIED,
+  GRANTED,
+  scope,
+  type VisibilityDomain,
+  type VisibilityRow,
+} from './cells';
+import { CRM_VISIBILITY } from './crm';
 
 /**
  * Design studio. Every cell is a fixed ruling; a placeholder row of this module is
@@ -42,3 +50,16 @@ export const STUDIO_ROWS = {
     },
   },
 } as const satisfies Record<string, CapabilityRow>;
+
+export const STUDIO_VISIBILITY = {
+  // Design visibility scope: a design is read with its lead, and by who prices or buys for it
+  designs: {
+    rowKey: 'F2.M05.design-visibility',
+    cells: {
+      ...CRM_VISIBILITY.leads.cells,
+      finance: scope('all', '(read-only)'),
+      operations: scope('all', '(read-only)'),
+      marketing: scope('own', 'captures until triage'),
+    },
+  },
+} as const satisfies Partial<Record<VisibilityDomain, VisibilityRow>>;

@@ -8,7 +8,8 @@ import {
   type StudioDocument,
 } from '@raylinea/domain';
 import { replaceEqualDeep } from '@tanstack/react-query';
-import { type RefObject, useMemo, useState } from 'react';
+import { type RefObject, useEffect, useMemo, useState } from 'react';
+import { useDataLayer } from './context';
 import { type ChangeHolder, type KeptChange, type KeptFor, keptChangeOf } from './kept-change';
 import type { StudioEditing } from './studio-document-state';
 import { useSession } from './use-session';
@@ -87,4 +88,26 @@ export function useLostChange(facts: {
     };
     return { kind: 'ready', use, leave };
   }, [who, kept, answered, waits, shut, stored, untouched, holder, latest, madeIn, write]);
+}
+
+/**
+ * Something typed beside the design is not saved as the login ends, or as a page on a lent login asks whether it
+ * still stands: its person is told once they are back.
+ */
+export function useToldIfLost(holder: ChangeHolder, unsent: boolean): void {
+  const { session, onTokenAsked } = useDataLayer();
+  useEffect(() => {
+    if (!unsent) {
+      holder.untell();
+      return;
+    }
+    const noMoreAsked = onTokenAsked(holder.tell);
+    const noMoreLost = session.subscribe(() => {
+      if (session.getSnapshot().lost !== null) holder.tell();
+    });
+    return () => {
+      noMoreAsked();
+      noMoreLost();
+    };
+  }, [holder, unsent, session, onTokenAsked]);
 }

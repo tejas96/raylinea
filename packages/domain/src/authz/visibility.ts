@@ -5,15 +5,17 @@ import { HR_VISIBILITY } from './hr';
 import { MARKETING_VISIBILITY } from './marketing';
 import { PROJECTS_VISIBILITY } from './projects';
 import type { RolePreset } from './roles';
+import { STUDIO_VISIBILITY } from './studio';
 
 /**
- * Each domain's ladder, narrowest first: leads Own ⊂ Team ⊂ All; projects Own ⊂ Team ⊂
+ * Each domain's ladder, narrowest first: leads and designs Own ⊂ Team ⊂ All; projects Own ⊂ Team ⊂
  * Portfolio ⊂ All — Team is there for Sales Manager's cell; field work Own ⊂ Team ⊂ All; people and money Own ⊂ All;
  * campaigns has All alone, its one narrower cell being a read of results carried as a
  * qualifier. Widest wins INSIDE a domain and a wide scope in one domain never widens another.
  */
 export const DOMAIN_LADDERS: Readonly<Record<VisibilityDomain, readonly LadderScope[]>> = {
   leads: ['own', 'team', 'all'],
+  designs: ['own', 'team', 'all'],
   projects: ['own', 'team', 'portfolio', 'all'],
   field_work: ['own', 'team', 'all'],
   people: ['own', 'all'],
@@ -29,6 +31,7 @@ export const DOMAIN_LADDERS: Readonly<Record<VisibilityDomain, readonly LadderSc
 export const VISIBILITY_MATRIX: Readonly<Partial<Record<VisibilityDomain, VisibilityRow>>> = {
   ...CRM_VISIBILITY,
   ...MARKETING_VISIBILITY,
+  ...STUDIO_VISIBILITY,
   ...PROJECTS_VISIBILITY,
   ...FIELD_VISIBILITY,
   ...HR_VISIBILITY,

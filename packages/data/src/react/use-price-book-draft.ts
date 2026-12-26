@@ -211,6 +211,7 @@ export function usePriceBookDraft(): PriceBookDraft {
     async publish() {
       if (incomplete) return null;
       const body: PriceBookPublish = {
+        from: from ?? 0,
         note: note.trim(),
         defaultMarginPct: percentWireOf(margin),
         rates: [...rows.map(wireRateOf), ...unread],
@@ -262,6 +263,8 @@ function problemOf(
     const index = rateIndexOf(detail.path);
     return index === null ? [] : [index];
   });
+  if (failure.code === 'CONFLICT' && failure.details?.some(({ path }) => path === 'from'))
+    return { kind: 'newer' };
   if (at.some((index) => index >= drafted)) return { kind: 'unread' };
   if (failure.code === 'CONFLICT' && at.length > 0)
     return { kind: 'steel_twice', names: at.map((index) => sent.rates[index]?.name ?? '') };

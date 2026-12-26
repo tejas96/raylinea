@@ -62,6 +62,16 @@ export interface SystemSupplyRates {
   readonly battery: BasisPoints;
 }
 
+/** What a company buys for a job, by the tax it starts on. */
+export const PURCHASE_KINDS = ['panels', 'inverters', 'other'] as const;
+export type PurchaseKind = (typeof PURCHASE_KINDS)[number];
+
+/**
+ * The tax a purchase starts on in the BOM, until the company saves its own for the thing: a start value a
+ * person may change, never advice.
+ */
+export type PurchaseRates = Readonly<Record<PurchaseKind, BasisPoints>>;
+
 /** A tenant registration the scheme knows, and when the product asks for it. */
 export interface TaxRegistrationType {
   /** The value a stored registration validates against — `IN_GST`. Text, never a closed enum. */
@@ -134,6 +144,8 @@ export interface TaxPack {
   readonly placeOfSupply: PlaceOfSupplyRule;
   /** `null` on a pack stored before proposals: step 3 then has no rate to start from. */
   readonly systemSupplyRates: SystemSupplyRates | null;
+  /** `null` on a pack stored before the BOM had rates: a purchase then starts on no tax. */
+  readonly purchaseRates: PurchaseRates | null;
   readonly platformSale: PlatformSaleTax;
   /**
    * Whether the platform itself is supplier of record for subscription sales here — its
@@ -241,6 +253,15 @@ export const IN_TAX: TaxPack = {
    * supply, 70 % goods at 5 % and 30 % services at 18 %. A battery sold with it carries 18 %.
    */
   systemSupplyRates: { system: basisPoints(890), battery: basisPoints(1800) },
+  /**
+   * Solar panels and inverters for solar at 5 %, all else at 18 %. An inverter's rate is read in two ways,
+   * so the BOM says "ask your tax person" beside it.
+   */
+  purchaseRates: {
+    panels: basisPoints(500),
+    inverters: basisPoints(500),
+    other: basisPoints(1800),
+  },
   /** SAC 998434, cloud/SaaS, at 18%; book prices are ex-tax. */
   platformSale: { serviceCode: '998434', rateBasisPoints: basisPoints(1800) },
   /** Our GSTIN, our remittance, our liability; the gateway is a gateway. */

@@ -7,8 +7,8 @@ import {
   TRANCHE_LINE_LIMIT,
 } from '@raylinea/domain';
 import { z } from 'zod';
-import { percentSchema, uuidSchema } from './common';
-import { labelSchema, paragraphSchema, richTextValueSchema } from './document-content';
+import { labelSchema, percentSchema, uuidSchema } from './common';
+import { paragraphSchema, richTextValueSchema } from './document-content';
 import { coverPictureKeySchema } from './proposals/vocabulary';
 
 /**

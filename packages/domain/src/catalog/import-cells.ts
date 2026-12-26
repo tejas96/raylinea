@@ -1,7 +1,11 @@
 import { moneySymbol } from '../format/money';
 import type { FormatPack } from '../format/pack';
 import { asciiDigits, importTextKey, isBlank } from '../import/text';
-import { minorUnitsOfDecimal, minorUnitsToDecimal } from '../money/minor-units';
+import {
+  minorUnitsOfDecimal,
+  minorUnitsToDecimal,
+  PRICE_WHOLE_DIGITS_MAX,
+} from '../money/minor-units';
 import type {
   BackupSwitch,
   BatteryChemistry,
@@ -53,9 +57,6 @@ function readInUnit({ path }: SpecField, cell: string): number | null {
   return times === undefined ? read.number : Number((read.number * times).toFixed(UNIT_DECIMALS));
 }
 
-/** `catalog_rate_entry.rate_amount` is `numeric(14,3)`: eleven whole digits. */
-const PRICE_WHOLE_DIGITS = 11;
-
 /** Grouped one way or the other, never a mix: `132,000` Western, `1,32,000` Indian. */
 const GROUPED_WHOLE = /^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d+)$/;
 
@@ -103,7 +104,7 @@ export function readImportPrice(cell: string | undefined, currency: ImportCurren
   if (!GROUPED_WHOLE.test(grouped)) return { ok: false, reason: 'price_unreadable' };
   if (sign === '-') return { ok: false, reason: 'price_below_zero' };
   const whole = grouped.replace(/,/g, '').replace(/^0+(?=\d)/, '');
-  if (whole.length > PRICE_WHOLE_DIGITS) return { ok: false, reason: 'price_unreadable' };
+  if (whole.length > PRICE_WHOLE_DIGITS_MAX) return { ok: false, reason: 'price_unreadable' };
   const digits = currency.minorUnitDigits;
   try {
     const amount = minorUnitsOfDecimal(

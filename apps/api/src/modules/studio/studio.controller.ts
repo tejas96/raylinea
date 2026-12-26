@@ -21,10 +21,10 @@ const DESIGN = { capability: 'studio.create_edit_designs' } as const;
 const PRICES = { capability: 'onboarding.manage_catalog' } as const;
 
 /**
- * Designs, their documents and their own pictures. Reading is every member's, narrowed to the leads their presets reach
- * (`F2.M02.lead-visibility`); making and changing one is the create-and-edit grant's. In the
- * billing matrix every write is the studio's own row, which pauses with the plan; reading never
- * pauses.
+ * Designs, their documents and their own pictures. Reading is every member's, on the leads their presets
+ * reach; who prices or buys also opens any one design. Making and changing one is the create-and-edit
+ * grant's, on a lead in their reach. In the billing matrix every write is the studio's own row, which pauses
+ * with the plan; reading never pauses.
  */
 @Controller()
 export class StudioController {

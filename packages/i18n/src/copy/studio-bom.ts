@@ -11,6 +11,7 @@ import type { MessageRef, Translator } from '../runtime';
 import { assembled, shownAsSent } from './assembled';
 import { studioBomChangeWords } from './studio-bom-card';
 import { bomOptionSaid, bomUnitSaid } from './studio-bom-items';
+import { studioBomMoneyWords } from './studio-bom-money';
 import { type BomFigures, bomSpecSaid } from './studio-bom-spec';
 import type { StudioSteelWords } from './studio-steel';
 
@@ -236,6 +237,7 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     /** The grey line under a name; `null` with nothing to say. */
     spec: specOf,
     change,
+    money: studioBomMoneyWords(t),
     left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
   };
 }

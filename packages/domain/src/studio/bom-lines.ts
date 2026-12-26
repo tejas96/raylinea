@@ -36,6 +36,7 @@ export interface Counted {
   readonly part: string;
   readonly name: BomName;
   readonly make?: string;
+  readonly item?: string | null;
   readonly spec?: BomSpec | null;
   /** What the drawing needs, not rounded. */
   readonly amount: number;
@@ -145,7 +146,7 @@ export function wholeOf(amount: number, spare: Spare): Pick<BomLine, 'qty' | 'wa
 }
 
 function lineOf(
-  { name, make, spec, amount, spare = NO_SPARE, unit = 'nos' }: Counted,
+  { name, make, item, spec, amount, spare = NO_SPARE, unit = 'nos' }: Counted,
   part: string,
   key: string,
 ): BomLine {
@@ -155,6 +156,7 @@ function lineOf(
     part,
     name,
     make: make ?? null,
+    item: item ?? null,
     spec: spec ?? null,
     amount,
     spare,

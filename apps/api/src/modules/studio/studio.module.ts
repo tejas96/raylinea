@@ -35,6 +35,11 @@ import { NasaPowerWeather } from './internal/weather-source.nasa-power';
 import { NoaaWeather } from './internal/weather-source.noaa';
 import { NoaaFarWeather } from './internal/weather-source.noaa-far';
 import { UsgsWeather } from './internal/weather-source.usgs';
+import { StudioBomController } from './studio.bom.controller';
+import { StudioBomCostService } from './studio.bom-cost.service';
+import { StudioBomItemsRepository } from './studio.bom-items.repository';
+import { StudioBomItemsService } from './studio.bom-items.service';
+import { StudioBomRatesRepository } from './studio.bom-rates.repository';
 import { PlacesController, StudioController } from './studio.controller';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
@@ -174,11 +179,16 @@ const buildingOutlineProvider: Provider = {
  * The design studio as Raylinea hosts it: a lead's designs, the site details that
  * start one, the pictures of its own, the site's height data, and the
  * place search, and the company's own steel frames. It reaches the lead only through
- * the CRM module's public surface, and the price book only through the catalog's.
+ * the CRM module's public surface, and the price book and the catalog's prices only through the catalog's.
  */
 @Module({
   imports: [SettingsModule, FileModule, ProposalsModule, CatalogModule],
-  controllers: [StudioController, PlacesController, StudioSteelFramesController],
+  controllers: [
+    StudioController,
+    StudioBomController,
+    PlacesController,
+    StudioSteelFramesController,
+  ],
   providers: [
     buildingOutlineProvider,
     farHorizonProvider,
@@ -186,6 +196,10 @@ const buildingOutlineProvider: Provider = {
     roofDataProvider,
     skyGroundSourceProvider,
     skyPictureSourceProvider,
+    StudioBomCostService,
+    StudioBomItemsRepository,
+    StudioBomItemsService,
+    StudioBomRatesRepository,
     StudioDocumentRepository,
     StudioDocumentService,
     StudioPictureActivityRegistration,

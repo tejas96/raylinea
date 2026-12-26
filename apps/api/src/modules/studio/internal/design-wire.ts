@@ -112,9 +112,10 @@ export function designDetailOf(
     subject: {
       leadId: facts.leadId,
       customerName: facts.customerName,
-      customerPhone: facts.customerPhone,
+      customerPhone: facts.leadInReach ? facts.customerPhone : null,
+      mayOpenLead: facts.leadInReach,
       siteRoof: facts.roofType === null ? null : SITE_ROOF[facts.roofType],
-      ...billOf(facts, pack),
+      ...(facts.leadInReach ? billOf(facts, pack) : {}),
       ...(facts.segment === null ? {} : { isHome: facts.segment === 'residential' }),
       ...incentiveOf(facts, pack),
     },

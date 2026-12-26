@@ -42,6 +42,10 @@ export const AUDIT_EVENT_TYPES = [
   'saved_parts.part_changed',
   'saved_parts.part_archived',
   'saved_parts.part_restored',
+  /** A rate, a tax or a supplier saved for every design's BOM; an item given to every new design, or no longer. */
+  'bom.rate_saved',
+  'bom.item_saved',
+  'bom.item_removed',
   'price_book.version_published',
   'billing.goodwill_credit_issued',
   'billing.trial_extended',

@@ -4,7 +4,9 @@ import {
   type Bom,
   COUNTED_STEPS,
   type CountedStep,
+  can,
   type FormatPack,
+  holdsOutright,
   type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
@@ -18,9 +20,13 @@ import { useStableMoves } from './stable-moves';
 import { legOffersOf } from './steel-leg-sheets-of';
 import type { SteelCounted } from './steel-read-of';
 import type { StepRead } from './step-read';
+import { worstSaving } from './studio-save-queue';
 import { useBomChanges } from './use-bom-changes';
+import { useBomItems } from './use-bom-items';
+import { useBomMoney } from './use-bom-money';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import type { PanelSuns } from './use-panel-suns';
+import { useSession } from './use-session';
 import type { SunYieldRead } from './use-sun-yield';
 import type { WiringCounted } from './wiring-counted';
 
@@ -130,6 +136,7 @@ const listNotesOf = (notes: readonly ResultNote[], bom: Bom | null): readonly Re
  */
 export function useStudioResult(
   input: Reads & {
+    readonly designId: string;
     readonly step: StepInHand;
     readonly document: StudioDocument | null;
     readonly suns: PanelSuns;
@@ -162,18 +169,55 @@ export function useStudioResult(
   const open = here && has && bomOpen;
   const { coming, ...counted } = useBomCounted(open, document, { structure, wiring });
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
+  // Who may see what things cost: without it no price is asked for, and none is shown.
+  const roles = useSession().user?.tenant?.roles ?? [];
+  const prices = can(roles, 'onboarding.manage_catalog');
+  /** The two cables of the open card, as their rates stand: those are asked for the list the card is of. */
+  const [apart, setApart] = useState(false);
   const bom = useBomChanges({
-    ...{ ...counted, open, coming, sections },
+    ...{ ...counted, open, coming, sections, apart, looks: prices },
     ...{ history: input.history, latest: input.latest, editable: input.editable },
     commit: panelsCommitOf(input, 'bom'),
   });
   const listNotes = useMemo(() => listNotesOf(notes, counted.bom), [notes, counted.bom]);
   const held = useSameFields(bom.held);
+  const rates = useBomMoney({
+    ...{ designId: input.designId, allowed: prices, bom: held.bom, open },
+    ...{ still: !coming && !held.counting, openAt: bom.openRate },
+    ...{
+      card: held.card?.line.key ?? null,
+      opening: bom.opening,
+      types: holdsOutright(roles, 'onboarding.manage_catalog'),
+    },
+  });
+  const pair = held.card?.twin && ([held.card.line.key, held.card.twin.line.key] as const);
+  const apartNow = pair ? rates.apart(...pair) : false;
+  if (apartNow !== apart) setApart(apartNow);
+  const { items, setEvery, ...own } = useBomItems(open && input.editable);
+  const { money } = rates;
   const list = useMemo(
-    (): BomShown | null => (open ? { ...held, coming, notes: listNotes } : null),
-    [open, held, coming, listNotes],
+    (): BomShown | null => (open ? { ...held, coming, notes: listNotes, money, items } : null),
+    [open, held, coming, listNotes, money, items],
   );
-  const bomActs = useStableMoves(bom.moves);
+  const bomActs = useStableMoves<ResultScreen['bomActs']>({
+    ...{ ...bom.moves, ...rates.moves, setEvery },
+    act: (what, key, twin) => {
+      const before = what.do === 'words' && what.to.name !== undefined ? bom.listNow() : null;
+      bom.moves.act(what, key, twin);
+      const after = before && bom.listNow();
+      if (before !== null && after !== null) rates.renamed(key, before, after);
+    },
+    together: (on) => {
+      bom.moves.together(on);
+      if (on && pair) rates.pair(...pair);
+    },
+    add: (item, more) => {
+      // What did not go into the design is priced nowhere, and no new design has it.
+      if (!bom.moves.add(item)) return;
+      if (more?.priced) rates.sayItem(item, more.priced);
+      if (more?.every) setEvery(item, true);
+    },
+  });
   const closeBom = () => {
     setBomOpen(false);
     bom.closeIt();
@@ -182,12 +226,20 @@ export function useStudioResult(
   const { stands, unfit: count, ...looks } = look;
   const customer = useSameFields<CustomerLook>({ stands, unfit: count, ...useStableMoves(looks) });
   const footOpen = stands !== null || list !== null;
+  const openBom = () => {
+    setBomOpen(true);
+    bom.openIt();
+  };
+  const saving = worstSaving([rates.saving, own.saving]);
   const moves = useStableMoves<ResultScreen['moves']>({
-    openBom: () => {
-      setBomOpen(true);
-      bom.openIt();
+    ...{ openBom, closeBom, letGo: rates.letGo },
+    sendAgain: () => {
+      items.again();
+      const line = rates.again();
+      if (line === null) return;
+      if (!open) openBom();
+      bom.openRate(line);
     },
-    closeBom,
     toStep: (next) => void input.toStep(next),
     toNote: (note) =>
       note.kind === 'to_check' ? input.toSteelWaiting() : void input.toStep(note.step),
@@ -199,16 +251,8 @@ export function useStudioResult(
     },
   });
   return useSameFields<ResultScreen>({
-    ...{
-      here,
-      size,
-      noMeter: noMeterOf(wiring),
-      note: firstNote,
-      list,
-      bomActs,
-      customer,
-      footOpen,
-      moves,
-    },
+    ...{ here, size, noMeter: noMeterOf(wiring), note: firstNote, list },
+    ...{ bomActs, customer, footOpen, moves, saving },
+    unsent: rates.waits || saving !== 'saved',
   });
 }

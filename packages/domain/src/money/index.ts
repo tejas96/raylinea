@@ -7,6 +7,7 @@ export {
   basisPoints,
   basisPointsOfShare,
   basisPointsToPercent,
+  PERCENT_DECIMALS,
   percentToBasisPoints,
   percentWireOf,
   type Share,
@@ -29,5 +30,6 @@ export {
   type MinorUnits,
   minorUnits,
   minorUnitsOfDecimal,
+  PRICE_WHOLE_DIGITS_MAX,
 } from './minor-units';
 export type { CyclePrice, PartCycle } from './part-cycle';

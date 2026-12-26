@@ -240,7 +240,10 @@ export interface StudioScreen
   readonly rowsHeld: RowsHeldView | null;
   /** What a person put over an inverter in this step: red, until one of the two moves. */
   readonly boxInWay: BoxInWay | null;
-  /** A change waits, not sent: no connection, or the api did not save it. Leaving loses it. */
+  /**
+   * A change is not saved yet, also one in flight: of the design, of a rate, or of the items new designs have.
+   * Leaving loses it.
+   */
   readonly unsent: boolean;
   readonly units: MeasurementSystem;
   readonly rail: readonly StepPlace[];

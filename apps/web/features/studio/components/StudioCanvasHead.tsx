@@ -65,6 +65,9 @@ function HeadSteps({
   );
 }
 
+/** Whoever typed a rate has a say in it, whoever holds the design's turn. */
+const EDITOR = { kind: 'editor' } as const;
+
 /**
  * The head's end: the place that grows. A new option of the whole design stands here, before the
  * save mark and the compass, which keep the last two places. Room at the end, a ⋯ included: five on
@@ -89,7 +92,10 @@ function HeadEnd({
   /** Every roof in view again; `null` while another camera stands in the studio's place. */
   onWhole: (() => void) | null;
 }) {
-  const { editing, saving, moves } = studio;
+  const { editing, saving, moves, result } = studio;
+  // A rate is saved beside the design, also by a person who may not change that.
+  const beside =
+    result.saving !== 'saved' && (saving.kind === 'saved' || editing.kind === 'view-only');
   const marked = parts.stepSwitcher !== 'hidden';
   const stepsShown = parts.stepSwitcher === 'shown';
   return (
@@ -105,10 +111,10 @@ function HeadEnd({
       </div>
       <div className="hg-studio-head-part" data-hidden={!marked} inert={!marked}>
         <StudioSaveMark
-          editing={editing}
-          saving={saving}
+          editing={beside ? EDITOR : editing}
+          saving={beside ? { kind: result.saving } : saving}
           words={words}
-          onRetry={moves.retry}
+          onRetry={beside ? result.moves.sendAgain : moves.retry}
           onLeave={onBack}
         />
       </div>

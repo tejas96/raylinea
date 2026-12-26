@@ -26,6 +26,7 @@ import {
   CAD_PLAN_CONTENT_TYPES,
   can,
   type DesignPictureFileRole,
+  designScopeOf,
   leadScopeOf,
   METRES_PER_PLAN_UNIT,
 } from '@raylinea/domain';
@@ -66,7 +67,7 @@ function fileRefused(why: string): ContractException {
 
 /**
  * A design's pictures of its own: kept by whoever may change designs, read by
- * whoever may read the design's lead, and never changed once kept. A CAD plan is read by our
+ * whoever may read the design, and never changed once kept. A CAD plan is read by our
  * server in a workflow (`designPlanRead`), whose api steps are here too. Who may store and read a
  * design's files is this module's answer to the files module (`design`).
  */
@@ -86,7 +87,7 @@ export class StudioPictureService implements OnModuleInit {
   onModuleInit(): void {
     this.registry.register('design', async (tenantId, designId, person, act) => {
       if (act === 'upload' && !can(person.roles, DESIGN)) return false;
-      const scope = leadScopeOf(person.roles);
+      const scope = (act === 'upload' ? leadScopeOf : designScopeOf)(person.roles);
       return this.pictures.designInScope(tenantId, designId, { userId: person.userId, scope });
     });
   }

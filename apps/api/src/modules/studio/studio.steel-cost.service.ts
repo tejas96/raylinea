@@ -10,7 +10,7 @@ import { StudioRepository } from './studio.repository';
  * What a design's steel costs: each weight asked at the company's price for a kg of
  * steel, worked out here because no device computes money. The price is the company's own
  * `per_kg_steel` rate in its price book in force; with none there is no amount anywhere. The route
- * is the catalog grant's, as a rate is money; the design is read as its lead's reader may see it.
+ * is the catalog grant's, as a rate is money; the design is read by whoever may read it.
  */
 @Injectable()
 export class StudioSteelCostService {

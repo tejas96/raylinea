@@ -22,23 +22,16 @@
  * the index: the page answers each tap itself.
  *
  * And the count of the BOM (`bomOf`), which reads what those makers worked out, with what a person changes of it
- * laid on top (`bomWith`) and the acts that change it; the shapes of both are on the index.
+ * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`);
+ * the shapes of all are on the index.
  *
- * Belongs here: pure roof and site geometry. Never here: a reducer, a view model, anything a screen of the
+ * Belongs here: the studio's pure maths that the index may not carry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.
  */
 
+export { boughtOf } from './catalog/bom-rates';
 export * from './studio/bom-index';
-export {
-  bestSpotOf,
-  type SunTakenInput,
-  sunTakenMostOf,
-  sunTakenOf,
-} from './studio/objects-best-spot';
-export { buildingAt, bumpAt, foundObjectsOf } from './studio/objects-found';
-export type { FinderInput, FinderRoof } from './studio/objects-found-reads';
-export { roomForCopies, roomOn } from './studio/objects-room';
-export { OBJECT_PRISM_ROOF, type ObjectShade, objectShadeOf } from './studio/objects-shade';
+export * from './studio/objects-kernel';
 export * from './studio/panels-kernel';
 export { roadSees, roofEdgePoints, streetLevelAt } from './studio/road-sight';
 export {

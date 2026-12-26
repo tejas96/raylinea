@@ -1,5 +1,7 @@
 import {
+  type Bom,
   type BomHand,
+  type BomLine,
   type CableSizeAsked,
   LEG_SHAPES,
   type ShownBom,
@@ -83,3 +85,9 @@ export function linesApart(
       : [];
   });
 }
+
+/** The panel of the design with the most of it: a spare is one of those. */
+export const mostPanelsOf = (bom: Bom | null): BomLine | undefined =>
+  bom?.groups
+    .find(({ group }) => group === 'panels')
+    ?.lines.reduce((most, line) => (line.qty > most.qty ? line : most));

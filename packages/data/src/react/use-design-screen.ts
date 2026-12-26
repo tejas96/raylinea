@@ -14,6 +14,13 @@ export type DesignRead =
   | Exclude<Read<DesignDetail>, { readonly kind: 'empty' }>
   | { readonly kind: 'unavailable' };
 
+/** The lead a design leads back to; `null` for a reader who opens the design and not its lead. */
+export const leadToOpen = ({
+  leadId,
+  mayOpenLead = true,
+}: Pick<DesignDetail['subject'], 'leadId' | 'mayOpenLead'>): string | null =>
+  mayOpenLead ? leadId : null;
+
 export interface DesignScreen {
   readonly read: DesignRead;
 }

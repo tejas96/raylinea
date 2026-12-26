@@ -75,3 +75,12 @@ export function leadScopeOf(roles: readonly RolePreset[]): LeadScope {
   const reaches = new Set([...rungReaches(visibility), ...assigned]);
   return { kind: 'reaches', reaches: LEAD_REACHES.filter((reach) => reaches.has(reach)) };
 }
+
+/**
+ * The leads whose designs a person may READ: those they reach, and every one where the row *designs* says
+ * so (who prices or buys for a design needs it, and not its lead). It opens no lead. A change
+ * of the design never asks it, and goes through the lead (`leadScopeOf`); a rate typed in its BOM does ask it.
+ */
+export function designScopeOf(roles: readonly RolePreset[]): LeadScope {
+  return visibilityIn(roles, 'designs').scope === 'all' ? { kind: 'all' } : leadScopeOf(roles);
+}

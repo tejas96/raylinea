@@ -22,6 +22,10 @@ extendZodWithOpenApi(z);
 
 export const uuidSchema = z.string().uuid();
 
+/** A name a person types, and one line of their words. */
+export const labelSchema = z.string().trim().min(1).max(120);
+export const lineSchema = z.string().trim().min(1).max(200);
+
 /**
  * The largest request body the api reads, in bytes: a larger one answers `PAYLOAD_TOO_LARGE`. A
  * body that grows with what a person makes (a design's document) is capped so it stays under it.

@@ -6,6 +6,7 @@ import { DOOR_PATH, designPath, designSitePath, leadPath } from '../shell';
 export function useStudioMoves() {
   const router = useRouter();
   return {
+    toHome: () => router.push('/'),
     toLeads: () => router.push(DOOR_PATH.leads),
     toProposals: () => router.push(DOOR_PATH.proposals),
     toLead: (leadId: string) => router.push(leadPath(leadId)),

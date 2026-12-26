@@ -18,6 +18,9 @@ export type MinorUnits = number & { readonly [MINOR_UNITS]: 'money' };
  */
 export const AMOUNT_WHOLE_DIGITS_MAX = 12;
 
+/** The most whole digits of one price: what a rate's own columns and the ledger's hold. */
+export const PRICE_WHOLE_DIGITS_MAX = 11;
+
 /** Why a typed amount is held on the device and never sent: it has more whole digits than the wire carries. */
 export const AMOUNT_TOO_LARGE = 'amount_too_large';
 
@@ -47,15 +50,25 @@ export function sumMinorUnits(amounts: readonly MinorUnits[]): MinorUnits {
  * a fraction of anything and runs past 100%. A subsidy ladder's `₹30,000 per kW × 2.5 kWp` is
  * this and not a rate.
  *
- * The multiplication is float because the quantity is: a system is 2.5 kWp, never a whole
- * number of anything. Rounding it here is what keeps the float out of every sum above it.
+ * The quantity is read by its decimal digits, as a person wrote it (2.5 kWp), and the maths is exact: a
+ * float would round 50 paise × 1.15 down to 57. An amount past the safe range is refused.
  */
 export function amountForQuantity(perUnit: MinorUnits, quantity: number): MinorUnits {
   if (!Number.isFinite(quantity) || quantity < 0) {
     throw new RangeError(`a quantity is a finite non-negative number, not ${String(quantity)}`);
   }
-  const exact = perUnit * quantity;
-  return minorUnits(Math.sign(exact) * Math.round(Math.abs(exact)));
+  const [whole = '0', fraction = ''] = decimalDigits(quantity).split('.');
+  const scale = 10n ** BigInt(fraction.length);
+  const exact = BigInt(Math.abs(perUnit)) * BigInt(`${whole}${fraction}`);
+  const rounded = Number((2n * exact + scale) / (2n * scale));
+  return minorUnits(perUnit < 0 && rounded > 0 ? -rounded : rounded);
+}
+
+/** A number as plain decimal text: `String` writes a very small or a very large one with an exponent. */
+function decimalDigits(quantity: number): string {
+  const text = String(quantity);
+  if (!text.includes('e')) return text;
+  return quantity < 1 ? quantity.toFixed(20) : BigInt(quantity).toString();
 }
 
 /**

@@ -56,12 +56,7 @@ export class CatalogPriceBookRepository {
   async newest(
     tenantId: string,
   ): Promise<{ readonly version: VersionSummary; readonly rates: readonly StoredRate[] } | null> {
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const [version] = await summariesOf(tx, tenantId, undefined, { limit: 1, offset: 0 });
-      return version === undefined
-        ? null
-        : { version, rates: await ratesOf(tx, tenantId, version.id) };
-    });
+    return this.db.withTenantTransaction(tenantId, (tx) => newestIn(tx, tenantId));
   }
 
   /** A page of versions, newest first, counted with the same tenant predicate. */
@@ -93,12 +88,14 @@ export class CatalogPriceBookRepository {
     });
   }
 
+  /** `from`: the number of the version it was written from; `newer` where another is in force by now. */
   async publish(
     tenantId: string,
     toPublish: VersionToPublish,
+    from: number | undefined,
     act: Act,
     key: CreationKey | null,
-  ): Promise<Keyed<string>> {
+  ): Promise<Keyed<string> | 'newer'> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       if (key !== null) {
         await lockCreationKey(tx, key);
@@ -111,48 +108,80 @@ export class CatalogPriceBookRepository {
           .limit(1);
         if (made) return replayOf(made.id, made.fingerprint, key);
       }
-      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`price-book:${tenantId}`}))`);
-      const [newest] = await tx
-        .select({ number: max(priceBookVersion.versionNumber) })
-        .from(priceBookVersion)
-        .where(eq(priceBookVersion.tenantId, tenantId));
-      const [version] = await tx
-        .insert(priceBookVersion)
-        .values({
-          tenantId,
-          versionNumber: (newest?.number ?? 0) + 1,
-          defaultMarginPct: toPublish.defaultMarginPct,
-          currencyCode: toPublish.currencyCode,
-          note: toPublish.note,
-          publishedAt: new Date(act.now),
-          publishedBy: act.actorUserId,
-          creationKey: key?.key,
-          creationFingerprint: key?.fingerprint,
-        })
-        .returning({ id: priceBookVersion.id });
-      if (!version) throw new Error('price_book_version insert returned no row');
-      if (toPublish.rates.length > 0) {
-        await tx.insert(priceBookRate).values(
-          toPublish.rates.map((rate, position) => ({
-            tenantId,
-            priceBookVersionId: version.id,
-            position,
-            ...rate,
-          })),
-        );
-      }
-      await recordAuditEntry(
-        tx,
-        memberAct(
-          'price_book.version_published',
-          tenantId,
-          { kind: 'price_book_version', ref: version.id },
-          act,
-        ),
-      );
-      return { outcome: 'created', row: version.id };
+      await lockPriceBook(tx, tenantId);
+      if (from !== undefined && from !== (await newestNumberIn(tx, tenantId))) return 'newer';
+      return { outcome: 'created', row: await publishIn(tx, tenantId, toPublish, act, key) };
     });
   }
+}
+
+/** Every publish of a company serialises here. */
+export async function lockPriceBook(tx: TenantScopedDb, tenantId: string): Promise<void> {
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`price-book:${tenantId}`}))`);
+}
+
+/** The number of the version in force; 0 before the first. */
+async function newestNumberIn(tx: TenantScopedDb, tenantId: string): Promise<number> {
+  const [newest] = await tx
+    .select({ number: max(priceBookVersion.versionNumber) })
+    .from(priceBookVersion)
+    .where(eq(priceBookVersion.tenantId, tenantId));
+  return newest?.number ?? 0;
+}
+
+/** The version in force and its rates, or one `before` it, on the caller's transaction; `null` where there is none. */
+export async function newestIn(
+  tx: TenantScopedDb,
+  tenantId: string,
+  before = 0,
+): Promise<{ readonly version: VersionSummary; readonly rates: readonly StoredRate[] } | null> {
+  const [version] = await summariesOf(tx, tenantId, undefined, { limit: 1, offset: before });
+  return version === undefined ? null : { version, rates: await ratesOf(tx, tenantId, version.id) };
+}
+
+/** The next version ON THE CALLER'S TRANSACTION, which holds the price book's lock; answers its id. */
+export async function publishIn(
+  tx: TenantScopedDb,
+  tenantId: string,
+  toPublish: VersionToPublish,
+  act: Act,
+  key: CreationKey | null,
+): Promise<string> {
+  const [version] = await tx
+    .insert(priceBookVersion)
+    .values({
+      tenantId,
+      versionNumber: (await newestNumberIn(tx, tenantId)) + 1,
+      defaultMarginPct: toPublish.defaultMarginPct,
+      currencyCode: toPublish.currencyCode,
+      note: toPublish.note,
+      publishedAt: new Date(act.now),
+      publishedBy: act.actorUserId,
+      creationKey: key?.key,
+      creationFingerprint: key?.fingerprint,
+    })
+    .returning({ id: priceBookVersion.id });
+  if (!version) throw new Error('price_book_version insert returned no row');
+  if (toPublish.rates.length > 0) {
+    await tx.insert(priceBookRate).values(
+      toPublish.rates.map((rate, position) => ({
+        tenantId,
+        priceBookVersionId: version.id,
+        position,
+        ...rate,
+      })),
+    );
+  }
+  await recordAuditEntry(
+    tx,
+    memberAct(
+      'price_book.version_published',
+      tenantId,
+      { kind: 'price_book_version', ref: version.id },
+      act,
+    ),
+  );
+  return version.id;
 }
 
 /**

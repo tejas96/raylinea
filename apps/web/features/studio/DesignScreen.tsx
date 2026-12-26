@@ -1,6 +1,6 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
-import { useLeaveAsk, useStableMoves } from '@raylinea/data/react';
+import { leadToOpen, useLeaveAsk, useStableMoves } from '@raylinea/data/react';
 import { SiteReaderProvider, useStudioScreen } from '@raylinea/data/react/studio';
 import { designPageWords, siteDetailsPageWords, studioCanvasWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
@@ -112,6 +112,7 @@ import './studio-result.css';
 import './studio-bom.css';
 import './studio-bom-list.css';
 import './studio-bom-card.css';
+import './studio-bom-money.css';
 import './studio-customer.css';
 
 /**
@@ -164,18 +165,18 @@ function DesignStudio({
   const { read } = studio;
   const page = siteDetailsPageWords(t);
   // A change still waiting to be sent is lost on leaving: every way out and the tab's close ask first.
-  const leave = useLeaveAsk(() => {});
+  const leave = useLeaveAsk(() => studio.result.moves.letGo());
   useLeaveGuard(studio.unsent, leave.ask);
   const leaveBy = (go: () => void) => {
     if (studio.unsent) leave.ask(go);
     else go();
   };
-  const back = (leadId: string | null) => {
+  const back = () => {
     leaveBy(() => {
       if (inPhoneWebView()) leaveToPhone();
       else if (fromProposals) moves.toProposals();
-      else if (leadId !== null) moves.toLead(leadId);
-      else moves.toLeads();
+      else if (read.kind !== 'ready') moves.toLeads();
+      else outOf(read.value.subject, moves);
     });
   };
   usePageGone(studio.moves);
@@ -184,17 +185,17 @@ function DesignStudio({
   // The phone's system back: the leave ask closes first, then what is open; then the way back.
   usePhoneBack(() => {
     if (leave.asking) leave.stay();
-    else if (!studio.moves.back()) back(read.kind === 'ready' ? read.value.subject.leadId : null);
+    else if (!studio.moves.back()) back();
   });
   // The iPhone's swipe-back: over the BOM or what the customer sees it closes that; while a change is
   // not saved it is the same ask as the way back.
   const { result } = studio;
   usePhoneSwipe(studio.unsent || result.footOpen, () => {
-    if (!result.moves.back()) back(read.kind === 'ready' ? read.value.subject.leadId : null);
+    if (!result.moves.back()) back();
   });
   // The way back and to Site details, made once: the canvas's parts keep them across renders.
   const ways = useStableMoves({
-    toLead: () => back(read.kind === 'ready' ? read.value.subject.leadId : null),
+    toLead: back,
     toSite: () => {
       leaveBy(() => {
         keptStep.keep(designId, studio.step);
@@ -206,12 +207,7 @@ function DesignStudio({
   if (read.kind !== 'ready') {
     return (
       <div ref={frame} tabIndex={-1} className="hg-shell-page hg-focus-target hg-studio-page">
-        <LeadDetailStates
-          read={read}
-          words={page.states}
-          onBackToList={() => back(null)}
-          focusAfter={frame}
-        />
+        <LeadDetailStates read={read} words={page.states} onBackToList={back} focusAfter={frame} />
       </div>
     );
   }
@@ -242,6 +238,13 @@ function DesignStudio({
   );
 }
 
+/** The way out of a design: its lead, or home for a reader who opens the design and not its lead. */
+function outOf(subject: DesignDetail['subject'], moves: StudioMoves) {
+  const lead = leadToOpen(subject);
+  if (lead === null) moves.toHome();
+  else moves.toLead(lead);
+}
+
 /**
  * A design whose site has no place yet: the studio has nothing to open on. The page names the
  * design and who it is for, says what comes next, and leads to Site details first.
@@ -259,6 +262,7 @@ function SiteFirst({
   const [room, width] = useOwnWidth<HTMLDivElement>();
   const { page, lead, summary } = useStudioSubject(detail.subject);
   const { design, subject } = detail;
+  const home = leadToOpen(subject) === null ? { label: page.home, onOpen: moves.toHome } : null;
   return (
     <div ref={room} tabIndex={-1} className="hg-shell-page hg-focus-target hg-studio-page">
       <StudioPageHead
@@ -269,8 +273,8 @@ function SiteFirst({
         title={words.named(design.ordinal)}
         summary={summary}
         onLeads={moves.toLeads}
-        onLead={() => moves.toLead(subject.leadId)}
-        fromProposals={fromProposals ? { label: page.proposals, onOpen: moves.toProposals } : null}
+        onLead={() => outOf(subject, moves)}
+        only={fromProposals ? { label: page.proposals, onOpen: moves.toProposals } : home}
       />
       <StateRegion
         glyph="solar-panel"
@@ -287,8 +291,8 @@ function SiteFirst({
               {words.editSite}
             </Button>
           ) : (
-            <Button variant="secondary" size="lg" onClick={() => moves.toLead(subject.leadId)}>
-              {words.backToLead}
+            <Button variant="secondary" size="lg" onClick={() => outOf(subject, moves)}>
+              {home === null ? words.backToLead : words.goToHome}
             </Button>
           )
         }

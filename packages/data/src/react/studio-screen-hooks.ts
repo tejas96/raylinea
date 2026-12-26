@@ -1,5 +1,7 @@
 /** The design studio's view models (block 9): one per screen pair, the web's and the phone's alike. */
 
+export type * from './bom-money-view';
+export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type {
   LidarCut,
@@ -211,8 +213,9 @@ export {
   sunSkyNowOf,
   type TowardSun,
 } from './sun-sky-view';
+export { type BomItemCost, useBomItemCost } from './use-bom-item-cost';
 export type { DesignRead, DesignScreen } from './use-design-screen';
-export { useDesignScreen } from './use-design-screen';
+export { leadToOpen, useDesignScreen } from './use-design-screen';
 export { useTurnGivenBack } from './use-edit-turn';
 export type {
   LeadDesignActFailure,

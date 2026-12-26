@@ -15,8 +15,8 @@
   figure out of a pack and labelling a figure one is handed compute nothing and stay on the index.
 - **A third entry, `./studio-kernel` (`src/studio-kernel.ts`), holds the design studio's roof
   geometry, its site maths** (the height map, the fit, the skyline, the sunlight), **the panel fill
-  and what a hand does to a row, the steel maker, the wiring maker with its cables, the count of the BOM
-  and what a person changes of it**, and the one shape library it hides (`polygon-clipping`). Nothing
+  and what a hand does to a row, the steel maker, the wiring maker with its cables, the count of the BOM,
+  what a person changes of it and each line as the thing that is bought**, and the one shape library it hides (`polygon-clipping`). Nothing
   the index exports reaches it, and the phone app never imports it (dependency-cruiser `roof-kernel-has-its-own-entry`).
 
 ## Local conventions

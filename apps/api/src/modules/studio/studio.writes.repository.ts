@@ -20,6 +20,7 @@ import {
   leadWorkedOn,
   lockLeadInScope,
 } from '../crm/crm.public';
+import { copyBomRates } from './studio.bom-rates.repository';
 import { copyDrawing } from './studio.drawing-copy.repository';
 import { siteSeenNowOf } from './studio.repository';
 import { drawingsFollowPin, storedPinOf } from './studio.site-drawings.repository';
@@ -161,7 +162,9 @@ export class StudioWritesRepository {
       if (mount === null) return { outcome: 'copy-not-found' };
       const made = await insertDesign(tx, { tenantId, leadId }, mount, body.copyOf, key, act);
       if (body.copyOf !== null) {
-        await copyDrawing(tx, tenantId, { from: body.copyOf, to: made }, facts, act);
+        const copied = { from: body.copyOf, to: made };
+        await copyDrawing(tx, tenantId, copied, facts, act);
+        await copyBomRates(tx, tenantId, copied);
       }
       // Starting a design is work on its lead: a dormant one returns to its stage.
       await leadWorkedOn(tx, tenantId, locked.customerId, leadId);

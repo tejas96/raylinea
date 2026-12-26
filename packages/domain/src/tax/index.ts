@@ -19,6 +19,8 @@ export type {
   PlaceOfSupplyRule,
   PlatformSaleTax,
   PlatformSupplier,
+  PurchaseKind,
+  PurchaseRates,
   RegistrationPlace,
   StatutoryExtra,
   SystemSupplyRates,
@@ -27,7 +29,7 @@ export type {
   TaxRegistrationType,
   TaxStrategy,
 } from './pack';
-export { IN_TAX, TAX_STRATEGIES } from './pack';
+export { IN_TAX, PURCHASE_KINDS, TAX_STRATEGIES } from './pack';
 export { taxPackOf } from './pack-schema';
 export type { PlatformInvoice, PlatformInvoiceLine } from './platform-invoice';
 export {

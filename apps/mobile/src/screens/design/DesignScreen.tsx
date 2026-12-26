@@ -1,4 +1,4 @@
-import { useDesignScreen } from '@raylinea/data/react';
+import { leadToOpen, useDesignScreen } from '@raylinea/data/react';
 import { type StaticScreenProps, useNavigation } from '@react-navigation/native';
 import { tabRoute } from '../shell/doors';
 import { useOpenTab } from '../shell/use-open-tab';
@@ -25,9 +25,10 @@ export function DesignScreen({ route }: Props) {
   const { read } = useDesignScreen(designId);
   const detail = read.kind === 'ready' ? read.value : null;
   const back = () => {
+    const leadId = detail === null ? null : leadToOpen(detail.subject);
     if (navigation.canGoBack()) navigation.goBack();
-    else if (detail !== null) navigation.navigate('LeadDetail', { leadId: detail.subject.leadId });
-    else openTab(tabRoute.leads);
+    else if (leadId !== null) navigation.navigate('LeadDetail', { leadId });
+    else openTab(detail === null ? tabRoute.leads : tabRoute.home);
   };
   const studioLeave = useStudioLeave(back);
   if (detail !== null && detail.site.pin !== null) {
@@ -44,5 +45,5 @@ export function DesignScreen({ route }: Props) {
       />
     );
   }
-  return <DesignHolding designId={designId} read={read} onBack={back} />;
+  return <DesignHolding read={read} onBack={back} />;
 }

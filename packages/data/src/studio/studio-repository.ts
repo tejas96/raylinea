@@ -65,7 +65,7 @@ export class DocumentConflictError extends ApiError {
 }
 
 /** A 422 that carries domain's reason leaves as `DesignActRefusedError`; any other as its code. */
-function actRefusal(error: {
+export function actRefusal(error: {
   code: string;
   message: string;
   facts?: { refusal?: string } | undefined;
@@ -77,7 +77,7 @@ function actRefusal(error: {
 }
 
 /**
- * Designs: the reads within the reader's lead scope — a design outside it answers
+ * Designs: the reads of a design the person may see — any other answers
  * 404 — and every act. A refusal a screen answers in place leaves as `DesignActRefusedError`.
  */
 export interface StudioRepository {

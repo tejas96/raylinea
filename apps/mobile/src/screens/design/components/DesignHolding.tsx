@@ -1,4 +1,5 @@
-import type { DesignRead } from '@raylinea/data/react';
+import type { DesignDetail } from '@raylinea/contracts';
+import { type DesignRead, leadToOpen } from '@raylinea/data/react';
 import { designPageWords, siteDetailsPageWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, LeadDetailStates, StateRegion, Text, useFormat } from '@raylinea/ui';
@@ -10,22 +11,60 @@ import { tabRoute } from '../../shell/doors';
 import { useOpenTab } from '../../shell/use-open-tab';
 import { styles } from '../styles';
 
+/** What stands where the studio will, and the one way on: Site details, or out for who may not change them. */
+function SiteFirst({ detail }: { detail: DesignDetail }) {
+  const words = designPageWords(useTranslate());
+  const navigation = useNavigation();
+  const openTab = useOpenTab();
+  const leadId = leadToOpen(detail.subject);
+  const out = () => {
+    if (leadId === null) openTab(tabRoute.home);
+    else navigation.navigate('LeadDetail', { leadId });
+  };
+  return (
+    <StateRegion
+      glyph="solar-panel"
+      scene="settle"
+      title={words.holdingTitle}
+      message={
+        <>
+          {/* The frame sets its message as one run of text: the address ends its own line. */}
+          {detail.site.address === null ? null : (
+            <Text variant="body" align="center">
+              {`${detail.site.address}\n`}
+            </Text>
+          )}
+          <Text variant="body-sm" color="secondary" align="center">
+            {words.needsSite}
+          </Text>
+        </>
+      }
+      action={
+        detail.canEdit ? (
+          <Button
+            variant="secondary"
+            size="lg"
+            onClick={() => navigation.navigate('SiteDetails', { designId: detail.design.id })}
+          >
+            {words.editSite}
+          </Button>
+        ) : (
+          <Button variant="secondary" size="lg" onClick={out}>
+            {leadId === null ? words.goToHome : words.backToLead}
+          </Button>
+        )
+      }
+    />
+  );
+}
+
 /**
  * The design's page before its site has a place: the design named, who it is for, and the way to
  * the phone's own Site details for a reader who may change them.
  */
-export function DesignHolding({
-  designId,
-  read,
-  onBack,
-}: {
-  designId: string;
-  read: DesignRead;
-  onBack: () => void;
-}) {
+export function DesignHolding({ read, onBack }: { read: DesignRead; onBack: () => void }) {
   const t = useTranslate();
   const format = useFormat();
-  const navigation = useNavigation();
   const openTab = useOpenTab();
   const page = siteDetailsPageWords(t);
   const words = designPageWords(t);
@@ -39,7 +78,6 @@ export function DesignHolding({
           subject.customerName,
           subject.customerPhone === null ? null : format.phone(subject.customerPhone),
         );
-  const toLead = (leadId: string) => navigation.navigate('LeadDetail', { leadId });
   return (
     <ShellPage
       inView="leads"
@@ -61,39 +99,7 @@ export function DesignHolding({
             focusAfter={frame}
           />
         ) : (
-          <StateRegion
-            glyph="solar-panel"
-            scene="settle"
-            title={words.holdingTitle}
-            message={
-              <>
-                {/* The frame sets its message as one run of text: the address ends its own line. */}
-                {detail.site.address === null ? null : (
-                  <Text variant="body" align="center">
-                    {`${detail.site.address}\n`}
-                  </Text>
-                )}
-                <Text variant="body-sm" color="secondary" align="center">
-                  {words.needsSite}
-                </Text>
-              </>
-            }
-            action={
-              detail.canEdit ? (
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  onClick={() => navigation.navigate('SiteDetails', { designId })}
-                >
-                  {words.editSite}
-                </Button>
-              ) : (
-                <Button variant="secondary" size="lg" onClick={() => toLead(detail.subject.leadId)}>
-                  {words.backToLead}
-                </Button>
-              )
-            }
-          />
+          <SiteFirst detail={detail} />
         )}
       </View>
     </ShellPage>

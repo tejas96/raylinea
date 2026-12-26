@@ -4,8 +4,7 @@ import { IconButton, LargeTitle, PageTrail, ShellGlyph } from '@raylinea/ui';
 
 /**
  * A studio page's head, the app's own pattern: the way back above the title —
- * the leads, then the lead the design hangs on once it is read; or, when the Proposals page opened
- * it, Proposals alone, so the way back returns there — and the large title with its
+ * the leads, then the lead the design hangs on once it is read; or one other place alone (`only`) — and the large title with its
  * one summary line.
  */
 export function StudioPageHead({
@@ -17,7 +16,7 @@ export function StudioPageHead({
   summary,
   onLeads,
   onLead,
-  fromProposals,
+  only,
   design = null,
   out = null,
 }: {
@@ -31,8 +30,8 @@ export function StudioPageHead({
   summary: TranslatedText | null;
   onLeads: () => void;
   onLead: () => void;
-  /** The Proposals page opened it: the trail is Proposals, and its press goes back there. */
-  fromProposals: { readonly label: TranslatedText; readonly onOpen: () => void } | null;
+  /** The one way back in place of the leads: Proposals, which opened it, or home for who opens no lead. */
+  only: { readonly label: TranslatedText; readonly onOpen: () => void } | null;
   /** A started design's Site details: the design itself is the last step back. */
   design?: { readonly label: TranslatedText; readonly onOpen: () => void } | null;
   /**
@@ -46,12 +45,12 @@ export function StudioPageHead({
   } | null;
 }) {
   const trail =
-    fromProposals === null
+    only === null
       ? [
           { label: leads, onOpen: onLeads },
           ...(lead === null ? [] : [{ label: lead, onOpen: onLead }]),
         ]
-      : [fromProposals];
+      : [only];
   if (design !== null) trail.push(design);
   return (
     <div className="hg-studio-head">

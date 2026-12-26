@@ -5,7 +5,12 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { RateWrite, RoleSet } from '@raylinea/contracts';
-import { type CertificationSchemesPack, type FormatPack, holdsOutright } from '@raylinea/domain';
+import {
+  type CertificationSchemesPack,
+  type FormatPack,
+  holdsOutright,
+  PRICE_WHOLE_DIGITS_MAX,
+} from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import type { ContractRoute, CreationReplies, Keyed } from '../../../common/creation-key';
 import { ContractException } from '../../../common/errors/contract-exception';
@@ -52,29 +57,33 @@ export function rateToAppend(
 }
 
 /**
- * `catalog_rate_entry.rate_amount` and `price_book_rate.amount` are `numeric(14,3)`: eleven whole
- * digits.
- */
-const LEDGER_WHOLE_DIGITS = 11;
-
-/**
  * An amount as the column stores it, scaled to the currency's minor unit — a fraction of one
- * refused, never rounded. `at` prefixes the body path a refusal names (`rates.0.`).
+ * refused, never rounded. `at` prefixes the body path a refusal names (`rates.0.`), and `field` ends it.
  */
-export function amountAtScale(amount: string, digits: number, at: string): string;
-export function amountAtScale(amount: string | null, digits: number, at: string): string | null;
-export function amountAtScale(amount: string | null, digits: number, at: string): string | null {
+export function amountAtScale(amount: string, digits: number, at: string, field?: string): string;
+export function amountAtScale(
+  amount: string | null,
+  digits: number,
+  at: string,
+  field?: string,
+): string | null;
+export function amountAtScale(
+  amount: string | null,
+  digits: number,
+  at: string,
+  field = 'amount',
+): string | null {
   if (amount === null) return null;
   const whole = (amount.split('.')[0] ?? '').replace(/^-?0*/, '');
-  if (whole.length > LEDGER_WHOLE_DIGITS) {
+  if (whole.length > PRICE_WHOLE_DIGITS_MAX) {
     throw new ContractException(
       'VALIDATION_FAILED',
       'That amount is larger than a catalog price can be.',
       HttpStatus.BAD_REQUEST,
-      [{ path: `${at}amount`, issue: `at most ${LEDGER_WHOLE_DIGITS} whole digits` }],
+      [{ path: `${at}${field}`, issue: `at most ${PRICE_WHOLE_DIGITS_MAX} whole digits` }],
     );
   }
-  return minorUnitsToDecimal(minorUnitsOnField(amount, digits, `${at}amount`), digits);
+  return minorUnitsToDecimal(minorUnitsOnField(amount, digits, `${at}${field}`), digits);
 }
 
 export const MANAGE_CATALOG = 'onboarding.manage_catalog';
