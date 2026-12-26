@@ -120,7 +120,10 @@ function startMessage(facts: BarFacts, editor: boolean): BarView | null {
   return message('no-picture', {
     tone: picture.reason === 'picked' ? 'info' : 'warning',
     line: words.noPictureWhy(picture.reason),
-    act: { label: words.typeSize, onPress: studio.moves.typeSize },
+    act:
+      picture.retry === null
+        ? { label: words.typeSize, onPress: studio.moves.typeSize }
+        : { label: words.tryAgain, onPress: picture.retry },
   });
 }
 

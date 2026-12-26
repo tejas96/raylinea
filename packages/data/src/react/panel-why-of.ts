@@ -3,9 +3,7 @@ import {
   type GroundShape,
   isWaterTank,
   kwhShown,
-  needsSun,
   OBJECT_KIND_FACTS,
-  objectKeepClearOf,
   objectKindOf,
   objectsOf,
   type PanelKind,
@@ -132,11 +130,6 @@ export function whyNowOf(input: {
     reason,
     thing,
     tank: thing !== null && isWaterTank(thing),
-    sunSide:
-      reason.kind === 'thing' &&
-      object !== undefined &&
-      needsSun(object) &&
-      reason.gapM > objectKeepClearOf(object),
     roof: nameOf('roof' in reason ? reason.roof : place.on),
     more: null,
   };
@@ -163,6 +156,10 @@ const working = (base: Base): WhyNow => ({
   adds: [],
   instead: null,
 });
+
+/** The layout its button needs is still worked out, or could not be: the button then asks for it again. */
+const notRead = (base: Base, read: 'coming' | 'failed'): WhyNow =>
+  read === 'coming' ? working(base) : said(base, { kind: 'try_again' });
 
 function actOf(input: Input, base: Base): WhyNow {
   const { reason } = base;
@@ -193,7 +190,7 @@ function actOf(input: Input, base: Base): WhyNow {
     case 'winter':
       return closer(input, base);
     case 'open':
-      return roomLeft(input, base, reason.one);
+      return roomLeft(input, base, reason.row);
     default:
       return said(base, null);
   }
@@ -206,12 +203,12 @@ const readOf = (input: Input, wanted: LayoutWanted | null): LayoutRead | null =>
 function liftOver(input: Input, base: Base): WhyNow {
   const { asked, wants, document } = input;
   const read = readOf(input, wants.place);
-  if (read === 'coming') return working(base);
+  if (typeof read === 'string') return notRead(base, read);
   const id = 'thing' in base.reason ? base.reason.thing : null;
   const object = objectsOf(document).find((each) => each.id === id);
   // A row beside the thing is no row over it.
   const itself = object === undefined ? [] : [{ outer: thingRing(object, 0), holes: [] }];
-  const adds = read === null || read === 'failed' ? [] : rowsMeeting(read, asked.kind, itself);
+  const adds = read === null ? [] : rowsMeeting(read, asked.kind, itself);
   const count = panelsInRows(adds);
   return count === 0
     ? said(base, thingAct(base.thing))
@@ -221,8 +218,8 @@ function liftOver(input: Input, base: Base): WhyNow {
 /** A stair room's top: the panels it takes once a rail stops a fall from it. */
 function onTop(input: Input, base: Base): WhyNow {
   const read = readOf(input, input.wants.place);
-  if (read === 'coming') return working(base);
-  const adds = read === null || read === 'failed' ? [] : read.rows;
+  if (typeof read === 'string') return notRead(base, read);
+  const adds = read?.rows ?? [];
   const count = panelsInRows(adds);
   return said(base, count === 0 ? null : { kind: 'rail_top', count }, { adds });
 }
@@ -230,9 +227,11 @@ function onTop(input: Input, base: Base): WhyNow {
 function shadeToo(input: Input, base: Base): WhyNow {
   const { asked, place, wants } = input;
   const read = readOf(input, wants.place);
-  if (read === 'coming') return working(base);
-  const adds =
-    read === null || read === 'failed' ? [] : rowsMeeting(read, asked.kind, place.ground);
+  if (typeof read === 'string') return notRead(base, read);
+  const laid = read === null ? [] : rowsMeeting(read, asked.kind, place.ground);
+  // A layout has no row of one panel: where only one fits, it is the one found at the place itself.
+  const one = base.reason.kind === 'shade' ? base.reason.row : null;
+  const adds = laid.length > 0 || one === null ? laid : [one];
   const count = panelsInRows(adds);
   return said(base, count === 0 ? null : { kind: 'use_shady', count }, { adds });
 }
@@ -242,10 +241,9 @@ function closer(input: Input, base: Base): WhyNow {
   const { asked, place, wants, perPanel } = input;
   const read = readOf(input, wants.place);
   const normal = readOf(input, wants.normal);
-  if (read === 'coming' || normal === 'coming') return working(base);
-  if (read === null || normal === null || typeof read === 'string' || typeof normal === 'string') {
-    return said(base, null);
-  }
+  if (typeof read === 'string') return notRead(base, read);
+  if (typeof normal === 'string') return notRead(base, normal);
+  if (read === null || normal === null) return said(base, null);
   const stands = panelsInRows(asked.rows.filter((row) => row.on === place.on));
   const count = read.order.length - normal.order.length;
   if (count < 1 || stands < normal.order.length) return said(base, null);
@@ -254,26 +252,28 @@ function closer(input: Input, base: Base): WhyNow {
   return said(base, { kind: 'closer', count, kwh: kwh === 0 ? null : kwh }, { instead: read });
 }
 
-function roomLeft(input: Input, base: Base, one: RowDraft | null): WhyNow {
+function roomLeft(input: Input, base: Base, there: RowDraft | null): WhyNow {
   const { asked, place, wants } = input;
   const read = readOf(input, wants.place);
   const fresh = readOf(input, wants.normal);
-  if (read === 'coming' || fresh === 'coming') return working(base);
-  const layout = read === null || read === 'failed' ? null : read;
-  const count = layout?.order.length ?? 0;
+  if (typeof read === 'string') return notRead(base, read);
+  if (typeof fresh === 'string') return notRead(base, fresh);
+  const count = read?.order.length ?? 0;
   // Room elsewhere on the roof says nothing of this place: a row must stand on it.
-  const here = layout !== null && rowsMeeting(layout, asked.kind, place.ground).length > 0;
-  if (here) {
+  if (read !== null && rowsMeeting(read, asked.kind, place.ground).length > 0) {
     const onIt = asked.rows.filter((row) => row.on === place.on);
     const stands = panelsInRows(onIt);
     const kept = panelsInRows(onIt.filter(rowIsOwn));
-    const whole = fresh === null || fresh === 'failed' ? 0 : fresh.order.length + kept;
+    const whole = fresh === null ? 0 : fresh.order.length + kept;
     // Laid again whole the roof may hold no more than it does beside its own rows: they go in at once.
     return whole >= stands + count
       ? said({ ...base, more: whole - stands }, { kind: 'place_more' })
-      : said({ ...base, more: count }, { kind: 'add_more', count }, { adds: layout.rows });
+      : said({ ...base, more: count }, { kind: 'add_more', count }, { adds: read.rows });
   }
-  return said({ ...base, more: 0 }, one === null ? null : { kind: 'add_one' }, {
-    adds: one === null ? [] : [one],
+  const now = { ...base, more: 0 };
+  if (there === null) return said(now, null);
+  const fits = panelsInRows([there]);
+  return said(now, fits === 1 ? { kind: 'add_one' } : { kind: 'add_more', count: fits }, {
+    adds: [there],
   });
 }

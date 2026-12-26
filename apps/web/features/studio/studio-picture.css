@@ -176,6 +176,8 @@
 /* Under the words: past the row's inset, its mark and the gap after it. */
 .hg-studio-picker-card-act {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
   padding-block-end: var(--sp-2);
   padding-inline-start: calc(var(--sp-3) + var(--sp-5) + var(--sp-3));
 }

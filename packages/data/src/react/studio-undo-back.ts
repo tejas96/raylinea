@@ -23,6 +23,7 @@ import {
   undoSlotsOf,
 } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
+import type { PanelsScreen } from './panels-screen-view';
 import { type StudioOnTop, type StudioOpenFacts, studioOnTop } from './studio-on-top';
 import { allClosed } from './studio-views';
 
@@ -102,6 +103,16 @@ export function studioBack(facts: StudioBackFacts): boolean {
   return true;
 }
 
+/** An area drawn for more panels, that waits for its yes: Undo takes it off the roof before any change. */
+export const areaInHand = ({
+  here,
+  add,
+  addMoves,
+}: Pick<PanelsScreen, 'here' | 'add' | 'addMoves'>) => ({
+  waits: here && add?.areaWaits === true,
+  dropInHand: () => here && addMoves.dropArea(),
+});
+
 /**
  * What Undo and Redo can do now in the step in hand: a walk through the history stops at a change
  * a later step made, which the step does not show (`undoRedoIn`).
@@ -111,12 +122,15 @@ export function useUndoRedo(
   roofStep: RoofStepState,
   history: History<StudioDocument> | null,
   here: StepInHand,
+  /** Something of the step waits that Undo takes away first, with or without a past. */
+  waits: boolean,
 ): { canUndo: boolean; canRedo: boolean } {
   const walks = useMemo(
     () => (history === null ? NO_WALKS : undoRedoIn(here, history)),
     [history, here],
   );
-  return undoRedoOf(editable, jobIn(here, roofStep), walks);
+  const { canUndo, canRedo } = undoRedoOf(editable, jobIn(here, roofStep), walks);
+  return { canUndo: canUndo || (editable && waits), canRedo };
 }
 
 /**
@@ -260,7 +274,8 @@ export function historyStep(
  * the design's history (`walk`).
  */
 export function undoRedoMoves(args: {
-  dropInHand: () => boolean;
+  /** The parts that may hold something not kept yet: the first that lets go takes the Undo. */
+  inHand: readonly { dropInHand(): boolean }[];
   step: { readonly current: RoofStepState };
   act: (event: RoofStepEvent) => void;
   walk: (undone: boolean) => void;
@@ -283,7 +298,7 @@ export function undoRedoMoves(args: {
   };
   return {
     undo: () => {
-      if (args.dropInHand()) return;
+      if (args.inHand.some((part) => part.dropInHand())) return;
       const now = jobIn(args.steps.step, step.current);
       const left = now.kind === 'idle' && Boolean(now.left);
       if (facesBetween(now) || linesBetween(now)) walk(true);

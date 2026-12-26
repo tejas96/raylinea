@@ -1,5 +1,5 @@
 import type { RoofWay } from './panel-layout';
-import type { OfferWork } from './panel-offers';
+import type { OfferWork } from './panel-offers-work';
 import { panelWayOf } from './panel-way';
 import { cellsWalked, walkedBesideIn } from './panel-way-floor';
 import { floorOf } from './panel-way-outline';

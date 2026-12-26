@@ -7,9 +7,10 @@ import { Pressable, ShellGlyph } from '@raylinea/ui';
 import { type ReactNode, useCallback, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useRadioPanel } from '../hooks/use-radio-panel';
+import { optionsOf, type StraightDown } from './picture-options';
 import { type ChipLineUp, LineUpTag } from './StudioLineUpTag';
 import { StudioPanelHead } from './StudioPanelHead';
-import { type PanelChoice, type PictureOption, StudioPickerRow } from './StudioPickerRow';
+import { type PanelChoice, type PickerRowAct, StudioPickerRow } from './StudioPickerRow';
 
 /** On a phone the panel opens at the canvas's foot, where the thumb is; elsewhere in place. */
 function Foot({ at, children }: { at: HTMLElement | null; children: ReactNode }) {
@@ -33,7 +34,7 @@ function chipFacts(
   const skySource = sky === null || shown !== 'sky' ? null : words.source(sky.source);
   return {
     title,
-    source: own === null ? skySource : ownLine,
+    source: shown === 'own' ? ownLine : skySource,
     credit: pictureCreditOf(picture, words),
     thumb: pieces[Math.floor(pieces.length / 2)]?.image ?? null,
   };
@@ -91,48 +92,6 @@ function ChipButton({
       {pickable ? <ShellGlyph name="chevron" size="xs" tone="current" /> : null}
     </Pressable>
   );
-}
-
-/** The pictures the panel offers: the sky picture, Google's straight-down one where offered, yours, none. */
-function optionsOf(
-  sharpness: string | null,
-  takenOn: string | null,
-  words: StudioCanvasWords,
-  straight: StraightDown | null,
-): readonly PictureOption[] {
-  const skyLine =
-    sharpness === null
-      ? words.skyLoading
-      : takenOn === null
-        ? words.siteSkyUndated(words.source('google'), sharpness)
-        : words.pictureLine(words.source('google'), `${sharpness} · ${takenOn}`);
-  return [
-    { choice: 'sky', glyph: 'image', title: words.skyPicture, line: skyLine, off: null },
-    ...(straight === null
-      ? []
-      : [
-          {
-            choice: 'straight_down' as const,
-            glyph: 'image' as const,
-            title: words.siteStraightDown,
-            line: straight.line,
-            off: null,
-          },
-        ]),
-    { choice: 'own', glyph: 'camera', title: words.yourPicture, line: words.yourLine, off: null },
-    { choice: 'none', glyph: 'grid', title: words.noPicture, line: words.noLine, off: null },
-  ];
-}
-
-/** Google's straight-down picture as the panel offers it. */
-export interface StraightDown {
-  /** Its line: who gave it, its sharpness and date, what it is for. */
-  readonly line: TranslatedText;
-  /** It shows in place of the sky picture now. */
-  readonly on: boolean;
-  readonly onPick: (on: boolean) => void;
-  /** Line up, on its row: the straight-down picture, then the line-up sheet; `null` where not. */
-  readonly onLineUp: (() => void) | null;
 }
 
 /** The line under the picture's name: who gave it, with how sharp it is or the day it was taken. */
@@ -234,7 +193,9 @@ export function StudioPictureChip({
   );
   const line = lineOf(source, shown === 'sky' ? (drawnOn ?? shownSharpness) : null, shown, words);
   const pickable = canPick && !thumbOnly;
-  const options = optionsOf(sharpness, takenOn, words, straight);
+  // On a phone the button is a thumb: the panel's own row says that your picture did not load.
+  const ownLost = shown === 'own' && picture.kind === 'none';
+  const options = optionsOf(sharpness, takenOn, words, straight, ownLost);
   const creditLine = [...(credit === null || shown === 'none' ? [] : [credit]), ...dataCredits];
   const onLineUp = straight?.onLineUp;
   const checked = (choice: PanelChoice) =>
@@ -243,18 +204,19 @@ export function StudioPictureChip({
     setOpen(false);
     act();
   };
-  const rowActOf = (choice: PanelChoice) => {
+  const again = ownLost ? picture.retry : null;
+  const rowActsOf = (choice: PanelChoice): readonly PickerRowAct[] => {
     if (choice === 'straight_down' && checked(choice) && onLineUp != null) {
-      return { label: words.lineUpFromMenu, glyph: 'move' as const, onPress: closedThen(onLineUp) };
+      return [{ label: words.lineUpFromMenu, glyph: 'move', onPress: closedThen(onLineUp) }];
     }
-    if (choice === 'own' && ownLaid) {
-      return {
-        label: words.removePicture,
-        glyph: 'trash' as const,
-        onPress: closedThen(onRemoveOwn),
-      };
-    }
-    return null;
+    if (choice !== 'own' || !ownLaid) return [];
+    const remove: PickerRowAct = {
+      label: words.removePicture,
+      glyph: 'trash',
+      onPress: closedThen(onRemoveOwn),
+    };
+    if (again === null) return [remove];
+    return [{ label: words.tryAgain, glyph: 'retry', onPress: closedThen(again) }, remove];
   };
 
   return (
@@ -301,7 +263,7 @@ export function StudioPictureChip({
                   key={option.choice}
                   option={option}
                   checked={checked(option.choice)}
-                  act={rowActOf(option.choice)}
+                  acts={rowActsOf(option.choice)}
                   onPress={() => {
                     setOpen(false);
                     // One pick, one change: each roof moves to its place on the picture picked.

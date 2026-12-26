@@ -9,6 +9,9 @@ const at = (point: GroundPoint) => `${point.east.toFixed(2)} ${(-point.north).to
 const ringOf = (ring: Ring) => `M${ring.map(at).join('L')}Z`;
 const pathOf = (rings: readonly Ring[]) => rings.map(ringOf).join('');
 
+/** Past this many metres a row is as thin on the picture as the line round it, which would cover it whole. */
+const NO_LINES_FROM_M = 90;
+
 /**
  * The person's own roofs from above, with the panels on them: what each picture of the
  * card shows. Every panel of a picture is one path, so a roof of hundreds draws as fast as one of ten.
@@ -30,12 +33,14 @@ export const StudioPanelsPlan = memo(function StudioPanelsPlan({
   pale?: readonly Ring[];
 }) {
   const { west, east, south, north } = plan.box;
+  const lines = Math.max(east - west, north - south) < NO_LINES_FROM_M;
   const raised = plan.roofs.filter((roof) => roof.raised).map((roof) => roof.corners);
   const opens = plan.things.filter((thing) => thing.opens).map((thing) => thing.corners);
   const solid = plan.things.filter((thing) => !thing.opens).map((thing) => thing.corners);
   return (
     <svg
       className="hg-panels-plan"
+      data-lines={lines}
       viewBox={`${west} ${-north} ${east - west} ${north - south}`}
       aria-hidden="true"
     >

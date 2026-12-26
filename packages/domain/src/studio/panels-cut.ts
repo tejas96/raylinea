@@ -1,9 +1,9 @@
 import type { PanelMarketFacts } from '../format/panel-facts';
 import type { StudioDocument } from './document';
 import { objectsOf } from './objects-edit';
-import { type PanelSize, panelSizeOf, panelsIn, type RowGround, rowLayOf } from './panel-rows';
+import { mateOf, type PanelSize, panelSizeOf, type RowGround, rowLayOf } from './panel-rows';
 import { rowsWithout } from './panel-rows-cut';
-import type { PanelRow, StudioPanels } from './panels';
+import type { PanelPlaces, PanelRow, StudioPanels } from './panels';
 import { PANEL_ROWS_MAX, panelsOf } from './panels-edit';
 import { type RowChange, rowPiecesOf } from './row-pieces';
 import { objectKindOf, type SiteObject } from './site-objects';
@@ -129,16 +129,16 @@ const NO_SIZE: PanelSize = { alongM: 1, upM: 1 };
 /** The rows with the panels that no longer fit taken out; a row cut in two becomes two. */
 function rowsAfterCut(
   panels: StudioPanels,
-  faults: readonly PanelFault[],
+  gone: PanelPlaces,
   groundUnder: GroundUnderRow,
   newId: () => string,
 ): { readonly rows: readonly PanelRow[]; readonly cuts: readonly RowChange[] } {
-  const gone = new Map<string, Set<number>>();
-  for (const { row, cell } of faults) gone.set(row, (gone.get(row) ?? new Set()).add(cell));
+  const byRow = new Map<string, Set<number>>();
+  for (const { row, cell } of gone) byRow.set(row, (byRow.get(row) ?? new Set()).add(cell));
   const kinds = new Map(panels.kinds.map((kind) => [kind.id, kind]));
   const cuts: RowChange[] = [];
   const rows = panels.rows.flatMap((row): readonly PanelRow[] => {
-    const cells = gone.get(row.id);
+    const cells = byRow.get(row.id);
     if (cells === undefined) return [row];
     const spec = kinds.get(row.kind)?.spec;
     const size = (spec === undefined ? null : panelSizeOf(spec, row.way)) ?? NO_SIZE;
@@ -161,14 +161,14 @@ function rowsAfterCut(
  */
 export function panelsTakenOut(
   document: StudioDocument,
-  faults: readonly PanelFault[],
+  gone: PanelPlaces,
   groundUnder: GroundUnderRow,
   newId: () => string,
   rules: WiringRules,
   more: readonly PanelRow[] = [],
 ): StudioDocument | null {
   const panels = panelsOf(document);
-  const cut = rowsAfterCut(panels, faults, groundUnder, newId);
+  const cut = rowsAfterCut(panels, gone, groundUnder, newId);
   const rows = [...cut.rows, ...more];
   if (rows.length > PANEL_ROWS_MAX) return null;
   const taken = wiringSplit({ ...document, panels: { ...panels, rows } }, cut.cuts, rules);
@@ -178,21 +178,22 @@ export function panelsTakenOut(
 /** The rows that stay once *Take out* took its panels, before anyone said yes to it. */
 export const rowsTakenOut = (
   document: StudioDocument,
-  faults: readonly PanelFault[],
+  gone: PanelPlaces,
   groundUnder: GroundUnderRow,
   newId: () => string,
-): readonly PanelRow[] => rowsAfterCut(panelsOf(document), faults, groundUnder, newId).rows;
+): readonly PanelRow[] => rowsAfterCut(panelsOf(document), gone, groundUnder, newId).rows;
 
-/** How many panels *Take out* takes: both sides of a tent go together. */
-export function takenOutCount(
-  document: StudioDocument,
-  faults: readonly PanelFault[],
-  groundUnder: GroundUnderRow,
-): number {
-  const panels = panelsOf(document);
-  const before = panels.rows.reduce((sum, row) => sum + panelsIn(row), 0);
-  const left = rowsAfterCut(panels, faults, groundUnder, () => '').rows;
-  return before - left.reduce((sum, row) => sum + panelsIn(row), 0);
+/** The panels that go beside those taken out: both sides of a tent stand on one frame, and go together. */
+export function matesTaken(rows: readonly PanelRow[], taken: PanelPlaces): PanelPlaces {
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const marked = new Set(taken.map(({ row, cell }) => `${row}:${cell}`));
+  return taken.flatMap(({ row, cell }) => {
+    const of = byId.get(row);
+    const mate = of === undefined ? null : mateOf(of, cell);
+    return mate === null || of?.out.includes(mate) === true || marked.has(`${row}:${mate}`)
+      ? []
+      : [{ row, cell: mate }];
+  });
 }
 
 const CM = 100;

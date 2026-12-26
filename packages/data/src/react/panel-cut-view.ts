@@ -11,10 +11,11 @@ export interface PanelCutView {
   /** The roof they stand on, with its name where the design has others; `null` where they stand on more than one. */
   readonly roof: { readonly id: string; readonly name: RoofName | null } | null;
   readonly mixed: boolean;
-  /** How many panels *Take out* takes: both sides of a tent go together. */
+  /** How many panels *Take out* takes, and how many of them go only for their other side: a tent goes whole. */
   readonly takes: number;
-  /** How many of them have a free place on these roofs; `null` while it is worked out. */
-  readonly elsewhere: number | null;
+  readonly mates: number;
+  /** How many of them have a free place on these roofs; or that it is worked out still, or could not be. */
+  readonly elsewhere: number | 'coming' | 'failed';
   /** The rows can stand over the thing in their place. */
   readonly raises: boolean;
 }

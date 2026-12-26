@@ -11,6 +11,7 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { type Ref, useEffect, useRef } from 'react';
+import { noFitLine } from './no-fit-line';
 import type { CardFacts } from './panels-card-facts';
 import { StudioPanelArt } from './StudioPanelArt';
 import { StudioPanelsKeep, StudioPanelsRoofs } from './StudioPanelsChange';
@@ -184,12 +185,21 @@ function PlaceButton({ card, moves, words }: CardFacts) {
 
 /** The one line beside what the panels make: why the yes rests, before what is only good to know. */
 function FirstLine({ card, moves, words, phone, units }: CardFacts) {
+  const format = useFormat();
   const rests = card.change?.rests ?? null;
-  if (rests !== null)
+  const none = card.noneFits;
+  const noneSaid =
+    none === null
+      ? null
+      : none.why === null
+        ? words.panel.noneThisWay
+        : noFitLine(none.why, words.panel, format, units);
+  const why = noneSaid ?? (rests === null ? null : words.panel.layoutRests(rests));
+  if (why !== null)
     return (
       <span className="hg-panels-said-line">
         <ShellGlyph name="info" size="sm" tone="secondary" />
-        <span className="hg-panels-line">{words.panel.layoutRests(rests)}</span>
+        <span className="hg-panels-line">{why}</span>
       </span>
     );
   if (card.lines.length === 0) return null;

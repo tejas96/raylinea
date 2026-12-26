@@ -24,8 +24,8 @@ import {
 import { useMemo, useState } from 'react';
 import type { DesignChange } from './panels-commit';
 import { type SteelGuard, useSteelHeld } from './steel-held';
-import type { StudioPicture } from './studio-document-state';
 import { fitsSave } from './studio-document-wire';
+import type { StudioPicture } from './studio-picture';
 import { sitePhasesOf } from './use-supply-save';
 
 /**

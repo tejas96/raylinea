@@ -23,7 +23,6 @@ import {
   madeOf,
   needOf,
   noneOf,
-  nothingFitsOn,
   roofNamesOf,
   usedOf,
 } from './panel-card-of';
@@ -31,6 +30,7 @@ import { planOf } from './panel-card-plan';
 import { groundsOf, picturesOf, sideTilesOf } from './panel-card-tiles';
 import type { PanelCardView, PanelWayPick } from './panel-card-view';
 import { changeOf } from './panel-change-of';
+import { noneFitsOf } from './panel-fits-none';
 import type { RoofChoices, RoofToLay } from './panels-asks';
 import type { CardAsks } from './use-card-asks';
 import { type MoreAsk, moreGainsOf, moreRoomOf } from './use-more-room';
@@ -101,7 +101,7 @@ function countedIn(input: CardInput, asks: CardAsks, layoutOf: LayoutOf): Counte
   const countOn = (on: PanelLayout) =>
     want === null ? 0 : countIn(on, want, { watt, offKw: asks.kept.offKw });
   return {
-    ...{ reads, layout, want, watt, fits, countOn },
+    ...{ reads, layout, watt, fits, countOn },
     perPanel: kwhPerPanelOf(watt, input.sun.value?.kwhPerKwp ?? null),
     count: layout === null ? 0 : countOn(layout),
     need: needOf(input.subject, input.loadKw),
@@ -199,7 +199,7 @@ export function cardOf(
     made: madeOf(held, roofFacts, layout),
     none: noneOf(layout, document),
     noRoof: held.length === 0,
-    nothingFits: nothingFitsOn(layout, document, input.heightsInDoubt),
+    noneFits: noneFitsOf(counted, state.card.choices, document, input.heightsInDoubt),
     plan: planOf(document, input.scene),
     change: changeOf({
       ...{ card: state.card, document, scene: input.scene, asks, panel },

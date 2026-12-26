@@ -48,7 +48,7 @@ export function stringsAndLines(
     : small.both(bar.line(strings, null), small.plain(lines));
 }
 
-/** Every string, the ones that need a look first (`E39`); its foot asks for a new wiring. */
+/** Every string, the ones that need a look first; its foot asks for a new wiring. */
 export function StudioWiringStrings({
   facts,
   strings,
@@ -118,7 +118,7 @@ const StringDots = ({ strings }: { strings: readonly StringChip[] }) =>
     </span>
   );
 
-/** Strings a person made by hand stand, and a new wiring would take them (`E34`): which of them stay. */
+/** Strings a person made by hand stand, and a new wiring would take them: which of them stay. */
 export function StudioWiringRenew({
   facts,
   strings,
@@ -195,7 +195,11 @@ function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeW
   }
   if (join !== null) {
     const more = join.moreM === null ? null : say.metres(join.moreM);
-    ways.push({ key: 'join', title: words.join, line: words.joinTo(join.nth, more) });
+    ways.push({
+      key: 'join',
+      title: words.join(panels),
+      line: words.joinTo(panels, join.nth, more),
+    });
   }
   // One lead does it: another inverter is no question then.
   if (join === null && one !== null) {
@@ -218,7 +222,7 @@ function waysOf(free: FreeView, facts: WiringFacts): readonly WiringChoice<FreeW
   return ways;
 }
 
-/** Panels on no string (`E02`, `E51`): they make no power until one of these is picked. */
+/** Panels on no string: they make no power until one of these is picked. */
 export function StudioWiringFree({ facts, free }: { facts: WiringFacts; free: FreeView }) {
   const { moves } = facts.studio.wiring;
   const words = facts.words.wiring;
@@ -238,7 +242,7 @@ export function StudioWiringFree({ facts, free }: { facts: WiringFacts; free: Fr
 }
 
 /**
- * A free place of an input (`E48`): the strings that could come to it, and the panels that would make a new
+ * A free place of an input: the strings that could come to it, and the panels that would make a new
  * one. One that does not fit there is dim and says why; a tap on the roof does the same.
  */
 export function StudioWiringPlace({ facts, place }: { facts: WiringFacts; place: PlaceView }) {

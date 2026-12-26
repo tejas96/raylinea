@@ -15,29 +15,29 @@ export interface PictureOption {
   readonly off: TranslatedText | null;
 }
 
-/** A row's one act, under its words: Line up on the straight-down picture, Remove on yours. */
+/** An act under a row's words: Line up on the straight-down picture, Try again and Remove on yours. */
 export interface PickerRowAct {
   readonly label: TranslatedText;
-  readonly glyph: 'move' | 'trash';
+  readonly glyph: 'move' | 'trash' | 'retry';
   readonly onPress: () => void;
 }
 
 /**
  * One picture in the Picture panel, picked by a tap. A row with an act — the straight-down picture
- * picked carries Line up, your picture laid carries Remove — holds it in its card, under its words:
- * a button beside the radio, never inside it.
+ * picked carries Line up, your picture laid carries Remove, and Try again when it did not load — holds
+ * it in its card, under its words: a button beside the radio, never inside it.
  */
 export function StudioPickerRow({
   option,
   checked,
   onPress,
-  act = null,
+  acts,
 }: {
   option: PictureOption;
   checked: boolean;
   onPress: () => void;
-  /** The act in the card; `null` where the row carries none. */
-  act?: PickerRowAct | null;
+  /** The acts in the card; none on a plain row. */
+  acts: readonly PickerRowAct[];
 }) {
   const row = (
     <Pressable
@@ -58,19 +58,22 @@ export function StudioPickerRow({
       </span>
     </Pressable>
   );
-  if (act === null) return row;
+  if (acts.length === 0) return row;
   return (
     <div className="hg-studio-picker-card" data-checked={checked}>
       {row}
       <div className="hg-studio-picker-card-act">
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<ShellGlyph name={act.glyph} size="sm" tone="current" />}
-          onClick={act.onPress}
-        >
-          {act.label}
-        </Button>
+        {acts.map((act) => (
+          <Button
+            key={act.glyph}
+            variant="secondary"
+            size="sm"
+            icon={<ShellGlyph name={act.glyph} size="sm" tone="current" />}
+            onClick={act.onPress}
+          >
+            {act.label}
+          </Button>
+        ))}
       </div>
     </div>
   );

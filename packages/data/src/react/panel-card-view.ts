@@ -101,10 +101,18 @@ export interface RoofWithNone {
 /** Not one panel fits on the roofs that could hold them: the first reason, with its numbers. */
 export interface NothingFits extends RoofTight {
   readonly roof: string;
-  readonly name: RoofName;
+  /** Its name where the design has others. */
+  readonly name: RoofName | null;
   /** Its height is in doubt, and with it the shade read there; said only where shade leaves no panel. */
   readonly heightInDoubt: boolean;
 }
+
+/** Not one panel fits the way the card lies now. */
+export type NoneFits =
+  /** The card has nothing that helps: the reason stands in its place. */
+  | { readonly kind: 'no_card'; readonly why: NothingFits }
+  /** The card stays with its choices; `null` where another of its pictures holds some, or may still. */
+  | { readonly kind: 'this_way'; readonly why: NothingFits | null };
 
 /** How the panels lie on a sloped roof, as its switch offers it; `best`: nobody chose, so the layout may mix both. */
 export type PanelWayPick = 'best' | 'upright' | 'sideways';
@@ -122,7 +130,7 @@ export interface PanelCardView {
   readonly none: readonly RoofWithNone[];
   /** No roof of the design can hold a panel. */
   readonly noRoof: boolean;
-  readonly nothingFits: NothingFits | null;
+  readonly noneFits: NoneFits | null;
   readonly plan: PanelPlan;
   /** South of the equator: the sun stands in the north. */
   readonly sunNorth: boolean;
@@ -157,9 +165,8 @@ export interface PanelCardView {
   readonly leastKwp: number;
   readonly fits: number;
   readonly ticks: readonly PanelTick[];
-  /** How many is typed, in two boxes; the size as it was typed, or as the panels make it. */
+  /** How many is typed, in two boxes. */
   readonly typing: boolean;
-  readonly typedKwp: number;
   /** The largest size the roofs hold. */
   readonly fitsKwp: number;
   readonly kwp: number;
@@ -168,6 +175,8 @@ export interface PanelCardView {
   /** The energy source still answers for this place. */
   readonly energyComing: boolean;
   readonly covers: PanelsCover | null;
+  /** The size with the panels of the roofs this card does not lay, which `covers` counts too; `null` with none. */
+  readonly togetherKwp: number | null;
   readonly lines: readonly PanelLineSaid[];
   /** The roofs on which nobody knows where people come up, named for that line. */
   readonly noWayUp: readonly RoofName[];

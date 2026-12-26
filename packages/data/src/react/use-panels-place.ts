@@ -2,7 +2,7 @@
 import {
   type EmptyPlace,
   kindHeld,
-  mateOf,
+  matesTaken,
   objectKindOf,
   objectsOf,
   type PanelFault,
@@ -15,7 +15,6 @@ import {
   type RowGround,
   roofKindOf,
   type StudioDocument,
-  takenOutCount,
 } from '@raylinea/domain';
 import type { RoofAsk } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
@@ -128,14 +127,10 @@ export const takesOf = (ways: readonly RoofWay[]): readonly PanelFault[] =>
     way.takes.map(({ row, cell }) => ({ row, cell, why: 'row' as const })),
   );
 
-/** Every panel that goes with them: both sides of a tent stand and go together. */
+/** They, and every panel that goes with them. */
 function goesOf(ways: readonly RoofWay[], rows: readonly PanelRow[]): PanelsOnOffer['goes'] {
-  const byId = new Map(rows.map((row) => [row.id, row]));
-  return takesOf(ways).flatMap(({ row, cell }) => {
-    const of = byId.get(row);
-    const mate = of === undefined ? null : mateOf(of, cell);
-    return [{ row, cell }, ...(mate === null ? [] : [{ row, cell: mate }])];
-  });
+  const takes = takesOf(ways);
+  return [...takes, ...matesTaken(rows, takes)];
 }
 
 /** On a flat roof the rows stand level; a way is walked on no other. */
@@ -158,7 +153,7 @@ function wayOf({ now, last }: PanelWays, document: StudioDocument | null): WayVi
   const shut = shutOn(ways);
   const rows = document?.panels?.rows ?? NO_ROWS;
   const apart = shut.length > 0 && shut.every((way) => way.apart !== null);
-  const takes = document === null ? 0 : takenOutCount(document, takesOf(ways), LEVEL);
+  const takes = goesOf(ways, rows).length;
   return {
     looking: now === null,
     ...shutIn(ways, document),

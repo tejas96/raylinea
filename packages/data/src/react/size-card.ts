@@ -36,7 +36,8 @@ import {
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import type { SheetPart } from './roof-sheet-rows-view';
 import type { RoofStepView, SizeCardView } from './roof-step-view';
-import type { StudioEditing, StudioPicture } from './studio-document-state';
+import type { StudioEditing } from './studio-document-state';
+import type { StudioPicture } from './studio-picture';
 
 /**
  * Type the size's card, as the roof step's hook hands it to the screen: its

@@ -235,7 +235,7 @@ function HeadLengthBox({ studio, words }: { studio: SteadyStudio; words: StudioC
       sizing === null ? null : (
         <StudioLengthBox sizing={sizing} studio={studio} units={studio.units} words={words} />
       ),
-    // The Objects step's gap box stands where the roof's length box does (frame 7).
+    // The Objects step's gap box stands where the roof's length box does.
     objects: () => <StudioObjectLength studio={studio} words={words} />,
     panels: () => <StudioRowDistance studio={studio} words={words} />,
     structure: () => null,
@@ -261,7 +261,9 @@ function HeadPicture({
   const pickFile = useFilePick();
   const { picture, editing, moves, document, job } = studio;
   const editable = editing.kind === 'editor';
-  const shown: PictureChoice = picture.kind === 'none' ? 'none' : (document?.picture ?? 'sky');
+  // Your picture that did not load stays the one picked: its row then takes a new file.
+  const noneShown = picture.kind === 'none' && !ownLost(picture);
+  const shown: PictureChoice = noneShown ? 'none' : (document?.picture ?? 'sky');
   // The sky picture's row names it, shown or not.
   const { skyFacts } = studio;
   const drawnOn = document?.drawnOn?.takenOn ?? null;
@@ -306,6 +308,10 @@ function HeadPicture({
   );
 }
 
+/** Your picture is the one picked, and its read failed. */
+const ownLost = (picture: SteadyStudio['picture']) =>
+  picture.kind === 'none' && picture.reason === 'own_not_answered';
+
 /** The line-up's word on the chip; a tap opens the sheet where the reader may adjust it. */
 function chipLineUpOf(lineUp: SteadyStudio['lineUp'], words: StudioCanvasWords): ChipLineUp | null {
   const { status } = lineUp;
@@ -319,13 +325,14 @@ function chipLineUpOf(lineUp: SteadyStudio['lineUp'], words: StudioCanvasWords):
   };
 }
 
-/** Your picture's line on the chip: a photo's day, or a drone map's sharpness and day (board 2.1, 3.1). */
+/** Your picture's line on the chip: a photo's day, or a drone map's sharpness and day. */
 function ownLineOf(
   picture: SteadyStudio['picture'],
   words: StudioCanvasWords,
   format: ReturnType<typeof useFormat>,
   units: SteadyStudio['units'],
 ): string | null {
+  if (ownLost(picture)) return words.ownLost;
   if (picture.kind !== 'own') return null;
   const date = picture.takenOn === null ? null : format.date(picture.takenOn);
   if (picture.pictureKind === 'photo' || picture.metresPerPixel === null) return date;

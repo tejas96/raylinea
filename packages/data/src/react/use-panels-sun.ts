@@ -2,9 +2,10 @@
 import {
   type GroundUnderRow,
   type ModelPoint,
+  matesTaken,
   objectSpotAt,
-  type PanelFault,
   type PanelMarketFacts,
+  type PanelPlaces,
   type PanelsStepEvent,
   type PanelsStepState,
   panelsInRows,
@@ -16,12 +17,18 @@ import {
   SUN_RAMP_FROM,
   type SunSpot,
   sunOnRamp,
-  takenOutCount,
 } from '@raylinea/domain';
-import { type RoofSunMap, roofSunAt, rowSurfaceOf } from '@raylinea/domain/studio-kernel';
+import {
+  leastShareOf,
+  type RoofSunMap,
+  roofSunAt,
+  rowSurfaceOf,
+  underSun,
+} from '@raylinea/domain/studio-kernel';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { aKey } from '../client/creation-key';
 import { panelHitOf } from './panel-hit';
+import { byRow } from './panel-marks';
 import type { PanelRowShown } from './panel-row-shown';
 import type { PanelsCommit } from './panels-commit';
 import type { PanelsSunDrawn, PanelsSunView, RoofSunDrawn, SunMoves } from './panels-sun-view';
@@ -35,7 +42,7 @@ import type { PanelSuns } from './use-panel-suns';
  */
 
 const PERCENT = 100;
-const NO_FAULTS: readonly PanelFault[] = [];
+const NO_PLACES: PanelPlaces = [];
 const NO_MAPS: readonly RoofSunMap[] = [];
 let wish = 0;
 
@@ -68,16 +75,13 @@ function useRoofSuns(ground: PanelGround | null, shown: boolean) {
   );
 }
 
-/** The panels that get less than a share of their sun; a row a person locked keeps all of its own. */
-function shadyIn(suns: PanelSuns, document: StudioDocument, below: number): readonly PanelFault[] {
+/** The panels that get less than a share of their sun, those of a locked row with them. */
+function shadyIn(suns: PanelSuns, document: StudioDocument, below: number): PanelPlaces {
   return panelsOf(document).rows.flatMap((row) => {
     const out = new Set(row.out);
     const shares = suns.byRow?.get(row.id)?.shares ?? [];
     return [...shares].flatMap((share, cell) =>
-      // Compared as it is printed: a panel that says 90 % is not under 90 %.
-      !out.has(cell) && Math.round(share * PERCENT) < below
-        ? [{ row: row.id, cell, why: 'row' as const }]
-        : [],
+      !out.has(cell) && underSun(share, below) ? [{ row: row.id, cell }] : [],
     );
   });
 }
@@ -110,7 +114,7 @@ export function usePanelsSun(input: {
     () =>
       // While a new answer is on its way the old one speaks of panels that may be gone.
       below === null || document === null || !editable || suns.coming
-        ? NO_FAULTS
+        ? NO_PLACES
         : shadyIn(suns, document, below),
     [below, document, editable, suns],
   );
@@ -121,6 +125,7 @@ export function usePanelsSun(input: {
     );
     return locked.size === 0 ? shady : shady.filter(({ row }) => !locked.has(row));
   }, [document, shady]);
+  const mates = useMemo(() => matesTaken(document?.panels?.rows ?? [], going), [document, going]);
   const view = useMemo(
     (): PanelsSunView | null =>
       open === null || document === null
@@ -130,10 +135,11 @@ export function usePanelsSun(input: {
             ...{ least: Math.round(SUN_RAMP_FROM * PERCENT), most: PERCENT },
             under: comingOf(suns) ? null : shady.length,
             count: panelsInRows(panelsOf(document).rows),
-            takes: going.length === 0 ? 0 : takenOutCount(document, going, groundUnder),
+            ...{ takes: going.length + mates.length, mates: mates.length },
+            locked: shady.length - going.length,
             waits: waitsOf(open.show === 'roof' ? roofs : { ...suns, coming: comingOf(suns) }),
           },
-    [open, document, roofs, suns, shady, going, groundUnder],
+    [open, document, roofs, suns, shady, going, mates],
   );
 
   const maps = useMemo(
@@ -149,14 +155,15 @@ export function usePanelsSun(input: {
       show: open.show,
       ...(suns.byRow === null ? { shares: null, tones: null } : { shares, tones }),
       from: SUN_RAMP_FROM,
-      below: editable ? open.below / PERCENT : null,
+      below: editable ? leastShareOf(open.below) : null,
+      mates: byRow(mates),
       roofs: open.show === 'roof' ? maps : [],
       spot:
         open.spot === null
           ? null
           : spotOf(open.spot, { stands, suns, maps: roofs.maps, scene, document }),
     };
-  }, [open, suns, editable, maps, stands, roofs.maps, scene, document]);
+  }, [open, suns, editable, mates, maps, stands, roofs.maps, scene, document]);
 
   const moves: SunMoves = {
     openSun: () => dispatch({ type: 'open_sun', below: input.facts.shadeLimitPercent }),

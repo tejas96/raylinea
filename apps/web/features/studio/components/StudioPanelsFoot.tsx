@@ -4,6 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
 import { AddItemPanel, ImportPanel } from '../../catalog-settings';
+import { noFitLine } from './no-fit-line';
 import { StudioPanelPicker } from './StudioPanelPicker';
 import { StudioPanelsAdd } from './StudioPanelsAdd';
 import { StudioPanelsCard } from './StudioPanelsCard';
@@ -59,20 +60,36 @@ function EmptyCatalog({
   );
 }
 
-/** Not one panel fits: the first reason, with its numbers, and the step that can change it. */
+/** The one way on from a reason: to the areas kept free here, or to the step that can change it. */
+function changeOf(fits: NothingFits, { studio, words }: FootFacts) {
+  const { panel } = words;
+  const { changeAt } = studio.panels.moves;
+  switch (fits.why) {
+    case 'free':
+      return { label: panel.safety, onClick: studio.panels.safetyMoves.openSafety };
+    case 'things':
+      return { label: panel.changeInObjects, onClick: () => changeAt({ step: 'objects' }) };
+    case 'edge':
+      return {
+        label: panel.changeInRoof,
+        onClick: () => changeAt({ roof: fits.roof, number: 'setback' }),
+      };
+    default:
+      return { label: panel.changeInRoof, onClick: () => changeAt({ roof: fits.roof }) };
+  }
+}
+
+/** No row of panels fits: the first reason, with its numbers, and what can change it. */
 function NoFit({ fits, ...facts }: FootFacts & { fits: NothingFits }) {
   const { studio, words, footRef } = facts;
   const format = useFormat();
-  const metres = (value: number) => format.roofLength(value, studio.units, false);
   const { panel } = words;
+  const line = noFitLine(fits, panel, format, studio.units);
   if (fits.why === 'shade') {
     return (
       <StudioPanelsNotice
         title={panel.noFitShade}
-        lines={[
-          panel.noFitShadeWhy(format.pack.panels.shadeLimitPercent),
-          ...(fits.heightInDoubt ? [panel.heightMayBeOff] : []),
-        ]}
+        lines={[line, ...(fits.heightInDoubt ? [panel.heightMayBeOff] : [])]}
         words={words}
         footRef={footRef}
         onClose={studio.panels.moves.close}
@@ -84,26 +101,17 @@ function NoFit({ fits, ...facts }: FootFacts & { fits: NothingFits }) {
       />
     );
   }
-  const edge = fits.why === 'edge';
-  const left = fits.leftM > 0 ? metres(fits.leftM) : null;
+  const { label, onClick } = changeOf(fits, facts);
   return (
     <StudioPanelsNotice
-      title={words.panel.noFit}
-      lines={[words.panel.noFitWhy(fits.why, metres(fits.gapM), left, metres(fits.needM))]}
+      title={panel.noFit(fits.why)}
+      lines={[line]}
       words={words}
       footRef={footRef}
       onClose={studio.panels.moves.close}
       act={
-        <Button
-          variant="primary"
-          size="md"
-          onClick={() =>
-            studio.panels.moves.changeAt(
-              edge ? { roof: fits.roof, number: 'setback' } : { step: 'objects' },
-            )
-          }
-        >
-          {edge ? words.panel.changeInRoof : words.panel.changeInObjects}
+        <Button variant="primary" size="md" onClick={onClick}>
+          {label}
         </Button>
       }
     />
@@ -178,7 +186,7 @@ function Offer({
   if (panels.catalog === 'failed' && card.panel === null) return <Failed {...facts} catalog />;
   if (card.status === 'failed') return <Failed {...facts} catalog={false} />;
   if (card.noRoof) return <NoRoof {...facts} card={card} />;
-  if (card.nothingFits !== null) return <NoFit {...facts} fits={card.nothingFits} />;
+  if (card.noneFits?.kind === 'no_card') return <NoFit {...facts} fits={card.noneFits.why} />;
   if (card.change?.what === 'panel') {
     return <StudioPanelsChange {...{ card, words, phone, footRef }} moves={panels.moves} />;
   }

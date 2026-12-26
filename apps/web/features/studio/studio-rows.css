@@ -173,8 +173,11 @@
     min-block-size: var(--studio-tool);
   }
 
+  /* Long figures go under the name, which stays on one line. */
   .hg-row-bar-head > .hg-studio-object-bar-name {
+    flex-wrap: wrap;
     grid-column: 2;
+    row-gap: 0;
   }
 
   .hg-studio-object-bar.hg-row-bar {

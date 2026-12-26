@@ -47,6 +47,15 @@
   flex: 1;
 }
 
+/* The card keeps its height while a search is typed: its acts stay at its foot. */
+.hg-panels-card[data-part="picker"] > .hg-panels-page {
+  flex: 1;
+
+  > .hg-panels-foot {
+    margin-block-start: auto;
+  }
+}
+
 /* The shelf: one row that scrolls sideways, a card cut at its end saying there is more. */
 .hg-panel-shelf-room {
   display: flex;

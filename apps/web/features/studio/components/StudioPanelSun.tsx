@@ -36,7 +36,6 @@ const RING_ORDER = 8;
 const NUMBER_ORDER = 9;
 const RING_PX = 3;
 const EDGE_PX = 1.5;
-const PERCENT = 100;
 const MARK_Z: [number, number] = [2, 0];
 
 const untouched = () => null;
@@ -200,13 +199,20 @@ export const StudioPanelSun = memo(function StudioPanelSun({
 }) {
   const lit = useMemo(() => litIn(rows, drawn), [rows, drawn]);
   const matrices = useMemo(() => facesOf(rows, drawn, flat), [rows, drawn, flat]);
-  const { below, spot } = drawn;
+  const { below, mates, spot } = drawn;
   const under = useMemo(
-    () =>
-      below === null
-        ? []
-        : matrices.filter((_, i) => Math.round((lit[i]?.share ?? 1) * PERCENT) < below * PERCENT),
+    () => (below === null ? [] : matrices.filter((_, i) => (lit[i]?.share ?? 1) < below)),
     [matrices, lit, below],
+  );
+  const beside = useMemo(
+    () =>
+      mates.size === 0
+        ? []
+        : matrices.filter((_, i) => {
+            const panel = lit[i];
+            return panel !== undefined && mates.get(panel.row.id)?.has(panel.cell) === true;
+          }),
+    [matrices, lit, mates],
   );
   return (
     <group name="panels-sun">
@@ -229,6 +235,7 @@ export const StudioPanelSun = memo(function StudioPanelSun({
               <Numbers {...{ lit, matrices, flat, palette }} />
             </>
           )}
+          <Sides matrices={beside} flat={flat} colour={palette['scene-setback']} px={RING_PX} />
           <Sides matrices={under} flat={flat} colour={palette['scene-bad']} px={RING_PX} />
         </>
       )}

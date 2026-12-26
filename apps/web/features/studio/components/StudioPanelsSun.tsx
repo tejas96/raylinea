@@ -9,6 +9,21 @@ import { type NumberEntryPick, StudioNumberLine } from './StudioNumberLine';
 
 const SHOWS = ['panels', 'roof'] as const;
 
+/** The card's line: that it is worked out, what the whole roof shows, or how many are under the limit. */
+function saidOf(
+  { show, under, count, locked, mates, waits }: PanelsSunView,
+  words: StudioCanvasWords['panel'],
+  editable: boolean,
+  limit: string,
+): string | null {
+  if (waits !== null) return words.sunWaits(waits);
+  if (show === 'roof') return words.sunRoofLine;
+  if (!editable || under === null) return null;
+  const stay = locked === 0 ? [] : [words.sunLocked(locked)];
+  const more = mates === 0 ? [] : [words.matesGo(mates)];
+  return [words.sunUnder(under, count, limit), ...stay, ...more].join(' ');
+}
+
 /**
  * The sun on each panel: the roof wears the sun's colours, the key says what
  * they stand for, a limit on its slider marks the panels under it, and one yes takes them out: the card asks
@@ -38,18 +53,11 @@ export function StudioPanelsSun({
   const format = useFormat();
   const { panel } = words;
   const percent = (value: number) => panel.sunShare(format.number(value));
-  const { show, below, under, count, takes, waits, least, most } = sun;
+  const { show, below, takes, least, most } = sun;
   const roof = show === 'roof';
   const take = useDoneKeeps(sunMoves.removeShady);
   const title = panel.sunTitle(show, editable && takes > 0);
-  const said =
-    waits !== null
-      ? panel.sunWaits(waits)
-      : roof
-        ? panel.sunRoofLine
-        : editable && under !== null
-          ? panel.sunUnder(under, count, percent(below))
-          : null;
+  const said = saidOf(sun, panel, editable, percent(below));
   const flat = view === 'top';
   const limit = editable && !roof;
   return (

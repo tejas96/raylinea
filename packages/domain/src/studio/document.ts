@@ -238,8 +238,8 @@ export type SkyPictureRead =
   | { readonly kind: 'ready'; readonly takenOn: string | null }
   | { readonly kind: 'none'; readonly gap: SkyPictureGap };
 
-/** Why the ground shows no picture: a person picked none, or the sky picture is not to be had. */
-export type NoPictureReason = 'picked' | SkyPictureGap;
+/** Why the ground shows no picture: a person picked none, or the picture, sky or own, is not to be had. */
+export type NoPictureReason = 'picked' | 'own_not_answered' | SkyPictureGap;
 
 /** The picture the ground shows. While the sky picture is still on its way, the ground waits for it. */
 export type ShownPicture =

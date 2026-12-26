@@ -15,10 +15,11 @@ import {
   showsSteel,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
+import { withMarks } from './panel-marks';
 import { panelRingsOf } from './panel-rings';
 import type { PanelsDrawn } from './panels-drawn';
 import type { ChangeAt, PanelsScreen } from './panels-screen-view';
-import { panelsDrawnOf, rowsHeldStanding, rowsStanding, withCuts } from './panels-shown';
+import { panelsDrawnOf, rowsHeldStanding, rowsStanding } from './panels-shown';
 import { usePanelCheck } from './use-panel-check';
 import { type PanelGround, usePanelDesign } from './use-panel-design';
 import { type PanelSuns, usePanelSuns } from './use-panel-suns';
@@ -146,7 +147,7 @@ export function useStudioPanels(input: {
   );
   const drawn = useMemo((): PanelsDrawn => {
     if (hand === null) return { ...steady, rings, hand };
-    const [row = hand.row] = withCuts([hand.row], marked);
+    const [row = hand.row] = withMarks([hand.row], { cut: marked });
     return { ...steady, rings, hand: { ...hand, row } };
   }, [steady, rings, hand, marked]);
   return { screen, drawn, ground, suns, sun };

@@ -36,7 +36,7 @@ import {
   unlessSame,
 } from './own-picture-screen-view';
 import { landedBoxOf, ownSayOf, planDragged, planShownOf, unitCardOf } from './own-picture-view';
-import { type StudioPicture, tracedOnOf } from './studio-document-state';
+import { type StudioPicture, tracedOnOf } from './studio-picture';
 import { useDesignPicture, usePlanLines } from './use-design-picture';
 import { useOwnPictureFlow } from './use-own-picture';
 

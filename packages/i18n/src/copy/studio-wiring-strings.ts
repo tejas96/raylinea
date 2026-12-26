@@ -63,7 +63,7 @@ const LIST = {
   cable: /*i18n*/ { id: '{where} · {length} of cable' },
 } as const;
 
-/** A free place of an input, and what may come to it (`E48`). */
+/** A free place of an input, and what may come to it. */
 const PLACE = {
   room: /*i18n*/ { id: 'Input {input} has room' },
   boxRoom: /*i18n*/ { id: 'Inverter {box}, input {input} has room' },
@@ -80,11 +80,15 @@ const PLACE = {
   tooMany: /*i18n*/ { id: 'too many' },
 } as const;
 
-/** Panels on no string (`E02`, `E51`). */
+/** Panels on no string. */
 const FREE = {
-  join: /*i18n*/ { id: 'Join it' },
-  joinTo: /*i18n*/ { id: 'It joins string {nth}' },
-  joinFar: /*i18n*/ { id: 'It joins string {nth}, with {length} more cable' },
+  join: /*i18n*/ { id: '{count, plural, one {Join it} other {Join them}}' },
+  joinTo: /*i18n*/ {
+    id: '{count, plural, one {It joins string {nth}} other {They join string {nth}}}',
+  },
+  joinFar: /*i18n*/ {
+    id: '{count, plural, one {It joins string {nth}, with {length} more cable} other {They join string {nth}, with {length} more cable}}',
+  },
   empty: /*i18n*/ { id: 'Use inverter {nth}' },
   emptyWhy: /*i18n*/ {
     id: '{count, plural, one {It is empty. # panel goes on it} other {It is empty. # panels go on it}}',
@@ -226,10 +230,10 @@ export function studioWiringStringsWords(t: T) {
       refused: (refused: PlaceRefusal) => refusedWord(t, refused),
     },
     free: {
-      join: t(FREE.join),
-      /** `length`: how much more cable it takes, where that is a lot. */
-      joinTo: (nth: number, length: string | null) =>
-        length === null ? t(FREE.joinTo, { nth }) : t(FREE.joinFar, { nth, length }),
+      join: (count: number) => t(FREE.join, { count }),
+      /** `length`: how much more cable `count` panels take, where that is a lot. */
+      joinTo: (count: number, nth: number, length: string | null) =>
+        length === null ? t(FREE.joinTo, { count, nth }) : t(FREE.joinFar, { count, nth, length }),
       empty: (nth: number) => t(FREE.empty, { nth }),
       emptyWhy: (count: number) => t(FREE.emptyWhy, { count }),
       more: t(FREE.more),

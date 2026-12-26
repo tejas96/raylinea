@@ -53,6 +53,10 @@ const WHY = {
     /*i18n*/ { id: 'Empty, because panels keep {gap} from the {thing}.' },
     /*i18n*/ { id: 'Panels keep {gap} from the {thing}.' },
   ],
+  thing_here: [
+    /*i18n*/ { id: 'Empty, because the {thing} stands here.' },
+    /*i18n*/ { id: 'The {thing} stands here.' },
+  ],
   sun_side: [
     /*i18n*/ {
       id: 'Empty, because no row may shade the {thing} in winter: {gap} on its sun side.',
@@ -114,8 +118,16 @@ const WHY = {
     /*i18n*/ { id: 'Room for {count, number} more on this roof.' },
   ],
   one: [
-    /*i18n*/ { id: 'Empty, because it is too small for 2 panels. One fits.' },
-    /*i18n*/ { id: 'Too small for 2 panels. One fits.' },
+    /*i18n*/ { id: 'Nothing is in the way here. One panel fits.' },
+    /*i18n*/ { id: 'One panel fits here.' },
+  ],
+  row: [
+    /*i18n*/ { id: 'Nothing is in the way here. A row of {count, number} panels fits.' },
+    /*i18n*/ { id: 'A row of {count, number} panels fits here.' },
+  ],
+  row_sideways: [
+    /*i18n*/ { id: 'Nothing is in the way here. A row of {count, number} panels fits, sideways.' },
+    /*i18n*/ { id: 'A row of {count, number} panels fits here, sideways.' },
   ],
   small: [
     /*i18n*/ { id: 'Empty, because it is too small for a panel.' },
@@ -136,6 +148,7 @@ const ACT = {
   way_up: /*i18n*/ { id: 'Move this place' },
   rail_top: /*i18n*/ { id: 'Put {count, number} on top, with a rail' },
   free_area: /*i18n*/ { id: 'Remove the area' },
+  try_again: /*i18n*/ { id: 'Try again' },
 } as const;
 
 const WAY = {
@@ -192,16 +205,24 @@ const MORE_NAME: Readonly<Record<MoreRoom | 'tanks', readonly [Word, Word]>> = {
   level: [MORE.level, MORE.levelShort],
 };
 
+const THING_KEY = { on: 'thing_here', gap: 'thing', sun_side: 'sun_side' } as const;
+
 /** The words a reason is said with; an open place by how many more fit. */
-function whyKeyOf(reason: EmptyReason, more: number | null, sunSide: boolean): keyof typeof WHY {
-  if (sunSide) return 'sun_side';
+function whyKeyOf(reason: EmptyReason, more: number | null): keyof typeof WHY {
   if (reason.kind === 'none') return reason.why;
   if (reason.kind === 'edge' && reason.fixed) return 'fold';
+  if (reason.kind === 'thing') return THING_KEY[reason.where];
   if (reason.kind !== 'open') return reason.kind;
   if (more === null) return 'counting';
   if (more > 0) return 'room';
-  return reason.one === null ? 'small' : 'one';
+  if (reason.row === null) return 'small';
+  if (reason.row.across === 1) return 'one';
+  return reason.row.way === 'sideways' ? 'row_sideways' : 'row';
 }
+
+/** The panels a reason counts: all that the roof takes, else those of the one row that fits there. */
+const countOf = (reason: EmptyReason, more: number | null): number =>
+  more === 0 && reason.kind === 'open' ? (reason.row?.across ?? 0) : (more ?? 0);
 
 export function studioPanelsPlaceWords(t: T, kindName: (kind: ObjectKind) => TranslatedText) {
   const inLine = (kind: ObjectKind) => nameInLine(kindName(kind));
@@ -214,15 +235,13 @@ export function studioPanelsPlaceWords(t: T, kindName: (kind: ObjectKind) => Tra
         readonly thing: ObjectKind | null;
         readonly roof: RoofName | null;
         readonly more: number | null;
-        /** The place lies on the sun side of a thing no row may shade. */
-        readonly sunSide: boolean;
         readonly gap: string;
       },
       short: boolean,
     ): TranslatedText =>
-      t(WHY[whyKeyOf(reason, said.more, said.sunSide)][short ? 1 : 0], {
+      t(WHY[whyKeyOf(reason, said.more)][short ? 1 : 0], {
         gap: said.gap,
-        count: said.more ?? 0,
+        count: countOf(reason, said.more),
         percent: 'percent' in reason ? reason.percent : 0,
         thing: said.thing === null ? '' : inLine(said.thing),
         roof: said.roof === null ? '' : roofNameWord(t, said.roof),

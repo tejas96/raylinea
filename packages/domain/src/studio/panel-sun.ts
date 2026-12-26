@@ -45,10 +45,10 @@ export interface RowStanding {
   readonly step: { readonly by: GroundPoint; readonly liftM: number };
 }
 
-/** One panel's sun: what it keeps with no other row, and what each row near it takes. */
+/** One panel's sun: what it keeps with no other row of its list, and what each of those near it takes. */
 export interface PanelSun {
   readonly cell: number;
-  /** 0 to 1: shade of walls, things, houses, trees and hills alone. */
+  /** 0 to 1: shade of walls, things, houses, trees, hills and the rows that stand already. */
   readonly alone: number;
   /** By the other row's place in the list: the share that row takes. */
   readonly lossBy: ReadonlyMap<number, number>;
@@ -139,21 +139,27 @@ function panelSun(
   });
   const kept = lit.reduce((sum, sun) => sum + sun.left, 0);
   const taken = takenBy(lit, near, at, lay, glassPlaces(middle, lay, cell));
+  const standing = taken.get(STANDS_ALREADY) ?? 0;
+  taken.delete(STANDS_ALREADY);
   const direct = 1 - input.skyShare;
   const sky = skyline === null ? 1 : skyViewOf(skyline);
   return {
     cell,
-    alone: all === 0 ? 1 : direct * (kept / all) + input.skyShare * sky,
+    alone: all === 0 ? 1 : direct * ((kept - standing) / all) + input.skyShare * sky,
     lossBy: new Map([...taken].map(([row, loss]) => [row, (direct * loss) / all])),
   };
 }
 
-/** Each row's sun, in the order given. `skyShare`: the sky's part of the light, where no map says it. */
+/** The place in the list of every row that stands already: it is none of those asked for. */
+const STANDS_ALREADY = -1;
+
+/** Each row's sun, in the order given; `beside`: rows that stand already, which only shade them. */
 export function rowSunsOf(
   rows: readonly RowStanding[],
   blockers: SunBlockers | null,
   samples: readonly SunSample[],
   planeShare: PlaneShare,
+  beside: readonly RowStanding[] = [],
 ): RowSun[] {
   const skyShare = blockers?.sky.share ?? 0;
   const suns = samples.map(
@@ -163,7 +169,8 @@ export function rowSunsOf(
       steep: Math.tan(sample.elevationDeg * RADIANS),
     }),
   );
-  const casters = rows.map((standing, at): Caster => {
+  const casters = [...rows, ...beside].map((standing, i): Caster => {
+    const at = i < rows.length ? i : STANDS_ALREADY;
     const middle = middleOf(standing);
     const topUp = middle.up + standing.lay.riseM / 2;
     const { by } = standing.step;
@@ -213,6 +220,12 @@ function grown(ring: readonly GroundPoint[]): readonly GroundPoint[] {
 /** A panel's own share with every row standing: its sun alone, less what the rows take. */
 export const sunWithRows = (panel: PanelSun): number =>
   Math.max(0, panel.alone - [...panel.lossBy.values()].reduce((sum, loss) => sum + loss, 0));
+
+const PERCENT = 100;
+/** The least share of the sun that is not under a limit, as a share is printed: 84.5 % reads as 85 %. */
+export const leastShareOf = (limitPercent: number): number => (limitPercent - 0.5) / PERCENT;
+export const underSun = (share: number, limitPercent: number): boolean =>
+  share < leastShareOf(limitPercent);
 
 /**
  * What a plane makes of the best one where the energy source has not answered for the place: the sun's

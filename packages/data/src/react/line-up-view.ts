@@ -5,7 +5,7 @@ import type {
   LineUpStatus,
   SiteLineUp,
 } from '@raylinea/domain';
-import type { StudioPicture } from './studio-document-state';
+import type { StudioPicture } from './studio-picture';
 
 /**
  * Line up the picture (RFC "Line up the true-position picture in 2D", board v7): the

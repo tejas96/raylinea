@@ -18,6 +18,10 @@ const CUT = {
     id: '{count, plural, one {The light blue panel shows a free place.} other {The light blue panels show # free places.}}',
   },
   looking: /*i18n*/ { id: 'Looking for free places…' },
+  notLooked: /*i18n*/ { id: 'The free places could not be worked out.' },
+  mates: /*i18n*/ {
+    id: '{count, plural, one {# more panel shares their frame. It goes with them.} other {# more panels share their frames. They go with them.}}',
+  },
   takeOut: /*i18n*/ { id: 'Take out {count, number}' },
   elsewhere: /*i18n*/ { id: 'Place {count, number} elsewhere' },
   elsewhereSome: /*i18n*/ { id: 'Place {count, number} elsewhere, take out {rest, number}' },
@@ -50,6 +54,10 @@ const WHY: Readonly<Record<Exclude<PanelFaultWhy, 'thing'>, { id: string }>> = {
 };
 const ON_ROOF = /*i18n*/ { id: '{roof}: {why}' };
 
+/** A line that speaks of one roof, with its name where the design has more than one. */
+export const ofRoofWords = (t: T, roof: RoofName | null, why: TranslatedText): TranslatedText =>
+  roof === null ? why : t(ON_ROOF, { roof: roofNameWord(t, roof), why });
+
 export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => TranslatedText) {
   return {
     cutTitle: (count: number) => t(CUT.title, { count }),
@@ -66,10 +74,14 @@ export function studioPanelsCutWords(t: T, kindName: (kind: ObjectKind) => Trans
       if (why === 'thing') {
         return thing === null ? t(CUT.mixed) : t(CUT.thing, { thing: nameInLine(kindName(thing)) });
       }
-      const said = t(WHY[why]);
-      return roof === null ? said : t(ON_ROOF, { roof: roofNameWord(t, roof), why: said });
+      return ofRoofWords(t, roof, t(WHY[why]));
     },
-    cutFree: (count: number | null) => (count === null ? t(CUT.looking) : t(CUT.free, { count })),
+    cutFree: (count: number | 'coming' | 'failed') => {
+      if (count === 'coming') return t(CUT.looking);
+      return count === 'failed' ? t(CUT.notLooked) : t(CUT.free, { count });
+    },
+    /** East and west panels stand in pairs: those that go only for the one beside them. */
+    matesGo: (count: number) => t(CUT.mates, { count }),
     cutTakeOut: (count: number) => t(CUT.takeOut, { count }),
     /** `rest`: those with no free place, which go. */
     cutElsewhere: (count: number, rest: number) =>

@@ -27,7 +27,7 @@ import type { ClosingWith, LineActs, RoofMoves } from './roof-step-view';
 import { roofShownPartsOf, roofStepViewOf } from './roof-step-view-of';
 import { useSameData } from './same-data';
 import { useNumberEntry, useUnitsFollow } from './size-card';
-import { type StudioPicture, tracedOnOf } from './studio-document-state';
+import { type StudioPicture, tracedOnOf } from './studio-picture';
 
 export type { RoofMoves, RoofStepView, SizeCardView } from './roof-step-view';
 

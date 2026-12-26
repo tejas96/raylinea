@@ -2,9 +2,9 @@ language css
 
 // A screen stylesheet writes no size: a non-zero px, rem, em or pt length. 0, %, vw and vh pass,
 // and comments are never read. A px value equal to a breakpoint passes inside an @media query. The
-// one breakpoint today is --bp-desktop: 968px, read from
+// breakpoints today are --bp-desktop: 968px and --bp-low: 704px, read from
 // packages/theme/src/tokens/layout.ts (Grit cannot read a file); a new --bp-* token
-// there is added beside 968 below.
+// there is added beside them below.
 or {
   CssRegularDimension() as $size where {
     $size <: or {
@@ -14,7 +14,7 @@ or {
     },
     $size <: r"-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|pt)",
     not and {
-      $size <: r"968(?:\.0+)?px",
+      $size <: r"(?:968|704)(?:\.0+)?px",
       $size <: within CssMediaAtRule() ,
       $size <: within or {
         CssQueryFeaturePlain(),

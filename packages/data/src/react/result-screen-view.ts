@@ -56,10 +56,19 @@ export interface BomShown extends BomHeld {
   readonly notes: readonly ResultNote[];
 }
 
+/** What stands over a step: the question before the customer's view, or that view. */
+export type CustomerStands = 'asks' | 'open';
+
 /** What the customer sees, from the Structure and from the Result step: a look, never a link. */
 export interface CustomerLook {
-  readonly open: boolean;
+  readonly stands: CustomerStands | null;
+  /** How many panels no longer fit where they stand: it asks before it shows them. */
+  readonly unfit: number;
+  /** Opens it, or asks first. */
   readonly show: () => void;
+  readonly showAnyway: () => void;
+  /** To the Panels step, where they are put right. */
+  readonly repair: () => void;
   readonly close: () => void;
 }
 

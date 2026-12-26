@@ -238,7 +238,8 @@ function cardAt(
   { step, panels, steel, wiring, result, road }: StudioScreen,
   holder: FootHolder,
 ): string | null {
-  if (result.customer.open) return holder === 'panels' ? 'customer' : REST;
+  const { stands } = result.customer;
+  if (stands !== null) return holder === 'panels' ? `customer:${stands}` : REST;
   if (step === 'result') return REST;
   if (step === 'structure') return steelCardAt(steel, holder);
   if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;

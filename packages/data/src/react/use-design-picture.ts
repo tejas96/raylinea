@@ -19,9 +19,9 @@ import { useMemo } from 'react';
 import { queryKeys } from '../cache/keys';
 import { DataError } from '../errors/errors';
 import { useRepositories } from './context';
-import { useRead } from './read';
+import { pausedWithNoValue, useRead } from './read';
 import { skyLaidOf } from './sky-picture-laid';
-import { pictureOf, piecesOf, type StudioPicture } from './studio-document-state';
+import { pictureOf, piecesOf, type StudioPicture } from './studio-picture';
 
 const isSkyPictureGap = (gap: string): gap is SkyPictureGap =>
   (SKY_PICTURE_GAPS as readonly string[]).includes(gap);
@@ -77,7 +77,15 @@ export function useDesignPicture(
     refetchInterval: LINK_RENEW_MS,
     gcTime: 0,
   });
-  return useRead(query);
+  const read = useRead(query);
+  const paused = pausedWithNoValue(query);
+  const { refetch } = query;
+  // With no connection the ask waits and never fails: the pencil would wait with it, and say nothing.
+  return useMemo(
+    () =>
+      paused ? { kind: 'failed', failure: 'no_connection', retry: () => void refetch() } : read,
+    [paused, read, refetch],
+  );
 }
 
 /** One page's lines of a laid plan, fetched once its picture is read. */

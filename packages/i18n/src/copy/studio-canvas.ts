@@ -86,6 +86,9 @@ const CANVAS = {
   pickedNone: /*i18n*/ { id: 'No picture: type the size, or draw on the grid.' },
   notSetUp: /*i18n*/ { id: 'No sky picture is set up yet. Type the size, or draw on the grid.' },
   notAnswered: /*i18n*/ { id: 'The sky picture did not load. Type the size, or draw on the grid.' },
+  ownNotAnswered: /*i18n*/ {
+    id: 'Your picture did not load. Try again, or draw on the grid.',
+  },
   notCovered: /*i18n*/ {
     id: 'There is no sky picture of this place. Type the size, or draw on the grid.',
   },
@@ -121,6 +124,7 @@ const NO_PICTURE = {
   picked: CANVAS.pickedNone,
   not_set_up: CANVAS.notSetUp,
   not_answered: CANVAS.notAnswered,
+  own_not_answered: CANVAS.ownNotAnswered,
   not_covered: CANVAS.notCovered,
 } as const satisfies Record<NoPictureReason, unknown>;
 

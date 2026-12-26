@@ -54,6 +54,7 @@ import './studio-panels-pill.css';
 import './studio-panels-card.css';
 import './studio-panels-said.css';
 import './studio-panels-tiles.css';
+import './studio-panels-low.css';
 import './studio-panels-change.css';
 import './studio-panels-many.css';
 import './studio-panels-add.css';

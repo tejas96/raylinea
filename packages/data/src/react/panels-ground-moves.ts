@@ -34,6 +34,8 @@ export function placeGroundMoves(context: {
   readonly ways: PanelWays;
   /** The design with a rail along every open edge of a roof. */
   readonly railsOn: (document: StudioDocument, roof: string) => StudioDocument | null;
+  /** Asks again for the layouts that could not be worked out. */
+  readonly retry: () => void;
 }) {
   const { dispatch, commit, changeAt, asked, now, ways } = context;
   const done = (made: boolean) => {
@@ -123,6 +125,8 @@ export function placeGroundMoves(context: {
         );
       case 'way_up':
         return dispatch({ type: 'open_way_up' });
+      case 'try_again':
+        return context.retry();
       case 'free_area':
         return done(commit((at) => safetyRemoved(at, { kind: 'area', id: act.area })));
     }

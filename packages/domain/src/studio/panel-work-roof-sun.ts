@@ -1,6 +1,6 @@
 import { type GroundPoint, ringBox } from './ground';
 import { lowOf } from './panel-holds';
-import { type OfferWork, sunMapOf } from './panel-offers';
+import { type OfferWork, sunMapOf } from './panel-offers-work';
 import type { PanelRoom } from './panel-room';
 import type { Plane } from './roof-cuts';
 

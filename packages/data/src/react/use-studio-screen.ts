@@ -24,21 +24,15 @@ import { roofViewIn } from './roof-step-view-of';
 import { useBesideBom, useBesideWiring, useSameData } from './same-data';
 import { arrivalOf, framedWithCard, useSizeCardOpens } from './size-card';
 import { useStableMoves } from './stable-moves';
-import {
-  editingOf,
-  skyFactsOf,
-  stampOf,
-  useEditTurn,
-  useSaveRetries,
-  useStudioDocument,
-} from './studio-document-state';
+import { editingOf, useEditTurn, useSaveRetries, useStudioDocument } from './studio-document-state';
 import { framedForFaces, studioFacesMoves } from './studio-faces-moves';
 import { useHeldView } from './studio-held-view';
 import { unclearReadsOf, useModelDrawn } from './studio-model-drawn';
+import { skyFactsOf, stampOf } from './studio-picture';
 import { useStudioFocus } from './studio-screen-focus';
 import { useStudioScreenMoves } from './studio-screen-moves';
 import type { StudioScreen } from './studio-screen-view';
-import { jobIn, undoRedoMoves, useUndoRedo, useUndoSlots } from './studio-undo-back';
+import { areaInHand, jobIn, undoRedoMoves, useUndoRedo, useUndoSlots } from './studio-undo-back';
 import { allClosed, drawOf, pictureUpdatedFor, seeOf, useStudioChanges } from './studio-views';
 import { useStudioPicture } from './use-design-picture';
 import { useDesignScreen } from './use-design-screen';
@@ -210,8 +204,8 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   });
 
   const slots = useSameData(useUndoSlots(editable, steps.withPanels, roofStep, history));
-  const dropInHand = () => sheet.dropInHand() || own.moves.dropInHand();
-  const undoRedo = undoRedoMoves({ dropInHand, step, act, latest, steps, walk: faces.walk });
+  const inHand = [sheet, own.moves, areaInHand(panels.screen)];
+  const undoRedo = undoRedoMoves({ inHand, step, act, latest, steps, walk: faces.walk });
   // A view that waits for a roof is not taken, whoever asks for it.
   const see = seeOf({ steps, views, step, act, sheet, setView: toView, setSeen3d, lidarAct });
   const moves = useStudioScreenMoves({
@@ -297,7 +291,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     roofNames,
     picturesOpen,
     ...sun.view,
-    ...useUndoRedo(editable, roofStep, history, steps.step),
+    ...useUndoRedo(editable, roofStep, history, steps.step, areaInHand(panels.screen).waits),
     focus,
     moves,
   };

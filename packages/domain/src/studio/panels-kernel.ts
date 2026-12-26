@@ -16,14 +16,8 @@ export {
   roofOnSlab,
 } from './panel-holds';
 export { PANEL_THICK_M, rowModelOf } from './panel-model';
-export {
-  type OfferInput,
-  type OfferWork,
-  offerWorkOf,
-  type PanelOffer,
-  panelOfferOf,
-} from './panel-offers';
 export { levelsAbove, type RoofAsk } from './panel-offers-ask';
+export type { OfferInput, OfferWork } from './panel-offers-work';
 export { worthsOf } from './panel-pick';
 export { farFromLine, insideRings, meetsShape } from './panel-quads';
 export {
@@ -41,11 +35,13 @@ export {
 } from './panel-room-blocks';
 export { type RowSurface, rowSurfaceOf } from './panel-stand';
 export {
+  leastShareOf,
   type PanelSun,
   type RowStanding,
   type RowSun,
   rowSunsOf,
   sunWithRows,
+  underSun,
 } from './panel-sun';
 export { shadesHeater } from './panel-sun-side';
 export { thingBox } from './panel-thing-box';
@@ -106,12 +102,12 @@ export {
   rowsMadeAlike,
   rowsNumberHeld,
   rowsNumberSet,
-  rowsShadeOf,
   tooHighForBlocks,
 } from './panel-work-numbers';
 export type { EmptyAsk } from './panel-work-read';
 export { type HandDesign, type HandReady, handReadyOf } from './panel-work-ready';
 export { type RoofSunMap, roofSunAt, roofSunMapsOf } from './panel-work-roof-sun';
+export { rowsShadeOf } from './panel-work-shade';
 export { numberMovesMany } from './panel-work-tables';
 export { emptyPlaceOf } from './panel-work-why';
 export { type RailStand, railStandsOf } from './rail-stand';
