@@ -10,6 +10,7 @@ import type {
   RoofName,
   RoofNumber,
   RoofShape,
+  SidesOwn,
   SideWallWhy,
   SlopeWay,
   WayAt,
@@ -42,6 +43,7 @@ const SHEET = {
   apartMany: /*i18n*/ { id: 'Some sides are set on their own. Tap a side in 3D to change it.' },
   parapetNone: /*i18n*/ { id: 'None' },
   setback: /*i18n*/ { id: 'Edge gap' },
+  coveredBy: /*i18n*/ { id: 'Nothing of it shows: {roof} covers it. Make it higher.' },
   gapLeavesNone: /*i18n*/ { id: 'No panel fits inside this gap.' },
   thickness: /*i18n*/ { id: 'Thickness' },
   built: /*i18n*/ { id: 'Built as' },
@@ -61,6 +63,23 @@ const SHEET = {
   facesFour: /*i18n*/ { id: 'Faces {first}, {second}, {third} and {fourth}' },
   facesMany: /*i18n*/ { id: 'Faces {count} ways' },
   ridgeAbove: /*i18n*/ { id: '{way} · the ridge is {height} above the low edge' },
+  highEdgeAbove: /*i18n*/ { id: '{way} · the high edge is {height} above the low edge' },
+  valleyBelow: /*i18n*/ { id: '{way} · the high edge is {height} above the valley' },
+  topAbove: /*i18n*/ { id: '{way} · the top is {height} above the low edge' },
+  sideOwn: /*i18n*/ {
+    id: 'The side facing {way} has its own: {value}. Tap a side in 3D to change it.',
+  },
+  sidesOwn: /*i18n*/ {
+    id: '{count, plural, other {# sides have their own. Tap a side in 3D to change it.}}',
+  },
+  eaveOwn: /*i18n*/ {
+    id: 'The eave facing {way} is {value} higher. Tap a side in 3D to change it.',
+  },
+  eavesOwn: /*i18n*/ {
+    id: '{count, plural, other {The eave is higher on # sides. Tap a side in 3D to change it.}}',
+  },
+  builtAs: /*i18n*/ { id: 'Built as {value}: this roof has no room for more.' },
+  upperSteeper: /*i18n*/ { id: 'The upper slope is steeper than the lower one.' },
   lowAgainst: /*i18n*/ { id: 'Low side against {roof}’s wall · rain runs into it' },
   reset: /*i18n*/ { id: 'Back to {value}' },
   resetSide: /*i18n*/ { id: 'Back to {value}, as the other sides' },
@@ -147,6 +166,18 @@ const BUILD: Record<ParapetBuild, { readonly id: string }> = {
   railing: /*i18n*/ { id: 'Railing' },
 };
 
+/** What a shape's highest line is, where it is no ridge. */
+const TOP: Partial<Record<RoofShape, { readonly id: string }>> = {
+  shed: SHEET.highEdgeAbove,
+  butterfly: SHEET.valleyBelow,
+  sawtooth: SHEET.topAbove,
+  curved: SHEET.topAbove,
+  dome: SHEET.topAbove,
+};
+
+/** A roof's shape by its name. */
+export const shapeWord = (t: T, shape: RoofShape): TranslatedText => t(SHAPE[shape]);
+
 /** A compass way in words: "north-east". */
 export const compassWord = (t: T, way: CompassWay): TranslatedText => t(WAY[way]);
 
@@ -182,6 +213,8 @@ export function studioSheetWords(t: T) {
     /** A number's row name; a mansard's or a gambrel's slope is its lower one. */
     rowNumber: (key: RoofNumber, lower = false) =>
       lower && key === 'slope' ? t(SHEET.lowerSlope) : t(NUMBER[key]),
+    /** A flat part no higher than the slope it stands in. */
+    coveredBy: (roof: RoofName) => t(SHEET.coveredBy, { roof: roofNameWord(t, roof) }),
     gapLeavesNone: t(SHEET.gapLeavesNone),
     rowParapet: t(SHEET.parapet),
     parapetAllRound: t(SHEET.parapetAllRound),
@@ -207,11 +240,23 @@ export function studioSheetWords(t: T) {
     floor: (floor: number) => (floor === 0 ? t(SHEET.floorG) : t(SHEET.floorUp, { floor })),
     /** A height on a floor: "3.0 m · G"; the height already formatted. */
     heightOnFloor: (height: string, floor: string) => t(SHEET.heightOnFloor, { height, floor }),
-    /** Which way a roof slopes, and how high its ridge stands; the height already formatted. */
-    slopeWay: (way: SlopeWay, ridge: string | null) =>
+    /**
+     * Which way a roof slopes, and how high its top stands, called what its shape has: a ridge, a high
+     * edge, a valley; the height already formatted.
+     */
+    slopeWay: (way: SlopeWay, ridge: string | null, shape: RoofShape) =>
       ridge === null
         ? waysWord(t, way)
-        : t(SHEET.ridgeAbove, { way: waysWord(t, way), height: ridge }),
+        : t(TOP[shape] ?? SHEET.ridgeAbove, { way: waysWord(t, way), height: ridge }),
+    /** Under a number's row: the sides that hold another, by the way it looks where it is one. */
+    sidesOwn: (key: RoofNumber, own: SidesOwn, value: string | null) => {
+      const eave = key === 'eave';
+      return own.only === null || value === null
+        ? t(eave ? SHEET.eavesOwn : SHEET.sidesOwn, { count: own.count })
+        : t(eave ? SHEET.eaveOwn : SHEET.sideOwn, { way: t(WAY[own.only.way]), value });
+    },
+    builtAs: (value: string) => t(SHEET.builtAs, { value }),
+    upperSteeper: t(SHEET.upperSteeper),
     lowAgainst: (roof: RoofName) => t(SHEET.lowAgainst, { roof: roofNameWord(t, roof) }),
     /** A reset: back to the studio's value, or on a side to the roof's; the value formatted. */
     reset: (value: string, onSide = false) => t(onSide ? SHEET.resetSide : SHEET.reset, { value }),
@@ -220,7 +265,7 @@ export function studioSheetWords(t: T) {
     /** The small switch beside a number, spoken: to the box, or back to the slider. */
     typeIt: (name: TranslatedText) => t(SHEET.typeIt, { name }),
     slideIt: (name: TranslatedText) => t(SHEET.slideIt, { name }),
-    shape: (shape: RoofShape) => t(SHAPE[shape]),
+    shape: (shape: RoofShape) => shapeWord(t, shape),
     moreShapes: t(SHEET.moreShapes),
     fewerShapes: t(SHEET.fewerShapes),
     sheetBack: t(SHEET.back),

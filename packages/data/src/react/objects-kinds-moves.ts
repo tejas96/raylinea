@@ -1,5 +1,4 @@
 import {
-  type GroundPoint,
   OBJECT_KIND_FACTS,
   type ObjectKind,
   type ObjectsStepEvent,
@@ -7,9 +6,10 @@ import {
   type ObjectTab,
   objectTypesOf,
 } from '@raylinea/domain';
+import type { ToRoof } from './objects-screen-view';
 
 /**
- * The + list's moves (frames 2 and 6): open it, a tab, a tile — a water tank asks
+ * The + list's moves: open it, a tab, a tile — a water tank asks
  * first where it stands (owner 2026-12-05) — and Change kind for the found thing being checked.
  */
 export interface KindsContext {
@@ -19,8 +19,7 @@ export interface KindsContext {
   readonly clearPreview: () => void;
   /** Lets go of where a copy waited for a tap. */
   readonly clearHover: () => void;
-  /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null) => boolean;
+  readonly toRoof: ToRoof;
   /** Change kind: the found thing being checked is kept as this kind. */
   readonly keepFoundAs: (kind: ObjectKind) => void;
 }
@@ -28,9 +27,14 @@ export interface KindsContext {
 export function kindsMoves(context: KindsContext) {
   const { state, dispatch } = context;
   const pickKind = (kind: ObjectKind) => {
-    // A stair or lift room is the Roof step's (owner ruling): its tile starts drawing it there.
-    if (OBJECT_KIND_FACTS[kind].inRoofStep === true) {
-      context.toRoof(null);
+    // A stair room is the Roof step's: its tile starts drawing it there, and the list closes behind it.
+    const { inRoofStep, size } = OBJECT_KIND_FACTS[kind];
+    if (inRoofStep === true) {
+      context.toRoof(null, {
+        as: 'stair_room',
+        size: { length: size.width, width: size.depth },
+      });
+      dispatch({ type: 'close_panel' });
       return;
     }
     context.clearHover();

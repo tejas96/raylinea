@@ -45,7 +45,11 @@ const KIND = {
   /* The line after a roof closes asks its kind: the question mark is the "to check". */
   asked: /*i18n*/ { id: '{name}? {facts}' },
   askedAlone: /*i18n*/ { id: '{name}?' },
+  /* The same line once a person has said the kind. */
+  told: /*i18n*/ { id: '{name} · {facts}' },
   above: /*i18n*/ { id: '{height} above {roof}' },
+  aboveLowest: /*i18n*/ { id: '{height} above {roof}, the lowest a roof can stand' },
+  offRoof: /*i18n*/ { id: 'A stair room stands on a roof. This is a building now.' },
   aboveOnPosts: /*i18n*/ { id: '{height} above {roof} · on posts' },
   partlyOver: /*i18n*/ { id: 'Partly over {roof}' },
   overBothArms: /*i18n*/ { id: 'Over both arms' },
@@ -153,6 +157,7 @@ function roofBecameFacts(
   if (became.place === 'partly_over') return said(t(KIND.partlyOver, { roof }), true);
   if (became.aboveM === null) return null;
   const facts = { height: height(became.aboveM), roof };
+  if (became.unlike === 'raised') return said(t(KIND.aboveLowest, facts), true);
   return said(t(became.is === 'open_shed' ? KIND.aboveOnPosts : KIND.above, facts), true);
 }
 
@@ -174,18 +179,21 @@ export function roofBecameStatus(
   return facts.check ? t(KIND.checked, { facts: facts.words }) : facts.words;
 }
 
-/** The kind a closed roof seems to be, asked in one line: "Upper floor? 3.0 m above Roof 1". */
+/**
+ * The kind a closed roof seems to be, asked in one line: "Upper floor? 3.0 m above Roof 1". One a person
+ * said is told: "Stair room · 3.0 m above Roof 1".
+ */
 function roofAskedLine(
   t: T,
   became: RoofBecame,
   height: (metres: number) => string,
 ): TranslatedText {
+  if (became.unlike === 'off_roof') return t(KIND.offRoof);
   // The kind it seems to be, never its number: "Building?", not "Roof 2?".
   const name = roofKindWord(t, became.is);
   const facts = roofBecameFacts(t, became, height);
-  return facts === null
-    ? t(KIND.askedAlone, { name })
-    : t(KIND.asked, { name, facts: facts.words });
+  if (facts === null) return became.byPerson ? name : t(KIND.askedAlone, { name });
+  return t(became.byPerson ? KIND.told : KIND.asked, { name, facts: facts.words });
 }
 
 /** What a placed roof became, as one line: its second half, or its name where there is none. */
@@ -228,6 +236,7 @@ export function roofPlaceLine(
 ): TranslatedText | null {
   switch (said.kind) {
     case 'closed':
+      if (said.became?.unlike === 'off_roof') return t(KIND.offRoof);
       // A roof that stands apart has no more to say of its place: the caller says its height.
       return said.became === undefined ? null : roofBecameStatus(t, said.became, height);
     case 'cut':

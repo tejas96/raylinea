@@ -3,6 +3,20 @@ import type { StairsRow } from '@raylinea/domain';
 import { Pressable } from '@raylinea/ui';
 import { type SheetFacts, SheetRow } from './StudioSheetRow';
 
+/** Outside stairs or a ladder, skipped when the studio asked: marked from here after all. */
+export function StudioOutsideStairsRow({ facts, roof }: { facts: SheetFacts; roof: number }) {
+  const { studio, words } = facts;
+  return (
+    <SheetRow
+      facts={facts}
+      rowKey="stairs"
+      label={words.rowOutsideStairs}
+      value={words.stairsNone}
+      onOpen={() => studio.moves.stairsOnSide(roof, 'outside', 0)}
+    />
+  );
+}
+
 /**
  * A stair room's Stairs row: where its stairs are, and —
  * open — its sides that open onto the roof and Outside, so the stairs move without a drag. A side

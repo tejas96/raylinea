@@ -10,7 +10,7 @@ import { ROOF_LINE_SAME_M, roofLinesOf } from './roof-lines';
 import { roofMoved, roofTurned } from './roof-move';
 import { roofNameOf } from './roof-names';
 import { roofCurveBent, roofCurveSettled } from './roof-round';
-import { edgeLengths, roofMiddle } from './roof-shape';
+import { roofMiddle } from './roof-shape';
 import type { SnapTargets } from './roof-snap';
 import { lineEndDragged } from './roof-step-lines';
 import {
@@ -214,16 +214,9 @@ export function released(state: Dragging): RoofStepOutcome {
 }
 
 /** Why the length in the box, or the drag in hand, would be refused now. */
-export function liveRefusal(
-  state: RoofStepState,
-  system: MeasurementSystem,
-): { readonly refusal: EditRefusal | null; readonly held: number | null } {
-  if (state.kind === 'dragging') return { refusal: state.drag.fault, held: null };
-  if (state.kind !== 'sizing') return { refusal: null, held: null };
+export function liveRefusal(state: RoofStepState, system: MeasurementSystem): EditRefusal | null {
+  if (state.kind === 'dragging') return state.drag.fault;
+  if (state.kind !== 'sizing') return null;
   const result = sizingResult(state, system);
-  if (result.kind !== 'refused') return { refusal: null, held: null };
-  const edge = result.refusal === 'held_length' ? result.edge : undefined;
-  const corners = state.base.roofs[state.roof]?.corners ?? [];
-  const held = edge === undefined ? null : (edgeLengths(corners)[edge] ?? null);
-  return { refusal: result.refusal, held };
+  return result.kind === 'refused' ? result.refusal : null;
 }

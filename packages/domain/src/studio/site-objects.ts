@@ -218,7 +218,7 @@ export function objectSizeTier(from: 'scan' | 'kind' | 'person'): ProvenanceTier
   return from === 'scan' ? 'derived' : from === 'kind' ? 'assumed' : 'estimated';
 }
 
-/** The kinds of one tab of the + list, in the list's order; a stair or lift room is the Roof step's. */
+/** The kinds of one tab of the + list, in the list's order; a stair room is the Roof step's. */
 export function objectKindsOn(tab: ObjectTab): readonly ObjectKind[] {
   return OBJECT_KINDS.filter((kind) => OBJECT_KIND_FACTS[kind].tab === tab);
 }

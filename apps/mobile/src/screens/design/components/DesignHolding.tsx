@@ -74,7 +74,7 @@ export function DesignHolding({
                   </Text>
                 )}
                 <Text variant="body-sm" color="secondary" align="center">
-                  {words.holdingLine(detail.design.mount, detail.site.pin !== null)}
+                  {words.needsSite}
                 </Text>
               </>
             }

@@ -259,7 +259,7 @@ function SiteFirst({
         glyph="solar-panel"
         scene="settle"
         title={words.holdingTitle}
-        message={words.holdingLine(design.mount, false)}
+        message={words.needsSite}
         action={
           detail.canEdit ? (
             <Button

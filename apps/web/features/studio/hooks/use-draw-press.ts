@@ -37,8 +37,8 @@ function historyKey(
 
 /**
  * The desktop's roof keys, in the Roof step with nothing in hand: R opens or closes Roofs for anyone once a roof
- * stands; for an editor D draws another roof in one press, and Delete removes the roof picked in
- * the top view, with what stands on it. While the picture is lined up or a corner matched, none.
+ * stands; for an editor D draws another roof in one press, and Delete takes away what is picked in the
+ * top view: the stairs, a line or a corner, else the roof with what stands on it. While the picture is lined up or a corner matched, none.
  */
 function roofKey(event: KeyboardEvent, studio: StudioScreen): void {
   if (studio.step !== 'roof' || studio.lineUp.sheet.open) return;
@@ -56,7 +56,7 @@ function roofKey(event: KeyboardEvent, studio: StudioScreen): void {
   }
   if (deletesPickedRoof(event.key) && studio.view === 'top') {
     event.preventDefault();
-    studio.moves.deleteRoof();
+    studio.moves.deletePicked();
   }
 }
 
@@ -101,7 +101,7 @@ function drawKey(
  * drawing, or lets a picked corner go; a drag is the camera's. On a phone, while drawing, a finger
  * aims from the moment it lands, with the loupe — held still or slid at once — and places on lift;
  * two fingers move the map, and place nothing. A mouse shows the spot as it moves. Esc puts back
- * what is in hand; R opens Roofs, D draws another roof and Delete removes the picked one.
+ * what is in hand; R opens Roofs, D draws another roof and Delete takes away what is picked.
  */
 export function useDrawPress(
   studio: StudioScreen,

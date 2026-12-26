@@ -132,7 +132,7 @@ function scanTopOf(input: Pick<FinderInput, 'areas'>, building: SiteBuilding): n
 
 /**
  * What a bump on a roof is, by its size: a tank — flat, on a concrete base or on a steel stand, by
- * its height — a stair or lift room, or a box to check.
+ * its height — a stair room, or a box to check.
  */
 function bumpKind(areaM2: number, height: number): { kind: ObjectKind; sure: boolean } {
   if (areaM2 >= 5 && height >= 2 && height <= 3.8) return { kind: 'stair_room', sure: false };

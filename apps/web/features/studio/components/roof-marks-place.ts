@@ -3,8 +3,10 @@ import type {
   KeepOff,
   LabelPlace,
   LevelAsk,
+  ModelPoint,
   RoofHandles,
   RoofLabelAsk,
+  RoofRimmed,
   ScreenPoint,
   TagAsk,
   TagRoom,
@@ -114,10 +116,9 @@ function placeEdge(
   layout: LayoutLabels,
   clear: (ask: LevelAsk) => ScreenPoint,
 ): void {
-  const [a, b, inside] = (node.dataset.edge ?? '').split('|').map((text) => readPoint(text));
+  const [a, b, ...ring] = (node.dataset.edge ?? '').split('|').map((text) => readPoint(text));
   const sa = a == null ? null : screenOf(a, onTop(node));
   const sb = b == null ? null : screenOf(b, onTop(node));
-  const sm = inside == null ? null : screenOf(inside, onTop(node));
   node.hidden = sa === null || sb === null;
   if (sa === null || sb === null) return;
   if (node.dataset.plus === 'true') {
@@ -125,7 +126,9 @@ function placeEdge(
     node.style.transform = `translate(${(sa.x + sb.x) / 2}px, ${(sa.y + sb.y) / 2}px)`;
     return;
   }
-  placeDraftLength(node, [sa, sb, sm], room, layout, clear);
+  const seen = ring.map((point) => (point === null ? null : screenOf(point, onTop(node))));
+  const outline = seen.filter((point) => point !== null);
+  placeDraftLength(node, { from: sa, to: sb, outline }, room, layout, clear);
 }
 
 /** The first corner of the roof being drawn, where it was laid this frame: none, or its target. */
@@ -166,6 +169,14 @@ function placeHandle(
   laid.set(node, seen);
   node.style.transform = `translate(${seen.x}px, ${seen.y}px)`;
 }
+
+/** Points of the model as a path carries them, each with its own height (`placePath`). */
+export const modelText = (points: readonly ModelPoint[]) =>
+  points.map((point) => `${pointText(point)} ${point.up}`).join(';');
+
+/** A roof's whole outline as its top stands, for a path. */
+export const rimText = (level: RoofRimmed | undefined) =>
+  level === undefined ? undefined : modelText(level.rim.flat());
 
 /** A line through ground points: its `d` drawn again from where they land now. */
 function placePath(path: SVGPathElement, screenOf: ScreenOf): void {

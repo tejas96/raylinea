@@ -150,8 +150,10 @@ export const StudioCameraRig = memo(function StudioCameraRig({
   useEffect(() => ownView.onHand(stop));
   const { letGo } = grip;
   const frameView = { camera, size, free, still, invalidate, ahead, settle, ownView, letGo };
-  useFrameOn(asked, controls, frameView, returned, (move) => poseFor(view, move, true, false));
-  useLookHeight(controls, posed, framing, aimOf(fit), still, invalidate);
+  const poseInRoom = useFrameOn(asked, controls, frameView, returned, (move) =>
+    poseFor(view, move, true, false),
+  );
+  useLookHeight(controls, posed, framing, aimOf(fit), asked, still, invalidate);
 
   // LiDAR's limits are the scan's whole ground, the top view's the whole square: worked afresh either
   // way. LiDAR's tilt is every 3D view's, so the view stays as it was left.
@@ -271,7 +273,8 @@ export const StudioCameraRig = memo(function StudioCameraRig({
         // The leg plan's and the walk's cameras keep theirs, and the view to come back to.
         if (controls.current === null) return;
         ownView.posed();
-        poseFor(view, !still, true, true, asked.house);
+        // A sheet holds the view's middle still: it is laid for the room over the sheet first.
+        poseInRoom((move) => poseFor(view, move, true, true, asked.house));
       },
       drawRound: (square, into) => lens.draw(gl, scene, camera, size, square, into),
     });

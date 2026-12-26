@@ -3,16 +3,16 @@ import type { GroundPoint } from './ground';
 import { roofSlopeDeg } from './roof-built';
 import { handFaceLowSideOf } from './roof-hand-face-set';
 import { handFacesKept } from './roof-hand-faces';
-import type { RoofFacts } from './roof-levels';
+import { type RoofFacts, roofShapeNow } from './roof-levels';
 import { alongOn } from './roof-line-cut';
-import type { RoofLineFinished } from './roof-line-hand';
+import type { RoofLineFinished, RoofLineRemoved } from './roof-line-hand';
 import { nearestAlong, type RoofLine, roofCut, roofLinesOf, segmentsUnder } from './roof-lines';
 import { type HandFaceSet, ROOF_HAND_FACES_MAX } from './roof-parts';
 import { cornerAfter, innerPoint, pointInside, roofArea } from './roof-shape';
 import { sideBearing } from './roof-slope-way';
 
 /**
- * Lines traced on a roof become its faces (the pencil plan's 4.1–4.3): a line
+ * Lines traced on a roof become its faces: a line
  * finished, a line taken off, a line's end dragged, a face turned by its arrow. Each is one change
  * to the design. The faces are the hand faces the roof keeps, so a saved design is as before.
  */
@@ -176,23 +176,35 @@ export function roofLineFinished(
   return { kind: 'cut', document: withFaces(document, index, faces), loose: stillLoose };
 }
 
-/** Line `line` of roof `index` taken off: the faces either side of it become one. */
+/**
+ * Line `line` of roof `index` taken off, with the lines that ended on it: the faces either side of it become
+ * one. With no line left that cuts it the roof stands as what it is made of starts: the shape was the
+ * lines' alone.
+ */
 export function roofLineRemoved(
   document: StudioDocument,
   index: number,
   line: number,
   facts: RoofFacts,
   latitude: number,
-): StudioDocument {
+): RoofLineRemoved {
   const roof = document.roofs[index];
-  if (roof === undefined) return document;
-  const lines = roofLinesOf(roof);
-  if (lines[line] === undefined) return document;
+  const lines = roof === undefined ? [] : roofLinesOf(roof);
+  if (roof === undefined || lines[line] === undefined) {
+    return { document, shape: null, others: false };
+  }
   const cut = roofCut(
     roof.corners,
     lines.filter((_, at) => at !== line),
   );
-  return withFaces(document, index, facesFrom(roof, cut.faces, facts, latitude, 'cover'));
+  const others = cut.loose.length > 0;
+  if (cut.faces.length < 2) {
+    const { shape: _drawn, ...bare } = roof;
+    const roofs = document.roofs.map((each, i) => (i === index ? bare : each));
+    return { document: { ...document, roofs }, shape: roofShapeNow(bare, facts), others };
+  }
+  const faces = facesFrom(roof, cut.faces, facts, latitude, 'cover');
+  return { document: withFaces(document, index, faces), shape: null, others };
 }
 
 /**

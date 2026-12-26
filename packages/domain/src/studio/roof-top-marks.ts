@@ -26,6 +26,12 @@ export interface NoWallWhy {
   readonly name: RoofName;
 }
 
+export interface SlopeMark {
+  readonly face: number;
+  readonly from: GroundPoint;
+  readonly to: GroundPoint;
+}
+
 export interface RoofTopMark {
   readonly kind: RoofKind;
   /** What it is called: "Roof 2" on the ground, its kind on another roof. */
@@ -43,11 +49,10 @@ export interface RoofTopMark {
    * draws them, before they cover the roof and after.
    */
   readonly faces: readonly (readonly GroundPoint[])[];
-  /** A short line down each sloped face, from higher to lower. */
-  readonly slopes: readonly { readonly from: GroundPoint; readonly to: GroundPoint }[];
+  /** A short line down each face that slopes, `face` its place among the roof's faces, from higher to lower. */
+  readonly slopes: readonly SlopeMark[];
   /**
-   * The slopes are the faces drawn or traced by hand, one for each, in order: a tap on one turns
-   * that face to its next side (the pencil plan's 4.2).
+   * The slopes are of the faces drawn or traced by hand: a tap on one turns that face to its next side.
    */
   readonly slopesTurn: boolean;
   /** The first stretch another roof takes the wall from; `null` where none does. */

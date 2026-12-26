@@ -162,11 +162,13 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const shown = useBesideWiring(lidar.shown);
   const stairs = useStudioStairs({
     ...{ latest, change, editable, magnetOn: roof.magnetNow },
-    // Outside: the sheet closes, and the next tap on an edge in the top view places the stairs.
+    // Outside: the sheet closes and its roof is let go, so the bar asks for the edge and the next
+    // tap on one, in the top view, places the stairs.
     toTop: () => {
-      const closed = sheet.moves.done();
-      if (closed) toView('top');
-      return closed;
+      if (!sheet.moves.done()) return false;
+      act({ kind: 'let_go' });
+      toView('top');
+      return true;
     },
   });
   const unclear = useMemo(

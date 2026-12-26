@@ -3,6 +3,7 @@ import { ROOFS_MAX, type TypedRefusal } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { ONLY_NUMBERS } from './only-numbers';
 import type { RoofWordsShown } from './studio-roof';
+import { roofNameWord } from './studio-roof-kinds';
 
 type T = Translator['t'];
 
@@ -20,7 +21,7 @@ const SIZE = {
   sizeWriteAs: /*i18n*/ { id: 'Write it as {length} x {width}' },
   sizeShort: /*i18n*/ { id: 'A length is at least {length}.' },
   sizeLong: /*i18n*/ { id: 'A length is at most {length}.' },
-  sizeOverlaps: /*i18n*/ { id: 'It would run into Roof {number}.' },
+  sizeOverlaps: /*i18n*/ { id: 'It would run into {roof}.' },
   sizeFar: /*i18n*/ { id: 'That is too far from the pin.' },
   sizeRoofs: /*i18n*/ { id: 'A design holds at most {max} roofs' },
 } as const;
@@ -56,7 +57,7 @@ export function studioSizeWords(t: T) {
         case 'too_long':
           return t(SIZE.sizeLong, { length: shown.length(max) });
         case 'overlaps':
-          return t(SIZE.sizeOverlaps, { number: refusal.roof + 1 });
+          return t(SIZE.sizeOverlaps, { roof: roofNameWord(t, shown.roofName(refusal.roof)) });
         case 'too_far':
           return t(SIZE.sizeFar);
         case 'too_many_roofs':

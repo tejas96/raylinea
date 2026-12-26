@@ -30,6 +30,7 @@ export interface StairsShown extends StairsPlace {
   readonly byPerson: boolean;
   /** The clear strip in front of them, on the roof they open onto. */
   readonly strip: readonly GroundPoint[];
+  readonly stripMiddle: GroundPoint;
 }
 
 /** A side's stretches as the kernel splits them: where another roof takes it. */
@@ -114,6 +115,16 @@ export function stairsSidesOf(document: StudioDocument, edges: RoofsEdges, room:
   );
 }
 
+/** No roof takes another's side: what a change asks before the kernel has worked the edges. */
+const NO_EDGES: RoofsEdges = [];
+
+/** A stair room stands on a roof with a side open onto it: the studio guesses its stairs there. */
+export const stairsGuessed = (document: StudioDocument): boolean =>
+  document.roofs.some(
+    (roof, room) =>
+      standsOn(document, roof) !== null && stairsSidesOf(document, NO_EDGES, room).length > 0,
+  );
+
 /** Whether a side may hold the stairs now: no other roof takes it there, and a stair room's opens onto its roof. */
 function holds(document: StudioDocument, edges: RoofsEdges, place: StairsPlace): boolean {
   const roof = document.roofs[place.roof];
@@ -194,7 +205,7 @@ export function stairsOf(
     corner(half, STAIRS_STRIP_M),
     corner(-half, STAIRS_STRIP_M),
   ];
-  return { ...place, at, outside, strip };
+  return { ...place, at, outside, strip, stripMiddle: corner(0, STAIRS_STRIP_M / 2) };
 }
 
 /** With no stairs placed and none guessed, the bar asks where they reach the roof, until skipped. */
@@ -285,25 +296,4 @@ function pulledTo(run: number, length: number, room: boolean) {
   if (run <= STAIRS_PULL_M) return { atM: 0, to: 'end' as const };
   if (length - run <= STAIRS_PULL_M) return { atM: length, to: 'end' as const };
   return null;
-}
-
-/** The stairs placed by a person: only that side holds them. */
-export function stairsPlaced(document: StudioDocument, place: StairsPlace): StudioDocument {
-  const roofs = document.roofs.map((roof, index) => {
-    const had = roofSidesOf(roof).some((side) => side.stairsAt !== undefined);
-    if (!had && index !== place.roof) return roof;
-    const sides = roofSidesOf(roof).map((side, i) => {
-      const { stairsAt: _at, stairsBy: _by, ...rest } = side;
-      return index === place.roof && i === place.side
-        ? { ...rest, stairsAt: place.atM, stairsBy: 'person' as const }
-        : rest;
-    });
-    return { ...roof, sides };
-  });
-  return { ...document, roofs };
-}
-
-/** "Where do the stairs reach the roof?" passed over: it is not asked again. */
-export function stairsPassed(document: StudioDocument): StudioDocument {
-  return { ...document, stairsSkipped: true };
 }

@@ -27,7 +27,7 @@ export function typesText(field: KeyField | null): boolean {
   return field.tag === 'INPUT' && !NO_TEXT.has(field.type ?? 'text');
 }
 
-/** Delete, and the Mac laptop's delete key (Backspace), delete the picked roof. */
+/** Delete, and the Mac laptop's delete key (Backspace), take away what is picked: the stairs, a line or a corner, else the roof. */
 export function deletesPickedRoof(key: string): boolean {
   return key === 'Delete' || key === 'Backspace';
 }

@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import {
   type DraftRefusal,
+  type DrawFirst,
   ROOF_CORNERS_MAX,
   ROOFS_MAX,
   type RoofName,
@@ -14,8 +15,17 @@ type T = Translator['t'];
 
 /** The roof step's words while a roof is drawn: the tools, the pill, why a corner is refused. */
 const DRAW = {
-  drawHint: /*i18n*/ { id: 'Tap each corner of the roof' },
+  first: /*i18n*/ { id: 'Tap each corner of the roof' },
+  firstOrLine: /*i18n*/ { id: 'Tap each corner of a roof, or trace a line across one' },
+  firstOfStairs: /*i18n*/ { id: 'Draw the stair room: tap each corner' },
+  firstOfFace: /*i18n*/ { id: 'Tap each corner of one face' },
+  cut: /*i18n*/ {
+    id: '{count, plural, one {The roof has # slope now. Undo puts it back.} other {The roof has # slopes now. Undo puts it back.}}',
+  },
   startHint: /*i18n*/ { id: 'Tap the pencil, then each corner of the roof.' },
+  startHintGround: /*i18n*/ {
+    id: 'Ground frames are not built yet: what you draw is a roof. Tap the pencil, then each corner.',
+  },
   stopDrawing: /*i18n*/ { id: 'Stop drawing' },
   wipeCorners: /*i18n*/ { id: 'Clear every corner' },
   magnet: /*i18n*/ { id: 'Magnet' },
@@ -71,10 +81,21 @@ export function drawRefusalOf(
 /** The words while drawing, part of the roof step's (`studioRoofWords`). */
 export function studioRoofDrawWords(t: T) {
   return {
-    /** The one line before the first corner: what to do. It goes with the first tap. */
-    drawHint: t(DRAW.drawHint),
-    /** An empty design with a picture, for an editor: how a first roof is drawn. It goes once drawing starts. */
-    startHint: t(DRAW.startHint),
+    /**
+     * The one line before the first corner; it goes with the first tap. What to do — once `roofs`
+     * stand, a line can be traced across one too — or what a line just finished did.
+     */
+    drawFirst: (first: DrawFirst, roofs: boolean): TranslatedText => {
+      if (first.kind === 'cut') return t(DRAW.cut, { count: first.slopes });
+      if (first.kind === 'face') return t(DRAW.firstOfFace);
+      if (first.kind === 'stair_room') return t(DRAW.firstOfStairs);
+      return t(roofs ? DRAW.firstOrLine : DRAW.first);
+    },
+    /**
+     * An empty design with a picture, for an editor: how a first roof is drawn. It goes once drawing starts.
+     * `ground`: the site is open land, which is drawn as a roof until ground frames are built.
+     */
+    startHint: (ground: boolean) => t(ground ? DRAW.startHintGround : DRAW.startHint),
     /** Why a corner or a close is refused: what the tag by the line says, and what is read out. */
     drawRefusal: (
       refusal: DraftRefusal,

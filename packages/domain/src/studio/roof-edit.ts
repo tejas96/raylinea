@@ -1,4 +1,4 @@
-import { cornerRoom, lengthHeld, type RoofEdgeTrust, type StudioDocument } from './document';
+import { cornerRoom, lengthHeld, type StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { type DragResult, type EditResult, faultOf, roofAt, withRoof } from './roof-check';
 import { cornerMagnet, heldPlaced } from './roof-corner-magnet';
@@ -10,7 +10,7 @@ import {
   ROOF_CORNERS_MAX,
   ROOF_CORNERS_MIN,
 } from './roof-shape';
-import { roofWithCorner, roofWithoutCorner } from './roof-sides';
+import { roofSidePut, roofSideTaken } from './roof-sides';
 import { SNAP_M } from './roof-snap';
 
 /**
@@ -74,14 +74,7 @@ export function cornerAdded(document: StudioDocument, roofIndex: number, edge: n
   // Its middle would stand within the corner gap of both ends: no room for a corner.
   if (between(start, end) < 2 * CORNER_GAP_M) return { kind: 'refused', refusal: 'too_close' };
   const middle = { east: (start.east + end.east) / 2, north: (start.north + end.north) / 2 };
-  const corners = [...roof.corners.slice(0, edge + 1), middle, ...roof.corners.slice(edge + 1)];
-  const edges: RoofEdgeTrust[] = [
-    ...roof.edges.slice(0, edge),
-    'traced',
-    'traced',
-    ...roof.edges.slice(edge + 1),
-  ];
-  const added = roofWithCorner(roof, edge, middle, { corners, edges });
+  const added = roofSidePut(roof, edge, middle);
   return { kind: 'done', document: withRoof(document, roofIndex, added) };
 }
 
@@ -107,16 +100,9 @@ export function cornerRemoved(
   corner: number,
 ): EditResult {
   const roof = roofAt(document, roofIndex);
-  const count = roof.corners.length;
-  if (count <= ROOF_CORNERS_MIN) return { kind: 'refused', refusal: 'keeps_three' };
-  const corners = roof.corners.filter((_, i) => i !== corner);
-  const beforeEdge = (corner - 1 + count) % count;
-  // The edge before the corner becomes the joined edge; the edge after it goes.
-  const edges = roof.edges
-    .map((trust, i): RoofEdgeTrust => (i === beforeEdge ? 'traced' : trust))
-    .filter((_, i) => i !== corner);
-  const fault = faultOf(corners);
+  if (roof.corners.length <= ROOF_CORNERS_MIN) return { kind: 'refused', refusal: 'keeps_three' };
+  const removed = roofSideTaken(roof, corner);
+  const fault = faultOf(removed.corners);
   if (fault !== null) return { kind: 'refused', refusal: fault };
-  const removed = roofWithoutCorner(roof, corner, { corners, edges });
   return { kind: 'done', document: withRoof(document, roofIndex, removed) };
 }

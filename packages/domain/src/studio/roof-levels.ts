@@ -131,19 +131,31 @@ export function roofMaterialNow(roof: Roof): RoofMaterial {
 
 /**
  * A roof's shape: what is stored where this build knows it, else what it starts as — an open
- * shed one slope, a sheet on posts, and any other roof what its material starts as.
+ * shed one slope, a sheet on posts, and any other roof what its material starts as. A flat dormer lies
+ * hidden under the slope it is in, so one starts as a gable, unless a person gave it a height of its own.
  */
 export function roofShapeNow(roof: Roof, facts: RoofFacts): RoofShape {
   const stored = roof.shape?.is;
   const known = ROOF_SHAPES.find((shape) => shape === stored);
   if (known !== undefined) return known;
   if (roofKindOf(roof) === 'open_shed') return 'shed';
-  return materialStart(roofMaterialNow(roof), facts).shape;
+  const start = materialStart(roofMaterialNow(roof), facts).shape;
+  const hidden = roofKindOf(roof) === 'dormer' && roof.height?.setBy !== 'person';
+  return start === 'flat' && hidden ? 'gable' : start;
 }
 
 /** Whether a roof's top slopes: every shape but flat. */
 export function roofSloped(roof: Roof, facts: RoofFacts): boolean {
   return roofShapeNow(roof, facts) !== 'flat';
+}
+
+/**
+ * Whether a roof has no height of its own to set: a hole is open down to the floor below, and a sloped
+ * dormer's ridge stands just under the ridge of the roof it is in.
+ */
+export function heightIsBuilt(roof: Roof, facts: RoofFacts): boolean {
+  const kind = roofKindOf(roof);
+  return kind === 'hole' || (kind === 'dormer' && roofSloped(roof, facts));
 }
 
 /** Whether a roof has walls of its own down to what it stands on: an open shed stands on posts. */

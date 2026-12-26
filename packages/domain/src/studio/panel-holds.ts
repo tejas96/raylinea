@@ -239,14 +239,19 @@ const DEGREES = 180 / Math.PI;
 const QUARTER = 90;
 const FULL_TURN = 360;
 
+/** Walls whose votes for a way come to less than this share of their length have none in common: a circle's. */
+const NO_WAY_SHARE = 0.02;
+
 /**
  * The way rows look when they run with the house: square to its walls, and of the four ways that are,
- * the one nearest the sun's side of the sky.
+ * the one nearest the sun's side of the sky. A house with no way of its own, a round one, has them look
+ * straight at the sun's side.
  */
 export function houseTurnOf(corners: readonly GroundPoint[], equatorDeg: number): number {
   // Every wall votes with its length for its direction, a quarter turn being the same house.
   let east = 0;
   let north = 0;
+  let round = 0;
   corners.forEach((from, i) => {
     const to = corners[(i + 1) % corners.length] as GroundPoint;
     const e = to.east - from.east;
@@ -255,7 +260,9 @@ export function houseTurnOf(corners: readonly GroundPoint[], equatorDeg: number)
     const four = 4 * Math.atan2(e, n);
     east += length * Math.sin(four);
     north += length * Math.cos(four);
+    round += length;
   });
+  if (Math.hypot(east, north) < round * NO_WAY_SHARE) return equatorDeg;
   const wall = (Math.atan2(east, north) * DEGREES) / 4;
   const turns = [0, 1, 2, 3].map((k) => (wall + k * QUARTER + 2 * FULL_TURN) % FULL_TURN);
   const off = (turn: number) => {

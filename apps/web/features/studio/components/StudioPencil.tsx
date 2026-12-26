@@ -23,7 +23,11 @@ export function StudioPencil({
       pressed={stop}
       onClick={studio.moves.tapPencil}
     >
-      <ShellGlyph name={stop ? 'close' : 'pencil'} size="md" />
+      <ShellGlyph
+        name={stop ? 'close' : 'pencil'}
+        size="md"
+        tone={stop ? 'inverse' : 'secondary'}
+      />
     </IconButton>
   );
 }

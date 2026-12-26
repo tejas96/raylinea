@@ -2,7 +2,6 @@
 import type { SiteDataWire } from '@raylinea/contracts';
 import type {
   Coordinate,
-  GroundPoint,
   History,
   LidarEvent,
   Read,
@@ -15,7 +14,7 @@ import type {
 import { placesShownOf, roofsOn } from '@raylinea/domain';
 import type { SiteGrids } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
-import type { ObjectsDrawn, ObjectsScreen } from './objects-screen-view';
+import type { ObjectsDrawn, ObjectsScreen, ToRoof } from './objects-screen-view';
 import { groundShiftOf } from './objects-shifts';
 import { useFoundObjects } from './use-found-objects';
 import { useRowsGiveWay } from './use-lidar-system';
@@ -48,9 +47,7 @@ export function useStudioObjects(input: {
   };
   readonly pin: Coordinate | null;
   readonly sunOpen: boolean;
-  /** Into the Roof step, drawing a roof — from these corners, ready for Close shape, if any. */
-  /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
+  readonly toRoof: ToRoof;
   /** The step a person is in (`useStepInHand`), which the studio's shade model reads too. */
   readonly steps: StepsInHand;
   /** LiDAR's view: a phone's rows give the foot to this step's note (`useRowsGiveWay`). */
@@ -96,10 +93,12 @@ export function useStudioObjects(input: {
     bumpAt,
     buildingAt,
     groundAt,
-    toRoof: (corners, thing) => {
-      if (!input.toRoof(corners, thing)) return false;
+    toRoof: (corners, from) => {
+      const drawing = input.toRoof(corners, from);
+      // With the picture on its way nothing is drawn yet: the Roof step opens all the same, where the
+      // chip says the picture is loading, so the press is never lost in silence.
       input.steps.setInHand('roof');
-      return true;
+      return drawing;
     },
     designFull: input.designFull,
     closeFull: input.closeFull,

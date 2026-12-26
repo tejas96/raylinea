@@ -4,13 +4,15 @@ import {
   entryOf,
   handMetres,
   handUntouched,
+  lengthAlsoM,
+  lengthIsAcross,
   lengthSizesPlan,
   sizingResult,
   steppedEntry,
   stepRefused,
   tracedLength,
 } from './roof-entry';
-import { lengthAsks, lengthSizesPicture } from './roof-length';
+import { type LengthResult, lengthAsks, lengthSizesPicture } from './roof-length';
 import {
   idle,
   type RoofSaid,
@@ -27,6 +29,19 @@ import {
 
 type Sizing = Extract<RoofStepState, { kind: 'sizing' }>;
 
+/** What a length was set on: an edge, a circle, both like sides, or an edge with another set side. */
+function setOf(
+  state: Sizing,
+  { moves, document }: Extract<LengthResult, { kind: 'done' }>,
+): Extract<RoofSaid, { kind: 'set' }>['of'] {
+  if (moves === null) return { kind: lengthIsAcross(state) ? 'across' : 'edge' };
+  const { base, roof } = state;
+  const wasM = tracedLength(base, roof, moves.side);
+  if (!moves.twin)
+    return { kind: 'with_side', wasM, nowM: tracedLength(document, roof, moves.side) };
+  return { kind: 'both', wasM, wasMeasured: base.roofs[roof]?.edges[moves.side] === 'measured' };
+}
+
 export function committedLength(state: Sizing, system: MeasurementSystem): RoofStepOutcome {
   const result = sizingResult(state, system);
   if (result.kind !== 'done') return stay(state);
@@ -34,7 +49,12 @@ export function committedLength(state: Sizing, system: MeasurementSystem): RoofS
   const said: RoofSaid =
     lengthSizesPicture(state.base, state.roof) || lengthSizesPlan(state)
       ? { kind: 'sized' }
-      : { kind: 'set', metres, measured: state.entry.measured };
+      : {
+          kind: 'set',
+          metres,
+          measured: state.entry.measured,
+          of: setOf(state, result),
+        };
   return { state: idle(said, state.roof), commit: result.document };
 }
 
@@ -80,7 +100,8 @@ export function lengthStepped(
 /**
  * Set, Enter or a tap outside keeps the length in the box: before a tap, another length or a grab
  * goes on, a length the person changed is kept first — or the box stays open, asking or saying why
- * it cannot. One left as it opened, or emptied, is let go.
+ * it cannot. One that changes another set length waits for the box's own button. One left as it
+ * opened, or emptied, is let go.
  */
 export function thenKept(
   state: RoofStepState,
@@ -93,6 +114,7 @@ export function thenKept(
   if (handUntouched(state, system) || sizingResult(state, system).kind === 'empty') {
     return next(idle(null, state.roof), document);
   }
+  if (lengthAlsoM(state, system) !== null) return stay(state);
   const kept = lengthKept(state, system);
   if (kept.state.kind === 'sizing') return kept;
   const after = next(kept.state, kept.commit ?? document);

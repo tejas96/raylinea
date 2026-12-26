@@ -1,33 +1,32 @@
-import { MM_PER_M } from '../format/measurement';
 import { compassOf } from './compass';
 import type { Roof, StudioDocument } from './document';
-import { PANEL_SIDE_MIN_MM } from './panels';
 import { checksOf } from './roof-checks';
+import { coveredBy } from './roof-covered';
 import { roofCrossingsOf } from './roof-crossings';
 import { handFacesDrawn, handFacesKept } from './roof-hand-faces';
 import { belongsTo, roofKindOf, roofSidesOf, standsOn } from './roof-kind';
-import { type RoofFacts, roofHasWalls, roofOwnHeightM, roofShapeNow } from './roof-levels';
+import {
+  type RoofFacts,
+  roofHasWalls,
+  roofOwnHeightM,
+  roofShapeNow,
+  roofSloped,
+} from './roof-levels';
 import type { RoofCheck, RoofRow } from './roof-list';
 import { type RoofShape, shapePickOf } from './roof-material';
-import { roofNameOf } from './roof-names';
 import type { NumberAt, RoofNumber } from './roof-numbers';
 import { type EdgeStretch, parapetNow } from './roof-open-edges';
 import type { RoofKind } from './roof-parts';
-import {
-  floorAt,
-  floorTicks,
-  type ParapetApart,
-  type RoofSheetRows,
-  type SlopeWay,
-  type WayAt,
-} from './roof-sheet-rows';
+import { gapLeavesNone, nameOf, ONE_WAY, wayOf } from './roof-sheet-parts';
+import { floorAt, floorTicks, type ParapetApart, type RoofSheetRows } from './roof-sheet-rows';
+import { sidesOwnOf } from './roof-sides-own';
 import { glassSideOf, lowSideOf, sideBearing } from './roof-slope-way';
+import { stairsOf } from './roof-stairs';
 import { stairsRowOf } from './roof-stairs-row';
 import { STICKS_OUT_MIN_M, sticksOutM } from './roof-sticks-out';
 import { roofNumberOf } from './roof-values';
 import { wallWaitsOn } from './roof-wall-check';
 import type { RoofsWorked } from './roof-worked';
-import { roofSidesOf as groundSidesOf } from './roof-zones';
 
 /**
  * A roof's sheet and a side's sheet from the design and what the kernel worked out of it.
@@ -44,9 +43,6 @@ const INSIDE_KINDS: readonly RoofKind[] = [
   'separate_part',
 ];
 
-/** The shapes whose slope runs one way, from their low side. */
-export const ONE_WAY: readonly RoofShape[] = ['shed', 'monitor', 'curved', 'butterfly'];
-
 /** The numbers each shape adds below its slope. */
 const EXTRAS: Partial<Record<RoofShape, readonly RoofNumber[]>> = {
   sawtooth: ['teeth'],
@@ -60,37 +56,6 @@ const EXTRAS: Partial<Record<RoofShape, readonly RoofNumber[]>> = {
 export interface HeightSlide {
   readonly min: number;
   readonly max: number;
-}
-
-export const nameOf = (document: StudioDocument, index: number) =>
-  roofNameOf(document, index) ?? { kind: 'roof' as const, number: index + 1 };
-
-/** The narrowest ground any panel lies on, in metres. */
-const LEAST_GROUND_M = PANEL_SIDE_MIN_MM / MM_PER_M;
-
-/** Inside roof `index`'s edge gaps no ground is left that the smallest panel lies on. */
-export const gapLeavesNone = ({ setbacks }: RoofsWorked, index: number): boolean =>
-  (setbacks[index] ?? []).every(
-    (ring) =>
-      groundSidesOf(ring.map(({ east, north }) => [east, north] as const)).shortM < LEAST_GROUND_M,
-  );
-
-/** The ways a sloped roof's faces look, the biggest face first, each way once. */
-function wayOf(built: NonNullable<RoofsWorked['built'][number]>): SlopeWay {
-  const faces = built.faces
-    .filter((face) => !face.upper)
-    .slice()
-    .sort((a, b) => b.areaM2 - a.areaM2);
-  // Each way once, at the way its biggest face runs down.
-  const ways: WayAt[] = [];
-  for (const face of faces) {
-    const way = compassOf(face.downDeg);
-    const bearing = Math.round(((face.downDeg % 360) + 360) % 360) % 360;
-    if (!ways.some((each) => each.way === way)) ways.push({ way, bearing });
-  }
-  const [only] = ways;
-  if (ways.length === 1 && only !== undefined) return { kind: 'down', ...only };
-  return { kind: 'faces', ways };
 }
 
 function heightOf(
@@ -123,12 +88,17 @@ const numberOf = ({ document, index, facts }: RowFacts, key: RoofNumber) =>
   roofNumberOf(document, { roof: index, key } satisfies NumberAt, facts);
 
 /** What it is, for a roof standing on another or part of one; `null` for a roof of its own. */
-function kindRowOf({ document, index, roof }: RowFacts): RoofSheetRows['kind'] {
-  if (belongsTo(document, roof) === null) return null;
+function kindRowOf({ document, index, roof, facts }: RowFacts): RoofSheetRows['kind'] {
+  const holder = belongsTo(document, roof);
+  if (holder === null) return null;
   const kind = roofKindOf(roof);
   const guessed = kind !== 'building' && roof.kind?.setBy !== 'person';
   const sticksOut = sticksOutM(document, index) >= STICKS_OUT_MIN_M;
-  const choices = INSIDE_KINDS.includes(kind) ? INSIDE_KINDS : [kind, ...INSIDE_KINDS];
+  // A roof window stands in a slope: a roof on a sloped one can always be made one again.
+  const under = document.roofs[holder];
+  const slopes = under !== undefined && roofSloped(under, facts);
+  const offered: readonly RoofKind[] = slopes ? ['dormer', ...INSIDE_KINDS] : INSIDE_KINDS;
+  const choices = offered.includes(kind) ? offered : [kind, ...offered];
   return { is: kind, choices, waits: guessed || sticksOut };
 }
 
@@ -235,7 +205,8 @@ export function roofSheetRowsOf(
   const shape = roofShapeNow(roof, facts);
   const at: RowFacts = { document, index, roof, facts, shape, latitude };
   const built = worked.built[index] ?? null;
-  const hole = roofKindOf(roof) === 'hole';
+  const kindNow = roofKindOf(roof);
+  const hole = kindNow === 'hole';
   const kind = kindRowOf(at);
   const slope = built === null ? null : slopeRowOf(at, built);
   const parapet = parapetRowOf(at, worked);
@@ -253,14 +224,23 @@ export function roofSheetRowsOf(
       ? null
       : { is: shape, byPerson: roof.shape?.setBy === 'person', ...shapePickOf(shape) },
     height: heightOf(document, roof, built !== null, facts, slide),
+    coveredBy: coveredBy(document, index, facts, worked),
     slope,
     extras: extras.filter((each) => each !== null),
+    upperSteeper: extras.some(
+      (each) => each?.key === 'upper_slope' && each.value > (slope?.number.value ?? 0),
+    ),
+    sidesOwn: sidesOwnOf(document, index, facts, worked, latitude),
     overhang: built === null ? null : numberOf(at, 'overhang'),
     setback: hole ? null : numberOf(at, 'setback'),
     gapLeavesNone: !hole && gapLeavesNone(worked, index),
     parapet,
     crossings,
-    stairs: roofKindOf(roof) === 'stair_room' ? stairsRowOf(document, index, facts, worked) : null,
+    stairs: kindNow === 'stair_room' ? stairsRowOf(document, index, facts, worked) : null,
+    stairsSkipped:
+      document.stairsSkipped === true &&
+      !hole &&
+      stairsOf(document, worked.edges, facts.clearPathM) === null,
     faces:
       shape === 'any' && !hole
         ? { drawn: handFacesDrawn(roof), count: handFacesKept(roof).length }

@@ -7,7 +7,7 @@ import type { LineRef } from './roof-line-hand';
 import { cornerAfter, distanceToSegment, nearestOnSegment, type RoofHandles } from './roof-shape';
 
 /**
- * The lines on a roof (the pencil plan's 4.1 and 4.3), read back from the
+ * The lines on a roof, read back from the
  * faces it keeps: what a line is picked by, what a line's end slides along, and the roof a line
  * being traced lands on. The cut itself is `roof-line-cut.ts`.
  */
@@ -157,15 +157,14 @@ function nearestClear(
 }
 
 /**
- * The move and turn handles stepped aside from the lines on a roof and from its faces' arrows
- * (the pencil plan's 4.3), as labels step aside from handles: a handle within a handle's room of
- * a line or an arrow moves to the nearest place a room clear of all of them, so a finger finds
- * the line, the arrow and the handle each.
+ * The move and turn handles stepped aside from the lines on a roof and from its faces' arrows, as labels
+ * step aside from handles: a handle within a handle's room of a line or an arrow moves to the nearest
+ * place a room clear of all of them, so a finger finds the line, the arrow and the handle each.
  */
 export function handlesClearOfLines(handles: RoofHandles, roof: Roof, gap: number): RoofHandles {
   const lines = roofLinesOf(roof);
-  // The arrows stand where the top view draws them: at the middle of each face as it stands, with
-  // every corner of another face on its sides put in.
+  // The arrows stand where the top view draws them, at the middle of each face as it stands, with every
+  // corner of another face on its sides put in; a flat face's middle is kept clear too.
   const kept = handFacesKept(roof);
   const arrows = facesMet(
     roof.corners,

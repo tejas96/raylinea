@@ -1,4 +1,5 @@
 import {
+  type DrawnFrom,
   type GroundPoint,
   type HandleCorner,
   type ObjectKind,
@@ -19,6 +20,7 @@ import {
   objectTaken,
   objectTurned,
   objectTyped,
+  type RoofScene,
   resizedBy,
   type SiteObject,
   type StudioDocument,
@@ -27,7 +29,7 @@ import {
 } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
 import { COPY_GAP_M, derived, type FoundRead, type HeldNumber, turned } from './objects-screen-of';
-import type { ObjectShown } from './objects-screen-view';
+import type { ObjectShown, ToRoof } from './objects-screen-view';
 
 /** Turn 90°, the bar's own turn (owner 2026-12-05: a thing turns from beside it). */
 const QUARTER_TURN_DEG = 90;
@@ -48,11 +50,14 @@ export interface ThingContext {
   readonly held: { readonly current: HeldNumber | null };
   readonly setHeld: (held: HeldNumber | null) => void;
   readonly found: FoundRead;
+  readonly scene: RoofScene;
   /** The things as shown: the picked one's place and size, as the person sees it. */
   readonly shown: readonly ObjectShown[];
-  /** Into the Roof step, drawing a roof from these corners, ready for Close shape. */
-  /** `false` when the Roof step could not start drawing (a sheet that would not close). */
-  readonly toRoof: (corners: readonly GroundPoint[] | null, thing?: string) => boolean;
+  /**
+   * Into the Roof step, drawing a roof from these corners, ready for Close shape.
+   * `false` when the Roof step could not start drawing (a sheet that would not close).
+   */
+  readonly toRoof: ToRoof;
 }
 
 export function thingMoves(context: ThingContext) {
@@ -134,7 +139,14 @@ export function thingMoves(context: ThingContext) {
         turnDeg: thing.turnDeg,
       };
       // The thing stands until the roof closes: a drawing stopped takes nothing away.
-      if (!context.toRoof(thingOutline(frame, thing.roundInPlan), object.id)) return false;
+      // It becomes a raised part as high as it stood: a tank is no hole, however small.
+      // Its top is counted from its own roof's: with LiDAR the scene stands both on the land's rise.
+      const { roof } = thing;
+      const roofTopM = roof === null ? thing.footM : (context.scene.levels[roof]?.topM ?? 0);
+      const on = roof === null ? null : (present()?.roofs[roof]?.id ?? null);
+      const overM = thing.footM - roofTopM + thing.height;
+      const from: DrawnFrom = { as: 'upper_floor', thing: object.id, on, overM };
+      if (!context.toRoof(thingOutline(frame, thing.roundInPlan), from)) return false;
       dispatch({ type: 'pick', pick: null });
       return true;
     },

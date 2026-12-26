@@ -1,6 +1,7 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { type DraftTap, draftClosesAt, draftTap } from './roof-draw';
+import { thingOf } from './roof-drawn-from';
 import { cornerOffRoof, handFacesKept, handFaceTargets } from './roof-hand-faces';
 import { lineAt } from './roof-lines';
 import { roofPickedAt } from './roof-pick';
@@ -16,6 +17,7 @@ import { draftSpot } from './roof-snap-spot';
 import {
   type DraftLeft,
   idle,
+  picksPart,
   type RoofStepEvent,
   type RoofStepOutcome,
   type RoofStepState,
@@ -64,7 +66,7 @@ export function drawTargetsOf(
 }
 
 /**
- * The targets of the roofs in hand, with the lines on them (the pencil plan's 4.1): a line traced
+ * The targets of the roofs in hand, with the lines on them: a line traced
  * on a roof pulls to its corners, the middles of its sides and the lines already on it.
  */
 function withLinesOf(document: StudioDocument, targets: SnapTargets): SnapTargets {
@@ -83,6 +85,12 @@ function withLinesOf(document: StudioDocument, targets: SnapTargets): SnapTarget
   };
 }
 
+/** A shape begun anew is the person's own, no longer the thing's it was drawn from. */
+function withoutThingAnew(state: Drawing): Drawing {
+  const { from, ...own } = state;
+  return state.corners.length === 0 && thingOf(from) !== undefined ? own : state;
+}
+
 /** A face's corner stays on its roof: one tapped off it is refused where it falls. */
 export function keptOnFaceRoof(state: Drawing, document: StudioDocument, tap: DraftTap): DraftTap {
   if (state.faces === undefined || tap.kind !== 'added') return tap;
@@ -98,13 +106,13 @@ export function tapped(
   document: StudioDocument,
   tapReach: number = SNAP_M,
 ): RoofStepOutcome {
-  // A tap on a line on a roof picks it, and its roof (the pencil plan's 4.3).
+  // A tap on a line on a roof picks it, and its roof.
   const line = state.kind === 'idle' ? lineAt(document, at, tapReach) : null;
   if (line !== null) {
     const picked = { kind: 'idle', roof: line.roof, picked: null, line } as const;
     return stay({ ...picked, said: { kind: 'line_picked' } });
   }
-  if (state.kind === 'idle' && (state.picked !== null || state.line != null)) {
+  if (state.kind === 'idle' && picksPart(state)) {
     return stay(idle(null, state.roof));
   }
   // A tap inside a roof picks it — the top one first, then the one under it; on open ground, none.
@@ -123,12 +131,9 @@ export function tapped(
   );
   if (tap.kind === 'same') return stay(state);
   if (tap.kind === 'refused') return stay({ ...state, refused: tap.refusal });
-  // A new corner after the trash: the wiped corners are behind it, and Undo no longer brings them. A
-  // shape begun anew is the person's own, no longer the thing's.
-  const { thing, ...own } = state;
+  // A new corner after the trash: the wiped corners are behind it, and Undo no longer brings them.
   return stay({
-    ...own,
-    ...(thing === undefined || state.corners.length === 0 ? {} : { thing }),
+    ...withoutThingAnew(state),
     corners: tap.corners,
     pointer: null,
     spot: null,
@@ -205,11 +210,11 @@ export function onGrid(
  */
 export function drawn(
   state: RoofStepState,
-  { magnet, grid, corners, thing }: Extract<RoofStepEvent, { kind: 'draw' }>,
+  { magnet, grid, corners, from }: Extract<RoofStepEvent, { kind: 'draw' }>,
 ): RoofStepOutcome {
   if (state.kind === 'drawing' && corners === undefined) return stay(state);
-  const from = thing === undefined ? {} : { thing };
-  return stay({ ...drawing(magnet, corners, grid), ...from, wiped: behindOf(state) });
+  const of = from === undefined ? {} : { from };
+  return stay({ ...drawing(magnet, corners, grid), ...of, wiped: behindOf(state) });
 }
 
 /** The drawing Undo would take up again: the one in hand, else the one it wiped or that stopped before it. */
@@ -222,12 +227,12 @@ function behindOf(state: RoofStepState): DraftLeft | null {
 
 /** What a drawing leaves for Undo: its corners, and the lines that wait loose with them. */
 function draftLeftOf(state: Drawing): DraftLeft {
-  const { corners, magnet, grid = false, faces, lines, thing } = state;
+  const { corners, magnet, grid = false, faces, lines, from } = state;
   return {
     ...{ corners, magnet, grid },
     ...(faces === undefined ? {} : { faces }),
     ...(lines === undefined || lines.loose.length === 0 ? {} : { lines }),
-    ...(thing === undefined ? {} : { thing }),
+    ...(from === undefined ? {} : { from }),
   };
 }
 
@@ -256,9 +261,9 @@ export function cornerUndone(state: RoofStepState): RoofStepOutcome {
   }
   if (state.kind !== 'drawing') return stay(state);
   if (state.corners.length === 0 && state.wiped !== null) {
-    // It goes on with the magnet as it is now.
-    const { magnet } = state;
-    return stay({ ...state, ...state.wiped, magnet, wiped: null, refused: null });
+    // It goes on with the magnet as it is now, and as what it was drawn of: never as what this one is of.
+    const { magnet, wiped: back, from: _from, faces: _faces, ...rest } = state;
+    return stay({ ...rest, ...back, magnet, wiped: null, refused: null });
   }
   return stay({ ...state, corners: state.corners.slice(0, -1), refused: null, undone: true });
 }

@@ -1,10 +1,10 @@
+import type { CompassWay } from './compass';
 import type { Roof } from './document';
 import type { GroundPoint } from './ground';
 import type { EditRefusal } from './roof-check';
 import type { RoofGoneWith } from './roof-gone';
-
 import type { RoofFacts } from './roof-levels';
-import type { RoofMaterial } from './roof-material';
+import type { RoofMaterial, RoofShape } from './roof-material';
 import type { HoleFitter, MeetChoice, RoofMeeting, RoofPlace } from './roof-meeting';
 import type { RoofName } from './roof-names';
 import type { RoofKind } from './roof-parts';
@@ -36,7 +36,7 @@ export type RoofSaid =
       readonly name: RoofName;
       readonly apart?: RoofApart;
     }
-  /** A hole along a roof's edge became a notch in that roof's outline (E015): the roof it is in now. */
+  /** A hole along a roof's edge became a notch in that roof's outline: the roof it is in now. */
   | { readonly kind: 'notched'; readonly roof: number; readonly name: RoofName }
   /** A new roof cut back to the edge of the roof it lay over, and what it is now. */
   | { readonly kind: 'cut'; readonly became: RoofBecame }
@@ -58,19 +58,42 @@ export type RoofSaid =
     }
   /** What a roof is made of was picked or confirmed: the roof stays picked, and no line is needed. */
   | { readonly kind: 'material_set'; readonly roof: number }
-  /** The faces drawn by hand now cover the roof (E082): it stands in its `count` faces. */
+  /** The faces drawn by hand now cover the roof: it stands in its `count` faces. */
   | { readonly kind: 'faces_drawn'; readonly roof: number; readonly count: number }
   /** A roof copied beside itself, with what stands on it; the copy is picked to drag. */
   | { readonly kind: 'copied'; readonly roof: number; readonly of: RoofName }
   | { readonly kind: 'sized' }
-  | { readonly kind: 'set'; readonly metres: number; readonly measured: boolean }
+  /**
+   * One length set: an edge's, a circle's width across, or an edge's with the side across from it, which
+   * held the same length and took the new one too — `wasM` is what both were, `wasMeasured` that the other
+   * had been measured on site — or an edge's with another set side, which got a length of its own.
+   */
+  | {
+      readonly kind: 'set';
+      readonly metres: number;
+      readonly measured: boolean;
+      readonly of:
+        | { readonly kind: 'edge' | 'across' }
+        | { readonly kind: 'both'; readonly wasM: number; readonly wasMeasured: boolean }
+        | { readonly kind: 'with_side'; readonly wasM: number; readonly nowM: number };
+    }
   | { readonly kind: 'corner_moved'; readonly snap: RoofSnap | null }
   | { readonly kind: 'corner_added' }
   | { readonly kind: 'corner_picked' }
   /** A line on a roof picked: its × takes it off, its ends drag. */
   | { readonly kind: 'line_picked' }
-  /** A line taken off: the faces either side of it are one. */
-  | { readonly kind: 'line_removed' }
+  /**
+   * A line taken off: the faces either side of it are one. `shape`: with no line left the roof
+   * stands in this shape, what its material starts as; `null` while lines are left. `others`: the lines
+   * that ended on it went with it.
+   */
+  | { readonly kind: 'line_removed'; readonly shape: RoofShape | null; readonly others: boolean }
+  /** The stairs a person placed, taken off; `guessed`: a stair room's own guess stands in their place. */
+  | { readonly kind: 'stairs_removed'; readonly guessed: boolean }
+  /** The studio's own guess of the stairs tapped: nobody placed it, so there is nothing to take off. */
+  | { readonly kind: 'stairs_guess' }
+  /** A face drawn by hand turned by its arrow, `face` its number: it goes down that way now. */
+  | { readonly kind: 'face_turned'; readonly face: number; readonly way: CompassWay }
   /** A line's end dragged along the edge or line it sits on. */
   | { readonly kind: 'line_moved' }
   /** Round tapped: the run of sides is one round side. */
@@ -107,7 +130,7 @@ export type RoofSaid =
   | { readonly kind: 'drawing_stopped' }
   /** A roof deleted, with what stood on it; Undo brings it back. `was`: what it was called. */
   | { readonly kind: 'roof_deleted'; readonly was: RoofName; readonly gone: RoofGoneWith }
-  /** A typed roof placed (part c): on the sky picture it is dragged onto the house next. */
+  /** A typed roof placed: on the sky picture it is dragged onto the house next. */
   | {
       readonly kind: 'placed';
       readonly onPicture: boolean;
@@ -125,6 +148,8 @@ export interface RoofBecame {
   readonly id: string;
   readonly place: RoofPlace;
   readonly is: RoofKind;
+  /** A person said what it is: the line tells it, and asks nothing. */
+  readonly byPerson: boolean;
   /** The roof it stands on or is part of, by its place in the design. */
   readonly on: number | null;
   /** What it is called, what the roof it goes with or meets is called, and how high it stands on it. */
@@ -136,6 +161,11 @@ export interface RoofBecame {
   /** It lies over the roof under it in more than one piece: across both arms of a C. */
   readonly across: boolean;
   readonly toCheck: boolean;
+  /**
+   * What the Objects step had it drawn as and it could not be: a stair room off every roof, or a thing
+   * lower than the lowest roof; `null` where it stands as drawn, or once a person picked its kind.
+   */
+  readonly unlike: 'off_roof' | 'raised' | null;
 }
 
 /** Two roofs Join made one, as they stood apart: a kind's chip puts them back. */
@@ -153,6 +183,6 @@ export interface RoofPlacing {
   readonly facts: RoofFacts;
   /** What the host knows the site's roof is made of: the design's first roof starts as it. */
   readonly siteMaterial?: RoofMaterial;
-  /** How a roof placed as a hole fits the roof it is cut in (E015). */
+  /** How a roof placed as a hole fits the roof it is cut in. */
   readonly fitHole: HoleFitter;
 }

@@ -142,6 +142,8 @@ export interface RoofNumberShown extends RoofNumberSpec {
   readonly system: number;
   /** Past the slider's ends: only the box shows it. */
   readonly outside: boolean;
+  /** More than the roof has room for, kept as it was set: what the roof is built with. */
+  readonly builtAs?: number;
 }
 
 /** Which roof, and which of its sides for a side's own value. */
@@ -169,8 +171,12 @@ export const isSideNumber = (key: RoofNumber): key is SideNumber =>
  * A value kept to its step's grain between the ends typing allows. A slide is held there; a number
  * typed past them never comes here: its box refuses it, with the ends.
  */
-export function roofNumberHeld(key: RoofNumber, value: number): number {
-  const { typed, slide, unit } = ROOF_NUMBER_SPECS[key];
+export function roofNumberHeld(
+  key: RoofNumber,
+  value: number,
+  typed: RoofNumberSpec['typed'] = ROOF_NUMBER_SPECS[key].typed,
+): number {
+  const { slide, unit } = ROOF_NUMBER_SPECS[key];
   const grain = unit === 'metres' ? 0.01 : slide.step;
   const clamped = Math.min(typed.max, Math.max(typed.min, Number.isFinite(value) ? value : 0));
   return Math.round(Math.round(clamped / grain) * grain * 100) / 100;

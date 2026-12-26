@@ -1,5 +1,6 @@
 import {
   lidarHoldsStrip,
+  picksPart,
   type RoadView,
   type RoofStepState,
   type StudioView,
@@ -15,8 +16,8 @@ import type { SunBarState } from './use-sun-bar';
  * closes in and the foot is held in. Match a corner, then the line-up sheet; the
  * material picker, Roofs; the pictures; a Your picture card or a
  * file being read; Measure; the Panels step's part at the foot; a roof's sheet; the strip's calendar, the sun chart,
- * then the time strip; LiDAR; the road view; placing the stairs; the job in hand; a picked corner;
- * a picked roof. The road view's own line-up sheet stands over everything, as the picture's does;
+ * then the time strip; LiDAR; the road view; placing the stairs; the job in hand; a picked corner,
+ * line or stairs; a picked roof. The road view's own line-up sheet stands over everything, as the picture's does;
  * and the street photo big is its own screen over the studio's, so it goes back first.
  */
 export const STUDIO_ON_TOP = [
@@ -45,7 +46,7 @@ export const STUDIO_ON_TOP = [
 export type StudioOnTop = (typeof STUDIO_ON_TOP)[number];
 
 /**
- * Over the street photo big, the time strip opened on it (board frame 11) stands on top of the
+ * Over the street photo big, the time strip opened on it stands on top of the
  * photo: Back closes the calendar, the chart and the strip before the big view. Only the line-up
  * sheet stands over it, and the strip closes when that opens.
  */
@@ -161,7 +162,7 @@ export function studioOnTop(facts: StudioOpenFacts): readonly StudioOnTop[] {
     road: facts.road !== 'closed',
     stairs: facts.stairsPlacing,
     job: step.kind !== 'idle',
-    corner: step.kind === 'idle' && step.picked !== null,
+    corner: step.kind === 'idle' && picksPart(step),
     roof: step.kind === 'idle' && step.roof !== null,
   };
   const order = facts.road === 'big' ? STRIP_OVER_ROAD : STUDIO_ON_TOP;

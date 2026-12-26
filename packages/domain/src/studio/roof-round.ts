@@ -1,22 +1,30 @@
-import type { Roof, StudioDocument } from './document';
+import {
+  cornerRoom,
+  lengthHeld,
+  type Roof,
+  type RoofEdgeTrust,
+  type StudioDocument,
+} from './document';
 import type { GroundPoint } from './ground';
-import { roofCurvesOf } from './roof-curves';
-import { roofCornersMoved } from './roof-line-follow';
+import { faultOf, withRoof } from './roof-check';
+import { curveFull, roofCurvesOf } from './roof-curves';
+import { lengthsOfPlan } from './roof-length';
 import type { RoofCurve } from './roof-parts';
 import { reshaped } from './roof-reshape';
-import { circleThrough, cornersFrom, roundRunOf, turnAbout } from './roof-round-fit';
+import { arcOfCurve, arcOver, arcPieces, curveOnArc, offChord } from './roof-round-arc';
+import { circleThrough, cornersFrom, roundRunOf } from './roof-round-fit';
+import { between, distanceToSegment, ROOF_CORNERS_MAX, ROOF_CORNERS_MIN } from './roof-shape';
 
 /** A round side pulled flatter than this, in metres, is a straight side again. */
 export const ROUND_FLAT_M = 0.05;
 
-import { between, distanceToSegment, ROOF_CORNERS_MIN } from './roof-shape';
-
 /**
- * A round side (the pencil plan's 4.4): the person taps along a curve and closes the
+ * A round side: the person taps along a curve and closes the
  * roof as before; where five taps in a row or more lie on one circle the line after the close
  * offers Round, and nothing is made round by itself. A round side is one thing: one length, one
  * handle at its middle (more round, less round; pulled flat it is a straight side), one wall and
- * one setback. Its corners stay the roof's shape, and the mark says which sides are the curve.
+ * one setback. Its corners stand on the true arc and are the roof's shape; the mark says which sides
+ * are the curve.
  */
 
 /** The round side a roof could be offered: a run on one circle not yet marked; `null` with none. */
@@ -25,7 +33,14 @@ export function roundOfferOf(roof: Roof): RoofCurve | null {
   return roundRunOf(roof.corners);
 }
 
-/** Round: the sides of the run are one curve, as one change. The corners stay as tapped. */
+/** How many more corners this roof may take: its own limit, and the design's. */
+export const roomFor = (document: StudioDocument, roof: Roof): number =>
+  Math.max(Math.min(ROOF_CORNERS_MAX - roof.corners.length, cornerRoom(document.roofs)), 0);
+
+/**
+ * Round: the sides of the run are one curve, as one change, and its corners stand on the true arc through
+ * the taps. A plan's outline keeps its own corners: they are the plan's lengths.
+ */
 export function roofMadeRound(
   document: StudioDocument,
   index: number,
@@ -34,9 +49,14 @@ export function roofMadeRound(
   const roof = document.roofs[index];
   if (roof === undefined) return document;
   const curves = [...roofCurvesOf(roof), curve];
-  const made = { ...roof, curves };
-  if (roofCurvesOf(made).length !== curves.length) return document;
-  return { ...document, roofs: document.roofs.map((each, i) => (i === index ? made : each)) };
+  const marked = { ...roof, curves };
+  if (roofCurvesOf(marked).length !== curves.length) return document;
+  const arc = lengthsOfPlan(roof) ? null : arcOfCurve(roof, curve);
+  if (arc === null) return withRoof(document, index, marked);
+  const pieces = arcPieces(arc, curve.sides, curve.sides + roomFor(document, roof));
+  const round = curveOnArc(marked, curve, arc, pieces);
+  // An arc that would cross the roof's other sides is not drawn: its corners stay as tapped.
+  return withRoof(document, index, faultOf(round.corners) === null ? round : marked);
 }
 
 /** A curve's corners, its first to its last. */
@@ -44,12 +64,13 @@ export function curveCorners(roof: Roof, curve: RoofCurve): GroundPoint[] {
   return cornersFrom(roof.corners, curve.from, curve.sides + 1);
 }
 
-/** A curve all round the roof: a circle, its first corner its last. */
-export const curveFull = (roof: Roof, curve: RoofCurve) => curve.sides === roof.corners.length;
-
 /** What a round side shows: its length along it — or a circle's width across — and its middle. */
 export interface CurveView {
   readonly curve: RoofCurve;
+  /** What a circle's width is known from; a curve's length along it is always read off its shape. */
+  readonly trust: RoofEdgeTrust;
+  /** No person set it: it reads "about". */
+  readonly about: boolean;
   /** The length along the curve, in metres; a circle's is its width across. */
   readonly metres: number;
   readonly full: boolean;
@@ -81,7 +102,8 @@ export function curveViewOf(roof: Roof, curve: RoofCurve): CurveView {
     }
     left -= step;
   }
-  return { curve, metres, full, middle };
+  const trust = full ? (roof.edges[curve.from] ?? 'traced') : 'traced';
+  return { curve, trust, about: !lengthHeld(trust), metres, full, middle };
 }
 
 /**
@@ -106,11 +128,8 @@ export function roofCurveBent(
   const chord = between(a, b);
   if (chord === 0) return document;
   // Which side of the chord the curve bulges to now, and how far `to` stands off it that way.
-  const normal = { east: -(b.north - a.north) / chord, north: (b.east - a.east) / chord };
-  const sideOf = (point: GroundPoint) =>
-    (point.east - a.east) * normal.east + (point.north - a.north) * normal.north;
-  const bulge = Math.sign(sideOf(curveViewOf(roof, curve).middle)) || 1;
-  const pulled = Math.max(0, sideOf(to) * bulge);
+  const bulge = Math.sign(offChord(a, b, curveViewOf(roof, curve).middle)) || 1;
+  const pulled = Math.max(0, offChord(a, b, to) * bulge);
   const others = roof.curves?.filter(
     (each) => each.from !== curve.from || each.sides !== curve.sides,
   );
@@ -118,53 +137,9 @@ export function roofCurveBent(
   if (flat && !inHand && straightens(roof, curve)) {
     return withRoof(document, index, straightened(roof, curve, others));
   }
-  const sagitta = flat ? ROUND_FLAT_M : pulled;
-  const radius = (chord * chord) / (8 * sagitta) + sagitta / 2;
-  const centreOff = radius - sagitta;
-  const middle = { east: (a.east + b.east) / 2, north: (a.north + b.north) / 2 };
-  const centre = {
-    east: middle.east - normal.east * centreOff * bulge,
-    north: middle.north - normal.north * centreOff * bulge,
-  };
-  const start = Math.atan2(a.north - centre.north, a.east - centre.east);
-  const sweep = turnAround(centre, radius, a, b, bulge, normal);
-  const arc = points.map((point, i) => {
-    if (i === 0 || i === points.length - 1) return point;
-    const angle = start + (sweep * i) / curve.sides;
-    return {
-      east: centre.east + radius * Math.cos(angle),
-      north: centre.north + radius * Math.sin(angle),
-    };
-  });
-  const corners = roof.corners.map((corner, i) => {
-    const at = (i - curve.from + roof.corners.length) % roof.corners.length;
-    return at > 0 && at < curve.sides ? (arc[at] as GroundPoint) : corner;
-  });
-  // A length held on a side of the curve no longer holds once it is bent: each is traced again.
-  const sides = new Set(sidesWith(roof, curve.from));
-  const edges = roof.edges.map((trust, i) => (sides.has(i) ? 'traced' : trust));
-  return withRoof(document, index, { ...roofCornersMoved(roof, corners), edges });
-}
-
-/** The angle swept from `a` to `b` about `centre`, the way that passes the bulge's side. */
-function turnAround(
-  centre: GroundPoint,
-  radius: number,
-  a: GroundPoint,
-  b: GroundPoint,
-  bulge: number,
-  normal: GroundPoint,
-): number {
-  const short = turnAbout(centre, a, b);
-  // The middle of the short way round: on the bulge's side, it is the way; else the long way.
-  const half = Math.atan2(a.north - centre.north, a.east - centre.east) + short / 2;
-  const probe = {
-    east: centre.east + radius * Math.cos(half),
-    north: centre.north + radius * Math.sin(half),
-  };
-  const mid = { east: (a.east + b.east) / 2, north: (a.north + b.north) / 2 };
-  const side = (probe.east - mid.east) * normal.east + (probe.north - mid.north) * normal.north;
-  return Math.sign(side) === bulge ? short : short - Math.sign(short) * 2 * Math.PI;
+  const arc = arcOver(a, b, (flat ? ROUND_FLAT_M : pulled) * bulge);
+  const pieces = arcPieces(arc, curve.sides, curve.sides + roomFor(document, roof));
+  return withRoof(document, index, curveOnArc(roof, curve, arc, pieces));
 }
 
 /**
@@ -226,11 +201,6 @@ function straightened(
   });
   return moved.length === 0 ? kept : { ...kept, curves: moved };
 }
-
-const withRoof = (document: StudioDocument, index: number, roof: Roof): StudioDocument => ({
-  ...document,
-  roofs: document.roofs.map((each, i) => (i === index ? roof : each)),
-});
 
 /** Each corner of a roof shows its dot, but one inside a round side, which is one thing. */
 export function cornersShownOf(roof: Roof): boolean[] {

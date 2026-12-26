@@ -233,7 +233,7 @@ export const ROOF_KINDS = {
     ],
   ),
   stair_room: plainKind('roof', 'box', [3, 3, 2.7], ['cast', 'block'], true),
-  lift_room: plainKind('roof', 'box', [2.5, 2.5, 3.2], ['cast', 'block'], true),
+  lift_room: plainKind('roof', 'box', [2.5, 2.5, 3.2], ['cast', 'block']),
   other_box: plainKind('roof', 'box', [1, 1, 1], ['cast', 'block', 'move']),
   other_round: plainKind('roof', 'round', [1, 1, 1], ['cast', 'block', 'move']),
 };

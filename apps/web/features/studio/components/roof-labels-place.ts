@@ -27,8 +27,8 @@ function trustOf(written: string | undefined): RoofEdgeTrust {
 }
 
 /**
- * The move and turn handles and the stairs mark where they were laid this frame: the labels keep
- * off them. The + dots need no room: the label gap already clears them.
+ * The move and turn handles, the stairs mark and the × beside what is picked, where they were laid
+ * this frame: the labels keep off them. The + dots need no room: the label gap already clears them.
  */
 function handleBoxes(layer: HTMLElement): KeepOff[] {
   const boxes: KeepOff[] = [];
@@ -43,6 +43,13 @@ function handleBoxes(layer: HTMLElement): KeepOff[] {
     const mark = node.querySelector<HTMLElement>('.hg-stairs-mark');
     if (at !== undefined && mark !== null && mark.offsetWidth > 0) {
       boxes.push({ at, width: mark.offsetWidth, height: mark.offsetHeight });
+    }
+  }
+  for (const cross of layer.querySelectorAll<HTMLElement>('.hg-roof-remove')) {
+    const node = cross.closest<HTMLElement>('.hg-roof-at:not([hidden])');
+    const at = node === null ? undefined : laidAt(node);
+    if (at !== undefined && cross.offsetWidth > 0) {
+      boxes.push({ at, width: cross.offsetWidth, height: cross.offsetHeight });
     }
   }
   return boxes;
@@ -183,6 +190,7 @@ export function placeLabels(
       width: pill.offsetWidth,
       height: pill.offsetHeight,
       pinned: node.dataset.pinned === 'true',
+      yields: node.dataset.yields === 'true',
       level: node.dataset.level === 'true',
     });
     asked.set(roof, group);

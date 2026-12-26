@@ -45,7 +45,7 @@ export function pickedLineOf(studio: SunlessStudio, index: number): number | nul
 
 /**
  * Each line on the picked roof, as a control at its middle: a tap there, or Enter or Space from
- * the keyboard, picks it, as a tap on the line does (the pencil plan's 4.3).
+ * the keyboard, picks it, as a tap on the line does.
  */
 export function LineTargets({
   index,
@@ -82,7 +82,7 @@ export function LineTargets({
 }
 
 /**
- * The picked line on a roof (the pencil plan's 4.3): its × at its middle takes it
+ * The picked line on a roof: its × at its middle takes it
  * off, and a drag on either end slides it along the edge or line it sits on — as a picked corner's
  * × and a corner's dot do.
  */
@@ -171,7 +171,7 @@ export function PickedLine({
 
 /**
  * A face's arrow on the picked roof, where its faces were drawn or traced by hand: a tap turns
- * the face to go down to its next side (the pencil plan's 4.2). The arrow itself is drawn with
+ * the face to go down to its next side. The arrow itself is drawn with
  * the roof's sides; this is its touch target.
  */
 export function FaceArrows({
@@ -185,18 +185,13 @@ export function FaceArrows({
 }) {
   const mark = studio.topMarks[index];
   if (mark === undefined || !mark.slopesTurn) return null;
-  return mark.slopes.map((slope, face) => {
+  return mark.slopes.map(({ face, ...slope }) => {
     const middle = {
       east: (slope.from.east + slope.to.east) / 2,
       north: (slope.from.north + slope.to.north) / 2,
     };
     return (
-      <span
-        // biome-ignore lint/suspicious/noArrayIndexKey: a slope is its face's place on the roof
-        key={`arrow${face}`}
-        className="hg-roof-at"
-        data-at={pointText(middle)}
-      >
+      <span key={`arrow${face}`} className="hg-roof-at" data-at={pointText(middle)}>
         <Pressable
           className="hg-roof-hit"
           accessibilityLabel={words.turnFace(face + 1)}

@@ -60,7 +60,7 @@ export interface ObjectKindFacts {
   readonly blocksPanels: boolean;
   /** A thing a person can move to a better spot (Best spot): a tank, a dish, an AC unit. */
   readonly canMove: boolean;
-  /** A stair or lift room is a part of the roof: it is changed only in the Roof step. */
+  /** A stair room is a part of the roof: it is changed only in the Roof step. */
   readonly inRoofStep?: true;
   readonly shade: readonly ObjectShadeBox[];
   readonly cost: ObjectModelCost | null;

@@ -3,6 +3,7 @@ import type { Roof, StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { RoofNumberShown } from './roof-numbers';
 import { type HandFaceSet, ROOF_HAND_FACES_MAX } from './roof-parts';
+import type { ModelPoint, RoofScene } from './roof-scene';
 import {
   cornerAfter,
   distanceToSegment,
@@ -201,6 +202,21 @@ export function handFaceAt(
   }
   const found = handFacesKept(roof).findIndex((face) => onOrIn(face.corners, point));
   return found < 0 ? null : found;
+}
+
+/** A face drawn by hand as it stands on the model: the outline of each piece of it, to ring it there. */
+export function handFaceRings(
+  document: StudioDocument,
+  index: number,
+  face: number,
+  scene: Pick<RoofScene, 'faces'>,
+): readonly (readonly ModelPoint[])[] {
+  return scene.faces
+    .filter(
+      ({ roof, corners }) =>
+        roof === index && handFaceAt(document, index, innerPoint(corners)) === face,
+    )
+    .map(({ corners }) => corners);
 }
 
 /** One face's own sheet, opened by a tap on it in 3D: its slope, and the side it slopes down to. */

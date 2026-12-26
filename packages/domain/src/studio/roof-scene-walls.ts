@@ -1,8 +1,8 @@
 import type { GroundPoint } from './ground';
-import { planeOf, upOn } from './roof-cuts';
+import { facesHeightAt, planeOf, upOn } from './roof-cuts';
 import type { BuiltFace } from './roof-faces';
-import type { SceneWall } from './roof-scene';
-import { pointInside } from './roof-shape';
+import type { ModelPoint, RoofRimmed, SceneWall } from './roof-scene';
+import { pointInside, roofMiddle } from './roof-shape';
 import { farFrom } from './roof-sight';
 
 /**
@@ -127,3 +127,34 @@ export function wallsToRoof(
     }),
   );
 }
+
+/**
+ * A roof's outline as its top stands over it, side by side: on its faces, whose heights are counted from
+ * `eaveM`, and level where it has none. Also how high the top stands over the outline's middle.
+ */
+export function rimOf(
+  ring: readonly GroundPoint[],
+  eaveM: number,
+  faces: readonly BuiltFace[],
+): Pick<RoofRimmed, 'rim' | 'middleM'> {
+  const rim = sidesOf(ring).map(([from, to]) => {
+    const shares = breaksAlong(from, to, faces);
+    const points = shares.slice(1).flatMap((end, k): ModelPoint[] => {
+      const start = shares[k] as number;
+      const face = faceOver(faces, pointAt(from, to, (start + end) / 2));
+      const plane = face === undefined ? null : planeOf(face.corners);
+      return [start, end].map((share) => {
+        const at = pointAt(from, to, share);
+        return { ...at, up: eaveM + (plane === null ? 0 : upOn(plane, at)) };
+      });
+    });
+    return points.filter((point, k) => !sameSpot(point, points[k - 1]));
+  });
+  return { rim, middleM: eaveM + (facesHeightAt(faces, roofMiddle(ring)) ?? 0) };
+}
+
+/** Two points of the model at one place, at one height. */
+const sameSpot = (a: ModelPoint, b: ModelPoint | undefined) =>
+  b !== undefined &&
+  Math.hypot(a.east - b.east, a.north - b.north) < SAME &&
+  Math.abs(a.up - b.up) < SAME;

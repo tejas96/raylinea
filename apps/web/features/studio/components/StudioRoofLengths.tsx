@@ -96,6 +96,7 @@ function EdgeLength({
   units,
   words,
   revealed,
+  yields,
   read,
 }: {
   edge: EdgeView;
@@ -106,6 +107,8 @@ function EdgeLength({
   words: StudioCanvasWords;
   /** A tap on its edge brought it back after it gave way. */
   revealed: boolean;
+  /** Of a roof not in hand: it gives way where it touches another, or would read as another roof's. */
+  yields: boolean;
   /** Only to read: no tap opens it, and it never pulses for one. */
   read: boolean;
 }) {
@@ -126,6 +129,7 @@ function EdgeLength({
       data-to={pointText(edge.to)}
       data-trust={edge.trust}
       data-pinned={inHand || revealed}
+      data-yields={yields}
       data-level={inHand}
       // Away until the placer first lays it: never a frame at the screen's corner.
       data-unseen="true"
@@ -150,7 +154,7 @@ function EdgeLength({
  * Every edge's length on the design's roofs, in the top view: "~" and no
  * outline from the picture, an outline when set, a tick when measured. The mark placer lays each
  * along its edge, outside the roof, never upside down, out past every corner's touch target; where
- * they touch, picture lengths give way and show again on a tap of their edge. A tap opens the
+ * they touch, picture lengths and those of a roof not in hand give way, and show again on a tap of their edge. A tap opens the
  * length field; the length in hand wears − and +.
  */
 export function StudioRoofLengths({
@@ -216,6 +220,7 @@ export function StudioRoofLengths({
               units={units}
               words={words}
               revealed={revealed !== null && revealed.roof === index && revealed.edge === i}
+              yields={!read && roofs.length > 1 && index !== studio.handlesRoof}
               read={read}
             />
           ),

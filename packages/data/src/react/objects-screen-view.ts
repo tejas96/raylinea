@@ -1,4 +1,5 @@
 import type {
+  DrawnFrom,
   GroundPoint,
   GuideSpan,
   HandleCorner,
@@ -27,6 +28,12 @@ import type { ObjectShadeCut } from './site-layer';
  * The Objects step's view model: what the screen draws and what each act does. The
  * screen renders it; every decision is made in `use-objects-step.ts` over domain's builders.
  */
+
+/**
+ * Into the Roof step, drawing a roof of what `from` says: from these corners, ready for Close shape, or
+ * from none. `false` when the drawing could not start: a sheet that would not close, or a picture on its way.
+ */
+export type ToRoof = (corners: readonly GroundPoint[] | null, from: DrawnFrom) => boolean;
 
 /** One thing as the 3D view draws it, at its place on screen. */
 export interface ObjectShown {
@@ -108,7 +115,7 @@ export interface ObjectPicked {
   readonly types: readonly ObjectKind[] | null;
   readonly castsShadow: boolean;
   readonly blocksPanels: boolean;
-  /** A stair or lift room found by the scan: the Roof step's, never a thing here. */
+  /** A stair room found by the scan: the Roof step's, never a thing here. */
   readonly roofPart: boolean;
   /** Each number's slider ends round its value; past them it is typed. */
   readonly ends: Readonly<Record<ObjectNumber, readonly [number, number]>>;
@@ -117,7 +124,7 @@ export interface ObjectPicked {
 export interface ObjectsMoves {
   /** Another step is taken: the job, the panel and the pick in hand are let go. */
   readonly leave: () => void;
-  /** Go to Roof: a found stair or lift room is drawn there from its outline, ready to add. */
+  /** Go to Roof: a found stair room is drawn there from its outline, ready to add. */
   readonly toRoof: () => void;
   readonly openKinds: () => void;
   /** Change kind, for the found thing being checked: the + list, the thing kept picked. */

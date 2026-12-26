@@ -1,5 +1,7 @@
+import { compassOf, sideBearing } from './compass';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
+import { handFacesKept } from './roof-hand-faces';
 import { lineRoofOf, onEdgeOrLine, roofLinesOf } from './roof-lines';
 import {
   idle,
@@ -11,8 +13,7 @@ import {
 } from './roof-step-state';
 
 /**
- * Lines traced with the pencil in the roof step (the pencil plan's 4.1 and
- * 4.3). The pencil is the one it was: a drawing on a roof is a line or a roof on top, and the
+ * Lines traced with the pencil in the roof step. The pencil is the one it was: a drawing on a roof is a line or a roof on top, and the
  * person says which — Finish line, or Close shape as before. A line that closes an area cuts the
  * roof as one change, with Undo; one that meets nothing waits loose while the pencil is on. A
  * line on a roof is picked by a tap, taken off by its ×, and its ends drag.
@@ -37,6 +38,24 @@ export function lineOfferOf(state: Drawing, document: StudioDocument): number | 
   const edgeToEdge =
     held !== undefined && ends.every((end) => end !== undefined && onEdgeOrLine(held, end));
   return edgeToEdge ? roof : null;
+}
+
+/**
+ * The line over a drawing with no corner yet: what to tap for a roof, a stair room or a face, or what the
+ * line just finished did, `slopes` its roof's faces now.
+ */
+export type DrawFirst =
+  | { readonly kind: 'roof' | 'face' | 'stair_room' }
+  | { readonly kind: 'cut'; readonly slopes: number };
+
+export function drawFirstOf(state: Drawing, document: StudioDocument): DrawFirst | null {
+  if (state.corners.length > 0) return null;
+  if (state.faces !== undefined) return { kind: 'face' };
+  if (state.lines === undefined)
+    return { kind: state.from?.as === 'stair_room' ? 'stair_room' : 'roof' };
+  const roof = document.roofs[state.lines.roof];
+  if (state.lines.acts.at(-1)?.kind !== 'cut' || roof === undefined) return null;
+  return { kind: 'cut', slopes: handFacesKept(roof).length };
 }
 
 const NO_LINES = (roof: number): LinesInHand => ({ roof, loose: [], acts: [], undone: [] });
@@ -116,8 +135,23 @@ export function lineGone(
   if (roof === undefined || roofLinesOf(roof)[state.line.line] === undefined) {
     return stay({ ...state, line: null });
   }
-  const commit = event.removed(state.line);
-  return { state: idle({ kind: 'line_removed' }, state.line.roof), commit };
+  const { document: commit, shape, others } = event.removed(state.line);
+  return { state: idle({ kind: 'line_removed', shape, others }, state.line.roof), commit };
+}
+
+/** A face's arrow tapped: the face goes down to its next side, as one change, and the bar says so. */
+export function faceTurned(
+  state: RoofStepState,
+  { roof, face, turned }: Event<'turn_face'>,
+  document: StudioDocument,
+): RoofStepOutcome {
+  if (state.kind !== 'idle') return stay(state);
+  const commit = turned(roof, face);
+  const now = commit.roofs[roof];
+  const held = now === undefined ? undefined : handFacesKept(now)[face];
+  if (commit === document || held === undefined) return stay(state);
+  const way = compassOf(sideBearing(held.corners, held.lowSide % held.corners.length));
+  return { state: idle({ kind: 'face_turned', face: face + 1, way }, roof), commit };
 }
 
 /** A line's end in hand: the design with it slid toward `at`, or as it was where it may not go. */

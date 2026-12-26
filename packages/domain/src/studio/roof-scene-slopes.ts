@@ -6,7 +6,7 @@ import type { BuiltFace } from './roof-faces';
 import { carvedOutOf, roofKindOf, standsOn } from './roof-kind';
 import { farApart, shapeOf, shapesArea, shared } from './roof-polygons';
 import { sidesWith } from './roof-round';
-import type { RoofScene, SceneFace, SceneWall } from './roof-scene';
+import type { RoofLevel, SceneFace, SceneWall } from './roof-scene';
 import type { RoofsWorked } from './roof-worked';
 
 /**
@@ -30,6 +30,8 @@ export interface SlopedTop {
   readonly walls: readonly SceneWall[];
   /** How far the roof's low edge stands above the level it is counted from: a dormer's lift. */
   readonly liftM: number;
+  /** The roof's low edge above the ground: what its faces' heights are counted from. */
+  readonly eaveM: number;
 }
 
 /** The walls under a face's gable ends and against a step: from the roof's low edge up to the face. */
@@ -73,13 +75,13 @@ function dormerLift(
 
 /**
  * Two sloped roofs whose outlines overlap, neither a dormer — a porch gable run into the house
- * roof: the lower is cut into the higher where they meet (E083). Each pair once, the one whose
+ * roof: the lower is cut into the higher where they meet. Each pair once, the one whose
  * ridge stands higher first.
  */
 function meetingSlopes(
   document: StudioDocument,
   worked: RoofsWorked,
-  levels: RoofScene['levels'],
+  levels: readonly RoofLevel[],
 ): [higher: number, lower: number][] {
   const ridge = (index: number) => (levels[index]?.topM ?? 0) + (worked.built[index]?.topM ?? 0);
   const sloped = document.roofs.flatMap((roof, index) =>
@@ -124,7 +126,7 @@ function goesWith(document: StudioDocument, a: number, b: number): boolean {
 const OVERLAP_M2 = 0.01;
 
 /** Each sloped roof's faces as they show, above its own low edge, and each dormer's lift. */
-function facesShown(document: StudioDocument, worked: RoofsWorked, levels: RoofScene['levels']) {
+function facesShown(document: StudioDocument, worked: RoofsWorked, levels: readonly RoofLevel[]) {
   const faces = worked.built.map((built) => built?.faces ?? null);
   const lifts = document.roofs.map(() => 0);
   document.roofs.forEach((roof, index) => {
@@ -184,7 +186,7 @@ function roundFacesOf(roof: Roof, built: string): (side: number, upper: boolean)
 export function slopedTops(
   document: StudioDocument,
   worked: RoofsWorked,
-  levels: RoofScene['levels'],
+  levels: readonly RoofLevel[],
 ): readonly (SlopedTop | null)[] {
   const { faces, lifts } = facesShown(document, worked, levels);
   return document.roofs.map((_, index): SlopedTop | null => {
@@ -213,7 +215,7 @@ export function slopedTops(
         toTopM: eaveM + wall.highM,
       }),
     );
-    // The thin faces a round side's sides raise read as one smooth face (the pencil plan's part 5).
+    // The thin faces a round side's sides raise read as one smooth face.
     const roundOf = roundFacesOf(document.roofs[index] as Roof, built.built);
     return {
       faces: shown.map((face) => {
@@ -227,6 +229,7 @@ export function slopedTops(
         };
       }),
       cut: shown,
+      eaveM,
       walls: [...wallsUnder(index, eaveM, shown), ...strips],
       liftM,
     };

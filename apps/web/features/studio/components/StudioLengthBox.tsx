@@ -27,8 +27,9 @@ const FOCUS_PER_ROOF = 1_000;
  * no keyboard comes up — with − and + either side and the picture's length marked on its track;
  * a small switch beside the value turns it into a box to type, and the pick follows the person to
  * every device. On a desktop a digit typed while the slider has focus switches to the box by
- * itself. Set or Enter keeps the length as one change; × or Esc puts the old one back. A value far
- * off the picture asks once, here, before it is used.
+ * itself. Set or Enter keeps the length as one change; × or Esc puts the old one back. A length that
+ * changes another set one names it, and Set says it is for both. A value far off the picture asks
+ * once, here, before it is used.
  */
 export function StudioLengthBox({
   sizing,
@@ -49,7 +50,9 @@ export function StudioLengthBox({
   // The edge whose box a digit on its slider opened: the digit stands in it.
   const [started, setStarted] = useState<number | null>(null);
   if (lengthBox === null) return null;
-  const { traced, typed, first, slide } = lengthBox;
+  const { traced, typed, alsoM, across, slide } = lengthBox;
+  const label = across ? words.acrossLabel : words.lengthLabel;
+  const title = across ? words.acrossTitle : words.lengthTitle;
   const metres = typed ?? traced;
   // A length outside the slider's ends is typed: the slider would cut it to an end, so its switch
   // rests until the length is back between them.
@@ -79,13 +82,13 @@ export function StudioLengthBox({
   return (
     <form
       className="hg-studio-glass hg-length-box"
-      aria-label={words.lengthLabel}
+      aria-label={label}
       onSubmit={(event) => event.preventDefault()}
       onKeyDown={onKeyDown}
     >
       <div className="hg-length-box-head">
         <span className="hg-length-box-title">
-          <span className="hg-length-box-label">{words.lengthTitle}</span>
+          <span className="hg-length-box-label">{title}</span>
           <span className="hg-length-box-value">{format.roofLength(metres, units, false)}</span>
         </span>
         <IconButton
@@ -108,7 +111,7 @@ export function StudioLengthBox({
         <StudioEntryBoxes
           entry={entry}
           units={units}
-          label={words.lengthLabel}
+          label={label}
           focusRequest={focusRequest}
           started={started === focusRequest}
           onEntry={moves.typeLength}
@@ -121,7 +124,7 @@ export function StudioLengthBox({
           max={slide.max}
           step={slide.step}
           mark={slide.mark}
-          label={words.lengthTitle}
+          label={title}
           labelSpokenOnly
           focusRequest={desktop ? focusRequest : undefined}
           format={(value) => format.roofLength(value, units, false)}
@@ -141,41 +144,76 @@ export function StudioLengthBox({
           />
         </span>
         <Button
-          variant="primary"
+          // While the box asks, its answer is the one main button.
+          variant={sizing.asking ? 'secondary' : 'primary'}
           size="md"
           onClick={moves.setLength}
           disabled={refused || typed === null}
           icon={<ShellGlyph name="check" size="sm" />}
         >
-          {words.setLength}
+          {alsoM === null ? words.setLength : words.setBothLengths}
         </Button>
       </div>
-      {sizing.asking && typed !== null ? (
-        <div className="hg-length-box-ask" role="alert">
-          <span className="hg-length-box-ask-words">
-            <ShellGlyph name="alert-circle" size="sm" />
-            <span>
-              {words.lengthAsk(
-                // "About" is the sentence's own word: the length drops its "~".
-                format.roofLength(traced, units, true).replace(/^~/, ''),
-                format.roofLength(typed, units, false),
-              )}
-            </span>
-          </span>
-          <span className="hg-length-box-ask-acts">
-            <Button variant="secondary" size="sm" onClick={() => moves.confirmLength(false)}>
-              {words.lengthChange}
-            </Button>
-            <Button variant="primary" size="sm" onClick={() => moves.confirmLength(true)}>
-              {words.lengthUse(format.roofLength(typed, units, false))}
-            </Button>
-          </span>
-        </div>
-      ) : (
-        <span className="hg-length-box-hint">
-          {words.lengthHint(first, typing ? null : format.fineLength(slide.step, units))}
-        </span>
-      )}
+      <LengthSays {...{ sizing, lengthBox, moves, units, words, typing }} />
     </form>
+  );
+}
+
+/** The line under the length: what Set changes beside this side, the question it asks, or a hint. */
+function LengthSays({
+  sizing,
+  lengthBox,
+  moves,
+  units,
+  words,
+  typing,
+}: {
+  sizing: Sizing;
+  lengthBox: NonNullable<SteadyStudio['lengthBox']>;
+  moves: SteadyStudio['moves'];
+  units: MeasurementSystem;
+  words: StudioCanvasWords;
+  typing: boolean;
+}) {
+  const format = useFormat();
+  const { traced, typed, first, alsoM, across, slide } = lengthBox;
+  if (sizing.asking && typed !== null) {
+    return (
+      <div className="hg-length-box-ask" role="alert">
+        <span className="hg-length-box-ask-words">
+          <ShellGlyph name="alert-circle" size="sm" />
+          <span>
+            {words.lengthAsk(
+              // "About" is the sentence's own word: the length drops its "~".
+              format.roofLength(traced, units, true).replace(/^~/, ''),
+              format.roofLength(typed, units, false),
+            )}
+          </span>
+        </span>
+        <span className="hg-length-box-ask-acts">
+          <Button variant="secondary" size="sm" onClick={() => moves.confirmLength(false)}>
+            {words.lengthChange}
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => moves.confirmLength(true)}>
+            {words.lengthUse(format.roofLength(typed, units, false))}
+          </Button>
+        </span>
+      </div>
+    );
+  }
+  if (alsoM !== null) {
+    return (
+      <div className="hg-length-box-ask" role="status">
+        <span className="hg-length-box-ask-words">
+          <ShellGlyph name="alert-circle" size="sm" />
+          <span>{words.lengthAlso(format.roofLength(alsoM, units, false))}</span>
+        </span>
+      </div>
+    );
+  }
+  return (
+    <span className="hg-length-box-hint">
+      {words.lengthHint(first, typing ? null : format.fineLength(slide.step, units), across)}
+    </span>
   );
 }

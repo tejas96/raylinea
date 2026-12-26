@@ -52,7 +52,7 @@ function draftTagOf(
   if (aiming || draft.spot === null) return null;
   const { point, snap } = draft.spot;
   const tag = words.spotTag({ refusal: draft.spotRefusal, snap, angle: draft.angle }, shown);
-  // A spot the plan took (board 4.6): its tag names the plan's corner or line.
+  // A spot the plan took: its tag names the plan's corner or line.
   const onPlan = studio.own.planSnap;
   if (tag === null && onPlan !== null && snap === null) {
     const text = onPlan.on === 'corner' ? words.onPlanCorner : words.onPlanLine;
@@ -306,6 +306,7 @@ export const StudioRoofMarks = memo(function StudioRoofMarks({
         press={press}
         fingerAt={fingerAt}
         shows={handles !== 'hidden'}
+        afterRemove={map}
         placeAgain={() => {
           if (lastPlace.current !== null) place(lastPlace.current);
         }}

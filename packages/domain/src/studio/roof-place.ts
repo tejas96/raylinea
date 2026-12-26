@@ -1,4 +1,5 @@
 import type { Roof, StudioDocument } from './document';
+import { type DrawnFrom, placedDrawn, unlikeDrawn } from './roof-drawn-from';
 import { belongsTo, roofKindOf } from './roof-kind';
 import { heightCountedAgain, type RoofFacts, saidAboveM } from './roof-levels';
 import { firstSheetMaterial, type RoofMaterial } from './roof-material';
@@ -142,15 +143,17 @@ export function becameFacts(
   index: number,
   facts: RoofFacts,
   meets: number | null = null,
-): Pick<RoofBecame, 'name' | 'beside' | 'aboveM' | 'is'> {
+): Pick<RoofBecame, 'name' | 'beside' | 'aboveM' | 'is' | 'byPerson' | 'unlike'> {
   const roof = document.roofs[index] as Roof;
   const kind = roofKindOf(roof);
   const owner = belongsTo(document, roof) ?? meets;
   return {
     is: kind,
+    byPerson: roof.kind?.setBy === 'person',
     name: roofNameOf(document, index) ?? { kind: 'roof', number: index + 1 },
     beside: owner === null ? null : roofNameOf(document, owner),
     aboveM: saidAboveM(document, roof, facts),
+    unlike: null,
   };
 }
 
@@ -160,16 +163,20 @@ export function placedAt(
   roof: Roof,
   index: number,
   placing: RoofPlacing,
+  /** What the Objects step had it drawn from. */
+  from?: DrawnFrom,
 ): { readonly roof: Roof; readonly became: RoofBecame } {
   const { meeting, facts, siteMaterial } = placing;
   const { place, on, choices, joinWith, across, toCheck } = meeting;
-  const placed = roofPlaced(document, roof, meeting, facts, siteMaterial);
+  const stands = roofPlaced(document, roof, meeting, facts, siteMaterial);
+  const placed = placedDrawn(document, stands, on, from, facts);
   // The roof stands at `index` among the others: the line reads it there.
   const roofs = [...document.roofs];
   roofs[index] = placed;
   const said = becameFacts({ ...document, roofs }, index, facts, joinWith ?? meeting.startsLike);
+  const met = { roof: index, id: placed.id, place, on, choices, joinWith, across, toCheck };
   return {
     roof: placed,
-    became: { roof: index, id: placed.id, place, on, choices, joinWith, across, toCheck, ...said },
+    became: { ...met, ...said, unlike: unlikeDrawn(placed, on, from) },
   };
 }

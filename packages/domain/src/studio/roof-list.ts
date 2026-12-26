@@ -66,7 +66,8 @@ export interface RoofList {
   readonly areaM2: number;
   /**
    * Every roof's row is flat and no two lie over each other from above: the rows' areas, holes
-   * aside, add up to `areaM2`, so the head says the sum of the rows as they are shown.
+   * aside, add up to `areaM2`, so the head says the sum of the rows as they are shown. Else the head's
+   * area is from above, and says so.
    */
   readonly rowsAddUp: boolean;
   /** How many rows wait for a person to check: the pencil's badge is amber while any does. */

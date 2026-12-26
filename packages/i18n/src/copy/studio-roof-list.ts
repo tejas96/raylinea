@@ -21,6 +21,9 @@ const LIST = {
   head: /*i18n*/ {
     id: '{count, plural, one {# roof} other {# roofs}} · {area} of roof',
   },
+  headAbove: /*i18n*/ {
+    id: '{count, plural, one {# roof} other {# roofs}} · {area} from above',
+  },
   close: /*i18n*/ { id: 'Close Roofs' },
   roofs: /*i18n*/ { id: 'Roofs' },
   // The Roofs button, spoken with its count, and with what waits to be checked.
@@ -147,8 +150,9 @@ const CHECK: Readonly<Record<RoofCheck, { readonly id: string }>> = {
 
 export function studioRoofListWords(t: T) {
   return {
-    /** "3 roofs · 81 m² of roof": the area already formatted. */
-    roofsHead: (count: number, area: string) => t(LIST.head, { count, area }),
+    /** "3 roofs · 81 m² of roof", or "from above" where the rows add up to more: the area already formatted. */
+    roofsHead: (count: number, area: string, rowsAddUp: boolean) =>
+      t(rowsAddUp ? LIST.head : LIST.headAbove, { count, area }),
     roofsClose: t(LIST.close),
     roofsName: t(LIST.roofs),
     /** The Roofs button, spoken: its count, and how many roofs wait to be checked. */

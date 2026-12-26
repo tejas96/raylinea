@@ -1,6 +1,7 @@
 'use client';
 import {
   type GroundPoint,
+  handFaceRings,
   type MeasurementSystem,
   NO_ROOF_LIST,
   NO_ROOF_SCENE,
@@ -78,6 +79,7 @@ const NOTHING: RoofModelShown = {
   sheetRows: null,
   sideRows: null,
   faceRows: null,
+  faceRings: [],
   stairs: null,
   stairsAsk: false,
   motion: null,
@@ -179,6 +181,8 @@ export function roofModelShown(
       open === null || open.face === null
         ? null
         : handFaceRowsOf(shown, open.roof, open.face, facts),
+    faceRings:
+      open === null || open.face === null ? [] : handFaceRings(shown, open.roof, open.face, scene),
     ...stairsSeen(shown, worked.edges, facts.clearPathM, stairsInHand),
     motion: motionOf(
       memory,
@@ -221,7 +225,7 @@ export function useRoofModel(
 ): RoofModelSeen {
   const memory = useRef<RoofMemory>({});
   const open = sheet?.roof ?? null;
-  // A hole's sheet has no height of its own: nothing is in hand on the model.
+  // A hole's sheet, and a sloped dormer's, has no height to set: nothing is in hand on the model.
   const own = sheet?.hasHeight === true;
   const held = own ? sheet.height.metres : undefined;
   const setBy = own ? sheet.height.setBy : undefined;
