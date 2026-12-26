@@ -17,7 +17,6 @@ import {
   type StoredFile,
 } from '@raylinea/contracts';
 import {
-  FILE_DOWNLOAD_LINK_SECONDS,
   FILE_SIGNATURE_BYTES,
   FILE_SUBJECT_RULES,
   FILE_UPLOAD_LINK_SECONDS,
@@ -37,10 +36,9 @@ import { ContractException } from '../../common/errors/contract-exception';
 import { UsageService } from '../billing/billing.public';
 import { FileRepository, type FileRow } from './file.repository';
 import { FileSubjectRegistry } from './file.subject.registry';
+import { expiresAt, signedLink } from './internal/signed-link';
 import { isFileSubjectKind, isTheCaller, ruleOf } from './internal/subject-kind';
 import { SUBJECT_LOOKUPS } from './internal/subject-lookup';
-
-const SECOND_MS = 1_000;
 
 /**
  * The one files table's three acts: declare a file and hand back a link the
@@ -173,12 +171,7 @@ export class FileService {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();
-    const url = await this.store.signDownload({
-      key: row.externalId,
-      contentType: row.contentType,
-      expiresInSeconds: FILE_DOWNLOAD_LINK_SECONDS,
-    });
-    return { url, expiresAt: expiresAt(now, FILE_DOWNLOAD_LINK_SECONDS) };
+    return signedLink(this.store, row, await this.files.typedNameOf(tenantId, id), now);
   }
 
   /**
@@ -290,10 +283,6 @@ function notUploaded(): ContractException {
     'Nothing is stored for this file yet.',
     HttpStatus.CONFLICT,
   );
-}
-
-function expiresAt(now: number, seconds: number): string {
-  return new Date(now + seconds * SECOND_MS).toISOString();
 }
 
 function toWire(row: FileRow): StoredFile {

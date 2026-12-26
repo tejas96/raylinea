@@ -32,7 +32,7 @@ import './project-detail.css';
  * paper or record a wait, and could be frustrated by a crowded page or an act they cannot find. The
  * way back, the title with its facts and its acts, then the project. What is read and sent is
  * `useProjectScreen`'s, the phone's too; the web's own parts are the router, the file chooser, the
- * new tab a file opens in, the dialler and the clipboard.
+ * file it saves, the dialler and the clipboard.
  */
 export function ProjectDetailScreen({ projectId, documents, ask }: ProjectPageRoute) {
   const { t, locale } = useI18n();

@@ -15,6 +15,7 @@ import {
   TIER_LABEL,
   type Translator,
 } from '@raylinea/i18n';
+import { companyAddress } from '../../../common/company-address';
 import type {
   CreditNoteFacts,
   DocumentLine,
@@ -126,7 +127,7 @@ export function invoiceDocumentHtml(
     <section>
       <h2>${text(t(INVOICE_DOCUMENT.billedTo))}</h2>
       <p>${text(invoice.company.name)}</p>
-      <p class="address">${text(companyAddress(invoice.company))}</p>
+      <p class="address">${text(companyAddress(invoice.company, '\n'))}</p>
       ${registrationLine(invoice.recipientRegistration)}
     </section>
   </div>
@@ -165,12 +166,6 @@ function describe(line: DocumentLine, formats: FormatPack, t: Translator['t']): 
     quantity: formatNumber(formats, sells.quantity),
     rate: formatMinorUnits(formats, sells.unitRate),
   });
-}
-
-/** The company's address as it stands: its street lines, then its city and postal code. */
-function companyAddress(company: InvoiceForDocument['company']): string {
-  const place = [company.city, company.postalCode].filter((part) => part !== null).join(' ');
-  return [company.address, place].filter((part) => part !== null && part !== '').join('\n');
 }
 
 /** A figure, a number or a registration: mono. */

@@ -45,7 +45,7 @@ export function useProjectMoves(projectId: string, screen: ProjectScreen) {
       void screen
         .fileLink(file.fileId)
         .then((url) => Linking.openURL(url))
-        .catch(() => undefined);
+        .catch(() => screen.say({ kind: 'fileNotOpened' }));
     },
     call: () => {
       if (project !== null) void Linking.openURL(`tel:${project.customer.phoneE164}`);

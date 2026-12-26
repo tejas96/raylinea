@@ -88,12 +88,8 @@ export function SolarFilePhase({
                     glyph={documentGlyphOf(file.row)}
                     hue="accent"
                     title={file.row === null ? file.name : format.word('row', file.row)}
-                    aside={<ShellGlyph name="download" size="sm" />}
-                    onOpen={() =>
-                      void moves.openFile(file.fileId).then((opened) => {
-                        if (!opened) say(words.notOpened, 'danger');
-                      })
-                    }
+                    openGlyph="download"
+                    onOpen={() => moves.openFile(file.fileId, () => say(words.notOpened, 'danger'))}
                   />
                 ))}
               </AfterRows>

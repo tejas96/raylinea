@@ -71,7 +71,7 @@ export function useLeadDetailMoves(files: LeadFiles) {
       void files
         .fileLink(fileId)
         .then((url) => Linking.openURL(url))
-        .catch(() => undefined);
+        .catch(() => files.sayNotOpened(fileId));
     },
     /** Customer merge with this customer as the survivor, and the other record when known. */
     merge: (survivorId: string, loserId?: string) =>

@@ -144,6 +144,7 @@ export const SHELL_GLYPHS = {
   'pin-check': Lucide.MapPinCheckIcon,
   plus: Lucide.PlusIcon,
   'plus-circle': Lucide.CirclePlusIcon,
+  printer: Lucide.PrinterIcon,
   recentre: Lucide.LocateFixedIcon,
   redo: Lucide.Redo2Icon,
   retry: Lucide.RotateCwIcon,

@@ -4,12 +4,14 @@ import {
   handoverWords,
   projectDetailWords,
   projectPackWords,
+  projectToastWords,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
 import { HandoverPanel, ProjectDetailStates, useFormat } from '@raylinea/ui';
 import { type StaticScreenProps, useNavigation } from '@react-navigation/native';
 import { useRef } from 'react';
 import { Linking, Share, View } from 'react-native';
+import { OneToast } from '../shared/OneToast';
 import { ShellPage } from '../shell/components/ShellPage';
 import { styles } from './styles';
 
@@ -35,6 +37,7 @@ export function ProjectHandoverScreen({ route }: Props) {
   const word = projectPackWords(format.pack, locale);
   const words = handoverWords(t, word);
   const detailWords = projectDetailWords(t, word, format.date);
+  const toastWords = projectToastWords(t, word, format.date);
   const page = useRef<View>(null);
   const back = () => {
     if (navigation.canGoBack()) navigation.goBack();
@@ -67,7 +70,7 @@ export function ProjectHandoverScreen({ route }: Props) {
               void screen
                 .fileLink(fileId)
                 .then((url) => Linking.openURL(url))
-                .catch(() => undefined);
+                .catch(() => screen.say({ kind: 'fileNotOpened' }));
             }}
             onLookAgain={handover.lookAgain}
             onOpenRow={() => navigation.navigate('ProjectDocuments', { projectId })}
@@ -87,6 +90,13 @@ export function ProjectHandoverScreen({ route }: Props) {
             onSkipReferral={back}
           />
         )}
+        {/* The panel says every other news itself. */}
+        <OneToast
+          fact={screen.toast?.kind === 'fileNotOpened' ? screen.toast : null}
+          line={(said) => ({ tone: toastWords.tone(said), title: toastWords.title(said) })}
+          onDismiss={screen.dismissToast}
+          focusAfter={page}
+        />
       </View>
     </ShellPage>
   );

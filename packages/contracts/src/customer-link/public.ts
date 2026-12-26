@@ -1,9 +1,8 @@
 import { LINK_TEXT_LIMIT, PROPOSAL_ACT_REFUSALS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { extensibleEnum, uuidSchema } from '../common';
+import { extensibleEnum, fileDownloadSchema, madeFileSchema, uuidSchema } from '../common';
 import { baseError, errorEnvelope, errorEnvelopeWithFacts } from '../error';
-import { fileDownloadSchema } from '../file';
 import { proposalDocumentSchema } from '../proposals/document';
 import { customerPageSchema } from './pages';
 import { deviceClassSchema, linkSectionSchema } from './vocabulary';
@@ -138,7 +137,7 @@ export const customerLinkPublicContract = c.router({
     pathParams: tokenParamsSchema,
     summary: 'The PDF of the version the page shows; null while it is made',
     responses: {
-      200: z.object({ download: fileDownloadSchema.nullable() }),
+      200: madeFileSchema,
       404: notFound,
       429: rateLimited,
     },

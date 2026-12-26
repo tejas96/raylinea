@@ -173,8 +173,10 @@ export class ProposalsAssembler {
     const [logo, photo] = await Promise.all([
       live.company.logoFileId === null
         ? null
-        : this.documents.signedDownload(tenantId, live.company.logoFileId, now),
-      cover.kind === 'own' ? this.documents.signedDownload(tenantId, cover.fileId, now) : null,
+        : this.documents.signedDownload(tenantId, live.company.logoFileId, null, now),
+      cover.kind === 'own'
+        ? this.documents.signedDownload(tenantId, cover.fileId, null, now)
+        : null,
     ]);
     return { logoUrl: logo?.url ?? null, coverPhotoUrl: photo?.url ?? null };
   }
@@ -185,7 +187,7 @@ export class ProposalsAssembler {
     picture: ProposalSettings['coverPicture'],
   ): Promise<ProposalDetail['companyCover']> {
     if (picture?.kind !== 'own') return null;
-    const link = await this.documents.signedDownload(tenantId, picture.fileId, Date.now());
+    const link = await this.documents.signedDownload(tenantId, picture.fileId, null, Date.now());
     return link === null ? null : { fileId: picture.fileId, url: link.url };
   }
 

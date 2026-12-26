@@ -22,12 +22,25 @@ import {
   SheetSkeleton,
 } from './DocumentChrome';
 import { DocumentSheet } from './DocumentSheet';
-import { measureFlow, packSheets, type SheetPart } from './document-cut';
-import { buildFlow, renderPart, renderWhole, sheetEndsSection, sheetKey } from './document-flow';
+import {
+  measureFlow,
+  measureFlowHeight,
+  packSheets,
+  type SheetPart,
+  sheetsOf,
+} from './document-cut';
+import {
+  buildFlow,
+  Measurer,
+  renderPart,
+  renderWhole,
+  sheetEndsSection,
+  sheetKey,
+} from './document-flow';
 import type { DocumentSectionSpan, PagedDocumentProps } from './PagedDocument.types';
 import { PageEstimate } from './PageEstimate';
 import { PrintScope } from './PrintScope';
-import { estimatePages, pageGeometry } from './page-geometry';
+import { COLUMN_GAP, estimatePages, FLOW_GAP, pageGeometry } from './page-geometry';
 import { TitleBlock } from './TitleBlock';
 
 interface WebPagedDocumentProps<Row> extends PagedDocumentProps<Row> {
@@ -47,6 +60,8 @@ function PagedDocumentRoot<Row>({
   disclosuresAfter,
   footNote,
   numbering,
+  sheetFoot,
+  columns = 1,
   label,
   onCut,
   read,
@@ -64,6 +79,8 @@ function PagedDocumentRoot<Row>({
     () => pageGeometry({ paper, orientation, margin }),
     [paper, orientation, margin],
   );
+
+  const columnW = (g.contentW - COLUMN_GAP * (columns - 1)) / columns;
 
   /* THE PRESENCE GUARD. `disclosures` has no off switch, but omitting the prop would otherwise
      render a customer document with no mandatory line at all — the rule satisfied by a caller
@@ -92,15 +109,15 @@ function PagedDocumentRoot<Row>({
       JSON.stringify([
         paper,
         orientation,
-        g.contentW,
+        columnW,
         g.flowH,
         audience,
         flow.items.map((it) => [it.id, it.kind, it.rows ? it.rows.length : 0]),
       ]),
-    [paper, orientation, g, audience, flow],
+    [paper, orientation, columnW, g, audience, flow],
   );
 
-  const [cutState, setCutState] = useState<{ sig: string; sheets: SheetPart[][] } | null>(null);
+  const [cutState, setCutState] = useState<{ sig: string; sheets: SheetPart[][][] } | null>(null);
   const measurer = useRef<HTMLDivElement | null>(null);
   const paged = rendering === 'paged' && state === 'ready';
   /* A cut belongs to the signature it was measured under; a changed signature is no cut at all. */
@@ -112,7 +129,8 @@ function PagedDocumentRoot<Row>({
     const run = () => {
       const root = measurer.current;
       if (!live || !root) return;
-      setCutState({ sig, sheets: packSheets(measureFlow(root, flow.items), g.flowH) });
+      const packed = packSheets(measureFlow(root, flow.items), measureFlowHeight(root, g));
+      setCutState({ sig, sheets: sheetsOf(packed, columns) });
     };
     /* Heights are type-dependent, so the cut waits for the webfonts rather than measuring
        fallbacks and re-cutting a page later. */
@@ -124,15 +142,15 @@ function PagedDocumentRoot<Row>({
     return () => {
       live = false;
     };
-  }, [paged, cut, flow, g.flowH, sig]);
+  }, [paged, cut, flow, g, columns, sig]);
 
   useEffect(() => {
     if (!cut || !onCut) return;
     /* PER-SECTION SPANS, because "how many pages is the terms section" is the question a page
        estimate actually asks, and `sheets` is the WHOLE document. */
     const spans: Record<string, DocumentSectionSpan> = {};
-    cut.forEach((parts, si) => {
-      for (const p of parts) {
+    cut.forEach((across, si) => {
+      for (const p of across.flat()) {
         const held = spans[p.id];
         if (held) {
           held.from = Math.min(held.from, si + 1);
@@ -151,7 +169,7 @@ function PagedDocumentRoot<Row>({
       sections: spans,
       pagesOf: (id) => spans[id]?.sheets ?? 0,
       oversized: cut
-        .flat()
+        .flat(2)
         .filter((p) => p.oversized)
         .map((p) => p.id),
     });
@@ -198,7 +216,8 @@ function PagedDocumentRoot<Row>({
   }
 
   const byId = new Map(flow.items.map((it) => [it.id, it] as const));
-  const count = cut ? cut.length : 0;
+  const sheets = (cut ?? []).map((across) => across.flat());
+  const count = sheets.length;
   const foot = numbering ?? words.sheetOf;
   const head = titleBlock
     ? [titleBlock.projectName, titleBlock.proposalNumber].filter(Boolean).join(' · ')
@@ -207,27 +226,21 @@ function PagedDocumentRoot<Row>({
   return (
     <div
       data-print-root=""
-      className={classNames('hg-sheet-stack', 'hg-paged-document-stack', className)}
+      className={classNames('hg-paged-document-stack', className)}
       style={style}
     >
-      {/* The hidden layout the cut is read from. It exists only while a cut is pending. */}
       {!cut && (
-        <div
+        <Measurer
           ref={measurer}
-          aria-hidden="true"
-          className="hg-paged-document-measurer"
-          style={{ width: g.contentW }}
-        >
-          {flow.items.map((it) => (
-            <div key={it.id} data-mid={it.id}>
-              {renderWhole(it)}
-            </div>
-          ))}
-        </div>
+          items={flow.items}
+          columnW={columnW}
+          contentW={g.contentW}
+          sheetFoot={sheetFoot}
+        />
       )}
 
-      {cut?.map((parts, si) => (
-        <Fragment key={sheetKey(parts)}>
+      {cut?.map((across, si) => (
+        <Fragment key={sheetKey(across.flat())}>
           <DocumentSheet
             geometry={g}
             index={si}
@@ -238,20 +251,29 @@ function PagedDocumentRoot<Row>({
             footNote={footNote}
             footText={foot(si + 1, count)}
             words={words}
+            sheetFoot={sheetFoot?.(si + 1, count) ?? null}
           >
-            {parts.map((p) => (
+            {across.map((parts) => (
               <div
-                key={`${p.id}-${p.from ?? 'n'}`}
-                data-keep-together={p.kind === 'node' ? '' : undefined}
+                key={sheetKey(parts)}
+                className="hg-paged-document-flow"
+                style={{ width: columnW, gap: FLOW_GAP }}
               >
-                {renderPart(byId, p)}
+                {parts.map((p) => (
+                  <div
+                    key={`${p.id}-${p.from ?? 'n'}`}
+                    data-keep-together={p.kind === 'node' ? '' : undefined}
+                  >
+                    {renderPart(byId, p)}
+                  </div>
+                ))}
               </div>
             ))}
           </DocumentSheet>
           {/* The annotation band: saved, on screen, never on a sheet — because a sheet's whole
               claim is that screen and paper are identical. */}
           {flow.annotations
-            .filter((a) => sheetEndsSection(cut, si, a.after))
+            .filter((a) => sheetEndsSection(sheets, si, a.after))
             .map((a) => (
               <Annotations key={a.id} items={[a]} words={words} width={g.width} />
             ))}

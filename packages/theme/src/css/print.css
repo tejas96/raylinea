@@ -28,7 +28,7 @@
 
 /* THE PAGE BOX. `@page` is the one piece of print geometry no element can set: it is document-level,
    it does not cascade from a subtree, and without it the browser chooses BOTH paper size and paper
-   margins. A .hg-sheet sized to A4 then lands inside a smaller printable area and either shrinks or
+   margins. A sheet sized to A4 then lands inside a smaller printable area and either shrinks or
    breaks — the exact outcome the measure-then-emit architecture exists to prevent, and "paper size
    consistent across every sheet" has nowhere else to live.
 
@@ -69,17 +69,17 @@
   /* One sheet, one page. The cut is computed in JS and emitted as explicit sheets, so the browser
      has nothing left to decide; break-after on the LAST sheet is exactly what produces the
      forbidden trailing blank page, so the last sheet never carries one. */
-  .hg-sheet {
+  .hg-paged-document-sheet {
     box-shadow: none !important;
     border-radius: 0 !important;
     margin: 0 !important;
     break-after: page;
     break-inside: avoid;
   }
-  .hg-sheet:last-of-type {
+  .hg-paged-document-sheet:last-of-type {
     break-after: auto;
   }
-  .hg-sheet-stack {
+  .hg-paged-document-stack {
     gap: 0 !important;
     background: transparent !important;
     padding: 0 !important;

@@ -75,6 +75,9 @@ function FileRows({ files, words, frame }: LeadFileListProps & { frame: RefObjec
               <Text variant="body-sm" color="secondary">
                 {file.line}
               </Text>
+              {files.notOpened === file.fileId ? (
+                <PendingAction state="returned" reason={words.fileNotOpened} />
+              ) : null}
             </View>
           ))}
         </View>

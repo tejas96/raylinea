@@ -1,0 +1,71 @@
+import type { BomPaper, BomPaperWrite, PaperFile } from '@raylinea/contracts';
+import type { BoughtBom, PaperReader, ShownBom } from '@raylinea/domain';
+import type { ResultNote } from './result-note-view';
+
+/** The BOM on paper, as its window shows it: what a paper is asked for, the paper itself, and its files. */
+
+/** What a person picks of a paper. */
+export type PaperChoice = Pick<BomPaperWrite, 'reader' | 'size' | 'withRates'>;
+
+/** One press for a paper. `look`: on the screen; `excel` is the office's list, asked for at the foot of the list. */
+export interface PaperAsk extends PaperChoice {
+  readonly use: 'look' | 'save' | 'send' | 'excel';
+}
+
+export type PaperTrouble =
+  /** The design, or what its list holds, is another than the paper would be of. */
+  | 'moved_on'
+  /** What is drawn is not saved, and a paper is of a design that is. */
+  | 'unsaved'
+  /** The file is still being made. */
+  | 'late'
+  | 'offline'
+  | 'failed';
+
+/** Where the last press stands. */
+export type PaperOut =
+  | { readonly kind: 'idle' }
+  | { readonly kind: 'making'; readonly ask: PaperAsk }
+  /** The file is there, and the device hands it on only at a press: the next one does. */
+  | { readonly kind: 'made'; readonly ask: PaperAsk }
+  | { readonly kind: 'failed'; readonly ask: PaperAsk; readonly why: PaperTrouble };
+
+export interface BomPapers {
+  /** For these the list has nothing to put on a paper. */
+  readonly empty: ReadonlySet<PaperReader>;
+  /** The paper on the screen, over the card that asked for it. */
+  readonly shown: BomPaper | null;
+  /** The last press in the card, or on its paper; and the last one at the foot of the list. */
+  readonly card: PaperOut;
+  readonly foot: PaperOut;
+}
+
+/** What a paper is written from: the whole list, whatever part of it is in sight, and the save it is of. */
+export interface BomPaperFrom extends PaperChoice, Readonly<Pick<BomPaperWrite, 'version' | 'kw'>> {
+  readonly bom: ShownBom;
+  readonly bought: BoughtBom;
+  readonly notes: readonly ResultNote[];
+}
+
+/** What only the page can do of it: it has the words, and the device. */
+export interface PaperHands {
+  /** The list said in the papers' language. */
+  write(from: BomPaperFrom): Promise<BomPaperWrite>;
+  /**
+   * The device takes the file: it saves it, or sends it on. The answer is what the next press does, where the
+   * device wants one of its own for this file; else `null`. `refused`, also after that answer: the device heard
+   * only then that no file came from the address.
+   */
+  take(
+    file: PaperFile,
+    signal: AbortSignal,
+    refused: () => void,
+  ): Promise<(() => Promise<void>) | null>;
+}
+
+export interface BomPaperMoves {
+  /** A press while one is out in that place does nothing. */
+  readonly takePaper: (ask: PaperAsk, hands: PaperHands) => void;
+  /** Away with the paper on the screen; its card stays. */
+  readonly closePaper: () => void;
+}

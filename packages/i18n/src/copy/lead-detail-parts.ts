@@ -88,6 +88,7 @@ const PARTS = {
   fileLine: /*i18n*/ { id: 'Added by {name} · {day}' },
   addingFile: /*i18n*/ { id: 'Adding {name}' },
   fileNotAdded: /*i18n*/ { id: '{name} was not added to the lead.' },
+  fileNotOpened: /*i18n*/ { id: 'The file did not open. Try again.' },
   fileTooLarge: /*i18n*/ { id: '{name} is too large. A lead takes files up to {size} MB.' },
   fileTypeNotTaken: /*i18n*/ { id: '{name} can’t be added. A lead takes {types} files.' },
   chooseAnother: /*i18n*/ { id: 'Choose another file' },
@@ -205,6 +206,7 @@ export function leadSectionsWords(t: T) {
     addFile: t(FILE_PICK.title),
     addingFile: (name: string) => t(PARTS.addingFile, { name }),
     fileNotAdded: (name: string) => t(PARTS.fileNotAdded, { name }),
+    fileNotOpened: t(PARTS.fileNotOpened),
     fileRefused: {
       'too-large': (name: string) =>
         t(PARTS.fileTooLarge, { name, size: fileLimitsOf(FILE_SUBJECT_RULES.lead).size }),

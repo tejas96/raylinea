@@ -1,6 +1,6 @@
 /* PagedDocument — the print surface. Type on paper is not type on screen, so every reading size
-   here is a --doc-* token, never the screen scale. `hg-sheet` / `hg-sheet-stack` are
-   @raylinea/theme/print.css's own hooks (one sheet, one page) and keep those exact names.
+   here is a --doc-* token, never the screen scale. `hg-paged-document-sheet` / `-stack`
+   are @raylinea/theme/print.css's own hooks too (one sheet, one page).
    Sheet geometry — width, height, margins, head and foot heights, the flow gap — is computed data
    and arrives inline from page-geometry.ts, so the layout and the cut's arithmetic cannot drift.
 
@@ -32,6 +32,7 @@
 }
 
 .hg-paged-document-sheet {
+  position: relative;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -73,9 +74,14 @@
   font-weight: var(--fw-bold);
 }
 
-.hg-paged-document-flow {
+.hg-paged-document-columns {
   flex: 1;
   min-height: 0;
+  display: flex;
+}
+
+.hg-paged-document-flow {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
 }

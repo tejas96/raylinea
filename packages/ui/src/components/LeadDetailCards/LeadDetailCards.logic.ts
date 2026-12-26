@@ -128,6 +128,7 @@ function leadFilesPanelOf<Failure>(
         : null,
     onRetry: files.retryUpload,
     onOpen: onOpenFile,
+    notOpened: files.notOpened,
   };
 }
 

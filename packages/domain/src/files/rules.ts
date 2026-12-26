@@ -23,6 +23,12 @@ export const CAD_PLAN_CONTENT_TYPES = [
   'image/vnd.dxf',
 ] as const satisfies readonly FileContentType[];
 
+/**
+ * A document that we make ourselves: a proposal with all its pictures prints near 2 MB, so one past this is
+ * broken. No store keeps it, and no device reads it into its memory.
+ */
+export const MADE_DOCUMENT_MAX_BYTES = 20_971_520;
+
 /** How long an upload link works: one slow mobile upload. */
 export const FILE_UPLOAD_LINK_SECONDS = 15 * 60;
 /** How long a download link works: long enough to fetch, short enough that a leaked one dies. */

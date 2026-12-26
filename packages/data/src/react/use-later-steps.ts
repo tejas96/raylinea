@@ -25,6 +25,7 @@ type Panels = Parameters<typeof useStudioPanels>[0];
 type Steel = Parameters<typeof useStudioSteel>[0];
 type Wiring = Parameters<typeof useStudioWiring>[0];
 type Measure = Parameters<typeof useStudioMeasure>[0];
+type Result = Parameters<typeof useStudioResult>[0];
 
 /**
  * What holds a number in the Panels step: a distance of the row in hand or its tilt and gaps, the
@@ -64,7 +65,8 @@ export function useLaterSteps(
     Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack' | 'rodDone' | 'customer'> &
     Omit<Steel, 'toStep' | 'toRow' | 'toRod' | 'ground' | 'customer'> &
     Omit<Wiring, 'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
-    Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
+    Pick<Measure, 'view' | 'lidarOn' | 'scan'> &
+    Pick<Result, 'queue' | 'documentQuery'> & {
       readonly steps: StepsInHand;
       /** The design with its changes: only the BOM's window reads it, which says what an Undo took back. */
       readonly history: History<StudioDocument> | null;

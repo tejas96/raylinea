@@ -4,9 +4,10 @@ import { installerJobWords, projectPackWords, projectToastWords } from '@rayline
 import { useI18n } from '@raylinea/i18n/react';
 import { InstallerJob, installerJobActsOf, useFormat } from '@raylinea/ui';
 import { useRef } from 'react';
-import { openDirections, openExternal } from '../../../lib/open-external';
+import { openDirections } from '../../../lib/open-external';
 import { pickProjectFile } from '../../../lib/pick-file';
 import { ProjectToast } from '../../../lib/project-toast';
+import { saveFile } from '../../../lib/save-file';
 
 /**
  * The installer's job on their home: today's job, how to get in, the steps
@@ -34,7 +35,8 @@ export function InstallerHome() {
           {
             photo: (place) => pickProjectFile(project, place),
             openFile: (file) => {
-              void project.fileLink(file.fileId).then(openExternal, () => undefined);
+              const failed = () => project.say({ kind: 'fileNotOpened' });
+              void project.fileLink(file.fileId).then((url) => saveFile(url, failed), failed);
             },
             call: (phoneE164) => window.location.assign(`tel:${phoneE164}`),
             directions: openDirections,

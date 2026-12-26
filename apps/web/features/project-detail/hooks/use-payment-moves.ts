@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { openExternal } from '../../../lib/open-external';
 import { pickReceiptPhoto } from '../../../lib/pick-file';
+import { saveFile } from '../../../lib/save-file';
 import { HOME_ROUTE } from '../../auth';
 import { DOOR_PATH, projectPath } from '../../shell';
 import { wayBackOf } from './use-project-moves';
@@ -12,7 +13,7 @@ import { wayBackOf } from './use-project-moves';
  * The payments page's web moves — the platform adapter: the router, the customer's chat opened in a
  * new tab, the clipboard the pay message and the receipt go to (the person sends them; after a
  * hand-off the page asks whether it went out, and records it only on their yes), the receipt PDF
- * opened in a tab, the browser's photo chooser, and the collect sheet a link opens on arrival.
+ * saved, the browser's photo chooser, and the collect sheet a link opens on arrival.
  */
 export function usePaymentMoves(projectId: string, screen: PaymentsScreen) {
   const notAPhoto = () => screen.say({ kind: 'photoNotTaken' });
@@ -43,10 +44,14 @@ export function usePaymentMoves(projectId: string, screen: PaymentsScreen) {
       );
     },
     receiptPdf: (entryId: string) => {
-      void screen.receiptPdf(entryId).then(
-        (url) => (url === null ? screen.say({ kind: 'receiptPreparing' }) : openExternal(url)),
-        () => screen.say({ kind: 'receiptFailed' }),
-      );
+      const failed = () => screen.say({ kind: 'receiptFailed' });
+      void screen
+        .receiptPdf(entryId)
+        .then(
+          (url) =>
+            url === null ? screen.say({ kind: 'receiptPreparing' }) : saveFile(url, failed),
+          failed,
+        );
     },
     addPhoto: (entryId: string) =>
       pickReceiptPhoto((photo) => {
@@ -55,10 +60,8 @@ export function usePaymentMoves(projectId: string, screen: PaymentsScreen) {
         screen.addPhoto(entryId, photo);
       }, notAPhoto),
     openPhoto: (fileId: string) => {
-      void screen.fileLink(fileId).then(
-        (url) => openExternal(url),
-        () => screen.say({ kind: 'photoFailed' }),
-      );
+      const failed = () => screen.say({ kind: 'photoFailed' });
+      void screen.fileLink(fileId).then((url) => saveFile(url, failed), failed);
     },
   };
 }

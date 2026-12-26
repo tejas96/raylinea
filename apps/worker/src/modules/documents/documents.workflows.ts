@@ -2,8 +2,11 @@ import type {
   CreditNoteDocumentActivities,
   CreditNoteDocumentStepResult,
   creditNoteDocumentWorkflow,
+  DesignPaperActivities,
+  DesignPaperStepResult,
   DOCUMENT_RENDER_QUEUE,
   DocumentRenderActivities,
+  designPaperWorkflow,
   HandoverPackActivities,
   HandoverPackStepResult,
   handoverPackWorkflow,
@@ -146,4 +149,26 @@ export async function proposalDocument(
     // A Temporal failure thrown from the workflow fails the RUN, which lets the next ask start anew.
     throw failure;
   }
+}
+
+const { designPaperPage, keepDesignPaper } = proxyActivities<DesignPaperActivities>({
+  // One read or one store check; a step still running after this is stuck.
+  startToCloseTimeout: '1 minute',
+  // As a proposal's: the paper is kept, so an outage only delays its PDF.
+  retry: { initialInterval: '5 seconds', maximumInterval: '5 minutes' },
+});
+
+/**
+ * The PDF of a design's paper, printed from the web's own page as a proposal's is. A print that fails its
+ * two tries fails the run, and nobody is told: whoever asked is still looking, and asks again.
+ */
+export async function designPaper(
+  input: WorkflowInput<typeof designPaperWorkflow>,
+): Promise<DesignPaperStepResult> {
+  const paper = { tenantId: input.tenantId, paperId: input.paperId };
+  const page = await designPaperPage(paper);
+  if (page === null) return { fileId: null };
+  if (page.kind === 'kept') return { fileId: page.fileId };
+  const printed = await renderPagePdf({ url: page.url, origins: page.origins, put: page.put });
+  return keepDesignPaper({ ...paper, ...printed });
 }

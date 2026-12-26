@@ -45,17 +45,15 @@ const c = initContract();
  * saved rate of steel the words of the price book's new version.
  */
 
-const boughtThingSchema: z.ZodType<BoughtThing, z.ZodTypeDef, unknown> = z.discriminatedUnion(
-  'of',
-  [
+export const boughtThingSchema: z.ZodType<BoughtThing, z.ZodTypeDef, unknown> =
+  z.discriminatedUnion('of', [
     z.object({ of: z.literal('steel') }),
     z.object({ of: z.literal('item'), item: uuidSchema }),
     z.object({ of: z.literal('part'), key: z.string().min(1).max(BOUGHT_KEY_MAX) }),
-  ],
-);
+  ]);
 
 /** Pieces, metres, rolls, or the kilos of so many bars. */
-const quantity = z
+export const bomQuantitySchema = z
   .number()
   .min(0)
   .max(BOM_ORDER_MAX * BOM_BAR_KG_MAX);
@@ -75,7 +73,7 @@ export const bomCostAskSchema = z.object({
         group: z.enum(BOM_GROUPS),
         thing: boughtThingSchema,
         tax: z.enum(PURCHASE_KINDS),
-        amount: quantity,
+        amount: bomQuantitySchema,
         /** Its tick is on; with it off the terms are answered, and no money. */
         counts: z.boolean(),
         /** What stands typed in a form and is saved nowhere yet: it counts before all that is. */
@@ -88,7 +86,7 @@ export const bomCostAskSchema = z.object({
     .max(BOM_COST_LINES_MAX),
   /** The design's own lines, as nobody changed them; `null` where nobody did. */
   design: z
-    .array(z.object({ thing: boughtThingSchema, amount: quantity }))
+    .array(z.object({ thing: boughtThingSchema, amount: bomQuantitySchema }))
     .max(BOM_COST_LINES_MAX)
     .nullable(),
 });
@@ -102,11 +100,16 @@ const costSchema = z.object({
   total: nonNegativeAmountSchema,
 });
 /** `cost` is of the lines with a rate, `null` where none has one; `missing` counts those with none. */
-const sumSchema = z.object({
+export const bomSumSchema = z.object({
   cost: costSchema.nullable(),
   missing: z.number().int().nonnegative(),
 });
-export type BomSumWire = z.infer<typeof sumSchema>;
+export type BomSumWire = z.infer<typeof bomSumSchema>;
+
+/** What one line costs; `null`: it has no rate, or its tick is off. `tax`: `null` where nobody knows it, and no total has it. */
+export const bomLineCostSchema = costSchema
+  .extend({ tax: nonNegativeAmountSchema.nullable() })
+  .nullable();
 
 export const bomMoneySchema = z.object({
   currencyCode: currencyCodeSchema,
@@ -119,14 +122,13 @@ export const bomMoneySchema = z.object({
     standingSchema.extend({
       /** The market's, which counts until somebody says another. */
       startTaxPct: percentSchema.nullable(),
-      /** `null`: it has no rate, or its tick is off. `tax`: `null` where nobody knows it, and no total has it. */
-      cost: costSchema.extend({ tax: nonNegativeAmountSchema.nullable() }).nullable(),
+      cost: bomLineCostSchema,
     }),
   ),
-  groups: z.array(sumSchema.extend({ group: extensibleEnum(BOM_GROUPS) })),
+  groups: z.array(bomSumSchema.extend({ group: extensibleEnum(BOM_GROUPS) })),
   /** The balance of system: all but the panels, the inverters and the services. */
-  bos: sumSchema.nullable(),
-  all: sumSchema,
+  bos: bomSumSchema.nullable(),
+  all: bomSumSchema,
   /** Lines with an amount and no tax. */
   taxMissing: z.number().int().nonnegative(),
   /** The sum is past what an amount can be: what is known of each thing is answered, and no money. */

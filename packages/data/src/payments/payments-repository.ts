@@ -1,10 +1,10 @@
 import {
+  type MadeFile,
   type MoneyDue,
   PAYMENT_ACT_REFUSED,
   type PaymentReceipt,
   type ProjectPayments,
   type paymentsContract,
-  type ReceiptPdf,
   type RecordedPayment,
   type ReferenceCheck,
 } from '@raylinea/contracts';
@@ -43,7 +43,7 @@ export interface PaymentsRepository {
   payments(projectId: string, signal?: AbortSignal): Promise<ProjectPayments>;
   receipt(projectId: string, entryId: string, signal?: AbortSignal): Promise<PaymentReceipt>;
   /** The receipt PDF's link: made on the first ask, kept after; null while it is still made. */
-  receiptPdf(projectId: string, entryId: string): Promise<ReceiptPdf>;
+  receiptPdf(projectId: string, entryId: string): Promise<MadeFile>;
   /** Whether a typed UTR or cheque number is already on a receipt that stands. */
   referenceCheck(reference: string, signal?: AbortSignal): Promise<ReferenceCheck>;
   /**

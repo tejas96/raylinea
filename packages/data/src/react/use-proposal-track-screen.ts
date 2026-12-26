@@ -5,7 +5,7 @@ import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { chatOrCopy } from './chat-or-copy';
 import type { ProposalActFailure } from './proposal-cache';
 import { useCrewMessageDue } from './use-crew-message-due';
-import type { MadeFileRead } from './use-made-file';
+import type { MadeFileRead, OpenMadeFile } from './use-made-file';
 import { type ProposalRead, useProposal } from './use-proposal';
 import { useCrewMessage } from './use-proposal-hand-off';
 import { documentRead } from './use-proposal-reader-screen';
@@ -40,7 +40,7 @@ export interface ProposalTrackMoves {
   /** Copies the text; `copied` runs once it is on the clipboard, `notCopied` when the device refuses. */
   copy(text: string, copied: () => void, notCopied: () => void): void;
   /** Opens a stored file — the PDF — where the device opens one. */
-  openFile(url: string): void;
+  readonly openFile: OpenMadeFile;
   /** The company profile's tax part, for the first send's *Add it*. */
   toTaxNumber(): void;
 }

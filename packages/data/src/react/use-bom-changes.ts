@@ -20,6 +20,7 @@ import {
 import { useMemo, useState } from 'react';
 import { aKey } from '../client/creation-key';
 import { lineIn, mostPanelsOf } from './bom-lines-of';
+import type { PaperChoice } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import { ownSizeOf } from './steel-own-size';
 import {
@@ -31,6 +32,7 @@ import {
   lineAtOf,
   mustClose,
   openedAt,
+  paperPicked,
   redrawnOf,
   useCard,
   useUndone,
@@ -40,6 +42,8 @@ import {
 
 const NO_HAND: BomHand = {};
 const NONE_DONE: ReadonlySet<CountedStep> = new Set();
+/** Each opening starts without a rate: one goes on a paper only where a person asks for it. */
+const FIRST_PAPER: PaperChoice = { reader: 'office', size: 'a4', withRates: false };
 
 export function useBomChanges(input: BomChangesInput): {
   readonly held: BomHeld;
@@ -85,6 +89,7 @@ export function useBomChanges(input: BomChangesInput): {
     set({ at: null, drew: null });
   }
   const adding = groupAddedTo(held);
+  const printing = paperPicked(held);
   const undone = useUndone(input, held);
   const byHand = shown?.byHand ?? 0;
 
@@ -129,7 +134,7 @@ export function useBomChanges(input: BomChangesInput): {
   };
   return {
     held: {
-      ...{ bom: shown, may: editable, opens, card, adding, undone, counting },
+      ...{ bom: shown, may: editable, opens, card, adding, printing, undone, counting },
       onlyByHand: held?.only === true && byHand > 0,
       redrawn: undone !== null || coming ? null : redrawnOf(drew, counted),
       full: held !== null && isFull(held, history),
@@ -145,7 +150,7 @@ export function useBomChanges(input: BomChangesInput): {
     openRate: (key, walks) => openLine(key, { rate: walks ? 'walk' : 'one' }),
     listNow: shownNow,
     back: () => {
-      if (card === null && adding === null) return false;
+      if (card === null && adding === null && printing === null) return false;
       show(null);
       return true;
     },
@@ -184,6 +189,10 @@ export function useBomChanges(input: BomChangesInput): {
       },
       startAdd: (group) => {
         if (editable) show({ group }, { full: null });
+      },
+      startPrint: () => show({ paper: FIRST_PAPER }, { full: null }),
+      choosePaper: (to) => {
+        if (printing !== null) set({ at: { paper: { ...printing, ...to } } });
       },
       add: (item) => addItem(item, false),
       addTo: (key, more, typed) =>
