@@ -71,7 +71,8 @@ numbers. The React files still name theirs.
   keeps them for a year. A changed picture goes into a new folder, `v2`, with `scene/files.ts`.
 - `measured/*.json` are the places of the roofs and panels in those pictures. Blender makes them
   together with the pictures. Change both or none.
-- The header is one dark bar in the day and at night. `menu-pages.ts` lists what its panels show;
+- The header is one dark bar in the day and at night. The logo and the globe have no surface: they
+  are dark or white by the picture behind them (`data-header-mark`, `header-tone.ts`). `menu-pages.ts` lists what its panels show;
   the pictures are in `public/menu/v1/`. At 920 px wide or less, or 500 px high or less, the menu and the languages open from one button.
 - The picture sets light or dark in the hero, not the theme of the page. A part with its own
   `color-scheme` also takes `data-tone`, or its colours stay with the page.

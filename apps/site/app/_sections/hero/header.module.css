@@ -19,10 +19,6 @@
   width: 100%;
   height: auto;
 }
-.logo > span {
-  position: absolute;
-  inset: 0;
-}
 /* The name flies to this place in the picture first. */
 .header .logo[data-on="false"] {
   opacity: 0;
@@ -33,20 +29,25 @@
   visibility: visible;
   transition: none;
 }
-.logo > * {
+/* Dark and white lie on each other, and the picture behind says which one shows. */
+.mark > span {
+  position: absolute;
+  inset: 0;
+}
+.mark > * {
   transition: opacity 0.7s;
 }
-[data-night="true"] .logo:not([data-cut]) > svg,
-[data-night="false"] .logo:not([data-cut]) > span {
+[data-night="true"] .mark:not([data-cut]) > svg,
+[data-night="false"] .mark:not([data-cut]) > span {
   opacity: 0;
 }
-.logo[data-cut] > svg {
+.mark[data-cut] > svg {
   clip-path: inset(0 0 0 max(0px, var(--cut)));
 }
-.logo[data-cut] > span {
+.mark[data-cut] > span {
   clip-path: inset(0 max(0px, calc(100% - var(--cut))) 0 0);
 }
-.logo[data-cut] > * {
+.mark[data-cut] > * {
   transition: none;
 }
 

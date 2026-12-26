@@ -147,7 +147,7 @@ export function HeroStage({ locale, words, languages, children }: Props) {
           onClick={play}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4v15M5 12.5l7 7 7-7" />
+            <path d="M12 3v18M7 16l5 5 5-5" />
           </svg>
         </button>
         <span ref={refs.tree} className={`${marks.tag} shadow-menu`} data-tone aria-hidden="true">
