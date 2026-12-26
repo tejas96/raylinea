@@ -48,6 +48,7 @@ import { StudioRoofMarks } from './StudioRoofMarks';
 import type { RoofMarksHandle } from './StudioRoofs';
 import { StudioSteelMarks } from './StudioSteelMarks';
 import { StudioSteelWalkHandles, walkTaps } from './StudioSteelWalkHandles';
+import { StudioToolName } from './StudioToolName';
 import { StudioToolRail } from './StudioToolRail';
 import { StudioWiringMarks } from './StudioWiringMarks';
 import { StudioScene } from './studio-scene-loading';
@@ -116,8 +117,9 @@ export function StudioCanvas({
     [steady, words, desktop],
   );
   const sunSky = useSunSky(studio, phoneFoot);
-  const objectsScene = useObjectsInScene(studio, words);
-  const measureScene = useMeasureInScene(studio);
+  const figures = useRef<HTMLDivElement>(null);
+  const objectsScene = useObjectsInScene(studio, words, figures);
+  const measureScene = useMeasureInScene(studio, figures);
   useStudioHaptics(studio);
   const { aim, aimAt, handlers } = useDrawPress(
     studio,
@@ -203,6 +205,8 @@ export function StudioCanvas({
           onCrowded={setCrowded}
           map={scene}
         />
+        {/* The gaps of the thing in hand and Measure's figures: over the roof's lines, under the thing's bar. */}
+        <div ref={figures} className="hg-studio-marks" />
         <StudioObjectsOverlay
           studio={steady}
           scene={objectsScene}
@@ -327,6 +331,7 @@ export function StudioCanvas({
           upright={phoneFoot}
           slot={footSlot.ref}
         />
+        <StudioToolName within={frame} />
       </div>
     </StudioFilePick>
   );

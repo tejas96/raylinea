@@ -1,6 +1,6 @@
 import type { StudioDocument } from './document';
 import { ABOVE_M, type Met, metAll, nearestSide } from './roof-hit';
-import type { RoofScene, SightAt, Touched } from './roof-scene';
+import { type RoofScene, type SightAt, type Touched, tallestTopM } from './roof-scene';
 import { type Sight, sightEnds } from './roof-sight';
 
 /** A wall met this near its roof's outline is that roof's own; the back of its low wall stands farther in. */
@@ -8,7 +8,7 @@ const OUTLINE_M = 0.05;
 
 /** The surface under a finger, the nearest to the camera; `null` where the sight meets no ground. */
 export function touchedBy(document: StudioDocument, scene: RoofScene, at: SightAt): Touched | null {
-  const ends = sightEnds(at, Math.max(0, ...scene.levels.map((level) => level.topM)) + ABOVE_M);
+  const ends = sightEnds(at, tallestTopM(scene) + ABOVE_M);
   const [from, to] = ends === null ? [null, null] : [at(ends.near), at(ends.far)];
   if (ends === null || from === null || to === null) return null;
   const sight: Sight = { from: { ...from, up: ends.near }, to: { ...to, up: ends.far } };

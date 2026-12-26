@@ -1,36 +1,27 @@
 'use client';
-import type { SiteDataWire } from '@raylinea/contracts';
 import {
   type GroundBox,
   type GroundPoint,
   type History,
-  type LidarEvent,
   type LidarMoment,
-  type LidarView,
   lidarHoldsStrip,
+  lidarViewAfter,
   onlySiteHeightsBetween,
-  type Read,
-  type RoofFacts,
-  type RoofSunlight,
   roofsBox,
   roofsOn,
-  type SightAt,
-  type SiteLineUp,
-  type SiteReads,
   type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
-import { buildingsOf, type SiteGrids } from '@raylinea/domain/studio-kernel';
+import { buildingsOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onStraightDown, previewOf } from './lidar-drawn';
+import type { LidarInput } from './lidar-input';
 import { lidarMovesOf } from './lidar-moves';
 import { lidarPicksOf } from './lidar-picks';
 import { useLidarScanTap } from './lidar-scan-tap';
 import { lidarScreenOf } from './lidar-screen-of';
 import type { LidarScreen } from './lidar-view';
-import type { HeightLayer } from './site-layer';
 import { useStableMoves } from './stable-moves';
-import type { StreetSunlight } from './street-sunlight-view';
 import { useLidarScan } from './use-lidar-scan';
 import { useRoofGrounds, useSystemPlaces, useTimeBarHeld } from './use-lidar-system';
 
@@ -41,64 +32,6 @@ import { useRoofGrounds, useSystemPlaces, useTimeBarHeld } from './use-lidar-sys
  * While a building is dragged, `preview` is the design with it where the drag holds it, for the
  * model to show; the history takes the move once the drag ends.
  */
-
-interface LidarInput {
-  readonly designId: string;
-  readonly view: LidarView;
-  readonly dispatch: (event: LidarEvent) => void;
-  readonly history: History<StudioDocument> | null;
-  readonly latest: { current: History<StudioDocument> | null };
-  readonly change: (next: History<StudioDocument>) => void;
-  /** A system value written in (`historyWithTruePlaces`): not a person's edit, not an Undo step. */
-  readonly system: (next: History<StudioDocument>) => void;
-  readonly editable: boolean;
-  readonly facts: RoofFacts;
-  readonly site: {
-    readonly read: Read<SiteDataWire>;
-    readonly reads: SiteReads | null;
-    readonly lineUp: SiteLineUp;
-    readonly sunlight: Readonly<Record<string, RoofSunlight>> | null;
-    readonly street: StreetSunlight | null;
-    readonly layers: readonly HeightLayer[];
-    readonly grids: SiteGrids | null;
-    readonly liftMap: (lift: number) => void;
-    /** The map's drag in hand, shared with the 2D photo's (`useSiteHeights`). */
-    readonly preview: SiteLineUp | null;
-    readonly previewLineUp: (lineUp: SiteLineUp | null) => void;
-    /** Google's straight-down picture shows in the top view. */
-    readonly straightDown: boolean;
-    readonly showStraightDown: (on: boolean) => void;
-  };
-  /** Each roof's own height, as it stands now. */
-  readonly heights: readonly { readonly metres: number }[];
-  /** The studio's roof sheet open; `null` with none. */
-  readonly sheet: { readonly roof: number } | null;
-  /** The studio's own roof sheet opens on roof `index`. */
-  readonly openRoof: (index: number) => void;
-  /** The studio's roof sheet closes. */
-  readonly closeRoof: () => void;
-  readonly undo: () => void;
-  /** The camera is in the top view: LiDAR, which is 3D only, turns the view to 3D first. */
-  readonly topView: boolean;
-  readonly step: StepInHand;
-  /** The design as the studio shows it, held values in: LiDAR draws it at its straight-down places. */
-  readonly held: StudioDocument | null;
-  /** The time bar: always open in LiDAR (R3); closed again with LiDAR when LiDAR opened it. */
-  readonly sun: {
-    readonly open: boolean;
-    readonly openSun: () => void;
-    readonly closeSun: () => void;
-  };
-  readonly see: (view: '3d') => void;
-  /** LiDAR turning on: what is open over the studio (Roofs, a roof's sheet) closes first. */
-  readonly closeOpen: () => boolean;
-  /** LiDAR turned on: the Objects step closes its job and panel (`lidarOpened`). */
-  readonly opened: () => void;
-  /** The roof a line of sight meets on the model, read when the tap comes. */
-  readonly hitAt: (at: SightAt, beside: SightAt) => number | null;
-  /** The studio's magnet is on, as its switch and Alt have it now. */
-  readonly magnet: () => boolean;
-}
 
 /** What a tap inside LiDAR picks, by the step in hand; from the panels on they are only looked at there. */
 const TAPS = {
@@ -126,6 +59,8 @@ export function useLidar(input: LidarInput): {
   readonly fit: GroundBox | null;
   /** Esc or the phone's back while LiDAR is on: `false` with LiDAR off. */
   readonly back: () => boolean;
+  /** The person picked a view, or went to another step: LiDAR gives back none of its own as it goes off. */
+  readonly viewPicked: () => void;
 } {
   const { view, history, editable, facts, site, heights } = input;
   // A tap reaches LiDAR's scan card in the Roof step alone.
@@ -272,6 +207,12 @@ export function useLidar(input: LidarInput): {
       taps,
     ],
   );
+  // Opened from the top view, LiDAR gives it back as it goes off, as the sun's view does.
+  const fromTop = useRef(false);
+  const giveBack = () => {
+    if (fromTop.current) input.see('top');
+    fromTop.current = false;
+  };
   const screenMoves = useStableMoves<LidarScreen['moves']>({
     ...moves,
     retryScan: retry,
@@ -279,14 +220,19 @@ export function useLidar(input: LidarInput): {
     toggle: (rowsAtFoot: boolean) => {
       // A sheet whose height in hand is refused stays open, and LiDAR waits for it.
       if (!input.closeOpen()) return;
-      if (!view.on && input.topView) input.see('3d');
-      if (!view.on) input.opened();
+      if (!view.on) {
+        fromTop.current = input.topView;
+        if (input.topView) input.see('3d');
+        input.opened();
+      }
       scanTap.setTapped(null);
       moves.toggle(rowsAtFoot);
+      if (view.on) giveBack();
     },
     off: () => {
       if (!input.closeOpen()) return;
       moves.off();
+      giveBack();
     },
   });
   const scanCard = scanTap.card;
@@ -300,8 +246,14 @@ export function useLidar(input: LidarInput): {
     fit,
     back: () => {
       if (!view.on || input.topView) return false;
-      input.dispatch({ kind: 'back' });
+      const event = { kind: 'back' } as const;
+      input.dispatch(event);
+      // On a phone the rows close first: LiDAR stays on.
+      if (!lidarViewAfter(view, event).on) giveBack();
       return true;
+    },
+    viewPicked: () => {
+      fromTop.current = false;
     },
     screen,
   };

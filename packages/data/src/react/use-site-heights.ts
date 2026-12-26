@@ -26,8 +26,6 @@ import {
   siteFitSaidOf,
   siteHeightOf,
   siteSayOf,
-  sunFigureOf,
-  sunlightKeyOf,
 } from '@raylinea/domain';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { SiteReaderContext } from './site-readers';
@@ -41,6 +39,7 @@ import { useSiteSunReads } from './use-site-sun-reads';
 import { useSiteSunlight } from './use-site-sunlight';
 import type { StepsInHand } from './use-step-in-hand';
 import { useStreetSunlight } from './use-street-sunlight';
+import { useSunlightKey } from './use-sunlight-key';
 
 /**
  * The site data, and each drawn roof at the height map's height, laid into every state of the
@@ -163,25 +162,11 @@ export function useSiteHeights(input: {
   const asked = { on: sunlightOn, data, drawn: sunlightOn ? sunRoofsOf() : null, pin };
   const sunlight = useSiteSunlight({ ...asked, reader: readers.sunlight });
   const street = useStreetSunlight({ ...asked, grids, readers });
-  // The key, once every roof cell is in (L21): it and the colours never move while cells come.
-  const sunlightKey = useMemo(
-    () =>
-      street === null ? null : sunlightKeyOf(street.shares, street.rowsDone >= street.box.rows),
-    [street],
-  );
   const yieldPerKwp = data?.yieldPerKwp ?? null;
-  const sunlightEnds = useMemo(
-    () =>
-      sunlightKey === null
-        ? null
-        : {
-            low: sunFigureOf(sunlightKey.low, yieldPerKwp),
-            high: sunFigureOf(sunlightKey.high, yieldPerKwp),
-          },
-    [sunlightKey, yieldPerKwp],
-  );
-  // Sunlight asked, and its roof cells still on their way: the key shows its unit and a loading mark.
-  const sunlightComing = sunlightOn && (street === null || street.rowsDone < street.box.rows);
+  // Still on its way, the key shows its unit and a loading mark.
+  const { sunlightKey, sunlightEnds, sunlightComing } = useSunlightKey({
+    ...{ on: sunlightOn, street, sunlight, yieldPerKwp },
+  });
   const sunlightByPvgis = data?.skyShare !== undefined;
   // One object while what it shows and acts on stays: a slider elsewhere leaves the parts that
   // show the site as they were. Its moves read the newest design through `latest` as they run.

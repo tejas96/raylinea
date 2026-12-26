@@ -30,7 +30,6 @@
 
 export * from './studio/bom-index';
 export {
-  type BestSpotInput,
   bestSpotOf,
   type SunTakenInput,
   sunTakenMostOf,
@@ -38,6 +37,7 @@ export {
 } from './studio/objects-best-spot';
 export { buildingAt, bumpAt, foundObjectsOf } from './studio/objects-found';
 export type { FinderInput, FinderRoof } from './studio/objects-found-reads';
+export { roomForCopies, roomOn } from './studio/objects-room';
 export { OBJECT_PRISM_ROOF, type ObjectShade, objectShadeOf } from './studio/objects-shade';
 export * from './studio/panels-kernel';
 export { roadSees, roofEdgePoints, streetLevelAt } from './studio/road-sight';

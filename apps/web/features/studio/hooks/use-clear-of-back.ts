@@ -7,7 +7,6 @@ const MARKS = [
   '.hg-roof-at > *',
   '.hg-studio-objects-layer > :not(.hg-studio-object-float)',
   '[data-object-mark] > *',
-  '.hg-studio-object-sun',
 ].join(', ');
 /** A mark this near the button steps aside too, in CSS pixels. */
 const CLEAR_PX = 4;

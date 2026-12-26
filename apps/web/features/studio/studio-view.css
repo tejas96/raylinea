@@ -58,6 +58,12 @@
   animation: hg-sheet-up var(--dur-emphasised) var(--ease-enter) 1 both;
 }
 
+/* The panel stands alone there: the tools behind it are out of reach, and would show past its round
+   corners. */
+.hg-studio:has(> .hg-studio-foot-slot > *) :is(.hg-studio-tools, .hg-studio-zoom-pill) {
+  visibility: hidden;
+}
+
 /* The panel's × is a bare ghost, not one of the column's round glass tools it stands among. */
 .hg-studio-tools .hg-studio-view-panel .hg-icon-button {
   background: transparent;

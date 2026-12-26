@@ -157,7 +157,10 @@ export function useStudioScreenMoves(parts: StudioMovesParts): StudioMoves {
     pictureChecked: () => setPictureSeen(true),
     closeFull,
     toStep: parts.toStep,
-    see,
+    see: (view) => {
+      lidar.viewPicked();
+      see(view);
+    },
     matchCorner: () => {
       // The roof's sheet closes — Match a corner's steps are said in the foot it held — and the
       // top view is taken. Its roof is let go after both, as the top view picks the sheet's roof:

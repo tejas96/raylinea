@@ -127,18 +127,6 @@
   color: var(--accent);
 }
 
-/* A tool of this step that stands open wears the primary fill, as the magnet does while it is on. */
-.hg-studio[data-step="panels"] .hg-studio-tools .hg-icon-button[aria-pressed="true"] {
-  background: var(--action-primary);
-}
-
-.hg-studio[data-step="panels"]
-  .hg-studio-tools
-  .hg-icon-button[aria-pressed="true"]
-  .hg-shell-glyph {
-  color: var(--text-inverse);
-}
-
 /* The box that picks the rows under it, as the hand draws it. */
 .hg-studio-box {
   position: absolute;

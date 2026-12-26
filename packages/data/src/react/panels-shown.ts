@@ -24,7 +24,7 @@ import { rowOutline } from './row-hand-drawn';
  * place on screen, on the roof model drawn now. A row whose roof or whose panel is gone is not drawn.
  */
 
-export const NO_PANELS_DRAWN: Omit<PanelsDrawn, 'hand'> = {
+export const NO_PANELS_DRAWN: Omit<PanelsDrawn, 'hand' | 'rings'> = {
   ...{ rows: [], placing: [], walked: [], waysUp: [], lit: [], safety: NOTHING_DRAWN },
   ...{ picked: [], area: null, sun: null, stays: null },
 };
@@ -253,7 +253,7 @@ export function panelsDrawnOf(
   /** The row in hand, by id: it is drawn as the hand has it. */
   inHand: string | null,
   faults: readonly PanelFault[],
-): Omit<PanelsDrawn, 'hand'> {
+): Omit<PanelsDrawn, 'hand' | 'rings'> {
   if (shown === null) return NO_PANELS_DRAWN;
   const { card, kind, roofs, ways } = offer;
   const { rows = [], safety } = shown.panels ?? {};

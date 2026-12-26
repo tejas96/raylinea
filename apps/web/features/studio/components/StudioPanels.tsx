@@ -6,6 +6,7 @@ import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { usePanelMaterials, usePanelShapes } from './panel-materials';
 import type { PanelsInScene } from './panels-in-scene';
 import type { RowMarksFacts } from './row-marks-layer';
+import { StudioPanelRings } from './StudioPanelRings';
 import { PanelRows } from './StudioPanelRows';
 import { StudioPanelSun } from './StudioPanelSun';
 import { StudioPanelsFloor } from './StudioPanelsFloor';
@@ -93,6 +94,7 @@ export const StudioPanels = memo(function StudioPanels({
   const held = useMemo(() => (inHand === null ? NO_ROWS : [inHand]), [inHand]);
   return (
     <group name="panels">
+      <StudioPanelRings rings={drawn.rings} {...{ flat, palette }} />
       <StudioPanelsFloor {...{ drawn, flat, still, palette }} layer={marks.layer} />
       {flat ? null : <StudioRowsInSight rows={rows} free={free} />}
       <StudioSafety drawn={drawn.safety} {...{ flat, palette }} />

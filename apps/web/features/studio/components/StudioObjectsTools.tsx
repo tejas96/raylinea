@@ -12,7 +12,7 @@ import { StudioPanelHead } from './StudioPanelHead';
 /**
  * The Objects step's left column (frames 2 and 6): + over the Objects list with its
  * count. + opens the list of kinds as small pictures in three tabs, the last used first; on a phone
- * it takes the foot alone. A reader sees the list, never +.
+ * it takes the foot alone; Change kind opens the same list by its own name. A reader sees the list, never +.
  */
 export function StudioObjectsTools({
   objects,
@@ -36,13 +36,14 @@ export function StudioObjectsTools({
   if (!objects.here) return null;
   return (
     <>
-      {/* A full design offers no +: a thing added there could only be refused. */}
-      {editable && !objects.atCap ? (
+      {editable ? (
         <span ref={addAt} className="hg-studio-view-opener hg-studio-objects-add">
           <IconButton
             label={words.objectsAdd}
             pressed={state.panel === 'kinds'}
             onClick={() => (state.panel === 'kinds' ? moves.closePanel() : moves.openKinds())}
+            // With the design full it rests, and says so.
+            {...(objects.atCap ? { disabled: true, disabledReason: words.objectsFull } : {})}
           >
             <ShellGlyph name="plus" size="md" />
           </IconButton>
@@ -82,7 +83,7 @@ export function StudioObjectsTools({
         pressed={state.lengths}
         onClick={moves.toggleLengths}
       >
-        <ShellGlyph name="ruler" size="md" />
+        <ShellGlyph name="sizes" size="md" />
       </IconButton>
     </>
   );
@@ -117,40 +118,44 @@ function ObjectKinds({
     document.getElementById(title)?.focus();
   }, [asking, title]);
   if (!open) return null;
-  const { kinds } = objects;
+  const { kinds, changing } = objects;
+  const list = changing ? words.objectsChangeKind : words.objectsAdd;
   const body = (
     <div
       ref={panel}
       className="hg-studio-glass hg-studio-view-panel hg-studio-object-kinds"
       data-at={foot === null ? 'beside' : 'foot'}
+      data-side-room={foot === null && changing ? '' : undefined}
       role="dialog"
       aria-labelledby={title}
     >
-      <StudioPanelHead
-        id={title}
-        title={asking === null ? words.objectsAdd : words.objectKind(asking)}
-        closeLabel={words.objectClose}
-        onClose={moves.closePanel}
-        {...(asking === null
-          ? {}
-          : { back: { label: words.objectsBack, onBack: moves.backToKinds } })}
-      />
-      {asking === null ? (
-        <fieldset className="hg-studio-kind-chips" aria-label={words.objectsAdd}>
-          {OBJECT_TABS.map((tab) => (
-            <Chip
-              key={tab}
-              density="pick"
-              active={state.tab === tab}
-              onClick={() => moves.tab(tab)}
-            >
-              {words.objectsTab(tab)}
-            </Chip>
-          ))}
-        </fieldset>
-      ) : (
-        <p className="hg-studio-object-ask">{words.objectStandsOn}</p>
-      )}
+      <div className="hg-objects-list-top">
+        <StudioPanelHead
+          id={title}
+          title={asking === null ? list : words.objectKind(asking)}
+          closeLabel={words.objectClose}
+          onClose={moves.closePanel}
+          {...(asking === null
+            ? {}
+            : { back: { label: words.objectsBack, onBack: moves.backToKinds } })}
+        />
+        {asking === null ? (
+          <fieldset className="hg-studio-kind-chips" aria-label={list}>
+            {OBJECT_TABS.map((tab) => (
+              <Chip
+                key={tab}
+                density="pick"
+                active={state.tab === tab}
+                onClick={() => moves.tab(tab)}
+              >
+                {words.objectsTab(tab)}
+              </Chip>
+            ))}
+          </fieldset>
+        ) : (
+          <p className="hg-studio-object-ask">{words.objectStandsOn}</p>
+        )}
+      </div>
       <div className="hg-studio-object-grid">
         {kinds.map((kind) => (
           // Change kind keeps the found thing as the kind pressed; else it waits to be placed.

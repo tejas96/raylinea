@@ -4,6 +4,7 @@ import { Html, Line } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
 import { DoubleSide, MeshBasicMaterial, Shape, ShapeGeometry, Vector2 } from 'three';
 import { type MeasureInScene, middle, type ScenePoint } from './measure-in-scene';
+import { inLayer } from './row-marks-layer';
 import { StudioLengthLabel } from './StudioLengthLabel';
 import { lengthLook } from './StudioObjectMarks';
 
@@ -25,6 +26,7 @@ export function MeasureMark({
   palette: ThemePalette;
 }) {
   if (measure === null) return null;
+  const { layer } = measure;
   const line = palette['scene-line'];
   // In the see-through pass, as LiDAR's own outlines: a scan drawn there never covers them.
   const look = {
@@ -48,8 +50,16 @@ export function MeasureMark({
             {...look}
           />
           <Line points={[measure.rise.corner, measure.rise.low]} color={line} {...look} {...DASH} />
-          <Figure at={middle(measure.rise.top, measure.rise.corner)} text={measure.rise.riseText} />
-          <Figure at={middle(measure.rise.corner, measure.rise.low)} text={measure.rise.flatText} />
+          <Figure
+            at={middle(measure.rise.top, measure.rise.corner)}
+            text={measure.rise.riseText}
+            layer={layer}
+          />
+          <Figure
+            at={middle(measure.rise.corner, measure.rise.low)}
+            text={measure.rise.flatText}
+            layer={layer}
+          />
         </>
       )}
       {measure.dots.map((at, i) => (
@@ -58,7 +68,7 @@ export function MeasureMark({
           key={i}
           position={[...at]}
           center
-          zIndexRange={[...lengthLook.z]}
+          {...inLayer(layer)}
           className="hg-measure-mark"
         >
           <span
@@ -71,14 +81,14 @@ export function MeasureMark({
       ))}
       {measure.sides.map((side, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a side is its place in the path
-        <Figure key={i} at={side.at} text={side.text} />
+        <Figure key={i} at={side.at} text={side.text} layer={layer} />
       ))}
       {measure.live === null ? null : (
         <>
           <Html
             position={[...measure.live.to]}
             center
-            zIndexRange={[...lengthLook.z]}
+            {...inLayer(layer)}
             className="hg-measure-mark"
           >
             <span
@@ -88,16 +98,26 @@ export function MeasureMark({
               aria-hidden
             />
           </Html>
-          <Figure at={measure.live.to} text={measure.live.text} live />
+          <Figure at={measure.live.to} text={measure.live.text} live layer={layer} />
         </>
       )}
     </group>
   );
 }
 
-function Figure({ at, text, live }: { at: ScenePoint; text: string; live?: boolean }) {
+function Figure({
+  at,
+  text,
+  live,
+  layer,
+}: {
+  at: ScenePoint;
+  text: string;
+  live?: boolean;
+  layer: MeasureInScene['layer'];
+}) {
   return (
-    <Html position={[...at]} center zIndexRange={[...lengthLook.z]} className="hg-measure-mark">
+    <Html position={[...at]} center {...inLayer(layer)} className="hg-measure-mark">
       <span className="hg-measure-figure" data-live={live === true}>
         <StudioLengthLabel text={text} kind="traced" live onOpen={null} />
       </span>

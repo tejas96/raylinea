@@ -46,6 +46,8 @@ export function StudioObjectsList({
       ref={panel}
       className="hg-studio-glass hg-studio-view-panel hg-objects-list"
       data-at={foot === null ? 'beside' : 'foot'}
+      data-side-room={foot === null ? '' : undefined}
+      data-finds={objects.count > OBJECTS_SEARCH_FROM}
       role="dialog"
       aria-label={words.objectsList}
     >
@@ -103,6 +105,9 @@ function ListBody({
   const toggle = (kind: ObjectKind) =>
     searching ? setShut((now) => flip(now, kind)) : setOpened((now) => flip(now, kind));
   const find = (text: string) => {
+    // The panel hangs from its foot: while a search is typed it keeps its height, so the search stays put.
+    const box = panel.current;
+    if (box !== null) box.style.blockSize = text === '' ? '' : `${box.offsetHeight}px`;
     setSearch(text);
     setShut([]);
   };

@@ -86,19 +86,27 @@ const STANDS_UNDER: ReadonlySet<ObjectKind> = new Set<ObjectKind>([
 /** Whether a raised row may stand over a thing of this kind. */
 export const standsUnderRow = (kind: ObjectKind): boolean => STANDS_UNDER.has(kind);
 
-/** A round thing's corners, outside its circle: no panel cuts into its gap. */
+/** A round thing is read as this many corners. */
 const ROUND_CORNERS = 16;
+/** Its corners this many times as far out, its sides touch the circle and none cuts it. */
+const ROUND_OUT = 1 / Math.cos(Math.PI / ROUND_CORNERS);
 
-/** The ground a thing keeps clear, its gap with it. */
-export function thingRing(object: SiteObject, gapM: number): GroundPoint[] {
-  if (objectShapeOf(object) !== 'round') return thingBox(object, gapM);
+/** A round thing's corners, `gapM` past it: on that circle, or `out` times as far. */
+function roundRing(object: SiteObject, gapM: number, out = 1): GroundPoint[] {
   const { w, d } = thingHalves(object, gapM);
-  const out = 1 / Math.cos(Math.PI / ROUND_CORNERS);
   return Array.from({ length: ROUND_CORNERS }, (_, i) => {
     const way = (2 * Math.PI * i) / ROUND_CORNERS;
     return besideThing(object, w * out * Math.cos(way), d * out * Math.sin(way));
   });
 }
+
+/** The ground a thing itself takes, `gapM` past it: a round one's corners lie on its circle, so two side by side only touch. */
+export const thingGround = (object: SiteObject, gapM: number): GroundPoint[] =>
+  objectShapeOf(object) === 'round' ? roundRing(object, gapM) : thingBox(object, gapM);
+
+/** The ground a thing keeps clear, its gap with it: outside a round one's circle, so no panel cuts into its gap. */
+export const thingRing = (object: SiteObject, gapM: number): GroundPoint[] =>
+  objectShapeOf(object) === 'round' ? roundRing(object, gapM, ROUND_OUT) : thingBox(object, gapM);
 
 /** The things on a roof that keep panels away. */
 function thingBlocks(input: RoomInput, roof: Roof): RoomBlock[] {

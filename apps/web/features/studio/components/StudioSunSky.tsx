@@ -1,5 +1,6 @@
 'use client';
-import type { TowardSun } from '@raylinea/data/react';
+import { roofsTopM, type TowardSun } from '@raylinea/data/react';
+import type { RoofScene } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { Html, Line } from '@react-three/drei';
 import { type ThreeEvent, useThree } from '@react-three/fiber';
@@ -48,8 +49,10 @@ export function useSunPath(
   sky: Pick<SunSkyShown, 'day'> | null,
   /** What the camera frames (`SceneFit.close`): the panels on the roofs, or the whole house. */
   framed: SceneFit | null,
+  roofs: Pick<RoofScene, 'levels'>,
 ) {
-  const roofsUpM = framed?.close === true ? (framed.upM ?? 0) : null;
+  const onRoofs = framed?.close === true;
+  const roofsUpM = onRoofs ? (framed.upM ?? 0) : roofsTopM(roofs);
   const noon = sky?.day.noon ?? null;
   return useMemo(() => {
     const room = pathRoom(fit);
@@ -59,13 +62,15 @@ export function useSunPath(
         : {
             east: room.centre.east,
             north: room.centre.north,
+            onRoofs,
             roofsUpM,
-            holdM: roofsUpM === null || fit === null ? sunHoldOf(fit) : fitSpreadLeast(fit),
+            roofsHoldM: fit === null ? sunHoldOf(fit) : fitSpreadLeast(fit),
+            holdM: sunHoldOf(fit),
             noonAzimuthDegrees: noon.azimuthDegrees,
             noonElevationDegrees: noon.elevationDegrees,
           };
     return { room, frame };
-  }, [fit, noon, roofsUpM]);
+  }, [fit, noon, onRoofs, roofsUpM]);
 }
 
 /**

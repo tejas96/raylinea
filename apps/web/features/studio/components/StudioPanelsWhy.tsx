@@ -10,9 +10,9 @@ import { StudioPanelsNote } from './StudioPanelsNote';
 const GLYPH: Readonly<Record<EmptyReason['kind'], ShellGlyphName>> = {
   none: 'minus-circle',
   side_off: 'sun',
-  edge: 'ruler',
-  photo: 'ruler',
-  wall: 'ruler',
+  edge: 'measure',
+  photo: 'measure',
+  wall: 'measure',
   thing: 'box',
   opening: 'box',
   stairs: 'person-standing',

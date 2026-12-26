@@ -2,8 +2,8 @@
 import type { ObjectStands, ObjectsScreen } from '@raylinea/data/react';
 import type { MeasurementSystem, ObjectKind } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, IconButton, landFocusOn, ShellGlyph, useFormat } from '@raylinea/ui';
-import { type ReactNode, useRef } from 'react';
+import { Button, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
+import type { ReactNode } from 'react';
 
 /**
  * The picked thing's one small bar (frame 10): its name, where it stands and its size, then Size, Settings, Turn 90°,
@@ -28,12 +28,6 @@ export function StudioObjectBar({
   words: StudioCanvasWords;
 }) {
   const format = useFormat();
-  const bar = useRef<HTMLFieldSetElement>(null);
-  // The copy that fills the design takes Copy away with it: the focus lands on the bar's first act.
-  const firstAct = useRef({
-    focus: (options?: { preventScroll?: boolean }) =>
-      bar.current?.querySelector('button')?.focus(options),
-  });
   const { picked, moves, state } = objects;
   if (state.job?.kind === 'placing') {
     return <PlacingPill objects={objects} what={state.job.what} units={units} words={words} />;
@@ -55,21 +49,21 @@ export function StudioObjectBar({
     return <FoundBar objects={objects} editable={editable} words={words} name={name} />;
   }
   if (!editable) return <span className="hg-studio-object-bar">{name}</span>;
-  // The group says the thing's name: a phone shows only its six acts (frame 10), the name unseen.
+  // Copy, Rows and Mirror each add things: with the design full they rest, and say so.
+  const full = objects.atCap ? { disabled: true, disabledReason: words.objectsFull } : {};
+  const { bestRests } = objects;
+  const bestOff =
+    bestRests === null ? {} : { disabled: true, disabledReason: words.objectsBestRests(bestRests) };
+  // The group says the thing's name to a screen reader.
   return (
-    <fieldset
-      ref={bar}
-      className="hg-studio-object-bar"
-      aria-label={words.objectKind(picked.kind)}
-      data-acts
-    >
+    <fieldset className="hg-studio-object-bar" aria-label={words.objectKind(picked.kind)} data-acts>
       {name}
       <IconButton
         label={words.objectSize}
         pressed={state.panel === 'sheet'}
         onClick={moves.openSheet}
       >
-        <ShellGlyph name="ruler" size="md" />
+        <ShellGlyph name="resize" size="md" />
       </IconButton>
       {/* The POC's second sheet: the keep-clear gap and the two switches. */}
       <IconButton
@@ -85,36 +79,27 @@ export function StudioObjectBar({
           <ShellGlyph name="turn" size="md" />
         </IconButton>
       ) : null}
-      {/* Copy, Rows and Mirror each add things: a full design offers none of them. */}
-      {objects.atCap ? null : (
+      <IconButton label={words.objectCopy} onClick={moves.copy} {...full}>
+        <ShellGlyph name="copy" size="md" />
+      </IconButton>
+      {lidar ? null : (
         <>
           <IconButton
-            label={words.objectCopy}
-            onClick={() => {
-              moves.copy();
-              landFocusOn(firstAct);
-            }}
+            label={words.objectRows}
+            pressed={state.panel === 'rows'}
+            onClick={moves.openRows}
+            {...full}
           >
-            <ShellGlyph name="copy" size="md" />
+            <ShellGlyph name="columns" size="md" />
           </IconButton>
-          {lidar ? null : (
-            <>
-              <IconButton
-                label={words.objectRows}
-                pressed={state.panel === 'rows'}
-                onClick={moves.openRows}
-              >
-                <ShellGlyph name="columns" size="md" />
-              </IconButton>
-              <IconButton
-                label={words.objectMirror}
-                pressed={state.job?.kind === 'mirror'}
-                onClick={moves.mirror}
-              >
-                <ShellGlyph name="flip" size="md" />
-              </IconButton>
-            </>
-          )}
+          <IconButton
+            label={words.objectMirror}
+            pressed={state.job?.kind === 'mirror'}
+            onClick={moves.mirror}
+            {...full}
+          >
+            <ShellGlyph name="flip" size="md" />
+          </IconButton>
         </>
       )}
       {picked.canMove && !lidar ? (
@@ -122,6 +107,7 @@ export function StudioObjectBar({
           label={words.objectBestSpot}
           pressed={state.job?.kind === 'best'}
           onClick={moves.bestSpot}
+          {...bestOff}
         >
           <ShellGlyph name="spark" size="md" />
         </IconButton>
@@ -132,7 +118,7 @@ export function StudioObjectBar({
         pressed={picked.locked}
         onClick={() => moves.lock(!picked.locked)}
       >
-        <ShellGlyph name="lock" size="md" />
+        <ShellGlyph name={picked.locked ? 'lock' : 'lock-open'} size="md" />
       </IconButton>
       <IconButton label={words.objectDelete} onClick={moves.remove}>
         <ShellGlyph name="trash" size="md" />
@@ -187,7 +173,7 @@ function PlacingPill({
 
 /**
  * A found thing still glass: Remove and Keep. A found stair room is the Roof step's: Go to
- * Roof, never Keep. A full design keeps no more: Keep is put away, Go to Roof stays.
+ * Roof, never Keep. A full design keeps no more: Keep rests and says so, Go to Roof stays.
  */
 function FoundBar({
   objects,
@@ -202,7 +188,7 @@ function FoundBar({
 }) {
   const { picked, moves } = objects;
   const roofPart = picked?.roofPart === true;
-  const offerKeep = roofPart || !objects.atCap;
+  const full = objects.atCap && !roofPart;
   return (
     <span className="hg-studio-object-bar">
       {name}
@@ -211,11 +197,14 @@ function FoundBar({
           <Button variant="secondary" size="sm" onClick={moves.removeFound}>
             {words.objectsRemove}
           </Button>
-          {offerKeep ? (
-            <Button variant="primary" size="sm" onClick={roofPart ? moves.toRoof : moves.keepFound}>
-              {roofPart ? words.objectsToRoof : words.objectsKeep}
-            </Button>
-          ) : null}
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={roofPart ? moves.toRoof : moves.keepFound}
+            {...(full ? { disabled: true, disabledReason: words.objectsFull } : {})}
+          >
+            {roofPart ? words.objectsToRoof : words.objectsKeep}
+          </Button>
         </>
       ) : null}
     </span>

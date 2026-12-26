@@ -8,6 +8,7 @@ import { turnTowards } from '../components/objects-turn-handle';
 import { pointerScaleAt } from '../snap-reach';
 import { sightThrough } from './map-sights';
 import { type SizePress, sizePressed, turnPressed, useThingCursor } from './objects-handle-press';
+import { isDrag, useLockedPress } from './objects-locked-press';
 
 interface Press {
   readonly onPointerMove: (event: PointerEvent<HTMLDivElement>) => void;
@@ -36,6 +37,8 @@ export function withObjectsHover<P extends Press>(
       press.onPointerMove(event);
       // Over the copy's own lengths the copy stays, so a length can be reached and tapped.
       if (event.pointerType !== 'mouse' || onObjectMark(event.target)) return;
+      // A window that changes size moves the map under a mouse at rest: the copy stays where it was said.
+      if (event.movementX === 0 && event.movementY === 0) return;
       const { clientX: x, clientY: y } = event;
       moves.hoverAt(sightThrough(drive, x, y), pointerScaleAt(drive.current, x, y, false));
     },
@@ -62,7 +65,8 @@ function aimAtMiddle(
 ): { at: GroundPoint; time: number } | null {
   const middle = drive.current?.middle();
   const at = middle === undefined ? null : (drive.current?.groundAt(middle.x, middle.y, 0) ?? null);
-  if (middle === undefined || at === null) return last;
+  // A map with no size yet (its pane closed or opening) has no middle to stand on.
+  if (middle === undefined || middle.y === 0 || at === null) return last;
   const still =
     last !== null &&
     (time - last.time < AIM_EVERY_MS ||
@@ -118,9 +122,6 @@ export function objectsTookTap(
   return studio.objects.moves.tapAt(sightThrough(drive, x, y), scale);
 }
 
-/** A press that moves less than this, in CSS pixels, is a tap; more drags the thing held. */
-const DRAG_PX = 6;
-
 /**
  * A press on the picked thing drags it (frame 10), by mouse or by finger, in 3D or
  * from above: the camera holds still while it is held, and one release keeps it, one Undo step. A
@@ -141,6 +142,7 @@ export function useObjectsDrag(
     size: SizePress | null;
   } | null>(null);
   const { moves, here } = studio.objects;
+  const locked = useLockedPress(moves.sayLocked);
   const sightOf = (x: number, y: number) => sightThrough(drive, x, y);
   const cursor = useThingCursor(studio, drive);
   const letGo = () => {
@@ -164,6 +166,7 @@ export function useObjectsDrag(
   };
   return {
     down: (event: PointerEvent<HTMLDivElement>): boolean => {
+      locked.clear();
       const own = !here || !event.nativeEvent.isTrusted || event.button !== 0;
       if (own || !event.isPrimary) return false;
       // A size handle and the turn handle win over a length's figure, whose finger target may
@@ -172,7 +175,9 @@ export function useObjectsDrag(
       const turn = size === null ? turnPressed(studio, drive.current, event) : null;
       const handle = size !== null || turn !== null;
       if (!handle && onObjectMark(event.target)) return false;
-      if (!handle && !moves.grab(sightOf(event.clientX, event.clientY))) return false;
+      const taken = handle ? 'held' : moves.grab(sightOf(event.clientX, event.clientY));
+      locked.down(event, taken);
+      if (taken !== 'held') return false;
       // Before the camera hears the press: it holds still, and the holder keeps the pointer.
       drive.current?.hold(true);
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -183,11 +188,12 @@ export function useObjectsDrag(
     },
     move: (event: PointerEvent<HTMLDivElement>): boolean => {
       const press = held.current;
-      if (press === null) cursor.hover(event);
-      if (press === null || event.pointerId !== press.pointer) return false;
-      if (!press.moved && Math.hypot(event.clientX - press.x, event.clientY - press.y) > DRAG_PX) {
-        press.moved = true;
+      if (press === null) {
+        cursor.hover(event);
+        locked.move(event);
       }
+      if (press === null || event.pointerId !== press.pointer) return false;
+      if (!press.moved && isDrag(press, event)) press.moved = true;
       if (!press.moved) return true;
       if (press.size !== null || press.turn !== null) {
         handleTo(press, drive.current?.groundAt(event.clientX, event.clientY, 0) ?? null, event);
@@ -206,6 +212,7 @@ export function useObjectsDrag(
      */
     up: (event: PointerEvent<HTMLDivElement>): boolean => {
       const press = held.current;
+      locked.clear();
       if (press === null) return onObjectMark(event.target);
       // Another finger lifting while one holds the thing: the drag goes on.
       if (event.pointerId !== press.pointer) return true;
@@ -225,6 +232,7 @@ export function useObjectsDrag(
      */
     cancel: (event?: PointerEvent<HTMLDivElement>) => {
       const press = held.current;
+      locked.clear();
       if (press === null || (event !== undefined && event.pointerId !== press.pointer)) return;
       letGo();
       if (press.turn !== null || press.size !== null) moves.dropHeld();
@@ -289,7 +297,7 @@ function keyAct(
 }
 
 /**
- * The Objects step's keys on a desktop (chunk 6): Esc stops the job in hand, else lets
+ * The Objects step's keys on a desktop: Esc stops the job in hand, else lets
  * go of the picked thing (a panel closes on its own Esc first); Delete or Backspace removes it.
  */
 export function useObjectsKeys(

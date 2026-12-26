@@ -1,5 +1,10 @@
 'use client';
-import { type ObjectShown, objectSizeHandles, type SteadyStudio } from '@raylinea/data/react';
+import {
+  type ObjectShown,
+  type ObjectsScreen,
+  objectSizeHandles,
+  type SteadyStudio,
+} from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { ShellGlyph } from '@raylinea/ui';
 import { useCallback, useEffect, useRef } from 'react';
@@ -27,6 +32,22 @@ const TAGS_MAX = 60;
 export function taggedOf(objects: ObjectsInScene): readonly ObjectShown[] {
   if (!objects.flat || objects.shown.length > TAGS_MAX) return [];
   return objects.shown.filter((thing) => thing.ring !== 'picked' && thing.id !== 'ghost');
+}
+
+const PERCENT = 100;
+
+/** A share as a whole percent, a figure and its sign; a share under half a percent says so. */
+const percentOf = (share: number) =>
+  share > 0 && share * PERCENT < 1 / 2 ? '<1%' : `${Math.round(share * PERCENT)}%`;
+
+/**
+ * With the Sun on, what the picked thing takes of its roof's yearly sun, under its bar's acts; turned to
+ * cast no shadow, what the roof gains (frames 14 and 15). `null` with nothing to say.
+ */
+function sunLineOf({ sunShare, picked }: ObjectsScreen, words: StudioCanvasWords) {
+  if (sunShare === null || picked === null) return null;
+  const share = percentOf(sunShare);
+  return picked.castsShadow ? words.objectSunShare(share) : words.objectSunGained(share);
 }
 
 export function StudioObjectsOverlay({
@@ -59,6 +80,7 @@ export function StudioObjectsOverlay({
   }, [beside, onAway]);
   // The Roof step's plan stays clear; from the Objects step on each thing shows what it is.
   if (studio.step === 'roof') return null;
+  const sun = objects.here ? sunLineOf(objects, words) : null;
   const tagged = taggedOf(scene);
   const knob = scene.turns && objects.picked?.turnable === true;
   // The size handles share the knob's room: the top view, a person who may change the design.
@@ -108,15 +130,18 @@ export function StudioObjectsOverlay({
           aria-hidden="true"
         />
       ))}
-      {beside ? (
+      {beside || sun !== null ? (
         <div ref={barRef} className="hg-studio-glass hg-studio-object-float" data-hidden="true">
-          <StudioObjectBar
-            objects={objects}
-            units={studio.units}
-            editable={studio.editing.kind === 'editor'}
-            lidar={lidarShown(studio)}
-            words={words}
-          />
+          {beside ? (
+            <StudioObjectBar
+              objects={objects}
+              units={studio.units}
+              editable={studio.editing.kind === 'editor'}
+              lidar={lidarShown(studio)}
+              words={words}
+            />
+          ) : null}
+          {sun === null ? null : <span className="hg-studio-object-sun">{sun}</span>}
         </div>
       ) : null}
     </div>

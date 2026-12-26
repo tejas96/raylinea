@@ -1,7 +1,7 @@
 import type { MeasureDrawn, StudioScreen } from '@raylinea/data/react';
 import type { MeasurePoint } from '@raylinea/domain';
 import { useFormat } from '@raylinea/ui';
-import { useMemo } from 'react';
+import { type RefObject, useMemo } from 'react';
 
 /** A point of the scene: east, up, and north turned the scene's way. */
 export type ScenePoint = readonly [number, number, number];
@@ -13,6 +13,8 @@ export type ScenePoint = readonly [number, number, number];
  * flat run as a square corner. The top view's points already lie on the plan (`MeasureDrawn`).
  */
 export interface MeasureInScene {
+  /** The page's layer over the roof's own lines, which the points and the figures stand in. */
+  readonly layer: RefObject<HTMLDivElement | null>;
   readonly dots: readonly ScenePoint[];
   /** The point a press holds, by its place in `dots`; `null` with none. */
   readonly held: number | null;
@@ -71,6 +73,7 @@ function riseOf(drawn: MeasureDrawn, rise: MeasureDrawn['figures']['rise'], leng
 
 export function useMeasureInScene(
   studio: Pick<StudioScreen, 'measure' | 'measureDrawn' | 'units'>,
+  layer: MeasureInScene['layer'],
 ): MeasureInScene | null {
   const format = useFormat();
   const { measure, measureDrawn: drawn, units } = studio;
@@ -89,6 +92,7 @@ export function useMeasureInScene(
           }));
     const first = dots[0];
     return {
+      layer,
       dots,
       held: drawn.held,
       closable: drawn.closable,
@@ -98,5 +102,5 @@ export function useMeasureInScene(
       live: liveOf(drawn, length),
       rise,
     };
-  }, [measure, drawn, units, format]);
+  }, [measure, drawn, units, format, layer]);
 }

@@ -119,7 +119,7 @@ export function StudioSteelPergola({
       />
       {pergola.headM === null ? null : (
         <div className="hg-steel-ask-row">
-          <ShellGlyph name="ruler" size="md" tone="current" />
+          <ShellGlyph name="resize" size="md" tone="current" />
           <span className="hg-steel-more-said">
             <b>{own.head(metres(pergola.headM))}</b>
             <span>{own.asked(metres(pergola.askedM))}</span>

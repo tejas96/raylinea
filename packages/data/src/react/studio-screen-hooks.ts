@@ -18,8 +18,10 @@ export type { ObjectsFeetView } from './objects-feet-view';
 export { objectsEnterOf } from './objects-keys';
 export { objectGapSlide, objectGapTyped, objectNumberTyped } from './objects-lengths';
 export type { FoundCounts, ObjectsNote } from './objects-note-view';
+export type { ObjectsPreview } from './objects-preview';
 export type {
   GapStop,
+  Grabbed,
   ObjectLengthShown,
   ObjectPicked,
   ObjectShown,
@@ -105,6 +107,7 @@ export type {
   SizeCardView,
 } from './roof-step-view';
 export type { RoofsPanelMoves, RoofsPanelView } from './roofs-panel-view';
+export { roofsTopM } from './roofs-top';
 export type {
   ModelLine,
   RowGrip,

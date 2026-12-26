@@ -10,6 +10,8 @@ import type { RowInScene } from './row-hand-view';
 /** What the scene draws of the Panels step. */
 export interface PanelsDrawn {
   readonly rows: readonly PanelRowShown[];
+  /** Round each panel placed, in the steps before this one, which draw no panels. */
+  readonly rings: readonly (readonly ModelPoint[])[];
   /** The row in hand, left out of `rows`, with what stands round it. */
   readonly hand: RowInScene | null;
   /** The roofs a layout is being worked out for: a soft light goes over them. */

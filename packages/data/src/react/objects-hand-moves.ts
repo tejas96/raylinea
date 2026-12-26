@@ -23,7 +23,7 @@ import { aKey } from '../client/creation-key';
 import { hitOf } from './objects-hits';
 import { boxOf, spotPulled } from './objects-lengths';
 import { type DragSpot, type HoverSpot, objectOfFound } from './objects-screen-of';
-import type { GapStop, ObjectLengthShown, ObjectShown } from './objects-screen-view';
+import type { GapStop, Grabbed, ObjectLengthShown, ObjectShown } from './objects-screen-view';
 import { type GroundShift, shiftsOf } from './objects-shifts';
 import type { PointerScale } from './roof-step-view';
 import type { BuildingReader } from './use-found-objects';
@@ -151,6 +151,16 @@ export function handMoves(context: HandContext) {
     context.setHover(null);
     dispatch({ type: 'placed', id: object.id, kind });
   };
+  /** The picked thing where a press meets it, for a person who may change the design; it may be locked. */
+  const thingPressed = (sight: SightAt): ObjectShown | null => {
+    const pick = state.picked;
+    if (!context.here || !context.editable || state.job !== null || pick?.kind !== 'placed') {
+      return null;
+    }
+    const hit = hitOf(shown, sight);
+    if (hit?.kind !== 'placed' || hit.id !== pick.id) return null;
+    return shown.find((each) => each.id === pick.id) ?? null;
+  };
   /** The length whose box is open, as drawn now. */
   const lengthOpen = () => context.lengths.find((length) => length.side === state.length?.side);
   return {
@@ -200,16 +210,11 @@ export function handMoves(context: HandContext) {
       commit(keptThere(objectMoved(document, thing.id, where), thing.id, where));
       return null;
     },
-    grab: (sight: SightAt): boolean => {
-      const pick = state.picked;
-      if (!context.here || !context.editable || state.job !== null || pick?.kind !== 'placed') {
-        return false;
-      }
-      const hit = hitOf(shown, sight);
-      const thing = shown.find((each) => each.id === pick.id);
-      if (hit?.kind !== 'placed' || hit.id !== pick.id || thing === undefined) return false;
-      // A neighbour's block stands on its outline, and a thing a person locked stays put.
-      if (thing.outline !== null || thing.locked) return false;
+    grab: (sight: SightAt): Grabbed => {
+      const thing = thingPressed(sight);
+      // A neighbour's block stands on its outline, locked or not: nobody drags it.
+      if (thing === null || thing.outline !== null) return 'none';
+      if (thing.locked) return 'locked';
       // Where the pointer holds it, so the thing never jumps to sit its middle under the pointer.
       const under = objectSpotAt(scene, sight)?.at ?? thing.at;
       setDrag({
@@ -227,7 +232,7 @@ export function handMoves(context: HandContext) {
         },
         moved: false,
       });
-      return true;
+      return 'held';
     },
     dragTo: (sight: SightAt, scale?: PointerScale) => {
       const drag = context.drag.current;
@@ -255,6 +260,8 @@ export function handMoves(context: HandContext) {
       }
     },
     dropCancel: () => setDrag(null),
+    /** The press on a locked thing moved: the foot says why the thing stayed. */
+    sayLocked: () => dispatch({ type: 'say', what: 'locked' }),
   };
 }
 

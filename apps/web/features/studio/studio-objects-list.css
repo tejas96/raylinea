@@ -2,13 +2,19 @@
    panel with the Roofs list's rows and tree (`studio-roofs.css`, `studio-roofs-tree.css`); these
    rules only place them. */
 
-/* Beside its button the list grows up from the button's foot; a long one stops under the head,
-   the head's own room clear, never over the steps. */
-.hg-objects-list[data-at="beside"] {
+/* Beside its button the list, and the + list, grow up from the button's foot; a long one stops under
+   the head, the head's own room clear, never over the steps. */
+.hg-objects-list[data-at="beside"],
+.hg-studio-object-kinds[data-at="beside"] {
   max-block-size: calc(100dvh - var(--studio-tool) * 6);
 }
 
-/* The head and the search stay while the rows scroll under them. */
+/* With a search over it a short list keeps the room of a few rows, for what a search opens. */
+.hg-objects-list[data-finds="true"] {
+  min-block-size: calc(var(--sp-12) * 7);
+}
+
+/* The head, with the search or the + list's tabs, stays while what is under it scrolls. */
 .hg-objects-list-top {
   position: sticky;
   inset-block-start: calc(-1 * var(--sp-2));

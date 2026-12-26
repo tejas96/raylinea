@@ -1,7 +1,5 @@
 'use client';
-import type { TranslatedText } from '@raylinea/contracts';
 import type { ObjectShown } from '@raylinea/data/react';
-import type { GuideSpan } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 
 import { memo, useEffect, useMemo } from 'react';
@@ -9,7 +7,7 @@ import { type Material, MeshBasicMaterial, MeshStandardMaterial } from 'three';
 import { type ObjectsLook, PartInstances } from './ObjectPartInstances';
 import { modelGroupsOf, shownFileOf, useModelParts } from './object-models';
 import { useObjectSky } from './object-motion-drive';
-import type { ObjectLengthInScene } from './objects-bar-note';
+import type { ObjectsInScene } from './objects-bar-note';
 import { Ring, ThingMarks } from './StudioObjectMarks';
 import { PlainShapes } from './StudioObjectsPlain';
 
@@ -44,30 +42,21 @@ function useGlass(palette: ThemePalette): Material {
 export const StudioObjects = memo(function StudioObjects({
   things,
   palette,
-  sunLabel,
   lengths,
   openLength,
   guides,
   guidesUpM,
+  layer,
   moving,
   skyShare,
 }: {
   things: readonly ObjectShown[];
   palette: ThemePalette;
-  /** With the Sun on, the picked thing's share of its roof's yearly sun (frame 14). */
-  sunLabel: TranslatedText | null;
-  /** The lengths to the two nearest sides of the thing in hand (frames 7, 10). */
-  lengths: readonly ObjectLengthInScene[];
-  /** A tap on a length opens its box; `null` for a reader. */
-  openLength: ((side: number) => void) | null;
-  /** The walls and edges the thing in hand is pulled flush to, drawn at its foot. */
-  guides: readonly GuideSpan[];
-  guidesUpM: number;
   /** The models' own motion plays: the 3D view at full detail, no reduced motion. */
   moving: boolean;
   /** The sky's share of the light now, which the models' sky reflection follows. */
   skyShare: number;
-}) {
+} & Pick<ObjectsInScene, 'lengths' | 'openLength' | 'guides' | 'guidesUpM' | 'layer'>) {
   const glass = useGlass(palette);
   const plain = useMemo(
     () => new MeshStandardMaterial({ color: palette['scene-wall'], roughness: 0.9 }),
@@ -115,7 +104,7 @@ export const StudioObjects = memo(function StudioObjects({
           <Ring key={`ring:${thing.id}`} thing={thing} palette={palette} />
         ),
       )}
-      <ThingMarks {...{ things, palette, sunLabel, lengths, openLength, guides, guidesUpM }} />
+      <ThingMarks {...{ things, palette, lengths, openLength, guides, guidesUpM, layer }} />
     </group>
   );
 });

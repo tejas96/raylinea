@@ -3,23 +3,23 @@ import { VIEW_TILT_3D, VIEW_TILT_MAX } from './view-moves';
 import type { ViewSpread } from './view-reach';
 
 /**
- * The sun's view (the audit's A7 and B6): the house is the subject. The camera stands
- * no farther from the roofs than their own frame needs, from the side away from the noon sun,
- * looking toward it, low enough that the sky shows over the roofs. Where the ground at the foot of
- * the view would lie off the picture, the view slides on toward the sun until the foot lies on it,
- * and stands back by as much, so the roofs keep their size; where that would sink the roofs low in
- * a tall room, it tilts down toward the 3D view's tilt instead. The day's path is drawn round the roofs as
- * wide as puts its noon inside the top of the view: it arches over the house in the sky, and its
- * ends come down out past the roofs. With the panels looked at on an upright phone, the roofs' tops fill
- * its width, seen from higher up, and the path stands close round them, so the sun and its time stay in
- * the room from morning to evening. Pure numbers: the screen's camera carries them out.
+ * The sun's view: the house is the subject. The camera stands no farther from the roofs than their own
+ * frame needs, from the side away from the noon sun, looking toward it, low enough that the sky shows
+ * over the roofs. Where the ground at the foot of the view would lie off the picture, the view slides on
+ * toward the sun until the foot lies on it, and stands back by as much, so the roofs keep their size;
+ * where that would sink the roofs low in a tall room, it tilts down toward the 3D view's tilt instead.
+ * The day's path is drawn round the roofs as wide as puts its noon inside the top of the view: it arches
+ * over the house in the sky, and its ends come down out past the roofs. With the roofs looked at (the
+ * Panels step, or a tall house) on an upright phone, their tops fill its width, seen from higher up, and
+ * the path stands close round them, so the sun and its time stay in the room from morning to evening.
+ * Pure numbers: the screen's camera carries them out.
  */
 
 /** What the sun's view is worked from. */
 export interface SunViewAsk {
   /** The roofs' middle, which the path stands round. */
   readonly middle: GroundPoint;
-  /** The height looked at: the open roof's top, or the ground. */
+  /** The height looked at: the roofs' top, or the ground. */
   readonly upM: number;
   /** What lies on the roofs is looked at, over their walls: the view stands as high as the 3D view does. */
   readonly onRoofs: boolean;
@@ -63,7 +63,7 @@ const SUN_VIEW_TILT = VIEW_TILT_MAX;
 /** The least it tilts down to, to keep the foot of a tall room on the picture: the 3D view's own. */
 const SUN_TILT_LEAST = VIEW_TILT_3D;
 
-/** A phone looks down on the panels this far from straight down, in radians: their faces, not the walls. */
+/** A phone looks down on the roofs this far from straight down, in radians: their faces, not the walls. */
 export const VIEW_TILT_PANELS = 30 * RADIANS;
 /** There the path stands this near, past the roofs' ends, and the view is this much wider, for the sun's
     time beside it: both as shares of the ground held. */
@@ -141,6 +141,31 @@ export function sunViewOf(ask: SunViewAsk): SunViewPose {
   return upright
     ? { distance, at, tilt, turn, radiusM: holdM * PATH_NEAR, pathUpM: upM }
     : { distance, at, tilt, turn, radiusM: pathRadius(ask, tilt, distance, ahead), pathUpM: 0 };
+}
+
+/** The roofs are seen while they are drawn at least this deep, as a share of the wall under them. */
+const ROOFS_SEEN = 0.45;
+
+/**
+ * The sun's view of a design: the whole house from low down, the sky over it, as long as that looks down
+ * on the roofs. On a tall house the wall would fill it: its roofs are looked at then, as the panels
+ * on them are.
+ */
+export function sunViewFor(
+  ask: SunViewAsk,
+  /** The tallest roof's top, and the ground to hold round the roofs seen from there. */
+  roofs: Pick<SunViewAsk, 'upM' | 'holdM'>,
+): SunViewPose {
+  const view = sunViewOf(ask);
+  if (ask.onRoofs) return view;
+  const { at, distance, tilt } = view;
+  const ahead = Math.hypot(at.east - ask.middle.east, at.north - ask.middle.north);
+  const over = at.upM + distance * Math.cos(tilt) - roofs.upM;
+  const way = distance * Math.sin(tilt) - ahead;
+  // Looked at from `over` above their top and `way` off, the ground held is drawn 2 * holdM * over
+  // deep to the wall's upM * way.
+  const seen = 2 * roofs.holdM * over >= ROOFS_SEEN * roofs.upM * way;
+  return seen ? view : sunViewOf({ ...ask, ...roofs, onRoofs: true });
 }
 
 /**

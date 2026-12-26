@@ -51,12 +51,12 @@ const outside = (
   points.every((point) => point.y < 0) ||
   points.every((point) => point.y > map.height);
 
-/** Where the bar's top-left corner stands: over the box, else under it, inside the map. */
+/** Where the bar's top-left corner stands: over the box, else under it, inside the map and beside an open list. */
 function barCorner(
   box: { readonly top: number; readonly bottom: number; readonly middle: number },
   bar: { readonly width: number; readonly height: number },
   map: { readonly width: number; readonly height: number },
-  free: { readonly top: number; readonly bottom: number },
+  free: { readonly top: number; readonly bottom: number; readonly start: number },
 ): Point {
   const top = free.top + EDGE_PX;
   const bottom = map.height - free.bottom - EDGE_PX - bar.height;
@@ -64,7 +64,7 @@ function barCorner(
   const y = over >= top ? over : box.bottom + BAR_GAP_PX;
   const right = map.width - EDGE_PX - bar.width;
   return {
-    x: Math.max(EDGE_PX, Math.min(right, box.middle - bar.width / 2)),
+    x: Math.max(free.start + EDGE_PX, Math.min(right, box.middle - bar.width / 2)),
     y: Math.max(top, Math.min(bottom, y)),
   };
 }
@@ -77,8 +77,8 @@ export function ObjectsFollower({
 }: {
   objects: ObjectsInScene;
   screen: SceneScreen;
-  /** The room the bars take at the map's top and foot, in CSS pixels. */
-  free: Pick<ChromeRoom, 'top' | 'bottom' | 'foot' | 'tools'>;
+  /** The room the bars and an open list take at the map's edges, in CSS pixels. */
+  free: Pick<ChromeRoom, 'top' | 'bottom' | 'start' | 'foot' | 'tools'>;
   /** The words about the rows: beside the knob of the one in hand, and of those that stay. */
   wordsAt: RefObject<readonly MarkBox[]>;
 }) {
@@ -165,7 +165,7 @@ function placeBar(
     at: At;
   },
   size: { readonly width: number; readonly height: number },
-  free: { readonly top: number; readonly bottom: number },
+  free: { readonly top: number; readonly bottom: number; readonly start: number },
 ) {
   const { picked, flat, knob } = facts;
   const ups = flat ? [0] : [picked.footM, picked.footM + picked.height];

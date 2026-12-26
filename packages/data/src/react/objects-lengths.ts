@@ -16,6 +16,7 @@ import {
   offParapets,
   type RoofScene,
   ringSides,
+  sidesOnRoof,
 } from '@raylinea/domain';
 import type { HoverSpot } from './objects-screen-of';
 import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
@@ -29,17 +30,11 @@ import type { ObjectLengthShown, ObjectShown } from './objects-screen-view';
 /** No length to draw: one list for every render. */
 const NO_LENGTHS: readonly ObjectLengthShown[] = [];
 
-/**
- * What a thing on `roof` measures to: the roof's own edges and holes, and each of its walls' faces;
- * on the ground (`null`), every roof's outline.
- */
-export function objectSidesOf(scene: RoofScene, roof: number | null): readonly ObjectSide[] {
-  return scene.prisms.flatMap((prism) => {
-    if (roof === null) return prism.part === 'body' ? ringSides(prism.outer) : [];
-    if (prism.roof !== roof || (prism.part !== 'body' && prism.part !== 'parapet')) return [];
-    return [prism.outer, ...prism.holes].flatMap(ringSides);
-  });
-}
+/** What a thing on `roof` measures to; on the ground (`null`), the walls of every house. */
+const objectSidesOf = (scene: RoofScene, roof: number | null): readonly ObjectSide[] =>
+  roof === null
+    ? scene.prisms.filter(({ part }) => part === 'body').flatMap(({ outer }) => ringSides(outer))
+    : sidesOnRoof(scene, roof);
 
 /** The thing whose lengths show: the copy waiting to be placed, else the placed thing picked. */
 const inHandOf = (shown: readonly ObjectShown[]): ObjectShown | undefined =>

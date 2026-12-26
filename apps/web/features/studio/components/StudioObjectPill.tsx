@@ -1,6 +1,6 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { SteadyStudio } from '@raylinea/data/react';
+import type { ObjectsPreview, SteadyStudio } from '@raylinea/data/react';
 import { OBJECT_ROWS_GAP_MAX_M, OBJECT_ROWS_MAX } from '@raylinea/domain';
 import { type StudioCanvasWords, sliderWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
@@ -16,10 +16,11 @@ import { StudioObjectBar } from './StudioObjectBar';
 export function objectsPillOf(studio: SteadyStudio, words: StudioCanvasWords) {
   const { objects } = studio;
   const editable = studio.editing.kind === 'editor';
-  const { state } = objects;
-  const job = state.job?.kind;
-  if (editable && (job === 'mirror' || job === 'best')) return jobPill(studio, words, job);
-  if (editable && state.panel === 'rows') return <RowsPill studio={studio} words={words} />;
+  const { state, preview } = objects;
+  if (editable) {
+    if (preview.job === 'rows') return <RowsPill {...{ studio, preview, words }} />;
+    if (preview.job !== null) return jobPill(objects.moves, preview, words);
+  }
   // The picked thing's bar stands beside it (`objectBarBeside`); the foot keeps the kind waiting.
   if (state.job === null) return null;
   return (
@@ -50,24 +51,30 @@ export function objectBarBeside(studio: Pick<SteadyStudio, 'objects' | 'editing'
 /** The notes that speak about the found thing picked, and carry its acts. */
 const NOTES_ON_THE_PICKED: ReadonlySet<string> = new Set(['checking', 'roof_part', 'bump']);
 
+type PreviewOf<Job> = Extract<ObjectsPreview, { readonly job: Job }>;
+
+/** What Mirror asks for, or why it refused the tap, in the line that asked for it; why Best spot moves nothing. */
+function jobLine(preview: PreviewOf<'mirror' | 'best'>, words: StudioCanvasWords) {
+  if (preview.job === 'best') return words.objectsBestNone(preview.note ?? 'here');
+  return preview.note === null ? words.objectsMirrorTap : words.objectsMirrorRefused(preview.note);
+}
+
 /** Mirror's and Best spot's slim pill: what to tap, or Place / Move it here, and ×. */
-function jobPill(studio: SteadyStudio, words: StudioCanvasWords, job: 'mirror' | 'best') {
-  const { moves, previewCount, mirrorRefused } = studio.objects;
-  const waits = previewCount === 0;
-  // A refused tap says why, in the line that asked for it.
-  const mirrorLine =
-    mirrorRefused === null
-      ? words.objectsMirrorTap
-      : words.objectsMirrorRefused(mirrorRefused === 'off_roof');
-  const line = job === 'mirror' ? mirrorLine : words.objectsBestNone;
+function jobPill(
+  moves: SteadyStudio['objects']['moves'],
+  preview: PreviewOf<'mirror' | 'best'>,
+  words: StudioCanvasWords,
+) {
   return (
     <span className="hg-studio-object-bar">
-      {waits ? (
-        <span className="hg-studio-object-bar-name">{line}</span>
-      ) : (
+      {preview.canPlace ? (
         <Button variant="primary" size="sm" onClick={moves.placePreview}>
-          {job === 'mirror' ? words.objectsPlace : words.objectsMoveHere}
+          {preview.job === 'mirror' ? words.objectsPlace : words.objectsMoveHere}
         </Button>
+      ) : (
+        <span className="hg-studio-object-bar-name" role="status">
+          {jobLine(preview, words)}
+        </span>
       )}
       <IconButton label={words.objectClose} onClick={moves.stop}>
         <ShellGlyph name="close" size="md" />
@@ -77,10 +84,18 @@ function jobPill(studio: SteadyStudio, words: StudioCanvasWords, job: 'mirror' |
 }
 
 /** Rows (frame 12): how many across and down, and the gap; the copies show as glass meanwhile. */
-function RowsPill({ studio, words }: { studio: SteadyStudio; words: StudioCanvasWords }) {
+function RowsPill({
+  studio,
+  preview,
+  words,
+}: {
+  studio: SteadyStudio;
+  preview: PreviewOf<'rows'>;
+  words: StudioCanvasWords;
+}) {
   const format = useFormat();
   const t = useTranslate();
-  const { rows, moves, previewCount } = studio.objects;
+  const { rows, moves } = studio.objects;
   const { decrease: less, increase: more } = sliderWords(t);
   const count = (label: TranslatedText, value: number, set: (value: number) => void) => (
     <span className="hg-studio-object-count">
@@ -99,7 +114,10 @@ function RowsPill({ studio, words }: { studio: SteadyStudio; words: StudioCanvas
     </span>
   );
   // What Place adds: the glass copies, never a spot a thing of its kind already holds.
-  const copies = previewCount;
+  const copies = preview.things.length;
+  const { note } = preview;
+  const line =
+    note === null ? null : words.objectRowsNote(note.kind, 'count' in note ? note.count : 0);
   return (
     <span className="hg-studio-object-bar" data-rows>
       {count(words.objectRowsAcross, rows.across, (across) => moves.setRows({ ...rows, across }))}
@@ -116,7 +134,12 @@ function RowsPill({ studio, words }: { studio: SteadyStudio; words: StudioCanvas
           onInput={(gapM) => moves.setRows({ ...rows, gapM })}
         />
       </span>
-      <Button variant="primary" size="sm" disabled={copies === 0} onClick={moves.placeRows}>
+      {line === null ? null : (
+        <span className="hg-studio-object-rows-note" role="status">
+          {line}
+        </span>
+      )}
+      <Button variant="primary" size="sm" disabled={!preview.canPlace} onClick={moves.placeRows}>
         {words.objectRowsPlace(copies)}
       </Button>
       <IconButton label={words.objectClose} onClick={moves.closePanel}>

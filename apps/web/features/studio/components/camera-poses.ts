@@ -1,7 +1,7 @@
 'use client';
 import type { GroundBox, StudioView } from '@raylinea/domain';
 // biome-ignore lint/plugin: the web's three.js camera alone carries out its own poses; the phone opens the studio in its web view
-import { sunViewOf, VIEW_TILT_3D, VIEW_TILT_LOWEST, VIEW_TILT_PANELS } from '@raylinea/domain';
+import { sunViewFor, VIEW_TILT_3D, VIEW_TILT_LOWEST, VIEW_TILT_PANELS } from '@raylinea/domain';
 import CameraControlsImpl from 'camera-controls';
 import { MathUtils } from 'three';
 import { dotMetres, fieldOfView, seenPerMetre } from './camera-limits';
@@ -259,9 +259,12 @@ export function closeDistance(room: CloseRoom, fit: SceneFit, turn: number, tilt
 export interface SunFrame {
   readonly east: number;
   readonly north: number;
-  /** The roofs' top, in the Panels step, whose panels are looked at; `null`: the whole house, from the ground. */
-  readonly roofsUpM: number | null;
-  /** The ground each way from the middle the sun's view holds (`sunHoldOf`). */
+  /** What stands on the roofs is looked at, as in the Panels step; else the whole house, from the ground. */
+  readonly onRoofs: boolean;
+  /** The height of the roofs' top. */
+  readonly roofsUpM: number;
+  /** The ground each way from the middle a view of the roofs holds, and one of the whole house (`sunHoldOf`). */
+  readonly roofsHoldM: number;
   readonly holdM: number;
   /** The noon sun's compass bearing and height, in degrees. */
   readonly noonAzimuthDegrees: number;
@@ -290,17 +293,21 @@ export function sunViewIn(
   free: { readonly top: number; readonly bottom: number },
   clear: GroundBox | null,
 ) {
-  return sunViewOf({
-    middle: { east: frame.east, north: frame.north },
-    upM: frame.roofsUpM ?? 0,
-    onRoofs: frame.roofsUpM !== null,
-    upright: size.height > size.width,
-    holdM: frame.holdM,
-    noon: {
-      azimuthDegrees: frame.noonAzimuthDegrees,
-      elevationDegrees: frame.noonElevationDegrees,
+  const { onRoofs } = frame;
+  const roofs = { upM: frame.roofsUpM, holdM: frame.roofsHoldM };
+  return sunViewFor(
+    {
+      middle: { east: frame.east, north: frame.north },
+      ...(onRoofs ? roofs : { upM: 0, holdM: frame.holdM }),
+      onRoofs,
+      upright: size.height > size.width,
+      noon: {
+        azimuthDegrees: frame.noonAzimuthDegrees,
+        elevationDegrees: frame.noonElevationDegrees,
+      },
+      spread: seenPerMetre(size, free),
+      clear,
     },
-    spread: seenPerMetre(size, free),
-    clear,
-  });
+    roofs,
+  );
 }

@@ -1,12 +1,15 @@
 import type { GroundPoint } from './ground';
+import { objectAxes, objectReach } from './objects-sides';
+import { houseTurnOf } from './panel-holds';
+import { besideThing } from './panel-thing-box';
 import type { GuideSpan } from './roof-guide-spans';
-import { distanceToSegment, pointInside } from './roof-shape';
-import type { SiteObject } from './site-objects';
+import { distanceToSegment, pointInside, roofMiddle } from './roof-shape';
+import { objectShapeOf, type SiteObject } from './site-objects';
 
 /**
  * Many of one thing (frames 12 and 13): rows of copies of a picked thing — 12 roof
- * vents on a factory, a line of AC units — and its mirror across a roof's middle line. Copies are
- * new things of their own, never found ones: a copy keeps no finder's key.
+ * vents on a factory, a line of AC units — one copy beside it, and its mirror across a roof's middle
+ * line. A copy is offered only where it has room.
  */
 
 /** Rows of copies: how many across and down, the picked thing counted, and the gap between them. */
@@ -21,141 +24,167 @@ export const OBJECT_ROWS_START: ObjectRows = { across: 3, down: 1, gapM: 0.5 };
 export const OBJECT_ROWS_MAX = 12;
 export const OBJECT_ROWS_GAP_MAX_M = 10;
 
-/** A step along the thing's own sides, turned with it (clockwise from north). */
-function along(object: SiteObject, east: number, north: number): GroundPoint {
-  const rad = (-object.turnDeg * Math.PI) / 180;
+/** Why a thing has no room: past its roof's edge or in its wall, on a roof from the ground, or taken. */
+export type NoRoom = 'off_roof' | 'on_roof' | 'taken';
+
+/** Why Best spot moves nothing: the thing stands best, each better place is taken, or none has room for it. */
+export type NoBetter = 'here' | 'taken' | 'no_room';
+
+/** Why a thing, `gapM` wider on every side, has no room at its place; `null` where it has (`roomOn`). */
+export type RoomFor = (object: SiteObject, gapM?: number) => NoRoom | null;
+
+/** A copy at a place: a new thing, free to move, that keeps no finder's key; a block's outline goes with it. */
+function copyAt(object: SiteObject, id: string, at: GroundPoint): SiteObject {
+  const { found: _key, locked: _held, outline, ...plain } = object;
+  const by = { east: at.east - object.at.east, north: at.north - object.at.north };
   return {
-    east: object.at.east + east * Math.cos(rad) - north * Math.sin(rad),
-    north: object.at.north + east * Math.sin(rad) + north * Math.cos(rad),
+    ...plain,
+    ...(outline === undefined
+      ? {}
+      : { outline: outline.map((p) => ({ east: p.east + by.east, north: p.north + by.north })) }),
+    id,
+    at,
   };
 }
 
-const copyAt = (object: SiteObject, id: string, at: GroundPoint): SiteObject => {
-  const { found: _key, ...plain } = object;
-  return { ...plain, id, at };
-};
+const heldTo = (count: number) => Math.max(1, Math.min(OBJECT_ROWS_MAX, Math.round(count)));
 
 /**
- * The copies rows make, the picked thing first in its row and not among them: one id each, from
- * `ids`, in order; as many as `ids` holds at most.
+ * The way rows run: along the thing's own sides once it is turned, along its roof's while nobody turned
+ * it, along the map's on the ground.
  */
-export function rowsOf(object: SiteObject, rows: ObjectRows, ids: readonly string[]): SiteObject[] {
-  const across = Math.max(1, Math.min(OBJECT_ROWS_MAX, Math.round(rows.across)));
-  const down = Math.max(1, Math.min(OBJECT_ROWS_MAX, Math.round(rows.down)));
+const rowsTurnOf = (object: SiteObject, roof: readonly GroundPoint[] | null): number =>
+  object.turnDeg !== 0 || roof === null ? object.turnDeg : houseTurnOf(roof, 0);
+
+/** The ways rows can run from the thing: to its right and down the map first, as words are read. */
+const ROWS_WAYS = [
+  [1, -1],
+  [-1, -1],
+  [1, 1],
+  [-1, 1],
+] as const;
+
+/** Every copy rows ask for, one way from the thing, which stands first and is not among them. */
+function rowsAsked(
+  object: SiteObject,
+  rows: ObjectRows,
+  turnDeg: number,
+  [right, up]: readonly [number, number],
+): SiteObject[] {
   const gap = Math.max(0, Math.min(OBJECT_ROWS_GAP_MAX_M, rows.gapM));
-  const stepEast = object.width.metres + gap;
-  const stepNorth = object.depth.metres + gap;
+  const box = {
+    at: object.at,
+    halfWidth: object.width.metres / 2,
+    halfDepth: object.depth.metres / 2,
+    turnDeg: object.turnDeg,
+  };
+  // A box that stands aslant to its rows reaches farther along them than its own side.
+  const { across, along } = objectAxes(turnDeg);
+  const round = objectShapeOf(object) === 'round';
+  const stepEast = (round ? object.width.metres : 2 * objectReach(box, across)) + gap;
+  const stepNorth = (round ? object.depth.metres : 2 * objectReach(box, along)) + gap;
   const copies: SiteObject[] = [];
-  for (let row = 0; row < down; row += 1) {
-    for (let col = 0; col < across; col += 1) {
+  for (let row = 0; row < heldTo(rows.down); row += 1) {
+    for (let col = 0; col < heldTo(rows.across); col += 1) {
       if (row === 0 && col === 0) continue;
-      const id = ids[copies.length];
-      if (id === undefined) return copies;
-      copies.push(copyAt(object, id, along(object, col * stepEast, -row * stepNorth)));
+      const step = [right * col * stepEast, up * row * stepNorth] as const;
+      const at = besideThing({ at: object.at, turnDeg }, ...step);
+      copies.push(copyAt(object, `ghost:${copies.length}`, at));
     }
   }
   return copies;
 }
 
-/**
- * The copies rows would make, less each whose spot a thing of the same kind already holds: Rows
- * opened again over a grid it placed offers only what is new, never a second copy on a first.
- */
-export function rowsUntaken(
-  copies: readonly SiteObject[],
-  things: readonly SiteObject[],
-): SiteObject[] {
-  return copies.filter(
-    (copy) =>
-      !things.some(
-        (thing) =>
-          thing.kind === copy.kind &&
-          Math.hypot(thing.at.east - copy.at.east, thing.at.north - copy.at.north) <
-            Math.min(copy.width.metres, copy.depth.metres) / 2,
-      ),
-  );
-}
-
-/** How many copies rows make. */
-export const rowsCount = (rows: ObjectRows) =>
-  Math.max(1, Math.min(OBJECT_ROWS_MAX, Math.round(rows.across))) *
-    Math.max(1, Math.min(OBJECT_ROWS_MAX, Math.round(rows.down))) -
-  1;
-
-/** The roof's middle line nearest a tap: through the roof's middle, along the side nearest the tap. */
-function middleLine(corners: readonly GroundPoint[], tap: GroundPoint) {
-  const middle = {
-    east: corners.reduce((sum, c) => sum + c.east, 0) / corners.length,
-    north: corners.reduce((sum, c) => sum + c.north, 0) / corners.length,
-  };
-  let best = { far: Number.POSITIVE_INFINITY, e: 1, n: 0 };
-  corners.forEach((a, i) => {
-    const b = corners[(i + 1) % corners.length] as GroundPoint;
-    const e = b.east - a.east;
-    const n = b.north - a.north;
-    const length = Math.hypot(e, n) || 1;
-    const t = Math.max(
-      0,
-      Math.min(1, ((tap.east - a.east) * e + (tap.north - a.north) * n) / (length * length)),
-    );
-    const far = Math.hypot(tap.east - (a.east + t * e), tap.north - (a.north + t * n));
-    if (far < best.far) best = { far, e: e / length, n: n / length };
-  });
-  return { middle, e: best.e, n: best.n };
+/** What rows come to: the copies that have room, and how many of the rest have none or stand there already. */
+export interface RowsFit {
+  readonly copies: readonly SiteObject[];
+  readonly noRoom: number;
+  readonly filled: number;
 }
 
 /**
- * The thing's mirror across the roof's middle line, along the side nearest the tap: a new thing,
- * turned the mirror way.
+ * Rows of a thing on its roof (`null` on the ground), each copy where it has room. Of the four ways they
+ * can run from the thing, the one with the most room, so a thing in a corner still gets its rows. A spot
+ * a thing of its kind already holds counts as filled: Rows opened again over a grid offers what is new.
  */
-export function mirroredOf(
+export function rowsFitting(
   object: SiteObject,
-  corners: readonly GroundPoint[],
-  tap: GroundPoint,
-  id: string,
-): SiteObject {
-  const { middle, e, n } = middleLine(corners, tap);
-  const de = object.at.east - middle.east;
-  const dn = object.at.north - middle.north;
-  const dot = de * e + dn * n;
-  // Reflect across the line through the middle along (e, n).
-  const at = { east: middle.east + 2 * dot * e - de, north: middle.north + 2 * dot * n - dn };
-  const lineDeg = (Math.atan2(e, n) * 180) / Math.PI;
-  const turned = 2 * lineDeg - object.turnDeg;
-  const turnDeg = ((((turned + 180) % 360) + 360) % 360) - 180;
-  return { ...copyAt(object, id, at), turnDeg: turnDeg === -180 ? 180 : turnDeg };
+  rows: ObjectRows,
+  site: {
+    readonly roof: readonly GroundPoint[] | null;
+    readonly things: readonly SiteObject[];
+    readonly roomFor: RoomFor;
+  },
+): RowsFit {
+  const near = Math.min(object.width.metres, object.depth.metres) / 2;
+  const alike = site.things.filter((thing) => thing.kind === object.kind);
+  const isFilled = ({ at }: SiteObject) =>
+    alike.some((thing) => Math.hypot(thing.at.east - at.east, thing.at.north - at.north) < near);
+  const turnDeg = rowsTurnOf(object, site.roof);
+  let best: RowsFit | null = null;
+  for (const way of ROWS_WAYS) {
+    const asked = rowsAsked(object, rows, turnDeg, way);
+    const free = asked.filter((copy) => !isFilled(copy));
+    const copies = free.filter((copy) => site.roomFor(copy) === null);
+    const fit = { copies, noRoom: free.length - copies.length, filled: asked.length - free.length };
+    if (best === null || fit.noRoom < best.noRoom) best = fit;
+    if (best.noRoom === 0) break;
+  }
+  return best ?? { copies: [], noRoom: 0, filled: 0 };
 }
+
+/** How many steps out from a thing its copy looks for room, on each of its four sides. */
+const COPY_STEPS = 6;
+
+/**
+ * A copy beside a thing, `gapM` clear of it: to its right, else its left, in front or behind, the nearest
+ * with room; `null` with none.
+ */
+export function copyBeside(
+  object: SiteObject,
+  id: string,
+  gapM: number,
+  roomFor: RoomFor,
+): SiteObject | null {
+  const east = object.width.metres + gapM;
+  const north = object.depth.metres + gapM;
+  const beside = (right: number, away: number) =>
+    copyAt(object, id, besideThing(object, right * east, away * north));
+  for (let step = 1; step <= COPY_STEPS; step += 1) {
+    const four = [beside(step, 0), beside(-step, 0), beside(0, -step), beside(0, step)];
+    const free = four.find((copy) => roomFor(copy) === null);
+    if (free !== undefined) return free;
+  }
+  return null;
+}
+
+/** A line's way, in radians from east; a line has no direction, so a side and its opposite share one. */
+const wayOfLine = (from: GroundPoint, to: GroundPoint): number =>
+  (Math.atan2(to.north - from.north, to.east - from.east) + Math.PI) % Math.PI;
 
 /** Two ways closer than this, in radians, are one way: a rectangle has two middle lines, not four. */
 const SAME_WAY_RAD = 0.02;
+
+function waysApart(one: number, other: number): number {
+  const apart = Math.abs(one - other);
+  return Math.min(apart, Math.PI - apart);
+}
 
 /**
  * The middle lines Mirror reflects across on a roof, drawn while it waits for a tap: one through the
  * roof's middle along each way its sides run, from end to end of the roof.
  */
 export function mirrorLinesOf(corners: readonly GroundPoint[]): GuideSpan[] {
-  const middle = {
-    east: corners.reduce((sum, c) => sum + c.east, 0) / corners.length,
-    north: corners.reduce((sum, c) => sum + c.north, 0) / corners.length,
-  };
-  const ways: number[] = [];
+  const middle = roofMiddle(corners);
   const lines: GuideSpan[] = [];
   corners.forEach((a, i) => {
     const b = corners[(i + 1) % corners.length] as GroundPoint;
-    const e = b.east - a.east;
-    const n = b.north - a.north;
-    const length = Math.hypot(e, n);
+    const length = Math.hypot(b.east - a.east, b.north - a.north);
     if (length === 0) return;
-    // A line has no direction: a side and its opposite run the same way.
-    const way = (Math.atan2(n, e) + Math.PI) % Math.PI;
-    const seen = ways.some((w) => {
-      const apart = Math.abs(w - way);
-      return Math.min(apart, Math.PI - apart) < SAME_WAY_RAD;
-    });
-    if (seen) return;
-    ways.push(way);
-    const ue = e / length;
-    const un = n / length;
+    const way = wayOfLine(a, b);
+    if (lines.some((line) => waysApart(wayOfLine(line.from, line.to), way) < SAME_WAY_RAD)) return;
+    const ue = (b.east - a.east) / length;
+    const un = (b.north - a.north) / length;
     const reach = corners.map((c) => (c.east - middle.east) * ue + (c.north - middle.north) * un);
     const from = Math.min(...reach);
     const to = Math.max(...reach);
@@ -167,20 +196,55 @@ export function mirrorLinesOf(corners: readonly GroundPoint[]): GuideSpan[] {
   return lines;
 }
 
-/** Why Mirror refused a tap: its copy would stand off the thing's roof, or on a roof from the ground. */
-export type MirrorRefusal = 'off_roof' | 'on_roof';
+/**
+ * The drawn middle line a tap means: the line it is nearest to, or the one that runs along the roof's
+ * side it is nearest to. A line wins over a side as near.
+ */
+function mirrorLineAt(corners: readonly GroundPoint[], tap: GroundPoint): GuideSpan | null {
+  const lines = mirrorLinesOf(corners);
+  const own = lines.map((line) => ({ far: distanceToSegment(tap, line.from, line.to), line }));
+  const bySide = corners.flatMap((a, i) => {
+    const b = corners[(i + 1) % corners.length] as GroundPoint;
+    const way = wayOfLine(a, b);
+    const line = lines.find((l) => waysApart(wayOfLine(l.from, l.to), way) < SAME_WAY_RAD);
+    return line === undefined ? [] : [{ far: distanceToSegment(tap, a, b), line }];
+  });
+  const [first, ...rest] = [...own, ...bySide];
+  if (first === undefined) return null;
+  return rest.reduce((near, next) => (next.far < near.far ? next : near), first).line;
+}
 
 /**
- * Why a mirror copy cannot stand where it would land, or `null` when it can: a thing on a roof
- * mirrors onto the same roof, and a thing on the ground onto the ground.
+ * The thing's mirror across the roof's middle line a tap means: a new thing, turned the mirror way;
+ * `null` on a roof with no line.
  */
-export function mirrorRefusalOf(
-  copy: SiteObject,
-  onRoof: readonly GroundPoint[] | null,
-  roofs: readonly (readonly GroundPoint[])[],
-): MirrorRefusal | null {
-  if (onRoof !== null) return pointInside(copy.at, onRoof) ? null : 'off_roof';
-  return roofs.some((corners) => pointInside(copy.at, corners)) ? 'on_roof' : null;
+export function mirroredOf(
+  object: SiteObject,
+  corners: readonly GroundPoint[],
+  tap: GroundPoint,
+  id: string,
+): SiteObject | null {
+  const line = mirrorLineAt(corners, tap);
+  if (line === null) return null;
+  const long = Math.hypot(line.to.east - line.from.east, line.to.north - line.from.north) || 1;
+  const e = (line.to.east - line.from.east) / long;
+  const n = (line.to.north - line.from.north) / long;
+  const across = (p: GroundPoint): GroundPoint => {
+    const de = p.east - line.from.east;
+    const dn = p.north - line.from.north;
+    const dot = de * e + dn * n;
+    return { east: line.from.east + 2 * dot * e - de, north: line.from.north + 2 * dot * n - dn };
+  };
+  const lineDeg = (Math.atan2(e, n) * 180) / Math.PI;
+  const turned = 2 * lineDeg - object.turnDeg;
+  const turnDeg = ((((turned + 180) % 360) + 360) % 360) - 180;
+  const { outline } = object;
+  return {
+    ...copyAt(object, id, across(object.at)),
+    // A mirror turns an outline the other way round: read backwards, it runs as it did.
+    ...(outline === undefined ? {} : { outline: [...outline].reverse().map(across) }),
+    turnDeg: turnDeg === -180 ? 180 : turnDeg,
+  };
 }
 
 /**

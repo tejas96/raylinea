@@ -1,7 +1,7 @@
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { type DraftTap, draftClosesAt, draftTap } from './roof-draw';
-import { thingOf } from './roof-drawn-from';
+import { drawnAnew } from './roof-drawn-from';
 import { cornerOffRoof, handFacesKept, handFaceTargets } from './roof-hand-faces';
 import { lineAt } from './roof-lines';
 import { roofPickedAt } from './roof-pick';
@@ -88,7 +88,9 @@ function withLinesOf(document: StudioDocument, targets: SnapTargets): SnapTarget
 /** A shape begun anew is the person's own, no longer the thing's it was drawn from. */
 function withoutThingAnew(state: Drawing): Drawing {
   const { from, ...own } = state;
-  return state.corners.length === 0 && thingOf(from) !== undefined ? own : state;
+  if (state.corners.length > 0 || from === undefined) return state;
+  const left = drawnAnew(from);
+  return left === undefined ? own : { ...own, from: left };
 }
 
 /** A face's corner stays on its roof: one tapped off it is refused where it falls. */

@@ -1,5 +1,5 @@
 'use client';
-import type { EngineerLooked, StudioScreen } from '@raylinea/data/react';
+import { type EngineerLooked, roofsTopM, type StudioScreen } from '@raylinea/data/react';
 import { useState } from 'react';
 import type { GroundBox } from '../components/camera-poses';
 import type { SteelSplitFrame } from './use-steel-split-frame';
@@ -47,7 +47,7 @@ function frameOf(studio: StudioScreen, looked: EngineerLooked): SteelSplitFrame 
   }
   const corners = studio.shown?.roofs.flatMap((roof) => roof.corners) ?? [];
   const box = boxOf(corners, 0);
-  return box === null ? null : { ask, box, upM: Math.max(0, ...levels.map((one) => one.topM)) };
+  return box === null ? null : { ask, box, upM: roofsTopM(studio.scene) };
 }
 
 /**

@@ -94,21 +94,6 @@
   white-space: nowrap;
 }
 
-.hg-studio-object-count {
-  display: flex;
-  align-items: center;
-}
-
-.hg-studio-object-count-value {
-  min-inline-size: var(--sp-6);
-  font-family: var(--font-mono);
-  text-align: center;
-}
-
-.hg-studio-object-gap {
-  inline-size: calc(var(--sp-24) * 2);
-}
-
 /* A tank's Stands on, over its numbers: the choice across the sheet, a row as the others are. */
 .hg-studio-object-type {
   padding: var(--sp-1) var(--sp-1) var(--sp-3);
@@ -131,16 +116,13 @@
   padding: var(--sp-2) var(--sp-1);
 }
 
-/* The Sun label on the picked thing (frame 14). */
+/* What the picked thing takes of the sun (frame 14): the last line of its bar, under the acts. */
 .hg-studio-object-sun {
-  display: inline-flex;
-  transform: translate(-50%, calc(-100% - var(--sp-6)));
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
   color: var(--text-primary);
-  white-space: nowrap;
+  text-align: center;
 }
 
 /* The Objects layer over the map (owner 2026-12-05): each thing's tag in the top view, the picked
@@ -207,16 +189,23 @@
 /* The picked thing's bar beside it: glass, and its presses its own. */
 .hg-studio-object-float {
   max-inline-size: calc(100% - 2 * var(--sp-2));
+  display: flex;
+  flex-direction: column;
   padding: var(--sp-1);
   border-radius: var(--r-pill);
   pointer-events: auto;
+}
+
+/* Two lines are a rounded card, not a pill. */
+.hg-studio-object-float:has(> .hg-studio-object-bar + .hg-studio-object-sun) {
+  border-radius: var(--r-lg);
 }
 
 /* On a phone a pill or the sheet at the foot stands alone there: the tools step aside until it goes
    (a picked thing's bar stands beside the thing, so they stay); the + list leaves the top of the
    model in view. */
 @media (width < 968px) {
-  .hg-studio:has(.hg-studio-object-sheet) .hg-studio-bar {
+  .hg-studio:has(.hg-studio-object-sheet) .hg-studio-bar:not([data-kind="note"]) {
     visibility: hidden;
   }
 
@@ -228,8 +217,7 @@
     visibility: hidden;
   }
 
-  /* The picked thing's six acts fill a phone's width (frame 10): its name and size move to a row
-     of their own above them. */
+  /* On a phone the acts wrap, and the name and size take a row of their own above them. */
   .hg-studio-object-bar[data-acts] {
     flex-wrap: wrap;
     justify-content: center;

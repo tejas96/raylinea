@@ -77,7 +77,7 @@ export function StudioPlanRow({
         disabled={!editable}
         onClick={() => ownMoves.lockPlan(!locked)}
       >
-        <ShellGlyph name="lock" size="md" />
+        <ShellGlyph name={locked ? 'lock' : 'lock-open'} size="md" />
       </IconButton>
     </div>
   );

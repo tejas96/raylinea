@@ -68,6 +68,35 @@ export const ringSides = (corners: readonly GroundPoint[]): readonly ObjectSide[
   corners.map((from, i) => ({ from, to: cornerAfter(corners, i) }));
 
 /**
+ * The outline of a roof's top as it is drawn: each flat part's, or a sloped roof's eaves. The walls under
+ * a sloped roof stand in from its eaves, out of sight, so nothing on it is measured to them.
+ */
+function topsOf(scene: RoofScene, roof: number): readonly (readonly GroundPoint[])[] {
+  const flat = scene.prisms.filter((prism) => prism.roof === roof && prism.top === 'roof');
+  if (flat.length > 0) return flat.map((prism) => prism.outer);
+  return [(scene.levels[roof]?.rim ?? []).flatMap(([corner]) => corner ?? [])];
+}
+
+/**
+ * What a thing on `roof` measures to, is pulled to and stops at: the edges of the top it stands on, what
+ * is cut out of that top, each step up or down in it, and both faces of its parapets.
+ */
+export function sidesOnRoof(scene: RoofScene, roof: number): readonly ObjectSide[] {
+  const rings = scene.prisms
+    .filter((prism) => prism.roof === roof)
+    .flatMap(({ part, top, outer, holes }) =>
+      part === 'parapet' ? [outer, ...holes] : top === 'roof' ? holes : [],
+    );
+  const cuts = scene.faces
+    .filter((face) => face.roof === roof)
+    .flatMap(({ corners, edges, holes }) => [
+      ...ringSides(corners).filter((_, i) => edges[i] === 'wall'),
+      ...holes.flatMap(ringSides),
+    ]);
+  return [...topsOf(scene, roof), ...rings].flatMap(ringSides).concat(cuts);
+}
+
+/**
  * The foot of the square from `p` to a side; `null` where it falls past the side's ends, or the side is
  * a point.
  */
@@ -189,10 +218,9 @@ function pastSide(side: ObjectSide, at: GroundPoint) {
  * roof's room and not the wall's thickness; any other spot as it is.
  */
 export function offParapets(scene: RoofScene, roof: number, spot: GroundPoint): GroundPoint {
-  const own = scene.prisms.filter((prism) => prism.roof === roof);
-  const walls = own.filter((prism) => prism.part === 'parapet');
-  const decks = own.filter((prism) => prism.part === 'body');
-  const onDeck = (at: GroundPoint) => decks.some((deck) => pointInside(at, deck.outer));
+  const walls = scene.prisms.filter((prism) => prism.roof === roof && prism.part === 'parapet');
+  const decks = topsOf(scene, roof);
+  const onDeck = (at: GroundPoint) => decks.some((deck) => pointInside(at, deck));
   let at = spot;
   for (let crossed = 0; crossed < WALLS_CROSSED_MAX; crossed++) {
     const wall = walls.find((each) => pointInside(at, each.outer));

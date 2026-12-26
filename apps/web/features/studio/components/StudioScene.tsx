@@ -58,7 +58,7 @@ export interface StudioSceneProps {
   /** The scene's light (`SceneLightView`): where it comes from, how strong, how warm. */
   light: SceneLightView;
   palette: ThemePalette;
-  /** What stands on and round the roof, and the picked thing's Sun label. */
+  /** What stands on and round the roof. */
   objects: ObjectsInScene;
   /** The design's panels, placed and offered, and the steel under them. */
   panels: PanelsInScene;
@@ -188,7 +188,7 @@ export function StudioScene({
   const { stage } = sky;
   // The colour the stage is made with; from then on it is set in place.
   const [stageStart] = useState(stage);
-  const sunPath = useSunPath(fit, sunSky, rigFit);
+  const sunPath = useSunPath(fit, sunSky, rigFit, roofScene);
   // The same room while the picture, its stretch and the scan's ground stay.
   const { sharpness, clear, room } = useSceneGround(picture, pictureScale, designScale, lidar);
   const shadowRoom = useShadowBox(roofScene, designScale, lidar.ground);
@@ -295,11 +295,11 @@ export function StudioScene({
                 <StudioObjects
                   things={objects.shown}
                   palette={palette}
-                  sunLabel={objects.sunLabel}
                   lengths={objects.lengths}
                   openLength={objects.openLength}
                   guides={objects.guides}
                   guidesUpM={objects.guidesUpM}
+                  layer={objects.layer}
                   moving={look.motion && detail.rested && !still}
                   skyShare={light.sky}
                 />

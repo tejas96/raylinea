@@ -9,7 +9,7 @@ import type {
 import type { GroundPoint, GuideSpan } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, useFormat } from '@raylinea/ui';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, type RefObject, useMemo, useState } from 'react';
 import { type ObjectsOverlayNodes, objectsOverlayNodes } from './objects-overlay-nodes';
 
 /** One note as the foot's bar takes it (`StudioBarViews.tsx`'s candidate). */
@@ -20,6 +20,8 @@ export interface ObjectsNoteCandidate {
   readonly chips?: ReactNode;
   readonly onClose?: () => void;
   readonly fades?: boolean;
+  /** It says why an act just pressed did nothing: over the pill or the sheet in hand, before a warning. */
+  readonly answers?: boolean;
 }
 
 /**
@@ -64,6 +66,12 @@ const flatRow = (studio: SteadyStudio, words: StudioCanvasWords) => (
     {oldPanelsChip(studio, words)}
   </span>
 );
+
+/** A note that says why the act just pressed did nothing. */
+const refused = (moves: SteadyStudio['objects']['moves']) => ({
+  answers: true,
+  onClose: moves.closeNote,
+});
 
 /**
  * The Objects step's one note at the foot (frames 1, 3, 5, 17, 18): what was found,
@@ -152,18 +160,20 @@ export function objectsCandidate(
         fades: false,
         onClose: moves.closeNote,
       };
+    case 'locked':
+      return { ...refused(moves), tone: 'info', line: words.objectLockedHeld };
+    case 'no_copy':
+      return { ...refused(moves), tone: 'info', line: words.objectsCopyNoRoom };
     case 'full':
-      return { tone: 'warning', line: words.objectsFull, onClose: moves.closeNote };
+      return { ...refused(moves), tone: 'warning', line: words.objectsFull };
     case 'placing':
       return null;
   }
 }
 
-/** What the scene draws of the Objects step: its things, and the picked thing's Sun label. */
+/** What the scene draws of the Objects step: its things, and the marks round the one in hand. */
 export interface ObjectsInScene {
   readonly shown: readonly ObjectShown[];
-  /** With the Sun on, the share of its roof's yearly sun the picked thing takes (frame 14). */
-  readonly sunLabel: TranslatedText | null;
   /** The lengths to the two nearest sides of the thing in hand, each with its words. */
   readonly lengths: readonly ObjectLengthInScene[];
   /** A tap on a length opens its box; `null` for a reader and while a drag holds the thing. */
@@ -171,6 +181,8 @@ export interface ObjectsInScene {
   /** The walls and edges the thing in hand is pulled flush to, and the height they are drawn at. */
   readonly guides: readonly GuideSpan[];
   readonly guidesUpM: number;
+  /** The page's layer over the roof's own lines, which the lengths are written into. */
+  readonly layer: RefObject<HTMLDivElement | null>;
   /** The top view: every thing lies flat on the plan, a 2D shape as in Reslink, never a model. */
   readonly flat: boolean;
   /** The picked thing's turn knob shows: the top view, for a person who may change the design. */
@@ -188,27 +200,15 @@ export interface ObjectLengthInScene extends ObjectLengthShown {
   readonly label: TranslatedText;
 }
 
-const PERCENT = 100;
-
-/** A share as a whole percent, a figure and its sign; a share under half a percent says so. */
-const percentOf = (share: number) =>
-  share > 0 && share * PERCENT < 1 / 2 ? '<1%' : `${Math.round(share * PERCENT)}%`;
-
 export function useObjectsInScene(
   studio: Pick<StudioScreen, 'objects' | 'objectsDrawn' | 'units' | 'editing' | 'view'>,
   words: StudioCanvasWords,
+  layer: ObjectsInScene['layer'],
 ): ObjectsInScene {
   const format = useFormat();
-  const { sunShare, picked, moves } = studio.objects;
+  const { picked, moves } = studio.objects;
   const { shown, lengths, guides, wires } = studio.objectsDrawn;
   const { units } = studio;
-  // Turned to cast no shadow, the label says what the roof gains (frame 15).
-  const sunLabel =
-    sunShare === null
-      ? null
-      : picked?.castsShadow === false
-        ? words.objectSunGained(percentOf(sunShare))
-        : words.objectSunShare(percentOf(sunShare));
   // A reader's lengths are only read, and a reader turns nothing.
   const editable = studio.editing.kind === 'editor';
   // A locked thing's gaps are read, never typed: it stays put.
@@ -223,7 +223,6 @@ export function useObjectsInScene(
     const laid = flat ? shown.map((thing) => ({ ...thing, footM: 0 })) : shown;
     return {
       shown: laid,
-      sunLabel,
       lengths: lengths.map((length) => {
         const text = format.roofLength(length.metres, units, false);
         const upM = flat ? 0 : length.upM;
@@ -232,6 +231,7 @@ export function useObjectsInScene(
       openLength,
       guides,
       guidesUpM,
+      layer,
       flat,
       turns: flat && editable,
       nodes,
@@ -240,7 +240,6 @@ export function useObjectsInScene(
   }, [
     wires,
     shown,
-    sunLabel,
     lengths,
     format,
     units,
@@ -248,6 +247,7 @@ export function useObjectsInScene(
     openLength,
     guides,
     guidesUpM,
+    layer,
     flat,
     editable,
     nodes,

@@ -15,8 +15,6 @@ import type { ToRoof } from './objects-screen-view';
 export interface KindsContext {
   readonly state: ObjectsStepState;
   readonly dispatch: (event: ObjectsStepEvent) => void;
-  /** Lets go of the glass copies Rows, Mirror or Best spot showed. */
-  readonly clearPreview: () => void;
   /** Lets go of where a copy waited for a tap. */
   readonly clearHover: () => void;
   readonly toRoof: ToRoof;
@@ -42,7 +40,6 @@ export function kindsMoves(context: KindsContext) {
   };
   return {
     openKinds: () => {
-      context.clearPreview();
       dispatch({ type: 'open_kinds' });
     },
     changeKind: () => dispatch({ type: 'open_kinds', change: true }),

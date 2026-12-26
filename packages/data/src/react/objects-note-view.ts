@@ -31,6 +31,10 @@ export type ObjectsNote =
   | ({ readonly kind: 'no_height_data' } & FlatAsked)
   /** A kind is picked: the next tap places it. */
   | { readonly kind: 'placing'; readonly what: ObjectKind }
+  /** The thing dragged is locked: it stayed. */
+  | { readonly kind: 'locked' }
+  /** Copy: no place beside the thing has room for one. */
+  | { readonly kind: 'no_copy' }
   /** The design holds all it can: the add was refused. */
   | { readonly kind: 'full' };
 
