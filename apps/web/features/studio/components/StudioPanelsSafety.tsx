@@ -130,7 +130,7 @@ export function StudioPanelsSafety({ safety, ...facts }: SafetyFacts & { safety:
             key={kind}
             name={panel.safetyName(kind)}
             count={counts[kind]}
-            onPress={() => safetyMoves.drawSafety(kind)}
+            onPress={() => safetyMoves.drawSafety({ what: kind })}
           >
             {ART[kind]}
           </StudioArtTile>
@@ -208,15 +208,14 @@ export function StudioPanelsItem({ item, ...facts }: SafetyFacts & { item: Safet
   const { safetyMoves, moves, words, units, footRef } = facts;
   const format = useFormat();
   const { panel } = words;
-  const { height, metres, areaM2, overM } = item;
-  const lower = overM !== null && overM < 0;
+  const { height, metres, areaM2, over } = item;
   const said =
     metres !== null
       ? panel.safetyLong(format.roofLength(metres, units, false))
       : areaM2 !== null
         ? format.area(areaM2, units)
-        : overM !== null
-          ? words.steel.rows.act.rodOver(format.steelLength(Math.abs(overM), units), lower)
+        : over !== null
+          ? words.steel.rows.act.rodOver(format.steelLength(Math.abs(over.m), units), over.low)
           : null;
   return (
     <section
@@ -229,7 +228,7 @@ export function StudioPanelsItem({ item, ...facts }: SafetyFacts & { item: Safet
         <span className="hg-panels-names">
           <span className="hg-panels-title">{panel.safetyName(item.item.kind)}</span>
           {said === null ? null : (
-            <span className="hg-panels-line" data-warn={lower}>
+            <span className="hg-panels-line" data-warn={over?.low === true}>
               {said}
             </span>
           )}

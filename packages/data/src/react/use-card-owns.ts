@@ -1,18 +1,20 @@
 'use client';
-import type {
-  CardFrame,
-  CodeWindRange,
-  EdgeStripRule,
-  RoofFacts,
-  RoofLineKey,
-  RoofScene,
-  StudioDocument,
-  StudioSteel,
+import {
+  type CardFrame,
+  type CodeWindRange,
+  landNamesOf,
+  type RoofFacts,
+  type RoofLineKey,
+  type RoofScene,
+  type SteelMarketFacts,
+  type StudioDocument,
+  type StudioSteel,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
 import { type CardOwnShown, ownKey, ownShownOf, picksWithOwns } from './steel-card-owns';
 import { roofHereOf } from './steel-roof-here';
 import type { SteelCardOffered } from './use-steel-card';
+import type { StepSteels } from './use-steel-made';
 
 /** What the card's view reads of the company frames: the picks as made, each tile, each line's pick. */
 export interface CardOwnsShown {
@@ -32,20 +34,27 @@ export function useCardOwns(input: {
   readonly picks: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly scene: RoofScene;
   readonly facts: RoofFacts;
-  /** The market's edge strip; absent or `null`: its code names none. */
-  readonly rule: EdgeStripRule | null | undefined;
+  /** The market's edge strip and its land classes: a limit is judged by them. */
+  readonly steelFacts: Pick<SteelMarketFacts, 'edgeStrip' | 'land'>;
   readonly codeWind: CodeWindRange | null;
+  /** Each steel as made, by key: its gaps between legs are the built ones. */
+  readonly answers: StepSteels['answers'];
 }): CardOwnsShown {
-  const { document, offered, picks, scene, facts, rule, codeWind } = input;
+  const { document, offered, picks, scene, facts, steelFacts, codeWind, answers } = input;
   const { owns, owned, offers } = offered;
   const shown = useMemo(() => {
     if (document === null || owns.length === 0) return [];
-    const hereOf = (steel: StudioSteel) =>
-      roofHereOf({ document: { ...document, steel }, scene, facts, rule: rule ?? null, codeWind });
-    return owns.map((each) =>
-      ownShownOf(each, hereOf, offers?.get(ownKey(each.line.key, each.own.id))),
-    );
-  }, [document, owns, offers, scene, facts, rule, codeWind]);
+    const read = { scene, facts, rule: steelFacts.edgeStrip ?? null, codeWind };
+    const land = landNamesOf(steelFacts);
+    return owns.map((each) => {
+      const key = ownKey(each.line.key, each.own.id);
+      const answer = answers.get(key);
+      const made = answer === undefined || answer === 'failed' ? null : answer.made;
+      const hereOf = (steel: StudioSteel) =>
+        roofHereOf({ ...read, document: { ...document, steel }, made });
+      return ownShownOf(each, hereOf, offers?.get(key), land);
+    });
+  }, [document, owns, offers, answers, scene, facts, steelFacts, codeWind]);
   const made = useMemo(() => picksWithOwns(picks, owned), [picks, owned]);
   const ownPicked = useMemo(
     () => Object.fromEntries(owned.map((each) => [each.line.key, each.own.id])),

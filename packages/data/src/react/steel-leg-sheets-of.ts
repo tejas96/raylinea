@@ -38,8 +38,9 @@ import type {
   SteelShapeSheet,
   SteelSizeOffer,
 } from './steel-legs-view';
+import { rowNameOf } from './steel-number-of';
 import { steelPartAt } from './steel-pick';
-import { rowNameOf, scopesOn } from './steel-rows-of';
+import { scopesOn } from './steel-rows-of';
 
 /**
  * The picked leg's two sheets as the step shows them: the sections the

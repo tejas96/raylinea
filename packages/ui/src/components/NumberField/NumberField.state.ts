@@ -98,6 +98,8 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   /* The text the field showed as it was focused: left as it was, nothing is sent — a figure shown
      to its `precision` (406) must not replace the exact one it stands for (405.528). */
   const shownAtFocus = useRef<string | null>(null);
+  /* The figure the field held as it was focused, or as last kept: a refused draft gives it back. */
+  const heldAtFocus = useRef(value);
 
   /* A figure past the whole digits has lost digits as a number: the draft keeps what was pasted. */
   const pastLimit = (figure: number | undefined) =>
@@ -158,6 +160,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     setRefusal(null);
     // A new figure is kept: the one the field was focused with, typed again, is a change too.
     shownAtFocus.current = null;
+    heldAtFocus.current = outcome.value;
     if (!pastLimit(outcome.value)) setDraft(plainText(outcome.value));
     setCorrection(outcome.correction);
     sentText.current = plainText(outcome.value);
@@ -169,6 +172,23 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     if (focused.current) commit();
   });
 
+  /** What a caller that hears each keystroke is told of the draft just typed. */
+  const hear = (next: string) => {
+    /* An emptied box is reported too: on touch *Save* does not leave the field, and the last digit
+       must never stand in for a figure taken away. */
+    if (next.trim() === '' && value !== undefined && opts.onClear !== undefined) {
+      opts.onClear();
+      return;
+    }
+    const outcome = commitDraft({ ...opts, draft: next });
+    if (outcome.kind === 'accept' && outcome.value !== value) onCommit?.(outcome.value);
+    /* A figure the field refuses gives back the one before it: its first digits, heard on the way
+       ("3" of "35" where 30 is the most), must never stand in for it either. */
+    if (outcome.kind !== 'refuse' || value === heldAtFocus.current) return;
+    if (heldAtFocus.current === undefined) opts.onClear?.();
+    else onCommit?.(heldAtFocus.current);
+  };
+
   const type = (typed: string) => {
     const previous = latestDraft.current;
     const edited = typedFigureOf(typed);
@@ -178,15 +198,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
         : draftWithinWholeDigits(previous, edited, opts.wholeDigits);
     if (next === previous) return;
     setDraft(next);
-    if (opts.commits !== 'as-typed') return;
-    /* An emptied box is reported too: on touch *Save* does not leave the field, and the last digit
-       must never stand in for a figure taken away. */
-    if (next.trim() === '' && value !== undefined && opts.onClear !== undefined) {
-      opts.onClear();
-      return;
-    }
-    const outcome = commitDraft({ ...opts, draft: next });
-    if (outcome.kind === 'accept' && outcome.value !== value) onCommit?.(outcome.value);
+    if (opts.commits === 'as-typed') hear(next);
   };
 
   const nudge = (direction: 1 | -1) => {
@@ -198,6 +210,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     }
     const next = nudgeValue({ ...opts, draft, direction });
     shownAtFocus.current = null;
+    heldAtFocus.current = next;
     setDraft(plainText(next));
     clearNotes();
     onCommit?.(next);
@@ -216,6 +229,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
       clearNotes();
       const shown = plainText(value);
       shownAtFocus.current = shown;
+      heldAtFocus.current = value;
       const typed = typedFirst.current;
       typedFirst.current = undefined;
       setDraft(typed ?? shown);

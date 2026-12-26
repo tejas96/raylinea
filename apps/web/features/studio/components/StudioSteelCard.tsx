@@ -25,6 +25,7 @@ import { roofsWord, StudioSteelLines, StudioSteelNone } from './StudioSteelLines
 import { Working } from './StudioSteelTile';
 import { StudioSteelTiles } from './StudioSteelTiles';
 import { StudioSteelTurn } from './StudioSteelTurn';
+import { codeShort } from './steel-code-short';
 import { useNoteLine, useNoteWhy } from './steel-note-line';
 import { yesWord } from './steel-yes-word';
 import { codeWindFigures } from './weather-units';
@@ -103,8 +104,7 @@ function SourceLine({ card, words, phone }: Pick<CardFacts, 'card' | 'words' | '
   }
   const wind = card.codeWind === null ? null : codeWindFigures(format, card.codeWind);
   // A phone says the code by its first word (MNRE), the laptop by its whole name.
-  const code =
-    card.code === null ? null : phone ? (card.code.split(' ')[0] ?? card.code) : card.code;
+  const code = card.code === null ? null : phone ? codeShort(card.code) : card.code;
   const storm = stormLineOf(card, words);
   return (
     <span className="hg-steel-source">

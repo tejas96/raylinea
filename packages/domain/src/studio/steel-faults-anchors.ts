@@ -1,6 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelFault } from './steel-faults-kinds';
-import { footDrills } from './steel-floor-asks';
+import { FOOT_REACHES, type FootReach, footDrills, footReachOf } from './steel-floor-asks';
 import {
   footAt,
   placeKeyOf,
@@ -20,22 +20,26 @@ import { anchorMostMmOf, slabCabledOn } from './steel-maker-leg-foot';
 
 /**
  * Where the checker finds a foot against its slab: drilled into one with cables
- * or hollows; a bolted foot's anchors reaching past the pack's share of the slab's thickness a person
- * gave, or nearer the slab's edge than the anchor's edge distance. Its own reading of the parts the
+ * or hollows; a bolted foot's anchors or a tied block's bars reaching past the pack's share of the slab's
+ * thickness a person gave, or anchors nearer the slab's edge than their edge distance. Its own reading of the parts the
  * maker made, by the maker's one rule for each figure (`anchorMostMmOf`, `toRing`), so its marks and the
  * maker's notes never differ.
  */
 
-/** A table's bolted feet, by their place (`placeKeyOf`), each with its anchors' depth, mm. */
-function boltedOf(made: SteelMade, row: SteelRowMade): Map<string, number> {
+/** A table's bolted feet, by their place (`placeKeyOf`), and how deep its anchors and its bars go into the slab, mm. */
+function intoSlabOf(made: SteelMade, row: SteelRowMade) {
   const { spots } = made;
-  const bolted = new Map<string, number>();
+  const bolted = new Set<string>();
+  const deepest: Record<FootReach, number> = { anchors: 0, bars: 0 };
   for (let i = row.spots[0]; i < row.spots[1]; i++) {
     if (spotKindOf(spots.kind[i] as number) !== 'plate') continue;
     const foot = footAt(made, spotFootKey(spots, i));
-    if (foot?.kind === 'bolt') bolted.set(placeKeyOf(spots, i), foot.anchorMm);
+    if (foot === undefined) continue;
+    const reach = footReachOf(foot);
+    if (reach !== null) deepest[reach.of] = Math.max(deepest[reach.of], reach.mm);
+    if (foot.kind === 'bolt') bolted.add(placeKeyOf(spots, i));
   }
-  return bolted;
+  return { bolted, deepest };
 }
 
 /** A bolted foot's place, and how near its nearest anchor stands to the roof's outline, mm. */
@@ -52,7 +56,7 @@ interface EdgeNear {
 function nearEdge(
   made: SteelMade,
   row: SteelRowMade,
-  bolted: ReadonlyMap<string, number>,
+  bolted: ReadonlySet<string>,
   { ring, leastMm }: { readonly ring: SteelRoofSite['ring']; readonly leastMm: number },
 ): Map<string, EdgeNear> {
   const { spots } = made;
@@ -97,12 +101,12 @@ export function anchorFaults(
     const feet = legs + hangers;
     if (feet > 0) out.push({ kind: 'slab_has', row: row.index, feet, cast: hangers === 0 });
   }
-  const bolted = boltedOf(made, row);
-  if (bolted.size === 0) return;
+  const { bolted, deepest } = intoSlabOf(made, row);
   const mostMm = anchorMostMmOf(roof, site.slabDepthShare);
-  const deepest = Math.max(...bolted.values());
-  if (mostMm !== null && deepest > mostMm)
-    out.push({ kind: 'anchor_deep', row: row.index, mm: deepest, mostMm });
+  if (mostMm !== null)
+    for (const of of FOOT_REACHES)
+      if (deepest[of] > mostMm)
+        out.push({ kind: 'anchor_deep', row: row.index, of, mm: deepest[of], mostMm });
   const leastMm = site.fixingSizes.anchorEdgeMm;
   const near = nearEdge(made, row, bolted, { ring: roof.ring, leastMm });
   for (const { line, end, mm } of near.values())

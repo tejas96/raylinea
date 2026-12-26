@@ -179,18 +179,18 @@
   }
 }
 
-/* *Lightest*, on one line. */
+/* *Lightest* and *Saved*: one line ends round, and two keep their words clear of the corners. */
 .hg-steel-tag {
   align-self: flex-start;
   margin-block-start: var(--sp-1);
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--accent);
   color: var(--text-inverse);
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
   line-height: 1.4;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 /* A section's end beside its name, in the steel's own colour. */

@@ -115,7 +115,3 @@ export function steelSplitAtJoint(
     moved.map((piece) => piece.id),
   );
 }
-
-/** How deep a slab bolt goes: its own length, at most this share of the slab. */
-export const boltDepthMm = (anchorMm: number, slabMm: number, share: number): number =>
-  Math.min(anchorMm, Math.round(slabMm * share));

@@ -4,6 +4,8 @@ import {
   lengthTyped,
   type MeasurementSystem,
   type ModelPoint,
+  type RodOver,
+  type SafetyAsked,
   type SafetyItem,
   type SafetyKind,
   type SightAt,
@@ -56,8 +58,8 @@ export interface SafetyItemView {
   /** How long a rail or a lifeline is. */
   readonly metres: number | null;
   readonly areaM2: number | null;
-  /** A rod: how far its top stands over the highest panel of its roof, below 0 when lower; `null`: none. */
-  readonly overM: number | null;
+  /** A rod's top against the panels of its roof: lower is said as a warning. */
+  readonly over: RodOver | null;
 }
 
 export interface SafetyMoves {
@@ -65,8 +67,8 @@ export interface SafetyMoves {
   readonly slideWay: (metres: number) => void;
   readonly keepWay: () => void;
   readonly setWay: (metres: number) => void;
-  /** A tile pressed: the roof waits for it. */
-  readonly drawSafety: (what: SafetyKind) => void;
+  /** A tile pressed: the roof waits for it. `back`: the Structure step asked, and gets the foot back. */
+  readonly drawSafety: (asked: SafetyAsked) => void;
   /** A rail along every edge where nothing stops a fall: of every roof, or of the ones named. */
   readonly railAll: (roofs?: readonly string[]) => void;
   /** A press on the model while a line or an area is drawn: `false` where it is not the drawing's. */

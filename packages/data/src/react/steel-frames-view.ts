@@ -6,6 +6,7 @@ import type {
   RoofHere,
   SteelFrameId,
   SteelLimits,
+  SteelMarketFacts,
   SteelReady,
 } from '@raylinea/domain';
 
@@ -81,6 +82,8 @@ export interface FramesScreen {
   readonly company: Read<readonly OwnFrameShown[]>;
   /** This roof's own facts; a design's frame starts its limits from its own. */
   readonly here: RoofHere;
+  /** The classes of land the market's wind code names, to pick from; `null`: none, so the land is typed. */
+  readonly land: SteelMarketFacts['land'];
   /** The reader may say who signed: `studio.approve_designs`. */
   readonly approver: boolean;
   readonly editable: boolean;

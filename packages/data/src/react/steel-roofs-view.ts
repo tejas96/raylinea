@@ -51,7 +51,8 @@ export interface SteelAskView {
   readonly ask: ReadyAsk;
   readonly line: RoofLineKey;
   readonly material: RoofMaterial;
-  readonly roof: RoofName | null;
+  /** The roofs the answer is said of; none in a design of one roof, or where the question is the panel's. */
+  readonly roofs: readonly RoofName[];
   /** What was said of the roof's floor so far. */
   readonly floor: SteelFloor | null;
   readonly starts: SteelAskStarts;
@@ -207,6 +208,8 @@ export interface SteelRoofMoves {
   readonly toPanels: () => void;
   /** *Move this row*: the same, with that panel row picked there. */
   readonly toRow: (row: string) => void;
+  /** With no lightning rod yet: the same, one waiting for its place there; *Done* leads back to it. */
+  readonly toRod: () => void;
   /**
    * *An engineer draws it* for rows no frame holds (plan edge 214): marks them, one Undo step; the yes
    * stops waiting on them. A row moved in Panels asks again.

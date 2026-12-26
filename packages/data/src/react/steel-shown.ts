@@ -6,6 +6,7 @@ import {
   isOwnSizesSource,
   panelsInRows,
   type RoofFacts,
+  roofNameOf,
   type SteelCardNote,
   type SteelFrame,
   type SteelHoldsCounted,
@@ -21,17 +22,17 @@ import {
   steelUnweighed,
 } from '@raylinea/domain';
 import {
-  barCodeOf,
   holdsCountedOf,
+  roofOnSlab,
   SPOT_MARKS,
   type SteelAnswer,
   type SteelRowMade,
   spotKindOf,
   steelTablesOf,
 } from '@raylinea/domain/studio-kernel';
-import type { SteelKitCounted } from './steel-card-view';
-import { blockFeetOf } from './steel-feet-count';
+import { blockFeetOf, rowsReaching } from './steel-feet-count';
 import { holdsShownOf } from './steel-figures-view';
+import { kitsMadeOf, type SteelKitsMade } from './steel-kits-made';
 import type { SteelBarView, SteelShown } from './steel-screen-view';
 import type { SteelGot } from './use-steel-reads';
 
@@ -58,85 +59,24 @@ export interface SteelFigures extends SteelHoldsCounted {
   readonly unweighed: SteelUnweighed | null;
 }
 
-const CABLE = barCodeOf('cable');
-
-type Kits = NonNullable<Exclude<SteelGot, 'failed'>['list']>['kits'];
-
-/** A maker's systems as made: each roof and frame's kit, and each table's frame and cable lines. */
-export interface SteelKitsMade {
-  readonly kits: Kits;
-  /** By the table's place in the answer, as `SteelFigures.tables`. */
-  readonly tables: readonly { readonly frame: string; readonly cables: number }[];
-}
-
-/** A maker's parts over these kits, each by its name, and the anchors; a count not known stays so. */
-function partsOf(kits: Kits) {
-  const parts = new Map<string, number | null>();
-  let anchors: number | null = null;
-  for (const kit of kits) {
-    if (kit.anchors !== null) anchors = (anchors ?? 0) + kit.anchors;
-    for (const one of kit.counts) {
-      const was = parts.get(one.name);
-      parts.set(one.name, one.n === null || was === null ? null : (was ?? 0) + one.n);
-    }
-  }
-  return { anchors, parts: [...parts].map(([name, n]) => ({ name, n })) };
-}
-
-/** A maker's kits as made, and each table's cable lines. */
-function kitOf(got: Exclude<SteelGot, 'failed'>): SteelKitsMade | null {
-  const kits = got.list?.kits ?? [];
-  if (kits.length === 0) return null;
-  const { bars, rows } = got.made;
-  const cables = rows.map(() => 0);
-  for (let i = 0; i < bars.count; i++) {
-    const table = bars.row[i] as number;
-    if (bars.kind[i] === CABLE) cables[table] = (cables[table] ?? 0) + 1;
-  }
-  return {
-    kits,
-    tables: rows.map((table, at) => ({ frame: table.frame, cables: cables[at] ?? 0 })),
-  };
-}
-
 /**
- * One line's maker system counted: the kits of its roofs and of the frames its tables stand on, and the
- * cable lines drawn on its tables — never another line's, though the steel is made for every pick.
- * `null` where its tables hold no maker's parts.
+ * The rows of the design with steel, each with its table, frame, roof and hold, and its table's low edge
+ * (a row joined up the slope stands higher on the same frame): none gone with its panels.
  */
-export function kitCountedOf(
-  figures: Pick<SteelFigures, 'kit' | 'tables'>,
-  /** The line's roofs, by their place in the design's roofs (a kit's `roof`). */
-  roofs: ReadonlySet<number>,
-  rows: ReadonlySet<string>,
-): SteelKitCounted | null {
-  const made = figures.kit;
-  if (made === null) return null;
-  const frames = new Set<string>();
-  let lines = 0;
-  made.tables.forEach((table, at) => {
-    if (!(figures.tables[at] ?? []).some((row) => rows.has(row))) return;
-    frames.add(table.frame);
-    lines += table.cables;
-  });
-  const kits = made.kits.filter((kit) => roofs.has(kit.roof) && frames.has(kit.frame));
-  return kits.length === 0 ? null : { lines, ...partsOf(kits) };
-}
-
-/** The rows of the design with steel, each with its table, frame, roof, hold and low edge: none gone with its panels. */
 function rowsWithSteel(document: StudioDocument, steel: StudioSteel) {
   const rows = new Map((document.panels?.rows ?? []).map((row) => [row.id, row]));
   const { leadOf } = steelTablesOf(document, steel);
+  const slabs = new Set(
+    document.roofs.flatMap((roof) => (roofOnSlab(roof, steel.floors) ? [roof.id] : [])),
+  );
   return steel.rows.flatMap((own) => {
     const row = rows.get(own.row);
-    return row === undefined
-      ? []
-      : [
-          {
-            ...{ table: leadOf.get(own.row) ?? own.row, frame: own.frame },
-            ...{ roof: row.on, hold: row.hold, lowM: row.low.metres },
-          },
-        ];
+    if (row === undefined) return [];
+    const table = leadOf.get(own.row) ?? own.row;
+    const lowM = (rows.get(table) ?? row).low.metres;
+    return [
+      { table, frame: own.frame, roof: row.on, hold: row.hold, lowM, slab: slabs.has(row.on) },
+    ];
   });
 }
 
@@ -206,11 +146,22 @@ export function steelFiguresOf(
   const bars = list === null ? 0 : list.sections.reduce((sum, section) => sum + section.bars, 0);
   const counts = legNotes(got);
   const panelRows = document.panels?.rows ?? [];
-  const rows = rowsWithSteel(document, steel);
+  const reaching = rowsReaching(got.made);
+  const rows = rowsWithSteel(document, steel).map((row) => ({
+    ...row,
+    reaches: reaching.has(row.table),
+  }));
   const roofOf = new Map(panelRows.map((row) => [row.id, row.on]));
   const notes = steelNotesOf({
     rows,
     floors: steel.floors,
+    nameOf: (roof) =>
+      document.roofs.length > 1
+        ? roofNameOf(
+            document,
+            document.roofs.findIndex((one) => one.id === roof),
+          )
+        : null,
     blocks: {
       count: list?.civil.blocks ?? 0,
       concreteM3: list?.civil.concreteM3 ?? 0,
@@ -233,7 +184,7 @@ export function steelFiguresOf(
     kg,
     bars,
     notes,
-    kit: kitOf(got),
+    kit: kitsMadeOf(got),
     tables,
     unweighed,
   };

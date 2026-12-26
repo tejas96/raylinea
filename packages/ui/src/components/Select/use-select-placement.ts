@@ -1,10 +1,10 @@
 import type { RefObject } from 'react';
 import { useEffect, useState } from 'react';
+import { clipBoxOf } from '../../primitives/clip-box';
 import { LIST_MAX, type ListPlacement, listPlacement } from './Select.logic';
 
 const REST: ListPlacement = { up: false, max: LIST_MAX };
 const GAP = 12;
-const CLIPPING = /(auto|scroll|hidden|clip)/;
 
 /**
  * THE POPOVER FITS THE BOX IT IS IN. A cell editor lives inside `DataTable`'s `overflow: hidden`
@@ -24,19 +24,9 @@ export function useSelectPlacement(
       return;
     }
     const rect = el.getBoundingClientRect();
-    let top = 0;
-    let bottom = window.innerHeight;
-    let parent = el.parentElement;
-    while (parent !== null && parent !== document.body) {
-      const computed = window.getComputedStyle(parent);
-      if (CLIPPING.test(`${computed.overflow} ${computed.overflowY}`)) {
-        const parentRect = parent.getBoundingClientRect();
-        top = Math.max(top, parentRect.top);
-        bottom = Math.min(bottom, parentRect.bottom);
-        break;
-      }
-      parent = parent.parentElement;
-    }
+    const clip = clipBoxOf(el, 'overflowY');
+    const top = Math.max(0, clip?.top ?? 0);
+    const bottom = Math.min(window.innerHeight, clip?.bottom ?? window.innerHeight);
     const below = bottom - rect.bottom - GAP;
     const above = rect.top - top - GAP;
     setPlace(listPlacement(below, above));

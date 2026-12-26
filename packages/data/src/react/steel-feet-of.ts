@@ -9,13 +9,13 @@ import {
 } from '@raylinea/domain';
 import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { legsOf } from './steel-legs-of';
+import { rowNameOf } from './steel-number-of';
 import type {
   FeetThingNamed,
   SteelThingsMoved,
   SteelThingsStuck,
   SteelThingsView,
 } from './steel-roofs-view';
-import { rowNameOf } from './steel-rows-of';
 
 /**
  * The legs of the design's own steel that met a thing on the floor: the

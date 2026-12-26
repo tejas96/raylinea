@@ -35,7 +35,7 @@ export interface RowInBar {
   /** As it is shown. */
   readonly kwp: number;
   readonly tiltDeg: number;
-  /** How the roof holds them; `null` where rows in hand are held in two ways. */
+  /** How the roof holds them; `null` where no one word says it: two ways, or a low frame nobody walks under. */
   readonly hold: KnownHold | null;
   readonly mode: RowHand['mode'];
   /** Its tilt and gaps, while their sheet stands open. */

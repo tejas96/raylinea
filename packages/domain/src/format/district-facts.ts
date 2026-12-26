@@ -47,7 +47,7 @@ function tableOf<T>(
 const IN_CODE_FACTS: CodeFactTables = {
   wind: {
     ...tableOf(IN_WIND_BANDS, 'BMTPC', 'is875-2015/bmtpc-2018', '2026-12-16'),
-    code: 'IS 875 Part 3',
+    code: 'IS 875 Part 3: 2015',
     years: 50,
   },
   quake: {

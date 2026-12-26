@@ -1,3 +1,4 @@
+import type { RodOver } from './panels-safety';
 import type { SteelFloor } from './steel';
 import type { SteelPlateMm } from './steel-bolt-fit';
 import { STEEL_NOTE_ORDER, type SteelCardNote, steelNoteKeyOf } from './steel-notes';
@@ -85,13 +86,10 @@ export const engineerNoteIsCard = (note: EngineerNote): note is SteelCardNote =>
 export const engineerNoteKeyOf = (note: EngineerNote): string =>
   engineerNoteIsCard(note) ? steelNoteKeyOf(note) : note.kind;
 
-/**
- * A lightning rod as the list names it, in the design's order: its height, and how far its top stands
- * over the highest panel of its roof, below 0 when lower (`null`: no panel there).
- */
+/** A lightning rod as the list names it, in the design's order: its height, and its top against the panels. */
 export interface EngineerRod {
   readonly heightM: number;
-  readonly overM: number | null;
+  readonly over: RodOver | null;
 }
 
 /** A leg as the list names it: its row's number and its own along the row, each from 1. */

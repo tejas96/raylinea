@@ -38,19 +38,16 @@ export const SAID_LINE = {
   noFrame: /*i18n*/ { id: 'no frame stands here: {why}' },
   beamsAlong: /*i18n*/ { id: 'the beams below run along the row' },
   beamsApart: /*i18n*/ { id: 'the beams below stand farther apart than a bay' },
+  beamsTaken: /*i18n*/ { id: 'the beams below are taken as {m} apart' },
   curved: /*i18n*/ { id: 'a curved roof: short rails on crest brackets' },
   vault: /*i18n*/ { id: 'a concrete vault: no sheet holds a short rail' },
   overhang: /*i18n*/ { id: 'the panels hang past the posts farther than the start allows' },
   beams: /*i18n*/ { id: 'the pergola’s beams have no size' },
   drawn: /*i18n*/ { id: 'an engineer draws the frame' },
-  join: /*i18n*/ {
-    id: 'no smaller tube slides inside the tube bars, so an engineer draws their joins',
-  },
-  cleat: /*i18n*/ {
-    id: 'no angle of your steel holds the purlins by their middle line, so an engineer draws the purlin to rafter joints',
-  },
+  join: /*i18n*/ { id: 'no smaller tube slides inside the tube bars' },
+  cleat: /*i18n*/ { id: 'no angle of your steel holds the purlins by their middle line' },
   tilted: /*i18n*/ {
-    id: 'the long bars lie at the panels’ tilt, so no flat plate fits the legs: an engineer draws that joint, a cleat angle or a bent plate',
+    id: 'the long bars lie at the panels’ tilt, so no flat plate fits the legs',
   },
   sideOff: /*i18n*/ { id: 'a side of the roof gets no steel from this frame' },
   noSize: /*i18n*/ { id: 'your frame names no size for the {part}' },
@@ -68,6 +65,7 @@ export const SAID_LINE = {
   headOpen: /*i18n*/ { id: 'the pergola’s head room is not final' },
   boltDeep: /*i18n*/ { id: 'hanger bolts reach {mm} into the slab, past {most}' },
   anchorDeep: /*i18n*/ { id: 'the feet’s anchors reach {mm} into the slab, past {most}' },
+  barsDeep: /*i18n*/ { id: 'the blocks’ bars reach {mm} into the slab, past {most}' },
   anchorEdge: /*i18n*/ { id: 'an anchor stands {mm} from the slab’s edge, nearer than {least}' },
   stubOff: /*i18n*/ { id: 'a leg stands beside a column stub, not on it' },
   runLong: /*i18n*/ { id: 'a heat gap is due along the row' },
@@ -165,7 +163,10 @@ function sayLine(t: T, say: SteelMakerSaid, f: NoteFigures): TranslatedText {
     case 'bolt_deep':
       return t(SAID_LINE.boltDeep, { mm: f.mm ?? '', most: f.most ?? '' });
     case 'anchor_deep':
-      return t(SAID_LINE.anchorDeep, { mm: f.mm ?? '', most: f.most ?? '' });
+      return t(say.of === 'bars' ? SAID_LINE.barsDeep : SAID_LINE.anchorDeep, {
+        mm: f.mm ?? '',
+        most: f.most ?? '',
+      });
     case 'anchor_edge':
       return t(SAID_LINE.anchorEdge, { mm: f.mm ?? '', least: f.least ?? '' });
     default:
@@ -176,6 +177,8 @@ function sayLine(t: T, say: SteelMakerSaid, f: NoteFigures): TranslatedText {
 /** The lines of the maker's notes that need no engineer. */
 function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
   switch (say.kind) {
+    case 'beams_taken':
+      return t(SAID_LINE.beamsTaken, { m });
     case 'run_long':
       return t(SAID_LINE.runLong);
     case 'size_from':

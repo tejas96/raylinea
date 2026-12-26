@@ -201,7 +201,7 @@ export function usePanelsStep(input: PanelsInput): {
   });
   const sunMoves = useStableMoves<SunMoves>(sunOn.moves);
   const told = usePanelNews({ kinds, here, editable, commit });
-  const { close, back } = footMoves(state, here, dispatch);
+  const { close, clear, back } = footMoves(state, here, dispatch, input.rodDone);
   const rowMoves = useStableMoves<RowMoves>(rowHand.moves);
   const moves: PanelsMoves = useStableMoves<PanelsMoves>({
     ...cardMoves({ dispatch, asks, card, changeAt: input.changeAt }),
@@ -246,6 +246,7 @@ export function usePanelsStep(input: PanelsInput): {
     openMany: () => dispatch({ type: 'open_many' }),
     retry: () => retried(catalog, layouts),
     close,
+    clear,
     back,
     leave: () => dispatch({ type: 'leave' }),
   });

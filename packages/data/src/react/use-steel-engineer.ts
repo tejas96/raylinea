@@ -7,9 +7,11 @@ import {
   type FormatPack,
   type RoofFacts,
   type RoofScene,
+  rodOverOf,
   type SteelCardNote,
   type StudioDocument,
-  steelFaultNamed,
+  steelFaultListed,
+  steelMarksGrouped,
 } from '@raylinea/domain';
 import { rodsOverPanels, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
@@ -27,7 +29,7 @@ import { walkNumberOf } from './steel-walks-shown';
 import type { WalkCounted } from './steel-walks-view';
 import type { SiteWeatherRead } from './use-site-weather';
 import { roofsWithPanels, weatherEdgesOf } from './weather-roofs';
-import { codeVersionOf, weatherFactsOf } from './weather-shown';
+import { weatherFactsOf } from './weather-shown';
 import type { WeatherSaid } from './weather-view';
 
 /**
@@ -70,7 +72,6 @@ function placeOf(wire: SiteWeatherWire | null, said: PlaceSaid): EngineerPlace {
               lowKmh: range.lowKmh,
               highKmh: range.highKmh,
               code: known.value.code,
-              version: codeVersionOf(wire, 'code_wind'),
             },
             said: known.said,
           },
@@ -97,7 +98,7 @@ function placeOf(wire: SiteWeatherWire | null, said: PlaceSaid): EngineerPlace {
       quake.kind === 'known' && 'zones' in quake.value
         ? {
             kind: 'known',
-            value: { zones: quake.value.zones.map((one) => one.zone), code: quake.value.code },
+            value: { zones: quake.value.zones, code: quake.value.code },
             said: quake.said,
           }
         : unknownOf(quake),
@@ -123,14 +124,14 @@ function weightOf(
   };
 }
 
-/** The checker's marks the list names, row by row; a mark with a note of its own is left to it. */
+/** The checker's marks the list names, row by row, those that read alike once; a mark with a note of its own is left to it. */
 function faultsOf(answer: SteelAnswer | null): readonly EngineerFault[] {
   if (answer === null) return [];
-  return answer.faults.flatMap((fault): EngineerFault[] => {
-    if (!steelFaultNamed(fault) || fault.kind === 'low_edge') return [];
-    const rows = answer.made.rows[fault.row]?.rows ?? [];
-    return [{ fault, rows }];
-  });
+  const listed = answer.faults.filter(steelFaultListed);
+  return steelMarksGrouped(listed).map((marks) => ({
+    marks,
+    rows: answer.made.rows[marks.fault.row]?.rows ?? [],
+  }));
 }
 
 /** The place a line flies to, read from the design as it is now. */
@@ -199,11 +200,12 @@ export function useSteelEngineer(input: {
     const own = open && document !== null ? (document.panels?.safety.rods ?? []) : [];
     if (document === null || own.length === 0) return [];
     const over = rodsOverPanels(document, input.scene, own);
-    return own.map(({ height }, i) => ({ heightM: height.metres, overM: over[i] ?? null }));
+    return own.map(({ height }, i) => ({ heightM: height.metres, over: rodOverOf(over[i]) }));
   }, [open, document, input.scene]);
   const list = useSameData(
     open && document !== null
       ? engineerListOf(document, {
+          market: facts,
           notes,
           shieldAsked: facts.shield,
           walkUnderFreeM: facts.rules.walkUnderFreeM ?? null,

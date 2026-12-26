@@ -47,6 +47,8 @@ export interface TableMade {
   readonly stubbed: readonly (LineSlides | null)[];
   readonly spans: readonly number[];
   readonly legs: number;
+  /** The row whose posts it stands on (`SteelRowMade.postsOf`). */
+  readonly postsOf?: string;
   /** Whether a hand's leg lines place its legs (`SteelRowMade.handLines`). */
   readonly handLines: boolean;
   readonly notes: readonly SteelNote[];

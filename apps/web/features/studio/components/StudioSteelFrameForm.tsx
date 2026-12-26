@@ -110,7 +110,7 @@ export function StudioSteelFrameForm({
     ...(named ? (['name'] as const) : []),
     ...(approver ? (['by', 'number'] as const) : []),
     ...NUMBER_LIMITS,
-    'ground',
+    ...(frames.land === null ? (['ground'] as const) : []),
   ];
   const typing: Typing = {
     on: typed,
@@ -162,7 +162,9 @@ export function StudioSteelFrameForm({
             <p className="hg-steel-frame-said">{said.approverAdds}</p>
           )}
           <h3 className="hg-steel-more-head">{keep.limits}</h3>
-          <LimitFields {...{ limits, setLimits, onWrong, typing, words, units }} />
+          <LimitFields
+            {...{ limits, setLimits, onWrong, typing, words, units, land: frames.land }}
+          />
           {refused === null ? null : (
             <p className="hg-steel-frame-said" data-warn="true" role="alert">
               {refused}

@@ -1,4 +1,10 @@
-import type { FootKind, SlabUndrilled, SteelFloor, SteelTiedWhy } from '@raylinea/domain';
+import type {
+  FootKind,
+  FootReach,
+  SlabUndrilled,
+  SteelFloor,
+  SteelTiedWhy,
+} from '@raylinea/domain';
 import type { SteelStormSaid } from './steel-roofs-view';
 import type { SteelFeetChoice, SteelScopeView } from './steel-rows-moves-view';
 
@@ -21,13 +27,17 @@ export interface SteelFeetView {
   readonly shared: boolean;
   /** Bars a tied block takes into the slab. */
   readonly tiedBars: number;
-  /** The slab the bolts go into, on bolts: its thickness (`null`: not said), the start, and the bolt's depth. */
+  /**
+   * The slab the foot goes into, by its bolts or a tied block's bars (`of`): its thickness (`null`: not
+   * said), the start, how deep they go, and the most the slab takes (`null` while its thickness is not said).
+   */
   readonly slab: {
+    readonly of: FootReach;
     readonly mm: number | null;
     readonly startMm: number;
     readonly has: NonNullable<SteelFloor['slabHas']> | null;
     readonly depthMm: number;
-    readonly anchorMm: number;
+    readonly mostMm: number | null;
     readonly sharePct: number;
   } | null;
   /** This kind of foot goes into the slab. */

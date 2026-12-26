@@ -37,16 +37,20 @@ export function EngineerPlace({
   const said = words.steel.follow.engineer;
   const { codeWind, cyclones, sea, quake, factory, land, storms } = engineer.place;
   // Loose weights can slide where the zone is high (IS 1893's IV and V): the list says so with its method.
-  const loose =
-    engineer.weights &&
-    quake.kind === 'known' &&
-    quake.value.zones.some((zone) => HIGH_ZONES.has(zone.replace(/^zone\s*/i, '').trim()));
+  const high =
+    engineer.weights && quake.kind === 'known'
+      ? quake.value.zones.map(({ zone }) => zone).filter((zone) => HIGH_ZONES.has(zone))
+      : [];
+  const loose = high.length > 0;
   const read = (fact: PlaceFact<unknown>) => {
     if (fact.kind === 'coming') return said.coming;
     return fact.said === null
       ? said.notKnownHere
       : said.factFrom(fact.said.source, format.date(fact.said.at));
   };
+  /** A code's fact: the code by name and year, who printed its table, and the day it was read. */
+  const codeFrom = (code: string, from: { source: string; at: string } | null) =>
+    from === null ? code : said.codeFrom(code, from.source, format.date(from.at));
   const km = (value: number) => format.withUnit(Math.round(value), 'km');
   const zinc = engineer.zincUm === null ? said.notKnown : format.withUnit(engineer.zincUm, 'µm');
   const nearest = cyclones.value?.nearest ?? null;
@@ -74,11 +78,7 @@ export function EngineerPlace({
           words.weather.codeWind.sentence(codeWindFigures(format, wind)),
         )}
         from={
-          codeWind.kind !== 'known'
-            ? read(codeWind)
-            : codeWind.value.version === null
-              ? codeWind.value.code
-              : said.codeWindFrom(codeWind.value.code, codeWind.value.version)
+          codeWind.kind === 'known' ? codeFrom(codeWind.value.code, codeWind.said) : read(codeWind)
         }
         onLook={look}
       />
@@ -124,10 +124,19 @@ export function EngineerPlace({
       )}
       <EngineerLine
         glyph="activity"
-        fact={factOf(quake, said, named.quakeZone, (value) =>
-          said.quake(value.zones.join(', '), loose),
-        )}
-        from={quake.kind === 'known' ? said.quakeFrom(quake.value.code, loose) : read(quake)}
+        fact={factOf(quake, said, named.quakeZone, ({ zones }) => {
+          const [only, ...others] = zones;
+          if (only !== undefined && others.length === 0) return said.quake(only.zone, loose);
+          const shares = zones.map((one) =>
+            named.zoneShare(one.zone, format.withUnit(one.share, '%')),
+          );
+          return said.quakeShares(shares.join(', '), loose ? high.join(', ') : null);
+        })}
+        from={
+          quake.kind === 'known'
+            ? said.quakeFrom(codeFrom(quake.value.code, quake.said), loose)
+            : read(quake)
+        }
         onLook={look}
       />
       {storms === null ? null : (

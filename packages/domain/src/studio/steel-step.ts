@@ -56,6 +56,7 @@ export * from './steel-edit-rows';
 export * from './steel-edit-split';
 export * from './steel-engineer';
 export * from './steel-engineer-notes';
+export type { EngineerStart } from './steel-engineer-starts';
 export * from './steel-floor-asks';
 export { handsCarried } from './steel-follow-hand';
 export * from './steel-foot';
@@ -69,7 +70,7 @@ export {
   tableMakerOf,
   takesShield,
 } from './steel-made-by';
-export { type SteelMarked, steelFaultLegOf, steelFaultNamed } from './steel-marked-worst';
+export * from './steel-marked-worst';
 export * from './steel-note-answer';
 export * from './steel-notes';
 export * from './steel-notes-said';

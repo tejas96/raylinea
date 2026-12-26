@@ -222,7 +222,8 @@ function fewerViewOf(
 /**
  * What the yes over steel that stands says: with *As now* the lead, nothing would change (it waits) or
  * the rows changed by hand taken back (`back`: those on the roofs *Keep the rows I changed* is off on);
- * else the legs before and after where they differ, else the card's own words.
+ * else the legs before and after where they differ and the steel stands on legs on both sides, else the
+ * card's own words ("Use these rails").
  */
 function changeYesOf(
   lead: CardLeads['lead'],
@@ -231,7 +232,8 @@ function changeYesOf(
   to: number | null,
 ): SteelChangeYes {
   if (lead === 'now') return back === 0 ? { kind: 'same' } : { kind: 'back', rows: back };
-  return from !== null && to !== null && from !== to ? { kind: 'legs', from, to } : { kind: 'use' };
+  const onLegs = from !== null && to !== null && from > 0 && to > 0;
+  return onLegs && from !== to ? { kind: 'legs', from, to } : { kind: 'use' };
 }
 
 /**
@@ -310,18 +312,18 @@ export function changeOf(
   const fewer = fewerViewOf(steels, leads, { metres: here.fewerM, spanM, same }, shown);
   const lead = asNow ? 'now' : leadShown(leads.lead, fewer);
   const lines = linesShown(leads, lead, card.acted?.line ?? null, fewer);
-  const back = givenUpOf(steel, card.back).length;
+  const givenUp = givenUpOf(document, steel, card.back);
   return {
     now: {
       ...leadTileOf(steels, shown, 'now'),
       frame: shown.named.frame,
-      anew: anewOf(steels, givenUpOf(steel, card.back), card.line),
+      anew: anewOf(steels, givenUp, card.line),
     },
     lead,
     shown: card.line === null ? lead : (lines[card.line.key] ?? null),
     lines,
     fewer,
-    yes: changeYesOf(lead, back, ownIn(steels) ? bar.legs : null, picked?.legs ?? null),
+    yes: changeYesOf(lead, givenUp.length, ownIn(steels) ? bar.legs : null, picked?.legs ?? null),
     span: changeSpanOf(steel, card.line, card.acted, spanM),
   };
 }

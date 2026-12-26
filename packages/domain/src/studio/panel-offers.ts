@@ -25,7 +25,7 @@ import { sunSidesOn } from './panel-sun-side';
 import { tightOf } from './panel-tight';
 import { panelWayOf } from './panel-way';
 import { edgeShutOn, openEdgeOn, waysOnto } from './panel-way-edges';
-import { cellsWalked, walkedBeside } from './panel-way-floor';
+import { cellsWalked, walkedBesideIn } from './panel-way-floor';
 import { stayingNear } from './panel-way-near';
 import { type WinterGap, winterGapOf } from './panel-winter-gap';
 import { roomWithin } from './panel-work-ground';
@@ -227,7 +227,7 @@ function roofLaid(work: OfferWork, rooms: RoofRooms, ask: RoofAsk, kind: PanelKi
     wallUnchecked:
       level !== undefined && laid.length > 0 && wallUncheckedOn(work.input, rooms.roof),
   };
-  const beside = (row: RowDraft) => walkedBeside(row.hold, row.low.metres, work.input.panel);
+  const beside = walkedBesideIn(work.input);
   const walked = laid.filter(({ row }) => beside(row));
   if (level === undefined || walked.length === 0) return { standing: laid, roof: none };
   const wayM = wayOf(work.input.document, work.input.panel);

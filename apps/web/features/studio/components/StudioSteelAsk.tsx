@@ -174,6 +174,9 @@ export function StudioSteelAsk({
         <div className="hg-panels-head">
           <span className="hg-panels-names">
             <span className="hg-panels-title">{title}</span>
+            {ask.roofs.length === 0 ? null : (
+              <span className="hg-panels-line">{words.steel.roofs.roofNames(ask.roofs)}</span>
+            )}
           </span>
           <IconButton label={words.closeCard} variant="ghost" onClick={onClose}>
             <ShellGlyph name="close" size="md" />

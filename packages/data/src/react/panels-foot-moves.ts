@@ -23,15 +23,22 @@ export function footMoves(
   { foot, hand, card }: PanelsStepState,
   here: boolean,
   dispatch: (event: PanelsStepEvent) => void,
+  /** Back to the Structure step, where it asked for what is drawn. */
+  toStructure: () => void,
 ) {
+  const shut = () => {
+    if (foot?.kind === 'draw' && foot.back === 'structure') toStructure();
+    else dispatch({ type: 'close' });
+  };
   const back = (): boolean => {
     // A sheet of the row in hand closes before the list beside it; picked rows before their box.
     const handFirst =
       hand !== null && (foot === null || hand.mode !== 'row' || foot.kind === 'many');
     const step = handFirst ? handBack(hand) : foot !== null ? footBack(foot, card) : null;
     if (!here || step === null) return false;
-    dispatch(step);
+    if (step.type === 'close') shut();
+    else dispatch(step);
     return true;
   };
-  return { close: () => dispatch({ type: 'close' }), back };
+  return { close: shut, clear: () => dispatch({ type: 'close' }), back };
 }

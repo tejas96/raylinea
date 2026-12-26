@@ -8,8 +8,9 @@ import {
   steelNoteKeyOf,
 } from '@raylinea/domain';
 import { linePickOf, PICKED } from './steel-card-keys';
+import { kitCountedOf } from './steel-kits-made';
 import type { SteelKitView } from './steel-roofs-view';
-import { kitCountedOf, type SteelFigures } from './steel-shown';
+import type { SteelFigures } from './steel-shown';
 import type { SteelMakers } from './use-steel-makers';
 
 /** What the kit's card reads of the card's own input. */

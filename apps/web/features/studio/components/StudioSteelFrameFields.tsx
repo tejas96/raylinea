@@ -1,5 +1,5 @@
 'use client';
-import { steelWindTyping } from '@raylinea/data/react';
+import { type FramesScreen, steelLandPicked, steelWindTyping } from '@raylinea/data/react';
 import {
   type MeasurementSystem,
   STEEL_LIMIT_TYPED,
@@ -44,6 +44,26 @@ function limitSet(limits: SteelLimits, key: NumberLimit, value: number | null): 
   return value === null ? rest : { ...rest, [key]: value };
 }
 
+type Land = NonNullable<FramesScreen['land']>;
+
+/** The land as its field holds it: the class it names, or a text that names none, as saved. */
+const landPickOf = (ground: string | undefined, land: Land): string =>
+  steelLandPicked(ground ?? null, land) ?? ground ?? '';
+
+/**
+ * The market's classes to pick from by the code's own names, as the signed paper writes them; none named
+ * first; a saved text that is no class stays, last.
+ */
+function landOptions(ground: string | undefined, land: Land, none: string) {
+  const picked = landPickOf(ground, land);
+  const known = picked === '' || land.classes.some(({ short }) => short === picked);
+  return [
+    { value: '', label: none },
+    ...land.classes.map(({ short }) => ({ value: short, label: short })),
+    ...(known ? [] : [{ value: picked, label: picked }]),
+  ];
+}
+
 /**
  * The limits the signer named, each a field (never a chip): the four lengths in the reader's m or ft,
  * the tilt and the wind, the land, and whether the edge strip was signed for.
@@ -55,6 +75,7 @@ export function LimitFields({
   typing,
   words,
   units,
+  land,
 }: {
   limits: SteelLimits;
   setLimits: (change: (now: SteelLimits) => SteelLimits) => void;
@@ -63,6 +84,7 @@ export function LimitFields({
   typing: Typing;
   words: StudioCanvasWords;
   units: MeasurementSystem;
+  land: FramesScreen['land'];
 }) {
   const t = useTranslate();
   const said = words.steel.follow.frames;
@@ -113,19 +135,33 @@ export function LimitFields({
           </FrameField>
         );
       })}
-      <FrameField
-        field="ground"
-        label={said.field('ground')}
-        typing={typing}
-        kept={{ value: limits.ground ?? '', set: setGround }}
-      >
-        <Input
+      {land === null ? (
+        <FrameField
+          field="ground"
           label={said.field('ground')}
-          value={limits.ground ?? ''}
-          maxLength={STEEL_NAME_MAX}
-          onChange={setGround}
-        />
-      </FrameField>
+          typing={typing}
+          kept={{ value: limits.ground ?? '', set: setGround }}
+        >
+          <Input
+            label={said.field('ground')}
+            value={limits.ground ?? ''}
+            maxLength={STEEL_NAME_MAX}
+            onChange={setGround}
+          />
+        </FrameField>
+      ) : (
+        <div className="hg-steel-frame-field" data-field="ground">
+          <Select
+            label={said.field('ground')}
+            placeholder={said.landNot}
+            closeLabel={words.closeCard}
+            density="functional"
+            value={landPickOf(limits.ground, land)}
+            options={landOptions(limits.ground, land, said.landNot)}
+            onChange={setGround}
+          />
+        </div>
+      )}
       <div className="hg-steel-frame-field" data-field="edgeStrip">
         <Select
           label={said.field('edgeStrip')}

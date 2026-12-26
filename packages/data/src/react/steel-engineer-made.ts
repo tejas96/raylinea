@@ -1,6 +1,6 @@
 import type { EngineerInput, EngineerLeg } from '@raylinea/domain';
 import { type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
-import { rowNameOf } from './steel-rows-of';
+import { rowNameOf } from './steel-number-of';
 
 /**
  * What the engineer's list reads off the made steel: the legs on caps cast on column stubs,

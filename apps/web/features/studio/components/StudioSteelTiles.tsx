@@ -6,12 +6,14 @@ import { radioWalk } from '../hooks/radio-walk';
 import { usePickedInView } from '../hooks/use-picked-in-view';
 import { useTallestHeld } from '../hooks/use-tallest-held';
 import {
+  LightestTag,
   TileBody,
   TileButton,
   type TileLead,
   TileSays,
   type TileShown,
   TileTags,
+  underLine,
   useTileSaid,
 } from './StudioSteelTile';
 
@@ -41,6 +43,22 @@ function frameShown(tile: SteelTile, { words, line }: TileFacts): TileShown {
     off: ready && tile.off !== null ? words.roofs.off(tile.off) : null,
     waits: ready && tile.waits,
   };
+}
+
+/** What a tile before the frames says under its figures, as a frame's tile does. */
+function LeadSays({
+  lead,
+  words,
+  code,
+}: {
+  lead: TileLead;
+  words: TileFacts['words'];
+  code: string | null;
+}) {
+  if (lead.off !== null) return null;
+  return (
+    underLine(lead.sizes, words, code) ?? <LightestTag tile={lead} words={words} code={code} />
+  );
 }
 
 /**
@@ -102,7 +120,7 @@ export function StudioSteelTiles({
             shown={lead}
             words={words}
             phone={phone}
-            more={lead.lightest ? <span className="hg-steel-tag">{words.lightest}</span> : null}
+            more={<LeadSays lead={lead} words={words} code={card.sizesCode} />}
           />
         </TileButton>
       ))}
@@ -121,8 +139,11 @@ export function StudioSteelTiles({
             phone={phone}
             more={
               <>
-                <TileSays tile={tile} words={words} soil={card.open?.soil ?? null} />
-                <TileTags tile={tile} words={words} />
+                <TileSays
+                  {...{ tile, words, code: card.sizesCode }}
+                  soil={card.open?.soil ?? null}
+                />
+                <TileTags tile={tile} words={words} code={card.sizesCode} />
               </>
             }
           />

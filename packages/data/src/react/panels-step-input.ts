@@ -56,4 +56,6 @@ export interface PanelsInput {
   readonly leadsBack: boolean;
   readonly changeAt: (at: ChangeAt) => void;
   readonly comeBack: () => void;
+  /** A rod the Structure step asked for is done with: back there. */
+  readonly rodDone: () => void;
 }

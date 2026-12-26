@@ -1,14 +1,17 @@
 import type { GroundPoint } from './ground';
 import type { PanelWant, RoofChoice } from './panel-card';
+import { type MoreRoom, PANEL_CARD_START, type PanelCardState } from './panel-card-state';
 import type { PanelFacts } from './panels';
 import { ADD_START, type AddPanels, addChosen } from './panels-add';
 import {
   cardStands,
+  footAsker,
   footFrom,
   footGivesWay,
   footUnder,
   type PanelsFoot,
   type PanelsSunState,
+  type SafetyAsked,
 } from './panels-foot';
 import {
   isPickerEvent,
@@ -17,7 +20,7 @@ import {
   PICKER_START,
   pickerAfter,
 } from './panels-picker';
-import type { SafetyItem, SafetyKind } from './panels-safety';
+import type { SafetyItem } from './panels-safety';
 import {
   isRowHandEvent,
   type RowHand,
@@ -30,53 +33,6 @@ import {
  * The Panels step's own state: what stands at its foot and what is picked there. The
  * design's changes are `panels-edit.ts`'s; this holds only what the screen shows.
  */
-
-/** The ways past the end of the slider (S2 to S4), the free ones first. */
-export const MORE_ROOMS = [
-  /** The sides traced from a photo measured: their spare comes back. */
-  'measure',
-  /** Places with less of their sun than the market takes. */
-  'shady',
-  /** Rows on tall frames over the things people reach from below. */
-  'over',
-  /** A lower roof's panels lifted out of the shade of the wall beside it. */
-  'level',
-] as const;
-export type MoreRoom = (typeof MORE_ROOMS)[number];
-
-/** The card that offers a layout, as a person has it now; nothing of it is saved until its yes. */
-export interface PanelCardState {
-  /** The one roof it lays, from that roof's own *Place*; `null`: every roof of the design. */
-  readonly on: string | null;
-  /** The ways to make more room stand in the pictures' place. */
-  readonly page: 'offer' | 'more';
-  /** Every line of the page stands there in their place; *Back* leads to the page again. */
-  readonly lines: boolean;
-  /** It changes rows that stand: their layout, or the panel they are of; `null`: it lays the first ones. */
-  readonly changes: 'layout' | 'panel' | null;
-  /** The rows a person changed stay, and the new ones go round them. */
-  readonly keep: boolean;
-  /** The way to make more room that is looked at; `null`: the first one. */
-  readonly more: MoreRoom | null;
-  /** How many panels; `null` until the first layout says what the need comes to. */
-  readonly want: PanelWant | null;
-  /** How many is typed, in two boxes, in the slider's place. */
-  readonly typing: boolean;
-  /** What was chosen for each roof on this card, by the roof's id. */
-  readonly choices: Readonly<Record<string, RoofChoice>>;
-}
-
-export const PANEL_CARD_START: PanelCardState = {
-  on: null,
-  page: 'offer',
-  lines: false,
-  changes: null,
-  keep: true,
-  more: null,
-  want: null,
-  typing: false,
-  choices: {},
-};
 
 export interface PanelsStepState {
   readonly foot: PanelsFoot | null;
@@ -136,7 +92,7 @@ export type PanelsStepEvent =
   | { readonly type: 'open_sun'; readonly below: number }
   | { readonly type: 'sun_to'; readonly to: Partial<PanelsSunState> }
   | { readonly type: 'open_safety' }
-  | { readonly type: 'draw_safety'; readonly what: SafetyKind; readonly onWall?: boolean }
+  | ({ readonly type: 'draw_safety' } & SafetyAsked)
   | { readonly type: 'pick_safety'; readonly item: SafetyItem }
   /** The picker, with the step's panel picked on it. */
   | {
@@ -153,7 +109,7 @@ export type PanelsStepEvent =
     }
   /** The part on top closes: the picker and the way up go back to what opened them. */
   | { readonly type: 'close' }
-  /** A yes said: nothing is open. What was filled in stays for this opening. */
+  /** A yes said: nothing is open but the rod asked from Structure. What was filled in stays for this opening. */
   | { readonly type: 'reset' }
   /** Another step taken in hand; and this one again, with its card as it was left. */
   | { readonly type: 'leave' }
@@ -168,6 +124,12 @@ function filledAfter(
   const facts = event.value === null ? others : { ...others, [event.fact]: event.value };
   return { ...filled, [event.key]: facts };
 }
+
+/** Nothing chosen and nothing in hand, with `foot` alone at the foot. */
+const atRest = (state: PanelsStepState, foot: PanelsFoot | null): PanelsStepState =>
+  state.foot === null && state.hand === null && !state.waits
+    ? state
+    : { ...state, foot, card: PANEL_CARD_START, waits: false, hand: null };
 
 /** The card on its first page. */
 const ON_OFFER = { page: 'offer', lines: false } as const;
@@ -213,9 +175,10 @@ function footOpened(state: PanelsStepState, event: PanelsStepEvent): PanelsStepS
       return { ...state, foot: { kind: 'card' }, waits: false, hand: null };
     case 'leave':
       // The roof or a thing changes under it: the card opens on its offer, with what was chosen on it.
-      return cardStands(state.foot)
+      // A card that still waits, as over a rod asked from Structure, waits on.
+      return cardStands(state.foot) || state.waits
         ? { ...state, foot: null, card: { ...state.card, ...ON_OFFER }, waits: true, hand: null }
-        : footOpened(state, { type: 'reset' });
+        : atRest(state, null);
     case 'open_way_up':
       return {
         ...state,
@@ -223,7 +186,12 @@ function footOpened(state: PanelsStepState, event: PanelsStepEvent): PanelsStepS
         card: { ...state.card, lines: false },
       };
     case 'open_cut':
-      return { ...state, foot: { kind: 'cut' }, waits: false, hand: null };
+      return {
+        ...state,
+        foot: { kind: 'cut', back: footAsker(state.foot) },
+        waits: false,
+        hand: null,
+      };
     case 'open_why': {
       const { on, at, reachM } = event;
       return { ...state, foot: { kind: 'why', on, at, reachM }, hand: null };
@@ -245,8 +213,9 @@ function footOpened(state: PanelsStepState, event: PanelsStepEvent): PanelsStepS
     case 'open_safety':
       return { ...state, foot: { kind: 'safety' }, hand: null };
     case 'draw_safety': {
-      const { what, onWall = false } = event;
-      return { ...state, foot: { kind: 'draw', what, onWall }, hand: null };
+      const back = 'back' in event ? event.back : null;
+      const onWall = 'onWall' in event && event.onWall === true;
+      return { ...state, foot: { kind: 'draw', what: event.what, onWall, back }, hand: null };
     }
     case 'pick_safety':
       return { ...state, foot: { kind: 'item', item: event.item }, hand: null };
@@ -261,9 +230,7 @@ function footOpened(state: PanelsStepState, event: PanelsStepEvent): PanelsStepS
       return { ...state, foot: footUnder(state.foot), hand };
     }
     case 'reset':
-      return state.foot === null && state.hand === null && !state.waits
-        ? state
-        : { ...state, foot: null, card: PANEL_CARD_START, waits: false, hand: null };
+      return atRest(state, state.foot?.kind === 'cut' ? footUnder(state.foot) : null);
     default:
       return null;
   }

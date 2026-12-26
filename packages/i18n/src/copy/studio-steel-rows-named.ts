@@ -1,11 +1,13 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { RoofName } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { listOf } from './list-of';
+import { roofNameWord } from './studio-roof-kinds';
 
 type T = Translator['t'];
 
-/** How the Structure step names its rows inside a line: "Row 3", "Rows 3 and 6", or a count of them. */
+/** How the Structure step names its rows and roofs inside a line: "Row 3", "Rows 3 and 6", or a count of them. */
 
 export const SAID_ROWS = {
   named: /*i18n*/ { id: '{count, plural, one {Row {rows}} other {Rows {rows}}}' },
@@ -13,8 +15,19 @@ export const SAID_ROWS = {
   at: /*i18n*/ { id: '{rows}: {line}' },
 } as const;
 
-/** Past this many rows a line counts them instead of naming each. */
+const ROOFS = /*i18n*/ { id: '{count, plural, one {# roof} other {# roofs}}' };
+
+/** Past this many rows or roofs a line counts them instead of naming each. */
 export const ROWS_NAMED_MOST = 4;
+
+/** Roofs as one phrase: "Roof 1 and Roof 3", or past four "12 roofs". */
+export const saidRoofsOf = (t: T, roofs: readonly RoofName[]): TranslatedText =>
+  roofs.length > ROWS_NAMED_MOST
+    ? t(ROOFS, { count: roofs.length })
+    : listOf(
+        t,
+        roofs.map((roof) => roofNameWord(t, roof)),
+      );
 
 /** Row numbers joined as the reader lists them: "3, 5 and 8". */
 export const rowNumbersOf = (t: T, rows: readonly number[]): TranslatedText =>

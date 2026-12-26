@@ -68,22 +68,25 @@ export interface SteelAwayNumbers {
  * every table, so no two rows share a number.
  */
 export function steelAwayNumbered(document: StudioDocument, away: SteelAway): SteelAwayNumbers {
+  const { fresh, kept, older, gone } = away;
+  if (fresh.length + kept.length + older.length === 0)
+    return { fresh: [], kept: [], older: [], gone: gone.length };
   const numberOf = tableNumbersOf(steelAwaySeen(document, () => true));
   // Two rows of one table share its number: said once.
   const numbers = (ids: readonly string[]) => [
     ...new Set(ids.flatMap((id) => numberOf.get(id) ?? [])),
   ];
   return {
-    fresh: numbers(away.fresh),
-    kept: numbers(away.kept),
-    older: numbers(away.older),
-    gone: away.gone.length,
+    fresh: numbers(fresh),
+    kept: numbers(kept),
+    older: numbers(older),
+    gone: gone.length,
   };
 }
 
 /** How many rows the note names: the amber dot's number. */
-export const steelAwayCount = ({ fresh, kept, older, gone }: SteelAway): number =>
-  fresh.length + kept.length + older.length + gone.length;
+export const steelAwayCount = ({ fresh, kept, older, gone }: SteelAwayNumbers): number =>
+  new Set([...fresh, ...kept, ...older]).size + gone;
 
 /**
  * The design's steel rows whose panel row stands: a row whose panels are gone is kept only for the note

@@ -88,6 +88,7 @@ export interface SteelInput {
   readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
   readonly toRow: (row: string) => void;
+  readonly toRod: () => void;
   /** The code's wind of the place; `null` where the site's weather does not say it. */
   readonly codeWind: CodeWindRange | null;
   /** Block feet start tied into the slab, and why; `null`: they start plain. */
@@ -149,12 +150,12 @@ export function useSteelStep(input: SteelInput): {
   const { source, makers } = useCardSource({ ...input, ...setOnCard, here: wants.source });
   const offered = useSteelCard({ ...source, cardShown: wants.card, picks: state.picks });
   const offers = useAheadOffers(ahead, offered.offers);
-  const owns = useCardOwns({
-    ...{ document, offered, picks: offered.picks, scene: input.scene, facts: input.facts },
-    ...{ rule: formats.steel.edgeStrip, codeWind: input.codeWind },
-  });
   const { lines } = offered;
   const steels = useSteelMade({ ...input, here: wants.made, offers, lines, tries: state.tries });
+  const owns = useCardOwns({
+    ...{ document, offered, picks: offered.picks, scene: input.scene, facts: input.facts },
+    ...{ steelFacts: formats.steel, codeWind: input.codeWind, answers: steels.answers },
+  });
   const now = steelNowOf(steels, cardShown);
   const making = useSettled(now.waiting || null, MAKING_SAID_MS) === true;
 
@@ -227,8 +228,7 @@ export function useSteelStep(input: SteelInput): {
   });
   const sized = useStepSizes({
     ...{ here, state, dispatch, cardShown, answers: steels.answers, document, editable, commit },
-    latest: input.latest,
-    loads: walks.loads,
+    ...{ latest: input.latest, loads: walks.loads },
   });
   const { views } = useSteelViews({
     ...{ designId: input.designId, foot, dispatch, document, steels, editable, seaKm: input.seaKm },
@@ -244,7 +244,7 @@ export function useSteelStep(input: SteelInput): {
     ...{ own: ownGot, standing: ownAnswerOf(steels, false).ownGot, coming },
     atRest: here && foot === null && !cardShown && steelChosen(document),
     ...{ commitSteel: commit, commitPanels: panelsCommitOf(input, 'panels') },
-    ...{ toStep: input.toStep, toRow: input.toRow },
+    ...{ toStep: input.toStep, toRow: input.toRow, toRod: input.toRod },
   });
   const legs = useSteelLegs({
     ...{ here, state, dispatch, editable, commit, document, latest: input.latest, formats },
@@ -287,7 +287,7 @@ export function useSteelStep(input: SteelInput): {
   const screen = useSameFields<Omit<SteelScreen, SteelAround>>({
     here,
     ...{ foot, card, bar, more, notes, said, editable, moves },
-    toCheck: toCheck + walks.screen.toLook,
+    toCheck: toCheck + walks.screen.toLook + hand.rodsLow,
     places,
     ...{ sizesOn: sized.on, sizes: sized.sizes, number: sized.number, views },
     ...{ roofs: roofs.roofs, walks: walks.screen },

@@ -2,6 +2,7 @@
 import type { WalksDrawing } from '@raylinea/data/react';
 import { STEEL_WALKS_MAX, WALK_PIECES, WALK_SPLIT_LEAST_M } from '@raylinea/domain';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
+import { useId } from 'react';
 import type { WalksFacts } from './walks-facts';
 
 /**
@@ -135,6 +136,7 @@ function SplitActs({ facts }: { facts: WalksFacts }) {
   const own = words.steel.walks;
   const format = useFormat();
   const { moves } = walks;
+  const asks = useId();
   const cut = walks.shape?.cut ?? null;
   const said =
     cut === null
@@ -147,10 +149,12 @@ function SplitActs({ facts }: { facts: WalksFacts }) {
             STEEL_WALKS_MAX,
           );
   return (
-    <fieldset className="hg-walks-bar-acts hg-walks-pieces">
-      <legend className="hg-walks-label" aria-live="polite">
+    // A fieldset's legend stands outside its row and pushes the buttons down.
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot lay its legend out in the row
+    <div role="group" aria-labelledby={asks} className="hg-walks-bar-acts hg-walks-pieces">
+      <span id={asks} className="hg-walks-label" aria-live="polite">
         {said}
-      </legend>
+      </span>
       {cut === null || cut.refused !== null
         ? null
         : WALK_PIECES.map((piece) => (
@@ -161,6 +165,6 @@ function SplitActs({ facts }: { facts: WalksFacts }) {
       <Button variant="ghost" size="md" onClick={() => moves.split(false)}>
         {words.back}
       </Button>
-    </fieldset>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { MM_PER_M } from '../format/measurement';
 import type { LegEnd, SteelBolt, SteelFoot } from './steel';
 import { SOIL_START_MM, STUB_START_MM } from './steel-ask-starts';
 import { holeMmOf } from './steel-bolt-fit';
-import { slabCabled } from './steel-floor-asks';
+import { footReachOf, slabCabled, slabReachMostMm } from './steel-floor-asks';
 import { CAST_FEET } from './steel-list-feet';
 import {
   dot3,
@@ -48,7 +48,7 @@ const roofFloorOf = (roof: SteelRoofSite | undefined) =>
  */
 export function anchorMostMmOf(roof: SteelRoofSite | undefined, share: number): number | null {
   const slab = roofFloorOf(roof)?.slabMm?.value;
-  return slab === undefined ? null : Math.round(slab * share);
+  return slab === undefined ? null : slabReachMostMm(slab, share);
 }
 
 /** `slabCabled`, of a roof as the maker reads it. */
@@ -163,12 +163,15 @@ export interface AnchorCheck {
   readonly notes: SteelNote[];
 }
 
-/** A note said once a table, its worst figure kept: the deepest anchor, the nearest the edge. */
+/** A note said once a table, its worst figure kept: the deepest anchor and the deepest bar, the nearest the edge. */
 function worstNote(
   notes: SteelNote[],
   note: Extract<SteelNote, { kind: 'anchor_deep' | 'anchor_edge' }>,
 ) {
-  const at = notes.findIndex((one) => one.kind === note.kind);
+  const reach = 'of' in note ? note.of : null;
+  const at = notes.findIndex(
+    (one) => one.kind === note.kind && (one.kind !== 'anchor_deep' || one.of === reach),
+  );
   const was = notes[at];
   if (was === undefined) notes.push(note);
   else if (was.kind === 'anchor_deep' && note.kind === 'anchor_deep' && note.mm > was.mm)
@@ -177,13 +180,18 @@ function worstNote(
     notes[at] = note;
 }
 
-/** A bolted foot's anchors against its slab: deeper than its share, or nearer its edge than the rule. */
+/**
+ * A foot against the slab it goes into: its anchors, or a tied block's bars, deeper than the slab's share;
+ * a bolted foot's anchors nearer the slab's edge than the rule.
+ */
 function slabSays(check: AnchorCheck, foot: SteelFoot, holes: readonly V3[]) {
   const { roof } = check;
-  if (foot.kind !== 'bolt' || roof === undefined) return;
+  const reach = footReachOf(foot);
+  if (reach === null || roof === undefined) return;
   const mostMm = anchorMostMmOf(roof, check.depthShare);
-  if (mostMm !== null && foot.anchorMm > mostMm)
-    worstNote(check.notes, { kind: 'anchor_deep', mm: foot.anchorMm, mostMm });
+  if (mostMm !== null && reach.mm > mostMm)
+    worstNote(check.notes, { kind: 'anchor_deep', ...reach, mostMm });
+  if (foot.kind !== 'bolt') return;
   const nearMm = Math.min(...holes.map((p) => toRing(roof.ring, p[0], p[1]) * MM_PER_M));
   if (nearMm < check.edgeMm)
     worstNote(check.notes, { kind: 'anchor_edge', mm: Math.round(nearMm), leastMm: check.edgeMm });

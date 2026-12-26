@@ -40,8 +40,8 @@ export type PanelsFoot =
     }
   /** The roof waits for a tap where people come up; `from` as above. */
   | { readonly kind: 'way_up'; readonly from: 'card' | 'pill' }
-  /** The question over the panels that no longer fit. */
-  | { readonly kind: 'cut' }
+  /** The question over the panels that no longer fit. `back`: as `draw`, whose rod they made way for. */
+  | { readonly kind: 'cut'; readonly back: 'structure' | null }
   /** Why this place of a roof is empty. */
   | { readonly kind: 'why'; readonly on: string; readonly at: GroundPoint; readonly reachM: number }
   /** The way a person walks to every panel. */
@@ -52,11 +52,21 @@ export type PanelsFoot =
   | { readonly kind: 'safety' }
   /**
    * The roof waits for a rail, a lifeline, a rod or an area to be put on it. `onWall`: the edge tapped for a
-   * rail has a wall.
+   * rail has a wall. `back`: the Structure step asked for a rod, and its closing leads there again.
    */
-  | { readonly kind: 'draw'; readonly what: SafetyKind; readonly onWall: boolean }
+  | {
+      readonly kind: 'draw';
+      readonly what: SafetyKind;
+      readonly onWall: boolean;
+      readonly back: 'structure' | null;
+    }
   /** One of them, picked: its height, and Delete. */
   | { readonly kind: 'item'; readonly item: SafetyItem };
+
+/** One of Safety's things asked for: the roof waits for it (`PanelsFoot`'s `draw`). */
+export type SafetyAsked =
+  | { readonly what: SafetyKind; readonly onWall?: boolean }
+  | { readonly what: 'rod'; readonly back: 'structure' };
 
 /** The card stands at the foot, or waits under the part on top of it. */
 export const cardStands = (foot: PanelsFoot | null): boolean =>
@@ -68,13 +78,20 @@ export const footFrom = (foot: PanelsFoot | null): 'card' | 'pill' | 'many' =>
 
 /**
  * What stands at the foot once the part on top of it closes: the card under it, Safety under what was
- * drawn from it, else nothing.
+ * drawn from it (never under what the Structure step asked for), the rod that step asked for under the
+ * question its place raised, else nothing.
  */
 export const footUnder = (foot: PanelsFoot | null): PanelsFoot | null => {
-  if (foot?.kind === 'draw') return { kind: 'safety' };
+  if (foot?.kind === 'draw') return foot.back === null ? { kind: 'safety' } : null;
+  if (foot?.kind === 'cut' && foot.back !== null)
+    return { kind: 'draw', what: 'rod', onWall: false, back: foot.back };
   if (foot === null || !('from' in foot)) return null;
   return foot.from === 'pill' ? null : { kind: foot.from };
 };
+
+/** The step that asked for what stands at the foot, where its closing leads; `null`: this one did. */
+export const footAsker = (foot: PanelsFoot | null): 'structure' | null =>
+  foot?.kind === 'draw' || foot?.kind === 'cut' ? foot.back : null;
 
 /** One line about the roof stands at the foot: the roof still answers a tap beside it. */
 export const footGivesWay = (foot: PanelsFoot | null): boolean =>
