@@ -13,6 +13,7 @@ import {
   type StudioDocument,
 } from '@raylinea/domain';
 import { gapBox, rowModelOf, rowSurfaceOf, shapeOf, shared } from '@raylinea/domain/studio-kernel';
+import { placesWithout, withMarks } from './panel-marks';
 import type { PanelLook, PanelRowShown } from './panel-row-shown';
 import type { LitGround, PanelsDrawn, ScenePlate } from './panels-drawn';
 import type { PanelsOnOffer } from './panels-on-offer';
@@ -51,7 +52,7 @@ function rowShown(
   const { kind, way, hold, gap } = row;
   return {
     ...{ id, kind, look, way, hold, size, model },
-    ...{ gapM: gap.metres, cut: NONE, shut: NONE, goes: NONE },
+    ...{ gapM: gap.metres, cut: NONE, mates: NONE, shut: NONE, goes: NONE },
   };
 }
 
@@ -81,47 +82,6 @@ function platesOf(
     if (sides.length > 0) return sides.map((face) => ({ corners: face.corners }));
     const up = scene.levels[index]?.topM ?? 0;
     return [{ corners: roof.corners.map((corner) => ({ ...corner, up })) }];
-  });
-}
-
-/** Some panels of some rows, by their row. */
-function byRow(
-  panels: readonly Pick<PanelFault, 'row' | 'cell'>[],
-): ReadonlyMap<string, ReadonlySet<number>> {
-  const places = new Map<string, Set<number>>();
-  for (const { row, cell } of panels) places.set(row, (places.get(row) ?? new Set()).add(cell));
-  return places;
-}
-
-/** The rows with the panels marked that no longer fit; a row with none is the same object. */
-export function withCuts(
-  rows: readonly PanelRowShown[],
-  faults: readonly PanelFault[],
-): readonly PanelRowShown[] {
-  if (faults.length === 0) return rows;
-  const cuts = byRow(faults);
-  return rows.map((row) => {
-    const cut = cuts.get(row.id);
-    return cut === undefined ? row : { ...row, cut };
-  });
-}
-
-/**
- * The rows with the panels marked that nobody can reach, and by another mark those that would go so the
- * rest can be: what the button takes out is what it says, also where it opens a way to a thing.
- */
-function withShut(
-  rows: readonly PanelRowShown[],
-  ways: readonly RoofWay[],
-  goes: PanelsOnOffer['goes'],
-): readonly PanelRowShown[] {
-  const shut = byRow(ways.flatMap((way) => way.shut));
-  const gone = byRow(goes);
-  if (shut.size + gone.size === 0) return rows;
-  return rows.map((row) => {
-    const own = gone.get(row.id) ?? NONE;
-    const left = [...(shut.get(row.id) ?? NONE)].filter((cell) => !own.has(cell));
-    return { ...row, shut: left.length === 0 ? NONE : new Set(left), goes: own };
   });
 }
 
@@ -241,6 +201,19 @@ function goneFrom(
   return new Set([...laid.map(({ id }) => id), ...(inHand === null ? [] : [inHand])]);
 }
 
+/** The rows as they stand, with what no longer fits, what goes and what nobody can reach marked on them. */
+function marked(
+  placed: readonly PanelRowShown[],
+  { cut, ways, goes }: Pick<PanelsOnOffer, 'cut' | 'ways' | 'goes'>,
+  faults: readonly PanelFault[],
+): readonly PanelRowShown[] {
+  const shut = (ways ?? []).flatMap((way) => way.shut);
+  // By another mark those that would go so the rest can be reached: what the button takes out is what it
+  // says, also where it opens a way to a thing.
+  const left = placesWithout(shut, goes);
+  return withMarks(placed, { cut: faults, mates: cut?.mates ?? [], shut: left, goes });
+}
+
 /**
  * Everything the scene draws of the step but the row in hand: the design's rows, and what stands on
  * offer. It stays the same while a hand drags a row, so no other panel is drawn again for it.
@@ -275,7 +248,7 @@ export function panelsDrawnOf(
           scene,
           'offer',
         );
-  const standing = withShut(withCuts(placed, faults), ways ?? [], offer.goes);
+  const standing = marked(placed, offer, faults);
   return {
     rows: offered.length === 0 ? standing : [...standing, ...offered],
     lit: [...litOf(offer.place, shown, scene), ...shutThingsLit(ways ?? [], shown, scene)],

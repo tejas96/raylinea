@@ -41,6 +41,12 @@ const ROW = {
   shades: /*i18n*/ {
     id: '{count, plural, one {# row shades the next in winter. It needs {gap}.} other {# rows shade the next in winter. They need {gap}.}}',
   },
+  shaded: /*i18n*/ {
+    id: 'The row in front shades this one in winter. Keep {gap} between them.',
+  },
+  shadedMany: /*i18n*/ {
+    id: 'The row in front shades these in winter. Keep {gap} between them.',
+  },
   heater: /*i18n*/ { id: 'This row shades the solar water heater in winter.' },
   heaterMany: /*i18n*/ { id: 'These rows shade the solar water heater in winter.' },
 } as const;
@@ -142,6 +148,7 @@ export function studioPanelsRowWords(t: T, kindName: (kind: ObjectKind) => Trans
     rowForAll: t(ROW.forAll),
     rowsClear: (from: string, to: string, date: string) => t(ROW.clear, { from, to, date }),
     rowsShade: (count: number, gap: string) => t(ROW.shades, { count, gap }),
+    rowShaded: (many: boolean, gap: string) => t(many ? ROW.shadedMany : ROW.shaded, { gap }),
     rowShadesHeater: (many: boolean) => t(many ? ROW.heaterMany : ROW.heater),
     rowStop: (
       said: RowStop & { readonly kind: ObjectKind | null; readonly opens: boolean },

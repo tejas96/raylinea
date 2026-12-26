@@ -21,12 +21,14 @@ export interface RowNumberShown {
   readonly step: number;
 }
 
-/** Whether a row shades the next at midwinter, and the gap that would keep it clear. */
+/** Whether a row shades the next at midwinter or stands in the shade of the one before, and the gap that clears it. */
 export interface RowShade {
   /** How many rows shade the one behind them. */
   readonly rows: number;
   /** The widest gap one of them asks for, in metres. */
   readonly needsM: number;
+  /** The gap that takes them out of the shade of the row before them; `null` where it shades none of them. */
+  readonly beforeNeedsM: number | null;
 }
 
 /** Why a row went no further: what stands there, by id. */

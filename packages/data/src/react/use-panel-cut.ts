@@ -2,10 +2,12 @@
 import {
   type GroundUnderRow,
   lowOver,
+  matesTaken,
   objectKindOf,
   objectsOf,
   type PanelFault,
   type PanelMarketFacts,
+  type PanelPlaces,
   type PanelRow,
   type PanelsCut,
   pairedCount,
@@ -19,7 +21,6 @@ import {
   rowsRaised,
   rowsTakenOut,
   type StudioDocument,
-  takenOutCount,
   withTables,
 } from '@raylinea/domain';
 import { panelFaultsOf, type RoofAsk } from '@raylinea/domain/studio-kernel';
@@ -103,6 +104,8 @@ export function useCutAsks(input: CutInput): CutAsks {
 export interface CutNow {
   readonly view: PanelCutView;
   readonly elsewhere: readonly RowDraft[];
+  /** The panels that go beside those that no longer fit. */
+  readonly mates: PanelPlaces;
 }
 
 export function cutNowOf(
@@ -111,10 +114,11 @@ export function cutNowOf(
   layoutOf: (wanted: LayoutWanted) => LayoutRead,
 ): CutNow | null {
   const { document, faults } = input;
-  const { cut, wanted, groundUnder, raiseTo } = asks;
+  const { cut, wanted, raiseTo } = asks;
   if (document === null || cut === null || !input.open) return null;
-  const takes = takenOutCount(document, faults, groundUnder);
-  const read = wanted === null ? 'failed' : layoutOf(wanted);
+  const mates = matesTaken(document.panels?.rows ?? [], faults);
+  const takes = faults.length + mates.length;
+  const read = wanted === null ? null : layoutOf(wanted);
   const layout = typeof read === 'string' ? null : read;
   const most = Math.min(takes, layout?.order.length ?? 0);
   const fits = layout === null ? most : pairedCount(layout, most, false);
@@ -125,13 +129,13 @@ export function cutNowOf(
   const index = document.roofs.findIndex(({ id }) => id === on);
   const name = document.roofs.length > 1 ? roofNameOf(document, index) : null;
   return {
-    elsewhere,
+    ...{ elsewhere, mates },
     view: {
-      ...{ count: cut.count, why: cut.why, mixed: cut.mixed, takes },
+      ...{ count: cut.count, why: cut.why, mixed: cut.mixed, takes, mates: mates.length },
       thing: object === undefined ? null : { id: object.id, kind: objectKindOf(object.kind) },
       stood: cut.stood,
       roof: on === undefined || others.length > 0 ? null : { id: on, name },
-      elsewhere: read === 'coming' ? null : fits,
+      elsewhere: typeof read === 'string' ? read : fits,
       raises: raiseTo !== null,
     },
   };

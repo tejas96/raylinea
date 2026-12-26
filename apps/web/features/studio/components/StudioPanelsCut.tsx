@@ -52,7 +52,7 @@ export function StudioPanelsCut({
   const { cut, moves, words, phone } = facts;
   const { panel } = words;
   const { elsewhere, takes, raises } = cut;
-  const moved = elsewhere !== null && elsewhere > 0;
+  const isRead = typeof elsewhere === 'number';
   // With no free place anywhere, taking them out is the main way: the main one always stands last.
   const main = elsewhere === 0;
   const takeOut = (
@@ -61,11 +61,12 @@ export function StudioPanelsCut({
     </Button>
   );
   const why = panel.cutWhy(cut.why, cut.thing?.kind ?? null, cut.mixed, cut.roof?.name ?? null);
+  const more = cut.mates === 0 ? [] : [panel.matesGo(cut.mates)];
   const free = elsewhere === 0 ? [] : [panel.cutFree(elsewhere)];
   return (
     <StudioPanelsNotice
       title={panel.cutTitle(cut.count)}
-      lines={[`${[why, ...free].join(' ')}`]}
+      lines={[`${[why, ...more, ...free].join(' ')}`]}
       words={words}
       footRef={footRef}
       onClose={moves.close}
@@ -79,7 +80,12 @@ export function StudioPanelsCut({
             </Button>
           ) : null}
           <ChangeIt {...facts} />
-          {moved ? (
+          {elsewhere === 'failed' ? (
+            <Button variant="primary" size="md" onClick={moves.retry}>
+              {panel.retry}
+            </Button>
+          ) : null}
+          {isRead && elsewhere > 0 ? (
             <Button variant="primary" size="md" onClick={moves.placeElsewhere}>
               {panel.cutElsewhere(elsewhere, takes - elsewhere)}
             </Button>

@@ -55,6 +55,8 @@ export const LAYOUT = {
   /** A page that reads as one column — a proposal's track, versions and links. */
   'content-narrow': 860,
   'bp-desktop': 968,
+  /** A wide window lower than this: a tall card stands beside the picture, not at its foot. */
+  'bp-low': 704,
   'form-max': 480,
   'gutter-mobile': 16,
   'gutter-tablet': 20,

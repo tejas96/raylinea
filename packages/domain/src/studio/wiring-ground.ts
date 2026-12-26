@@ -1,7 +1,7 @@
 import { type CableSurfaces, cableSurfacesOf, outBy, times } from './cable-surfaces';
 import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import type { OfferWork } from './panel-offers';
+import type { OfferWork } from './panel-offers-work';
 import type { PanelKind, PanelRow } from './panels';
 import type { RoofScene } from './roof-scene';
 import { roofSceneOf } from './roof-scene-build';

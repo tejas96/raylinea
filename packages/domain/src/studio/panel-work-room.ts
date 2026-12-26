@@ -1,8 +1,8 @@
 import type { GroundPoint } from './ground';
-import type { OfferWork } from './panel-offers';
+import { type OfferWork, standingIn } from './panel-offers-work';
 import { insideRings } from './panel-quads';
 import type { PanelRoom } from './panel-room';
-import { panelSizeOf, rowLayOf } from './panel-rows';
+import { panelSizeOf } from './panel-rows';
 import type { RowStanding } from './panel-sun';
 import type { PanelKind, PanelRow } from './panels';
 
@@ -28,12 +28,5 @@ export function standingOf(
   const size = spec === undefined ? null : panelSizeOf(spec, row.way);
   const roof = work.input.document.roofs.findIndex((each) => each.id === row.on);
   const room = size === null || roof < 0 ? null : roomUnder(work, roof, row.at);
-  if (size === null || room === null) return null;
-  return {
-    row,
-    lay: rowLayOf(row, size, room.ground),
-    ground: room.ground,
-    deck: room.deck,
-    step: work.input.stepOf(roof),
-  };
+  return size === null || room === null ? null : standingIn(work, room, row, size);
 }

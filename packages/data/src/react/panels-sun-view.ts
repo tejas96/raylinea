@@ -9,8 +9,11 @@ export interface PanelsSunView extends Pick<PanelsSunState, 'show' | 'below'> {
   /** How many panels get less, and how many the design has; `under` is `null` until it is worked out. */
   readonly under: number | null;
   readonly count: number;
-  /** How many *Remove* takes: both sides of a tent go together. */
+  /** How many *Remove* takes, and how many of them go only for their other side: a tent goes whole. */
   readonly takes: number;
+  readonly mates: number;
+  /** How many of those under the limit stay: a person locked their row. */
+  readonly locked: number;
   /** It is being worked out, or could not be. */
   readonly waits: 'coming' | 'failed' | null;
 }
@@ -35,8 +38,10 @@ export interface PanelsSunDrawn {
   /** The same as places on the sun's colours, 0 to 1, whose dark end stands for `from`. */
   readonly tones: ReadonlyMap<string, Float32Array> | null;
   readonly from: number;
-  /** A panel with less than this share is marked: it goes with *Remove*. `null` for a reader. */
+  /** A panel with less than this share is marked: it goes with *Remove*, unless its row is locked. `null` for a reader. */
   readonly below: number | null;
+  /** The panels that go beside those, by their row and their place in it. */
+  readonly mates: ReadonlyMap<string, ReadonlySet<number>>;
   readonly roofs: readonly RoofSunDrawn[];
   /** The place tapped, with its share in whole percent. */
   readonly spot: { readonly at: ModelPoint; readonly percent: number } | null;

@@ -20,7 +20,13 @@ function usePickerLine({ picker, words, phone }: PickerFacts): TranslatedText | 
 }
 
 /** The search: a field in the head on a wide screen; on a phone a button that gives it the head. */
-function PickerSearch({ picker, moves, words, phone }: PickerFacts) {
+function PickerSearch({
+  picker,
+  moves,
+  words,
+  phone,
+  holdHeight,
+}: PickerFacts & { readonly holdHeight: () => void }) {
   const { state } = picker;
   if (phone && !state.searching) {
     return (
@@ -33,7 +39,10 @@ function PickerSearch({ picker, moves, words, phone }: PickerFacts) {
     <span className="hg-panel-search">
       <SearchField
         value={state.filter.q}
-        onChange={(q) => moves.filter({ q })}
+        onChange={(q) => {
+          holdHeight();
+          moves.filter({ q });
+        }}
         onClear={() => moves.filter({ q: '' })}
         clearLabel={words.clear}
         placeholder={words.searchFor}
@@ -43,7 +52,9 @@ function PickerSearch({ picker, moves, words, phone }: PickerFacts) {
   );
 }
 
-function PickerHead(facts: PickerFacts & { readonly close: TranslatedText }) {
+function PickerHead(
+  facts: PickerFacts & { readonly close: TranslatedText; readonly holdHeight: () => void },
+) {
   const { picker, moves, words, phone, close } = facts;
   const line = usePickerLine(facts);
   const searching = phone && picker.state.searching;
@@ -109,10 +120,24 @@ export function StudioPanelPicker({
     part.current?.dataset.page === page &&
       part.current.querySelector<HTMLElement>('.hg-panels-title')?.focus();
   }, [page]);
+  // The card hangs from its foot: while a search is typed it keeps its height, so the search stays put.
+  const { filter, filtering } = picker.state;
+  const finds = filter.q !== '';
+  const heightTo = (tall: string) => {
+    const card = part.current?.parentElement;
+    if (card != null) card.style.blockSize = tall;
+  };
+  const holdHeight = () => heightTo(`${part.current?.parentElement?.offsetHeight ?? 0}px`);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a search that ends, the filter or another page takes the height it needs
+  useEffect(() => {
+    if (!finds) heightTo('');
+  }, [finds]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: as above
+  useEffect(() => heightTo(''), [filtering, page]);
   const body =
     page === 'shelf' || picker.picked === null ? (
       <>
-        <PickerHead {...facts} close={close} />
+        <PickerHead {...facts} {...{ close, holdHeight }} />
         {picker.state.filtering ? <StudioPanelFilter {...facts} /> : null}
         <StudioPanelShelf {...facts} />
         <PickerUnsized {...facts} />

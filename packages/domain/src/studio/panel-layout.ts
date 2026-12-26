@@ -9,7 +9,7 @@ import {
 } from './panel-rows';
 import { rowsWithout } from './panel-rows-cut';
 import { rowsSettled, type Settling } from './panel-settle';
-import type { PanelFacts, PanelRow } from './panels';
+import type { PanelFacts, PanelPlaces, PanelRow } from './panels';
 
 /**
  * A layout offered, as plain values the page holds: every panel that fits, the order
@@ -39,17 +39,20 @@ export type RoofTakesNone =
   /** No hold lies on it (a sloped roof garden): an engineer draws its frame. */
   | 'engineer';
 
-/** Why not one panel fits on a roof that could hold them. */
+/** Why no row of panels fits on a roof that could hold them. */
 export interface RoofTight {
   /**
-   * The edge gap leaves too narrow a strip; the things and the ways on it leave no place; or every
-   * place is too shady, and a person may still use those.
+   * The edge gap leaves no place for a row; the things on it leave none; the areas a person keeps free do;
+   * the roof is too small or too narrow for one, whatever stands on it; or every place is too shady, and a
+   * person may still use those.
    */
-  readonly why: 'edge' | 'things' | 'shade';
+  readonly why: 'edge' | 'things' | 'free' | 'small' | 'shade';
   readonly gapM: number;
-  /** The widest strip the edge gap leaves, and the panel's short side. */
+  /** The widest place the edge gap leaves, its short side and its long one; the panel's two sides. */
   readonly leftM: number;
+  readonly leftLongM: number;
   readonly needM: number;
+  readonly longM: number;
 }
 
 /** One side of a sloped roof. */
@@ -101,13 +104,13 @@ export interface RoofWay {
   /** The floor a person gets to. */
   readonly floor: readonly FloorShape[];
   /** The panels nobody can reach: each by its row and its place there. */
-  readonly shut: readonly { readonly row: string; readonly cell: number }[];
+  readonly shut: PanelPlaces;
   /** The things nobody can reach, by id. */
   readonly shutThings: readonly string[];
   /** The rows moved apart until a person reaches everything; `null` where the roof has no room for it. */
   readonly apart: readonly PanelRow[] | null;
   /** The fewest panels whose going opens the way; none where nothing is shut, or none would open it. */
-  readonly takes: readonly { readonly row: string; readonly cell: number }[];
+  readonly takes: PanelPlaces;
 }
 
 /** A row before it has a name. */

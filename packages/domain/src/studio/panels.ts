@@ -116,6 +116,9 @@ export interface PanelKind {
 /** How a row is held: by blocks, bolts, a frame people walk under, weights, or flat on the roof. */
 export type PanelHold = Stored<'blocks' | 'bolted' | 'walk_under' | 'weights' | 'flat_on'>;
 
+/** Some panels of the design, each by its row and its place there. */
+export type PanelPlaces = readonly { readonly row: string; readonly cell: number }[];
+
 /** One table of panels on a roof. */
 export interface PanelRow {
   readonly id: string;

@@ -7,7 +7,7 @@ import type {
   StudioDocument,
 } from '@raylinea/domain';
 import type { PlanShown, UnitCard } from './own-picture-view';
-import type { StudioPicture } from './studio-document-state';
+import type { StudioPicture } from './studio-picture';
 import type { OwnPictureJob, PictureFile } from './use-own-picture';
 
 export interface OwnPictureView {

@@ -15,6 +15,8 @@ const PICTURE = {
   yourDroneMap: /*i18n*/ { id: 'Your drone map' },
   ownCredit: /*i18n*/ { id: '{name} · yours' },
   ownDronePlaceless: /*i18n*/ { id: '{sharpness} · place not read' },
+  /** Under the picture's name on its button. */
+  ownLost: /*i18n*/ { id: 'Did not load' },
   reading: /*i18n*/ { id: 'Reading {name}…' },
   stopReading: /*i18n*/ { id: 'Stop reading' },
   pickAnother: /*i18n*/ { id: 'Pick another' },
@@ -100,6 +102,7 @@ export function studioPictureWords(t: T) {
     ownCredit: (name: string) => t(PICTURE.ownCredit, { name }),
     /** A drone map's line when its place was not read; else its sharpness and day are values. */
     ownDronePlaceless: (sharpness: string) => t(PICTURE.ownDronePlaceless, { sharpness }),
+    ownLost: t(PICTURE.ownLost),
     reading: (name: string) => t(PICTURE.reading, { name }),
     stopReading: t(PICTURE.stopReading),
     pickAnother: t(PICTURE.pickAnother),

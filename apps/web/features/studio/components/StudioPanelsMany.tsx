@@ -8,6 +8,102 @@ import { useOwnSize } from '../hooks/use-own-size';
 import { useSliderWords } from '../hooks/use-slider-words';
 import { boxOnDigit } from './slider-digit';
 
+/** The box a person asked for, and the digit typed on the slider that opened it. */
+interface BoxAsked {
+  readonly box: 'panels' | 'kwp';
+  readonly digit: string | null;
+}
+
+/** The two boxes, each following the other. */
+function Boxes({
+  boxes,
+  waits,
+  asked,
+  moves,
+  words,
+}: {
+  boxes: PanelCardView;
+  /** Their most is the last layout's, and the next one is on its way: it caps what is typed now. */
+  waits: boolean;
+  asked: BoxAsked | null;
+  moves: PanelsMoves;
+  words: StudioCanvasWords['panel'];
+}) {
+  const t = useTranslate();
+  const focusOf = (box: BoxAsked['box']) => (asked?.box === box ? { focusRequest: 1 } : {});
+  const draftOf = (box: BoxAsked['box']) =>
+    asked?.box === box && asked.digit !== null ? { startDraft: asked.digit } : {};
+  return (
+    <span className="hg-panels-boxes">
+      <NumberField
+        label={words.panelsBox}
+        labelSpokenOnly
+        value={boxes.count}
+        min={boxes.least}
+        {...(waits ? {} : { max: boxes.fits })}
+        step={1}
+        precision={0}
+        unit={words.panelsUnit}
+        density="functional"
+        steppers={false}
+        commits="as-typed"
+        words={numberFieldWords(t)}
+        {...focusOf('panels')}
+        {...draftOf('panels')}
+        onCommit={moves.wantPanels}
+      />
+      <NumberField
+        label={words.kwpBox}
+        labelSpokenOnly
+        value={boxes.kwp}
+        min={boxes.leastKwp}
+        {...(waits ? {} : { max: boxes.fitsKwp })}
+        step={0.1}
+        precision={1}
+        unit="kWp"
+        density="functional"
+        steppers={false}
+        commits="as-typed"
+        words={numberFieldWords(t)}
+        {...focusOf('kwp')}
+        onCommit={moves.wantKwp}
+      />
+    </span>
+  );
+}
+
+/** The slider: one panel a step; it rests at its start while the layout is worked out. */
+function Slide({
+  card,
+  moves,
+  words,
+  ticks,
+}: {
+  card: PanelCardView;
+  moves: PanelsMoves;
+  words: StudioCanvasWords['panel'];
+  ticks: ReturnType<typeof useSliderWords>;
+}) {
+  const t = useTranslate();
+  const waits = card.status !== 'laid';
+  return (
+    <Slider
+      value={waits ? 1 : card.count}
+      min={waits ? 1 : card.least}
+      max={Math.max(card.fits, 1)}
+      step={1}
+      nudge="step"
+      label={words.howMany}
+      labelSpokenOnly
+      disabled={waits || card.fits <= 1}
+      format={(count) => words.panels(count)}
+      words={sliderWords(t)}
+      ticks={waits ? [] : ticks}
+      onInput={moves.wantPanels}
+    />
+  );
+}
+
 /**
  * How many: the slider first, one panel a step, with the points a person cares
  * about under it; the small keyboard turns it into two boxes that follow each other, panels and kWp. A
@@ -22,30 +118,27 @@ export function StudioPanelsMany({
   moves: PanelsMoves;
   words: StudioCanvasWords['panel'];
 }) {
-  const t = useTranslate();
   const [row, size] = useOwnSize<HTMLFieldSetElement>();
   const ticks = useSliderWords(card, words, size?.width ?? null);
   const waits = card.status !== 'laid';
-  const [asked, setAsked] = useState<{
-    readonly box: 'panels' | 'kwp';
-    readonly digit: string | null;
-  }>({
-    box: 'kwp',
-    digit: null,
-  });
-  const type = (box: 'panels' | 'kwp', digit: string | null) => {
+  // The boxes come with their numbers, and keep the last ones while another layout is worked out: a box
+  // that is typed in keeps the number it came with.
+  const [known, setKnown] = useState<PanelCardView | null>(null);
+  const laid = waits ? known : card;
+  if (laid !== known) setKnown(laid);
+  // The box a person asked for; none where the card comes back with its boxes open.
+  const [asked, setAsked] = useState<BoxAsked | null>(null);
+  const type = (box: BoxAsked['box'], digit: string | null) => {
     setAsked({ box, digit });
     moves.typeHowMany(true);
   };
   const onKeyDown = boxOnDigit(card.typing, (digit) => type('panels', digit));
-  const focusOf = (box: 'panels' | 'kwp') => (asked.box === box ? { focusRequest: 1 } : {});
-  const draftOf = (box: 'panels' | 'kwp') =>
-    asked.box === box && asked.digit !== null ? { startDraft: asked.digit } : {};
+  const boxes = card.typing ? laid : null;
   return (
     <fieldset ref={row} className="hg-panels-many" aria-label={words.howMany} onKeyDown={onKeyDown}>
       <span className="hg-panels-many-head">
         <span className="hg-panels-line">{words.howMany}</span>
-        {card.typing ? null : waits ? (
+        {boxes !== null ? null : waits ? (
           <span className="hg-panel-bone" data-short="true" />
         ) : (
           <b className="hg-panels-count">{words.panels(card.count)}</b>
@@ -60,57 +153,10 @@ export function StudioPanelsMany({
           <ShellGlyph name="keyboard" size="md" />
         </IconButton>
       </span>
-      {card.typing ? (
-        <span className="hg-panels-boxes">
-          <NumberField
-            label={words.panelsBox}
-            labelSpokenOnly
-            value={card.count}
-            min={card.least}
-            max={card.fits}
-            step={1}
-            precision={0}
-            unit={words.panelsUnit}
-            density="functional"
-            steppers={false}
-            commits="as-typed"
-            words={numberFieldWords(t)}
-            {...focusOf('panels')}
-            {...draftOf('panels')}
-            onCommit={moves.wantPanels}
-          />
-          <NumberField
-            label={words.kwpBox}
-            labelSpokenOnly
-            value={card.kwp}
-            min={card.leastKwp}
-            max={card.fitsKwp}
-            step={0.1}
-            precision={1}
-            unit="kWp"
-            density="functional"
-            steppers={false}
-            commits="as-typed"
-            words={numberFieldWords(t)}
-            {...focusOf('kwp')}
-            onCommit={moves.wantKwp}
-          />
-        </span>
+      {boxes !== null ? (
+        <Boxes {...{ boxes, waits, asked, moves, words }} />
       ) : (
-        <Slider
-          value={waits ? 1 : card.count}
-          min={waits ? 1 : card.least}
-          max={Math.max(card.fits, 1)}
-          step={1}
-          nudge="step"
-          label={words.howMany}
-          labelSpokenOnly
-          disabled={waits || card.fits <= 1}
-          format={(count) => words.panels(count)}
-          words={sliderWords(t)}
-          ticks={waits ? [] : ticks}
-          onInput={moves.wantPanels}
-        />
+        <Slide {...{ card, moves, words, ticks }} />
       )}
     </fieldset>
   );

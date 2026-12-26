@@ -25,7 +25,8 @@ import {
 import { useEffect, useMemo, useReducer, useRef } from 'react';
 import type { LineUpScreen } from './line-up-view';
 import { useStableMoves } from './stable-moves';
-import { pictureOf, type StudioEditing, type StudioPicture } from './studio-document-state';
+import type { StudioEditing } from './studio-document-state';
+import { pictureOf, type StudioPicture } from './studio-picture';
 import type { SkyGroundLaid } from './use-sky-ground';
 
 /** Arrow keys pressed this close together are one Undo step (owner ruling, 29 Nov). */

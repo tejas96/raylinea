@@ -39,7 +39,7 @@ import {
   roadPhotosFound,
 } from './road-view-facts';
 import { useStableMoves } from './stable-moves';
-import type { StudioPicture } from './studio-document-state';
+import type { StudioPicture } from './studio-picture';
 import { useRoadResort } from './use-road-resort';
 
 /** Arrow keys pressed this close together are one Undo step, as the picture's line-up joins them. */

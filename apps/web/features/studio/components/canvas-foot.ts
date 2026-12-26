@@ -38,14 +38,14 @@ export function studioOpenNow(studio: StudioScreen, phone: boolean) {
       (studio.step === 'wiring' && studio.wiring.footOpen) ||
       studio.result.footOpen ||
       // A held question — steel or strings changed by hand, a panel over a walkway, or a leg taken out past the
-      // bay rule — holds the foot in any step (`E33`).
+      // bay rule — holds the foot in any step.
       studio.steelAsk !== null,
   });
 }
 
 /**
  * LiDAR is on in the Objects step: the step's note (a found thing picked, with Keep, Remove or Add)
- * is said above LiDAR's foot (owner 2026-12-11). Where LiDAR's rows wait at the foot (a phone) only
+ * is said above LiDAR's foot. Where LiDAR's rows wait at the foot (a phone) only
  * over LiDAR's own foot: its rows and the strip each hold the foot alone there.
  */
 export function lidarNoteShown(
@@ -77,7 +77,8 @@ export function footRoomKey(studio: StudioScreen, holder: FootHolder): string | 
   if (studio.panels.besideOpen || listed) return `${holder}:beside`;
   // The cards of the Wiring step differ in height, and each one frames the house over itself.
   const { foot } = studio.wiring;
-  if (studio.result.customer.open) return `${holder}:customer`;
+  const { customer } = studio.result;
+  if (customer.stands !== null) return `${holder}:customer:${customer.stands}`;
   if (studio.step === 'wiring' && foot !== null) return `${holder}:${foot.kind}`;
   return card === null ? holder : `${holder}:${card}`;
 }

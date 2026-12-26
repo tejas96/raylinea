@@ -29,7 +29,7 @@ import {
 } from '@raylinea/domain';
 import { roofMountingOf } from '@raylinea/domain/studio-kernel';
 import type { CardKept } from './card-kept';
-import type { NothingFits, PanelsCover, PanelsMade, RoofWithNone } from './panel-card-view';
+import type { PanelsCover, PanelsMade, RoofWithNone } from './panel-card-view';
 import type { PanelOffered } from './panel-kind-of';
 import type { RoofToLay } from './panels-asks';
 import type { PanelCatalog } from './use-panel-catalog';
@@ -238,28 +238,4 @@ export function noneOf(
     const named = roof.material?.name ?? null;
     return [{ roof: offer.on, name, why: offer.none, material, named }];
   });
-}
-
-/**
- * Not one panel fits anywhere: the roof one act helps most, and what is in the way. Where only shade
- * is, the person may still use it; else the first roof that could hold panels.
- */
-export function nothingFitsOn(
-  layout: PanelLayout | null,
-  document: StudioDocument,
-  heightsInDoubt: ReadonlyMap<string, string> | null,
-): NothingFits | null {
-  if (layout === null || layout.order.length > 0) return null;
-  const shadeFirst = [...layout.roofs].sort(
-    (a, b) => Number(b.tight?.why === 'shade') - Number(a.tight?.why === 'shade'),
-  );
-  for (const { on, tight } of shadeFirst) {
-    const name = roofNameOf(
-      document,
-      document.roofs.findIndex((roof) => roof.id === on),
-    );
-    if (tight === null || name === null) continue;
-    return { ...tight, roof: on, name, heightInDoubt: heightsInDoubt?.has(on) ?? false };
-  }
-  return null;
 }

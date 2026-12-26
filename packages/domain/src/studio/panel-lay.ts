@@ -6,6 +6,7 @@ import type { PanelLie, RowDraft } from './panel-layout';
 import type { PanelRoom } from './panel-room';
 import type { RoomBlock } from './panel-room-blocks';
 import { type PanelSize, panelSizeOf } from './panel-rows';
+import { leastShareOf } from './panel-sun';
 import type { PanelSunMap } from './panel-sun-map';
 import { keepsWinterGap, type WinterGap } from './panel-winter-gap';
 import { PANELS_UP_MAX, type PanelHold, type PanelKind, type PanelRow } from './panels';
@@ -261,11 +262,11 @@ export function roomLaid(ask: LayAsk): readonly RowDraft[] {
     more: ask.more,
     sunSides: ask.sunSides,
     sun: ask.sun,
-    leastSun: ask.shady ? 0 : ask.facts.shadeLimitPercent / 100,
+    leastSun: ask.shady ? 0 : leastShareOf(ask.facts.shadeLimitPercent),
     mixGain: ask.facts.mixGainPercent / 100,
     columns: ask.flatOn && !liesLevel(ask),
   });
   return rowsOf(ask, filled, kinds);
 }
 /** A table has two panels or more. */
-const LEAST_PANELS = 2;
+export const LEAST_PANELS = 2;

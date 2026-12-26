@@ -1,25 +1,13 @@
 'use client';
-import type {
-  DesignPictureWire,
-  EditTurnWire,
-  MemberRef,
-  SkyPicturePiece,
-  SkyPictureWire,
-} from '@raylinea/contracts';
+import type { EditTurnWire, MemberRef } from '@raylinea/contracts';
 import {
   EDIT_TURN_RENEW_SECONDS,
   type FormatPack,
   type History,
   historyOf,
-  type LaidPicture,
-  type NoPictureReason,
   objectPlacesAfter,
-  type PictureChoice,
-  type PictureStamp,
   placesAligned,
-  type Read,
   roofFactsOf,
-  type ShownPicture,
   type StudioDocument,
   straightDownShown,
   wiringRulesOf,
@@ -30,57 +18,10 @@ import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState }
 import { queryKeys } from '../cache/keys';
 import { DesignActRefusedError } from '../studio/studio-repository';
 import { useRepositories } from './context';
-import type { SkyLaid } from './sky-picture-laid';
-import { skyLaidOf } from './sky-picture-laid';
 import { wireDocument } from './studio-document-wire';
 import { StudioSaveQueue, type StudioSaveState } from './studio-save-queue';
-import type { SkyGroundLaid } from './use-sky-ground';
 import { useSkyPicture } from './use-sky-picture';
 import { useTenantId } from './use-tenant-id';
-
-/** What the ground shows: the sky picture with its facts, nothing yet, or no picture and why. */
-export type StudioPicture =
-  | { readonly kind: 'waiting' }
-  | {
-      readonly kind: 'sky';
-      readonly source: string;
-      readonly credit: string;
-      readonly metresPerPixel: number;
-      readonly takenOn: string | null;
-      readonly pieces: readonly SkyPicturePiece[];
-      /** The softer picture round the sharp one; empty where the api gave none. */
-      readonly around: readonly SkyPicturePiece[];
-      /** The surround's sharpness: the ground one of its pixels covers; absent with none. */
-      readonly aroundMetresPerPixel?: number;
-      /** How close the camera comes: the site's sharpest sky picture sets it; absent, this one. */
-      readonly closestMetresPerPixel?: number;
-      /**
-       * The picture as the ground lays it: the share of each piece's foot that carries the
-       * provider's credit, cut off, and the pieces' boxes without it. `pieces` stay as sent.
-       */
-      readonly laid: SkyLaid;
-      /**
-       * The site's ground plan where the ground is drawn from it (`useSkyGround`): the wide and
-       * wider pictures and the tiles, which the browser loads from Google. They lie at the sky
-       * picture's place under the straight-down picture too. `null` on the fallback.
-       */
-      readonly ground: SkyGroundLaid | null;
-    }
-  /**
-   * The company's own photo or drone map: its pieces in the picture's own units,
-   * laid on the ground by `laid`. A drone map's sharpness, and whether its place was read.
-   */
-  | {
-      readonly kind: 'own';
-      readonly pictureKind: 'photo' | 'drone';
-      readonly name: string;
-      readonly takenOn: string | null;
-      readonly metresPerPixel: number | null;
-      readonly placeRead: boolean;
-      readonly laid: LaidPicture;
-      readonly pieces: readonly SkyPicturePiece[];
-    }
-  | { readonly kind: 'none'; readonly reason: NoPictureReason };
 
 /**
  * Whether the reader may change the design now. `view-only` with an editor: another person holds
@@ -102,69 +43,6 @@ export type Turn =
   | { readonly kind: 'closed' }
   | { readonly kind: 'mine' }
   | { readonly kind: 'theirs'; readonly editor: MemberRef };
-
-/** The sky picture's sharpness and date, read whether it shows or not: the picker names them. */
-export interface SkyFacts {
-  readonly metresPerPixel: number;
-  readonly takenOn: string | null;
-}
-
-export function skyFactsOf(read: Read<SkyPictureWire>): SkyFacts | null {
-  if (read.kind !== 'ready' || read.value.kind !== 'picture') return null;
-  return { metresPerPixel: read.value.metresPerPixel, takenOn: read.value.takenOn };
-}
-
-/** Your picture's pieces, each with its box in the picture's own units. */
-export function piecesOf(picture: DesignPictureWire): readonly SkyPicturePiece[] {
-  return picture.files.flatMap((part) =>
-    part.role === 'piece' && part.box !== null ? [{ image: part.url, ...part.box }] : [],
-  );
-}
-
-/**
- * What the ground shows: the sky picture with its facts, or the company's own laid where the
- * document lays it, once each is read.
- */
-export function pictureOf(
-  shown: ShownPicture,
-  sky: Read<SkyPictureWire>,
-  own: { readonly read: Read<DesignPictureWire>; readonly laid: LaidPicture | null },
-  skyLaid: SkyLaid | null,
-  ground: SkyGroundLaid | null,
-): StudioPicture {
-  if (shown.kind === 'none') return shown;
-  if (shown.kind === 'sky' && sky.kind === 'ready' && sky.value.kind === 'picture') {
-    const { kind: _picture, around = [], ...facts } = sky.value;
-    return { kind: 'sky', ...facts, around, laid: skyLaid ?? skyLaidOf(sky.value), ground };
-  }
-  if (shown.kind === 'own' && own.read.kind === 'ready' && own.laid !== null) {
-    const picture = own.read.value;
-    const pieces = piecesOf(picture);
-    return {
-      kind: 'own',
-      pictureKind: picture.kind === 'drone' ? 'drone' : 'photo',
-      name: picture.name,
-      takenOn: picture.facts?.takenOn ?? null,
-      metresPerPixel: picture.kind === 'drone' ? (picture.facts?.metresPerUnit ?? null) : null,
-      placeRead: picture.facts?.centre != null,
-      laid: own.laid,
-      pieces,
-    };
-  }
-  return { kind: 'waiting' };
-}
-
-/** The picture a roof is drawn on, kept so a newer one is told apart; `null` on the bare grid. */
-export function stampOf(picture: StudioPicture): PictureStamp | null {
-  if (picture.kind === 'sky') return { source: picture.source, takenOn: picture.takenOn };
-  if (picture.kind === 'own') return { source: 'own', takenOn: picture.takenOn };
-  return null;
-}
-
-/** The picture a roof drawn now is traced on. */
-export function tracedOnOf(picture: StudioPicture): PictureChoice {
-  return picture.kind === 'sky' || picture.kind === 'own' ? picture.kind : 'none';
-}
 
 /** Whether the reader may change the design now, and if not, whose turn it is. */
 export function editingOf(

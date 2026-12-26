@@ -4,28 +4,24 @@ import { fillFrame } from './panel-fill-ground';
 import { highestLowOf, holdAt, liesOnSlope, risesOver } from './panel-holds';
 import { startHoldOf } from './panel-room';
 import { rowSurfaceOf } from './panel-stand';
-import { laidIn, shadesHeater } from './panel-sun-side';
 import { rowTablesIn } from './panel-tables';
-import { winterShadeOf } from './panel-winter-gap';
-import { movesFrom, passes, rowsInLine, rowsShifted } from './panel-work-lines';
+import { movesFrom, rowsInLine, rowsShifted } from './panel-work-lines';
 import type { HandReady } from './panel-work-ready';
 import {
   cm,
   eachChanged,
-  inLine,
   leadLowFor,
   movedToGap,
   nextTo,
   numberMovesMany,
   overLeadOf,
   person,
-  SLACK_M,
   tablesInLine,
   withMates,
 } from './panel-work-tables';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
-import type { RowNumber, RowNumberShown, RowShade, RowStop } from './row-hand';
+import type { RowNumber, RowNumberShown, RowStop } from './row-hand';
 
 /**
  * A row's numbers: its tilt, how high its low edge stands, the gap to the next row
@@ -37,7 +33,7 @@ const TILT_MAX_DEG = 45;
 const LOW_MIN_M = 0.05;
 const GAP_MAX_M = 0.1;
 const BETWEEN_MAX_M = 5;
-const STEP = { tilt: 1, low: 0.05, lowLying: 0.01, between: 0.05, gap: 0.005 } as const;
+export const STEP = { tilt: 1, low: 0.05, lowLying: 0.01, between: 0.05, gap: 0.005 } as const;
 
 /**
  * The row at another height: too tall for its blocks it is bolted down, and low again it stands on blocks
@@ -113,7 +109,7 @@ function withNumber(
  * each on the same kind of ground and held as it is — on a frame, by weights, or lying on its roof; none
  * locked.
  */
-function likeRows(ready: HandReady, forAll: boolean): readonly PanelRow[] {
+export function likeRows(ready: HandReady, forAll: boolean): readonly PanelRow[] {
   const { design, scene, sloped, row: own, others } = ready;
   const { document } = design;
   const roofOf = new Map(document.roofs.map((roof, i) => [roof.id, i]));
@@ -243,46 +239,4 @@ function stopOfAll({ design, scene }: HandReady) {
     if (first === undefined || faults.length <= before) return null;
     return { why: first.why, with: first.with ?? null };
   };
-}
-
-/** Rows of one roof that look one way share their lines. */
-const lineKey = ({ on, turnDeg }: PanelRow) => `${on}:${turnDeg}`;
-
-/**
- * Whether the rows in hand shade the one behind them at midwinter, in the hours the market counts, and
- * whether one shades a water heater; `null` where it has no meaning: on a slope, and for an east and west
- * pair that shades none. `forAll`: the numbers are every like row's, so it speaks of them all.
- */
-export function rowsShadeOf(
-  ready: HandReady,
-  rows: readonly PanelRow[],
-  forAll: boolean,
-): (RowShade & { readonly heater: boolean }) | null {
-  const { design, sloped, row } = ready;
-  if (sloped) return null;
-  // Each table whole: the row at its back is the one that shades the next.
-  const own = withMates(ready, [row, ...ready.others, ...(forAll ? likeRows(ready, true) : [])]);
-  const ids = new Set(own.map(({ id }) => id));
-  const asked = rows.filter(({ id }) => ids.has(id));
-  const hand = laidIn(design.document, asked);
-  const heater = shadesHeater(ready, asked);
-  if (row.form === 'tent' && !heater) return null;
-  // The whole of the shade, not the gap a layout keeps: where that is cut short, the next row is shaded.
-  const reachOf = winterShadeOf(design.place, design.panel, design.year);
-  const firsts = new Map(hand.map((each) => [lineKey(each.row), each.row]));
-  const lines = new Map(
-    [...firsts].map(([key, one]) => [key, inLine({ ...ready, row: one }, rows)]),
-  );
-  const needs = hand.flatMap((each): number[] => {
-    const lined = lines.get(lineKey(each.row)) ?? [];
-    const front = lined.find((one) => one.row.id === each.row.id);
-    if (front === undefined || each.row.form === 'tent') return [];
-    const back = front.front + front.deepM;
-    const behind = lined.find((one) => one.front >= back - SLACK_M && passes(one, front));
-    if (behind === undefined) return [];
-    const riseM = front.row.low.metres + each.lay.riseM - behind.row.low.metres;
-    const needed = reachOf(riseM, front.row.turnDeg);
-    return behind.front - back >= needed - SLACK_M ? [] : [Math.ceil(needed * 20) / 20];
-  });
-  return { rows: needs.length, needsM: Math.max(0, ...needs), heater };
 }

@@ -6,6 +6,7 @@ import {
   type ModelPoint,
   objectSpotAt,
   type PanelKind,
+  type PanelLie,
   type PanelRow,
   type PanelsStepEvent,
   type PanelsStepState,
@@ -43,10 +44,13 @@ const addOf = ({ foot }: PanelsStepState): AddFoot | null => (foot?.kind === 'ad
 
 export interface AddAsked {
   readonly kind: PanelKind | null;
-  readonly wanted: LayoutWanted | null;
+  /** The drawn area as its roof is laid, then in plain rows; none with no area drawn. */
+  readonly wanted: readonly LayoutWanted[];
 }
 
-/** The panel to add, and the layout of the area drawn. */
+const NONE_WANTED: readonly LayoutWanted[] = [];
+
+/** The panel to add, and the layouts of the area drawn. */
 export function useAddAsked(
   state: PanelsStepState,
   document: StudioDocument | null,
@@ -63,14 +67,17 @@ export function useAddAsked(
   const way = add?.way;
   return useMemo(() => {
     if (kind === null || area === null || document === null || way === undefined) {
-      return { kind, wanted: null };
+      return { kind, wanted: NONE_WANTED };
     }
     const { on, corners } = area;
     const ask = roofAsksOf(document, {}).find((one) => one.on === on) ?? {
       ...{ on, hold: null, lie: 'house' as const },
     };
     const stays = panelsOf(document).rows.filter((row) => row.on === on);
-    return { kind, wanted: layoutWanted(kind, [{ ...ask, way, within: corners, stays }]) };
+    const laid = (lie: PanelLie) =>
+      layoutWanted(kind, [{ ...ask, lie, way, within: corners, stays }]);
+    // A strip too narrow for a pair of an East and west roof may hold a plain row.
+    return { kind, wanted: ask.lie === 'house' ? [laid('house')] : [laid(ask.lie), laid('house')] };
   }, [kind, area, way, document]);
 }
 
@@ -88,13 +95,15 @@ export function usePanelsAdd(input: {
   const { state, document, scene, editable, dispatch, commit, design, asked } = input;
   const add = addOf(state);
   const drawing = useHeldNow<{ on: string; from: GroundPoint; to: GroundPoint }>();
-  const layout = asked.wanted === null ? null : input.layoutOf(asked.wanted);
+  const layouts = asked.wanted.map(input.layoutOf);
+  const layout =
+    layouts.find((one) => typeof one === 'string' || one.order.length > 0) ?? layouts[0] ?? null;
   const rows = layout === null || typeof layout === 'string' ? NO_DRAFTS : layout.rows;
-  const fits = fitsOf(layout);
+  const fits = fitsOf(layout, layouts);
   const view = useMemo((): AddView | null => {
     if (add === null) return null;
-    const { what, way, across, up, missed } = add;
-    return { what, way, across, up, missed, fits };
+    const { what, way, across, up, missed, area } = add;
+    return { what, way, across, up, missed, areaWaits: area !== null, fits };
   }, [add, fits]);
   const held = drawing.shown;
   const area = useMemo((): readonly ModelPoint[] | null => {
@@ -153,6 +162,11 @@ export function usePanelsAdd(input: {
         Math.hypot(p.east - q.east, p.north - q.north);
       if (Math.min(side(a, b), side(b, c)) >= LEAST_M) choose({ area: drawn });
     },
+    dropArea: () => {
+      if (add === null || add.area === null) return false;
+      choose({ area: null });
+      return true;
+    },
     placeArea: () => {
       if (place(rows)) choose({ area: null });
     },
@@ -176,12 +190,14 @@ export function usePanelsAdd(input: {
   return { view, moves, tapped, area, rows, adding: add !== null };
 }
 
-/** What the drawn area holds, as its card says it. */
-function fitsOf(layout: LayoutRead | null): AddView['fits'] {
+/** What the drawn area holds, as its card says it: where no way of laying it holds any, shade may be why. */
+function fitsOf(layout: LayoutRead | null, asked: readonly LayoutRead[]): AddView['fits'] {
   if (layout === null || layout === 'failed') return layout;
   if (layout === 'coming') return 'looking';
-  const shaded = layout.roofs.some(({ tight }) => tight?.why === 'shade');
-  return layout.rows.length === 0 && shaded ? 'shade' : panelsInRows(layout.rows);
+  if (layout.rows.length > 0) return panelsInRows(layout.rows);
+  const isShade = (read: LayoutRead) =>
+    typeof read !== 'string' && read.roofs.some(({ tight }) => tight?.why === 'shade');
+  return asked.some(isShade) ? 'shade' : 0;
 }
 
 const areaOf = (

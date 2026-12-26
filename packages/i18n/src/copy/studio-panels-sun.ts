@@ -18,7 +18,10 @@ const SUN = {
   failed: /*i18n*/ { id: 'The sun could not be worked out.' },
   below: /*i18n*/ { id: 'Below' },
   take: /*i18n*/ { id: 'Remove {count, number}' },
-  said: /*i18n*/ { id: '{share} sun' },
+  said: /*i18n*/ { id: '{share} of its sun' },
+  locked: /*i18n*/ {
+    id: '{count, plural, one {# of them stands in a locked row, and stays.} other {# of them stand in locked rows, and stay.}}',
+  },
 } as const;
 
 export function studioPanelsSunWords(t: T) {
@@ -32,6 +35,8 @@ export function studioPanelsSunWords(t: T) {
     sunUnder: (count: number, all: number, limit: string) => t(SUN.under, { count, all, limit }),
     sunWaits: (waits: 'coming' | 'failed') => t(SUN[waits]),
     sunBelow: t(SUN.below),
+    /** Panels under the limit that *Remove* leaves: a person locked their row. */
+    sunLocked: (count: number) => t(SUN.locked, { count }),
     sunTake: (count: number) => t(SUN.take, { count }),
     sunSaid: (share: string) => t(SUN.said, { share }),
   };

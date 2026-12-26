@@ -18,6 +18,7 @@ import {
   panelsShutWord,
   roofHeightOffWord,
 } from './studio-panels-lines';
+import { noFitWords } from './studio-panels-none';
 import { roofNameWord } from './studio-roof-kinds';
 import { roofMaterialWord } from './studio-roof-list';
 
@@ -58,6 +59,7 @@ const CARD = {
   atTariff: /*i18n*/ { id: '{covers}, at about {tariff} a unit' },
   insideLoad: /*i18n*/ { id: 'Stays inside the {kw}\u00a0kW load' },
   overLoad: /*i18n*/ { id: 'Over the {kw}\u00a0kW load' },
+  together: /*i18n*/ { id: 'All roofs together: {size}. {covers}' },
   wholeRoof: /*i18n*/ { id: 'The whole roof' },
   place: /*i18n*/ { id: '{count, plural, one {Place # panel} other {Place # panels}}' },
   placeWait: /*i18n*/ { id: 'Place' },
@@ -71,22 +73,13 @@ const CARD = {
   changeRoof: /*i18n*/ { id: 'Change' },
   changeRoofType: /*i18n*/ { id: 'Change the roof type' },
   noRoof: /*i18n*/ { id: 'No roof here takes panels' },
-  noFit: /*i18n*/ { id: 'No panel fits with these gaps' },
-  noFitEdge: /*i18n*/ {
-    id: 'The edge gap is {gap}, so only {left} is left. A panel needs {need}.',
-  },
-  noFitNone: /*i18n*/ { id: 'The edge gap is {gap}, so no room is left. A panel needs {need}.' },
-  noFitThings: /*i18n*/ { id: 'What stands on the roof leaves no place for two panels.' },
-  noFitShade: /*i18n*/ { id: 'This roof is in the shade' },
-  noFitShadeWhy: /*i18n*/ { id: 'Every place on it gets less than {percent}\u00a0% of its sun.' },
-  useShady: /*i18n*/ { id: 'Use shady places' },
   changeInRoof: /*i18n*/ { id: 'Change in Roof' },
   changeInObjects: /*i18n*/ { id: 'Change in Objects' },
   failed: /*i18n*/ { id: 'Could not place panels' },
   failedWhy: /*i18n*/ { id: 'Something went wrong while placing them.' },
   side: /*i18n*/ { id: '{roof} · {side}' },
   sideFits: /*i18n*/ { id: '{count, plural, one {# fits} other {# fit}}' },
-  sideSun: /*i18n*/ { id: '{percent}\u00a0% sun' },
+  sideSun: /*i18n*/ { id: '{percent}\u00a0% of the best sun' },
   sides: /*i18n*/ { id: 'Sides of the roof' },
   lieFlat: /*i18n*/ {
     id: '{count, plural, one {Panels lie flat on this roof, in only one way.} other {Panels lie flat on these roofs, in only one way.}}',
@@ -208,6 +201,8 @@ export function studioPanelsCardWords(
       return tariff === null ? covers : t(CARD.atTariff, { covers, tariff });
     },
     load: (kw: string, over: boolean) => t(over ? CARD.overLoad : CARD.insideLoad, { kw }),
+    /** `covers` counts every roof, the size above it only the roofs of this card: the whole size is named. */
+    together: (size: string, covers: string) => t(CARD.together, { size, covers }),
     wholeRoof: t(CARD.wholeRoof),
     place: (count: number) => (count === 0 ? t(CARD.placeWait) : t(CARD.place, { count })),
     moreLines: (count: number) => t(CARD.moreLines, { count }),
@@ -227,17 +222,8 @@ export function studioPanelsCardWords(
     changeRoof: t(CARD.changeRoof),
     changeRoofType: t(CARD.changeRoofType),
     noRoof: t(CARD.noRoof),
-    noFit: t(CARD.noFit),
-    noFitWhy: (why: 'edge' | 'things', gap: string, left: string | null, need: string) => {
-      if (why === 'things') return t(CARD.noFitThings);
-      return left === null
-        ? t(CARD.noFitNone, { gap, need })
-        : t(CARD.noFitEdge, { gap, left, need });
-    },
-    noFitShade: t(CARD.noFitShade),
-    noFitShadeWhy: (percent: number) => t(CARD.noFitShadeWhy, { percent }),
     heightMayBeOff: roofHeightOffWord(t),
-    useShady: t(CARD.useShady),
+    ...noFitWords(t),
     changeInRoof: t(CARD.changeInRoof),
     changeInObjects: t(CARD.changeInObjects),
     placeFailed: t(CARD.failed),

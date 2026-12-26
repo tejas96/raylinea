@@ -19,6 +19,7 @@ import { legOffersOf } from './steel-leg-sheets-of';
 import type { SteelCounted } from './steel-read-of';
 import type { StepRead } from './step-read';
 import { useBomChanges } from './use-bom-changes';
+import { type CustomerShown, customerLookOf } from './use-customer-look';
 import type { PanelSuns } from './use-panel-suns';
 import type { SunYieldRead } from './use-sun-yield';
 import type { WiringCounted } from './wiring-counted';
@@ -139,24 +140,13 @@ export function useStudioResult(
     readonly heldWrong: number;
     /** What the Structure step has to put right. */
     readonly steelToCheck: number;
-    readonly customer: CustomerLook;
+    readonly customer: CustomerShown;
     readonly toStep: (step: StepInHand) => boolean;
   } & Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
-  const {
-    step,
-    document,
-    suns,
-    sun,
-    structure,
-    wiring,
-    unfit,
-    heldWrong,
-    steelToCheck,
-    customer,
-    formats,
-  } = input;
+  const { step, document, suns, sun, structure, wiring, unfit, heldWrong, steelToCheck, formats } =
+    input;
   const here = step === 'result';
   const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
@@ -186,7 +176,10 @@ export function useStudioResult(
     setBomOpen(false);
     bom.closeIt();
   };
-  const footOpen = customer.open || list !== null;
+  const look = customerLookOf(input.customer, unfit, () => void input.toStep('panels'));
+  const { stands, unfit: count, ...looks } = look;
+  const customer = useSameFields<CustomerLook>({ stands, unfit: count, ...useStableMoves(looks) });
+  const footOpen = stands !== null || list !== null;
   const moves = useStableMoves<ResultScreen['moves']>({
     openBom: () => {
       setBomOpen(true);
@@ -196,7 +189,7 @@ export function useStudioResult(
     toStep: (next) => void input.toStep(next),
     leave: closeBom,
     back: () => {
-      if (customer.open) customer.close();
+      if (stands !== null) customer.close();
       else if (!bom.back()) closeBom();
       return footOpen;
     },

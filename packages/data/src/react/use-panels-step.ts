@@ -111,7 +111,7 @@ export function usePanelsStep(input: PanelsInput): {
   const wanted = useMemo(
     () =>
       [
-        ...[cutAsks.wanted, read.wants.place, read.wants.normal, addAsked.wanted],
+        ...[cutAsks.wanted, read.wants.place, read.wants.normal, ...addAsked.wanted],
         ...[...asks.lies, ...more].map((one) => one.wanted),
         ...[...shelf.wanted, ...bare.map((one) => one.wanted)],
       ].filter((one) => one !== null),
@@ -203,6 +203,7 @@ export function usePanelsStep(input: PanelsInput): {
   const told = usePanelNews({ kinds, here, editable, commit });
   const { close, clear, back } = footMoves(state, here, dispatch, input.rodDone);
   const rowMoves = useStableMoves<RowMoves>(rowHand.moves);
+  const retry = () => retried(catalog, layouts);
   const moves: PanelsMoves = useStableMoves<PanelsMoves>({
     ...cardMoves({ dispatch, asks, card, changeAt: input.changeAt }),
     ...pickerMoves({
@@ -225,6 +226,7 @@ export function usePanelsStep(input: PanelsInput): {
       now: around.now,
       ways: around.ways,
       railsOn: safety.railsOn,
+      retry,
     }),
     ...{ changeAt: input.changeAt, comeBack: input.comeBack, cutSeen: seen.see },
     ...told.moves,
@@ -244,7 +246,7 @@ export function usePanelsStep(input: PanelsInput): {
       ),
     openRows: () => dispatch({ type: 'open_rows' }),
     openMany: () => dispatch({ type: 'open_many' }),
-    retry: () => retried(catalog, layouts),
+    retry,
     close,
     clear,
     back,

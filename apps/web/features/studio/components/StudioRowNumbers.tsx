@@ -28,8 +28,8 @@ function useNumberText(units: MeasurementSystem) {
 }
 
 /**
- * Whether a row shades the next, or the solar water heater, at midwinter: in the market's hours, on the
- * shortest day.
+ * Whether a row shades the next or the solar water heater, or stands in the shade of the row before it, at
+ * midwinter: in the market's hours, on the shortest day.
  */
 function ShadeLine({
   row,
@@ -46,17 +46,24 @@ function ShadeLine({
   if (shade === null) return null;
   const { from, to } = format.pack.panels.winterHours;
   const hour = (at: number) => format.time(`${String(at).padStart(2, '0')}:00`);
-  const clear = shade.rows === 0 && !shade.heater;
+  const many = forAll || row.rows > 1;
+  const { rows, heater, beforeNeedsM } = shade;
+  const gap = (metres: number) => format.roofLength(metres, units, false);
   const lines = [
     {
-      says: clear,
+      says: rows === 0 && beforeNeedsM === null && !heater,
       line: words.rowsClear(hour(from), hour(to), format.dayMonth(southern ? JUNE : DECEMBER)),
     },
     {
-      says: !clear && !shade.heater,
-      line: words.rowsShade(Math.max(shade.rows, 1), format.roofLength(shade.needsM, units, false)),
+      says: rows > 0 && !heater,
+      line: words.rowsShade(Math.max(rows, 1), gap(shade.needsM)),
     },
-    { says: shade.heater, line: words.rowShadesHeater(forAll || row.rows > 1) },
+    {
+      // The gap's slider is the one to the row behind, so that row is said first.
+      says: rows === 0 && beforeNeedsM !== null && !heater,
+      line: words.rowShaded(many, gap(beforeNeedsM ?? 0)),
+    },
+    { says: heater, line: words.rowShadesHeater(many) },
   ];
   // Each keeps its room, those not said unseen: no number moves under a finger as one turns into another.
   return (

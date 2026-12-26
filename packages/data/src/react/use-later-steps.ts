@@ -81,7 +81,7 @@ export function useLaterSteps(
   const { steps, roofStep, lidarAct, site, roofsWaiting } = input;
   const objects = useStudioObjects(input);
   const look = useCustomerLook(steps.step);
-  const customer = look.open;
+  const customer = look.stands === 'open';
   // The step that opened another one, to change what is in its way there: *Back to* leads to it.
   const [sentBy, setSentBy] = useState<StepInHand | null>(null);
   const panels = useStudioPanels({

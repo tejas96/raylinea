@@ -15,7 +15,7 @@ import {
   type StudioDocument,
   turnStepped,
 } from '@raylinea/domain';
-import type { StudioPicture } from './studio-document-state';
+import type { StudioPicture } from './studio-picture';
 
 /**
  * Your picture's view, as the studio draws it: the plan where it lies with its

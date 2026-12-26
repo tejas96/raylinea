@@ -192,12 +192,13 @@ export type * from './steel-views-view';
 export { steelWalkTo } from './steel-walk-floor';
 export { railWalksOf, type WalksLine, type WalksSeen } from './steel-walks-line';
 export type * from './steel-walks-view';
-export type { StudioEditing, StudioPicture } from './studio-document-state';
+export type { StudioEditing } from './studio-document-state';
 export type { StudioMoments } from './studio-haptics';
 export { studioHapticOf, studioMomentsOf } from './studio-haptics';
 export { deletesPickedRoof, enterSetsLength, type KeyField, typesText } from './studio-keys';
 export type { FootHolder, StudioOnTop } from './studio-on-top';
 export { footHolderOf, studioOpenOf } from './studio-on-top';
+export type { StudioPicture } from './studio-picture';
 export type { StudioSaveState } from './studio-save-queue';
 export type { StudioMoves, StudioScreen } from './studio-screen-view';
 export {

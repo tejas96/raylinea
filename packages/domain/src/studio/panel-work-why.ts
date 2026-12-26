@@ -4,18 +4,20 @@ import { objectsOf } from './objects-edit';
 import { acrossOf, wayOf } from './panel-cross-ways';
 import { holdOn } from './panel-holds';
 import { leastHighOf } from './panel-lay';
-import { type OfferWork, sunMapOf } from './panel-offers';
 import { lowsOn, turnOn } from './panel-offers-ask';
+import { type OfferWork, sunMapOf } from './panel-offers-work';
 import { farFromRing, insideRings } from './panel-quads';
 import type { PanelRoom } from './panel-room';
+import { thingRing } from './panel-room-blocks';
 import { holdsPanel, sidePoint, underLimit } from './panel-sides';
 import { roundRows } from './panel-stays';
+import { leastShareOf } from './panel-sun';
 import { type SunSide, sunSidesOn } from './panel-sun-side';
 import { betweenRows } from './panel-work-between';
 import { besideEdge } from './panel-work-edge';
 import { freeGroundAt, holds } from './panel-work-ground';
 import { litRound } from './panel-work-lit';
-import { oneAlone } from './panel-work-one';
+import { rowThere } from './panel-work-one';
 import { type EmptyAsk, type Found, found, type Read, usableShapes } from './panel-work-read';
 import { roomUnder } from './panel-work-room';
 import { shapeOf, shared, without } from './roof-polygons';
@@ -58,24 +60,37 @@ function boxStands(name: string, ground: Found['ground']): Found | null {
   return stood === null ? null : found({ kind: stood.of, stood }, ground);
 }
 
+/** A thing is in the way there, or the place it keeps free round itself. */
+function thingStands({ work, asked }: Read, block: Read['room']['blocks'][number]): Found {
+  const { document, panel } = work.input;
+  const thing = block.id ?? '';
+  const object = objectsOf(document).find((each) => each.id === thing);
+  const { overM } = block;
+  const gapM = object === undefined ? 0 : objectKeepClearOf(object);
+  const own = object === undefined ? block.ring : thingRing(object, 0);
+  return found(
+    {
+      ...{ kind: 'thing', thing, gapM },
+      where: gapM === 0 || insideRings(asked.at, [own]) ? 'on' : 'gap',
+      overM: overM !== undefined && overM <= panel.walkUnderMaxM + 1e-9 ? overM : null,
+    },
+    [shapeOf(block.ring)],
+  );
+}
+
 /** What stands there, or is kept free there: the smallest piece of ground where two lie over each other. */
-function standsThere({ work, asked, room }: Read): Found | null {
+function standsThere(read: Read): Found | null {
+  const { work, asked, room } = read;
   const over = room.blocks
     .filter((block) => insideRings(asked.at, [block.ring]))
     .sort((a, b) => farFromRing(asked.at, a.ring) - farFromRing(asked.at, b.ring));
   const [block] = over;
   if (block === undefined) return null;
   const id = block.id ?? '';
-  const object = objectsOf(work.input.document).find((each) => each.id === id);
   const ground = [shapeOf(block.ring)];
-  const { walkUnderMaxM } = work.input.panel;
   switch (block.why) {
-    case 'thing': {
-      const overM =
-        block.overM !== undefined && block.overM <= walkUnderMaxM + 1e-9 ? block.overM : null;
-      const gapM = object === undefined ? 0 : objectKeepClearOf(object);
-      return found({ kind: 'thing', thing: id, gapM, overM }, ground);
-    }
+    case 'thing':
+      return thingStands(read, block);
     case 'opening':
       return found({ kind: 'opening', thing: id }, ground);
     case 'wall':
@@ -143,7 +158,7 @@ function sunSidesKept({ work, asked, rooms, room, hold }: Read): readonly SunSid
 function onSunSide({ room }: Read, side: SunSide): Found {
   const ground = [shapeOf(side.ring)];
   return found(
-    { kind: 'thing', thing: side.id ?? '', gapM: side.gapM, overM: null },
+    { kind: 'thing', thing: side.id ?? '', where: 'sun_side', gapM: side.gapM, overM: null },
     shared(ground, usableShapes(room)) ?? ground,
   );
 }
@@ -157,7 +172,7 @@ function beforeSun(read: Read): Found | null {
 function inShade(read: Read): Found | null {
   const { work, asked, rooms, room, hold, rows } = read;
   if (asked.ask.shady === true) return null;
-  const limit = work.input.panel.shadeLimitPercent / PERCENT;
+  const limit = leastShareOf(work.input.panel.shadeLimitPercent);
   const lows = lowsOn(work.input, rooms, asked.ask, hold);
   const sun = sunMapOf(work, room, Math.min(...lows));
   const share = sun.at(asked.at);
@@ -170,14 +185,14 @@ function inShade(read: Read): Found | null {
     taken.map(({ ring }) => ring),
   );
   const shady = litOn(read, (at) => sun.at(at) < limit && free.some((shape) => holds(shape, at)));
-  return found({ kind: 'shade', percent: Math.floor(share * PERCENT) }, shady);
+  return found({ kind: 'shade', percent: Math.round(share * PERCENT), row: null }, shady);
 }
 
 /** The ground round the place where `isLit`, as one clean shape square to the house. */
 const litOn = ({ work, asked, room, hold }: Read, isLit: (at: GroundPoint) => boolean) =>
   litRound(asked.at, turnOn(work.input, room, 'house', hold === 'flat_on'), isLit);
 
-/** Nothing is in the way yet: the free ground there, and whether one panel alone fits on it. */
+/** Nothing is in the way yet: the free ground there, and how many panels fit on it side by side. */
 function stillOpen(read: Read): Found {
   const { asked, work, room, rows } = read;
   const { gapM } = work.input.panel;
@@ -186,7 +201,7 @@ function stillOpen(read: Read): Found {
       ({ ring }) => ring,
     );
   const taken = ringsOf(wayOf(work.input.document, work.input.panel));
-  const one = oneAlone(read, taken);
+  const one = rowThere(read, taken);
   if (one.kind === 'sun_side') return onSunSide(read, one.side);
   const sunny = sunSidesKept(read).map(({ ring }) => ring);
   const free = freeGroundAt(asked.at, room.usable, [...taken, ...sunny]);
@@ -197,8 +212,16 @@ function stillOpen(read: Read): Found {
       ? free.some((shape) => holds(shape, at))
       : insideRings(at, room.usable) && !tables.some((ring) => insideRings(at, [ring]));
   const lit = litOn(read, isLit);
-  if (one.kind === 'one') return found({ kind: 'open', one: one.one }, lit);
-  return found(one.kind === 'small' ? { kind: 'open', one: null } : { kind: one.kind }, lit);
+  switch (one.kind) {
+    case 'row':
+      return found({ kind: 'open', row: one.row }, lit);
+    case 'shade':
+      return found({ kind: 'shade', percent: Math.round(one.share * PERCENT), row: one.row }, lit);
+    case 'small':
+      return found({ kind: 'open', row: null }, lit);
+    default:
+      return found({ kind: one.kind }, lit);
+  }
 }
 
 /** Why a place with no panel on it is empty; `null` off the roofs. */

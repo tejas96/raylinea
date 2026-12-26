@@ -27,7 +27,9 @@ export type WhyAct =
   | { readonly kind: 'show_way' | 'way_up' }
   /** Panels on a stair room's top, with a rail along its open edges. */
   | { readonly kind: 'rail_top'; readonly count: number }
-  | { readonly kind: 'free_area'; readonly area: PanelArea['id'] };
+  | { readonly kind: 'free_area'; readonly area: PanelArea['id'] }
+  /** What the button would do could not be worked out: it asks again. */
+  | { readonly kind: 'try_again' };
 
 export interface WhyView {
   readonly reason: EmptyReason;
@@ -35,8 +37,6 @@ export interface WhyView {
   readonly thing: ObjectKind | null;
   /** That thing is a water tank, whichever type. */
   readonly tank: boolean;
-  /** The place lies on its sun side, where a row would shade it in winter: it needs the sun itself. */
-  readonly sunSide: boolean;
   /** The roof spoken of: the one that holds no panel, or the one that stands there. */
   readonly roof: RoofName | null;
   /** Nothing is in the way: how many more the whole roof takes; `null` while it is counted. */

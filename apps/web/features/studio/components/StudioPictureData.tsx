@@ -11,7 +11,7 @@ import {
 } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { useFormat } from '@raylinea/ui';
-import type { StraightDown } from './StudioPictureChip';
+import type { StraightDown } from './picture-options';
 
 const isQuality = (word: string | null): word is HeightDataQuality =>
   (HEIGHT_DATA_QUALITIES as readonly (string | null)[]).includes(word);

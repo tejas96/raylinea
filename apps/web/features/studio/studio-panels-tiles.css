@@ -175,6 +175,10 @@
   stroke-width: 0.5;
 }
 
+.hg-panels-plan[data-lines="false"] :is([data-is="panels"], [data-is="pale"]) {
+  stroke: none;
+}
+
 /* The best one's word, and the tick, have a line of their own over the roofs: neither hides a panel. The
    ways a roof's rows may lie keep it with no best among them: the card stays as high as the slider moves. */
 .hg-panels-tiles:is([data-lies], :has(.hg-panels-tick)) .hg-panels-plan {

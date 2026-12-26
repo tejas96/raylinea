@@ -6,8 +6,9 @@ import { emptySiteBlockers } from './panel-empty-site';
 import { planeShareOf, type SunYield } from './panel-energy';
 import { panelFaultsOf } from './panel-faults';
 import type { PanelLayout } from './panel-layout';
-import { type OfferWork, offerWorkOf, panelOfferOf } from './panel-offers';
+import { panelOfferOf } from './panel-offers';
 import type { RoofAsk } from './panel-offers-ask';
+import { type OfferWork, offerWorkOf } from './panel-offers-work';
 import { cellPlace } from './panel-rows';
 import type { Settling } from './panel-settle';
 import { type RowStanding, rowSunsOf, sunWithRows } from './panel-sun';
@@ -96,14 +97,12 @@ export function panelLayoutOf(
   kind: PanelKind,
   asks: readonly RoofAsk[],
 ): PanelLayout {
-  const { rows, order, worthAfter, leastSun, roofs } = panelOfferOf(work, kind, asks);
   const kinds = [...(work.input.document.panels?.kinds ?? []), kind];
-  const stays = asks
+  const beside = asks
     .flatMap((ask) => ask.stays ?? [])
-    .flatMap((row): Settling[] => {
-      const on = standingOf(work, row, kinds);
-      return on === null ? [] : [{ row, lay: on.lay, ground: on.ground }];
-    });
+    .flatMap((row) => standingOf(work, row, kinds) ?? []);
+  const { rows, order, worthAfter, leastSun, roofs } = panelOfferOf(work, kind, asks, beside);
+  const stays = beside.map(({ row, lay, ground }): Settling => ({ row, lay, ground }));
   return {
     rows: rows.map(({ row }) => row),
     grounds: rows.map(({ standing }) => standing.ground),

@@ -222,6 +222,23 @@ export function panelRoomsOf(design: RoomInput, as: RoomsAs = {}): readonly Roof
   });
 }
 
+/**
+ * One roof's rooms with its own edge gap at 0: its walls, the photo's spare, and the gaps the market gives
+ * at a ridge, a hip or a valley still keep panels back.
+ */
+export function roomsNoGap(input: RoomInput, index: number): readonly PanelRoom[] {
+  const { document } = input;
+  const roof = document.roofs[index];
+  if (roof === undefined) return [];
+  const sides = roof.sides?.map(({ setbackM: _own, ...side }) => side);
+  const bare: Roof = {
+    ...{ ...roof, setback: { metres: 0, setBy: 'person' } },
+    ...(sides === undefined ? {} : { sides }),
+  };
+  const roofs = document.roofs.map((each, at) => (at === index ? bare : each));
+  return roomsOn({ ...input, document: { ...document, roofs } }, index, bare);
+}
+
 /** The things of the design that stand on a roof. */
 export const thingsOn = (document: StudioDocument, roof: Roof) =>
   objectsOf(document).filter((object) => object.on === roof.id);

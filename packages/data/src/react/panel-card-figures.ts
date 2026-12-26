@@ -5,7 +5,6 @@ import {
   type PanelLie,
   type PanelNeed,
   type PanelsYear,
-  type PanelWant,
   panelTicksOf,
 } from '@raylinea/domain';
 import type { CardInput } from './panel-card-input';
@@ -25,7 +24,6 @@ export const besideOf = ({ standing }: CardInput, { kept }: CardAsks): PanelsYea
 export interface Counted {
   readonly reads: readonly { readonly lie: PanelLie; readonly layout: LayoutRead }[];
   readonly layout: PanelLayout | null;
-  readonly want: PanelWant | null;
   readonly watt: number;
   readonly perPanel: number | null;
   readonly fits: number;
@@ -39,7 +37,7 @@ export interface Counted {
 export function figuresIn(
   input: CardInput,
   asks: CardAsks,
-  { layout, want, watt, fits, perPanel, count, need }: Counted,
+  { layout, watt, fits, perPanel, count, need }: Counted,
 ): Pick<
   PanelCardView,
   | 'count'
@@ -48,12 +46,12 @@ export function figuresIn(
   | 'fits'
   | 'ticks'
   | 'typing'
-  | 'typedKwp'
   | 'fitsKwp'
   | 'kwp'
   | 'kwh'
   | 'energyComing'
   | 'covers'
+  | 'togetherKwp'
 > {
   const { sun, facts, subject, state, standing } = input;
   const { offKw } = asks.kept;
@@ -69,7 +67,6 @@ export function figuresIn(
     ...{ count, fits, fitsKwp, kwp, kwh, typing: state.card.typing },
     least: Math.max(1, least),
     leastKwp: least === 0 ? 0 : kwpShown(kwBeside(least, watt, offKw)),
-    typedKwp: want?.from === 'typed' ? Math.min(want.kwp, fitsKwp) : kwp,
     ticks:
       layout === null
         ? []
@@ -81,5 +78,6 @@ export function figuresIn(
           ),
     energyComing: sun.coming && perPanel === null,
     covers: coverOf(subject, need, kw + standing.kw, together, count === fits),
+    togetherKwp: standing.kw > 0 ? kwpShown(kw + standing.kw) : null,
   };
 }

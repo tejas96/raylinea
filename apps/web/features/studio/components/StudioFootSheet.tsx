@@ -66,7 +66,7 @@ export function StudioFootSheet({
       />
     );
   // A change that would take steel or strings a person made by hand, or lay a panel over a walkway,
-  // asks first, in its own step (`E33`, `E41`).
+  // asks first, in its own step.
   const ask = studio.steelAsk;
   if (ask !== null) {
     switch (ask.kind) {
@@ -84,8 +84,9 @@ export function StudioFootSheet({
         );
     }
   }
-  // What the customer sees stands over the step it was opened from.
-  if (studio.result.customer.open || studio.step === 'result') {
+  // What the customer sees, and the question before it, stand over the step it was opened from.
+  const { customer } = studio.result;
+  if (customer.stands !== null || studio.step === 'result') {
     return <StudioResultFoot {...{ studio, words, phone }} footRef={panelsRef} />;
   }
   switch (studio.step) {

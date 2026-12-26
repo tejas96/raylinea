@@ -1,0 +1,75 @@
+/* A low window of a laptop: at the foot the layout card would leave the roofs a strip. It stands at the right
+   beside them (`--hg-room`, `useChromeRoom`), as the Structure step's sheets do: its pictures two and two, and
+   its yes in sight while the rest scrolls. */
+@media (width >= 968px) and (height < 704px) {
+  .hg-panels-card[data-part="card"],
+  .hg-panels-card[data-part="card"][data-narrow="true"] {
+    --hg-room: end;
+
+    align-self: start;
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-24) * 4));
+    margin-inline-end: calc(var(--studio-tool) + var(--studio-gap));
+  }
+
+  .hg-panels-card[data-part="card"] {
+    .hg-panels-head {
+      flex-wrap: wrap;
+    }
+
+    .hg-panels-names {
+      flex: 1;
+    }
+
+    .hg-panels-roofs {
+      order: 1;
+      inline-size: 100%;
+    }
+
+    .hg-panels-tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+    }
+
+    .hg-panels-plan {
+      block-size: var(--sp-16);
+    }
+
+    .hg-panels-tile-line {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hg-panels-row {
+      flex-flow: column nowrap;
+      align-items: stretch;
+      gap: var(--sp-3);
+    }
+
+    .hg-panels-hold-choice {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      block-size: var(--sp-12);
+    }
+
+    .hg-panels-many {
+      flex: none;
+    }
+
+    .hg-panels-foot {
+      display: contents;
+    }
+
+    .hg-panels-acts {
+      position: sticky;
+      inset-block-end: calc(-1 * var(--sp-3));
+      z-index: 1;
+      align-self: stretch;
+      justify-content: flex-end;
+      margin: 0 calc(-1 * var(--sp-3)) calc(-1 * var(--sp-3));
+      padding: var(--sp-2) var(--sp-3) var(--sp-3);
+      background: var(--surface-raised);
+    }
+  }
+}

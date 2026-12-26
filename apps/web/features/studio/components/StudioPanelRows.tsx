@@ -136,11 +136,17 @@ interface RowsLook {
 const lookedAs = (rows: readonly PanelRowShown[], look: PanelRowShown['look']) =>
   rows.filter((row) => row.look === look);
 
-/** The panels that no longer fit or are to be taken out, and those nobody can reach, under their own colour. */
+/** Red over the panels that no longer fit or are to be taken out; amber over those nobody can reach, and
+ * those that only go with a red one. */
 function Marks({ rows, flat, materials, shapes }: RowsLook) {
   const [cut, shut] = useMemo(
     () =>
-      ([['cut', 'goes'], ['shut']] as const).map((kinds) => {
+      (
+        [
+          ['cut', 'goes'],
+          ['shut', 'mates'],
+        ] as const
+      ).map((kinds) => {
         const isMarked = (row: PanelRowShown, cell: number) =>
           kinds.some((kind) => row[kind].has(cell));
         const some = rows.filter((row) => kinds.some((kind) => row[kind].size > 0));

@@ -37,7 +37,7 @@ export function CardFigures({ card, words }: Pick<SaidFacts, 'card' | 'words'>) 
 /** What the panels do for the customer, in one quiet line; `null` where nothing is known of the need. */
 export function CardCover({ card, words }: Pick<SaidFacts, 'card' | 'words'>) {
   const format = useFormat();
-  const { covers } = card;
+  const { covers, togetherKwp } = card;
   if (card.status !== 'laid') return <span className="hg-panel-bone" data-short="true" />;
   if (covers === null) return null;
   const line =
@@ -50,7 +50,12 @@ export function CardCover({ card, words }: Pick<SaidFacts, 'card' | 'words'>) {
       : covers.kind === 'load'
         ? words.load(format.number(covers.kw), covers.over)
         : words.wholeRoof;
-  return <span className="hg-panels-line">{line}</span>;
+  const whole = togetherKwp === null || covers.kind === 'roof';
+  return (
+    <span className="hg-panels-line">
+      {whole ? line : words.together(format.withUnit(togetherKwp, 'kWp'), line)}
+    </span>
+  );
 }
 
 /** A line's words, with the market's own figures. */
