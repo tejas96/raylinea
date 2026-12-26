@@ -1,0 +1,82 @@
+.covers {
+  display: flex;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 44px) 0;
+}
+.covers li {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex: 0 0 38%;
+  flex-direction: column;
+  aspect-ratio: 250 / 354;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 14%),
+    0 24px 50px rgb(0 0 0 / 20%);
+  color: #161515;
+  container-type: inline-size;
+}
+.covers li:nth-child(1) {
+  rotate: -7deg;
+  translate: 9% 5%;
+}
+.covers li:nth-child(2) {
+  z-index: 1;
+  scale: 1.08;
+}
+.covers li:nth-child(3) {
+  rotate: 7deg;
+  translate: -9% 5%;
+}
+.covers [data-company="one"] {
+  --brand: #1769d2;
+}
+.covers [data-company="two"] {
+  --brand: #17794a;
+}
+.covers [data-company="three"] {
+  --brand: #e25a12;
+}
+.covers p {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  padding: 6cqw 7cqw;
+  color: var(--brand);
+  font-size: 6.6cqw;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.covers svg {
+  width: 11cqw;
+  height: 11cqw;
+  fill: currentColor;
+}
+.covers img {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: cover;
+}
+.covers strong {
+  padding: 8cqw 7cqw 14cqw;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12cqw;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.covers strong:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.example {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: center;
+}

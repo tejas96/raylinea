@@ -1,0 +1,33 @@
+.part {
+  color-scheme: dark;
+  background: #16202e;
+  color: var(--foreground);
+}
+.house {
+  position: relative;
+  height: max(92svh, 600px);
+}
+.steps {
+  padding: clamp(36px, 4vw, 64px) var(--spacing-gutter) clamp(28px, 3vw, 48px);
+}
+.film {
+  position: absolute;
+  inset: 0;
+}
+/* The tree stands behind the words, so the sky there is a little deeper. */
+.film::after {
+  position: absolute;
+  inset: 0 45% 45% 0;
+  background: radial-gradient(farthest-side at 0 30%, rgb(10 18 32 / 72%), transparent);
+  content: "";
+}
+.words {
+  position: absolute;
+  inset: clamp(96px, 14vh, 160px) var(--spacing-gutter) auto;
+}
+
+@media (max-width: 720px) {
+  .house {
+    height: max(78svh, 560px);
+  }
+}

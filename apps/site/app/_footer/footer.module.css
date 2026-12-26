@@ -1,0 +1,90 @@
+.footer {
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 112px) var(--spacing-gutter) 0;
+  background: var(--canvas-warm);
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 40px 24px;
+}
+.line {
+  max-width: 18ch;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.line:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+.columns h2 {
+  padding-bottom: 8px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.columns a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 36px;
+  font-size: 16px;
+}
+.columns a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.columns small {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(40px, 6vw, 88px);
+}
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.languages a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+.languages a:is(:hover, [aria-current]) {
+  color: var(--foreground);
+}
+/* The name stands on the last line of the page, a little of its foot under the edge. */
+.name {
+  display: block;
+  margin: clamp(24px, 4vw, 56px) 0 -1.2vw;
+  color: light-dark(#0d1c3b, #fff);
+}
+.name svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .line {
+    grid-column: 1 / -1;
+    max-width: 24ch;
+  }
+  .columns a {
+    min-height: 44px;
+  }
+}

@@ -1,8 +1,7 @@
 # Raylinea public website
 
 The public website started from the official `create-next-app@15.5.21` empty App Router template.
-It needs no login, API, database or environment file. The home page shows the hero.
-The rest of the site waits for its design.
+It needs no login, API, database or environment file. It has 13 pages in three languages.
 
 Keep the site's design, colors, copy, components, assets and TypeScript settings local.
 Do not import from other apps or workspace packages, including shared configuration.
@@ -12,7 +11,7 @@ The workspace supplies package management and quality checks only.
 
 Use `app/_brand/site.ts` for the product name and public URL.
 Render `Logo` from `app/_brand/Logo.tsx` with a width in pixels. Use the default navy
-on light surfaces and `tone="white"` on dark ones. The artwork is local to this site.
+on light surfaces, `tone="white"` on dark ones, and `tone="ink"` to take the colour of the text. The artwork is local to this site.
 The share image uses the same component. Next.js discovers the browser and Apple icons
 in `app/`. Keep canonical URLs on individual pages so each route points to itself.
 
@@ -31,7 +30,8 @@ in `app/`. Keep canonical URLs on individual pages so each route points to itsel
   their message groups. Check new scripts, long labels and RTL in both themes.
 - `i18n/catalog.ts` validates the packs on the server. Use its translator for the current
   language and pass only the labels needed by client controls. Keep the English message
-  keys and ICU arguments consistent. A new file requires a build or dev server restart.
+  keys and ICU arguments consistent. `words()` in `i18n/words.ts` gives a page one whole group. A list
+  is one text: one item on each line, with `: ` or `|` inside. The check compares its shape too. A new file requires a build or dev server restart.
 - Add approved page entries in both route trees, using the same content and `pageMetadata`.
   A placeholder stays non-indexable. A release requires both a ready page and a verified
   production origin in `routing/release.json`. Keep approvedOrigin null for all previews.
@@ -54,8 +54,8 @@ Animate UI and Motion. Respect reduced motion in JavaScript as well as CSS.
 
 ## Typography
 
-Inherit the stack in `app/typography.css`. English page titles use Geist Sans Regular.
-Section titles and body text use SF Pro on Apple devices and Inter elsewhere.
+Inherit the stack in `app/typography.css`. English page and section titles use Geist Sans
+Regular. Body text uses SF Pro on Apple devices and Inter elsewhere.
 Devanagari text uses Noto Sans Devanagari. All web fonts ship with the site.
 Set the correct language on translated content for assistive technology.
 
@@ -64,25 +64,61 @@ Set the correct language on translated content for assistive technology.
 `app/_sections/hero/` holds two scenes. `residential/` and `commercial/` are plain TypeScript that
 draws, `scene/` is what both share, and the React files beside them hold the buttons and words.
 A scene writes positions and numbers to the page itself, so React renders only when a state changes.
-Drawing is full of places, times and strengths, so `biome.json` lets these three folders write plain
-numbers. The React files still name theirs.
+Drawing is full of places, times and strengths, so `biome.json` lets these three folders and
+`app/_earth/globe.ts` write plain numbers. The React files still name theirs.
 
 - Pictures live in `public/scenes/v1/`, one set for wide screens and one for tall ones. The browser
   keeps them for a year. A changed picture goes into a new folder, `v2`, with `scene/files.ts`.
 - `measured/*.json` are the places of the roofs and panels in those pictures. Blender makes them
   together with the pictures. Change both or none.
 - The header is one dark bar in the day and at night. The logo and the globe have no surface: they
-  are dark or white by the picture behind them (`data-header-mark`, `header-tone.ts`). `menu-pages.ts` lists what its panels show;
-  the pictures are in `public/menu/v1/`. At 920 px wide or less, or 500 px high or less, the menu and the languages open from one button.
+  are dark or white by the picture behind them (`data-header-mark`, `header-tone.ts`). On other pages the
+  globe has the dark ground of the bar. `app/_header/menu-pages.ts` lists what its panels show;
+  the pictures are in `public/menu/v2/`. At 920 px wide or less, or 500 px high or less, the menu and the languages open from one button.
 - The picture sets light or dark in the hero, not the theme of the page. A part with its own
   `color-scheme` also takes `data-tone`, or its colours stay with the page.
 - When the house cannot run, `still.webp` shows. When the campus cannot load, the house stays and
   a message says so. Keep both working.
 
+## Where things live
+
+- `app/_pages/` holds one file for each page. Both route trees import it. `PageShell` adds the header
+  and the footer. `Home` has its own header, because the hero changes it.
+- `app/_header/` is the bar and its menus. `menu-pages.ts` lists their pages, and which ones are "Soon".
+  `app/_footer/` is the foot. `app/global-not-found.tsx` is the 404 page of all languages.
+- `app/_brand/facts.ts` holds what only the owner knows: contact, legal name, sign-up. An empty value
+  hides its line. `plans.ts` holds the prices, and `example.ts` the numbers of the example house.
+  Change them there and nowhere else. The messages take them as `{planLimit}`, `{planFrom}`,
+  `{examplePanels}`, `{exampleSize}`, `{exampleBattery}` and `{exampleYear}`, which `i18n/words.ts` fills.
+- `app/_film/` shows rendered pictures by the scroll place. `films.ts` says how many pictures a film
+  has. The files are in `public/scenes/film/v1/<name>/{wide,tall}/`, and single pictures in
+  `public/scenes/still/v1/`. `places.json` and `points.json` in a section are places in those pictures.
+  So are `house-panels.json` here, `shade.json` of the seasons and the chimney in `StepMarks.tsx`.
+  Change both or none.
+- `app/_earth/` is the turning Earth of the Operations page.
+- `app/_devices/` holds the phone and the tablet. Each is a rendered frame with a hole, in
+  `public/devices/v1/`. `app/_screens/` holds the live screens behind the hole. They use `--pt`, one
+  point of the real screen, so their words stay sharp and translatable. Every one shows "Example".
+- `app/_ui/` holds what many parts share: `Part`, `Section`, `Facts`, `Banner`, `icons.tsx`.
+
+## What the site may say
+
+- A feature that does not work today has the word "Soon". It has no date.
+- No customer, review, award or number that is not real. An example job says "Example".
+- The box only reads. Never write that it controls or switches an inverter.
+- The steel and the electrical part are for an engineer to check.
+
+## Colour of a step
+
+A job has six steps, and each step has one colour on every page: `--lead`, `--visit`, `--proposal`,
+`--installation`, `--utility`, `--handover`. Put `data-tint="visit"` on an element and use
+`var(--tint)` in its styles. Do not make a second map of these colours.
+
 ## Adding a screen
 
 - Agree on the screen and design before implementation. Create folders only as needed.
-- Share `app/_document-shell.tsx` across both root layouts. Each `page.tsx` composes its route's sections.
+- Share `app/_document-shell.tsx` across both root layouts. Each `page.tsx` only renders its
+  file in `app/_pages/`, which composes the sections.
 - Keep a section's component, styles and interaction logic together in a private folder
   beside its page, for example `app/_sections/hero/`. Name files after their purpose.
 - Search the site before adding a component. When two sections share the same behavior,

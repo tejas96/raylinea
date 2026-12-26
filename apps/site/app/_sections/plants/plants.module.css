@@ -1,0 +1,109 @@
+.part {
+  display: grid;
+  overflow-x: clip;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(28px, 5vw, 96px);
+  padding: 0 var(--spacing-gutter) clamp(48px, 6vw, 96px);
+}
+.earth {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+.mark,
+.list span[data-state] {
+  --state: var(--success);
+}
+:is(.mark, .list span)[data-state="stopped"] {
+  --state: var(--destructive);
+}
+:is(.mark, .list span)[data-state="visit"] {
+  --state: var(--warning);
+}
+:is(.mark, .list span)[data-state="silent"] {
+  --state: var(--ring);
+}
+.mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--state);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 14%),
+    0 2px 8px rgb(0 0 0 / 28%);
+}
+.mark > span {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-menu);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity var(--disclosure);
+  translate: -50%;
+}
+[data-chosen="true"] > .mark > span {
+  opacity: 1;
+}
+.list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding-inline: 18px;
+  border-radius: 18px;
+  text-align: start;
+  transition: background-color var(--feedback);
+}
+.list button[aria-pressed="true"] {
+  background: var(--muted);
+}
+.list strong {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.list strong:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+}
+.list span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.list span::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--state);
+  content: "";
+}
+
+.example {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: 1fr;
+  }
+  .list {
+    margin-inline: -14px;
+  }
+}

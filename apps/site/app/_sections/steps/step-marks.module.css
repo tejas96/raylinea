@@ -1,0 +1,42 @@
+.pin path {
+  fill: #161515;
+  stroke: #fff;
+  stroke-width: 5;
+}
+.pin circle {
+  fill: #fff;
+}
+.outline {
+  fill: rgb(255 255 255 / 10%);
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+.edge {
+  stroke: var(--sun);
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+.corner {
+  fill: #fff;
+  stroke: rgb(0 0 0 / 50%);
+  stroke-width: 2;
+}
+.name {
+  fill: var(--sun);
+  stroke: #fff;
+  stroke-width: 4;
+}
+.name + text {
+  fill: #131313;
+  font-size: 32px;
+  font-weight: 600;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+.height {
+  fill: none;
+  stroke: var(--sun);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
