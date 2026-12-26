@@ -9,7 +9,7 @@ import type {
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { Ref } from 'react';
-import { StormSaid } from './StudioSteelCardChange';
+import { StormSaid, stormActOf } from './StudioSteelStorm';
 import { Working } from './StudioSteelTile';
 import { useNoteLine, useNoteWhy } from './steel-note-line';
 
@@ -90,9 +90,10 @@ function SetIt({
  * Every note of the steel, the most serious first: what the app took as true, and
  * one plain line on what each means. A note a person answers has a button to the place it is set: the
  * floor's sheet and the questions come back here, the card and the feet's sheet do not; a note that only
- * says something has none. A storm fact not in stands over them, with *Try again* where it was not read. *Done* closes them; the card or
- * More comes back. While their steel is made again its last notes stand, the quiet ring by the title;
- * with none yet the title waits in grey, never "0 notes".
+ * says something has none. A storm fact not in stands over them, with *Try again* where it was not read and
+ * *Site details* where the site has no district. *Done* closes them; the card or More comes back. While
+ * their steel is made again its last notes stand, the quiet ring by the title; with none yet the title
+ * waits in grey, never "0 notes".
  */
 export function StudioSteelNotes({
   notes,
@@ -107,6 +108,7 @@ export function StudioSteelNotes({
   editable,
   words,
   units,
+  onSite,
   footRef,
 }: {
   notes: readonly SteelCardNote[];
@@ -127,8 +129,11 @@ export function StudioSteelNotes({
   editable: boolean;
   words: StudioCanvasWords;
   units: MeasurementSystem;
+  /** Site details, where the district is set; `null` for a reader who may not change it. */
+  onSite: (() => void) | null;
   footRef: Ref<HTMLElement> | null;
 }) {
+  const act = stormActOf(storm, { onAgain: moves.weatherAgain, onSite }, words);
   const lineOf = useNoteLine(words.steel, units);
   const whyOf = useNoteWhy(words.steel, units);
   const waiting = coming && notes.length === 0;
@@ -154,12 +159,7 @@ export function StudioSteelNotes({
         </div>
         {storm === null ? null : (
           <div className="hg-steel-hand-line hg-steel-hand-storm" role="status">
-            <StormSaid storm={storm} words={words.steel} />
-            {storm.kind === 'failed' ? (
-              <Button variant="ghost" size="sm" onClick={moves.weatherAgain}>
-                {words.steel.retry}
-              </Button>
-            ) : null}
+            <StormSaid storm={storm} act={act} words={words.steel} />
           </div>
         )}
         <ul className="hg-steel-notes">

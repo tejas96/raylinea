@@ -131,11 +131,13 @@ export function StudioWiringFoot({
   words,
   phone,
   footRef: given,
+  onSite,
 }: {
   studio: SteadyStudio;
   words: StudioCanvasWords;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
+  onSite: (() => void) | null;
 }) {
   // The part that opens here takes the keyboard's focus, and gives it back to its opener as it closes.
   const footRef = useSteelFootFocus(given);
@@ -143,7 +145,7 @@ export function StudioWiringFoot({
   const [adding, setAdding] = useState<'one' | 'many' | null>(null);
   const added = useInverterAdded(studio);
   const { rights } = studio.panels;
-  const facts: WiringFacts = { studio, words, phone, footRef, say };
+  const facts: WiringFacts = { studio, words, phone, footRef, say, onSite };
   return (
     <>
       <Part facts={facts} added={added.key} onAdd={rights.adds ? () => setAdding('one') : null} />

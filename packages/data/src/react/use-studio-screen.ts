@@ -14,7 +14,7 @@ import {
   viewsOffered,
 } from '@raylinea/domain';
 import { useMemo, useReducer, useRef, useState } from 'react';
-import type { KeptFor } from './kept-change';
+import type { StudioHeld } from './kept-change';
 import { lidarScanWaits } from './lidar-view';
 import { planOutlinesOf } from './own-picture-view';
 import { drawnStampOf } from './plain-sky';
@@ -63,7 +63,7 @@ import { useWiringLost } from './use-wiring-lost';
 export function useStudioScreen(
   designId: string,
   formats: FormatPack,
-  keeper: KeptFor,
+  { keeper, leftAt }: StudioHeld,
 ): StudioScreen {
   const session = useSession();
   const { read, ready, opened, opening, page, editing, editable } = useStudioOpening(
@@ -82,7 +82,7 @@ export function useStudioScreen(
   const document = useBesideBom(history?.present ?? null);
   /** How many changes the design holds. */
   const made = history?.past.length ?? 0;
-  const steps = useStepInHand(document);
+  const steps = useStepInHand(document, leftAt);
   const changes = useStudioChanges(
     ...([editable, latest, setHistory, queue, facts, wiringRules, opened, steps.madeIn] as const),
   );

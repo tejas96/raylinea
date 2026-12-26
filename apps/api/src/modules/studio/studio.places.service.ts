@@ -1,17 +1,25 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Place, PlaceAnswer, PlaceSuggestions } from '@raylinea/contracts';
-import { areaOfPlace, type Coordinate, type MarketPack, roundPin } from '@raylinea/domain';
+import {
+  areaOfPlace,
+  type Coordinate,
+  districtOfPlace,
+  type MarketPack,
+  roundPin,
+} from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import { SettingsService } from '../settings/settings.public';
 import { PLACE_SOURCE, type PlaceSource, type SourcePlace } from './internal/place-source';
 
-/** A place as the company's market reads it: its area by the pack's code, and whether it is in the market. */
+/** A place as the company's market reads it: its area and district by the pack, and whether it is in the market. */
 function placeOf(found: SourcePlace, pack: MarketPack): Place {
   const { areas, utilities } = pack.formats;
+  const area = areaOfPlace(areas, utilities, found.region);
   return {
     address: found.address,
     pin: roundPin(found.point),
-    area: areaOfPlace(areas, utilities, found.region),
+    area,
+    district: districtOfPlace(areas, area, found.districts),
     inMarket: found.countryCode === null ? null : found.countryCode === pack.market,
   };
 }

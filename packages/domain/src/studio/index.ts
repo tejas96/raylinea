@@ -3,12 +3,12 @@ export {
   COORDINATE_FAULTS,
   type CoordinateFault,
   type CoordinateRead,
-  pinPartText,
   pinRecordText,
   pinText,
   readCoordinatePair,
   readCoordinates,
   roundPin,
+  samePin,
 } from './coordinates';
 export {
   CORNERS_READ_MAX,

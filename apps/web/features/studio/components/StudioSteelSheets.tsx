@@ -22,16 +22,21 @@ export function steelHandSheet({
   studio,
   words,
   footRef,
+  onSite,
 }: {
   studio: SheetStudio;
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
+  /** Site details, where the site's district is set; `null` for a reader who may not change it. */
+  onSite: (() => void) | null;
 }): ReactNode {
   const { hand } = studio.steel;
   const facts = { studio, words, footRef };
   if (hand.row !== null) return <StudioSteelSheetRow sheet={hand.row} {...facts} />;
   if (hand.joint !== null) return <StudioSteelSheetJoint joint={hand.joint} {...facts} />;
-  if (hand.feet !== null) return <StudioSteelSheetFeet feet={hand.feet} {...facts} />;
+  if (hand.feet !== null) {
+    return <StudioSteelSheetFeet feet={hand.feet} onSite={onSite} {...facts} />;
+  }
   if (hand.rows !== null) return <StudioSteelSheetRows rows={hand.rows} {...facts} />;
   if (hand.slope !== null) return <StudioSteelSheetSlope slope={hand.slope} {...facts} />;
   if (hand.acts?.kind === 'rod') return <StudioSteelSheetRod rod={hand.acts} {...facts} />;

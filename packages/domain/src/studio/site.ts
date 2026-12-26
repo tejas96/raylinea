@@ -107,3 +107,29 @@ export function areaOfPlace(
   const listed = directory.regions.find((declared) => sameWords(declared.region, name));
   return listed?.area ?? null;
 }
+
+/** A district's name as it is matched: no case, no sign between its words, and no "District" after it. */
+const districtWords = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/\bdistrict\b/g, '')
+    .replace(/[^\p{Letter}\p{Number}]/gu, '');
+
+/**
+ * The market's own district a found place lies in, by the names the map gives it, the likeliest
+ * first; `null` when the area lists none of them — the person then picks it, because a wrong
+ * district would put the wrong code wind on the steel.
+ */
+export function districtOfPlace(
+  areas: readonly AdministrativeArea[],
+  area: string | null,
+  named: readonly string[],
+): string | null {
+  const listed = areas.find((declared) => declared.code === area)?.districts ?? [];
+  for (const name of named) {
+    const words = districtWords(name);
+    const found = listed.find((district) => districtWords(district.name) === words);
+    if (found !== undefined) return found.name;
+  }
+  return null;
+}

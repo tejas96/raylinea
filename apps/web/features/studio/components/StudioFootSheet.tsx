@@ -95,7 +95,7 @@ export function StudioFootSheet({
     case 'structure':
       return <StudioSteelFoot {...{ studio, words, phone, onSite }} footRef={panelsRef} />;
     case 'wiring':
-      return <StudioWiringFoot {...{ words, phone }} studio={steady} footRef={panelsRef} />;
+      return <StudioWiringFoot {...{ words, phone, onSite }} studio={steady} footRef={panelsRef} />;
   }
   // The Objects step's sheet is the roof's sheet, at the foot on every screen.
   if (studio.step === 'objects') {

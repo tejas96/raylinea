@@ -6906,7 +6906,7 @@ msgstr "1 week"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:139
 #: src/copy/proposal-builder-system.ts:54
-#: src/copy/site-details.ts:63
+#: src/copy/site-details.ts:66
 #: src/copy/studio-wiring-meter.ts:11
 msgid "1-phase"
 msgstr "1-phase"
@@ -6949,7 +6949,7 @@ msgstr "3 months"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:139
 #: src/copy/proposal-builder-system.ts:55
-#: src/copy/site-details.ts:64
+#: src/copy/site-details.ts:67
 #: src/copy/studio-wiring-meter.ts:13
 msgid "3-phase"
 msgstr "3-phase"
@@ -10330,7 +10330,7 @@ msgstr "Back to Home"
 #: src/copy/customer-merge.ts:83
 #: src/copy/lead-import.ts:112
 #: src/copy/lead-inbox.ts:26
-#: src/copy/site-details.ts:101
+#: src/copy/site-details.ts:104
 msgid "Back to leads"
 msgstr "Back to leads"
 
@@ -10372,7 +10372,7 @@ msgid "Back to the joint’s bolts"
 msgstr "Back to the joint’s bolts"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:182
+#: src/copy/site-details.ts:188
 msgid "Back to the lead"
 msgstr "Back to the lead"
 
@@ -11160,7 +11160,7 @@ msgstr "Brands, specifications and warranties"
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:72
 #: src/copy/proposal-screens-words.ts:28
-#: src/copy/site-details.ts:102
+#: src/copy/site-details.ts:105
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
@@ -11652,7 +11652,7 @@ msgstr "Canal"
 #: src/copy/project-sheets.ts:139
 #: src/copy/proposal-template.ts:48
 #: src/copy/search.ts:54
-#: src/copy/site-details.ts:72
+#: src/copy/site-details.ts:75
 #: src/copy/studio-bom-card.ts:96
 #: src/copy/team-acts.ts:22
 msgid "Cancel"
@@ -12175,7 +12175,7 @@ msgstr "Check that the battery port of the inverter takes {size}"
 #: src/copy/proposal-after-list.ts:236
 #: src/copy/proposal-after-messages.ts:38
 #: src/copy/proposal-after-versions.ts:54
-#: src/copy/site-details.ts:87
+#: src/copy/site-details.ts:90
 msgid "Check the connection and try again."
 msgstr "Check the connection and try again."
 
@@ -12742,7 +12742,7 @@ msgstr "Close the distance"
 #: src/copy/data-table.ts:27
 #: src/copy/proposal-builder-steps.ts:154
 #: src/copy/select.ts:8
-#: src/copy/site-details.ts:61
+#: src/copy/site-details.ts:64
 msgid "Close the list"
 msgstr "Close the list"
 
@@ -14580,7 +14580,7 @@ msgstr "Design {amount} + {wastage} wastage"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:22
-#: src/copy/site-details.ts:178
+#: src/copy/site-details.ts:184
 msgid "Design {number}"
 msgstr "Design {number}"
 
@@ -14681,7 +14681,7 @@ msgstr "Discard"
 #: src/copy/payment-terms.ts:80
 #: src/copy/proposal-builder-leave.ts:9
 #: src/copy/proposal-template.ts:78
-#: src/copy/site-details.ts:93
+#: src/copy/site-details.ts:96
 msgid "Discard and leave"
 msgstr "Discard and leave"
 
@@ -14719,7 +14719,7 @@ msgid "Discard this panel?"
 msgstr "Discard this panel?"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:56
+#: src/copy/site-details.ts:60
 msgid "DISCOM"
 msgstr "DISCOM"
 
@@ -14791,6 +14791,7 @@ msgstr "Distance"
 #. js-lingui-explicit-id
 #: src/copy/lead-site.ts:17
 #: src/copy/proposal-builder-steps.ts:152
+#: src/copy/site-details.ts:57
 msgid "District"
 msgstr "District"
 
@@ -19726,7 +19727,7 @@ msgid "It may have moved to another manager."
 msgstr "It may have moved to another manager."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:85
+#: src/copy/site-details.ts:88
 msgid "It may have moved to someone else, or its link is wrong."
 msgstr "It may have moved to someone else, or its link is wrong."
 
@@ -20254,7 +20255,7 @@ msgstr "Keep clear"
 #: src/copy/payment-terms.ts:81
 #: src/copy/proposal-builder-leave.ts:10
 #: src/copy/proposal-template.ts:79
-#: src/copy/site-details.ts:94
+#: src/copy/site-details.ts:97
 msgid "Keep editing"
 msgstr "Keep editing"
 
@@ -20347,7 +20348,7 @@ msgid "Keep the panel"
 msgstr "Keep the panel"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:100
+#: src/copy/site-details.ts:103
 msgid "Keep the roofs"
 msgstr "Keep the roofs"
 
@@ -20473,7 +20474,7 @@ msgstr "Kothrud, Pune"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:24
-#: src/copy/site-details.ts:66
+#: src/copy/site-details.ts:69
 msgid "kW"
 msgstr "kW"
 
@@ -20776,7 +20777,7 @@ msgstr "Lead-acid"
 #: src/copy/leads-list.ts:28
 #: src/copy/search.ts:64
 #: src/copy/shell.ts:94
-#: src/copy/site-details.ts:183
+#: src/copy/site-details.ts:189
 msgid "Leads"
 msgstr "Leads"
 
@@ -20852,7 +20853,7 @@ msgstr "Leave this column out"
 #: src/copy/payment-terms.ts:78
 #: src/copy/proposal-builder-leave.ts:7
 #: src/copy/proposal-template.ts:76
-#: src/copy/site-details.ts:91
+#: src/copy/site-details.ts:94
 msgid "Leave without saving?"
 msgstr "Leave without saving?"
 
@@ -21533,7 +21534,7 @@ msgid "Loading the dashboard"
 msgstr "Loading the dashboard"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:89
+#: src/copy/site-details.ts:92
 msgid "Loading the design"
 msgstr "Loading the design"
 
@@ -21903,6 +21904,11 @@ msgid "Look at the meter, then tell us here"
 msgstr "Look at the meter, then tell us here"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-wiring-check-notes.ts:42
+msgid "Look at the power bill, then put it in Site details"
+msgstr "Look at the power bill, then put it in Site details"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:87
 msgid "Look from the room below."
 msgstr "Look from the room below."
@@ -22218,6 +22224,11 @@ msgstr "Make link and copy"
 #: src/copy/studio-panels-place.ts:176
 msgid "Make more room?"
 msgstr "Make more room?"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:57
+msgid "Make shorter rows with a gap between them."
+msgstr "Make shorter rows with a gap between them."
 
 #. js-lingui-explicit-id
 #: src/copy/team-acts.ts:34
@@ -23143,7 +23154,7 @@ msgid "Move all"
 msgstr "Move all"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:99
+#: src/copy/site-details.ts:102
 msgid "Move and remove roofs"
 msgstr "Move and remove roofs"
 
@@ -23331,7 +23342,7 @@ msgid "Move the map up"
 msgstr "Move the map up"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:95
+#: src/copy/site-details.ts:98
 msgid "Move the pin to another site?"
 msgstr "Move the pin to another site?"
 
@@ -24366,12 +24377,12 @@ msgid "Next: see what happens to each row."
 msgstr "Next: see what happens to each row."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:70
+#: src/copy/site-details.ts:73
 msgid "Next: you draw the land as a roof."
 msgstr "Next: you draw the land as a roof."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:69
+#: src/copy/site-details.ts:72
 msgid "Next: you draw the roof."
 msgstr "Next: you draw the roof."
 
@@ -24658,7 +24669,7 @@ msgid "No diesel generator"
 msgstr "No diesel generator"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:60
+#: src/copy/site-details.ts:63
 msgid "No DISCOM is listed for {state}."
 msgstr "No DISCOM is listed for {state}."
 
@@ -29247,6 +29258,11 @@ msgid "Pick a different record"
 msgstr "Pick a different record"
 
 #. js-lingui-explicit-id
+#: src/copy/site-details.ts:58
+msgid "Pick a district"
+msgstr "Pick a district"
+
+#. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:118
 msgid "Pick a manager"
 msgstr "Pick a manager"
@@ -29376,7 +29392,7 @@ msgstr "Pick many rows"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:36
-#: src/copy/site-details.ts:57
+#: src/copy/site-details.ts:61
 msgid "Pick one"
 msgstr "Pick one"
 
@@ -30343,7 +30359,7 @@ msgstr "Proposal withdrawn. Its link now says it is no longer active."
 #: src/copy/search.ts:66
 #: src/copy/shell.ts:95
 #: src/copy/shell.ts:111
-#: src/copy/site-details.ts:184
+#: src/copy/site-details.ts:190
 msgid "Proposals"
 msgstr "Proposals"
 
@@ -32424,7 +32440,7 @@ msgstr "Sample customer and proposal number"
 #. js-lingui-explicit-id
 #: src/copy/lead-site.ts:19
 #: src/copy/proposal-builder-system.ts:52
-#: src/copy/site-details.ts:65
+#: src/copy/site-details.ts:68
 msgid "Sanctioned load"
 msgstr "Sanctioned load"
 
@@ -32460,7 +32476,7 @@ msgid "Save and continue"
 msgstr "Save and continue"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:74
+#: src/copy/site-details.ts:77
 msgid "Save and open the design"
 msgstr "Save and open the design"
 
@@ -33374,12 +33390,12 @@ msgid "Set the clamps on the rails where the panels will lie."
 msgstr "Set the clamps on the rails where the panels will lie."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:71
+#: src/copy/site-details.ts:74
 msgid "Set the location first."
 msgstr "Set the location first."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:180
+#: src/copy/site-details.ts:186
 msgid "Set the location of the site first."
 msgstr "Set the location of the site first."
 
@@ -34084,7 +34100,7 @@ msgstr "Site address"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:9
-#: src/copy/site-details.ts:181
+#: src/copy/site-details.ts:187
 #: src/copy/studio-weather.ts:89
 msgid "Site details"
 msgstr "Site details"
@@ -34542,7 +34558,7 @@ msgid "Someone else saved at {time}. Your change is not saved."
 msgstr "Someone else saved at {time}. Your change is not saved."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:81
+#: src/copy/site-details.ts:84
 msgid "Someone else saved this site just now. Your change is not saved. Check the details, then save again."
 msgstr "Someone else saved this site just now. Your change is not saved. Check the details, then save again."
 
@@ -34735,11 +34751,6 @@ msgid "Split at the heat gap"
 msgstr "Split at the heat gap"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:57
-msgid "Split each into shorter rows with a gap between them."
-msgstr "Split each into shorter rows with a gap between them."
-
-#. js-lingui-explicit-id
 #: src/copy/studio-steel-walk-shape.ts:64
 msgid "Split here"
 msgstr "Split here"
@@ -34914,7 +34925,7 @@ msgid "Start a survey from your home"
 msgstr "Start a survey from your home"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:73
+#: src/copy/site-details.ts:76
 msgid "Start design"
 msgstr "Start design"
 
@@ -35002,7 +35013,7 @@ msgid "State"
 msgstr "State"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:58
+#: src/copy/site-details.ts:56
 msgid "State first"
 msgstr "State first"
 
@@ -35605,7 +35616,7 @@ msgid "Supply"
 msgstr "Supply"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:62
+#: src/copy/site-details.ts:65
 msgid "Supply phase"
 msgstr "Supply phase"
 
@@ -36603,7 +36614,7 @@ msgstr "That did not go through. Try again."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:42
-#: src/copy/site-details.ts:79
+#: src/copy/site-details.ts:82
 #: src/copy/studio-wiring-meter.ts:24
 msgid "That did not save. Check the connection and try again."
 msgstr "That did not save. Check the connection and try again."
@@ -37161,6 +37172,7 @@ msgid "The code went to the number {first} entered; if it is wrong, decline."
 msgstr "The code went to the number {first} entered; if it is wrong, decline."
 
 #. js-lingui-explicit-id
+#: src/copy/site-details.ts:59
 #: src/copy/studio-weather.ts:88
 msgid "The code wind and the earthquake zone are read by district."
 msgstr "The code wind and the earthquake zone are read by district."
@@ -37308,7 +37320,7 @@ msgid "The design changed after the order was typed."
 msgstr "The design changed after the order was typed."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:86
+#: src/copy/site-details.ts:89
 msgid "The design did not load"
 msgstr "The design did not load"
 
@@ -37328,12 +37340,12 @@ msgid "The design no longer needs it."
 msgstr "The design no longer needs it."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:78
+#: src/copy/site-details.ts:81
 msgid "The design opens again at this place."
 msgstr "The design opens again at this place."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:75
+#: src/copy/site-details.ts:78
 msgid "The design opens again at this place. What you drew stays on the house."
 msgstr "The design opens again at this place. What you drew stays on the house."
 
@@ -38057,7 +38069,7 @@ msgid "the north-west"
 msgstr "the north-west"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:59
+#: src/copy/site-details.ts:62
 msgid "The only one in {state}. Picked for you."
 msgstr "The only one in {state}. Picked for you."
 
@@ -38607,7 +38619,7 @@ msgid "The roof’s height may be off, and with it the shade."
 msgstr "The roof’s height may be off, and with it the shade."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:96
+#: src/copy/site-details.ts:99
 msgid "The roofs drawn at the old place are too far from the new pin to stay on the map. Moving it removes them from every design of this site."
 msgstr "The roofs drawn at the old place are too far from the new pin to stay on the map. Moving it removes them from every design of this site."
 
@@ -39012,7 +39024,7 @@ msgid "The stubs’ size is not said: {stub} to start"
 msgstr "The stubs’ size is not said: {stub} to start"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:179
+#: src/copy/site-details.ts:185
 msgid "The studio opens here"
 msgstr "The studio opens here"
 
@@ -39787,7 +39799,7 @@ msgid "This design is full. Remove a thing to add another."
 msgstr "This design is full. Remove a thing to add another."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:84
+#: src/copy/site-details.ts:87
 msgid "This design is not here"
 msgstr "This design is not here"
 
@@ -39993,7 +40005,7 @@ msgstr "This lead is closed. Changes are not saved."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:43
-#: src/copy/site-details.ts:80
+#: src/copy/site-details.ts:83
 #: src/copy/studio-wiring-meter.ts:22
 msgid "This lead is closed. Reopen it to change its designs."
 msgstr "This lead is closed. Reopen it to change its designs."
@@ -41241,7 +41253,7 @@ msgstr "Try a part of the invoice number."
 #: src/copy/role-card.ts:39
 #: src/copy/roles-reference.ts:34
 #: src/copy/sign-in.ts:40
-#: src/copy/site-details.ts:88
+#: src/copy/site-details.ts:91
 #: src/copy/studio-canvas.ts:53
 #: src/copy/studio-panels-place.ts:151
 #: src/copy/studio-panels.ts:53
@@ -41490,7 +41502,7 @@ msgid "Type a length from {min} to {max}"
 msgstr "Type a length from {min} to {max}"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:68
+#: src/copy/site-details.ts:71
 msgid "Type a load above 0, up to {most} kW, or leave it empty."
 msgstr "Type a load above 0, up to {most} kW, or leave it empty."
 
@@ -42997,11 +43009,6 @@ msgstr "We call you with the answer"
 #: src/copy/invite.ts:69
 msgid "We can’t send invites to this number — check it or use another."
 msgstr "We can’t send invites to this number — check it or use another."
-
-#. js-lingui-explicit-id
-#: src/copy/studio-wiring-check-notes.ts:42
-msgid "We cannot check it. Look at the power bill"
-msgstr "We cannot check it. Look at the power bill"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:58
@@ -44749,7 +44756,7 @@ msgid "You bent this cable"
 msgstr "You bent this cable"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:67
+#: src/copy/site-details.ts:70
 msgid "You can add it later. The Wiring step needs it."
 msgstr "You can add it later. The Wiring step needs it."
 
@@ -44854,7 +44861,7 @@ msgid "You can view these designs. You cannot change them."
 msgstr "You can view these designs. You cannot change them."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:90
+#: src/copy/site-details.ts:93
 msgid "You can view this design. You cannot change it."
 msgstr "You can view this design. You cannot change it."
 
@@ -45176,7 +45183,7 @@ msgid "Your changes to branding will be lost."
 msgstr "Your changes to branding will be lost."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:92
+#: src/copy/site-details.ts:95
 msgid "Your changes to the site details will be lost."
 msgstr "Your changes to the site details will be lost."
 

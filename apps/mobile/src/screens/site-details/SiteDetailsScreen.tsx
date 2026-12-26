@@ -42,6 +42,7 @@ function actsOf(screen: SiteDetailsView, onCancel: () => void): SiteDetailsActs 
     onPaste: acts.paste,
     onPutBack: acts.putBack,
     onArea: acts.area,
+    onDistrict: acts.district,
     onOperator: acts.operator,
     onPhase: acts.phase,
     onLoad: acts.load,
@@ -143,6 +144,7 @@ export function SiteDetailsScreen({ route }: Props) {
             room="narrow"
             form={shown.form}
             areas={shown.areas}
+            districts={shown.districts}
             operators={shown.operators}
             search={shown.search}
             pinMoved={shown.pinMoved}

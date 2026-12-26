@@ -25,6 +25,7 @@ export class MemoryPlaceSource implements PlaceSource {
       address: 'Swapnanagri, Vishrambag, Sangli, Maharashtra 416415',
       point: { latitude: 16.8367, longitude: 74.5966 },
       region: { code: 'MH', name: 'Maharashtra' },
+      districts: ['Sangli'],
       countryCode: 'IN',
     },
     {
@@ -34,6 +35,7 @@ export class MemoryPlaceSource implements PlaceSource {
       address: 'Altinho, Panaji, Goa 403001',
       point: { latitude: 15.4909, longitude: 73.8278 },
       region: { code: 'GA', name: 'Goa' },
+      districts: ['North Goa'],
       countryCode: 'IN',
     },
     {
@@ -43,6 +45,7 @@ export class MemoryPlaceSource implements PlaceSource {
       address: 'Marienplatz, Munich, Bavaria 80331',
       point: { latitude: 48.1374, longitude: 11.5755 },
       region: { code: 'BY', name: 'Bavaria' },
+      districts: ['Munich'],
       countryCode: 'DE',
     },
   ];

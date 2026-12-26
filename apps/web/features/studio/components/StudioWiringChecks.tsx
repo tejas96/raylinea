@@ -86,9 +86,11 @@ type ChecksFacts = FaultFacts & Pick<ChecksView, 'checks'>;
 
 /** Each check as a row; a press leads to where its number is changed. */
 function Checks({ checks, facts }: Pick<ChecksFacts, 'checks' | 'facts'>) {
-  const { studio, words, say } = facts;
+  const { studio, words, say, onSite } = facts;
   return checks.map(({ check, tone, leads }, i) => {
     const { title, line } = words.wiring.checks.said(check, say);
+    const own = leads === 'step' ? () => studio.wiring.moves.openCheck(check) : null;
+    const press = leads === 'site' ? onSite : own;
     return (
       <WiringRow
         // biome-ignore lint/suspicious/noArrayIndexKey: two checks of one kind differ only by their place in the list
@@ -97,8 +99,8 @@ function Checks({ checks, facts }: Pick<ChecksFacts, 'checks' | 'facts'>) {
         title={title}
         line={line}
         tone={tone}
-        end={leads ? onward : null}
-        onPress={leads ? () => studio.wiring.moves.openCheck(check) : null}
+        end={press === null ? null : onward}
+        onPress={press}
       />
     );
   });

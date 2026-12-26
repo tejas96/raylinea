@@ -1,5 +1,5 @@
 'use client';
-import type { SiteWeatherWire } from '@raylinea/contracts';
+import type { DesignDetail, SiteWeatherWire } from '@raylinea/contracts';
 import {
   type Coordinate,
   type FormatPack,
@@ -55,6 +55,7 @@ export function useStudioSteel(input: {
   readonly facts: RoofFacts;
   readonly scene: RoofScene;
   readonly pin: Coordinate | null;
+  readonly opened: DesignDetail | null;
   readonly steps: StepsInHand;
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
@@ -81,7 +82,7 @@ export function useStudioSteel(input: {
   const ahead = input.steps.step === 'panels';
   // The Wiring step draws the steel that stands, and its cables go down a leg; the Result step counts it.
   const shown = !here && showsSteel(input.steps.step);
-  const site = useSiteWeather(input.designId, here || ahead || shown, input.pin);
+  const site = useSiteWeather(input.designId, here || ahead || shown, input.opened?.site ?? null);
   const editable = input.editable && !input.lidarOn;
   const weatherNow = site.read.kind === 'ready' ? site.read.value : null;
   const tieFrom = input.formats.steel.tieFromWindMs;

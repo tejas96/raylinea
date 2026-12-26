@@ -156,6 +156,7 @@ function CoordinatePair({ form, saving, acts, words }: SiteLocationFieldProps) {
     <View style={styles.two} onFocus={pair.onFocus} onBlur={pair.onBlur}>
       <Input
         label={words.latitude}
+        type="coordinate"
         mono
         value={form.latitude}
         disabled={saving}
@@ -164,6 +165,7 @@ function CoordinatePair({ form, saving, acts, words }: SiteLocationFieldProps) {
       />
       <Input
         label={words.longitude}
+        type="coordinate"
         mono
         value={form.longitude}
         disabled={saving}

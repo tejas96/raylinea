@@ -67,30 +67,6 @@
   color: var(--text-secondary);
 }
 
-/* An act in a line of words: underlined, and a whole finger tall though the line is not. */
-.hg-pressable.hg-bom-link {
-  position: relative;
-  display: inline;
-  min-inline-size: 0;
-  min-block-size: 0;
-  color: var(--accent-text);
-  font: inherit;
-  font-weight: var(--fw-semibold);
-  text-decoration: underline;
-  text-underline-offset: var(--sp-1);
-}
-
-.hg-bom-link::after {
-  position: absolute;
-  inset: calc((1lh - var(--touch-min)) / 2) calc(-1 * var(--sp-1));
-  content: "";
-}
-
-.hg-bom-link:focus-visible {
-  outline: var(--sp-0-5) solid var(--accent);
-  outline-offset: var(--sp-0-5);
-}
-
 /* Only the lines scroll: the title over them and the count under them stay in sight. */
 .hg-bom-body {
   /* Words said only aloud are placed in it, never in the studio, which they would make taller. */

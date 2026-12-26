@@ -80,7 +80,7 @@ export function useStudioPanels(input: {
   const { document, shown, scene, formats, steps, opened } = input;
   const here = steps.step === 'panels';
   const roofStands = (document?.roofs.length ?? 0) > 0;
-  const sun = useSunYield(input.designId, roofStands);
+  const sun = useSunYield(input.designId, roofStands, opened?.site ?? null);
   // The Structure step reads the same ground: rail-less turns the panels with this step's own layout. So
   // does the Wiring step: its inverters and cables stand on it.
   const grounded = here || showsSteel(steps.step);

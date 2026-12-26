@@ -55,7 +55,7 @@ export function StudioSteelFoot({
   words: StudioCanvasWords;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
-  /** Site details, where the weather's district is set; `null` for a reader who may not change it. */
+  /** Site details, where the site's district is set; `null` for a reader who may not change it. */
   onSite: (() => void) | null;
 }) {
   // The part that opens here takes the keyboard's focus, and gives it back to its opener as it closes.
@@ -70,7 +70,7 @@ export function StudioSteelFoot({
     case 'card':
       return (
         <StudioSteelCard
-          {...{ moves, words, phone, units, footRef, undo }}
+          {...{ moves, words, phone, units, footRef, undo, onSite }}
           card={held.card}
           roofs={steel.roofs.moves}
           change={steelChangeActs({ hand: steel.hand, words, editable: steel.editable })}
@@ -91,7 +91,7 @@ export function StudioSteelFoot({
           onSplit={() => steel.hand.moves.splitLong('all')}
           gapOff={steel.hand.gapOff}
           editable={steel.editable}
-          {...{ moves, words, units, footRef }}
+          {...{ moves, words, units, onSite, footRef }}
         />
       );
     case 'view':
@@ -109,7 +109,7 @@ export function StudioSteelFoot({
     case 'legs':
       return steelLegSheet(facts);
     case 'hand':
-      return steelHandSheet(facts);
+      return steelHandSheet({ ...facts, onSite });
     case 'roofs':
       return steelRoofSheet(facts);
     case 'walks':

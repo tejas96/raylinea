@@ -39,7 +39,7 @@ export function airFrom(
 
 const NOTE = {
   load: /*i18n*/ { id: 'The load on the bill is not known' },
-  loadWhy: /*i18n*/ { id: 'We cannot check it. Look at the power bill' },
+  loadWhy: /*i18n*/ { id: 'Look at the power bill, then put it in Site details' },
   meter1: /*i18n*/ { id: 'The meter is 1-phase' },
   meter3: /*i18n*/ { id: 'The meter is 3-phase' },
   told: /*i18n*/ { id: 'As told for this site' },

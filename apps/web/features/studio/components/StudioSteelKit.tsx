@@ -214,7 +214,7 @@ export function StudioSteelKit({ card, kit, moves, roofs, words, footRef, undo, 
           {card.first !== null && !ON_KIT_CARD.has(card.first.ask) ? (
             <AskRow card={card} roofs={roofs} words={words} units={units} />
           ) : null}
-          <CardSaid card={card} moves={moves} roofs={roofs} words={words.steel} />
+          <CardSaid {...{ card, moves, roofs, words }} />
         </div>
         <div className="hg-panels-foot hg-steel-ask-foot">
           {undo === null ? null : <StudioFootUndo undo={undo} alone />}

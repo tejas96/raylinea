@@ -68,6 +68,7 @@ export function SiteDetails(props: SiteDetailsProps) {
         room={room}
         form={form}
         areas={props.areas}
+        districts={props.districts}
         operators={props.operators}
         saving={saving}
         acts={acts}

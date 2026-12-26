@@ -4,8 +4,6 @@ import {
   type Coordinate,
   type DesignMount,
   type FormatPack,
-  operatorsForArea,
-  packLabel,
   pinFixed,
   pinText,
   type Read,
@@ -26,7 +24,9 @@ import { isGone } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
 import { recordReadOf } from './read';
+import { type SiteLists, siteListsOf } from './site-lists';
 import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
+import { usePointGiven } from './use-point-given';
 import {
   type RoofsOffSiteAsk,
   type SiteSaveFailure,
@@ -45,14 +45,10 @@ export interface SiteDetailsMoves {
   toDesign(designId: string): void;
 }
 
-export interface SiteDetailsShown {
+export interface SiteDetailsShown extends SiteLists {
   /** The design as read: who it is for, and whether the reader may change it. */
   readonly detail: DesignDetail;
   readonly form: SiteForm;
-  /** The market's states, each by its name in the reader's language. */
-  readonly areas: readonly { readonly code: string; readonly name: string }[];
-  /** The operators of the picked state, as the market's directory lists them. */
-  readonly operators: readonly string[];
   readonly search: SitePlaceSearchState;
   /** The pin as one line, or `null` while none stands. */
   readonly pin: string | null;
@@ -89,6 +85,7 @@ export interface SiteDetailsScreen {
     movePin(point: Coordinate): void;
     putBack(): void;
     area(code: string): void;
+    district(district: string): void;
     operator(operator: string): void;
     phase(phase: SupplyPhase): void;
     load(load: string): void;
@@ -112,9 +109,6 @@ type SiteSaveBody = NonNullable<ReturnType<typeof siteSaveOf>> & {
   readonly removeRoofs?: true;
 };
 
-const samePoint = (left: Coordinate | null, right: Coordinate | null): boolean =>
-  left?.latitude === right?.latitude && left?.longitude === right?.longitude;
-
 /**
  * Site details, the web's and the phone's alike: the design read, the
  * form over it — every decision domain's `siteFormStep` — the address search, the place a
@@ -137,6 +131,7 @@ export function useSiteDetailsScreen(
   });
   const held = useSiteForm(designId, query.data, formats.utilities);
   const search = useSitePlaceSearch(held.form);
+  const point = usePointGiven(held, search.at);
   const { map, showAgain } = useSiteMapLoad({
     now: () => held.now()?.pin ?? null,
     put: (point) => held.step({ kind: 'pin-moved', point }),
@@ -185,8 +180,22 @@ export function useSiteDetailsScreen(
       },
     },
   );
+  const start = useAction(async () => {
+    if (save.isOut()) return;
+    // On touch the press can land while the pair still holds the caret, before the fields were
+    // read on leaving them: the typed numbers are read first, so they are what is saved.
+    if (held.now()?.mode === 'coordinates') point.given({ kind: 'coordinates-read' });
+    if (!(await point.answered())) return;
+    held.step({ kind: 'load-read' });
+    const form = held.now();
+    const seen = held.seen();
+    const body = form === null ? null : siteSaveOf(form);
+    if (form === null || body === null || seen === null) return;
+    sent.current = form;
+    await save.run({ ...body, seen });
+  });
   // A save that ends with a refused map move behind it: the map rests where it was left, off the pin.
-  const saving = save.pending;
+  const saving = start.pending || save.pending;
   useEffect(() => {
     if (saving || !dropped.current) return;
     dropped.current = false;
@@ -204,18 +213,6 @@ export function useSiteDetailsScreen(
     search.typedAgain();
     held.step(event);
   };
-  /** A point the person gave becomes the pin; the search is then asked what lies there. */
-  const pointGiven = (event: SiteFormEvent) => {
-    const before = held.now()?.pin ?? null;
-    const pin = held.step(event)?.pin ?? null;
-    if (pin === null || samePoint(before, pin)) return;
-    void search.at(pin).then((place) => {
-      // Used only while that very point still stands.
-      if (place !== null && samePoint(held.now()?.pin ?? null, pin)) {
-        held.step({ kind: 'point-located', place });
-      }
-    });
-  };
 
   return {
     read: readOf(query, held.form, search.state, formats, language, started === true),
@@ -231,39 +228,28 @@ export function useSiteDetailsScreen(
       },
       latitude: (latitude) => typed({ kind: 'coordinates-typed', latitude }),
       longitude: (longitude) => typed({ kind: 'coordinates-typed', longitude }),
-      readCoordinates: () => pointGiven({ kind: 'coordinates-read' }),
+      readCoordinates: () => point.given({ kind: 'coordinates-read' }),
       paste: (text) => {
-        const point = readCoordinatePair(text);
-        if (point === null) return false;
-        pointGiven({ kind: 'coordinates-pasted', point });
+        const pair = readCoordinatePair(text);
+        if (pair === null) return false;
+        point.given({ kind: 'coordinates-pasted', point: pair });
         return true;
       },
       // A map still settling while the save is out moves nothing: the pin that was sent is the pin.
-      movePin: (point) => {
-        if (save.isOut()) dropped.current = true;
-        else typed({ kind: 'pin-moved', point });
+      movePin: (to) => {
+        if (start.isOut() || save.isOut()) dropped.current = true;
+        else typed({ kind: 'pin-moved', point: to });
       },
       putBack: () => typed({ kind: 'pin-reset' }),
       area: (code) => typed({ kind: 'area-picked', area: code }),
+      district: (district) => typed({ kind: 'district-picked', district }),
       operator: (operator) => typed({ kind: 'operator-picked', operator }),
       phase: (phase) => typed({ kind: 'phase-picked', phase }),
       load: (load) => typed({ kind: 'load-typed', load }),
     },
     map,
-    start: () => {
-      if (save.isOut()) return;
-      // On touch the press can land while the pair still holds the caret, before the fields were
-      // read on leaving them: the typed numbers are read first, so they are what is saved.
-      if (held.now()?.mode === 'coordinates') held.step({ kind: 'coordinates-read' });
-      held.step({ kind: 'load-read' });
-      const form = held.now();
-      const seen = held.seen();
-      const body = form === null ? null : siteSaveOf(form);
-      if (form === null || body === null || seen === null) return;
-      sent.current = form;
-      void save.run({ ...body, seen });
-    },
-    saving: save.pending,
+    start: () => void start.run(undefined),
+    saving,
     failure: siteSaveFailureOf(save.failure),
     changed: held.changed,
     leave,
@@ -291,11 +277,7 @@ function readOf(
     value: {
       detail: answer.value,
       form,
-      areas: formats.areas.map((area) => ({
-        code: area.code,
-        name: packLabel(area.name, language),
-      })),
-      operators: form.area === null ? [] : operatorsForArea(formats.utilities, form.area.area),
+      ...siteListsOf(form.area?.area ?? null, formats, language),
       search,
       pin: form.pin === null ? null : pinText(form.pin),
       pinMoved: sitePinMoved(form),

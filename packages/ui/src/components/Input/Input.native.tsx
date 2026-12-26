@@ -1,7 +1,7 @@
 import { theme } from '@raylinea/theme';
 import { useRef } from 'react';
 import type { KeyboardTypeOptions, StyleProp, TextStyle, ViewStyle } from 'react-native';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Platform, StyleSheet, TextInput, View } from 'react-native';
 import { colors } from '../../primitives/Color/colors';
 import {
   FIELD_BOX_EDGE,
@@ -34,6 +34,8 @@ const KEYBOARD: Record<InputType, KeyboardTypeOptions> = {
   // Digits and a point, as the web half's decimal pad: a number here is never negative.
   number: 'decimal-pad',
   decimal: 'decimal-pad',
+  // Only an iPhone has such a keyboard; Android's number pad has no comma for a whole pair.
+  coordinate: Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'default',
   handle: 'email-address',
 };
 

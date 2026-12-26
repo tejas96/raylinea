@@ -49,3 +49,27 @@
 body:has(.hg-studio-map-page) {
   background: transparent;
 }
+
+/* An act in a line of words: underlined, and a whole finger tall though the line is not. */
+.hg-pressable.hg-studio-link {
+  position: relative;
+  display: inline;
+  min-inline-size: 0;
+  min-block-size: 0;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: var(--sp-1);
+}
+
+.hg-studio-link::after {
+  position: absolute;
+  inset: calc((1lh - var(--touch-min)) / 2) calc(-1 * var(--sp-1));
+  content: "";
+}
+
+.hg-studio-link:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}

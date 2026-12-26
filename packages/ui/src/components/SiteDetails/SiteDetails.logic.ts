@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   DESIGN_MOUNTS,
   type DesignMount,
+  districtFromPlace,
   FIGURE_SLOT,
   SITE_LOCATION_MODES,
   type SiteForm,
@@ -33,7 +34,7 @@ export type SitePinMapProps = Pick<
 >;
 export type SiteConnectionFieldsProps = Pick<
   SiteDetailsProps,
-  'room' | 'form' | 'areas' | 'operators' | 'saving' | 'acts' | 'words'
+  'room' | 'form' | 'areas' | 'districts' | 'operators' | 'saving' | 'acts' | 'words'
 >;
 export type SiteFormBarProps = Pick<
   SiteDetailsProps,
@@ -179,11 +180,27 @@ export function areaOptionsOf(areas: readonly SiteAreaOption[]): SelectOption[] 
   return areas.map((area) => ({ value: area.code, label: area.name }));
 }
 
-/** The operator's field as the picked state leaves it. */
-export interface SiteOperatorField {
+/** A field that waits for the state, as the picked state leaves it: the district's, the operator's. */
+export interface SiteStateField {
   readonly disabled: boolean;
   readonly placeholder: TranslatedText;
   readonly helper: TranslatedText | undefined;
+}
+
+export function districtFieldOf(
+  form: SiteForm,
+  districts: readonly string[],
+  words: SiteDetailsWords,
+): SiteStateField {
+  if (form.area === null) {
+    return { disabled: true, placeholder: words.needsState, helper: undefined };
+  }
+  const placeholder = words.districtPlaceholder;
+  if (form.area.district === null) {
+    return { disabled: districts.length === 0, placeholder, helper: words.districtWhy };
+  }
+  const helper = districtFromPlace(form) ? words.fromPlace : undefined;
+  return { disabled: false, placeholder, helper };
 }
 
 export function operatorFieldOf(
@@ -191,10 +208,10 @@ export function operatorFieldOf(
   areas: readonly SiteAreaOption[],
   operators: readonly string[],
   words: SiteDetailsWords,
-): SiteOperatorField {
+): SiteStateField {
   const code = form.area?.area;
   if (code === undefined) {
-    return { disabled: true, placeholder: words.operatorNeedsState, helper: undefined };
+    return { disabled: true, placeholder: words.needsState, helper: undefined };
   }
   const state = areas.find((area) => area.code === code)?.name ?? code;
   const placeholder = words.operatorPlaceholder;

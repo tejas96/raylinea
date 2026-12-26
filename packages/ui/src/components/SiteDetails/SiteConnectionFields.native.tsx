@@ -8,6 +8,7 @@ import { SegmentedControl } from '../SegmentedControl/SegmentedControl.native';
 import { Select } from '../Select/Select.native';
 import {
   areaOptionsOf,
+  districtFieldOf,
   operatorFieldOf,
   phaseOf,
   phaseOptionsOf,
@@ -16,19 +17,21 @@ import {
 } from './SiteDetails.logic';
 
 /**
- * The connection, under its own overline: the state and its operator, then the supply phase and
- * the sanctioned load. None is asked for — each can be filled later.
+ * The connection, under its own overline: the state and its district, the operator, then the supply
+ * phase and the sanctioned load. None is asked for — each can be filled later.
  */
 export function SiteConnectionFields({
   room,
   form,
   areas,
+  districts,
   operators,
   saving,
   acts,
   words,
 }: SiteConnectionFieldsProps) {
   const format = useFormat();
+  const district = districtFieldOf(form, districts, words);
   const operator = operatorFieldOf(form, areas, operators, words);
   const wide = room === 'wide';
   const cell = wide ? styles.cell : undefined;
@@ -45,22 +48,32 @@ export function SiteConnectionFields({
           closeLabel={words.closeList}
           options={areaOptionsOf(areas)}
           disabled={saving}
-          helper={form.areaFromPlace ? words.stateFromPlace : undefined}
+          helper={form.areaFromPlace ? words.fromPlace : undefined}
           onChange={acts.onArea}
           style={cell}
         />
         <Select
-          label={words.operator}
-          value={form.utilityOperator ?? undefined}
-          placeholder={operator.placeholder}
+          label={words.district}
+          value={form.area?.district ?? undefined}
+          placeholder={district.placeholder}
           closeLabel={words.closeList}
-          options={[...operators]}
-          disabled={saving || operator.disabled}
-          helper={operator.helper}
-          onChange={acts.onOperator}
+          options={[...districts]}
+          disabled={saving || district.disabled}
+          helper={district.helper}
+          onChange={acts.onDistrict}
           style={cell}
         />
       </View>
+      <Select
+        label={words.operator}
+        value={form.utilityOperator ?? undefined}
+        placeholder={operator.placeholder}
+        closeLabel={words.closeList}
+        options={[...operators]}
+        disabled={saving || operator.disabled}
+        helper={operator.helper}
+        onChange={acts.onOperator}
+      />
       <View style={wide ? styles.pair : styles.stack}>
         <SegmentedControl
           label={words.phase}

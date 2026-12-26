@@ -8,6 +8,8 @@ const ANSWER_WITHIN_MS = 4000;
 const SUGGESTIONS_SHOWN = 5;
 const REGION = 'administrative_area_level_1';
 const COUNTRY = 'country';
+/** Where Google names a district: the third level where a division stands over it, else the second. */
+const DISTRICTS = ['administrative_area_level_3', 'administrative_area_level_2'] as const;
 
 interface Component {
   readonly long: string | null;
@@ -21,7 +23,7 @@ const record = (value: unknown): Record<string, unknown> =>
   typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
 const list = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : []);
 
-/** The region and the country out of a place's address components, whichever API named them. */
+/** The region, the districts and the country out of a place's address components, whichever API named them. */
 function placeOf(
   address: string | null,
   point: Coordinate,
@@ -29,10 +31,14 @@ function placeOf(
 ): SourcePlace {
   const region = components.find((part) => part.types.includes(REGION));
   const country = components.find((part) => part.types.includes(COUNTRY));
+  const districts = DISTRICTS.flatMap((level) =>
+    components.filter((part) => part.types.includes(level)).flatMap((part) => part.long ?? []),
+  );
   return {
     address,
     point,
     region: { code: region?.short ?? null, name: region?.long ?? null },
+    districts,
     countryCode: country?.short ?? null,
   };
 }

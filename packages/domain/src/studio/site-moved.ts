@@ -1,4 +1,5 @@
 import type { Coordinate } from '../format/areas';
+import { samePin } from './coordinates';
 import { EMPTY_STUDIO_DOCUMENT, type StudioDocument } from './document';
 import { foundKeyMoved } from './found-things';
 import { type GroundPoint, groundOf } from './ground';
@@ -29,9 +30,6 @@ export const PIN_FIX_REACH_M = 75;
 export type DrawingsAfterPinMove =
   | { readonly kind: 'refused' }
   | { readonly kind: 'done'; readonly documents: readonly (StudioDocument | null)[] };
-
-const samePin = (left: Coordinate, right: Coordinate) =>
-  left.latitude === right.latitude && left.longitude === right.longitude;
 
 /**
  * A roof is stored in metres from the pin, on a picture stretched about the pin by `pictureScale`

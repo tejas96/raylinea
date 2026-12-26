@@ -1,5 +1,4 @@
 'use client';
-import type { TranslatedText } from '@raylinea/contracts';
 import {
   type SteelCardView,
   type SteelMoves,
@@ -22,6 +21,7 @@ import {
 } from './StudioSteelCardChange';
 import { StudioSteelKit } from './StudioSteelKit';
 import { roofsWord, StudioSteelLines, StudioSteelNone } from './StudioSteelLines';
+import { stormActOf } from './StudioSteelStorm';
 import { Working } from './StudioSteelTile';
 import { StudioSteelTiles } from './StudioSteelTiles';
 import { StudioSteelTurn } from './StudioSteelTurn';
@@ -39,6 +39,8 @@ interface CardFacts {
   readonly units: MeasurementSystem;
   /** The step's Undo, first at the foot on a phone; `null` elsewhere. */
   readonly undo: FootUndo | null;
+  /** Site details, where the district is set; `null` for a reader who may not change it. */
+  readonly onSite: (() => void) | null;
 }
 
 /**
@@ -86,18 +88,39 @@ function NotesRow({
 
 /**
  * Why block feet start plain while a storm fact is still read or not known: the foot's line says it, so
- * the card keeps one row of notes. A storm read that failed keeps its own row, with *Try again*.
+ * the card keeps one row of notes. A storm read that failed keeps its own row, with *Try again*. Where the
+ * site has no district, the line ends in the way to give it one.
  */
-function stormLineOf(card: SteelCardView, words: StudioCanvasWords): TranslatedText | null {
+function stormLineOf({
+  card,
+  moves,
+  words,
+  onSite,
+}: Pick<CardFacts, 'card' | 'moves' | 'words' | 'onSite'>): ReactNode {
   const { storm } = card;
   if (storm === null || storm.kind === 'failed') return null;
-  return storm.kind === 'unknown'
-    ? words.steel.card.stormUnknown(storm.fact)
-    : words.steel.card.storm(false);
+  const act = stormActOf(storm, { onAgain: moves.weatherAgain, onSite }, words);
+  return (
+    <>
+      {storm.kind === 'unknown'
+        ? words.steel.card.stormUnknown(storm.fact)
+        : words.steel.card.storm(false)}{' '}
+      {act === null ? null : (
+        <Pressable className="hg-studio-link" onPress={act.press}>
+          {act.word}
+        </Pressable>
+      )}
+    </>
+  );
 }
 
 /** Where the start sizes come from, the code's wind where the place's weather knows it, and why not. */
-function SourceLine({ card, words, phone }: Pick<CardFacts, 'card' | 'words' | 'phone'>) {
+function SourceLine({
+  storm,
+  card,
+  words,
+  phone,
+}: Pick<CardFacts, 'card' | 'words' | 'phone'> & { storm: ReactNode }) {
   const format = useFormat();
   if (card.yes?.kind === 'turn') {
     return <span className="hg-steel-source">{words.steel.roofs.turnNone}</span>;
@@ -105,11 +128,10 @@ function SourceLine({ card, words, phone }: Pick<CardFacts, 'card' | 'words' | '
   const wind = card.codeWind === null ? null : codeWindFigures(format, card.codeWind);
   // A phone says the code by its first word (MNRE), the laptop by its whole name.
   const code = card.code === null ? null : phone ? codeShort(card.code) : card.code;
-  const storm = stormLineOf(card, words);
   return (
     <span className="hg-steel-source">
       {words.steel.sizes(code, wind, phone)}
-      {storm === null ? null : ` ${storm}`}
+      {storm === null ? null : <> {storm}</>}
     </span>
   );
 }
@@ -118,12 +140,7 @@ function SourceLine({ card, words, phone }: Pick<CardFacts, 'card' | 'words' | '
  * The foot's line over steel that stands, which says no source: *Keep the rows I changed* on a laptop,
  * and why block feet start plain, each on its own line.
  */
-function ChangeLead({
-  card,
-  words,
-  keep,
-}: Pick<CardFacts, 'card' | 'words'> & { keep: ReactNode }) {
-  const storm = stormLineOf(card, words);
+function ChangeLead({ storm, keep }: { storm: ReactNode; keep: ReactNode }) {
   if (storm === null) return <>{keep}</>;
   return (
     <span className="hg-steel-foot-said">
@@ -173,6 +190,7 @@ export function CardFoot({
   words,
   phone,
   undo,
+  onSite,
   change: hand = null,
 }: Omit<CardFacts, 'units'> & {
   /**
@@ -184,11 +202,12 @@ export function CardFoot({
   const turn = card.yes?.kind === 'turn';
   const change = useChangeYes(card.change, words.steel);
   const yes = useDoneKeeps(turn ? moves.turnRows : moves.use);
+  const storm = stormLineOf({ card, moves, words, onSite });
   const lead =
     hand === null ? (
-      <SourceLine card={card} words={words} phone={phone} />
+      <SourceLine {...{ storm, card, words, phone }} />
     ) : (
-      <ChangeLead card={card} words={words} keep={phone ? null : hand.keep} />
+      <ChangeLead storm={storm} keep={phone ? null : hand.keep} />
     );
   return (
     <div className="hg-panels-foot hg-steel-foot">
@@ -310,7 +329,7 @@ export function StudioSteelCard({
         <StudioSteelTurn card={card} moves={moves} words={words.steel} />
         <div className="hg-steel-card-rows">
           {changing === null ? null : <ChangeStands change={changing} words={words.steel} />}
-          <CardSaid card={card} moves={moves} roofs={roofs} words={words.steel} />
+          <CardSaid {...{ card, moves, roofs, words }} />
           <AskRow card={card} roofs={roofs} words={words} units={units} />
           <NotesRow card={card} moves={moves} words={words} units={units} />
         </div>

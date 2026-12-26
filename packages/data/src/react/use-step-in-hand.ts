@@ -12,6 +12,7 @@ import {
   stepShows,
 } from '@raylinea/domain';
 import { useCallback, useMemo, useState } from 'react';
+import type { StudioHeld } from './kept-change';
 
 /** The step a person is in, and what it shows of the steps before it (`stepShows`). */
 export interface StepsInHand {
@@ -34,7 +35,10 @@ export interface StepsInHand {
  * The step a person is in, held by the studio: each step's view and the site's shade model read it,
  * so a step never shows a later step's work.
  */
-export function useStepInHand(document: StudioDocument | null): StepsInHand {
+export function useStepInHand(
+  document: StudioDocument | null,
+  leftAt: StudioHeld['leftAt'],
+): StepsInHand {
   const roofs = document?.roofs.length ?? 0;
   const things = document?.objects?.length ?? 0;
   const panelRows = document === null ? 0 : panelsOf(document).rows.length;
@@ -50,7 +54,9 @@ export function useStepInHand(document: StudioDocument | null): StepsInHand {
   );
   // Once, as the design is first read: no later change takes a person to another step.
   if (at === null && document !== null) {
-    setInHand(openingStep({ panelRows, steelRows, strings }));
+    // A new pin may have taken the roofs away: then nothing is left of the step a person was in.
+    const back = roofs > 0 ? leftAt : null;
+    setInHand(back ?? openingStep({ panelRows, steelRows, strings }));
   }
   // With every roof gone nothing else has a place to stand on: the Roof step is in hand.
   const step: StepInHand = roofs > 0 ? (at?.step ?? 'roof') : 'roof';

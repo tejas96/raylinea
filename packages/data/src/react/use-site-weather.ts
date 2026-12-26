@@ -1,11 +1,12 @@
 'use client';
 import type { SiteWeatherWire } from '@raylinea/contracts';
-import { type CodeWindRange, type Coordinate, codeWindOf, type Read } from '@raylinea/domain';
+import { type CodeWindRange, codeWindOf, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import { askedAgainOf, useRead } from './read';
+import { type SiteStands, siteStandsKey, useSiteAsks } from './site-stands';
 import { useTenantId } from './use-tenant-id';
 
 /**
@@ -51,29 +52,16 @@ export interface SiteWeatherRead {
 export function useSiteWeather(
   designId: string,
   wanted: boolean,
-  /** The design's pin: the place's weather is its own, so a pin moved asks anew. */
-  pin: Coordinate | null,
+  /** The design's site; `null` until the design is read. */
+  site: SiteStands | null,
 ): SiteWeatherRead {
   const repositories = useRepositories();
   const tenantId = useTenantId();
-  // The asks are counted for one place: a pin moved starts the count again.
-  const place = `${pin?.latitude ?? ''}|${pin?.longitude ?? ''}`;
-  const [asked, setAsked] = useState({ place, n: 0 });
-  const asks = asked.place === place ? asked.n : 0;
-  const setAsks = useCallback(
-    (next: (n: number) => number) =>
-      setAsked((now) => ({ place, n: next(now.place === place ? now.n : 0) })),
-    [place],
-  );
+  const [asks, setAsks] = useSiteAsks(site);
   const query = useQuery({
-    queryKey: [
-      ...queryKeys.studio.design(tenantId, designId),
-      'weather',
-      pin?.latitude ?? null,
-      pin?.longitude ?? null,
-    ],
+    queryKey: [...queryKeys.studio.design(tenantId, designId), 'weather', ...siteStandsKey(site)],
     queryFn: ({ signal }) => repositories.studio.weather(designId, signal),
-    enabled: tenantId !== '' && wanted,
+    enabled: tenantId !== '' && wanted && site !== null,
     staleTime: Number.POSITIVE_INFINITY,
   });
   const { refetch } = query;

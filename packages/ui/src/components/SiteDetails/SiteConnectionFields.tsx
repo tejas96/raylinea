@@ -6,6 +6,7 @@ import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { Select } from '../Select/Select';
 import {
   areaOptionsOf,
+  districtFieldOf,
   operatorFieldOf,
   phaseOf,
   phaseOptionsOf,
@@ -14,18 +15,20 @@ import {
 } from './SiteDetails.logic';
 
 /**
- * The connection, under its own overline: the state and its operator, then the supply phase and
- * the sanctioned load. None is asked for — each can be filled later.
+ * The connection, under its own overline: the state and its district, the operator, then the supply
+ * phase and the sanctioned load. None is asked for — each can be filled later.
  */
 export function SiteConnectionFields({
   form,
   areas,
+  districts,
   operators,
   saving,
   acts,
   words,
 }: SiteConnectionFieldsProps) {
   const format = useFormat();
+  const district = districtFieldOf(form, districts, words);
   const operator = operatorFieldOf(form, areas, operators, words);
   return (
     <>
@@ -39,10 +42,21 @@ export function SiteConnectionFields({
         closeLabel={words.closeList}
         options={areaOptionsOf(areas)}
         disabled={saving}
-        helper={form.areaFromPlace ? words.stateFromPlace : undefined}
+        helper={form.areaFromPlace ? words.fromPlace : undefined}
         onChange={acts.onArea}
       />
       <Select
+        label={words.district}
+        value={form.area?.district ?? undefined}
+        placeholder={district.placeholder}
+        closeLabel={words.closeList}
+        options={[...districts]}
+        disabled={saving || district.disabled}
+        helper={district.helper}
+        onChange={acts.onDistrict}
+      />
+      <Select
+        className="hg-site-wide"
         label={words.operator}
         value={form.utilityOperator ?? undefined}
         placeholder={operator.placeholder}

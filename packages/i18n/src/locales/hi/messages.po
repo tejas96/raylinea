@@ -6906,7 +6906,7 @@ msgstr "1 हफ़्ता"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:139
 #: src/copy/proposal-builder-system.ts:54
-#: src/copy/site-details.ts:63
+#: src/copy/site-details.ts:66
 #: src/copy/studio-wiring-meter.ts:11
 msgid "1-phase"
 msgstr "1-फ़ेज़"
@@ -6949,7 +6949,7 @@ msgstr "3 महीने"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:139
 #: src/copy/proposal-builder-system.ts:55
-#: src/copy/site-details.ts:64
+#: src/copy/site-details.ts:67
 #: src/copy/studio-wiring-meter.ts:13
 msgid "3-phase"
 msgstr "3-फ़ेज़"
@@ -10330,7 +10330,7 @@ msgstr "होम पर वापस"
 #: src/copy/customer-merge.ts:83
 #: src/copy/lead-import.ts:112
 #: src/copy/lead-inbox.ts:26
-#: src/copy/site-details.ts:101
+#: src/copy/site-details.ts:104
 msgid "Back to leads"
 msgstr "लीड्स पर वापस"
 
@@ -10372,7 +10372,7 @@ msgid "Back to the joint’s bolts"
 msgstr "जोड़ के बोल्ट पर वापस"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:182
+#: src/copy/site-details.ts:188
 msgid "Back to the lead"
 msgstr "लीड पर वापस"
 
@@ -11160,7 +11160,7 @@ msgstr "ब्रांड, स्पेसिफ़िकेशन और व�
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:72
 #: src/copy/proposal-screens-words.ts:28
-#: src/copy/site-details.ts:102
+#: src/copy/site-details.ts:105
 msgid "Breadcrumb"
 msgstr "नेविगेशन पथ"
 
@@ -11652,7 +11652,7 @@ msgstr "नहर"
 #: src/copy/project-sheets.ts:139
 #: src/copy/proposal-template.ts:48
 #: src/copy/search.ts:54
-#: src/copy/site-details.ts:72
+#: src/copy/site-details.ts:75
 #: src/copy/studio-bom-card.ts:96
 #: src/copy/team-acts.ts:22
 msgid "Cancel"
@@ -12175,7 +12175,7 @@ msgstr "जाँचें कि इन्वर्टर के बैटर�
 #: src/copy/proposal-after-list.ts:236
 #: src/copy/proposal-after-messages.ts:38
 #: src/copy/proposal-after-versions.ts:54
-#: src/copy/site-details.ts:87
+#: src/copy/site-details.ts:90
 msgid "Check the connection and try again."
 msgstr "कनेक्शन जाँचें और फिर से कोशिश करें।"
 
@@ -12742,7 +12742,7 @@ msgstr "दूरी बंद करें"
 #: src/copy/data-table.ts:27
 #: src/copy/proposal-builder-steps.ts:154
 #: src/copy/select.ts:8
-#: src/copy/site-details.ts:61
+#: src/copy/site-details.ts:64
 msgid "Close the list"
 msgstr "सूची बंद करें"
 
@@ -14580,7 +14580,7 @@ msgstr "डिज़ाइन {amount} + {wastage} वेस्टेज"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:22
-#: src/copy/site-details.ts:178
+#: src/copy/site-details.ts:184
 msgid "Design {number}"
 msgstr "डिज़ाइन {number}"
 
@@ -14681,7 +14681,7 @@ msgstr "छोड़ दें"
 #: src/copy/payment-terms.ts:80
 #: src/copy/proposal-builder-leave.ts:9
 #: src/copy/proposal-template.ts:78
-#: src/copy/site-details.ts:93
+#: src/copy/site-details.ts:96
 msgid "Discard and leave"
 msgstr "हटाएँ और जाएँ"
 
@@ -14719,7 +14719,7 @@ msgid "Discard this panel?"
 msgstr "यह पैनल छोड़ दें?"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:56
+#: src/copy/site-details.ts:60
 msgid "DISCOM"
 msgstr "डिस्कॉम"
 
@@ -14791,6 +14791,7 @@ msgstr "दूरी"
 #. js-lingui-explicit-id
 #: src/copy/lead-site.ts:17
 #: src/copy/proposal-builder-steps.ts:152
+#: src/copy/site-details.ts:57
 msgid "District"
 msgstr "ज़िला"
 
@@ -19726,7 +19727,7 @@ msgid "It may have moved to another manager."
 msgstr "हो सकता है यह किसी और मैनेजर के पास चला गया हो।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:85
+#: src/copy/site-details.ts:88
 msgid "It may have moved to someone else, or its link is wrong."
 msgstr "हो सकता है यह किसी और के पास चला गया हो, या इसका लिंक गलत हो।"
 
@@ -20254,7 +20255,7 @@ msgstr "खाली जगह"
 #: src/copy/payment-terms.ts:81
 #: src/copy/proposal-builder-leave.ts:10
 #: src/copy/proposal-template.ts:79
-#: src/copy/site-details.ts:94
+#: src/copy/site-details.ts:97
 msgid "Keep editing"
 msgstr "बदलते रहें"
 
@@ -20347,7 +20348,7 @@ msgid "Keep the panel"
 msgstr "पैनल रखें"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:100
+#: src/copy/site-details.ts:103
 msgid "Keep the roofs"
 msgstr "छतें रहने दें"
 
@@ -20473,7 +20474,7 @@ msgstr "कोथरूड, पुणे"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:24
-#: src/copy/site-details.ts:66
+#: src/copy/site-details.ts:69
 msgid "kW"
 msgstr "kW"
 
@@ -20776,7 +20777,7 @@ msgstr "लेड-एसिड"
 #: src/copy/leads-list.ts:28
 #: src/copy/search.ts:64
 #: src/copy/shell.ts:94
-#: src/copy/site-details.ts:183
+#: src/copy/site-details.ts:189
 msgid "Leads"
 msgstr "लीड्स"
 
@@ -20852,7 +20853,7 @@ msgstr "यह कॉलम छोड़ दें"
 #: src/copy/payment-terms.ts:78
 #: src/copy/proposal-builder-leave.ts:7
 #: src/copy/proposal-template.ts:76
-#: src/copy/site-details.ts:91
+#: src/copy/site-details.ts:94
 msgid "Leave without saving?"
 msgstr "बिना सहेजे जाएँ?"
 
@@ -21533,7 +21534,7 @@ msgid "Loading the dashboard"
 msgstr "डैशबोर्ड लोड हो रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:89
+#: src/copy/site-details.ts:92
 msgid "Loading the design"
 msgstr "डिज़ाइन लोड हो रहा है"
 
@@ -21903,6 +21904,11 @@ msgid "Look at the meter, then tell us here"
 msgstr "मीटर देखें, फिर हमें यहाँ बताएँ"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-wiring-check-notes.ts:42
+msgid "Look at the power bill, then put it in Site details"
+msgstr "बिजली का बिल देखें, फिर इसे साइट के विवरण में भरें"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:87
 msgid "Look from the room below."
 msgstr "नीचे के कमरे से देखें।"
@@ -22218,6 +22224,11 @@ msgstr "लिंक बनाएँ और कॉपी करें"
 #: src/copy/studio-panels-place.ts:176
 msgid "Make more room?"
 msgstr "और जगह बनाएँ?"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:57
+msgid "Make shorter rows with a gap between them."
+msgstr "छोटी पंक्तियाँ बनाएँ, बीच में खाली जगह छोड़कर।"
 
 #. js-lingui-explicit-id
 #: src/copy/team-acts.ts:34
@@ -23143,7 +23154,7 @@ msgid "Move all"
 msgstr "सभी को खिसकाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:99
+#: src/copy/site-details.ts:102
 msgid "Move and remove roofs"
 msgstr "पिन ले जाएँ और छतें हटाएँ"
 
@@ -23331,7 +23342,7 @@ msgid "Move the map up"
 msgstr "नक़्शा ऊपर खिसकाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:95
+#: src/copy/site-details.ts:98
 msgid "Move the pin to another site?"
 msgstr "पिन दूसरी साइट पर ले जाएँ?"
 
@@ -24366,12 +24377,12 @@ msgid "Next: see what happens to each row."
 msgstr "आगे: देखें कि हर पंक्ति का क्या होगा।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:70
+#: src/copy/site-details.ts:73
 msgid "Next: you draw the land as a roof."
 msgstr "आगे: आप ज़मीन को छत की तरह बनाएँगे।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:69
+#: src/copy/site-details.ts:72
 msgid "Next: you draw the roof."
 msgstr "आगे: आप छत की रूपरेखा बनाएँगे।"
 
@@ -24658,7 +24669,7 @@ msgid "No diesel generator"
 msgstr "डीज़ल जनरेटर नहीं है"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:60
+#: src/copy/site-details.ts:63
 msgid "No DISCOM is listed for {state}."
 msgstr "{state} के लिए कोई डिस्कॉम सूची में नहीं है।"
 
@@ -29247,6 +29258,11 @@ msgid "Pick a different record"
 msgstr "कोई और रिकॉर्ड चुनें"
 
 #. js-lingui-explicit-id
+#: src/copy/site-details.ts:58
+msgid "Pick a district"
+msgstr "ज़िला चुनें"
+
+#. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:118
 msgid "Pick a manager"
 msgstr "मैनेजर चुनें"
@@ -29376,7 +29392,7 @@ msgstr "कई पंक्तियाँ चुनें"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:36
-#: src/copy/site-details.ts:57
+#: src/copy/site-details.ts:61
 msgid "Pick one"
 msgstr "एक चुनें"
 
@@ -30343,7 +30359,7 @@ msgstr "प्रस्ताव वापस लिया गया। इस�
 #: src/copy/search.ts:66
 #: src/copy/shell.ts:95
 #: src/copy/shell.ts:111
-#: src/copy/site-details.ts:184
+#: src/copy/site-details.ts:190
 msgid "Proposals"
 msgstr "प्रस्ताव"
 
@@ -32424,7 +32440,7 @@ msgstr "नमूना ग्राहक और प्रस्ताव स�
 #. js-lingui-explicit-id
 #: src/copy/lead-site.ts:19
 #: src/copy/proposal-builder-system.ts:52
-#: src/copy/site-details.ts:65
+#: src/copy/site-details.ts:68
 msgid "Sanctioned load"
 msgstr "स्वीकृत लोड"
 
@@ -32460,7 +32476,7 @@ msgid "Save and continue"
 msgstr "सहेजें और आगे बढ़ें"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:74
+#: src/copy/site-details.ts:77
 msgid "Save and open the design"
 msgstr "सहेजें और डिज़ाइन खोलें"
 
@@ -33374,12 +33390,12 @@ msgid "Set the clamps on the rails where the panels will lie."
 msgstr "जहाँ पैनल आएँगे वहाँ रेल पर क्लैंप लगाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:71
+#: src/copy/site-details.ts:74
 msgid "Set the location first."
 msgstr "पहले स्थान तय करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:180
+#: src/copy/site-details.ts:186
 msgid "Set the location of the site first."
 msgstr "पहले साइट का स्थान तय करें।"
 
@@ -34084,7 +34100,7 @@ msgstr "साइट का पता"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:9
-#: src/copy/site-details.ts:181
+#: src/copy/site-details.ts:187
 #: src/copy/studio-weather.ts:89
 msgid "Site details"
 msgstr "साइट का विवरण"
@@ -34542,7 +34558,7 @@ msgid "Someone else saved at {time}. Your change is not saved."
 msgstr "किसी और ने {time} पर सेव किया। आपका बदलाव सेव नहीं हुआ।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:81
+#: src/copy/site-details.ts:84
 msgid "Someone else saved this site just now. Your change is not saved. Check the details, then save again."
 msgstr "किसी और ने अभी यह साइट सेव की। आपका बदलाव सेव नहीं हुआ। जानकारी जाँचें, फिर से सेव करें।"
 
@@ -34735,11 +34751,6 @@ msgid "Split at the heat gap"
 msgstr "गर्मी की जगह पर बाँटें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:57
-msgid "Split each into shorter rows with a gap between them."
-msgstr "हर एक को छोटी पंक्तियों में बाँटें, बीच में जगह रखकर।"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-steel-walk-shape.ts:64
 msgid "Split here"
 msgstr "यहाँ बाँटें"
@@ -34914,7 +34925,7 @@ msgid "Start a survey from your home"
 msgstr "अपने होम से सर्वे शुरू करें"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:73
+#: src/copy/site-details.ts:76
 msgid "Start design"
 msgstr "डिज़ाइन शुरू करें"
 
@@ -35002,7 +35013,7 @@ msgid "State"
 msgstr "राज्य"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:58
+#: src/copy/site-details.ts:56
 msgid "State first"
 msgstr "पहले राज्य"
 
@@ -35605,7 +35616,7 @@ msgid "Supply"
 msgstr "सप्लाई"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:62
+#: src/copy/site-details.ts:65
 msgid "Supply phase"
 msgstr "सप्लाई फ़ेज़"
 
@@ -36603,7 +36614,7 @@ msgstr "यह नहीं हो सका। फिर से कोशिश
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:42
-#: src/copy/site-details.ts:79
+#: src/copy/site-details.ts:82
 #: src/copy/studio-wiring-meter.ts:24
 msgid "That did not save. Check the connection and try again."
 msgstr "यह सेव नहीं हुआ। कनेक्शन जाँचें और फिर से कोशिश करें।"
@@ -37161,6 +37172,7 @@ msgid "The code went to the number {first} entered; if it is wrong, decline."
 msgstr "कोड उस नंबर पर गया है जो {first} ने डाला था; अगर वह गलत है, तो अस्वीकार करें।"
 
 #. js-lingui-explicit-id
+#: src/copy/site-details.ts:59
 #: src/copy/studio-weather.ts:88
 msgid "The code wind and the earthquake zone are read by district."
 msgstr "कोड की हवा और भूकंप क्षेत्र ज़िले के अनुसार पढ़े जाते हैं।"
@@ -37308,7 +37320,7 @@ msgid "The design changed after the order was typed."
 msgstr "ऑर्डर लिखने के बाद डिज़ाइन बदला है।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:86
+#: src/copy/site-details.ts:89
 msgid "The design did not load"
 msgstr "डिज़ाइन लोड नहीं हुआ"
 
@@ -37328,12 +37340,12 @@ msgid "The design no longer needs it."
 msgstr "डिज़ाइन को अब इसकी ज़रूरत नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:78
+#: src/copy/site-details.ts:81
 msgid "The design opens again at this place."
 msgstr "डिज़ाइन इसी जगह पर फिर से खुलेगा।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:75
+#: src/copy/site-details.ts:78
 msgid "The design opens again at this place. What you drew stays on the house."
 msgstr "डिज़ाइन इसी जगह पर फिर से खुलेगा। आपने जो बनाया है, वह घर पर ही रहेगा।"
 
@@ -38057,7 +38069,7 @@ msgid "the north-west"
 msgstr "उत्तर-पश्चिम"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:59
+#: src/copy/site-details.ts:62
 msgid "The only one in {state}. Picked for you."
 msgstr "{state} में यही एक है। आपके लिए चुन लिया गया।"
 
@@ -38607,7 +38619,7 @@ msgid "The roof’s height may be off, and with it the shade."
 msgstr "छत की ऊँचाई ग़लत हो सकती है, और उसके साथ छाया भी।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:96
+#: src/copy/site-details.ts:99
 msgid "The roofs drawn at the old place are too far from the new pin to stay on the map. Moving it removes them from every design of this site."
 msgstr "पुरानी जगह पर बनी छतें नए पिन से इतनी दूर हैं कि नक्शे पर नहीं रह सकतीं। पिन ले जाने से वे इस साइट के हर डिज़ाइन से हट जाएँगी।"
 
@@ -39012,7 +39024,7 @@ msgid "The stubs’ size is not said: {stub} to start"
 msgstr "स्टब का नाप नहीं बताया गया: शुरुआत में {stub}"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:179
+#: src/copy/site-details.ts:185
 msgid "The studio opens here"
 msgstr "स्टूडियो यहाँ खुलेगा"
 
@@ -39787,7 +39799,7 @@ msgid "This design is full. Remove a thing to add another."
 msgstr "यह डिज़ाइन भर गया है। नई चीज़ के लिए कोई चीज़ हटाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:84
+#: src/copy/site-details.ts:87
 msgid "This design is not here"
 msgstr "यह डिज़ाइन यहाँ नहीं है"
 
@@ -39993,7 +40005,7 @@ msgstr "यह लीड बंद है। बदलाव सेव नही
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:43
-#: src/copy/site-details.ts:80
+#: src/copy/site-details.ts:83
 #: src/copy/studio-wiring-meter.ts:22
 msgid "This lead is closed. Reopen it to change its designs."
 msgstr "यह लीड बंद है। इसके डिज़ाइन बदलने के लिए इसे फिर से खोलें।"
@@ -41241,7 +41253,7 @@ msgstr "इनवॉइस नंबर का कोई हिस्सा आ�
 #: src/copy/role-card.ts:39
 #: src/copy/roles-reference.ts:34
 #: src/copy/sign-in.ts:40
-#: src/copy/site-details.ts:88
+#: src/copy/site-details.ts:91
 #: src/copy/studio-canvas.ts:53
 #: src/copy/studio-panels-place.ts:151
 #: src/copy/studio-panels.ts:53
@@ -41490,7 +41502,7 @@ msgid "Type a length from {min} to {max}"
 msgstr "{min} से {max} के बीच की लंबाई लिखें"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:68
+#: src/copy/site-details.ts:71
 msgid "Type a load above 0, up to {most} kW, or leave it empty."
 msgstr "0 से ज़्यादा और {most} kW तक का लोड लिखें, या खाली छोड़ें।"
 
@@ -42997,11 +43009,6 @@ msgstr "हम जवाब लेकर आपको कॉल करेंग�
 #: src/copy/invite.ts:69
 msgid "We can’t send invites to this number — check it or use another."
 msgstr "हम इस नंबर पर आमंत्रण नहीं भेज सकते — इसे जाँचें या दूसरा नंबर दें।"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-wiring-check-notes.ts:42
-msgid "We cannot check it. Look at the power bill"
-msgstr "हम इसकी जाँच नहीं कर सकते। बिजली का बिल देखें"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:58
@@ -44749,7 +44756,7 @@ msgid "You bent this cable"
 msgstr "यह केबल आपने मोड़ी है"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:67
+#: src/copy/site-details.ts:70
 msgid "You can add it later. The Wiring step needs it."
 msgstr "इसे बाद में जोड़ सकते हैं। वायरिंग वाले कदम में इसकी ज़रूरत होगी।"
 
@@ -44854,7 +44861,7 @@ msgid "You can view these designs. You cannot change them."
 msgstr "आप ये डिज़ाइन देख सकते हैं। आप इन्हें बदल नहीं सकते।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:90
+#: src/copy/site-details.ts:93
 msgid "You can view this design. You cannot change it."
 msgstr "आप यह डिज़ाइन देख सकते हैं। इसे बदल नहीं सकते।"
 
@@ -45176,7 +45183,7 @@ msgid "Your changes to branding will be lost."
 msgstr "ब्रांडिंग में आपके बदलाव खो जाएँगे।"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:92
+#: src/copy/site-details.ts:95
 msgid "Your changes to the site details will be lost."
 msgstr "साइट के विवरण में किए गए आपके बदलाव खो जाएँगे।"
 

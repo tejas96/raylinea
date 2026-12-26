@@ -12,10 +12,10 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, SegmentedControl, ShellGlyph, Switch, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
 import { StudioSteelAskNumber } from './StudioSteelAskNumber';
-import { StormSaid } from './StudioSteelCardChange';
 import type { Marks } from './StudioSteelLengthBox';
 import { OwnFoot } from './StudioSteelSheetFeetOwn';
 import { SheetChoice, type SheetStudio, StudioSteelSheetFrame } from './StudioSteelSheetFrame';
+import { StormSaid, stormActOf } from './StudioSteelStorm';
 import { useNoteLine, useNoteWhy } from './steel-note-line';
 
 /** The slab's picture: its room, its margins (the plate and its bolts' heads above), in its own units. */
@@ -240,11 +240,15 @@ function FeetSaid({
   feet,
   studio,
   words,
+  onSite,
 }: {
   feet: SteelFeetView;
   studio: SheetStudio;
   words: StudioCanvasWords;
+  onSite: (() => void) | null;
 }) {
+  const onAgain = studio.steel.moves.weatherAgain;
+  const act = stormActOf(feet.storm, { onAgain, onSite }, words);
   const lineOf = useNoteLine(words.steel, studio.units);
   const whyOf = useNoteWhy(words.steel, studio.units);
   // The notes' own line, of the feet of this kind: "High wind here: 12 blocks are not tied to the slab".
@@ -261,16 +265,11 @@ function FeetSaid({
       {wind === null || wind.plain === 0 ? null : (
         <p className="hg-steel-hand-line">{whyOf(wind)}</p>
       )}
-      {/* A plain start for want of a storm fact says which, as the card does: not read, with
-       *Try again*, so the person need not go back to the card to ask again. */}
+      {/* A plain start for want of a storm fact says which, as the card does, with what to do
+       about it, so the person need not go back to the card. */}
       {feet.storm === null || feet.tied !== null || feet.kind === 'bolt' ? null : (
         <div className="hg-steel-hand-line hg-steel-hand-storm" role="status">
-          <StormSaid storm={feet.storm} words={words.steel} />
-          {feet.storm.kind === 'failed' ? (
-            <Button variant="ghost" size="sm" onClick={studio.steel.moves.weatherAgain}>
-              {words.steel.retry}
-            </Button>
-          ) : null}
+          <StormSaid storm={feet.storm} act={act} words={words.steel} />
         </div>
       )}
     </>
@@ -302,11 +301,14 @@ export function StudioSteelSheetFeet({
   studio,
   words,
   footRef,
+  onSite,
 }: {
   feet: SteelFeetView;
   studio: SheetStudio;
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
+  /** Site details, where the site's district is set; `null` for a reader who may not change it. */
+  onSite: (() => void) | null;
 }) {
   const own = words.steel.rows.feet;
   const { moves } = studio.steel.hand;
@@ -338,7 +340,7 @@ export function StudioSteelSheetFeet({
       ) : (
         <OwnFoot feet={feet} studio={studio} words={words} />
       )}
-      <FeetSaid feet={feet} studio={studio} words={words} />
+      <FeetSaid {...{ feet, studio, words, onSite }} />
       {kind === 'block' || kind === 'tied' ? (
         <Blocks feet={feet} kind={kind} title={title} studio={studio} words={own} />
       ) : null}

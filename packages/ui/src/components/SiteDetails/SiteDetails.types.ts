@@ -103,10 +103,16 @@ export interface SiteDetailsWords {
   readonly connection: TranslatedText;
   readonly state: TranslatedText;
   readonly statePlaceholder: TranslatedText;
-  readonly stateFromPlace: TranslatedText;
+  /** The state or the district was filled from the found place. */
+  readonly fromPlace: TranslatedText;
+  readonly district: TranslatedText;
+  readonly districtPlaceholder: TranslatedText;
+  /** What the district is for, said while none is picked. */
+  readonly districtWhy: TranslatedText;
+  /** What the district and the operator wait for: "State first". */
+  readonly needsState: TranslatedText;
   readonly operator: TranslatedText;
   readonly operatorPlaceholder: TranslatedText;
-  readonly operatorNeedsState: TranslatedText;
   /** "The only one in Goa. Picked for you." */
   readonly operatorOnly: (state: string) => TranslatedText;
   /** "No DISCOM is listed for Sikkim." */
@@ -141,6 +147,7 @@ export interface SiteDetailsActs {
   readonly onPaste: (text: string) => boolean;
   readonly onPutBack: () => void;
   readonly onArea: (code: string) => void;
+  readonly onDistrict: (district: string) => void;
   readonly onOperator: (operator: string) => void;
   readonly onPhase: (phase: SupplyPhase) => void;
   readonly onLoad: (load: string) => void;
@@ -166,6 +173,8 @@ export interface SiteDetailsProps {
   readonly head?: ReactNode;
   readonly form: SiteForm;
   readonly areas: readonly SiteAreaOption[];
+  /** The districts of the picked state, as the market names them. */
+  readonly districts: readonly string[];
   /** The operators of the picked state, as the market's directory lists them. */
   readonly operators: readonly string[];
   readonly search: SitePlaceSearch;

@@ -68,9 +68,18 @@ export function pinRecordText(point: Coordinate): string {
 }
 
 /** One half of a pin as its field shows it. A coordinate is a code, never a localised number. */
-export function pinPartText(degrees: number): string {
+function pinPartText(degrees: number): string {
   return degrees.toFixed(PIN_SHOWN_DECIMALS);
 }
+
+export const samePin = (left: Coordinate | null, right: Coordinate | null): boolean =>
+  left?.latitude === right?.latitude && left?.longitude === right?.longitude;
+
+/** Both halves of a pin as its two fields show them. */
+export const pinTexts = (pin: Coordinate) => ({
+  latitude: pinPartText(pin.latitude),
+  longitude: pinPartText(pin.longitude),
+});
 
 /** The pin as one line under the map: `16.83670, 74.59660`. */
 export function pinText(point: Coordinate): string {

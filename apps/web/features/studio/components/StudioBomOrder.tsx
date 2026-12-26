@@ -48,10 +48,10 @@ function Moved({ line, words, say, act, was }: FieldFacts & { was: number }) {
         </div>
       </dl>
       <p>
-        <Pressable className="hg-bom-link" onPress={() => act({ do: 'keep' })}>
+        <Pressable className="hg-studio-link" onPress={() => act({ do: 'keep' })}>
           {card.keep(said(Math.max(0, was + by)))}
         </Pressable>
-        <Pressable className="hg-bom-link" onPress={() => act({ do: 'use' })}>
+        <Pressable className="hg-studio-link" onPress={() => act({ do: 'use' })}>
           {card.use(said(line.base))}
         </Pressable>
       </p>
@@ -86,7 +86,7 @@ function BesideDesign({ line, words, say, act }: FieldFacts) {
     <p>
       {card.design(said(base))} <b>{label({ kind, by: Math.abs(by), unit: own.unit }, say).said}</b>
       {packed === null ? null : <>. {packed}</>}{' '}
-      <Pressable className="hg-bom-link" onPress={() => act({ do: 'use' })}>
+      <Pressable className="hg-studio-link" onPress={() => act({ do: 'use' })}>
         {card.use(said(base))}
       </Pressable>
     </p>
