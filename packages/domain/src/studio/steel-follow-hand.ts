@@ -1,7 +1,16 @@
-import { MM_PER_M } from '../format/measurement';
 import type { StudioDocument } from './document';
+import { panelSizeOf } from './panel-rows';
 import type { PanelKind, PanelRow } from './panels';
+import type { RowStart } from './row-pieces';
 import type { SteelHand, SteelRow, StudioSteel } from './steel';
+import {
+  EDGE_M,
+  purlinsStanding,
+  some,
+  type TiersWent,
+  tiersOn,
+  toMm,
+} from './steel-follow-purlins';
 import { handChangedOn } from './steel-hand-side';
 import { rowStretchOf, type SteelTables, steelTablesOf } from './steel-tables';
 
@@ -12,16 +21,13 @@ import { rowStretchOf, type SteelTables, steelTablesOf } from './steel-tables';
  * stand in that table, measured again from its own first edge.
  */
 
-/** A row's saved place is rounded to the centimetre: a line this near a piece's edge stands on it. */
-const EDGE_M = 0.01;
-/** A place along a row, measured again, kept to the millimetre. */
-const toMm = (metres: number) => Math.round(metres * MM_PER_M) / MM_PER_M;
-
 /** The stretch of a hand's row a row takes, in metres along it. */
 interface Cut {
   readonly row: PanelRow;
   readonly fromM: number;
   readonly lengthM: number;
+  /** The tiers it left behind, up the panels from the row's old low edge; `null`: it has them all. */
+  readonly went: TiersWent | null;
 }
 
 const holds = ({ fromM, lengthM }: Cut, at: number) =>
@@ -31,13 +37,10 @@ const holds = ({ fromM, lengthM }: Cut, at: number) =>
 const placeOn = ({ fromM, lengthM }: Cut, at: number) =>
   Math.min(Math.max(0, toMm(at - fromM)), lengthM);
 
-/** A list with nothing left in it is left out. */
-const some = <Item>(items: readonly Item[] | undefined): readonly Item[] | undefined =>
-  items === undefined || items.length === 0 ? undefined : items;
-
 /** One side's changes, kept on a stretch: what names a line keeps it where the line went. */
-function sideOn(hand: SteelHand, cut: Cut): SteelHand {
-  const { row } = cut;
+function sideOn(whole: SteelHand, cut: Cut): SteelHand {
+  const { row, went } = cut;
+  const hand = tiersOn(whole, row, went);
   const inCut = hand.lines?.filter((line) => holds(cut, line.at));
   const ids: ReadonlySet<string> = new Set(inCut?.map(({ id }) => id));
   const onCut = <Item extends { readonly line?: string }>(items: readonly Item[] | undefined) =>
@@ -74,11 +77,9 @@ function sideOn(hand: SteelHand, cut: Cut): SteelHand {
 const handOn = (hand: SteelHand, cut: Cut): SteelHand =>
   handChangedOn(hand, null, (side) => sideOn(side, cut)) ?? hand;
 
-/** The row, as it was before the change, that a new row is a piece or a copy of. */
-export interface RowFrom {
+/** The row, as it was before the change, that a new row is a piece or a copy of, and where it starts there. */
+export interface RowFrom extends RowStart {
   readonly row: PanelRow;
-  /** The first of its columns the new row holds. */
-  readonly column: number;
 }
 type RowsFrom = ReadonlyMap<string, RowFrom>;
 
@@ -90,11 +91,15 @@ interface Change {
   readonly tables: SteelTables;
 }
 
-/** A hand that is in use, or a joined row's, which is not: the rows it holds, its own first. */
+/**
+ * A hand that is in use, or a joined row's, which is not: the rows whose lines it holds, its own first, and
+ * the rows behind them in its table, which stand on its purlins alone.
+ */
 interface HandWas {
   readonly hand: SteelHand;
   readonly lead: PanelRow;
   readonly rows: readonly PanelRow[];
+  readonly behind: readonly PanelRow[];
 }
 
 const firstEdgeOf = (row: PanelRow, kinds: readonly PanelKind[]) => rowStretchOf(row, kinds).fromM;
@@ -102,11 +107,27 @@ const firstEdgeOf = (row: PanelRow, kinds: readonly PanelKind[]) => rowStretchOf
 /** Where a row stood on the hand's row before the change, in metres from that one's first panel edge. */
 function placeWas({ lead, rows }: HandWas, row: PanelRow, { from, kinds }: Change): number {
   const stood = rows.find((each) => each.id === row.id) ?? row;
-  const came = from.get(row.id) ?? { row: stood, column: 0 };
+  const came = from.get(row.id) ?? { row: stood, column: 0, tier: 0 };
   const own = rowStretchOf(came.row, kinds);
   // A piece starts at its column: its own saved place is rounded.
   const pitchM = own.longM === 0 ? 0 : (own.longM + came.row.gap.metres) / came.row.across;
   return own.fromM - firstEdgeOf(lead, kinds) + came.column * pitchM;
+}
+
+/** The tiers a piece left behind on the row it was cut from. */
+function tiersWent(row: PanelRow, { from, kinds }: Change): TiersWent | null {
+  const came = from.get(row.id);
+  if (came === undefined || came.row.up <= row.up) return null;
+  const spec = kinds.find(({ id }) => id === came.row.kind)?.spec;
+  const size = spec === undefined ? null : panelSizeOf(spec, came.row.way);
+  if (size === null) return null;
+  const pitchM = size.upM + came.row.gap.metres;
+  const frontM = came.tier * pitchM;
+  return {
+    frontM,
+    backFromM: frontM + row.up * pitchM - came.row.gap.metres,
+    backToM: came.row.up * pitchM - came.row.gap.metres,
+  };
 }
 
 /** The hand's part on the stretch from a row's first panel edge to the last edge of the rows beside it. */
@@ -114,13 +135,15 @@ function partOf(was: HandWas, row: PanelRow, beside: readonly PanelRow[], change
   const { kinds } = change;
   const { fromM, longM } = rowStretchOf(row, kinds);
   // A panel of no known size: every line stays, on each piece.
-  if (longM === 0) return handOn(was.hand, { row, fromM: 0, lengthM: Number.POSITIVE_INFINITY });
+  if (longM === 0)
+    return handOn(was.hand, { row, fromM: 0, lengthM: Number.POSITIVE_INFINITY, went: null });
   const ends = beside.map((each) => {
     const other = rowStretchOf(each, kinds);
     return other.fromM + other.longM - fromM;
   });
   const startM = toMm(placeWas(was, row, change));
-  return handOn(was.hand, { row, fromM: startM, lengthM: toMm(Math.max(longM, ...ends)) });
+  const lengthM = toMm(Math.max(longM, ...ends));
+  return handOn(was.hand, { row, fromM: startM, lengthM, went: tiersWent(row, change) });
 }
 
 /** Rows this near where they stood beside each other before the change did not part. */
@@ -146,8 +169,12 @@ function shareIn(id: string, out: readonly PanelRow[], was: HandWas, change: Cha
         (firstEdgeOf(row, kinds) - firstEdgeOf(lead, kinds));
   const leads = !whole && out.some((row) => row.id === id);
   return out.flatMap((row): (readonly [string, SteelHand | undefined])[] => {
-    if (whole && !from.has(row.id)) return [];
-    if (leads && row.id === id) return [[id, partOf(was, row, table, change)]];
+    if (whole && !from.has(row.id)) {
+      const hand = row.id === id ? purlinsStanding(was.hand, was, table, kinds) : was.hand;
+      return hand === was.hand ? [] : [[id, hand]];
+    }
+    if (leads && row.id === id)
+      return [[id, purlinsStanding(partOf(was, row, table, change), was, table, kinds)]];
     if (leads && Math.abs(partedM(row)) < PARTED_M) return [[row.id, undefined]];
     return [[row.id, partOf(was, row, [], change)]];
   });
@@ -176,8 +203,10 @@ function handsWas(before: StudioDocument, old: StudioSteel, steel: StudioSteel):
     if (hand === undefined || lead === undefined || (own !== undefined && own.hand !== hand))
       return [];
     // Its front line alone: a row behind has its panels, and so its bars, another way.
-    const line = (tables.joined.get(id) ?? []).filter((row) => row.way === lead.way);
-    return [{ hand, lead, rows: [lead, ...line] }];
+    const joined = tables.joined.get(id) ?? [];
+    const line = joined.filter((row) => row.way === lead.way);
+    const behind = joined.filter((row) => row.way !== lead.way);
+    return [{ hand, lead, rows: [lead, ...line], behind }];
   });
 }
 

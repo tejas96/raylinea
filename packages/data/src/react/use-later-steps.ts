@@ -61,7 +61,7 @@ const stepThatChanges = (at: ChangeAt): StepInHand => {
 export function useLaterSteps(
   input: Objects &
     Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack' | 'customer'> &
-    Omit<Steel, 'toStep' | 'ground' | 'customer'> &
+    Omit<Steel, 'toStep' | 'toRow' | 'ground' | 'customer'> &
     Omit<Wiring, 'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> & {
       readonly steps: StepsInHand;
@@ -100,6 +100,12 @@ export function useLaterSteps(
     ...input,
     ...{ ground: panels.ground, customer },
     toStep: (next) => toStep(next),
+    toRow: (row) => {
+      const from = steps.step;
+      if (!toStep('panels')) return;
+      setSentBy(from);
+      panels.screen.rowMoves.pickRow(row);
+    },
   });
   const wiring = useStudioWiring({
     ...input,
@@ -111,7 +117,10 @@ export function useLaterSteps(
   // Panels a roof made of something else no longer holds: said in the Roof step and over the result.
   const held = useRowsHeld({
     ...{ here: steps.step === 'roof', document: input.document, facts: input.facts },
-    look: () => void toStep('structure'),
+    // *Look at the frames* leads to the card itself, where another frame is picked.
+    look: () => {
+      if (toStep('structure') && input.editable) steel.screen.moves.openCard();
+    },
   });
   const result = useStudioResult({
     ...input,

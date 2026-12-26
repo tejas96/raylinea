@@ -1,5 +1,6 @@
 import type { CameraAsk, GroundBox } from '@raylinea/domain';
 import type CameraControlsImpl from 'camera-controls';
+import type { RefObject } from 'react';
 import { type Camera, Plane, Raycaster, Vector2, Vector3 } from 'three';
 import type { SceneFit } from './camera-poses';
 import { sceneVectorAt } from './scene-point';
@@ -141,6 +142,9 @@ function slideTo(from: number, to: number, low: number, high: number): number {
   if (to < low + enough) return to - (low + enough);
   return 0;
 }
+
+/** The camera move that rides with the glide of the view's middle, as the way to leave it; `null`: none rides. */
+export type Riding = RefObject<(() => void) | null>;
 
 /**
  * A frame the person may leave with nothing done (the size card, the card that changes the steel):

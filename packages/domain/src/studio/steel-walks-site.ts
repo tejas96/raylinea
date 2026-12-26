@@ -1,6 +1,7 @@
 import { boxShared, type GroundPoint, ringBox } from './ground';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import { distanceToSegment, pointInside, segmentsCross } from './roof-shape';
+import type { ObjectKind } from './site-objects';
 
 /**
  * The roofs as a walkway meets them: what a person walks on, what keeps them off,
@@ -54,9 +55,20 @@ export interface WalkRow {
 export interface WalkThing {
   readonly on: string;
   readonly ring: readonly GroundPoint[];
-  /** A lightning rod: its number among the design's rods, `null` for the only one. */
-  readonly rod?: number | null;
+  readonly is?: WalkThingIs;
 }
+
+/** What a thing is, where a walkway names it; a place kept free has no name. */
+export type WalkThingIs =
+  /** A lightning rod: its number among the design's rods, `null` for the only one. */
+  | { readonly by: 'rod'; readonly rod: number | null }
+  /** A thing of the Objects step: its kind, the ground it stands solid on, and its top over the floor. */
+  | {
+      readonly by: 'object';
+      readonly kind: ObjectKind;
+      readonly solid: readonly GroundPoint[];
+      readonly topM: number;
+    };
 
 /** A place people come up: the roof's door, or one a person marked in the Panels step. */
 export interface WalkUp {

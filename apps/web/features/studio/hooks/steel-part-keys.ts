@@ -1,4 +1,5 @@
 import type { SteelBarActs, SteelRowsMoves } from '@raylinea/data/react';
+import { STEEL_NUDGE_M } from '@raylinea/domain';
 
 /**
  * The keys of a picked part that is no leg: the arrows move a purlin up or down its
@@ -6,8 +7,7 @@ import type { SteelBarActs, SteelRowsMoves } from '@raylinea/data/react';
  * Delete takes it out where it may go.
  */
 
-/** An arrow key, or an arrow of the part's pill, moves a purlin or a join this far; with Shift this little. */
-const STEP_M = 0.05;
+/** With Shift an arrow key moves a purlin or a join this little. */
 const FINE_M = 0.01;
 
 /** Which way an arrow key moves a part: up and right on, down and left back; `0` for any other key. */
@@ -23,7 +23,7 @@ export function partNudged(
   way: -1 | 1,
   fine = false,
 ): boolean {
-  const by = way * (fine ? FINE_M : STEP_M);
+  const by = way * (fine ? FINE_M : STEEL_NUDGE_M);
   if (acts.kind === 'purlin') moves.purlinBy(by);
   else if (acts.kind === 'join') moves.joinBy(by);
   else if (acts.kind === 'beam') moves.beamBy(way);

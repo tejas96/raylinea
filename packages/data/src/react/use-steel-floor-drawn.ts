@@ -1,5 +1,5 @@
 'use client';
-import type { RoofScene, StructureFoot, StudioDocument } from '@raylinea/domain';
+import type { RoofFacts, RoofScene, StructureFoot, StudioDocument } from '@raylinea/domain';
 import { useMemo } from 'react';
 import type { SteelFallDrawn, SteelRodDrawn } from './steel-drawn';
 import { steelFallOf } from './steel-fall-drawn';
@@ -16,6 +16,7 @@ export function useSteelFloorDrawn(
   here: boolean,
   document: StudioDocument | null,
   scene: RoofScene,
+  facts: RoofFacts,
   foot: StructureFoot | null,
 ) {
   const picked = foot?.kind === 'rod' ? foot.id : null;
@@ -24,8 +25,8 @@ export function useSteelFloorDrawn(
     [here, document, scene, picked],
   );
   const fall = useMemo(
-    () => (here ? steelFallOf(document, scene) : NO_FALL),
-    [here, document, scene],
+    () => (here && document !== null ? steelFallOf({ document, scene, facts }) : NO_FALL),
+    [here, document, scene, facts],
   );
   return { rods, fall };
 }

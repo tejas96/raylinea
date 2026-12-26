@@ -5,6 +5,7 @@ import { type RefObject, useEffect, useRef, useState } from 'react';
 import type { CameraFraming } from '../components/camera-framing';
 import type { CameraGrip } from '../components/camera-grip';
 import { rigView } from '../components/camera-moves';
+import type { Riding } from '../components/camera-reveal';
 
 /** Where the camera stood as another one took its place, and in which view. */
 interface ViewLeft {
@@ -80,12 +81,12 @@ export function useMovedSince(own: OwnView, since: unknown): () => boolean {
   return () => own.count() !== from.current;
 }
 
-/** Where the studio's camera stands is kept as it makes way for another (`OwnView.leave`). */
+/** Where the studio's camera stands, or was going, is kept as it makes way for another (`OwnView.leave`). */
 export function useViewLeft(
   controls: RefObject<CameraControlsImpl | null>,
   view: StudioView,
   own: OwnView,
-  grip: Pick<CameraGrip, 'pinned'>,
+  { grip, riding }: { readonly grip: Pick<CameraGrip, 'pinned'>; readonly riding: Riding },
 ): void {
   const now = useRef(view);
   useEffect(() => {
@@ -94,9 +95,10 @@ export function useViewLeft(
   useEffect(() => {
     const rig = controls.current;
     return () => {
+      riding.current?.();
       if (rig !== null) own.leave(now.current, rigView(rig, grip.pinned));
     };
-  }, [controls, own, grip]);
+  }, [controls, own, grip, riding]);
 }
 
 /**

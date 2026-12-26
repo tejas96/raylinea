@@ -30,7 +30,7 @@ import type { SteelDrawn } from './steel-drawn';
 import { steelOfferMoves } from './steel-offer-moves';
 import { ownAnswerOf, type SteelOwnSaid } from './steel-own-said';
 import type { SteelCardView, SteelPlace, SteelScreen, SteelStorm } from './steel-screen-view';
-import { STEEL_PLACES } from './steel-screen-view';
+import { steelPlacesOf } from './steel-screen-view';
 import {
   barOf,
   cardOf,
@@ -87,6 +87,7 @@ export interface SteelInput {
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
+  readonly toRow: (row: string) => void;
   /** The code's wind of the place; `null` where the site's weather does not say it. */
   readonly codeWind: CodeWindRange | null;
   /** Block feet start tied into the slab, and why; `null`: they start plain. */
@@ -205,6 +206,7 @@ export function useSteelStep(input: SteelInput): {
   });
   const { card } = turned;
   const bar = useSameData(here ? barOf(shown) : null);
+  const places = useSameData(steelPlacesOf(bar?.legs ?? null));
   const foot = here ? state.foot : null;
   const notes = useSameData(notesShownOf(foot, steels, tied === null ? stormSaid : null));
   const coming = steels.coming.has(STANDING);
@@ -239,17 +241,16 @@ export function useSteelStep(input: SteelInput): {
     ...{ here, state, dispatch, document, latest, editable, source, makers },
     history: input.latest,
     scene: input.scene,
-    ...{ own: ownGot, standing: ownAnswerOf(steels, false).ownGot },
+    ...{ own: ownGot, standing: ownAnswerOf(steels, false).ownGot, coming },
     atRest: here && foot === null && !cardShown && steelChosen(document),
-    commitSteel: commit,
-    commitPanels: panelsCommitOf(input, 'panels'),
-    toStep: input.toStep,
+    ...{ commitSteel: commit, commitPanels: panelsCommitOf(input, 'panels') },
+    ...{ toStep: input.toStep, toRow: input.toRow },
   });
   const legs = useSteelLegs({
     ...{ here, state, dispatch, editable, commit, document, latest: input.latest, formats },
     ...{ facts: input.facts, scene: input.scene, pin: input.pin, figures: own, answer: ownGot },
   });
-  const floorDrawn = useSteelFloorDrawn(here, document, input.scene, foot);
+  const floorDrawn = useSteelFloorDrawn(here, document, input.scene, input.facts, foot);
   const hand = useSteelRows({
     ...{ here, state, dispatch, cardShown, answers: steels.answers, document, editable, commit },
     ...{ latest: input.latest, formats, scene: input.scene, heat: input.heat },
@@ -287,7 +288,7 @@ export function useSteelStep(input: SteelInput): {
     here,
     ...{ foot, card, bar, more, notes, said, editable, moves },
     toCheck: toCheck + walks.screen.toLook,
-    places: STEEL_PLACES,
+    places,
     ...{ sizesOn: sized.on, sizes: sized.sizes, number: sized.number, views },
     ...{ roofs: roofs.roofs, walks: walks.screen },
     legs,

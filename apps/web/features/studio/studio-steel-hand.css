@@ -45,6 +45,11 @@
   color: var(--text-primary);
 }
 
+/* A number's row closes with its own line: a second one under it would only double it. */
+.hg-steel-number + .hg-steel-hand-row {
+  border-block-start: 0;
+}
+
 .hg-steel-hand-row-name {
   flex: 1;
   min-inline-size: 0;

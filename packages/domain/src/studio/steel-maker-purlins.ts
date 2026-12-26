@@ -1,3 +1,4 @@
+import { MM_PER_M } from '../format/measurement';
 import type { PartId } from './steel';
 import { purlinsUnderTier } from './steel-edit-purlins';
 import type { SteelNote } from './steel-maker';
@@ -9,6 +10,7 @@ import {
   type SteelRowAsk,
   tierLowOf,
 } from './steel-maker-input';
+import { inPanelLine, type PanelReach } from './steel-panel-line';
 
 /**
  * The purlins of a tilted frame: under each tier of panels at the frame's clamp share, or
@@ -40,10 +42,11 @@ function tierUnder(ask: SteelRowAsk, band: SteelBand, tier: number): Pick<RunBar
   const hand = ask.hand?.purlins;
   if (hand === undefined)
     return tierPurlins(ask, band, tier, ask.frame.purlins).map((s) => ({ s, id: null }));
-  const low = tierLowOf(band, tier);
+  const from = tierLowOf(band, tier);
+  const line = { from, to: from + band.size.upM };
   return hand
     .map(({ at, id }) => ({ s: at, id }))
-    .filter(({ s }) => s >= low && s <= low + band.size.upM)
+    .filter(({ s }) => inPanelLine(line, s))
     .sort((p, q) => p.s - q.s);
 }
 
@@ -74,6 +77,27 @@ export const purlinCountsOf = (ask: SteelRowAsk): number[] =>
     const own = askOnSide(ask, k);
     return eachTier(bands, (band, tier) => tierUnder(own, band, tier).length);
   });
+
+/**
+ * The lines of panels a table's purlins may hold, lowest first: from each line's low edge to its high
+ * one. One line where two rows stand side by side.
+ */
+export function panelLinesOf(ask: SteelRowAsk): PanelReach[] {
+  const lines = eachTier(ask.sides[0]?.bands, (band, tier): PanelReach => {
+    const from = tierLowOf(band, tier);
+    return { from, to: from + band.size.upM };
+  });
+  return lines
+    .sort((p, q) => p.from - q.from || p.to - q.to)
+    .filter((line, i, all) => {
+      const before = all[i - 1];
+      return (
+        before === undefined ||
+        line.from - before.from >= MEET_M ||
+        Math.abs(line.to - before.to) >= MEET_M
+      );
+    });
+}
 
 type Stretch = { readonly x0: number; readonly x1: number };
 
@@ -113,6 +137,27 @@ export function purlinsOf(ask: SteelRowAsk, bands: readonly SteelBand[], run: St
 
 /** Purlins this near each other, up the table or along it, meet. */
 const MEET_M = 0.01;
+/** Purlins a hand put nearer than this leave no room for a clamp and a spanner between them. */
+const PURLINS_APART_M = 0.1;
+
+/** A hand's purlins that hold no panel, and the two nearest each other where they stand too near. */
+function handPurlinNotes(sides: readonly SteelRowAsk[]): SteelNote[] {
+  const notes: SteelNote[] = [];
+  let off = 0;
+  let nearM = PURLINS_APART_M;
+  for (const side of sides) {
+    const lines = panelLinesOf(side);
+    const places = (side.hand?.purlins ?? []).map(({ at }) => at).sort((p, q) => p - q);
+    off = Math.max(off, places.filter((at) => !lines.some((line) => inPanelLine(line, at))).length);
+    places.forEach((at, i) => {
+      if (i > 0) nearM = Math.min(nearM, at - (places[i - 1] as number));
+    });
+  }
+  if (off > 0) notes.push({ kind: 'purlin_off', n: off });
+  if (nearM < PURLINS_APART_M)
+    notes.push({ kind: 'purlins_touch', mm: Math.round(nearM * MM_PER_M) });
+  return notes;
+}
 
 /** The purlins of rows side by side in one line, a panel gap apart, made one bar. */
 function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
@@ -130,8 +175,9 @@ function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
 }
 
 /**
- * What a table's purlins leave unsaid: each upright tier with fewer than two purlins under it, and a
- * hand's purlins placed for a row of another number of tiers.
+ * What a table's purlins leave unsaid: each upright tier with fewer than two purlins under it, a hand's
+ * purlins placed for a row of another number of tiers, and one that holds nothing or almost touches the
+ * next.
  */
 export function purlinNotes(ask: SteelRowAsk): SteelNote[] {
   const notes: SteelNote[] = [];
@@ -150,5 +196,5 @@ export function purlinNotes(ask: SteelRowAsk): SteelNote[] {
   const byHand = sides.some(({ hand }) => hand?.purlins !== undefined);
   if (byHand && was !== undefined && tiers !== undefined && was !== tiers)
     notes.push({ kind: 'purlins_old', was, tiers });
-  return notes;
+  return [...notes, ...handPurlinNotes(sides)];
 }

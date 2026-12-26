@@ -119,8 +119,18 @@ export function StudioSteelSheetActs({
     <span className="hg-steel-picked-acts" role="toolbar" aria-label={words.steel.hand.acts}>
       {acts.kind === 'purlin' ? (
         <>
-          <Tool glyph="chevron-up" label={own.up} onPress={() => partNudged(acts, moves, 1)} />
-          <Tool glyph="arrow-down" label={own.down} onPress={() => partNudged(acts, moves, -1)} />
+          <Tool
+            glyph="chevron-up"
+            label={own.up}
+            disabled={!acts.canMove[1]}
+            onPress={() => partNudged(acts, moves, 1)}
+          />
+          <Tool
+            glyph="chevron"
+            label={own.down}
+            disabled={!acts.canMove[0]}
+            onPress={() => partNudged(acts, moves, -1)}
+          />
           <Tool glyph="plus" label={own.addOne} onPress={moves.purlinAdd} />
           {shape}
           {joint === null ? null : (

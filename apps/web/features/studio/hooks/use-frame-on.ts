@@ -5,7 +5,8 @@ import { cameraAnswer } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import type CameraControlsImpl from 'camera-controls';
 import { type RefObject, useEffect, useRef } from 'react';
-import { type Camera, Vector3 } from 'three';
+import { type Camera, Spherical, Vector3 } from 'three';
+import { shortWay } from '../components/camera-framing';
 import type { CameraGrip } from '../components/camera-grip';
 import { rigView } from '../components/camera-moves';
 import {
@@ -13,6 +14,7 @@ import {
   type FrameKept,
   type MiddleShift,
   type Reveal,
+  type Riding,
   revealShift,
   type Size,
   shiftOver,
@@ -27,16 +29,19 @@ const glides = (ahead: MiddleShift): boolean => ahead.across !== 0 || ahead.down
  * The camera carried on the curve and in the time the view's middle glides (`useGlidingMiddle`), so a
  * move asked as a sheet slides in and the glide are one move: the rig's own quicker ease ran ahead of
  * the glide, and the roof dropped, then glided back. `place` puts the camera `s` of the way there. A
- * hand on the map stops it. Gives back the way to stop it.
+ * hand on the map stops it where it is. Left for another move (`riding`), the rig is bound for the ride's
+ * end (`goOn`), so a tilt or a turn the next move keeps is never one half way there.
  */
 function rideWithGlide(
   place: (s: number) => void,
-  { ownView, invalidate }: Pick<FrameView, 'ownView' | 'invalidate'>,
-): () => void {
+  goOn: () => void,
+  { ownView, invalidate, riding }: Pick<FrameView, 'ownView' | 'invalidate' | 'riding'>,
+): void {
   const start = performance.now();
   const ms = theme.motion.durations.emphasised;
   let frame = 0;
   const stop = () => {
+    riding.current = null;
     cancelAnimationFrame(frame);
     quiet();
   };
@@ -49,7 +54,10 @@ function rideWithGlide(
   };
   const quiet = ownView.onHand(stop);
   frame = requestAnimationFrame(step);
-  return stop;
+  riding.current = () => {
+    stop();
+    goOn();
+  };
 }
 
 /**
@@ -57,13 +65,14 @@ function rideWithGlide(
  * stands at once, and the camera goes there from where it stands now on the glide's curve. A pose's
  * zoom out pulled the roof down under the head while the glide lifted it.
  */
-function ridePose(rig: CameraControlsImpl, pose: () => void, view: FrameView): () => void {
+function ridePose(rig: CameraControlsImpl, pose: () => void, view: FrameView): void {
   const [fromAt, fromLook] = [
     rig.getPosition(new Vector3(), false),
     rig.getTarget(new Vector3(), false),
   ];
   pose();
   const [toAt, toLook] = [rig.getPosition(new Vector3()), rig.getTarget(new Vector3())];
+  const { radius, phi, theta } = rig.getSpherical(new Spherical());
   const place = (s: number) =>
     void rig.lerpLookAt(
       fromAt.x,
@@ -81,8 +90,13 @@ function ridePose(rig: CameraControlsImpl, pose: () => void, view: FrameView): (
       s,
       false,
     );
+  const goOn = () => {
+    void rig.dollyTo(radius, true);
+    void rig.moveTo(toLook.x, toLook.y, toLook.z, true);
+    void rig.rotateTo(shortWay(rig.getSpherical(new Spherical(), false).theta, theta), phi, true);
+  };
   place(0);
-  return rideWithGlide(place, view);
+  rideWithGlide(place, goOn, view);
 }
 
 /** What a frame moves the camera with: the view as it stands, and how its middle glides. */
@@ -105,18 +119,15 @@ interface FrameView {
   readonly ahead: () => MiddleShift;
   /** Lays the view's middle for the room as it is now, gliding there: a pose counts on it. */
   readonly settle: () => void;
+  /** Left before anything else reads or moves the camera. */
+  readonly riding: Riding;
 }
 
 /**
  * The camera moved by `shift` from where it looks now — also while it still moves, as the shift was
- * read there —, riding with the glide (`ride`) or by the rig's own ease. Gives back the way to stop a ride.
+ * read there —, riding with the glide (`ride`) or by the rig's own ease.
  */
-function moveBy(
-  rig: CameraControlsImpl,
-  shift: Vector3,
-  ride: boolean,
-  view: FrameView,
-): (() => void) | null {
+function moveBy(rig: CameraControlsImpl, shift: Vector3, ride: boolean, view: FrameView): void {
   const from = rig.getTarget(new Vector3(), false);
   const at = from.clone().add(shift);
   if (ride) {
@@ -125,11 +136,11 @@ function moveBy(
       on.lerpVectors(from, at, s);
       void rig.moveTo(on.x, on.y, on.z, false);
     };
-    return rideWithGlide(place, view);
+    rideWithGlide(place, () => void rig.moveTo(at.x, at.y, at.z, true), view);
+    return;
   }
   void rig.moveTo(at.x, at.y, at.z, !view.still);
   view.invalidate();
-  return null;
 }
 
 /** A frame posed: the middle laid for the room first, then flown to, or ridden with its glide. */
@@ -137,12 +148,10 @@ function posed(
   rig: CameraControlsImpl | null,
   view: FrameView,
   pose: (move: boolean) => void,
-): (() => void) | null {
+): void {
   view.settle();
-  if (rig !== null && !view.still && glides(view.ahead()))
-    return ridePose(rig, () => pose(false), view);
-  pose(!view.still);
-  return null;
+  if (rig !== null && !view.still && glides(view.ahead())) ridePose(rig, () => pose(false), view);
+  else pose(!view.still);
 }
 
 /** The move that brings a part into the room, where there is one at this zoom (`revealShift`). */
@@ -195,10 +204,10 @@ export function useFrameOn(
   pose: (move: boolean) => void,
 ): (pose: (move: boolean) => void) => void {
   const frameOn = asked.on;
-  const riding = useRef<(() => void) | null>(null);
+  const { riding } = view;
   // A frame asked while the picture still has its old size waits for its new one (`resizing`).
   const waiting = useRef(false);
-  useEffect(() => () => riding.current?.(), []);
+  useEffect(() => () => riding.current?.(), [riding]);
   const frame = () => {
     const answer = answerTo(asked, view.ownView, returned);
     if (answer === null) return;
@@ -208,11 +217,11 @@ export function useFrameOn(
     const ahead = view.ahead();
     const reads = rig !== null && shown !== null && frameOn === shown.on;
     const shift = reads ? shiftFor(rig, view, shown, ahead, slides) : null;
-    if (rig === null || shift === null) riding.current = slides ? null : posed(rig, view, pose);
-    else if (shift.lengthSq() === 0) riding.current = null;
-    else {
+    if (rig === null || shift === null) {
+      if (!slides) posed(rig, view, pose);
+    } else if (shift.lengthSq() > 0) {
       view.letGo();
-      riding.current = moveBy(rig, shift, !view.still && glides(ahead), view);
+      moveBy(rig, shift, !view.still && glides(ahead), view);
     }
   };
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new close is what asks for the frame
@@ -229,7 +238,7 @@ export function useFrameOn(
   }, [size.width, size.height, free.wide, free.high]);
   return (own) => {
     riding.current?.();
-    riding.current = posed(controls.current, view, own);
+    posed(controls.current, view, own);
   };
 }
 
@@ -251,7 +260,7 @@ function resizing({ size, free }: FrameView): boolean {
 export function useFrameKept(
   kept: FrameKept,
   controls: RefObject<CameraControlsImpl | null>,
-  grip: Pick<CameraGrip, 'pinned'>,
+  { grip, riding }: { readonly grip: Pick<CameraGrip, 'pinned'> } & Pick<FrameView, 'riding'>,
   giveBack: (view: ModelView) => void,
 ): void {
   const before = useRef<{ on: object; view: ModelView } | null>(null);
@@ -259,6 +268,7 @@ export function useFrameKept(
   useEffect(() => {
     const rig = controls.current;
     if (kept.keep === null || rig === null) return;
+    riding.current?.();
     before.current = { on: kept.keep, view: rigView(rig, grip.pinned) };
   }, [kept.keep]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new ask to go back is what moves it

@@ -1,4 +1,4 @@
-import type { SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
+import type { SpotFamilies, SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
 import { MM_PER_M, STEEL_LYING_BARS } from '@raylinea/domain';
 import { type BufferGeometry, type InstancedMesh, Matrix4 } from 'three';
 import { type RowCost, type RowLooks, showsLying, showsTrue, showsWhole } from './steel-detail';
@@ -7,6 +7,7 @@ import {
   barMatrixOf,
   boxDropOf,
   cleatMatrixOf,
+  familyAt,
   plainBarOf,
   sectionBarOf,
   spotMatrixOf,
@@ -54,7 +55,7 @@ export interface Shapes {
   readonly rowCost: RowCost;
 }
 
-export function shapesOf(parts: SteelPartsDrawn, families: readonly SpotFamily[]): Shapes {
+export function shapesOf(parts: SteelPartsDrawn, families: SpotFamilies): Shapes {
   const sections = parts.sizes.map(sectionBarOf);
   const spots = spotShapesOf();
   const plain = plainBarOf();
@@ -76,7 +77,8 @@ export function shapesOf(parts: SteelPartsDrawn, families: readonly SpotFamily[]
   }
   for (let i = 0; i < parts.spots.count; i++) {
     const row = parts.spots.row[i] as number;
-    const family = families[parts.spots.kind[i] as number] ?? 'small';
+    const family = familyAt(parts, families, i);
+    if (family === null) continue;
     const angle = angleCleatOf(parts, families, i);
     add(cost.true, row, angle === null ? spot[family] : (each[angle] ?? 0));
     if (FAR_FAMILIES.has(family)) add(cost.box, row, spot[family]);
@@ -88,7 +90,7 @@ export function shapesOf(parts: SteelPartsDrawn, families: readonly SpotFamily[]
  * How many bars and angle cleats each section holds, and how many small parts each family — an angle
  * cleat counted in its family too, where it stands while its section has no draw of its own.
  */
-export function roomsOf(parts: SteelPartsDrawn, families: readonly SpotFamily[]) {
+export function roomsOf(parts: SteelPartsDrawn, families: SpotFamilies) {
   const sections = parts.sizes.map(() => 0);
   for (let i = 0; i < parts.bars.count; i++) {
     const size = parts.bars.size[i] as number;
@@ -99,7 +101,8 @@ export function roomsOf(parts: SteelPartsDrawn, families: readonly SpotFamily[])
     number
   >;
   for (let i = 0; i < parts.spots.count; i++) {
-    const family = families[parts.spots.kind[i] as number] ?? 'small';
+    const family = familyAt(parts, families, i);
+    if (family === null) continue;
     spots[family] += 1;
     const angle = angleCleatOf(parts, families, i);
     if (angle !== null) sections[angle] = (sections[angle] ?? 0) + 1;
@@ -113,7 +116,7 @@ export function roomsOf(parts: SteelPartsDrawn, families: readonly SpotFamily[])
  */
 function drawnSections(
   parts: SteelPartsDrawn,
-  families: readonly SpotFamily[],
+  families: SpotFamilies,
   looks: RowLooks,
 ): ReadonlySet<number> {
   const seen = parts.sizes.map(() => 0);
@@ -204,7 +207,7 @@ function fillAngle(
  */
 function fillSpots(
   parts: SteelPartsDrawn,
-  families: readonly SpotFamily[],
+  families: SpotFamilies,
   looks: RowLooks,
   meshes: SteelMeshes,
   sections: SectionsFilled,
@@ -213,7 +216,8 @@ function fillSpots(
   const counts: Partial<Record<SpotFamily, number>> = {};
   const { spots } = parts;
   for (let i = 0; i < spots.count; i++) {
-    const family = families[spots.kind[i] as number] ?? 'small';
+    const family = familyAt(parts, families, i);
+    if (family === null) continue;
     const row = spots.row[i] as number;
     const shown = showsTrue(looks, row) || (showsWhole(looks, row) && FAR_FAMILIES.has(family));
     const angle = shown ? angleCleatOf(parts, families, i) : null;
@@ -238,7 +242,7 @@ function filled(mesh: InstancedMesh | null | undefined, count: number) {
 /** Fill each mesh with the parts of the tables its look shows. */
 export function fill(
   parts: SteelPartsDrawn,
-  families: readonly SpotFamily[],
+  families: SpotFamilies,
   looks: RowLooks,
   meshes: SteelMeshes,
 ) {

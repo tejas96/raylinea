@@ -3,15 +3,12 @@ import {
   isOwnSizesSource,
   roofNameOf,
   STEEL_RAIL_EVERY_M,
-  type SteelPick,
-  type SteelStepEvent,
   type StructureFoot,
   type StudioDocument,
 } from '@raylinea/domain';
 import { ROOF_RAIL_BARS, type SteelMade } from '@raylinea/domain/studio-kernel';
 import { steelLengthIn } from './steel-length-typing';
 import { steelRowAt } from './steel-number-of';
-import { steelPickOfBar } from './steel-pick';
 import type { SteelRailsView } from './steel-rails-view';
 import type { SteelLengthView } from './steel-sizes-view';
 
@@ -51,33 +48,4 @@ export function steelRailsOf(
     strip: rule === null ? null : { source: rule.source },
     source: isOwnSizesSource(source) ? null : source,
   };
-}
-
-/**
- * The first rail on the roof of row `table`, as a finger would pick it; `null` for a row of any other
- * frame. A row on the roof's rails has no legs: its sheet is its rails' supports (`R14`), never a
- * legs' row.
- */
-export function steelRailPickOf(made: SteelMade | null, table: number): SteelPick | null {
-  const range = made?.rows[table]?.bars;
-  if (made === null || range === undefined) return null;
-  for (let bar = range[0]; bar < range[1]; bar++)
-    if (ROOF_RAIL_BARS.has(made.bars.kind[bar] as number)) return steelPickOfBar(made, bar);
-  return null;
-}
-
-/**
- * What opening row `table` opens: its numbers, or for a row on the roof's rails, which has no legs, its
- * rails' supports (`R14`). Opened from All steel, either comes back to it.
- */
-export function rowOpened(
-  made: SteelMade | null,
-  table: number,
-  fromList: boolean,
-): SteelStepEvent {
-  const from = fromList ? 'rows' : null;
-  const rail = steelRailPickOf(made, table);
-  return rail === null
-    ? { type: 'open_row', row: table, from }
-    : { type: 'open_rails', pick: rail, from };
 }

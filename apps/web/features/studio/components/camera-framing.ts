@@ -49,7 +49,7 @@ export interface FrameTo {
 const ROUND = 2 * Math.PI;
 
 /** The same turn, counted from where the camera stands now: it never flies the long way round the house. */
-const shortWay = (from: number, to: number | null): number =>
+export const shortWay = (from: number, to: number | null): number =>
   to === null ? from : to + Math.round((from - to) / ROUND) * ROUND;
 
 /** Whether a point of the scene (x east, z south) lies on the ground. */

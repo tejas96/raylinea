@@ -150,7 +150,8 @@ const NO_FEWER: ReadonlyMap<string, number> = new Map();
 
 /**
  * The lines some of whose rows stand on a frame on legs, as the steel stands: the rows a spacing moves
- * (`steelPickedOf` spaces a kept row's frame on legs alone).
+ * (`steelPickedOf` spaces a kept row's frame on legs alone). A row its roof no longer takes that frame for
+ * (`strays`) counts for none: its legs go, never closer or farther.
  */
 function linesOnLegs(steel: StudioSteel, lines: readonly CardLine[]): readonly CardLine[] {
   const legs = new Set(
@@ -159,7 +160,9 @@ function linesOnLegs(steel: StudioSteel, lines: readonly CardLine[]): readonly C
       .map((frame) => frame.id),
   );
   const rows = new Set(steel.rows.filter((row) => legs.has(row.frame)).map((row) => row.row));
-  return lines.filter((line) => line.rows.some((row) => rows.has(row)));
+  return lines.filter((line) =>
+    line.rows.some((row) => rows.has(row) && !line.strays.includes(row)),
+  );
 }
 
 /**

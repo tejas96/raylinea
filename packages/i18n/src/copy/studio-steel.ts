@@ -56,6 +56,8 @@ const CARD = {
   title: /*i18n*/ { id: '{count, plural, one {Steel for # panel} other {Steel for # panels}}' },
   legs: /*i18n*/ { id: '{count, plural, one {# leg} other {# legs}}' },
   rails: /*i18n*/ { id: '{count, plural, one {# rail} other {# rails}}' },
+  brackets: /*i18n*/ { id: '{count, plural, one {# bracket} other {# brackets}}' },
+  seamClamps: /*i18n*/ { id: '{count, plural, one {# seam clamp} other {# seam clamps}}' },
   lightest: /*i18n*/ { id: 'Lightest' },
   which: /*i18n*/ { id: 'Which steel?' },
   working: /*i18n*/ { id: 'Working out' },
@@ -170,6 +172,10 @@ export function studioSteelWords(t: T) {
     legs,
     /** A frame lying on its roof is counted by its rails: it has no legs. */
     railsCount: (count: number) => t(CARD.rails, { count }),
+    /** A rail-less frame has neither: its brackets. */
+    bracketsCount: (count: number) => t(CARD.brackets, { count }),
+    /** On a seam roof, the clamps its panels are held by. */
+    seamClampsCount: (count: number) => t(CARD.seamClamps, { count }),
     lightest: t(CARD.lightest),
     which: t(CARD.which),
     working: t(CARD.working),

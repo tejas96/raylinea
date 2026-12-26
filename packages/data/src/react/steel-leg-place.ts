@@ -1,5 +1,4 @@
 import {
-  type GroundPoint,
   lineFreeAt,
   MM_PER_M,
   type SteelMarketFacts,
@@ -9,32 +8,28 @@ import {
 import {
   barCodeOf,
   clashAt,
-  dot3,
-  flat3,
+  KEEP_IN_M,
   legEndCode,
   legEndOf,
-  minus3,
   plus3,
   type SteelMade,
   type SteelSite,
   times3,
-  type V3,
 } from '@raylinea/domain/studio-kernel';
-import { linesIn, runAt, type TableAxis, tableAxisOf } from './steel-leg-of';
+import { linesIn, runAt, type TableAxis } from './steel-leg-of';
+import { pastOf, type Sight, tablePointedAt } from './steel-leg-pointed';
 import type { SteelPlaced } from './steel-legs-view';
 import { steelRowAt } from './steel-number-of';
 
 /**
- * Where legs a finger places go: on the table it points at, at the free
- * place nearest along the row — the shortest way first, inside a run, clear of the other lines and of
- * what a foot may not stand on, never on a drain or a tank.
+ * Where legs a finger places go: on the table it points at, at the free place nearest along the row — the
+ * shortest way first, inside a run and as far from its ends as a pulled leg keeps, clear of the other
+ * lines and of what a foot may not stand on, never on a drain or a tank.
  */
 
 const LEG = barCodeOf('leg');
 /** A new line is looked for this far each step from where the finger points, the shortest way first. */
 const PLACE_STEP_M = 0.05;
-/** A finger this far past a table's front or back still points at it. */
-const PLACE_REACH_M = 1;
 
 /** How far a foot keeps from what it may not stand on, its own half beside: the frame's, else the market's. */
 function footHalfOf(
@@ -83,27 +78,7 @@ function nearestLine(axis: TableAxis, at: number): number {
 
 /** The run nearest a place along the row: a finger in a hole puts the legs in the run beside it. */
 function nearestRun(axis: TableAxis, at: number): readonly [number, number] | null {
-  const off = (run: readonly [number, number]) => Math.max(0, run[0] - at, at - run[1]);
-  return [...axis.runs].sort((a, b) => off(a) - off(b))[0] ?? null;
-}
-
-/**
- * The table a finger points at, and where along it; `null` past every table. Only a table a hand's leg
- * lines place takes legs: a pergola's and a weights frame's posts stand on their own.
- */
-function pointedAt(made: SteelMade, sight: (heightM: number) => GroundPoint | null) {
-  let best: { axis: TableAxis; at: number; off: number } | null = null;
-  for (let table = 0; table < made.rows.length; table++) {
-    const axis = made.rows[table]?.handLines === true ? tableAxisOf(made, table) : null;
-    const ground = axis === null ? null : sight(axis.origin[2]);
-    if (axis === null || ground === null) continue;
-    const move: V3 = minus3([ground.east, ground.north, axis.origin[2]], axis.origin);
-    const across = dot3(move, flat3([axis.up[0], axis.up[1], 0]));
-    const off = Math.max(0, -across, across - axis.deep);
-    if (off > PLACE_REACH_M || (best !== null && off >= best.off)) continue;
-    best = { axis, at: dot3(move, axis.along), off };
-  }
-  return best;
+  return [...axis.runs].sort((a, b) => pastOf(a, at) - pastOf(b, at))[0] ?? null;
 }
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
@@ -116,15 +91,15 @@ export function legPlaceOf(input: {
   readonly facts: SteelMarketFacts;
   /** The picked leg a copy is made of; `null` for a new line. */
   readonly pick: SteelPick | null;
-  readonly sight: (heightM: number) => GroundPoint | null;
+  readonly sight: Sight;
 }): SteelPlaced | null {
   const { made, document, site, pick } = input;
-  const found = pointedAt(made, input.sight);
+  const found = tablePointedAt(made, input.sight);
   if (found === null) return null;
   const { axis } = found;
   const run = runAt(axis, found.at) ?? nearestRun(axis, found.at);
   if (run === null) return null;
-  const keep: readonly [number, number] = [run[0] + PLACE_STEP_M, run[1] - PLACE_STEP_M];
+  const keep: readonly [number, number] = [run[0] + KEEP_IN_M, run[1] - KEEP_IN_M];
   const start = clamp(found.at, keep[0], keep[1]);
   const copied = pick !== null && pick.row === axis.table ? pick.line : null;
   const line = copied ?? nearestLine(axis, start);

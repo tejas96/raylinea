@@ -21,6 +21,9 @@ export interface SteelScopeView {
   readonly keep: number;
 }
 
+/** The tables an act goes to, by their place in the made steel: every one, or these. */
+export type SteelTablesTo = 'all' | readonly number[];
+
 /** An empty bay of a table: the space between two lines of legs along the row, with no brace in it. */
 export interface SteelBay {
   readonly table: number;
@@ -100,6 +103,11 @@ export interface SteelRowsMoves {
   readonly joinDrop: () => void;
   /** *Heat gap here* on a picked join: the row as two at the panel gap nearest it, the heat gap between. */
   readonly heatGap: () => void;
+  /**
+   * Every one of these tables whose bars run past the longest run (`all`: of the design) cut into the
+   * fewest rows that are not, a heat gap between them: one change.
+   */
+  readonly splitLong: (to: SteelTablesTo) => void;
   /** A beam moved one line along, or taken away. */
   readonly beamBy: (by: 1 | -1) => void;
   readonly beamDrop: () => void;

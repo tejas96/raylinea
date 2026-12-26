@@ -19,6 +19,7 @@ import { handEmpty, handWasOf, steelRowNumberSet, toMm, withHand } from './steel
 import { handWithLines } from './steel-edit-lines';
 import type { SteelRowNumber } from './steel-foot';
 import { handChangedOn } from './steel-hand-side';
+import { takesShield } from './steel-made-by';
 
 /**
  * A row's steel changed by hand: its spacing and
@@ -272,7 +273,7 @@ export function steelBraceSet(
   return refused ? null : next;
 }
 
-/** The wind shield (MNRE 3.7): every frame's, or these rows' own word. */
+/** The wind shield (MNRE 3.7): every frame's, or the own word of each of these rows that takes one. */
 export function steelShieldSet(document: StudioDocument, to: RowsTo, on: boolean): StudioDocument {
   if (to === 'all')
     return steelFramesChanged(document, (frame) =>
@@ -280,8 +281,11 @@ export function steelShieldSet(document: StudioDocument, to: RowsTo, on: boolean
     );
   const frameOf = frameOfRow(document);
   const shielded = (hand: SteelHand, row: PanelRow) => {
+    const frame = frameOf(row.id);
+    if (frame === undefined || !takesShield(row.hold, frame.ready, row.form === 'tent'))
+      return null;
     const { shield: _old, ...rest } = hand;
-    if (frameOf(row.id)?.shield !== on) return { ...rest, shield: on };
+    if (frame.shield !== on) return { ...rest, shield: on };
     return hand.shield === undefined ? null : rest;
   };
   return steelHandsChanged(document, to, shielded, null);

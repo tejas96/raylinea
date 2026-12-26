@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { SteelPartGroup, SteelPartName, WalkPartName } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { STRUCTURE_DISCLAIMER_SHORT } from './structure-disclaimer';
-import { saidRowsOf } from './studio-steel-said';
+import { saidRowsOf } from './studio-steel-rows-named';
 
 type T = Translator['t'];
 

@@ -28,7 +28,12 @@ export interface WalksPage {
   readonly sheet: WalksSheet | null;
   readonly unticked: ReadonlySet<string>;
   readonly raised: { readonly rails: boolean; readonly up: 'stairs' | 'ladder' | null };
-  readonly draft: { readonly on: string; readonly points: readonly GroundPoint[] } | null;
+  readonly draft: {
+    readonly on: string;
+    readonly points: readonly GroundPoint[];
+    /** The last tap fell on another roof: it gave no point, and the foot says why. */
+    readonly elsewhere: boolean;
+  } | null;
   readonly all: boolean;
   /** The corner last pressed. */
   readonly at: number | null;
@@ -42,6 +47,18 @@ export interface WalksPage {
    * (`ruleKey`): a side that comes to lack a rail later still shows.
    */
   readonly hidden: ReadonlySet<string>;
+}
+
+/**
+ * The page as the design now lets it stand: a sheet of a walkway that is gone (an Undo took it back)
+ * gives way to the list, so the foot is never left empty.
+ */
+export function pageStanding(page: WalksPage, walks: readonly SteelWalk[]): WalksPage {
+  const { sheet } = page;
+  if (sheet?.kind !== 'one' && sheet?.kind !== 'shape') return page;
+  return walks.some((walk) => walk.id === sheet.walk)
+    ? page
+    : { ...page, sheet: { kind: 'offers' } };
 }
 
 export const WALKS_PAGE_START: WalksPage = {

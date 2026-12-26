@@ -55,7 +55,7 @@ export const STEEL_MARKS_MOST = { phone: 9, laptop: 18 } as const;
 const OPEN_PX = 64;
 /** A leg this long on the screen names the parts at its joint. */
 const JOINT_PX = 200;
-/** Who stands first: what a person must look at, then free height and spacing, tilt, legs, weights, names. */
+/** Who stands first: what a person must look at, then free height and spacing, tilt, legs and rails, weights, names. */
 const PRIO: Readonly<Record<SteelSizeKind, number>> = {
   row: 2,
   span: 2,
@@ -63,6 +63,7 @@ const PRIO: Readonly<Record<SteelSizeKind, number>> = {
   end: 2.5,
   tilt: 3,
   leg: 4,
+  rail: 4,
   weight: 5,
   name: 6,
 };
@@ -93,14 +94,15 @@ function feetApartOf(seen: readonly Seen[]): Map<number, number> {
 }
 
 /**
- * How wide each table stands on the screen: its widest bay, else its longest leg; a table lying on its
+ * How wide each table stands on the screen: its widest bay, else its longest leg or rail; a table lying on its
  * roof with neither, how far apart its feet stand.
  */
 function widthsOf(seen: readonly Seen[]): ReadonlyMap<number, number> {
   const bays = new Map<number, number>();
   const legs = new Map<number, number>();
   for (const one of seen) {
-    const into = one.mark.kind === 'span' ? bays : one.mark.kind === 'leg' ? legs : null;
+    const long = one.mark.kind === 'leg' || one.mark.kind === 'rail';
+    const into = one.mark.kind === 'span' ? bays : long ? legs : null;
     into?.set(one.mark.table, Math.max(into.get(one.mark.table) ?? 0, lengthPx(one)));
   }
   return new Map([...feetApartOf(seen), ...legs, ...bays]);
@@ -110,7 +112,7 @@ function widthsOf(seen: readonly Seen[]): ReadonlyMap<number, number> {
 function jointOf(seen: readonly Seen[], screen: SizesScreen): Seen | null {
   let best: { readonly one: Seen; readonly off: number } | null = null;
   for (const one of seen) {
-    if (one.mark.kind !== 'leg' || one.b === null || lengthPx(one) < JOINT_PX) continue;
+    if (one.mark.leg === undefined || one.b === null || lengthPx(one) < JOINT_PX) continue;
     const off = Math.hypot((one.a.x + one.b.x - screen.w) / 2, (one.a.y + one.b.y - screen.h) / 2);
     if (best === null || off < best.off) best = { one, off };
   }
@@ -146,8 +148,10 @@ function standingOf(view: SteelSizesView, screenOf: SizeScreenOf, screen: SizesS
 const prioOf = (mark: SteelSizeMark, picked: boolean): number => {
   if (picked) return 0;
   if (mark.look === true) return LOOK_PRIO;
-  // From far, the rows with more legs first.
-  return mark.said.kind === 'row' ? PRIO.row + 1 / (2 + mark.said.legs) : PRIO[mark.kind];
+  const { said } = mark;
+  // From far, the rows with more legs, or more rails, first.
+  if (said.kind === 'row') return PRIO.row + 1 / (2 + said.legs);
+  return said.kind === 'rails' ? PRIO.row + 1 / (2 + said.rails) : PRIO[mark.kind];
 };
 
 /**

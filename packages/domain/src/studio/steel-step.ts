@@ -46,6 +46,7 @@ export type * from './steel-checked';
 export * from './steel-code-sizes';
 export * from './steel-draw';
 export * from './steel-edit-beams';
+export * from './steel-edit-heat-gap';
 export * from './steel-edit-leg-sizes';
 export * from './steel-edit-legs';
 export * from './steel-edit-parts';
@@ -61,7 +62,15 @@ export * from './steel-foot';
 export { handOnSide, handSidesOf, tentSideOf } from './steel-hand-side';
 export * from './steel-look';
 export * from './steel-lost';
+export {
+  ON_ROOF_RAILS,
+  readyIn,
+  type TableMaker,
+  tableMakerOf,
+  takesShield,
+} from './steel-made-by';
 export { type SteelMarked, steelFaultLegOf, steelFaultNamed } from './steel-marked-worst';
+export * from './steel-note-answer';
 export * from './steel-notes';
 export * from './steel-notes-said';
 export * from './steel-own-frames';

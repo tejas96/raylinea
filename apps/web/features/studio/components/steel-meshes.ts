@@ -1,4 +1,4 @@
-import type { FloatList, SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
+import type { FloatList, SpotFamilies, SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
 import { MM_PER_M } from '@raylinea/domain';
 import { CLEAT_M } from '@raylinea/domain/studio-kernel';
 import {
@@ -66,10 +66,20 @@ export function spotShapesOf(): Readonly<Record<SpotFamily, BufferGeometry>> {
   };
 }
 
+/** How a small part is drawn; `null` for one that only marks a place. A kind not known here is a small piece. */
+export function familyAt(
+  parts: SteelPartsDrawn,
+  families: SpotFamilies,
+  i: number,
+): SpotFamily | null {
+  const family = families[parts.spots.kind[i] as number];
+  return family === undefined ? 'small' : family;
+}
+
 /** A cleat cut from an angle: its section's place in `sizes`; `null` for any other small part. */
 export function angleCleatOf(
   parts: SteelPartsDrawn,
-  families: readonly SpotFamily[],
+  families: SpotFamilies,
   i: number,
 ): number | null {
   if (families[parts.spots.kind[i] as number] !== 'angle') return null;

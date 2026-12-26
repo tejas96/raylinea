@@ -6,7 +6,7 @@ import { STRUCTURE_DISCLAIMER } from './structure-disclaimer';
 import { studioSteelCheckedWords } from './studio-steel-checked';
 import { studioSteelEngineerPlaceWords } from './studio-steel-engineer-place';
 import { studioSteelEngineerWalksWords } from './studio-steel-engineer-walks';
-import { ROWS_NAMED_MOST, rowNumbersOf } from './studio-steel-said';
+import { ROWS_NAMED_MOST, rowNumbersOf } from './studio-steel-rows-named';
 
 type T = Translator['t'];
 

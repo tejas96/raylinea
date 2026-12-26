@@ -43,9 +43,38 @@ const lessSaid = (bar: SteelBarView, words: StudioCanvasWords['steel']) =>
     <span className="hg-steel-bar-unweighed">{words.unweighed[bar.unweighed]}</span>
   ) : null;
 
+/**
+ * Its legs, or the rails or brackets of a frame lying on its roof; its kilos and bars to buy: each a grey
+ * place while it is made, and none for a steel that has none (never "0 legs", never "0 kg").
+ */
+function SteelFigures({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
+  const format = useFormat();
+  const { words, phone, studio } = facts;
+  const bone = (short: boolean) => <span className="hg-panel-bone" data-short={short} />;
+  const holds = holdsWord(bar, bar.frame, words.steel);
+  const kg = (value: number) => (
+    <span className="hg-steel-bar-kg">
+      {format.withUnit(Math.round(value), 'kg')}
+      {bar.coming ? <Working /> : null}
+    </span>
+  );
+  const bars = (count: number) => (
+    <span>{words.steel.bars(count, stockLength(format, bar.barM, studio.units))}</span>
+  );
+  return (
+    <>
+      {bar.legs === null ? bone(true) : holds === null ? null : <span>{holds}</span>}
+      {/* Worked out again after a change: the last figures stand, never faded, the quiet ring beside
+          the kilos until the new ones are in. */}
+      {bar.kg === null ? bone(false) : bar.kg > 0 ? kg(bar.kg) : bar.coming && <Working />}
+      {phone ? null : lessSaid(bar, words.steel)}
+      {phone ? null : bar.bars === null ? bone(false) : bar.bars > 0 && bars(bar.bars)}
+    </>
+  );
+}
+
 /** The steel in one line: its name (a press brings the card again), legs, kilos and bars to buy. */
 function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
-  const format = useFormat();
   const { words, phone, studio } = facts;
   const flashing = useFlashOn(studio.steel.flash);
   const name = barNameOf(bar, words.steel);
@@ -55,10 +84,6 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
       <span className="hg-steel-bar-name">{name}</span>
     </>
   );
-  const holds = holdsWord(bar, bar.frame, words.steel);
-  const figure = (shown: string | null, short = false) =>
-    shown === null ? <span className="hg-panel-bone" data-short={short} /> : <span>{shown}</span>;
-  const less = lessSaid(bar, words.steel);
   return (
     <>
       {studio.editing.kind === 'editor' && name !== null ? (
@@ -79,28 +104,9 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
         aria-busy={bar.coming}
         aria-live="polite"
       >
-        {/* Legs, or the rails of a frame lying on its roof: never "0 legs". */}
-        {bar.legs === null ? figure(null, true) : holds === null ? null : figure(holds)}
-        {/* Worked out again after a change: the last figures stand, never faded, the quiet ring beside
-            the kilos until the new ones are in. */}
-        {bar.kg === null ? (
-          figure(null)
-        ) : (
-          <span className="hg-steel-bar-kg">
-            {format.withUnit(Math.round(bar.kg), 'kg')}
-            {bar.coming ? <Working /> : null}
-          </span>
-        )}
-        {phone ? null : less}
-        {phone
-          ? null
-          : figure(
-              bar.bars === null
-                ? null
-                : words.steel.bars(bar.bars, stockLength(format, bar.barM, studio.units)),
-            )}
+        <SteelFigures bar={bar} facts={facts} />
       </span>
-      {phone ? less : null}
+      {phone ? lessSaid(bar, words.steel) : null}
     </>
   );
 }

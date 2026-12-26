@@ -1,15 +1,13 @@
-import type { SteelUnweighed } from '@raylinea/domain';
+import type { SteelHoldsCounted, SteelHoldsShown, SteelUnweighed } from '@raylinea/domain';
 import type { SteelShown } from './steel-sizes-view';
 
 /**
  * A steel's figures on the Structure step's card, its tiles and the card that changes it: its section, kilos, legs and — for a frame lying on its roof, which has
- * no legs — its rails; whether they are still worked out, and whether the maker could not make it.
+ * no legs — its rails, or a rail-less one's brackets; whether they are still worked out, and whether the maker could not make it.
  */
-export interface SteelTileFigures {
+export interface SteelTileFigures extends SteelHoldsShown {
   readonly size: SteelShown | null;
   readonly kg: number | null;
-  readonly legs: number | null;
-  readonly rails: number | null;
   /** What its kilos leave out, as nobody gave it: they say so. */
   readonly unweighed: SteelUnweighed | null;
   /**
@@ -25,3 +23,12 @@ export interface SteelTileFigures {
    */
   readonly before: boolean;
 }
+
+/** What holds a steel up as its figures say it, each `null` until its answer is in. */
+export const holdsShownOf = (figures: SteelHoldsCounted | null | undefined): SteelHoldsShown => ({
+  legs: figures?.legs ?? null,
+  rails: figures?.rails ?? null,
+  brackets: figures?.brackets ?? null,
+  seamClamps: figures?.seamClamps ?? null,
+  parts: figures?.parts ?? null,
+});

@@ -42,18 +42,21 @@ export { WALKS_PAGE_START, type WalksPage } from './steel-walks-page';
  * commit; what is only looked at (a tick, a sheet, a point in hand) stays on the page.
  */
 
-/** A point of a walkway drawn by hand, snapped; a tap on another roof than its first is taken and left. */
+/** A point of a walkway drawn by hand, snapped; a tap on another roof than its first gives none, and says so. */
 function drawTapped(
   c: WalksMovesContext,
   hit: { readonly on: string; readonly at: GroundPoint },
 ): boolean {
   const draft = c.page.draft;
-  if (draft !== null && draft.on !== hit.on) return true;
+  if (draft !== null && draft.on !== hit.on) {
+    c.set((page) => ({ ...page, draft: page.draft && { ...page.draft, elsewhere: true } }));
+    return true;
+  }
   const before = draft?.points[draft.points.length - 1] ?? null;
   const at = c.snapped(hit.on, hit.at, before);
   c.set((page) => ({
     ...page,
-    draft: { on: hit.on, points: [...(page.draft?.points ?? []), at] },
+    draft: { on: hit.on, points: [...(page.draft?.points ?? []), at], elsewhere: false },
   }));
   return true;
 }
@@ -168,7 +171,10 @@ export function walksMovesOf(c: WalksMovesContext): WalksMoves {
         const points = page.draft?.points.slice(0, -1) ?? [];
         return {
           ...page,
-          draft: points.length === 0 || page.draft === null ? null : { ...page.draft, points },
+          draft:
+            points.length === 0 || page.draft === null
+              ? null
+              : { ...page.draft, points, elsewhere: false },
         };
       }),
     drawDone: () => {

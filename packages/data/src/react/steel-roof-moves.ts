@@ -3,22 +3,20 @@ import {
   cardLinesOf,
   type FloorSaid,
   floorOn,
+  ON_ROOF_RAILS,
   panelClampSaid,
   panelFrameSaid,
   type RoofMaterial,
+  readyIn,
   roofsMadeOf,
   rowsRaised,
   rowsSlidAlong,
-  type SteelCardNote,
   type SteelStepEvent,
   type StepInHand,
   type StudioDocument,
   steelBeamPut,
   steelByEngineer,
   steelFloorsSaid,
-  steelNoteIsSet,
-  steelNoteRows,
-  steelNoteSetOf,
   steelPergolaSaid,
   steelRelaid,
   steelSizeOf,
@@ -28,7 +26,7 @@ import {
 import { barCodeOf, legEndOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import { type CardSource, cardFactsOf } from './steel-card-steels';
-import { drilledPickOf } from './steel-joints-of';
+import { noteSet } from './steel-note-moves';
 import type { SteelRoofMoves } from './steel-roofs-view';
 import type { SteelMakers } from './use-steel-makers';
 
@@ -50,6 +48,8 @@ export interface RoofMovesContext {
   readonly commitSteel: PanelsCommit;
   readonly commitPanels: PanelsCommit;
   readonly toStep: (step: StepInHand) => boolean;
+  /** Into the Panels step with that panel row picked; the way back leads here again. */
+  readonly toRow: (row: string) => void;
   readonly makers: SteelMakers;
   /** The line of the question open, by its key; `null` with none. */
   readonly askLine: string | null;
@@ -88,30 +88,9 @@ function lineOf(context: RoofMovesContext, key: string | null): CardLine | undef
   );
 }
 
-/** The rows a note speaks of, as they stand in the design now, and what was said of their floors. */
-function noteRowsOf(document: StudioDocument) {
-  return {
-    rows: (document.panels?.rows ?? []).map((row) => ({
-      roof: row.on,
-      hold: row.hold,
-      lowM: row.low.metres,
-    })),
-    floors: document.steel?.floors ?? [],
-  };
-}
-
 /** Each roof of a line picked as a material, in one change. */
 const materialOn = (document: StudioDocument, line: CardLine, type: RoofMaterial) =>
   roofsMadeOf(document, line.roofs, type);
-
-/** The roof a note a person answers is about: an asked fact's first roof, else its first row's. */
-function noteRoofOf(document: StudioDocument, note: SteelCardNote): string | undefined {
-  if (note.kind === 'asked') return note.roofs[0];
-  if (note.kind === 'hold' || note.kind === 'no_steel') return note.roof;
-  return steelNoteIsSet(note.kind)
-    ? steelNoteRows(note.kind, noteRowsOf(document))[0]?.roof
-    : undefined;
-}
 
 /** The first table with a note of a kind, and that note. */
 function firstNote<Kind extends 'moved' | 'stuck'>(answer: SteelAnswer | null, kind: Kind) {
@@ -122,40 +101,24 @@ function firstNote<Kind extends 'moved' | 'stuck'>(answer: SteelAnswer | null, k
   return null;
 }
 
-/** The feet's sheet on a foot that goes into a slab with cables, over the feet its note counts. */
-function drilledOpened({ dispatch, standing, document }: RoofMovesContext) {
-  const drilled = drilledPickOf(standing(), document());
-  if (drilled === null) return;
-  dispatch({ type: 'open_feet', pick: drilled.pick, fromPart: false });
-  dispatch({ type: 'scope', scope: drilled.scope });
-}
-
-/** The question a note is answered by, of those with neither a sheet nor the card. */
-const ASK_OF = { frame: 'frame_mm', beams: 'beams' } as const;
-
-/** The place a note is answered, opened on the roof it is about. */
-function noteSet(context: RoofMovesContext, note: SteelCardNote) {
+/** The card with rails picked on the roofs whose rail-less rows have points off the ribs. */
+function railsOffered(context: RoofMovesContext) {
   const { dispatch } = context;
   const document = context.document();
-  const set = steelNoteSetOf(note);
-  if (document === null || set === null) return;
-  if (set === 'feet') return drilledOpened(context);
-  const roof = noteRoofOf(document, note);
-  if (roof === undefined) return;
-  if (set === 'floor') {
-    context.setFloorRoof(roof);
-    dispatch({ type: 'open_floor' });
-    return;
+  if (document === null) return;
+  const rows = context.slides();
+  const lines = cardLinesOf(document, cardFactsOf(context.source(), document)).filter((line) =>
+    line.rows.some((row) => rows.has(row)),
+  );
+  dispatch({ type: 'open_card' });
+  const [first] = lines;
+  if (lines.length === 1 && first !== undefined) dispatch({ type: 'open_line', line: first.key });
+  for (const line of lines) {
+    const rails = line.offers.find(
+      ({ ready, off }) => off === null && readyIn(ON_ROOF_RAILS, ready),
+    );
+    if (rails !== undefined) dispatch({ type: 'pick', line: line.key, ready: rails.ready });
   }
-  const lines = cardLinesOf(document, cardFactsOf(context.source(), document));
-  const line = lines.find((each) => each.roofIds.includes(roof));
-  if (line === undefined) return;
-  if (set === 'card') {
-    dispatch({ type: 'open_card' });
-    dispatch({ type: 'open_line', line: line.key });
-    return;
-  }
-  dispatch({ type: 'open_ask', line: line.key, ask: ASK_OF[set] });
 }
 
 export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
@@ -263,7 +226,9 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
       const slides = context.slides();
       if (slides.size > 0) void context.commitPanels((now) => rowsSlidAlong(now, slides));
     },
+    useRails: () => railsOffered(context),
     toPanels: () => void context.toStep('panels'),
+    toRow: (row) => context.toRow(row),
     engineerDraws: (rows) => void context.commitSteel((now) => steelByEngineer(now, rows)),
     lookFeet: () => {
       const moved = firstNote(context.own(), 'moved');
@@ -283,7 +248,7 @@ export function steelRoofMoves(context: RoofMovesContext): SteelRoofMoves {
     beamOver: () => {
       const stuck = firstNote(context.own(), 'stuck');
       const row = stuck?.table.rows[0];
-      const end = stuck === null ? null : legEndOf(stuck.note.end);
+      const end = stuck === null ? null : legEndOf(stuck.note.feet[0].end);
       const size = steelSizeOf(
         context.source().formats.steel,
         context.source().formats.steel.beamOverThing,

@@ -1,5 +1,6 @@
 import {
   type BoltSize,
+  type BoltTo,
   boltLongsFor,
   type CleatSide,
   cleatPathsOf,
@@ -221,4 +222,15 @@ export function boltChosen(
   const torqueNm =
     joint === 'clamp' ? facts.clamp.torqueNm : joint === 'anchor' ? null : bolt.torqueNm;
   return { ...bolt, torqueNm };
+}
+
+/** The joints whose bolt a leg's end names; a cleat's, a bar's and a brace's by their line; the rest by the side. */
+const AT_END: ReadonlySet<SteelJoint> = new Set(['leg_rafter', 'anchor']);
+const ON_LINE: ReadonlySet<SteelJoint> = new Set(['rafter_purlin', 'bar_join', 'brace']);
+
+/** *This joint* as the maker reads a joint's bolt: at a leg's end, on a line, or for its whole side. */
+export function boltTo(to: BoltTo | null, joint: SteelJoint): BoltTo | null {
+  if (to === null || to === 'all' || !('at' in to) || AT_END.has(joint)) return to;
+  if (ON_LINE.has(joint)) return { at: { ...to.at, end: null, mid: 0 } };
+  return { rows: [to.at.row], side: to.at.side };
 }

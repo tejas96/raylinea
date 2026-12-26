@@ -21,27 +21,30 @@ export type SteelClash =
   | 'safety'
   | 'walk';
 
+/** A foot that meets something, by its end of its line: what it meets, and the thing's id where it is one. */
+export interface SteelFootStuck {
+  readonly end: number;
+  readonly why: SteelClash;
+  readonly thing?: string;
+}
+
 /** What the maker says of a row besides its parts: each one a fact a screen or a list names. */
 export type SteelNote =
   /** A line moved off a thing, by `by` metres along the row. */
   | { readonly kind: 'moved'; readonly line: number; readonly why: SteelClash; readonly by: number }
   /**
-   * A foot that meets something and found no free place within the rule, or stands where a person
-   * put its line: the leg is marked and the person is asked what to do. `legs`: how many feet of the
-   * line meet something there; `thing`: the thing the first meets, by its id, where it is one.
+   * The feet of a line that meet something and found no free place within the rule, or stand where a
+   * person put the line: each leg is marked, and the person is asked what to do.
    */
   | {
       readonly kind: 'stuck';
       readonly line: number;
-      readonly end: number;
-      readonly why: SteelClash;
-      readonly legs: number;
-      readonly thing?: string;
-      /** The side of a tent the leg stands on (`tentSide`); absent: side 0. */
+      readonly feet: readonly [SteelFootStuck, ...SteelFootStuck[]];
+      /** The side of a tent the legs stand on (`tentSide`); absent: side 0. */
       readonly side?: number;
     }
-  /** A run of bars past `runM`: offered as two rows split at `at`, metres along the row. */
-  | { readonly kind: 'run_long'; readonly at: number }
+  /** A run of bars past `runM`: offered as shorter rows split at `cuts`, metres along the row. */
+  | { readonly kind: 'run_long'; readonly cuts: readonly number[] }
   /** A column stub under a foot: a cap is cast on it and the foot stands on it (the engineer's caps line). */
   | { readonly kind: 'stub'; readonly line: number; readonly end: number; readonly thing: string }
   /**
@@ -77,6 +80,10 @@ export type SteelNote =
       readonly tier: number;
       readonly n: number;
     }
+  /** Purlins a hand put past every panel of the table: they hold nothing. */
+  | { readonly kind: 'purlin_off'; readonly n: number }
+  /** Two purlins a hand put with next to no room between them. */
+  | { readonly kind: 'purlins_touch'; readonly mm: number }
   /** A hand placed the purlins for a row of `was` tiers; the row now has `tiers`. */
   | { readonly kind: 'purlins_old'; readonly was: number; readonly tiers: number }
   /** A hand's join of a purlin too near the bar's end, or off it: the bar is joined where it may be. */
@@ -179,8 +186,10 @@ export type SteelRoofNote =
   | { readonly kind: 'anchor_deep'; readonly mm: number; readonly mostMm: number }
   /** A bolted foot's anchor nearer the slab's edge than the anchor's edge distance: the nearest, mm. */
   | { readonly kind: 'anchor_edge'; readonly mm: number; readonly leastMm: number }
-  /** A rail up the slope that crosses fewer than two purlins: the fewest any rail of the table stands on. */
-  | { readonly kind: 'few_supports'; readonly n: number }
+  /** A rail up the slope that crosses one purlin alone. */
+  | { readonly kind: 'few_supports' }
+  /** A rail that crosses no rafter, seam or purlin at all: it is not made, nor what it would hold. */
+  | { readonly kind: 'no_support' }
   /** A bar would cross a ridge, a valley or a hip: it stops at its side's edge. */
   | { readonly kind: 'crosses'; readonly edge: FaceEdgeKind }
   /** A mansard's or a gambrel's steep part too short for a panel on its side: no rails there. */
@@ -194,9 +203,8 @@ export type SteelRoofNote =
   /** Rail-less: the clamped edge must cross the ribs, so the panels are turned first. */
   | { readonly kind: 'turn' }
   /**
-   * Rail-less: clamp points with no rib in their range, so the row takes rails on the roof's own feet;
-   * the slide under one rib pitch that lands the most (*Fit to the ribs*), and how many would still have
-   * none after it.
+   * Rail-less: clamp points with no rib in their range, so the row has no steel yet; the slide under one
+   * rib pitch that lands the most (*Fit to the ribs*), and how many would still have none after it.
    */
   | {
       readonly kind: 'no_rib';

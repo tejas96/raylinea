@@ -66,10 +66,12 @@ function kitNotesOf(figures: SteelFigures | null | undefined): SteelKitView['not
   const tables = figures?.tables ?? [];
   const rowsOf = (numbers: readonly number[]) => numbers.flatMap((n) => tables[n - 1] ?? []);
   return (figures?.notes ?? []).flatMap((note): SteelKitView['notes'] => {
-    if (isDrawn(note)) return [{ note, key: steelNoteKeyOf(note), act: null, draw: null }];
+    if (isDrawn(note))
+      return [{ note, key: steelNoteKeyOf(note), act: null, rows: [], draws: false }];
     if ((note.kind !== 'engineer' && note.kind !== 'said') || !isKitSay(note.say.kind)) return [];
-    const draw = note.say.kind === 'cable_cannot' ? rowsOf(note.rows) : null;
-    return [{ note, key: steelNoteKeyOf(note), act: KIT_SAYS[note.say.kind], draw }];
+    const rows = rowsOf(note.rows);
+    const draws = note.say.kind === 'cable_cannot' && rows.length > 0;
+    return [{ note, key: steelNoteKeyOf(note), act: KIT_SAYS[note.say.kind], rows, draws }];
   });
 }
 

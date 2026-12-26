@@ -256,16 +256,19 @@ export function nearestLane(
   return best;
 }
 
-/** Two lanes along one another, near enough to be one walkway: the second adds nothing. */
-export function sameLane(a: WalkLane, b: WalkLane, halfM: number): boolean {
+/** How far two lanes run along one another, near enough to be one walkway; 0 where they do not. */
+export function laneSharedM(a: WalkLane, b: WalkLane, halfM: number): number {
   const [a0, a1] = a.line as [GroundPoint, GroundPoint];
   const [b0, b1] = b.line as [GroundPoint, GroundPoint];
   const way = unit(minus(a1, a0));
-  if (Math.abs(dot(way, unit(minus(b1, b0)))) < Math.cos((SAME_WAY_DEG * Math.PI) / 180))
-    return false;
+  if (Math.abs(dot(way, unit(minus(b1, b0)))) < Math.cos((SAME_WAY_DEG * Math.PI) / 180)) return 0;
   const side = rightOf(way);
   const across = Math.abs(dot(minus(b0, a0), side));
   const along = [dot(minus(b0, a0), way), dot(minus(b1, a0), way)].sort((p, q) => p - q);
   const overlap = Math.min(apart(a0, a1), along[1] as number) - Math.max(0, along[0] as number);
-  return across < 2 * halfM + OFF_ROW_M && overlap > 0;
+  return across < 2 * halfM + OFF_ROW_M ? Math.max(0, overlap) : 0;
 }
+
+/** Two lanes along one another, near enough to be one walkway: the second adds nothing. */
+export const sameLane = (a: WalkLane, b: WalkLane, halfM: number): boolean =>
+  laneSharedM(a, b, halfM) > 0;

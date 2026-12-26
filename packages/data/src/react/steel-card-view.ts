@@ -95,6 +95,8 @@ export interface SteelLineRoofs {
 /** One kind of roof on the card: its picked frame and that frame's numbers. */
 export interface SteelCardLine extends SteelLineRoofs, SteelTileFigures {
   readonly key: RoofLineKey;
+  /** Its roofs, by id: the camera goes to them as the line opens. */
+  readonly on: readonly string[];
   readonly panels: number;
   readonly picked: CardFrame | null;
   /**
@@ -127,9 +129,9 @@ export interface SteelCardAsk {
 export type SteelYes =
   /** One kind of roof: *Use this steel*, *Use these rails*, *Use the in-roof kit*… */
   | { readonly kind: 'use'; readonly ready: CardFrame }
-  /** Several: *Use both*, *Use all 3*. */
+  /** Several lines: *Use these 2*. */
   | { readonly kind: 'all'; readonly lines: number }
-  /** A roof holds no steel: the yes is for the other one, by its roofs' name. */
+  /** One line of several, by its roofs' name: the others get no steel, or keep theirs. */
   | ({ readonly kind: 'for' } & SteelLineRoofs)
   /** Rail-less on upright panels: they turn in Panels first. */
   | { readonly kind: 'turn' };
@@ -154,14 +156,15 @@ export interface SteelKitView {
   /**
    * What the system says of its rows (`R16`, `R17`): rows it cannot hold or close, a table short of
    * anchors, rows an engineer draws — each with its key and the way on, the Panels step's move
-   * (`null`: none); rows no frame holds may instead be marked *An engineer draws it* (`draw`, their
-   * panel rows; `null` for any other note).
+   * (`null`: none); rows no frame holds may instead be marked *An engineer draws it* (`draws`).
    */
   readonly notes: readonly {
     readonly note: SteelCardNote;
     readonly key: string;
     readonly act: 'move' | 'close' | null;
-    readonly draw: readonly string[] | null;
+    /** Its panel rows, by id: the way on picks the first in Panels. */
+    readonly rows: readonly string[];
+    readonly draws: boolean;
   }[];
 }
 

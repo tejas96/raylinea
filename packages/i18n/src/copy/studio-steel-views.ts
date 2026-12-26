@@ -1,5 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { PurlinSides, SteelBuildStep, SteelBuildTight } from '@raylinea/domain';
+import type {
+  PurlinSides,
+  SteelBuildDoes,
+  SteelBuildStep,
+  SteelBuildTight,
+} from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 type T = Translator['t'];
@@ -19,6 +24,11 @@ const PLAN = {
   next: /*i18n*/ { id: 'Next row' },
   before: /*i18n*/ { id: 'Row before' },
   legs: /*i18n*/ { id: 'Leg plan of row {row}' },
+  none: /*i18n*/ { id: 'This steel has no legs, so it has no leg plan.' },
+  legless: /*i18n*/ { id: '{roof} has no legs: it is not in this plan.' },
+  leglessMany: /*i18n*/ {
+    id: '{count, plural, one {# roof has no legs: it is not in this plan.} other {# roofs have no legs: they are not in this plan.}}',
+  },
 } as const;
 
 const STEP: Readonly<Record<SteelBuildStep, { id: string }>> = {
@@ -28,43 +38,67 @@ const STEP: Readonly<Record<SteelBuildStep, { id: string }>> = {
   legs: /*i18n*/ { id: 'Legs' },
   rafters: /*i18n*/ { id: 'Rafters' },
   purlins: /*i18n*/ { id: 'Purlins' },
+  cables: /*i18n*/ { id: 'Cable lines' },
+  lower_rails: /*i18n*/ { id: 'Lower rails' },
   rails: /*i18n*/ { id: 'Rails' },
   braces: /*i18n*/ { id: 'Braces' },
+  trays: /*i18n*/ { id: 'Trays' },
   clamps: /*i18n*/ { id: 'Clamps' },
   panels: /*i18n*/ { id: 'Panels' },
 };
+
+/** The step of the rafters where a pergola's beams go up in it, alone or beside another frame's rafters. */
+const RAFTERS_WITH_BEAMS = {
+  alone: /*i18n*/ { id: 'Beams' },
+  both: /*i18n*/ { id: 'Rafters and beams' },
+} as const;
 
 /**
  * What a person does in each step, in one or two plain lines; the blocks say how long they cure, and
  * legs on base plates how many stand on each kind of fixing (`LEGS`).
  */
-const DO: Readonly<Record<Exclude<SteelBuildStep, 'blocks'>, { id: string }>> = {
+const DO: Readonly<Record<SteelBuildDoes, { id: string }>> = {
+  weights: /*i18n*/ { id: 'Lay each mat at its mark, and bring the weight blocks beside its row.' },
   feet: /*i18n*/ { id: 'Fix each foot to the roof at its mark.' },
+  short_rails: /*i18n*/ { id: 'Fix each short rail at its mark, across the ribs.' },
   base: /*i18n*/ { id: 'Lay each base rail on its mats, square to the row.' },
   legs: /*i18n*/ { id: 'Stand each leg at its place. Finger tight now.' },
   rafters: /*i18n*/ {
     id: 'Bolt a cleat plate to the top of each leg, then each rafter to its legs’ plates. Finger tight now.',
   },
+  rafters_plain: /*i18n*/ { id: 'Bolt each rafter to its legs. Finger tight now.' },
+  beams: /*i18n*/ { id: 'Set each beam on its posts and join it as your engineer says.' },
   purlins: /*i18n*/ { id: 'Lay the purlins on the rafters, straight along the row.' },
+  purlins_on_beams: /*i18n*/ { id: 'Lay the purlins on the beams, straight along the row.' },
+  cables: /*i18n*/ { id: 'Run each cable line between its anchors, as its maker says.' },
+  lower_rails: /*i18n*/ { id: 'Bolt the lower rails to their feet.' },
   rails: /*i18n*/ { id: 'Bolt each rail to its feet, straight along the row.' },
+  rails_across: /*i18n*/ {
+    id: 'Lay the rails across the lower rails and bolt each crossing.',
+  },
   braces: /*i18n*/ {
     id: 'Bolt the braces. Measure both diagonals of each row: they must be the same.',
   },
+  trays: /*i18n*/ { id: 'Fix the trays and their edge flashings, as their maker says.' },
   clamps: /*i18n*/ { id: 'Set the clamps on the purlins where the panels will lie.' },
+  clamps_on_rails: /*i18n*/ { id: 'Set the clamps on the rails where the panels will lie.' },
+  clamps_on_rafters: /*i18n*/ { id: 'Set the clamps on the rafters where the panels will lie.' },
+  clamps_on_brackets: /*i18n*/ { id: 'Set the clamps on the brackets where the panels will lie.' },
+  clamps_on_seams: /*i18n*/ {
+    id: 'Set the panel clamps on the seam clamps where the panels will lie.',
+  },
   panels: /*i18n*/ {
     id: 'Lay each panel and clamp it. Tighten each bolt to its torque once the row is level and square.',
   },
 };
 
 /**
- * Purlins by their sections: an open channel, Z or angle lies its open side up the slope; a closed tube
- * has no open side (`DO.purlins`).
+ * Purlins by their sections, said after where they lie: an open channel, Z or angle lies its open side up
+ * the slope; a closed tube has no open side.
  */
 const PURLINS: Readonly<Record<Exclude<PurlinSides, 'none'>, { id: string }>> = {
-  all: /*i18n*/ { id: 'Lay the purlins on the rafters, the open side up the slope.' },
-  some: /*i18n*/ {
-    id: 'Lay the purlins on the rafters: each C, Z or angle purlin with its open side up the slope.',
-  },
+  all: /*i18n*/ { id: 'Turn the open side of each purlin up the slope.' },
+  some: /*i18n*/ { id: 'Turn the open side of each C, Z or angle purlin up the slope.' },
 };
 
 /**
@@ -87,11 +121,13 @@ const TIGHTEN: Readonly<Record<SteelBuildTight, { id: string }>> = {
   cleat_rafter: /*i18n*/ {
     id: 'Tighten the bolts through the cleat plate and the rafter, {bolt}: {nm}',
   },
-  rafter_purlin: /*i18n*/ { id: 'Tighten the rafter to purlin bolts, {bolt}: {nm}' },
+  rafter_purlin: /*i18n*/ { id: 'Tighten the purlin bolts, {bolt}: {nm}' },
   brace: /*i18n*/ { id: 'Tighten the brace bolts, {bolt}: {nm}' },
   clamp: /*i18n*/ { id: 'Tighten the clamp bolts, {bolt}: {nm}' },
   panel_bolt: /*i18n*/ { id: 'Tighten the bolts through the panels, {bolt}: {nm}' },
   bar_join: /*i18n*/ { id: 'Tighten the splice plate bolts, {bolt}: {nm}' },
+  rail_cross: /*i18n*/ { id: 'Tighten the bolts where the rails cross, {bolt}: {nm}' },
+  rail_join: /*i18n*/ { id: 'Join the rails, {bolt}: {nm}' },
   anchor: /*i18n*/ { id: 'Tighten the J-bolt nuts, {bolt}: {nm}' },
   slab_anchor: /*i18n*/ { id: 'Tighten each anchor, {bolt}: {nm}' },
 };
@@ -111,7 +147,7 @@ const TIGHTEN_MAKER: Readonly<Record<SteelBuildTight, { id: string }>> = {
     id: "Tighten the bolts through the cleat plate and the rafter, {bolt}, to the bolt maker's value",
   },
   rafter_purlin: /*i18n*/ {
-    id: "Tighten the rafter to purlin bolts, {bolt}, to the bolt maker's value",
+    id: "Tighten the purlin bolts, {bolt}, to the bolt maker's value",
   },
   brace: /*i18n*/ { id: "Tighten the brace bolts, {bolt}, to the bolt maker's value" },
   clamp: /*i18n*/ { id: "Tighten the clamp bolts, {bolt}, to the clamp maker's value" },
@@ -119,6 +155,10 @@ const TIGHTEN_MAKER: Readonly<Record<SteelBuildTight, { id: string }>> = {
     id: "Tighten the bolts through the panels, {bolt}, to the panel maker's value",
   },
   bar_join: /*i18n*/ { id: "Tighten the splice plate bolts, {bolt}, to the bolt maker's value" },
+  rail_cross: /*i18n*/ {
+    id: "Tighten the bolts where the rails cross, {bolt}, to the bolt maker's value",
+  },
+  rail_join: /*i18n*/ { id: "Join the rails, {bolt}, to the bolt maker's value" },
   anchor: /*i18n*/ {
     id: "Tighten the J-bolt nuts, {bolt}, to the block maker's or your engineer's value",
   },
@@ -183,14 +223,24 @@ export function studioSteelViewsWords(t: T) {
       next: t(PLAN.next),
       before: t(PLAN.before),
       legs: (row: number) => t(PLAN.legs, { row }),
+      none: t(PLAN.none),
+      /** Under the plan: the one roof with no legs by its name, or how many have none. */
+      legless: (roof: string) => t(PLAN.legless, { roof }),
+      leglessMany: (count: number) => t(PLAN.leglessMany, { count }),
     },
     build: {
       title: t(BUILD.title),
       step: (step: SteelBuildStep) => t(STEP[step]),
+      /** A step's title by what is done in it: a pergola's beams go up in the step of the rafters. */
+      titled: (step: SteelBuildStep, does: readonly SteelBuildDoes[]) => {
+        if (step !== 'rafters' || !does.includes('beams')) return t(STEP[step]);
+        return t(does.length > 1 ? RAFTERS_WITH_BEAMS.both : RAFTERS_WITH_BEAMS.alone);
+      },
       of: (at: number, of: number) => t(BUILD.of, { at, of }),
-      does: (step: Exclude<SteelBuildStep, 'blocks'>) => t(DO[step]),
-      /** The purlins' step by how its purlins lie: a closed tube is never told to turn an open side. */
-      purlins: (sides: PurlinSides) => t(sides === 'none' ? DO.purlins : PURLINS[sides]),
+      does: (does: SteelBuildDoes) => t(DO[does]),
+      /** How purlins with an open side lie; `null` for a closed tube, never told to turn one. */
+      purlins: (sides: PurlinSides): TranslatedText | null =>
+        sides === 'none' ? null : t(PURLINS[sides]),
       /** "Each leg comes with its base plate welded on: ER70S-6, all round.": the pack's weld, as written. */
       welded: (weld: string) => t(LEGS.welded, { weld }),
       /** "Stand 42 legs over their J-bolts…": the legs on one kind of fixing. */

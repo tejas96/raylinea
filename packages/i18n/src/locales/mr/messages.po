@@ -154,7 +154,7 @@ msgid "{amps} isolator"
 msgstr "{amps} आयसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:73
+#: src/copy/studio-steel-said.ts:63
 msgid "{anchors, plural, one {the maker’s table holds # anchor for {ends} line ends} other {the maker’s table holds # anchors for {ends} line ends}}"
 msgstr "{anchors, plural, one {मेकरच्या तक्त्यात {ends} लाइन टोकांसाठी # अँकर आहे} other {मेकरच्या तक्त्यात {ends} लाइन टोकांसाठी # अँकर आहेत}}"
 
@@ -164,7 +164,7 @@ msgid "{answered} of {total}"
 msgstr "{total} पैकी {answered}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:16
+#: src/copy/studio-steel-sizes.ts:17
 msgid "{apart} apart"
 msgstr "{apart} अंतरावर"
 
@@ -206,7 +206,7 @@ msgstr "{at} · {name}"
 #. js-lingui-explicit-id
 #: src/copy/my-day.ts:16
 #: src/copy/owner-dashboard.ts:15
-#: src/copy/studio-steel-views.ts:130
+#: src/copy/studio-steel-views.ts:170
 msgid "{at} of {of}"
 msgstr "{of} पैकी {at}"
 
@@ -246,17 +246,17 @@ msgid "{before} and {after} between legs"
 msgstr "पायांमध्ये {before} आणि {after}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:137
+#: src/copy/studio-steel-views.ts:177
 msgid "{bolt}, each over its crush sleeve"
 msgstr "{bolt}, प्रत्येक आपल्या क्रश स्लीव्हवर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:74
+#: src/copy/studio-steel-rows.ts:89
 msgid "{bolt}, through the plate and the leg"
 msgstr "{bolt}, प्लेट आणि पायामधून"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:75
+#: src/copy/studio-steel-rows.ts:90
 msgid "{bolt}, through the plate and the rafter"
 msgstr "{bolt}, प्लेट आणि राफ्टरमधून"
 
@@ -269,6 +269,11 @@ msgstr "{box}"
 #: src/copy/studio-wiring-checks.ts:136
 msgid "{box}: AC cable {size}, {percent} lost"
 msgstr "{box}: AC केबल {size}, {percent} नुकसान"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:24
+msgid "{brackets, plural, one {# bracket} other {# brackets}}"
+msgstr "{brackets, plural, one {# ब्रॅकेट} other {# ब्रॅकेट}}"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:57
@@ -589,9 +594,9 @@ msgid "{count, plural, =0 {Every panel gets {limit} or more.} one {# of {all, nu
 msgstr "{count, plural, =0 {प्रत्येक पॅनेलला {limit} किंवा जास्त ऊन मिळते.} one {{all, number} पैकी # पॅनेलला {limit} पेक्षा कमी ऊन मिळते.} other {{all, number} पैकी # पॅनेलना {limit} पेक्षा कमी ऊन मिळते.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:121
-msgid "{count, plural, =0 {Fit to the ribs slides each row a few centimetres in Panels, with your yes: then every point has a rib.} other {Fit to the ribs slides each row a few centimetres in Panels, with your yes: # would still have no rib, so those rows take rails.}}"
-msgstr "{count, plural, =0 {रिबवर बसवा प्रत्येक रांग पॅनेलमध्ये काही सेंटीमीटर सरकवते, तुमच्या होकाराने: मग प्रत्येक बिंदूला रिब मिळते.} other {रिबवर बसवा प्रत्येक रांग पॅनेलमध्ये काही सेंटीमीटर सरकवते, तुमच्या होकाराने: # ना तरीही रिब मिळणार नाही, म्हणून त्या रांगांना रेल लागतील.}}"
+#: src/copy/studio-steel-kits.ts:125
+msgid "{count, plural, =0 {Fit to the ribs slides each row a few centimetres in Panels, with your yes: then every point has a rib.} other {Fit to the ribs slides each row a few centimetres in Panels, with your yes: # would still have no rib, so those rows need rails.}}"
+msgstr "{count, plural, =0 {“रिबवर बसवा” तुमच्या होकाराने पॅनेल पायरीत प्रत्येक रांग काही सेंटीमीटर सरकवते: मग प्रत्येक बिंदूला रिब मिळते.} other {“रिबवर बसवा” तुमच्या होकाराने पॅनेल पायरीत प्रत्येक रांग काही सेंटीमीटर सरकवते: # ला तरीही रिब मिळणार नाही, म्हणून त्या रांगांना रेल हवेत.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:44
@@ -699,7 +704,7 @@ msgid "{count, plural, one {# ask for a new invite} other {# asks for a new invi
 msgstr "{count, plural, one {नव्या आमंत्रणाची # विनंती} other {नव्या आमंत्रणाच्या # विनंत्या}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:89
+#: src/copy/studio-steel.ts:91
 msgid "{count, plural, one {# bar of {bar}} other {# bars of {bar}}}"
 msgstr "{count, plural, one {{bar} चा # बार} other {{bar} चे # बार}}"
 
@@ -709,14 +714,24 @@ msgid "{count, plural, one {# block puts {kg} on the roof} other {# blocks put {
 msgstr "{count, plural, one {# ब्लॉक छतावर {kg} वजन टाकतो} other {# ब्लॉक छतावर {kg} वजन टाकतात}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:100
+#: src/copy/studio-steel-rows.ts:115
 msgid "{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on the roof}}"
 msgstr "{count, plural, one {# ब्लॉक, छतावर {kg}} other {# ब्लॉक, छतावर {kg}}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:27
+#: src/copy/studio-steel-sizes.ts:32
 msgid "{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}"
 msgstr "{count, plural, one {# बोल्ट {bolt}} other {# बोल्ट {bolt}}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:27
+msgid "{count, plural, one {# bracket, at its clamp point} other {# brackets, one at each clamp point}}"
+msgstr "{count, plural, one {# ब्रॅकेट, त्याच्या क्लॅम्प बिंदूवर} other {# ब्रॅकेट, प्रत्येक क्लॅम्प बिंदूवर एक}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel.ts:59
+msgid "{count, plural, one {# bracket} other {# brackets}}"
+msgstr "{count, plural, one {# ब्रॅकेट} other {# ब्रॅकेट}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:82
@@ -724,7 +739,7 @@ msgid "{count, plural, one {# cable goes over a walkway} other {# cables go over
 msgstr "{count, plural, one {# केबल वॉकवेवरून जाते} other {# केबल वॉकवेवरून जातात}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:57
+#: src/copy/studio-steel-kits.ts:58
 msgid "{count, plural, one {# cable line} other {# cable lines}}"
 msgstr "{count, plural, one {# केबल लाइन} other {# केबल लाइन}}"
 
@@ -749,7 +764,7 @@ msgid "{count, plural, one {# character} other {# characters}}"
 msgstr "{count, plural, one {# अक्षर} other {# अक्षरे}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:118
+#: src/copy/studio-steel-kits.ts:122
 msgid "{count, plural, one {# clamp point has no rib in the panel’s range. It is marked.} other {# clamp points have no rib in the panel’s range. They are marked.}}"
 msgstr "{count, plural, one {# क्लॅम्प बिंदूला पॅनेलच्या मर्यादेत रिब नाही. त्यावर खूण केली आहे.} other {# क्लॅम्प बिंदूंना पॅनेलच्या मर्यादेत रिब नाही. त्यांवर खूण केली आहे.}}"
 
@@ -864,7 +879,7 @@ msgid "{count, plural, one {# foot is drilled into a slab with cables or hollows
 msgstr "{count, plural, one {# आधार केबल किंवा पोकळ्या असलेल्या स्लॅबमध्ये छिद्र पाडून बसवला आहे} other {# आधार केबल किंवा पोकळ्या असलेल्या स्लॅबमध्ये छिद्र पाडून बसवले आहेत}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:103
+#: src/copy/studio-steel-rows.ts:118
 msgid "{count, plural, one {# foot on bolts, legs {longer} longer} other {# feet on bolts, legs {longer} longer}}"
 msgstr "{count, plural, one {बोल्टवर # आधार, पाय {longer} लांब} other {बोल्टवर # आधार, पाय {longer} लांब}}"
 
@@ -995,11 +1010,6 @@ msgid "{count, plural, one {# leg now stands on the {thing}} other {# legs now s
 msgstr "{count, plural, one {# पाय आता {thing} वर उभा आहे} other {# पाय आता {thing} वर उभे आहेत}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:70
-msgid "{count, plural, one {# leg stands on {thing}} other {# legs stand on {thing}}}"
-msgstr "{count, plural, one {# पाय {thing} वर उभा आहे} other {# पाय {thing} वर उभे आहेत}}"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-steel-ask.ts:35
 msgid "{count, plural, one {# leg you moved now stands on the {thing}} other {# legs you moved now stand on the {thing}}}"
 msgstr "{count, plural, one {तुम्ही हलवलेला # पाय आता {thing} वर उभा आहे} other {तुम्ही हलवलेले # पाय आता {thing} वर उभे आहेत}}"
@@ -1020,7 +1030,7 @@ msgid "{count, plural, one {# line changed} other {# lines changed}}, {gone} gon
 msgstr "{count, plural, one {# लाइन बदलली} other {# लाइन बदलल्या}}, {gone} गेल्या"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:67
+#: src/copy/studio-steel-kits.ts:68
 msgid "{count, plural, one {# line of legs moved {by} along the row, off {thing}} other {# lines of legs moved off things; the first {by}, off {thing}}}"
 msgstr "{count, plural, one {पायांची # ओळ रांगेच्या बाजूने {by} सरकली, {thing} पासून दूर} other {पायांच्या # ओळी गोष्टींपासून दूर सरकल्या; पहिली {by}, {thing} पासून दूर}}"
 
@@ -1028,6 +1038,16 @@ msgstr "{count, plural, one {पायांची # ओळ रांगेच�
 #: src/copy/studio-steel-notes.ts:53
 msgid "{count, plural, one {# line of legs moved off a thing on the roof} other {# lines of legs moved off things on the roof}}"
 msgstr "{count, plural, one {पायांची # ओळ छतावरील वस्तूपासून सरकवली} other {पायांच्या # ओळी छतावरील वस्तूंपासून सरकवल्या}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:22
+msgid "{count, plural, one {# line of legs stands {apart} apart.} other {# lines of legs stand {apart} apart.}}"
+msgstr "{count, plural, one {पायांची # ओळ {apart} अंतरावर आहे.} other {पायांच्या # ओळी {apart} अंतरावर आहेत.}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-wiring.ts:131
+msgid "{count, plural, one {# line of legs, set by hand} other {# lines of legs, set by hand}}"
+msgstr "{count, plural, one {पायांची # ओळ, हाताने ठेवलेली} other {पायांच्या # ओळी, हाताने ठेवलेल्या}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-small.ts:14
@@ -1070,7 +1090,7 @@ msgid "{count, plural, one {# more cyclone came} other {# more cyclones came}} w
 msgstr "{year} पासून {km} च्या आत {count, plural, one {आणखी # चक्रीवादळ आले} other {आणखी # चक्रीवादळे आली}}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:87
+#: src/copy/studio-steel-notes.ts:89
 msgid "{count, plural, one {# more note} other {# more notes}}"
 msgstr "{count, plural, one {आणखी # नोंद} other {आणखी # नोंदी}}"
 
@@ -1100,12 +1120,12 @@ msgid "{count, plural, one {# new enquiry on your leads} other {# new enquiries 
 msgstr "{count, plural, one {तुमच्या लीडवर # नवीन चौकशी} other {तुमच्या लीडवर # नवीन चौकशा}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:102
+#: src/copy/studio-steel-notes.ts:106
 msgid "{count, plural, one {# note waits} other {# notes wait}}"
 msgstr "{count, plural, one {# नोंद बाकी आहे} other {# नोंदी बाकी आहेत}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:86
+#: src/copy/studio-steel-notes.ts:88
 msgid "{count, plural, one {# note} other {# notes}}"
 msgstr "{count, plural, one {# नोंद} other {# नोंदी}}"
 
@@ -1187,16 +1207,6 @@ msgid "{count, plural, one {# page} other {# pages}} · {language}"
 msgstr "{count, plural, one {# पान} other {# पाने}} · {language}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:20
-msgid "{count, plural, one {# pair of legs stands {apart} apart.} other {# pairs of legs stand {apart} apart.}}"
-msgstr "{count, plural, one {पायांची # जोडी {apart} अंतरावर आहे.} other {पायांच्या # जोड्या {apart} अंतरावर आहेत.}}"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-wiring.ts:131
-msgid "{count, plural, one {# pair of legs, set by hand} other {# pairs of legs, set by hand}}"
-msgstr "{count, plural, one {पायांची # जोडी, हाताने लावलेली} other {पायांच्या # जोड्या, हाताने लावलेल्या}}"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-panels-lines.ts:16
 msgid "{count, plural, one {# panel cannot be reached.} other {# panels cannot be reached.}}"
 msgstr "{count, plural, one {# पॅनेलपर्यंत पोहोचता येत नाही.} other {# पॅनेलपर्यंत पोहोचता येत नाही.}}"
@@ -1227,7 +1237,7 @@ msgid "{count, plural, one {# panel fits now.} other {# panels fit now.}}"
 msgstr "{count, plural, one {आता # पॅनेल मावते.} other {आता # पॅनेल मावतात.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:62
+#: src/copy/studio-steel-sizes.ts:83
 msgid "{count, plural, one {# panel in this row} other {# panels in this row}}"
 msgstr "{count, plural, one {या रांगेत # पॅनेल} other {या रांगेत # पॅनेल}}"
 
@@ -1341,7 +1351,7 @@ msgstr "{count, plural, one {# पॅनेल, {kwp} kWp} other {# पॅन�
 #: src/copy/studio-roof-kinds.ts:66
 #: src/copy/studio-steel-frames.ts:42
 #: src/copy/studio-steel-roofs.ts:156
-#: src/copy/studio-steel-rows.ts:19
+#: src/copy/studio-steel-rows.ts:21
 #: src/copy/studio-wiring-marks.ts:10
 #: src/copy/studio-wiring-models.ts:17
 #: src/copy/studio-wiring-strings.ts:16
@@ -1430,7 +1440,7 @@ msgid "{count, plural, one {# platform item} other {# platform items}} · nothin
 msgstr "{count, plural, one {# प्लॅटफॉर्म आयटम} other {# प्लॅटफॉर्म आयटम}} · अजून तुमचे स्वतःचे काही नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:53
+#: src/copy/studio-steel-walk-shape.ts:61
 #: src/copy/studio-steel-walks.ts:117
 msgid "{count, plural, one {# point} other {# points}}, {length}"
 msgstr "{count, plural, one {# बिंदू} other {# बिंदू}}, {length}"
@@ -1501,6 +1511,11 @@ msgid "{count, plural, one {# request to join} other {# requests to join}}"
 msgstr "{count, plural, one {सामील होण्याची # विनंती} other {सामील होण्याच्या # विनंत्या}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:29
+msgid "{count, plural, one {# roof has no legs: it is not in this plan.} other {# roofs have no legs: they are not in this plan.}}"
+msgstr "{count, plural, one {# छतावर पाय नाहीत: ते या नकाशात नाही.} other {# छतांवर पाय नाहीत: ती या नकाशात नाहीत.}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-kinds.ts:65
 msgid "{count, plural, one {# roof on it} other {# roofs on it}}"
 msgstr "{count, plural, one {त्यावरील # छत} other {त्यावरील # छते}}"
@@ -1526,7 +1541,7 @@ msgid "{count, plural, one {# roof} other {# roofs}} · {area} of roof"
 msgstr "{count, plural, one {# छत} other {# छते}} · {area} छत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:120
+#: src/copy/studio-steel-rows.ts:135
 msgid "{count, plural, one {# row and its numbers} other {# rows and their numbers}}"
 msgstr "{count, plural, one {# रांग आणि तिचे आकडे} other {# रांगा आणि त्यांचे आकडे}}"
 
@@ -1564,6 +1579,11 @@ msgstr "{count, plural, one {# रांग वजनांनी धरले�
 #: src/copy/studio-result.ts:42
 msgid "{count, plural, one {# row is held in a way its roof cannot take} other {# rows are held in a way their roof cannot take}}"
 msgstr "{count, plural, one {# रांग तिच्या छताला न चालणाऱ्या पद्धतीने बसवलेली आहे} other {# रांगा त्यांच्या छताला न चालणाऱ्या पद्धतीने बसवलेल्या आहेत}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:36
+msgid "{count, plural, one {# row is too long for one run of steel.} other {# rows are too long for one run of steel.}}"
+msgstr "{count, plural, one {# रांग स्टीलच्या एका लाइनीसाठी खूप लांब आहे.} other {# रांगा स्टीलच्या एका लाइनीसाठी खूप लांब आहेत.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:63
@@ -1612,7 +1632,7 @@ msgstr "{count, plural, one {# रांग {height} पेक्षा उं�
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:76
-#: src/copy/studio-steel-said.ts:28
+#: src/copy/studio-steel-rows-named.ts:12
 msgid "{count, plural, one {# row} other {# rows}}"
 msgstr "{count, plural, one {# ओळ} other {# ओळी}}"
 
@@ -1620,6 +1640,22 @@ msgstr "{count, plural, one {# ओळ} other {# ओळी}}"
 #: src/copy/job-tray.ts:12
 msgid "{count, plural, one {# running} other {# running}}"
 msgstr "{count, plural, one {# सुरू आहे} other {# सुरू आहेत}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:33
+msgid "{count, plural, one {# screw in each bracket} other {# screws in each bracket}}"
+msgstr "{count, plural, one {प्रत्येक ब्रॅकेटमध्ये # स्क्रू} other {प्रत्येक ब्रॅकेटमध्ये # स्क्रू}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:30
+msgid "{count, plural, one {# seam clamp, at its clamp point} other {# seam clamps, one at each clamp point}}"
+msgstr "{count, plural, one {# सीम क्लॅम्प, त्याच्या क्लॅम्प बिंदूवर} other {# सीम क्लॅम्प, प्रत्येक क्लॅम्प बिंदूवर एक}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:25
+#: src/copy/studio-steel.ts:60
+msgid "{count, plural, one {# seam clamp} other {# seam clamps}}"
+msgstr "{count, plural, one {# सीम क्लॅम्प} other {# सीम क्लॅम्प}}"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-inbox.ts:64
@@ -1791,7 +1827,7 @@ msgid "{count, plural, one {≈ # page} other {≈ # pages}}"
 msgstr "{count, plural, one {≈ # पान} other {≈ # पाने}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:73
+#: src/copy/studio-steel-kits.ts:74
 msgid "{count, plural, one {A beam over it can stand on the two legs beside it: an engineer sizes it. Your engineer sees this place in a list.} other {A beam over the first can stand on the two legs beside it: an engineer sizes it. Your engineer sees each place in a list.}}"
 msgstr "{count, plural, one {याच्या वर एक बीम शेजारच्या दोन पायांवर टिकू शकतो: इंजिनिअर त्याचा आकार ठरवतात. तुमचे इंजिनिअर ही जागा एका यादीत पाहतात.} other {पहिल्याच्या वर एक बीम शेजारच्या दोन पायांवर टिकू शकतो: इंजिनिअर त्याचा आकार ठरवतात. तुमचे इंजिनिअर प्रत्येक जागा एका यादीत पाहतात.}}"
 
@@ -1846,7 +1882,7 @@ msgid "{count, plural, one {bar} other {bars}}"
 msgstr "{count, plural, one {बार} other {बार}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:141
+#: src/copy/studio-steel-views.ts:181
 msgid "{count, plural, one {Before the zinc: # tube leg takes a {mm} vent and drain hole through both walls, near its plate.} other {Before the zinc: # tube legs each take a {mm} vent and drain hole through both walls, near the plate.}}"
 msgstr "{count, plural, one {झिंकच्या आधी: # ट्यूब पायाला त्याच्या प्लेटजवळ दोन्ही भिंतींमधून {mm} चे व्हेंट आणि ड्रेन छिद्र असते.} other {झिंकच्या आधी: # ट्यूब पायांपैकी प्रत्येकाला प्लेटजवळ दोन्ही भिंतींमधून {mm} चे व्हेंट आणि ड्रेन छिद्र असते.}}"
 
@@ -1869,6 +1905,11 @@ msgstr "{count, plural, one {बंडल} other {बंडल}}"
 #: src/copy/studio-steel-card.ts:49
 msgid "{count, plural, one {Change {from} to # leg} other {Change {from} to # legs}}"
 msgstr "{count, plural, one {{from} वरून # पाय करा} other {{from} वरून # पाय करा}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:20
+msgid "{count, plural, one {Change # row} other {Change # rows}}"
+msgstr "{count, plural, one {# रांग बदला} other {# रांगा बदला}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-notes.ts:36
@@ -1992,7 +2033,7 @@ msgid "{count, plural, one {It runs to your drain.} other {It runs to your # dra
 msgstr "{count, plural, one {हे पाणी तुमच्या नालीकडे वाहते.} other {हे पाणी तुमच्या # नाल्यांकडे वाहते.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:76
+#: src/copy/studio-steel-kits.ts:77
 msgid "{count, plural, one {It stands at the row’s end: move the row in Panels.} other {The first stands at the row’s end: move the row in Panels.}}"
 msgstr "{count, plural, one {हा रांगेच्या टोकाला आहे: पॅनेलमध्ये रांग सरकवा.} other {पहिला रांगेच्या टोकाला आहे: पॅनेलमध्ये रांग सरकवा.}}"
 
@@ -2022,7 +2063,7 @@ msgid "{count, plural, one {Its # panel has no place then} other {Its # panels h
 msgstr "{count, plural, one {मग याच्या # पॅनेलला जागा नाही} other {मग याच्या # पॅनेलना जागा नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:137
+#: src/copy/studio-steel-rows.ts:152
 msgid "{count, plural, one {Keep the # row I changed} other {Keep the # rows I changed}}"
 msgstr "{count, plural, one {मी बदललेली # रांग ठेवा} other {मी बदललेल्या # रांगा ठेवा}}"
 
@@ -2077,37 +2118,37 @@ msgid "{count, plural, one {No inverter here has the right size for # panel} oth
 msgstr "{count, plural, one {इथला कोणताही इन्व्हर्टर # पॅनेलसाठी योग्य आकाराचा नाही} other {इथला कोणताही इन्व्हर्टर # पॅनेलसाठी योग्य आकाराचा नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:141
+#: src/copy/studio-steel-walks.ts:142
 msgid "{count, plural, one {No rail on this walkway, near an edge with a fall of {fall}.} other {No rail on # walkways, near an edge with a fall of up to {fall}.}} {clause} asks one there."
 msgstr "{count, plural, one {या वॉकवेवर रेलिंग नाही, {fall} उंच कडेजवळ.} other {# वॉकवेवर रेलिंग नाही, कमाल {fall} उंच कडेजवळ.}} {clause} तिथे रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:144
+#: src/copy/studio-steel-walks.ts:145
 msgid "{count, plural, one {No rail on this walkway. A fall of {fall} here.} other {No rail on # walkways. A fall of up to {fall} here.}} Check your country's rule."
 msgstr "{count, plural, one {या वॉकवेवर रेलिंग नाही. इथे {fall} उंची आहे.} other {# वॉकवेवर रेलिंग नाही. इथे कमाल {fall} उंची आहे.}} तुमच्या देशाचा नियम तपासा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:132
+#: src/copy/studio-steel-walks.ts:133
 msgid "{count, plural, one {No rail on this walkway. A fall of {fall} to the ground here.} other {No rail on # walkways. A fall of up to {fall} to the ground here.}} {clause} asks a rail from {from}."
 msgstr "{count, plural, one {या वॉकवेवर रेलिंग नाही. इथे जमिनीपर्यंत {fall} उंची आहे.} other {# वॉकवेवर रेलिंग नाही. इथे जमिनीपर्यंत कमाल {fall} उंची आहे.}} {clause} {from} पासून रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:129
+#: src/copy/studio-steel-walks.ts:130
 msgid "{count, plural, one {No rail on this walkway. A fall of {fall} to the roof here.} other {No rail on # walkways. A fall of up to {fall} to the roof here.}} {clause} asks a rail from {from}."
 msgstr "{count, plural, one {या वॉकवेवर रेलिंग नाही. इथे छतापर्यंत {fall} उंची आहे.} other {# वॉकवेवर रेलिंग नाही. इथे छतापर्यंत कमाल {fall} उंची आहे.}} {clause} {from} पासून रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:138
+#: src/copy/studio-steel-walks.ts:139
 msgid "{count, plural, one {No rail. A fall of {fall} to the ground.} other {No rail on # walkways. A fall of up to {fall} to the ground.}} {clause}: a rail from {from}."
 msgstr "{count, plural, one {रेलिंग नाही. जमिनीपर्यंत {fall} उंची.} other {# वॉकवेवर रेलिंग नाही. जमिनीपर्यंत कमाल {fall} उंची.}} {clause}: {from} पासून रेलिंग."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:135
+#: src/copy/studio-steel-walks.ts:136
 msgid "{count, plural, one {No rail. A fall of {fall} to the roof.} other {No rail on # walkways. A fall of up to {fall} to the roof.}} {clause}: a rail from {from}."
 msgstr "{count, plural, one {रेलिंग नाही. छतापर्यंत {fall} उंची.} other {# वॉकवेवर रेलिंग नाही. छतापर्यंत कमाल {fall} उंची.}} {clause}: {from} पासून रेलिंग."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:110
+#: src/copy/studio-steel.ts:112
 msgid "{count, plural, one {No steel under this panel yet} other {No steel under these # panels yet}}"
 msgstr "{count, plural, one {या पॅनेलखाली अजून स्टील नाही} other {या # पॅनेलखाली अजून स्टील नाही}}"
 
@@ -2309,7 +2350,7 @@ msgid "{count, plural, one {Row {rows} was changed on an older app: a leg you pl
 msgstr "{count, plural, one {रांग {rows} जुन्या ॲपवर बदलली गेली: तुम्ही लावलेला एक पाय कदाचित गेला असेल. ती पाहा.} other {रांगा {rows} जुन्या ॲपवर बदलल्या गेल्या: तुम्ही लावलेले पाय कदाचित गेले असतील. त्या पाहा.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:27
+#: src/copy/studio-steel-rows-named.ts:11
 msgid "{count, plural, one {Row {rows}} other {Rows {rows}}}"
 msgstr "{count, plural, one {रांग {rows}} other {रांगा {rows}}}"
 
@@ -2346,12 +2387,12 @@ msgid "{count, plural, one {Small inverters: {breaker}, {poles} poles} other {Sm
 msgstr "{count, plural, one {छोटे इन्व्हर्टर: {breaker}, {poles} पोल} other {छोटे इन्व्हर्टर: # × {breaker}, {poles} पोल}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:79
+#: src/copy/studio-steel-views.ts:113
 msgid "{count, plural, one {Stand # leg at its mark, then drill and set its anchors through the plate’s holes. Finger tight now.} other {Stand # legs at their marks, then drill and set their anchors through the plates’ holes. Finger tight now.}}"
 msgstr "{count, plural, one {# पाय त्याच्या खुणेवर उभा करा, मग प्लेटच्या छिद्रांतून ड्रिल करून त्याचे अँकर बसवा. आत्ता हाताने घट्ट करा.} other {# पाय त्यांच्या खुणांवर उभे करा, मग प्लेटांच्या छिद्रांतून ड्रिल करून त्यांचे अँकर बसवा. आत्ता हाताने घट्ट करा.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:76
+#: src/copy/studio-steel-views.ts:110
 msgid "{count, plural, one {Stand # leg over its J-bolts. Level it to the start block; its nuts finger tight now.} other {Stand # legs over their J-bolts. Level each to the start block; the nuts finger tight now.}}"
 msgstr "{count, plural, one {# पाय त्याच्या जे-बोल्टवर उभा करा. तो सुरुवातीच्या ब्लॉकइतका सपाट करा; त्याचे नट आत्ता हाताने घट्ट करा.} other {# पाय त्यांच्या जे-बोल्टवर उभे करा. प्रत्येक सुरुवातीच्या ब्लॉकइतका सपाट करा; नट आत्ता हाताने घट्ट करा.}}"
 
@@ -2366,7 +2407,7 @@ msgid "{count, plural, one {String {strings} must be equal} other {Strings {stri
 msgstr "{count, plural, one {स्ट्रिंग {strings} समान हवी} other {स्ट्रिंग {strings} समान हव्यात}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:126
+#: src/copy/studio-steel-rows.ts:141
 msgid "{count, plural, one {Take back # row you changed?} other {Take back # rows you changed?}}"
 msgstr "{count, plural, one {तुम्ही बदललेली # रांग मागे घ्यायची?} other {तुम्ही बदललेल्या # रांगा मागे घ्यायच्या?}}"
 
@@ -2482,7 +2523,7 @@ msgid "{count, plural, one {The same, about # hour} other {The same, about # hou
 msgstr "{count, plural, one {तेच, सुमारे # तास} other {तेच, सुमारे # तास}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:162
+#: src/copy/studio-steel-rows.ts:177
 msgid "{count, plural, one {Then # panel no longer fits.} other {Then # panels no longer fit.}}"
 msgstr "{count, plural, one {मग # पॅनेल बसणार नाही.} other {मग # पॅनेल बसणार नाहीत.}}"
 
@@ -2507,7 +2548,7 @@ msgid "{count, plural, one {This row has your own work on it} other {These rows 
 msgstr "{count, plural, one {या रांगेवर तुमचे स्वतःचे काम आहे} other {या रांगांवर तुमचे स्वतःचे काम आहे}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:85
+#: src/copy/studio-steel-rows.ts:100
 msgid "{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}"
 msgstr "{count, plural, one {बांधलेल्या ब्लॉकला स्लॅबमध्ये चिकटवलेला # बारही लागतो; इंजिनिअर तो ठरवतात.} other {बांधलेल्या ब्लॉकला स्लॅबमध्ये चिकटवलेले # बारही लागतात; इंजिनिअर ते ठरवतात.}}"
 
@@ -2548,8 +2589,8 @@ msgstr "{count, plural, one {# पॅनेलची वायरिंग} othe
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-follow.ts:58
-msgid "{count, plural, one {You changed # pair of legs there by hand.} other {You changed # pairs of legs there by hand.}}"
-msgstr "{count, plural, one {तुम्ही तिथे पायांची # जोडी हाताने बदलली.} other {तुम्ही तिथे पायांच्या # जोड्या हाताने बदलल्या.}}"
+msgid "{count, plural, one {You changed # line of legs there by hand.} other {You changed # lines of legs there by hand.}}"
+msgstr "{count, plural, one {तिथे पायांची # ओळ तुम्ही हाताने बदलली आहे.} other {तिथे पायांच्या # ओळी तुम्ही हाताने बदलल्या आहेत.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:84
@@ -2557,7 +2598,7 @@ msgid "{count, plural, one {You made # string by hand} other {You made # strings
 msgstr "{count, plural, one {तुम्ही # स्ट्रिंग हाताने बनवली} other {तुम्ही # स्ट्रिंग हाताने बनवल्या}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:76
+#: src/copy/studio-steel-said-why.ts:81
 msgid "{count, plural, one {You marked it: no steel is counted for it. Moved in Panels, it asks again.} other {You marked them: no steel is counted for them. Moved in Panels, they ask again.}}"
 msgstr "{count, plural, one {तुम्ही हिला खूण केली: हिच्यासाठी कोणतेही स्टील मोजले जात नाही. पॅनेलमध्ये सरकवल्यावर ती पुन्हा विचारते.} other {तुम्ही यांना खूण केली: यांच्यासाठी कोणतेही स्टील मोजले जात नाही. पॅनेलमध्ये सरकवल्यावर त्या पुन्हा विचारतात.}}"
 
@@ -2751,7 +2792,7 @@ msgid "{count}/{max} characters"
 msgstr "{count}/{max} अक्षरे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:56
+#: src/copy/studio-steel-kits.ts:57
 msgid "{counted}, from the table your company typed"
 msgstr "{counted}, तुमच्या कंपनीने टाइप केलेल्या तक्त्यातून"
 
@@ -2925,7 +2966,7 @@ msgid "{days}-day trial · {range}"
 msgstr "{days}-दिवसांचे ट्रायल · {range}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:20
+#: src/copy/studio-steel-sizes.ts:29
 msgid "{degrees}°"
 msgstr "{degrees}°"
 
@@ -3011,7 +3052,7 @@ msgid "{earlier}, then {later}"
 msgstr "{earlier}, मग {later}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:100
+#: src/copy/studio-steel-said.ts:93
 msgid "{edge, select, ridge {no bar crosses the ridge} hip {no bar crosses a hip} valley {no bar crosses the valley} other {no bar crosses an edge of the roof}}"
 msgstr "{edge, select, ridge {कोणताही बार रिजच्या पलीकडे जात नाही} hip {कोणताही बार हिपच्या पलीकडे जात नाही} valley {कोणताही बार दरीच्या पलीकडे जात नाही} other {कोणताही बार छताच्या कडेपलीकडे जात नाही}}"
 
@@ -3177,7 +3218,7 @@ msgstr "{first} {second}"
 #: src/copy/catalog-add-item.ts:59
 #: src/copy/list-join.ts:12
 #: src/copy/list-of.ts:8
-#: src/copy/studio-steel-rows.ts:26
+#: src/copy/studio-steel-rows.ts:41
 #: src/copy/studio-sun.ts:52
 msgid "{first} and {second}"
 msgstr "{first} आणि {second}"
@@ -3393,17 +3434,17 @@ msgid "{found} of {rows} rows match “{query}”"
 msgstr "{rows} पैकी {found} ओळी “{query}” शी जुळतात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:160
+#: src/copy/studio-steel-views.ts:200
 msgid "{free} free"
 msgstr "{free} मोकळे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:155
+#: src/copy/studio-steel-views.ts:195
 msgid "{free} free to the lowest steel. Tap the floor to walk, pull to look round."
 msgstr "सर्वात खालच्या स्टीलपर्यंत {free} मोकळे. चालण्यासाठी फरशीवर टॅप करा, आजूबाजूला पाहण्यासाठी ओढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:158
+#: src/copy/studio-steel-views.ts:198
 msgid "{free} free. Tap the floor to walk."
 msgstr "{free} मोकळे. चालण्यासाठी फरशीवर टॅप करा."
 
@@ -3447,6 +3488,11 @@ msgstr "{from} दरमहा → {to} दरवर्षी"
 #: src/copy/plan-selection.ts:100
 msgid "{from} a year → {to} a month"
 msgstr "{from} दरवर्षी → {to} दरमहा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:16
+msgid "{from} to {to}"
+msgstr "{from} ते {to}"
 
 #. js-lingui-explicit-id
 #: src/copy/plan-selection.ts:49
@@ -3576,7 +3622,7 @@ msgid "{job} · {name}’s crew"
 msgstr "{job} · {name} यांची टीम"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:58
+#: src/copy/studio-steel-rows.ts:73
 msgid "{joint}, {count, plural, one {# bolt} other {# bolts}}"
 msgstr "{joint}, {count, plural, one {# बोल्ट} other {# बोल्ट}}"
 
@@ -3601,23 +3647,33 @@ msgid "{kg} each. Not checked against wind lift"
 msgstr "प्रत्येकी {kg}. वाऱ्याच्या उचलीसाठी तपासलेले नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:22
+#: src/copy/studio-steel-sizes.ts:42
 msgid "{kg} on each of {count} blocks"
 msgstr "{count} ब्लॉकपैकी प्रत्येकावर {kg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:24
+#: src/copy/studio-steel-sizes.ts:46
 msgid "{kg} on each of {count} feet"
 msgstr "{count} आधारांपैकी प्रत्येकावर {kg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:21
+#: src/copy/studio-steel-sizes.ts:50
+msgid "{kg} on each of {count} supports"
+msgstr "{count} आधारांपैकी प्रत्येकावर {kg}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:41
 msgid "{kg} on this block"
 msgstr "या ब्लॉकवर {kg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:23
+#: src/copy/studio-steel-sizes.ts:45
 msgid "{kg} on this foot"
+msgstr "या आधारावर {kg}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:49
+msgid "{kg} on this support"
 msgstr "या आधारावर {kg}"
 
 #. js-lingui-explicit-id
@@ -3882,7 +3938,7 @@ msgid "{left} of this cycle’s {total} days remain on {date}."
 msgstr "{date} रोजी या चक्राच्या {total} पैकी {left} दिवस बाकी आहेत."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:17
+#: src/copy/studio-steel-sizes.ts:18
 msgid "{legs, plural, one {# leg} other {# legs}}"
 msgstr "{legs, plural, one {# पाय} other {# पाय}}"
 
@@ -3892,7 +3948,7 @@ msgid "{legs, plural, one {# leg} other {# legs}}, {apart} apart"
 msgstr "{legs, plural, one {# पाय} other {# पाय}}, {apart} अंतरावर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:88
+#: src/copy/studio-steel.ts:90
 msgid "{legs} legs, {rafters} rafters"
 msgstr "{legs} पाय, {rafters} राफ्टर"
 
@@ -3912,7 +3968,7 @@ msgid "{length} E"
 msgstr "{length} पू"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:18
+#: src/copy/studio-steel-sizes.ts:27
 msgid "{length} free"
 msgstr "{length} मोकळी उंची"
 
@@ -3979,14 +4035,14 @@ msgid "{line} · valid for {days, plural, one {# day} other {# days}}"
 msgstr "{line} · {days, plural, one {# दिवस} other {# दिवस}} वैध"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:84
-msgid "{line}, and {count, plural, one {# more} other {# more}}"
-msgstr "{line}, आणि {count, plural, one {आणखी #} other {आणखी #}}"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:124
+#: src/copy/studio-steel-rows.ts:139
 msgid "{line}, changed by you"
 msgstr "{line}, तुम्ही बदलले"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-notes.ts:84
+msgid "{line}. {count, plural, one {# more place} other {# more places}} to check"
+msgstr "{line}. {count, plural, one {आणखी # जागा तपासा} other {आणखी # जागा तपासा}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-small.ts:11
@@ -4045,17 +4101,17 @@ msgid "{low} to {high}"
 msgstr "{low} ते {high}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:30
+#: src/copy/studio-steel-checked.ts:31
 msgid "{m} between two legs"
 msgstr "दोन पायांमध्ये {m}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:33
+#: src/copy/studio-steel-checked.ts:34
 msgid "{m} between two legs along a rafter"
 msgstr "राफ्टरवर दोन पायांमध्ये {m}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:32
+#: src/copy/studio-steel-checked.ts:33
 msgid "{m} of panels with no legs under them"
 msgstr "{m} पॅनेल ज्यांच्याखाली पाय नाही"
 
@@ -4246,7 +4302,7 @@ msgid "{metres}: hand rail {sides, select, both {both sides} one {on one side} o
 msgstr "{metres}: रेलिंग {sides, select, both {दोन्ही बाजूंना} one {एका बाजूला} other {त्याच्या टोकांना}}{toe, select, both {, टो बोर्ड दोन्ही बाजूंना} one {, एका बाजूला टो बोर्ड} other {}}, {posts, plural, one {# खांब} other {# खांब}}, {kg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:66
+#: src/copy/studio-steel-sizes.ts:87
 msgid "{min} to {max}"
 msgstr "{min} ते {max}"
 
@@ -4301,12 +4357,12 @@ msgid "{mover} moved it."
 msgstr "{mover} यांनी तो पुढे नेला."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:97
-msgid "{n, plural, one {a rail stands on # support} other {a rail stands on # supports}}"
-msgstr "{n, plural, one {एक रेल # आधारावर उभी आहे} other {एक रेल # आधारांवर उभी आहे}}"
+#: src/copy/studio-steel-said.ts:82
+msgid "{n, plural, one {a purlin you placed holds no panel} other {# purlins you placed hold no panel}}"
+msgstr "{n, plural, one {तुम्ही ठेवलेल्या एका पर्लिनवर एकही पॅनेल टेकत नाही} other {तुम्ही ठेवलेल्या # पर्लिनवर एकही पॅनेल टेकत नाही}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:58
+#: src/copy/studio-steel-kits.ts:59
 msgid "{n} {name}"
 msgstr "{n} {name}"
 
@@ -4493,7 +4549,7 @@ msgid "{name} already moved it to {stage}. Nothing changed twice."
 msgstr "{name} यांनी हे आधीच {stage} मध्ये नेले आहे. काहीही दोनदा बदलले नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:86
+#: src/copy/studio-steel.ts:88
 msgid "{name} and {count, plural, one {# more} other {# more}}"
 msgstr "{name} आणि {count, plural, one {आणखी #} other {आणखी #}}"
 
@@ -4855,7 +4911,7 @@ msgid "{name}: a payment was reversed"
 msgstr "{name}: एक पेमेंट परत केले"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:59
+#: src/copy/studio-steel-kits.ts:60
 msgid "{name}: not counted"
 msgstr "{name}: मोजले नाही"
 
@@ -5226,7 +5282,7 @@ msgid "{panels, plural, one {# panel} other {# panels}}"
 msgstr "{panels, plural, one {# पॅनेल} other {# पॅनेल}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:123
+#: src/copy/studio-steel-rows.ts:138
 msgid "{panels, plural, one {# panel} other {# panels}}, {holds}"
 msgstr "{panels, plural, one {# पॅनेल} other {# पॅनेल}}, {holds}"
 
@@ -5316,7 +5372,7 @@ msgid "{paper} · {points}pt · {column}px column · {lines} lines a page"
 msgstr "{paper} · {points}pt · {column}px स्तंभ · प्रत्येक पानावर {lines} ओळी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:35
+#: src/copy/studio-steel-said.ts:25
 msgid "{part, select, leg {legs} rafter {rafters} purlin {purlins} brace {braces} other {rails}}"
 msgstr "{part, select, leg {पाय} rafter {राफ्टर} purlin {पर्लिन} brace {ब्रेस} other {रेल}}"
 
@@ -5351,9 +5407,14 @@ msgid "{part} · part {position} of {count} · {amount} already in"
 msgstr "{part} · {count} पैकी भाग {position} · {amount} आले आहेत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:25
+#: src/copy/studio-steel-sizes.ts:30
 msgid "{part} {section}"
 msgstr "{part} {section}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:26
+msgid "{part} {section}, {length}"
+msgstr "{part} {section}, {length}"
 
 #. js-lingui-explicit-id
 #: src/copy/payment-messages.ts:24
@@ -5562,9 +5623,9 @@ msgid "{plans}"
 msgstr "{plans}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:106
-msgid "{points, plural, one {# clamp point has no rib in the panel’s range: these rows take rails} other {# clamp points have no rib in the panel’s range: these rows take rails}}"
-msgstr "{points, plural, one {# क्लॅम्प बिंदूला पॅनेलच्या मर्यादेत रिब नाही: या रांगांना रेल लागतात} other {# क्लॅम्प बिंदूंना पॅनेलच्या मर्यादेत रिब नाही: या रांगांना रेल लागतात}}"
+#: src/copy/studio-steel-said.ts:99
+msgid "{points, plural, one {# clamp point has no rib in the panel’s range: no steel here yet} other {# clamp points have no rib in the panel’s range: no steel here yet}}"
+msgstr "{points, plural, one {# क्लॅम्प बिंदूला पॅनेलच्या मर्यादेत रिब मिळाली नाही: इथे अजून स्टील नाही} other {# क्लॅम्प बिंदूंना पॅनेलच्या मर्यादेत रिब मिळाली नाही: इथे अजून स्टील नाही}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-spec.ts:28
@@ -5620,6 +5681,16 @@ msgstr "{of} पैकी {printing} पर्यायी विभाग छ�
 #: src/copy/proposal-defaults-words.ts:37
 msgid "{printing} of {of} pages print"
 msgstr "{of} पैकी {printing} पाने छापली जातात"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:23
+msgid "{rails, plural, one {# rail} other {# rails}}"
+msgstr "{rails, plural, one {# रेल} other {# रेल}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-sizes.ts:19
+msgid "{rails, plural, one {# rail} other {# rails}}, supports {apart} apart"
+msgstr "{rails, plural, one {# रेल} other {# रेल}}, आधार {apart} अंतरावर"
 
 #. js-lingui-explicit-id
 #: src/copy/usage-page.ts:51
@@ -5698,7 +5769,7 @@ msgid "{remainder}% too much"
 msgstr "{remainder}% जास्त"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:36
+#: src/copy/studio-steel-walk-shape.ts:37
 msgid "{rod} stands in this walkway. Move one of them."
 msgstr "{rod} या वॉकवेच्या मध्ये उभा आहे. दोघांपैकी एक हलवा."
 
@@ -5742,6 +5813,11 @@ msgstr "{roof} ची कडा"
 #: src/copy/studio-roof-tags.ts:35
 msgid "{roof} edge middle"
 msgstr "{roof} च्या कडेचा मध्य"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:28
+msgid "{roof} has no legs: it is not in this plan."
+msgstr "{roof} वर पाय नाहीत: ते या नकाशात नाही."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:160
@@ -5834,7 +5910,12 @@ msgid "{rows, plural, one {# row} other {# rows}} · {duplicates, plural, one {#
 msgstr "{rows, plural, one {# ओळ} other {# ओळी}} · {duplicates, plural, one {फोननुसार # दुबार} other {फोननुसार # दुबार}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:29
+#: src/copy/studio-steel-kits.ts:71
+msgid "{rows}: {count, plural, one {# leg stands on {thing}} other {# legs stand on {thing}}}"
+msgstr "{rows}: {count, plural, one {# पाय {thing} वर उभा आहे} other {# पाय {thing} वर उभे आहेत}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows-named.ts:13
 msgid "{rows}: {line}"
 msgstr "{rows}: {line}"
 
@@ -5874,7 +5955,7 @@ msgid "{section}, {count, plural, one {# bolt {bolt} at each leg} other {# bolts
 msgstr "{section}, {count, plural, one {प्रत्येक पायावर # बोल्ट {bolt}} other {प्रत्येक पायावर # बोल्ट {bolt}}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:53
+#: src/copy/studio-steel-sizes.ts:74
 msgid "{section}, {length}"
 msgstr "{section}, {length}"
 
@@ -5929,7 +6010,7 @@ msgid "{sharpness} · place not read"
 msgstr "{sharpness} · जागा वाचली नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:80
+#: src/copy/studio-steel-rows.ts:95
 msgid "{sheet, select, other {Feet}}"
 msgstr "{sheet, select, other {पायांखालचे आधार}}"
 
@@ -5974,7 +6055,7 @@ msgid "{size} · working out the energy…"
 msgstr "{size} · विजेचा हिशोब करत आहोत…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:19
+#: src/copy/studio-steel-sizes.ts:28
 msgid "{size} × {count}"
 msgstr "{size} × {count}"
 
@@ -6040,12 +6121,12 @@ msgid "{size}, about {kwh} kWh a year"
 msgstr "{size}, वर्षाला सुमारे {kwh} kWh"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:29
+#: src/copy/studio-steel-sizes.ts:34
 msgid "{size}: change it"
 msgstr "{size}: बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:30
+#: src/copy/studio-steel-sizes.ts:35
 msgid "{size}: show the part"
 msgstr "{size}: भाग दाखवा"
 
@@ -6232,7 +6313,7 @@ msgid "{tier} plan, {cycle}"
 msgstr "{tier} प्लॅन, {cycle}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:89
+#: src/copy/studio-steel-said.ts:79
 msgid "{tiers, plural, one {the purlins you placed were for {was} tiers; the row now has # tier} other {the purlins you placed were for {was} tiers; the row now has # tiers}}"
 msgstr "{tiers, plural, one {तुम्ही ठेवलेले पर्लिन {was} थरांसाठी होते; आता रांगेत # थर आहे} other {तुम्ही ठेवलेले पर्लिन {was} थरांसाठी होते; आता रांगेत # थर आहेत}}"
 
@@ -6712,7 +6793,7 @@ msgid "1 {unit} is"
 msgstr "1 {unit} म्हणजे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:149
+#: src/copy/studio-steel-rows.ts:164
 #: src/copy/studio-steel-sheets.ts:122
 msgid "1 in {n}"
 msgstr "{n} मध्ये 1"
@@ -6854,7 +6935,7 @@ msgid "A 100 mm bolt ends in the brick. Open one spot and measure, or use blocks
 msgstr "100 mm चा बोल्ट विटेतच संपतो. एक जागा उघडून मोजा, किंवा ब्लॉक वापरा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:29
+#: src/copy/studio-steel-checked.ts:30
 msgid "a bar {m} over the floor, under a hatch’s lid as it opens"
 msgstr "फरशीवर {m} उंच एक बार, उघडणाऱ्या झाकणाच्या आड"
 
@@ -6864,7 +6945,7 @@ msgid "A bar is {length}"
 msgstr "एक बार {length} असतो"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:28
+#: src/copy/studio-steel-checked.ts:29
 msgid "a bar stands over a skylight or a hatch"
 msgstr "एक बार झरोका किंवा झाकणावर आहे"
 
@@ -6914,7 +6995,7 @@ msgid "A brick parapet takes no pull"
 msgstr "विटांचा कठडा ओढ सहन करत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:64
+#: src/copy/studio-steel-walk-shape.ts:72
 msgid "A bridge"
 msgstr "एक पूल"
 
@@ -6924,12 +7005,12 @@ msgid "A building on the scan"
 msgstr "स्कॅनवरील एक इमारत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:110
+#: src/copy/studio-steel-said.ts:103
 msgid "a cable line would cross a drain"
 msgstr "एक केबल लाइन नालीला ओलांडेल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:109
+#: src/copy/studio-steel-said.ts:102
 msgid "a cable line would cross a hatch or a skylight"
 msgstr "एक केबल लाइन झाकण किंवा झरोका ओलांडेल"
 
@@ -6944,7 +7025,7 @@ msgid "A call task for the lead’s owner, due when you say."
 msgstr "लीडच्या जबाबदार व्यक्तीसाठी कॉलचे काम, तुम्ही सांगाल त्या वेळी."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:111
+#: src/copy/studio-steel-rows.ts:126
 msgid "A cap cast on the column stub, its J-bolts in it. An engineer checks the stub’s bars."
 msgstr "कॉलम स्टबवर ओतलेली कॅप, तिच्यात तिचे जे-बोल्ट. स्टबच्या सळ्या इंजिनिअर तपासतात."
 
@@ -7009,7 +7090,7 @@ msgid "A company name is needed — it goes on every proposal you send."
 msgstr "कंपनीचे नाव आवश्यक आहे — ते तुम्ही पाठवलेल्या प्रत्येक प्रस्तावावर जाते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:52
+#: src/copy/studio-steel-said.ts:42
 msgid "a concrete vault: no sheet holds a short rail"
 msgstr "काँक्रीटचे कमानी छत: कोणताही पत्रा लहान रेल धरत नाही"
 
@@ -7029,7 +7110,7 @@ msgid "A courtesy, not the proof: the customer’s page already shows the accept
 msgstr "हे सौजन्य आहे, पुरावा नाही: ग्राहकाच्या पेजवर स्वीकृती आधीच दिसते. तुम्ही चॅट निवडून पाठवा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:51
+#: src/copy/studio-steel-said.ts:41
 msgid "a curved roof: short rails on crest brackets"
 msgstr "वक्र छत: क्रेस्ट ब्रॅकेटवर लहान रेल"
 
@@ -7065,7 +7146,7 @@ msgid "A draft. An engineer must check it and sign."
 msgstr "हा मसुदा आहे. इंजिनिअरने तो तपासून सही करायला हवी."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:85
+#: src/copy/studio-steel-kits.ts:86
 msgid "a drain"
 msgstr "एक नाली"
 
@@ -7080,7 +7161,7 @@ msgid "A factory, chemical or power plant within 1 km: {said}"
 msgstr "1 km च्या आत कारखाना, रसायन किंवा वीज प्रकल्प: {said}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:29
+#: src/copy/studio-steel-walk-shape.ts:30
 msgid "A fall of {fall} here. Check your country's rule."
 msgstr "इथे {fall} उंची आहे. तुमच्या देशाचा नियम तपासा."
 
@@ -7155,12 +7236,12 @@ msgid "A hanger bolt is set only into a solid board or concrete."
 msgstr "हँगर बोल्ट फक्त भक्कम बोर्ड किंवा काँक्रीटमध्येच बसवला जातो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:46
+#: src/copy/studio-steel-checked.ts:47
 msgid "A hatch’s lid swings up clear of the steel"
 msgstr "झाकण स्टीलला न लागता वर उघडते"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:83
+#: src/copy/studio-steel-said.ts:73
 msgid "a heat gap is due along the row"
 msgstr "रांगेत उष्णतेची फट हवी"
 
@@ -7190,12 +7271,12 @@ msgid "A hybrid system stores power in a battery."
 msgstr "हायब्रिड सिस्टम वीज बॅटरीत साठवते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:92
+#: src/copy/studio-steel-said.ts:86
 msgid "a joint you placed was too near a bar’s end"
 msgstr "तुम्ही ठेवलेला सांधा बारच्या टोकाच्या फार जवळ होता"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:63
+#: src/copy/studio-steel-walk-shape.ts:71
 msgid "A ladder"
 msgstr "एक शिडी"
 
@@ -7217,12 +7298,12 @@ msgid "A lead outside your list"
 msgstr "तुमच्या यादीबाहेरची लीड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:36
+#: src/copy/studio-steel-checked.ts:37
 msgid "a leg {m} long"
 msgstr "{m} लांब एक पाय"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:82
+#: src/copy/studio-steel-said.ts:72
 msgid "a leg stands beside a column stub, not on it"
 msgstr "एक पाय कॉलम स्टबच्या शेजारी उभा आहे, त्यावर नाही"
 
@@ -7239,12 +7320,12 @@ msgid "A length is at most {length}."
 msgstr "लांबी जास्तीत जास्त {length} असावी."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:101
+#: src/copy/studio-steel-notes.ts:105
 msgid "a length, an area or a height"
 msgstr "लांबी, क्षेत्रफळ किंवा उंची"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:86
+#: src/copy/studio-steel-said.ts:76
 msgid "a line of legs you placed no longer stands under the panels"
 msgstr "तुम्ही ठेवलेली पायांची एक ओळ आता पॅनेलखाली नाही"
 
@@ -7440,12 +7521,12 @@ msgid "A photo helps teammates recognise you."
 msgstr "फोटोमुळे सहकारी तुम्हाला ओळखतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:37
+#: src/copy/studio-steel-checked.ts:38
 msgid "a piece {m} long"
 msgstr "{m} लांब एक तुकडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:90
+#: src/copy/studio-steel-kits.ts:91
 msgid "a place kept free of panels"
 msgstr "पॅनेलशिवाय मोकळी ठेवलेली एक जागा"
 
@@ -7510,27 +7591,37 @@ msgid "A rail beside it."
 msgstr "त्याच्या शेजारी रेलिंग."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:64
-msgid "A rail needs two at least: add a purlin, or move the row."
-msgstr "एका रेलला किमान दोन हवेत: एक पर्लिन जोडा, किंवा रांग सरकवा."
+#: src/copy/studio-steel-said.ts:92
+msgid "a rail meets nothing to stand on, so it is not made"
+msgstr "एका रेलला उभे राहायला काही मिळत नाही, म्हणून ती बनवली नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:44
+#: src/copy/studio-steel-said-why.ts:66
+msgid "A rail needs two supports at least: move the row in Panels, or use another frame."
+msgstr "एका रेलला किमान दोन आधार लागतात: पॅनेलमध्ये रांग सरकवा, किंवा दुसरी फ्रेम वापरा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said.ts:91
+msgid "a rail stands on one support only"
+msgstr "एक रेल फक्त एका आधारावर उभी आहे"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-checked.ts:45
 msgid "A rail stands on two supports at least"
 msgstr "एक रेल किमान दोन आधारांवर उभी राहते"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:91
+#: src/copy/studio-steel-kits.ts:92
 msgid "a rail, a lifeline or an LA"
 msgstr "एक रेलिंग, एक लाइफलाइन किंवा एक LA"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:105
+#: src/copy/studio-steel-said.ts:98
 msgid "a rail’s end hangs {m} past its last support"
 msgstr "एका रेलचे टोक शेवटच्या आधारापलीकडे {m} लोंबते"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:108
+#: src/copy/studio-steel-rows.ts:123
 msgid "A raised block on the slab, {above} over the soil, the plate in the dry. No bolt goes through the garden’s waterproofing."
 msgstr "स्लॅबवर उंच ब्लॉक, मातीच्या {above} वर, प्लेट कोरड्यात. बागेच्या वॉटरप्रूफिंगमधून एकही बोल्ट जात नाही."
 
@@ -7636,12 +7727,12 @@ msgid "a row"
 msgstr "एक रांग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:93
+#: src/copy/studio-steel-said.ts:87
 msgid "a row joined to it has a frame of its own"
 msgstr "तिला जोडलेल्या रांगेची स्वतःची फ्रेम आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:94
+#: src/copy/studio-steel-said.ts:88
 msgid "a row joined to it has changes of its own"
 msgstr "तिला जोडलेल्या रांगेत स्वतःचे बदल आहेत"
 
@@ -7696,7 +7787,7 @@ msgid "A shorter bolt: your engineer decides."
 msgstr "लहान बोल्ट: तुमचे इंजिनिअर ठरवतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:65
+#: src/copy/studio-steel-said.ts:55
 msgid "a side of the roof gets no steel from this frame"
 msgstr "या फ्रेममधून छताच्या एका बाजूला स्टील मिळत नाही"
 
@@ -7716,12 +7807,12 @@ msgid "A skipped stage moves its tranche to the next one."
 msgstr "वगळलेल्या टप्प्याचा हप्ता पुढच्या टप्प्यावर जातो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:86
+#: src/copy/studio-steel-kits.ts:87
 msgid "a skylight or a hatch"
 msgstr "एक झरोका किंवा झाकण"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:88
+#: src/copy/studio-steel-kits.ts:89
 msgid "a slab joint"
 msgstr "स्लॅबचा एक जोड"
 
@@ -7756,7 +7847,7 @@ msgid "A start from the facts. Plain blocks are one tap away."
 msgstr "ही तथ्यांवरून सुरुवात आहे. साधे ब्लॉक एका टॅपवर आहेत."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:61
+#: src/copy/studio-steel-walk-shape.ts:69
 msgid "A step"
 msgstr "एक पायरी"
 
@@ -7791,7 +7882,7 @@ msgid "A thicker cable loses less, and so does a nearer inverter"
 msgstr "जाड केबलमध्ये तोटा कमी होतो, आणि जवळच्या इन्व्हर्टरमुळेही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:92
+#: src/copy/studio-steel-kits.ts:93
 msgid "a thing on the roof"
 msgstr "छतावरची एखादी गोष्ट"
 
@@ -7801,7 +7892,7 @@ msgid "A thing stands where it would go. Your engineer looks at it."
 msgstr "जिथे हा यायचा तिथे एखादी वस्तू आहे. तुमचे इंजिनिअर ते पाहतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:88
+#: src/copy/studio-steel-said.ts:78
 msgid "a tier of panels lies on fewer than two purlins"
 msgstr "पॅनेलचा एक थर दोनपेक्षा कमी पर्लिनवर आहे"
 
@@ -7851,7 +7942,7 @@ msgid "A wait is already open. End it first."
 msgstr "एक प्रतीक्षा आधीच सुरू आहे. आधी ती संपवा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:89
+#: src/copy/studio-steel-kits.ts:90
 msgid "a walkway"
 msgstr "एक वॉकवे"
 
@@ -8351,7 +8442,7 @@ msgid "Add a leg"
 msgstr "पाय जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:25
+#: src/copy/studio-steel-kits.ts:26
 msgid "Add a maker"
 msgstr "निर्माता जोडा"
 
@@ -8423,7 +8514,7 @@ msgstr "पर्लिन जोडा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:22
-#: src/copy/studio-steel-walks.ts:147
+#: src/copy/studio-steel-walks.ts:148
 msgid "Add a rail"
 msgstr "रेलिंग लावा"
 
@@ -8443,7 +8534,7 @@ msgid "Add a step"
 msgstr "टप्पा जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:67
+#: src/copy/studio-steel-said-why.ts:72
 msgid "Add a support between them, or a rail that spans it: your engineer decides."
 msgstr "मध्ये एक आधार जोडा, किंवा हे अंतर पार करणारी रेल: तुमचे इंजिनिअर ठरवतात."
 
@@ -8506,7 +8597,7 @@ msgid "Add another inverter"
 msgstr "दुसरा इन्व्हर्टर जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:44
+#: src/copy/studio-steel-kits.ts:45
 msgid "Add another part"
 msgstr "आणखी एक भाग जोडा"
 
@@ -8526,7 +8617,7 @@ msgid "Add company catalog products inline while designing or writing a proposal
 msgstr "डिझाइन किंवा प्रस्ताव करताना कंपनी कॅटलॉगमध्ये प्रॉडक्ट जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:55
+#: src/copy/studio-steel-walk-shape.ts:63
 msgid "Add corner"
 msgstr "कोपरा जोडा"
 
@@ -8704,7 +8795,7 @@ msgid "Add your bank details in Settings → Business profile."
 msgstr "सेटिंग्ज → व्यवसाय प्रोफाइल मध्ये तुमचे बँक तपशील जोडा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:49
+#: src/copy/studio-steel-kits.ts:50
 msgid "Add your cable frame’s maker first"
 msgstr "आधी तुमच्या केबल फ्रेमचा निर्माता जोडा"
 
@@ -8714,7 +8805,7 @@ msgid "Add your first rate"
 msgstr "तुमचा पहिला दर जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:50
+#: src/copy/studio-steel-kits.ts:51
 msgid "Add your in-roof kit’s maker first"
 msgstr "आधी तुमच्या इन-रूफ किटचा निर्माता जोडा"
 
@@ -8926,7 +9017,7 @@ msgid "All {panels} panels lie within {reach} of these walkways or the floor (a 
 msgstr "सर्व {panels} पॅनेल या वॉकवेपासून किंवा जमिनीपासून {reach} च्या आत आहेत (सुरुवातीचे मूल्य). तुमचे इंजिनिअर प्रत्येक भाग पाहतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:125
+#: src/copy/studio-steel-rows.ts:140
 msgid "All automatic…"
 msgstr "सर्व आपोआप…"
 
@@ -9032,7 +9123,7 @@ msgid "All rows: {count, number}"
 msgstr "सर्व रांगा: {count, number}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:119
+#: src/copy/studio-steel-rows.ts:134
 msgid "All steel"
 msgstr "सर्व स्टील"
 
@@ -9173,22 +9264,22 @@ msgid "an anchor"
 msgstr "एक अँकर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:57
+#: src/copy/studio-steel-checked.ts:58
 msgid "An anchor keeps at least {most} from the slab’s edge"
 msgstr "अँकर स्लॅबच्या कडेपासून किमान {most} दूर राहतो"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:56
+#: src/copy/studio-steel-checked.ts:57
 msgid "An anchor reaches at most {most} into this slab"
 msgstr "अँकर या स्लॅबमध्ये जास्तीत जास्त {most} पर्यंत जातो"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:39
+#: src/copy/studio-steel-checked.ts:40
 msgid "an anchor stands {m} from the slab’s edge"
 msgstr "एक अँकर स्लॅबच्या कडेपासून {m} वर आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:81
+#: src/copy/studio-steel-said.ts:71
 msgid "an anchor stands {mm} from the slab’s edge, nearer than {least}"
 msgstr "एक अँकर स्लॅबच्या कडेपासून {mm} वर आहे, {least} पेक्षा जवळ"
 
@@ -9208,7 +9299,7 @@ msgid "An easier payment plan"
 msgstr "सोपी पेमेंट योजना"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:87
+#: src/copy/studio-steel-kits.ts:88
 msgid "an edge"
 msgstr "एक कडा"
 
@@ -9223,13 +9314,13 @@ msgid "An engineer draws a frame this tall."
 msgstr "इतकी उंच फ्रेम इंजिनिअर आखतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:62
+#: src/copy/studio-steel-kits.ts:63
 #: src/copy/studio-steel-roofs.ts:54
 msgid "An engineer draws it"
 msgstr "हे इंजिनिअर आखतात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:55
+#: src/copy/studio-steel-said.ts:45
 msgid "an engineer draws the frame"
 msgstr "फ्रेम इंजिनिअर आखतात"
 
@@ -9304,12 +9395,12 @@ msgid "An off-grid system needs a battery"
 msgstr "ऑफ-ग्रिड सिस्टमला बॅटरी आवश्यक आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:53
+#: src/copy/studio-steel-rows.ts:68
 msgid "Anchor into the floor"
 msgstr "फरशीत अँकर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:32
+#: src/copy/studio-steel-kits.ts:33
 msgid "Anchors apart, mm"
 msgstr "अँकरमधील अंतर, mm"
 
@@ -9903,7 +9994,7 @@ msgid "At a limit"
 msgstr "मर्यादेवर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:170
+#: src/copy/studio-steel-views.ts:210
 msgid "at eye height"
 msgstr "डोळ्यांच्या उंचीवरून"
 
@@ -10013,7 +10104,7 @@ msgid "Back from snooze"
 msgstr "स्नूझमधून परत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:36
+#: src/copy/studio-steel-sizes.ts:57
 msgid "Back leg"
 msgstr "मागचा पाय"
 
@@ -10029,7 +10120,7 @@ msgstr "{name} यांच्या लीडवर परत"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-canvas.ts:67
-#: src/copy/studio-steel.ts:115
+#: src/copy/studio-steel.ts:117
 msgid "Back to {step}"
 msgstr "{step} वर परत"
 
@@ -10055,7 +10146,7 @@ msgstr "भूमिका देण्याकडे परत"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-site.ts:37
-#: src/copy/studio-steel-sizes.ts:67
+#: src/copy/studio-steel-sizes.ts:88
 msgid "Back to automatic"
 msgstr "पुन्हा आपोआप"
 
@@ -10079,7 +10170,7 @@ msgstr "लीड्सवर परत"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-cut.ts:38
-#: src/copy/studio-steel-roofs.ts:177
+#: src/copy/studio-steel-roofs.ts:176
 msgid "Back to Panels"
 msgstr "पॅनेलकडे परत"
 
@@ -10110,7 +10201,7 @@ msgid "Back to the first types"
 msgstr "पहिल्या प्रकारांकडे परत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:68
+#: src/copy/studio-steel-rows.ts:83
 msgid "Back to the joint’s bolts"
 msgstr "सांध्याच्या बोल्टकडे परत"
 
@@ -10224,7 +10315,7 @@ msgid "Bars to tie the blocks"
 msgstr "ब्लॉक बांधण्याचे बार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:27
+#: src/copy/studio-steel-views.ts:37
 msgid "Base rails"
 msgstr "बेस रेल"
 
@@ -10324,6 +10415,7 @@ msgstr "बॅटरी: AC केबल {size}, {percent} तोटा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:75
+#: src/copy/studio-steel-views.ts:52
 msgid "Beams"
 msgstr "बीम"
 
@@ -10343,9 +10435,9 @@ msgid "beams not counted"
 msgstr "बीम मोजले नाहीत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:110
-msgid "Beams: an engineer sizes them. Posts stand over the slab’s beams, inside the parapet."
-msgstr "बीम: त्यांचा आकार इंजिनिअर ठरवतात. खांब स्लॅबच्या बीमवर, कठड्याच्या आत उभे असतात."
+#: src/copy/studio-steel-kits.ts:111
+msgid "Beams: an engineer sizes them. Posts must stand over the slab’s beams, inside the parapet."
+msgstr "बीम: त्यांचा आकार इंजिनिअर ठरवतात. खांब स्लॅबच्या बीमवर, कठड्याच्या आतच उभे असले पाहिजेत."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:98
@@ -10583,7 +10675,7 @@ msgid "Blank"
 msgstr "रिकामे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:26
+#: src/copy/studio-steel-sizes.ts:31
 msgid "Block {size}, its own {kg}"
 msgstr "ब्लॉक {size}, स्वतःचे वजन {kg}"
 
@@ -10604,8 +10696,8 @@ msgstr "ब्लॉक"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:114
-#: src/copy/studio-steel-rows.ts:81
-#: src/copy/studio-steel-views.ts:25
+#: src/copy/studio-steel-rows.ts:96
+#: src/copy/studio-steel-views.ts:35
 msgid "Blocks"
 msgstr "ब्लॉक"
 
@@ -10640,19 +10732,29 @@ msgid "Bold"
 msgstr "ठळक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:45
+#: src/copy/studio-steel-views.ts:66
 msgid "Bolt a cleat plate to the top of each leg, then each rafter to its legs’ plates. Finger tight now."
 msgstr "प्रत्येक पायाच्या वर एक क्लीट प्लेट बोल्ट करा, मग प्रत्येक राफ्टर त्याच्या पायांच्या प्लेटना. आत्ता हाताने घट्ट करा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:49
+#: src/copy/studio-steel-views.ts:69
+msgid "Bolt each rafter to its legs. Finger tight now."
+msgstr "प्रत्येक राफ्टर त्याच्या पायांना बोल्ट करा. आत्ता हाताने घट्ट करा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:75
 msgid "Bolt each rail to its feet, straight along the row."
 msgstr "प्रत्येक रेल तिच्या आधारांना बोल्ट करा, ओळीच्या बाजूने सरळ."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:50
+#: src/copy/studio-steel-views.ts:79
 msgid "Bolt the braces. Measure both diagonals of each row: they must be the same."
 msgstr "ब्रेस बोल्ट करा. प्रत्येक रांगेचे दोन्ही कर्ण मोजा: ते सारखे हवेत."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:74
+msgid "Bolt the lower rails to their feet."
+msgstr "खालच्या रेल त्यांच्या फुटांना बोल्ट करा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:27
@@ -10675,7 +10777,7 @@ msgid "bolts"
 msgstr "बोल्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:83
+#: src/copy/studio-steel-rows.ts:98
 msgid "Bolts"
 msgstr "बोल्ट"
 
@@ -10700,7 +10802,7 @@ msgid "Bolts in a slab whose thickness is not given"
 msgstr "जाडी न सांगितलेल्या स्लॅबमध्ये बोल्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:57
+#: src/copy/studio-steel-rows.ts:72
 msgid "Bolts of this joint"
 msgstr "या सांध्याचे बोल्ट"
 
@@ -10805,7 +10907,7 @@ msgid "Box"
 msgstr "बॉक्स"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:49
+#: src/copy/studio-steel-rows.ts:64
 msgid "Brace to leg"
 msgstr "ब्रेस ते पाय"
 
@@ -10816,8 +10918,8 @@ msgstr "ब्रेस"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:74
-#: src/copy/studio-steel-rows.ts:27
-#: src/copy/studio-steel-views.ts:32
+#: src/copy/studio-steel-rows.ts:42
+#: src/copy/studio-steel-views.ts:44
 msgid "Braces"
 msgstr "ब्रेस"
 
@@ -10838,7 +10940,7 @@ msgid "Brackets on the legs"
 msgstr "पायांवर ब्रॅकेट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:173
+#: src/copy/studio-steel-roofs.ts:172
 msgid "Brackets on the ribs"
 msgstr "रिबवर ब्रॅकेट"
 
@@ -11093,7 +11195,7 @@ msgid "Cable clips"
 msgstr "केबल क्लिप"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:18
+#: src/copy/studio-steel-kits.ts:19
 msgid "Cable frame"
 msgstr "केबल फ्रेम"
 
@@ -11101,6 +11203,11 @@ msgstr "केबल फ्रेम"
 #: src/copy/studio-wiring-number.ts:9
 msgid "Cable inside the room"
 msgstr "खोलीतली केबल"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:41
+msgid "Cable lines"
+msgstr "केबल लाइन"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:101
@@ -11175,7 +11282,7 @@ msgid "Cables or hollows in it"
 msgstr "यात केबल किंवा पोकळ्या"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:95
+#: src/copy/studio-steel-rows.ts:110
 msgid "Cables or hollows in it?"
 msgstr "यात केबल किंवा पोकळी?"
 
@@ -11466,7 +11573,7 @@ msgid "Capture site surveys"
 msgstr "साइट सर्व्हे करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:131
+#: src/copy/studio-steel-views.ts:171
 msgid "Cast the blocks. Wait {days, plural, one {# day} other {# days}} before any steel stands on them."
 msgstr "ब्लॉक ओता. त्यांवर कोणतेही स्टील उभे करण्याआधी {days, plural, one {# दिवस} other {# दिवस}} थांबा."
 
@@ -11567,14 +11674,14 @@ msgstr "प्रमाणन योजना"
 #: src/copy/studio-length.ts:27
 #: src/copy/studio-panels-card.ts:71
 #: src/copy/studio-panels-change.ts:17
-#: src/copy/studio-steel-notes.ts:97
+#: src/copy/studio-steel-notes.ts:101
 #: src/copy/studio-steel-walks.ts:112
 #: src/copy/studio-wiring-boxes.ts:13
 msgid "Change"
 msgstr "बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:69
+#: src/copy/studio-steel-rows.ts:84
 msgid "Change {bolt}"
 msgstr "{bolt} बदला"
 
@@ -11700,7 +11807,7 @@ msgid "Change the edge gap"
 msgstr "कडेचे अंतर बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:92
+#: src/copy/studio-steel-notes.ts:94
 msgid "Change the feet"
 msgstr "आधार बदला"
 
@@ -11742,12 +11849,12 @@ msgstr "किंमत यादी बदला"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:72
-#: src/copy/studio-steel-roofs.ts:176
+#: src/copy/studio-steel-roofs.ts:175
 msgid "Change the roof type"
 msgstr "छताचा प्रकार बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:107
+#: src/copy/studio-steel.ts:109
 msgid "Change the steel"
 msgstr "स्टील बदला"
 
@@ -11762,7 +11869,7 @@ msgid "Change the way"
 msgstr "वाट बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:134
+#: src/copy/studio-steel-rows.ts:149
 msgid "Change them"
 msgstr "हे बदला"
 
@@ -12045,7 +12152,7 @@ msgid "Choose a file or drop one here"
 msgstr "फाइल निवडा किंवा येथे टाका"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:91
+#: src/copy/studio-steel-notes.ts:93
 msgid "Choose a frame"
 msgstr "फ्रेम निवडा"
 
@@ -12102,12 +12209,12 @@ msgid "Choose another file"
 msgstr "दुसरी फाइल निवडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:90
+#: src/copy/studio-steel.ts:92
 msgid "Choose another steel: {name}"
 msgstr "दुसरे स्टील निवडा: {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:113
+#: src/copy/studio-steel.ts:115
 msgid "Choose steel"
 msgstr "स्टील निवडा"
 
@@ -12218,18 +12325,18 @@ msgid "clamp place"
 msgstr "क्लॅम्पची जागा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:50
+#: src/copy/studio-steel-rows.ts:65
 msgid "Clamp to purlin"
 msgstr "क्लॅम्प ते पर्लिन"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:28
+#: src/copy/studio-steel-sizes.ts:33
 msgid "Clamp, {bolt}"
 msgstr "क्लॅम्प, {bolt}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:114
-#: src/copy/studio-steel-views.ts:33
+#: src/copy/studio-steel-views.ts:46
 msgid "Clamps"
 msgstr "क्लॅम्प"
 
@@ -12337,7 +12444,7 @@ msgid "Clear them to see every lead again."
 msgstr "सर्व लीड्स पुन्हा पाहण्यासाठी ते काढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:48
+#: src/copy/studio-steel-rows.ts:63
 msgid "Cleat angle, rafter to purlin"
 msgstr "क्लीट अँगल, राफ्टर ते पर्लिन"
 
@@ -12347,7 +12454,7 @@ msgid "Cleat angles"
 msgstr "क्लीट अँगल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:47
+#: src/copy/studio-steel-rows.ts:62
 msgid "Cleat plate, leg to rafter"
 msgstr "क्लीट प्लेट, पाय ते राफ्टर"
 
@@ -12494,7 +12601,7 @@ msgid "Close the weather"
 msgstr "हवामान बंद करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:63
+#: src/copy/studio-steel-kits.ts:64
 msgid "Close them up in Panels"
 msgstr "त्यांना पॅनेलमध्ये जवळ आणा"
 
@@ -13189,7 +13296,7 @@ msgid "Could not get the price"
 msgstr "दर मिळाला नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:48
+#: src/copy/studio-steel-kits.ts:49
 msgid "Could not keep it. Try again."
 msgstr "हे ठेवता आले नाही. पुन्हा प्रयत्न करा."
 
@@ -13204,7 +13311,7 @@ msgid "Could not load the weather"
 msgstr "हवामान लोड झाले नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:102
+#: src/copy/studio-steel.ts:104
 msgid "Could not make the steel"
 msgstr "स्टील बनवता आले नाही"
 
@@ -14614,8 +14721,8 @@ msgstr "झाले"
 #: src/copy/studio-panels-safety.ts:16
 #: src/copy/studio-panels.ts:71
 #: src/copy/studio-steel-frames.ts:84
-#: src/copy/studio-steel-sizes.ts:69
-#: src/copy/studio-steel.ts:97
+#: src/copy/studio-steel-sizes.ts:90
+#: src/copy/studio-steel.ts:99
 msgid "Done"
 msgstr "झाले"
 
@@ -15052,12 +15159,12 @@ msgid "Each lead keeps its stage and owner."
 msgstr "प्रत्येक लीडचा टप्पा आणि जबाबदार तसाच राहतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:75
+#: src/copy/studio-steel-views.ts:109
 msgid "Each leg comes with its base plate welded on: {weld}."
 msgstr "प्रत्येक पाय त्याच्या बेस प्लेटसह वेल्ड होऊन येतो: {weld}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:138
+#: src/copy/studio-steel-views.ts:178
 msgid "Each leg’s height rests on the clamp of the bolts in its slots alone: a plate washer under each nut, each bolt tightened to the table’s value."
 msgstr "प्रत्येक पायाची उंची फक्त त्याच्या स्लॉटमधील बोल्टच्या पकडीवर टिकते: प्रत्येक नटखाली एक प्लेट वॉशर, प्रत्येक बोल्ट तक्त्यातील मूल्यापर्यंत घट्ट केलेला."
 
@@ -15102,7 +15209,7 @@ msgid "Each row goes on that lead’s timeline as a new enquiry. Its owner is to
 msgstr "प्रत्येक ओळ त्या लीडच्या टाइमलाइनवर नवी चौकशी म्हणून जाते. तिच्या मालकाला कळवले जाते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:65
+#: src/copy/studio-steel-said-why.ts:70
 msgid "Each side’s rails stop at its own edge."
 msgstr "प्रत्येक बाजूची रेल स्वतःच्या कडेला थांबते."
 
@@ -15674,7 +15781,7 @@ msgid "Events this cycle"
 msgstr "या चक्रातील घटना"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:30
+#: src/copy/studio-steel-rows.ts:45
 msgid "Every bay"
 msgstr "प्रत्येक बे"
 
@@ -15689,7 +15796,7 @@ msgid "Every change is recorded under your name — roles before and after."
 msgstr "प्रत्येक बदल तुमच्या नावाने नोंदवला जातो — आधीच्या आणि नंतरच्या भूमिका."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:124
+#: src/copy/studio-steel-kits.ts:132
 msgid "Every clamp point has a rib in the panel’s range."
 msgstr "प्रत्येक क्लॅम्प बिंदूला पॅनलच्या मर्यादेत रिब मिळाली आहे."
 
@@ -15775,7 +15882,7 @@ msgid "Every panel is in reach. Draw your own if you want one."
 msgstr "प्रत्येक पॅनेल आवाक्यात आहे. हवा असल्यास तुमचा स्वतःचा काढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:49
+#: src/copy/studio-steel-checked.ts:50
 msgid "Every panel stands over a line of legs"
 msgstr "प्रत्येक पॅनेल पायांच्या एका ओळीवर असते"
 
@@ -15855,7 +15962,7 @@ msgid "Every step is done."
 msgstr "सर्व टप्पे पूर्ण झाले."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:29
+#: src/copy/studio-steel-rows.ts:44
 msgid "Every third bay"
 msgstr "प्रत्येक तिसरा बे"
 
@@ -16084,7 +16191,7 @@ msgid "Fall"
 msgstr "उतार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:131
+#: src/copy/studio-steel-kits.ts:139
 msgid "fall, drains, joints, paint"
 msgstr "उतार, नाल्या, जोड, रंग"
 
@@ -16126,12 +16233,12 @@ msgid "Feet and blocks"
 msgstr "आधार आणि ब्लॉक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:70
+#: src/copy/studio-steel-sizes.ts:91
 msgid "Feet mark"
 msgstr "फूटचे चिन्ह"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:26
+#: src/copy/studio-steel-views.ts:36
 msgid "Feet on the roof"
 msgstr "छतावरचे आधार"
 
@@ -16146,7 +16253,7 @@ msgid "Fewer legs"
 msgstr "कमी पाय"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:36
+#: src/copy/studio-steel-rows.ts:51
 msgid "Fewer purlins"
 msgstr "कमी पर्लिन"
 
@@ -16368,7 +16475,7 @@ msgid "First cycle"
 msgstr "पहिले चक्र"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:15
+#: src/copy/studio-steel-walk-shape.ts:16
 msgid "first end"
 msgstr "पहिल्या टोकाला"
 
@@ -16398,24 +16505,29 @@ msgid "First: the most days late on your list"
 msgstr "आधी: तुमच्या यादीत सर्वात जास्त दिवस उशीर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:135
+#: src/copy/studio-steel-said-why.ts:78
+msgid "Fit the rows to the ribs, or use rails."
+msgstr "रांगा रिबवर बसवा, किंवा रेल वापरा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-kits.ts:143
 msgid "fit them to the ribs"
 msgstr "त्यांना रिबवर बसवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:126
+#: src/copy/studio-steel-kits.ts:134
 msgid "Fit to the ribs"
 msgstr "रिबवर बसवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:73
-msgid "Fit to the ribs, under More, slides the rows with your yes."
-msgstr "आणखीमधील \"रिबवर बसवा\" तुमच्या होकाराने रांगा सरकवते."
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:42
+#: src/copy/studio-steel-views.ts:62
 msgid "Fix each foot to the roof at its mark."
 msgstr "प्रत्येक आधार छतावर त्याच्या खुणेवर बसवा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:63
+msgid "Fix each short rail at its mark, across the ribs."
+msgstr "प्रत्येक लहान रेल तिच्या खुणेवर, रिबच्या आडवी बसवा."
 
 #. js-lingui-explicit-id
 #: src/copy/finding-list.ts:34
@@ -16436,6 +16548,11 @@ msgstr "यावर पॅनेल असे बसवा जसे"
 #: src/copy/catalog-import.ts:108
 msgid "Fix the {count, plural, one {# row} other {# rows}}"
 msgstr "{count, plural, one {# ओळ} other {# ओळी}} दुरुस्त करा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:82
+msgid "Fix the trays and their edge flashings, as their maker says."
+msgstr "ट्रे आणि त्यांची कडेची फ्लॅशिंग मेकर सांगतो तशी बसवा."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:86
@@ -16552,7 +16669,7 @@ msgid "For business sites, with voice minutes included."
 msgstr "व्यावसायिक साइटसाठी, व्हॉइस मिनिटे समाविष्ट."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:41
+#: src/copy/studio-steel-kits.ts:42
 msgid "For each"
 msgstr "प्रत्येकासाठी"
 
@@ -16583,7 +16700,7 @@ msgid "For the engineer"
 msgstr "इंजिनिअरसाठी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:85
+#: src/copy/studio-steel-notes.ts:87
 msgid "For the engineer names each one, orange on the steel."
 msgstr "\"इंजिनिअरसाठी\" प्रत्येकाचे नाव सांगते, स्टीलवर केशरी."
 
@@ -16701,7 +16818,7 @@ msgid "From {kw} it must be 3-phase here"
 msgstr "इथे {kw} पासून 3-फेज हवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:65
+#: src/copy/studio-steel-sizes.ts:86
 msgid "From {min} to {max}. Enter sets it, Esc takes it back."
 msgstr "{min} ते {max}. Enter ने लागू, Esc ने परत."
 
@@ -16756,7 +16873,7 @@ msgid "From {way}"
 msgstr "{way} कडून"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:52
+#: src/copy/studio-steel-kits.ts:53
 msgid "From a maker your company typed"
 msgstr "तुमच्या कंपनीने नोंदवलेल्या निर्मात्याकडून"
 
@@ -16839,7 +16956,7 @@ msgid "From the link named {label}. Call to confirm, then mark the deal won."
 msgstr "‘{label}’ नावाच्या लिंकवरून. खात्रीसाठी कॉल करा, मग डील जिंकली म्हणून नोंदवा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:26
+#: src/copy/studio-steel-kits.ts:27
 msgid "From the maker’s own sheet."
 msgstr "निर्मात्याच्या स्वतःच्या शीटवरून."
 
@@ -16916,12 +17033,12 @@ msgid "From your signup"
 msgstr "तुमच्या साइनअपमधून"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:34
+#: src/copy/studio-steel-sizes.ts:55
 msgid "Front leg"
 msgstr "पुढचा पाय"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:151
+#: src/copy/studio-steel-rows.ts:166
 msgid "Front legs here: {from} to {to}."
 msgstr "इथे पुढचे पाय: {from} ते {to}."
 
@@ -16996,7 +17113,7 @@ msgid "Gap between panels"
 msgstr "पॅनेलमधील अंतर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:35
+#: src/copy/studio-steel-kits.ts:36
 msgid "Gap between panels, mm"
 msgstr "पॅनेलमधील अंतर, mm"
 
@@ -17209,7 +17326,7 @@ msgid "Go back"
 msgstr "मागे जा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:109
+#: src/copy/studio-steel.ts:111
 msgid "Go on without"
 msgstr "याशिवाय पुढे जा"
 
@@ -17611,7 +17728,7 @@ msgid "Hanger bolts"
 msgstr "हँगर बोल्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:79
+#: src/copy/studio-steel-said.ts:69
 msgid "hanger bolts reach {mm} into the slab, past {most}"
 msgstr "हँगर बोल्ट स्लॅबमध्ये {mm} जातात, {most} च्या पुढे"
 
@@ -17678,12 +17795,12 @@ msgid "HDFC0001234"
 msgstr "HDFC0001234"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:34
+#: src/copy/studio-steel-checked.ts:35
 msgid "head room {m}"
 msgstr "डोक्यावरची जागा {m}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:106
+#: src/copy/studio-steel-kits.ts:107
 msgid "Head room {value}"
 msgstr "डोक्यावरची जागा {value}"
 
@@ -18077,7 +18194,7 @@ msgid "Hooks under the tiles"
 msgstr "कौलांखाली हुक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:60
+#: src/copy/studio-steel-rows.ts:75
 msgid "hot-dip zinc, grade 8.8"
 msgstr "हॉट-डिप झिंक, ग्रेड 8.8"
 
@@ -18153,8 +18270,8 @@ msgid "How high it stands is not known"
 msgstr "ते किती उंचीवर आहे, माहीत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:129
-#: src/copy/studio-steel-views.ts:167
+#: src/copy/studio-steel-views.ts:169
+#: src/copy/studio-steel-views.ts:207
 msgid "How it is built"
 msgstr "हे कसे उभारले जाते"
 
@@ -18187,8 +18304,8 @@ msgstr "किती वेळ"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:45
-#: src/copy/studio-steel-kits.ts:42
-#: src/copy/studio-steel-rows.ts:67
+#: src/copy/studio-steel-kits.ts:43
+#: src/copy/studio-steel-rows.ts:82
 msgid "How many"
 msgstr "किती"
 
@@ -18349,7 +18466,7 @@ msgid "I do not know"
 msgstr "मला माहीत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:175
+#: src/copy/studio-steel-roofs.ts:174
 msgid "I have a lab paper"
 msgstr "माझ्याकडे लॅब अहवाल आहे"
 
@@ -18672,7 +18789,7 @@ msgid "In your words, for the customer — power off for an hour, drilling on th
 msgstr "तुमच्या शब्दांत, ग्राहकासाठी — एक तास वीज बंद, छतावर ड्रिलिंग."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:19
+#: src/copy/studio-steel-kits.ts:20
 msgid "In-roof kit"
 msgstr "इन-रूफ किट"
 
@@ -18693,7 +18810,7 @@ msgid "Inches"
 msgstr "इंच"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:71
+#: src/copy/studio-steel-sizes.ts:92
 msgid "Inches mark"
 msgstr "इंचाचे चिन्ह"
 
@@ -19163,7 +19280,7 @@ msgid "It already stands where it shades the roof least."
 msgstr "ती आधीच तिथे आहे जिथे छतावर सर्वात कमी सावली पडते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:107
+#: src/copy/studio-steel-kits.ts:108
 msgid "it asks {value}"
 msgstr "मागणी {value} ची आहे"
 
@@ -19208,7 +19325,7 @@ msgid "It does not work here"
 msgstr "ही इथे काम करत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:148
+#: src/copy/studio-steel-rows.ts:163
 msgid "It falls to the drain by"
 msgstr "ती नालीकडे इतकी उतरते"
 
@@ -19596,7 +19713,7 @@ msgid "Its depth is not said: {depth} to start, at {per} a square metre for each
 msgstr "तिची खोली सांगितलेली नाही: सुरुवातीला {depth}, प्रत्येक 10 cm साठी {per} प्रति चौरस मीटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:31
+#: src/copy/studio-steel-checked.ts:32
 msgid "its end hangs {m} past the last leg"
 msgstr "त्याचे टोक शेवटच्या पायापलीकडे {m} लोंबते"
 
@@ -19606,7 +19723,7 @@ msgid "Its ends"
 msgstr "त्याची टोके"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:38
+#: src/copy/studio-steel-checked.ts:39
 msgid "its feet’s anchors reach {m} into the slab"
 msgstr "याच्या पायांचे अँकर स्लॅबमध्ये {m} पर्यंत जातात"
 
@@ -19626,7 +19743,7 @@ msgid "Its figures could not be checked against today’s prices and rules."
 msgstr "याचे आकडे आजच्या किमती आणि नियमांशी तपासता आले नाहीत."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:27
+#: src/copy/studio-steel-checked.ts:28
 msgid "its foot stands on {thing}"
 msgstr "त्याचा आधार {thing} वर आहे"
 
@@ -19634,6 +19751,11 @@ msgstr "त्याचा आधार {thing} वर आहे"
 #: src/copy/studio-wiring-check-notes.ts:64
 msgid "Its fuse is inside the battery. {amps} flow"
 msgstr "तिचा फ्यूज बॅटरीच्या आत आहे. {amps} वाहतात"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-walk-shape.ts:42
+msgid "Its ladder stands inside the roof, not at an edge: nobody can climb it from the ground. Bring that end to the edge."
+msgstr "त्याची शिडी छताच्या आत आहे, कडेला नाही: जमिनीवरून कोणी त्यावर चढू शकत नाही. ते टोक कडेपर्यंत आणा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:104
@@ -19682,7 +19804,7 @@ msgid "Its name"
 msgstr "याचे नाव"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:135
+#: src/copy/studio-steel-rows.ts:150
 msgid "Its numbers"
 msgstr "याचे आकडे"
 
@@ -19717,6 +19839,11 @@ msgid "Its specs and your price open here, beside the list."
 msgstr "त्याची माहिती आणि तुमची किंमत इथे, यादीच्या बाजूला उघडते."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-walk-shape.ts:45
+msgid "Its stairs come up inside the building, not beside it: nobody can climb them. Bring that end to the edge."
+msgstr "त्याचा जिना इमारतीच्या आत निघतो, बाजूला नाही: कोणी त्यावर चढू शकत नाही. ते टोक कडेपर्यंत आणा."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:107
 msgid "Its width, m"
 msgstr "त्याची रुंदी, m"
@@ -19747,12 +19874,22 @@ msgid "Join it"
 msgstr "जोडा"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:161
+msgid "Join the rails, {bolt}, to the bolt maker's value"
+msgstr "रेल जोडा, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या घट्टपणापर्यंत"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:130
+msgid "Join the rails, {bolt}: {nm}"
+msgstr "रेल जोडा, {bolt}: {nm}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-kinds.ts:31
 msgid "Join with {roof}"
 msgstr "{roof} ला जोडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:60
+#: src/copy/studio-steel-walk-shape.ts:68
 msgid "Joined by"
 msgstr "कशाने जोडलेले"
 
@@ -19762,12 +19899,12 @@ msgid "Joined with {roof}"
 msgstr "{roof} ला जोडले"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:66
+#: src/copy/studio-steel-walk-shape.ts:74
 msgid "Joins another walkway here"
 msgstr "इथे दुसऱ्या वॉकवेला जोडतो"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:54
+#: src/copy/studio-steel-walk-shape.ts:62
 msgid "Joins walkway {n} at T"
 msgstr "वॉकवे {n} ला T वर जोडतो"
 
@@ -19778,7 +19915,7 @@ msgstr "जोड"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:33
-#: src/copy/studio-steel-rows.ts:52
+#: src/copy/studio-steel-rows.ts:67
 msgid "Joint of two bars"
 msgstr "दोन बारचा सांधा"
 
@@ -19919,7 +20056,7 @@ msgstr "माझ्या {count, number} ठेवा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-follow.ts:69
-#: src/copy/studio-steel-rows.ts:35
+#: src/copy/studio-steel-rows.ts:50
 msgid "Keep my legs"
 msgstr "माझे पाय ठेवा"
 
@@ -19985,7 +20122,7 @@ msgid "Keep the way out free"
 msgstr "बाहेरचा रस्ता मोकळा ठेवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:131
+#: src/copy/studio-steel-rows.ts:146
 msgid "Keep them"
 msgstr "हे ठेवा"
 
@@ -20000,7 +20137,7 @@ msgid "Keep this frame"
 msgstr "ही फ्रेम ठेवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:47
+#: src/copy/studio-steel-kits.ts:48
 msgid "Keep this maker"
 msgstr "हा निर्माता ठेवा"
 
@@ -20056,7 +20193,7 @@ msgid "Keys, gate, dogs, ladder, who to call — the crew reads this."
 msgstr "चाव्या, गेट, कुत्री, शिडी, कोणाला फोन करायचा — टीम हे वाचते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:31
+#: src/copy/studio-steel-kits.ts:32
 msgid "kg a m²"
 msgstr "kg प्रति m²"
 
@@ -20221,7 +20358,7 @@ msgid "Last contact"
 msgstr "शेवटचा संपर्क"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:16
+#: src/copy/studio-steel-walk-shape.ts:17
 msgid "last end"
 msgstr "शेवटच्या टोकाला"
 
@@ -20282,29 +20419,34 @@ msgid "Lay again"
 msgstr "पुन्हा मांडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:43
+#: src/copy/studio-steel-views.ts:64
 msgid "Lay each base rail on its mats, square to the row."
 msgstr "प्रत्येक बेस रेल तिच्या मॅटवर ठेवा, ओळीशी काटकोनात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:54
+#: src/copy/studio-steel-views.ts:61
+msgid "Lay each mat at its mark, and bring the weight blocks beside its row."
+msgstr "प्रत्येक मॅट त्याच्या खुणेवर ठेवा, आणि वजनाचे ब्लॉक त्याच्या रांगेजवळ आणा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:90
 msgid "Lay each panel and clamp it. Tighten each bolt to its torque once the row is level and square."
 msgstr "प्रत्येक पॅनेल ठेवा आणि क्लॅम्प करा. रांग सपाट आणि चौरस झाली की प्रत्येक बोल्ट त्याच्या टॉर्कपर्यंत घट्ट करा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:48
+#: src/copy/studio-steel-views.ts:72
+msgid "Lay the purlins on the beams, straight along the row."
+msgstr "पर्लिन बीमवर, रांगेच्या बाजूने सरळ ठेवा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:71
 msgid "Lay the purlins on the rafters, straight along the row."
 msgstr "पर्लिन राफ्टरवर ठेवा, ओळीच्या बाजूने सरळ."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:64
-msgid "Lay the purlins on the rafters, the open side up the slope."
-msgstr "पर्लिन राफ्टरवर ठेवा, उघडी बाजू उताराच्या वरच्या दिशेला."
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:65
-msgid "Lay the purlins on the rafters: each C, Z or angle purlin with its open side up the slope."
-msgstr "पर्लिन राफ्टरवर ठेवा: प्रत्येक C, Z किंवा अँगल पर्लिनची उघडी बाजू उताराच्या वरच्या दिशेला."
+#: src/copy/studio-steel-views.ts:76
+msgid "Lay the rails across the lower rails and bolt each crossing."
+msgstr "रेल खालच्या रेलवर आडव्या ठेवा आणि प्रत्येक जोड बोल्ट करा."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:57
@@ -20408,7 +20550,7 @@ msgid "Least {length}"
 msgstr "किमान {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:33
+#: src/copy/studio-steel-kits.ts:34
 msgid "Least slope, °"
 msgstr "किमान उतार, °"
 
@@ -20499,7 +20641,7 @@ msgid "left over"
 msgstr "उरलेले"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:13
+#: src/copy/studio-steel-walk-shape.ts:14
 msgid "left side"
 msgstr "डाव्या बाजूला"
 
@@ -20514,18 +20656,18 @@ msgid "leg {leg} of row {row}"
 msgstr "ओळ {row} चा पाय {leg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:93
+#: src/copy/studio-steel.ts:95
 msgid "Leg plan"
 msgstr "पाय नकाशा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:21
+#: src/copy/studio-steel-views.ts:26
 msgid "Leg plan of row {row}"
 msgstr "रांग {row} च्या पायांचा प्लॅन"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:42
-#: src/copy/studio-steel-views.ts:28
+#: src/copy/studio-steel-views.ts:38
 msgid "Legs"
 msgstr "पाय"
 
@@ -20545,12 +20687,12 @@ msgid "Legs apart"
 msgstr "पायांमधील अंतर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:58
+#: src/copy/studio-steel-sizes.ts:79
 msgid "Legs apart, at most"
 msgstr "पायांमधील जास्तीत जास्त अंतर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:125
+#: src/copy/studio-steel-walks.ts:126
 msgid "Legs under the walkway: size not from {code}. An engineer sizes them."
 msgstr "वॉकवेखालचे पाय: आकार {code} मधून नाही. त्यांचा आकार इंजिनिअर ठरवतात."
 
@@ -20559,7 +20701,7 @@ msgstr "वॉकवेखालचे पाय: आकार {code} मधू�
 #: src/copy/studio-panels.ts:80
 #: src/copy/studio-size.ts:14
 #: src/copy/studio-steel-parts.ts:106
-#: src/copy/studio-steel-rows.ts:66
+#: src/copy/studio-steel-rows.ts:81
 msgid "Length"
 msgstr "लांबी"
 
@@ -20590,7 +20732,7 @@ msgid "Less than {length} to walk"
 msgstr "चालायला {length} पेक्षा कमी जागा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:50
+#: src/copy/studio-steel-checked.ts:51
 msgid "Less than the free height the rule asks"
 msgstr "नियम मागतो त्यापेक्षा कमी मोकळी उंची"
 
@@ -20610,7 +20752,7 @@ msgid "Letterhead"
 msgstr "लेटरहेड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:153
+#: src/copy/studio-steel-rows.ts:168
 msgid "Level"
 msgstr "सपाट"
 
@@ -20694,7 +20836,7 @@ msgid "Light when the power goes: inverter {nth}"
 msgstr "वीज गेल्यावर उजेड: इन्व्हर्टर {nth}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:59
+#: src/copy/studio-steel.ts:61
 msgid "Lightest"
 msgstr "सर्वात हलके"
 
@@ -21428,7 +21570,7 @@ msgid "Longer"
 msgstr "लांब करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:52
+#: src/copy/studio-steel-checked.ts:53
 msgid "Longer than a {most} bar: bought at its own length, or an engineer joins it"
 msgstr "{most} बारपेक्षा लांब: याच लांबीत विकत घ्या, किंवा इंजिनिअर तो जोडतात"
 
@@ -21438,7 +21580,7 @@ msgid "Longer than a bar: bought at its own length"
 msgstr "बारपेक्षा लांब: त्याच्याच लांबीत विकत घ्यायचे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:55
+#: src/copy/studio-steel-checked.ts:56
 msgid "Longer than people carry up, {most}"
 msgstr "लोक वर नेतात त्यापेक्षा लांब, {most}"
 
@@ -21504,7 +21646,7 @@ msgid "Looks right."
 msgstr "बरोबर दिसते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:47
+#: src/copy/studio-steel-walk-shape.ts:55
 msgid "Loose pads in the windy edge strip: only welded, taped or bonded pads stand there."
 msgstr "कडेच्या वाऱ्याच्या पट्टीत सुटे पॅड: तिथे फक्त वेल्ड, टेप किंवा बॉन्ड केलेले पॅड लागतात."
 
@@ -21559,7 +21701,7 @@ msgid "Low edge"
 msgstr "खालची कड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:35
+#: src/copy/studio-steel-checked.ts:36
 msgid "low edge {m}"
 msgstr "खालची कडा {m}"
 
@@ -21569,7 +21711,7 @@ msgid "Low edge height"
 msgstr "खालच्या कडेची उंची"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:36
+#: src/copy/studio-steel-kits.ts:37
 msgid "Low edge in the kit, mm"
 msgstr "किटमधील खालची कडा, mm"
 
@@ -21592,6 +21734,11 @@ msgstr "खालची बाजू"
 #: src/copy/studio-sheet.ts:83
 msgid "Low side against {roof}’s wall · rain runs into it"
 msgstr "खालची बाजू {roof} च्या भिंतीला लागून · पावसाचे पाणी तिच्यात जाते"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:42
+msgid "Lower rails"
+msgstr "खालच्या रेल"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:36
@@ -21821,7 +21968,7 @@ msgid "Make version {version}"
 msgstr "व्हर्जन {version} तयार करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:29
+#: src/copy/studio-steel-kits.ts:30
 msgid "Maker and system"
 msgstr "निर्माता आणि प्रणाली"
 
@@ -21841,7 +21988,7 @@ msgid "Making the PDF…"
 msgstr "PDF तयार होत आहे…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:101
+#: src/copy/studio-steel.ts:103
 msgid "Making the steel…"
 msgstr "स्टील बनत आहे…"
 
@@ -21918,7 +22065,7 @@ msgid "Margin {margin} · since {date}"
 msgstr "मार्जिन {margin} · {date} पासून"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:34
+#: src/copy/studio-steel-kits.ts:35
 msgid "Margin to the edges, mm"
 msgstr "कडांपासून अंतर, mm"
 
@@ -22020,7 +22167,7 @@ msgid "Marked as shared · follow-up on {date}"
 msgstr "शेअर केला म्हणून नोंदवले · {date} रोजी पाठपुरावा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:21
+#: src/copy/studio-steel-checked.ts:22
 msgid "Marked on the steel"
 msgstr "स्टीलवर खूण केलेले"
 
@@ -22166,7 +22313,7 @@ msgstr "MC4 कनेक्टर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-measure.ts:12
-#: src/copy/studio-steel-notes.ts:100
+#: src/copy/studio-steel-notes.ts:104
 msgid "Measure"
 msgstr "मोजा"
 
@@ -22340,7 +22487,7 @@ msgid "Micro-inverters"
 msgstr "मायक्रो-इन्व्हर्टर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:35
+#: src/copy/studio-steel-sizes.ts:56
 msgid "Middle leg"
 msgstr "मधला पाय"
 
@@ -22391,7 +22538,7 @@ msgid "Missing: {specs}"
 msgstr "फाइलमध्ये नाही: {specs}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:32
+#: src/copy/studio-steel-rows.ts:47
 msgid "MNRE 3.7, a small gap for air"
 msgstr "MNRE 3.7, हवेसाठी थोडी फट"
 
@@ -22518,8 +22665,8 @@ msgstr "मासिकचे {toRate} प्रतिदिन, वार्ष
 #. js-lingui-explicit-id
 #: src/copy/proposal-screens-words.ts:35
 #: src/copy/shell.ts:99
-#: src/copy/studio-steel-notes.ts:96
-#: src/copy/studio-steel.ts:95
+#: src/copy/studio-steel-notes.ts:100
+#: src/copy/studio-steel.ts:97
 msgid "More"
 msgstr "आणखी"
 
@@ -22574,7 +22721,7 @@ msgid "More panels than its datasheet allows"
 msgstr "डेटाशीटच्या मर्यादेपेक्षा जास्त पॅनेल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:37
+#: src/copy/studio-steel-rows.ts:52
 msgid "More purlins"
 msgstr "जास्त पर्लिन"
 
@@ -22639,7 +22786,7 @@ msgid "Most in a string"
 msgstr "स्ट्रिंगमध्ये जास्तीत जास्त"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:30
+#: src/copy/studio-steel-kits.ts:31
 msgid "Most slope, °"
 msgstr "कमाल उतार, °"
 
@@ -22735,6 +22882,11 @@ msgid "Move each lead through its stages to a decision"
 msgstr "प्रत्येक लीड तिच्या टप्प्यांमधून निर्णयापर्यंत न्या"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:61
+msgid "Move each one under the panels, or delete it."
+msgstr "प्रत्येक पॅनेलखाली आणा, किंवा काढा."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:20
 msgid "Move east"
 msgstr "पूर्वेकडे हलवा"
@@ -22777,9 +22929,19 @@ msgid "Move on a stage — move to {stage}"
 msgstr "एक टप्पा पुढे न्या — {stage} टप्प्यावर न्या"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:62
+msgid "Move one of them, or delete it."
+msgstr "दोघींपैकी एक हलवा, किंवा काढून टाका."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:31
 msgid "Move one to another input"
 msgstr "एक दुसऱ्या इनपुटवर न्या"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:69
+msgid "Move or turn the row in Panels, or use another frame."
+msgstr "पॅनेलमध्ये रांग सरकवा किंवा फिरवा, किंवा दुसरी फ्रेम वापरा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:19
@@ -22927,7 +23089,7 @@ msgid "Move the roof up"
 msgstr "छत वर हलवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:75
+#: src/copy/studio-steel-said-why.ts:80
 msgid "Move the row in Panels."
 msgstr "पॅनेलमध्ये रांग सरकवा."
 
@@ -22952,7 +23114,7 @@ msgid "Move the walkway off the panels, or keep the panels and take out the walk
 msgstr "वॉकवे पॅनेलवरून हलवा, किंवा पॅनेल ठेवा आणि त्यांच्याखालचा वॉकवे काढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:60
+#: src/copy/studio-steel-kits.ts:61
 msgid "Move them in Panels"
 msgstr "त्यांना पॅनेलमध्ये सरकवा"
 
@@ -22972,7 +23134,7 @@ msgid "Move this place"
 msgstr "ही जागा बदला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:80
+#: src/copy/studio-steel-kits.ts:81
 msgid "Move this row"
 msgstr "ही रांग सरकवा"
 
@@ -23866,13 +24028,13 @@ msgid "Next page"
 msgstr "पुढचे पान"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:19
+#: src/copy/studio-steel-views.ts:24
 msgid "Next row"
 msgstr "पुढची रांग"
 
 #. js-lingui-explicit-id
 #: src/copy/stepper.ts:23
-#: src/copy/studio-steel-views.ts:145
+#: src/copy/studio-steel-views.ts:185
 msgid "Next step"
 msgstr "पुढची पायरी"
 
@@ -24014,7 +24176,7 @@ msgid "No air behind the panels: they run hotter"
 msgstr "पॅनेलमागे हवा नाही: ते जास्त तापतात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:59
+#: src/copy/studio-steel-said.ts:49
 msgid "no angle of your steel holds the purlins by their middle line, so an engineer draws the purlin to rafter joints"
 msgstr "तुमच्या स्टीलमधील कोणताही अँगल पर्लिनला त्याच्या मधल्या रेषेवर धरत नाही, म्हणून पर्लिन ते राफ्टर जोड इंजिनिअर काढतात"
 
@@ -24034,7 +24196,7 @@ msgid "No bank details yet"
 msgstr "अजून बँक तपशील नाहीत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:45
+#: src/copy/studio-steel-checked.ts:46
 msgid "No bar over a skylight or a hatch"
 msgstr "झरोका किंवा झाकणावर कोणताही बार नाही"
 
@@ -24274,7 +24436,7 @@ msgid "No follow-up yet"
 msgstr "अजून पाठपुरावा नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:43
+#: src/copy/studio-steel-checked.ts:44
 msgid "No foot on a thing, an edge, a joint or a drain"
 msgstr "कोणत्याही वस्तू, कडा, सांधा किंवा नालीवर आधार नाही"
 
@@ -24289,12 +24451,12 @@ msgid "No frame kept yet. Keep this design’s frame for every design to take."
 msgstr "अजून कोणतीही फ्रेम ठेवलेली नाही. प्रत्येक डिझाइनला घेता यावी म्हणून या डिझाइनची फ्रेम ठेवा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:48
+#: src/copy/studio-steel-said.ts:38
 msgid "no frame stands here: {why}"
 msgstr "इथे कोणतीही फ्रेम उभी राहत नाही: {why}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:53
+#: src/copy/studio-steel-kits.ts:54
 #: src/copy/studio-steel-roofs.ts:57
 msgid "No frame: these panels are the roof"
 msgstr "फ्रेम नाही: हेच पॅनेल छत आहेत"
@@ -24335,7 +24497,7 @@ msgid "No height data under a roof. Set its height in its sheet."
 msgstr "छताखाली उंचीचा डेटा नाही. त्याची उंची त्याच्या शीटमध्ये भरा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:172
+#: src/copy/studio-steel-roofs.ts:171
 msgid "No hole"
 msgstr "छिद्र नाही"
 
@@ -24370,7 +24532,7 @@ msgid "No jobs in this pipeline"
 msgstr "या पाइपलाइनमध्ये कोणतेही काम नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:166
+#: src/copy/studio-steel-views.ts:206
 msgid "no kilos, no price, no buttons"
 msgstr "ना किलो, ना दर, ना बटणे"
 
@@ -24772,22 +24934,22 @@ msgid "No rail lies on this roof, so an engineer draws the frame over it."
 msgstr "या छतावर रेल टिकत नाही, म्हणून त्यावरची फ्रेम इंजिनिअर आखतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:26
+#: src/copy/studio-steel-walk-shape.ts:27
 msgid "No rail on the {side}, near an edge with a fall of {fall}. {clause} asks one there."
 msgstr "{side} रेलिंग नाही, {fall} उंच कडेजवळ. {clause} तिथे रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:23
+#: src/copy/studio-steel-walk-shape.ts:24
 msgid "No rail on the {side}. A fall of {fall} to the ground here. {clause} asks a rail from {from}."
 msgstr "{side} रेलिंग नाही. इथे जमिनीपर्यंत {fall} उंची आहे. {clause} {from} पासून रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:20
+#: src/copy/studio-steel-walk-shape.ts:21
 msgid "No rail on the {side}. A fall of {fall} to the roof here. {clause} asks a rail from {from}."
 msgstr "{side} रेलिंग नाही. इथे छतापर्यंत {fall} उंची आहे. {clause} {from} पासून रेलिंग मागतो."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:66
+#: src/copy/studio-steel-said-why.ts:71
 msgid "No rails stand on it."
 msgstr "त्यावर कोणतीही रेल लागत नाही."
 
@@ -24868,7 +25030,7 @@ msgid "No room for stairs here, so a ladder."
 msgstr "इथे जिन्यासाठी जागा नाही, म्हणून शिडी आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:59
+#: src/copy/studio-steel-walk-shape.ts:67
 msgid "No room to split it: a design keeps at most {most} walkways."
 msgstr "हा विभागायला जागा नाही: एका डिझाइनमध्ये जास्तीत जास्त {most} वॉकवे राहतात."
 
@@ -24953,7 +25115,7 @@ msgid "No sky picture is set up yet. Type the size, or draw on the grid."
 msgstr "आकाशातील चित्र अजून सेट केलेले नाही. माप टाइप करा, किंवा ग्रिडवर काढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:56
+#: src/copy/studio-steel-said.ts:46
 msgid "no smaller tube slides inside the tube bars, so an engineer draws their joins"
 msgstr "ट्यूब बारमध्ये कोणतीही लहान ट्यूब आत सरकत नाही, म्हणून त्यांचे जोड इंजिनिअर काढतात"
 
@@ -24988,7 +25150,7 @@ msgid "No station within {km} has measured the air."
 msgstr "{km} च्या आत कोणत्याही स्टेशनने हवेचे तापमान मोजले नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:140
+#: src/copy/studio-steel-rows.ts:155
 msgid "No steel"
 msgstr "स्टील नको"
 
@@ -25114,7 +25276,7 @@ msgid "No wall stops a fall from here."
 msgstr "इथे पडण्यापासून अडवणारी भिंत नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:39
+#: src/copy/studio-steel-walk-shape.ts:41
 msgid "No way up reaches it."
 msgstr "वर येण्याचा कोणताही मार्ग इथपर्यंत पोहोचत नाही."
 
@@ -25168,7 +25330,7 @@ msgstr "नॉन-श्रिंक ग्राउट"
 #: src/copy/proposal-builder-system.ts:65
 #: src/copy/studio-bom.ts:39
 #: src/copy/studio-sheet.ts:44
-#: src/copy/studio-steel-rows.ts:28
+#: src/copy/studio-steel-rows.ts:43
 #: src/copy/studio-steel-walks-one.ts:131
 #: src/copy/studio-weather.ts:49
 msgid "None"
@@ -25663,7 +25825,7 @@ msgstr "आवश्यक नाही: {row}"
 #: src/copy/my-day.ts:39
 #: src/copy/project-handover.ts:54
 #: src/copy/studio-steel-frames.ts:80
-#: src/copy/studio-steel-kits.ts:46
+#: src/copy/studio-steel-kits.ts:47
 #: src/copy/studio-steel-walks.ts:93
 #: src/copy/studio-wiring-place.ts:125
 msgid "Not now"
@@ -25742,7 +25904,7 @@ msgid "not said"
 msgstr "सांगितलेले नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:94
+#: src/copy/studio-steel-rows.ts:109
 msgid "Not said yet: {start} to start"
 msgstr "अजून सांगितले नाही: सुरुवात {start}"
 
@@ -26197,7 +26359,7 @@ msgid "Nothing of it shows: {roof} covers it. Make it higher."
 msgstr "हे अजिबात दिसत नाही: {roof} त्याला झाकते. ते आणखी उंच करा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:44
+#: src/copy/studio-steel-walk-shape.ts:52
 msgid "Nothing over it to hang from. Put it under a frame, or choose Raised grating."
 msgstr "हा टांगायला वर काही नाही. हा फ्रेमखाली ठेवा, किंवा उंच ग्रेटिंग निवडा."
 
@@ -26277,7 +26439,7 @@ msgid "Nothing to split yet — this needs at least one recorded value."
 msgstr "अजून विभागण्यासारखे काही नाही — यासाठी किमान एक नोंदवलेले मूल्य लागते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:171
+#: src/copy/studio-steel-roofs.ts:170
 msgid "Nothing turns before your yes."
 msgstr "तुमच्या होकाराआधी काहीही फिरत नाही."
 
@@ -26536,7 +26698,7 @@ msgid "Off: {percent} % of the best side’s sun."
 msgstr "बंद: सर्वात चांगल्या बाजूच्या उन्हाच्या {percent} %."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:143
+#: src/copy/studio-steel-rows.ts:158
 msgid "Offer them"
 msgstr "ते सुचवा"
 
@@ -26551,7 +26713,7 @@ msgid "OK"
 msgstr "ठीक आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:54
+#: src/copy/studio-steel-kits.ts:55
 msgid "Old cover off, roof made good"
 msgstr "जुने आवरण काढणे, छत दुरुस्त करणे"
 
@@ -26721,7 +26883,7 @@ msgid "On the roof · base {base} · top {top}"
 msgstr "छतावर · तळ {base} · वर {top}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:152
+#: src/copy/studio-steel-rows.ts:167
 msgid "On the roof, level the tops with a string line."
 msgstr "छतावर, दोरीने वरची टोके समतल करा."
 
@@ -26978,6 +27140,11 @@ msgid "One under each panel. Your strings stay"
 msgstr "प्रत्येक पॅनेलखाली एक. तुमच्या स्ट्रिंग राहतात"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-walks.ts:119
+msgid "One walkway stays on one roof. Tap on the roof of the first point."
+msgstr "एक वॉकवे एकाच छतावर राहतो. पहिल्या बिंदूच्या छतावर टॅप करा."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:69
 msgid "One zero-export device and one meter at the grid hold the rest back"
 msgstr "ग्रिडजवळ एक झिरो-एक्सपोर्ट डिव्हाइस आणि एक मीटर उरलेली वीज रोखतात"
@@ -26993,7 +27160,7 @@ msgid "Only {count, number} of these fit here."
 msgstr "इथे यांपैकी फक्त {count, number} बसतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:37
+#: src/copy/studio-steel-walk-shape.ts:39
 msgid "Only {head} head room: {least} asked."
 msgstr "डोक्यावर फक्त {head} जागा: {least} हवी."
 
@@ -27456,7 +27623,7 @@ msgid "Other files"
 msgstr "इतर फाइल्स"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:55
+#: src/copy/studio-steel-kits.ts:56
 msgid "Other frames"
 msgstr "इतर फ्रेम"
 
@@ -27481,7 +27648,7 @@ msgid "Other parts"
 msgstr "इतर पार्ट्स"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:96
+#: src/copy/studio-steel-kits.ts:97
 msgid "other things"
 msgstr "इतर वस्तू"
 
@@ -27501,7 +27668,7 @@ msgid "Other, a round"
 msgstr "इतर, गोल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:43
+#: src/copy/studio-steel-kits.ts:44
 msgid "Others count per this one"
 msgstr "बाकीचे याच्या हिशोबाने मोजले जातात"
 
@@ -27872,12 +28039,12 @@ msgid "Panel length"
 msgstr "पॅनेलची लांबी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:37
+#: src/copy/studio-steel-kits.ts:38
 msgid "Panel long side, mm"
 msgstr "पॅनेलची लांब बाजू, mm"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:38
+#: src/copy/studio-steel-kits.ts:39
 msgid "Panel short side, mm"
 msgstr "पॅनेलची लहान बाजू, mm"
 
@@ -27897,7 +28064,7 @@ msgid "Panel specs"
 msgstr "पॅनेल स्पेसिफिकेशन"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:51
+#: src/copy/studio-steel-rows.ts:66
 msgid "Panel to purlin"
 msgstr "पॅनेल ते पर्लिन"
 
@@ -27920,7 +28087,7 @@ msgstr "पॅनेल"
 #: src/copy/catalog-settings.ts:140
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
-#: src/copy/studio-steel-views.ts:34
+#: src/copy/studio-steel-views.ts:47
 #: src/copy/studio-step-names.ts:8
 #: src/copy/studio-wiring-place.ts:171
 msgid "Panels"
@@ -27967,7 +28134,7 @@ msgid "Panels of string {string} face two ways"
 msgstr "स्ट्रिंग {string} चे पॅनेल दोन दिशांना आहेत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:59
+#: src/copy/studio-steel-sizes.ts:80
 msgid "Panels past the last leg"
 msgstr "शेवटच्या पायापुढे पॅनेल"
 
@@ -28023,8 +28190,8 @@ msgid "Parapet height"
 msgstr "कठड्याची उंची"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:40
-#: src/copy/studio-steel-sizes.ts:52
+#: src/copy/studio-steel-kits.ts:41
+#: src/copy/studio-steel-sizes.ts:73
 msgid "Part"
 msgstr "भाग"
 
@@ -28105,12 +28272,12 @@ msgstr "काही भाग {roof} च्या वर"
 #: src/copy/payments-screen.ts:34
 #: src/copy/proposal-defaults-words.ts:30
 #: src/copy/studio-steel-parts.ts:129
-#: src/copy/studio-steel.ts:92
+#: src/copy/studio-steel.ts:94
 msgid "Parts"
 msgstr "भाग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:39
+#: src/copy/studio-steel-kits.ts:40
 msgid "Parts, each by what it counts"
 msgstr "भाग, प्रत्येक ज्या हिशोबाने मोजला जातो"
 
@@ -28135,7 +28302,7 @@ msgid "Past {most} the rule asks for a sag rod. Your engineer sees this row in a
 msgstr "{most} पेक्षा जास्त असल्यास नियम सॅग रॉड मागतो. तुमच्या इंजिनिअरला ही रांग एका यादीत दिसेल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:48
+#: src/copy/studio-steel-checked.ts:49
 msgid "past {most}, the most the frame’s rule allows"
 msgstr "{most} पेक्षा पुढे, फ्रेमच्या नियमाने परवानगी दिलेल्यापेक्षा जास्त"
 
@@ -28160,7 +28327,7 @@ msgid "Past {run} a heat gap is due: two rows, a gap between them."
 msgstr "{run} नंतर उष्णतेची फट हवी: दोन रांगा, मध्ये फट."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:47
+#: src/copy/studio-steel-checked.ts:48
 msgid "past {sag} the rule asks for a sag rod"
 msgstr "{sag} नंतर नियम सॅग रॉड मागतो"
 
@@ -28205,12 +28372,12 @@ msgid "Path with hand rails"
 msgstr "रेलिंग असलेला मार्ग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:152
+#: src/copy/studio-steel-walks.ts:153
 msgid "paths, rails and the way up"
 msgstr "मार्ग, रेलिंग आणि वर येण्याचा मार्ग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:147
+#: src/copy/studio-steel-views.ts:187
 #: src/copy/studio-sun.ts:28
 msgid "Pause"
 msgstr "थांबवा"
@@ -28518,7 +28685,7 @@ msgid "People"
 msgstr "लोक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:95
+#: src/copy/studio-steel-said.ts:89
 msgid "people carry up {m} at most, less than the shortest piece"
 msgstr "लोक जास्तीत जास्त {m} वर नेतात, सर्वात लहान तुकड्यापेक्षा कमी"
 
@@ -28558,7 +28725,7 @@ msgid "People Today"
 msgstr "आजचे लोक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:128
+#: src/copy/studio-steel-walks.ts:129
 msgid "People walk on the walkway over these legs: an engineer sizes them."
 msgstr "या पायांवरील वॉकवेवर लोक चालतात: इंजिनिअर यांचा आकार ठरवतात."
 
@@ -28603,7 +28770,7 @@ msgid "Performance"
 msgstr "कार्यक्षमता"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:21
+#: src/copy/studio-steel-kits.ts:22
 msgid "Pergola"
 msgstr "पर्गोला"
 
@@ -28811,7 +28978,7 @@ msgstr "तुमच्या सोयीची वेळ निवडा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-many.ts:18
-#: src/copy/studio-steel-rows.ts:133
+#: src/copy/studio-steel-rows.ts:148
 msgid "Pick all"
 msgstr "सर्व निवडा"
 
@@ -28861,7 +29028,7 @@ msgid "Pick it again"
 msgstr "ते पुन्हा निवडा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:132
+#: src/copy/studio-steel-rows.ts:147
 msgid "Pick many"
 msgstr "अनेक निवडा"
 
@@ -28887,7 +29054,7 @@ msgid "Pick people from the installation team."
 msgstr "इन्स्टॉलेशन टीममधून लोक निवडा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:136
+#: src/copy/studio-steel-rows.ts:151
 msgid "Pick row {number}"
 msgstr "रांग {number} निवडा"
 
@@ -29134,7 +29301,7 @@ msgid "Plan"
 msgstr "प्लॅन"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:174
+#: src/copy/studio-steel-roofs.ts:173
 msgid "Plan a new metal sheet"
 msgstr "नव्या धातूच्या पत्र्याची योजना करा"
 
@@ -29186,7 +29353,7 @@ msgid "Platform standard"
 msgstr "प्लॅटफॉर्म मानक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:146
+#: src/copy/studio-steel-views.ts:186
 msgid "Play every step"
 msgstr "प्रत्येक पायरी चालवा"
 
@@ -29231,7 +29398,7 @@ msgid "PNG or JPG, up to {maxMegabytes} MB, at least {minWidth} px wide"
 msgstr "PNG किंवा JPG, कमाल {maxMegabytes} MB, किमान {minWidth} px रुंद"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:65
+#: src/copy/studio-steel-walk-shape.ts:73
 msgid "Point {n}: pull it"
 msgstr "बिंदू {n}: ओढा"
 
@@ -29246,7 +29413,7 @@ msgid "Point set. This point has no address yet."
 msgstr "बिंदू ठरला. या बिंदूचा अजून पत्ता नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:134
+#: src/copy/studio-steel-kits.ts:117
 msgid "Points with no rib"
 msgstr "रिब नसलेले बिंदू"
 
@@ -29292,12 +29459,12 @@ msgid "Posts"
 msgstr "खांब"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:104
+#: src/copy/studio-steel-kits.ts:105
 msgid "Posts apart, at most"
 msgstr "खांबांमधील कमाल अंतर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:133
+#: src/copy/studio-steel-kits.ts:141
 msgid "posts, rain and head room"
 msgstr "खांब, पाऊस आणि डोक्यावरची जागा"
 
@@ -29921,14 +30088,14 @@ msgid "Pune"
 msgstr "पुणे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:42
+#: src/copy/studio-steel-said.ts:32
 msgid "Purlin kind not known: the fixing is the installer’s"
 msgstr "पर्लिनचा प्रकार माहीत नाही: फिक्सिंग इन्स्टॉलरची आहे"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:73
 #: src/copy/studio-steel-sheets.ts:33
-#: src/copy/studio-steel-views.ts:30
+#: src/copy/studio-steel-views.ts:40
 msgid "Purlins"
 msgstr "पर्लिन"
 
@@ -29948,7 +30115,7 @@ msgid "Purlins taken as {value} apart"
 msgstr "पर्लिन {value} अंतरावर मानले"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:25
+#: src/copy/studio-steel-rows.ts:40
 msgid "Purlins under each panel"
 msgstr "प्रत्येक पॅनेलखाली पर्लिन"
 
@@ -29968,7 +30135,7 @@ msgid "Put {name} aside"
 msgstr "{name} बाजूला ठेवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:81
+#: src/copy/studio-steel-kits.ts:82
 msgid "Put a beam over it"
 msgstr "त्यावर बीम टाका"
 
@@ -30005,7 +30172,7 @@ msgid "Put panel {number} in"
 msgstr "पॅनेल {number} लावा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:114
+#: src/copy/studio-steel.ts:116
 msgid "Put panels first"
 msgstr "आधी पॅनेल लावा"
 
@@ -30092,9 +30259,14 @@ msgstr "झटपट मोडने तुमच्या कंपनीची
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:72
-#: src/copy/studio-steel-views.ts:29
+#: src/copy/studio-steel-views.ts:39
 msgid "Rafters"
 msgstr "राफ्टर"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:53
+msgid "Rafters and beams"
+msgstr "राफ्टर आणि बीम"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:74
@@ -30112,7 +30284,7 @@ msgid "Rail supports"
 msgstr "रेलचे आधार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:20
+#: src/copy/studio-steel-kits.ts:21
 msgid "Rail-less"
 msgstr "रेलशिवाय"
 
@@ -30143,7 +30315,7 @@ msgid "Railing"
 msgstr "रेलिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:31
+#: src/copy/studio-steel-views.ts:43
 msgid "Rails"
 msgstr "रेल"
 
@@ -30163,7 +30335,7 @@ msgid "Rails on hanger bolts"
 msgstr "हँगर बोल्टवर रेल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:96
+#: src/copy/studio-steel-said.ts:90
 msgid "rails on posts through the cover"
 msgstr "आवरणातून जाणाऱ्या खांबांवर रेल"
 
@@ -30183,7 +30355,7 @@ msgid "Rails on the skin alone only with the panel maker’s paper."
 msgstr "फक्त वरच्या थरावर रेल फक्त पॅनेल निर्मात्याच्या कागदासह."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:105
+#: src/copy/studio-steel-kits.ts:106
 #: src/copy/studio-weather.ts:19
 msgid "Rain"
 msgstr "पाऊस"
@@ -30210,12 +30382,12 @@ msgid "Rain sheet"
 msgstr "पावसाचा पत्रा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:109
+#: src/copy/studio-steel-kits.ts:110
 msgid "Rain sheet: an engineer gives it. It is not drawn or counted."
 msgstr "पावसाचा पत्रा: तो इंजिनिअर देतात. तो काढलेला नाही आणि मोजलेला नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:108
+#: src/copy/studio-steel-kits.ts:109
 msgid "Raise {value}"
 msgstr "{value} वर उचला"
 
@@ -30236,7 +30408,7 @@ msgid "Raise the row over it"
 msgstr "रांग त्याच्या वर घ्या"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:161
+#: src/copy/studio-steel-views.ts:201
 msgid "Raise this row {by}"
 msgstr "ही रांग {by} वर करा"
 
@@ -31388,7 +31560,7 @@ msgid "Right edge"
 msgstr "उजवी कड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:14
+#: src/copy/studio-steel-walk-shape.ts:15
 msgid "right side"
 msgstr "उजव्या बाजूला"
 
@@ -31597,7 +31769,7 @@ msgid "Row"
 msgstr "ओळ"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:22
+#: src/copy/studio-steel-checked.ts:23
 #: src/copy/studio-steel-rows.ts:17
 msgid "Row {number}"
 msgstr "रांग {number}"
@@ -31668,27 +31840,27 @@ msgid "Row {row} reads"
 msgstr "ओळ {row} मध्ये लिहिले आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:14
+#: src/copy/studio-steel-views.ts:19
 msgid "Row {row}, from corner {letter}"
 msgstr "रांग {row}, कोपरा {letter} पासून"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:23
+#: src/copy/studio-steel-checked.ts:24
 msgid "Row {row}, leg {leg}"
 msgstr "रांग {row}, पाय {leg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:16
+#: src/copy/studio-steel-views.ts:21
 msgid "Row {row}: now tap the way the tape runs"
 msgstr "रांग {row}: आता टेप कोणत्या दिशेने जाईल तिथे टॅप करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:15
+#: src/copy/studio-steel-views.ts:20
 msgid "Row {row}: tap two points where the tape starts"
 msgstr "रांग {row}: टेप जिथून सुरू होतो तिथे दोन बिंदू टॅप करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:20
+#: src/copy/studio-steel-views.ts:25
 msgid "Row before"
 msgstr "मागची रांग"
 
@@ -31699,7 +31871,7 @@ msgstr "{count, number} ची रांग"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:76
-#: src/copy/studio-steel-rows.ts:141
+#: src/copy/studio-steel-rows.ts:156
 msgid "Rows"
 msgstr "रांगा"
 
@@ -31714,7 +31886,7 @@ msgid "Rows rejected"
 msgstr "ओळी परत केल्या"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:62
+#: src/copy/studio-steel-said-why.ts:64
 msgid "Rows that touch stand on the first row’s steel."
 msgstr "एकमेकींना लागून असलेल्या रांगा पहिल्या रांगेच्या स्टीलवर उभ्या असतात."
 
@@ -31757,6 +31929,11 @@ msgstr "नियम: {source}"
 #: src/copy/role-matrix.ts:41
 msgid "Run a remote survey"
 msgstr "रिमोट सर्व्हे करा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:73
+msgid "Run each cable line between its anchors, as its maker says."
+msgstr "प्रत्येक केबल लाइन तिच्या अँकरमध्ये मेकर सांगतो तशी लावा."
 
 #. js-lingui-explicit-id
 #: src/copy/assign-roles.ts:58
@@ -32416,7 +32593,7 @@ msgid "See all numbers"
 msgstr "सगळे आकडे पाहा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:98
+#: src/copy/studio-steel-notes.ts:102
 msgid "See and share"
 msgstr "पहा आणि पाठवा"
 
@@ -32785,7 +32962,12 @@ msgid "Set by your market"
 msgstr "तुमच्या बाजारानुसार ठरलेले"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:90
+#: src/copy/studio-steel-views.ts:70
+msgid "Set each beam on its posts and join it as your engineer says."
+msgstr "प्रत्येक बीम त्याच्या पोस्टवर ठेवा आणि इंजिनिअर सांगतील तसा जोडा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-notes.ts:92
 msgid "Set it"
 msgstr "भरा"
 
@@ -32820,9 +33002,24 @@ msgid "Set price"
 msgstr "किंमत ठरवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:53
+#: src/copy/studio-steel-views.ts:86
+msgid "Set the clamps on the brackets where the panels will lie."
+msgstr "जिथे पॅनेल येतील तिथे ब्रॅकेटवर क्लॅम्प लावा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:83
 msgid "Set the clamps on the purlins where the panels will lie."
 msgstr "जिथे पॅनेल ठेवले जातील तिथे पर्लिनवर क्लॅम्प लावा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:85
+msgid "Set the clamps on the rafters where the panels will lie."
+msgstr "जिथे पॅनेल येतील तिथे राफ्टरवर क्लॅम्प लावा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:84
+msgid "Set the clamps on the rails where the panels will lie."
+msgstr "जिथे पॅनेल येतील तिथे रेलवर क्लॅम्प लावा."
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:69
@@ -32833,6 +33030,11 @@ msgstr "आधी स्थान ठरवा."
 #: src/copy/site-details.ts:177
 msgid "Set the location of the site first."
 msgstr "आधी साइटचे स्थान ठरवा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:87
+msgid "Set the panel clamps on the seam clamps where the panels will lie."
+msgstr "जिथे पॅनेल ठेवले जातील, तिथे सीम क्लॅम्पवर पॅनेलचे क्लॅम्प लावा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:87
@@ -33138,7 +33340,7 @@ msgid "Shorter"
 msgstr "लहान करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-checked.ts:51
+#: src/copy/studio-steel-checked.ts:52
 msgid "Shorter than a block or a plate takes"
 msgstr "ब्लॉक किंवा प्लेट घेते त्यापेक्षा लहान"
 
@@ -33148,7 +33350,7 @@ msgstr "ब्लॉक किंवा प्लेट घेते त्य�
 #: src/copy/roles-reference.ts:36
 #: src/copy/studio-panels-cut.ts:35
 #: src/copy/studio-steel-follow.ts:39
-#: src/copy/studio-steel-kits.ts:79
+#: src/copy/studio-steel-kits.ts:80
 msgid "Show"
 msgstr "दाखवा"
 
@@ -33262,7 +33464,7 @@ msgstr "जुन्या जुळणाऱ्या सूचना दाख
 
 #. js-lingui-explicit-id
 #: src/copy/studio-result.ts:27
-#: src/copy/studio-steel-views.ts:165
+#: src/copy/studio-steel-views.ts:205
 msgid "Show the customer"
 msgstr "ग्राहकाला दाखवा"
 
@@ -33290,6 +33492,11 @@ msgstr "रस्त्यावरील दृश्य मोठे दाख
 #: src/copy/studio-panels-place.ts:135
 msgid "Show the way"
 msgstr "वाट दाखवा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-notes.ts:95
+msgid "Show them"
+msgstr "ते दाखवा"
 
 #. js-lingui-explicit-id
 #: src/copy/notifications.ts:36
@@ -33572,7 +33779,7 @@ msgid "sizes"
 msgstr "साइज"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:91
+#: src/copy/studio-steel.ts:93
 msgid "Sizes"
 msgstr "साइज"
 
@@ -33592,22 +33799,22 @@ msgid "Sizes of {shape}"
 msgstr "{shape} ची मापे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:75
+#: src/copy/studio-steel.ts:77
 msgid "Sizes: {code}, which names no wind speed. {wind}"
 msgstr "साइज: {code}, जे वाऱ्याचा वेग सांगत नाही. {wind}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:71
+#: src/copy/studio-steel.ts:73
 msgid "Sizes: {code}, which names no wind speed. {wind} Your engineer checks."
 msgstr "साइज: {code}, जे वाऱ्याचा वेग सांगत नाही. {wind} तुमचे इंजिनिअर तपासतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:68
+#: src/copy/studio-steel.ts:70
 msgid "Sizes: {code}, which names no wind speed. Your engineer checks."
 msgstr "साइज: {code}, जे वाऱ्याचा वेग सांगत नाही. तुमचे इंजिनिअर तपासतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:79
+#: src/copy/studio-steel.ts:81
 msgid "Sizes: Raylinea's own, not a code. Your engineer checks."
 msgstr "साइज: Raylinea चे स्वतःचे, कोड नाही. तुमचे इंजिनिअर तपासतात."
 
@@ -33979,7 +34186,7 @@ msgid "Something stands here"
 msgstr "इथे काहीतरी आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:41
+#: src/copy/studio-steel-walk-shape.ts:49
 msgid "Something stands in the way of the stairs."
 msgstr "जिन्याच्या आड काहीतरी आहे."
 
@@ -34073,7 +34280,7 @@ msgid "South-west side"
 msgstr "नैऋत्येची बाजू"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:34
+#: src/copy/studio-steel-rows.ts:49
 msgid "Space them again"
 msgstr "पुन्हा अंतर द्या"
 
@@ -34126,7 +34333,17 @@ msgid "Splice plates"
 msgstr "स्प्लाइस प्लेट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:56
+#: src/copy/studio-steel-notes.ts:96
+msgid "Split at the heat gap"
+msgstr "उष्णतेच्या फटीवर विभागा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said-why.ts:50
+msgid "Split each into shorter rows with a gap between them."
+msgstr "प्रत्येकाचे लहान रांगांमध्ये भाग करा, मध्ये फट ठेवून."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-walk-shape.ts:64
 msgid "Split here"
 msgstr "इथे विभागा"
 
@@ -34136,17 +34353,12 @@ msgid "Split in two"
 msgstr "दोन भाग करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:50
-msgid "Split it in the row’s sheet: two rows, a gap between them."
-msgstr "रांगेच्या शीटमध्ये ती विभागा: दोन रांगा, मध्ये फट."
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:166
+#: src/copy/studio-steel-rows.ts:181
 msgid "Split it: {first} + {second}"
 msgstr "विभागा: {first} + {second}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:158
+#: src/copy/studio-steel-rows.ts:173
 msgid "Split row {number} at the slab joint?"
 msgstr "रांग {number} स्लॅब जोडावर विभागायची?"
 
@@ -34231,7 +34443,7 @@ msgid "Staging"
 msgstr "स्टेजिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:59
+#: src/copy/studio-steel-rows.ts:74
 msgid "stainless SS-304"
 msgstr "स्टेनलेस SS-304"
 
@@ -34244,7 +34456,7 @@ msgstr "जिन्याची खोली"
 #. js-lingui-explicit-id
 #: src/copy/studio-stairs.ts:28
 #: src/copy/studio-steel-parts.ts:123
-#: src/copy/studio-steel-walk-shape.ts:62
+#: src/copy/studio-steel-walk-shape.ts:70
 #: src/copy/studio-steel-walks-one.ts:129
 msgid "Stairs"
 msgstr "जिना"
@@ -34265,7 +34477,7 @@ msgid "Stairs up"
 msgstr "वर जिना"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:44
+#: src/copy/studio-steel-views.ts:65
 msgid "Stand each leg at its place. Finger tight now."
 msgstr "प्रत्येक पाय त्याच्या जागी उभा करा. आत्ता हाताने घट्ट करा."
 
@@ -34320,27 +34532,27 @@ msgid "Start handover"
 msgstr "हस्तांतरण सुरू करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:18
+#: src/copy/studio-steel-views.ts:23
 msgid "Start here"
 msgstr "इथून सुरू करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:17
+#: src/copy/studio-steel-views.ts:22
 msgid "Start here: {mm} high"
 msgstr "इथून सुरू करा: {mm} उंच"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:65
+#: src/copy/studio-steel.ts:67
 msgid "Start sizes: {code}, which names no wind speed. {wind} Your engineer checks it and signs before you build."
 msgstr "सुरुवातीचे साइज: {code}, जे वाऱ्याचा वेग सांगत नाही. {wind} बांधण्यापूर्वी तुमचे इंजिनिअर ते तपासून सही करतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:62
+#: src/copy/studio-steel.ts:64
 msgid "Start sizes: {code}, which names no wind speed. Your engineer checks it and signs before you build."
 msgstr "सुरुवातीचे साइज: {code}, जे वाऱ्याचा वेग सांगत नाही. बांधण्यापूर्वी तुमचे इंजिनिअर ते तपासून सही करतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:76
+#: src/copy/studio-steel.ts:78
 msgid "Start sizes: Raylinea's own, not a code. Your engineer checks it and signs before you build."
 msgstr "सुरुवातीचे साइज: Raylinea चे स्वतःचे, कोड नाही. बांधण्यापूर्वी तुमचे इंजिनिअर ते तपासून सही करतात."
 
@@ -34442,7 +34654,7 @@ msgid "Steel stand"
 msgstr "स्टील स्टँड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:96
+#: src/copy/studio-steel.ts:98
 msgid "Steel tools"
 msgstr "स्टीलची साधने"
 
@@ -34552,12 +34764,12 @@ msgid "Step 2 of 2 · read it once, then merge"
 msgstr "पायरी 2 / 2 · एकदा वाचा, मग विलीन करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:144
+#: src/copy/studio-steel-views.ts:184
 msgid "Step before"
 msgstr "मागची पायरी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:168
+#: src/copy/studio-steel-views.ts:208
 msgid "step by step, for the installer"
 msgstr "पायरीपायरीने, इन्स्टॉलरसाठी"
 
@@ -34845,17 +35057,17 @@ msgid "Strut"
 msgstr "स्ट्रट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:114
+#: src/copy/studio-steel-rows.ts:129
 msgid "Stub length"
 msgstr "स्टबची लांबी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:115
+#: src/copy/studio-steel-rows.ts:130
 msgid "Stub width"
 msgstr "स्टबची रुंदी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:84
+#: src/copy/studio-steel-rows.ts:99
 msgid "Stuck with bonding grout on bare concrete. No hole in the slab."
 msgstr "उघड्या काँक्रीटवर बॉन्डिंग ग्राउटने चिकटवलेले. स्लॅबमध्ये भोक नाही."
 
@@ -35001,7 +35213,12 @@ msgid "Supports"
 msgstr "आधार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:104
+#: src/copy/studio-steel-sizes.ts:22
+msgid "supports {apart} apart"
+msgstr "आधार {apart} अंतरावर"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-said.ts:97
 msgid "supports stand {m} apart, more than the rail maker’s spacing"
 msgstr "आधार {m} अंतरावर आहेत, रेल बनवणाऱ्याच्या अंतरापेक्षा जास्त"
 
@@ -35158,7 +35375,7 @@ msgid "Take another battery, or a hybrid inverter"
 msgstr "दुसरी बॅटरी घ्या, किंवा हायब्रिड इन्व्हर्टर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:130
+#: src/copy/studio-steel-rows.ts:145
 msgid "Take back"
 msgstr "मागे घ्या"
 
@@ -35183,7 +35400,7 @@ msgid "Take out {count, number}"
 msgstr "{count, number} काढा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:45
+#: src/copy/studio-steel-kits.ts:46
 msgid "Take out {part}"
 msgstr "{part} काढा"
 
@@ -35228,7 +35445,7 @@ msgid "Taken as {value}. Set it."
 msgstr "{value} मानले. भरा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:154
+#: src/copy/studio-steel-rows.ts:169
 msgid "Taken as level until you set a fall."
 msgstr "तुम्ही उतार देईपर्यंत समतल मानले जाते."
 
@@ -35433,7 +35650,7 @@ msgid "Tap one here or on the roof. It moves to this place."
 msgstr "इथे किंवा छतावर एकीवर टॅप करा. ती या जागी येईल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:41
+#: src/copy/studio-steel-said.ts:31
 #: src/copy/studio-steel-taps.ts:15
 msgid "Tap one lap"
 msgstr "एका ओव्हरलॅपवर टॅप करा"
@@ -35449,7 +35666,7 @@ msgid "Tap one line of screws on the sheet: a purlin runs under it"
 msgstr "पत्र्यावरच्या स्क्रूच्या एका ओळीवर टॅप करा: तिच्याखाली पर्लिन जाते"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:40
+#: src/copy/studio-steel-said.ts:30
 #: src/copy/studio-steel-taps.ts:16
 msgid "Tap one rib"
 msgstr "एका रिबवर टॅप करा"
@@ -35490,7 +35707,7 @@ msgid "Tap the floor to set another."
 msgstr "आणखी एक लावण्यासाठी जमिनीवर टॅप करा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:159
+#: src/copy/studio-steel-views.ts:199
 msgid "Tap the floor to walk, pull to look round."
 msgstr "चालण्यासाठी फरशीवर टॅप करा, आजूबाजूला पाहण्यासाठी ओढा."
 
@@ -35540,7 +35757,7 @@ msgid "Tap the row where the legs go"
 msgstr "पाय जिथे लावायचे त्या रांगेवर टॅप करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:57
+#: src/copy/studio-steel-walk-shape.ts:65
 msgid "Tap the walkway where it splits"
 msgstr "वॉकवे जिथे विभागायचा तिथे टॅप करा"
 
@@ -36016,7 +36233,7 @@ msgid "That file is too narrow."
 msgstr "ही फाइल खूप कमी रुंद आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:150
+#: src/copy/studio-steel-rows.ts:165
 msgid "That is {cm} in each metre."
 msgstr "म्हणजे प्रत्येक मीटरमध्ये {cm}."
 
@@ -36156,7 +36373,7 @@ msgid "The {kwh} battery goes too"
 msgstr "{kwh} ची बॅटरीही जाईल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:84
+#: src/copy/studio-steel-said.ts:74
 msgid "the {part} take the section of the {from}: your frame names none"
 msgstr "{part} ला {from} चा सेक्शन लागतो: तुमची फ्रेम कोणताही सांगत नाही"
 
@@ -36166,9 +36383,14 @@ msgid "The {step} step is not done."
 msgstr "{step} ही पायरी झालेली नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:94
+#: src/copy/studio-steel-kits.ts:95
 msgid "the {thing}"
 msgstr "{thing}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-walk-shape.ts:38
+msgid "The {thing} stands in this walkway. Move one of them."
+msgstr "{thing} या वॉकवेच्या मध्ये आहे. दोघांपैकी एक हलवा."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-faults.ts:97
@@ -36251,17 +36473,17 @@ msgid "The app uses the highest; your engineer picks."
 msgstr "ॲप सर्वात जास्त घेते; तुमचे इंजिनिअर निवडतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:129
+#: src/copy/studio-steel-rows.ts:144
 msgid "The app works their legs, bolts and feet out again."
 msgstr "ॲप त्यांचे पाय, बोल्ट आणि आधार पुन्हा ठरवेल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:61
+#: src/copy/studio-steel-said-why.ts:63
 msgid "The bar is joined where it may be."
 msgstr "बार जिथे जोडता येतो तिथे जोडला आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:63
+#: src/copy/studio-steel-said-why.ts:65
 msgid "The bars are cut at that length, with more joints."
 msgstr "बार त्याच लांबीवर कापले जातात, जास्त सांध्यांसह."
 
@@ -36296,12 +36518,12 @@ msgid "The bay left would be longer than any frame spans."
 msgstr "उरलेला बे कोणत्याही फ्रेमच्या पल्ल्यापेक्षा लांब होईल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:49
+#: src/copy/studio-steel-said.ts:39
 msgid "the beams below run along the row"
 msgstr "खालचे बीम रांगेच्या दिशेने जातात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:50
+#: src/copy/studio-steel-said.ts:40
 msgid "the beams below stand farther apart than a bay"
 msgstr "खालचे बीम एका खणापेक्षा जास्त अंतरावर आहेत"
 
@@ -36312,12 +36534,12 @@ msgid "The bill allows {load}. You have {kw}"
 msgstr "बिलावर {load} ची मंजुरी आहे. तुमचे {kw} आहेत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:111
+#: src/copy/studio-steel-said.ts:104
 msgid "the block stands {m} from an edge, nearer than the kit’s margin"
 msgstr "ब्लॉक कडेपासून {m} वर आहे, किटच्या मोकळ्या जागेपेक्षा जवळ"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:134
+#: src/copy/studio-steel-views.ts:174
 msgid "The blocks cut the waterproof coat in {count, plural, one {# place} other {# places}}. Restoring it is by others."
 msgstr "ब्लॉक वॉटरप्रूफ थर {count, plural, one {# ठिकाणी} other {# ठिकाणी}} कापतात. तो पुन्हा करणे इतरांचे काम आहे."
 
@@ -36327,7 +36549,7 @@ msgid "The blocks under the legs"
 msgstr "पायांखालचे ब्लॉक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:89
+#: src/copy/studio-steel-rows.ts:104
 msgid "The bolt goes {depth} deep here, {share} of the slab. Your engineer decides."
 msgstr "इथे बोल्ट {depth} खोल जातो, स्लॅबच्या {share}. तुमचे इंजिनिअर ठरवतात."
 
@@ -36337,7 +36559,7 @@ msgid "The box and its place"
 msgstr "बॉक्स आणि त्याची जागा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:67
+#: src/copy/studio-steel-said.ts:57
 msgid "the cable lines cannot keep both the anchors’ spacing and the clamp range"
 msgstr "केबल लाइन अँकरचे अंतर आणि क्लॅम्प मर्यादा दोन्ही पाळू शकत नाहीत"
 
@@ -36714,7 +36936,7 @@ msgid "The end date is not yet known"
 msgstr "पूर्ण होण्याची तारीख अजून ठरलेली नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:87
+#: src/copy/studio-steel-said.ts:77
 msgid "the end you typed, {m}, leaves no room between the ends"
 msgstr "तुम्ही टाइप केलेले टोक, {m}, टोकांमध्ये जागा ठेवत नाही"
 
@@ -36734,7 +36956,7 @@ msgid "The existing lead stays as it is. Nothing is added to it."
 msgstr "आधीची लीड आहे तशीच राहते. तिच्यात काहीही जोडले जात नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:80
+#: src/copy/studio-steel-said.ts:70
 msgid "the feet’s anchors reach {mm} into the slab, past {most}"
 msgstr "पायांचे अँकर स्लॅबमध्ये {mm} पर्यंत जातात, {most} पेक्षा पुढे"
 
@@ -36797,7 +37019,7 @@ msgid "The first one arrives when your trial converts to a plan."
 msgstr "ट्रायल प्लॅनमध्ये बदलल्यावर पहिले इनव्हॉइस येईल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:130
+#: src/copy/studio-steel-kits.ts:138
 #: src/copy/studio-steel-sheets.ts:118
 msgid "The floor"
 msgstr "फरशी"
@@ -36808,7 +37030,7 @@ msgid "The floor is taken as level"
 msgstr "फरशी सपाट मानली आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:147
+#: src/copy/studio-steel-rows.ts:162
 msgid "The floor slopes"
 msgstr "फरशीला उतार आहे"
 
@@ -37095,7 +37317,7 @@ msgid "The item is still preferred."
 msgstr "आयटम अजूनही पसंतीचा आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:165
+#: src/copy/studio-steel-rows.ts:180
 msgid "The joint is not here"
 msgstr "सांधा इथे नाही"
 
@@ -37162,7 +37384,7 @@ msgid "The legs stand on a spreader beam from beam to beam: an engineer draws it
 msgstr "पाय बीमपासून बीमपर्यंतच्या स्प्रेडर बीमवर उभे राहतात: इंजिनिअर तो काढतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walks.ts:122
+#: src/copy/studio-steel-walks.ts:123
 msgid "The legs under the walkway: size not from {code}, whose table counts no people. An engineer sizes them."
 msgstr "वॉकवेखालचे पाय: आकार {code} कडून नाही, ज्याच्या तक्त्यात लोक मोजलेले नाहीत. इंजिनिअर यांचा आकार ठरवतात."
 
@@ -37202,7 +37424,7 @@ msgid "The load on the bill is not known"
 msgstr "बिलावरील लोड माहीत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:62
+#: src/copy/studio-steel-said.ts:52
 msgid "the long bars lie at the panels’ tilt, so no flat plate fits the legs: an engineer draws that joint, a cleat angle or a bent plate"
 msgstr "लांब बार पॅनलच्या उतारावर आहेत, म्हणून कोणतीही सपाट प्लेट पायांवर बसत नाही: तो जोड इंजिनिअर काढतात, क्लीट अँगल किंवा वाकवलेली प्लेट"
 
@@ -37428,7 +37650,7 @@ msgid "The panel maker’s manual"
 msgstr "पॅनेल निर्मात्याची पुस्तिका"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:85
+#: src/copy/studio-steel-said.ts:75
 msgid "the panel names no hole spacing"
 msgstr "पॅनेल भोकांचे अंतर सांगत नाही"
 
@@ -37438,7 +37660,7 @@ msgid "The panel saves without them. Without the Pmax temp. coefficient, string 
 msgstr "पॅनेल यांच्याशिवायही सेव्ह होते. Pmax तापमान गुणांकाशिवाय स्ट्रिंग साइझिंग त्याची विंडो अंदाजित दाखवते. बायफेशियलिटीशिवाय पॅनेलची मागची बाजू काहीही निर्माण करत नाही असे धरले जाते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:76
+#: src/copy/studio-steel-said.ts:66
 msgid "the panels are not one closed block"
 msgstr "पॅनेल एक बंद ब्लॉक नाहीत"
 
@@ -37448,12 +37670,12 @@ msgid "The panels changed: {count} rows have new steel."
 msgstr "पॅनेल बदलले: {count} रांगांमध्ये नवे स्टील आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:53
+#: src/copy/studio-steel-said.ts:43
 msgid "the panels hang past the posts farther than the start allows"
 msgstr "पॅनेल खांबांपलीकडे सुरुवातीच्या मर्यादेपेक्षा जास्त लोंबतात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:70
+#: src/copy/studio-steel-said.ts:60
 msgid "the panels lie sideways and their maker names no clamps on the short side"
 msgstr "पॅनेल आडवे आहेत आणि त्यांचा निर्माता लहान बाजूवर क्लॅम्प सांगत नाही"
 
@@ -37548,17 +37770,17 @@ msgid "The PDF your customer opens · sample customer and number"
 msgstr "तुमचा ग्राहक उघडतो ती PDF · नमुना ग्राहक आणि क्रमांक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:77
+#: src/copy/studio-steel-said.ts:67
 msgid "the pergola stands {m} over a stair room or a tank"
 msgstr "पर्गोला जिन्याच्या खोलीवर किंवा टाकीवर {m} उंच आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:54
+#: src/copy/studio-steel-said.ts:44
 msgid "the pergola’s beams have no size"
 msgstr "पर्गोलाच्या बीमना आकार नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:78
+#: src/copy/studio-steel-said.ts:68
 msgid "the pergola’s head room is not final"
 msgstr "पर्गोलाखालची डोक्यावरची जागा अजून निश्चित नाही"
 
@@ -37908,7 +38130,7 @@ msgid "The row named no brand or model. Nothing was created."
 msgstr "ओळीत ब्रँड किंवा मॉडेल नव्हते. काहीही तयार केले नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:74
+#: src/copy/studio-steel-said-why.ts:79
 msgid "The row splits there."
 msgstr "रांग तिथे विभागली जाते."
 
@@ -37961,6 +38183,11 @@ msgstr "रांग इथे थांबते. ही जागा तुम
 #: src/copy/studio-panels-change.ts:21
 msgid "The rows are placed again."
 msgstr "रांगा पुन्हा लावल्या जातील."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-kits.ts:129
+msgid "The rows cannot sit better on these ribs. Use rails, or another frame."
+msgstr "रांगा या रिबवर यापेक्षा चांगल्या बसू शकत नाहीत. रेल वापरा, किंवा दुसरी फ्रेम निवडा."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:16
@@ -38123,12 +38350,12 @@ msgid "The sky picture did not load. Type the size, or draw on the grid."
 msgstr "आकाशातील चित्र उघडले नाही. माप टाइप करा, किंवा ग्रिडवर काढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:106
+#: src/copy/studio-steel-rows.ts:121
 msgid "The slab {slab} thick, the bolt {depth} into it"
 msgstr "स्लॅब {slab} जाड, बोल्ट त्यात {depth}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:92
+#: src/copy/studio-steel-rows.ts:107
 msgid "The slab of this roof"
 msgstr "या छताचा स्लॅब"
 
@@ -38178,7 +38405,7 @@ msgid "The stairs are back where the studio puts them. Undo brings yours back."
 msgstr "जिना पुन्हा तिथेच आहे जिथे स्टुडिओ ठेवतो. पूर्ववत करा ने तुमची जागा परत येईल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:40
+#: src/copy/studio-steel-walk-shape.ts:48
 msgid "The stairs end outside the roof."
 msgstr "जिना छताच्या बाहेर संपतो."
 
@@ -38188,7 +38415,7 @@ msgid "the start time"
 msgstr "सुरू होण्याची वेळ"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:47
+#: src/copy/studio-steel-said.ts:37
 msgid "the steel could not be made"
 msgstr "स्टील बनवता आले नाही"
 
@@ -38218,12 +38445,12 @@ msgid "The steel stands on a start value until you set it."
 msgstr "तुम्ही भरेपर्यंत स्टील सुरुवातीच्या मूल्यावर उभे आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:106
+#: src/copy/studio-steel.ts:108
 msgid "The steel you have now stays."
 msgstr "तुमचे आत्ताचे स्टील तसेच राहते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:103
+#: src/copy/studio-steel-said.ts:96
 msgid "the steep part, {m}, is too short for a panel on its side"
 msgstr "तीव्र भाग, {m}, आडव्या पॅनेलसाठी फार लहान आहे"
 
@@ -38248,7 +38475,7 @@ msgid "The street photo didn’t load. Your design is safe."
 msgstr "रस्त्यावरील फोटो लोड झाला नाही. तुमचे डिझाइन सुरक्षित आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:38
+#: src/copy/studio-steel-walk-shape.ts:40
 msgid "The stringers span {span}: {most} at most. Give it its own posts."
 msgstr "स्ट्रिंगर {span} पसरलेले आहेत: जास्तीत जास्त {most}. त्याला स्वतःचे खांब द्या."
 
@@ -38283,12 +38510,12 @@ msgid "The studio put the stairs here. Drag them if they are elsewhere."
 msgstr "जिना इथे स्टुडिओने ठेवला आहे. दुसरीकडे असेल तर ओढून न्या."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:151
+#: src/copy/studio-steel-views.ts:191
 msgid "The subsidy asks {asked} free at the lowest steel. Tap the floor to walk, pull to look round."
 msgstr "अनुदानासाठी सर्वात खालच्या स्टीलपाशी {asked} मोकळे हवे. चालण्यासाठी फरशीवर टॅप करा, आजूबाजूला पाहण्यासाठी ओढा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:154
+#: src/copy/studio-steel-views.ts:194
 msgid "The subsidy asks {asked} free. Tap the floor to walk."
 msgstr "अनुदानासाठी {asked} मोकळे हवे. चालण्यासाठी फरशीवर टॅप करा."
 
@@ -38403,7 +38630,7 @@ msgid "The trial ended"
 msgstr "ट्रायल संपली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:159
+#: src/copy/studio-steel-rows.ts:174
 msgid "The two halves of the house move apart and back. No bar may cross. The two rows stand {apart} apart there."
 msgstr "घराचे दोन भाग दूर जातात आणि परत येतात. कोणताही बार ओलांडू नये. तिथे दोन रांगा {apart} अंतरावर राहतात."
 
@@ -38458,7 +38685,7 @@ msgid "The walkways could not be worked out again: the list below is from before
 msgstr "वॉकवे पुन्हा ठरवता आले नाहीत: खालची यादी आधीची आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:142
+#: src/copy/studio-steel-rows.ts:157
 msgid "The walkways wait: you said Not now"
 msgstr "वॉकवे थांबले आहेत: तुम्ही आत्ता नाही म्हणालात"
 
@@ -38658,7 +38885,7 @@ msgid "Theme"
 msgstr "थीम"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:96
+#: src/copy/studio-steel-rows.ts:111
 msgid "then blocks, never bolts"
 msgstr "मग ब्लॉक, बोल्ट कधीच नाही"
 
@@ -38908,8 +39135,8 @@ msgstr "जाड, कारण इथे LA आहे"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:48
-#: src/copy/studio-steel-rows.ts:65
-#: src/copy/studio-steel-rows.ts:93
+#: src/copy/studio-steel-rows.ts:80
+#: src/copy/studio-steel-rows.ts:108
 #: src/copy/studio-steel-sheets.ts:73
 msgid "Thickness"
 msgstr "जाडी"
@@ -39078,12 +39305,12 @@ msgid "This file is over {size} MB. Choose a smaller one."
 msgstr "ही फाइल {size} MB पेक्षा मोठी आहे. लहान फाइल निवडा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:42
+#: src/copy/studio-steel-rows.ts:57
 msgid "This foot"
 msgstr "हा आधार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:43
+#: src/copy/studio-steel-said.ts:33
 msgid "This frame does not stand on this roof"
 msgstr "ही फ्रेम या छतावर लागत नाही"
 
@@ -39091,6 +39318,11 @@ msgstr "ही फ्रेम या छतावर लागत नाही"
 #: src/copy/studio-steel-frames.ts:60
 msgid "This frame is no longer in this design, so nothing was sent."
 msgstr "ही फ्रेम आता या डिझाइनमध्ये नाही, म्हणून काहीही पाठवले नाही."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-rows.ts:39
+msgid "This frame places its parts by itself."
+msgstr "ही फ्रेम तिचे भाग स्वतः ठेवते."
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:105
@@ -39203,7 +39435,7 @@ msgid "This is version {current}. Raylinea now needs version {required} or later
 msgstr "हे व्हर्जन {current} आहे. Raylinea ला आता व्हर्जन {required} किंवा त्यानंतरचे हवे आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:41
+#: src/copy/studio-steel-rows.ts:56
 msgid "This joint"
 msgstr "हा सांधा"
 
@@ -39270,12 +39502,12 @@ msgid "This leg"
 msgstr "हा पाय"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:88
+#: src/copy/studio-steel-rows.ts:103
 msgid "This leg shares one block with the leg beside it."
 msgstr "हा पाय आणि त्याच्या शेजारचा पाय एकाच ब्लॉकवर उभे आहेत."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:107
+#: src/copy/studio-steel-rows.ts:122
 msgid "This leg stands on its roof’s own foot."
 msgstr "हा पाय त्याच्या छताच्या स्वतःच्या आधारावर उभा आहे."
 
@@ -39426,12 +39658,12 @@ msgid "This panel has no {mark} mark. Net metering needs one."
 msgstr "या पॅनेलवर {mark} खूण नाही. नेट मीटरिंगसाठी ती लागते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:117
+#: src/copy/studio-steel-kits.ts:121
 msgid "This panel’s clamp range: {value}"
 msgstr "या पॅनेलची क्लॅम्प मर्यादा: {value}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:62
+#: src/copy/studio-steel-rows.ts:77
 msgid "this panel’s manual decides"
 msgstr "या पॅनेलची पुस्तिका ठरवते"
 
@@ -39657,12 +39889,12 @@ msgid "This side is off. It gets {percent} % of the sun of the best side."
 msgstr "ही बाजू बंद आहे. तिला सर्वात चांगल्या बाजूच्या उन्हाच्या {percent} % मिळते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:98
+#: src/copy/studio-steel-rows.ts:113
 msgid "This slab has cables or hollows. Do not drill it. Use blocks."
 msgstr "या स्लॅबमध्ये केबल किंवा पोकळ्या आहेत. त्यात छिद्र पाडू नका. ब्लॉक वापरा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:99
+#: src/copy/studio-steel-rows.ts:114
 msgid "This slab is of stone. Do not drill it. Use blocks."
 msgstr "हा स्लॅब दगडाचा आहे. त्यात छिद्र पाडू नका. ब्लॉक वापरा."
 
@@ -39670,6 +39902,11 @@ msgstr "हा स्लॅब दगडाचा आहे. त्यात छ
 #: src/copy/payment-terms.ts:66
 msgid "This stage can be skipped"
 msgstr "हा टप्पा वगळता येतो"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:27
+msgid "This steel has no legs, so it has no leg plan."
+msgstr "या स्टीलला पाय नाहीत, म्हणून पाय नकाशा नाही."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:22
@@ -39794,122 +40031,132 @@ msgid "Tie them, or ask your engineer."
 msgstr "ते बांधा, किंवा तुमच्या इंजिनिअरला विचारा."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:82
+#: src/copy/studio-steel-rows.ts:97
 msgid "Tied blocks"
 msgstr "बांधलेले ब्लॉक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:125
+#: src/copy/studio-steel-views.ts:165
 msgid "Tighten each anchor, {bolt}, to the anchor maker's setting torque"
 msgstr "प्रत्येक अँकर, {bolt}, अँकर बनवणाऱ्याने दिलेल्या घट्टपणापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:96
+#: src/copy/studio-steel-views.ts:132
 msgid "Tighten each anchor, {bolt}: {nm}"
 msgstr "प्रत्येक अँकर घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:107
+#: src/copy/studio-steel-views.ts:143
 msgid "Tighten the bolts through the cleat plate and the leg, {bolt}, to the bolt maker's value"
 msgstr "क्लीट प्लेट आणि पायातून जाणारे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:86
+#: src/copy/studio-steel-views.ts:120
 msgid "Tighten the bolts through the cleat plate and the leg, {bolt}: {nm}"
 msgstr "क्लीट प्लेट आणि पायातून जाणारे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:110
+#: src/copy/studio-steel-views.ts:146
 msgid "Tighten the bolts through the cleat plate and the rafter, {bolt}, to the bolt maker's value"
 msgstr "क्लीट प्लेट आणि राफ्टरमधून जाणारे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:87
+#: src/copy/studio-steel-views.ts:121
 msgid "Tighten the bolts through the cleat plate and the rafter, {bolt}: {nm}"
 msgstr "क्लीट प्लेट आणि राफ्टरमधून जाणारे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:118
+#: src/copy/studio-steel-views.ts:154
 msgid "Tighten the bolts through the panels, {bolt}, to the panel maker's value"
 msgstr "पॅनेलमधून जाणारे बोल्ट, {bolt}, पॅनेल बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:93
+#: src/copy/studio-steel-views.ts:127
 msgid "Tighten the bolts through the panels, {bolt}: {nm}"
 msgstr "पॅनेलमधून जाणारे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:116
+#: src/copy/studio-steel-views.ts:158
+msgid "Tighten the bolts where the rails cross, {bolt}, to the bolt maker's value"
+msgstr "जिथे रेल एकमेकांना छेदतात तिथले बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या घट्टपणापर्यंत घट्ट करा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:129
+msgid "Tighten the bolts where the rails cross, {bolt}: {nm}"
+msgstr "जिथे रेल एकमेकांना छेदतात तिथले बोल्ट घट्ट करा, {bolt}: {nm}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:152
 msgid "Tighten the brace bolts, {bolt}, to the bolt maker's value"
 msgstr "ब्रेसचे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:91
+#: src/copy/studio-steel-views.ts:125
 msgid "Tighten the brace bolts, {bolt}: {nm}"
 msgstr "ब्रेसचे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:117
+#: src/copy/studio-steel-views.ts:153
 msgid "Tighten the clamp bolts, {bolt}, to the clamp maker's value"
 msgstr "क्लॅम्पचे बोल्ट, {bolt}, क्लॅम्प बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:92
+#: src/copy/studio-steel-views.ts:126
 msgid "Tighten the clamp bolts, {bolt}: {nm}"
 msgstr "क्लॅम्पचे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:61
+#: src/copy/studio-steel-rows.ts:76
 msgid "Tighten the clamp to"
 msgstr "क्लॅम्प इतका घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:104
+#: src/copy/studio-steel-views.ts:140
 msgid "Tighten the cleat plate bolts, leg and rafter, {bolt}, to the bolt maker's value"
 msgstr "क्लीट प्लेटचे बोल्ट, पाय आणि राफ्टर, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:85
+#: src/copy/studio-steel-views.ts:119
 msgid "Tighten the cleat plate bolts, leg and rafter, {bolt}: {nm}"
 msgstr "क्लीट प्लेटचे बोल्ट घट्ट करा, पाय आणि राफ्टर, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:122
+#: src/copy/studio-steel-views.ts:162
 msgid "Tighten the J-bolt nuts, {bolt}, to the block maker's or your engineer's value"
 msgstr "जे-बोल्टचे नट, {bolt}, ब्लॉक बनवणाऱ्याने किंवा तुमच्या इंजिनिअरने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:95
+#: src/copy/studio-steel-views.ts:131
 msgid "Tighten the J-bolt nuts, {bolt}: {nm}"
 msgstr "जे-बोल्टचे नट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:113
-msgid "Tighten the rafter to purlin bolts, {bolt}, to the bolt maker's value"
-msgstr "राफ्टर ते पर्लिनचे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
+#: src/copy/studio-steel-views.ts:149
+msgid "Tighten the purlin bolts, {bolt}, to the bolt maker's value"
+msgstr "पर्लिनचे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:90
-msgid "Tighten the rafter to purlin bolts, {bolt}: {nm}"
-msgstr "राफ्टर ते पर्लिनचे बोल्ट घट्ट करा, {bolt}: {nm}"
+#: src/copy/studio-steel-views.ts:124
+msgid "Tighten the purlin bolts, {bolt}: {nm}"
+msgstr "पर्लिनचे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:121
+#: src/copy/studio-steel-views.ts:157
 msgid "Tighten the splice plate bolts, {bolt}, to the bolt maker's value"
 msgstr "स्प्लाइस प्लेटचे बोल्ट, {bolt}, बोल्ट बनवणाऱ्याने दिलेल्या मूल्यापर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:94
+#: src/copy/studio-steel-views.ts:128
 msgid "Tighten the splice plate bolts, {bolt}: {nm}"
 msgstr "स्प्लाइस प्लेटचे बोल्ट घट्ट करा, {bolt}: {nm}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:63
+#: src/copy/studio-steel-rows.ts:78
 msgid "Tighten to {nm}"
 msgstr "{nm} पर्यंत घट्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:64
+#: src/copy/studio-steel-rows.ts:79
 msgid "Tighten to the maker’s value"
 msgstr "उत्पादकाच्या मूल्यापर्यंत घट्ट करा"
 
@@ -40214,7 +40461,7 @@ msgid "Too narrow here"
 msgstr "इथे जागा अरुंद आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:58
+#: src/copy/studio-steel-walk-shape.ts:66
 msgid "Too near the end: each piece is at least {least}."
 msgstr "टोकाच्या खूप जवळ: प्रत्येक तुकडा किमान {least} असतो."
 
@@ -40264,7 +40511,7 @@ msgid "Took back: {items}"
 msgstr "मागे घेतले: {items}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:37
+#: src/copy/studio-steel-sizes.ts:58
 msgid "Top leg"
 msgstr "वरचा पाय"
 
@@ -40351,6 +40598,7 @@ msgstr "ट्रॅपेझॉइडल शीट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:93
+#: src/copy/studio-steel-views.ts:45
 msgid "Trays"
 msgstr "ट्रे"
 
@@ -40450,7 +40698,7 @@ msgstr "इनव्हॉइस नंबरचा एखादा भाग �
 #: src/copy/studio-canvas.ts:51
 #: src/copy/studio-panels.ts:53
 #: src/copy/studio-steel-frames.ts:31
-#: src/copy/studio-steel.ts:108
+#: src/copy/studio-steel.ts:110
 #: src/copy/studio-weather.ts:44
 msgid "Try again"
 msgstr "पुन्हा प्रयत्न करा"
@@ -40577,6 +40825,16 @@ msgid "Turn the camera"
 msgstr "कॅमेरा फिरवा"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:101
+msgid "Turn the open side of each C, Z or angle purlin up the slope."
+msgstr "प्रत्येक C, Z किंवा अँगल पर्लिनची उघडी बाजू उताराच्या वरच्या दिशेला ठेवा."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-views.ts:100
+msgid "Turn the open side of each purlin up the slope."
+msgstr "प्रत्येक पर्लिनची उघडी बाजू उताराच्या वरच्या दिशेला ठेवा."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-picture.ts:53
 msgid "Turn the plan"
 msgstr "आराखडा फिरवा"
@@ -40587,7 +40845,7 @@ msgid "Turn the roof"
 msgstr "छत फिरवा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:170
+#: src/copy/studio-steel-roofs.ts:169
 msgid "Turn them in Panels"
 msgstr "पॅनेलमध्ये त्यांना फिरवा"
 
@@ -40637,6 +40895,11 @@ msgid "Two proposals for one customer"
 msgstr "एका ग्राहकासाठी दोन प्रस्ताव"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-steel-said.ts:85
+msgid "two purlins stand too near: {m} from middle to middle"
+msgstr "दोन पर्लिन खूप जवळ आहेत: मध्यापासून मध्यापर्यंत {m}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:61
 msgid "Two weather models agree on only {agree} of 100 hours here."
 msgstr "इथे दोन हवामान मॉडेल 100 पैकी फक्त {agree} तासांवर सहमत आहेत."
@@ -40674,7 +40937,7 @@ msgid "Type 3"
 msgstr "टाइप 3"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-sizes.ts:68
+#: src/copy/studio-steel-sizes.ts:89
 msgid "Type a length from {min} to {max}"
 msgstr "{min} ते {max} मधील लांबी लिहा"
 
@@ -40826,7 +41089,7 @@ msgid "Under the base plates"
 msgstr "बेस प्लेटखाली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:33
+#: src/copy/studio-steel-walk-shape.ts:34
 msgid "Under the panels of row {row}: a raised walkway stands outside their edge."
 msgstr "रांग {row} च्या पॅनेलखाली: उंच वॉकवे त्यांच्या कडेबाहेर उभा राहतो."
 
@@ -41217,12 +41480,12 @@ msgid "Use {count, number}"
 msgstr "{count, number} घ्या"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:82
+#: src/copy/studio-steel.ts:84
 msgid "Use {frame}: {kg}"
 msgstr "{frame} वापरा: {kg}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:81
+#: src/copy/studio-steel.ts:83
 msgid "Use {frame}: {kg}, {legs}"
 msgstr "{frame} वापरा: {kg}, {legs}"
 
@@ -41274,14 +41537,9 @@ msgid "Use a different number"
 msgstr "दुसरा नंबर वापरा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:43
+#: src/copy/studio-steel-walk-shape.ts:51
 msgid "Use a ladder"
 msgstr "शिडी लावा"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:167
-msgid "Use all {count}"
-msgstr "सर्व {count} वापरा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:16
@@ -41289,14 +41547,9 @@ msgid "Use another panel"
 msgstr "दुसरा पॅनेल वापरा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:97
+#: src/copy/studio-steel-rows.ts:112
 msgid "Use blocks"
 msgstr "ब्लॉक वापरा"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:166
-msgid "Use both"
-msgstr "दोन्ही वापरा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:32
@@ -41328,7 +41581,7 @@ msgid "Use it anyway, +{count, number}"
 msgstr "तरीही वापरा, +{count, number}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-roofs.ts:169
+#: src/copy/studio-steel-roofs.ts:168
 msgid "Use it for {roof}"
 msgstr "हे {roof} साठी वापरा"
 
@@ -41348,7 +41601,7 @@ msgid "Use my number instead. Goes back to the phone step."
 msgstr "त्याऐवजी माझा नंबर वापरा. फोनच्या पायरीवर परत जाते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-kits.ts:125
+#: src/copy/studio-steel-kits.ts:133
 msgid "Use rails"
 msgstr "रेल वापरा"
 
@@ -41394,7 +41647,7 @@ msgid "Use the new numbers"
 msgstr "नवे आकडे वापरा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:42
+#: src/copy/studio-steel-walk-shape.ts:50
 msgid "Use the other end"
 msgstr "दुसरे टोक वापरा"
 
@@ -41407,6 +41660,11 @@ msgstr "स्लायडर वापरा"
 #: src/copy/studio-panels-change.ts:29
 msgid "Use them"
 msgstr "ते घ्या"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-steel-roofs.ts:166
+msgid "Use these {count}"
+msgstr "हे {count} वापरा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:162
@@ -41474,7 +41732,7 @@ msgid "Use this size"
 msgstr "हे माप वापरा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:80
+#: src/copy/studio-steel.ts:82
 msgid "Use this steel"
 msgstr "हे स्टील वापरा"
 
@@ -41962,7 +42220,7 @@ msgid "Walk under {length}"
 msgstr "खालून चालण्यासाठी {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-views.ts:169
+#: src/copy/studio-steel-views.ts:209
 msgid "Walk under the panels"
 msgstr "पॅनेलखाली चाला"
 
@@ -42011,7 +42269,7 @@ msgstr "वॉकवे: {part}"
 #: src/copy/studio-steel-engineer-walks.ts:14
 #: src/copy/studio-steel-parts.ts:143
 #: src/copy/studio-steel-walks.ts:15
-#: src/copy/studio-steel-walks.ts:151
+#: src/copy/studio-steel-walks.ts:152
 msgid "Walkways"
 msgstr "वॉकवे"
 
@@ -42428,7 +42686,7 @@ msgid "We'll send a code by SMS."
 msgstr "आम्ही SMS ने एक कोड पाठवू."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:94
+#: src/copy/studio-steel.ts:96
 msgid "Weather"
 msgstr "हवामान"
 
@@ -42712,7 +42970,7 @@ msgid "What is the land round the house like? {code}"
 msgstr "घराभोवतीची जमीन कशी आहे? {code}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said-why.ts:70
+#: src/copy/studio-steel-said-why.ts:75
 msgid "What it carries stands more than a third of the spacing past its last support: add a support near the end."
 msgstr "ती जे पेलते ते तिच्या शेवटच्या सपोर्टपासून अंतराच्या एक-तृतीयांशपेक्षा जास्त पुढे आहे: टोकाजवळ एक सपोर्ट जोडा."
 
@@ -42810,7 +43068,7 @@ msgid "What takes the pull: not known"
 msgstr "ओढ कशावर: माहीत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:88
+#: src/copy/studio-steel-notes.ts:90
 msgid "what the app took as true"
 msgstr "ॲपने काय खरे मानले"
 
@@ -42912,7 +43170,7 @@ msgid "What you entered here will be lost."
 msgstr "तुम्ही इथे भरलेले हटवले जाईल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-notes.ts:99
+#: src/copy/studio-steel-notes.ts:103
 msgid "what you just took back"
 msgstr "तुम्ही आत्ताच मागे घेतलेले"
 
@@ -43231,7 +43489,7 @@ msgid "Which record stays?"
 msgstr "कोणती नोंद राहील?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:60
+#: src/copy/studio-steel.ts:62
 msgid "Which steel?"
 msgstr "कोणते स्टील?"
 
@@ -43450,7 +43708,7 @@ msgid "Wind shield"
 msgstr "विंड शील्ड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:31
+#: src/copy/studio-steel-rows.ts:46
 msgid "Wind shield at the top edge"
 msgstr "वरच्या कडेला वाऱ्याची ढाल"
 
@@ -43577,7 +43835,7 @@ msgid "Withdrawn {when}"
 msgstr "{when} मागे घेतला"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-walk-shape.ts:30
+#: src/copy/studio-steel-walk-shape.ts:31
 msgid "Within {keep} of a fragile sheet: only a staging over the purlins stands here."
 msgstr "नाजूक पत्र्यापासून {keep} च्या आत: इथे फक्त पर्लिनवरचे स्टेजिंग लागते."
 
@@ -43664,7 +43922,7 @@ msgid "Work the installation checklist"
 msgstr "इन्स्टॉलेशन चेकलिस्ट पूर्ण करा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:61
+#: src/copy/studio-steel.ts:63
 msgid "Working out"
 msgstr "हिशोब चालू आहे"
 
@@ -44067,7 +44325,7 @@ msgid "You left this row out. Nothing was changed for this item."
 msgstr "तुम्ही ही ओळ वगळली. या आयटमसाठी काहीही बदलले नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:120
+#: src/copy/studio-steel.ts:122
 msgid "You may look, not change"
 msgstr "तुम्ही पाहू शकता, बदलू शकत नाही"
 
@@ -44122,7 +44380,7 @@ msgid "You pick the chat and send. The customer’s page shows the same four fac
 msgstr "तुम्ही चॅट निवडून पाठवा. ग्राहकाच्या पेजवर याच चार गोष्टी दिसतात."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-rows.ts:33
+#: src/copy/studio-steel-rows.ts:48
 msgid "You placed these legs by hand. A new spacing places them all again."
 msgstr "हे पाय तुम्ही हाताने लावले आहेत. नवे अंतर सर्व पुन्हा लावेल."
 
@@ -44559,7 +44817,7 @@ msgid "Your first release. Every new proposal will use it."
 msgstr "तुमची पहिली रिलीज. प्रत्येक नवा प्रस्ताव हीच वापरेल."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel-said.ts:66
+#: src/copy/studio-steel-said.ts:56
 msgid "your frame names no size for the {part}"
 msgstr "तुमची फ्रेम {part} चा आकार सांगत नाही"
 
@@ -44820,7 +45078,7 @@ msgid "Your own size"
 msgstr "तुमचे स्वतःचे माप"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:103
+#: src/copy/studio-steel.ts:105
 msgid "Your panels are as you left them."
 msgstr "तुमचे पॅनेल तुम्ही सोडले तसेच आहेत."
 
@@ -45139,7 +45397,7 @@ msgid "Your steel is saved. The weather needs the internet."
 msgstr "तुमचे स्टील जतन झाले आहे. हवामानासाठी इंटरनेट लागते."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-steel.ts:104
+#: src/copy/studio-steel.ts:106
 msgid "Your steel stays as it was saved."
 msgstr "तुमचे स्टील जसे जतन केले होते तसेच राहते."
 

@@ -2,6 +2,8 @@ import type {
   GroundBox,
   GroundPoint,
   PurlinSides,
+  RoofName,
+  SteelBuildDoes,
   SteelBuildStep,
   SteelBuildTight,
   SteelPartGroup,
@@ -142,6 +144,8 @@ export interface SteelPlanView {
   readonly taps: boolean;
   /** The first point tapped, while the second is awaited. */
   readonly tapped: GroundPoint | null;
+  /** The roofs whose steel has no leg (rails, brackets): this plan has nothing of theirs. */
+  readonly legless: readonly RoofName[];
 }
 
 /** One step of how the steel is built. */
@@ -168,6 +172,8 @@ export interface SteelBuildView {
   readonly fixings: readonly { readonly cast: boolean; readonly plates: number }[];
   /** The legs' step: the weld of each base plate to its leg, as the pack writes it; `null`: no plate. */
   readonly weld: string | null;
+  /** What a person does in it, one for each kind of frame that has the step; none for the blocks'. */
+  readonly does: readonly SteelBuildDoes[];
   /** The purlins' step: how its purlins lie by their sections (`purlinSidesOf`); `null` for another. */
   readonly purlins: PurlinSides | null;
   /** Each joint it tightens: its bolt, and the torque of the pack's table (`null`: the maker's value). */
@@ -200,7 +206,8 @@ export interface SteelWalkView {
 /** What the views give the bar and the foot. */
 export interface SteelViewsScreen {
   readonly parts: SteelPartsView | null;
-  readonly plan: SteelPlanView | null;
+  /** `none`: the steel is in and no table of it has a leg; `null`: it is still being made. */
+  readonly plan: SteelPlanView | 'none' | null;
   readonly build: SteelBuildView | null;
   readonly walk: SteelWalkView | null;
   /** What the customer sees is open over the step (`useCustomerLook`): no mark of the steel, and no tap on it. */

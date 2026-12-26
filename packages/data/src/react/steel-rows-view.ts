@@ -7,6 +7,7 @@ import type {
   RowCut,
   SplitBy,
   SteelBolt,
+  SteelHoldsCounted,
   SteelJoint,
   SteelPick,
   SteelReady,
@@ -15,8 +16,13 @@ import type { SteelFeetView } from './steel-feet-view';
 import type { SteelPartPull } from './steel-pull-view';
 import type { SteelRailMoves, SteelRailsView } from './steel-rails-view';
 import type { SteelRodActs } from './steel-rod-view';
-import type { SteelBracesWay, SteelRowsMoves, SteelScopeView } from './steel-rows-moves-view';
-import type { SteelLengthView, SteelShown } from './steel-sizes-view';
+import type {
+  SteelBracesWay,
+  SteelRowsMoves,
+  SteelScopeView,
+  SteelTablesTo,
+} from './steel-rows-moves-view';
+import type { SteelApart, SteelLengthView, SteelShown } from './steel-sizes-view';
 
 /**
  * What the Structure step shows of the changes by hand to rows, joints and feet:
@@ -27,7 +33,7 @@ import type { SteelLengthView, SteelShown } from './steel-sizes-view';
 
 export type { SteelBlockChoice, SteelFeetView } from './steel-feet-view';
 export type { SteelPartPull, SteelPullWay } from './steel-pull-view';
-export type { SteelLengthView } from './steel-sizes-view';
+export type { SteelApart, SteelLengthView } from './steel-sizes-view';
 
 /** A row's sheet, or the rows picked in All steel. */
 export interface SteelRowSheetView {
@@ -35,11 +41,34 @@ export interface SteelRowSheetView {
   /** The row's number as the list says it ("Row 6"), and its panels. */
   readonly name: number;
   readonly panels: number;
-  /** Rows picked in All steel, each changed on its own; `null`: this row alone. */
+  /** The rows picked in All steel this sheet changes, each on its own: those on legs; `null`: this row alone. */
   readonly picked: number | null;
+  /** A row on legs has numbers to set; a row on any other frame only says what holds it. */
+  readonly shows: SteelRowNumbersView | SteelRowHeldView;
+  /** The switch; `null` for rows picked, which each take the change, and for a row with nothing to set. */
+  readonly scope: SteelScopeView | null;
+}
+
+/** What holds a row its frame lays by itself, with nothing of its own to set. */
+export interface SteelRowHeldView extends SteelHoldsCounted {
+  readonly kind: 'held';
+  readonly ready: SteelReady;
+  /** A rail-less row: the screws in each bracket, the ribs apart, and its panel's clamp range. */
+  readonly bracket: {
+    readonly screws: number;
+    /** The roof's ribs are standing seams. */
+    readonly seam: boolean;
+    readonly ribM: number | null;
+    readonly rangeMm: number | null;
+  } | null;
+}
+
+/** The numbers of a row on legs. */
+export interface SteelRowNumbersView {
+  readonly kind: 'numbers';
   readonly span: SteelLengthView;
-  /** What the spacing makes: how many pairs of legs, and how far apart; `null` while it is made. */
-  readonly apart: { readonly pairs: number; readonly apartM: number } | null;
+  /** What the spacing makes: how many lines of legs, and how far apart; `null` while it is made. */
+  readonly apart: ({ readonly lines: number } & SteelApart) | null;
   readonly end: SteelLengthView;
   /**
    * Purlins under each panel, each count once where its tiers or a tent's sides differ, and whether one
@@ -51,11 +80,12 @@ export interface SteelRowSheetView {
     readonly more: boolean;
   } | null;
   readonly braces: SteelBracesWay;
-  readonly shield: boolean;
+  /** The wind shield; `null` where none of the rows takes one (a tent's two sides meet at the top). */
+  readonly shield: boolean | null;
   /** A row's legs are written down by hand: a new spacing asks *Space them again* or *Keep my legs*. */
   readonly lines: boolean;
-  /** The switch; `null` for rows picked, which each take the change. */
-  readonly scope: SteelScopeView | null;
+  /** How many of the rows the change goes to run past the longest run, and those rows. */
+  readonly long: { readonly to: SteelTablesTo; readonly rows: number };
 }
 
 /** A bolt of a joint: what it joins, and the bolt as it stands there. */
@@ -90,14 +120,11 @@ export interface SteelJointView {
 }
 
 /** A row in All steel. */
-export interface SteelRowLine {
+export interface SteelRowLine extends SteelHoldsCounted {
   readonly table: number;
   readonly name: number;
   readonly panels: number;
-  readonly legs: number;
-  /** Its rails, where its frame lies on the roof with no legs to count. */
-  readonly rails: number;
-  /** Its frame's kind: rail-less brackets are said as such. */
+  /** Its frame's kind: a maker's system is said by its own name. */
   readonly ready: SteelReady | null;
   readonly kg: number | null;
   /** Changed by hand. */
@@ -116,6 +143,8 @@ export interface SteelRowsView {
   readonly changed: number;
   /** Rows ticked; `null`: the list picks one row at a time. */
   readonly picked: readonly number[] | null;
+  /** A row ticked has something to change: legs, or a rail's supports. */
+  readonly changes: boolean;
   /** The row lit on the roof and in the list. */
   readonly lit: number | null;
   /** The walkway offer put off with *Not now* waits: said once, at the head. */
@@ -171,6 +200,8 @@ export type SteelBarActs =
       readonly lengths: readonly number[];
       /** Where a clamp may hold each panel, metres up from its own low edge, both ends. */
       readonly zones: readonly (readonly [number, number])[];
+      /** An arrow moves it down the panels, and up them. */
+      readonly canMove: readonly [boolean, boolean];
       readonly canDrop: boolean;
       /** The row's panels are bolted through their holes. */
       readonly bolted: boolean;
@@ -247,6 +278,10 @@ export interface SteelRowsScreen {
   readonly rails: SteelRailsView | null;
   /** What a drag of the picked purlin, join or rod reads; `null` for another part, or a reader. */
   readonly pull: SteelPartPull | null;
+  /** Some row of the design's own steel runs past its longest run: `splitLong` cuts it. */
+  readonly cuts: boolean;
+  /** How many panels no longer fit after the heat gap offered at the foot now; 0 with none offered. */
+  readonly gapOff: number;
   /** A sheet of these holds the foot. */
   readonly open: boolean;
   /** The roof whose fall More opens: the first with steel; `null` with none. */

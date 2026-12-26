@@ -31,7 +31,7 @@ import {
   type SteelChangeView,
   type SteelLead,
 } from './steel-change-view';
-import type { SteelTileFigures } from './steel-figures-view';
+import { holdsShownOf, type SteelTileFigures } from './steel-figures-view';
 import { type SteelFigures, shownOf } from './steel-shown';
 
 /**
@@ -124,8 +124,7 @@ export function figuresOn(input: CardTilesInput, key: SteelKey | null): SteelTil
   return {
     size: key === null ? null : shownOf(input.offers.get(key)?.frames[0]),
     kg: figures?.kg ?? null,
-    legs: figures?.legs ?? null,
-    rails: figures?.rails ?? null,
+    ...holdsShownOf(figures),
     unweighed: figures?.unweighed ?? null,
     made,
     before: made === 'coming' && was !== null,

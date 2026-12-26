@@ -1,17 +1,22 @@
 import type { SteelMarketFacts } from '../format/steel-facts';
 import type { GroundPoint } from './ground';
-import { pointInside, segmentsCross } from './roof-shape';
+import { distanceToSegment, pointInside, segmentsCross } from './roof-shape';
 import type { SteelWalk } from './steel-ground';
+import type { WalkId } from './steel-ids';
 import { type LaneRoom, lineOnRoof } from './steel-walks-clear';
+import { walkFloorStands } from './steel-walks-kinds';
 import { stretchClear } from './steel-walks-lanes';
 import { walkGuardOf } from './steel-walks-rules';
 import {
   apart,
   minus,
   moved,
+  nearestOn,
+  sidesOf,
   stretchesApart,
   unit,
   WALK_MEETS_M,
+  type WalkRoof,
   type WalkSite,
   type Way,
 } from './steel-walks-site';
@@ -175,13 +180,67 @@ export function walkStairsBeside(
   return !pointInside(moved(at, out, WALK_MEETS_M), ring);
 }
 
-/** Whether a walkway's own way up comes up to it: stairs to one on the floor stand beside the roof, else nowhere. */
-export const walkUpComes = (walk: SteelWalk, site: WalkSite): boolean =>
-  walk.up !== undefined &&
-  (walk.up.kind !== 'stairs' ||
-    walk.heightM !== undefined ||
-    walkStairsBeside(
-      walk.line,
-      walk.up.at,
-      site.roofs.find((roof) => roof.id === walk.on)?.ring ?? [],
-    ));
+/**
+ * Whether a walkway's own way up comes up to it. A roof door always does. A raised one's stairs or ladder
+ * come down on its roof: only a floor a person may stand on leads to them. One on the floor is reached from
+ * the ground: stairs stand beside the roof, a ladder at the roof's edge, else nowhere.
+ */
+export function walkUpComes(walk: WalkLaid & Pick<SteelWalk, 'up'>, roof: WalkRoof): boolean {
+  const { up } = walk;
+  if (up === undefined) return false;
+  if (up.kind === 'door') return true;
+  if (walk.heightM !== undefined) return walkFloorStands(roof);
+  if (up.kind === 'stairs') return walkStairsBeside(walk.line, up.at, roof.ring);
+  const { at } = walkEndOf(walk.line, up.at);
+  const reachM = WALK_MEETS_M + walk.widthM.metres / 2;
+  return sidesOf(roof.ring).some(([a, b]) => distanceToSegment(at, a, b) <= reachM);
+}
+
+/** A walkway on the floor whose own ladder or stairs from the ground come up inside the roof; `null`: none does. */
+export function walkUpInside(
+  walk: WalkLaid & Pick<SteelWalk, 'up'>,
+  roof: WalkRoof,
+): 'ladder' | 'stairs' | null {
+  const { up } = walk;
+  if (up === undefined || up.kind === 'door' || walk.heightM !== undefined) return null;
+  return walkUpComes(walk, roof) ? null : up.kind;
+}
+
+/** The walkways that reach a way up, along their joins and where their lines meet. */
+export function walksReachingUp(walks: readonly SteelWalk[], site: WalkSite): ReadonlySet<WalkId> {
+  const standing = new Set(
+    site.roofs.filter((roof) => walkFloorStands(roof)).map((roof) => roof.id),
+  );
+  const reached = new Set<WalkId>(
+    walks
+      .filter(
+        (walk) =>
+          site.roofs.some((roof) => roof.id === walk.on && walkUpComes(walk, roof)) ||
+          (standing.has(walk.on) && walk.heightM === undefined) ||
+          site.ups.some(
+            (up) => up.on === walk.on && nearestOn(walk.line, up.at).off <= WALK_MEETS_M,
+          ),
+      )
+      .map((walk) => walk.id),
+  );
+  const meet = (a: SteelWalk, b: SteelWalk) =>
+    (a.joins ?? []).some((join) => join.walk === b.id) ||
+    (b.joins ?? []).some((join) => join.walk === a.id) ||
+    (a.on === b.on &&
+      [a.line[0], a.line[a.line.length - 1]].some(
+        (end) => end !== undefined && nearestOn(b.line, end).off <= WALK_MEETS_M,
+      ));
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const walk of walks) {
+      if (reached.has(walk.id)) continue;
+      if (
+        walks.some((other) => reached.has(other.id) && (meet(walk, other) || meet(other, walk)))
+      ) {
+        reached.add(walk.id);
+        grew = true;
+      }
+    }
+  }
+  return reached;
+}

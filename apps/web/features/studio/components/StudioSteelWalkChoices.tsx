@@ -165,12 +165,16 @@ export function useFaultSaid({ words, units }: Pick<WalksFacts, 'words' | 'units
         return own.fault.underGlass(fault.row);
       case 'rod_in':
         return own.fault.rodIn(words.steel.rows.act.rodName(fault.rod));
+      case 'thing_in':
+        return own.fault.thingIn(words.objectKind(fault.thing));
       case 'head_room':
         return own.fault.headRoom(metres(fault.headM), metres(fault.leastM));
       case 'span':
         return own.fault.span(metres(fault.spanM), metres(fault.mostM));
       case 'no_way_up':
         return own.fault.noWayUp;
+      case 'up_inside':
+        return own.fault.upInside[fault.up];
       case 'stairs_off':
         return own.fault.stairs(fault.outside);
       case 'nothing_over':

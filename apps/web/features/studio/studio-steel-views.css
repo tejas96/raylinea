@@ -9,6 +9,11 @@
   overflow: visible;
 }
 
+/* Nothing scrolls under this title: a ground of its own would square the sheet's round corners. */
+.hg-steel-sheet > .hg-steel-parts-top > .hg-panels-head:first-child {
+  background: none;
+}
+
 .hg-panels-page.hg-steel-parts-list {
   flex: 1 1 auto;
   margin-block-start: 0;

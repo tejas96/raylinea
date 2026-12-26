@@ -1,5 +1,10 @@
 'use client';
-import type { SpotFamily, SteelMarkedDrawn, SteelPartsDrawn } from '@raylinea/data/react';
+import type {
+  SpotFamilies,
+  SpotFamily,
+  SteelMarkedDrawn,
+  SteelPartsDrawn,
+} from '@raylinea/data/react';
 import { MM_PER_M } from '@raylinea/domain';
 import { pointOf } from '@raylinea/domain/studio-kernel';
 import type { ThemePalette } from '@raylinea/theme';
@@ -20,6 +25,7 @@ import type { SteelMarksHandle } from './steel-marks-tap';
 import {
   barMatrixOf,
   boxDropOf,
+  familyAt,
   plainBarOf,
   rowMiddlesOf,
   spotMatrixOf,
@@ -122,7 +128,7 @@ function LitParts({
   colour: string;
   order: number;
   /** How each kind of small part is drawn: given, a block or a plate is lit at its own size. */
-  families?: readonly SpotFamily[] | null;
+  families?: SpotFamilies | null;
 }) {
   const camera = useThree((three) => three.camera);
   const size = useThree((three) => three.size);
@@ -170,8 +176,8 @@ function LitParts({
   return (
     <>
       {blocks.map((spot) => {
-        const family = families?.[made.spots.kind[spot] as number] ?? 'small';
-        const foot = families === null ? null : footMatrix(made, spot, family);
+        const family = families === null ? null : familyAt(made, families, spot);
+        const foot = family === null ? null : footMatrix(made, spot, family);
         return foot === null ? (
           <mesh
             key={spot}
@@ -234,7 +240,7 @@ export const StudioSteelPicked = memo(function StudioSteelPicked({
   /** What the step draws orange: the checker's marks, or legs with no free place and their feet. */
   marked: SteelMarkedDrawn;
   /** How each kind of small part is drawn: a marked foot is lit at its own size. */
-  families: readonly SpotFamily[];
+  families: SpotFamilies;
   palette: ThemePalette;
 }) {
   const camera = useThree((three) => three.camera);

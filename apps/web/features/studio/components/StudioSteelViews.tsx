@@ -48,6 +48,14 @@ export function StudioSteelViews({
         />
       );
     case 'plan':
+      if (views.plan === 'none')
+        return (
+          <SteelViewPill
+            part="steel-view"
+            title={words.steel.views.plan.none}
+            {...{ words, onBack, footRef }}
+          />
+        );
       return views.plan === null ? (
         waiting
       ) : (

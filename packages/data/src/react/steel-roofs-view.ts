@@ -124,11 +124,12 @@ export type SteelThingsView =
 /** Legs with no free place: how many, and the first — what it stands on, and where. */
 export interface SteelThingsStuck {
   readonly legs: number;
-  readonly thing: SteelClashSaid;
-  /** The thing on the roof the first stands on, by its kind: the note names it. */
-  readonly named: ObjectKind | null;
-  /** The other things the legs stand on, each once, in the order the rows meet them. */
-  readonly also: readonly FeetThingNamed[];
+  /** The rows those legs hold, each once, by the numbers All steel shows. */
+  readonly numbers: readonly number[];
+  /** The first of them, by its panel row's id: *Move this row* picks it in Panels. */
+  readonly row: string | null;
+  /** The kinds of thing the legs stand on, each once with how many there are, in the order the rows meet them. */
+  readonly on: readonly (FeetThingNamed & { readonly count: number })[];
   readonly beam: boolean;
   /** The first three things the legs stand on, each once, and where its name stands on the 3D. */
   readonly names: readonly (FeetThingNamed & { readonly at: ModelPoint })[];
@@ -157,7 +158,8 @@ export interface SteelRibsView {
   readonly points: number;
   /** Points still with no rib after *Fit to the ribs*. */
   readonly after: number;
-  readonly slideM: number;
+  /** *Fit to the ribs* would land more points than stand now; `false` while a fit just pressed is made. */
+  readonly fits: boolean;
   /** A rib or a lap is tapped on every roof these points stand on: the rest repeat from it. */
   readonly ribTapped: boolean;
 }
@@ -199,8 +201,12 @@ export interface SteelRoofMoves {
   readonly pergolaSaid: (change: { readonly spanM?: number; readonly rain?: PergolaRain }) => void;
   readonly raise: () => void;
   readonly fitRibs: () => void;
+  /** *Use rails* on the rows with points off the ribs: the card, rails picked, for the person's yes. */
+  readonly useRails: () => void;
   /** To the Panels step, where the rows are turned, closed up or moved with its own acts. */
   readonly toPanels: () => void;
+  /** *Move this row*: the same, with that panel row picked there. */
+  readonly toRow: (row: string) => void;
   /**
    * *An engineer draws it* for rows no frame holds (plan edge 214): marks them, one Undo step; the yes
    * stops waiting on them. A row moved in Panels asks again.

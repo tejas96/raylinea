@@ -7,7 +7,8 @@ import {
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { FEET_THING } from './studio-steel-kits';
-import { SAID_LINE, SAID_ROWS } from './studio-steel-said';
+import { SAID_ROWS } from './studio-steel-rows-named';
+import { SAID_LINE } from './studio-steel-said';
 
 type T = Translator['t'];
 

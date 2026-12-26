@@ -8,9 +8,8 @@ import type {
   SteelSaidNote,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
-import { assembled } from './assembled';
-import { listOf } from './list-of';
 import { READY_ASK, READY_NONE, READY_OFF, READY_SAYS } from './studio-steel-roofs';
+import { SAID_ROWS, saidRowsOf } from './studio-steel-rows-named';
 
 type T = Translator['t'];
 
@@ -22,15 +21,6 @@ export type NoteFigures = Readonly<Record<string, string>>;
  * say it: the rows it is on, then one line (what to do: `studio-steel-said-why.ts`). A fact asked uses
  * the card's own question. Never strong, safe, enough or passed; mm, kg and MNRE are never translated.
  */
-
-export const SAID_ROWS = {
-  named: /*i18n*/ { id: '{count, plural, one {Row {rows}} other {Rows {rows}}}' },
-  counted: /*i18n*/ { id: '{count, plural, one {# row} other {# rows}}' },
-  at: /*i18n*/ { id: '{rows}: {line}' },
-} as const;
-
-/** Past this many rows a line counts them instead of naming each. */
-export const ROWS_NAMED_MOST = 4;
 
 const PART = /*i18n*/ {
   id: '{part, select, leg {legs} rafter {rafters} purlin {purlins} brace {braces} other {rails}}',
@@ -89,14 +79,17 @@ export const SAID_LINE = {
   purlinsOld: /*i18n*/ {
     id: '{tiers, plural, one {the purlins you placed were for {was} tiers; the row now has # tier} other {the purlins you placed were for {was} tiers; the row now has # tiers}}',
   },
+  purlinOff: /*i18n*/ {
+    id: '{n, plural, one {a purlin you placed holds no panel} other {# purlins you placed hold no panel}}',
+  },
+  purlinsTouch: /*i18n*/ { id: 'two purlins stand too near: {m} from middle to middle' },
   joinOff: /*i18n*/ { id: 'a joint you placed was too near a bar’s end' },
   joinedFrame: /*i18n*/ { id: 'a row joined to it has a frame of its own' },
   joinedHand: /*i18n*/ { id: 'a row joined to it has changes of its own' },
   carryShort: /*i18n*/ { id: 'people carry up {m} at most, less than the shortest piece' },
   roofer: /*i18n*/ { id: 'rails on posts through the cover' },
-  fewSupports: /*i18n*/ {
-    id: '{n, plural, one {a rail stands on # support} other {a rail stands on # supports}}',
-  },
+  fewSupports: /*i18n*/ { id: 'a rail stands on one support only' },
+  noSupport: /*i18n*/ { id: 'a rail meets nothing to stand on, so it is not made' },
   crosses: /*i18n*/ {
     id: '{edge, select, ridge {no bar crosses the ridge} hip {no bar crosses a hip} valley {no bar crosses the valley} other {no bar crosses an edge of the roof}}',
   },
@@ -104,25 +97,12 @@ export const SAID_LINE = {
   gridWide: /*i18n*/ { id: 'supports stand {m} apart, more than the rail maker’s spacing' },
   hangLong: /*i18n*/ { id: 'a rail’s end hangs {m} past its last support' },
   noRib: /*i18n*/ {
-    id: '{points, plural, one {# clamp point has no rib in the panel’s range: these rows take rails} other {# clamp points have no rib in the panel’s range: these rows take rails}}',
+    id: '{points, plural, one {# clamp point has no rib in the panel’s range: no steel here yet} other {# clamp points have no rib in the panel’s range: no steel here yet}}',
   },
   crossOpening: /*i18n*/ { id: 'a cable line would cross a hatch or a skylight' },
   crossDrain: /*i18n*/ { id: 'a cable line would cross a drain' },
   blockMargin: /*i18n*/ { id: 'the block stands {m} from an edge, nearer than the kit’s margin' },
 } as const;
-
-/** Row numbers joined as the reader lists them: "3, 5 and 8". */
-export const rowNumbersOf = (t: T, rows: readonly number[]): TranslatedText =>
-  listOf(
-    t,
-    rows.map((n) => assembled(String(n))),
-  );
-
-/** Row numbers as one phrase: "Row 3", "Rows 3 and 6", or past four "12 rows". */
-export function saidRowsOf(t: T, rows: readonly number[]): TranslatedText {
-  if (rows.length > ROWS_NAMED_MOST) return t(SAID_ROWS.counted, { count: rows.length });
-  return t(SAID_ROWS.named, { count: rows.length, rows: rowNumbersOf(t, rows) });
-}
 
 const partOf = (t: T, part: SteelFramePart) => t(PART, { part });
 
@@ -210,6 +190,10 @@ function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
       return t(SAID_LINE.purlinsShort);
     case 'purlins_old':
       return t(SAID_LINE.purlinsOld, { was: say.was, tiers: say.tiers });
+    case 'purlin_off':
+      return t(SAID_LINE.purlinOff, { n: say.n });
+    case 'purlins_touch':
+      return t(SAID_LINE.purlinsTouch, { m });
     case 'join_off':
       return t(SAID_LINE.joinOff);
     case 'joined_own':
@@ -219,7 +203,9 @@ function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
     case 'roofer':
       return t(SAID_LINE.roofer);
     case 'few_supports':
-      return t(SAID_LINE.fewSupports, { n: say.n });
+      return t(SAID_LINE.fewSupports);
+    case 'no_support':
+      return t(SAID_LINE.noSupport);
     case 'crosses':
       return t(SAID_LINE.crosses, { edge: say.edge });
     case 'steep_short':

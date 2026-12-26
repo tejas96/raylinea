@@ -3,7 +3,7 @@ import type { ModelView, StudioView } from '@raylinea/domain';
 import { CameraControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import type CameraControlsImpl from 'camera-controls';
-import { memo, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef } from 'react';
 import { type PerspectiveCamera, Vector3 } from 'three';
 import { useCameraFraming } from '../hooks/use-camera-framing';
 import { useGrip, useHandOnMap } from '../hooks/use-camera-grip';
@@ -104,7 +104,15 @@ export const StudioCameraRig = memo(function StudioCameraRig({
     const rig = controls.current;
     return rig === null ? null : { rig, camera, map, framing, pointing, flat, still };
   });
-  useViewLeft(controls, view, ownView, grip);
+  const riding = useRef<(() => void) | null>(null);
+  const flying = () =>
+    riding.current !== null || (controls.current !== null && inFlight(controls.current));
+  /** A zoom or an arrow key moves the view on from where a ride ends, as from any other flight. */
+  const moved = useCallback(() => {
+    riding.current?.();
+    ownView.taken();
+  }, [ownView]);
+  useViewLeft(controls, view, ownView, { grip, riding });
   framing.pinned = () => grip.pinned;
   framing.own = ownView.now;
   useHandOnMap(grip, controls, map, ownView);
@@ -114,12 +122,7 @@ export const StudioCameraRig = memo(function StudioCameraRig({
     camera,
     size,
     free,
-    {
-      still,
-      held: heldView,
-      view,
-      flying: () => controls.current !== null && inFlight(controls.current),
-    },
+    { still, held: heldView, view, flying },
     invalidate,
   );
   // A view is flown to when it is picked (faded with Reduce Motion), set at once the first time,
@@ -140,16 +143,17 @@ export const StudioCameraRig = memo(function StudioCameraRig({
     ownView.posed();
     poseFor(view, meeting === 'fly' && !still, meeting === 'fly');
   });
-  useStudioWheel(controls, map, grip, invalidate, ownView.taken);
+  useStudioWheel(controls, map, grip, invalidate, moved);
   useCameraHands(controls, map, flat);
 
-  useFrameKept(asked.kept, controls, grip, (back) => {
+  useFrameKept(asked.kept, controls, { grip, riding }, (back) => {
     if (controls.current !== null) viewTo(controls.current, back, !still, back.distance);
   });
   const { ahead, settle, stop } = middle;
   useEffect(() => ownView.onHand(stop));
   const { letGo } = grip;
-  const frameView = { camera, size, free, still, invalidate, ahead, settle, ownView, letGo };
+  const moves = { ahead, settle, riding, letGo };
+  const frameView = { camera, size, free, still, invalidate, ownView, ...moves };
   const poseInRoom = useFrameOn(asked, controls, frameView, returned, (move) =>
     poseFor(view, move, true, false),
   );
@@ -169,7 +173,10 @@ export const StudioCameraRig = memo(function StudioCameraRig({
   // view they had before it — or, where they moved the sun's view, that one.
   const sunShown = sun !== null && view !== 'top';
   useSunView(
-    () => (controls.current === null ? null : rigView(controls.current, grip.pinned)),
+    () => {
+      riding.current?.();
+      return controls.current === null ? null : rigView(controls.current, grip.pinned);
+    },
     ownView,
     posed,
     sunShown,
@@ -234,6 +241,8 @@ export const StudioCameraRig = memo(function StudioCameraRig({
 
   /** Flies the camera to a frame (`camera-framing.ts`), faded with Reduce Motion. */
   const flyTo = (rig: CameraControlsImpl, to: FrameTo & { readonly fade: boolean }) => {
+    // A move that still rides would carry the view back to its own end.
+    riding.current?.();
     const before = cameraEnd(rig);
     grip.letGo();
     framing.free = free;
@@ -263,7 +272,8 @@ export const StudioCameraRig = memo(function StudioCameraRig({
       still,
       invalidate,
       fadeIfMoved,
-      touched: ownView.taken,
+      touched: moved,
+      flying,
       // The camera holds still while a finger aims a corner.
       hold: (holding) => {
         if (controls.current !== null) controls.current.enabled = !holding;

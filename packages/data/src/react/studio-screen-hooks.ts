@@ -127,16 +127,17 @@ export { useStableMoves } from './stable-moves';
 export type { SteadyStudio, SunlessStudio } from './steady-studio';
 export { STUDIO_HELD_FIELDS, useSteadyStudio, useSunlessStudio } from './steady-studio';
 export { yesButtonOf } from './steel-card-view';
-export type {
-  FloatList,
-  SpotFamily,
-  SteelDrawn,
-  SteelFallDrawn,
-  SteelMarkedDrawn,
-  SteelPartsDrawn,
-  SteelRodDrawn,
+export {
+  type FloatList,
+  type SpotFamilies,
+  type SpotFamily,
+  STEEL_FALL_ARROW_M,
+  type SteelDrawn,
+  type SteelFallDrawn,
+  type SteelMarkedDrawn,
+  type SteelPartsDrawn,
+  type SteelRodDrawn,
 } from './steel-drawn';
-export { STEEL_FALL_ARROW_M } from './steel-drawn';
 export type * from './steel-follow-view';
 export type * from './steel-frames-view';
 export type * from './steel-held-ask';
@@ -186,29 +187,11 @@ export type { SteelTapView } from './steel-taps-view';
 export type * from './steel-views-view';
 export { steelWalkTo } from './steel-walk-floor';
 export { railWalksOf, type WalksLine, type WalksSeen } from './steel-walks-line';
-export type {
-  WalkBuilt,
-  WalkCounted,
-  WalkDrawn,
-  WalkEdgeChoice,
-  WalkListed,
-  WalkOfferGroupView,
-  WalkOfferLine,
-  WalkOfferView,
-  WalkOneView,
-  WalkSaidAs,
-  WalkShapeView,
-  WalksDrawn,
-  WalksMoves,
-  WalksOffersView,
-  WalksScreen,
-  WalksSheet,
-} from './steel-walks-view';
+export type * from './steel-walks-view';
 export type { StudioEditing, StudioPicture } from './studio-document-state';
 export type { StudioMoments } from './studio-haptics';
 export { studioHapticOf, studioMomentsOf } from './studio-haptics';
-export type { KeyField } from './studio-keys';
-export { deletesPickedRoof, enterSetsLength, typesText } from './studio-keys';
+export { deletesPickedRoof, enterSetsLength, type KeyField, typesText } from './studio-keys';
 export type { FootHolder, StudioOnTop } from './studio-on-top';
 export { footHolderOf, studioOpenOf } from './studio-on-top';
 export type { StudioSaveState } from './studio-save-queue';

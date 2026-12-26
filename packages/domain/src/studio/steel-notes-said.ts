@@ -56,6 +56,8 @@ export const STEEL_SAID_ENGINEER = [
   'bolt_deep',
   'anchor_deep',
   'anchor_edge',
+  'no_rib',
+  'no_support',
 ] as const satisfies readonly SteelNote['kind'][];
 type EngineerKind = (typeof STEEL_SAID_ENGINEER)[number];
 
@@ -131,14 +133,18 @@ function worse(a: SteelMakerSaid, b: SteelMakerSaid): SteelMakerSaid {
     case 'anchor_deep':
       return same(a).mm > a.mm ? b : a;
     case 'anchor_edge':
+    case 'purlins_touch':
       return same(a).mm < a.mm ? b : a;
+    case 'purlin_off': {
+      const other = same(a);
+      return { ...a, n: a.n + other.n };
+    }
     case 'grid_wide':
     case 'hang_long':
       return same(a).m > a.m ? b : a;
     case 'block_margin':
     case 'over_thing':
       return same(a).m < a.m ? b : a;
-    case 'few_supports':
     case 'purlins_short':
       return same(a).n < a.n ? b : a;
     case 'no_rib': {
@@ -172,7 +178,7 @@ export const tableByEngineer = (
   table.rows.every((row) => marked.has(row));
 
 /** Whether a table has no part at all. */
-const bareOf = (table: SaidTable): boolean =>
+const bareOf = (table: Pick<SaidTable, 'bars' | 'spots'>): boolean =>
   table.bars[0] === table.bars[1] && table.spots[0] === table.spots[1];
 
 interface Asked {

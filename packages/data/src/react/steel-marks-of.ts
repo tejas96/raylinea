@@ -17,7 +17,8 @@ import {
 } from '@raylinea/domain/studio-kernel';
 import { blockOf, frontOf, legsOf, type MarkedLeg } from './steel-legs-of';
 import { steelPickOfBar, steelPickOfSpot } from './steel-pick';
-import type { SteelSizeMark } from './steel-sizes-view';
+import { mostOf, roofTableMarks } from './steel-roof-marks';
+import type { SteelApart, SteelSizeMark } from './steel-sizes-view';
 
 /**
  * Every size a person may read off the steel, at its points in the world: from far
@@ -36,17 +37,15 @@ const END_LEAST_M = 0.01;
 const OVER_FLOOR_M = 0.02;
 /** A tilt under this is a row lying flat: no mark. */
 const TILT_LEAST_DEG = 0.5;
-const CM = 100;
 
 /** The spacing most of the row's bays have, to the cm; `null` with one line. */
-export function apartOf(row: SteelRowMade): number | null {
-  const counts = new Map<number, number>();
-  for (const span of row.spans) {
-    const cm = Math.round(span * CM);
-    counts.set(cm, (counts.get(cm) ?? 0) + 1);
-  }
-  const [best] = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0]);
-  return best === undefined ? null : best[0] / CM;
+export const apartOf = (row: SteelRowMade): number | null => mostOf(row.spans);
+
+/** The least and the most the row's bays have, to the cm; `null` with one line. */
+export function apartRangeOf(row: SteelRowMade): SteelApart | null {
+  if (row.spans.length === 0) return null;
+  const toCm = (metres: number) => Math.round(metres * 100) / 100;
+  return { fromM: toCm(Math.min(...row.spans)), toM: toCm(Math.max(...row.spans)) };
 }
 
 const middleOf = (points: readonly V3[]): V3 =>
@@ -114,7 +113,9 @@ const legKey = (line: number, end: number, side: number) => `${line}|${end}|${si
 const stuckOf = (row: SteelRowMade): ReadonlySet<string> =>
   new Set(
     row.notes.flatMap((note) =>
-      note.kind === 'stuck' ? [legKey(note.line, note.end, note.side ?? 0)] : [],
+      note.kind === 'stuck'
+        ? note.feet.map(({ end }) => legKey(note.line, end, note.side ?? 0))
+        : [],
     ),
   );
 
@@ -136,12 +137,12 @@ function tableMarks(answer: SteelAnswer, t: number, { tilts, roofs }: RowsSaid) 
   const legs = legsOf(made, row);
   const front = frontOf(legs);
   const marks: SteelSizeMark[] = [];
-  const apart = apartOf(row);
-  // A row whose legs a hand wrote down has no spacing or ends of its own to set: its sheet moves legs.
-  const free = row.ids.every((id) => id === null);
+  // A row whose legs a hand wrote down has no spacing or ends of its own to set: its sheet moves legs. A
+  // frame that places its own legs (weights, a pergola) reads neither number.
+  const free = row.handLines && row.ids.every((id) => id === null);
   const number = (of: 'span' | 'end') => (free ? { number: of, row: t } : null);
   if (legs.length > 0) {
-    const said = { kind: 'row', legs: row.legs, apartM: apart ?? 0 } as const;
+    const said = { kind: 'row', legs: row.legs, apart: apartRangeOf(row) } as const;
     marks.push({
       id: `r${t}`,
       kind: 'row',
@@ -231,7 +232,7 @@ function tableMarks(answer: SteelAnswer, t: number, { tilts, roofs }: RowsSaid) 
  * of a short rail where the table stands on those.
  */
 function roofFootMark(made: SteelMade, load: SteelFootLoad): SteelSizeMark {
-  const said = { kind: 'weight', kg: Math.round(load.kg), on: 'foot' } as const;
+  const said = { kind: 'weight', kg: Math.round(load.kg), on: 'support' } as const;
   const common = { kind: 'weight', table: load.row, said, group: `f${load.row}|roof` } as const;
   if (load.spot !== null) {
     const opens = { pick: steelPickOfSpot(made, load.spot) };
@@ -300,6 +301,9 @@ export function steelMarksOf(
 ): SteelSizeMark[] {
   const said = rowsSaidOf(document);
   const tables = table === undefined ? answer.made.rows.map((_, t) => t) : [table];
-  const marks = tables.flatMap((t) => tableMarks(answer, t, said));
+  const marks = tables.flatMap((t) => [
+    ...tableMarks(answer, t, said),
+    ...roofTableMarks(answer, t),
+  ]);
   return [...marks, ...weightMarks(answer, loads, table)];
 }

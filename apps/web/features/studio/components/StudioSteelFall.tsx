@@ -4,12 +4,13 @@ import type { ThemePalette } from '@raylinea/theme';
 import { Line } from '@react-three/drei';
 import { memo, useMemo } from 'react';
 import { useFallHeld } from '../hooks/steel-fall-held';
+import { lineNearer } from './StudioWiringLines';
 import { type ScenePoint, sceneAt } from './scene-point';
 
 /**
- * The floor's fall in the Structure step: arrows on the floor toward the
- * drains, or the way a person turned; never over the panels' glass. While the fall sheet's arrow
- * slider moves, its roof's arrows turn with it.
+ * The floor's fall in the Structure step: arrows on the floor toward the drains, or the way a person
+ * turned; never over the panels' glass, and hidden by what stands before them, as paint on the floor
+ * is. While the fall sheet's arrow slider moves, its roof's arrows turn with it.
  */
 
 /** An arrow this long, its head this long and this far off its line, and its stroke this wide. */
@@ -58,7 +59,9 @@ export const StudioSteelFall = memo(function StudioSteelFall({
       segments
       color={palette['scene-mark']}
       lineWidth={LINE_PX}
-      depthTest={false}
+      transparent
+      depthWrite={false}
+      {...lineNearer}
     />
   );
 });

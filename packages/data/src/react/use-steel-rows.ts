@@ -26,14 +26,15 @@ import { steelInHandOf } from './steel-in-hand';
 import { jointOf } from './steel-joint-bolts';
 import { feetOf } from './steel-joints-of';
 import { steelManyMoves } from './steel-many-moves';
-import { steelPartExtraMoves } from './steel-part-extra-moves';
+import { gapOffOf, steelPartExtraMoves } from './steel-part-extra-moves';
 import { steelPartPullOf } from './steel-part-pull';
 import { steelRailMoves } from './steel-rail-moves';
 import { steelRailsOf } from './steel-rails-of';
 import { firstRodOf, openRodFloorOf, rodActsOf } from './steel-rod-of';
 import type { SteelStormSaid } from './steel-roofs-view';
 import { steelRowMoves } from './steel-row-moves';
-import { rowSheetOf, rowsListOf, slopeOf } from './steel-rows-of';
+import { rowSheetOf } from './steel-row-sheet-of';
+import { rowsListOf, slopeOf } from './steel-rows-of';
 import type { SteelRowsScreen } from './steel-rows-view';
 import { type SplitRoom, splitOf, steelSplitMoves } from './steel-split-of';
 import type { StepSteels } from './use-steel-made';
@@ -175,6 +176,14 @@ export function useSteelRows(input: {
     () => steelInHandOf(made, document, foot, state.picked, lit),
     [made, document, foot, state.picked, lit],
   );
+  const cuts = useMemo(
+    () => made?.rows.some((table) => table.notes.some((note) => note.kind === 'run_long')) === true,
+    [made],
+  );
+  const gapOff = useMemo(
+    () => gapOffOf({ source, room, rules }, foot, { row, acts, cuts }),
+    [source, room, rules, foot, row, acts, cuts],
+  );
   const { slopeRoof, rod, rowsCount } = useMemo(() => moreOf(document), [document]);
   const cardLine = input.acted?.line ?? null;
   const changed = useMemo(() => changedOn(document, cardLine), [document, cardLine]);
@@ -198,6 +207,8 @@ export function useSteelRows(input: {
       acts,
       rails,
       pull,
+      cuts,
+      gapOff,
       open,
       slopeRoof,
       rod,
@@ -216,6 +227,8 @@ export function useSteelRows(input: {
       acts,
       rails,
       pull,
+      cuts,
+      gapOff,
       open,
       slopeRoof,
       rod,

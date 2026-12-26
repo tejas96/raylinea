@@ -8,7 +8,8 @@ import { SteelViewPill } from './StudioSteelViewPill';
 /**
  * The leg plan's foot: which row the 3D looks straight down on and the corner its
  * tape starts from, the other rows one at a time, and *× Back*. Where no two walls meet near a row, it
- * asks for two taps on the roof instead: the tape's start, then its way. Nothing is printed here.
+ * asks for two taps on the roof instead: the tape's start, then its way. A roof whose steel has no legs is
+ * named: it is not in this plan. Nothing is printed here.
  */
 export function StudioSteelPlan({
   plan,
@@ -30,6 +31,13 @@ export function StudioSteelPlan({
       ? own.rowTaps(row, plan.tapped !== null)
       : own.row(row, plan.corner.letter);
   const many = plan.of > 1;
+  const [roof, ...others] = plan.legless;
+  const line =
+    roof === undefined
+      ? null
+      : others.length > 0
+        ? own.leglessMany(plan.legless.length)
+        : own.legless(words.steel.roofs.roofName(roof));
   return (
     <SteelViewPill
       part="steel-plan"
@@ -39,6 +47,7 @@ export function StudioSteelPlan({
           <span aria-live="polite">{title}</span>
         </span>
       }
+      line={line}
       acts={
         many ? (
           <span className="hg-steel-plan-rows">

@@ -1,4 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
+import type { SteelFastened } from './steel-build';
 import type { SteelSize } from './steel-frame';
 import type { SteelList } from './steel-list';
 import {
@@ -176,9 +177,9 @@ function madeLines({ made, list }: SteelAnswered, lines: Lines) {
   lines.add('beam_joint', null, null);
 }
 
-/** The small parts by their size, as the list counts them by kind and key. */
-function spotLines({ made, list }: SteelAnswered, concrete: string, lines: Lines) {
-  for (const { kind, key, n } of list.spots) {
+/** Small parts by their size, as the list counts them by kind and key. */
+function spotLines(made: SteelMade, spots: SteelList['spots'], concrete: string, lines: Lines) {
+  for (const { kind, key, n } of spots) {
     const part = SPOT_LENGTHS.has(kind) ? null : SPOT_PART[kind];
     if (part !== null) lines.add(partOf(kind, key, part), spotSize(made, key, kind, concrete), n);
   }
@@ -264,11 +265,23 @@ function partLines(answer: SteelAnswered, said: PartsSaid) {
   const { concrete } = said;
   const lines = linesOf();
   madeLines(answer, lines);
-  spotLines(answer, concrete, lines);
+  spotLines(answer.made, answer.list.spots, concrete, lines);
   makerLines(answer, lines);
   listedLines(answer, said, lines);
   buyLines(answer, lines);
   measuredLines(answer, concrete, lines);
+  return lines.list();
+}
+
+/** The lines of what fastens one kind of bar: its cleats, joint plates and inner sleeves. */
+export function steelFastenersOf(
+  { made, list }: SteelAnswered,
+  holds: SteelFastened,
+): readonly SteelPartLine[] {
+  const lines = linesOf();
+  const own = list.spots.filter((one) => one.holds === holds);
+  // None of them is cast: no concrete is named.
+  spotLines(made, own, '', lines);
   return lines.list();
 }
 

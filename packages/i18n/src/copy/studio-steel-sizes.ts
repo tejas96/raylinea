@@ -13,21 +13,42 @@ type T = Translator['t'];
  */
 const MARK = {
   row: /*i18n*/ { id: '{legs, plural, one {# leg} other {# legs}}, {apart} apart' },
+  apartRange: /*i18n*/ { id: '{from} to {to}' },
   rowShort: /*i18n*/ { id: '{apart} apart' },
   rowLegs: /*i18n*/ { id: '{legs, plural, one {# leg} other {# legs}}' },
+  rails: /*i18n*/ {
+    id: '{rails, plural, one {# rail} other {# rails}}, supports {apart} apart',
+  },
+  railsShort: /*i18n*/ { id: 'supports {apart} apart' },
+  railsAlone: /*i18n*/ { id: '{rails, plural, one {# rail} other {# rails}}' },
+  brackets: /*i18n*/ { id: '{brackets, plural, one {# bracket} other {# brackets}}' },
+  seamClamps: /*i18n*/ { id: '{count, plural, one {# seam clamp} other {# seam clamps}}' },
+  rail: /*i18n*/ { id: '{part} {section}, {length}' },
   free: /*i18n*/ { id: '{length} free' },
   times: /*i18n*/ { id: '{size} × {count}' },
   tilt: /*i18n*/ { id: '{degrees}°' },
-  onBlock: /*i18n*/ { id: '{kg} on this block' },
-  onBlocks: /*i18n*/ { id: '{kg} on each of {count} blocks' },
-  onFoot: /*i18n*/ { id: '{kg} on this foot' },
-  onFeet: /*i18n*/ { id: '{kg} on each of {count} feet' },
   named: /*i18n*/ { id: '{part} {section}' },
   block: /*i18n*/ { id: 'Block {size}, its own {kg}' },
   bolts: /*i18n*/ { id: '{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}' },
   clamp: /*i18n*/ { id: 'Clamp, {bolt}' },
   change: /*i18n*/ { id: '{size}: change it' },
   show: /*i18n*/ { id: '{size}: show the part' },
+} as const;
+
+/** The weight on one, and on each of several, of what a table stands on. */
+const WEIGHT_ON = {
+  block: {
+    one: /*i18n*/ { id: '{kg} on this block' },
+    each: /*i18n*/ { id: '{kg} on each of {count} blocks' },
+  },
+  foot: {
+    one: /*i18n*/ { id: '{kg} on this foot' },
+    each: /*i18n*/ { id: '{kg} on each of {count} feet' },
+  },
+  support: {
+    one: /*i18n*/ { id: '{kg} on this support' },
+    each: /*i18n*/ { id: '{kg} on each of {count} supports' },
+  },
 } as const;
 
 const LEG_AT: Readonly<Record<LegEnd, { id: string }>> = {
@@ -78,20 +99,30 @@ export function studioSteelSizesWords(t: T) {
     return (part === null ? null : steelPartWord(t, part, 'one')) ?? t(OTHER.part);
   };
   return {
+    /** "2.00 m to 2.40 m": how far a row's legs stand apart where its bays differ. */
+    apartRange: (from: string, to: string) => t(MARK.apartRange, { from, to }),
     /** From far: "6 legs, 1.96 m apart"; on a phone "1.96 m apart". `apart` already in its unit. */
     row: (legs: number, apart: string | null, short: boolean): TranslatedText => {
       if (apart === null) return t(MARK.rowLegs, { legs });
       return short ? t(MARK.rowShort, { apart }) : t(MARK.row, { legs, apart });
     },
+    /** From far, on a roof's own feet: "6 rails, supports 1.20 m apart"; on a phone its supports alone. */
+    rails: (rails: number, apart: string | null, short: boolean): TranslatedText => {
+      if (apart === null) return t(MARK.railsAlone, { rails });
+      return short ? t(MARK.railsShort, { apart }) : t(MARK.rails, { rails, apart });
+    },
+    brackets: (brackets: number) => t(MARK.brackets, { brackets }),
+    seamClamps: (count: number) => t(MARK.seamClamps, { count }),
+    /** "Rail □ 40 × 40 × 2.0, 5.20 m": `length` already in its unit. */
+    rail: (part: string, section: string, length: string) =>
+      t(MARK.rail, { part: partOf(part, null), section, length }),
     free: (length: string) => t(MARK.free, { length }),
     /** "0.82 m × 4": equal sizes of one row, counted over the whole row. */
     times: (size: string, count: number) => t(MARK.times, { size, count }),
     tilt: (degrees: string) => t(MARK.tilt, { degrees }),
     /** "36 kg on each of 2 blocks"; `kg` already in its unit. */
-    weight: (kg: string, count: number, block: boolean): TranslatedText => {
-      if (count > 1) return t(block ? MARK.onBlocks : MARK.onFeet, { kg, count });
-      return t(block ? MARK.onBlock : MARK.onFoot, { kg });
-    },
+    weight: (kg: string, count: number, on: keyof typeof WEIGHT_ON): TranslatedText =>
+      count > 1 ? t(WEIGHT_ON[on].each, { kg, count }) : t(WEIGHT_ON[on].one, { kg }),
     /** "Leg C 70 × 40 × 15 × 2.0". */
     named: (part: string, section: string) => t(MARK.named, { part: partOf(part, null), section }),
     block: (size: string, kg: string) => t(MARK.block, { size, kg }),

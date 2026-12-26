@@ -8,6 +8,7 @@ import {
   type RoofFacts,
   type SteelCardNote,
   type SteelFrame,
+  type SteelHoldsCounted,
   type SteelTiedWhy,
   type SteelUnweighed,
   type StudioDocument,
@@ -21,12 +22,16 @@ import {
 } from '@raylinea/domain';
 import {
   barCodeOf,
+  holdsCountedOf,
+  SPOT_MARKS,
   type SteelAnswer,
+  type SteelRowMade,
+  spotKindOf,
   steelTablesOf,
-  tableRailsOf,
 } from '@raylinea/domain/studio-kernel';
 import type { SteelKitCounted } from './steel-card-view';
 import { blockFeetOf } from './steel-feet-count';
+import { holdsShownOf } from './steel-figures-view';
 import type { SteelBarView, SteelShown } from './steel-screen-view';
 import type { SteelGot } from './use-steel-reads';
 
@@ -36,10 +41,7 @@ import type { SteelGot } from './use-steel-reads';
  */
 
 /** What a screen reads of one made steel. */
-export interface SteelFigures {
-  readonly legs: number;
-  /** The rails of the frames that lie on their roof: what such a steel is counted by, having no legs. */
-  readonly rails: number;
+export interface SteelFigures extends SteelHoldsCounted {
   /** Steel and aluminium, small parts in. */
   readonly kg: number;
   /** Whole bars to buy. */
@@ -145,7 +147,7 @@ function legNotes(answer: SteelAnswer) {
   for (const table of answer.made.rows) {
     for (const note of table.notes) {
       if (note.kind === 'moved') moved += 1;
-      else if (note.kind === 'stuck') stuck += note.legs;
+      else if (note.kind === 'stuck') stuck += note.feet.length;
     }
   }
   return { moved, stuck };
@@ -155,14 +157,31 @@ function legNotes(answer: SteelAnswer) {
 const tablesNotMade = ({ made }: Pick<SteelAnswer, 'made'>): number =>
   made.rows.filter(({ notes }) => notes.some(({ kind }) => kind === 'not_made')).length;
 
-/** The tables the maker could not make, and the rows of panels with no steel: none given, or taken off. */
+/** Whether the maker made no part for a table: a place it only marks is none. */
+function madeNothing({ spots }: SteelAnswer['made'], table: SteelRowMade): boolean {
+  if (table.bars[0] !== table.bars[1]) return false;
+  for (let i = table.spots[0]; i < table.spots[1]; i++) {
+    const kind = spotKindOf(spots.kind[i] as number);
+    if (kind === null || !SPOT_MARKS.has(kind)) return false;
+  }
+  return true;
+}
+
+/**
+ * The tables with no steel, whatever they wait for, and the rows of panels given none; those an engineer
+ * draws (`byEngineer`, their places in the maker's list) are counted apart.
+ */
 export function bareRowsOf(
-  answer: Pick<SteelAnswer, 'made'>,
+  { made }: Pick<SteelAnswer, 'made'>,
   document: StudioDocument,
   steel: StudioSteel,
+  byEngineer: readonly number[],
 ): number {
   const rows = document.panels?.rows ?? [];
-  return tablesNotMade(answer) + rows.length - rowsWithSteel(document, steel).length;
+  const bare = made.rows.filter(
+    (table, at) => !byEngineer.includes(at) && madeNothing(made, table),
+  );
+  return bare.length + rows.length - rowsWithSteel(document, steel).length;
 }
 
 /** What the figures read beside the maker's answer. */
@@ -183,8 +202,6 @@ export function steelFiguresOf(
 ): SteelFigures | null {
   if (got === undefined || got === 'failed') return null;
   const { list } = got;
-  const legs = got.made.rows.reduce((sum, table) => sum + table.legs, 0);
-  const rails = got.made.rows.reduce((sum, table) => sum + tableRailsOf(got.made, table), 0);
   const kg = list === null ? 0 : list.kg.steel + list.kg.aluminium;
   const bars = list === null ? 0 : list.sections.reduce((sum, section) => sum + section.bars, 0);
   const counts = legNotes(got);
@@ -211,7 +228,15 @@ export function steelFiguresOf(
   });
   const tables = got.made.rows.map((table) => table.rows);
   const unweighed = steelUnweighed(document, steel);
-  return { legs, rails, kg, bars, notes, kit: kitOf(got), tables, unweighed };
+  return {
+    ...holdsCountedOf(got.made, got.made.rows),
+    kg,
+    bars,
+    notes,
+    kit: kitOf(got),
+    tables,
+    unweighed,
+  };
 }
 
 /** How many panels the design holds. */
@@ -274,8 +299,7 @@ export function steelBarOf(
 ): SteelBarView {
   return {
     ...frameNamed(document, steel),
-    legs: figures?.legs ?? null,
-    rails: figures?.rails ?? null,
+    ...holdsShownOf(figures),
     kg: figures?.kg ?? null,
     bars: figures?.bars ?? null,
     barM: steel.frames[0]?.barM.metres ?? 0,

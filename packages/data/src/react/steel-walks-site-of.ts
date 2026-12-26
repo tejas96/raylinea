@@ -31,6 +31,7 @@ import {
 } from '@raylinea/domain';
 import {
   edgeStripWidthOf,
+  objectSolidGround,
   type RoofsWorked,
   rodFootOf,
   type SteelMade,
@@ -121,17 +122,36 @@ function rowsOf({ document, tallLowM }: SiteInput): WalkRow[] {
 /** What stands on each roof that a walkway keeps off: things, a person's free areas, rods. */
 function thingsOf(document: StudioDocument, sites: readonly SteelRoofSite[]): WalkThing[] {
   const rods = document.panels?.safety.rods ?? [];
+  const objects = new Map(objectsOf(document).map((one) => [one.id, one]));
   return sites.flatMap((site, index) => {
     const on = document.roofs[index]?.id;
     if (on === undefined) return [];
     return site.keepOff
       .filter((off) => off.why === 'thing' || off.why === 'opening' || off.why === 'keep_free')
       .filter((off) => off.apart === undefined)
-      .map((off): WalkThing => ({ on, ring: off.ring.map(toGround) }))
+      .map((off): WalkThing => {
+        const object = objects.get(off.id ?? '');
+        return {
+          ...{ on, ring: off.ring.map(toGround) },
+          ...(object && {
+            is: {
+              by: 'object',
+              kind: objectKindOf(object.kind),
+              solid: objectSolidGround(object),
+              topM: object.height.metres,
+            },
+          }),
+        };
+      })
       .concat(
         rods.flatMap((rod, i) =>
           rod.on === on
-            ? [{ on, ring: rodFootOf(rod.at), rod: rods.length > 1 ? i + 1 : null }]
+            ? [
+                {
+                  ...{ on, ring: rodFootOf(rod.at) },
+                  is: { by: 'rod', rod: rods.length > 1 ? i + 1 : null } as const,
+                },
+              ]
             : [],
         ),
       );

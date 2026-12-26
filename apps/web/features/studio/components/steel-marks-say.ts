@@ -1,7 +1,18 @@
-import type { SteelSizeSaid } from '@raylinea/data/react';
+import type { TranslatedText } from '@raylinea/contracts';
+import type { SteelApart, SteelSizeSaid } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
+
+/** How far a row's lines of legs stand apart: one length where all its bays are alike, else the least to the most. */
+export function apartSaid(
+  { fromM, toM }: SteelApart,
+  words: StudioCanvasWords['steel']['marks'],
+  length: (metres: number) => string,
+): TranslatedText | string {
+  const [from, to] = [length(fromM), length(toM)];
+  return from === to ? from : words.apartRange(from, to);
+}
 
 /**
  * How a size on the steel reads: in the reader's units and words, joined over the
@@ -16,22 +27,33 @@ export function sizeSayOf(
 ) {
   const length = (metres: number) => format.steelLength(metres, units);
   const kg = (value: number) => format.withUnit(value, 'kg');
+  const times = (size: string, count: number) => (count > 1 ? words.times(size, count) : size);
   // Each size is written once for each count: every stop of the view lays the same sizes again.
   const written = new WeakMap<SteelSizeSaid, Map<number, string>>();
   const write = (said: SteelSizeSaid, count: number): string => {
     switch (said.kind) {
       case 'row':
-        return words.row(said.legs, said.apartM > 0 ? length(said.apartM) : null, phone);
+        return words.row(
+          said.legs,
+          said.apart === null ? null : apartSaid(said.apart, words, length),
+          phone,
+        );
+      case 'rails':
+        return words.rails(said.rails, said.apartM === null ? null : length(said.apartM), phone);
+      case 'brackets':
+        return words.brackets(said.brackets);
+      case 'seam_clamps':
+        return words.seamClamps(said.clamps);
+      case 'rail':
+        return times(words.rail(said.part, said.section, length(said.m)), count);
       case 'length':
-        return count > 1 ? words.times(length(said.m), count) : length(said.m);
-      case 'free': {
-        const free = words.free(length(said.m));
-        return count > 1 ? words.times(free, count) : free;
-      }
+        return times(length(said.m), count);
+      case 'free':
+        return times(words.free(length(said.m)), count);
       case 'tilt':
         return words.tilt(format.number(Math.round(said.degrees)));
       case 'weight':
-        return words.weight(kg(said.kg), count, said.on === 'block');
+        return words.weight(kg(said.kg), count, said.on);
       case 'part':
         return words.named(said.part, said.section);
       case 'block':

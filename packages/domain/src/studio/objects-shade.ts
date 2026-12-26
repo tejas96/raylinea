@@ -70,6 +70,27 @@ function outlineOf(box: ObjectShadeBox): readonly (readonly [number, number])[] 
   });
 }
 
+/**
+ * The ground a thing stands solid on, as its corners: the box round the shapes that cast its shade, sized
+ * and turned as it is — a lightning arrestor's mast, not the box its model fills — or its own footprint for a
+ * thing the scan found.
+ */
+export function objectSolidGround(object: SiteObject): readonly GroundPoint[] {
+  const solid = objectFactsOf(object).shade.filter((box) => box.opacity > 0);
+  if (object.outline !== undefined || !castsFromModel(object) || solid.length === 0)
+    return footprintOf(object);
+  const across = solid.flatMap((box) => [box.from[0], box.to[0]]);
+  const deep = solid.flatMap((box) => [box.from[1], box.to[1]]);
+  const whole: ObjectShadeBox = {
+    from: [Math.min(...across), Math.min(...deep), 0],
+    to: [Math.max(...across), Math.max(...deep), 1],
+    opacity: 1,
+  };
+  return outlineOf(whole).map(([e, n]) =>
+    turned(object, e * object.width.metres, n * object.depth.metres),
+  );
+}
+
 /** Where the scan is cut for a found thing: a crown's round, else its outline or box. */
 function cutOutlineOf(object: SiteObject): GroundPoint[] {
   if (object.outline !== undefined || !castsFromModel(object)) return footprintOf(object);

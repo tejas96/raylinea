@@ -33,6 +33,8 @@ export interface StudioDrive {
   zoomInOn(at: { readonly east: number; readonly north: number; readonly height: number }): void;
   /** The top view: everything lies flat on the ground there, the things too. */
   readonly flat: boolean;
+  /** The camera is still on its way to where it was sent. */
+  flying(): boolean;
 }
 
 /** Each press of Zoom in or Zoom out moves the camera this many times nearer or farther. */
@@ -53,6 +55,7 @@ interface DriveParts {
   readonly fadeIfMoved: (rig: CameraControlsImpl, before: CameraEnd) => void;
   /** Each of these is the person's own move: loading leaves the view where it takes it. */
   readonly touched: () => void;
+  readonly flying: () => boolean;
   readonly hold: (holding: boolean) => void;
   readonly whole: () => void;
   /** The loupe's picture of the scene round a square of the canvas, in its pixels. */
@@ -79,6 +82,7 @@ export function driveOf(parts: DriveParts): StudioDrive {
   };
   return {
     flat: parts.flat,
+    flying: parts.flying,
     zoomIn: () => zoomBy(1 / ZOOM_STEP),
     zoomOut: () => zoomBy(ZOOM_STEP),
     nudge: (east, north) => {

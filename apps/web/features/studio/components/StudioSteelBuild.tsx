@@ -10,13 +10,17 @@ type BuildWords = StudioCanvasWords['steel']['views']['build'];
 type Format = ReturnType<typeof useFormat>;
 
 /**
- * What a person does in the step: the blocks' days to cure; purlins by how their sections lie; legs on
- * base plates with their weld, a tube leg's vent and each kind of fixing; else the step's own line.
+ * What a person does in the step: the blocks' days to cure; legs on base plates with their weld, a tube
+ * leg's vent and each kind of fixing; else the step's own lines, one for each kind of frame, and how the
+ * purlins' sections lie.
  */
 function doesOf(build: SteelBuildView, own: BuildWords, format: Format): string[] {
-  if (build.step === 'blocks') return build.cureDays === null ? [] : [own.cure(build.cureDays)];
-  if (build.step === 'purlins' && build.purlins !== null) return [own.purlins(build.purlins)];
-  if (build.step !== 'legs' || build.fixings.length === 0) return [own.does(build.step)];
+  if (build.step === 'blocks' && build.cureDays !== null)
+    return [own.cure(build.cureDays), ...build.does.map(own.does)];
+  if (build.step !== 'legs' || build.fixings.length === 0) {
+    const sides = build.purlins === null ? null : own.purlins(build.purlins);
+    return [...build.does.map(own.does), ...(sides === null ? [] : [sides])];
+  }
   return [
     ...(build.weld === null ? [] : [own.welded(build.weld)]),
     ...build.vents.map((one) => own.vents(one.legs, format.withUnit(one.mm, 'mm'))),
@@ -84,7 +88,7 @@ export function StudioSteelBuild({
         <div className="hg-panels-head">
           <span className="hg-steel-build-head" aria-live="polite">
             <span className="hg-steel-build-of">{own.of(build.at + 1, build.of)}</span>
-            <span className="hg-panels-title">{own.step(build.step)}</span>
+            <span className="hg-panels-title">{own.titled(build.step, build.does)}</span>
           </span>
           <IconButton label={words.back} variant="ghost" onClick={onBack}>
             <ShellGlyph name="close" size="md" />

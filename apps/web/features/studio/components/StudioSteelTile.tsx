@@ -63,6 +63,7 @@ function TileLine({
         </span>
       )}
       {holds !== null ? <span>{holds}</span> : waiting ? <Bone short /> : null}
+      {kg === false && coming ? <Working now={before} /> : null}
     </span>
   );
 }

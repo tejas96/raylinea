@@ -173,7 +173,7 @@ export function steelPergolaSaid(document: StudioDocument, said: PergolaSaid): S
 }
 
 /**
- * *Fit to the ribs*: each row slid along itself by its own offset, the Panels step's move, so
+ * *Fit to the ribs*: each row slid along itself by its own offset on the ground, the Panels step's move, so
  * the most clamp points land on a rib. A row moved whole keeps its steel, in step with it.
  */
 export function rowsSlidAlong(

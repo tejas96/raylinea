@@ -46,7 +46,11 @@ function wideFrom(wide: number, mesh: LineSegments2, { camera, size }: Seen): nu
 }
 
 /** One dot of the screen nearer: more than that shines through a thin wall from behind, seen from far. */
-const NEARER = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 } as const;
+export const lineNearer = {
+  polygonOffset: true,
+  polygonOffsetFactor: -1,
+  polygonOffsetUnits: -8,
+} as const;
 
 /** One mesh of lines; nothing with none. */
 export const WiringLines = memo(function WiringLines({
@@ -72,7 +76,7 @@ export const WiringLines = memo(function WiringLines({
       depthWrite: false,
       toneMapped: false,
       // Before the wall or the roof it lies on, so it never flickers into it.
-      ...NEARER,
+      ...lineNearer,
       ...{ opacity, ...(colour === undefined ? {} : { color: colour }) },
     });
     const made = new LineSegments2(geometry, material);

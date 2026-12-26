@@ -62,6 +62,16 @@ const legsIn = (made: SteelMade, tables: readonly number[]): SteelLit => ({
   spots: [],
 });
 
+/** Every bar of `tables`, and the small parts of one that has none (rail-less brackets). */
+function wholeOf(made: SteelMade, tables: readonly number[]): SteelLit {
+  const spots = tables.flatMap((table) => {
+    const row = made.rows[table];
+    if (row === undefined || row.bars[0] !== row.bars[1]) return [];
+    return Array.from({ length: row.spots[1] - row.spots[0] }, (_, i) => row.spots[0] + i);
+  });
+  return { bars: barsIn(made, tables, () => true), spots };
+}
+
 /** The picked part itself; nothing where the steel holds it no more. */
 function partLit(made: SteelMade, pick: SteelPick): SteelLit {
   const part = steelPartOf(made, pick);
@@ -96,7 +106,7 @@ function scopeLit(
 
 /** The whole table a row's sheet is open on: the camera keeps all of it in view. */
 const tableNear = (made: SteelMade, table: number): Pick<SteelInHand, 'near' | 'nearKey'> => ({
-  near: { bars: barsIn(made, [table], () => true), spots: [] },
+  near: wholeOf(made, [table]),
   nearKey: `row|${table}`,
 });
 
@@ -132,7 +142,10 @@ function rowSheetOf(
   picked: readonly number[] | null,
 ): SteelInHand {
   const tables = picked ?? (foot.scope === 'all' ? allOf(made) : rowTablesOf(made, foot.row));
-  return { lit: legsIn(made, tables), ...tableNear(made, foot.row) };
+  const legs = legsIn(made, tables);
+  // A row with no legs to light is lit whole.
+  const lit = legs.bars.length > 0 ? legs : wholeOf(made, rowTablesOf(made, foot.row));
+  return { lit, ...tableNear(made, foot.row) };
 }
 
 /**
@@ -169,7 +182,7 @@ export function steelInHandOf(
       // All steel lights its rows whole; the list is of every row, so the view stays.
       const tables = [...(picked ?? []), ...(lit === null ? [] : [lit])];
       return {
-        lit: { bars: barsIn(made, tables, () => true), spots: [] },
+        lit: wholeOf(made, tables),
         near: null,
         nearKey: null,
       };

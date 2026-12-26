@@ -1,4 +1,5 @@
 import type { LineSlides, PartId } from './steel';
+import { takesShield } from './steel-made-by';
 import {
   legEndCode,
   placeOn,
@@ -23,11 +24,11 @@ import {
 import { mirrored, type RunLine, stubbedOf } from './steel-maker-leg-place';
 import { type LineMade, lineSteel } from './steel-maker-legs';
 import { linesOf, sideClashes } from './steel-maker-lines';
+import { longRunOf } from './steel-maker-long-run';
 import {
   type FrameRun,
   frameRunOf,
   frameSizesOf,
-  longRunOf,
   purlinNotes,
   tableRunsOf,
 } from './steel-maker-run';
@@ -118,7 +119,8 @@ function rods(
 /** The wind shield along the table's upper edge (MNRE 3.7): a strip, with a small gap at both ends. */
 const SHIELD_GAP_M = 0.02;
 function shield(pieces: SteelPieces, run: FrameRun) {
-  if (run.tent || !shieldOn(run.ask.frame, run.ask.hand)) return;
+  const { hold, frame, hand } = run.ask;
+  if (!takesShield(hold, frame.ready, run.tent) || !shieldOn(frame, hand)) return;
   const top = Math.max(...run.bands.map((band) => band.s + bandDeepOf(band)));
   const from = placeOn(run.table, run.x0 + SHIELD_GAP_M, top, 0);
   const to = placeOn(run.table, run.x1 - SHIELD_GAP_M, top, 0);

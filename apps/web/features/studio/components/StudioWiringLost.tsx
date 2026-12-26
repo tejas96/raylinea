@@ -39,7 +39,7 @@ export function StudioWiringLost({
           {legs === null ? null : (
             <WiringRow
               lead={<ShellGlyph name="layers" size="md" tone="current" />}
-              title={said.legs(legs.pairs)}
+              title={said.legs(legs.legLines)}
               line={said.legsGo}
             />
           )}

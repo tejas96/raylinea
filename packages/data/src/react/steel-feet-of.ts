@@ -15,6 +15,7 @@ import type {
   SteelThingsStuck,
   SteelThingsView,
 } from './steel-roofs-view';
+import { rowNameOf } from './steel-rows-of';
 
 /**
  * The legs of the design's own steel that met a thing on the floor: the
@@ -25,8 +26,16 @@ import type {
 /** The ground the camera frames round a leg and what it stands on: a few metres each way. */
 const AROUND_M = 2.5;
 
-type Stuck = Extract<SteelAnswer['made']['rows'][number]['notes'][number], { kind: 'stuck' }>;
 type Table = SteelAnswer['made']['rows'][number];
+type StuckNote = Extract<Table['notes'][number], { kind: 'stuck' }>;
+
+/** A leg with no free place, in its table: its line and side, and what its foot meets. */
+interface Stuck {
+  readonly table: Table;
+  readonly line: number;
+  readonly side: number;
+  readonly foot: StuckNote['feet'][number];
+}
 
 /** The box round a point, grown to hold a thing's own footprint. */
 function boxAround(at: ModelPoint, reachM: number): GroundBox {
@@ -40,16 +49,16 @@ const NAMED_MOST = 3;
 /** The first things the legs stand on, each once, by its own id; a joint or an edge by what it is. */
 function namesOf(
   answer: SteelAnswer,
-  stuck: readonly { readonly table: Table; readonly note: Stuck }[],
+  stuck: readonly Stuck[],
   document: StudioDocument | null,
 ): SteelThingsStuck['names'] {
   const names = new Map<string, SteelThingsStuck['names'][number]>();
-  for (const { table, note } of stuck) {
+  for (const leg of stuck) {
     if (names.size === NAMED_MOST) break;
-    const thing = STEEL_CLASH_SAID[note.why];
-    const key = note.thing ?? thing;
+    const thing = STEEL_CLASH_SAID[leg.foot.why];
+    const key = leg.foot.thing ?? thing;
     if (names.has(key)) continue;
-    const { at, named } = lookOf(answer, table, note, document);
+    const { at, named } = lookOf(answer, leg, document);
     if (at !== null) names.set(key, { thing, named, at });
   }
   return [...names.values()];
@@ -58,17 +67,16 @@ function namesOf(
 /** Where a stuck leg looks: over the thing it stands on, by its top; else at the leg's foot. */
 function lookOf(
   answer: SteelAnswer,
-  table: Table,
-  note: Stuck,
+  { table, line, side, foot }: Stuck,
   document: StudioDocument | null,
 ): { look: SteelThingsStuck['look']; named: ObjectKind | null; at: ModelPoint | null } {
   const leg = legsOf(answer.made, table).find(
-    (one) => one.line === note.line && one.end === note.end && one.side === (note.side ?? 0),
+    (one) => one.line === line && one.end === foot.end && one.side === side,
   );
   const thing =
-    note.thing === undefined || document === null
+    foot.thing === undefined || document === null
       ? undefined
-      : objectsOf(document).find((one) => one.id === note.thing);
+      : objectsOf(document).find((one) => one.id === foot.thing);
   const named = thing === undefined ? null : objectKindOf(thing.kind);
   if (leg === undefined) return { look: null, named, at: null };
   const [east, north, up] = leg.floor;
@@ -89,20 +97,26 @@ function lookOf(
   return { look: { box: held, upM: up }, named, at };
 }
 
-/** Each thing the legs stand on, once, in their order: by its kind, and an object by its own kind. */
-function thingsOf(notes: readonly Stuck[], document: StudioDocument | null): FeetThingNamed[] {
+/**
+ * Each kind of thing the legs stand on, once, in their order: by its kind, and an object by its own kind
+ * with how many of them there are; a joint, an edge or a walkway has no id to count by, and is one.
+ */
+function thingsOf(
+  stuck: readonly Stuck[],
+  document: StudioDocument | null,
+): SteelThingsStuck['on'] {
   const objects = new Map(document === null ? [] : objectsOf(document).map((one) => [one.id, one]));
-  const seen = new Set<string>();
-  const things: FeetThingNamed[] = [];
-  for (const note of notes) {
-    const object = note.thing === undefined ? undefined : objects.get(note.thing);
+  const kinds = new Map<string, FeetThingNamed & { readonly ids: Set<string> }>();
+  for (const { foot } of stuck) {
+    const thing = STEEL_CLASH_SAID[foot.why];
+    const object = foot.thing === undefined ? undefined : objects.get(foot.thing);
     const named = object === undefined ? null : objectKindOf(object.kind);
-    const key = `${STEEL_CLASH_SAID[note.why]}|${named ?? ''}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    things.push({ thing: STEEL_CLASH_SAID[note.why], named });
+    const key = `${thing}|${named ?? ''}`;
+    const kind = kinds.get(key) ?? { thing, named, ids: new Set<string>() };
+    kind.ids.add(object?.id ?? key);
+    kinds.set(key, kind);
   }
-  return things;
+  return [...kinds.values()].map(({ thing, named, ids }) => ({ thing, named, count: ids.size }));
 }
 
 /** The legs of the design's own steel that met a thing: moved off it, or with no free place. */
@@ -113,16 +127,15 @@ export function steelFeetOf(
   const tables = answer?.made.rows ?? [];
   const notes = tables.flatMap((table) => table.notes.map((note) => ({ table, note })));
   const moved = notes.flatMap(({ note }) => (note.kind === 'moved' ? [note] : []));
-  const stuck = notes.flatMap(({ table, note }) =>
+  const stuck = notes.flatMap(({ table, note }): Stuck[] =>
     note.kind === 'stuck'
-      ? [{ table, note, beam: note.line > 0 && note.line + 1 < table.lines.length }]
+      ? note.feet.map((foot) => ({ table, line: note.line, side: note.side ?? 0, foot }))
       : [],
   );
   const [firstMoved] = moved;
   const [firstStuck] = stuck;
   if (answer === null) return null;
-  const first =
-    firstStuck === undefined ? null : lookOf(answer, firstStuck.table, firstStuck.note, document);
+  const first = firstStuck === undefined ? null : lookOf(answer, firstStuck, document);
   const movedOff: SteelThingsMoved | null =
     firstMoved === undefined
       ? null
@@ -135,15 +148,12 @@ export function steelFeetOf(
     firstStuck === undefined || first === null
       ? null
       : {
-          legs: stuck.reduce((sum, { note }) => sum + note.legs, 0),
-          thing: STEEL_CLASH_SAID[firstStuck.note.why],
-          also: thingsOf(
-            stuck.map(({ note }) => note),
-            document,
-          ).slice(1),
-          beam: firstStuck.beam,
+          legs: stuck.length,
+          numbers: [...new Set(stuck.map(({ table }) => rowNameOf(table.index)))],
+          row: firstStuck.table.rows[0] ?? null,
+          on: thingsOf(stuck, document),
+          beam: firstStuck.line > 0 && firstStuck.line + 1 < firstStuck.table.lines.length,
           look: first.look,
-          named: first.named,
           names: namesOf(answer, stuck, document),
         };
   if (movedOff !== null) return { moved: movedOff, stuck: stuckOn };

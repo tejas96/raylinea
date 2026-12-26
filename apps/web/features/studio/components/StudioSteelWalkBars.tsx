@@ -1,4 +1,5 @@
 'use client';
+import type { WalksDrawing } from '@raylinea/data/react';
 import { STEEL_WALKS_MAX, WALK_PIECES, WALK_SPLIT_LEAST_M } from '@raylinea/domain';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { WalksFacts } from './walks-facts';
@@ -16,6 +17,10 @@ export function StudioSteelWalkBars(facts: WalksFacts) {
   const { moves } = walks;
   const metres = (value: number) => format.steelLength(value, facts.units);
   const drawing = walks.drawing;
+  const drawingSaid = ({ elsewhere, points, lengthM }: WalksDrawing) => {
+    if (elsewhere) return own.drawing.elsewhere;
+    return points === 0 ? own.drawing.tap : own.drawing.points(points, metres(lengthM));
+  };
   if (drawing !== null) {
     return (
       <section
@@ -27,10 +32,8 @@ export function StudioSteelWalkBars(facts: WalksFacts) {
         <ShellGlyph name="walkway" size="md" tone="current" />
         <span className="hg-walks-bar-said">
           <b>{own.draw}</b>
-          <span className="hg-panels-line">
-            {drawing.points === 0
-              ? own.drawing.tap
-              : own.drawing.points(drawing.points, metres(drawing.lengthM))}
+          <span className="hg-panels-line" role="status">
+            {drawingSaid(drawing)}
           </span>
         </span>
         <span className="hg-walks-bar-acts">

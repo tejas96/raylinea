@@ -1,6 +1,11 @@
 import {
   STEEL_BUILD_JOINTS,
+  STEEL_FASTENED,
+  STEEL_FASTENED_STEP,
   type SteelBuildStep,
+  type SteelBuildTight,
+  type SteelFastened,
+  type SteelJoint,
   type SteelPartLine,
   type SteelPartName,
   steelBoltName,
@@ -25,6 +30,29 @@ function fixingsOf(list: SteelList) {
     .sort((a, b) => b.plates - a.plates);
 }
 
+/** Which bar's cleats and joints a step puts up; `null` for a step with none. */
+export function fastenedAt(step: SteelBuildStep): SteelFastened | null {
+  return STEEL_FASTENED.find((bar) => STEEL_FASTENED_STEP[bar] === step) ?? null;
+}
+
+/** The bolts, sleeves or washers a step puts in: of the joints it tightens, on the bar it puts up. */
+function heldAt<One extends { readonly joint: string; readonly holds?: SteelFastened }>(
+  list: readonly One[],
+  step: SteelBuildStep,
+): One[] {
+  const joints: readonly string[] = STEEL_BUILD_JOINTS[step];
+  const bar = fastenedAt(step);
+  return list.filter(
+    ({ joint, holds }) => joints.includes(joint) && (holds === undefined || holds === bar),
+  );
+}
+
+/** A joint of a rail on a roof as its torque line names it: where two rails cross, or two pieces meet. */
+function railTight(joint: SteelJoint, holds: SteelFastened | undefined): SteelBuildTight {
+  if (holds === undefined || holds === 'purlin') return joint;
+  return joint === 'bar_join' ? 'rail_join' : 'rail_cross';
+}
+
 const CLEAT_TIGHT = { leg: 'cleat_leg', rafter: 'cleat_rafter' } as const;
 
 /**
@@ -44,7 +72,9 @@ function tightensOf(list: SteelList, step: SteelBuildStep): SteelBuildView['tigh
             bolt: one.bolt,
             sleeved: false,
           }))
-        : list.bolts.filter((one) => one.joint === joint);
+        : heldAt(list.bolts, step)
+            .filter((one) => one.joint === joint)
+            .map((one) => ({ ...one, joint: railTight(one.joint, one.holds) }));
     return held
       .map((one) => ({
         joint: apart && 'side' in one && one.side !== undefined ? CLEAT_TIGHT[one.side] : one.joint,
@@ -62,16 +92,16 @@ function tightensOf(list: SteelList, step: SteelBuildStep): SteelBuildView['tigh
 }
 
 /** The lines of a step's bolts or of what goes on them, one for each as it is bought, however many joints take it. */
-function jointLines<One extends { readonly joint: string; readonly n: number }>(
+function jointLines<
+  One extends { readonly joint: string; readonly holds?: SteelFastened; readonly n: number },
+>(
   part: SteelPartName,
   list: readonly One[],
   step: SteelBuildStep,
   size: (one: One) => string,
 ): SteelPartLine[] {
-  const joints: readonly string[] = STEEL_BUILD_JOINTS[step];
   const by = new Map<string, number>();
-  for (const one of list.filter((each) => joints.includes(each.joint)))
-    by.set(size(one), (by.get(size(one)) ?? 0) + one.n);
+  for (const one of heldAt(list, step)) by.set(size(one), (by.get(size(one)) ?? 0) + one.n);
   return [...by].map(([name, count]) => ({ part, size: name, count, unit: null }));
 }
 

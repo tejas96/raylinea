@@ -49,8 +49,8 @@ const boxOf = (points: readonly GroundPoint[]): GroundBox => {
   };
 };
 
-/** The box the camera frames for the roofs being tapped, and their top; `null` where none is drawn. */
-function roofsOf(studio: StudioScreen, on: readonly string[]) {
+/** The box the camera frames for these roofs, tapped or opened on the card, and their top; `null` where none is drawn. */
+export function roofsFrameOf(studio: StudioScreen, on: readonly string[]) {
   // The roofs as drawn on the picture shown, where the scene's faces and levels stand.
   const roofs = studio.shown?.roofs ?? [];
   const tapped = roofs.flatMap((roof, index) => (on.includes(roof.id) ? [{ roof, index }] : []));
@@ -89,7 +89,7 @@ export function useSteelTapFrame(studio: StudioScreen): SteelTapFrame | null {
   const said = saidOf(studio);
   const [held, setHeld] = useState<Held | null>(null);
   if (tapping !== null && key !== null && (held?.key !== key || !held.live)) {
-    const roofs = roofsOf(studio, tapping.on);
+    const roofs = roofsFrameOf(studio, tapping.on);
     if (roofs !== null) setHeld({ key, ask: {}, ...roofs, began: said, live: true });
   } else if (tapping === null && held?.live === true) {
     setHeld({ ...held, live: false });

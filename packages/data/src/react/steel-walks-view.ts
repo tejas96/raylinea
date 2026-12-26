@@ -118,6 +118,8 @@ export interface WalkShapeView {
 export interface WalksDrawing {
   readonly points: number;
   readonly lengthM: number;
+  /** The last tap fell on another roof and gave no point. */
+  readonly elsewhere: boolean;
 }
 
 export interface WalksMoves {

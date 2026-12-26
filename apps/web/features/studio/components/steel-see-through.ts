@@ -29,7 +29,7 @@ const FEET_ROOM_M = 0.5;
 /** A direction this short on one axis is taken as this much, so the box test never divides by none. */
 const NONE = 1e-6;
 const XYZ = 3;
-/** Numbers to a texel; texels to a box (its low corner, then its high one). */
+/** Numbers to a texel; texels to a box (its low corner, then its high one, each with half its way). */
 const RGBA = 4;
 const BOX_TEXELS = 2;
 /** The most texels a row of the boxes' texture holds: an even count, so a box never breaks a row. */
@@ -42,8 +42,14 @@ const RANGE_SIZE = 2;
 type Xyz = [number, number, number];
 const AXES = [0, 1, 2] as const;
 
-/** A box round one table of steel, in the scene's own axes. */
+/**
+ * A box round one table of steel, turned with it: `along` is the way its bar that is longest seen from
+ * above runs (`wayOf`; its east and south, one long). A box laid east to west round a turned row is mostly air, and the wall would
+ * open where no steel is.
+ */
 interface SteelBox {
+  readonly along: readonly [number, number];
+  /** Its corners in its own axes: along, up, and across to the right hand of `along`. */
   readonly low: Readonly<Xyz>;
   readonly high: Readonly<Xyz>;
 }
@@ -51,28 +57,49 @@ interface SteelBox {
 /** The boxes round the tables of steel on each roof, by the roof's place in the design. */
 export type SteelBoxes = ReadonlyMap<number, readonly SteelBox[]>;
 
+/** The way a table runs on the plan: that of its bar longest seen from above; east with none. */
+function wayOf(
+  { from, to }: SteelPartsDrawn['bars'],
+  [first, last]: readonly [number, number],
+): readonly [number, number] {
+  let way: readonly [number, number] = [1, 0];
+  let longest = 0;
+  for (let i = first; i < last; i++) {
+    const east = (to[XYZ * i] ?? 0) - (from[XYZ * i] ?? 0);
+    const south = (from[XYZ * i + 1] ?? 0) - (to[XYZ * i + 1] ?? 0);
+    const long = Math.hypot(east, south);
+    if (long <= longest) continue;
+    longest = long;
+    way = [east / long, south / long];
+  }
+  return way;
+}
+
 /** The box round one table's bars; `null` with none. */
 function barsBoxOf(
   bars: SteelPartsDrawn['bars'],
-  [first, last]: readonly [number, number],
+  range: readonly [number, number],
 ): SteelBox | null {
+  const [first, last] = range;
   if (last <= first) return null;
+  const along = wayOf(bars, range);
   const low: Xyz = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
   const high: Xyz = [Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY];
   const at: Xyz = [0, 0, 0];
   for (let i = first; i < last; i++) {
     for (const list of [bars.from, bars.to]) {
       // A bar's ends are east, north and up; the scene's axes are east, up and south.
-      at[0] = list[XYZ * i] ?? 0;
+      const [east, south] = [list[XYZ * i] ?? 0, -(list[XYZ * i + 1] ?? 0)];
+      at[0] = east * along[0] + south * along[1];
       at[1] = list[XYZ * i + 2] ?? 0;
-      at[2] = -(list[XYZ * i + 1] ?? 0);
+      at[2] = south * along[0] - east * along[1];
       for (const axis of AXES) {
         low[axis] = Math.min(low[axis], at[axis]);
         high[axis] = Math.max(high[axis], at[axis]);
       }
     }
   }
-  return { low, high };
+  return { along, low, high };
 }
 
 /** Each roof's own ground on the plan: the box round its outline. */
@@ -94,7 +121,9 @@ function roofGroundsOf(scene: RoofScene): RoofGround[] {
 
 /** The roof a table stands on: of the roofs under its middle, the highest whose top is at its feet. */
 function roofUnder(box: SteelBox, grounds: readonly RoofGround[], scene: RoofScene): number | null {
-  const [east, north] = [(box.low[0] + box.high[0]) / 2, -(box.low[2] + box.high[2]) / 2];
+  const [along, across] = [(box.low[0] + box.high[0]) / 2, (box.low[2] + box.high[2]) / 2];
+  const east = along * box.along[0] - across * box.along[1];
+  const north = -(along * box.along[1] + across * box.along[0]);
   const under = grounds.filter(
     (ground) =>
       east >= ground.west && east <= ground.east && north >= ground.south && north <= ground.north,
@@ -106,19 +135,55 @@ function roofUnder(box: SteelBox, grounds: readonly RoofGround[], scene: RoofSce
   return roofs.reduce((best, roof) => (topOf(roof) > topOf(best) ? roof : best));
 }
 
+/** How far a bar may climb over its length on the plan and still count as level: a purlin, not a brace. */
+const LEVEL_CLIMB = 0.1;
+
+/** The lowest level bar of a table, where its frame begins over its legs; the box's own foot with none. */
+function frameLowM(
+  { from, to }: SteelPartsDrawn['bars'],
+  [first, last]: readonly [number, number],
+  box: SteelBox,
+): number {
+  let lowest = Number.POSITIVE_INFINITY;
+  for (let i = first; i < last; i++) {
+    const [foot, head] = [from[XYZ * i + 2] ?? 0, to[XYZ * i + 2] ?? 0];
+    const long = Math.hypot(
+      (to[XYZ * i] ?? 0) - (from[XYZ * i] ?? 0),
+      (to[XYZ * i + 1] ?? 0) - (from[XYZ * i + 1] ?? 0),
+    );
+    if (Math.abs(head - foot) > LEVEL_CLIMB * long || long === 0) continue;
+    lowest = Math.min(lowest, foot, head);
+  }
+  return Number.isFinite(lowest) ? lowest : box.low[1];
+}
+
+/** How high each roof's parapets reach; none on a roof with no parapet. */
+function wallTopsOf(scene: RoofScene): ReadonlyMap<number, number> {
+  const tops = new Map<number, number>();
+  for (const { part, roof, topM, rise } of scene.prisms) {
+    if (part !== 'parapet') continue;
+    tops.set(roof, Math.max(tops.get(roof) ?? topM, topM + Math.max(0, ...(rise ?? []))));
+  }
+  return tops;
+}
+
 /**
- * The box round each table of steel on each roof: its bars, on the roof it stands on, down to that
- * roof's top, so the blocks under the legs count too.
+ * The box round each low table of steel on each roof: its bars, on the roof it stands on, down to that
+ * roof's top, so the blocks under the legs count too. A frame that begins over its roof's wall is seen
+ * over it: it opens no wall.
  */
 export function steelBoxesOf(made: SteelPartsDrawn, scene: RoofScene): SteelBoxes {
   const grounds = roofGroundsOf(scene);
+  const walls = wallTopsOf(scene);
   const boxes = new Map<number, SteelBox[]>();
   for (const { bars } of made.rows) {
     const box = barsBoxOf(made.bars, bars);
     const roof = box === null ? null : roofUnder(box, grounds, scene);
-    if (box === null || roof === null) continue;
+    const wallM = roof === null ? undefined : walls.get(roof);
+    if (box === null || roof === null || wallM === undefined) continue;
+    if (frameLowM(made.bars, bars, box) >= wallM) continue;
     const floorM = Math.min(box.low[1], scene.levels[roof]?.topM ?? box.low[1]);
-    const floored: SteelBox = { low: [box.low[0], floorM, box.low[2]], high: box.high };
+    const floored: SteelBox = { ...box, low: [box.low[0], floorM, box.low[2]] };
     boxes.set(roof, [...(boxes.get(roof) ?? []), floored]);
   }
   return boxes;
@@ -143,9 +208,10 @@ function steelSeenOf(boxes: SteelBoxes): SteelSeen {
   let next = 0;
   for (const [roof, each] of boxes) {
     ranges.set(roof, [next, each.length]);
-    for (const { low, high } of each) {
-      texels.set(low, next * BOX_TEXELS * RGBA);
-      texels.set(high, (next * BOX_TEXELS + 1) * RGBA);
+    for (const { low, high, along } of each) {
+      // Each corner's texel keeps one half of the way in its fourth number.
+      texels.set([...low, along[0]], next * BOX_TEXELS * RGBA);
+      texels.set([...high, along[1]], (next * BOX_TEXELS + 1) * RGBA);
       next += 1;
     }
   }
@@ -192,8 +258,12 @@ flat varying ivec2 hgRange;
 varying vec3 hgAt;
 varying vec3 hgEye;
 varying float hgFlat;
-vec3 hgTexel( int at ) {
-	return texelFetch( hgBoxes, ivec2( at % hgBoxRow, at / hgBoxRow ), 0 ).xyz;
+vec4 hgTexel( int at ) {
+	return texelFetch( hgBoxes, ivec2( at % hgBoxRow, at / hgBoxRow ), 0 );
+}
+/** A point or a way in a box's own axes: along its table, up, and across. */
+vec3 hgTurned( vec3 v, vec2 along ) {
+	return vec3( v.x * along.x + v.z * along.y, v.y, v.z * along.x - v.x * along.y );
 }
 `;
 /** Where the camera stands, in the walls' own axes: the steel's boxes are in them too. */
@@ -208,13 +278,17 @@ const CORNER = `#include <begin_vertex>
  */
 const SCREEN = `#include <clipping_planes_fragment>
 	if ( hgRange.y > 0 && hgFlat < ${UPRIGHT} ) {
-		vec3 hgWay = hgAt - hgEye;
-		vec3 hgSafe = mix( vec3( ${NONE} ), hgWay, step( vec3( ${NONE} ), abs( hgWay ) ) );
 		bool hgHides = false;
 		for ( int i = 0; i < hgRange.y && !hgHides; i++ ) {
 			int hgBox = ${BOX_TEXELS} * ( hgRange.x + i );
-			vec3 hgFrom = ( hgTexel( hgBox ) - hgAt ) / hgSafe;
-			vec3 hgTo = ( hgTexel( hgBox + 1 ) - hgAt ) / hgSafe;
+			vec4 hgLow = hgTexel( hgBox );
+			vec4 hgHigh = hgTexel( hgBox + 1 );
+			vec2 hgAlong = vec2( hgLow.w, hgHigh.w );
+			vec3 hgHere = hgTurned( hgAt, hgAlong );
+			vec3 hgWay = hgTurned( hgAt - hgEye, hgAlong );
+			vec3 hgSafe = mix( vec3( ${NONE} ), hgWay, step( vec3( ${NONE} ), abs( hgWay ) ) );
+			vec3 hgFrom = ( hgLow.xyz - hgHere ) / hgSafe;
+			vec3 hgTo = ( hgHigh.xyz - hgHere ) / hgSafe;
 			vec3 hgIn3 = min( hgFrom, hgTo );
 			vec3 hgOut3 = max( hgFrom, hgTo );
 			// Past this point: a parapet the steel reaches into is not before it.
@@ -240,8 +314,9 @@ function uniformsOf(material: Material): SeenUniforms {
 }
 
 /**
- * The walls' see-through in the Structure step, with the steel to see; `null`: the walls are as they
- * are in every other step, untouched.
+ * The walls' see-through in the Structure step, with the steel to see; `null`: the walls are drawn as they
+ * are in every other step. Both of the walls' shaders are given the steel's uniforms: three.js keeps one
+ * set of them a material, the last shader's it made, and takes a shader it made before with that set.
  */
 export function wallsSeeThrough(material: Material | null, seen: SteelSeen | null): void {
   if (material === null) return;
@@ -253,17 +328,16 @@ export function wallsSeeThrough(material: Material | null, seen: SteelSeen | nul
   }
   if ((material.userData.hgSteel ?? false) === on) return;
   material.userData.hgSteel = on;
-  material.onBeforeCompile = on
-    ? (shader: WebGLProgramParametersWithUniforms) => {
-        Object.assign(shader.uniforms, uniformsOf(material));
-        shader.vertexShader = VERTEX.concat(
-          shader.vertexShader.replace('#include <begin_vertex>', CORNER),
-        );
-        shader.fragmentShader = FRAGMENT.concat(
-          shader.fragmentShader.replace('#include <clipping_planes_fragment>', SCREEN),
-        );
-      }
-    : () => undefined;
+  material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
+    Object.assign(shader.uniforms, uniformsOf(material));
+    if (!on) return;
+    shader.vertexShader = VERTEX.concat(
+      shader.vertexShader.replace('#include <begin_vertex>', CORNER),
+    );
+    shader.fragmentShader = FRAGMENT.concat(
+      shader.fragmentShader.replace('#include <clipping_planes_fragment>', SCREEN),
+    );
+  };
   material.customProgramCacheKey = () => (on ? 'parapets-see-through' : 'walls');
   material.needsUpdate = true;
 }
