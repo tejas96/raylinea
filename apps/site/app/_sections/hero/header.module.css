@@ -61,12 +61,12 @@
     padding-inline: 5vw 4vw;
   }
   .logo {
-    width: clamp(104px, 31vw, 150px);
+    width: clamp(96px, 27vw, 130px);
   }
 }
 @media (max-width: 359px) {
   .logo {
-    width: 96px;
+    width: 90px;
   }
 }
 @media (max-height: 500px) {

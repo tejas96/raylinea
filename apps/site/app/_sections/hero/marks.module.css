@@ -110,17 +110,17 @@
 @media (max-width: 720px) {
   .hint {
     top: 27px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .hint > span {
-    padding: 6px 11px;
+    padding: 5px 10px;
   }
   .tag {
-    padding: 6px 11px 6px 25px;
-    font-size: 13px;
+    padding: 5px 11px 5px 26px;
+    font-size: 12px;
   }
   .start {
-    bottom: 126px;
+    bottom: 114px;
   }
 }
 @media (max-height: 500px) {

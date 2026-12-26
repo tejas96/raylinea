@@ -159,10 +159,10 @@
   }
   .hint {
     top: calc(41% + 52px);
-    font-size: 13px;
+    font-size: 12px;
   }
   .hint > span {
-    padding: 6px 11px;
+    padding: 5px 10px;
   }
   .scan::after {
     background: linear-gradient(var(--dark) 28%, rgb(16 18 22 / 0%) 44%);
