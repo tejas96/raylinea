@@ -9,12 +9,13 @@ import type { MeasurementSystem, ScreenBox, ScreenPoint } from '@raylinea/domain
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { ThemePalette } from '@raylinea/theme';
 import { useFormat } from '@raylinea/ui';
-import { Html, Line } from '@react-three/drei';
+import { Html } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import { type Group, Vector3 } from 'three';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { lengthLook } from './StudioObjectMarks';
+import { TapeLine } from './StudioTapeLine';
 import {
   barsKept,
   middleOf,
@@ -23,7 +24,6 @@ import {
   type ScreenSize,
   sceneOf,
   screenOf,
-  shifted,
   tickOf,
 } from './steel-view-marks';
 
@@ -137,38 +137,11 @@ export function StudioSteelWalkFree({
     moveFigure(node, placed.get('free'), anchor);
   });
   const up = picked === null ? undefined : free.at[picked.at];
-  const look = { transparent: true, depthTest: false };
-  // A dark line under a light one: it reads against the sky, a wall and the floor alike.
-  const ink = {
-    color: palette['scene-shade'],
-    lineWidth: lengthLook.widthPx + 2,
-    renderOrder: lengthLook.order,
-  };
-  const mark = {
-    color: palette['scene-mark'],
-    lineWidth: lengthLook.widthPx,
-    renderOrder: lengthLook.order + 1,
-  };
   return (
     <group ref={group}>
       {up === undefined || picked === null ? null : (
         <>
-          {[ink, mark].map((one) => (
-            <group key={one.renderOrder}>
-              <Line points={[sceneOf(up.a, ON), sceneOf(up.b, ON)]} {...one} {...look} />
-              {[up.a, up.b].map((end) => (
-                <Line
-                  key={end.upM}
-                  points={[
-                    sceneOf(shifted(end, picked.across, 1), ON),
-                    sceneOf(shifted(end, picked.across, -1), ON),
-                  ]}
-                  {...one}
-                  {...look}
-                />
-              ))}
-            </group>
-          ))}
+          <TapeLine a={up.a} b={up.b} across={picked.across} lift={ON} palette={palette} />
           <Html
             position={[...sceneOf(middleOf(up.a, up.b), ON)]}
             center

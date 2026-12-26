@@ -217,7 +217,7 @@ export function StudioSteelKit({ card, kit, moves, roofs, words, footRef, undo, 
           <CardSaid card={card} moves={moves} roofs={roofs} words={words.steel} />
         </div>
         <div className="hg-panels-foot hg-steel-ask-foot">
-          {undo === null ? null : <StudioFootUndo undo={undo} />}
+          {undo === null ? null : <StudioFootUndo undo={undo} alone />}
           {other === undefined ? null : (
             <Button variant="ghost" size="md" onClick={() => moves.pick(kit.line, other.ready)}>
               {maker.otherFrames}

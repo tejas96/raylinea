@@ -22,6 +22,10 @@ export interface SessionGateView {
   readonly opensTheLink: boolean;
   /** The setup step drawn in the group's place; `null` draws the group's page. */
   readonly setupStep: SetupLanding | null;
+  /** Who is inside; `null` at the door. */
+  readonly insideId: string | null;
+  /** Whose login was lost here, at the door; `null` when nobody's was. */
+  readonly lostId: string | null;
 }
 
 /**
@@ -29,7 +33,7 @@ export interface SessionGateView {
  * gate, because it owns a dwell timer (`useSessionPhase`).
  */
 export function useSessionGate(need: GateNeed): SessionGateView {
-  const { unreachable } = useSession();
+  const { unreachable, user, lost } = useSession();
   const landing = useLanding(useSessionPhase());
   return {
     unreachable,
@@ -37,6 +41,8 @@ export function useSessionGate(need: GateNeed): SessionGateView {
     leaves: leavesFor(need, landing),
     opensTheLink: opensTheLink(landing),
     setupStep: isSetupLanding(landing) ? landing : null,
+    insideId: user?.id ?? null,
+    lostId: lost?.userId ?? null,
   };
 }
 

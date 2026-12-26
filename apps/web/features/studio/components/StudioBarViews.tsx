@@ -1,6 +1,6 @@
 'use client';
 import type { StudioEditing } from '@raylinea/data/react';
-import type { RoofBar, StepInHand } from '@raylinea/domain';
+import type { RoofBar, RoofSaid, StepInHand } from '@raylinea/domain';
 import { type BarFacts, type BarView, message } from './bar-view';
 import { lineUpNote } from './line-up-bar-message';
 import { objectsCandidate } from './objects-bar-note';
@@ -10,6 +10,7 @@ import { roofWordsShown } from './roof-words-shown';
 import { StudioKindChips } from './StudioKindChips';
 import { RoundChip } from './StudioRoofCurves';
 import { saidId } from './said-id';
+import { savedNotes } from './saved-bar-notes';
 import { siteBarMessage } from './site-bar-message';
 
 /** The stairs' moment, at rest with nothing else to say: the ask, or a line. */
@@ -82,7 +83,7 @@ function roofsMessage(bar: Extract<RoofBar, { kind: 'roofs' }>, facts: BarFacts)
   // box, is a job in hand: its line stays while it lasts.
   const dragging = studio.job === 'dragging' || studio.job === 'moving';
   const inHand = bar.live !== null || bar.sizing !== null || dragging;
-  return message(`roofs-${saidId(bar.said)}`, {
+  return message(isWalk(bar.said) ? walkedKey(bar.said) : `roofs-${saidId(bar.said)}`, {
     tone: bar.bad || bar.live !== null ? 'error' : 'info',
     line: moment,
     fades: !inHand && !bar.bad,
@@ -142,25 +143,11 @@ function heldNotes({ studio, words }: BarFacts): BarView[] {
   ];
 }
 
-/** The notes that were over the canvas: someone saved first, the lead is closed, a newer picture. */
+/** What the design itself has to say: a lost login's change, someone saved first, the lead is closed, a newer picture. */
 function noteMessages(facts: BarFacts): BarView[] {
-  const { studio, words, format } = facts;
-  const { saving, moves } = studio;
-  const notes: BarView[] = [];
-  if (saving.kind === 'saved-first') {
-    notes.push(
-      message('saved-first', {
-        tone: 'warning',
-        line: words.savedFirst(saving.savedBy?.name ?? null, format.clockAt(saving.savedAt)),
-        act: { label: words.openTheirs, onPress: moves.openTheirs },
-        closable: false,
-      }),
-    );
-  }
-  if (saving.kind === 'closed') {
-    // × only puts it away: the head's mark still says the design is view only (owner, 29 Nov).
-    notes.push(message('closed', { tone: 'warning', line: words.closed }));
-  }
+  const { studio, words } = facts;
+  const { moves } = studio;
+  const notes = savedNotes(facts);
   // A change refused for the save's size; the Objects step says it in its own note.
   const full = { tone: 'warning', line: words.designFull, onClose: moves.closeFull } as const;
   if (studio.designFull && studio.step !== 'objects') notes.push(message('design-full', full));
@@ -225,24 +212,23 @@ function objectsMessage(facts: BarFacts): BarView | null {
   return candidate === null ? null : message('objects', candidate);
 }
 
-/** The key of what Undo and Redo say in a later step: an answer to a press, so it shows over the step's bar. */
+/** The key of what Undo and Redo say, one for each press: an answer to it, so it shows over a step's bar. */
+const walkedKey = (said: RoofSaid | null) => `walked-${saidId(said)}`;
 export const isWalkedKey = (key: string): boolean => key.startsWith('walked-');
 
-/** Undo or Redo of a change another step made, or Result itself: that step's name, or that it waits there. */
+const isWalk = (said: RoofSaid | null): boolean =>
+  said?.kind === 'walk_waits' || said?.kind === 'undone' || said?.kind === 'redone';
+
+/** What Undo or Redo did, in every step after the roof: the step that made the change, where it is another one, or that it waits there. */
 function walkedMessage({ studio, words, format, units }: BarFacts): BarView | null {
   const { bar, step } = studio;
   const said = bar?.kind === 'roofs' || bar?.kind === 'start' ? bar.said : null;
-  const walked =
-    said?.kind === 'walk_waits' ||
-    ((said?.kind === 'undone' || said?.kind === 'redone') && said.step !== null);
-  if (step === 'roof' || said === null || !walked) return null;
-  // The open BOM says itself what of it was taken back, and shows what Redo puts back.
-  if (studio.result.list !== null && said.step === 'result') return null;
+  if (step === 'roof' || said === null || !isWalk(said)) return null;
   const shown = roofWordsShown(format, units, studio.startHeightM, studio.roofNames);
   const line = words.roofLine(said, null, shown);
   return line === null
     ? null
-    : message(`walked-${saidId(said)}`, { tone: 'info', line, once: true, answers: true });
+    : message(walkedKey(said), { tone: 'info', line, once: true, answers: true });
 }
 
 /** What each step has to say now, when nothing more pressing is said. */
@@ -272,12 +258,11 @@ export function barMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[
   if (facts.part === 'hidden') return [];
   const { say, sayWaits } = studio.own;
   // What Undo said goes by itself, and what the step has to say shows again behind it.
-  const moments =
-    say !== null
-      ? [message('own', { tone: 'info', line: words.ownSay(say), fades: !sayWaits })]
-      : [walkedMessage(facts), STEP_MOMENT[studio.step](facts, editing.kind === 'editor')].filter(
-          (moment) => moment !== null,
-        );
+  const own =
+    say === null
+      ? STEP_MOMENT[studio.step](facts, editing.kind === 'editor')
+      : message('own', { tone: 'info', line: words.ownSay(say), fades: !sayWaits });
+  const moments = [walkedMessage(facts), own].filter((moment) => moment !== null);
   // A question in hand (a new roof's kind, the stairs) keeps the bar: the site's own question
   // waits, and shows once it is answered.
   const site = moments.some(({ asks }) => asks)
@@ -297,7 +282,7 @@ export function barMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[
 
 /**
  * While a job holds the foot (drawing, the size card, a roof's sheet), only what must not wait is
- * said, above it: someone saved first, the lead is closed, a pick that did not save, and in the Objects
+ * said: a lost login's change, someone saved first, the lead is closed, a pick that did not save, and in the Objects
  * step why the act just pressed did nothing.
  */
 export function alertMessagesOf(editing: StudioEditing, facts: BarFacts): BarView[] {

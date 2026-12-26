@@ -192,7 +192,7 @@ export function CardFoot({
     );
   return (
     <div className="hg-panels-foot hg-steel-foot">
-      {undo === null ? null : <StudioFootUndo undo={undo} />}
+      {undo === null ? null : <StudioFootUndo undo={undo} alone />}
       <FootLead lead={lead} making={card.yesState === 'making'} words={words} />
       <span className="hg-panels-acts">
         {hand?.drop}

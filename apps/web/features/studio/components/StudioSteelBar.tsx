@@ -15,7 +15,10 @@ import { frameKindNamed } from './steel-frame-name';
 import { holdsWord } from './steel-holds-word';
 
 interface BarFacts {
-  readonly studio: Pick<SteadyStudio, 'steel' | 'editing' | 'canUndo' | 'moves' | 'units'> &
+  readonly studio: Pick<
+    SteadyStudio,
+    'steel' | 'editing' | 'canUndo' | 'canRedo' | 'moves' | 'units'
+  > &
     MoreStudio;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
@@ -113,8 +116,8 @@ function SteelSaid({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
 
 /**
  * The Structure step at rest: the steel in one line, its places, and one
- * blue button. A phone puts the places in a second row with Undo first, under the thumb — always there,
- * off while there is nothing to take back; a laptop holds it all in one line, More opening over
+ * blue button. A phone puts the places in a second row with Undo and Redo first, under the thumb — always
+ * there, dim while they have nothing to do; a laptop holds it all in one line, More opening over
  * its own button. A place shows once its screen is there: no control is dead. A reader who
  * may only look has no Undo and no blue button: nothing of theirs is changed or saved (`E09`, `E10`);
  * More then holds no orange count, since its notes wait on an editor to set them.
@@ -126,18 +129,12 @@ function SteelBar({ bar, facts }: { bar: SteelBarView; facts: BarFacts }) {
   const moreOpen = steel.held?.kind === 'more';
   const opener = useRef<HTMLSpanElement>(null);
   const pop = useMorePop(moreOpen && !phone, steel.moves.close, opener);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <span className="hg-steel-bar" data-phone={phone}>
       <SteelSaid bar={bar} facts={facts} />
       <span className="hg-steel-places">
-        {phone && editable ? (
-          <BarPlace
-            glyph="undo"
-            label={words.undo}
-            disabled={!studio.canUndo}
-            onPress={studio.moves.undo}
-          />
-        ) : null}
+        {undo === null ? null : <StudioFootUndo undo={undo} />}
         {steel.places.map((place) => (
           <BarPlace
             key={place}
@@ -211,7 +208,7 @@ export function StudioSteelBar(facts: BarFacts) {
     );
   }
   // On a phone Undo stands first: one Undo brings back the steel *No steel* took off.
-  const undo = footUndoOf(studio, words.undo, facts.phone && editable);
+  const undo = footUndoOf(studio, words, facts.phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="canopy" size="md" tone="accent" />}

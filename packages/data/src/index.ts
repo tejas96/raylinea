@@ -122,7 +122,8 @@ export {
   readerOf,
   toServer,
 } from './studio/own-picture-read';
-export type { PlacesRepository, StudioRepository } from './studio/studio-repository';
+export type { PlacesRepository } from './studio/places-repository';
+export type { StudioRepository } from './studio/studio-repository';
 export { DesignActRefusedError } from './studio/studio-repository';
 export type { SimilarTenant, TenantRepository } from './tenant/repository';
 export type { TokenStorage } from './transport/storage';

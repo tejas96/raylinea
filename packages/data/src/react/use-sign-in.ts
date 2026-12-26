@@ -62,7 +62,7 @@ export function useSignIn(
 ): SignIn {
   const googleOffered = openGoogle !== undefined;
   const { session } = useDataLayer();
-  const { ended } = useSession();
+  const { ended, lost } = useSession();
   const [state, dispatch] = useReducer(loginReducer, INITIAL_LOGIN_STATE);
   const { pending, cooldownLeft } = state;
   // Read through a ref kept current: a screen's inline function is new every render, and the call it
@@ -115,7 +115,7 @@ export function useSignIn(
       sending: state.pending?.kind === 'request',
       googleBusy: google?.busy ?? false,
       google,
-      notice: doorNotice(state, ended, door),
+      notice: doorNotice(state, { ended, lost }, door),
       typePhone: (phone: string) => dispatch({ type: 'phone-typed', phone }),
       typeCode: (code: string) => dispatch({ type: 'code-typed', code }),
       press: (control: LoginPress) =>
@@ -123,5 +123,5 @@ export function useSignIn(
       returnFromGoogle: (result: GoogleSheetResult) =>
         dispatch({ type: 'google-sheet-ended', result }),
     };
-  }, [state, pack, googleOffered, ended, door]);
+  }, [state, pack, googleOffered, ended, lost, door]);
 }

@@ -14,6 +14,7 @@ import {
   viewsOffered,
 } from '@raylinea/domain';
 import { useMemo, useReducer, useRef, useState } from 'react';
+import type { KeptFor } from './kept-change';
 import { lidarScanWaits } from './lidar-view';
 import { planOutlinesOf } from './own-picture-view';
 import { drawnStampOf } from './plain-sky';
@@ -24,7 +25,6 @@ import { roofViewIn } from './roof-step-view-of';
 import { useBesideBom, useBesideWiring, useSameData } from './same-data';
 import { arrivalOf, framedWithCard, useSizeCardOpens } from './size-card';
 import { useStableMoves } from './stable-moves';
-import { editingOf, useEditTurn, useSaveRetries, useStudioDocument } from './studio-document-state';
 import { framedForFaces, studioFacesMoves } from './studio-faces-moves';
 import { useHeldView } from './studio-held-view';
 import { unclearReadsOf, useModelDrawn } from './studio-model-drawn';
@@ -35,11 +35,12 @@ import type { StudioScreen } from './studio-screen-view';
 import { areaInHand, jobIn, undoRedoMoves, useUndoRedo, useUndoSlots } from './studio-undo-back';
 import { allClosed, drawOf, pictureUpdatedFor, seeOf, useStudioChanges } from './studio-views';
 import { useStudioPicture } from './use-design-picture';
-import { useDesignScreen } from './use-design-screen';
+import { useDrawnRead } from './use-design-screen';
 import { useLaterSteps } from './use-later-steps';
 import { useLidar } from './use-lidar';
 import { useLidarCuts } from './use-lidar-cuts';
 import { useLineUpSheet } from './use-line-up-sheet';
+import { useLostChange } from './use-lost-change';
 import { useOwnPictureScreen } from './use-own-picture-screen';
 import { useRoadView } from './use-road-view';
 import { useRoofStep } from './use-roof-step';
@@ -47,6 +48,7 @@ import { useRoofsPanel } from './use-roofs-panel';
 import { useSession } from './use-session';
 import { useSiteHeights } from './use-site-heights';
 import { useStepInHand } from './use-step-in-hand';
+import { useStudioOpening } from './use-studio-opening';
 import { useStudioSheet } from './use-studio-sheet';
 import { useStudioStairs } from './use-studio-stairs';
 import { useSunBar, viewSetterOf } from './use-sun-bar';
@@ -58,14 +60,17 @@ import { useWiringLost } from './use-wiring-lost';
  * change saved the moment it is made, one editor at a time, Undo and Redo through every change
  * since the design opened; the reader's metres or feet.
  */
-export function useStudioScreen(designId: string, formats: FormatPack): StudioScreen {
+export function useStudioScreen(
+  designId: string,
+  formats: FormatPack,
+  keeper: KeptFor,
+): StudioScreen {
   const session = useSession();
-  const { read } = useDesignScreen(designId);
-  const ready = read.kind === 'ready';
-  const opened = ready ? read.value : null;
-  const canEdit = opened?.canEdit === true;
-
-  const opening = useStudioDocument(designId, ready, formats);
+  const { read, ready, opened, opening, page, editing, editable } = useStudioOpening(
+    designId,
+    formats,
+    keeper,
+  );
   const { documentQuery, history, latest, setHistory, saving, queue, facts, wiringRules } = opening;
   const [pictureSeen, setPictureSeen] = useState(false);
   const [view, setView] = useState<StudioView>(OPENING_VIEW);
@@ -73,26 +78,25 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const [seen3d, setSeen3d] = useState(false);
   const [picturesOpen, setPicturesOpen] = useState(false);
   const pin = opened === null ? null : opened.site.pin;
-  const turn = useEditTurn(canEdit, designId, queue, documentQuery.refetch);
-  useSaveRetries(queue, saving);
-
-  const hasHistory = history !== null;
-  const editing = useMemo(
-    () => editingOf(ready ? canEdit : null, saving, turn, hasHistory),
-    [ready, canEdit, saving, turn, hasHistory],
-  );
-  const editable = editing.kind === 'editor' && saving.kind !== 'saved-first';
-
-  const changes = useStudioChanges(editable, latest, setHistory, queue, facts, wiringRules, opened);
-  const { change, system, full, setFull, closeFull, steelAsk } = changes;
 
   const document = useBesideBom(history?.present ?? null);
+  /** How many changes the design holds. */
+  const made = history?.past.length ?? 0;
+  const steps = useStepInHand(document);
+  const changes = useStudioChanges(
+    ...([editable, latest, setHistory, queue, facts, wiringRules, opened, steps.madeIn] as const),
+  );
+  const { change, system, full, setFull, closeFull, steelAsk } = changes;
+  const lostChange = useLostChange({
+    ...{ designId, keeper, holder: opening.holder, stored: documentQuery.data },
+    ...{ history, latest, editing },
+    ...{ madeIn: steps.madeIn, write: system },
+  });
   /** The views and the rail wait for a roof that stands. */
   const roofClosed = (document?.roofs.length ?? 0) > 0;
   const views = useMemo(() => viewsOffered(roofClosed), [roofClosed]);
 
   const [lidarView, lidarAct] = useReducer(lidarViewAfter, LIDAR_START); // this opening's
-  const steps = useStepInHand(document);
   const site = useSiteHeights({
     ...{ ...opening, designId, ready, facts, change, system, pin, editable, steps, lidarView },
   });
@@ -106,6 +110,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     document,
     latest,
     change,
+    changes: made,
     editable,
     units,
     picture,
@@ -171,7 +176,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   );
   const { model, stairsMoment, roofNames } = useModelDrawn({
     ...{ shown, facts, pin, sheet, stairs, seen, units, unclear, grounds: lidar.grounds },
-    unchanged: (history?.past.length ?? 0) === 0,
+    unchanged: made === 0,
   });
   const here = roadViewHasPlace(view, lidarView.on);
   const road = useRoadView({ document, latest, change, editable, here, picture, pin, site, model });
@@ -210,7 +215,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   const see = seeOf({ steps, views, step, act, sheet, setView: toView, setSeen3d, lidarAct });
   const moves = useStudioScreenMoves({
     ...{ roof, sheet, place, panel, stairs, sun, numbers, latest, change, faces, undoRedo, lidar },
-    ...{ session, documentQuery, queue, see, draw, step, act, roofSheet, road, closeFull },
+    ...{ session, documentQuery, queue, page, see, draw, step, act, roofSheet, road, closeFull },
     ...{ setPictureSeen, picturesOpen, setPicturesOpen, lineUp, view, own },
     ...{ steps, toStep, stepBack: later.stepBack, tripBack: later.tripBack, steelAsk },
     panelsOpen: later.footOpen || steelAsk !== null,
@@ -244,7 +249,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
   );
   const heldView = useHeldView(lidar.fit, job, panel.view.panel, sheetOpen, later.objectsInHand);
   return {
-    read,
+    read: useDrawnRead(read, documentQuery, document !== null),
     document,
     // As the ground shows it: a held Turn slider turns your picture before it is kept.
     picture: own.picture,
@@ -265,6 +270,7 @@ export function useStudioScreen(designId: string, formats: FormatPack): StudioSc
     ...shade,
     editing,
     saving,
+    lostChange,
     ...{ designFull: full, steelAsk, ...later.said, pointing: later.pointing },
     // A save in flight is unsent too: leaving now would lose it.
     unsent: saving.kind === 'offline' || saving.kind === 'failed' || saving.kind === 'saving',

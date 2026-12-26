@@ -31,24 +31,14 @@ function ShowCustomer({ studio, words }: Omit<BarFacts, 'phone'>) {
 
 /** A phone's tools, over its card: a laptop has them in the left bar, and *Show the customer* in the card. */
 function PhoneTools({ studio, words }: Omit<BarFacts, 'phone'>) {
-  const { measure, moves, canUndo, canRedo, editing } = studio;
-  const editable = editing.kind === 'editor';
+  const { measure, editing } = studio;
+  const undo = footUndoOf(studio, words, editing.kind === 'editor');
   return (
     <span className="hg-result-tools" role="toolbar" aria-label={words.result.tools}>
       <IconButton label={words.steel.measure} onClick={measure.moves.toggle}>
         <ShellGlyph name="measure" size="md" tone="current" />
       </IconButton>
-      {editable ? (
-        <IconButton label={words.undo} disabled={!canUndo} onClick={moves.undo}>
-          <ShellGlyph name="undo" size="md" />
-        </IconButton>
-      ) : null}
-      {/* Only after an Undo: the row is narrow, and there is nothing to do again before one. */}
-      {editable && canRedo ? (
-        <IconButton label={words.redo} onClick={moves.redo}>
-          <ShellGlyph name="redo" size="md" />
-        </IconButton>
-      ) : null}
+      {undo === null ? null : <StudioFootUndo undo={undo} />}
       <span className="hg-studio-glass hg-result-show">
         <ShowCustomer {...{ studio, words }} />
       </span>
@@ -59,7 +49,7 @@ function PhoneTools({ studio, words }: Omit<BarFacts, 'phone'>) {
 /** There is nothing to count yet: the way to the step it comes from. */
 function NoPanels({ studio, words, phone }: BarFacts) {
   const editable = studio.editing.kind === 'editor';
-  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="solar-panel" size="md" tone="current" />}

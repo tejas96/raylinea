@@ -50,6 +50,8 @@ import type { StudioPointing } from './studio-pointing';
 import type { StudioSaveState } from './studio-save-queue';
 import type { SceneLightView } from './sun-sky-view';
 import type { DesignRead } from './use-design-screen';
+import type { PageMoves } from './use-edit-turn';
+import type { LostChange } from './use-lost-change';
 import type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 import type { RoofSheetMoves, RoofSheetState } from './use-roof-sheet';
 import type { StairsMoves, StairsView } from './use-studio-stairs';
@@ -66,7 +68,8 @@ export interface StudioMoves
     RoofPlaceMoves,
     RoofsPanelMoves,
     StairsMoves,
-    SunBarMoves {
+    SunBarMoves,
+    PageMoves {
   /** Into another step: what is open in this one closes, and the next starts in the top view. */
   toStep(step: StepInHand): void;
   pickPicture(choice: PictureChoice): void;
@@ -212,6 +215,8 @@ export interface StudioScreen
   readonly sunShadeFar: SunShadeFar | null;
   readonly editing: StudioEditing;
   readonly saving: StudioSaveState;
+  /** The change a lost login kept from being saved, until its person uses or leaves it; else `null`. */
+  readonly lostChange: LostChange | null;
   /**
    * A person's change was refused: its save would pass the api's size limit. Until
    * the next change is kept, or the note is put away.

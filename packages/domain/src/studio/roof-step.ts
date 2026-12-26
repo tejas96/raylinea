@@ -123,7 +123,8 @@ const ON: Handlers = {
   material: materialSet,
   cancel: stopped,
   // Undo in another step walks that step's history: it never takes this step's stopped drawing up
-  // again. A drawing or a size card in hand is kept as it is, for the step's return.
+  // again. A drawing or a size card in hand is kept as it is, for the step's return. What was said goes with
+  // the step it was said in.
   step_left: (state) => inState(state, 'idle', (held) => stay(idle(null, roofHeld(held)))),
   // A stopped drawing Undo can take up again is kept.
   let_go: (state) =>
@@ -208,19 +209,19 @@ const ON: Handlers = {
   turn_face: faceTurned,
   pick_stairs: stairsPicked,
   remove_stairs: stairsGone,
-  walk_waits: (state, { undone, step }) =>
+  walk_waits: (state, { undone, step, changes }) =>
     inState(state, 'idle', ({ roof, said }) => {
       const press = said?.kind === 'walk_waits' ? said.press + 1 : 1;
-      return stay(idle({ kind: 'walk_waits', undone, step, press }, roof));
+      return stay(idle({ kind: 'walk_waits', undone, step, changes, press }, roof));
     }),
   // The picked roof is found again by its id: a roof that went before it moves its number.
-  history: (state, { undone, change, step, after }, document) =>
+  history: (state, { undone, change, step, changes, after }, document) =>
     state.kind === 'drawing'
       ? linesWalked(state, undone)
       : inState(state, 'idle', (looking) => {
           const id = looking.roof === null ? undefined : document.roofs[looking.roof]?.id;
           const found = id === undefined ? -1 : after.roofs.findIndex((roof) => roof.id === id);
-          const said = { kind: undone ? 'undone' : 'redone', change, step } as const;
+          const said = { kind: undone ? 'undone' : 'redone', change, step, changes } as const;
           return stay(idle(said, found === -1 ? null : found));
         }),
   pick_roof: (state, { roof, metres }, document) =>

@@ -99,7 +99,7 @@ export function WeatherChips({
       {/* A drain set by a tap on Rain is undone where the thumb is. */}
       {undo === null ? null : (
         <span className="hg-weather-x">
-          <StudioFootUndo undo={undo} />
+          <StudioFootUndo undo={undo} alone />
         </span>
       )}
       <fieldset className="hg-weather-chips" ref={row} aria-label={words.chips}>

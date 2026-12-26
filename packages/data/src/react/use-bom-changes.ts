@@ -9,10 +9,10 @@ import {
   type BomOption,
   type BomOwn,
   type CountedStep,
-  changeStepOf,
   type History,
   type ShownBom,
   type StudioDocument,
+  walkStepOf,
 } from '@raylinea/domain';
 import {
   type BomAsk,
@@ -115,7 +115,7 @@ function useUndone(input: Input, held: Held | null): BomUndone | null {
     const was = history?.future[0];
     if (held === null || bom === null || history === null) return null;
     if (was === undefined || was === waited) return null;
-    const step = changeStepOf(history.present, was);
+    const step = walkStepOf(history, false);
     if (step === null) return null;
     // Drawings that changed back change many lines: the step says it, not one of them.
     const lines =

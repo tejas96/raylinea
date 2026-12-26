@@ -11,12 +11,18 @@ import {
   stepRail,
   stepShows,
 } from '@raylinea/domain';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 /** The step a person is in, and what it shows of the steps before it (`stepShows`). */
 export interface StepsInHand {
   readonly step: StepInHand;
-  readonly setInHand: (step: StepInHand) => void;
+  /**
+   * The step a change made now belongs to, which Undo names it by: the one in hand, or the one that sent a
+   * person here for one thing of its own (the Structure step's lightning arrestor, put on the roof in the Panels step).
+   */
+  readonly madeIn: StepInHand;
+  /** `sentBy`: the step a change made there still belongs to. */
+  readonly setInHand: (step: StepInHand, sentBy?: StepInHand) => void;
   readonly rail: readonly StepPlace[];
   /** The Objects step and every later one show the things; the Roof step shows none. */
   readonly withThings: boolean;
@@ -30,22 +36,31 @@ export interface StepsInHand {
  */
 export function useStepInHand(document: StudioDocument | null): StepsInHand {
   const roofs = document?.roofs.length ?? 0;
+  const things = document?.objects?.length ?? 0;
   const panelRows = document === null ? 0 : panelsOf(document).rows.length;
   const steelRows = document === null ? 0 : steelRowCount(document);
   const strings = document?.wiring?.strings.length ?? 0;
-  const [inHand, setInHand] = useState<StepInHand | null>(null);
+  const [at, setAt] = useState<{
+    readonly step: StepInHand;
+    readonly sentBy: StepInHand | null;
+  } | null>(null);
+  const setInHand = useCallback(
+    (step: StepInHand, sentBy?: StepInHand) => setAt({ step, sentBy: sentBy ?? null }),
+    [],
+  );
   // Once, as the design is first read: no later change takes a person to another step.
-  if (inHand === null && document !== null) {
+  if (at === null && document !== null) {
     setInHand(openingStep({ panelRows, steelRows, strings }));
   }
   // With every roof gone nothing else has a place to stand on: the Roof step is in hand.
-  const step: StepInHand = roofs > 0 ? (inHand ?? 'roof') : 'roof';
+  const step: StepInHand = roofs > 0 ? (at?.step ?? 'roof') : 'roof';
   const rail = useMemo(
-    () => stepRail({ roofs, panelRows, steelRows, strings }, step),
-    [roofs, panelRows, steelRows, strings, step],
+    () => stepRail({ roofs, things, panelRows, steelRows, strings }, step),
+    [roofs, things, panelRows, steelRows, strings, step],
   );
   return {
     ...{ step, setInHand, rail },
+    madeIn: at?.sentBy ?? step,
     withThings: stepShows(step, 'objects'),
     withPanels: stepShows(step, 'panels'),
   };
@@ -55,17 +70,19 @@ export function useStepInHand(document: StudioDocument | null): StepsInHand {
 export const startViewOf = (step: StepInHand): StudioView => (showsSteel(step) ? '3d' : 'top');
 
 /**
- * Into another step: what is open in the step left closes, and the next one starts in its own view
- * (`startViewOf`). `false` where the step stays: a number in hand there still asks.
+ * Into another step: what is open in the step left closes, `left` hears of it, and the next one starts in its
+ * own view (`startViewOf`). `false` where the step stays: a number in hand there still asks.
  */
 export function stepTaken(
   steps: Pick<StepsInHand, 'step' | 'setInHand'>,
   leave: Readonly<Record<StepInHand, () => boolean>>,
   toView: (view: StudioView) => void,
-): (next: StepInHand) => boolean {
-  return (next) => {
+  left: () => void,
+): (next: StepInHand, sentBy?: StepInHand) => boolean {
+  return (next, sentBy) => {
     if (next === steps.step || !leave[steps.step]()) return false;
-    steps.setInHand(next);
+    left();
+    steps.setInHand(next, sentBy);
     toView(startViewOf(next));
     return true;
   };

@@ -40,6 +40,7 @@ export function useRoofStep({
   document,
   latest,
   change,
+  changes,
   editable,
   units,
   picture,
@@ -58,6 +59,8 @@ export function useRoofStep({
   document: StudioDocument | null;
   latest: RefObject<History<StudioDocument> | null>;
   change: (next: History<StudioDocument>) => void;
+  /** How many changes the design holds. */
+  changes: number;
   editable: boolean;
   units: MeasurementSystem;
   picture: StudioPicture;
@@ -128,7 +131,7 @@ export function useRoofStep({
   const stepView = useMemo(
     () =>
       roofStepViewOf({
-        ...{ roofStep, shown, document, facts, startHeightM, picked, helpersRefused },
+        ...{ roofStep, shown, document, facts, changes, startHeightM, picked, helpersRefused },
         ...{ noPicture: picture.kind === 'none', units, sizing, numberEntry },
       }),
     [
@@ -136,6 +139,7 @@ export function useRoofStep({
       shown,
       document,
       facts,
+      changes,
       startHeightM,
       picked,
       helpersRefused,

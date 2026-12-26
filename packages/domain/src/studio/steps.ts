@@ -25,8 +25,14 @@ export interface StepPlace {
   readonly lock: StepLock | null;
   /** The step a press on it takes in hand; `null` for the site, which is a page of its own. */
   readonly opens: StepInHand | null;
-  /** The design holds what this step makes: a step passed by with nothing in it is not done. */
+  /** The design holds what this step makes: what the line at the screen's top fills by. The list goes by `done`. */
   readonly made: boolean;
+  /**
+   * What the list of steps calls done, wherever a person stands: the step's own work is there and nothing in
+   * it waits for a look. The objects are done once a thing stands or a later step has its work, for a roof
+   * may need none; the result never is, for it is no work of its own.
+   */
+  readonly done: boolean;
   /** How many of its things a person must look at: roofs to check, panels a change left with no place. */
   readonly toCheck: number;
 }
@@ -57,7 +63,7 @@ const isStepInHand = (step: StudioStep): step is StepInHand =>
  * waits to be checked, which the list of steps says — its wiring, else its steel, else its panels, else
  * its roof. Never the result: nothing says that a person was in it.
  */
-export const openingStep = (work: Omit<StepWork, 'roofs'>): StepInHand => {
+export const openingStep = (work: Omit<StepWork, 'roofs' | 'things'>): StepInHand => {
   if (work.panelRows === 0) return 'roof';
   if (work.strings > 0) return 'wiring';
   return work.steelRows > 0 ? 'structure' : 'panels';
@@ -67,9 +73,10 @@ export const openingStep = (work: Omit<StepWork, 'roofs'>): StepInHand => {
 export const showsSteel = (step: StepInHand): boolean =>
   step === 'structure' || step === 'wiring' || step === 'result';
 
-/** What a design holds: its closed roofs, its rows of panels and of steel, and its strings. */
+/** What a design holds: its closed roofs, the things on and round them, its rows of panels and of steel, and its strings. */
 export interface StepWork {
   readonly roofs: number;
+  readonly things: number;
   readonly panelRows: number;
   readonly steelRows: number;
   readonly strings: number;
@@ -87,6 +94,13 @@ const madeIn = (step: StudioStep, { roofs, panelRows, steelRows, strings }: Step
   return roofs > 0;
 };
 
+/** Whether the step's own work is there, whatever a person still has to look at (`StepPlace.done`). */
+const worked = (step: StudioStep, work: StepWork): boolean => {
+  const { things, panelRows, steelRows, strings } = work;
+  if (step === 'objects') return things + panelRows + steelRows + strings > 0;
+  return step !== 'result' && madeIn(step, work);
+};
+
 /**
  * The step rail: the site done and always open to change; the roof; and each step after it once a roof is
  * closed — with no panels the last three say so in their own step.
@@ -95,7 +109,10 @@ export function stepRail(work: StepWork, inHand: StepInHand = 'roof'): readonly 
   const roofClosed = work.roofs > 0;
   const here = roofClosed ? inHand : 'roof';
   return STUDIO_STEPS.map((step) => {
-    const at = { step, here: step === here, made: madeIn(step, work), toCheck: 0 };
+    const at = {
+      ...{ step, here: step === here, made: madeIn(step, work) },
+      ...{ done: worked(step, work), toCheck: 0 },
+    };
     if (!isStepInHand(step)) return { ...at, lock: null, opens: null };
     const open = step === 'roof' || roofClosed;
     return { ...at, lock: open ? null : 'needs_roof', opens: step };

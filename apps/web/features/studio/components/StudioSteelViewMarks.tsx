@@ -5,17 +5,24 @@ import {
   type SteelPoint,
   steelPlanLaid,
 } from '@raylinea/data/react';
-import type { MarkAsk, MeasurementSystem, ScreenPoint } from '@raylinea/domain';
+import {
+  MARK_GAP,
+  MARK_H,
+  type MarkAsk,
+  type MeasurementSystem,
+  type ScreenPoint,
+} from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { ThemePalette } from '@raylinea/theme';
 import { useFormat } from '@raylinea/ui';
-import { Html, Line } from '@react-three/drei';
+import { Html } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { type Group, Vector3 } from 'three';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { lengthLook } from './StudioObjectMarks';
 import { StudioSteelWalkFree } from './StudioSteelWalkFree';
+import { TapeLine } from './StudioTapeLine';
 import type { SteelInScene } from './steel-in-scene';
 import {
   barsKept,
@@ -33,14 +40,14 @@ import {
  * (`P04`) — along the wall, in from it, on past its end, a diagonal — the corner's letter, the start
  * block's star and each leg's number; and the walk's free height to the lowest steel (`P07`). The plan's
  * figures are laid by the studio's one placing rule (`steelPlanLaid`): none covers another, a bar or a
- * line; one laid away from its line draws a thin line back to it; one with no room hides. A leg's number
+ * line; one laid away from its line draws a thin line back to it; one with no room hides, and its line with it. A leg's number
  * names a point, so the cap on sizes never holds it back.
  */
 
 /**
  * A figure's priority, after the corner: each leg's number beside its dot, small and first, as the
- * corner's letter; then the tape lengths; then the start block, which must show (`must`) and so takes a
- * place clear of them and their lines; the diagonal last.
+ * corner's letter; then the tape lengths; then the start block and the diagonal, which must show (`must`) and so
+ * take a place clear of them and their lines.
  */
 const PRIO = { leg: 1, along: 2, in: 2, on: 2, start: 3, diagonal: 4 } as const;
 /**
@@ -49,7 +56,9 @@ const PRIO = { leg: 1, along: 2, in: 2, on: 2, start: 3, diagonal: 4 } as const;
  * from the wall on one line stand beside it by the same step, the shortest on the line itself.
  */
 const ALONG_FIRST_PX = 20;
-const ALONG_STEP_PX = 32;
+/** The spare a figure keeps over the placing rule's own gap, so a camera's rounding never moves one off its line. */
+const SPARE_PX = 4;
+const ALONG_STEP_PX = MARK_H + MARK_GAP + SPARE_PX;
 
 /** How far a length stands off its line, px: along the wall from it, in from it beside one another. */
 const offPxOf = (kind: SteelPlanSize['kind'], tier: number): number =>
@@ -63,6 +72,8 @@ const LEG_REACH_PX = 30;
 const LEAST_PX = 1e-3;
 
 type Words = StudioCanvasWords['steel']['views'];
+
+const sizeId = (i: number) => `size-${i}`;
 
 /** A figure of the plan: its words, the point it hangs on, and the length it names. */
 interface PlanMark {
@@ -88,13 +99,14 @@ function usePlanMarks(plan: SteelPlanView, words: Words, units: MeasurementSyste
     const length = (metres: number) => format.steelLength(metres, units);
     // Each line its plain length: the legs' numbers stand on their own dots.
     const marks: PlanMark[] = plan.sizes.map((size, i) => ({
-      id: `size-${i}`,
+      id: sizeId(i),
       text: length(size.metres),
       kind: 'size',
       at: middleOf(size.a, size.b),
       a: size.a,
       b: size.b,
       prio: PRIO[size.kind],
+      must: size.kind === 'diagonal',
       ...(size.tier !== undefined && { tier: size.tier, sizeKind: size.kind }),
     }));
     if (plan.corner !== null)
@@ -181,11 +193,8 @@ function PlanMarks({
   const marks = usePlanMarks(plan, words, units);
   const group = useRef<Group>(null);
   const figures = useRef(new Map<string, HTMLElement>());
-  const tiers = useRef(new Map<number, Group>());
+  const lines = useRef(new Map<number, Group>());
   const point = useRef(new Vector3()).current;
-  const look = { lineWidth: lengthLook.widthPx, transparent: true, depthTest: false };
-  // Dark lines read on the plain light floor the step draws, as a tape's lengths on a drawing.
-  const ink = palette['scene-shade'];
   // Each drawn frame stands the lengths off their lines by the screen's pixels, then lays the figures
   // again from where the camera stands: none on another, a bar or a line.
   useFrame(({ camera, size }) => {
@@ -196,11 +205,11 @@ function PlanMarks({
     const none = { east: 0, north: 0 };
     const wayOf = (kind: SteelPlanSize['kind']) =>
       (kind === 'along' ? plan.off : plan.back) ?? none;
-    for (const [i, node] of tiers.current) {
+    for (const [i, node] of lines.current) {
       const size = plan.sizes[i];
-      if (size === undefined) continue;
+      if (size?.tier === undefined) continue;
       const way = wayOf(size.kind);
-      const k = offPxOf(size.kind, size.tier ?? 0) * perPx;
+      const k = offPxOf(size.kind, size.tier) * perPx;
       node.position.set(way.east * k, 0, -way.north * k);
     }
     const moved = (mark: PlanMark, p: SteelPoint) =>
@@ -212,29 +221,22 @@ function PlanMarks({
     const phone = phoneWide(size);
     const placed = steelPlanLaid(asks, { w: size.width, h: size.height, keep, phone });
     for (const [id, node] of figures.current) moveFigure(node, placed.get(id), anchors.get(id));
+    // A line with no number beside it says nothing.
+    for (const [i, node] of lines.current) node.visible = placed.has(sizeId(i));
   });
   return (
     <group ref={group}>
       {plan.sizes.map((size, i) => {
-        const across = tickOf(size.a, size.b);
         return (
           <group
             // biome-ignore lint/suspicious/noArrayIndexKey: a length's place in the plan is its key
             key={i}
             ref={(node) => {
-              if (node === null || size.tier === undefined) tiers.current.delete(i);
-              else tiers.current.set(i, node);
+              if (node === null) lines.current.delete(i);
+              else lines.current.set(i, node);
             }}
           >
-            <Line points={[sceneOf(size.a), sceneOf(size.b)]} color={ink} {...look} />
-            {[size.a, size.b].map((end) => (
-              <Line
-                key={`${end.east},${end.north}`}
-                points={[sceneOf(shifted(end, across, 1)), sceneOf(shifted(end, across, -1))]}
-                color={ink}
-                {...look}
-              />
-            ))}
+            <TapeLine a={size.a} b={size.b} across={tickOf(size.a, size.b)} palette={palette} />
           </group>
         );
       })}

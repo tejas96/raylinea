@@ -8,7 +8,7 @@
   --hg-sun-chart-foot: calc(var(--studio-tool) * 2 + var(--studio-gap) * 3 + var(--sp-4));
   margin-block-end: var(--hg-sun-chart-foot);
   max-block-size: min(calc(100% - var(--hg-sun-chart-foot)), 70dvh);
-  overflow-y: auto;
+  overflow: hidden auto;
 }
 
 /* On an upright phone it stands alone at the foot, across it, in the strip's place: one thing at

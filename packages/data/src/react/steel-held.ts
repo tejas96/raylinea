@@ -269,7 +269,7 @@ export function useSteelHeld(
     if (asked === null) return;
     // × is the change undone: Redo asks its question again (`unasked`), Undo goes on before it.
     const future = [asked.shown.present, ...asked.shown.future];
-    setHistory({ ...asked.before, future, undone: true });
+    setHistory({ ...asked.before, future, made: asked.shown.made, undone: true });
     // The design as it was saved, but for a quiet write made while the question waited: saved now.
     if (asked.wrote === true) queue.put(asked.before.present);
   }, [waiting, put, setHistory, queue]);

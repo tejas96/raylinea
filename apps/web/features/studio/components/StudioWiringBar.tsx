@@ -10,7 +10,10 @@ import { stringsAndLines } from './StudioWiringStrings';
 import { inverterName, notSharedSaid } from './wiring-name';
 
 interface BarFacts {
-  readonly studio: Pick<SteadyStudio, 'wiring' | 'result' | 'canUndo' | 'moves' | 'units'>;
+  readonly studio: Pick<
+    SteadyStudio,
+    'wiring' | 'result' | 'canUndo' | 'canRedo' | 'moves' | 'units'
+  >;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
 }
@@ -87,8 +90,8 @@ function WiringName({
 
 /**
  * The Wiring step at rest: the inverters and their strings, the strings, the cable and
- * the checks, and one blue button, on to the Result step. A phone has its Undo beside the name; a person who
- * may only look has none.
+ * the checks, and one blue button, on to the Result step. A phone has Undo and Redo beside the name; a person
+ * who may only look has none.
  */
 function WiringBar({
   bar,
@@ -104,18 +107,11 @@ function WiringBar({
   const { bar: said, small } = words.wiring;
   // A small inverter hangs on its own panel: no cable of the design leads to it.
   const lines = bar.small !== null && bar.strings === 0;
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <span className="hg-steel-bar hg-wiring-bar" data-phone={phone}>
       <WiringName {...{ bar, facts, say }} />
-      {phone && editable ? (
-        <BarPlace
-          glyph="undo"
-          label={words.undo}
-          className="hg-wiring-undo"
-          disabled={!studio.canUndo}
-          onPress={studio.moves.undo}
-        />
-      ) : null}
+      {undo === null ? null : <StudioFootUndo undo={undo} />}
       <span className="hg-steel-places">
         <BarPlace
           glyph="string"
@@ -154,7 +150,7 @@ function RedBar({ bar, facts, say }: { bar: WiringBarView; facts: BarFacts; say:
   const { red } = bar;
   if (red === null) return null;
   const { title, line } = words.wiring.fault.said(red, bar.count, say);
-  const undo = footUndoOf(studio, words.undo, phone && editable);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="alert-triangle" size="md" tone="current" />}
@@ -197,7 +193,7 @@ function NoWiring({
   const { studio, words, phone } = facts;
   const { moves, editable } = studio.wiring;
   const { said: line } = words.wiring;
-  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone && editable);
   const none = said.kind === 'none';
   const act = none
     ? { on: said.choose, word: line.choose, press: moves.choose }
@@ -232,7 +228,7 @@ function Changed({
   const { studio, words, phone } = facts;
   const { moves, editable } = studio.wiring;
   const { changed } = words.wiring;
-  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="string" size="md" tone="current" />}
@@ -261,7 +257,7 @@ function Won({
   const { studio, words, phone } = facts;
   const { moves, editable } = studio.wiring;
   const { part, changed } = words.wiring;
-  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <BarSaid
       glyph={<ShellGlyph name="check" size="md" tone="current" />}

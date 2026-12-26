@@ -54,6 +54,8 @@ export const SIGN_IN = {
   requestFailedTitle: /*i18n*/ { id: 'We could not send the code' },
   couldNotCallTitle: /*i18n*/ { id: 'We could not place the call' },
   ourSideFailed: /*i18n*/ { id: 'Something on our side failed' },
+  signedOut: /*i18n*/ { id: 'You were signed out' },
+  signedOutWhy: /*i18n*/ { id: 'Sign in again to go on from where you were.' },
   notReached: /*i18n*/ { id: 'Raylinea could not be reached, from your side or ours.' },
   capTitle: /*i18n*/ { id: 'No more codes for {windowMinutes} minutes' },
   codeLimitsExplainerLabel: /*i18n*/ { id: 'About code limits' },

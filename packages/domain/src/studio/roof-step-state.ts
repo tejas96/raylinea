@@ -17,8 +17,7 @@ import type { RoofKind } from './roof-parts';
 import type { RoofPlacing, RoofSaid } from './roof-said';
 import type { Snapped, SnapTargets } from './roof-snap';
 import type { TypedSize } from './roof-type';
-import type { StudioStep } from './steps';
-import type { StudioChange } from './studio-change';
+import type { RoofWalkEvent } from './roof-walk-event';
 
 export type { DraftLeft } from './roof-draft-left';
 export type { RoofGrip } from './roof-grip';
@@ -252,7 +251,7 @@ export type RoofStepEvent =
   | { readonly kind: 'cancel' }
   /** The way back (the phone's back, Esc) with nothing else open: the picked roof is let go. */
   | { readonly kind: 'let_go' }
-  /** Another step is taken: the job in hand ends, and a stopped drawing is not kept for Undo. */
+  /** A step is left for another: what was said goes, and a stopped drawing is not kept for Undo. A drawing in hand is. */
   | { readonly kind: 'step_left' }
   | { readonly kind: 'undo_corner' }
   | {
@@ -281,18 +280,7 @@ export type RoofStepEvent =
   | { readonly kind: 'drag'; readonly at: GroundPoint; readonly reach?: number }
   | { readonly kind: 'release' }
   | { readonly kind: 'pick_corner'; readonly corner: CornerRef | null }
-  /** Undo or Redo would change a later step's work: nothing changes, and the bar says where it waits. */
-  | { readonly kind: 'walk_waits'; readonly undone: boolean; readonly step: StudioStep }
-  /** Undo or Redo with nothing in hand: the design steps back or on. */
-  | {
-      readonly kind: 'history';
-      readonly undone: boolean;
-      readonly change: StudioChange;
-      /** The step that made the change; `null` for one of the step in hand. Result is always named. */
-      readonly step: StudioStep | null;
-      /** The design after the step: the picked roof is found again in it by its id. */
-      readonly after: StudioDocument;
-    }
+  | RoofWalkEvent
   /** Edit outline in 2D, from a roof's 3D sheet: that roof is picked; `metres` is its height. */
   | { readonly kind: 'pick_roof'; readonly roof: number; readonly metres: number }
   | { readonly kind: 'remove_corner' }

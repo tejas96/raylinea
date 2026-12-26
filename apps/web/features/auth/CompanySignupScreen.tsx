@@ -5,6 +5,7 @@ import {
   failureOf,
   type SignIn,
   useCompanySignupScreen,
+  useSession,
   useSessionPhase,
   useSteerDroppedOnEdit,
 } from '@raylinea/data/react';
@@ -59,13 +60,15 @@ export function CompanySignupScreen() {
   const language = <DoorLanguage {...useLanguageChoice()} />;
   const router = useRouter();
   const phase = useSessionPhase();
+  const insideId = useSession().user?.id ?? null;
   const { pack } = useFormat();
   const { signIn, signup, panel, unreachable } = useCompanySignupScreen(pack);
   const sendHome = panel.view === 'done' && phase === 'signedIn';
 
   useEffect(() => {
-    if (sendHome) router.replace(keptReturnPath() ?? HOME_ROUTE);
-  }, [sendHome, router]);
+    if (!sendHome) return;
+    router.replace(keptReturnPath(insideId) ?? HOME_ROUTE);
+  }, [sendHome, insideId, router]);
 
   // This route sits outside the gates, so it answers a boot check with no answer itself.
   if (unreachable) return <UnreachableScreen />;

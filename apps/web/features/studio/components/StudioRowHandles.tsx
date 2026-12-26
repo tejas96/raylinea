@@ -3,8 +3,8 @@ import type { ModelLine, RowInScene } from '@raylinea/data/react';
 import { ShellGlyph, useFormat } from '@raylinea/ui';
 import { Html } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
-import { type ReactNode, useEffect, useRef } from 'react';
-import { handleOut } from './row-handle-place';
+import { type ReactNode, type RefObject, useCallback, useEffect, useRef } from 'react';
+import { handleOut, type MarkBox } from './row-handle-place';
 import { inLayer, placed, type RowMarksFacts } from './row-marks-layer';
 
 /**
@@ -15,6 +15,8 @@ import { inLayer, placed, type RowMarksFacts } from './row-marks-layer';
 /** The handles stand at least this far out from the row's edge, clear of it under a finger. */
 const END_OUT_PX = 28;
 const KNOB_OUT_PX = 40;
+/** Half of an end's disc. */
+const END_HALF_PX = 12;
 /** Half of the knob; and the word beside it, from the knob's middle to its own, and half its sides. */
 const KNOB_HALF_PX = 16;
 const WORD_PX = { out: 50, halfX: 34, halfY: 12 } as const;
@@ -68,6 +70,59 @@ function Handle({
   );
 }
 
+/**
+ * Where a handle stands on the screen, told to the other marks, which keep clear of it: what was placed
+ * before it in this frame steps clear in the next. Its boxes go with it.
+ */
+function useStandsAt(wordsAt: RefObject<readonly MarkBox[]>) {
+  const invalidate = useThree((three) => three.invalidate);
+  const mine = useRef<readonly MarkBox[]>([]);
+  const others = useCallback(
+    () => wordsAt.current.filter((box) => !mine.current.includes(box)),
+    [wordsAt],
+  );
+  useEffect(
+    () => () => {
+      wordsAt.current = others();
+      mine.current = [];
+    },
+    [wordsAt, others],
+  );
+  return (boxes: readonly [MarkBox, ...MarkBox[]]) => {
+    const [was] = mine.current;
+    if (was?.x === boxes[0].x && was.y === boxes[0].y) return;
+    wordsAt.current = [...others(), ...boxes];
+    mine.current = boxes;
+    invalidate();
+  };
+}
+
+/** An end of the row to pull. */
+function End({
+  end,
+  line,
+  flat,
+  layer,
+  wordsAt,
+}: Pick<RowMarksFacts, 'flat' | 'layer' | 'wordsAt'> & {
+  end: 'first' | 'last';
+  line: ModelLine;
+}) {
+  const stands = useStandsAt(wordsAt);
+  return (
+    <Handle
+      {...{ line, flat, layer }}
+      leastPx={END_OUT_PX}
+      points
+      onPlaced={(at) => stands([{ ...at, halfX: END_HALF_PX, halfY: END_HALF_PX }])}
+    >
+      <span className="hg-row-end" data-row-grip={end} data-object-mark aria-hidden="true">
+        <ShellGlyph name="chevron-right" size="sm" tone="current" />
+      </span>
+    </Handle>
+  );
+}
+
 /** The knob to turn, with the way the row looks beside it: the other marks keep clear of both. */
 function Knob({
   knob,
@@ -77,13 +132,7 @@ function Knob({
   wordsAt,
 }: Omit<RowMarksFacts, 'hand'> & { knob: NonNullable<RowInScene['knob']> }) {
   const format = useFormat();
-  const invalidate = useThree((three) => three.invalidate);
-  useEffect(
-    () => () => {
-      wordsAt.current = [];
-    },
-    [wordsAt],
-  );
+  const stands = useStandsAt(wordsAt);
   return (
     <Handle
       line={knob.line}
@@ -91,15 +140,11 @@ function Knob({
       leastPx={KNOB_OUT_PX}
       layer={layer}
       onPlaced={({ x, y }) => {
-        const [was] = wordsAt.current;
-        if (was?.x === x && was.y === y) return;
         const { out, halfX, halfY } = WORD_PX;
-        wordsAt.current = [
+        stands([
           { x, y, halfX: KNOB_HALF_PX, halfY: KNOB_HALF_PX },
           { x: x + out, y, halfX, halfY },
-        ];
-        // What was placed before it in this frame steps clear of it in the next.
-        invalidate();
+        ]);
       }}
     >
       <span className="hg-row-knob" aria-hidden="true">
@@ -116,25 +161,14 @@ function Knob({
 
 /** The two ends to pull, and the knob. */
 export function RowHandles({ hand, ...facts }: RowMarksFacts) {
-  const { flat, layer } = facts;
+  const { flat, layer, wordsAt } = facts;
   const { ends, knob } = hand;
   return (
     <>
       {ends === null
         ? null
         : (['first', 'last'] as const).map((end) => (
-            <Handle
-              key={end}
-              line={ends[end]}
-              flat={flat}
-              leastPx={END_OUT_PX}
-              layer={layer}
-              points
-            >
-              <span className="hg-row-end" data-row-grip={end} data-object-mark aria-hidden="true">
-                <ShellGlyph name="chevron-right" size="sm" tone="current" />
-              </span>
-            </Handle>
+            <End key={end} {...{ end, flat, layer, wordsAt }} line={ends[end]} />
           ))}
       {knob === null ? null : <Knob knob={knob} {...facts} />}
     </>

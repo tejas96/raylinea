@@ -26,7 +26,7 @@ export interface RowMarksFacts {
   readonly moves: RowMoves;
   /** The page's layer over the roof's own lines, which the marks are drawn into. */
   readonly layer: RefObject<HTMLDivElement | null>;
-  /** Filled with where the knob and the words about the rows stand: the other marks keep clear of them. */
+  /** Filled with where the handles and the words about the rows stand: the other marks keep clear of them. */
   readonly wordsAt: RefObject<readonly MarkBox[]>;
 }
 

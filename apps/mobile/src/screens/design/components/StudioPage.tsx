@@ -1,3 +1,4 @@
+import { useTurnGivenBack } from '@raylinea/data/react';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,6 +27,8 @@ export function StudioPage({
   onUnsent: (unsent: boolean) => void;
   leaveAsks: number;
 }) {
+  // The person leaves the design here, whatever the page still runs: the next one may change it at once.
+  useTurnGivenBack(designId);
   const insets = useSafeAreaInsets();
   const buttons = buttonBarHeight(insets.bottom);
   const [underBars, setUnderBars] = useState(false);

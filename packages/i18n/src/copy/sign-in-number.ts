@@ -63,6 +63,13 @@ export function doorNoticeWords(translate: Translator['t'], notice: DoorNotice):
     case 'access-removed':
       // The door knows no company: a removal reaches it only through the boot check (`S1.wrong.4`).
       return { tone: 'info', title: translate(SHELL.accessRemoved), announce: 'status' };
+    case 'signed-out':
+      return {
+        tone: 'info',
+        title: translate(SIGN_IN.signedOut),
+        body: translate(SIGN_IN.signedOutWhy),
+        announce: 'status',
+      };
     case 'not-reached':
       return {
         tone: 'danger',

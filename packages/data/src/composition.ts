@@ -70,12 +70,8 @@ import {
 } from './proposals/saved-parts-repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
-import {
-  createPlacesRepository,
-  createStudioRepository,
-  type PlacesRepository,
-  type StudioRepository,
-} from './studio/studio-repository';
+import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
+import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
 import type { TokenStorage } from './transport/storage';
 import {

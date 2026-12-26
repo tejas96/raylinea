@@ -6,6 +6,7 @@ import { linkingOptions } from './linking';
 import { NavigationPhaseProvider } from './phase';
 import { navigationRef } from './ref';
 import { Navigation, reportUnhandledAction } from './root';
+import { WayBack } from './way-back';
 
 /**
  * The ONE thing App.tsx renders.
@@ -45,6 +46,7 @@ export function AppNavigation() {
           }}
           onUnhandledAction={reportUnhandledAction}
         />
+        <WayBack />
         <PillHost />
       </PillSlotProvider>
       <BillingDenialHost />

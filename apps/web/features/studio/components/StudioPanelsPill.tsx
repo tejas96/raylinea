@@ -1,6 +1,11 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { PanelsTotal, SteadyStudio } from '@raylinea/data/react';
+import {
+  type PanelsLine,
+  type PanelsTotal,
+  panelsLineOf,
+  type SteadyStudio,
+} from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type ReactNode, useCallback, useRef } from 'react';
@@ -14,7 +19,7 @@ import { shutLine } from './StudioPanelsWay';
 const ART_PX = 28;
 
 interface PillFacts {
-  readonly studio: Pick<SteadyStudio, 'panels' | 'editing'>;
+  readonly studio: Pick<SteadyStudio, 'panels' | 'editing' | 'moves'>;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
 }
@@ -77,7 +82,7 @@ function AskPill({
   );
 }
 
-/** The design's panels in one line: which panel, how many, what size and what they make. */
+/** The design's panels in one line: which panel, how many, what size and what they make; on a laptop, then the way on. */
 function TotalPill({ studio, words, phone }: PillFacts) {
   const format = useFormat();
   const { total, moves } = studio.panels;
@@ -135,6 +140,30 @@ function TotalPill({ studio, words, phone }: PillFacts) {
           {energy}
         </>
       )}
+      {editable && !phone ? <PanelsNext studio={studio} words={words} /> : null}
+    </span>
+  );
+}
+
+interface NextFacts {
+  readonly studio: Pick<PillFacts['studio'], 'moves'>;
+  readonly words: StudioCanvasWords;
+}
+
+/** The way on to the next step. */
+function PanelsNext({ studio, words }: NextFacts) {
+  return (
+    <Button variant="primary" size="md" onClick={() => studio.moves.toStep('structure')}>
+      {words.wiring.next(words.step('structure'))}
+    </Button>
+  );
+}
+
+/** The way on, on a phone: the pill has no room beside its numbers, so it ends the tools' upper row. */
+export function PanelsPhoneNext(facts: NextFacts) {
+  return (
+    <span className="hg-panels-next">
+      <PanelsNext {...facts} />
     </span>
   );
 }
@@ -175,16 +204,16 @@ function CutPill({ studio, words }: Omit<PillFacts, 'phone'>) {
  * way to the first ones. Each part opens what changes it.
  */
 export function StudioPanelsPill({ studio, words, phone }: PillFacts) {
-  const { total, moves, footOpen, cutCount, shut } = studio.panels;
+  const { total, moves, footOpen, shut } = studio.panels;
   const editable = studio.editing.kind === 'editor';
   const opener = useRef<HTMLSpanElement>(null);
   useFocusBack(
     footOpen,
     useCallback(() => opener.current?.querySelector('button') ?? null, []),
   );
-  const { count, empty } = total;
-  const pill =
-    count === 0 ? (
+  const { empty } = total;
+  const pills: Record<PanelsLine, () => ReactNode> = {
+    none: () => (
       <AskPill
         line={words.panel.none}
         act={words.panel.pillPlace}
@@ -192,9 +221,9 @@ export function StudioPanelsPill({ studio, words, phone }: PillFacts) {
         onLeave={null}
         words={words}
       />
-    ) : cutCount > 0 && editable ? (
-      <CutPill studio={studio} words={words} />
-    ) : shut.shut + shut.things.length > 0 && editable ? (
+    ),
+    cut: () => <CutPill studio={studio} words={words} />,
+    shut: () => (
       <AskPill
         line={shutLine(shut, words.panel, phone)}
         act={words.panel.cutLook}
@@ -204,16 +233,18 @@ export function StudioPanelsPill({ studio, words, phone }: PillFacts) {
         warns
         words={words}
       />
-    ) : empty !== null && editable ? (
-      <AskPill
-        line={words.panel.roofEmpty(empty.name)}
-        act={words.panel.pillPlace}
-        onPlace={() => moves.openCard(empty.roof)}
-        onLeave={() => moves.leaveEmpty(empty.roof)}
-        words={words}
-      />
-    ) : (
-      <TotalPill studio={studio} words={words} phone={phone} />
-    );
-  return <span ref={opener}>{pill}</span>;
+    ),
+    empty: () =>
+      empty === null ? null : (
+        <AskPill
+          line={words.panel.roofEmpty(empty.name)}
+          act={words.panel.pillPlace}
+          onPlace={() => moves.openCard(empty.roof)}
+          onLeave={() => moves.leaveEmpty(empty.roof)}
+          words={words}
+        />
+      ),
+    total: () => <TotalPill studio={studio} words={words} phone={phone} />,
+  };
+  return <span ref={opener}>{pills[panelsLineOf(studio.panels, editable)]()}</span>;
 }

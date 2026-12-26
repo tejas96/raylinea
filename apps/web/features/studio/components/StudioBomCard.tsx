@@ -8,7 +8,7 @@ import { useBomCardFocus } from '../hooks/use-bom-card-focus';
 import { typedRefused, useDoneKeeps } from '../hooks/use-done-keeps';
 import { BomOrderField, type FieldFacts } from './StudioBomOrder';
 import { BomSizeFields } from './StudioBomSizes';
-import { type BomTools, BomToolsAt } from './StudioBomTools';
+import { BomToolsAt } from './StudioBomTools';
 import {
   BomGroupField,
   BomNameField,
@@ -17,6 +17,7 @@ import {
   BomWordField,
   OWN_UNITS,
 } from './StudioBomWords';
+import type { FootUndo } from './StudioFootUndo';
 
 /** What stands over the list of the BOM's window: a line's card, or an item to add. */
 export interface OverListFacts {
@@ -25,7 +26,7 @@ export interface OverListFacts {
   readonly say: BomFigures;
   readonly moves: Pick<ResultScreen['moves'], 'toStep'>;
   readonly acts: BomMoves;
-  readonly tools: BomTools | null;
+  readonly tools: FootUndo | null;
 }
 
 /** The tick over the fields it covers: the other colour of this cable is bought the same way. */

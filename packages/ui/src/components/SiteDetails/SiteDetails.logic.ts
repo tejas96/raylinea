@@ -68,7 +68,7 @@ export const SITE_LOAD_MAX_LENGTH = 8;
 
 /**
  * The map moves under the pin, which stays at the centre. The frame's own pill is left out: the
- * line under the map (`pinHint`) is the one place the form says how.
+ * line under the map (`tapHint`), and on the bigger one (`pinHint`), is the one place each says how.
  */
 export const SITE_PIN_PLACEMENT: MapPlacementSpec = { pill: null };
 
@@ -219,11 +219,12 @@ export function barLineOf(form: SiteForm, words: SiteDetailsWords): TranslatedTe
  * The word beside the pin's figure: that it was moved, how to move it — said only where a live map
  * stands under the pin, since the neutral grid moves nothing — or nothing at all.
  */
-export function pinNoteOf(
-  pinMoved: boolean,
-  liveMap: boolean,
-  words: SiteDetailsWords,
-): TranslatedText | null {
+export function pinNoteOf({
+  form,
+  pinMoved,
+  map,
+  words,
+}: Pick<SitePinMapProps, 'form' | 'pinMoved' | 'map' | 'words'>): TranslatedText | null {
   if (pinMoved) return words.pinMoved;
-  return liveMap ? words.pinHint : null;
+  return map.tiles === null ? null : words.tapHint[form.mount];
 }

@@ -8,10 +8,7 @@ import type {
   DesignPictureWire,
   DesignSet,
   EditTurnWire,
-  GeoPoint,
   MemberRef,
-  PlaceAnswer,
-  PlaceSuggestions,
   SaveDocument,
   SavedDocument,
   SaveSite,
@@ -235,7 +232,9 @@ export function createStudioRepository(api: ApiClient): StudioRepository {
       return answer.body;
     },
     giveEditTurn: async (id) => {
-      await bodyAt(() => routes.giveEditTurn(at(id)), 204);
+      // Sent to its end though the page that sends it is closing.
+      const parting = { ...at(id), fetchOptions: { keepalive: true } };
+      await bodyAt(() => routes.giveEditTurn(parting), 204);
     },
     skyPicture: (id, signal, view) =>
       bodyAt(
@@ -320,27 +319,5 @@ export function createStudioRepository(api: ApiClient): StudioRepository {
     },
     picture: (id, pictureId, signal) =>
       bodyAt(() => routes.picture({ params: { id, pictureId }, fetchOptions: { signal } }), 200),
-  };
-}
-
-/**
- * The place search of Site details. Every answer says whether the map service answered: a search
- * that is down is a state the form draws, never a failed read.
- */
-export interface PlacesRepository {
-  /** `session` is one search, from its first letter to the picked suggestion. */
-  suggest(query: string, session: string, signal?: AbortSignal): Promise<PlaceSuggestions>;
-  details(placeId: string, session: string, signal?: AbortSignal): Promise<PlaceAnswer>;
-  at(point: GeoPoint, signal?: AbortSignal): Promise<PlaceAnswer>;
-}
-
-export function createPlacesRepository(api: ApiClient): PlacesRepository {
-  const routes = api.places;
-  return {
-    suggest: (query, session, signal) =>
-      bodyAt(() => routes.suggest({ query: { query, session }, fetchOptions: { signal } }), 200),
-    details: (placeId, session, signal) =>
-      bodyAt(() => routes.details({ query: { placeId, session }, fetchOptions: { signal } }), 200),
-    at: (point, signal) => bodyAt(() => routes.at({ query: point, fetchOptions: { signal } }), 200),
   };
 }

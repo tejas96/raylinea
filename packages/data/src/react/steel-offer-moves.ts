@@ -63,7 +63,7 @@ export function steelOfferMoves(context: {
     },
     closeCard,
     openMore: () => dispatch({ type: 'open_more' }),
-    openNotes: () => dispatch({ type: 'open_notes' }),
+    openNotes: () => dispatch({ type: 'open_notes', overCard: context.cardAlone() }),
     close: () => dispatch({ type: 'close' }),
     retry: () => dispatch({ type: 'retry' }),
     goWithout: () => dispatch({ type: 'go_without' }),

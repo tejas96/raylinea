@@ -30,14 +30,13 @@
 }
 
 /* A phone, upright or held sideways: a note stands at the top, under the head, across the
-   screen's width (owner, 30 Nov). It covers no tool, it leaves the thumb's half of the map clear
+   screen's width. It covers no tool, it leaves the thumb's half of the map clear
    for drawing, and its words have the most room. It comes in from the head, a little drop. LiDAR's
    notes stand in their own holder, which takes the same place (studio-lidar.css). A note said while a
-   row or a thing is in hand is there too: clear of the finger that drags, and of the thing's sheet. */
+   job is in hand is there too: clear of the finger that drags, and of the bar or the sheet that holds the
+   foot. */
 @media (width < 968px) {
-  .hg-studio .hg-studio-bar[data-kind="note"]:not([data-above-job="true"], .hg-lidar-bar),
-  .hg-studio:has(.hg-row-bar, .hg-row-line, .hg-studio-object-sheet)
-    > .hg-studio-bar[data-kind="note"] {
+  .hg-studio .hg-studio-bar[data-kind="note"]:not(.hg-lidar-bar) {
     grid-row: 2;
     grid-column: 1 / -1;
     align-self: start;
@@ -46,5 +45,12 @@
     margin-block-end: 0;
     --pop-rise: calc(-1 * var(--sp-1));
     animation-name: hg-pop-in;
+  }
+
+  /* One thing at the top at a time: the step's own line there, and Measure in Wiring, step aside for the
+     note, and come back. */
+  .hg-studio:has(> .hg-studio-bar[data-kind="note"]:not(.hg-lidar-bar))
+  :is(.hg-studio-under-head, .hg-wiring-quick) {
+    visibility: hidden;
   }
 }

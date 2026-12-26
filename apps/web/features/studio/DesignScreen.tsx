@@ -13,11 +13,13 @@ import {
   useOwnWidth,
 } from '@raylinea/ui';
 import { useEffect, useMemo, useRef } from 'react';
+import { keptChange } from '../../lib/kept-for';
 import { useLeaveGuard } from '../../lib/leave-guard';
 import { inPhoneWebView, leaveToPhone, siteToPhone } from '../../lib/web-view-host';
 import { StudioCanvas } from './components/StudioCanvas';
 import { StudioMoving } from './components/StudioMoving';
 import { livesIn3d, SITE_DETAILS_WIDE_FROM } from './constants';
+import { usePageGone } from './hooks/use-page-gone';
 import { usePhoneBack, usePhoneSwipe } from './hooks/use-phone-back';
 import { usePhoneInsets } from './hooks/use-phone-insets';
 import { StudioPageHead } from './StudioPageHead';
@@ -26,6 +28,7 @@ import { useStudioSubject } from './use-studio-subject';
 
 import './studio.css';
 import './studio-canvas.css';
+import './studio-steps.css';
 import './studio-save.css';
 import './studio-units.css';
 import './studio-picture.css';
@@ -143,7 +146,7 @@ function DesignStudio({
   const words = useMemo(() => studioCanvasWords(t), [t]);
   const moves = useStudioMoves();
   const format = useFormat();
-  const studio = useStudioScreen(designId, format.pack);
+  const studio = useStudioScreen(designId, format.pack, keptChange);
   // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
   // The Result step counts what both made.
   const steelNext = studio.step === 'panels' || livesIn3d(studio.step);
@@ -168,6 +171,7 @@ function DesignStudio({
     if (studio.unsent) leave.ask(go);
     else go();
   };
+  usePageGone(studio.moves);
   // Inside the phone app the studio runs under the phone's bars, its controls clear of them.
   usePhoneInsets();
   // The phone's system back: the leave ask closes first, then what is open; then the way back.

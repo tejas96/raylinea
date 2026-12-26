@@ -52,7 +52,7 @@
   inline-size: calc(var(--sp-4) * 21);
   max-block-size: min(calc(var(--sp-24) * 6.5), 72dvh);
   padding: var(--sp-2) var(--sp-4);
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   border-radius: var(--r-xl);
   /* biome-ignore lint/plugin/raw-white-css: the pop-up's words stand over the 3D, solid as the bar */
@@ -251,7 +251,7 @@
   }
 
   .hg-panels-card.hg-steel-card > .hg-panels-page {
-    overflow-y: auto;
+    overflow: hidden auto;
   }
 
   /* The step's acts at a phone's foot stand a whole finger tall: the bar's

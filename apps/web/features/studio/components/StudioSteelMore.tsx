@@ -60,7 +60,7 @@ function MoreGroup({ head, children }: { head: string; children: ReactNode }) {
 }
 
 /**
- * *Change* (`M21`): a phone's Redo and *Add a leg* first, then walkways, the lightning rod and the
+ * *Change*: a phone's *Add a leg* first, then walkways, the lightning rod and the
  * floor, and a phone's Measure last. A laptop holds Redo, Add leg and Measure in its left bar.
  */
 function ChangeGroup({
@@ -81,15 +81,6 @@ function ChangeGroup({
   const rod = hand.rod ? () => hand.moves.openRod(null) : steel.roofs.moves.toRod;
   return (
     <MoreGroup head={words.steel.moreChange}>
-      {phone ? (
-        <MoreItem
-          glyph="redo"
-          name={words.redo}
-          what={words.steel.redoWhat}
-          disabled={!studio.canRedo}
-          onPress={studio.moves.redo}
-        />
-      ) : null}
       {phone && steel.legs.add !== null ? (
         <MoreItem
           glyph="post-plus"
@@ -151,7 +142,7 @@ function ChangeGroup({
 
 /**
  * More's list: the notes first, then two short groups with headings, *Change* and
- * *See and share*. A phone holds Redo, Add a leg, Measure and All steel here; a laptop has them in its
+ * *See and share*. A phone holds Add a leg, Measure and All steel here; a laptop has them in its
  * left bar. An act whose screen is not there yet is left out, never shown grey.
  */
 function MoreList({

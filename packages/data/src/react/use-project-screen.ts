@@ -11,7 +11,7 @@ import {
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { ApiError } from '../errors/errors';
+import { isGone } from '../errors/errors';
 import {
   type ProjectActSend,
   type ProjectToast,
@@ -38,7 +38,7 @@ export interface ProjectShown {
   readonly view: ProjectDetailView;
 }
 
-/** The project read — never empty — or `unavailable` when it answered 404: out of reach, or gone. */
+/** The project read — never empty — or `unavailable` where nothing is there (`isGone`): out of reach, or gone. */
 export type ProjectRead =
   | Exclude<Read<ProjectShown>, { readonly kind: 'empty' }>
   | { readonly kind: 'unavailable' };
@@ -166,7 +166,8 @@ export function useProjectScreen(projectId: string, ask: ProjectAsk | null = nul
         }
       : read;
   const view = shown.kind === 'ready' ? shown.value.view : null;
-  const unavailable = !wellFormed || isGone(project);
+  const nothingRead = project.data === undefined && isGone(project.error);
+  const unavailable = !wellFormed || nothingRead;
   return {
     read: unavailable ? { kind: 'unavailable' } : shown,
     sheet: askedOf(sheet, view),
@@ -234,13 +235,6 @@ function peopleFor(sheet: ProjectSheet | null): 'crew' | 'manager' | null {
 function askedOf(sheet: ProjectSheet | null, view: ProjectDetailView | null): ProjectSheet | null {
   if (sheet?.kind !== 'earlyProof') return sheet;
   return view?.next.kind === 'confirm_proof' ? sheet : null;
-}
-
-/** The project answered 404 with nothing read before: out of reach, or gone. */
-function isGone(project: { data: unknown; error: unknown }): boolean {
-  return (
-    project.data === undefined && project.error instanceof ApiError && project.error.status === 404
-  );
 }
 
 /** Who made the project's last move, and the stage it stands at now. */

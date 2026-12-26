@@ -19,7 +19,7 @@ import {
 import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { ApiError, DataError } from '../errors/errors';
+import { ApiError, DataError, isGone } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
 import { readOf } from './read';
@@ -107,8 +107,6 @@ function failureOf(error: unknown): CustomerMergeFailure | null {
   const refusal = error instanceof ApiError ? REFUSAL_BY_CODE[error.code] : undefined;
   return refusal === undefined ? { kind: 'failed', attempt: error } : { kind: 'refused', refusal };
 }
-
-const isGone = (error: unknown) => error instanceof ApiError && error.status === 404;
 
 export function useCustomerMergeScreen(options: CustomerMergeOptions): CustomerMergeScreen {
   const { survivorId: firstId } = options;
@@ -225,7 +223,7 @@ export function useCustomerMergeScreen(options: CustomerMergeOptions): CustomerM
   };
 }
 
-/** The pair's read as the screen draws it: a 404 or a blocked answer is unavailable, never failed. */
+/** The pair's read as the screen draws it: a pair that is gone or blocked is unavailable, never failed. */
 function pairReadOf(
   preview: UseQueryResult<MergePreviewRead>,
   view: MergeView | null,

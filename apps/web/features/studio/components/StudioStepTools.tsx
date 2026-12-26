@@ -45,31 +45,22 @@ interface StepTools {
   readonly onRedo: () => void;
 }
 
-/** A phone's Measure and Redo while the wiring's bar rests: Undo stands in the bar, and in each card. */
-function PhonePill({ studio, parts, editable, canRedo, words, onRedo }: StepTools) {
-  const measure = parts.measure === 'shown';
-  const redo = editable && parts.redo === 'shown';
-  if (!measure && !redo) return null;
+/** A phone's Measure while the wiring's bar rests: Undo and Redo stand in the bar. */
+function PhonePill({ studio, parts, words }: Pick<StepTools, 'studio' | 'parts' | 'words'>) {
+  if (parts.measure !== 'shown') return null;
   return (
     <div
       className="hg-studio-glass hg-wiring-quick"
       role="toolbar"
       aria-label={words.wiring.bar.tools}
     >
-      {measure ? (
-        <IconButton
-          label={words.steel.measure}
-          pressed={studio.measure.on}
-          onClick={studio.measure.moves.toggle}
-        >
-          <ShellGlyph name="measure" size="md" tone="current" />
-        </IconButton>
-      ) : null}
-      {redo ? (
-        <IconButton label={words.redo} disabled={!canRedo} onClick={onRedo}>
-          <ShellGlyph name="redo" size="md" />
-        </IconButton>
-      ) : null}
+      <IconButton
+        label={words.steel.measure}
+        pressed={studio.measure.on}
+        onClick={studio.measure.moves.toggle}
+      >
+        <ShellGlyph name="measure" size="md" tone="current" />
+      </IconButton>
     </div>
   );
 }
@@ -82,7 +73,8 @@ function PhonePill({ studio, parts, editable, canRedo, words, onRedo }: StepTool
  */
 export function StudioStepTools(props: StepTools) {
   const { studio, phone, words } = props;
-  if (studio.step === 'wiring' && phone) return <PhonePill {...props} />;
+  if (studio.step === 'wiring' && phone)
+    return <PhonePill studio={studio} parts={props.parts} words={words} />;
   const { parts, editable, canUndo, canRedo, onUndo, onRedo } = props;
   const own =
     studio.step === 'structure'

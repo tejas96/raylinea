@@ -11,7 +11,8 @@ type T = Translator['t'];
 
 export const SAID_ROWS = {
   named: /*i18n*/ { id: '{count, plural, one {Row {rows}} other {Rows {rows}}}' },
-  counted: /*i18n*/ { id: '{count, plural, one {# row} other {# rows}}' },
+  /** `many`, not `count`: a row of an imported file has the same English, and another word in Marathi. */
+  counted: /*i18n*/ { id: '{many, plural, one {# row} other {# rows}}' },
   at: /*i18n*/ { id: '{rows}: {line}' },
 } as const;
 
@@ -38,6 +39,6 @@ export const rowNumbersOf = (t: T, rows: readonly number[]): TranslatedText =>
 
 /** Row numbers as one phrase: "Row 3", "Rows 3 and 6", or past four "12 rows". */
 export function saidRowsOf(t: T, rows: readonly number[]): TranslatedText {
-  if (rows.length > ROWS_NAMED_MOST) return t(SAID_ROWS.counted, { count: rows.length });
+  if (rows.length > ROWS_NAMED_MOST) return t(SAID_ROWS.counted, { many: rows.length });
   return t(SAID_ROWS.named, { count: rows.length, rows: rowNumbersOf(t, rows) });
 }

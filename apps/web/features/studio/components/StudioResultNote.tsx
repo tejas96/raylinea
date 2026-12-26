@@ -66,10 +66,10 @@ interface NoteFacts {
   readonly note: ResultNote;
   readonly words: StudioCanvasWords;
   readonly units: MeasurementSystem;
-  readonly moves: Pick<ResultScreen['moves'], 'toStep'>;
+  readonly moves: Pick<ResultScreen['moves'], 'toNote'>;
 }
 
-/** The one line over the first screen: a press on it goes to the step it speaks of. */
+/** The one line over the first screen: a press on it goes to where it is put right. */
 export function ResultFirstNote({ note, words, units, moves }: NoteFacts) {
   const [title] = saidOf(note, words, useWiringFigures(units)).titles;
   const said = (
@@ -91,7 +91,7 @@ export function ResultFirstNote({ note, words, units, moves }: NoteFacts) {
   }
   return (
     <span {...look}>
-      <Pressable className="hg-result-note-go" onPress={() => moves.toStep(note.step)}>
+      <Pressable className="hg-result-note-go" onPress={() => moves.toNote(note)}>
         {said}
         <ShellGlyph name="chevron-right" size="sm" tone="current" />
       </Pressable>
@@ -118,7 +118,7 @@ export function ResultBomNote({ note, words, units, moves }: NoteFacts) {
           {words.tryAgain}
         </Button>
       ) : (
-        <Button variant="primary" size="md" onClick={() => moves.toStep(note.step)}>
+        <Button variant="primary" size="md" onClick={() => moves.toNote(note)}>
           {words.result.goTo(note.step)}
         </Button>
       )}

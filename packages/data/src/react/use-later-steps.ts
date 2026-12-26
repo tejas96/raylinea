@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { boxInWayOf } from './box-in-way';
 import type { ChangeAt, PanelsScreen } from './panels-screen-view';
 import { objectsHolderOf } from './size-card';
+import { openSteelWaiting } from './steel-waiting';
 import { roofStepLeft } from './studio-undo-back';
 import { measureClears } from './studio-views';
 import { useCustomerLook } from './use-customer-look';
@@ -74,7 +75,7 @@ export function useLaterSteps(
       readonly roofsWaiting: number;
       /** A roof's sheet, or the number of it that is to change. */
       readonly openRoof: (at: Extract<ChangeAt, { readonly roof: string }>) => void;
-      /** The Roof step's parts, closed as it is left. */
+      /** The Roof step's parts, closed as it is left; told as any step is left, so what Undo said goes. */
       readonly roofStep: () => Omit<Parameters<typeof roofStepLeft>[0], 'lidarAct'>;
     },
 ) {
@@ -113,7 +114,7 @@ export function useLaterSteps(
       panels.screen.rowMoves.pickRow(row);
     },
     toRod: () => {
-      if (toStep('panels'))
+      if (toStep('panels', 'structure'))
         panels.screen.safetyMoves.drawSafety({ what: 'rod', back: 'structure' });
     },
   });
@@ -138,6 +139,10 @@ export function useLaterSteps(
     ...{ structure: steel.read, wiring: wiring.read, customer: look },
     ...{ unfit: panels.screen.cutCount, heldWrong: held.rows, steelToCheck: steel.screen.toCheck },
     toStep: (next) => toStep(next),
+    // What waits there stands open: a note once closed is not said again at the foot.
+    toSteelWaiting: () => {
+      if (toStep('structure')) openSteelWaiting(steel.screen);
+    },
   });
   const measure = useStudioMeasure({
     ...{ view: input.view, grids: site.grids, lineUp: site.lineUp, scene: input.scene },
@@ -181,10 +186,12 @@ export function useLaterSteps(
       input.lidar.viewPicked();
       input.see(to);
     },
+    // What Undo said in the step left is of that step's moment: no other step says it again.
+    () => roofStep().act({ kind: 'step_left' }),
   );
-  /** `false` where the step in hand stays. */
-  const toStep = (next: StepInHand): boolean => {
-    const taken = take(next);
+  /** `false` where the step in hand stays; `sentBy`: the step a change made there still belongs to. */
+  const toStep = (next: StepInHand, sentBy?: StepInHand): boolean => {
+    const taken = take(next, sentBy);
     if (taken) setSentBy(null);
     return taken;
   };
@@ -202,16 +209,18 @@ export function useLaterSteps(
   const steelCheck = steel.screen.toCheck + feet.count;
   const wiringCheck = wiring.screen.toCheck;
   const rail = useMemo(() => {
-    // In their own step the roofs and the panels to check are said at the foot; the steel's dot also
-    // stands in the head there.
-    const away = (step: StudioStep, count: number) => (steps.step === step ? 0 : count);
-    const toCheck: Partial<Record<StudioStep, number>> = {
-      roof: away('roof', roofsWaiting),
-      panels: away('panels', cutCount),
+    const waiting: Partial<Record<StudioStep, number>> = {
+      roof: roofsWaiting,
+      panels: cutCount,
       structure: steelCheck,
-      wiring: away('wiring', wiringCheck),
+      wiring: wiringCheck,
     };
-    return steps.rail.map((place) => ({ ...place, toCheck: toCheck[place.step] ?? 0 }));
+    return steps.rail.map((place) => {
+      const waits = waiting[place.step] ?? 0;
+      // In its own step what waits is said at the foot; the steel's dot also stands in the head there.
+      const saidThere = place.step === steps.step && place.step !== 'structure';
+      return { ...place, toCheck: saidThere ? 0 : waits, done: place.done && waits === 0 };
+    });
   }, [steps.rail, steps.step, cutCount, roofsWaiting, steelCheck, wiringCheck]);
   return {
     ...{ objects, panels, steel, wiring, result, measure, pointing, toStep, rail },

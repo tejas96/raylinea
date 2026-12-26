@@ -276,7 +276,7 @@ export * from './sky-ground';
 export * from './sky-ground-tiles';
 export { boxWithoutStrip, creditStripOf } from './sky-picture-credit';
 export * from './steel-index';
-export { changeStepOf, type StepWalks, undoRedoIn } from './step-history';
+export { type StepWalks, undoRedoIn, walkStepOf } from './step-history';
 export * from './steps';
 export { STUDIO_CHANGES, type StudioChange, studioChangeOf } from './studio-change';
 export { type SunPosition, sceneSunAt, sunAt, towardSunOf } from './sun';
