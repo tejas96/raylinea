@@ -71,6 +71,8 @@ export interface ProposalDefaultsWords extends OverlayCloseWords {
   /** A page with no switch — *Always*. */
   readonly always: TranslatedText;
   readonly pagesHint: TranslatedText;
+  /** *1 page needs the newer app to show. It stays as it is.* */
+  pagesUnread(count: number): TranslatedText;
   readonly coverPicture: TranslatedText;
   /** *Fills the first page*. */
   readonly coverPictureTag: TranslatedText;
@@ -141,6 +143,8 @@ export interface DefaultsPageRow {
 
 export interface DefaultsPagesView {
   readonly rows: readonly DefaultsPageRow[];
+  /** How many pages the company prints that this build does not know. */
+  readonly unread: number;
   /** Flips the page from what the draft holds (`packages/data`'s toggle trap). */
   onToggle(page: ProposalPage): void;
 }

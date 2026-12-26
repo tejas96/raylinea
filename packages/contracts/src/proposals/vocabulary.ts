@@ -68,7 +68,13 @@ export const batteryChemistrySchema = z.enum(BATTERY_CHEMISTRIES);
 export const coverPictureKeySchema = z.enum(COVER_PICTURES);
 export const proposalStepSchema = z.enum(PROPOSAL_STEPS);
 export const stepStandingSchema = z.enum(STEP_STANDINGS);
-export const proposalPageSchema = z.enum(PROPOSAL_PAGES);
+/**
+ * A page of the document as a read carries it: the list grows, and an app draws only the pages it
+ * knows (`isProposalPage`). An app from before this list was opened refuses the whole proposal, and
+ * for a new section the whole effective settings, which hold every section by default. So
+ * `MOBILE_MIN_VERSION` goes above that app before the release that adds a page or a section deploys.
+ */
+export const proposalPageReadSchema = extensibleEnum(PROPOSAL_PAGES);
 export const versionTriggerSchema = z.enum(VERSION_TRIGGERS);
 export const shareChannelSchema = z.enum(SHARE_CHANNELS);
 export const proposalAnswerSchema = z.enum(PROPOSAL_ANSWERS);

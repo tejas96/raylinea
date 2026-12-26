@@ -16,8 +16,8 @@ import { CustomerReader } from '../components/CustomerReader';
 /**
  * The printer's page: one frozen version, drawn by the same parts as the preview, the
  * document screen and the customer's link — the proposal has ONE renderer, so its PDF cannot differ.
- * Only the document renderer opens it, with a short-lived grant; a grant that does not
- * hold draws nothing, never says it is ready, and says at once that it was refused.
+ * Only the document renderer opens it, with a short-lived grant. A grant that does not hold, or a
+ * document with a page this web does not know, is never ready: it says at once that it was refused.
  */
 export function PrintProposalScreen({ versionId, grant }: { versionId: string; grant: string }) {
   const read = usePrintableProposal(versionId, grant);
@@ -46,8 +46,11 @@ function PrintedDocument({ document }: { document: ProposalDocument }) {
   const pages = useProposalReaderDocument({ document }, format, IN_PACK.tax.scheme, (input) =>
     proposalDocumentReadWords(t, { ...input, format }),
   );
+  /* A page this web does not know (it runs a release behind the api) would leave the PDF short for good. */
+  const short = pages !== null && pages.pagesUnread > 0;
+  usePrintRefused(short);
   /* Drawn in the document's own language, which the reader's mount has reached by now. */
-  usePrintReady(pages !== null && locale === pages.snapshot.language);
+  usePrintReady(pages !== null && !short && locale === pages.snapshot.language);
   usePrintTitle(
     proposalDocumentTitle(t, { number: document.number, company: document.company.name }),
   );

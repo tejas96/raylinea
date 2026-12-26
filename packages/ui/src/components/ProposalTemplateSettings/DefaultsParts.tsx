@@ -20,8 +20,8 @@ import type {
   ProposalDefaultsWords,
 } from './ProposalTemplateSettings.types';
 
-/** The wall's row length rides into the stylesheet as a custom property. */
-type WallVars = CSSProperties & Record<`--${string}`, number>;
+/** The width of a page on the wall rides into the stylesheet as a custom property. */
+type WallVars = CSSProperties & Record<`--${string}`, string>;
 
 /** A picture tile's tick: drawn on the chosen one alone. */
 function Chosen({ on }: { on: boolean }) {
@@ -171,6 +171,7 @@ export function DefaultsPages({
           );
         })}
       </div>
+      {view.unread > 0 ? <StepHint>{words.pagesUnread(view.unread)}</StepHint> : null}
       <StepHint>{words.pagesHint}</StepHint>
     </div>
   );
@@ -200,15 +201,12 @@ export function DefaultsWall({
   sample,
   words,
   width,
-  columns,
 }: {
   sample: DefaultsSample;
   words: ProposalDefaultsWords;
   width: number;
-  /** Pages a row holds; the last row starts at the left, as a document's pages are read. */
-  columns: number;
 }) {
-  const room: WallVars = { '--hg-pdf-wall-columns': columns };
+  const room: WallVars = { '--hg-pdf-wall-page': `${width}px` };
   return (
     <div className="hg-pdf-wall" style={room}>
       {wallPages(sample).map((wall) => (

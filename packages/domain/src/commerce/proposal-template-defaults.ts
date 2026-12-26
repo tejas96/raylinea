@@ -16,6 +16,11 @@ export const PROPOSAL_SECTIONS = [
 ] as const;
 export type ProposalSection = (typeof PROPOSAL_SECTIONS)[number];
 
+/** Whether a section read is one this build knows; a later release may add one. */
+export function isProposalSection(section: string): section is ProposalSection {
+  return PROPOSAL_SECTIONS.some((known) => known === section);
+}
+
 /**
  * Terms print on every proposal — whether they print is not a setting (decision 4).
  * Every other section is the tenant's choice.

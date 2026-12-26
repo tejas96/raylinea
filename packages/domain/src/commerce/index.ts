@@ -178,6 +178,7 @@ export {
 export type { ProposalCover, ProposalSection } from './proposal-template-defaults';
 export {
   DEFAULT_SECTIONS_INCLUDED,
+  isProposalSection,
   isSectionFloor,
   PROPOSAL_SECTIONS,
   SECTION_FLOOR,

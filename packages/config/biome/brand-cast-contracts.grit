@@ -4,7 +4,10 @@ or {
   TsAsExpression(ty=$type),
   TsTypeAssertionExpression(ty=$type)
 } as $cast where {
-  $type <: or { includes "PriceBookRateUnread" },
-  $type <: r"(?s)(?:PriceBookRateUnread)\b.*",
+  $type <: or {
+    includes "PriceBookRateUnread",
+    includes "ProposalSectionUnread"
+  },
+  $type <: r"(?s)(?:PriceBookRateUnread|ProposalSectionUnread)\b.*",
   register_diagnostic(span=$cast, message="A brand is never obtained by a cast — call its constructor in packages/contracts instead.")
 }

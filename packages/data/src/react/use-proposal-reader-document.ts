@@ -36,6 +36,8 @@ export interface ProposalReaderWordsInput {
 export interface ProposalReaderDocumentRead<W> {
   readonly snapshot: ProposalVersionSnapshot;
   readonly facts: ProposalPageFactsRead;
+  /** How many of the document's pages this build does not know: `snapshot` holds only the others. */
+  readonly pagesUnread: number;
   readonly words: W;
 }
 
@@ -58,7 +60,9 @@ export function useProposalReaderDocument<W>(
   const read = useMemo(() => {
     if (document === null) return null;
     const snapshot = proposalSnapshotOf(document, pack);
-    return snapshot === null ? null : { snapshot, facts: proposalPageFactsOf(document, date) };
+    if (snapshot === null) return null;
+    const pagesUnread = document.pages.length - snapshot.pages.length;
+    return { snapshot, facts: proposalPageFactsOf(document, date), pagesUnread };
   }, [document, pack, date]);
   const drawn = 'sample' in source ? sampleRead(source) : read;
   if (drawn === null || taxName === null) return null;
@@ -70,7 +74,9 @@ function sampleRead(source: {
   readonly sample: ProposalVersionSnapshot | null;
   readonly facts: ProposalPageFactsRead;
 }) {
-  return source.sample === null ? null : { snapshot: source.sample, facts: source.facts };
+  return source.sample === null
+    ? null
+    : { snapshot: source.sample, facts: source.facts, pagesUnread: 0 };
 }
 
 /**

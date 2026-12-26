@@ -34,11 +34,8 @@ export const DEFAULTS_PAGE_WIDTH = {
   peek: 310,
   preview: 326,
   /** The wall of every page: on the desktop stage, and in the phone's preview sheet. */
-  wall: 118,
+  wall: 110,
   wallPhone: 100,
-  /** How many pages a row of the wall holds: five on the desktop stage, three in the phone's sheet. */
-  wallColumns: 5,
-  wallColumnsPhone: 3,
   /** A page's thumbnail on its row in *Pages*. */
   row: 54,
 } as const;
@@ -101,15 +98,19 @@ export function wallLine(words: ProposalDefaultsWords, wall: WallPage): Translat
   return wall.at === null ? words.pageOff(name) : words.pageAt(wall.at, name);
 }
 
-/** What the stage's caption says of the page in view: its name, or how many pages print. */
+/**
+ * What the stage's caption says of the page in view: its name, or how many pages print. A page this
+ * build does not know prints too, so it counts though the wall cannot draw it.
+ */
 export function stagePageLine(
   words: ProposalDefaultsWords,
   part: DefaultsPartName,
   sample: DefaultsSample,
+  unread: number,
 ): TranslatedText {
   const page = defaultsPageOf(part);
   return page === null
-    ? words.pagesPrint(sample.snapshot.pages.length, PROPOSAL_PAGES.length)
+    ? words.pagesPrint(sample.snapshot.pages.length + unread, PROPOSAL_PAGES.length + unread)
     : words.pageName[page];
 }
 

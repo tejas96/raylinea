@@ -1,13 +1,15 @@
 import {
   HEX_COLOUR,
+  isProposalSection,
   LETTERHEAD_LIMITS,
   PROJECT_STAGE_CHAIN,
   PROPOSAL_SECTIONS,
+  type ProposalSection,
   TIMELINE_PHASE_LIMIT,
   TRANCHE_LINE_LIMIT,
 } from '@raylinea/domain';
 import { z } from 'zod';
-import { labelSchema, percentSchema, uuidSchema } from './common';
+import { extensibleEnum, labelSchema, percentSchema, uuidSchema } from './common';
 import { paragraphSchema, richTextValueSchema } from './document-content';
 import { coverPictureKeySchema } from './proposals/vocabulary';
 
@@ -75,8 +77,29 @@ export const brandingReadSchema = brandingSchema.extend({
 });
 export type BrandingRead = z.infer<typeof brandingReadSchema>;
 
-export const proposalSectionSchema = z.enum(PROPOSAL_SECTIONS);
-export type ProposalSection = z.infer<typeof proposalSectionSchema>;
+/** A section as a read carries it: the list grows with the document's pages (`proposalPageReadSchema`). */
+export const proposalSectionReadSchema = extensibleEnum(PROPOSAL_SECTIONS);
+
+declare const UNREAD_SECTION: unique symbol;
+/**
+ * A section read that this build does not know (a later release added it): counted, never named, and
+ * sent back by a save exactly as it was read. Only `proposalSectionsSplit` makes one.
+ */
+export type ProposalSectionUnread = string & { readonly [UNREAD_SECTION]: true };
+
+/** The sections read, parted: those this build knows, and those it can only send back. */
+export function proposalSectionsSplit(sections: readonly string[]): {
+  readonly known: readonly ProposalSection[];
+  readonly unread: readonly ProposalSectionUnread[];
+} {
+  const known: ProposalSection[] = [];
+  const unread: ProposalSectionUnread[] = [];
+  for (const section of sections) {
+    if (isProposalSection(section)) known.push(section);
+    else unread.push(section as ProposalSectionUnread);
+  }
+  return { known, unread };
+}
 
 /** The cover's achievements block: the tenant's own declarations. Only the kW figure carries a tier, `estimated · declared by you`; the two counts carry none. */
 export const proposalCoverSchema = z.object({
@@ -96,7 +119,7 @@ export type CoverPictureWire = z.infer<typeof coverPictureSchema>;
 /** The document defaults: the save keeps the terms in whatever the list says. */
 export const proposalTemplateSchema = z.object({
   cover: proposalCoverSchema.nullable(),
-  sectionsIncluded: z.array(proposalSectionSchema),
+  sectionsIncluded: z.array(proposalSectionReadSchema),
   defaultTerms: richTextValueSchema,
   /**
    * The picture every new proposal's cover starts with. Optional: a save without it
@@ -105,7 +128,21 @@ export const proposalTemplateSchema = z.object({
    */
   coverPicture: coverPictureSchema.optional(),
 });
-export type ProposalTemplate = z.infer<typeof proposalTemplateSchema>;
+
+/**
+ * The template as a save sends it. On the wire a section is any text, so an app sends back one it
+ * could not read; the spec names the sections the api takes now, and the api refuses any other. In an
+ * app's hands it is a section it knows, or one it could not read, as read (`ProposalTemplateSave`).
+ */
+export const proposalTemplateWriteSchema = proposalTemplateSchema.extend({
+  sectionsIncluded: z.array(z.string().openapi({ enum: [...PROPOSAL_SECTIONS] })),
+});
+/** A save as the api reads it off the wire. */
+export type ProposalTemplateWrite = z.infer<typeof proposalTemplateWriteSchema>;
+/** A save as an app sends it. */
+export type ProposalTemplateSave = Omit<ProposalTemplateWrite, 'sectionsIncluded'> & {
+  sectionsIncluded: (ProposalSection | ProposalSectionUnread)[];
+};
 
 /**
  * The template as its own page reads it, with who saved it last — `null` until the first save.
