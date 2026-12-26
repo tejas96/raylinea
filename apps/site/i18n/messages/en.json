@@ -6,13 +6,228 @@
   },
   "messages": {
     "Accessibility": {
-      "appearance": "Appearance",
       "skip": "Skip to content"
     },
     "Home": {
-      "title": "Raylinea",
-      "description": "Design solar systems in 3D on your phone. Check roof shadows, place panels and create drawings, material lists and customer proposals from one design.",
-      "imageAlt": "Raylinea logo"
+      "title": "Solar design software for EPC companies: Raylinea",
+      "description": "Design a solar roof in 3D, see the shade and get the BOM. Send a proposal and follow the job to the last payment. On your phone or computer.",
+      "imageAlt": "Raylinea logo",
+      "roof": {
+        "title": "From an address to a 3D roof.",
+        "picture": "The house from straight above. The view then comes down and the roof is in 3D",
+        "action": "See 3D studio",
+        "steps": {
+          "address": {
+            "name": "Start with an address.",
+            "line": "Or drop a pin. Your own photo or plan works too."
+          },
+          "draw": {
+            "name": "Tap the corners.",
+            "line": "The lines snap, and each edge shows its length."
+          },
+          "rise": {
+            "name": "See it in 3D.",
+            "line": "Heights come in where map data has them. Or type one height."
+          }
+        }
+      },
+      "screen": {
+        "title": "Everything on one screen.",
+        "line": "Panels, power and sun stand beside the roof. They change while you work."
+      },
+      "seasons": {
+        "title": "Winter shadows are longer. See them today.",
+        "line": "Look at the roof on any day, at any hour. See which panels lose sun.",
+        "choice": "Season",
+        "summer": "Summer",
+        "winter": "Winter",
+        "shaded": "{number} of {examplePanels} panels in shade",
+        "picture": "The roof with panels from above, while the shadows of a day go over it"
+      },
+      "layouts": {
+        "title": "Ask for a size. The roof fills.",
+        "line": "Type panels, kilowatts or the monthly bill. Then compare finished layouts.",
+        "choice": "Layout",
+        "more": "More panels",
+        "sun": "More sun on each panel",
+        "picture": "A large factory roof filled with solar panels",
+        "action": "Show me this on my roof",
+        "panels": "{number} panels"
+      },
+      "link": {
+        "title": "Send a link. Get a yes.",
+        "line": "Your customer opens the proposal on a phone, asks a question and accepts.",
+        "note": "Today you type the size and the price. Soon the design fills them.",
+        "action": "See how proposals work"
+      },
+      "steel": {
+        "title": "Know every leg, rail and bolt.",
+        "line": "Start from 13 ready frames, or draw your own. Compare them by weight.",
+        "note": "Your engineer checks the strength.",
+        "picture": "A steel frame with two solar panels, which opens into its parts",
+        "parts": {
+          "panel": "Panel",
+          "clamp": "Clamp",
+          "purlin": "Purlin",
+          "rafter": "Rafter",
+          "leg": "Leg",
+          "plate": "Base plate"
+        }
+      },
+      "power": {
+        "title": "Catch wiring mistakes before site work.",
+        "line": "The studio sizes each cable. It checks the voltage on the coldest morning and the hottest day.",
+        "thread": "2 strings of 13",
+        "note": "A draft. Your engineer checks and signs.",
+        "picture": "The wall of the house in the evening. Light runs along the cables from the roof to the meter",
+        "parts": {
+          "dcdb": "DCDB",
+          "inverter": "Inverter",
+          "acdb": "ACDB",
+          "meter": "Meter"
+        },
+        "fault": "Cable too thin",
+        "fix": "Use 6 mm²",
+        "fixed": "6 mm², right"
+      },
+      "bom": {
+        "title": "Your BOM, ready with the design.",
+        "line": "It also tells you what it did not count. Quantities, not prices.",
+        "thread": "{examplePanels} panels, counted",
+        "picture": "All parts of one solar roof in neat rows",
+        "action": "Open the sample BOM",
+        "groups": "On the roof: Panels, rails, clamps, bolts\nElectrical: Inverter, DCDB, ACDB, cables, connectors\nEarthing: Strip, rod, lugs, conduit"
+      },
+      "job": {
+        "title": "From the first call to the last payment.",
+        "line": "Your office and your site team look at the same job.",
+        "action": "See CRM and projects",
+        "label": "Steps of one job",
+        "done": "Done",
+        "waiting": "Waiting",
+        "next": "Next",
+        "steps": {
+          "lead": {
+            "name": "Lead",
+            "one": "Name, phone and address",
+            "two": "Call again at 10:30",
+            "three": "Plan a visit"
+          },
+          "visit": {
+            "name": "Visit",
+            "one": "Photos of the roof",
+            "two": "Photo of the meter",
+            "three": "Make the design"
+          },
+          "proposal": {
+            "name": "Proposal",
+            "one": "Link sent",
+            "two": "Question answered",
+            "three": "Yes, and the advance payment"
+          },
+          "installation": {
+            "name": "Installation",
+            "one": "Material on site",
+            "two": "Panels on the roof",
+            "three": "Photos of each step"
+          },
+          "utility": {
+            "name": "Power company",
+            "one": "Application sent",
+            "two": "Approval",
+            "three": "New meter"
+          },
+          "handover": {
+            "name": "Handover",
+            "one": "System is on",
+            "two": "Handover pack",
+            "three": "Last payment"
+          }
+        }
+      },
+      "price": {
+        "title": "Pay for your size.",
+        "line": "How big is your biggest design? Add your whole team. The price stays the same.",
+        "thread": "From {planFrom} a year.",
+        "action": "See all prices"
+      },
+      "watch": {
+        "title": "Watch every plant you built.",
+        "line": "Our own box will tell you which plant runs and which one needs a visit.",
+        "action": "See Operations"
+      },
+      "questions": {
+        "title": "Questions.",
+        "list": {
+          "energy": {
+            "question": "Can I trust the kWh?",
+            "answer": "The sun data comes from PVGIS, a free service of the European Commission. We take off the shade on each panel, and 20% for losses. It is an estimate, not a bank report."
+          },
+          "country": {
+            "question": "Does it work in my country?",
+            "answer": "Today Raylinea designs sites in India. In another country, we can show you a sample design."
+          },
+          "phone": {
+            "question": "Does it work on a phone?",
+            "answer": "Yes. You can make the whole design on a phone, a tablet or a computer."
+          },
+          "exact": {
+            "question": "How exact are the sizes?",
+            "answer": "As exact as the lengths that you type. Measure on site before you order steel."
+          },
+          "ready": {
+            "question": "What is not ready yet?",
+            "answer": "Drawing files, the SLD, the energy report, ground mount and Operations. Each one has the word Soon on this site."
+          },
+          "after": {
+            "question": "What happens after the demo?",
+            "answer": "Sign-up is not open yet. We write to you when it opens, and you choose your plan then."
+          }
+        }
+      },
+      "close": {
+        "title": "Bring one address.",
+        "picture": "The black house by the water in the evening, with light in its windows",
+        "steps": {
+          "address": {
+            "name": "Send one address.",
+            "line": "A roof that you want to sell."
+          },
+          "live": {
+            "name": "We design it with you, live.",
+            "line": "You see your own roof in 3D."
+          },
+          "account": {
+            "name": "Open your account when we open.",
+            "line": "You choose your plan then."
+          }
+        }
+      }
+    },
+    "Header": {
+      "menu": "Menu",
+      "trial": "Start free trial",
+      "demo": "Book a demo",
+      "studio": "Studio",
+      "groundMount": "Ground mount",
+      "plants": "Operations",
+      "pricing": "Pricing",
+      "projects": "Projects",
+      "soon": "Soon",
+      "language": "Language",
+      "pages": {
+        "studio": "3D studio",
+        "studioLine": "Roof, shade, panels and wiring",
+        "papers": "BOM and drawings",
+        "papersLine": "The parts list of your design. Drawings: Soon",
+        "proposals": "Proposals",
+        "proposalsLine": "A link your customer can open",
+        "crm": "CRM",
+        "crmLine": "Leads, visits and jobs",
+        "residentialLine": "Homes and villas",
+        "commercialLine": "Factories and offices",
+        "groundLine": "Solar on land"
+      }
     },
     "Hero": {
       "titles": {
@@ -22,17 +237,6 @@
         "campus": "Every obstacle, found.\nEvery panel, placed."
       },
       "line": "The 3D design software for solar EPC companies.",
-      "header": {
-        "menu": "Menu",
-        "trial": "Start free trial",
-        "studio": "Studio",
-        "groundMount": "Ground mount",
-        "plants": "Operations",
-        "pricing": "Pricing",
-        "projects": "Projects",
-        "soon": "Soon",
-        "language": "Language"
-      },
       "scenes": {
         "label": "Kind of project",
         "residential": "Residential",
@@ -69,20 +273,718 @@
         "both": "Both",
         "built": "Built",
         "again": "Play again"
-      },
-      "pages": {
-        "studio": "3D studio",
-        "studioLine": "Roof, shade, panels and wiring",
-        "papers": "BOM and drawings",
-        "papersLine": "SLD, layout and bill of materials",
-        "proposals": "Proposals",
-        "proposalsLine": "A link your customer can open",
-        "crm": "CRM",
-        "crmLine": "Leads, visits and jobs",
-        "residentialLine": "Homes and villas",
-        "commercialLine": "Factories and offices",
-        "groundLine": "Solar on land"
       }
+    },
+    "Appearance": {
+      "label": "Appearance",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "Footer": {
+      "line": "Design solar in 3D. Sell it. Build it.",
+      "product": "Product",
+      "start": "Start",
+      "legal": "Legal",
+      "pages": {
+        "Studio": "3D studio",
+        "Papers": "BOM and drawings",
+        "Proposals": "Proposals",
+        "Crm": "CRM and projects",
+        "GroundMount": "Ground mount",
+        "Operations": "Operations",
+        "Pricing": "Pricing",
+        "Demo": "Book a demo",
+        "Company": "Company",
+        "Privacy": "Privacy",
+        "Terms": "Terms",
+        "Refunds": "Refunds"
+      }
+    },
+    "Studio": {
+      "title": "3D solar design: roof, shade, panels, wiring | Raylinea",
+      "description": "Start with an address. Draw the roof, see the shadows, place the panels, choose the steel and check the wiring. One roof, seven steps.",
+      "imageAlt": "Raylinea logo",
+      "heading": "One roof. Seven steps.",
+      "line": "Each step asks one question. You see the answer on the roof at once.",
+      "all": "Everything in {step}",
+      "names": {
+        "site": "Site",
+        "roof": "Roof",
+        "objects": "Objects",
+        "panels": "Panels",
+        "structure": "Structure",
+        "wiring": "Wiring",
+        "result": "Result"
+      },
+      "card": {
+        "example": "Example",
+        "site": {
+          "title": "14 Lake Road",
+          "one": "State found",
+          "two": "3 phase, 20 kW load"
+        },
+        "roof": {
+          "title": "Edge A",
+          "one": "True length",
+          "two": "17.1 m"
+        },
+        "objects": {
+          "title": "Chimney",
+          "one": "Height",
+          "two": "2.0 m"
+        },
+        "panels": {
+          "title": "{examplePanels} panels",
+          "one": "{exampleSize}",
+          "two": "{exampleYear} a year"
+        },
+        "structure": {
+          "title": "Legs apart, at most",
+          "one": "3.0 m",
+          "two": "2 pairs of legs"
+        },
+        "wiring": {
+          "title": "24 m of cable",
+          "one": "6 mm²",
+          "two": "0.9% lost"
+        },
+        "result": {
+          "title": "BOM",
+          "one": "{examplePanels} panels, counted",
+          "two": "10 groups"
+        }
+      },
+      "steps": {
+        "site": {
+          "question": "Where is the roof?",
+          "lines": {
+            "one": "Type an address, or drop a pin.",
+            "two": "The state fills itself.",
+            "three": "Add the power company and the load."
+          },
+          "groups": {
+            "place": {
+              "name": "Place",
+              "items": "Address, pin or coordinates: all three work\nState: filled from the place\nPower company (DISCOM): pick it from the list of your state\n1 or 3 phase: with the sanctioned load"
+            },
+            "picture": {
+              "name": "Picture",
+              "items": "Satellite picture: ready at once\nYour own photo or drone map: JPG, PNG, WEBP, TIFF\nYour own plan: PDF, DXF, DWG\nLine up: put your picture on the map"
+            }
+          }
+        },
+        "roof": {
+          "question": "What shape is the roof?",
+          "lines": {
+            "one": "Tap the corners. The lines snap.",
+            "two": "Type a length to make it exact.",
+            "three": "Heights come in where map data has them."
+          },
+          "groups": {
+            "shapes": {
+              "name": "Shapes",
+              "items": "12 roof shapes: flat, gable, hip and more\nRound roofs: with a true width\nSlope and parapet: for each side\nOverhang and edge gap: as built"
+            },
+            "kinds": {
+              "name": "Parts of a building",
+              "items": "Stair room: on top of a roof\nUpper floor: at its own height\nOpen shed: with no walls\nHole: open to the floor below\nDormer: joined to the slope"
+            },
+            "materials": {
+              "name": "Materials",
+              "items": "24 roof materials: in 8 groups\nConcrete, metal sheet, tiles: each with its own fixing"
+            }
+          }
+        },
+        "objects": {
+          "question": "What stands on the roof?",
+          "lines": {
+            "one": "Find things in the height data.",
+            "two": "Or place one of 48 kinds.",
+            "three": "See how much shade each one throws."
+          },
+          "groups": {
+            "roof": {
+              "name": "On the roof",
+              "items": "27 kinds: water tank, chimney, AC unit, skylight\nWater heater: panels keep off it\nBest spot: where it shades least"
+            },
+            "near": {
+              "name": "Near the roof",
+              "items": "9 kinds: tree, neighbour, water tower, power line\nReal height: for a real shadow"
+            },
+            "ground": {
+              "name": "On the ground",
+              "items": "12 kinds: road, pond, fence, well\nSlope and rocks: marked on the site"
+            },
+            "acts": {
+              "name": "Move and copy",
+              "items": "Copy, rows, mirror: for many at once\nLock: it stays where it is"
+            }
+          }
+        },
+        "panels": {
+          "question": "How many panels fit?",
+          "lines": {
+            "one": "Ask by panels, by kW or by the bill.",
+            "two": "Compare finished layouts.",
+            "three": "Tap an empty spot to see why it is empty."
+          },
+          "groups": {
+            "layouts": {
+              "name": "Layouts",
+              "items": "Side by side: panels, kW and kWh a year\nYour own rows: move, turn, copy\nEmpty spot: the reason, and a fix"
+            },
+            "sun": {
+              "name": "Sun",
+              "items": "Year of sun: on each panel\nPanels in shade: found and removed if you accept\nSun in a year: a colour on each panel"
+            },
+            "safe": {
+              "name": "Safe work",
+              "items": "A way to reach: each panel\nSafety rail and lifeline: on open edges\nLightning arrestor (LA): place it\nNo panels here: mark an area"
+            },
+            "catalog": {
+              "name": "Panels",
+              "items": "Panel catalog: ready to pick\nYour own panel: from its datasheet"
+            }
+          }
+        },
+        "structure": {
+          "question": "What holds the panels?",
+          "lines": {
+            "one": "13 ready frames. Or draw your own.",
+            "two": "Compare them by weight and by legs.",
+            "three": "Walk under the panels before you build."
+          },
+          "groups": {
+            "frames": {
+              "name": "Frames",
+              "items": "4 for flat roofs, 9 for the others: ready to use\nYour own frames: saved for the next job\n8 steel shapes: C, L, square and more\nPergola and high frames: people use the space below"
+            },
+            "parts": {
+              "name": "Parts",
+              "items": "Legs, rafters, purlins, braces: change any one\nBolts and torque: for each joint\nFeet: fixed to the kind of roof\nBeam over a gap: where no leg can stand"
+            },
+            "walk": {
+              "name": "Walkways",
+              "items": "10 kinds: pavers, sheet, grating and more\nStairs, ladders, bridges: between roofs"
+            },
+            "weather": {
+              "name": "Weather",
+              "items": "Wind, storms, edges: the facts for your site\nRain, heat, snow: from public data"
+            },
+            "team": {
+              "name": "For your team",
+              "items": "Leg plan: where each foot goes\nBuilding steps: played one by one\nList for your engineer: what to check"
+            }
+          }
+        },
+        "wiring": {
+          "question": "Is each cable right?",
+          "lines": {
+            "one": "One tap draws all the wiring.",
+            "two": "The studio sizes each cable.",
+            "three": "It marks what is wrong, and shows a fix."
+          },
+          "groups": {
+            "strings": {
+              "name": "Strings",
+              "items": "Strings on the roof: drawn panel by panel\nColdest morning, hottest day: the voltage stays safe\nShade: panels with the same sun go together"
+            },
+            "machines": {
+              "name": "Inverters",
+              "items": "String, hybrid, central, off-grid: four kinds\nMicroinverters and optimisers: for difficult roofs\nBatteries: with hours of backup\nDiesel generator: joined safely"
+            },
+            "cables": {
+              "name": "Cables",
+              "items": "Loss in each cable: live while you move the inverter\nDCDB, ACDB, breakers: sized for you\nEarthing and SPD: drawn and counted"
+            },
+            "checks": {
+              "name": "Checks",
+              "items": "38 kinds of checks: each says where its rule comes from\n31 kinds of mistakes: marked on the roof"
+            }
+          }
+        },
+        "result": {
+          "question": "What do I order?",
+          "lines": {
+            "one": "kW, panels and kWh a year.",
+            "two": "The BOM in 10 groups.",
+            "three": "A clean view for your customer."
+          },
+          "groups": {
+            "bom": {
+              "name": "BOM",
+              "items": "Each line can change: number, make, spare parts\nYour own items: add what you need\nNot counted: the BOM tells you what is missing"
+            },
+            "show": {
+              "name": "Show it",
+              "items": "Clean view: only the house and the panels\nSample year: kWh for each month"
+            }
+          }
+        }
+      },
+      "every": {
+        "title": "In every step.",
+        "items": "3D and top view: change with one tap\nSun: any day, any hour\n3D height scan: see it beside your drawing\nRoad view: the design on the street photo, from four sides\nMeasure: length, area and height\nUndo: every act, back to the start\nSaves itself: no save button\nMetres or feet: change at any time\nPhone, tablet, computer: fingers, mouse and keyboard\nThree languages: English, हिन्दी, मराठी"
+      },
+      "close": {
+        "title": "Try it with your own roof."
+      }
+    },
+    "Papers": {
+      "title": "Solar BOM from your 3D design | Raylinea",
+      "description": "Open a sample BOM. Panels, steel and cables are counted from the design, and you can change any line. SLD and layout drawings: Soon.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Know what to order.",
+      "line": "The BOM comes out of the design, on the screen. You can change every line. A spreadsheet file: Soon.",
+      "bom": {
+        "title": "One roof in. The BOM out.",
+        "line": "This is the BOM of the black house with {examplePanels} panels.",
+        "sample": "Part of a sample BOM"
+      },
+      "change": {
+        "title": "Make it yours.",
+        "items": "Change a number: the BOM keeps your word\nPick another make or size: the line follows\nAdd your own item: name, number, unit\nAdd spare parts: for each line"
+      },
+      "today": {
+        "title": "You have these today.",
+        "items": "BOM: on the screen, in ten groups\nLeg plan and building steps: on the screen\nProposal: a PDF with your logo\nCustomer page: one link, on any phone\nReceipt: a PDF for each payment\nHandover pack: all papers of one job"
+      },
+      "soon": {
+        "title": "These come next.",
+        "line": "SLD and drawing files are not ready yet. Today you see each string, cable size and breaker on the screen, so your draughtsman can draw from it.",
+        "all": "See the whole list",
+        "groups": {
+          "win": {
+            "name": "To win the job",
+            "items": "Simple SLD: one page for the customer\nEnergy and shade report: kWh and where light is lost\n3D views: pictures of the finished roof"
+          },
+          "approval": {
+            "name": "For the power company",
+            "items": "Full SLD: with each breaker and cable size\nSite plan and array layout: with all sizes\nEarthing and LA drawing: with each pit\nDatasheets: panel, inverter, battery"
+          },
+          "site": {
+            "name": "For the site team",
+            "items": "Equipment layout: what hangs where\nDC string drawing: panel by panel\nCable schedule: from, to, size, length\nSetting-out plan: for ground sites\nWarning labels: ready to print"
+          },
+          "workshop": {
+            "name": "For the workshop",
+            "items": "General arrangement (GA) drawing: the whole frame\nFoundation layout and loads: for your engineer\nConnection details: each joint\nCutting list and fabrication drawing: each piece\nAssembly steps: in the right order"
+          },
+          "after": {
+            "name": "After the build",
+            "items": "As-built drawings: what is really there\nTest report: the numbers of the first day\nWork completion report: for the power company\nOperations and Maintenance manual: for the owner"
+          },
+          "files": {
+            "name": "Files for other programs",
+            "items": "CAD file: DXF\n3D model: DAE and GLB\nSteel model: STD\nEnergy file: for a simulation tool\nSpreadsheet: the BOM"
+          }
+        }
+      },
+      "sign": "Your engineer checks and signs the steel and the electrical part.",
+      "row": {
+        "label": "Examples of the papers of one job",
+        "now": "Today",
+        "soon": "Soon",
+        "proposal": "Proposal",
+        "bom": "BOM",
+        "structure": "Leg plan",
+        "sld": "SLD",
+        "layout": "Array layout",
+        "shade": "Energy and shade report",
+        "strings": "DC string drawing"
+      }
+    },
+    "Proposals": {
+      "title": "Solar proposals your customer accepts by link | Raylinea",
+      "description": "Open a sample proposal. Add your logo, show savings and payback, and send one link. Your customer asks or accepts on a phone.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Send a link. Get a yes.",
+      "line": "A clear proposal with your logo. Your customer reads it on a phone and accepts.",
+      "make": {
+        "title": "Ready in four steps.",
+        "steps": "Company: your logo and your words\nSystem: size, panels, inverter\nParts: what you deliver\nCustomer: name and address",
+        "note": "Today you type the size and the price. Soon the design fills them."
+      },
+      "look": {
+        "title": "It looks like your company.",
+        "items": "Your logo and colour: on each page\nSaving and payback: in clear numbers\nSubsidy: shown apart from your price\nThree languages: English, हिन्दी, मराठी"
+      },
+      "after": {
+        "title": "You know what happens next.",
+        "items": "Accepted: you see it at once\nA question: it comes to you with the phone number\nA change: send a new version on the same link\nThe job starts: the same link shows the progress"
+      },
+      "covers": {
+        "label": "Three example proposals, each in the colours of its own company",
+        "title": "Your solar plan",
+        "one": "Blue Sky Solar",
+        "two": "Green Roof Energy",
+        "three": "Sunny House"
+      }
+    },
+    "Crm": {
+      "title": "Solar CRM and projects for EPC companies | Raylinea",
+      "description": "Follow each solar job from lead and visit to site photos, handover and payments. One place for your office and your site team.",
+      "imageAlt": "Raylinea logo",
+      "heading": "One place for each job.",
+      "line": "Your office, your surveyor and your site team look at the same job.",
+      "lead": {
+        "title": "No lead gets lost.",
+        "items": "Lead board: see each lead and its step\nExcel import: bring your old list\nSame phone number: found before you add it twice\nInbox: new questions in one place"
+      },
+      "day": {
+        "title": "Each person knows the day.",
+        "items": "My Day: calls, visits and late work\nCall, message, directions: one tap\nMove to tomorrow: one tap"
+      },
+      "project": {
+        "title": "From the yes to the last payment.",
+        "items": "Stages with photos: proof from the site\nPower company: application, approval, meter\nSubsidy claim: with its papers\nPayments: advance, stages, receipt\nHandover pack: all papers in one place"
+      },
+      "roles": {
+        "title": "Each person sees the right things.",
+        "items": "Owner: all jobs and all money\nSales: own leads and proposals\nSurveyor: visits and photos\nInstaller: site work, no prices"
+      },
+      "watch": "Soon: our own box watches the plant after it runs."
+    },
+    "GroundMount": {
+      "title": "Ground mount solar design: Soon | Raylinea",
+      "description": "We are making 3D design for solar on land. It is not ready yet. See what comes, and ask us to tell you when it is ready.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Big ground. The same simple steps.",
+      "line": "We are making 3D design for solar on land. It is not ready yet.",
+      "items": "Land: borders, slope and roads\nRows: many thousand panels, placed at once\nFoundations: a plan for each pile",
+      "action": "Tell me when it is ready",
+      "picture": "Rows of solar panels on open land in the morning"
+    },
+    "Operations": {
+      "title": "Solar plant monitoring: Soon | Raylinea",
+      "description": "Soon: see which plant runs, which one stopped and which one needs a visit. Ask us to tell you when it is ready.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Know before your customer calls.",
+      "line": "Every plant that you built, on one screen. We are making it now.",
+      "action": "Tell me when it is ready",
+      "earth": {
+        "picture": "A slowly turning Earth with solar plants marked on it",
+        "runs": "Runs",
+        "stopped": "Stopped",
+        "visit": "Needs a visit",
+        "silent": "Not answering",
+        "list": "Example plants",
+        "sites": {
+          "house": "Lake House, {exampleSize}",
+          "school": "Hill School, 60 kW",
+          "mill": "Mill Roof, 420 kW",
+          "farm": "North Farm, 1.2 MW",
+          "port": "Port Hall, 800 kW"
+        }
+      },
+      "box": {
+        "title": "One small box.",
+        "line": "Plug it in. It adds itself. It reads the inverter and sends the news to you.",
+        "note": "It only reads. Some inverters need one setting first.",
+        "picture": "Our small black box. Turn it with a finger",
+        "turn": "Turn the box"
+      },
+      "string": {
+        "title": "See which string is weak.",
+        "line": "On a big roof, a weak string hides among hundreds. The box reads each string, where your inverter gives it.",
+        "picture": "A very large roof with one string marked",
+        "weak": "String 14 gives less"
+      },
+      "care": {
+        "title": "Then plan the visit.",
+        "items": "Cleaning: when the power falls slowly\nRepair: with the job and its papers open\nHistory: each visit stays with the plant"
+      }
+    },
+    "Pricing": {
+      "title": "Solar design software price in India | Raylinea",
+      "description": "Choose your biggest design and see the price in rupees. No limit on users. Prices do not include tax and can change before we open.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Pay for your size.",
+      "line": "How big is your biggest design? Move the ruler. Users are not limited.",
+      "plans": {
+        "starter": {
+          "items": "3D studio\nBOM\nProposals and customer link\nCRM and projects",
+          "soon": "SLD\nLayout drawing"
+        },
+        "growth": {
+          "items": "All of Starter\nSun lost on each panel\nYour own steel frames",
+          "soon": "Energy report"
+        },
+        "pro": {
+          "items": "All of Growth",
+          "soon": "Workshop drawings\nFiles for other programs\nGround mount"
+        },
+        "enterprise": {
+          "items": "All of Pro\nDesigns above {planLimit}\nHelp to start your team",
+          "soon": "-"
+        }
+      },
+      "every": {
+        "title": "In every plan.",
+        "items": "Users: no limit\nPhone, tablet, computer: all three\nThree languages: English, हिन्दी, मराठी\nYour logo: on each proposal"
+      },
+      "export": "Pay for one export: a price for each file, without a plan",
+      "send": "Send this price",
+      "sendText": "Look at this price from Raylinea: {plan}, {price}. {link}",
+      "questions": {
+        "title": "Questions about the price.",
+        "list": {
+          "tax": {
+            "question": "Is tax in the price?",
+            "answer": "No. The prices do not include tax."
+          },
+          "users": {
+            "question": "Do I pay for each person?",
+            "answer": "No. Add your whole team. The price stays the same."
+          },
+          "size": {
+            "question": "What if I need a bigger design?",
+            "answer": "Then you take the next plan. The size is for one design, not for all of them together."
+          },
+          "fixed": {
+            "question": "Can the price change?",
+            "answer": "Yes, before we open. Sign-up is not open yet."
+          }
+        }
+      }
+    },
+    "Demo": {
+      "title": "Book a demo with your own roof | Raylinea",
+      "description": "Bring one address in India and we design it with you, live. In another country, we show you a sample design.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Bring one address.",
+      "line": "We design it with you, live. Sign-up is not open yet, so a demo is the way to see Raylinea now.",
+      "where": "Where is the site?",
+      "india": "India",
+      "other": "Another country",
+      "otherLine": "Today Raylinea designs sites in India. We can show you a sample design, and tell you when your country is ready.",
+      "name": "Your name",
+      "company": "Company",
+      "phone": "Phone number",
+      "phoneHint": "So we can call you.",
+      "site": "Address of the site, or a map link",
+      "siteHint": "You can leave this empty.",
+      "country": "Country",
+      "time": "A good time for you",
+      "timeHint": "For example: Tuesday, 11:00",
+      "message": "Your message",
+      "email": "Send by email",
+      "whatsapp": "Send on WhatsApp",
+      "copy": "Copy the message",
+      "copied": "Copied",
+      "calendar": "Choose a time",
+      "saves": "This page saves nothing. You see the message before you send it.",
+      "subject": "Demo of Raylinea",
+      "hello": "Hello Raylinea,",
+      "topics": {
+        "roof": "I want a demo.",
+        "price": "I want a demo. My biggest design: {size}."
+      },
+      "sample": "I want to see a sample design.",
+      "next": {
+        "title": "What happens next",
+        "one": "You send the message.",
+        "two": "We answer with a time.",
+        "three": "We open your address and design it together."
+      },
+      "beyond": "more than {planLimit}",
+      "notCopied": "The browser did not copy it. Select the message above.",
+      "write": "Or write to us:",
+      "news": {
+        "title": "We write to you when it is ready.",
+        "line": "Leave your name and one way to reach you.",
+        "contact": "Email or phone number",
+        "wishes": {
+          "groundMount": "please write to me when ground mount is ready.",
+          "monitoring": "please write to me when Operations is ready."
+        },
+        "subjects": {
+          "groundMount": "Tell me when ground mount is ready",
+          "monitoring": "Tell me when Operations is ready"
+        }
+      }
+    },
+    "Company": {
+      "title": "About Raylinea and how to reach us",
+      "description": "Raylinea makes 3D design software for solar EPC companies. Read who we are and how to contact us.",
+      "imageAlt": "Raylinea logo",
+      "heading": "We make solar design simple.",
+      "line": "Raylinea is 3D design software for the companies that build solar. One person can design the roof, send the proposal and follow the job, on a phone.",
+      "why": {
+        "title": "Why we make it.",
+        "items": "One job, one place: design, sale and site work belong together\nSimple words: a good tool needs no training book\nHonest numbers: we say what is an estimate, and what your engineer must check"
+      },
+      "contact": {
+        "title": "Write to us.",
+        "phone": "Phone",
+        "address": "Address",
+        "maker": "Company"
+      }
+    },
+    "Privacy": {
+      "title": "Privacy | Raylinea",
+      "description": "What this site keeps about you, and how to ask us a question about it.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Privacy",
+      "line": "A short and true answer for this website.",
+      "items": "This website has no account and no form that sends something to us.\nThe demo page writes a message in your browser. It stays there until you send it from your own app.\nWe set no advertising cookies. The site keeps one thing in your browser: your choice of light or dark.\nWhen you write to us, we use your address only to answer you.\nYou can ask us to delete your message at any time.",
+      "note": "The full privacy policy of the app will be here before anyone can sign up.",
+      "contact": "Questions? Write to {email}."
+    },
+    "Terms": {
+      "title": "Terms of use | Raylinea",
+      "description": "The rules for using Raylinea, with a short summary in plain words.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Terms of use",
+      "line": "Raylinea is not open for sign-up yet. The terms will be here before anyone pays.",
+      "items": "This website shows what the product does, and what comes later.\nPlan prices can change before we open. All other numbers, jobs and papers are examples.\nA design from Raylinea is a draft. Your engineer checks and signs it.",
+      "contact": "Questions? Write to {email}."
+    },
+    "Refunds": {
+      "title": "Refunds | Raylinea",
+      "description": "When you can get money back, and how to ask for it.",
+      "imageAlt": "Raylinea logo",
+      "heading": "Refunds",
+      "line": "Nobody can pay on this website today. So there is nothing to pay back yet.",
+      "items": "The refund rules will be here before the first payment.\nThey will say when you can get money back, how to ask, and how long it takes.",
+      "contact": "Questions? Write to {email}."
+    },
+    "Price": {
+      "size": "Your biggest design",
+      "sizes": {
+        "beyond": "More than {planLimit}"
+      },
+      "time": "Pay",
+      "month": "By month",
+      "year": "By year",
+      "aMonth": "a month",
+      "aYear": "a year",
+      "yearLine": "That is {amount} a month.",
+      "tax": "Prices do not include tax. They can change before we open.",
+      "talk": "Talk to us",
+      "talkLine": "We plan the start of your team with you.",
+      "upTo": "Designs up to {size}",
+      "plans": {
+        "starter": "Starter",
+        "growth": "Growth",
+        "pro": "Pro",
+        "enterprise": "Enterprise"
+      }
+    },
+    "Screens": {
+      "example": "Example",
+      "proposal": {
+        "label": "Example of the page that your customer sees",
+        "company": "Your company",
+        "plan": "Your solar plan",
+        "place": "Lake House",
+        "size": "{examplePanels} panels, {exampleSize}, {exampleBattery} battery",
+        "today": "Bill today",
+        "after": "With solar",
+        "year": "Power in a year",
+        "price": "Price",
+        "back": "Pays back in",
+        "backTime": "6 years 4 months",
+        "accept": "Accept the plan",
+        "accepted": "Accepted",
+        "thanks": "Your solar company sees it now.",
+        "again": "Show it again"
+      },
+      "day": {
+        "label": "Example of the day of one person",
+        "title": "My Day",
+        "date": "Friday, 26 June",
+        "late": "Late",
+        "today": "Today",
+        "done": "Done",
+        "one": "Call Garden Home",
+        "oneLine": "Asked for 8 kW",
+        "two": "Visit Hill Farm",
+        "twoLine": "Roof photos and the meter",
+        "three": "Mill Roof",
+        "threeLine": "Photos of the frames",
+        "four": "Port Hall",
+        "fourLine": "Last payment is in",
+        "call": "Call",
+        "map": "Map",
+        "tabs": "My Day\nLeads\nProjects\nMore",
+        "five": "North School",
+        "fiveLine": "The proposal is sent"
+      },
+      "board": {
+        "label": "Example of all jobs on one board",
+        "title": "Projects",
+        "all": "All jobs",
+        "mine": "My jobs",
+        "jobs": "Lake House|{exampleSize}\nHill Farm|40 kW\nMill Roof|420 kW\nGarden Home|8 kW\nPort Hall|800 kW\nNorth School|60 kW\nRiver Shop|25 kW\nStone Hotel|180 kW\nOak Clinic|30 kW\nPine House|12 kW\nCity Market|250 kW\nBay Studio|18 kW\nWest Factory|640 kW\nSun Bakery|22 kW",
+        "tasks": "Call at 10:30|Photos ready|Link sent|Frames done|Approval|Paid"
+      },
+      "studio": {
+        "label": "Example of the 3D studio on a tablet",
+        "panels": "Panels",
+        "count": "{examplePanels}",
+        "size": "{exampleSize}",
+        "year": "{exampleYear} a year",
+        "sun": "Sun on the panels",
+        "less": "Less",
+        "more": "More",
+        "strings": "2 strings of 13",
+        "hour": "12:10"
+      },
+      "site": {
+        "label": "Example of site photos on a phone",
+        "title": "Lake House",
+        "step": "Installation",
+        "done": "3 of 4 done",
+        "photos": "Frames are straight\nAll {examplePanels} panels on\nCables in conduit",
+        "open": "Earthing",
+        "openLine": "Take one photo",
+        "action": "Take the photo"
+      },
+      "leads": {
+        "label": "Example of new leads on a phone",
+        "title": "Leads",
+        "new": "3 new today",
+        "found": "This number is already here",
+        "foundLine": "Lake House, 12 June",
+        "people": "Garden Home|Asked for 8 kW\nRiver Shop|Sent a bill photo\nWest Factory|New from your Excel list\nHill Farm|Visit today, 11:30\nPine House|Roof photos are in\nNorth School|The proposal is sent\nStone Hotel|Has a question",
+        "tags": "New\nNew\nNew\nVisit\nVisit\nProposal\nProposal"
+      },
+      "plant": {
+        "label": "Example of one plant on a phone",
+        "title": "Port Hall",
+        "state": "Needs a visit",
+        "now": "Power now",
+        "power": "555 kW",
+        "day": "Today",
+        "energy": "3,810 kWh",
+        "weak": "String 14 gives less",
+        "weakLine": "Since Tuesday",
+        "visit": "Plan a visit"
+      },
+      "news": {
+        "label": "An example of what happens after you send a proposal",
+        "title": "Lake House",
+        "state": "Accepted",
+        "sent": "Proposal sent",
+        "sentLine": "Monday, 10:05",
+        "question": "Can we add a battery?",
+        "questionLine": "From the customer, with the phone number",
+        "call": "Call",
+        "version": "Version 2 sent",
+        "versionLine": "Same link, new price",
+        "yes": "Accepted",
+        "yesLine": "Tuesday, 16:40",
+        "job": "Open the job",
+        "start": "Job started",
+        "startLine": "The customer sees each step"
+      }
+    },
+    "Missing": {
+      "title": "This page is not here.",
+      "line": "The address is old or has a mistake.",
+      "home": "Go to the first page"
     }
   }
 }

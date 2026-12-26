@@ -1,0 +1,181 @@
+.part {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 120px);
+  padding: clamp(72px, 9vw, 150px) var(--spacing-gutter);
+}
+.ruler {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+  min-width: 0;
+}
+.controls {
+  display: grid;
+  gap: clamp(24px, 2.2vw, 34px);
+  min-width: 0;
+}
+.building {
+  position: relative;
+  overflow: hidden;
+  height: clamp(190px, 21vw, 320px);
+  border-radius: 32px;
+  background: var(--muted);
+}
+.building img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms;
+}
+.building [data-on="true"] {
+  opacity: 1;
+}
+.price > p {
+  min-height: 1.5em;
+  color: var(--muted-foreground);
+  font-size: 17px;
+}
+.price > .plan {
+  display: inline-block;
+  min-height: 0;
+  margin-bottom: 6px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--tint) 16%, var(--background));
+  color: var(--tint);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.price > .plan:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+}
+.price > .amount {
+  color: var(--foreground);
+  font-size: 19px;
+}
+.amount strong {
+  margin-right: 0.08em;
+  font-size: clamp(54px, 7.6vw, 112px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+}
+.amount strong:is(:lang(hi), :lang(mr)) {
+  letter-spacing: -0.03em;
+}
+.size {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17px;
+}
+.size output {
+  font-size: 24px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.control {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+.track {
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--secondary);
+}
+.filled {
+  border-radius: 8px;
+  background: var(--tint);
+  transition: background-color var(--disclosure);
+}
+.thumb {
+  width: 34px;
+  height: 34px;
+  border: 9px solid var(--tint);
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 22%);
+}
+.thumb:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.borders {
+  position: relative;
+  height: 22px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.borders span {
+  position: absolute;
+  white-space: nowrap;
+  translate: -50%;
+}
+.borders span::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: 12px;
+  background: var(--ring);
+  content: "";
+}
+.borders span[data-passed="true"] {
+  color: var(--foreground);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tax {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+/* With the plans below it, the ruler has the whole page: the picture on the left, the price on the right. */
+@media (min-width: 861px) {
+  .ruler[data-wide="true"] {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0 clamp(32px, 5vw, 90px);
+  }
+  .ruler[data-wide="true"] > :not(.building, .controls) {
+    grid-column: 1 / -1;
+  }
+  .ruler[data-wide="true"] .building {
+    height: clamp(380px, 38vw, 600px);
+    border-radius: 40px;
+  }
+}
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: 1fr;
+  }
+}
+/* Home is long on a phone, and the ruler is on the page of the prices. */
+@media (max-width: 720px) {
+  .part > .ruler {
+    display: none;
+  }
+}

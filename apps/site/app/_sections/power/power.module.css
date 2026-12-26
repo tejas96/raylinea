@@ -1,0 +1,50 @@
+.part {
+  padding-top: clamp(72px, 9vw, 150px);
+}
+.part > div {
+  padding: 0 var(--spacing-gutter) clamp(36px, 4.4vw, 72px);
+}
+.film {
+  aspect-ratio: 16 / 9;
+}
+.film li:has(.fault) {
+  padding: 0;
+  pointer-events: auto;
+}
+.fault {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 7px 0 11px;
+  border-radius: 14px;
+}
+.fault > span {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--warning);
+  color: var(--background);
+  font-size: 13px;
+}
+.fault strong {
+  padding: 7px 12px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 500;
+}
+.fault[data-fixed="true"] {
+  padding-right: 15px;
+}
+.fault[data-fixed="true"] > span {
+  background: var(--success);
+}
+
+@media (max-width: 720px) {
+  .film {
+    aspect-ratio: 1;
+  }
+}

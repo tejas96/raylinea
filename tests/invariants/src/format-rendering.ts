@@ -149,7 +149,8 @@ function droppedQualifiers(): string[] {
 }
 
 /**
- * ONE rendering implementation per capability, product-wide.
+ * ONE rendering implementation per capability, product-wide. The public website is not the
+ * product: `apps/site` may import no package, so it formats its own few numbers.
  *
  * Held structurally rather than by review: a second `Intl.NumberFormat` or `Intl.DateTimeFormat`
  * anywhere outside the format slice IS a second implementation, whatever it is called. This
@@ -160,6 +161,7 @@ function droppedQualifiers(): string[] {
  * does, above) is not a second implementation.
  */
 const FORMAT_SLICE = 'packages/domain/src/format/';
+const PUBLIC_SITE = 'apps/site/';
 const INTL_CONSTRUCTOR = /new\s+Intl\.(?:NumberFormat|DateTimeFormat)\s*\(/;
 const COMMENT_LINE = /^\s*(?:\/\/|\/\*|\*)/;
 
@@ -167,7 +169,10 @@ function secondImplementations(): string[] {
   /* `gitFiles` lists new, uncommitted files too: a second implementation is caught before its
      commit, not first in CI. */
   const sources = gitFiles(REPO_ROOT, ['packages', 'apps']).filter(
-    (path) => /\.(?:ts|tsx|mts|cts)$/.test(path) && !path.startsWith(FORMAT_SLICE),
+    (path) =>
+      /\.(?:ts|tsx|mts|cts)$/.test(path) &&
+      !path.startsWith(FORMAT_SLICE) &&
+      !path.startsWith(PUBLIC_SITE),
   );
 
   const found: string[] = [];

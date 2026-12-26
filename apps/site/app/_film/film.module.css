@@ -1,0 +1,116 @@
+.film {
+  position: relative;
+  overflow: hidden;
+}
+.film > picture > img,
+.film > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film > canvas[data-drawn="false"] {
+  visibility: hidden;
+}
+/* A cut-out is clear around the thing, so the still picture would show behind the moving one. */
+.film:has(> canvas[data-drawn="true"]) > picture > img {
+  opacity: 0;
+}
+.pinned {
+  height: var(--long);
+}
+.pinned > div {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.marks li {
+  position: absolute;
+  left: var(--x);
+  padding: 6px 13px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-menu);
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  transition:
+    opacity 320ms,
+    visibility 320ms,
+    translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  translate: -50% calc(-50% + 10px);
+}
+.marks[data-on="true"] li {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% -50%;
+}
+/* Beside its point: a dot on the part, and the name on the side with more room. */
+.marks li[data-side="right"],
+.marks[data-on="true"] li[data-side="right"] {
+  translate: 18px -50%;
+}
+.marks li[data-side="left"],
+.marks[data-on="true"] li[data-side="left"] {
+  translate: calc(-100% - 18px) -50%;
+}
+.marks li[data-side]::before {
+  position: absolute;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
+  content: "";
+}
+.marks li[data-side="right"]::before {
+  left: -24px;
+}
+.marks li[data-side="left"]::before {
+  right: -24px;
+}
+.marks[data-on="true"] li:nth-child(2) {
+  transition-delay: 60ms;
+}
+.marks[data-on="true"] li:nth-child(3) {
+  transition-delay: 120ms;
+}
+.marks[data-on="true"] li:nth-child(4) {
+  transition-delay: 180ms;
+}
+.marks[data-on="true"] li:nth-child(n + 5) {
+  transition-delay: 240ms;
+}
+
+@media (max-width: 720px) {
+  .marks li {
+    left: var(--tall-x);
+    padding: 4px 9px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+  .marks li[data-long="true"] {
+    left: max(var(--tall-x), 142px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinned {
+    height: auto;
+  }
+  .pinned > div {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+}

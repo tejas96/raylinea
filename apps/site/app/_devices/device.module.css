@@ -1,0 +1,70 @@
+.device {
+  position: relative;
+  color: var(--foreground);
+}
+/* The screen is always light: it is a product picture. */
+.device[data-tone] {
+  color-scheme: light;
+}
+.device[data-kind="phone"] {
+  aspect-ratio: 760 / 1560;
+  filter: drop-shadow(0 28px 34px rgb(38 26 14 / 34%)) drop-shadow(0 4px 8px rgb(38 26 14 / 22%));
+}
+.device[data-kind="tablet"] {
+  aspect-ratio: 1770 / 1260;
+  filter: drop-shadow(0 34px 44px rgb(38 26 14 / 34%)) drop-shadow(0 5px 10px rgb(38 26 14 / 20%));
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.screen {
+  position: absolute;
+  overflow: hidden;
+  background: var(--background);
+  container-type: inline-size;
+}
+/* A little larger than the hole, so no light line shows between the two. */
+.device[data-kind="phone"] .screen {
+  inset: 3.3% 6.1%;
+  border-radius: 14% / 6.6%;
+}
+.device[data-kind="tablet"] .screen {
+  inset: 4.95% 4.15%;
+  border-radius: 1.6% / 2.2%;
+}
+.points {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.device[data-kind="phone"] .points {
+  --pt: calc(100cqw / 402);
+}
+.device[data-kind="tablet"] .points {
+  --pt: calc(100cqw / 1194);
+}
+.status {
+  position: absolute;
+  z-index: 2;
+  top: calc(20 * var(--pt));
+  right: calc(30 * var(--pt));
+  left: calc(48 * var(--pt));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(17 * var(--pt));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.status[data-light="true"] {
+  color: #fff;
+}
+.status svg {
+  width: calc(78 * var(--pt));
+  fill: currentColor;
+}

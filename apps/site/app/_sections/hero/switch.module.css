@@ -74,13 +74,14 @@
   .switch {
     top: 30%;
     left: 4vw;
-    gap: 12px;
+    gap: 14px;
   }
   .scene {
-    --size: 32px;
+    --size: 28px;
+    font-size: 12px;
   }
   .scene::after {
-    inset: -6px;
+    inset: -7px -8px;
   }
 }
 @media (max-width: 720px) and (max-height: 660px) {

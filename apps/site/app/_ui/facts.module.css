@@ -1,0 +1,80 @@
+.facts {
+  max-width: 46ch;
+}
+.facts li {
+  position: relative;
+  padding: 15px 0 15px 42px;
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.4;
+}
+.facts li + li {
+  border-top: 1px solid var(--border);
+}
+/* Each line has a mark in the colour of its part. */
+.facts i {
+  position: absolute;
+  top: calc(15px + 0.7em);
+  left: 0;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--tint, var(--foreground));
+  color: var(--background);
+  translate: 0 -50%;
+}
+.facts i svg {
+  width: 17px;
+  height: 17px;
+}
+.facts i[data-tick="true"] svg {
+  stroke-width: 3;
+}
+.facts i[data-later="true"] {
+  border: 2.5px dashed color-mix(in oklab, var(--tint, var(--foreground)) 60%, transparent);
+  border-radius: 50%;
+  background: none;
+}
+.facts li:has(i[data-tick="false"]) {
+  padding-left: 62px;
+}
+.facts i[data-tick="false"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--tint, var(--foreground)) 14%, var(--background));
+  color: var(--tint, var(--foreground));
+}
+.facts i[data-tick="false"] svg {
+  width: 23px;
+  height: 23px;
+}
+.facts strong {
+  font-weight: 500;
+}
+.facts span {
+  color: var(--muted-foreground);
+}
+.facts li:has(i[data-tick="false"]) span {
+  display: block;
+  font-size: 0.86em;
+}
+.facts li:has(i[data-tick="false"]) i {
+  top: 18px;
+  translate: none;
+}
+.facts[data-wide="true"] {
+  display: grid;
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  column-gap: 44px;
+}
+.facts[data-wide="true"] li {
+  border: 0;
+}
+.facts[data-small="true"] li {
+  padding: 7px 0;
+  border: 0;
+  font-size: 16px;
+}

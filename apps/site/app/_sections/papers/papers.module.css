@@ -1,0 +1,67 @@
+.coming {
+  padding: clamp(60px, 7.4vw, 124px) var(--spacing-gutter);
+  background: var(--canvas-warm);
+}
+.soon {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--background);
+  font-size: 15px;
+}
+.coming h2 {
+  font-size: clamp(32px, 3.9vw, 58px);
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+}
+.coming h2:is(:lang(hi), :lang(mr)) {
+  font-size: clamp(28px, 3.2vw, 48px);
+  letter-spacing: normal;
+  line-height: 1.34;
+}
+.coming > p {
+  max-width: 62ch;
+  margin-top: 18px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+}
+section.coming button {
+  background: var(--background);
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+  padding-top: 26px;
+}
+.groups > div {
+  padding: 26px 26px 20px;
+  border-radius: 28px;
+  background: var(--background);
+}
+.groups h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--tint);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.groups h3:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+}
+.groups h3::before {
+  width: 12px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--tint);
+  content: "";
+}
+.coming > .sign {
+  margin-top: 26px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+}

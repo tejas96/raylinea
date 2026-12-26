@@ -1,0 +1,27 @@
+.languages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: clamp(120px, 14vw, 190px) var(--spacing-gutter) 64px;
+}
+.languages :is(h1, h2) {
+  font-size: clamp(30px, 3vw, 46px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.languages :is(h1, h2):is(:lang(hi), :lang(mr)) {
+  font-size: clamp(26px, 2.5vw, 38px);
+  letter-spacing: normal;
+  line-height: 1.32;
+}
+.languages p {
+  margin: 14px 0 22px;
+  font-size: 18px;
+}
+
+@media (max-width: 860px) {
+  .languages {
+    grid-template-columns: 1fr;
+    padding-top: 116px;
+  }
+}

@@ -1,0 +1,28 @@
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 80px var(--spacing-gutter) 24px;
+}
+.film {
+  aspect-ratio: 4 / 3;
+  height: calc(100svh - 110px);
+  max-width: 66vw;
+  overflow: visible;
+}
+
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding-top: 76px;
+  }
+  .film {
+    aspect-ratio: 1;
+    width: 100vw;
+    height: auto;
+    max-width: none;
+    margin-inline: calc(var(--spacing-gutter) * -1);
+  }
+}

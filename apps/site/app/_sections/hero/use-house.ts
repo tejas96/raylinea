@@ -18,7 +18,7 @@ const still: HouseState = { ...start, named: true, shown: true, night: false, ti
 
 /** `covered` still loads, and the still picture shows for now: it takes long, or the screen turned. */
 type Status = 'loading' | 'covered' | 'ready' | 'broken';
-const patience = 12_000;
+const patience = 6_000;
 
 type Options = {
   form: Form | undefined;

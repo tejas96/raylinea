@@ -2,13 +2,16 @@ import { site } from './site';
 
 const artwork = { width: 1474, height: 296 } as const;
 
+const inks = { navy: '#0D1C3B', white: '#FFFFFF', ink: 'currentColor' } as const;
+
 type LogoProps = {
   width: number;
-  tone?: 'navy' | 'white';
+  /** `ink` takes the colour of the text around it. */
+  tone?: keyof typeof inks;
 };
 
 export function Logo({ width, tone = 'navy' }: LogoProps) {
-  const ink = tone === 'navy' ? '#0D1C3B' : '#FFFFFF';
+  const ink = inks[tone];
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
