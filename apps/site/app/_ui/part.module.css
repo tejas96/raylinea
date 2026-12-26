@@ -1,0 +1,46 @@
+.words :is(h1, h2) {
+  max-width: 14ch;
+  font-size: clamp(34px, 4.4vw, 64px);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.words[data-size="big"] :is(h1, h2) {
+  font-size: clamp(44px, 7vw, 104px);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+.words[data-size="small"] :is(h1, h2) {
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: -0.04em;
+}
+.words :is(h1, h2):is(:lang(hi), :lang(mr)) {
+  max-width: 18ch;
+  font-size: clamp(30px, 3.7vw, 54px);
+  letter-spacing: normal;
+  line-height: 1.32;
+}
+.words[data-size="big"] :is(h1, h2):is(:lang(hi), :lang(mr)) {
+  font-size: clamp(36px, 5.4vw, 80px);
+}
+.words[data-size="small"] :is(h1, h2):is(:lang(hi), :lang(mr)) {
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+.words p {
+  max-width: 38ch;
+  margin-top: 18px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.words .small {
+  margin-top: 10px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+.words .small + .small {
+  margin-top: 2px;
+}
+.action {
+  margin-top: 26px;
+}

@@ -1,0 +1,112 @@
+.screen {
+  height: 100%;
+  padding: calc(70 * var(--pt)) calc(16 * var(--pt)) 0;
+  background: #f3f2ee;
+  font-size: calc(14 * var(--pt));
+  line-height: 1.32;
+}
+.step {
+  color: var(--installation);
+  font-weight: 600;
+}
+.screen .title {
+  font-size: calc(34 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.screen .title:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--pt));
+  margin: calc(14 * var(--pt)) 0 calc(16 * var(--pt));
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bar i {
+  flex: 1;
+  height: calc(9 * var(--pt));
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--installation) 75%, #dcdad3 75%);
+}
+.screen ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(10 * var(--pt));
+}
+.screen li {
+  position: relative;
+  overflow: hidden;
+  height: calc(214 * var(--pt));
+  border-radius: calc(20 * var(--pt));
+  background: #e3e1da;
+}
+.screen li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.screen li strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: calc(40 * var(--pt)) calc(13 * var(--pt)) calc(11 * var(--pt));
+  background: linear-gradient(transparent, rgb(0 0 0 / 72%));
+  color: #fff;
+  font-size: calc(15 * var(--pt));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.screen li:not([data-open])::after {
+  position: absolute;
+  top: calc(10 * var(--pt));
+  right: calc(10 * var(--pt));
+  width: calc(28 * var(--pt));
+  height: calc(28 * var(--pt));
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.2 8.4 2.5 2.5 5.1-5.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 72% no-repeat,
+    #1b9a5c;
+  content: "";
+}
+.screen li[data-open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border: calc(2 * var(--pt)) dashed color-mix(in oklab, var(--installation) 60%, #fff);
+  background: color-mix(in oklab, var(--installation) 9%, #fff);
+  color: var(--installation);
+}
+.screen li[data-open] span {
+  width: calc(50 * var(--pt));
+  margin-bottom: calc(9 * var(--pt));
+  border-radius: 50%;
+  background: var(--installation);
+  color: #fff;
+  font-size: calc(29 * var(--pt));
+  line-height: calc(48 * var(--pt));
+  text-align: center;
+}
+.screen li[data-open] strong {
+  position: static;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+.screen small {
+  font-size: calc(13 * var(--pt));
+}
+.action {
+  margin-top: calc(18 * var(--pt));
+  padding: calc(16 * var(--pt));
+  border-radius: calc(17 * var(--pt));
+  background: var(--installation);
+  color: #fff;
+  font-size: calc(17 * var(--pt));
+  font-weight: 600;
+  text-align: center;
+}

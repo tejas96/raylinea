@@ -1,0 +1,129 @@
+.screen {
+  height: 100%;
+  padding: calc(30 * var(--pt)) calc(26 * var(--pt)) 0;
+  background: #f5f4f0;
+  font-size: calc(14 * var(--pt));
+  line-height: 1.3;
+}
+.screen header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(20 * var(--pt));
+}
+.screen .title {
+  font-size: calc(34 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.screen .title:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+}
+.filter {
+  display: flex;
+  padding: calc(4 * var(--pt));
+  border-radius: 99px;
+  background: #fff;
+}
+.filter span {
+  padding: calc(8 * var(--pt)) calc(17 * var(--pt));
+  border-radius: 99px;
+  font-weight: 500;
+}
+.filter [data-open] {
+  background: #161515;
+  color: #fff;
+}
+.screen ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(11 * var(--pt));
+  height: 100%;
+}
+.screen li {
+  padding: calc(11 * var(--pt)) calc(8 * var(--pt));
+  border-radius: calc(20 * var(--pt)) calc(20 * var(--pt)) 0 0;
+  background: color-mix(in oklab, var(--tint) 11%, #fff);
+}
+.screen h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(6 * var(--pt));
+  padding: 0 calc(5 * var(--pt)) calc(10 * var(--pt));
+  color: color-mix(in oklab, var(--tint) 88%, #000);
+  font-size: calc(15 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.screen h4 span {
+  min-width: calc(22 * var(--pt));
+  border-radius: 99px;
+  background: var(--tint);
+  color: #fff;
+  font-size: calc(12.5 * var(--pt));
+  line-height: calc(22 * var(--pt));
+  text-align: center;
+}
+.screen article {
+  overflow: hidden;
+  margin-bottom: calc(9 * var(--pt));
+  padding: calc(11 * var(--pt));
+  border-radius: calc(15 * var(--pt));
+  background: #fff;
+  box-shadow: 0 calc(1 * var(--pt)) calc(4 * var(--pt)) rgb(0 0 0 / 8%);
+}
+.screen article img {
+  width: calc(100% + 22 * var(--pt));
+  max-width: none;
+  height: calc(96 * var(--pt));
+  margin: calc(-11 * var(--pt)) calc(-11 * var(--pt)) calc(9 * var(--pt));
+  object-fit: cover;
+}
+.screen article strong {
+  font-size: calc(16 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.screen article > p:not(.task) {
+  color: var(--muted-foreground);
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(6 * var(--pt));
+  margin-top: calc(10 * var(--pt));
+}
+.task span {
+  overflow: hidden;
+  padding: calc(4 * var(--pt)) calc(9 * var(--pt));
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--tint) 14%, #fff);
+  color: color-mix(in oklab, var(--tint) 86%, #000);
+  font-size: calc(12.5 * var(--pt));
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task b {
+  flex: none;
+  width: calc(26 * var(--pt));
+  border-radius: 50%;
+  background: #39424f;
+  color: #fff;
+  font-size: calc(10.5 * var(--pt));
+  font-weight: 600;
+  line-height: calc(26 * var(--pt));
+  text-align: center;
+}
+.task b[data-person="1"] {
+  background: #8a4b2c;
+}
+.task b[data-person="2"] {
+  background: #2d6a5f;
+}
+.task b[data-person="3"] {
+  background: #6b4a86;
+}

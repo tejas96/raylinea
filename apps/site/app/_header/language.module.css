@@ -1,0 +1,98 @@
+.globe {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* Only the globe shows. The room around it is for the hand, so it hangs out to the side. */
+.button,
+.button > span {
+  display: grid;
+  place-items: center;
+}
+.button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border-radius: 50%;
+  color: #0d1c3b;
+  cursor: pointer;
+}
+.button > span {
+  color: #fff;
+}
+/* The globe fills the button, so the dark and the white one are cut at the same place. */
+.button .globe {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  stroke-width: 1.4;
+  transition:
+    opacity 0.7s,
+    transform var(--feedback);
+}
+.button[data-cut] .globe {
+  transition: transform var(--feedback);
+}
+.button:is(:hover, [aria-expanded="true"]) .globe {
+  transform: scale(1.12);
+}
+.panel {
+  min-width: 168px;
+  border-radius: 20px;
+  color-scheme: dark;
+  color: var(--foreground);
+  background: var(--background);
+}
+.links {
+  display: grid;
+  gap: 2px;
+}
+.links a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.links a:is(:hover, [aria-current]) {
+  background: var(--muted);
+}
+
+/* In the phone menu: the globe, then the names side by side. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 2px 8px;
+}
+.row .links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Without JavaScript nothing opens, so the languages stand under the header. */
+.plain {
+  position: absolute;
+  z-index: 4;
+  top: 80px;
+  right: 4vw;
+  border-radius: 20px;
+  color-scheme: dark;
+  color: var(--foreground);
+  background: var(--background);
+}
+.plain .links {
+  display: flex;
+}
+
+@media (max-width: 920px), (max-height: 500px) {
+  .button {
+    display: none;
+  }
+}

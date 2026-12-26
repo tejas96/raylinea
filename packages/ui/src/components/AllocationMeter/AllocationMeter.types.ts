@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { AllocationVerdict } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
 export interface AllocationPart {
@@ -19,7 +20,7 @@ export interface AllocationPart {
 export type AllocationVariant = 'meter' | 'split';
 
 /** Three states, because a target is an EQUALITY: under is as wrong as over, and `met` is real. */
-export type AllocationState = 'under' | 'met' | 'over';
+export type AllocationState = AllocationVerdict['state'];
 
 /** Where the rule bites, in words. Never a silent block. */
 export type AllocationEnforcement = 'at-generate' | 'immediate' | 'none';

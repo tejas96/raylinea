@@ -1,0 +1,23 @@
+.earth {
+  position: relative;
+  aspect-ratio: 1;
+}
+.earth canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.earth canvas:active {
+  cursor: grabbing;
+}
+.mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: opacity var(--disclosure);
+}
+.mark[data-front="false"] {
+  opacity: 0;
+}

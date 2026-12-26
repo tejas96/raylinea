@@ -1,0 +1,44 @@
+.tracing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tracing path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.under {
+  stroke: rgb(0 0 0 / 42%);
+  stroke-width: 9;
+}
+.line {
+  stroke: #fff;
+  stroke-width: 4;
+}
+.corner {
+  fill: var(--sun);
+  stroke: #fff;
+  stroke-width: 3.5;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+.corner[data-on="true"] {
+  opacity: 1;
+}
+.pin {
+  opacity: 0;
+  transition: opacity 260ms;
+}
+.pin[data-on="true"] {
+  opacity: 1;
+}
+.tracing .pin path {
+  fill: #161515;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.pin circle {
+  fill: #fff;
+}

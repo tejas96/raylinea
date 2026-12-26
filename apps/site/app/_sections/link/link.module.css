@@ -1,0 +1,41 @@
+/* The wall is a photo by day, so the part stays light at night too. */
+.part {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 120px);
+  overflow: hidden;
+  padding: clamp(48px, 5vw, 84px) calc(var(--spacing-gutter) + 5vw) clamp(48px, 5vw, 84px)
+    var(--spacing-gutter);
+  background: #d9cfc1 url("/devices/v1/wall.webp") center / cover;
+  color: var(--foreground);
+}
+.part[data-tone] {
+  --muted-foreground: #4c443a;
+  color-scheme: light;
+}
+.phone {
+  width: clamp(300px, 27vw, 410px);
+}
+
+.example {
+  position: absolute;
+  bottom: 18px;
+  left: var(--spacing-gutter);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .part {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 64px var(--spacing-gutter) 56px;
+  }
+  .part > div:first-child {
+    justify-self: start;
+  }
+  .phone {
+    width: min(330px, 84vw);
+  }
+}

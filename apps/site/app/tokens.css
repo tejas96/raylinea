@@ -29,7 +29,18 @@
   --destructive: light-dark(#e54641, #ff5c61);
   --destructive-foreground: light-dark(#c0322d, #ff8589);
   --sun: #ff6c03;
+  /* One colour for each step of a job. A step keeps its colour on every page. */
+  --lead: light-dark(#2f6bea, #84aaff);
+  --visit: light-dark(#7a4fe0, #b79fff);
+  --proposal: light-dark(#c93a78, #ff93bb);
+  --installation: light-dark(#0b857e, #55d3c8);
+  --utility: light-dark(#b06400, #f3b850);
+  --handover: light-dark(#14804a, #61db95);
   --blueprint: light-dark(#18568f, #93ceff);
+  /* The ground of a dark thing. It stays light at night. */
+  --cool-ground: linear-gradient(160deg, #eef3f7 0%, #dbe6ee 55%, #cfdfe0 100%);
+  /* From little sun to much sun, as in the studio. */
+  --sun-scale: linear-gradient(to right, #2b2f77, #7a3b9c 26%, #d5475f 50%, #ff8a1f 74%, #ffdc52);
   --radius: 10px;
   --control: 36px;
   --control-small: 28px;
@@ -42,6 +53,26 @@
 }
 :root.dark {
   color-scheme: dark;
+}
+
+/* A part, a row or a mark takes the colour of its step with `data-tint`. */
+[data-tint="lead"] {
+  --tint: var(--lead);
+}
+[data-tint="visit"] {
+  --tint: var(--visit);
+}
+[data-tint="proposal"] {
+  --tint: var(--proposal);
+}
+[data-tint="installation"] {
+  --tint: var(--installation);
+}
+[data-tint="utility"] {
+  --tint: var(--utility);
+}
+[data-tint="handover"] {
+  --tint: var(--handover);
 }
 
 @media (any-pointer: coarse) {

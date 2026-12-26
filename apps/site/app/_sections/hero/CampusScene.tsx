@@ -57,7 +57,6 @@ function campusParts(page: HTMLElement, scene: HTMLElement): CampusParts {
     hero: page,
     scene,
     icon: page.querySelector<HTMLElement>('[data-scene-icon="commercial"]') ?? scene,
-    logo: page.querySelector<HTMLElement>('[data-header-logo]') ?? undefined,
     pictures: [...scene.querySelectorAll('img')],
     panels: find(scene, 'panels', HTMLCanvasElement),
     drawing: find(scene, 'drawing', HTMLCanvasElement),
