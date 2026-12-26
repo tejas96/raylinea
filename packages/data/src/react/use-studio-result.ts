@@ -14,7 +14,8 @@ import { bomOf } from '@raylinea/domain/studio-kernel';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { designSizeOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
-import type { BomShown, CustomerLook, ResultNote, ResultScreen } from './result-screen-view';
+import type { ResultNote } from './result-note-view';
+import type { BomShown, CustomerLook, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { legOffersOf } from './steel-leg-sheets-of';
@@ -24,6 +25,7 @@ import { worstSaving } from './studio-save-queue';
 import { useBomChanges } from './use-bom-changes';
 import { useBomItems } from './use-bom-items';
 import { useBomMoney } from './use-bom-money';
+import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import type { PanelSuns } from './use-panel-suns';
 import { useSession } from './use-session';
@@ -151,7 +153,9 @@ export function useStudioResult(
     readonly toStep: (step: StepInHand) => boolean;
     /** Into the Structure step, with what waits there open. */
     readonly toSteelWaiting: () => void;
-  } & Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
+    readonly documentQuery: { readonly refetch: () => Promise<unknown> };
+  } & Pick<Parameters<typeof useBomPapers>[0], 'queue'> &
+    Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
   const { step, document, suns, sun, structure, wiring, unfit, heldWrong, steelToCheck, formats } =
@@ -195,12 +199,19 @@ export function useStudioResult(
   if (apartNow !== apart) setApart(apartNow);
   const { items, setEvery, ...own } = useBomItems(open && input.editable);
   const { money } = rates;
+  const { papers, ...paper } = useBomPapers({
+    ...{ designId: input.designId, kw: size.kwp, open, choice: held.printing },
+    ...{ bom: held.bom, counting: coming || held.counting, notes: listNotes },
+    ...{ listNow: bom.listNow, latest: input.latest, rates: rates.queue },
+    ...{ queue: input.queue, readAgain: input.documentQuery.refetch },
+  });
   const list = useMemo(
-    (): BomShown | null => (open ? { ...held, coming, notes: listNotes, money, items } : null),
-    [open, held, coming, listNotes, money, items],
+    (): BomShown | null =>
+      open ? { ...held, coming, notes: listNotes, money, items, papers } : null,
+    [open, held, coming, listNotes, money, items, papers],
   );
   const bomActs = useStableMoves<ResultScreen['bomActs']>({
-    ...{ ...bom.moves, ...rates.moves, setEvery },
+    ...{ ...bom.moves, ...rates.moves, ...paper.moves, setEvery },
     act: (what, key, twin) => {
       const before = what.do === 'words' && what.to.name !== undefined ? bom.listNow() : null;
       bom.moves.act(what, key, twin);
@@ -246,7 +257,7 @@ export function useStudioResult(
     leave: closeBom,
     back: () => {
       if (stands !== null) customer.close();
-      else if (!bom.back()) closeBom();
+      else if (!paper.back() && !bom.back()) closeBom();
       return footOpen;
     },
   });

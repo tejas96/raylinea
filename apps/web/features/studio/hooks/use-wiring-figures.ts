@@ -11,7 +11,7 @@ const TO_A_TENTH = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as con
 /** From here a cable's way is said in whole metres. */
 const WHOLE_FROM_M = 10;
 
-const figuresOf = (
+export const wiringFiguresOf = (
   format: MarketFormat,
   units: MeasurementSystem,
   names: MarketNames,
@@ -35,5 +35,5 @@ const figuresOf = (
 export function useWiringFigures(units: MeasurementSystem): WiringFigures {
   const format = useFormat();
   const names = useMarketNames();
-  return useMemo(() => figuresOf(format, units, names), [format, units, names]);
+  return useMemo(() => wiringFiguresOf(format, units, names), [format, units, names]);
 }

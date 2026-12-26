@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { PageToPrint, PrintedDocument } from './invoice-document';
+import type { PrintedDocument, RecordToPrint } from './invoice-document';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
@@ -38,12 +38,6 @@ export interface ProposalDocumentStepInput {
   readonly versionId: string;
 }
 
-/** The page to print; the PDF already kept, so nothing is made again; or null: no such version. */
-export type ProposalDocumentPage =
-  | ({ readonly kind: 'page' } & PageToPrint)
-  | { readonly kind: 'kept'; readonly fileId: string }
-  | null;
-
 export type ProposalDocumentStepResult = WorkflowResult<typeof proposalDocumentWorkflow>;
 
 /**
@@ -51,7 +45,7 @@ export type ProposalDocumentStepResult = WorkflowResult<typeof proposalDocumentW
  * the api registers them by name, so a renamed step is a compile error on both sides.
  */
 export interface ProposalDocumentActivities {
-  proposalDocumentPage(input: ProposalDocumentStepInput): Promise<ProposalDocumentPage>;
+  proposalDocumentPage(input: ProposalDocumentStepInput): Promise<RecordToPrint>;
   /** Fails for good when the store does not hold what was printed, so the run ends as failed. */
   keepProposalDocument(
     input: ProposalDocumentStepInput & PrintedDocument,

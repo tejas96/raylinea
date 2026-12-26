@@ -1,4 +1,5 @@
 import { Pressable } from '../../primitives/Pressable/Pressable';
+import { Text } from '../../primitives/Text/Text';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { BrandBloom } from '../BrandBloom/BrandBloom';
 import { Button } from '../Button/Button';
@@ -56,6 +57,13 @@ export function ProposalReady(props: ProposalReadyProps) {
           >
             {words.download}
           </Button>
+        </div>
+        <div className="hg-prdy-pdf" role="status">
+          {props.pdfNote === null ? null : (
+            <Text variant="body-sm" color="danger">
+              {props.pdfNote}
+            </Text>
+          )}
         </div>
         <Pressable className="hg-prdy-back" onPress={props.onBack}>
           <span className="hg-prdy-back-in">{words.back}</span>

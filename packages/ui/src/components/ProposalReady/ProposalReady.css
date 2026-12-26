@@ -74,6 +74,10 @@
   flex-direction: row;
   align-self: flex-start;
 }
+/* Empty it takes no room and still stands there: a screen reader says what comes into a place it knows. */
+.hg-prdy-pdf:empty {
+  position: absolute;
+}
 .hg-prdy-back {
   min-height: 44px;
   display: inline-flex;

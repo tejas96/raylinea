@@ -4,8 +4,8 @@ import { SETTINGS_SEGMENT, type ShellDoor, type StandingDestination } from '@ray
 import { projectRemindLine } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
 import { useRouter } from 'next/navigation';
-import { openExternal } from '../../../lib/open-external';
 import { pickProjectFile } from '../../../lib/pick-file';
+import { saveFile } from '../../../lib/save-file';
 import { HOME_ROUTE } from '../../auth';
 import {
   DOOR_PATH,
@@ -21,9 +21,8 @@ import {
 
 /**
  * The project's web moves — the platform adapter: the router, the browser's own file chooser (a
- * photo shrunk before it goes up), a stored file opened in a new tab, the dialler, and *Remind*'s
- * line in the customer's language copied for the person to paste into their own chat — no
- * delivery is claimed.
+ * photo shrunk before it goes up), a stored file saved, the dialler, and *Remind*'s line in the
+ * customer's language copied for the person to paste into their own chat — no delivery is claimed.
  */
 export function useProjectMoves(projectId: string, screen: ProjectScreen) {
   const router = useRouter();
@@ -42,10 +41,8 @@ export function useProjectMoves(projectId: string, screen: ProjectScreen) {
     addCrew: () => router.push(settingsRowPath(SETTINGS_SEGMENT.team)),
     pick: (place: FilePlace) => pickProjectFile(screen, place),
     openFile: (file: { readonly fileId: string }) => {
-      void screen.fileLink(file.fileId).then(
-        (url) => openExternal(url),
-        () => undefined,
-      );
+      const failed = () => screen.say({ kind: 'fileNotOpened' });
+      void screen.fileLink(file.fileId).then((url) => saveFile(url, failed), failed);
     },
     call: () => {
       if (project !== null) window.location.href = `tel:${project.customer.phoneE164}`;

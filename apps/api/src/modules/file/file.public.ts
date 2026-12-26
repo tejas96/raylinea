@@ -25,3 +25,4 @@ export {
   type SubjectJudge,
   type SubjectPerson,
 } from './file.subject.registry';
+export { fileNameOf } from './internal/file-name';

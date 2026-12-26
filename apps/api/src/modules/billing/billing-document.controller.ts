@@ -4,6 +4,7 @@ import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
 import { tenantIdOf } from '../../common/auth/session-context';
+import { fileNames } from '../../common/file-names';
 import { FileDocumentService } from '../file/file.public';
 import { BillingDocumentRepository } from './billing-document.repository';
 
@@ -25,9 +26,10 @@ export class BillingDocumentController {
     return tsRestHandler(billingDocumentContract, {
       documentDownload: async ({ params }) => {
         const tenantId = tenantIdOf(req);
-        const fileId = await this.documents.pdfOf(tenantId, params.id);
+        const pdf = await this.documents.pdfOf(tenantId, params.id);
+        const name = pdf && (await fileNames())[pdf.kind](pdf.number);
         const signed =
-          fileId === null ? null : await this.files.signedDownload(tenantId, fileId, Date.now());
+          pdf && (await this.files.signedDownload(tenantId, pdf.fileId, name, Date.now()));
         if (signed === null) throw new NotFoundException();
         return { status: 200, body: signed };
       },

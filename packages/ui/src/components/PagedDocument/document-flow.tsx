@@ -1,14 +1,15 @@
 /* The flow: sections resolved into atoms BEFORE anything is measured, so a dropped page is never
    counted and an audience variant is never a page that renders empty. Plus the two renderers —
    one whole atom (web rendering and the hidden measure pass) and one packed part (a sheet). */
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import type { DisclosureKind, DisclosureSpec } from '../Disclosure';
 import { DisclosureSet } from '../Disclosure';
 import type { AnnotationItem } from './DocumentChrome';
-import type { FlowAtom, SheetPart } from './document-cut';
+import { type FlowAtom, SHEET_FOOT, type SheetPart } from './document-cut';
 import type {
   DocumentAudience,
   DocumentSection,
+  PagedDocumentProps,
   TitleBlockSpec,
   TitleBlockWords,
 } from './PagedDocument.types';
@@ -127,6 +128,41 @@ export function renderWhole<Row>(it: FlowItem<Row>): ReactNode {
     );
   }
   return it.node !== undefined ? it.node : (it.section?.content ?? null);
+}
+
+/** The hidden layout the cut is read from. It exists only while a cut is pending. */
+export function Measurer<Row>({
+  ref,
+  items,
+  columnW,
+  contentW,
+  sheetFoot,
+}: {
+  ref: Ref<HTMLDivElement>;
+  items: readonly FlowItem<Row>[];
+  columnW: number;
+  contentW: number;
+  sheetFoot: PagedDocumentProps<Row>['sheetFoot'];
+}) {
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="hg-paged-document-measurer"
+      style={{ width: columnW }}
+    >
+      {items.map((it) => (
+        <div key={it.id} data-mid={it.id}>
+          {renderWhole(it)}
+        </div>
+      ))}
+      {sheetFoot && (
+        <div data-mid={SHEET_FOOT} style={{ width: contentW }}>
+          {sheetFoot(1, 1)}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /** One packed part on one sheet. `continued` is what repeats a caption and a header. */

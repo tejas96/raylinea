@@ -105,6 +105,7 @@ export { default as PhoneIcon } from 'lucide-react-native/icons/phone';
 export { default as PlayIcon } from 'lucide-react-native/icons/play';
 export { default as PlugZapIcon } from 'lucide-react-native/icons/plug-zap';
 export { default as PlusIcon } from 'lucide-react-native/icons/plus';
+export { default as PrinterIcon } from 'lucide-react-native/icons/printer';
 export { default as Redo2Icon } from 'lucide-react-native/icons/redo-2';
 export { default as RotateCwIcon } from 'lucide-react-native/icons/rotate-cw';
 export { default as RulerIcon } from 'lucide-react-native/icons/ruler';

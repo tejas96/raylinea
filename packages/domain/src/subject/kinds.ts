@@ -66,5 +66,8 @@ export const SUBJECT_KINDS = [
   'bom_rate',
   /** An item a company gives every new design. */
   'bom_item',
+  /** One paper of a design — what its PDF's file row is stored against, and its Excel's by the next kind. */
+  'design_paper',
+  'design_paper_excel',
 ] as const;
 export type SubjectKind = (typeof SUBJECT_KINDS)[number];

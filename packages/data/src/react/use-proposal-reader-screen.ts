@@ -1,7 +1,7 @@
 'use client';
 import type { ProposalDocument } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
-import type { MadeFileRead } from './use-made-file';
+import type { MadeFileRead, OpenMadeFile } from './use-made-file';
 import { type ProposalRead, useProposal } from './use-proposal';
 import { useProposalVersions } from './use-proposal-versions';
 
@@ -11,7 +11,7 @@ export interface ProposalReaderMoves {
   toBuilder(proposalId: string): void;
   /** The track screen with its share sheet open. */
   toShare(proposalId: string): void;
-  openFile(url: string): void;
+  readonly openFile: OpenMadeFile;
 }
 
 export interface ProposalReaderScreen {

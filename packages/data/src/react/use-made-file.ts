@@ -2,8 +2,8 @@
 import type { FileDownload } from '@raylinea/contracts';
 import type { ReadFailure } from '@raylinea/domain';
 import { type QueryKey, useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
-import { recordReadOf } from './read';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { askedAgainOf, readFailureOf, recordReadOf } from './read';
 
 /**
  * How often, and how many times, a file the server is still making is asked for again before the
@@ -35,8 +35,11 @@ export type MadeFile =
   | { readonly kind: 'made'; readonly download: FileDownload }
   /** Still not there after the wait: `lookAgain` waits as long again. */
   | { readonly kind: 'late' }
-  /** The ask itself got no answer, or a refusal: `lookAgain` asks again. */
+  /** The ask itself got no answer, or a refusal, or the address did not give the file: `lookAgain` asks again. */
   | { readonly kind: 'unread'; readonly failure: ReadFailure };
+
+/** The device opens the file at its address; `refused`, where it can tell that no file came from there. */
+export type OpenMadeFile = (url: string, refused: () => void) => void;
 
 export interface MadeFileRead {
   readonly file: MadeFile;
@@ -48,7 +51,7 @@ export interface MadeFileRead {
    * Opens the file: at once while its address lives, else once a fresh one is answered — asking
    * for it, or looking again, as needed. One tap; a file still being made opens when it is there.
    */
-  get(open: (url: string) => void): void;
+  get(open: OpenMadeFile): void;
 }
 
 /**
@@ -63,6 +66,8 @@ export function useMadeFile(
 ): MadeFileRead {
   const [asked, setAsked] = useState(false);
   const [lookedFrom, setLookedFrom] = useState<number | null>(null);
+  /** When the answer came whose address gave no file. */
+  const [refusedAt, setRefusedAt] = useState<number | null>(null);
   const looksLeft = (answeredAt: number) =>
     lookedFrom === null || answeredAt - lookedFrom < WAIT_MS;
   const query = useQuery({
@@ -75,20 +80,30 @@ export function useMadeFile(
       state.state.data === null && looksLeft(state.state.dataUpdatedAt) ? MADE_FILE_LOOK_MS : false,
   });
   const making = query.data === null;
-  const wanted = useRef<((url: string) => void) | null>(null);
+  const wanted = useRef<OpenMadeFile | null>(null);
+  const openAt = useCallback((open: OpenMadeFile, url: string, answeredAt: number) => {
+    open(url, () => setRefusedAt(answeredAt));
+  }, []);
+  const opens = (held: FileDownload) =>
+    refusedAt !== query.dataUpdatedAt && alive(held, Date.now());
   useEffect(() => {
     if (making && lookedFrom === null) setLookedFrom(query.dataUpdatedAt);
   }, [making, lookedFrom, query.dataUpdatedAt]);
 
+  /** An address that opens no more is no file: what counts is the ask for a fresh one. */
+  const pastItsAddress = (): MadeFile => {
+    const again = askedAgainOf(query);
+    if (again === 'failed') return { kind: 'unread', failure: readFailureOf(query.error) };
+    return again === 'in' && refusedAt === query.dataUpdatedAt
+      ? { kind: 'unread', failure: 'no_answer' }
+      : { kind: 'making' };
+  };
   const fileOf = (): MadeFile => {
     if (!asked) return { kind: 'idle' };
     const answered = recordReadOf(query);
     if (answered.kind === 'failed') return { kind: 'unread', failure: answered.failure };
     if (answered.kind === 'ready' && answered.value !== null) {
-      // A dead address is no file: the next `get` asks for a fresh one.
-      return alive(answered.value, Date.now())
-        ? { kind: 'made', download: answered.value }
-        : { kind: 'making' };
+      return opens(answered.value) ? { kind: 'made', download: answered.value } : pastItsAddress();
     }
     return making && !looksLeft(query.dataUpdatedAt) ? { kind: 'late' } : { kind: 'making' };
   };
@@ -98,8 +113,8 @@ export function useMadeFile(
     if (madeUrl === null || wanted.current === null) return;
     const open = wanted.current;
     wanted.current = null;
-    open(madeUrl);
-  }, [madeUrl]);
+    openAt(open, madeUrl, query.dataUpdatedAt);
+  }, [madeUrl, openAt, query.dataUpdatedAt]);
   const lookAgain = () => {
     setLookedFrom(Date.now());
     void query.refetch();
@@ -111,8 +126,8 @@ export function useMadeFile(
     get: (open) => {
       // Read at the tap, never from the last render: an address can die between the two.
       const held = query.data;
-      if (asked && held != null && alive(held, Date.now())) {
-        open(held.url);
+      if (asked && held != null && opens(held)) {
+        openAt(open, held.url, query.dataUpdatedAt);
         return;
       }
       wanted.current = open;

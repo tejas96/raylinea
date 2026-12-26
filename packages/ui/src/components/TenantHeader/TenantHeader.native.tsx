@@ -113,7 +113,8 @@ function LogoImage({
   name,
   size,
   showName,
-}: { logo: string } & Omit<MonogramProps, 'radius'>) {
+  onNotThere,
+}: { logo: string; onNotThere: () => void } & Omit<MonogramProps, 'radius'>) {
   const [ratio, setRatio] = useState<number | null>(null);
   return (
     <Image
@@ -126,6 +127,7 @@ function LogoImage({
           setRatio(source.width / source.height);
         }
       }}
+      onError={onNotThere}
       resizeMode="contain"
       style={{ height: size, width: size * Math.min(ratio ?? LOGO_MAX_RATIO, LOGO_MAX_RATIO) }}
     />
@@ -133,10 +135,11 @@ function LogoImage({
 }
 
 function TenantMarkGlyph({ logo, name, size, radius, showName }: TenantMarkProps & MonogramProps) {
-  if (isLogoUrl(logo)) {
-    return <LogoImage logo={logo} name={name} size={size} showName={showName} />;
+  const [notThere, setNotThere] = useState<TenantMarkProps['logo']>(undefined);
+  if (isLogoUrl(logo) && logo !== notThere) {
+    return <LogoImage {...{ logo, name, size, showName }} onNotThere={() => setNotThere(logo)} />;
   }
-  if (logo) {
+  if (logo && !isLogoUrl(logo)) {
     return <View style={styles.monogram}>{logo}</View>;
   }
   return <Monogram name={name} size={size} radius={radius} showName={showName} />;

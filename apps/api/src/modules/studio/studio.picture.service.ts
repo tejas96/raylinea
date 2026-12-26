@@ -137,7 +137,7 @@ export class StudioPictureService implements OnModuleInit {
     if (toRead === null) return null;
     const source = await this.files.confirmed(input.tenantId, toRead.sourceFileId, 'design');
     const contentType = CAD_PLAN_CONTENT_TYPES.find((type) => type === source.contentType);
-    const link = await this.documents.signedDownload(input.tenantId, source.id, Date.now());
+    const link = await this.documents.signedDownload(input.tenantId, source.id, null, Date.now());
     if (contentType === undefined || link === null) return null;
     const put = await this.documents.putAddress(this.linesOf(input), 'application/json');
     return { sourceUrl: link.url, contentType, put };
@@ -239,7 +239,7 @@ export class StudioPictureService implements OnModuleInit {
     // A picture still reading, or refused, shows none of its parts.
     if (row.state === 'ready') {
       for (const part of row.files) {
-        const link = await this.documents.signedDownload(tenantId, part.fileId, now);
+        const link = await this.documents.signedDownload(tenantId, part.fileId, null, now);
         if (link === null) throw new Error(`picture ${row.id} names a file the company lacks`);
         files.push({ page: part.page, role: part.role, box: part.box, ...link });
       }

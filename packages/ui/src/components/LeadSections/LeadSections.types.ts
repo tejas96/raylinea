@@ -62,6 +62,7 @@ export interface LeadSectionsWords {
   readonly addingFile: (name: string) => TranslatedText;
   /** "Electricity bill.pdf was not added to the lead." — the pick that came back undone. */
   readonly fileNotAdded: (name: string) => TranslatedText;
+  readonly fileNotOpened: TranslatedText;
   /** Why a pick never went up — the file says what a lead takes, so a retry is never offered. */
   readonly fileRefused: Readonly<Record<LeadFileRefusal, (name: string) => TranslatedText>>;
   readonly chooseAnother: TranslatedText;
@@ -120,6 +121,8 @@ export interface LeadFilesPanel {
   /** Sends the pick that came back undone again. */
   readonly onRetry: () => void;
   readonly onOpen: (fileId: string) => void;
+  /** The file the last tap did not open, by its `fileId`: said under it. */
+  readonly notOpened: string | null;
 }
 
 /** One proposal on the lead, as the server sends it. */

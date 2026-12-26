@@ -3,6 +3,7 @@ import { SETTINGS_SEGMENT } from '@raylinea/domain';
 import { useRouter } from 'next/navigation';
 import { copyText } from '../../../lib/copy-text';
 import { openExternal } from '../../../lib/open-external';
+import { saveFile } from '../../../lib/save-file';
 import {
   DOOR_PATH,
   leadPath,
@@ -19,7 +20,7 @@ import {
 /**
  * The web's own moves off a proposal page — the platform adapter every proposal view model is
  * handed: the router, the customer's chat opened in a new tab, the clipboard and a stored file
- * opened in a tab. The person sends a message themself; nothing here claims a delivery.
+ * saved. The person sends a message themself; nothing here claims a delivery.
  */
 export function useProposalMoves() {
   const router = useRouter();
@@ -49,7 +50,7 @@ export function useProposalMoves() {
       if (message.chatUri !== null) openExternal(message.chatUri);
     },
     copy,
-    openFile: openExternal,
+    openFile: saveFile,
     /** The share sheet opened once on arrival: the address then drops its mark. */
     dropShareMark: (proposalId: string) =>
       router.replace(proposalPath(proposalId), { scroll: false }),

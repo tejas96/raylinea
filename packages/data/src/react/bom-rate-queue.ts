@@ -78,6 +78,15 @@ export class BomRateQueue {
   };
   readonly held = (): RatesHeld => this.now;
 
+  /** Once each change said up to now is saved, or is known not to be. */
+  async settled(): Promise<void> {
+    let seen: Promise<void> | null = null;
+    while (seen !== this.last) {
+      seen = this.last;
+      await seen;
+    }
+  }
+
   /** The server's answer to what was asked in `round`; one asked before the last change does not know it. */
   answered(round: number, known: ReadonlyMap<string, StandingTerms>): void {
     if (round === this.now.round) this.set({ known: new Map([...this.now.known, ...known]) });

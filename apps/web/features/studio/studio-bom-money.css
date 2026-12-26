@@ -104,8 +104,6 @@
   align-items: flex-end;
   gap: var(--sp-2) var(--sp-10);
   margin: 0;
-  padding-block-start: var(--sp-3);
-  border-block-start: var(--hg-studio-line) solid var(--line-soft);
   font-variant-numeric: lining-nums tabular-nums;
 }
 

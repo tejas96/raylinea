@@ -5,6 +5,8 @@ import {
   type WebViewAsk,
   type WebViewInsets,
   webViewBackSchema,
+  webViewFileDoneSchema,
+  webViewFilesSchema,
   webViewInsetsSchema,
   webViewLeaveAskSchema,
   webViewLendSchema,
@@ -33,6 +35,24 @@ function ask(message: WebViewAsk): void {
   phoneHost()?.postMessage(JSON.stringify(message));
 }
 
+/** Hears one kind of the phone's messages. Returns the way to stop listening. */
+function hear<Message>(
+  schema: Parameters<typeof readSiteMapMessage<Message>>[0],
+  onHeard: (message: Message) => void,
+): () => void {
+  const heard = (event: Event) => {
+    const message = readSiteMapMessage(schema, (event as MessageEvent).data);
+    if (message !== null) onHeard(message);
+  };
+  // iOS hands a message to the window, Android to the document.
+  window.addEventListener('message', heard);
+  document.addEventListener('message', heard);
+  return () => {
+    window.removeEventListener('message', heard);
+    document.removeEventListener('message', heard);
+  };
+}
+
 /** The person pressed the way back: the phone goes back a screen. */
 export function leaveToPhone(): void {
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'leave' });
@@ -59,16 +79,7 @@ export function unsentToPhone(unsent: boolean): void {
  * listening.
  */
 export function leaveAskFromPhone(onAsk: () => void): () => void {
-  const heard = (event: Event) => {
-    if (readSiteMapMessage(webViewLeaveAskSchema, (event as MessageEvent).data) !== null) onAsk();
-  };
-  // iOS hands a message to the window, Android to the document.
-  window.addEventListener('message', heard);
-  document.addEventListener('message', heard);
-  return () => {
-    window.removeEventListener('message', heard);
-    document.removeEventListener('message', heard);
-  };
+  return hear(webViewLeaveAskSchema, () => onAsk());
 }
 
 /**
@@ -76,16 +87,10 @@ export function leaveAskFromPhone(onAsk: () => void): () => void {
  * runs `onBack`. Returns the way to stop listening.
  */
 export function backFromPhone(onBack: () => void): () => void {
-  const heard = (event: Event) => {
-    if (readSiteMapMessage(webViewBackSchema, (event as MessageEvent).data) !== null) onBack();
-  };
-  // iOS hands a message to the window, Android to the document.
-  window.addEventListener('message', heard);
-  document.addEventListener('message', heard);
+  const stop = hear(webViewBackSchema, () => onBack());
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'back-here' });
   return () => {
-    window.removeEventListener('message', heard);
-    document.removeEventListener('message', heard);
+    stop();
     ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'back-gone' });
   };
 }
@@ -95,18 +100,53 @@ export function backFromPhone(onBack: () => void): () => void {
  * change. Returns the way to stop listening.
  */
 export function insetsFromPhone(onInsets: (insets: WebViewInsets) => void): () => void {
-  const heard = (event: Event) => {
-    const insets = readSiteMapMessage(webViewInsetsSchema, (event as MessageEvent).data);
-    if (insets !== null) onInsets(insets);
-  };
-  // iOS hands a message to the window, Android to the document.
-  window.addEventListener('message', heard);
-  document.addEventListener('message', heard);
+  const stop = hear(webViewInsetsSchema, onInsets);
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'insets-needed' });
-  return () => {
-    window.removeEventListener('message', heard);
-    document.removeEventListener('message', heard);
-  };
+  return stop;
+}
+
+/** Whether this phone app saves files and sends them on: it says so once it is asked, an old one never. */
+let phoneTakesFiles = false;
+export const filesInPhone = (): boolean => phoneTakesFiles;
+
+/** Asks for it; `onFiles` as the answer comes. Returns the way to stop listening. */
+export function filesFromPhone(onFiles: () => void): () => void {
+  const stop = hear(webViewFilesSchema, () => {
+    phoneTakesFiles = true;
+    onFiles();
+  });
+  ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'files-needed' });
+  return stop;
+}
+
+/**
+ * The phone saves a file, or opens its share sheet with it, and reads it at its address itself. It ends as the
+ * phone says that it took it, and fails as it says that it could not; let go of, the phone opens nothing more.
+ */
+export function fileToPhone(
+  kind: 'save-file' | 'send-file',
+  { url, name, type }: Omit<Extract<WebViewAsk, { kind: 'send-file' }>, 'v' | 'kind'>,
+  signal: AbortSignal,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const stop = hear(webViewFileDoneSchema, (done) => {
+      if (done.url !== url) return;
+      ended();
+      if (done.ok) resolve();
+      else reject(new Error('the phone could not take the file'));
+    });
+    const letGo = () => {
+      ended();
+      ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'drop-file', url });
+      reject(new Error('nobody waits for the file any more'));
+    };
+    const ended = () => {
+      stop();
+      signal.removeEventListener('abort', letGo);
+    };
+    signal.addEventListener('abort', letGo);
+    ask({ v: WEB_VIEW_BRIDGE_VERSION, kind, url, name, type });
+  });
 }
 
 /**
@@ -118,15 +158,10 @@ export function tokenFromPhone(): BorrowedToken {
   let token: string | null | undefined;
   let pending: Promise<string | null> | null = null;
   let settle: ((lent: string | null) => void) | null = null;
-  const heard = (event: Event) => {
-    const lent = readSiteMapMessage(webViewLendSchema, (event as MessageEvent).data);
-    if (lent === null) return;
+  hear(webViewLendSchema, (lent) => {
     token = lent.token;
     settle?.(token);
-  };
-  // iOS hands a message to the window, Android to the document.
-  window.addEventListener('message', heard);
-  document.addEventListener('message', heard);
+  });
   const asked = (): Promise<string | null> => {
     pending ??= new Promise<string | null>((resolve) => {
       const wait = setTimeout(() => settle?.(null), LEND_WAIT_MS);

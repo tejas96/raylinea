@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { WEB_URL } from '../../../env';
 import { useHardwareBack } from '../../shared/use-hardware-back';
+import { usePageFiles } from '../hooks/use-page-files';
 
 /**
  * The library types its props as `WebViewProps & P` with `P` defaulting to `undefined`, which
@@ -95,6 +96,7 @@ export function StudioWebView({
   useEffect(() => {
     if (wantsInsets.current) sendLatest.current();
   }, [top, right, bottom, left]);
+  const files = usePageFiles((answer) => view.current?.postMessage(JSON.stringify(answer)));
   const navigation = useNavigation();
   // Android's back: to the page when it takes it, else out; never while Site details is over it.
   useHardwareBack(() => {
@@ -153,39 +155,42 @@ export function StudioWebView({
       onMessage={(event) => {
         const asked = readSiteMapMessage(webViewAskSchema, event.nativeEvent.data);
         if (asked === null) return;
-        if (asked.kind === 'leave') {
-          onLeave();
-          return;
+        switch (asked.kind) {
+          case 'leave':
+            onLeave();
+            return;
+          case 'site':
+            onSite();
+            return;
+          case 'haptic':
+            tapHaptic(asked.strength);
+            return;
+          case 'insets-needed':
+            wantsInsets.current = true;
+            sendInsets();
+            onUnderBars(true);
+            return;
+          case 'unsent':
+            onUnsent(asked.unsent);
+            return;
+          case 'back-here':
+          case 'back-gone':
+            takesBack.current = asked.kind === 'back-here';
+            return;
+          case 'token-needed':
+            void lendToken().then((token) => {
+              const lend: WebViewLend = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'token', token };
+              view.current?.postMessage(JSON.stringify(lend));
+            });
+            return;
+          default:
+            // A file leaves the phone's app only for the web app's own page.
+            if (ownPage(event.nativeEvent.url)) files.onAsk(asked);
         }
-        if (asked.kind === 'site') {
-          onSite();
-          return;
-        }
-        if (asked.kind === 'haptic') {
-          tapHaptic(asked.strength);
-          return;
-        }
-        if (asked.kind === 'insets-needed') {
-          wantsInsets.current = true;
-          sendInsets();
-          onUnderBars(true);
-          return;
-        }
-        if (asked.kind === 'unsent') {
-          onUnsent(asked.unsent);
-          return;
-        }
-        if (asked.kind === 'back-here' || asked.kind === 'back-gone') {
-          takesBack.current = asked.kind === 'back-here';
-          return;
-        }
-        void lendToken().then((token) => {
-          const lend: WebViewLend = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'token', token };
-          view.current?.postMessage(JSON.stringify(lend));
-        });
       }}
       onLoadStart={() => {
         takesBack.current = false;
+        files.dropAll();
         onUnsent(false);
         // The new page asks for the bars again; the studio stays under them meanwhile, so a reload
         // (back from a saved Site details) never jumps.

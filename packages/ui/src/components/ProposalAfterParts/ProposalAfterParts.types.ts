@@ -31,21 +31,34 @@ export interface AfterSummaryProps {
   readonly rows: readonly AfterSummaryRow[];
 }
 
-/** One row of a screen's rows card: a tile, a title and a line; it opens something, or just says. */
-export interface AfterRowProps {
+interface AfterRowFace {
   /** The row's tile; absent, the row opens on its words (a plan part). */
   readonly glyph?: ShellGlyphName;
   readonly hue?: HueTileProps['hue'];
   // biome-ignore lint/plugin/copy-prop-type: a title may be a task's own words or a record's name, a fact
   readonly title: string;
   readonly line?: TranslatedText;
-  /** Opens the row's record. Absent, the row is plain words. */
-  readonly onOpen?: () => void;
-  /** An act at the row's end, in place of the chevron. */
-  readonly aside?: ReactNode;
   /** What stands where the tile would: a version's mark. */
   readonly leading?: ReactNode;
 }
+
+interface AfterRowOpens {
+  /** Opens the row's record or file. Absent, the row is plain words. */
+  readonly onOpen?: () => void;
+  /** What a press does, where it is not the opening a chevron says. */
+  readonly openGlyph?: ShellGlyphName;
+  readonly aside?: undefined;
+}
+
+interface AfterRowHolds {
+  /** A control or a figure of its own at the row's end; the row itself is then no press. */
+  readonly aside: ReactNode;
+  readonly onOpen?: undefined;
+  readonly openGlyph?: undefined;
+}
+
+/** One row of a screen's rows card: a tile, a title and a line; it opens something, holds something, or just says. */
+export type AfterRowProps = AfterRowFace & (AfterRowOpens | AfterRowHolds);
 
 /** The rows, in one card with a hairline between two. */
 export interface AfterRowsProps {

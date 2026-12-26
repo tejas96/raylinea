@@ -3,8 +3,8 @@ import { installerJobWords, projectPackWords, projectToastWords } from '@rayline
 import { useI18n } from '@raylinea/i18n/react';
 import { InstallerJob, installerJobActsOf, useFormat } from '@raylinea/ui';
 import { useRef } from 'react';
-import { View } from 'react-native';
-import { dial, openDirections, openOutside } from '../../shared/open-outside';
+import { Linking, View } from 'react-native';
+import { dial, openDirections } from '../../shared/open-outside';
 import { ProjectToast } from '../../shared/ProjectToast';
 import { useProjectFilePick } from '../../shared/use-file-pick';
 
@@ -35,7 +35,10 @@ export function InstallerHome() {
           {
             photo: pick,
             openFile: (file) => {
-              void project.fileLink(file.fileId).then(openOutside, () => undefined);
+              void project
+                .fileLink(file.fileId)
+                .then((url) => Linking.openURL(url))
+                .catch(() => project.say({ kind: 'fileNotOpened' }));
             },
             call: dial,
             directions: openDirections,

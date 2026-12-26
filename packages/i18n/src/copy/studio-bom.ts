@@ -12,6 +12,7 @@ import { assembled, shownAsSent } from './assembled';
 import { studioBomChangeWords } from './studio-bom-card';
 import { bomOptionSaid, bomUnitSaid } from './studio-bom-items';
 import { studioBomMoneyWords } from './studio-bom-money';
+import { studioBomPapersWords } from './studio-bom-papers';
 import { type BomFigures, bomSpecSaid } from './studio-bom-spec';
 import type { StudioSteelWords } from './studio-steel';
 
@@ -238,6 +239,7 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     spec: specOf,
     change,
     money: studioBomMoneyWords(t),
+    papers: studioBomPapersWords(t),
     left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
   };
 }

@@ -53,6 +53,8 @@ export type ProjectToast =
   | { readonly kind: 'waitSaved'; readonly party: string; readonly date: string }
   | { readonly kind: 'documentDone' | 'notNeeded'; readonly row: string }
   | { readonly kind: 'stepTicked'; readonly step: string }
+  /** A file's address could not be read, or gave no file. */
+  | { readonly kind: 'fileNotOpened' }
   /** A pick that never went up, said with why: bigger than a project takes, or not its type. */
   | { readonly kind: 'fileRefused'; readonly why: PickRefusal; readonly name: string };
 

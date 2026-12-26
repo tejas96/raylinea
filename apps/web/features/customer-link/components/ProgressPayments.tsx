@@ -98,11 +98,7 @@ function PaymentPart({
                 variant="ghost"
                 size="sm"
                 icon={<ShellGlyph name="download" size="sm" />}
-                onClick={() =>
-                  void moves.openFile(receipt.fileId ?? '').then((opened) => {
-                    if (!opened) onNotOpened();
-                  })
-                }
+                onClick={() => moves.openFile(receipt.fileId ?? '', onNotOpened)}
               >
                 {payments.receipt(receipt.number)}
               </Button>
