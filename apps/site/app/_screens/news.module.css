@@ -1,0 +1,84 @@
+.screen {
+  height: 100%;
+  padding: calc(72 * var(--pt)) calc(18 * var(--pt)) 0;
+  background: #f3f2ee;
+  font-size: calc(15 * var(--pt));
+  line-height: 1.35;
+}
+.screen .title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: calc(33 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.screen .title span {
+  padding: calc(5 * var(--pt)) calc(13 * var(--pt));
+  border-radius: 99px;
+  background: var(--tint);
+  color: #fff;
+  font-size: calc(14 * var(--pt));
+  letter-spacing: 0;
+}
+.screen ol {
+  margin-top: calc(20 * var(--pt));
+}
+.screen li {
+  position: relative;
+  margin: 0 0 calc(12 * var(--pt)) calc(34 * var(--pt));
+  padding: calc(14 * var(--pt)) calc(17 * var(--pt)) calc(15 * var(--pt));
+  border-radius: calc(20 * var(--pt));
+  background: #fff;
+  color: var(--muted-foreground);
+}
+.screen li::before {
+  position: absolute;
+  top: calc(18 * var(--pt));
+  left: calc(-34 * var(--pt));
+  width: calc(20 * var(--pt));
+  height: calc(20 * var(--pt));
+  border-radius: 50%;
+  background: var(--tint);
+  content: "";
+}
+.screen li:not(:last-child)::after {
+  position: absolute;
+  top: calc(42 * var(--pt));
+  bottom: calc(-26 * var(--pt));
+  left: calc(-25.5 * var(--pt));
+  width: calc(3 * var(--pt));
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--tint) 30%, #fff);
+  content: "";
+}
+.screen li strong {
+  display: block;
+  color: #161515;
+  font-size: calc(18 * var(--pt));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.screen li b {
+  display: block;
+  width: fit-content;
+  margin-top: calc(10 * var(--pt));
+  padding: calc(6 * var(--pt)) calc(18 * var(--pt));
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--tint) 16%, #fff);
+  color: var(--tint);
+  font-weight: 600;
+}
+.screen li[data-big="true"] {
+  background: color-mix(in oklab, var(--tint) 14%, #fff);
+}
+.job {
+  margin-top: calc(18 * var(--pt));
+  padding: calc(16 * var(--pt));
+  border-radius: calc(17 * var(--pt));
+  background: #161515;
+  color: #fff;
+  font-size: calc(17 * var(--pt));
+  font-weight: 600;
+  text-align: center;
+}

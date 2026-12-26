@@ -1,0 +1,14 @@
+.letter {
+  max-width: 68ch;
+  padding: 0 var(--spacing-gutter) clamp(72px, 9vw, 150px);
+  box-sizing: content-box;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.letter li + li,
+.letter p {
+  margin-top: 16px;
+}
+.letter p {
+  color: var(--muted-foreground);
+}

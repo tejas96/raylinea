@@ -5,7 +5,6 @@ export const sceneNames = ['residential', 'commercial'] as const;
 export type SceneName = (typeof sceneNames)[number];
 
 export const tallScreen = '(max-aspect-ratio: 4/5)';
-export const calmMotion = '(prefers-reduced-motion: reduce)';
 
 // The server keeps these files for a year. A changed picture needs a new folder name.
 const root = '/scenes/v1';

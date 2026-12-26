@@ -1,0 +1,78 @@
+.show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 34px clamp(32px, 6vw, 110px);
+  padding: clamp(28px, 3.4vw, 56px) var(--spacing-gutter);
+}
+.words h2 {
+  max-width: 13ch;
+  margin-bottom: 20px;
+  font-size: clamp(34px, 4.2vw, 62px);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.words h2:is(:lang(hi), :lang(mr)) {
+  max-width: 17ch;
+  font-size: clamp(29px, 3.4vw, 50px);
+  letter-spacing: normal;
+  line-height: 1.32;
+}
+.words > p {
+  max-width: 38ch;
+  margin-bottom: 14px;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1.45;
+}
+/* The phone comes up from the lower edge, so its screen is large and still easy to read. */
+.ground {
+  position: relative;
+  overflow: hidden;
+  height: clamp(520px, 50vw, 700px);
+  padding-top: clamp(40px, 4.6vw, 70px);
+  border-radius: 40px;
+  background:
+    radial-gradient(
+      90% 70% at 78% 8%,
+      color-mix(in oklab, var(--tint) 12%, light-dark(#fff, #2b2a26)),
+      transparent
+    ),
+    linear-gradient(
+      200deg,
+      color-mix(in oklab, var(--tint) 30%, light-dark(#fff, #1b1a18)),
+      color-mix(in oklab, var(--tint) 62%, light-dark(#fff, #1b1a18))
+    );
+}
+.ground small {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  font-size: 13px;
+}
+.phone {
+  width: clamp(290px, 27vw, 390px);
+  margin-inline: auto;
+}
+.show[data-flip="true"] .ground {
+  order: -1;
+}
+
+@media (max-width: 860px) {
+  .show {
+    grid-template-columns: 1fr;
+    padding-block: 34px;
+  }
+  .show .ground,
+  .show[data-flip="true"] .ground {
+    order: 0;
+    height: 128vw;
+    max-height: 640px;
+    margin-inline: calc(var(--spacing-gutter) * -1);
+    border-radius: 0;
+  }
+  .phone {
+    width: min(320px, 78vw);
+  }
+}

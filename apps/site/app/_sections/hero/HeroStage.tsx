@@ -1,12 +1,12 @@
 'use client';
 
 import { type PointerEvent, type ReactNode, useRef, useState } from 'react';
+import type { HeaderData } from '../../_header/header-data';
 import { ChoiceGroup } from '../../_ui/choice-group';
 import type { CampusState } from './commercial/commercial';
 import { Dock } from './Dock';
 import { HeroHeader } from './HeroHeader';
 import styles from './hero.module.css';
-import type { LanguageLink } from './LanguageLinks';
 import marks from './marks.module.css';
 import { type Step, steps, titles } from './residential/story';
 import { SceneSwitch } from './SceneSwitch';
@@ -21,7 +21,7 @@ import type { HeroWords } from './words';
 type Props = {
   locale: string;
   words: HeroWords;
-  languages: readonly LanguageLink[];
+  header: HeaderData;
   children: ReactNode;
 };
 
@@ -32,7 +32,7 @@ const keySteps: Record<string, number> = {
   ArrowDown: -0.35,
 };
 
-export function HeroStage({ locale, words, languages, children }: Props) {
+export function HeroStage({ locale, words, header, children }: Props) {
   const { refs, parts } = useHouseParts();
   const { form, calm } = useScreen();
   const { scene, campus, failed, loading, choose, closed, broke } = useCampus(form);
@@ -84,17 +84,10 @@ export function HeroStage({ locale, words, languages, children }: Props) {
       <canvas ref={refs.drawing} className={styles.canvas} />
       {showsStill && <StillPicture label={words.house.picture} />}
       {children}
-      <HeroHeader
-        locale={locale}
-        languages={languages}
-        words={words}
-        logo={refs.logo}
-        named={state.named}
-        onScene={choose}
-      />
+      <HeroHeader data={header} logo={refs.logo} named={state.named} onScene={choose} />
 
       <div className={styles.words} data-appears inert={covered}>
-        <h1 className={styles.titles}>
+        <h1 id="main" className={styles.titles}>
           {titles.map((title) => (
             <span key={title} data-on={title === state.title} aria-hidden={title !== state.title}>
               {words.titles[title]}
