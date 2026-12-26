@@ -106,7 +106,7 @@
 /* Out to the frame, whose foot it stands on. */
 .hg-paper-block {
   display: grid;
-  grid-template-columns: 26fr 40fr 22fr 12fr;
+  grid-template-columns: 26fr 36fr 18fr 20fr;
   margin-inline: calc(var(--hg-paper-frame-in) - var(--hg-paper-margin));
   border-block-start: var(--hg-paper-line);
 }
@@ -121,22 +121,36 @@
   margin: 0;
 }
 
-.hg-paper-block dl[data-of="sheet"] {
-  grid-template-columns: 1fr;
-}
-
 .hg-paper-cell {
   min-inline-size: 0;
   padding: var(--sp-1) var(--sp-2);
 }
 
-.hg-paper-block dl:not([data-of]) .hg-paper-cell:nth-child(even) {
+.hg-paper-block dl .hg-paper-cell:nth-child(even) {
   border-inline-start: thin solid var(--ink);
 }
 
-.hg-paper-block dl:not([data-of]) .hg-paper-cell:nth-child(n + 3),
-.hg-paper-block dl[data-of="sheet"] .hg-paper-cell + .hg-paper-cell {
+.hg-paper-block dl .hg-paper-cell:nth-child(n + 3) {
   border-block-start: thin solid var(--ink);
+}
+
+/* A day is longer than a number, and stands on one line. */
+.hg-paper-block dl[data-of="sheet"] {
+  grid-template-columns: 5fr 7fr;
+}
+
+/* A paper of before versions says its day and its sheet alone, one over the other. */
+.hg-paper-block:not([data-issued="true"]) {
+  grid-template-columns: 26fr 40fr 22fr 12fr;
+}
+
+.hg-paper-block:not([data-issued="true"]) dl[data-of="sheet"] {
+  grid-template-columns: 1fr;
+}
+
+.hg-paper-block:not([data-issued="true"]) dl[data-of="sheet"] .hg-paper-cell + .hg-paper-cell {
+  border-block-start: thin solid var(--ink);
+  border-inline-start: 0;
 }
 
 .hg-paper-cell dt {

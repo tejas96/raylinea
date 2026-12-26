@@ -8,6 +8,7 @@ import type {
   SiteLineUp,
   SkylineAngles,
 } from '@raylinea/domain';
+import { SUN_YEAR } from '@raylinea/domain';
 import type { RoofCut } from '@raylinea/domain/studio-kernel';
 import { useEffect, useState } from 'react';
 
@@ -60,7 +61,7 @@ export function useSiteSunlight(input: {
       far: data.farHorizon,
       skyShare: data.skyShare,
       place: pin,
-      year: new Date().getUTCFullYear(),
+      year: SUN_YEAR,
     }).then((answer) => {
       if (live) setSunlight(answer);
     });

@@ -10,7 +10,7 @@ import type {
   SightAt,
   SiteLineUp,
 } from '@raylinea/domain';
-import { pointInside } from '@raylinea/domain';
+import { pointInside, SUN_YEAR } from '@raylinea/domain';
 import {
   buildingAt,
   bumpAt,
@@ -104,7 +104,7 @@ export function useFoundObjects(input: FoundInput): {
         topM: (scene.levels[i]?.topM ?? 0) - lineUp.lift,
       })),
       place: pin,
-      year: new Date().getUTCFullYear(),
+      year: SUN_YEAR,
     };
     // A sight on screen, in the map's own places and heights.
     const sightOnMap = (sight: SightAt) => (heightM: number) => {

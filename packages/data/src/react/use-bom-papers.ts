@@ -1,5 +1,5 @@
 'use client';
-import type { BomPaper, PaperFile } from '@raylinea/contracts';
+import type { BomPaper, DesignCount } from '@raylinea/contracts';
 import {
   type History,
   onPaperOf,
@@ -9,8 +9,8 @@ import {
 } from '@raylinea/domain';
 import { boughtOf } from '@raylinea/domain/studio-kernel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RequestCancelledError, RequestTimeoutError } from '../errors/errors';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
+import { fileOnceMade, LateError, stillAsked, yearWorkedOut } from './bom-paper-waits';
 import type {
   BomPaperFrom,
   BomPaperMoves,
@@ -27,10 +27,8 @@ import { readFailureOf } from './read';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue } from './studio-save-queue';
-import { MADE_FILE_LOOK_MS, MADE_FILE_LOOKS } from './use-made-file';
 
 class UnsavedError extends Error {}
-class LateError extends Error {}
 /** The list is another by now, or is being counted again. */
 class ListMovedOnError extends Error {}
 
@@ -109,51 +107,6 @@ function usePresses() {
   return { out, press, leave };
 }
 
-/** Nothing more is done for a press that was let go. */
-function stillAsked(signal: AbortSignal): void {
-  if (signal.aborted) throw new RequestCancelledError();
-}
-
-function waited(ms: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(resolve, ms);
-    signal.addEventListener('abort', () => {
-      clearTimeout(timer);
-      reject(new RequestCancelledError());
-    });
-  });
-}
-
-/** The api holds an ask while the file is made, longer than the device waits for an answer: it is not there yet. */
-function notYet(error: unknown): null {
-  if (error instanceof RequestTimeoutError) return null;
-  throw error;
-}
-
-/** Asked for until it is there: a PDF is printed some seconds after it is first asked for. */
-async function fileOnceMade(
-  read: (signal: AbortSignal) => Promise<PaperFile | null>,
-  signal: AbortSignal,
-): Promise<PaperFile> {
-  const wait = new AbortController();
-  const end = () => wait.abort();
-  const timer = setTimeout(end, MADE_FILE_LOOK_MS * MADE_FILE_LOOKS);
-  signal.addEventListener('abort', end);
-  try {
-    for (;;) {
-      const file = await read(wait.signal).catch(notYet);
-      if (file !== null) return file;
-      await waited(MADE_FILE_LOOK_MS, wait.signal);
-    }
-  } catch (error) {
-    stillAsked(signal);
-    throw wait.signal.aborted ? new LateError() : error;
-  } finally {
-    clearTimeout(timer);
-    signal.removeEventListener('abort', end);
-  }
-}
-
 /**
  * The BOM on paper: made by the server from the newest list there is, looked at, saved and sent. What is made is
  * handed on only while the list is still the one it is of.
@@ -171,6 +124,10 @@ export function useBomPapers(input: {
   readonly notes: BomPaperFrom['notes'];
   /** The list with every change made up to now. */
   readonly listNow: () => ShownBom | null;
+  /** What the design counts, before those changes; `null` before its count. */
+  readonly count: () => DesignCount | null;
+  /** What the design makes in a year is still worked out. */
+  readonly yearComing: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly rates: Pick<BomRateQueue, 'held' | 'settled'>;
   readonly queue: Pick<StudioSaveQueue, 'savedVersion'>;
@@ -206,15 +163,19 @@ export function useBomPapers(input: {
       bom: input.counting ? null : input.listNow(),
       ...{ kw: input.kw, notes: input.notes },
     }),
+    count: input.count,
+    yearComing: () => input.yearComing,
   });
 
   const make = async (ask: PaperAsk, hands: PaperHands, signal: AbortSignal) => {
     if (ask.withRates) await rates.settled();
+    await yearWorkedOut(now.yearComing, signal);
     const version = await input.queue.savedVersion();
     if (version === null) throw new UnsavedError();
     const of = standsNow(ask);
     const { bom: list, ...facts } = now.list();
-    if (list === null) throw new ListMovedOnError();
+    const counted = now.count();
+    if (list === null || counted === null) throw new ListMovedOnError();
     const { reader, size, withRates } = ask;
     const body = await hands.write({
       ...{ reader, size, withRates, ...facts, version },
@@ -222,7 +183,7 @@ export function useBomPapers(input: {
     });
     stillAsked(signal);
     try {
-      return { paper: await bomPaper.make(designId, body), of };
+      return { paper: await bomPaper.make(designId, { ...body, counted }), of };
     } catch (error) {
       // The next press is for the design as it is saved now.
       if (error instanceof DesignMovedOnError) await input.readAgain();

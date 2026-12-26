@@ -23,6 +23,9 @@ const PLAIN = {
   approved: /*i18n*/ { id: 'Approved' },
   notSigned: /*i18n*/ { id: 'Not signed' },
   sheet: /*i18n*/ { id: 'Sheet' },
+  /** The company's number for a design, on all its papers. */
+  job: /*i18n*/ { id: 'Job' },
+  version: /*i18n*/ { id: 'Version' },
   counted: /*i18n*/ { id: 'Counted from the 3D design.' },
   noRates: /*i18n*/ { id: 'No rates on this paper.' },
   madeWith: /*i18n*/ { id: 'Made with Raylinea' },
@@ -49,6 +52,7 @@ const PLAIN = {
 const WITH = {
   design: /*i18n*/ { id: 'Design {number}' },
   sheetOf: /*i18n*/ { id: '{sheet} of {count}' },
+  issued: /*i18n*/ { id: 'Design {number}, job {job}, version {version}' },
 } as const;
 
 type Cost = NonNullable<BomSumWire['cost']>;
@@ -80,6 +84,9 @@ export function bomPaperWords(t: T) {
       return t(crew ? TITLE.crewRates : TITLE.rates);
     },
     design: (number: number) => t(WITH.design, { number }),
+    /** "Design 1, job 0042, version 2"; a paper of before versions says its design alone. */
+    issued: ({ design: number, issue }: Pick<BomPaperContent, 'design' | 'issue'>) =>
+      t(issue ? WITH.issued : WITH.design, { number, ...issue }),
     sheetOf: (sheet: number, count: number) => t(WITH.sheetOf, { sheet, count }),
     /** "Kulkarni, 23.4 kW"; `size`: as it is printed. */
     projectOf: (project: string | null, size: string): TranslatedText =>

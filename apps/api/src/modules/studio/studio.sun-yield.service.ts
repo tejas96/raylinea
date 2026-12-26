@@ -77,19 +77,21 @@ export class StudioSunYieldService {
     tenantId: string,
     area: AreaRef | null,
     bestKwhPerKwp: number | null,
-  ): Promise<Pick<SunYieldWire, 'kwhPerKwp' | 'basis'>> {
+  ): Promise<Pick<SunYieldWire, 'kwhPerKwp' | 'basis' | 'months'>> {
     const filled =
       area === null ? null : await this.energy.yieldFor(await this.settings.packOf(tenantId), area);
     if (filled?.yieldPerKwp != null) {
       return {
         kwhPerKwp: toHundredth(this.energy.yearAfterLosses(filled.yieldPerKwp)),
         basis: filled.source?.kind === 'record' ? 'source' : 'built_in',
+        months: filled.yieldPerKwp.map(toHundredth),
       };
     }
-    if (bestKwhPerKwp === null) return { kwhPerKwp: null, basis: null };
+    if (bestKwhPerKwp === null) return { kwhPerKwp: null, basis: null, months: null };
     return {
       kwhPerKwp: toHundredth(this.energy.yearAfterLosses([bestKwhPerKwp])),
       basis: 'source',
+      months: null,
     };
   }
 

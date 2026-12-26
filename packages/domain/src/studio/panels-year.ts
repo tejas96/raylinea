@@ -43,3 +43,56 @@ export function panelsYearOf({ rows, kinds, worthsOf, kwhPerKwp }: YearAsk): Pan
   }
   return { count, kw, kwh: known ? kwh : null };
 }
+
+/** What a design's months are worked out from. */
+export interface MonthsAsk extends Pick<YearAsk, 'rows' | 'kinds'> {
+  /** The sun of a row in each month (`PlacedRowSun.months`); `undefined`: not worked out. */
+  readonly monthsOf: (row: string) => ArrayLike<number> | undefined;
+  /** The place's own year, month by month. */
+  readonly place: readonly number[];
+  /** The design's year, as it is shown. */
+  readonly kwh: number;
+}
+
+/**
+ * A design's year as its twelve months, in whole kWh that add up to it: the months of the place, each with the
+ * shade the panels have in it. A tilt counts the same in each month: its yield is known for the year alone.
+ * `null` while a row's sun is not worked out, or no month has any.
+ */
+export function yearMonthsOf({
+  rows,
+  kinds,
+  monthsOf,
+  place,
+  kwh,
+}: MonthsAsk): readonly number[] | null {
+  const watts = new Map(kinds.map((kind) => [kind.id, kind.spec.watt ?? 0]));
+  const weights = place.map(() => 0);
+  for (const row of rows) {
+    const suns = monthsOf(row.id);
+    if (suns === undefined) return null;
+    place.forEach((yielded, month) => {
+      weights[month] =
+        (weights[month] ?? 0) + yielded * (suns[month] ?? 0) * (watts.get(row.kind) ?? 0);
+    });
+  }
+  return sharedOut(kwh, weights);
+}
+
+/** A whole number shared out by weight in whole numbers that add up to it: what is left over goes to the largest rests. */
+function sharedOut(whole: number, weights: readonly number[]): readonly number[] | null {
+  const all = weights.reduce((sum, weight) => sum + weight, 0);
+  if (all <= 0) return null;
+  const parts = weights.map((weight, at) => {
+    const part = (whole * weight) / all;
+    return { at, floor: Math.floor(part), rest: part - Math.floor(part) };
+  });
+  const left = whole - parts.reduce((sum, { floor }) => sum + floor, 0);
+  const more = new Set(
+    [...parts]
+      .sort((a, b) => b.rest - a.rest || a.at - b.at)
+      .slice(0, left)
+      .map(({ at }) => at),
+  );
+  return parts.map(({ at, floor }) => floor + (more.has(at) ? 1 : 0));
+}

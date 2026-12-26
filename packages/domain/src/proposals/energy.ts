@@ -1,3 +1,4 @@
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { MonthlyFigures, PerformanceFields } from './field-set';
 
 /**
@@ -5,8 +6,6 @@ import type { MonthlyFigures, PerformanceFields } from './field-set';
  * is asked once per point for 1 kWp at ZERO system loss; the size and step 4's efficiency are
  * applied here, once, so losses are never taken twice. Energy, never money — a screen may read it.
  */
-
-export const MONTHS_PER_YEAR = 12;
 
 /** The system's kWh for each month: the person's own figures where they typed them, else the source's. */
 export function systemMonthlyKwh(

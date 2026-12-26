@@ -20,6 +20,7 @@ import {
   type RowStop,
   readyOfRow,
   type StudioDocument,
+  SUN_YEAR,
   walkedUnder,
 } from '@raylinea/domain';
 import {
@@ -68,10 +69,9 @@ export function useHandDesign(
   panel: PanelMarketFacts,
   pin: Coordinate | null,
 ): Omit<HandDesign, 'document'> | null {
-  const [year] = useState(() => new Date().getFullYear());
   return useMemo(
-    () => (pin === null ? null : { facts, panel, place: pin, year }),
-    [facts, panel, pin, year],
+    () => (pin === null ? null : { facts, panel, place: pin, year: SUN_YEAR }),
+    [facts, panel, pin],
   );
 }
 

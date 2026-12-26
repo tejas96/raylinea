@@ -193,15 +193,13 @@
   cursor: not-allowed;
 }
 
-/* Loading replaces the label with a spinner. */
+/* Loading replaces the label with a spinner, in the label's own colour. */
 .hg-button-spinner {
   width: var(--sp-4);
   height: var(--sp-4);
   border-radius: 50%;
-  /* biome-ignore lint/plugin/raw-white-css: on-accent — a knob or a mark on the accent or the dark fill */
-  border: 2px solid color-mix(in srgb, var(--text-inverse) 35%, transparent);
-  /* biome-ignore lint/plugin/raw-white-css: on-accent — a knob or a mark on the accent or the dark fill */
-  border-top-color: var(--text-inverse);
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
   display: inline-block;
   animation: hg-spin var(--amb-spin) linear infinite;
 }

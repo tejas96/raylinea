@@ -1,3 +1,4 @@
+import { MONTHS_PER_YEAR } from '@raylinea/domain';
 import { z } from 'zod';
 import { extensibleEnum } from '../common';
 
@@ -34,6 +35,11 @@ export const sunYieldSchema = z.object({
       kwhPerKwp: z.array(z.array(kwh)),
     })
     .nullable(),
+  /**
+   * The year of 1 kWp in its twelve months, January first, before losses: read against each other alone.
+   * `null` where only the year is known; not there from a server of before it.
+   */
+  months: z.array(kwh).length(MONTHS_PER_YEAR).nullable().optional(),
   asking: z.boolean(),
 });
 export type SunYieldWire = z.infer<typeof sunYieldSchema>;
