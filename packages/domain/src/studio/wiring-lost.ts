@@ -65,6 +65,19 @@ export function wiringLostOf(
   });
 }
 
+/** The design with those strings no more a person's own: they said yes to losing them, so nobody asks again. */
+export function stringsTakenBackOn(
+  document: StudioDocument,
+  strings: ReadonlySet<StringId>,
+): StudioDocument {
+  const { wiring } = document;
+  if (wiring === undefined || strings.size === 0) return document;
+  const given = wiring.strings.map(
+    (string): WiredString => (strings.has(string.id) ? { ...string, setBy: 'system' } : string),
+  );
+  return { ...document, wiring: { ...wiring, strings: given } };
+}
+
 /** How many rows a change takes away, where it does nothing else to the panels; 0 where it does. */
 export function rowsTakenOf(before: StudioDocument, after: StudioDocument): number {
   const was = new Map(before.panels?.rows.map((row) => [row.id, filledCells(row).length]));

@@ -43,6 +43,7 @@ import type { WiringLegs } from './wiring-legs';
 import { savedOf, wiringMoveActs } from './wiring-move-acts';
 import type { WiringActs } from './wiring-now';
 import { offerFootOf } from './wiring-offer-foot';
+import { useOwnGoing } from './wiring-offer-own';
 import { wiringOpenActs } from './wiring-open-acts';
 import { AIR_START } from './wiring-parts';
 import { backOf, inHandOf, panelsIn, restOf } from './wiring-rest-of';
@@ -135,13 +136,16 @@ function shownIn(
   const here = steps.step === 'wiring';
   const editable = may && !lidarOn;
   const wired = document?.wiring !== undefined;
+  const panelled = (document?.panels?.rows.length ?? 0) > 0;
   /** The step is in hand, and there are panels to wire: with none its parts open nothing. */
-  const wires = here && (document?.panels?.rows.length ?? 0) > 0;
+  const wires = here && panelled;
   const inHere = wires && !lidarOn;
   const offering = inHere && editable && (state.renewing || ((!wired || bare) && !state.declined));
   const plain = wired && BOXES_SHOW.has(steps.step);
   const shown = wired && steps.step === 'result';
-  return { here, editable, wired, plain, shown, wires, inHere, offering };
+  /** With no panels Wiring and Result show the bare house: a case on its wall wires nothing. */
+  const bareHouse = !panelled && (here || steps.step === 'result');
+  return { here, editable, wired, plain, shown, wires, inHere, offering, bareHouse };
 }
 
 /**
@@ -194,6 +198,7 @@ export function useStudioWiring(input: WiringInput): {
     ...{ units: input.units, editable, dragged: held !== null, battery, part },
   });
   useWiringIn3d(input, here, inHand.thing !== null);
+  const own = useOwnGoing(document, facts.fewer);
   const atFoot =
     over ??
     offerFootOf(offering, supply, {
@@ -203,6 +208,7 @@ export function useStudioWiring(input: WiringInput): {
       ...{ offGrid: facts.offGrid, alone: alone ? aloneViewOf(battery) : null },
       panels: panelsIn(facts.fewer ?? document),
       off: facts.fewer === null ? 0 : panelsIn(document) - panelsIn(facts.fewer),
+      own: own.goes,
     });
 
   const acts: WiringActs = {
@@ -213,10 +219,10 @@ export function useStudioWiring(input: WiringInput): {
     setHeld(null);
     move.letGo();
   };
-  const own = freeActs(acts, works?.read.free ?? [], facts.groundUnder);
+  const free = freeActs(acts, works?.read.free ?? [], facts.groundUnder);
   const { freeShare, ...steps } = wiringStepActs({
-    ...{ acts, document, fewer: facts.fewer, offering, share, supply, part },
-    ...{ foot: atFoot, top: foot, letGo },
+    ...{ acts, document, fewer: facts.fewer, given: own.given, offering, share, supply, part },
+    ...{ foot: atFoot, top: foot, letGo, works },
     laid,
     again: [facts.weatherAgain, modelsAgain, battery.again, part.again],
   });
@@ -256,7 +262,7 @@ export function useStudioWiring(input: WiringInput): {
     }),
     ...wiringBatteryActs({ ...acts, document, offering, foot, read: battery }),
     freePut: (how) =>
-      how === 'more' || how === 'bigger' || how === 'small' ? freeShare(how) : own[how](),
+      how === 'more' || how === 'bigger' || how === 'small' ? freeShare(how) : free[how](),
     ...{ ...input.leads, seen, useNews: news.use, passNews: news.pass, rest },
     back: () => {
       const way = backOf(state, foot, atFoot, input.leadsBack);
@@ -268,8 +274,8 @@ export function useStudioWiring(input: WiringInput): {
   });
   const drawn = useWiringDrawn({
     shades: facts.shades,
-    ...{ here: wires, shown, offering, works, foot, surfaces: facts.surfaces },
-    ...{ move, editable, document },
+    ...{ here: wires, shown, offering, foot, works: at.bareHouse ? null : works },
+    ...{ move, editable, document, surfaces: facts.surfaces },
     fewer: facts.fewer,
     tooFew: offering && offer.offered?.none?.why === 'too_few',
   });

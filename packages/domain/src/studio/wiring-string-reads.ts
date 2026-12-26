@@ -1,21 +1,31 @@
-import { endsOnBox, type StringOnLine, type WiredString } from './wiring';
-import { type StringSpan, worksAt } from './wiring-lengths';
-import { isSmall, mostOnLine, smallTakes, unitsUnder } from './wiring-lines';
+import type { PanelFacts } from './panels';
+import { endsOnBox, type FactPath, type StringOnLine, type WiredString } from './wiring';
+import { type InverterInput, panelShortAmpsOf, type StringSpan, worksAt } from './wiring-lengths';
+import {
+  isSmall,
+  mostOnLine,
+  type SmallFit,
+  smallFirst,
+  smallFitOf,
+  unitsUnder,
+} from './wiring-lines';
 import type { PanelAt } from './wiring-runs';
 import { SAME_WAY_DEG, turnBetween, type WiringSite, wayOfPanel } from './wiring-site';
-import { boxOf, inputFitOf, panelsOn, type WiringWork } from './wiring-work';
+import { boxOf, type InputFit, inputFitOf, panelsOn, type WiringWork } from './wiring-work';
 
 /**
  * One string of a wiring as a person reads it, or one line of small inverters: how long it
  * may be, and what is wrong with it.
  */
 
-/** What is wrong with a string, the worst first. Those before `two_ways` hold *Next*; the others only warn. */
-export const STRING_FAULTS = [
+/** What holds *Next*, the worst first. */
+const RED_FAULTS = [
   /** The inverter breaks on a cold dawn. */
   'breaks',
   /** More volts than the panel or the country allows. */
   'over_limit',
+  /** One string gives more in a short circuit than its input stands. */
+  'short_over',
   /** It stops on a hot day. */
   'stops',
   /** Panels of two models. */
@@ -28,21 +38,28 @@ export const STRING_FAULTS = [
   'line_full',
   /** A panel of it does not work on that small inverter. */
   'small_no_fit',
-  /** Panels that look, or tilt, two ways: the weaker side sets the string. */
-  'two_ways',
-  /** The strings on its input look, or tilt, another way than it does. */
-  'other_way',
+] as const;
+
+/** What only warns, the heaviest first. */
+const SOFT_FAULTS = [
   /** The inverter waits on a cold dawn. */
   'waits',
   /** The input takes less current than the panels give: a little power is lost at noon. */
   'clips',
+  /** Panels that look, or tilt, two ways: the weaker side sets the string. */
+  'two_ways',
+  /** The strings on its input look, or tilt, another way than it does. */
+  'other_way',
 ] as const;
-export type StringFault = (typeof STRING_FAULTS)[number];
 
-const RED: ReadonlySet<StringFault> = new Set(
-  STRING_FAULTS.slice(0, STRING_FAULTS.indexOf('two_ways')),
-);
-export const stringHolds = (fault: StringFault | null): boolean => fault !== null && RED.has(fault);
+/** What is wrong with a string, the worst first: the red ones, then those that only warn. */
+export const STRING_FAULTS = [...RED_FAULTS, ...SOFT_FAULTS] as const;
+export type StringFault = (typeof STRING_FAULTS)[number];
+export type RedStringFault = (typeof RED_FAULTS)[number];
+
+const RED: ReadonlySet<StringFault> = new Set(RED_FAULTS);
+export const stringHolds = (fault: StringFault | null): fault is RedStringFault =>
+  fault !== null && RED.has(fault);
 
 export interface LineRead {
   readonly units: number;
@@ -50,6 +67,17 @@ export interface LineRead {
   readonly most: number | null;
   /** What all of them give together, in kW. */
   readonly acKw: number;
+  /** The panel on it to look at first (`smallFirst`); `null` while a panel's datasheet does not say. */
+  readonly top: SmallFit | null;
+}
+
+export interface ShortOver {
+  readonly givesA: number;
+  readonly takesA: number;
+  /** The fact of the inverter's datasheet that says `takesA`. */
+  readonly limit: FactPath;
+  /** The inverter's datasheet gives no `takesA`: it is worked out. */
+  readonly guessed: boolean;
 }
 
 export interface StringRead {
@@ -66,6 +94,8 @@ export interface StringRead {
   readonly span: StringSpan | null;
   /** Of a line of small inverters: how many stand on it, and the most panels it takes. */
   readonly line: LineRead | null;
+  /** Where one string alone is too much for its input in a short circuit: what it gives, and what that takes. */
+  readonly short: ShortOver | null;
   /** The strings on its input by their numbers, its own with them. */
   readonly twins: readonly number[];
   readonly faults: readonly StringFault[];
@@ -101,42 +131,59 @@ function sameAll({ site }: WiringWork, panels: readonly PanelAt[]) {
   return { model, way };
 }
 
+type ReadOfString = Pick<StringRead, 'span' | 'line' | 'short' | 'faults'>;
+const UNREAD: ReadOfString = { span: null, line: null, short: null, faults: [] };
+
 /** A line of small inverters: each panel works alone, so only their number and their model count. */
 function lineOf(
   { site, wiring, rules }: WiringWork,
   { line }: StringOnLine,
   panels: readonly PanelAt[],
-): Pick<StringRead, 'span' | 'line' | 'faults'> {
+): ReadOfString {
   const spec = wiring.models.find(({ id }) => id === line)?.spec;
-  if (spec === undefined || !isSmall(spec)) return { span: null, line: null, faults: [] };
+  if (spec === undefined || !isSmall(spec)) return UNREAD;
   const most = mostOnLine(spec);
   const units = unitsUnder(spec, panels);
   // One of each model in each row: a long line is not weighed panel by panel.
   const unlike = [...new Map(panels.map((panel) => [panel.row, panel])).values()];
-  const fits = unlike.every((panel) => {
+  const fits = unlike.flatMap((panel) => {
     const [kind, row] = [site.kind(panel)?.spec, site.row(panel.row)];
-    return (
-      kind === undefined || row === undefined || smallTakes(spec, kind, row.hold, wiring.air, rules)
-    );
+    if (kind === undefined || row === undefined) return [];
+    return [smallFitOf(spec, kind, row.hold, wiring.air, rules)];
   });
+  const top = smallFirst(fits.flatMap((fit) => fit ?? []));
   const faults: StringFault[] = [];
   if (most !== null && panels.length > most) faults.push('line_full');
-  if (!fits) faults.push('small_no_fit');
+  if (fits.some((fit) => fit?.over !== null)) faults.push('small_no_fit');
   const acKw = ((spec.ratedAcW ?? 0) * units) / W_PER_KW;
-  return { span: null, line: { units, most, acKw }, faults };
+  return { ...UNREAD, line: { units, most, acKw, top }, faults };
 }
 const W_PER_KW = 1000;
+
+/** One string alone is too much for its input in a short circuit; `null` where one may stand there. */
+function shortOverOf(
+  { rules }: WiringWork,
+  fit: InputFit | null,
+  input: InverterInput | undefined,
+  kind: PanelFacts | undefined,
+): ShortOver | null {
+  // The fuse rule leaves one string at least, so no room at all is the short circuit's doing.
+  if (fit?.room !== 0 || input === undefined || kind === undefined) return null;
+  const givesA = panelShortAmpsOf(kind, rules);
+  const { shortCircuitA: takesA, limit, guessed } = input;
+  return givesA === null ? null : { givesA, takesA, limit, guessed };
+}
 
 /** What a string may be, and what is wrong with it. */
 export function stringFaultsOf(
   work: WiringWork,
   string: WiredString,
   twins: readonly WiredString[],
-): Pick<StringRead, 'span' | 'line' | 'faults'> {
+): ReadOfString {
   const panels = panelsOn(work, string);
   const [first] = panels;
   if (!endsOnBox(string.to)) return lineOf(work, string.to, panels);
-  if (first === undefined) return { span: null, line: null, faults: [] };
+  if (first === undefined) return UNREAD;
   const fit = inputFitOf(work, string.to, first);
   const input = boxOf(work, string.to.box)?.inputs[string.to.input];
   const kind = work.site.kind(first)?.spec;
@@ -147,19 +194,21 @@ export function stringFaultsOf(
   const amps = (at?.amps ?? kind?.impA ?? 0) * twins.length;
   const likes = twins.flatMap((twin) => panelsOn(work, twin).slice(0, 1));
   const beside = sameAll(work, [first, ...likes]);
+  const short = shortOverOf(work, fit, input, kind);
   const is: Record<StringFault, boolean> = {
     breaks: span !== null && count > span.breaks,
     over_limit: span !== null && count > span.never && count <= span.breaks,
+    short_over: short !== null,
     stops: span !== null && count < span.least,
     two_models: !same.model,
     unequal: !beside.model || twins.some((twin) => panelsOn(work, twin).length !== count),
-    input_full: fit !== null && twins.length > fit.room,
+    input_full: fit !== null && short === null && twins.length > fit.room,
     line_full: false,
     small_no_fit: false,
     two_ways: same.model && !same.way,
     other_way: same.model && same.way && !beside.way,
     waits: span !== null && count > span.most && count <= span.never,
-    clips: input !== undefined && amps > input.maxA * CLIPS_FROM,
+    clips: input !== undefined && short === null && amps > input.maxA * CLIPS_FROM,
   };
-  return { span, line: null, faults: STRING_FAULTS.filter((fault) => is[fault]) };
+  return { span, line: null, short, faults: STRING_FAULTS.filter((fault) => is[fault]) };
 }

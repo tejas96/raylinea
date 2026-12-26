@@ -10,7 +10,7 @@ import { ResultFirstNote } from './StudioResultNote';
 interface BarFacts {
   readonly studio: Pick<
     SteadyStudio,
-    'result' | 'measure' | 'canUndo' | 'canRedo' | 'editing' | 'moves'
+    'result' | 'measure' | 'canUndo' | 'canRedo' | 'editing' | 'moves' | 'units'
   >;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
@@ -89,7 +89,9 @@ export function StudioResultBar(facts: BarFacts) {
     <span className="hg-result">
       {phone ? <PhoneTools {...{ studio, words }} /> : null}
       <span className="hg-studio-glass hg-result-card">
-        {note === null ? null : <ResultFirstNote {...{ note, words, moves }} />}
+        {note === null ? null : (
+          <ResultFirstNote {...{ note, words, moves }} units={studio.units} />
+        )}
         <span className="hg-result-row">
           <DesignFigures size={size} words={words} />
           <span className="hg-result-acts">

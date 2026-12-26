@@ -1,5 +1,6 @@
 import type { BomLeft, CountedStep, StepInHand } from '@raylinea/domain';
 import type { BomHeld, BomMoves } from './bom-screen-view';
+import type { FaultShown } from './wiring-parts-shown';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
@@ -33,6 +34,12 @@ export type ResultNote =
   | { readonly kind: 'to_check'; readonly step: 'structure'; readonly count: number }
   /** The Wiring step holds its way on for these. */
   | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
+  /** The warnings of the site that a person went past in the Wiring step: over the load, the meter, the phases. */
+  | {
+      readonly kind: 'site';
+      readonly step: 'wiring';
+      readonly faults: readonly [FaultShown, ...FaultShown[]];
+    }
   | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
   /** `also`: neither of the two is done, said in one line. */
   | { readonly kind: 'not_done'; readonly step: CountedStep; readonly also?: CountedStep }

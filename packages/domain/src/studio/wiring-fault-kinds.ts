@@ -1,6 +1,7 @@
+import type { FactPath } from './wiring';
 import type { BoxId, CableName } from './wiring-ids';
 import type { NoPlace } from './wiring-place-read';
-import { type StringFault, stringHolds } from './wiring-string-reads';
+import { type ShortOver, type StringFault, stringHolds } from './wiring-string-reads';
 
 /**
  * What can be wrong with a wiring, the worst first. A red one holds *Next*: it breaks
@@ -31,6 +32,7 @@ export type WiringFault =
       readonly fault: StringFault;
       readonly panels: number;
       readonly volts: { readonly coldV: number; readonly hotV: number } | null;
+      readonly short: ShortOver | null;
     }
   /** Its wall or its roof is gone. */
   | { readonly kind: 'gone'; readonly box: number; readonly from: 'wall' | 'roof' }
@@ -93,7 +95,12 @@ export type WiringFault =
       readonly lessPercent: number;
     }
   /** A number of its datasheet is missing, and one is guessed. */
-  | { readonly kind: 'guessed'; readonly box: number; readonly amps: number }
+  | {
+      readonly kind: 'guessed';
+      readonly box: number;
+      readonly amps: number;
+      readonly limit: FactPath;
+    }
   | { readonly kind: 'phase_gap'; readonly kw: number }
   /** More than a 1-phase meter takes. */
   | { readonly kind: 'one_phase_meter'; readonly kw: number; readonly underKw: number }

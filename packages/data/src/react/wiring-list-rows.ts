@@ -1,10 +1,10 @@
-import { wiringChecksOf } from '@raylinea/domain';
+import { type WiringCheck, wiringChecksOf } from '@raylinea/domain';
 import type { WiringFacts } from './use-wiring-facts';
 import type { WiringWorks } from './use-wiring-works';
+import type { CheckRow, ChecksView } from './wiring-checks-shown';
 import { faultsShown } from './wiring-fault-shown';
 import { footOpens } from './wiring-foot-of';
 import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
-import type { CheckRow } from './wiring-screen-view';
 
 /** What the lists of the step are read from. */
 interface ListFrom {
@@ -25,6 +25,21 @@ export function faultRowsOf({ works, stands, editable }: ListFrom) {
   return { faults, count: works.wiring.boxes.length };
 }
 
+/** Amber where a person must look at it, though nothing holds the way on. */
+function toneOf(check: WiringCheck): CheckRow['tone'] {
+  switch (check.kind) {
+    case 'cold':
+      return check.ours === null ? null : 'amber';
+    case 'input':
+    case 'small':
+      return check.over === null ? null : 'amber';
+    case 'battery_cable':
+      return check.askPort ? 'amber' : null;
+    default:
+      return null;
+  }
+}
+
 /** Every number an engineer looks at, with where a press on it leads. */
 export function checkRowsOf({ works, facts, stands, editable }: ListFrom): readonly CheckRow[] {
   const { document, wiring, read, worked, cables } = works;
@@ -34,9 +49,18 @@ export function checkRowsOf({ works, facts, stands, editable }: ListFrom): reado
     made: cables === null || worked === null ? null : { cables, worked },
   }).map((check): CheckRow => {
     const leads = footOfCheck(check, works);
-    const tone = check.kind === 'cold' && check.ours !== null ? 'amber' : null;
-    return { check, tone, leads: leads !== null && footOpens(leads, { stands, editable }) };
+    return {
+      check,
+      tone: toneOf(check),
+      leads: leads !== null && footOpens(leads, { stands, editable }),
+    };
   });
+}
+
+/** Whether the lines on the cables and what guards them are still worked out, or could not be. */
+export function waitsOf({ works }: ListFrom): ChecksView['waits'] {
+  if (works.failed) return 'failed';
+  return works.worked === null ? 'coming' : null;
 }
 
 /**

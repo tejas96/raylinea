@@ -31,8 +31,10 @@ export interface RemoveView {
 export interface RenewView {
   /** The strings they made or changed. */
   readonly strings: readonly StringChip[];
-  /** Those of them that may stay: not one whose inverter goes, and none in an offer with fewer panels. */
+  /** Those of them that may stay; none where all is made new. */
   readonly stay: readonly StringChip[];
+  /** Why the others do not: they do not work as they are, or their inverter goes. */
+  readonly lost: 'red' | 'box';
   /** The batteries that go with their inverters: where those strings stay, and where all is made new. */
   readonly batteries: { readonly keep: BatteriesGo; readonly all: BatteriesGo };
 }
@@ -74,6 +76,8 @@ export interface FreeView {
   readonly all: number;
   /** The nearest string that takes them; `moreM` the cable that adds, `null` where that is little or not known. */
   readonly join: (StringChip & { readonly moreM: number | null }) | null;
+  /** An inverter that stands with no string, and how many of them go on it. */
+  readonly empty: { readonly nth: number; readonly panels: number } | null;
   /** What *Take it away* leaves. */
   readonly stay: number;
   readonly stayKw: number;
@@ -83,7 +87,7 @@ export interface FreeView {
   /** A small inverter that works with every one of them, by its key. */
   readonly small: string | null;
   readonly working: boolean;
-  /** What its first way costs could not be worked out: the cable of *Join it*, else one inverter more. */
+  /** The cable of *Join it* could not be worked out, or, where nothing that stands takes them all, one inverter more. */
   readonly failed: boolean;
 }
 

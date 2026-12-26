@@ -14,8 +14,12 @@ export const marketNamesOf = ({ wiring }: FormatPack, language: UiLanguage): Mar
   powerCompany: packLabel(wiring.powerCompany.name, language),
 });
 
-/** The two kinds of breaker, as the trade writes them in every language. */
-export const BREAKER_NAME: Readonly<Record<BreakerKind, string>> = { mcb: 'MCB', mccb: 'MCCB' };
+/** The kinds of breaker, as the trade writes them in every language. */
+export const BREAKER_NAME: Readonly<Record<BreakerKind, string>> = {
+  mcb: 'MCB',
+  mccb: 'MCCB',
+  acb: 'ACB',
+};
 
 /**
  * How the Wiring step's lines get their figures: the page hands one of these, made from the

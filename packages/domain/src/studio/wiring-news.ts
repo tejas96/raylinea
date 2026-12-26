@@ -1,5 +1,11 @@
 import type { StudioDocument } from './document';
-import { endsOnBox, type InverterModel, type StudioWiring, type WiringAir } from './wiring';
+import {
+  endsOnBox,
+  type InverterFacts,
+  type InverterModel,
+  type StudioWiring,
+  type WiringAir,
+} from './wiring';
 import { factOf, factSet } from './wiring-facts-edit';
 import type { WiringRules } from './wiring-lengths';
 import { wiringRecut } from './wiring-rejoin';
@@ -38,14 +44,17 @@ function airNow({ air }: StudioWiring, now: WiringAir | null): WiringAir | null 
 const movedC = (was: number, now: number): number | null =>
   Math.abs(now - was) >= DEGREES_MOVED ? now : null;
 
+/** The datasheet of a model that stands, with the numbers a person filled in for it here. */
+export const sheetFilled = (
+  sheet: InverterFacts,
+  { spec, filledIn }: Pick<InverterModel, 'spec' | 'filledIn'>,
+): InverterFacts => filledIn.reduce((made, path) => factSet(made, path, factOf(spec, path)), sheet);
+
 /** A model with the datasheet's numbers of now, what a person filled in here kept; `null` where they are the same. */
 function modelNow(model: InverterModel, { sheets }: WiringNow): InverterModel | null {
   const sheet = model.item === null ? undefined : sheets.get(model.item);
   if (sheet === undefined) return null;
-  const spec = model.filledIn.reduce(
-    (made, path) => factSet(made, path, factOf(model.spec, path)),
-    sheet,
-  );
+  const spec = sheetFilled(sheet, model);
   const [is, was] = [spec, model.spec].map((facts) => new Map(Object.entries(facts)));
   // A fact that the copy does not have at all came to the catalog later: nothing a person sees is new.
   const other = [...(was ?? [])].some(

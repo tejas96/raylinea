@@ -13,7 +13,7 @@ import {
 import type { CompanyCase } from './cables';
 import { breakerKindOf } from './wiring-cable-size';
 import { phasesOn, polesOf } from './wiring-checks-feeds';
-import { companyCasesOf, surgeInside } from './wiring-guards';
+import { acSurgeWaysOf, companyCasesOf, leakGuardOf, surgeInside } from './wiring-guards';
 import type { SourceId } from './wiring-ids';
 import { linesOf } from './wiring-lines';
 import { surgeAskedOf } from './wiring-protect';
@@ -118,7 +118,6 @@ function breakersOf(parts: readonly Phased[], { facts }: WiredAsk): readonly Bom
 function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted[] {
   const { boards, mains } = ask.cables.stands;
   const surge = surgeAskedOf(ask.worked);
-  const leakMa = ask.facts.leakSwitch?.mA ?? null;
   const leaves = (cable: string) =>
     breakersOf(
       parts.filter(({ part }) => part.cable === cable),
@@ -126,11 +125,15 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
     );
   const board = (
     part: 'acdb' | 'main_acdb',
+    from: readonly SourceId[],
     breakers: Acdb['breakers'],
     out: Acdb['out'],
   ): Counted => ({
     ...{ group: 'ac', part, name: partNamed(part), amount: 1 },
-    spec: { kind: 'acdb', breakers, out, leakMa, surge },
+    spec: {
+      ...{ kind: 'acdb', breakers, out, surge },
+      leak: leakGuardOf(ask.wiring, ask.facts, from),
+    },
   });
   const into = (goes: GridPart['goes'], from: readonly SourceId[]) =>
     parts.filter(({ part }) => part.goes === goes && part.from.every((id) => from.includes(id)));
@@ -139,11 +142,12 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
       const fed = into('to_board', from);
       const out = leaves(mains.length === 0 ? 'meter' : cable)[0] ?? null;
       // The breaker of one inverter alone is the board's own: its power leaves by no second one.
-      return board('acdb', breakersOf(fed, ask), fed.length > 1 ? out : null);
+      return board('acdb', from, breakersOf(fed, ask), fed.length > 1 ? out : null);
     }),
     ...mains.map((_, nth) => {
       const from = boards.filter(({ main }) => main === nth).flatMap((each) => each.from);
-      return board('main_acdb', breakersOf(into('to_main', from), ask), leaves('meter')[0] ?? null);
+      const fed = breakersOf(into('to_main', from), ask);
+      return board('main_acdb', from, fed, leaves('meter')[0] ?? null);
     }),
   ];
 }
@@ -154,14 +158,14 @@ function boardsBought(ask: WiredAsk, parts: readonly Phased[]): readonly Counted
  */
 function surgeBought({ read, worked, facts, wiring }: WiredAsk): readonly Counted[] {
   const past = ({ metres }: GridPart) => metres / SPARE_TIMES > facts.surge.bothEndsPastM;
-  const both = new Set(worked.boxes.flatMap(({ box, surgeAcBoth }) => (surgeAcBoth ? box : [])));
+  const { far } = acSurgeWaysOf(wiring, worked, facts);
   const surge = surgeAskedOf(worked);
   const farMeter =
-    both.size > 0 &&
+    far.size > 0 &&
     wiring.grid !== 'none' &&
     worked.grid.some((part) => part.goes === 'to_meter' && past(part));
   const beside = read.boxes.filter(({ box, spec }) => {
-    if (!both.has(box.id) || surgeInside(spec?.surgeAc, surge)) return false;
+    if (!far.has(box.id) || surgeInside(spec?.surgeAc, surge)) return false;
     const toBoard = worked.grid.find(
       (part) => part.goes === 'to_board' && part.from.includes(box.id),
     );

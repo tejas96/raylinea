@@ -26,6 +26,7 @@ import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { useWiringFigures } from '../hooks/use-wiring-figures';
 import { keptOf, lensUpOf, standOf } from './steel-marks-lines';
 import { type MarkMeasure, markMeasureOf } from './steel-marks-say';
+import { hidesFrom } from './wiring-facing';
 import type { WiringMarksHandle } from './wiring-marks-handle';
 import { wiringMarkAct, wiringMarkGlyph, wiringMarkSay } from './wiring-marks-say';
 
@@ -77,7 +78,10 @@ export function StudioWiringMarks({
   desktop,
 }: {
   handle: RefObject<WiringMarksHandle | null>;
-  studio: Pick<StudioScreen, 'wiring' | 'wiringDrawn' | 'panelsDrawn' | 'units' | 'view'>;
+  studio: Pick<
+    StudioScreen,
+    'wiring' | 'wiringDrawn' | 'panelsDrawn' | 'units' | 'view' | 'shown' | 'scene'
+  >;
   words: StudioCanvasWords;
   /** The room the bars and the tools take over the map. */
   free: ChromeRoom;
@@ -111,9 +115,10 @@ export function StudioWiringMarks({
     measure.current = markMeasureOf(layer.current, measure.current);
     const { widthOf, tall } = measure.current;
     const { position: eye } = pose;
+    const from = { east: eye.x, north: -eye.z, up: eye.y };
     const view = {
       ...{ w: size.width, h: size.height, keep: kept, tagH: tall ?? TAG_PX },
-      eye: { east: eye.x, north: -eye.z, up: eye.y },
+      ...{ eye: from, hides: hidesFrom(studio, from) },
       focalPx: (lensUpOf(pose) * size.height) / 2,
       screenOf: screenAt(screen),
     };

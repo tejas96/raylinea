@@ -154,11 +154,14 @@ export function thicker(list: CableList, pick: CablePick, besideMost: number): C
 export const breakerOf = ({ times, sizesA }: BreakerRule, amps: number): number | null =>
   sizesA.find((size) => size + HAIR >= amps * times) ?? null;
 
-/** A miniature breaker (MCB), or one in a moulded case (MCCB). */
-export type BreakerKind = 'mcb' | 'mccb';
-export const breakerKindOf = (
-  { smallToA }: Pick<BreakerRule, 'smallToA'>,
+/** A miniature breaker (MCB), one in a moulded case (MCCB), or past those one that opens in air (ACB). */
+export type BreakerKind = 'mcb' | 'mccb' | 'acb';
+export function breakerKindOf(
+  { smallToA, mouldedToA }: Pick<BreakerRule, 'smallToA' | 'mouldedToA'>,
   amps: number,
-): BreakerKind => (amps <= smallToA + HAIR ? 'mcb' : 'mccb');
+): BreakerKind {
+  if (amps <= smallToA + HAIR) return 'mcb';
+  return amps <= mouldedToA + HAIR ? 'mccb' : 'acb';
+}
 
 export const percentPerOhm = (amps: number, volts: number): number => (amps * PERCENT) / volts;

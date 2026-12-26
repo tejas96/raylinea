@@ -1,6 +1,8 @@
 import {
+  type FaultTone,
   linesBeside,
   type RenewFor,
+  type StringFault,
   type StringId,
   type StringRead,
   type StudioWiring,
@@ -15,8 +17,8 @@ import type { FaultShown, StringChip, StringWhere } from './wiring-parts-shown';
 import type { WiringBarView } from './wiring-screen-view';
 
 /** The metres of all string cables, plus and minus; `null` until they are first worked out. */
-const metresOf = ({ cables }: WiringWorks): number | null =>
-  cables === null ? null : cables.strings.reduce((sum, { metres }) => sum + metres, 0);
+const metresOf = ({ cables, older }: WiringWorks): number | null =>
+  cables === null || older ? null : cables.strings.reduce((sum, { metres }) => sum + metres, 0);
 
 /** The small inverters of a wiring with their lines; `null` with none. */
 function smallIn({ read }: WiringWorks): WiringBarView['small'] {
@@ -48,9 +50,12 @@ export function wiringBarOf(works: WiringWorks): WiringBarView {
   };
 }
 
+export const toneOfString = (fault: StringFault): FaultTone =>
+  stringHolds(fault) ? 'red' : 'amber';
+
 export function chipOf({ string, nth, panels, faults }: StringRead): StringChip {
   const [fault = null] = faults;
-  const tone = fault === null ? null : stringHolds(fault) ? 'red' : 'amber';
+  const tone = fault === null ? null : toneOfString(fault);
   return { id: string.id, nth, panels: panels.length, fault, tone };
 }
 
@@ -79,7 +84,7 @@ export function handTaken(wiring: StudioWiring | null, then: RenewFor): readonly
     setBy === 'person' && !beside.has(id) ? [id] : [],
   );
 }
-const ANEW: ReadonlySet<RenewFor['to']> = new Set(['offer', 'fewer', 'small']);
+const ANEW: ReadonlySet<RenewFor['to']> = new Set(['offer', 'small']);
 
 /** The worst fault that names an inverter, by its number. */
 export function faultOfBox(faults: readonly WiringFault[], nth: number): FaultShown | null {

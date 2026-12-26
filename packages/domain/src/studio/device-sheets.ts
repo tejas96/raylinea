@@ -19,6 +19,10 @@ export type InverterSort = (typeof INVERTER_SORTS)[number];
 /** The surge part inside a box: type 1+2 also takes a part of a lightning strike. */
 export const SURGE_TYPES = ['type_1_2', 'type_2', 'type_3', 'none'] as const;
 export type SurgeType = (typeof SURGE_TYPES)[number];
+/** What opens on a leak to earth: an RCCB, or past the largest of those a relay that an engineer sets. */
+export const LEAK_GUARDS = ['rccb', 'relay'] as const;
+export type LeakGuard = (typeof LEAK_GUARDS)[number];
+
 /** The type of SPD that a design asks for: an LA on a roof brings the strike itself down beside the cables. */
 export type SurgeAsked = Extract<SurgeType, 'type_1_2' | 'type_2'>;
 

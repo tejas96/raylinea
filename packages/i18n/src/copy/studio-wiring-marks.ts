@@ -26,7 +26,12 @@ const MARK = {
   backup: /*i18n*/ { id: 'Changeover switch' },
   combiner: /*i18n*/ { id: 'Combiner box (SCB)' },
   looks: /*i18n*/ { id: '{string}. It needs a look' },
-  inside: /*i18n*/ { id: '{inverter} goes inside' },
+  inside: /*i18n*/ {
+    id: '{count, plural, one {{inverter} goes inside} other {{inverter} go inside}}',
+  },
+  insideSome: /*i18n*/ {
+    id: '{count, plural, one {{inverter}, # goes inside} other {{inverter}, # go inside}}',
+  },
   inverters: /*i18n*/ { id: '{count, plural, one {# inverter} other {# inverters}}' },
   sun: /*i18n*/ { id: '{count, number} h' },
   open: /*i18n*/ { id: 'Open {inverter}' },
@@ -50,7 +55,9 @@ export function studioWiringMarksWords(t: T) {
     openFree: (count: number) => t(MARK.free, { count }),
     thing: (what: keyof typeof THING, guess: boolean, say: WiringFigures) =>
       t(guess ? MARK.guess : THING[what], { box: say.names.acBox }),
-    inside: (inverter: string) => t(MARK.inside, { inverter }),
+    /** `count` of them go inside; `all`: how many the tag stands for. */
+    inside: (inverter: string, all: number, count: number) =>
+      t(count < all ? MARK.insideSome : MARK.inside, { inverter, count }),
     inverters: (count: number) => t(MARK.inverters, { count }),
     /** "2 × 10 kW": inverters of one size whose tags would touch. */
     many: (count: number, kw: string): TranslatedText => assembled(`${count} × ${kw}`),

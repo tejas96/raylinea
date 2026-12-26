@@ -1,5 +1,10 @@
 'use client';
-import type { StudioWiring, WiringFoot, WiringStepState } from '@raylinea/domain';
+import {
+  emptyFilled,
+  type StudioWiring,
+  type WiringFoot,
+  type WiringStepState,
+} from '@raylinea/domain';
 import type { WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelGround } from './use-panel-design';
@@ -61,7 +66,7 @@ function useFootAsks(input: {
 export function useWiringFoot(
   input: Omit<
     PartsFrom,
-    'works' | 'choices' | 'choicesFailed' | 'shared' | 'joined' | 'before' | 'under'
+    'works' | 'choices' | 'choicesFailed' | 'shared' | 'joined' | 'empty' | 'before' | 'under'
   > & {
     readonly foot: WiringFoot | null;
     readonly works: WiringWorks | null;
@@ -81,6 +86,13 @@ export function useWiringFoot(
     ...{ works: foot?.kind === 'free' ? works : null, on: facts.on, legs, ground },
     tries: state.tries,
   });
+  // Looked for once: on a big site that takes a while.
+  const empty = useMemo(() => {
+    if (foot?.kind !== 'free' || works === null || facts.on === null) return null;
+    const { document, wiring: now, read } = works;
+    const filled = emptyFilled(document, now, read.free, facts.on.rules);
+    return filled && { nth: filled.nth, panels: filled.panels };
+  }, [foot?.kind, works, facts.on]);
   // The wiring as the string's card or *Move* opened.
   const compares = wiring !== null && (foot?.kind === 'string' || foot?.kind === 'move');
   const [opened, setOpened] = useState<{
@@ -92,7 +104,7 @@ export function useWiringFoot(
   }
   if (foot === null) return null;
   return wiringPartOf(foot, {
-    ...{ ...rest, works, facts, shared, joined, before: opened?.wiring ?? null },
+    ...{ ...rest, works, facts, shared, joined, empty, before: opened?.wiring ?? null },
     choices: choices.answer,
     choicesFailed: choices.failed || facts.modelsAgain !== null,
     under: state.feet.at(-2)?.kind ?? null,

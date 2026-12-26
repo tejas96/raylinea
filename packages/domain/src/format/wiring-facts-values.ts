@@ -151,6 +151,7 @@ export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
       1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300,
     ],
     smallToA: 63,
+    mouldedToA: 1600,
     switchPastM: 3,
     source: OURS,
   },
@@ -208,8 +209,15 @@ export const IN_WIRING_FACTS: WiringMarketFacts = {
   },
   shutOff: { eachPanel: false, source: 'India asks for none.' },
   loss: { dcPercent: 2, acPercent: 2, batteryPercent: 1, source: MNRE_DRAFT },
-  breaker: { ...WIRING_FACTS_DEFAULT.breaker, source: MNRE_DRAFT },
-  leakSwitch: { mA: 100, source: OURS },
+  breaker: {
+    ...WIRING_FACTS_DEFAULT.breaker,
+    source: `${MNRE_DRAFT} The largest MCCB, 1,600 A, is our own. An engineer confirms.`,
+  },
+  leakSwitch: {
+    mA: 100,
+    source:
+      'MNRE, PM Surya Ghar guidelines, Annexure 3, 7.9: only where the inverter has none inside. The 100 mA is our own. An engineer confirms.',
+  },
   earth: {
     pits: 3,
     mostOhm: 5,

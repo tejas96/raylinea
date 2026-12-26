@@ -1,5 +1,5 @@
 import type { StudioScreen } from '@raylinea/data/react';
-import type { GroundPoint } from '@raylinea/domain';
+import type { GroundPoint, ModelPoint } from '@raylinea/domain';
 import { MathUtils } from 'three';
 import type { Facing } from './camera-poses';
 
@@ -56,11 +56,22 @@ function facedOf({ wiringDrawn: { boxes, things }, document }: StudioScreen): Fa
 /** The bearing of that thing. */
 export const faceOf = (studio: StudioScreen): number | null => facedOf(studio)?.faceDeg ?? null;
 
-/** Whether the house itself stands between a thing and a person who looks from this side: it hangs in a notch. */
-function isHidden({ shown, scene }: StudioScreen, at: Faced, { turn, tilt }: Facing): boolean {
-  if (turn === null) return false;
-  // One metre towards the person, and how much higher their look passes there.
-  const [east, north, rise] = [Math.sin(turn), -Math.cos(turn), 1 / Math.tan(tilt)];
+/** The roofs of the house as they stand, and how high each is. */
+type Standing = Pick<StudioScreen, 'shown' | 'scene'>;
+
+/** One metre level towards the person, and how much higher their look passes there. */
+interface Look {
+  readonly east: number;
+  readonly north: number;
+  readonly rise: number;
+}
+
+/** Whether the house itself stands between a point on a wall and a person who looks from this side. */
+function standsBefore(
+  { shown, scene }: Standing,
+  at: ModelPoint,
+  { east, north, rise }: Look,
+): boolean {
   return (shown?.roofs ?? []).some(({ corners }, roof) =>
     corners.some((from, i) => {
       const to = corners[(i + 1) % corners.length] ?? from;
@@ -73,6 +84,25 @@ function isHidden({ shown, scene }: StudioScreen, at: Faced, { turn, tilt }: Fac
       return at.up + far * rise < (scene.levels[roof]?.topM ?? 0);
     }),
   );
+}
+
+/** The same for a thing and the side it would be framed from: it hangs in a notch. */
+const isHidden = (studio: StudioScreen, at: ModelPoint, { turn, tilt }: Facing): boolean =>
+  turn !== null &&
+  standsBefore(studio, at, {
+    ...{ east: Math.sin(turn), north: -Math.cos(turn) },
+    rise: 1 / Math.tan(tilt),
+  });
+
+/** The same for the eye as it stands now; seen from right above, no wall hides another. */
+export function hidesFrom(house: Standing, eye: ModelPoint) {
+  return (at: ModelPoint): boolean => {
+    const [east, north] = [eye.east - at.east, eye.north - at.north];
+    const level = Math.hypot(east, north);
+    if (level < ON_WALL_M) return false;
+    const rise = (eye.up - at.up) / level;
+    return standsBefore(house, at, { east: east / level, north: north / level, rise });
+  };
 }
 
 /** Whether the house hides what it was framed for from a person who looks from this side. */

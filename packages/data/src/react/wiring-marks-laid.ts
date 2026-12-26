@@ -24,6 +24,8 @@ export interface WiringMarksScreen {
   readonly focalPx: number;
   /** A tag's height, as the page draws it. */
   readonly tagH: number;
+  /** Whether the house stands between the eye and a point on a wall. */
+  readonly hides: (at: ModelPoint) => boolean;
   /** Where a point of the house falls; `null` behind the eye. */
   readonly screenOf: (at: ModelPoint) => ScreenPoint | null;
 }
@@ -85,10 +87,12 @@ const isInside = ({ x, y, w, h }: ScreenBox, screen: WiringMarksScreen): boolean
 const isOpen = (box: ScreenBox, screen: WiringMarksScreen): boolean =>
   isInside(box, screen) && !screen.keep.some((each) => boxesMeet(box, each, GAP_PX));
 
-/** Seen from here at all: before its wall, and near enough for a name that shows from near. */
-function isSeen({ out, at, nearM }: WiringMark, { eye, focalPx }: WiringMarksScreen): boolean {
+/** Seen from here at all: before its wall, with no other wall before that, and near enough for a name that shows from near. */
+function isSeen({ out, at, nearM }: WiringMark, screen: WiringMarksScreen): boolean {
+  const { eye, focalPx, hides } = screen;
   const way = { east: eye.east - at.east, north: eye.north - at.north, up: eye.up - at.up };
   if (out !== null && way.east * out.east + way.north * out.north <= 0) return false;
+  if (out !== null && hides(at)) return false;
   if (nearM === null) return true;
   return (nearM * focalPx) / Math.max(1, Math.hypot(way.east, way.north, way.up)) >= NEAR_PX;
 }

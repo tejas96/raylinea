@@ -24,6 +24,8 @@ const STRING = {
   more: /*i18n*/ { id: 'One panel more' },
   ends: /*i18n*/ { id: 'Swap ends' },
   endsAt: /*i18n*/ { id: 'Plus at panel {plus}, minus at panel {minus}' },
+  otherInverter: /*i18n*/ { id: 'Another inverter' },
+  typeNumber: /*i18n*/ { id: 'Type the real number' },
 } as const;
 
 const WRONG = {
@@ -83,6 +85,10 @@ const FREE = {
   join: /*i18n*/ { id: 'Join it' },
   joinTo: /*i18n*/ { id: 'It joins string {nth}' },
   joinFar: /*i18n*/ { id: 'It joins string {nth}, with {length} more cable' },
+  empty: /*i18n*/ { id: 'Use inverter {nth}' },
+  emptyWhy: /*i18n*/ {
+    id: '{count, plural, one {It is empty. # panel goes on it} other {It is empty. # panels go on it}}',
+  },
   more: /*i18n*/ { id: 'One more inverter' },
   moreWhy: /*i18n*/ {
     id: '{panels, plural, one {{count, number} then. The # panel makes power} other {{count, number} then. All # panels make power}}',
@@ -175,6 +181,9 @@ export function studioWiringStringsWords(t: T) {
     less: t(STRING.less),
     more: t(STRING.more),
     swapEnds: t(STRING.ends),
+    otherInverter: t(STRING.otherInverter),
+    /** The inverter's limit is only guessed: its datasheet says the real one. */
+    typeNumber: t(STRING.typeNumber),
     endsAt: (ends: { readonly plus: number; readonly minus: number }) => t(STRING.endsAt, ends),
     wrong: {
       /** More volts than something on its way takes; `stop` says of what. */
@@ -221,6 +230,8 @@ export function studioWiringStringsWords(t: T) {
       /** `length`: how much more cable it takes, where that is a lot. */
       joinTo: (nth: number, length: string | null) =>
         length === null ? t(FREE.joinTo, { nth }) : t(FREE.joinFar, { nth, length }),
+      empty: (nth: number) => t(FREE.empty, { nth }),
+      emptyWhy: (count: number) => t(FREE.emptyWhy, { count }),
       more: t(FREE.more),
       /** `count` inverters then. */
       moreWhy: (count: number, all: number) => t(FREE.moreWhy, { count, panels: all }),

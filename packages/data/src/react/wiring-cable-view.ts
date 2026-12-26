@@ -2,6 +2,7 @@ import {
   type CableName,
   type CableNamed,
   cableNamed,
+  type StringId,
   stringCableOptions,
   type WiringRules,
 } from '@raylinea/domain';
@@ -15,44 +16,76 @@ function goesTo({ of }: CableNamed): CableCardView['to'] {
   return of === 'combiner' ? 'inverter' : 'board';
 }
 
+/** What its card shows of a cable itself; what a hand did to it comes from the wiring. */
+type CableItself = Omit<CableCardView, 'cable' | 'bent' | 'sized'>;
+type Known = Pick<WiringWorks, 'cables' | 'worked'>;
+
+/** The cables on the screen are of other strings: this one's are still worked out. */
+const NOT_YET: Known = { cables: null, worked: null };
+
+/** The cable of a string, with the sizes there are; `null` for a string that is gone. */
+function ofString(
+  { read }: WiringWorks,
+  { cables, worked }: Known,
+  id: StringId,
+  rules: WiringRules,
+): CableItself | null {
+  const mine = read.strings.find(({ string }) => string.id === id);
+  if (mine === undefined) return null;
+  const work = worked?.strings.find(({ string }) => string === id);
+  const sizes = work === undefined ? [] : stringCableOptions(work, rules);
+  return {
+    ...{ string: chipOf(mine), where: whereOf(read, mine), to: null, of: read.strings.length },
+    metres: cables?.strings.find(({ string }) => string === id)?.metres ?? null,
+    lossPercent: work?.lossPercent ?? null,
+    askPort: null,
+    sizes: sizes.map(({ mm2, lossPercent, state }) => ({
+      ...{ mm2, lossPercent, state, picked: work?.pick.mm2 === mm2 },
+    })),
+  };
+}
+
+/** The cable of a battery, a combiner or the grid's side. */
+function ofPart(
+  { worked }: Known,
+  cable: CableName,
+  named: Exclude<CableNamed, { readonly of: 'string' }>,
+): CableItself {
+  const battery =
+    named.of === 'battery' && named.joins !== 'ac'
+      ? worked?.batteries.find(({ box }) => box === named.joins)
+      : undefined;
+  const part =
+    named.of === 'combiner'
+      ? worked?.combiners.find(({ box, nth }) => box === named.box && nth === named.nth)
+      : (battery ?? worked?.grid.find((each) => each.cable === cable));
+  return {
+    ...{ string: null, where: null, of: 0, sizes: [] },
+    to: goesTo(named),
+    metres: part?.metres ?? null,
+    lossPercent: part?.lossPercent ?? null,
+    askPort: battery?.askPort === true ? battery.pick : null,
+  };
+}
+
 /** The card of one cable: its metres, what it loses, and the sizes there are; `null` for one that is gone. */
 export function cableCardOf(
-  { wiring, read, cables, worked }: WiringWorks,
+  works: WiringWorks,
   cable: CableName,
   rules: WiringRules,
 ): CableCardView | null {
   const named = cableNamed(cable);
   if (named === null) return null;
-  const hand = wiring.bends?.find((bend) => bend.cable === cable);
-  const own = { cable, bent: (hand?.points.length ?? 0) > 0, sized: hand?.mm2 !== undefined };
-  if (named.of === 'string') {
-    const mine = read.strings.find(({ string }) => string.id === named.string);
-    if (mine === undefined) return null;
-    const work = worked?.strings.find(({ string }) => string === named.string);
-    return {
-      ...own,
-      ...{ string: chipOf(mine), where: whereOf(read, mine), to: null, of: read.strings.length },
-      metres: cables?.strings.find(({ string }) => string === named.string)?.metres ?? null,
-      lossPercent: work?.lossPercent ?? null,
-      sizes:
-        work === undefined
-          ? []
-          : stringCableOptions(work, rules).map(({ mm2, lossPercent, state }) => ({
-              ...{ mm2, lossPercent, state, picked: work.pick.mm2 === mm2 },
-            })),
-    };
-  }
-  const part =
-    named.of === 'combiner'
-      ? worked?.combiners.find(({ box, nth }) => box === named.box && nth === named.nth)
-      : named.of === 'battery' && named.joins !== 'ac'
-        ? worked?.batteries.find(({ box }) => box === named.joins)
-        : worked?.grid.find((each) => each.cable === cable);
+  const known = works.older ? NOT_YET : works;
+  const itself =
+    named.of === 'string'
+      ? ofString(works, known, named.string, rules)
+      : ofPart(known, cable, named);
+  if (itself === null) return null;
+  const hand = works.wiring.bends?.find((bend) => bend.cable === cable);
   return {
-    ...own,
-    ...{ string: null, where: null, of: 0, sizes: [] },
-    to: goesTo(named),
-    metres: part?.metres ?? null,
-    lossPercent: part?.lossPercent ?? null,
+    ...{ cable, ...itself },
+    bent: (hand?.points.length ?? 0) > 0,
+    sized: hand?.mm2 !== undefined,
   };
 }

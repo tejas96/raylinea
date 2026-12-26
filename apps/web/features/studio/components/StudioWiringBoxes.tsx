@@ -238,9 +238,14 @@ export function StudioWiringBoxes({ facts, view }: { facts: WiringFacts; view: B
 }
 
 /** What puts its panels to work again: the others take them, or one bigger takes all; `null`: nothing does. */
-function bestOf({ after, others, bigger }: RemoveView, { studio, words, say }: WiringFacts) {
+function bestOf(
+  { panels, after, others, bigger }: RemoveView,
+  { studio, words, say }: WiringFacts,
+) {
   const { moves } = studio.wiring;
   const said = words.wiring.box.away;
+  // It has no string: the panels are shared over all inverters, and it stays.
+  if (panels === 0) return { word: said.evenly, act: moves.shareEvenly };
   if (after !== null) return { word: said.shareIt(others), act: () => moves.remove('share') };
   if (bigger === null) return null;
   const size = bigger.kw === null ? bigger.model : say.kw(bigger.kw);
@@ -251,6 +256,7 @@ function bestOf({ after, others, bigger }: RemoveView, { studio, words, say }: W
 function WhereTo({ view, facts }: { view: RemoveView; facts: WiringFacts }) {
   const said = facts.words.wiring.box.away;
   const { panels, after, others, working, failed } = view;
+  if (panels === 0) return <WiringNote tone="info" title={said.evenlyWhy} line={null} />;
   if (failed) return <WiringFailed facts={facts} />;
   if (after === null && !working) {
     return <WiringNote tone="amber" title={said.noPlace(panels)} line={said.noPower} />;
@@ -263,7 +269,9 @@ function WhereTo({ view, facts }: { view: RemoveView; facts: WiringFacts }) {
 export function StudioWiringRemove({ facts, view }: { facts: WiringFacts; view: RemoveView }) {
   const { moves } = facts.studio.wiring;
   const said = facts.words.wiring.box.away;
-  const { nth, others, working, failed, after, bigger, battery } = view;
+  const { nth, others, failed, after, bigger, battery } = view;
+  // Of one with no string nothing has to find a place.
+  const working = view.working && view.panels > 0;
   const best = bestOf(view, facts);
   return (
     <WiringCard

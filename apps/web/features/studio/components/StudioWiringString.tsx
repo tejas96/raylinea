@@ -1,5 +1,6 @@
 'use client';
 import type { StringCardView, StringCell } from '@raylinea/data/react';
+import type { StringFault } from '@raylinea/domain';
 import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
 import { stringTintStyle } from '../constants';
 import { DoneButton, WiringCard, type WiringCardFoot, type WiringFacts } from './StudioWiringCard';
@@ -28,9 +29,9 @@ function Cells({ cells, nth }: { cells: readonly StringCell[]; nth: number }) {
   );
 }
 
-/** What is wrong with the string, in two lines; `null` with nothing. */
-function wrongOf(view: StringCardView, facts: WiringFacts) {
-  const { fault, span, volts, twins, where } = view;
+/** What a fault of the string is, in two lines. */
+function wrongOf(fault: StringFault, view: StringCardView, facts: WiringFacts) {
+  const { span, volts, twins, where, short } = view;
   const { wrong } = facts.words.wiring.string;
   const { say } = facts;
   if ((fault === 'breaks' || fault === 'over_limit') && span !== null && volts !== null)
@@ -44,12 +45,11 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
     );
   if (fault === 'waits' && volts !== null && span !== null)
     return wrong.waits(volts.coldV, span.worksV, say);
-  if (fault === null) return null;
   // Any other kind is said as the list of faults says it.
   return facts.words.wiring.fault.said(
     {
-      fault: { kind: 'string', string: view.nth, fault, panels: view.panels, volts },
-      ...{ all: false, many: 1 },
+      fault: { kind: 'string', string: view.nth, fault, panels: view.panels, volts, short },
+      ...{ all: false, many: 1, of: null },
     },
     1,
     say,
@@ -60,7 +60,7 @@ function wrongOf(view: StringCardView, facts: WiringFacts) {
 function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { moves, editable } = facts.studio.wiring;
   const words = facts.words.wiring.string;
-  const { cells, nth, span, panels, free, only, line } = view;
+  const { cells, nth, span, panels, free, only, line, fault } = view;
   const count = words.panelsFree(panels, free);
   // It could be longer, but no panel is free and no string beside it can miss one.
   const alone = editable && !only && !view.more && span !== null && panels < span.most;
@@ -81,7 +81,8 @@ function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
       </div>
       <div className="hg-string-scale" data-steps={editable}>
         <span aria-live="polite">{count}</span>
-        {span === null ? null : (
+        {/* Too strong for its input at any length: no count fits. */}
+        {span === null || fault === 'short_over' ? null : (
           <span>{alone ? words.noneGives : words.fit(span.least, span.most)}</span>
         )}
         {line === null || line.most === null ? null : (
@@ -92,11 +93,48 @@ function Count({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   );
 }
 
-/** The card's acts: the one-tap way out, and *Done*; a string that breaks has its way out in blue. */
+/** The way out in blue where no length puts the string right, and beside it a second one. */
+function WayOut({ facts, out }: { facts: WiringFacts; out: NonNullable<StringCardView['out']> }) {
+  const { studio, words } = facts;
+  const { moves } = studio.wiring;
+  const { string: said, said: ways, offer } = words.wiring;
+  if (out.to === 'anew') {
+    return (
+      <>
+        <Button variant="secondary" size="md" onClick={moves.rest}>
+          {words.steel.done}
+        </Button>
+        <Button variant="primary" size="md" onClick={moves.renew}>
+          {offer.renew.newWiring}
+        </Button>
+      </>
+    );
+  }
+  const { one, number } = out;
+  return (
+    <>
+      {number === null ? (
+        <Button variant="secondary" size="md" onClick={moves.toPanels}>
+          {ways.toPanels}
+        </Button>
+      ) : (
+        <Button variant="secondary" size="md" onClick={() => moves.openNumber(number)}>
+          {said.typeNumber}
+        </Button>
+      )}
+      <Button variant="primary" size="md" onClick={() => moves.openModels(one)}>
+        {said.otherInverter}
+      </Button>
+    </>
+  );
+}
+
+/** The card's acts: the way out, in blue where the string breaks, and *Done* where the way out is no other inverter. */
 function Acts({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { studio, words } = facts;
   const { moves, editable } = studio.wiring;
-  const { fix } = view;
+  const { fix, out } = view;
+  if (out !== null && editable) return <WayOut {...{ facts, out }} />;
   if (view.ends !== null && fix === null && editable) {
     return (
       <>
@@ -163,22 +201,22 @@ function subOf({ line, optimisers }: StringCardView, { words }: WiringFacts) {
 }
 
 /**
- * The string in hand (`A3`): its panels as cells with − and + — twins step together — and the one thing that
- * is wrong with its one-tap way out. A finger on the roof adds panels while it is open.
+ * The string in hand (`A3`): its panels as cells with − and + — twins step together — and what is wrong,
+ * the worst with its way out. A finger on the roof adds panels while it is open.
  */
 export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: StringCardView }) {
   const { moves, editable } = facts.studio.wiring;
   const { string: said, small } = facts.words.wiring;
-  const { where, to, line } = view;
+  const { where, to, line, fault, also } = view;
   const at = where === null ? null : said.where(where.box, where.input);
-  const wrong = wrongOf(view, facts);
+  const wrong = fault === null ? null : wrongOf(fault, view, facts);
   const quiet = wrong === null && view.all === null && editable;
   return (
     <WiringCard
       facts={facts}
       part="string"
       lead={<StringDot nth={view.nth} size="lg" />}
-      title={line === null ? said.name(view.nth) : small.line(view.nth)}
+      title={line === null ? said.name(view.nth) : small.line(view.nth, null)}
       sub={subOf(view, facts)}
       link={
         at === null || to === null
@@ -191,6 +229,9 @@ export function StudioWiringString({ facts, view }: { facts: WiringFacts; view: 
       {/* What comes and goes stands over − and +, so they stay under the finger. */}
       {wrong === null || view.tone === null ? null : (
         <WiringNote tone={view.tone} title={wrong.title} line={wrong.line} />
+      )}
+      {also === null ? null : (
+        <WiringNote tone={also.tone} title={wrongOf(also.fault, view, facts).title} line={null} />
       )}
       <All {...{ facts, view }} />
       <Count {...{ facts, view }} />

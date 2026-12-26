@@ -1,8 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { WiringCheck } from '@raylinea/domain';
+import type { CablePick, WiringCheck } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
+import { sentencesOf } from './list-of';
 import { CHECK_GUARDS } from './studio-wiring-check-guards';
-import { airFrom, CHECK_NOTES, sizesSaid } from './studio-wiring-check-notes';
+import { airFrom, CHECK_NOTES, portAsked, sizesSaid } from './studio-wiring-check-notes';
+import { smallSaid } from './studio-wiring-check-small';
 import { CABLE } from './studio-wiring-fault-cables';
 import { BREAKER_NAME, type WiringFigures } from './studio-wiring-figures';
 
@@ -16,6 +18,7 @@ const HEAD = {
   title: /*i18n*/ { id: 'Checks' },
   line: /*i18n*/ { id: 'Each number, and where it is from' },
   foot: /*i18n*/ { id: 'A draft. An engineer must check it and sign.' },
+  coming: /*i18n*/ { id: 'Working out the cables' },
 } as const;
 
 const FROM = {
@@ -31,6 +34,8 @@ const DC = {
   voltsWhy: /*i18n*/ { id: 'It must stay between {from} and {to} V' },
   voltsWait: /*i18n*/ { id: 'The inverter waits until it is under {volts}' },
   input: /*i18n*/ { id: 'Input {input}: {work} of {most}, short circuit {short} of {mostShort}' },
+  inputCuts: /*i18n*/ { id: 'A little power is lost at noon' },
+  inputBreaks: /*i18n*/ { id: 'It is more than the input takes in a short circuit' },
   noFuse: /*i18n*/ { id: 'No string fuse' },
   noFuseWhy: /*i18n*/ {
     id: '{count, plural, one {# string on an input. A fuse starts at {from, number}} other {# strings on an input. A fuse starts at {from, number}}}',
@@ -60,9 +65,11 @@ const AC = {
   hot: /*i18n*/ { id: 'AC cable on the roof: with XLPE cover, made for 90 °C' },
   hotWhy: /*i18n*/ { id: 'A roof in the sun is too hot for a cable with PVC cover' },
   switch: /*i18n*/ { id: 'AC isolator beside the inverter' },
-  switchWhy: /*i18n*/ { id: 'Its breaker is more than {length} away' },
-  leak: /*i18n*/ { id: 'RCCB {size}' },
-  leakWhy: /*i18n*/ { id: 'It guards people from a shock' },
+  switchWhy: /*i18n*/ { id: 'Its breaker is out of sight, or more than {length} away' },
+  leak: /*i18n*/ { id: 'RCCB, if the inverter has no leak protection inside' },
+  leakWhy: /*i18n*/ { id: 'The inverter’s manual says its size and its type' },
+  leakRelay: /*i18n*/ { id: 'Earth leakage relay: an RCCB is too small here' },
+  leakRelayWhy: /*i18n*/ { id: 'An engineer sets it' },
   exportAll: /*i18n*/ { id: 'Goes to the grid: all of it' },
   exportAllWhy: /*i18n*/ { id: 'The power company sets no limit here' },
   exportSome: /*i18n*/ { id: 'Goes to the grid: {kw} at most' },
@@ -173,6 +180,18 @@ function fuseSaid(t: T, { fuseA, strings, from }: OfKind<'fuse'>, say: WiringFig
     : pair(t(DC.fuse, { amps: say.amps(fuseA) }), t(DC.fuseWhy, { count: strings }));
 }
 
+/** The input that is nearest its limits, with what is over them, and where they are from. */
+function inputSaid(t: T, check: OfKind<'input'>, say: WiringFigures): CheckSaid {
+  const { input, workA, maxA, shortA, mostShortA, guessed, over } = check;
+  const from = guessed ? t(FROM.partGuess, { amps: say.amps(mostShortA) }) : t(FROM.sheet);
+  const title = t(DC.input, {
+    ...{ input: input + 1, work: say.amps(workA), most: say.amps(maxA) },
+    ...{ short: say.amps(shortA), mostShort: say.amps(mostShortA) },
+  });
+  if (over === null) return pair(title, from);
+  return pair(title, sentencesOf(t, t(over === 'short' ? DC.inputBreaks : DC.inputCuts), from));
+}
+
 function dieselSaid(t: T, { has }: OfKind<'diesel'>): CheckSaid {
   if (has === null) return pair(t(REST.dieselAsk), t(REST.dieselAskWhy));
   return pair(t(has ? REST.dieselYes : REST.dieselNo), t(FROM.yours));
@@ -196,14 +215,8 @@ const SAID: Say = {
         ? t(DC.voltsWait, { volts: say.number(toV) })
         : t(DC.voltsWhy, { from: say.number(fromV), to: say.number(toV) }),
     ),
-  input: (t, { input, workA, maxA, shortA, mostShortA, guessed }, say) =>
-    pair(
-      t(DC.input, {
-        ...{ input: input + 1, work: say.amps(workA), most: say.amps(maxA) },
-        ...{ short: say.amps(shortA), mostShort: say.amps(mostShortA) },
-      }),
-      guessed ? t(FROM.partGuess, { amps: say.amps(mostShortA) }) : t(FROM.sheet),
-    ),
+  input: (t, check, say) => inputSaid(t, check, say),
+  small: (t, check, say) => smallSaid(t, check, say, t(FROM.sheet)),
   fuse: (t, check, say) => fuseSaid(t, check, say),
   dc_cable: (t, { mm2, lossPercent, mostPercent }, say) =>
     pair(
@@ -214,8 +227,8 @@ const SAID: Say = {
   ac_cable: (t, check, say) => acCableSaid(t, check, say),
   ac_switch: (t, { pastM }, say) =>
     pair(t(AC.switch), t(AC.switchWhy, { length: say.metres(pastM) })),
-  leak: (t, { mA, byCompany }, say) =>
-    pair(t(AC.leak, { size: `${say.number(mA)} mA` }), t(byCompany ? FROM.company : AC.leakWhy)),
+  leak: (t, { guard }) =>
+    guard === 'rccb' ? pair(t(AC.leak), t(AC.leakWhy)) : pair(t(AC.leakRelay), t(AC.leakRelayWhy)),
   hot_cable: (t) => pair(t(AC.hot), t(AC.hotWhy)),
   export: (t, check, say) => exportSaid(t, check, say),
   solar_meter: (t) => pair(t(AC.solarMeter), t(FROM.company)),
@@ -242,6 +255,9 @@ export function studioWiringChecksWords(t: T) {
     title: t(HEAD.title),
     line: t(HEAD.line),
     foot: t(HEAD.foot),
+    coming: t(HEAD.coming),
+    /** "Check that the battery port of the inverter takes 95 mm² copper". */
+    port: (pick: CablePick, say: WiringFigures) => portAsked(t, pick, say),
     diesel: {
       title: t(REST.dieselAsk),
       yes: t(REST.yes),

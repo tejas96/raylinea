@@ -20,7 +20,7 @@ import {
 } from '@raylinea/domain';
 import { type CableSurfaces, cableSurfacesOf, type WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
-import type { InverterOffered } from './inverter-kind-of';
+import { type InverterOffered, inverterFilledIn } from './inverter-kind-of';
 import { useGroundUnder } from './use-ground-under';
 import type { PanelSuns } from './use-panel-suns';
 import { useSiteWeather } from './use-site-weather';
@@ -132,7 +132,6 @@ export function useWiringFacts(input: {
     [wire, site.failed, rules],
   );
   const inverters = useWiringInverters(here);
-  const models = inverters.kind === 'ready' ? inverters.value : null;
 
   const kinds = document?.panels?.kinds ?? NO_KINDS;
   const groundUnder = useGroundUnder(document, scene);
@@ -154,6 +153,13 @@ export function useWiringFacts(input: {
   const { phases } = supply;
 
   const wiring = document?.wiring;
+  const catalog = inverters.kind === 'ready' ? inverters.value : null;
+  const standing = wiring?.models;
+  const models = useMemo(
+    () =>
+      catalog === null || standing === undefined ? catalog : inverterFilledIn(catalog, standing),
+    [catalog, standing],
+  );
   const airOurs = read.kind === 'known' ? read.air : null;
   const own = wiring?.air;
   const air = useMemo(

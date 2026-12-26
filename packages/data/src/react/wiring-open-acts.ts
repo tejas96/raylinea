@@ -14,6 +14,7 @@ import type { WiringWorks } from './use-wiring-works';
 import { footOpens, overOffer, stillThere } from './wiring-foot-of';
 import type { FaultShown } from './wiring-parts-shown';
 import type { WiringMoves } from './wiring-screen-view';
+import { footOfString, shortCircuitOf } from './wiring-string-out';
 
 /** Where a cable that finds no way is put right: its own card, or for the last way the thing it ends at. */
 function footOfNoWay({ wiring }: WiringWorks, string: StringId | undefined): WiringFoot {
@@ -36,11 +37,11 @@ export function footOfFault({ fault, many }: FaultShown, works: WiringWorks): Wi
 
 /** What puts a fault of one inverter right: another place, another share of the roof, or its number. */
 function footOfBoxFault(
-  { kind }: Extract<WiringFault, { readonly box: number }>,
+  fault: Extract<WiringFault, { readonly box: number }>,
   { id: box, model }: WiredBox,
   { read }: WiringWorks,
 ): WiringFoot {
-  switch (kind) {
+  switch (fault.kind) {
     case 'gone':
     case 'blocked':
     case 'indoors':
@@ -55,7 +56,7 @@ function footOfBoxFault(
     case 'three_phase':
       return { kind: 'phases' };
     case 'guessed':
-      return { kind: 'number', number: { of: 'fact', model, path: SHORT_CIRCUIT } };
+      return { kind: 'number', number: shortCircuitOf(model, fault.limit) };
     default:
       return read.boxes.length > 1 ? { kind: 'boxes' } : { kind: 'box', box };
   }
@@ -79,7 +80,7 @@ function batteryBoxOf({ batteries, boxes }: StudioWiring): BoxId | null {
 }
 
 function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
-  const { wiring } = works;
+  const { wiring, read } = works;
   if ('box' in fault) {
     const box = wiring.boxes[fault.box - 1];
     return box === undefined ? null : footOfBoxFault(fault, box, works);
@@ -87,8 +88,10 @@ function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
   const string =
     'string' in fault && fault.string !== null ? wiring.strings[fault.string - 1] : undefined;
   switch (fault.kind) {
-    case 'string':
-      return string === undefined ? null : { kind: 'string', string: string.id };
+    case 'string': {
+      const mine = read.strings[fault.string - 1];
+      return mine === undefined ? null : footOfString(mine, works);
+    }
     case 'shaded':
       return string === undefined ? null : { kind: 'shade', string: string.id };
     case 'phase_gap':
@@ -119,7 +122,6 @@ function footOfOne(fault: WiringFault, works: WiringWorks): WiringFoot | null {
       return null;
   }
 }
-const SHORT_CIRCUIT = 'mppt.maxShortCircuitA';
 
 /**
  * From the inverter's own card a fault of it leads on to what puts it right: another inverter in its place,

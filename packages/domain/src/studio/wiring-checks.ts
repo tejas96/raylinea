@@ -4,10 +4,10 @@ import { batteryHoldsKwh } from './wiring-battery';
 import { aloneOf } from './wiring-battery-faults';
 import type { ChecksAsk, WiringCheck } from './wiring-check-kinds';
 import { feedChecks, sizesOf } from './wiring-checks-feeds';
-import { acSurgeCheck, dcGuardChecks } from './wiring-checks-guards';
+import { acSurgeCheck, dcGuardChecks, leakChecks } from './wiring-checks-guards';
 import { companyCasesOf } from './wiring-guards';
 import { cableNameOf } from './wiring-ids';
-import { linesOf, unitsUnder } from './wiring-lines';
+import { linesOf, smallFirst, unitsUnder } from './wiring-lines';
 import { fuseFrom, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
 import { inputAmpsOf } from './wiring-reads';
@@ -76,9 +76,9 @@ function voltsCheck({ read }: ChecksAsk): WiringCheck | null {
   return { kind: 'volts', string: nth, ...volts, fromV, toV: waits ? worksV : toV, waits };
 }
 
-/** The input that carries the most of what it may. */
+/** The input over its short-circuit limit, else the one furthest over its working current, else the nearest to a limit. */
 function inputCheck({ document, read, rules }: ChecksAsk): WiringCheck | null {
-  const [top] = read.boxes
+  const all = read.boxes
     .flatMap(({ nth, inputs }) =>
       inputs.flatMap(({ input, strings }, at) => {
         if (strings.length === 0) return [];
@@ -88,7 +88,20 @@ function inputCheck({ document, read, rules }: ChecksAsk): WiringCheck | null {
       }),
     )
     .sort((a, b) => b.shortA / b.mostShortA - a.shortA / a.mostShortA);
-  return top === undefined ? null : { kind: 'input', ...top };
+  const [near] = all;
+  if (near === undefined) return null;
+  // What may break it comes before what it only cuts.
+  if (near.shortA > near.mostShortA) return { kind: 'input', ...near, over: 'short' };
+  const most = all.reduce((a, b) => (b.workA / b.maxA > a.workA / a.maxA ? b : a), near);
+  return most.workA > most.maxA
+    ? { kind: 'input', ...most, over: 'work' }
+    : { kind: 'input', ...near, over: null };
+}
+
+/** The panel on a small inverter to look at first. */
+function smallCheck({ read }: ChecksAsk): WiringCheck | null {
+  const first = smallFirst(read.strings.flatMap(({ line }) => line?.top ?? []));
+  return first && { kind: 'small', ...first };
 }
 
 /** The fuse of the string that comes nearest to one, or the largest where some need it. */
@@ -138,14 +151,12 @@ function acChecks(ask: ChecksAsk, made: ChecksMade): readonly WiringCheck[] {
   const { read, wiring, rules } = ask;
   const { worked } = made;
   const { boxes } = worked;
-  const { breaker, leakSwitch, powerCompany } = rules.facts;
+  const { breaker, powerCompany } = rules.facts;
   const lines: WiringCheck[] = [...feedChecks(ask, worked)];
   const far = boxes.filter(({ acSwitch }) => acSwitch).length;
   if (far > 0) lines.push({ kind: 'ac_switch', count: far, pastM: breaker.switchPastM });
   lines.push(acSurgeCheck(ask, made));
-  if (leakSwitch !== null) {
-    lines.push({ kind: 'leak', mA: leakSwitch.mA, byCompany: wiring.grid !== 'none' });
-  }
+  lines.push(...leakChecks(ask));
   // The rest is the power company's.
   if (wiring.grid === 'none') return lines;
   const cases = companyCasesOf(rules.facts, wiring);
@@ -189,10 +200,10 @@ function batteryChecks(
   for (const [i, work] of works.entries()) {
     // Of batteries with one fuse and one size, the one whose cable loses the most speaks for all.
     if (works.findIndex((each) => kindOf(each) === kindOf(work)) !== i) continue;
-    const { box, amps, guessed, fuseA, pick, lossPercent } = work;
+    const { box, amps, guessed, fuseA, pick, lossPercent, askPort } = work;
     const cable = cableNameOf({ of: 'battery', joins: box });
     lines.push({
-      ...{ kind: 'battery_cable', cable, amps, guessed, fuseA, pick, lossPercent },
+      ...{ kind: 'battery_cable', cable, amps, guessed, fuseA, pick, lossPercent, askPort },
       mostPercent: rules.facts.loss.batteryPercent,
     });
   }
@@ -239,6 +250,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     ...panelGuesses(ask),
     rules.facts.dcLimitV.building === null ? { kind: 'no_rule' } : null,
     inputCheck(ask),
+    smallCheck(ask),
     partsCheck(wiring),
     ...(made === null ? [] : [...dcChecks(ask, made), ...acChecks(ask, made)]),
     ...combinerChecks(worked),

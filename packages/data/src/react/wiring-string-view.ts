@@ -11,8 +11,9 @@ import {
   type WiringRules,
 } from '@raylinea/domain';
 import type { WiringWorks } from './use-wiring-works';
-import { chipOf, chipsOf, whereOf } from './wiring-bar-view';
+import { chipOf, chipsOf, toneOfString, whereOf } from './wiring-bar-view';
 import type { StringCardView, StringCell, StringRow } from './wiring-parts-shown';
+import { lengthHeals, stringOutOf } from './wiring-string-out';
 
 /** The row of cells: the panels it has, the ones that would still fit, and which of them are too few or too many. */
 function cellsOf({ span, panels, line }: StringRead): readonly StringCell[] {
@@ -75,7 +76,11 @@ export function stringCardOf(
     stringStepped(document, wiring, mine.string.id, by, read.free, rules) !== null;
   const { to } = mine.string;
   const box = endsOnBox(to) ? to.box : null;
-  const { line } = mine;
+  const { line, faults, short } = mine;
+  const fix = lengthHeals(mine)
+    ? (stringFixed(document, wiring, mine.string.id, read.free, rules)?.fix ?? null)
+    : null;
+  const [, also] = faults;
   // Parts that a market asks for under every panel stay: without them the roof would not shut off.
   const wins = (wiring.optimisers?.spec.does ?? 'optimise') === 'optimise';
   const partsUnder = optimisedPanels(wiring);
@@ -92,10 +97,8 @@ export function stringCardOf(
     optimisers: wins ? mine.panels.filter((panel) => partsUnder.has(panelKey(panel))).length : 0,
     only: read.strings.length === 1,
     all: allAfter(before, works),
-    fix:
-      mine.faults.length > 0
-        ? (stringFixed(document, wiring, mine.string.id, read.free, rules)?.fix ?? null)
-        : null,
+    ...{ fix, short, out: fix === null ? stringOutOf(mine, works) : null },
+    also: also === undefined ? null : { fault: also, tone: toneOfString(also) },
     // Opened from *Checks*: an engineer reads its ends too.
     ends: under === 'checks' && line === null ? endsOf(mine) : null,
     listed: met !== true && (under === 'checks' || under === 'strings'),
@@ -104,12 +107,14 @@ export function stringCardOf(
 }
 
 /** Every string of the design, the ones that need a look first. */
-export function stringRowsOf({ read, cables }: WiringWorks): readonly StringRow[] {
-  const metres = new Map(cables?.strings.map((cable) => [cable.string, cable.metres]));
+export function stringRowsOf({ read, cables, older }: WiringWorks): readonly StringRow[] {
+  const known = older ? [] : (cables?.strings ?? []);
+  const metres = new Map(known.map((cable) => [cable.string, cable.metres]));
   const rows = read.strings.map(
     (each): StringRow => ({
       ...chipOf(each),
       where: whereOf(read, each),
+      phase: endsOnBox(each.string.to) ? null : (each.string.to.phase ?? null),
       metres: metres.get(each.string.id) ?? null,
     }),
   );

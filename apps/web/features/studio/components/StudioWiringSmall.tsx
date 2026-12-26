@@ -6,6 +6,7 @@ import {
   type WiringFacts,
   WiringFailed,
 } from './StudioWiringCard';
+import { OfferOff } from './StudioWiringOfferOff';
 import { InverterArt, WiringNote } from './StudioWiringParts';
 import { inverterSize } from './wiring-name';
 
@@ -42,6 +43,7 @@ export function StudioWiringFew({ facts, offer }: { facts: WiringFacts; offer: O
       part="few"
       title={said.tooFew(offer.panels, least)}
       choices={choices}
+      note={<OfferOff {...{ facts, offer }} />}
       pending={offer.working}
       act={(key) => {
         if (key === 'small') return { label: small.use, off: false };

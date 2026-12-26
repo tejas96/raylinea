@@ -1,5 +1,5 @@
 import type { SteelCoat, SteelSection } from '../format/steel-facts';
-import type { SurgeAsked } from './device-sheets';
+import type { LeakGuard, SurgeAsked } from './device-sheets';
 import type { SteelPartName } from './steel-parts';
 import type { WalkPartName } from './steel-walks-count';
 import type { StudioStep } from './steps';
@@ -166,7 +166,8 @@ export type BomSpec =
       readonly breakers: readonly BomBreaker[];
       /** The one its power leaves by. */
       readonly out: BomBreaker | null;
-      readonly leakMa: number | null;
+      /** For an inverter with no such protection inside; `null`: the market asks for none. */
+      readonly leak: LeakGuard | null;
       readonly surge: SurgeAsked;
     }
   | { readonly kind: 'switch'; readonly amps: number | null; readonly poles: 2 | 4 }

@@ -18,6 +18,7 @@ import type { useWiringMove } from './use-wiring-move';
 import type { WiringPartRead } from './use-wiring-optimisers';
 import type { WiringShare } from './use-wiring-share';
 import type { WiringWorks } from './use-wiring-works';
+import type { FreeView } from './wiring-ask-shown';
 import {
   biggerOf,
   freeViewOf,
@@ -33,7 +34,7 @@ import { batteriesViewOf, batteryCardOf, hybridViewOf } from './wiring-battery-v
 import { boardNear, boardViewOf } from './wiring-boards-view';
 import { boxCardOf, boxesViewOf, placeViewOf } from './wiring-box-view';
 import { cableCardOf } from './wiring-cable-view';
-import { checkRowsOf, faultRowsOf, typedAirOf } from './wiring-list-rows';
+import { checkRowsOf, faultRowsOf, typedAirOf, waitsOf } from './wiring-list-rows';
 import { moveViewOf } from './wiring-move-view';
 import { numberViewOf } from './wiring-number-view';
 import { type ModelsInUse, modelRowsOf } from './wiring-offer-view';
@@ -62,6 +63,8 @@ export interface PartsFrom {
   };
   /** The string that could take the panels on none, while their card stands. */
   readonly joined: JoinedRead | null;
+  /** The inverter with no string that could, while it stands. */
+  readonly empty: FreeView['empty'];
   readonly units: MeasurementSystem;
   readonly editable: boolean;
   /** The wiring that stands is on the screen, and not an offer. */
@@ -138,6 +141,7 @@ const PARTS: PartOf = {
           free: freeViewOf(
             from.works,
             from.joined,
+            from.empty,
             from.shared,
             biggest(from),
             smallOf(from.choices),
@@ -146,9 +150,9 @@ const PARTS: PartOf = {
   faults: (_foot, from) =>
     from.works.faults.length === 0
       ? null
-      : { kind: 'faults', checks: typedAirOf(from), ...faultRowsOf(from) },
+      : { kind: 'faults', checks: typedAirOf(from), waits: null, ...faultRowsOf(from) },
   checks: (_foot, from) => ({
-    ...{ kind: 'checks', checks: checkRowsOf(from), ...faultRowsOf(from) },
+    ...{ kind: 'checks', checks: checkRowsOf(from), waits: waitsOf(from), ...faultRowsOf(from) },
   }),
   diesel: (_foot, { works }) => ({ kind: 'diesel', has: works.wiring.diesel ?? null }),
   earth: (_foot, { works: { worked } }) => worked && { kind: 'earth', earth: worked.earth },

@@ -1,4 +1,5 @@
 import {
+  type FaultKind,
   filledCells,
   optimisedPanels,
   panelKey,
@@ -11,6 +12,7 @@ import type { WiringChanged } from './use-wiring-changed';
 import type { WiringWorks } from './use-wiring-works';
 import { chipOf, wiringBarOf } from './wiring-bar-view';
 import { faultsShown } from './wiring-fault-shown';
+import type { FaultShown } from './wiring-parts-shown';
 import type {
   WiringFootShown,
   WiringNewsRead,
@@ -55,9 +57,18 @@ function wonOf(works: WiringWorks | null, won: StringId | null) {
   return count === 0 ? null : { kind: 'parts' as const, count, string: chipOf(mine) };
 }
 
-/** The red faults: what holds the way on. A warning waits in the step. */
+/** The red faults: what holds the way on. */
 export const redOf = (works: WiringWorks): number =>
   faultsShown(works).filter(({ tone }) => tone === 'red').length;
+
+/** The site's own warnings: what the power company, the meter or an engineer must still settle. */
+const SITE_WARNS: ReadonlySet<FaultKind> = new Set([
+  ...(['over_load', 'one_phase_meter', 'phase_gap', 'transformer'] as const),
+]);
+
+/** Those a person may go past: they show in the steps after Wiring too, so nobody forgets them. */
+export const siteWarnsOf = (works: WiringWorks): readonly FaultShown[] =>
+  faultsShown(works).filter(({ fault, tone }) => tone !== 'red' && SITE_WARNS.has(fault.kind));
 
 /** What stands while no part is open: the bar, the line without a wiring, and what waits for a look. */
 export function restOf(
@@ -81,7 +92,7 @@ export function restOf(
       offering || works === null || panels === 0
         ? 0
         : changed === null
-          ? redOf(works)
+          ? redOf(works) + siteWarnsOf(works).length
           : changed.strings.length + changed.gone,
   };
 }

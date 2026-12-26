@@ -109,6 +109,7 @@ export function StudioWiringPhases({
       part="phases"
       title={meter.phases.title(facts.say.kw(mostKw))}
       hint={meter.meterAll}
+      act={{ label: offer.goOn, off: false }}
       note={<NotSaved {...{ facts, failure }} />}
       onClose={moves.close}
       onChoose={moves.fitPhases}
@@ -149,6 +150,7 @@ export function StudioWiringLoad({
       part="load"
       title={meter.load.title(say.kw(loadKw), say.kw(kw))}
       hint={meter.load.counted(pack.wiring.powerCompany.counts, stay !== null && passes)}
+      act={{ label: offer.goOn, off: false }}
       note={<NotSaved {...{ facts, failure }} />}
       onClose={moves.close}
       onChoose={moves.fitLoad}

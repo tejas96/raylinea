@@ -13,6 +13,7 @@ export type {
   Clearance,
   InverterSort,
   InverterSpec,
+  LeakGuard,
   MicroInverterSpec,
   MpptWindow,
   OptimiserJob,

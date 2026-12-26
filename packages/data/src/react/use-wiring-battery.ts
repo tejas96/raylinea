@@ -135,7 +135,7 @@ function useHybridSwap({
     if (hybrid === null || box === null || on === null || wiring === null) return null;
     const one = wiring.boxes.length > 1 ? box : null;
     const then = { to: 'model', key: hybrid, count: 1, one } as const;
-    return shareAskOf(on, wiring, then, handStaying(wiring, then), models ?? []);
+    return shareAskOf(on, wiring, then, handStaying(wiring, then, null), models ?? []);
   }, [hybrid, box, on, wiring, models]);
   const { answer, coming, failed } = useWiringAsk('count', ground, ask, tries);
   // The answer before this one is of another inverter.

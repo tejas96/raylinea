@@ -1,7 +1,7 @@
 import type { WiringGround } from './wiring-ground';
 import { type LayAnswer, type LayAsk, panelsToLay, wiringLaidOf } from './wiring-lay';
 import type { AskedBox } from './wiring-lay-places';
-import { isSmall, lineShape, type SmallFacts, smallTakes, unitsUnder } from './wiring-lines';
+import { isSmall, lineShape, type SmallFacts, smallFitOf, unitsUnder } from './wiring-lines';
 import type { PlacedPanel, RoofPanels } from './wiring-maker-groups';
 import {
   gapOnceShared,
@@ -154,7 +154,9 @@ export function smallPlanOf(
           mostKw: supply.phaseGapMostKw,
         }
       : null;
-  const takes = panels.sorts.map(({ kind, hold }) => smallTakes(spec, kind.spec, hold, air, rules));
+  const takes = panels.sorts.map(
+    ({ kind, hold }) => smallFitOf(spec, kind.spec, hold, air, rules)?.over === null,
+  );
   const { bands, left } = bandsOf(panels, shape, (sort) => takes[sort] === true);
   const lines = linesOfBands(bands, shape, even);
   const units = lines.reduce((sum, line) => sum + Math.ceil(line.length / shape.unit), 0);

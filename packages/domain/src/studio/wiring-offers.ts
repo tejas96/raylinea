@@ -3,6 +3,7 @@ import { isCentral } from './wiring-combiners';
 import {
   BIT_BIG_PERCENT,
   type BoxFacts,
+  inverterInputsOf,
   type WiringRules,
   type WiringSpot,
 } from './wiring-lengths';
@@ -70,11 +71,23 @@ interface Weighed {
   readonly likely: number;
 }
 
+/** A model as the maker takes it on this roof, or why no string of the roof works on it. */
+export function boxHere(
+  spec: OfferedModel['spec'],
+  { panels, air, rules, spots }: Pick<OffersAsk, 'panels' | 'air' | 'rules' | 'spots'>,
+): MakerBox | ModelRefusal {
+  const box = makerBoxOf(spec, { sorts: panels.sorts, air, rules, spots });
+  if (box === null || spec.mppt == null || spec.maxDcV == null) return 'no_sheet';
+  if (!Number.isFinite(box.least)) return 'no_length';
+  if (box.inputCount > 0) return box;
+  const guessed = inverterInputsOf(spec, rules).some((input) => input.guessed);
+  return guessed ? 'short_guess' : 'short_over';
+}
+
 function weighedModel(model: OfferedModel, ask: OffersAsk): Weighed | ModelRefusal {
-  const { panels, air, rules, spots } = ask;
-  const box = makerBoxOf(model.spec, { sorts: panels.sorts, air, rules, spots });
-  if (box === null || model.spec.mppt == null || model.spec.maxDcV == null) return 'no_sheet';
-  if (!Number.isFinite(box.least) || box.inputCount === 0) return 'no_length';
+  const { panels } = ask;
+  const box = boxHere(model.spec, ask);
+  if (typeof box === 'string') return box;
   const lost = panelsLost(panels, (sort) => box.spans[sort]?.least ?? Number.POSITIVE_INFINITY);
   const share = panels.count === 0 ? 0 : (panels.count - lost) / panels.count;
   const kw = kwOfPanels(panels) * share;

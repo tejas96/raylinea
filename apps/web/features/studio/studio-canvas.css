@@ -13,6 +13,8 @@
   /* The glass keeps its tint but blurs nothing behind it: over a live 3D map the blur is redrawn on
      every frame the map moves, a cost a phone feels and a person hardly sees. */
   --glass-blur: none;
+  /* The widest a card at the foot may be: clear of the two tools side by side at each edge. */
+  --hg-studio-wide: calc(100% - (var(--studio-edge) + var(--studio-tool) * 2 + var(--sp-2)) * 2);
   position: fixed;
   inset: 0;
   display: grid;
@@ -285,6 +287,11 @@
    less than its thumb (where the end wraps: `studio-units.css`). Each part stands where it stood
    centred on the thumb, so a wrapped end moves nothing in the row. */
 @media (width < 968px) {
+  /* The tools stand over the foot here, not beside it. */
+  .hg-studio {
+    --hg-studio-wide: 100%;
+  }
+
   .hg-studio-canvas-head {
     grid-template-columns: minmax(min-content, 1fr) auto auto;
     align-items: start;

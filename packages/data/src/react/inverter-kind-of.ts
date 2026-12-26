@@ -4,7 +4,9 @@ import {
   type CatalogBattery,
   type CatalogInverter,
   type CatalogOptimiser,
+  type InverterModel,
   type OptimiserFacts,
+  sheetFilled,
   WIRING_FACT_MAX,
   WIRING_FACT_MIN,
 } from '@raylinea/domain';
@@ -64,3 +66,14 @@ export function inverterOfferedOf(item: ResolvedCatalogItemWire): InverterOffere
     preferred: item.preferred,
   };
 }
+
+/** The inverters to pick as this design knows them: one that stands has the numbers a person typed for it here. */
+export const inverterFilledIn = (
+  offered: readonly InverterOffered[],
+  standing: readonly InverterModel[],
+): readonly InverterOffered[] =>
+  offered.map((each) => {
+    const mine = standing.find(({ item, filledIn }) => item === each.item && filledIn.length > 0);
+    if (mine === undefined) return each;
+    return { ...each, spec: sheetFilled(each.spec, mine), filledIn: mine.filledIn };
+  });

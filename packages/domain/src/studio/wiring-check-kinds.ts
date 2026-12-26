@@ -1,11 +1,12 @@
 import type { WiringCables } from './cables';
-import type { SurgeAsked } from './device-sheets';
+import type { LeakGuard, SurgeAsked } from './device-sheets';
 import type { StudioDocument } from './document';
 import type { StudioWiring, WiringAir } from './wiring';
 import type { BreakerKind, CablePick } from './wiring-cable-size';
 import type { WiringSupply } from './wiring-faults';
 import type { BoxId, CableName } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
+import type { SmallFit } from './wiring-lines';
 import type { WiringWorked } from './wiring-protect';
 import type { WiringRead } from './wiring-reads';
 
@@ -55,7 +56,11 @@ export type WiringCheck =
       readonly mostShortA: number;
       /** Its datasheet gives no `mostShortA`: it is worked out. */
       readonly guessed: boolean;
+      /** More than `maxA` or than `mostShortA`: the inverter cuts the first, the second may break it. */
+      readonly over: 'work' | 'short' | null;
     }
+  /** The panel on a small inverter to look at first. */
+  | ({ readonly kind: 'small' } & SmallFit)
   /** `fuseA` null: none is needed with so many strings on an input; `from`: with so many one is, `null` never. */
   | {
       readonly kind: 'fuse';
@@ -87,8 +92,10 @@ export type WiringCheck =
       readonly pastM: number;
       /** Where the grid's end has it: with no meter, the AC board. */
       readonly at: 'meter' | 'board';
-      /** `null`: the way is short, and one is enough; else where the inverters' end has its own. */
-      readonly inverter: 'beside' | 'inside' | null;
+      /** The one at the inverters' end of a long way: small ones have theirs in the ACDB. `null`: no way is long. */
+      readonly inverter: 'beside' | 'inside' | 'board' | null;
+      /** Another way is not drawn to its end, so nobody can say whether it is long. */
+      readonly unknown: boolean;
     }
   /** So many inverters have a DC box before them, with the isolator and the SPD in it. */
   | { readonly kind: 'dc_box'; readonly count: number }
@@ -142,6 +149,8 @@ export type WiringCheck =
       readonly pick: CablePick;
       readonly lossPercent: number;
       readonly mostPercent: number;
+      /** So thick that a person must look whether the inverter's battery port takes it. */
+      readonly askPort: boolean;
     }
   /** So many small parts under the panels: they win back shade, or `shutsOff`: they only cut a panel off. */
   | {
@@ -157,8 +166,7 @@ export type WiringCheck =
   /** No meter: how long the batteries run the house with no sun, at a load of 1 kW; `null`: not known. */
   | { readonly kind: 'cloudy'; readonly hours: number | null }
   | { readonly kind: 'ac_switch'; readonly count: number; readonly pastM: number }
-  /** The power company asks for it, or, with no meter, only the people in the house need it. */
-  | { readonly kind: 'leak'; readonly mA: number; readonly byCompany: boolean }
+  | { readonly kind: 'leak'; readonly guard: LeakGuard }
   /** What may go out to the street: all of it, up to so many kW, or nothing. */
   | { readonly kind: 'export'; readonly kw: number | null; readonly brands: number }
   | { readonly kind: 'solar_meter' | 'lock_switch' }

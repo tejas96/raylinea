@@ -1,6 +1,7 @@
 import type { ConduitRule, ConduitSize } from '../format/wiring-facts';
 import {
   BOM_GROUPS,
+  type BomBreaker,
   type BomGroup,
   type BomGroupName,
   type BomLine,
@@ -70,6 +71,21 @@ const written = (value: unknown): string =>
       : String(value);
 
 /**
+ * An ACDB by what the saved designs already call it: any large breaker an MCCB, and any leak guard by the
+ * 100 mA it once had. Its amps tell the kinds apart.
+ */
+function acdbFacts({
+  breakers,
+  out,
+  leak,
+  surge,
+}: Extract<BomSpec, { readonly kind: 'acdb' }>): readonly unknown[] {
+  const called = (breaker: BomBreaker): BomBreaker =>
+    breaker.kind === 'acb' ? { ...breaker, kind: 'mccb' } : breaker;
+  return [breakers.map(called), out && called(out), leak && 100, surge];
+}
+
+/**
  * What of a spec makes a line another thing to buy. Each fact is named here, so one that a later release
  * adds to a spec leaves the keys of the designs already changed as they are.
  */
@@ -98,7 +114,7 @@ function factsOf(spec: BomSpec | null): readonly unknown[] {
     case 'combiner':
       return [spec.strings, spec.switchA];
     case 'acdb':
-      return [spec.breakers, spec.out, spec.leakMa, spec.surge];
+      return acdbFacts(spec);
     case 'switch':
       return [spec.amps, spec.poles];
     case 'weight':

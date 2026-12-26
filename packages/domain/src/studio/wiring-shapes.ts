@@ -19,6 +19,12 @@ export type ModelRefusal =
   | SupplyRefusal
   | NoPlan
   | 'no_sheet'
+  /** One string gives more in a short circuit than any of its inputs stands. */
+  | 'short_over'
+  /** The same, but its datasheet does not say what an input stands: that is guessed. */
+  | 'short_guess'
+  /** One of several changes, and another that stays takes none of these panels: only all of them can change. */
+  | 'others_unfit'
   /** A small inverter works only on the power company's line, and there is none. */
   | 'needs_grid';
 

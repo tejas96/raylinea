@@ -35,9 +35,7 @@ export type RenewFor =
   /** Small inverters of a model for the whole roof, or only for the panels on no string (`free`). */
   | { readonly to: 'small'; readonly key: string; readonly free: boolean }
   /** One inverter goes, and the others take its panels. */
-  | { readonly to: 'without'; readonly box: BoxId }
-  /** A new offer for fewer panels: no string stays as it is. */
-  | { readonly to: 'fewer'; readonly panels: number };
+  | { readonly to: 'without'; readonly box: BoxId };
 
 export type WiringFoot =
   /** `met`: a person touched it on the house, so they see where it lies. */

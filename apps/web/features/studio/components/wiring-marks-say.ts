@@ -51,7 +51,8 @@ export const wiringMarkSay =
         return marks.panels(said.panels);
       case 'box': {
         const name = boxText(said, words, say);
-        return said.inside && name !== '' ? marks.inside(name) : name;
+        const inside = said.boxes.filter((box) => box.inside).length;
+        return inside > 0 && name !== '' ? marks.inside(name, said.boxes.length, inside) : name;
       }
       case 'thing':
         return thingText(said, words, say);

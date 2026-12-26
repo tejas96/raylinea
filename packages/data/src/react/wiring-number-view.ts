@@ -87,7 +87,8 @@ function factSlid(
   rules: WiringRules,
 ): Slid | null {
   const model = wiring.models.find((each) => each.id === id);
-  const input = read.boxes.find(({ box }) => box.model === id)?.inputs[0]?.input;
+  const inputs = read.boxes.find(({ box }) => box.model === id)?.inputs ?? [];
+  const input = inputs.find((each) => each.input.limit === path)?.input;
   if (model === undefined || input === undefined) return null;
   const { shortCircuitA: value, maxA } = input;
   const ours = maxA * rules.facts.strings.shortCircuitTimes;
