@@ -31,7 +31,7 @@ export interface AdministrativeArea {
   readonly districts: readonly AdministrativeDistrict[];
 }
 
-/** What a site names: its region, and its district where the person picked one. */
+/** What a site names: its region, and its district once the map or the person named one. */
 export interface AreaRef {
   readonly area: string;
   readonly district: string | null;

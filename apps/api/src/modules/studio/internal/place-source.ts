@@ -12,6 +12,8 @@ export interface SourcePlace {
   readonly address: string | null;
   readonly point: Coordinate;
   readonly region: PlaceRegion;
+  /** The names that may be its district, by the map's own words, the likeliest first. */
+  readonly districts: readonly string[];
   /** ISO 3166-1 alpha-2, or `null` when the service names no country. */
   readonly countryCode: string | null;
 }

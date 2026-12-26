@@ -91,7 +91,9 @@ export interface InputProps {
  * is — a UPI ID (`name@bank`): the `@` keyboard, never capitalised, never corrected. `decimal` is a
  * number kept as typed — the decimal pad, but the field's words reach the caller whole, so a
  * caller's own reader refuses what is not a number with its reason, where `number` hands it
- * nothing for a value the browser cannot read.
+ * nothing for a value the browser cannot read. `coordinate` is a latitude or longitude, kept as typed: a
+ * keyboard with the minus of the south and the west and the comma of a whole pair, on its digits where
+ * the device has such a one.
  */
 export type InputType =
   | 'text'
@@ -102,7 +104,14 @@ export type InputType =
   | 'url'
   | 'number'
   | 'decimal'
+  | 'coordinate'
   | 'handle';
 
 /** The kinds a device must take exactly as typed: no capital first letter, no autocorrect. */
-export const EXACT_INPUT: ReadonlySet<InputType> = new Set(['email', 'password', 'url', 'handle']);
+export const EXACT_INPUT: ReadonlySet<InputType> = new Set([
+  'email',
+  'password',
+  'url',
+  'handle',
+  'coordinate',
+]);

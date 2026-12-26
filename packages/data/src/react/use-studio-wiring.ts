@@ -1,7 +1,6 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
 import {
-  type Coordinate,
   type FormatPack,
   type History,
   type MeasurementSystem,
@@ -67,7 +66,6 @@ export interface WiringInput {
   readonly editable: boolean;
   readonly lidarOn: boolean;
   readonly scene: RoofScene;
-  readonly pin: Coordinate | null;
   readonly steps: StepsInHand;
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
@@ -159,7 +157,7 @@ export function useStudioWiring(input: WiringInput): {
   /** The wiring that stands, for the Result step. */
   readonly read: StepRead<WiringCounted>;
 } {
-  const { designId, opened, document, latest, scene, pin, ground, legs, formats } = input;
+  const { designId, opened, document, latest, scene, ground, legs, formats } = input;
   const [state, dispatch] = useReducer(wiringStepAfter, WIRING_STEP_START);
   const [held, setHeld] = useState<StudioWiring | null>(null);
   const { changed, bare, seen } = useWiringChanged(
@@ -170,7 +168,7 @@ export function useStudioWiring(input: WiringInput): {
   const at = shownIn(input, state, bare);
   const { here, editable, wired, shown, wires, inHere, offering } = at;
   const facts = useWiringFacts({
-    ...{ designId, formats, opened, document, scene, pin, here, offering, state, shown },
+    ...{ designId, formats, opened, document, scene, here, offering, state, shown },
     ...{ suns: input.suns, plain: at.plain },
   });
   const { rules } = facts;

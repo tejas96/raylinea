@@ -9,7 +9,10 @@ import { renderAttribution } from '../ValueSource';
 import { useCommitDraft } from './commit-draft';
 import type { InputNote as Note } from './Input.logic';
 import { inputNote, ringTone } from './Input.logic';
-import { EXACT_INPUT, type InputProps } from './Input.types';
+import { EXACT_INPUT, type InputProps, type InputType } from './Input.types';
+
+/** Kinds the browser has no `type` for: a text field, whose words reach the caller whole. */
+const TYPED_AS_TEXT: ReadonlySet<InputType> = new Set(['handle', 'decimal', 'coordinate']);
 
 interface WebInputProps extends InputProps {
   className?: string;
@@ -104,7 +107,7 @@ export function Input({
           className="hg-input-control"
           data-mono={mono ? 'true' : undefined}
           id={fieldId}
-          type={type === 'handle' || type === 'decimal' ? 'text' : type}
+          type={TYPED_AS_TEXT.has(type) ? 'text' : type}
           // A number takes the decimal pad on a phone's browser, as the phone's own field does:
           // digits and a point, never the symbols keyboard that `type="number"` alone brings.
           inputMode={type === 'number' || type === 'decimal' ? 'decimal' : undefined}

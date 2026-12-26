@@ -12,8 +12,8 @@ import {
   useFormat,
   useOwnWidth,
 } from '@raylinea/ui';
-import { useEffect, useMemo, useRef } from 'react';
-import { keptChange } from '../../lib/kept-for';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { keptChange, keptStep } from '../../lib/kept-for';
 import { useLeaveGuard } from '../../lib/leave-guard';
 import { inPhoneWebView, leaveToPhone, siteToPhone } from '../../lib/web-view-host';
 import { StudioCanvas } from './components/StudioCanvas';
@@ -146,7 +146,12 @@ function DesignStudio({
   const words = useMemo(() => studioCanvasWords(t), [t]);
   const moves = useStudioMoves();
   const format = useFormat();
-  const studio = useStudioScreen(designId, format.pack, keptChange);
+  // Back from Site details the design opens on the step they were opened from.
+  const [leftAt] = useState(() => keptStep.read(designId));
+  const studio = useStudioScreen(designId, format.pack, { keeper: keptChange, leftAt });
+  // On the phone the page still stands behind Site details: the step held goes once another is in hand.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the step is what it runs for
+  useEffect(() => keptStep.drop(), [studio.step]);
   // Each maker's worker loads in the step before its own, so its first answer waits only for its maths.
   // The Result step counts what both made.
   const steelNext = studio.step === 'panels' || livesIn3d(studio.step);
@@ -158,18 +163,20 @@ function DesignStudio({
   const frame = useRef<HTMLDivElement>(null);
   const { read } = studio;
   const page = siteDetailsPageWords(t);
-  // A change still waiting to be sent is lost on leaving: the way back and the tab's close ask first.
+  // A change still waiting to be sent is lost on leaving: every way out and the tab's close ask first.
   const leave = useLeaveAsk(() => {});
   useLeaveGuard(studio.unsent, leave.ask);
+  const leaveBy = (go: () => void) => {
+    if (studio.unsent) leave.ask(go);
+    else go();
+  };
   const back = (leadId: string | null) => {
-    const go = () => {
+    leaveBy(() => {
       if (inPhoneWebView()) leaveToPhone();
       else if (fromProposals) moves.toProposals();
       else if (leadId !== null) moves.toLead(leadId);
       else moves.toLeads();
-    };
-    if (studio.unsent) leave.ask(go);
-    else go();
+    });
   };
   usePageGone(studio.moves);
   // Inside the phone app the studio runs under the phone's bars, its controls clear of them.
@@ -189,8 +196,11 @@ function DesignStudio({
   const ways = useStableMoves({
     toLead: () => back(read.kind === 'ready' ? read.value.subject.leadId : null),
     toSite: () => {
-      if (inPhoneWebView()) siteToPhone();
-      else moves.swapToSiteDetails(designId, fromProposals);
+      leaveBy(() => {
+        keptStep.keep(designId, studio.step);
+        if (inPhoneWebView()) siteToPhone();
+        else moves.swapToSiteDetails(designId, fromProposals);
+      });
     },
   });
   if (read.kind !== 'ready') {

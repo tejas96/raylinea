@@ -1,4 +1,5 @@
 import type { KeptFor } from '@raylinea/data/react/studio';
+import { STEPS_IN_HAND, type StepInHand } from '@raylinea/domain';
 import { inPhoneWebView } from './web-view-host';
 
 /** The browser's storage under one key; a browser that refuses storage, or is full, holds nothing. */
@@ -77,4 +78,21 @@ export const keptChange: KeptFor = {
   keep: (who, text) => changes.write(changeKeyOf(who), text),
   read: (who) => changes.read(changeKeyOf(who)),
   drop: (who) => changes.remove(changeKeyOf(who)),
+};
+
+const STEP_KEY = 'hg.studio.step';
+
+/**
+ * The step a person left a design in for its Site details, so the studio opens on it again. It lives as
+ * long as the tab; the phone's page stands behind its own Site details and is loaded again in place.
+ */
+export const keptStep = {
+  keep(designId: string, step: StepInHand): void {
+    tab.write(STEP_KEY, `${designId} ${step}`);
+  },
+  read(designId: string): StepInHand | null {
+    const [held, step] = (tab.read(STEP_KEY) ?? '').split(' ');
+    return held === designId ? (STEPS_IN_HAND.find((one) => one === step) ?? null) : null;
+  },
+  drop: () => tab.remove(STEP_KEY),
 };

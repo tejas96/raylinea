@@ -40,21 +40,22 @@ function toneOf(check: WiringCheck): CheckRow['tone'] {
   }
 }
 
+/** The load is a fact of the site, so it is told there; another number leads to its own part, where it has one. */
+function leadsOf(check: WiringCheck, { works, stands, editable }: ListFrom): CheckRow['leads'] {
+  if (check.kind === 'no_load') return editable ? 'site' : null;
+  const foot = footOfCheck(check, works);
+  return foot !== null && footOpens(foot, { stands, editable }) ? 'step' : null;
+}
+
 /** Every number an engineer looks at, with where a press on it leads. */
-export function checkRowsOf({ works, facts, stands, editable }: ListFrom): readonly CheckRow[] {
+export function checkRowsOf(from: ListFrom): readonly CheckRow[] {
+  const { works, facts } = from;
   const { document, wiring, read, worked, cables } = works;
   const { saltKm, supply, airOurs, rules } = facts;
   return wiringChecksOf({
     ...{ document, wiring, read, saltKm, supply, airOurs, rules },
     made: cables === null || worked === null ? null : { cables, worked },
-  }).map((check): CheckRow => {
-    const leads = footOfCheck(check, works);
-    return {
-      check,
-      tone: toneOf(check),
-      leads: leads !== null && footOpens(leads, { stands, editable }),
-    };
-  });
+  }).map((check): CheckRow => ({ check, tone: toneOf(check), leads: leadsOf(check, from) }));
 }
 
 /** Whether the lines on the cables and what guards them are still worked out, or could not be. */

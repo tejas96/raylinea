@@ -1,4 +1,5 @@
 import { type SaveDocument, saveDocumentSchema, uuidSchema } from '@raylinea/contracts';
+import type { StepInHand } from '@raylinea/domain';
 import { z } from 'zod';
 
 /**
@@ -11,6 +12,14 @@ export interface KeptFor {
   keep(who: string, text: string): boolean;
   read(who: string): string | null;
   drop(who: string): void;
+}
+
+/** What the device holds for one opening of the studio. */
+export interface StudioHeld {
+  /** Where a change waits for its person after a lost login. */
+  readonly keeper: KeptFor;
+  /** The step a person last left this design in for its Site details, and opens it on again; `null`: none is held. */
+  readonly leftAt: StepInHand | null;
 }
 
 /** The save that did not go, and the design it was for. */

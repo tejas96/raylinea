@@ -88,7 +88,7 @@ function ByHand({
   return (
     <span className="hg-bom-hand">
       {onlyByHand ? <span>{said}</span> : null}
-      <Pressable className="hg-bom-link" onPress={() => acts.showByHand(!onlyByHand)}>
+      <Pressable className="hg-studio-link" onPress={() => acts.showByHand(!onlyByHand)}>
         {onlyByHand ? words.change.showAll(bom.items) : said}
       </Pressable>
     </span>

@@ -1,7 +1,6 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
 import {
-  type Coordinate,
   darkPanelsOf,
   type FormatPack,
   type GroundUnderRow,
@@ -109,7 +108,6 @@ export function useWiringFacts(input: {
   readonly opened: DesignDetail | null;
   readonly document: StudioDocument | null;
   readonly scene: RoofScene;
-  readonly pin: Coordinate | null;
   readonly here: boolean;
   /** The Result step reads the wiring that stands: it is worked out as in this step, and nothing is asked of the server. */
   readonly shown: boolean;
@@ -121,11 +119,11 @@ export function useWiringFacts(input: {
   /** Another step shows the inverters and batteries that stand; the Result step the other cases too (`shown`). */
   readonly plain: boolean;
 }): WiringFacts {
-  const { designId, formats, opened, document, scene, pin, here, offering, suns, state } = input;
+  const { designId, formats, opened, document, scene, here, offering, suns, state } = input;
   const seen = here || input.plain;
   const reads = here || input.shown;
   const rules = useMemo(() => wiringRulesOf(formats), [formats]);
-  const site = useSiteWeather(designId, here, pin);
+  const site = useSiteWeather(designId, here, opened?.site ?? null);
   const wire = site.read.kind === 'ready' ? site.read.value : null;
   const read = useMemo(
     () => wiringAirRead(wire, site.failed !== null, rules.facts.height),

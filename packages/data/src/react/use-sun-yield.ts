@@ -1,10 +1,11 @@
 'use client';
 import type { SunYield } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import { failedBefore, pausedWithNoValue, useRead } from './read';
+import { type SiteStands, siteStandsKey, useSiteAsks } from './site-stands';
 import { useTenantId } from './use-tenant-id';
 
 /**
@@ -28,14 +29,19 @@ export interface SunYieldRead {
     | null;
 }
 
-export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
+export function useSunYield(
+  designId: string,
+  wanted: boolean,
+  /** The design's site; `null` until the design is read. */
+  site: SiteStands | null,
+): SunYieldRead {
   const repositories = useRepositories();
   const tenantId = useTenantId();
-  const [asks, setAsks] = useState(0);
+  const [asks, setAsks] = useSiteAsks(site);
   const query = useQuery({
-    queryKey: [...queryKeys.studio.design(tenantId, designId), 'sun-yield'],
+    queryKey: [...queryKeys.studio.design(tenantId, designId), 'sun-yield', ...siteStandsKey(site)],
     queryFn: ({ signal }) => repositories.studio.sunYield(designId, signal),
-    enabled: tenantId !== '' && wanted,
+    enabled: tenantId !== '' && wanted && site !== null,
     staleTime: Number.POSITIVE_INFINITY,
   });
   const { refetch } = query;
@@ -50,7 +56,7 @@ export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
       void refetch();
     }, wait);
     return () => clearTimeout(timer);
-  }, [wait, refetch]);
+  }, [wait, refetch, setAsks]);
   const coming = wanted && (read.kind === 'loading' || wait !== undefined);
   // Nothing has answered yet, nor failed: a layout waits for this alone, never for a retry.
   // The same answer while nothing in it changes: what is worked out from it is worked out once.
@@ -62,10 +68,10 @@ export function useSunYield(designId: string, wanted: boolean): SunYieldRead {
     if (offline) return { kind: 'offline' };
     if (coming || !(failed || askedOut)) return null;
     const retry = () => {
-      setAsks(0);
+      setAsks(() => 0);
       void refetch();
     };
     return { kind: 'failed', retry };
-  }, [offline, failed, askedOut, coming, refetch]);
+  }, [offline, failed, askedOut, coming, refetch, setAsks]);
   return useMemo(() => ({ value, coming, first, stuck }), [value, coming, first, stuck]);
 }

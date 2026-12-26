@@ -129,6 +129,7 @@ function CoordinatePair({ form, saving, acts, words }: SiteLocationFieldProps) {
     >
       <Input
         label={words.latitude}
+        type="coordinate"
         mono
         value={form.latitude}
         disabled={saving}
@@ -136,6 +137,7 @@ function CoordinatePair({ form, saving, acts, words }: SiteLocationFieldProps) {
       />
       <Input
         label={words.longitude}
+        type="coordinate"
         mono
         value={form.longitude}
         disabled={saving}

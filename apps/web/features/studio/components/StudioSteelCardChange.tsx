@@ -4,13 +4,13 @@ import {
   type SteelCardView,
   type SteelMoves,
   type SteelRoofMoves,
-  type SteelStormSaid,
   steelLengthTypingOf,
 } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { StudioSteelNumber } from './StudioSteelNumber';
+import { StormSaid, stormActOf } from './StudioSteelStorm';
 import type { TileLead } from './StudioSteelTile';
 import { holdsWord } from './steel-holds-word';
 
@@ -142,33 +142,6 @@ export function useChangeYes(
 }
 
 /**
- * Why block feet start plain while a storm fact is not in: still read, not read, or not known once the
- * weather is in — then which fact, and the source that would hold it. The card and the feet's sheet
- * say it alike.
- */
-export function StormSaid({
-  storm,
-  words,
-}: {
-  storm: SteelStormSaid;
-  words: StudioCanvasWords['steel'];
-}) {
-  if (storm.kind !== 'unknown') {
-    return (
-      <span className="hg-steel-notes-said">
-        <span>{words.card.storm(storm.kind === 'failed')}</span>
-      </span>
-    );
-  }
-  return (
-    <span className="hg-steel-notes-said">
-      <span>{words.card.stormUnknown(storm.fact)}</span>
-      {storm.source === null ? null : <small>{storm.source}</small>}
-    </span>
-  );
-}
-
-/**
  * What the card says while a part of it is not in, each with its *Try again*: the company's frames not
  * read, so only ready frames show; the storm facts not read, so block feet start plain; a frame the
  * maker could not make, so the yes waits. Storm facts still read or not known join the foot's line. A
@@ -178,13 +151,16 @@ export function CardSaid({
   card,
   moves,
   roofs,
-  words,
+  words: all,
 }: {
   card: SteelCardView;
   moves: Pick<SteelMoves, 'weatherAgain' | 'retry'>;
   roofs: Pick<SteelRoofMoves, 'makersAgain'>;
-  words: StudioCanvasWords['steel'];
+  words: StudioCanvasWords;
 }) {
+  const words = all.steel;
+  // Only a storm not read has a row: a missing district is said with its way to Site details in the card's foot.
+  const act = stormActOf(card.storm, { onAgain: moves.weatherAgain, onSite: null }, all);
   return (
     <>
       {card.ownsFailed ? (
@@ -198,15 +174,12 @@ export function CardSaid({
           </Button>
         </div>
       ) : null}
-      {card.storm?.kind === 'failed' ? (
+      {card.storm === null || act === null ? null : (
         <div className="hg-steel-notes-row" role="status">
-          <ShellGlyph name="cloud-off" size="md" />
-          <StormSaid storm={card.storm} words={words} />
-          <Button variant="ghost" size="sm" onClick={moves.weatherAgain}>
-            {words.retry}
-          </Button>
+          <ShellGlyph name={act.glyph} size="md" />
+          <StormSaid storm={card.storm} act={act} words={words} />
         </div>
-      ) : null}
+      )}
       {card.yesState === 'failed' ? (
         <div className="hg-steel-notes-row hg-steel-asks" role="alert">
           <ShellGlyph name="alert-triangle" size="md" tone="current" />

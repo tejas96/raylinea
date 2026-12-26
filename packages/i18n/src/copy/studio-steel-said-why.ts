@@ -54,7 +54,7 @@ const WHY = {
   stubOff: /*i18n*/ {
     id: 'Its line could not move onto the stub. Move the leg onto it and a cap is cast there; else its own foot stands beside it.',
   },
-  runLong: /*i18n*/ { id: 'Split each into shorter rows with a gap between them.' },
+  runLong: /*i18n*/ { id: 'Make shorter rows with a gap between them.' },
   checks: /*i18n*/ { id: 'Your engineer checks it.' },
   noHoles: /*i18n*/ {
     id: 'The purlins stand at the clamp place. Bolt only through holes the panel maker allows.',

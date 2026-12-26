@@ -250426,6 +250426,11 @@
                           "type": "string",
                           "nullable": true
                         },
+                        "district": {
+                          "default": null,
+                          "type": "string",
+                          "nullable": true
+                        },
                         "inMarket": {
                           "type": "boolean",
                           "nullable": true
@@ -250903,6 +250908,11 @@
                           ]
                         },
                         "area": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "district": {
+                          "default": null,
                           "type": "string",
                           "nullable": true
                         },

@@ -19,6 +19,8 @@ export interface WiringFacts {
   readonly phone: boolean;
   readonly footRef: Ref<HTMLElement> | null;
   readonly say: WiringFigures;
+  /** Site details, where the load on the bill is told; `null` for a reader who may not change it. */
+  readonly onSite: (() => void) | null;
 }
 
 /** What a card's foot holds: its quiet line, its small acts, and the act it is for. */

@@ -47,6 +47,8 @@ export const placeSchema = z.object({
   pin: geoPointSchema,
   /** The market pack's region code the place lies in, or `null` when its region matched none. */
   area: z.string().nullable(),
+  /** The region's own district, as the pack spells it; `null` when it lists none by the map's name. An older server sends none. */
+  district: z.string().nullable().default(null),
   /** `false`: the place is outside the company's market. `null`: the service did not say. */
   inMarket: z.boolean().nullable(),
 });

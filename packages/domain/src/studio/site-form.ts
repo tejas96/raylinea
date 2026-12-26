@@ -1,16 +1,18 @@
-import type { AreaRef, Coordinate } from '../format/areas';
+import type { Coordinate } from '../format/areas';
 import { westernDigits } from '../format/digits';
 import { readFigure } from '../format/number';
-import type { SupplyPhase } from '../format/supply-phase';
 import type { UtilityDirectory } from '../format/utility';
+import { pinTexts, readCoordinatePair, readCoordinates, roundPin } from './coordinates';
+import type { StudioSite } from './site';
+import type { SiteForm, SiteFormEvent } from './site-form-facts';
 import {
-  type CoordinateFault,
-  pinPartText,
-  readCoordinatePair,
-  readCoordinates,
-  roundPin,
-} from './coordinates';
-import { operatorAfterArea, type StudioSite } from './site';
+  noPlace,
+  withAreaPicked,
+  withDistrictPicked,
+  withPinDistrict,
+  withPlace,
+  withPointLocated,
+} from './site-form-region';
 import { type DesignMount, SITE_NAME_MAX } from './vocabulary';
 
 /**
@@ -19,70 +21,8 @@ import { type DesignMount, SITE_NAME_MAX } from './vocabulary';
  * what a changed state does to the operator; the hook that runs it owns the searches and the save.
  */
 
-/** The two ways a place is given: an address searched for, or two typed numbers. */
-export const SITE_LOCATION_MODES = ['address', 'coordinates'] as const;
-export type SiteLocationMode = (typeof SITE_LOCATION_MODES)[number];
-
-/** Why the location is not set: the typed numbers are not a place, or the place is not in the market. */
-export type SiteLocationFault = CoordinateFault | 'outside_market';
-
-/** A place a search found, as the company's market reads it. */
-export interface FoundPlace {
-  readonly address: string | null;
-  readonly pin: Coordinate;
-  /** The market's area the place lies in, or `null` when its region matched none. */
-  readonly area: string | null;
-  /** `false`: outside the company's market. `null`: the search did not say. */
-  readonly inMarket: boolean | null;
-}
-
-export interface SiteForm {
-  readonly name: string;
-  readonly mount: DesignMount;
-  readonly mode: SiteLocationMode;
-  readonly address: string;
-  readonly latitude: string;
-  readonly longitude: string;
-  /** The place's own point, before the person moved the pin: where *Put it back* returns to. */
-  readonly placed: Coordinate | null;
-  /** The exact point of the roof or the land — the one fact a design cannot start without. */
-  readonly pin: Coordinate | null;
-  readonly fault: SiteLocationFault | null;
-  readonly area: AreaRef | null;
-  /** The area was filled from the found place: its field says so until the person changes it. */
-  readonly areaFromPlace: boolean;
-  readonly utilityOperator: string | null;
-  /** `null` until the person says it: the Wiring step works from it, so it is never guessed. */
-  readonly supplyPhase: SupplyPhase | null;
-  /** The sanctioned load as typed, in kW. */
-  readonly sanctionedLoad: string;
-  /**
-   * How many saves have read it and found no load a site can have: its field says so from the first until
-   * it is typed again, and takes the focus at each. 0 with nothing wrong.
-   */
-  readonly loadFaults: number;
-}
-
-export type SiteFormEvent =
-  | { readonly kind: 'name-typed'; readonly name: string }
-  | { readonly kind: 'mount-picked'; readonly mount: DesignMount }
-  | { readonly kind: 'mode-picked'; readonly mode: SiteLocationMode }
-  | { readonly kind: 'address-typed'; readonly address: string }
-  | { readonly kind: 'place-found'; readonly place: FoundPlace }
-  /** What a search says of the point the person typed or pasted: the pin stays theirs. */
-  | { readonly kind: 'point-located'; readonly place: FoundPlace }
-  | { readonly kind: 'coordinates-typed'; readonly latitude?: string; readonly longitude?: string }
-  /** The two fields are read together: on Enter, or when the caret leaves the pair. */
-  | { readonly kind: 'coordinates-read' }
-  | { readonly kind: 'coordinates-pasted'; readonly point: Coordinate }
-  | { readonly kind: 'pin-moved'; readonly point: Coordinate }
-  | { readonly kind: 'pin-reset' }
-  | { readonly kind: 'area-picked'; readonly area: string | null }
-  | { readonly kind: 'operator-picked'; readonly operator: string | null }
-  | { readonly kind: 'phase-picked'; readonly phase: SupplyPhase }
-  | { readonly kind: 'load-typed'; readonly load: string }
-  /** The load is read as the site is saved: one that is no load keeps the save back. */
-  | { readonly kind: 'load-read' };
+export * from './site-form-facts';
+export { districtFromPlace } from './site-form-region';
 
 const NO_FIGURE = /[^0-9.,\s-]/g;
 /** The most a site's sanctioned load holds, in kW. */
@@ -91,11 +31,6 @@ export const SITE_LOAD_MAX_KW = 100_000;
 /** A load as it is typed: what a figure is written with, and nothing else; it is read at the save. */
 const loadTyped = (typed: string): string => westernDigits(typed).replace(NO_FIGURE, '');
 
-const pinTexts = (pin: Coordinate) => ({
-  latitude: pinPartText(pin.latitude),
-  longitude: pinPartText(pin.longitude),
-});
-
 /** The form a design opens with: the site as its host holds it, the name given once when it has none. */
 export function siteFormOf(
   site: StudioSite,
@@ -103,62 +38,23 @@ export function siteFormOf(
   nameWhenNone: string | null,
 ): SiteForm {
   const { pin } = site;
+  const district = site.area?.district ?? null;
   return {
     name: (site.name ?? nameWhenNone ?? '').slice(0, SITE_NAME_MAX),
     mount,
     mode: site.address === null && pin !== null ? 'coordinates' : 'address',
     address: site.address ?? '',
-    latitude: pin === null ? '' : pinPartText(pin.latitude),
-    longitude: pin === null ? '' : pinPartText(pin.longitude),
+    ...(pin === null ? { latitude: '', longitude: '' } : pinTexts(pin)),
     placed: pin,
     pin,
     fault: null,
     area: site.area,
     areaFromPlace: false,
+    districtSaid: district === null ? null : { district, at: pin, fromPlace: false },
     utilityOperator: site.utilityOperator,
     supplyPhase: site.supplyPhase,
     sanctionedLoad: site.sanctionedLoadKw === null ? '' : String(site.sanctionedLoadKw),
     loadFaults: 0,
-  };
-}
-
-const noPlace = { placed: null, pin: null } as const;
-
-/** A found place: refused when it is outside the market, else it sets the pin and fills what it knows. */
-function withPlace(form: SiteForm, place: FoundPlace, directory: UtilityDirectory): SiteForm {
-  if (place.inMarket === false) return { ...form, ...noPlace, fault: 'outside_market' };
-  const pin = roundPin(place.pin);
-  const located = { ...form, ...pinTexts(pin), placed: pin, pin, fault: null };
-  const address = place.address ?? form.address;
-  if (place.area === null || place.area === form.area?.area) return { ...located, address };
-  return {
-    ...located,
-    address,
-    area: { area: place.area, district: null },
-    areaFromPlace: true,
-    utilityOperator: operatorAfterArea(directory, place.area, form.utilityOperator),
-  };
-}
-
-/**
- * What a search says of a point the person gave: refused when it is outside the market; else it
- * fills only what is still empty — an address someone typed is the site's own and is never
- * replaced by the map's words for a point — and never moves the pin.
- */
-function withPointLocated(
-  form: SiteForm,
-  place: FoundPlace,
-  directory: UtilityDirectory,
-): SiteForm {
-  if (place.inMarket === false) return { ...form, ...noPlace, fault: 'outside_market' };
-  const address = form.address.trim() === '' ? (place.address ?? '') : form.address;
-  if (form.area !== null || place.area === null) return { ...form, address };
-  return {
-    ...form,
-    address,
-    area: { area: place.area, district: null },
-    areaFromPlace: true,
-    utilityOperator: operatorAfterArea(directory, place.area, form.utilityOperator),
   };
 }
 
@@ -198,7 +94,7 @@ export function siteFormStep(
     case 'place-found':
       return withPlace(form, event.place, directory);
     case 'point-located':
-      return withPointLocated(form, event.place, directory);
+      return withPinDistrict(withPointLocated(form, event.place, directory));
     case 'coordinates-typed':
       return {
         ...form,
@@ -207,24 +103,25 @@ export function siteFormStep(
         fault: null,
       };
     case 'coordinates-read':
-      return withCoordinatesRead(form);
+      return withPinDistrict(withCoordinatesRead(form));
     case 'coordinates-pasted': {
       const pin = roundPin(event.point);
-      return { ...form, mode: 'coordinates', ...pinTexts(pin), placed: pin, pin, fault: null };
+      return withPinDistrict({
+        ...{ ...form, mode: 'coordinates', ...pinTexts(pin) },
+        ...{ placed: pin, pin, fault: null },
+      });
     }
     case 'pin-moved': {
       const pin = roundPin(event.point);
-      return { ...form, ...pinTexts(pin), pin, fault: null };
+      return withPinDistrict({ ...form, ...pinTexts(pin), pin, fault: null });
     }
     case 'pin-reset':
-      return form.placed === null ? form : { ...form, ...pinTexts(form.placed), pin: form.placed };
+      if (form.placed === null) return form;
+      return withPinDistrict({ ...form, ...pinTexts(form.placed), pin: form.placed });
     case 'area-picked':
-      return {
-        ...form,
-        area: event.area === null ? null : { area: event.area, district: null },
-        areaFromPlace: false,
-        utilityOperator: operatorAfterArea(directory, event.area, form.utilityOperator),
-      };
+      return withAreaPicked(form, event.area, directory);
+    case 'district-picked':
+      return withDistrictPicked(form, event.district);
     case 'operator-picked':
       return { ...form, utilityOperator: event.operator };
     case 'phase-picked':
@@ -256,8 +153,8 @@ const REBASE_GROUPS = [
  * a pin the person set stays in the state they saw, though a place in the same state left it as it was.
  */
 const REBASE_CARRIES: Partial<Record<keyof SiteForm, readonly (keyof SiteForm)[]>> = {
-  address: ['placed', 'fault', 'area', 'utilityOperator', 'areaFromPlace'],
-  area: ['areaFromPlace'],
+  address: ['placed', 'fault', 'area', 'utilityOperator', 'areaFromPlace', 'districtSaid'],
+  area: ['areaFromPlace', 'districtSaid'],
   sanctionedLoad: ['loadFaults'],
 };
 
@@ -278,7 +175,7 @@ export function siteFormRebased(opened: SiteForm, form: SiteForm, newer: SiteFor
     const theirs: Partial<SiteForm> = Object.fromEntries(keys.map((key) => [key, form[key]]));
     rebased = { ...rebased, ...theirs };
   }
-  return rebased;
+  return withPinDistrict(rebased);
 }
 
 /** The pin stands apart from the place it was set at: *Put it back* has somewhere to return to. */
