@@ -115,7 +115,7 @@ export function SiteDetailsScreen({
       summary={summary}
       onLeads={() => guarded(moves.toLeads)}
       onLead={toLead}
-      fromProposals={
+      only={
         fromProposals ? { label: page.proposals, onOpen: () => guarded(moves.toProposals) } : null
       }
       design={

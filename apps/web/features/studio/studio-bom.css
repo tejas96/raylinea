@@ -141,10 +141,9 @@
     padding: var(--sp-3) var(--sp-4);
   }
 
-  /* Under the title, on a line of its own. */
+  /* Under the title. */
   .hg-bom-hand {
-    order: 1;
-    flex-basis: 100%;
+    order: 2;
   }
 
   .hg-bom-body > .hg-result-note {

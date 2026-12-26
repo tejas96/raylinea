@@ -14,12 +14,13 @@ import {
   createHeadersSchema,
   currencyCodeSchema,
   extensibleEnum,
+  labelSchema,
+  lineSchema,
   paginated,
   paginationQuerySchema,
   percentSchema,
   uuidSchema,
 } from './common';
-import { labelSchema, lineSchema } from './document-content';
 import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelope } from './error';
 
 const c = initContract();
@@ -153,6 +154,11 @@ export type PriceBookRateSent =
  * basis the picker does not offer (`PRICE_BOOK_RATE_BASES_OFFERED`) or does not know.
  */
 export const priceBookPublishSchema = z.object({
+  /**
+   * The number of the version this one was written from, 0 before the first. Where another is in force by
+   * now nothing is written: the rates of that one would go back. An app of before does not send it.
+   */
+  from: z.number().int().nonnegative().optional(),
   note: lineSchema,
   defaultMarginPct: defaultMarginPctSchema,
   rates: z.array(sentRateSchema).max(MAX_RATES_PER_VERSION),
@@ -203,7 +209,10 @@ export const priceBookContract = c.router({
     responses: {
       201: priceBookVersionHeadSchema,
       ...guarded,
-      /** Two rates for a kg of steel in one version: each after the first is named in `details`. */
+      /**
+       * Two rates for a kg of steel in one version: each after the first is named in `details`. Or another
+       * version is in force than the one this was written from: `details` names `from`.
+       */
       409: errorEnvelope(baseError('CONFLICT')),
       422: errorEnvelope(z.enum([IDEMPOTENCY_KEY_REUSED])),
     },

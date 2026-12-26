@@ -22,6 +22,13 @@
       0 0 0 var(--hg-studio-line) var(--line-soft),
       var(--e3);
   }
+
+  /* The studio's note stands over the list then, clear of the card's sums. */
+  .hg-studio:has(.hg-bom-card) > .hg-studio-bar[data-kind="note"] {
+    justify-self: start;
+    max-inline-size: 50%;
+    margin-inline-start: var(--sp-6);
+  }
 }
 
 .hg-bom-card > .hg-bom-head {
@@ -185,7 +192,7 @@
   border-block-start: var(--hg-studio-line) solid var(--line-soft);
 }
 
-.hg-bom-card-foot > .hg-button:first-child {
+.hg-bom-card-foot > .hg-button:not(:last-child) {
   flex: none;
 }
 

@@ -29,6 +29,7 @@ import { framedForFaces, studioFacesMoves } from './studio-faces-moves';
 import { useHeldView } from './studio-held-view';
 import { unclearReadsOf, useModelDrawn } from './studio-model-drawn';
 import { skyFactsOf, stampOf } from './studio-picture';
+import { isUnsent } from './studio-save-queue';
 import { useStudioFocus } from './studio-screen-focus';
 import { useStudioScreenMoves } from './studio-screen-moves';
 import type { StudioScreen } from './studio-screen-view';
@@ -40,7 +41,7 @@ import { useLaterSteps } from './use-later-steps';
 import { useLidar } from './use-lidar';
 import { useLidarCuts } from './use-lidar-cuts';
 import { useLineUpSheet } from './use-line-up-sheet';
-import { useLostChange } from './use-lost-change';
+import { useLostChange, useToldIfLost } from './use-lost-change';
 import { useOwnPictureScreen } from './use-own-picture-screen';
 import { useRoadView } from './use-road-view';
 import { useRoofStep } from './use-roof-step';
@@ -80,8 +81,7 @@ export function useStudioScreen(
   const pin = opened === null ? null : opened.site.pin;
 
   const document = useBesideBom(history?.present ?? null);
-  /** How many changes the design holds. */
-  const made = history?.past.length ?? 0;
+  const made = history?.past.length ?? 0; // how many changes the design holds
   const steps = useStepInHand(document, leftAt);
   const changes = useStudioChanges(
     ...([editable, latest, setHistory, queue, facts, wiringRules, opened, steps.madeIn] as const),
@@ -193,6 +193,7 @@ export function useStudioScreen(
       openRoof: roofOpenerOf({ latest, roof: roof.moves, place, sheet }),
     },
   );
+  useToldIfLost(opening.holder, result.unsent);
   const numbers = roof.numbersNow(roofSheet, sheet.state.sheetPart, later.numberHolder);
   const skyFacts = useMemo(() => skyFactsOf(opening.plainSky.read), [opening.plainSky.read]);
   const faces = studioFacesMoves({
@@ -272,8 +273,7 @@ export function useStudioScreen(
     saving,
     lostChange,
     ...{ designFull: full, steelAsk, ...later.said, pointing: later.pointing },
-    // A save in flight is unsent too: leaving now would lose it.
-    unsent: saving.kind === 'offline' || saving.kind === 'failed' || saving.kind === 'saving',
+    unsent: result.unsent || isUnsent(saving),
     units,
     rail,
     view,

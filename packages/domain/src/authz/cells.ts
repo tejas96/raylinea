@@ -39,6 +39,7 @@ export interface CapabilityRow {
 /** The scope domains the rule names. Visibility resolves inside each and never leaks across. */
 export const VISIBILITY_DOMAINS = [
   'leads',
+  'designs',
   'projects',
   'field_work',
   'people',

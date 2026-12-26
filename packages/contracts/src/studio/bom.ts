@@ -97,10 +97,16 @@ const ownShape = {
   group: storedName,
   option: storedName.optional(),
   named: lineName.optional(),
+  part: word(BOM_KEY_MAX).optional(),
   order: amount,
   unit: word(BOM_UNIT_MAX),
   ...wordsShape,
 };
+
+/** An item of a person's own, or one the company gives every new design, whose id is the company's row. */
+export const bomOwnSchema = z.object(ownShape).passthrough();
+/** The same as it is given to every new design, before it has an id: only what this release names is kept. */
+export const bomOwnItemSchema = bomOwnSchema.omit({ id: true }).strip();
 
 const handShape = {
   changes: z
@@ -110,7 +116,7 @@ const handShape = {
       message: 'A line of the BOM has one change.',
     })
     .optional(),
-  own: listed(z.object(ownShape).passthrough(), BOM_OWN_MAX).optional(),
+  own: listed(bomOwnSchema, BOM_OWN_MAX).optional(),
 };
 
 /** Typed as domain's own shape, so every place the document travels names it, never spells it out. */

@@ -13,6 +13,7 @@ import {
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { queryKeys } from '../cache/keys';
+import { ApiError } from '../errors/errors';
 import { type Action, useAction } from './action';
 import { useRepositories } from './context';
 import { readOf } from './read';
@@ -91,6 +92,11 @@ export function usePublishPriceBookVersion(
     onDone: async (head) => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.priceBook.all(tenantId) });
       onPublished(head.number);
+    },
+    // Another version may be in force by now: the next one is written from that.
+    onFailed: (error) => {
+      if (!(error instanceof ApiError) || error.status !== 409) return;
+      void queryClient.invalidateQueries({ queryKey: queryKeys.priceBook.all(tenantId) });
     },
   });
 }

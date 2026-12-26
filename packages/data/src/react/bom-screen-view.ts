@@ -47,6 +47,11 @@ export interface BomCard {
   readonly sizes: BomSizesOffered | null;
   /** The drawings can be changed to the size that is bought. */
   readonly canDraw: boolean;
+  /**
+   * It was opened for its rate, and that field takes the focus. `walk`: from the count of missing rates, and the
+   * next one is one press away. `null`: for all of it.
+   */
+  readonly rate: 'one' | 'walk' | null;
 }
 
 /** What the last Undo took back, while Redo still brings it again. */
@@ -63,6 +68,8 @@ export interface BomHeld {
   readonly bom: ShownBom | null;
   /** The person may change it: they may edit the design, and have the turn. */
   readonly may: boolean;
+  /** A line opens as its card: to change it, or to look at what it costs. */
+  readonly opens: boolean;
   /** Only the lines a person changed are shown. */
   readonly onlyByHand: boolean;
   readonly card: BomCard | null;
@@ -93,9 +100,10 @@ export interface BomMoves {
   /** *Change the drawings too*. */
   readonly draw: () => void;
   readonly startAdd: (group: BomGroupName) => void;
-  readonly add: (item: Omit<BomOwn, 'id'>) => void;
-  /** So many more of a line that is there, with the words typed for them; its card opens. */
-  readonly addTo: (key: string, more: number, words: BomTyped) => void;
+  /** `false`: it did not go into the design, as where that is full of changes. */
+  readonly add: (item: Omit<BomOwn, 'id'>) => boolean;
+  /** So many more of a line that is there, with the words typed for them; its card opens. `false` as for `add`. */
+  readonly addTo: (key: string, more: number, words: BomTyped) => boolean;
   /** One of the optional items: it is added at once, and its card opens. */
   readonly addOption: (option: BomOption) => void;
   readonly showByHand: (only: boolean) => void;

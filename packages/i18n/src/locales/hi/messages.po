@@ -709,6 +709,11 @@ msgid "{count, plural, one {{stage}, # lead} other {{stage}, # leads}}"
 msgstr "{count, plural, one {{stage}, # लीड} other {{stage}, # लीड्स}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:39
+msgid "{count, plural, one {{tax} missing on # item} other {{tax} missing on # items}}"
+msgstr "{count, plural, one {# आइटम पर {tax} बाकी है} other {# आइटम पर {tax} बाकी है}}"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:69
 msgid "{count, plural, one {# archived item} other {# archived items}} · absent from every picker until restored"
 msgstr "{count, plural, one {# आर्काइव किया गया आइटम} other {# आर्काइव किए गए आइटम}} · वापस लाने तक किसी भी चयन सूची में नहीं"
@@ -970,7 +975,7 @@ msgid "{count, plural, one {# isolator} other {# isolators}}"
 msgstr "{count, plural, one {# आइसोलेटर} other {# आइसोलेटर}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:27
+#: src/copy/studio-bom.ts:28
 msgid "{count, plural, one {# item} other {# items}}"
 msgstr "{count, plural, one {# आइटम} other {# आइटम}}"
 
@@ -1536,9 +1541,19 @@ msgid "{count, plural, one {# rail} other {# rails}}"
 msgstr "{count, plural, one {# रेल} other {# रेलें}}"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:86
+#: src/copy/studio-bom-money.ts:37
+msgid "{count, plural, one {# rate missing} other {# rates missing}}"
+msgstr "{count, plural, one {# दर बाकी है} other {# दरें बाकी हैं}}"
+
+#. js-lingui-explicit-id
+#: src/copy/price-book.ts:89
 msgid "{count, plural, one {# rate needs the newer app to show. It stays as it is.} other {# rates need the newer app to show. They stay as they are.}}"
 msgstr "{count, plural, one {# दर दिखाने के लिए नया ऐप चाहिए। यह जैसी है वैसी रहती है।} other {# दरें दिखाने के लिए नया ऐप चाहिए। ये जैसी हैं वैसी रहती हैं।}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:38
+msgid "{count, plural, one {# rate not saved} other {# rates not saved}}"
+msgstr "{count, plural, one {# दर सेव नहीं हुई} other {# दरें सेव नहीं हुईं}}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:64
@@ -2228,57 +2243,57 @@ msgid "{count, plural, one {No wind shield at the high edge of # row} other {No 
 msgstr "{count, plural, one {# पंक्ति के ऊँचे किनारे पर हवा की ढाल नहीं है} other {# पंक्तियों के ऊँचे किनारे पर हवा की ढाल नहीं है}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:132
+#: src/copy/studio-bom.ts:133
 msgid "{count, plural, one {Not counted: # block with no weight in its table} other {Not counted: # blocks with no weight in their table}}"
 msgstr "{count, plural, one {गिनती में नहीं: # ब्लॉक, जिसका वज़न तालिका में नहीं है} other {गिनती में नहीं: # ब्लॉक, जिनका वज़न तालिका में नहीं है}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:153
+#: src/copy/studio-bom.ts:154
 msgid "{count, plural, one {Not counted: # breaker or fuse that your engineer must choose} other {Not counted: # breakers or fuses that your engineer must choose}}"
 msgstr "{count, plural, one {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनना है} other {गिनती में नहीं: # ब्रेकर या फ़्यूज़, जो आपके इंजीनियर को चुनने हैं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:147
+#: src/copy/studio-bom.ts:148
 msgid "{count, plural, one {Not counted: # cable that has no way} other {Not counted: # cables that have no way}}"
 msgstr "{count, plural, one {गिनती में नहीं: # केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # केबल, जिनका रास्ता नहीं है}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:144
+#: src/copy/studio-bom.ts:145
 msgid "{count, plural, one {Not counted: # cable with no size, the datasheet does not say its current} other {Not counted: # cables with no size, the datasheet does not say their current}}"
 msgstr "{count, plural, one {गिनती में नहीं: बिना साइज़ की # केबल, डेटाशीट में करंट नहीं लिखा है} other {गिनती में नहीं: बिना साइज़ की # केबल, डेटाशीट में करंट नहीं लिखा है}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:150
+#: src/copy/studio-bom.ts:151
 msgid "{count, plural, one {Not counted: # earthing cable that has no way} other {Not counted: # earthing cables that have no way}}"
 msgstr "{count, plural, one {गिनती में नहीं: # अर्थिंग केबल, जिसका रास्ता नहीं है} other {गिनती में नहीं: # अर्थिंग केबल, जिनका रास्ता नहीं है}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:126
+#: src/copy/studio-bom.ts:127
 msgid "{count, plural, one {Not counted: # row with no steel} other {Not counted: # rows with no steel}}"
 msgstr "{count, plural, one {गिनती में नहीं: # पंक्ति, जिसमें स्टील नहीं} other {गिनती में नहीं: # पंक्तियाँ, जिनमें स्टील नहीं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:129
+#: src/copy/studio-bom.ts:130
 msgid "{count, plural, one {Not counted: # table that your engineer draws} other {Not counted: # tables that your engineer draws}}"
 msgstr "{count, plural, one {गिनती में नहीं: # टेबल, जिसे आपके इंजीनियर बनाते हैं} other {गिनती में नहीं: # टेबल, जिन्हें आपके इंजीनियर बनाते हैं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:141
+#: src/copy/studio-bom.ts:142
 msgid "{count, plural, one {Not counted: nylon washer for # clamp, the distance to the sea is not known} other {Not counted: nylon washers for # clamps, the distance to the sea is not known}}"
 msgstr "{count, plural, one {गिनती में नहीं: # क्लैंप का नायलॉन वॉशर, समुद्र की दूरी पता नहीं} other {गिनती में नहीं: # क्लैंप के नायलॉन वॉशर, समुद्र की दूरी पता नहीं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:156
+#: src/copy/studio-bom.ts:157
 msgid "{count, plural, one {Not counted: the cable inside # room} other {Not counted: the cable inside # rooms}}"
 msgstr "{count, plural, one {गिनती में नहीं: # कमरे के अंदर की केबल} other {गिनती में नहीं: # कमरों के अंदर की केबल}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:138
+#: src/copy/studio-bom.ts:139
 msgid "{count, plural, one {Not counted: the rain sheet of # table, your engineer gives it} other {Not counted: the rain sheets of # tables, your engineer gives them}}"
 msgstr "{count, plural, one {गिनती में नहीं: # टेबल की बारिश वाली शीट, इसे आपके इंजीनियर देते हैं} other {गिनती में नहीं: # टेबल की बारिश वाली शीट, इन्हें आपके इंजीनियर देते हैं}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:135
+#: src/copy/studio-bom.ts:136
 msgid "{count, plural, one {Not counted: the screws of # roof foot, we do not know what they go into} other {Not counted: the screws of # roof feet, we do not know what they go into}}"
 msgstr "{count, plural, one {गिनती में नहीं: छत के # आधार के स्क्रू, ये किसमें लगेंगे हमें पता नहीं} other {गिनती में नहीं: छत के # आधारों के स्क्रू, ये किसमें लगेंगे हमें पता नहीं}}"
 
@@ -4901,6 +4916,11 @@ msgid "{name} removed."
 msgstr "{name} हटाई गई।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:73
+msgid "{name} saved {value}."
+msgstr "{name} ने {value} सेव किया।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-canvas.ts:56
 msgid "{name} saved at {time}. Your change is not saved."
 msgstr "{name} ने {time} पर सेव किया। आपका बदलाव सेव नहीं हुआ।"
@@ -4924,6 +4944,11 @@ msgstr "जब तक आप शेयर नहीं करते, {name} क�
 #: src/copy/team-acts.ts:33
 msgid "{name} stopped being an EPC Owner on another device."
 msgstr "{name} दूसरे डिवाइस पर EPC मालिक नहीं रहे।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:77
+msgid "{name} took it away."
+msgstr "{name} ने इसे हटा दिया।"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:53
@@ -5798,6 +5823,11 @@ msgid "{rate} / min"
 msgstr "{rate} / मिनट"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:47
+msgid "{rate} a {unit}"
+msgstr "{rate} प्रति {unit}"
+
+#. js-lingui-explicit-id
 #: src/copy/usage-page.ts:57
 msgid "{rate} a minute"
 msgstr "{rate} प्रति मिनट"
@@ -6383,6 +6413,11 @@ msgid "{tax} is worked out again on the lower price."
 msgstr "कम कीमत पर {tax} फिर से गिना जाता है।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:55
+msgid "{tax}: ask your tax person"
+msgstr "{tax}: अपने टैक्स सलाहकार से पूछें"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:56
 msgid "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly all hours} one {About 1 hour in 10} other {About # hours in 10}}, from {way} or close beside it, at {speed}."
 msgstr "{tenths, plural, =0 {कुछ ही घंटे} =5 {लगभग आधे घंटे} =10 {लगभग सभी घंटे} one {10 में से लगभग 1 घंटा} other {10 में से लगभग # घंटे}} हवा {way} या उसके पास से आती है, {speed} की।"
@@ -6508,7 +6543,7 @@ msgid "{tries} wrong tries use a code up"
 msgstr "{tries} गलत कोशिशें एक कोड को खर्च कर देती हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:33
+#: src/copy/studio-bom.ts:34
 msgid "{unit} ({amount} each)"
 msgstr "{unit} (हर एक {amount})"
 
@@ -6623,6 +6658,11 @@ msgstr "{limit} {unit} में से {value}, बंडल से {overage} �
 #: src/copy/usage-meter.ts:23
 msgid "{value} of {limit}, {overage} beyond the bundle"
 msgstr "{limit} में से {value}, बंडल से {overage} ज़्यादा"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:74
+msgid "{value} was saved in the meantime."
+msgstr "इस बीच {value} सेव हो गया।"
 
 #. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:74
@@ -8230,7 +8270,7 @@ msgid "AC cable {size}, {percent} lost"
 msgstr "AC केबल {size}, {percent} नुक़सान"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:86
+#: src/copy/studio-bom.ts:87
 msgid "AC cable gland"
 msgstr "AC केबल ग्लैंड"
 
@@ -8240,17 +8280,17 @@ msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "छत पर AC केबल: XLPE कवर वाली, 90 °C के लिए बनी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:77
+#: src/copy/studio-bom.ts:78
 msgid "AC cable, {cores}-core {size}"
 msgstr "AC केबल, {cores}-कोर {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:80
+#: src/copy/studio-bom.ts:81
 msgid "AC isolator"
 msgstr "AC आइसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:81
+#: src/copy/studio-bom.ts:82
 #: src/copy/studio-wiring-checks.ts:80
 #: src/copy/studio-wiring-marks.ts:23
 msgid "AC isolator (lockable)"
@@ -8262,7 +8302,7 @@ msgid "AC isolator beside the inverter"
 msgstr "इन्वर्टर के पास AC आइसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:87
+#: src/copy/studio-bom.ts:88
 msgid "AC lug {size}"
 msgstr "AC लग {size}"
 
@@ -8277,12 +8317,12 @@ msgid "AC sheet"
 msgstr "AC शीट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:47
+#: src/copy/studio-bom.ts:48
 msgid "AC side"
 msgstr "AC साइड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:79
+#: src/copy/studio-bom.ts:80
 msgid "AC SPD"
 msgstr "AC SPD"
 
@@ -8759,6 +8799,11 @@ msgid "Add it now and it prints on this and every proposal."
 msgstr "अभी जोड़ें, तो यह इस और हर प्रस्ताव पर छपेगा।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:64
+msgid "Add it to all new designs"
+msgstr "इसे सभी नए डिज़ाइनों में जोड़ें"
+
+#. js-lingui-explicit-id
 #: src/copy/leads-list.ts:54
 #: src/copy/shell.ts:110
 msgid "Add lead"
@@ -8829,6 +8874,16 @@ msgstr "भुगतान शर्तें जोड़ें"
 #: src/copy/payments-screen.ts:90
 msgid "Add photo"
 msgstr "फ़ोटो जोड़ें"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:18
+msgid "Add rate"
+msgstr "दर जोड़ें"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:19
+msgid "Add rates"
+msgstr "दरें जोड़ें"
 
 #. js-lingui-explicit-id
 #: src/copy/payment-acts.ts:20
@@ -8950,6 +9005,11 @@ msgstr "अपना जोड़ें"
 #: src/copy/studio-panels.ts:45
 msgid "Add your own panel"
 msgstr "अपना पैनल जोड़ें"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:20
+msgid "Add your rates once."
+msgstr "अपनी दरें एक बार जोड़ें।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:134
@@ -9097,15 +9157,20 @@ msgstr "एजेंट की बारी"
 #: src/copy/list-top.ts:29
 #: src/copy/price-book.ts:31
 #: src/copy/proposal-after-list.ts:62
-#: src/copy/role-matrix.ts:97
+#: src/copy/role-matrix.ts:98
 #: src/copy/team.ts:13
 msgid "All"
 msgstr "सभी"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:112
+#: src/copy/role-matrix.ts:114
 msgid "All (money scope)"
 msgstr "सभी (पैसों तक)"
+
+#. js-lingui-explicit-id
+#: src/copy/role-matrix.ts:112
+msgid "All (read-only)"
+msgstr "सभी (सिर्फ़ पढ़ना)"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:13
@@ -9151,6 +9216,11 @@ msgstr "सारी बैटरियाँ"
 #: src/copy/studio-steel-walks.ts:108
 msgid "All day"
 msgstr "पूरा दिन"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:24
+msgid "All except panels, inverters and services"
+msgstr "पैनल, इन्वर्टर और सेवाओं को छोड़कर सब"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:22
@@ -9366,6 +9436,7 @@ msgstr "हमेशा भेजा जाता है, और इसे ब�
 #: src/copy/payments-screen.ts:85
 #: src/copy/price-book.ts:34
 #: src/copy/proposal-builder-system.ts:41
+#: src/copy/studio-bom-money.ts:16
 msgid "Amount"
 msgstr "राशि"
 
@@ -9707,7 +9778,7 @@ msgid "Approval, inspection, meter"
 msgstr "अनुमोदन, निरीक्षण, मीटर"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:47
+#: src/copy/role-matrix.ts:48
 msgid "Approve designs"
 msgstr "डिज़ाइन मंज़ूर करें"
 
@@ -9722,7 +9793,7 @@ msgid "Approve leave"
 msgstr "छुट्टी मंज़ूर करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:74
+#: src/copy/role-matrix.ts:75
 msgid "Approve or decline a leave request"
 msgstr "छुट्टी का अनुरोध मंज़ूर या अस्वीकार करें"
 
@@ -10114,12 +10185,12 @@ msgid "Assign to {name}"
 msgstr "{name} को सौंपें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:100
+#: src/copy/role-matrix.ts:101
 msgid "Assigned"
 msgstr "सौंपे गए"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:111
+#: src/copy/role-matrix.ts:113
 msgid "Assigned job only"
 msgstr "सिर्फ़ सौंपा गया काम"
 
@@ -10422,6 +10493,11 @@ msgid "bad place"
 msgstr "गलत जगह"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:23
+msgid "Balance of system (BOS)"
+msgstr "बैलेंस ऑफ़ सिस्टम (BOS)"
+
+#. js-lingui-explicit-id
 #: src/copy/company-profile.ts:65
 #: src/copy/customer-page-phases.ts:63
 #: src/copy/payments-screen.ts:81
@@ -10509,17 +10585,17 @@ msgid "Battery cable {size}, {percent} lost"
 msgstr "बैटरी केबल {size}, {percent} नुक़सान"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:75
+#: src/copy/studio-bom.ts:76
 msgid "Battery cable {size}, black"
 msgstr "बैटरी केबल {size}, काली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:74
+#: src/copy/studio-bom.ts:75
 msgid "Battery cable {size}, red"
 msgstr "बैटरी केबल {size}, लाल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:76
+#: src/copy/studio-bom.ts:77
 msgid "Battery fuse {size}"
 msgstr "बैटरी फ़्यूज़ {size}"
 
@@ -10988,7 +11064,7 @@ msgid "Bolts through the panel: use only the holes the panel maker allows"
 msgstr "पैनल के आर-पार बोल्ट: केवल वही छेद जिनकी पैनल निर्माता अनुमति देता है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:26
+#: src/copy/studio-bom.ts:27
 msgid "BOM"
 msgstr "BOM"
 
@@ -11003,7 +11079,7 @@ msgid "Bonding agent"
 msgstr "बॉन्डिंग एजेंट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:98
+#: src/copy/studio-bom.ts:99
 msgid "Bonding grout"
 msgstr "बॉन्डिंग ग्राउट"
 
@@ -11386,7 +11462,7 @@ msgid "Cable lines"
 msgstr "केबल लाइनें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:101
+#: src/copy/studio-bom.ts:102
 msgid "Cable ties, ferrules, cable tags"
 msgstr "केबल टाई, फ़ेरूल, केबल टैग"
 
@@ -11437,7 +11513,7 @@ msgid "Cable tray"
 msgstr "केबल ट्रे"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:70
+#: src/copy/studio-bom.ts:71
 msgid "Cable tray with cover"
 msgstr "ढक्कन वाली केबल ट्रे"
 
@@ -12100,7 +12176,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "मन बदल गया, या यह वही कंपनी नहीं है?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:83
+#: src/copy/studio-bom.ts:84
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
 msgstr "चेंजओवर स्विच"
@@ -12132,7 +12208,7 @@ msgid "Check every page yourself. Best for a factory or an office."
 msgstr "हर पेज खुद जाँचें। फ़ैक्टरी या ऑफ़िस के लिए सबसे अच्छा।"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:60
+#: src/copy/role-matrix.ts:61
 msgid "Check in and out of a site, and log a visit and its outcome"
 msgstr "साइट पर चेक-इन और चेक-आउट करें, और विज़िट व उसका नतीजा दर्ज करें"
 
@@ -12491,7 +12567,7 @@ msgid "Civil"
 msgstr "सिविल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:49
+#: src/copy/studio-bom.ts:50
 msgid "Civil and site work"
 msgstr "सिविल और साइट का काम"
 
@@ -12984,18 +13060,18 @@ msgid "Columns left out are named here, never dropped quietly."
 msgstr "छोड़े गए कॉलम यहाँ लिखे हैं, चुपचाप हटाए नहीं जाते।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:71
+#: src/copy/studio-bom.ts:72
 #: src/copy/studio-wiring-marks.ts:27
 msgid "Combiner box (SCB)"
 msgstr "कंबाइनर बॉक्स (SCB)"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:73
+#: src/copy/studio-bom.ts:74
 msgid "Combiner box cable {size}, black"
 msgstr "कंबाइनर बॉक्स की केबल {size}, काली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:72
+#: src/copy/studio-bom.ts:73
 msgid "Combiner box cable {size}, red"
 msgstr "कंबाइनर बॉक्स की केबल {size}, लाल"
 
@@ -13131,13 +13207,13 @@ msgid "Concrete tile"
 msgstr "कंक्रीट टाइल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:68
-#: src/copy/studio-bom.ts:94
+#: src/copy/studio-bom.ts:69
+#: src/copy/studio-bom.ts:95
 msgid "Conduit {size}"
 msgstr "कंड्यूट {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:69
+#: src/copy/studio-bom.ts:70
 msgid "Conduit saddle {size}"
 msgstr "कंड्यूट सैडल {size}"
 
@@ -13199,7 +13275,7 @@ msgid "Connect, reconnect and disconnect a channel identity"
 msgstr "चैनल पहचान जोड़ें, फिर से जोड़ें और हटाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:77
+#: src/copy/role-matrix.ts:78
 msgid "Connect, rotate and disconnect the company’s own collections account"
 msgstr "कंपनी का अपना कलेक्शन खाता जोड़ें, बदलें और हटाएँ"
 
@@ -13295,7 +13371,7 @@ msgid "Coordinates"
 msgstr "निर्देशांक"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:116
+#: src/copy/role-matrix.ts:118
 msgid "Coordinator"
 msgstr "कोऑर्डिनेटर"
 
@@ -13335,7 +13411,7 @@ msgid "Copper"
 msgstr "कॉपर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:113
+#: src/copy/studio-bom.ts:114
 msgid "Copper, green"
 msgstr "कॉपर, हरी"
 
@@ -13472,9 +13548,19 @@ msgid "Could not copy. Select the message and copy it."
 msgstr "कॉपी नहीं हुआ। संदेश चुनकर कॉपी करें।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:67
+msgid "Could not get the list for new designs."
+msgstr "नए डिज़ाइन की सूची नहीं मिली।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:137
 msgid "Could not get the price"
 msgstr "भाव नहीं मिल सका"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:31
+msgid "Could not get the prices"
+msgstr "भाव नहीं मिल सके"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:52
@@ -13748,7 +13834,7 @@ msgid "Counting your rows and the duplicates by phone"
 msgstr "आपकी पंक्तियाँ और फ़ोन से दोहराव गिने जा रहे हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:37
+#: src/copy/studio-bom.ts:38
 msgid "Counting…"
 msgstr "गिनती हो रही है…"
 
@@ -13836,12 +13922,12 @@ msgstr "फिर भी नई कंपनी बनाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:53
-#: src/copy/role-matrix.ts:46
+#: src/copy/role-matrix.ts:47
 msgid "Create and edit designs"
 msgstr "डिज़ाइन बनाएँ और बदलें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:48
+#: src/copy/role-matrix.ts:49
 msgid "Create and edit proposals"
 msgstr "प्रस्ताव बनाएँ और बदलें"
 
@@ -14194,7 +14280,7 @@ msgid "Cyclones within {km}"
 msgstr "{km} के भीतर चक्रवात"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:97
+#: src/copy/studio-bom.ts:98
 msgid "Danger plate"
 msgstr "ख़तरे की प्लेट"
 
@@ -14285,22 +14371,22 @@ msgid "DC cable {size}, {percent} lost"
 msgstr "DC केबल {size}, {percent} नुक़सान"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:62
+#: src/copy/studio-bom.ts:63
 msgid "DC cable {size}, black"
 msgstr "DC केबल {size}, काली"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:61
+#: src/copy/studio-bom.ts:62
 msgid "DC cable {size}, red"
 msgstr "DC केबल {size}, लाल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:66
+#: src/copy/studio-bom.ts:67
 msgid "DC cable gland"
 msgstr "DC केबल ग्लैंड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:65
+#: src/copy/studio-bom.ts:66
 msgid "DC isolator"
 msgstr "DC आइसोलेटर"
 
@@ -14310,22 +14396,22 @@ msgid "DC isolator: in the inverter"
 msgstr "DC आइसोलेटर: इन्वर्टर के अंदर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:118
+#: src/copy/studio-bom.ts:119
 msgid "DC live, {acBox}, two supplies, fire crew"
 msgstr "DC चालू है, {acBox}, दो सप्लाई, फ़ायर टीम"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:67
+#: src/copy/studio-bom.ts:68
 msgid "DC lug {size}"
 msgstr "DC लग {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:46
+#: src/copy/studio-bom.ts:47
 msgid "DC side"
 msgstr "DC साइड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:64
+#: src/copy/studio-bom.ts:65
 msgid "DC SPD"
 msgstr "DC SPD"
 
@@ -14468,7 +14554,7 @@ msgid "Default margin"
 msgstr "डिफ़ॉल्ट मार्जिन"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:66
+#: src/copy/role-matrix.ts:67
 msgid "Define a site’s geofence and adjust its radius"
 msgstr "साइट की जियोफ़ेंस तय करें और उसका दायरा बदलें"
 
@@ -14608,6 +14694,11 @@ msgstr "डिज़ाइन में अब"
 #: src/copy/homes.ts:19
 msgid "Design Queue"
 msgstr "डिज़ाइन क्यू"
+
+#. js-lingui-explicit-id
+#: src/copy/role-matrix.ts:46
+msgid "Design visibility scope"
+msgstr "डिज़ाइन कितने दिखते हैं"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:22
@@ -14865,7 +14956,7 @@ msgid "Does a string need a fuse?"
 msgstr "क्या स्ट्रिंग को फ़्यूज़ चाहिए?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:110
+#: src/copy/studio-bom.ts:111
 msgid "Does not break in the sun (UV-proof)"
 msgstr "धूप में ख़राब नहीं होता (UV-प्रूफ़)"
 
@@ -14976,7 +15067,7 @@ msgid "Down beside the rows, {length}"
 msgstr "पंक्तियों के बगल से नीचे, {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:115
+#: src/copy/studio-bom.ts:116
 msgid "Down conductor of the LA, with saddles"
 msgstr "LA से ज़मीन तक की पट्टी, सैडल के साथ"
 
@@ -15451,17 +15542,17 @@ msgid "Earth points"
 msgstr "अर्थ पॉइंट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:89
+#: src/copy/studio-bom.ts:90
 msgid "Earthing cable {size}"
 msgstr "अर्थिंग केबल {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:88
+#: src/copy/studio-bom.ts:89
 msgid "Earthing kit"
 msgstr "अर्थिंग किट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:90
+#: src/copy/studio-bom.ts:91
 msgid "Earthing lug {size}"
 msgstr "अर्थिंग लग {size}"
 
@@ -15707,7 +15798,7 @@ msgid "Electrical work and metering"
 msgstr "इलेक्ट्रिकल कार्य और मीटरिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:112
+#: src/copy/studio-bom.ts:113
 msgid "Electrode, backfill, pit cover"
 msgstr "इलेक्ट्रोड, बैकफ़िल, पिट का ढक्कन"
 
@@ -16495,7 +16586,7 @@ msgid "Field Technician"
 msgstr "फ़ील्ड तकनीशियन"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:59
+#: src/copy/role-matrix.ts:60
 msgid "Field-work visibility scope"
 msgstr "फ़ील्ड का काम कितना दिखता है"
 
@@ -16922,7 +17013,7 @@ msgid "For the engineer names each one, orange on the steel."
 msgstr "\"इंजीनियर के लिए\" हर एक का नाम लेता है, स्टील पर नारंगी।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:116
+#: src/copy/studio-bom.ts:117
 msgid "For the GI strip of the LA"
 msgstr "LA की GI स्ट्रिप के लिए"
 
@@ -16978,6 +17069,7 @@ msgstr "वज़न पर टिका फ्रेम"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-system.ts:66
+#: src/copy/studio-bom-money.ts:22
 msgid "Free"
 msgstr "मुफ़्त"
 
@@ -17121,7 +17213,7 @@ msgid "From Raylinea · product news"
 msgstr "Raylinea की ओर से · प्रोडक्ट समाचार"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:111
+#: src/copy/studio-bom.ts:112
 msgid "From the {powerCompany}"
 msgstr "{powerCompany} से"
 
@@ -17435,7 +17527,7 @@ msgid "Generation by month, highest in {month}"
 msgstr "महीने-वार उत्पादन, सबसे ज़्यादा {month} में"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:82
+#: src/copy/studio-bom.ts:83
 #: src/copy/studio-wiring-checks.ts:79
 #: src/copy/studio-wiring-marks.ts:22
 msgid "Generation meter"
@@ -17472,7 +17564,7 @@ msgid "GI steel"
 msgstr "GI स्टील"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:93
+#: src/copy/studio-bom.ts:94
 msgid "GI strip {size}"
 msgstr "GI स्ट्रिप {size}"
 
@@ -17570,6 +17662,7 @@ msgstr "फ़ाइनेंस पर जाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:67
+#: src/copy/site-details.ts:191
 msgid "Go to home"
 msgstr "होम पर जाएँ"
 
@@ -17767,6 +17860,11 @@ msgid "Grace ends {date} · reading, editing and export never stop."
 msgstr "छूट {date} को ख़त्म · देखना, बदलना और एक्सपोर्ट कभी नहीं रुकते।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:26
+msgid "Grand total"
+msgstr "कुल योग"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer-walks.ts:47
 msgid "Grating {depth} deep"
 msgstr "{depth} गहरी ग्रेटिंग"
@@ -17869,7 +17967,7 @@ msgid "Halted since"
 msgstr "कब से रुका"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:51
+#: src/copy/role-matrix.ts:52
 msgid "Hand a lead to the voice agent on demand"
 msgstr "ज़रूरत पर लीड वॉइस एजेंट को सौंपें"
 
@@ -18381,6 +18479,7 @@ msgstr "इस साल की छुट्टियाँ"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:93
+#: src/copy/site-details.ts:190
 msgid "Home"
 msgstr "होम"
 
@@ -19206,7 +19305,7 @@ msgid "Installation"
 msgstr "इंस्टॉलेशन"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:102
+#: src/copy/studio-bom.ts:103
 msgid "Installation and commissioning"
 msgstr "इंस्टॉलेशन और कमीशनिंग"
 
@@ -19339,7 +19438,7 @@ msgstr "इन्वर्टर का प्रकार"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:141
-#: src/copy/studio-bom.ts:44
+#: src/copy/studio-bom.ts:45
 #: src/copy/studio-wiring-models.ts:10
 msgid "Inverters"
 msgstr "इन्वर्टर"
@@ -19839,6 +19938,11 @@ msgid "It was run or changed elsewhere. Here is where it stands now."
 msgstr "इसे कहीं और चलाया या बदला गया। अभी की स्थिति यह है।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:78
+msgid "It was taken away in the meantime."
+msgstr "इस बीच इसे हटा दिया गया।"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-document.ts:42
 msgid "It will generate"
 msgstr "यह बनाएगा"
@@ -19880,7 +19984,7 @@ msgstr "इटैलिक"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:37
-#: src/copy/studio-bom.ts:28
+#: src/copy/studio-bom.ts:29
 msgid "Item"
 msgstr "आइटम"
 
@@ -20287,6 +20391,7 @@ msgstr "जैसा था वैसा रखें"
 
 #. js-lingui-explicit-id
 #: src/copy/field-override.ts:18
+#: src/copy/studio-bom-money.ts:51
 #: src/copy/studio-wiring.ts:117
 msgid "Keep mine"
 msgstr "मेरा रखें"
@@ -20515,7 +20620,7 @@ msgid "Lab paper number"
 msgstr "लैब रिपोर्ट नंबर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:121
+#: src/copy/studio-bom.ts:122
 msgid "Labour, for the whole job"
 msgstr "मज़दूरी, पूरे काम के लिए"
 
@@ -21047,7 +21152,7 @@ msgstr "LiDAR"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:36
-#: src/copy/studio-bom.ts:60
+#: src/copy/studio-bom.ts:61
 #: src/copy/studio-panels-safety.ts:31
 #: src/copy/studio-steel-walks-one.ts:122
 msgid "Lifeline"
@@ -21114,7 +21219,7 @@ msgid "Lightest that meets {code}"
 msgstr "{code} पूरा करने वालों में सबसे हल्का"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:92
+#: src/copy/studio-bom.ts:93
 #: src/copy/studio-objects.ts:117
 #: src/copy/studio-panels-safety.ts:32
 #: src/copy/studio-steel-row-acts.ts:45
@@ -21564,7 +21669,7 @@ msgid "Loading the plans"
 msgstr "प्लान लोड हो रहे हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:172
+#: src/copy/price-book.ts:177
 msgid "Loading the price book"
 msgstr "प्राइस बुक लोड हो रही है"
 
@@ -21853,7 +21958,7 @@ msgid "Longer than a {most} bar: bought at its own length, or an engineer joins 
 msgstr "{most} छड़ से लंबा: इसी लंबाई में ख़रीदें, या इंजीनियर इसे जोड़ते हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:107
+#: src/copy/studio-bom.ts:108
 msgid "Longer than a bar: bought at its own length"
 msgstr "बार से लंबा: अपनी लंबाई में ख़रीदा जाता है"
 
@@ -22105,7 +22210,7 @@ msgid "Main"
 msgstr "मुख्य"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:78
+#: src/copy/studio-bom.ts:79
 msgid "Main {acBox}"
 msgstr "मुख्य {acBox}"
 
@@ -22141,7 +22246,7 @@ msgstr "रखरखाव"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:73
-#: src/copy/studio-bom.ts:35
+#: src/copy/studio-bom.ts:36
 msgid "Make"
 msgstr "कंपनी"
 
@@ -22296,7 +22401,7 @@ msgid "Manage team and roles"
 msgstr "टीम और भूमिकाएँ संभालें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:82
+#: src/copy/role-matrix.ts:83
 msgid "Manage the company’s platform billing"
 msgstr "कंपनी की प्लेटफ़ॉर्म बिलिंग संभालें"
 
@@ -22374,7 +22479,7 @@ msgstr "लीड को जीती चिह्नित करें, उस
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:52
-#: src/copy/role-matrix.ts:54
+#: src/copy/role-matrix.ts:55
 msgid "Mark a lead won or lost"
 msgstr "लीड को जीता या हारा चिह्नित करें"
 
@@ -22409,7 +22514,7 @@ msgid "Mark not needed"
 msgstr "ज़रूरी नहीं चिह्नित करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:63
+#: src/copy/role-matrix.ts:64
 msgid "Mark one’s own day start and day end"
 msgstr "अपने दिन की शुरुआत और अंत दर्ज करें"
 
@@ -22595,7 +22700,7 @@ msgid "Max units on one AC line"
 msgstr "एक AC लाइन पर अधिकतम यूनिट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:63
+#: src/copy/studio-bom.ts:64
 msgid "MC4 connector"
 msgstr "MC4 कनेक्टर"
 
@@ -22796,7 +22901,7 @@ msgid "Mine"
 msgstr "मेरी"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:87
+#: src/copy/role-matrix.ts:88
 msgid "Mint, label and re-mint a customer link for a named contact"
 msgstr "किसी संपर्क के लिए ग्राहक लिंक बनाएँ, नाम दें और फिर से बनाएँ"
 
@@ -22806,7 +22911,7 @@ msgid "Mirror"
 msgstr "दर्पण"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:51
+#: src/copy/studio-bom.ts:52
 msgid "Miscellaneous and consumables"
 msgstr "फुटकर और खपने वाला सामान"
 
@@ -22894,7 +22999,7 @@ msgid "Monitor"
 msgstr "मॉनिटर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:50
+#: src/copy/studio-bom.ts:51
 msgid "Monitoring and SCADA"
 msgstr "मॉनिटरिंग और SCADA"
 
@@ -23099,7 +23204,7 @@ msgid "Mounted and wired"
 msgstr "लगाया और वायरिंग की"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:45
+#: src/copy/studio-bom.ts:46
 msgid "Mounting structure (MMS)"
 msgstr "माउंटिंग स्ट्रक्चर (MMS)"
 
@@ -23772,6 +23877,11 @@ msgid "Named in the report, never dropped quietly."
 msgstr "रिपोर्ट में लिखा जाता है, चुपचाप हटाया नहीं जाता।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:57
+msgid "Names used before"
+msgstr "पहले लिखे गए नाम"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:98
 #: src/copy/studio-sun.ts:41
 msgid "NE"
@@ -23949,7 +24059,7 @@ msgid "Net cost {amount}"
 msgstr "शुद्ध लागत {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:85
+#: src/copy/studio-bom.ts:86
 msgid "Net meter"
 msgstr "नेट मीटर"
 
@@ -24019,6 +24129,11 @@ msgstr "नई तारीख"
 #: src/copy/projects.ts:103
 msgid "New date: {name}"
 msgstr "नई तारीख: {name}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:66
+msgid "New designs have as many items as they can hold."
+msgstr "नए डिज़ाइन में और आइटम नहीं आ सकते।"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:28
@@ -24331,6 +24446,11 @@ msgid "Next page"
 msgstr "अगला पेज"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:53
+msgid "Next rate"
+msgstr "अगली दर"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:24
 msgid "Next row"
 msgstr "अगली पंक्ति"
@@ -24627,6 +24747,11 @@ msgstr "कनेक्शन नहीं है। कुछ नहीं भ�
 #: src/copy/studio-picture.ts:35
 msgid "No connection. The file was not kept."
 msgstr "कनेक्शन नहीं है। फ़ाइल नहीं रखी गई।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:58
+msgid "No connection. This is not saved yet."
+msgstr "इंटरनेट नहीं है। यह अभी सेव नहीं हुआ।"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:11
@@ -25568,6 +25693,11 @@ msgid "No text colour clears {floor}:1 on this — white reaches {white}:1 and n
 msgstr "इस पर कोई भी लिखावट का रंग {floor}:1 पार नहीं करता — सफ़ेद {white}:1 और गहरा काला {black}:1 तक पहुँचता है। इसकी हेडर पट्टी छपे प्रस्ताव पर पढ़ी नहीं जाएगी।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:28
+msgid "No total yet"
+msgstr "अभी कोई कुल नहीं"
+
+#. js-lingui-explicit-id
 #: src/copy/transcript.ts:13
 msgid "No transcript for this call"
 msgstr "इस कॉल की कोई ट्रांसक्रिप्ट नहीं"
@@ -25644,7 +25774,7 @@ msgid "Nominal voltage"
 msgstr "नॉमिनल वोल्टेज"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:99
+#: src/copy/studio-bom.ts:100
 msgid "Non-shrink grout"
 msgstr "नॉन-श्रिंक ग्राउट"
 
@@ -25656,7 +25786,7 @@ msgstr "नॉन-श्रिंक ग्राउट"
 #: src/copy/proposal-after-versions.ts:56
 #: src/copy/proposal-builder-system.ts:36
 #: src/copy/proposal-builder-system.ts:65
-#: src/copy/studio-bom.ts:39
+#: src/copy/studio-bom.ts:40
 #: src/copy/studio-sheet.ts:44
 #: src/copy/studio-steel-rows.ts:43
 #: src/copy/studio-steel-walks-one.ts:131
@@ -26315,6 +26445,11 @@ msgid "Not saved. Check the connection and try again."
 msgstr "सहेजा नहीं गया। कनेक्शन जाँचें और फिर से कोशिश करें।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:60
+msgid "Not saved. This design takes no change now."
+msgstr "सेव नहीं हुआ। इस डिज़ाइन में अभी बदलाव नहीं हो सकता।"
+
+#. js-lingui-explicit-id
 #: src/copy/profile-preferences.ts:38
 msgid "Not saved. Try again."
 msgstr "सेव नहीं हुआ। फिर से कोशिश करें।"
@@ -26450,7 +26585,7 @@ msgstr "आप नहीं हैं? दूसरा Google खाता इ�
 #: src/copy/owner-dashboard-csv.ts:18
 #: src/copy/project-sheets.ts:89
 #: src/copy/studio-bom-card.ts:83
-#: src/copy/studio-bom.ts:36
+#: src/copy/studio-bom.ts:37
 msgid "Note"
 msgstr "नोट"
 
@@ -27185,7 +27320,7 @@ msgid "On the floor"
 msgstr "फ़र्श पर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:117
+#: src/copy/studio-bom.ts:118
 msgid "On the GI strip of the LA"
 msgstr "LA की GI स्ट्रिप पर"
 
@@ -27308,7 +27443,7 @@ msgid "One family, two records. Nothing changes until you merge."
 msgstr "एक परिवार, दो रिकॉर्ड। मिलाने तक कुछ नहीं बदलता।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:114
+#: src/copy/studio-bom.ts:115
 msgid "One for each panel"
 msgstr "हर पैनल के लिए एक"
 
@@ -27353,7 +27488,7 @@ msgid "One link the customer opens, reads and accepts"
 msgstr "एक लिंक जिसे ग्राहक खोलता, पढ़ता और स्वीकार करता है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:120
+#: src/copy/studio-bom.ts:121
 msgid "One lot for the site"
 msgstr "साइट के लिए एक लॉट"
 
@@ -27791,7 +27926,7 @@ msgid "Open the proposal for {name}"
 msgstr "{name} का प्रस्ताव खोलें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:83
+#: src/copy/role-matrix.ts:84
 msgid "Open the usage screen and the subscription invoice list"
 msgstr "उपयोग स्क्रीन और सब्सक्रिप्शन बिलों की सूची खोलें"
 
@@ -27954,7 +28089,7 @@ msgstr "{item} ऑर्डर करें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:44
-#: src/copy/studio-bom.ts:31
+#: src/copy/studio-bom.ts:32
 msgid "Order qty"
 msgstr "ऑर्डर मात्रा"
 
@@ -27964,6 +28099,11 @@ msgstr "ऑर्डर मात्रा"
 #: src/copy/studio-roof-list.ts:104
 msgid "Other"
 msgstr "अन्य"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:54
+msgid "Other {tax}"
+msgstr "दूसरा {tax}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:44
@@ -28175,17 +28315,17 @@ msgid "oversee sales"
 msgstr "बिक्री की देखरेख"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:99
+#: src/copy/role-matrix.ts:100
 msgid "Own"
 msgstr "अपने"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:110
+#: src/copy/role-matrix.ts:111
 msgid "Own (read-only)"
 msgstr "अपने (सिर्फ़ पढ़ना)"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:109
+#: src/copy/role-matrix.ts:110
 msgid "Own captures until triage"
 msgstr "अपनी लाई लीड, छँटाई तक"
 
@@ -28195,32 +28335,32 @@ msgid "Own posts"
 msgstr "अपने खंभे"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:104
+#: src/copy/role-matrix.ts:105
 msgid "Own projects"
 msgstr "अपने प्रोजेक्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:107
+#: src/copy/role-matrix.ts:108
 msgid "Own projects’ deals (read)"
 msgstr "अपने प्रोजेक्ट की डील (पढ़ना)"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:105
+#: src/copy/role-matrix.ts:106
 msgid "Own projects’ field work"
 msgstr "अपने प्रोजेक्ट का फ़ील्ड काम"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:106
+#: src/copy/role-matrix.ts:107
 msgid "Own projects’ field workers"
 msgstr "अपने प्रोजेक्ट के फ़ील्ड कर्मचारी"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:102
+#: src/copy/role-matrix.ts:103
 msgid "Own queued"
 msgstr "अपनी कतार वाली"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:103
+#: src/copy/role-matrix.ts:104
 msgid "Own visits"
 msgstr "अपनी विज़िट"
 
@@ -28377,7 +28517,7 @@ msgid "Panel"
 msgstr "पैनल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:91
+#: src/copy/studio-bom.ts:92
 msgid "Panel earthing jumper"
 msgstr "पैनल अर्थिंग जंपर"
 
@@ -29073,22 +29213,22 @@ msgid "People walk on the walkway over these legs: an engineer sizes them."
 msgstr "इन पैरों के ऊपर वॉकवे पर लोग चलते हैं: इंजीनियर इनका साइज़ तय करते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:95
+#: src/copy/price-book.ts:98
 msgid "Per job"
 msgstr "प्रति काम"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:99
+#: src/copy/price-book.ts:102
 msgid "Per kg of steel"
 msgstr "प्रति kg स्टील"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:96
+#: src/copy/price-book.ts:99
 msgid "Per kW"
 msgstr "प्रति kW"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:98
+#: src/copy/price-book.ts:101
 msgid "Per metre"
 msgstr "प्रति मीटर"
 
@@ -29098,7 +29238,7 @@ msgid "Per minute"
 msgstr "प्रति मिनट"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:97
+#: src/copy/price-book.ts:100
 msgid "Per visit"
 msgstr "प्रति विज़िट"
 
@@ -29782,12 +29922,12 @@ msgid "Pond"
 msgstr "तालाब"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:101
+#: src/copy/role-matrix.ts:102
 msgid "Portfolio"
 msgstr "पोर्टफ़ोलियो"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:108
+#: src/copy/role-matrix.ts:109
 msgid "Portfolio deals (read)"
 msgstr "पोर्टफ़ोलियो की डील (पढ़ना)"
 
@@ -30005,6 +30145,7 @@ msgid "Prices exclude {scheme}"
 msgstr "कीमतों में {scheme} शामिल नहीं"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:30
 #: src/copy/studio-steel-parts.ts:136
 msgid "Prices need the internet"
 msgstr "भाव के लिए इंटरनेट चाहिए"
@@ -30180,7 +30321,7 @@ msgid "Project total"
 msgstr "प्रोजेक्ट कुल"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:58
+#: src/copy/role-matrix.ts:59
 msgid "Project visibility scope"
 msgstr "प्रोजेक्ट कितने दिखते हैं"
 
@@ -30359,7 +30500,7 @@ msgstr "प्रस्ताव वापस लिया गया। इस�
 #: src/copy/search.ts:66
 #: src/copy/shell.ts:95
 #: src/copy/shell.ts:111
-#: src/copy/site-details.ts:190
+#: src/copy/site-details.ts:192
 msgid "Proposals"
 msgstr "प्रस्ताव"
 
@@ -30399,7 +30540,7 @@ msgid "Proposals, payments and totals stay exactly as they are."
 msgstr "प्रस्ताव, भुगतान और कुल रकम बिल्कुल वैसे ही रहते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:48
+#: src/copy/studio-bom.ts:49
 msgid "Protection and safety"
 msgstr "सुरक्षा"
 
@@ -30565,7 +30706,7 @@ msgid "QR code unavailable"
 msgstr "QR कोड उपलब्ध नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:29
+#: src/copy/studio-bom.ts:30
 msgid "Qty"
 msgstr "मात्रा"
 
@@ -30812,6 +30953,7 @@ msgstr "कभी-कभार"
 
 #. js-lingui-explicit-id
 #: src/copy/price-book.ts:32
+#: src/copy/studio-bom-money.ts:15
 msgid "Rate"
 msgstr "दर"
 
@@ -30819,6 +30961,16 @@ msgstr "दर"
 #: src/copy/price-book.ts:61
 msgid "Rate name"
 msgstr "दर का नाम"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:46
+msgid "Rate per {unit}"
+msgstr "प्रति {unit} दर"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:45
+msgid "Rate per piece"
+msgstr "प्रति नग दर"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:38
@@ -30998,7 +31150,7 @@ msgid "Reactivate with one payment of {amount}"
 msgstr "{amount} के एक भुगतान से फिर शुरू करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:113
+#: src/copy/role-matrix.ts:115
 msgid "Read (results)"
 msgstr "पढ़ना (नतीजे)"
 
@@ -31008,7 +31160,7 @@ msgid "Read and download every proposal"
 msgstr "हर प्रस्ताव पढ़ें और डाउनलोड करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:70
+#: src/copy/role-matrix.ts:71
 msgid "Read and edit employee records; upload and manage employee documents"
 msgstr "कर्मचारी रिकॉर्ड पढ़ें और बदलें; कर्मचारी दस्तावेज़ अपलोड करें और संभालें"
 
@@ -31023,7 +31175,7 @@ msgid "Read for {count} min · {when}"
 msgstr "{count} मिनट पढ़ा · {when}"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:64
+#: src/copy/role-matrix.ts:65
 msgid "Read others’ attendance records"
 msgstr "दूसरों की हाज़िरी पढ़ें"
 
@@ -31252,7 +31404,7 @@ msgid "Record payments"
 msgstr "भुगतान दर्ज करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:76
+#: src/copy/role-matrix.ts:77
 msgid "Record payments against tranches"
 msgstr "किस्तों पर भुगतान दर्ज करें"
 
@@ -31451,7 +31603,7 @@ msgid "Remove logo"
 msgstr "लोगो हटाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:53
+#: src/copy/role-matrix.ts:54
 msgid "Remove or cancel queued agent calls"
 msgstr "कतार में लगी एजेंट कॉल हटाएँ या रद्द करें"
 
@@ -31642,7 +31794,7 @@ msgid "Request a call"
 msgstr "कॉल माँगें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:73
+#: src/copy/role-matrix.ts:74
 msgid "Request one’s own leave"
 msgstr "अपनी छुट्टी माँगें"
 
@@ -31893,7 +32045,7 @@ msgid "Revoke {name}’s invite?"
 msgstr "{name} का आमंत्रण वापस लें?"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:90
+#: src/copy/role-matrix.ts:91
 msgid "Revoke a customer link, including regenerate-with-revoke"
 msgstr "ग्राहक लिंक रद्द करें, नया बनाकर रद्द करना भी"
 
@@ -32356,7 +32508,7 @@ msgid "Safety and free space"
 msgstr "सुरक्षा और खाली जगह"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:59
+#: src/copy/studio-bom.ts:60
 #: src/copy/studio-panels-safety.ts:30
 msgid "Safety rail"
 msgstr "सुरक्षा रेलिंग"
@@ -32408,7 +32560,7 @@ msgid "Same hue, darkened to {ratio}:1."
 msgstr "वही रंग, {ratio}:1 तक गहरा।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:108
+#: src/copy/studio-bom.ts:109
 msgid "Same make as on the panel"
 msgstr "उसी कंपनी का, जो पैनल पर है"
 
@@ -32521,6 +32673,11 @@ msgid "Save defaults"
 msgstr "डिफ़ॉल्ट सहेजें"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:52
+msgid "Save for all designs without their own rate"
+msgstr "उन सभी डिज़ाइनों के लिए सेव करें जिनकी अपनी दर नहीं है"
+
+#. js-lingui-explicit-id
 #: src/copy/quick-add.ts:33
 msgid "Save lead"
 msgstr "लीड सहेजें"
@@ -32628,6 +32785,11 @@ msgid "saved each year"
 msgstr "हर साल बचत"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:61
+msgid "Saved for this design only. Your price book is full: remove a rate there first."
+msgstr "सिर्फ़ इस डिज़ाइन के लिए सेव हुआ। आपकी प्राइस बुक भर गई है: पहले वहाँ से एक दर हटाएँ।"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-document.ts:65
 msgid "saved in {years} years"
 msgstr "{years} साल में बचत"
@@ -32646,6 +32808,11 @@ msgstr "लीड पर सहेजा गया, ताकि {name} से �
 #: src/copy/dropzone.ts:17
 msgid "Saved on this phone. They upload once there's a connection — nothing captured is lost."
 msgstr "इस फ़ोन पर सेव है। कनेक्शन मिलते ही ये अपलोड हो जाएँगे — लिया गया कुछ भी नहीं खोता।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:49
+msgid "Saved rate is {rate}."
+msgstr "सेव की हुई दर {rate} है।"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:49
@@ -32945,7 +33112,7 @@ msgid "See a finished job"
 msgstr "एक पूरा काम देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:50
+#: src/copy/role-matrix.ts:51
 msgid "See agent performance"
 msgstr "एजेंट का प्रदर्शन देखें"
 
@@ -32966,12 +33133,12 @@ msgid "See and share"
 msgstr "देखें और भेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:67
+#: src/copy/role-matrix.ts:68
 msgid "See another person’s live position, route timeline, movement history and day playback"
 msgstr "किसी और की लाइव जगह, रास्ते की टाइमलाइन, आने-जाने का इतिहास और दिन का रीप्ले देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:86
+#: src/copy/role-matrix.ts:87
 msgid "See company reports"
 msgstr "कंपनी रिपोर्ट देखें"
 
@@ -33006,7 +33173,7 @@ msgid "See reports beyond your own"
 msgstr "अपने से आगे की रिपोर्ट देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:52
+#: src/copy/role-matrix.ts:53
 msgid "See the agent call queue"
 msgstr "एजेंट कॉल की कतार देखें"
 
@@ -33205,7 +33372,7 @@ msgstr "WhatsApp पर भेजें"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:51
-#: src/copy/role-matrix.ts:49
+#: src/copy/role-matrix.ts:50
 msgid "Send proposals to customers"
 msgstr "ग्राहकों को प्रस्ताव भेजें"
 
@@ -33230,7 +33397,7 @@ msgid "Send the customer who is coming, when and for how long."
 msgstr "ग्राहक को बताएँ कि कौन आ रहा है, कब और कितने समय के लिए।"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:80
+#: src/copy/role-matrix.ts:81
 msgid "Send the plain payment-request message"
 msgstr "सादा भुगतान-अनुरोध संदेश भेजें"
 
@@ -33300,7 +33467,7 @@ msgid "Service code"
 msgstr "सेवा कोड"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:52
+#: src/copy/studio-bom.ts:53
 msgid "Services"
 msgstr "सेवाएँ"
 
@@ -33360,7 +33527,7 @@ msgid "Set one length. It sizes the plan and the roof."
 msgstr "एक लंबाई तय करें। उससे नक्शे और छत दोनों का माप बनेगा।"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:75
+#: src/copy/role-matrix.ts:76
 msgid "Set or change an employee’s manager mapping"
 msgstr "कर्मचारी का मैनेजर तय करें या बदलें"
 
@@ -34454,7 +34621,7 @@ msgstr "सोलर मीटर पर जुड़ता है"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:14
 #: src/copy/proposal-parts.ts:15
-#: src/copy/studio-bom.ts:43
+#: src/copy/studio-bom.ts:44
 msgid "Solar panels"
 msgstr "सोलर पैनल"
 
@@ -35047,6 +35214,7 @@ msgstr "स्टील"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:66
+#: src/copy/studio-bom-money.ts:90
 #: src/copy/studio-steel-parts.ts:16
 msgid "Steel"
 msgstr "स्टील"
@@ -35055,6 +35223,11 @@ msgstr "स्टील"
 #: src/copy/studio-steel-parts.ts:138
 msgid "Steel and aluminium"
 msgstr "स्टील और एल्युमिनियम"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:91
+msgid "Steel rate typed in a BOM"
+msgstr "BOM में लिखी गई स्टील की दर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:156
@@ -35531,6 +35704,7 @@ msgstr "{name} को सब्सिडी"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:31
+#: src/copy/studio-bom-money.ts:25
 msgid "Subtotal"
 msgstr "उप-योग"
 
@@ -35601,6 +35775,7 @@ msgstr "सूर्यास्त {time}"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:22
+#: src/copy/studio-bom-money.ts:56
 msgid "Supplier"
 msgstr "आपूर्तिकर्ता"
 
@@ -36381,7 +36556,7 @@ msgstr "कर पंजीकरण"
 #. js-lingui-explicit-id
 #: src/copy/leads-list.ts:39
 #: src/copy/notifications.ts:73
-#: src/copy/role-matrix.ts:98
+#: src/copy/role-matrix.ts:99
 #: src/copy/settings.ts:42
 #: src/copy/sidebar.ts:27
 msgid "Team"
@@ -36403,7 +36578,7 @@ msgid "Team note (optional)"
 msgstr "टीम के लिए नोट (वैकल्पिक)"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:115
+#: src/copy/role-matrix.ts:117
 msgid "Team-scoped"
 msgstr "टीम तक"
 
@@ -36481,7 +36656,7 @@ msgid "Test it with {amount}"
 msgstr "{amount} से जाँचें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:95
+#: src/copy/studio-bom.ts:96
 msgid "Test link"
 msgstr "टेस्ट लिंक"
 
@@ -37903,6 +38078,11 @@ msgid "The links did not load"
 msgstr "लिंक लोड नहीं हुए"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:65
+msgid "The list for new designs is not saved."
+msgstr "नए डिज़ाइनों की सूची सेव नहीं हुई।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:20
 msgid "the list to check and sign"
 msgstr "जाँचने और साइन करने की सूची"
@@ -38042,6 +38222,11 @@ msgstr "नई छत"
 #: src/copy/studio-wiring-boxes.ts:53
 msgid "The new wiring came out the same · nothing changed"
 msgstr "नई वायरिंग वैसी ही बनी · कुछ नहीं बदला"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:21
+msgid "The next design has them already."
+msgstr "अगले डिज़ाइन में वे पहले से होंगी।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-picture.ts:49
@@ -38409,7 +38594,7 @@ msgid "The price and the payment plan the customer accepted"
 msgstr "ग्राहक की स्वीकार की हुई कीमत और भुगतान योजना"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:89
+#: src/copy/price-book.ts:92
 msgid "The price book didn't load."
 msgstr "प्राइस बुक लोड नहीं हुई।"
 
@@ -39144,6 +39329,11 @@ msgid "The top"
 msgstr "ऊपर का हिस्सा"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:32
+msgid "The total is too large. Look for a rate that is too high."
+msgstr "कुल राशि बहुत बड़ी है। बहुत ज़्यादा दर वाली लाइन देखें।"
+
+#. js-lingui-explicit-id
 #: src/copy/api-error.ts:69
 msgid "The tranches must add up to exactly 100%. Place the remainder before saving."
 msgstr "किस्तों का योग ठीक 100% होना चाहिए। सेव करने से पहले बची हुई राशि रखें।"
@@ -39169,9 +39359,14 @@ msgid "The value was typed and the plan is the company’s default terms."
 msgstr "राशि हाथ से लिखी गई और योजना कंपनी की डिफ़ॉल्ट शर्तों वाली है।"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:82
+#: src/copy/price-book.ts:85
 msgid "The version wasn't saved: a rate this app can't show was refused. Update the app first."
 msgstr "वर्शन सेव नहीं हुआ: एक दर जिसे यह ऐप नहीं दिखा सकता, अस्वीकार हुई। पहले ऐप अपडेट करें।"
+
+#. js-lingui-explicit-id
+#: src/copy/price-book.ts:82
+msgid "The version wasn't saved: another one came in force after you opened this. Close this and start from the new one."
+msgstr "वर्शन सेव नहीं हुआ: आपके इसे खोलने के बाद दूसरा वर्शन लागू हो गया। इसे बंद करें और नए वर्शन से शुरू करें।"
 
 #. js-lingui-explicit-id
 #: src/copy/price-book.ts:79
@@ -39179,7 +39374,7 @@ msgid "The version wasn't saved: it holds one price for a kg of steel, and {name
 msgstr "वर्शन सेव नहीं हुआ: इसमें एक किलो स्टील का एक ही दाम होता है, और {names} दूसरा है। इसे कोई और आधार दें।"
 
 #. js-lingui-explicit-id
-#: src/copy/price-book.ts:85
+#: src/copy/price-book.ts:88
 msgid "The version wasn't saved: the server refused it. Nothing changed."
 msgstr "वर्शन सेव नहीं हुआ: सर्वर ने इसे अस्वीकार किया। कुछ नहीं बदला।"
 
@@ -39952,6 +40147,11 @@ msgstr "एक डिज़ाइन में इतनी वायरिं�
 #: src/copy/studio-picture.ts:24
 msgid "This is not a picture or a plan."
 msgstr "यह तस्वीर या नक्शा नहीं है।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:59
+msgid "This is not saved yet."
+msgstr "यह अभी सेव नहीं हुआ।"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:161
@@ -41087,6 +41287,7 @@ msgstr "TOPCon"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:32
+#: src/copy/studio-bom-money.ts:17
 msgid "Total"
 msgstr "कुल"
 
@@ -41237,7 +41438,7 @@ msgstr "इनवॉइस नंबर का कोई हिस्सा आ�
 #: src/copy/lead-import.ts:57
 #: src/copy/leads-list.ts:32
 #: src/copy/payment-terms.ts:38
-#: src/copy/price-book.ts:90
+#: src/copy/price-book.ts:93
 #: src/copy/pricing.ts:118
 #: src/copy/proposal-after-in-force.ts:37
 #: src/copy/proposal-after-links.ts:38
@@ -41375,7 +41576,7 @@ msgid "Turn off the link for {label}?"
 msgstr "{label} का लिंक बंद करें?"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:65
+#: src/copy/role-matrix.ts:66
 msgid "Turn per-employee field tracking on or off"
 msgstr "हर कर्मचारी की फ़ील्ड ट्रैकिंग चालू या बंद करें"
 
@@ -41659,7 +41860,7 @@ msgid "Under its sizes for this height: {parts}"
 msgstr "इस ऊँचाई के लिए अपने साइज़ से कम: {parts}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:119
+#: src/copy/studio-bom.ts:120
 msgid "Under the base plates"
 msgstr "बेस प्लेट के नीचे"
 
@@ -41705,6 +41906,11 @@ msgid "Undo brings yours back"
 msgstr "पहले जैसा करें से आपकी वापस आएँगी"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:33
+msgid "Undo does not change a rate"
+msgstr "पहले जैसा करने से दर नहीं बदलती"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:100
 msgid "Undo overrides and new SKUs in Catalog settings."
 msgstr "ओवरराइड और नए SKU कैटलॉग सेटिंग्स में पहले जैसे करें।"
@@ -41731,7 +41937,7 @@ msgstr "पहले जैसा किया। फिर करें से 
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:74
-#: src/copy/studio-bom.ts:34
+#: src/copy/studio-bom.ts:35
 msgid "Unit"
 msgstr "इकाई"
 
@@ -41888,7 +42094,7 @@ msgstr "App Store पर अपडेट करें"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:58
-#: src/copy/role-matrix.ts:55
+#: src/copy/role-matrix.ts:56
 msgid "Update project stages"
 msgstr "प्रोजेक्ट के चरण अपडेट करें"
 
@@ -41959,7 +42165,7 @@ msgid "Upload and check project documents"
 msgstr "प्रोजेक्ट दस्तावेज़ अपलोड करें और जाँचें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:56
+#: src/copy/role-matrix.ts:57
 msgid "Upload and verify project documents"
 msgstr "प्रोजेक्ट दस्तावेज़ अपलोड करें और जाँचें"
 
@@ -42148,6 +42354,7 @@ msgstr "इन्वर्टर {nth} लें"
 
 #. js-lingui-explicit-id
 #: src/copy/brand-colour-field.ts:29
+#: src/copy/studio-bom-money.ts:50
 #: src/copy/studio-canvas.ts:63
 #: src/copy/studio-panels.ts:50
 #: src/copy/studio-roof-list.ts:63
@@ -42572,7 +42779,7 @@ msgid "View only · you sold this project"
 msgstr "सिर्फ़ देखने के लिए · यह प्रोजेक्ट आपने बेचा"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:114
+#: src/copy/role-matrix.ts:116
 msgid "View prices & margins"
 msgstr "कीमतें और मार्जिन देखें"
 
@@ -42760,7 +42967,7 @@ msgid "Waive a payment stage"
 msgstr "भुगतान का एक चरण माफ़ करें"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:81
+#: src/copy/role-matrix.ts:82
 msgid "Waive a tranche"
 msgstr "किस्त माफ़ करें"
 
@@ -42842,7 +43049,7 @@ msgid "Walkway width"
 msgstr "रास्ते की चौड़ाई"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:38
+#: src/copy/studio-bom.ts:39
 msgid "Walkway: {part}"
 msgstr "वॉकवे: {part}"
 
@@ -42887,7 +43094,7 @@ msgid "Wants changes"
 msgstr "बदलाव चाहिए"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:96
+#: src/copy/studio-bom.ts:97
 msgid "Warning labels"
 msgstr "चेतावनी लेबल"
 
@@ -42911,7 +43118,7 @@ msgstr "पहले {amount}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:71
-#: src/copy/studio-bom.ts:30
+#: src/copy/studio-bom.ts:31
 msgid "Wastage"
 msgstr "वेस्टेज"
 
@@ -43972,7 +44179,7 @@ msgid "Where the battery never stands"
 msgstr "बैटरी कहाँ कभी नहीं रखी जाती"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:109
+#: src/copy/studio-bom.ts:110
 msgid "Where the cable enters the house"
 msgstr "जहाँ केबल घर में आती है"
 
@@ -44239,7 +44446,7 @@ msgid "Why? You do not have to say."
 msgstr "क्यों? बताना ज़रूरी नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:100
+#: src/copy/studio-bom.ts:101
 msgid "Wi-Fi data logger"
 msgstr "Wi-Fi डेटा लॉगर"
 
@@ -44436,6 +44643,16 @@ msgid "Without a price, this item cannot go into a proposal."
 msgstr "बिना कीमत के यह आइटम प्रस्ताव में नहीं जा सकता।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:85
+msgid "Without the inverter and the cables"
+msgstr "इन्वर्टर और केबल के बिना"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:84
+msgid "Without the mounting structure"
+msgstr "माउंटिंग स्ट्रक्चर के बिना"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-timeline.ts:40
 msgid "Woken up"
 msgstr "वापस लाई गई"
@@ -44498,7 +44715,7 @@ msgid "Work assigned to you shows here. Ask your manager for your first one."
 msgstr "आपको सौंपा गया काम यहाँ दिखता है। अपना पहला काम अपने मैनेजर से माँगें।"
 
 #. js-lingui-explicit-id
-#: src/copy/role-matrix.ts:57
+#: src/copy/role-matrix.ts:58
 msgid "Work the installation checklist"
 msgstr "इंस्टॉलेशन चेकलिस्ट पूरी करें"
 
@@ -44531,6 +44748,11 @@ msgstr "kWh निकाल रहे हैं"
 #: src/copy/proposal-after-in-force.ts:34
 msgid "Working out the new plan"
 msgstr "नई योजना बन रही है"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:29
+msgid "Working out the prices…"
+msgstr "भाव निकाले जा रहे हैं…"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:50
@@ -45146,6 +45368,11 @@ msgstr "आपके कैटलॉग में इसका पुर्ज�
 #: src/copy/catalog-settings.ts:83
 msgid "Your catalog starts with {count} platform items and no prices. Add your own SKUs, or set a platform item's price from the item."
 msgstr "आपका कैटलॉग {count} प्लेटफ़ॉर्म आइटम से शुरू होता है, बिना कीमत के। अपने SKU जोड़ें, या किसी प्लेटफ़ॉर्म आइटम की कीमत उसी आइटम से तय करें।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:27
+msgid "Your changes"
+msgstr "आपके बदलाव"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:65
@@ -45941,6 +46168,11 @@ msgid "Your sales contact will share payment details with you."
 msgstr "आपके सेल्स संपर्क आपको भुगतान का विवरण देंगे।"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-bom-money.ts:48
+msgid "Your saved rate"
+msgstr "आपकी सेव की हुई दर"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-document.ts:77
 msgid "your saving a month"
 msgstr "आपकी मासिक बचत"
@@ -46111,7 +46343,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z या C, एंगल, चैनल या लकड़ी: हर एक का अपना स्क्रू या बोल्ट।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom.ts:84
+#: src/copy/studio-bom.ts:85
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"
 msgstr "ज़ीरो-एक्सपोर्ट डिवाइस"

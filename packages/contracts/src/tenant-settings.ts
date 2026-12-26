@@ -9,8 +9,7 @@ import {
   taxRegistrationsSchema,
 } from './business-profile';
 import { collectionsSettingsErrorCodes, collectionsSettingsRoutes } from './collections-settings';
-import { uuidSchema } from './common';
-import { labelSchema } from './document-content';
+import { labelSchema, uuidSchema } from './common';
 import {
   brandingReadSchema,
   brandingSaveSchema,

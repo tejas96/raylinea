@@ -51,8 +51,8 @@ function panelsBought({ panels }: StudioDocument): readonly Counted[] {
       bifacial: (bifacialityPct ?? 0) > 0,
     };
     const name = nameOf(kind.brand, kind.model);
-    const { brand: make } = kind;
-    return [{ group: 'panels', part: 'panel', name, make, spec, amount: panelsIn(row) }];
+    const { brand: make, item } = kind;
+    return [{ group: 'panels', part: 'panel', name, make, item, spec, amount: panelsIn(row) }];
   });
 }
 
@@ -67,7 +67,7 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
   const inverters = [...boxes, ...small].flatMap(({ model, amount }): Counted[] => {
     const own = wiring.models.find(({ id }) => id === model);
     if (own === undefined) return [];
-    const { brand, spec } = own;
+    const { brand, item, spec } = own;
     const name = nameOf(brand, own.model);
     const said: BomSpec = isSmall(spec)
       ? { kind: 'small', acW: spec.ratedAcW ?? null, panels: Math.max(1, spec.panels ?? 1) }
@@ -76,7 +76,7 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
           ...{ mppts: spec.mppt?.count ?? null, ip: spec.ip ?? null, maxAcA: spec.maxAcA ?? null },
         };
     const part = isSmall(spec) ? 'small_inverter' : 'inverter';
-    return [{ group: 'inverters', part, name, make: brand, spec: said, amount }];
+    return [{ group: 'inverters', part, name, make: brand, item, spec: said, amount }];
   });
   const { optimisers, batteries = [] } = wiring;
   const under = optimisers === undefined ? [] : panelsOfRuns(optimisers.under);
@@ -89,6 +89,7 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
             part: 'optimiser',
             name: nameOf(optimisers.brand, optimisers.model),
             make: optimisers.brand,
+            item: optimisers.item,
             spec: {
               ...{ kind: 'optimiser', inputW: optimisers.spec.ratedInputW ?? null },
               panels: Math.max(1, optimisers.spec.panels ?? 1),
@@ -96,14 +97,15 @@ function devicesBought({ wiring }: WiredAsk): readonly Counted[] {
             amount: unitsUnder(optimisers.spec, under),
           },
         ];
-  const stored = batteries.map(({ brand, model, spec, count }): Counted => {
+  const stored = batteries.map(({ brand, model, item, spec, count }): Counted => {
     const name = nameOf(brand, model);
     const said: BomSpec = {
       kind: 'battery',
       kwh: spec.usableKwh ?? null,
       kw: spec.powerKw ?? null,
     };
-    return { group: 'inverters', part: 'battery', name, make: brand, spec: said, amount: count };
+    const what = { group: 'inverters', part: 'battery', name, make: brand, item } as const;
+    return { ...what, spec: said, amount: count };
   });
   return [...inverters, ...parts, ...stored];
 }

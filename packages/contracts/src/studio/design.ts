@@ -38,6 +38,11 @@ export type DesignWire = z.infer<typeof designSchema>;
  */
 export const designSubjectSchema = z.object({
   leadId: uuidSchema,
+  /**
+   * `false`: the reader opens the design and not its lead, and the phone and the bill are left out. Absent
+   * from an api of before the BOM's rates, where only who may open the lead read its design.
+   */
+  mayOpenLead: z.boolean().optional(),
   customerName: z.string().nullable(),
   customerPhone: phoneE164Schema.nullable(),
   /**

@@ -1,138 +1,62 @@
 'use client';
 import {
   BOM_OPTIONS,
-  type Bom,
   type BomAct,
-  type BomGroupName,
   type BomHand,
-  type BomLine,
   type BomOption,
   type BomOwn,
   type CountedStep,
-  type History,
   type ShownBom,
-  type StudioDocument,
-  walkStepOf,
 } from '@raylinea/domain';
 import {
-  type BomAsk,
   BUYING_ACTS,
   bomActed,
   bomAdded,
   bomDrawn,
   bomPaired,
   bomWith,
-  twinOf,
   withBomHand,
 } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { aKey } from '../client/creation-key';
-import { changedFrom, lineIn, linesApart, type SectionOffers, sizesOf } from './bom-lines-of';
-import type { BomCard, BomHeld, BomMoves, BomUndone } from './bom-screen-view';
-import type { PanelsCommit } from './panels-commit';
+import { lineIn, mostPanelsOf } from './bom-lines-of';
+import type { BomHeld, BomMoves } from './bom-screen-view';
 import { ownSizeOf } from './steel-own-size';
+import {
+  type BomChangesInput,
+  groupAddedTo,
+  type Held,
+  isFull,
+  type LineAt,
+  lineAtOf,
+  mustClose,
+  openedAt,
+  redrawnOf,
+  useCard,
+  useUndone,
+} from './use-bom-card';
 
 /** What a person does to the BOM while its window stands open, each act one step of Undo. */
 
 const NO_HAND: BomHand = {};
 const NONE_DONE: ReadonlySet<CountedStep> = new Set();
 
-type LineAt = { readonly line: string; readonly together: boolean | null };
-
-/** What stands open in the window. It ends with the window: the next one opens on the whole list. */
-interface Held {
-  readonly at: LineAt | { readonly group: BomGroupName } | null;
-  readonly only: boolean;
-  /** The list as it was when the drawings changed, and the line it was changed on. */
-  readonly drew: { readonly before: ShownBom; readonly key: string } | null;
-  /** The design as it was when it took no more changes: any change of it, or an Undo, makes room. */
-  readonly full: StudioDocument | null;
-  /** What Redo already held as the window opened: that Undo was not made here. */
-  readonly waited: StudioDocument | undefined;
-  /** What Redo held as a card opened or closed: that Undo is said already. */
-  readonly heard: StudioDocument | undefined;
-}
-
-interface Input {
-  readonly open: boolean;
-  /** The count of the design; `null` while a step before works. */
-  readonly bom: Bom | null;
-  /** A change since is still counted. */
-  readonly coming: boolean;
-  /** The steps done far enough that a changed line the count no longer has is gone. */
-  readonly done: ReadonlySet<CountedStep>;
-  readonly wired: BomAsk['wired'];
-  readonly history: History<StudioDocument> | null;
-  readonly latest: { readonly current: History<StudioDocument> | null };
-  readonly editable: boolean;
-  readonly commit: PanelsCommit;
-  readonly sections: SectionOffers;
-}
-
-const lineAtOf = (held: Held | null): LineAt | null =>
-  held?.at != null && 'line' in held.at ? held.at : null;
-
-/**
- * What stands open closes, and stays closed: another person took the turn, or its line is gone. The turn that
- * comes back, or an Undo that brings the line back, opens nothing by itself.
- */
-const mustClose = (held: Held | null, editable: boolean, gone: boolean): boolean =>
-  held?.at != null && (!editable || (gone && 'line' in held.at));
-
-/** The card of the open line; `null` where it is gone, as after an Undo of the item itself. */
-function useCard(
-  { history, wired, sections }: Input,
-  held: Held | null,
-  shown: ShownBom | null,
-  counting: boolean,
-): BomCard | null {
-  const at = lineAtOf(held);
-  const drew = held?.drew ?? null;
-  const document = history?.present ?? null;
-  return useMemo(() => {
-    if (shown === null || document === null || at === null) return null;
-    // An Undo of the drawings gives the line its key of before again.
-    const line = (counting ? null : lineIn(shown, at.line)) ?? (drew && lineIn(shown, drew.key));
-    if (line === null) return null;
-    const pair = twinOf(shown, line);
-    const other = pair === null ? null : lineIn(shown, pair.key);
-    return {
-      line,
-      // Two that are not the same any more, as after an Undo, are not one pair.
-      twin: other && pair && { line: other, together: at.together !== false && pair.same },
-      sizes: sizesOf(line, wired, sections),
-      canDraw: !counting && bomDrawn(document, shown, line, wired) !== null,
-    };
-  }, [shown, document, at, drew, counting, wired, sections]);
-}
-
-/** What the last Undo in this window took back. */
-function useUndone(input: Input, held: Held | null): BomUndone | null {
-  const { bom, done, history } = input;
-  const waited = held?.waited;
-  const heard = held?.heard;
-  return useMemo(() => {
-    const was = history?.future[0];
-    if (held === null || bom === null || history === null) return null;
-    if (was === undefined || was === waited) return null;
-    const step = walkStepOf(history, false);
-    if (step === null) return null;
-    // Drawings that changed back change many lines: the step says it, not one of them.
-    const lines =
-      step === 'result' ? linesApart((hand) => bomWith(bom, hand, done), was, history.present) : [];
-    return { step, lines, heard: was === heard };
-  }, [held, waited, heard, bom, done, history]);
-}
-
-export function useBomChanges(input: Input): {
+export function useBomChanges(input: BomChangesInput): {
   readonly held: BomHeld;
   readonly moves: BomMoves;
+  /** The card that stands open, by its opening: also while its line is counted again. `null`: none does. */
+  readonly opening: string | null;
+  /** The card of a line opens on its rate; `walks`: from one line with none to the next. */
+  readonly openRate: (key: string, walks?: boolean) => void;
+  /** The list with every change made up to now, also one no render has seen; `null` before the count. */
+  readonly listNow: () => ShownBom | null;
   readonly openIt: () => void;
   readonly closeIt: () => void;
   /** *Back*: the card closes first; `false` with none open. */
   readonly back: () => boolean;
 } {
   const { open, bom, coming, history, latest, editable, commit, sections, wired } = input;
+  const opens = editable || input.looks;
   const [now, setNow] = useState<Held | null>(null);
   const held = open ? now : null;
   const set = (change: Partial<Held>) => setNow((was) => was && { ...was, ...change });
@@ -147,11 +71,20 @@ export function useBomChanges(input: Input): {
   /** The count of the new drawings is on its way: the lines of before still stand, and none of them is changed. */
   const counting = coming && drew !== null;
   const shown = counting ? drew.before : counted;
+  const openLine = (line: string, as?: Pick<LineAt, 'rate'>) => {
+    if (!opens) return;
+    // The line that stands open already is pressed again: its card did not close.
+    const at = card?.line.key === line ? lineAtOf(held) : null;
+    show(
+      { ...openedAt(line, as), ...(at && { opening: at.opening, together: at.together }) },
+      { full: null },
+    );
+  };
   const card = useCard(input, held, shown, counting);
-  if (mustClose(now, editable, open && shown !== null && card === null)) {
+  if (mustClose(now, input, open && shown !== null && card === null)) {
     set({ at: null, drew: null });
   }
-  const adding = held?.at && 'group' in held.at ? held.at.group : null;
+  const adding = groupAddedTo(held);
   const undone = useUndone(input, held);
   const byHand = shown?.byHand ?? 0;
 
@@ -167,7 +100,7 @@ export function useBomChanges(input: Input): {
   ) => {
     const list = shownNow();
     const at = latest.current;
-    if (!editable || counting || list === null || at === null) return;
+    if (!editable || counting || list === null || at === null) return false;
     const next = make(at.present.bom ?? NO_HAND, list);
     const kept = next !== null && commit((present) => withBomHand(present, next));
     const full = kept ? null : at.present;
@@ -177,6 +110,7 @@ export function useBomChanges(input: Input): {
       const at = was.at && 'line' in was.at && card ? { ...was.at, line: card.line.key } : was.at;
       return { ...was, full, drew: null, at, ...(kept ? after : {}) };
     });
+    return kept;
   };
   const act: BomMoves['act'] = (what, key, twin) => {
     const keys = twin !== undefined && BUYING_ACTS.has(what.do) ? [key, twin] : [key];
@@ -190,24 +124,15 @@ export function useBomChanges(input: Input): {
   /** `opens`: its card stands open next; else the list. */
   const addItem = (item: Omit<BomOwn, 'id'>, opens: boolean) => {
     const id = aKey();
-    const at = opens ? { line: id, together: null } : null;
-    change((own) => bomAdded(own, { ...item, id }), { at });
+    const at = opens ? openedAt(id) : null;
+    return change((own) => bomAdded(own, { ...item, id }), { at });
   };
-  /** The panel of the design with the most of it: a spare is one of those. */
-  const mostPanels = (): BomLine | undefined =>
-    bom?.groups
-      .find(({ group }) => group === 'panels')
-      ?.lines.reduce((most, line) => (line.qty > most.qty ? line : most));
-
   return {
     held: {
-      ...{ bom: shown, may: editable, card, adding, undone, counting },
+      ...{ bom: shown, may: editable, opens, card, adding, undone, counting },
       onlyByHand: held?.only === true && byHand > 0,
-      redrawn:
-        drew === null || undone !== null || coming || counted === null
-          ? null
-          : changedFrom(drew.before, counted),
-      full: held !== null && held.full !== null && held.full === history?.present,
+      redrawn: undone !== null || coming ? null : redrawnOf(drew, counted),
+      full: held !== null && isFull(held, history),
     },
     openIt: () =>
       setNow({
@@ -216,6 +141,9 @@ export function useBomChanges(input: Input): {
         heard: undefined,
       }),
     closeIt: () => setNow(null),
+    opening: lineAtOf(held)?.opening ?? null,
+    openRate: (key, walks) => openLine(key, { rate: walks ? 'walk' : 'one' }),
+    listNow: shownNow,
     back: () => {
       if (card === null && adding === null) return false;
       show(null);
@@ -223,7 +151,7 @@ export function useBomChanges(input: Input): {
     },
     moves: {
       openLine: (key) => {
-        if (editable) show({ line: key, together: null }, { full: null });
+        openLine(key);
       },
       closeCard: () => show(null),
       doneCard: () => {
@@ -238,19 +166,21 @@ export function useBomChanges(input: Input): {
       },
       together: (on) => {
         const { line, twin } = card ?? {};
-        if (line === undefined || twin == null || counting) return;
-        set({ at: { line: line.key, together: on } });
+        const at = lineAtOf(held);
+        if (at === null || line === undefined || twin == null || counting) return;
+        set({ at: { ...at, line: line.key, together: on } });
         if (on) change((own, list) => bomPaired(own, list, line.key, twin.line.key));
       },
       draw: () => {
         const list = shownNow();
-        const at = latest.current;
+        const design = latest.current;
+        const at = lineAtOf(held);
         const line = card && list && lineIn(list, card.line.key);
-        if (!editable || counting || !line || !list || at === null) return;
-        const drawn = bomDrawn(at.present, list, line, wired);
+        if (!editable || counting || !line || !list || design === null || at === null) return;
+        const drawn = bomDrawn(design.present, list, line, wired);
         if (drawn === null || !commit(() => drawn.document)) return;
         const together = card.twin?.together ?? null;
-        set({ at: { line: drawn.key, together }, drew: { before: list, key: line.key } });
+        set({ at: { ...at, line: drawn.key, together }, drew: { before: list, key: line.key } });
       },
       startAdd: (group) => {
         if (editable) show({ group }, { full: null });
@@ -272,11 +202,11 @@ export function useBomChanges(input: Input): {
               aKey,
             );
           },
-          { at: { line: key, together: null } },
+          { at: openedAt(key) },
         ),
       addOption: (option: BomOption) => {
         const { group, unit } = BOM_OPTIONS[option];
-        const panel = option === 'spare_panel' ? mostPanels()?.name : undefined;
+        const panel = option === 'spare_panel' ? mostPanelsOf(bom)?.name : undefined;
         addItem({ option, group, unit, order: 1, ...(panel && { named: panel }) }, true);
       },
       showByHand: (only) => set({ only }),

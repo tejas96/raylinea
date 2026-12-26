@@ -152,6 +152,8 @@ export interface BomOwn extends BomWords {
   readonly option?: Stored<BomOption>;
   /** The name the design gave it: a line that a person kept after the design dropped it, or a spare panel. */
   readonly named?: StoredBomName;
+  /** The part it was in the design's count, of a line a person kept: its tax goes by that. */
+  readonly part?: string;
   /** To two decimals. */
   readonly order: number;
   /** One of `BOM_OWN_UNITS`, or a typed word. */

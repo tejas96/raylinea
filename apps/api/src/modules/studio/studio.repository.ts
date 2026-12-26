@@ -8,7 +8,7 @@ import {
   userAccount,
 } from '@raylinea/db';
 import type { DesignMount, SiteSeen } from '@raylinea/domain';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import {
@@ -19,6 +19,7 @@ import {
   memberNameOf,
   sitePinOf,
 } from '../crm/crm.public';
+import { designReadWhere } from './studio.design-read.repository';
 
 const author = alias(userAccount, 'design_author');
 
@@ -95,6 +96,8 @@ export interface DesignRow {
 export interface DesignFacts {
   readonly design: DesignRow;
   readonly leadId: string;
+  /** The reader's presets reach the lead itself, not its design alone. */
+  readonly leadInReach: boolean;
   readonly customerName: string | null;
   readonly customerPhone: string | null;
   /** The roof type the lead was qualified with; `null` where no one has said. */
@@ -113,9 +116,9 @@ export interface DesignFacts {
 }
 
 /**
- * A design's reads on the runtime pool. A design hangs on a lead, so every read is narrowed to the
- * leads the reader's presets reach — another company's design and one on a lead out of scope answer
- * alike, as no such design.
+ * A design's reads on the runtime pool. A lead's designs are read with the lead; one design by who its
+ * lead is in reach of, or whose presets read every design — another company's design and one out of reach
+ * answer alike, as no such design.
  */
 @Injectable()
 export class StudioRepository {
@@ -136,7 +139,7 @@ export class StudioRepository {
     });
   }
 
-  /** One design with its lead's site; `null` when its lead is not the reader's to see. */
+  /** One design with its lead's site; `null` when it is not the reader's to read. */
   factsOf(reader: LeadReader, designId: string): Promise<DesignFacts | null> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
@@ -144,6 +147,7 @@ export class StudioRepository {
         .select({
           ...designColumns,
           leadId: lead.id,
+          leadInReach: sql<boolean>`coalesce(${leadScopeWhere(reader.scope, reader.actorId)}, false)`,
           customerName: customer.name,
           customerPhone: customer.phoneE164,
           roofType: lead.roofType,
@@ -156,16 +160,13 @@ export class StudioRepository {
         .innerJoin(lead, and(eq(lead.id, design.leadId), eq(lead.tenantId, design.tenantId)))
         .innerJoin(customer, leadCustomerJoin)
         .where(
-          and(
-            eq(design.tenantId, tenantId),
-            eq(design.id, designId),
-            leadScopeWhere(reader.scope, reader.actorId),
-          ),
+          and(eq(design.tenantId, tenantId), eq(design.id, designId), designReadWhere(reader)),
         );
       if (row === undefined) return null;
       return {
         design: row,
         leadId: row.leadId,
+        leadInReach: row.leadInReach,
         customerName: row.customerName,
         customerPhone: row.customerPhone,
         roofType: row.roofType,

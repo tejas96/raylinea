@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { labelSchema } from './common';
 import { uiLanguageSchema } from './locale';
 
 /**
@@ -16,8 +17,6 @@ export function perLanguage<T extends z.ZodTypeAny>(value: T) {
   return z.object({ en: value }).and(z.record(uiLanguageSchema, value));
 }
 
-export const labelSchema = z.string().trim().min(1).max(120);
-export const lineSchema = z.string().trim().min(1).max(200);
 export const paragraphSchema = z.string().trim().min(1).max(2000);
 
 /** A market pack's short label, per language. */

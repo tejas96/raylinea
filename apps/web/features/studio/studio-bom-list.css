@@ -52,6 +52,11 @@
   font-weight: var(--fw-medium);
 }
 
+/* Brought in sight, it stands clear of the head. */
+.hg-bom-table tr[data-line] {
+  scroll-margin-block-start: var(--sp-12);
+}
+
 .hg-bom-table > tbody > tr:not(:first-child) > * {
   border-block-end: var(--hg-studio-line) solid var(--line-soft);
 }

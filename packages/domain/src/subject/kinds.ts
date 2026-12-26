@@ -62,5 +62,9 @@ export const SUBJECT_KINDS = [
   'design',
   /** One picture of a design's own — what the lines our server reads from a CAD plan are kept against. */
   'design_picture',
+  /** What a company saved of a thing it buys. */
+  'bom_rate',
+  /** An item a company gives every new design. */
+  'bom_item',
 ] as const;
 export type SubjectKind = (typeof SUBJECT_KINDS)[number];

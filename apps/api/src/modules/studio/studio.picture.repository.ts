@@ -25,6 +25,7 @@ import { type CreationKey, type Keyed, replayOf } from '../../common/creation-ke
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { recordOutboxEvent } from '../../common/temporal/outbox.repository';
 import { type LeadReader, leadScopeWhere, lockLeadInScope, memberNameOf } from '../crm/crm.public';
+import { designReadWhere } from './studio.design-read.repository';
 
 /** A box in the picture's own units. */
 export interface PictureBox {
@@ -140,8 +141,8 @@ export async function insertParts(
 
 /**
  * A design's pictures of its own on the runtime pool. A read is narrowed to the
- * leads the reader's presets reach, as every design read is: another company's picture and one on a
- * lead out of scope answer alike, as no such picture. Adding one locks the design's lead first —
+ * designs the reader's presets reach, as every design read is: another company's picture and one of a
+ * design out of reach answer alike, as no such picture. Adding one locks the design's lead first —
  * the one lock order a lead write takes.
  */
 @Injectable()
@@ -213,7 +214,7 @@ export class StudioPictureRepository {
     });
   }
 
-  /** One picture of the design; `null` when the design's lead is not the reader's to see. */
+  /** One picture of the design; `null` when the design is not the reader's to see. */
   find(reader: LeadReader, designId: string, pictureId: string): Promise<PictureRow | null> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
@@ -241,7 +242,7 @@ export class StudioPictureRepository {
             eq(designPicture.tenantId, tenantId),
             eq(designPicture.id, pictureId),
             eq(designPicture.designId, designId),
-            leadScopeWhere(reader.scope, reader.actorId),
+            designReadWhere(reader),
           ),
         );
       if (row === undefined) return null;
@@ -249,7 +250,7 @@ export class StudioPictureRepository {
     });
   }
 
-  /** Whether the design is in the company and on a lead the person's presets reach. */
+  /** Whether the design is in the company and on a lead in the scope given: a read's is wider than an upload's. */
   designInScope(
     tenantId: string,
     designId: string,

@@ -41,6 +41,11 @@ export const TAX_PACK_SCHEMA: z.ZodType<TaxPack, z.ZodTypeDef, unknown> = z.obje
   }),
   /** A pack stored before proposals declares no supply rates. */
   systemSupplyRates: z.object({ system: packRate, battery: packRate }).nullable().default(null),
+  /** A pack stored before the BOM had rates starts a purchase on no tax. */
+  purchaseRates: z
+    .object({ panels: packRate, inverters: packRate, other: packRate })
+    .nullable()
+    .default(null),
   platformSale: z.object({ serviceCode: z.string(), rateBasisPoints: packRate }),
   platformIsSupplierOfRecord: z.boolean(),
   platformRegistration,

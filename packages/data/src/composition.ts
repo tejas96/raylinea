@@ -70,6 +70,7 @@ import {
 } from './proposals/saved-parts-repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
+import { type BomRepository, createBomRepository } from './studio/bom-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
 import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
@@ -127,6 +128,8 @@ export interface Repositories {
   savedParts: SavedPartsRepository;
   /** The design studio: a lead's designs, and the search that finds a site's place. */
   studio: StudioRepository;
+  /** What a design's BOM costs to buy, and the company's own items. */
+  bom: BomRepository;
   places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
   /** The customer's own side of a link: signed-out, the token its whole authority. */
@@ -232,6 +235,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     proposals: createProposalsRepository(api),
     savedParts: createSavedPartsRepository(api),
     studio: createStudioRepository(api),
+    bom: createBomRepository(api),
     places: createPlacesRepository(api),
     customerLinks: createCustomerLinksRepository(api),
     customerLinkPublic: createCustomerLinkPublicRepository(api),

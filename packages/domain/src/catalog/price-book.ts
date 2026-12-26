@@ -63,13 +63,14 @@ export const STEEL_RATE_BASIS = 'per_kg_steel' satisfies PriceBookRateBasis;
 
 /**
  * Why a publish did not land, as the editor says it: a second price for a kg of steel (the rates'
- * names), a rate this app cannot show refused, another refusal that would come back the same, or no
+ * names), another version in force than the one it was written from, a rate this app cannot show refused, another refusal that would come back the same, or no
  * clear answer (`failed`) — the one a person may try again. `failed` carries why no readable answer
  * came (`failure`) or the server's own code, so the words never claim the version was not saved
  * when nobody knows.
  */
 export type PriceBookPublishProblem =
   | { readonly kind: 'steel_twice'; readonly names: readonly string[] }
+  | { readonly kind: 'newer' }
   | { readonly kind: 'unread' }
   | { readonly kind: 'refused' }
   | {

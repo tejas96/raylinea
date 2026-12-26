@@ -187,6 +187,8 @@ const DESIGN = {
   editSite: /*i18n*/ { id: 'Site details' },
   backToLead: /*i18n*/ { id: 'Back to the lead' },
   leads: /*i18n*/ { id: 'Leads' },
+  home: /*i18n*/ { id: 'Home' },
+  goToHome: /*i18n*/ { id: 'Go to home' },
   proposals: /*i18n*/ { id: 'Proposals' },
 } as const;
 
@@ -199,6 +201,8 @@ export function designPageWords(t: T) {
     needsSite: t(DESIGN.needsSite),
     editSite: t(DESIGN.editSite),
     backToLead: t(DESIGN.backToLead),
+    /** Out of a design whose lead is not the reader's to open. */
+    goToHome: t(DESIGN.goToHome),
   };
 }
 
@@ -230,6 +234,8 @@ export function siteDetailsPageWords(t: T) {
     /** Out of a started design to its lead, where the narrow way back leads to the studio. */
     backToLead: t(DESIGN.backToLead),
     leads: t(DESIGN.leads),
+    /** The trail's start for a reader who opens the design and not its lead. */
+    home: t(DESIGN.home),
     /** The trail's start when the Proposals page opened the design. */
     proposals: t(DESIGN.proposals),
     viewOnly: t(SITE.viewOnly),

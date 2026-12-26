@@ -25,6 +25,7 @@ import {
   type SkyPictureSource,
   type SourcePiece,
 } from './internal/sky-picture-source';
+import { StudioBomItemsRepository } from './studio.bom-items.repository';
 import {
   type DocumentEditor,
   type DocumentMember,
@@ -56,7 +57,7 @@ function turnOf(editor: DocumentEditor | null, reader: LeadReader, now: number):
 }
 
 /**
- * The design document: read by whoever may read the design's lead, saved whole by
+ * The design document: read by whoever may read the design, saved whole by
  * the one editor whose turn it is, and the ground its studio opens on — the ground plan, whose
  * pictures the browser loads from Google, or the sky picture fetched for one opening — never
  * stored by us.
@@ -67,6 +68,7 @@ export class StudioDocumentService {
   constructor(
     @Inject(StudioDocumentRepository) private readonly documents: StudioDocumentRepository,
     @Inject(StudioRepository) private readonly designs: StudioRepository,
+    @Inject(StudioBomItemsRepository) private readonly items: StudioBomItemsRepository,
     @Inject(SKY_PICTURE_SOURCE) private readonly pictures: SkyPictureSource,
     @Inject(SKY_GROUND_SOURCE) private readonly grounds: SkyGroundSource,
     @Inject(StudioSiteSources) private readonly siteSources: StudioSiteSources,
@@ -80,10 +82,13 @@ export class StudioDocumentService {
   async documentOf(reader: LeadReader, designId: string): Promise<DesignDocumentWire> {
     const row = await this.documents.documentOf(reader, designId);
     if (row === undefined) throw new NotFoundException('No such design.');
+    // Nobody has drawn in it: it is new, and has what the company gives every new design.
+    const own = row === null || row.version === 0 ? await this.items.every(reader.tenantId) : [];
+    const given = own.length === 0 ? {} : { bom: { own } };
     if (row === null) {
       return {
         // The wire's lists are its own: the shared empty document's are never handed out.
-        document: studioDocumentSchema.parse(EMPTY_STUDIO_DOCUMENT),
+        document: studioDocumentSchema.parse({ ...EMPTY_STUDIO_DOCUMENT, ...given }),
         version: 0,
         savedAt: null,
         savedBy: null,
@@ -91,7 +96,7 @@ export class StudioDocumentService {
       };
     }
     return {
-      document: studioDocumentSchema.parse(row.body),
+      document: { ...studioDocumentSchema.parse(row.body), ...given },
       version: row.version,
       savedAt: row.savedAt?.toISOString() ?? null,
       savedBy: row.savedBy === null ? null : memberOf(row.savedBy),

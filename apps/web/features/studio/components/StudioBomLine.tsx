@@ -1,9 +1,11 @@
 'use client';
-import type { BomMoves } from '@raylinea/data/react';
+import type { BomActs, BomMoney } from '@raylinea/data/react';
 import type { ShownLine } from '@raylinea/domain';
 import type { BomFigures, StudioCanvasWords } from '@raylinea/i18n';
-import { Badge, Checkbox, Pressable, Text } from '@raylinea/ui';
-import type { MouseEvent } from 'react';
+import { Badge, Checkbox, Pressable } from '@raylinea/ui';
+import type { MouseEvent, ReactNode } from 'react';
+import { BomFigure } from './StudioBomFigure';
+import { BomPrice, BomRateSaid, useTaxSaid } from './StudioBomMoney';
 
 export type BomWords = StudioCanvasWords['bom'];
 
@@ -11,9 +13,13 @@ export type BomWords = StudioCanvasWords['bom'];
 export interface BomFacts {
   readonly words: BomWords;
   readonly say: BomFigures;
-  /** The person may change it: a tick, and a card behind each line. */
+  /** The person may change it: a tick, and an item to add. */
   readonly may: boolean;
-  readonly acts: Pick<BomMoves, 'act' | 'openLine' | 'startAdd' | 'addOption'>;
+  /** A card stands behind each line. */
+  readonly opens: boolean;
+  /** `null`: the person has no right to money, and nothing in the window speaks of it. */
+  readonly money: BomMoney | null;
+  readonly acts: Pick<BomActs, 'act' | 'openLine' | 'openRate' | 'startAdd' | 'addOption'>;
 }
 
 interface LineFacts extends BomFacts {
@@ -21,8 +27,11 @@ interface LineFacts extends BomFacts {
 }
 
 /** What it is called, how it is not as the design has it, and the facts that a buyer compares. */
-function Named({ line, words, say }: LineFacts) {
+function Named({ line, words, say, money }: LineFacts) {
   const spec = words.spec(line, say);
+  const taxSaid = useTaxSaid();
+  const own = money?.lines.get(line.key);
+  const taxed = own?.askTax === true && line.counts ? taxSaid(own.terms?.taxPct ?? null) : null;
   return (
     <>
       <span className="hg-bom-titled">
@@ -35,19 +44,30 @@ function Named({ line, words, say }: LineFacts) {
             </Badge>
           );
         })}
+        {taxed === null || money === null ? null : (
+          <Badge tone="warning" density="functional">
+            {words.money.card.askTax(words.money.taxOf(money.tax.name, taxed))}
+          </Badge>
+        )}
       </span>
       {spec === null ? null : <small>{spec}</small>}
     </>
   );
 }
 
-/** The name, which opens the line's card for a person who may change it. */
-function Opener(facts: LineFacts) {
-  const { line, may, acts } = facts;
-  if (!may) return <Named {...facts} />;
+/** The name, which opens the line's card where it has one. */
+function Opener({ children, ...facts }: LineFacts & { children?: ReactNode }) {
+  const { line, opens, acts } = facts;
+  const said = (
+    <>
+      <Named {...facts} />
+      {children}
+    </>
+  );
+  if (!opens) return said;
   return (
     <Pressable className="hg-bom-open" onPress={() => acts.openLine(line.key)}>
-      <Named {...facts} />
+      {said}
     </Pressable>
   );
 }
@@ -64,21 +84,46 @@ function Tick({ line, words, say, may, acts }: LineFacts) {
   );
 }
 
-/** A figure of the table; a dash where there is none, which a screen reader hears as a word. */
-function Figure({ said, none }: { said: string | null; none: string }) {
-  if (said !== null && said !== '') return said;
+/** The make and the note, under the name: on a laptop only where the money takes their columns, on a phone always. */
+const besideOf = ({ words: { make, note } }: ShownLine): string =>
+  [make, note].filter((word) => word !== undefined).join(', ');
+
+/** What it costs, as the last columns of its row; with not one rate in the list, the rate alone. */
+function MoneyCells({ line, money, words, say, acts }: LineFacts & { money: BomMoney }) {
+  const taxSaid = useTaxSaid();
+  const { none } = words;
+  const own = money.lines.get(line.key);
+  const price = { money: line.counts ? money : NOT_ASKED, of: own?.cost ?? null, none };
   return (
     <>
-      <span aria-hidden="true">–</span>
-      <Text spokenOnly>{none}</Text>
+      <td data-of="price">
+        <BomRateSaid {...{ line, money, words, acts }} name={words.name(line, say)} />
+      </td>
+      {money.none ? null : (
+        <>
+          <td data-of="price">
+            <BomPrice {...price} part="amount" />
+          </td>
+          <td data-of="price">
+            <BomFigure said={taxSaid(own?.terms?.taxPct ?? null)} none={none} />
+          </td>
+          <td data-of="total">
+            <BomPrice {...price} part="total" />
+          </td>
+        </>
+      )}
     </>
   );
 }
 
+/** A line that is not bought has no amount to wait for. */
+const NOT_ASKED = { sums: { kind: 'empty' } } as const;
+
 /** A line of the BOM as a row of the laptop's table. */
 export function BomRow(facts: LineFacts) {
-  const { line, words, say, may, acts } = facts;
+  const { line, words, say, opens, money, acts } = facts;
   const { none } = words;
+  const beside = besideOf(line);
   // Ordered in rolls, what the drawing needs is still in metres: each says its own unit.
   const inOwn = (count: number) =>
     line.holds === null || line.line === null
@@ -92,29 +137,37 @@ export function BomRow(facts: LineFacts) {
     <tr
       data-line={line.key}
       data-off={!line.counts}
-      data-may={may}
-      onClick={may ? onClick : undefined}
+      data-may={opens}
+      onClick={opens ? onClick : undefined}
     >
       <td>
         <Tick {...facts} />
       </td>
       <th scope="row">
-        <Opener {...facts} />
+        <Opener {...facts}>
+          {money === null || beside === '' ? null : <small>{beside}</small>}
+        </Opener>
       </th>
       <td data-of="count">
-        <Figure said={line.qty === null ? null : inOwn(line.qty)} none={none} />
+        <BomFigure said={line.qty === null ? null : inOwn(line.qty)} none={none} />
       </td>
       <td data-of="count">
-        <Figure said={line.wastage ? inOwn(line.wastage) : null} none={none} />
+        <BomFigure said={line.wastage ? inOwn(line.wastage) : null} none={none} />
       </td>
       <td data-of="order">{say.number(line.order)}</td>
       <td>{words.unitOf(line, say)}</td>
-      <td data-of="word">
-        <Figure said={line.make} none={none} />
-      </td>
-      <td data-of="word">
-        <Figure said={line.words.note ?? null} none={none} />
-      </td>
+      {money === null ? (
+        <>
+          <td data-of="word">
+            <BomFigure said={line.make} none={none} />
+          </td>
+          <td data-of="word">
+            <BomFigure said={line.words.note ?? null} none={none} />
+          </td>
+        </>
+      ) : (
+        <MoneyCells {...facts} money={money} />
+      )}
     </tr>
   );
 }
@@ -136,21 +189,51 @@ function sumOf(line: ShownLine, words: BomWords, { number }: BomFigures): string
   return parts.length === 0 ? '' : `${sum} = `;
 }
 
+type ItemMoney = Pick<LineFacts, 'line' | 'words' | 'say' | 'acts'> & { money: BomMoney };
+
+/** After how many are bought: what one costs, and its tax. A line that is not bought asks for no rate. */
+function ItemRate({ line, money, words, say, acts }: ItemMoney) {
+  const taxSaid = useTaxSaid();
+  const { rate = null, taxPct = null } = money.lines.get(line.key)?.terms ?? {};
+  if (rate === null && !(line.counts && money.mayType)) return null;
+  const taxed = rate === null ? null : taxSaid(taxPct);
+  return (
+    <span className="hg-bom-priced">
+      , <BomRateSaid {...{ line, money, words, acts }} name={words.name(line, say)} />
+      {taxed === null ? null : `, ${words.money.taxOf(money.tax.name, taxed)}`}
+    </span>
+  );
+}
+
+/** What the line costs, at the end of its block; without a rate, nothing. */
+function ItemPrice({ line, money, words }: Omit<ItemMoney, 'say' | 'acts'>) {
+  const cost = money.lines.get(line.key)?.cost ?? null;
+  const waits = money.sums.kind === 'loading' && !money.none;
+  if (!line.counts || (cost === null && !waits)) return null;
+  return (
+    <span className="hg-bom-item-price">
+      <BomPrice money={money} of={cost} part="amount" none={words.none} />
+    </span>
+  );
+}
+
 /** The same line on a phone, one block: "86 + 9 = 95 m" where more is bought than the drawing needs. */
 export function BomItem(facts: LineFacts) {
-  const { line, words, say } = facts;
-  const said = [line.words.make, line.words.note].filter((word) => word !== undefined).join(', ');
+  const { line, words, say, money, acts } = facts;
+  const said = besideOf(line);
   return (
-    <li className="hg-bom-item" data-line={line.key} data-off={!line.counts} data-may={facts.may}>
+    <li className="hg-bom-item" data-line={line.key} data-off={!line.counts} data-may={facts.opens}>
       <Tick {...facts} />
       <div>
         <Opener {...facts} />
         <span className="hg-bom-sum">
           {sumOf(line, words, say)}
           {say.number(line.order)} {words.unitOf(line, say)}
+          {money === null ? null : <ItemRate {...{ line, money, words, say, acts }} />}
         </span>
         {said === '' ? null : <small>{said}</small>}
       </div>
+      {money === null ? null : <ItemPrice {...{ line, money, words }} />}
     </li>
   );
 }

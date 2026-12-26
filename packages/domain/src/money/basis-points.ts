@@ -82,6 +82,9 @@ export function shareTextOf(rate: number): string {
   return String(shareOfBasisPoints(rate));
 }
 
+/** The most decimals of a percent a person types or reads: a basis point. */
+export const PERCENT_DECIMALS = 2;
+
 /**
  * A percent as a person typed it — `5`, `5.5` — as the wire's two-decimal text (`"5.00"`). Text
  * that is no percent of up to two decimals comes back as typed, so the server's refusal names it.

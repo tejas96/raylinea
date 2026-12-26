@@ -5,7 +5,11 @@ import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 
 /** What the window says once of the last act: an Undo, the drawings changed, or no room for one more change. */
-function saidOf({ undone, redrawn, full }: BomShown, words: StudioCanvasWords, say: BomFigures) {
+function saidOf(
+  { undone, redrawn, full, money }: BomShown,
+  words: StudioCanvasWords,
+  say: BomFigures,
+) {
   const { bom } = words;
   if (full) return bom.change.full;
   if (redrawn !== null) return bom.change.redrawn(redrawn);
@@ -20,7 +24,9 @@ function saidOf({ undone, redrawn, full }: BomShown, words: StudioCanvasWords, s
   const items = [...named].map(([name, [called = name, ...others]]) =>
     others.length === 0 ? called : name,
   );
-  return bom.change.undone(items, undone.step);
+  const said = bom.change.undone(items, undone.step);
+  // The rate typed last stands: without a word the person waits for it to go back.
+  return money?.typed ? bom.money.joined([said, bom.money.notUndone]) : said;
 }
 
 /**

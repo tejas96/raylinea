@@ -12,6 +12,14 @@
  * formatter, a reducer, anything a screen needs.
  */
 
+export {
+  type BomCost,
+  bomCostOf,
+  type Cost,
+  type CostSum,
+  type LineCost,
+  type LineToPrice,
+} from './catalog/bom-cost';
 export { readImportPrice } from './catalog/import-cells';
 export { matchImportRows } from './catalog/import-matching';
 export { readReleaseSnapshot } from './catalog/release';

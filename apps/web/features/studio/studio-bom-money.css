@@ -1,0 +1,298 @@
+/* What the BOM costs to buy: the last columns of its table, the foot of its window, and the fields of a card. */
+.hg-bom .hg-panel-bone {
+  display: inline-block;
+  inline-size: 7ch;
+  vertical-align: middle;
+}
+
+.hg-bom-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-4);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-bom-facts:empty {
+  display: none;
+}
+
+/* What waits for a person. */
+.hg-bom-facts .hg-pressable.hg-studio-link {
+  color: var(--warning-text);
+}
+
+.hg-bom-table td[data-of="total"] {
+  font-weight: var(--fw-semibold);
+}
+
+/* A figure that is pressed to be typed: its dashes say so. A whole finger tall, though its row is not. */
+.hg-pressable.hg-bom-rate {
+  position: relative;
+  display: inline;
+  min-inline-size: 0;
+  min-block-size: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dashed var(--line-strong);
+  text-underline-offset: calc(var(--sp-1) * 1.5);
+}
+
+.hg-pressable.hg-bom-add-rate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+:is(.hg-bom-rate, .hg-bom-add-rate)::after {
+  position: absolute;
+  inset: calc((100% - var(--touch-min)) / 2) calc(-1 * var(--sp-1));
+  content: "";
+}
+
+:is(.hg-bom-rate, .hg-bom-add-rate):focus-visible {
+  border-radius: var(--rf-sm);
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}
+
+/* The head of a group and its two sums are one bar. */
+.hg-bom-table tr[data-priced="true"] > td {
+  position: relative;
+  min-inline-size: 0;
+  /* In the middle of the bar, which starts under the room over a group. */
+  padding-block-start: var(--sp-4);
+}
+
+.hg-bom-table tr[data-priced="true"] > td::before {
+  position: absolute;
+  z-index: -1;
+  /* Over the edge of the cell before it: no line stands between them. */
+  inset: var(--sp-2) 0 0 calc(-1 * var(--hg-studio-line));
+  background: var(--fill);
+  content: "";
+}
+
+.hg-bom-table tr[data-priced="true"] .hg-bom-group {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.hg-bom-table tr[data-priced="true"] > td:last-child::before {
+  border-start-end-radius: var(--r-md);
+  border-end-end-radius: var(--r-md);
+}
+
+.hg-bom-table > .hg-bom-bos > tr > :is(th, td) {
+  padding-block: var(--sp-5) 0;
+}
+
+/* The foot: what it all costs, each figure over its name. */
+.hg-bom-sums-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-2) var(--sp-10);
+  margin: 0;
+  padding-block-start: var(--sp-3);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.hg-bom-sums-foot > p {
+  margin: 0;
+  align-self: center;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-bom-sums-foot dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  line-height: 1.2;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.hg-bom-sums-foot [data-of="first"] > dd {
+  font-size: var(--fs-figure);
+}
+
+.hg-bom-sums-foot dt {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
+
+.hg-bom-sums-foot [data-of="changes"] > dd {
+  color: var(--accent-text);
+}
+
+/* In a card: a name used before, one tap. */
+.hg-bom-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  margin: calc(-1 * var(--sp-2)) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.hg-bom-names > * {
+  max-inline-size: 100%;
+}
+
+/* A long name takes more lines: cut at both ends it names nothing. */
+.hg-bom-names .hg-chip {
+  max-inline-size: 100%;
+  padding-block: var(--sp-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* Two answers side by side are two. */
+.hg-bom-field > p > .hg-studio-link + .hg-studio-link {
+  margin-inline-start: var(--sp-3);
+}
+
+/* As tall as its words, on one line or two; the finger's target still goes past them. */
+.hg-bom-field > .hg-checkbox {
+  min-block-size: 0;
+}
+
+.hg-bom-field > .hg-checkbox > .hg-checkbox-input {
+  inset-block-start: calc(-1 * var(--sp-3));
+  block-size: calc(100% + 2 * var(--sp-3));
+}
+
+/* What the line costs, over the way out of its card. */
+.hg-bom-cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-1) var(--sp-6);
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5) 0;
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Why no price is here, inside a card. */
+.hg-bom-card > .hg-bom-sums-foot {
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-5) 0;
+}
+
+:is(.hg-bom-cost, .hg-bom-card > .hg-bom-sums-foot) + .hg-bom-card-foot {
+  border-block-start: 0;
+}
+
+.hg-bom-cost dt {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
+
+.hg-bom-cost dd {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.hg-bom-cost > [data-of="total"] {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.hg-bom-cost > [data-of="total"] > dd {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+}
+
+@media (width < 968px) {
+  /* Under the title, in one line with how many were changed by hand. */
+  .hg-bom-facts {
+    order: 2;
+  }
+
+  .hg-bom-head:has(> .hg-bom-hand, > .hg-bom-facts:not(:empty))::before {
+    order: 1;
+    flex-basis: 100%;
+    content: "";
+  }
+
+  .hg-bom-item-price {
+    flex: none;
+    margin-inline-start: var(--sp-2);
+    font-weight: var(--fw-medium);
+  }
+
+  /* Over the press that covers the block. */
+  .hg-bom-item :is(.hg-bom-rate, .hg-bom-add-rate) {
+    z-index: 1;
+  }
+
+  .hg-bom-priced {
+    font-weight: var(--fw-regular);
+    color: var(--text-secondary);
+  }
+
+  .hg-bom-group-said > span:has(+ span),
+  .hg-bom-bos > b {
+    color: var(--text-primary);
+  }
+
+  .hg-bom-bos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-1) 0;
+    font-size: var(--fs-body-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .hg-bom-sums-foot {
+    gap: var(--sp-2) var(--sp-8);
+  }
+
+  .hg-bom-sums-foot > [data-of="first"] {
+    display: flex;
+    flex-basis: 100%;
+    align-items: baseline;
+    gap: var(--sp-3);
+  }
+
+  .hg-bom-sums-foot > div:not([data-of="first"]) {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hg-bom-sums-foot > div:not([data-of="first"]) > dd {
+    font-family: inherit;
+    font-size: var(--fs-body-sm);
+    font-weight: var(--fw-semibold);
+    line-height: inherit;
+  }
+
+  .hg-bom-cost {
+    column-gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4) 0;
+  }
+}

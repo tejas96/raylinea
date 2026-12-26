@@ -38,7 +38,10 @@ export interface CatalogTenant {
 }
 
 /** An item as the matching pass compares it; the spec is parsed whole by the caller. */
-export type NamedItem = Pick<SliceRow, 'source' | 'id' | 'brand' | 'model' | 'spec' | 'overrideId'>;
+export type NamedItem = Pick<
+  SliceRow,
+  'source' | 'id' | 'brand' | 'model' | 'spec' | 'overrideId' | 'taxPct'
+>;
 
 /** One row of the slice as stored; `internal/resolve-input.ts` turns it into the resolver's input. */
 export interface SliceRow {
@@ -158,13 +161,14 @@ export async function namedIn(
 ): Promise<readonly NamedItem[]> {
   if (('names' in read ? read.names : read.ids).length === 0) return [];
   const rows = await tx.execute<UnionRow>(unionOf(tenantId, marketCode, read));
-  return rows.map(({ source, id, brand, model, spec, overrideId }) => ({
+  return rows.map(({ source, id, brand, model, spec, overrideId, taxPct }) => ({
     source,
     id,
     brand,
     model,
     spec,
     overrideId,
+    taxPct,
   }));
 }
 

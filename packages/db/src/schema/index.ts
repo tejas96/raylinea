@@ -1,6 +1,7 @@
 import * as activity from './activity';
 import * as audit from './audit';
 import * as billing from './billing';
+import * as bomRates from './bom-rates';
 import * as catalogImport from './catalog-import';
 import * as catalogPlatform from './catalog-platform';
 import * as catalogTenant from './catalog-tenant';
@@ -90,6 +91,7 @@ export const schema = {
   ...dashboard,
   ...proposal,
   ...design,
+  ...bomRates,
   ...steelFrame,
   ...customerLink,
   ...energyEstimate,
@@ -102,6 +104,7 @@ export const schema = {
 export * from './activity';
 export * from './audit';
 export * from './billing';
+export * from './bom-rates';
 export * from './catalog-import';
 export * from './catalog-platform';
 export * from './catalog-tenant';

@@ -20,7 +20,7 @@ const DESIGN = 'studio.create_edit_designs' as const;
 
 /**
  * The studio's designs as Raylinea hosts them: made on a lead, read by whoever may read that
- * lead, changed by whoever holds the create-and-edit grant. The site a design is for is the lead's.
+ * lead or every design, changed by whoever holds the create-and-edit grant and reaches the lead. The site a design is for is the lead's.
  */
 @Injectable()
 export class StudioService {
@@ -39,12 +39,12 @@ export class StudioService {
     return { designs: rows.map(designWireOf), canDesign: can(reader.roles, DESIGN) };
   }
 
-  /** One design opened; 404 where its lead is not the reader's to see. */
+  /** One design opened; 404 where it is not the reader's to read. A change goes through its lead. */
   async detail(reader: LeadReader, designId: string): Promise<DesignDetail> {
     const facts = await this.designs.factsOf(reader, designId);
     if (facts === null) throw new NotFoundException('No such design.');
     const pack = await this.settings.packOf(reader.tenantId);
-    return designDetailOf(facts, pack, can(reader.roles, DESIGN));
+    return designDetailOf(facts, pack, facts.leadInReach && can(reader.roles, DESIGN));
   }
 
   /** The lead's next design, or the one an earlier send with the same retry key made. */

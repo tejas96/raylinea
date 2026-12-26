@@ -145,9 +145,18 @@ export class CatalogPriceBookService {
         currencyCode: scope.currencyCode,
         rates,
       },
+      body.from,
       act,
       key,
     );
+    if (outcome === 'newer') {
+      throw new ContractException(
+        'CONFLICT',
+        'Another version of the price book is in force than the one this was written from.',
+        HttpStatus.CONFLICT,
+        [{ path: 'from', issue: 'not the version in force' }],
+      );
+    }
     const found = await this.book.version(tenantId, this.replies.rowOf(outcome, route, tenantId));
     if (found === null) throw new Error('a published price-book version reads back as absent');
     return headWire(found.version);
