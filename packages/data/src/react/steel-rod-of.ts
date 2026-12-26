@@ -8,6 +8,7 @@ import {
   type RodFloor,
   type RoofFacts,
   type RoofScene,
+  rodOverOf,
   rodRoomOf,
   rowLayOf,
   type StructureFoot,
@@ -18,6 +19,7 @@ import { rodFloorOf, rodFootOf, rodsOverPanels } from '@raylinea/domain/studio-k
 import { steelLengthIn } from './steel-length-typing';
 import type { SteelRodActs } from './steel-rod-view';
 import { walkNumberOf } from './steel-walks-shown';
+import { steelChosen } from './use-steel-made';
 
 /**
  * A lightning rod as the Structure step shows it: the Panels step's
@@ -90,6 +92,7 @@ export function rodActsOf(
   const walk = document.steel?.walks?.find(
     (one) => one.on === rod.on && walkRunsInto(one, rodFootOf(rod.at)),
   );
+  const [over] = rodsOverPanels(document, scene, [rod]);
   const [south, north] = rodRoomOf(document, rod.id, { east: 0, north: 1 }, floor);
   const [west, east] = rodRoomOf(document, rod.id, { east: 1, north: 0 }, floor);
   return {
@@ -97,11 +100,24 @@ export function rodActsOf(
     id: rod.id,
     height: steelLengthIn(rod.height.metres, false, ROD_HEIGHT, ROD_SLIDE),
     fromRowM: far.length === 0 ? null : Math.min(...far),
-    overM: rodsOverPanels(document, scene, [rod])[0] ?? null,
+    over: rodOverOf(over),
     n: rods.length > 1 ? at + 1 : null,
     walk: walk === undefined ? null : walkNumberOf(walk.id),
     free: { north: north > 0, south: south < 0, east: east > 0, west: west < 0 },
   };
+}
+
+const NO_RODS: readonly string[] = [];
+
+/**
+ * The rods whose top stands lower than the panels of their roof, by id: each waits for a look in the
+ * Structure step. None before the design has steel, for that step has no list to find them in.
+ */
+export function rodsLowOf(document: StudioDocument | null, scene: RoofScene): readonly string[] {
+  const rods = document?.panels?.safety.rods ?? [];
+  if (document === null || rods.length === 0 || !steelChosen(document)) return NO_RODS;
+  const over = rodsOverPanels(document, scene, rods);
+  return rods.flatMap(({ id }, at) => (rodOverOf(over[at])?.low === true ? [id] : []));
 }
 
 /** The first rod of a design, by id; `null` with none. */

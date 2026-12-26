@@ -59,6 +59,7 @@ const CARD = {
   brackets: /*i18n*/ { id: '{count, plural, one {# bracket} other {# brackets}}' },
   seamClamps: /*i18n*/ { id: '{count, plural, one {# seam clamp} other {# seam clamps}}' },
   lightest: /*i18n*/ { id: 'Lightest' },
+  lightestMeets: /*i18n*/ { id: 'Lightest that meets {code}' },
   which: /*i18n*/ { id: 'Which steel?' },
   working: /*i18n*/ { id: 'Working out' },
   sizesCode: /*i18n*/ {
@@ -176,7 +177,9 @@ export function studioSteelWords(t: T) {
     bracketsCount: (count: number) => t(CARD.brackets, { count }),
     /** On a seam roof, the clamps its panels are held by. */
     seamClampsCount: (count: number) => t(CARD.seamClamps, { count }),
-    lightest: t(CARD.lightest),
+    /** The tile that weighs least; in a market with a table of sizes, of those that meet it (`code`, "MNRE"). */
+    lightest: (code: string | null) =>
+      code === null ? t(CARD.lightest) : t(CARD.lightestMeets, { code }),
     which: t(CARD.which),
     working: t(CARD.working),
     sizes,

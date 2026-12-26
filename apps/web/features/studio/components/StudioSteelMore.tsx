@@ -78,12 +78,7 @@ function ChangeGroup({
   const handWords = words.steel.rows;
   const place = words.steel.hand.place;
   // The design's rod opens on its own foot; with none yet, the Panels step puts one on the roof.
-  const rod = hand.rod
-    ? () => hand.moves.openRod(null)
-    : () => {
-        steel.moves.toPanels();
-        studio.panels.safetyMoves.openSafety();
-      };
+  const rod = hand.rod ? () => hand.moves.openRod(null) : steel.roofs.moves.toRod;
   return (
     <MoreGroup head={words.steel.moreChange}>
       {phone ? (
@@ -110,7 +105,13 @@ function ChangeGroup({
         toLook={steel.walks.toLook}
         onPress={steel.walks.moves.open}
       />
-      <MoreItem glyph="rod" name={handWords.act.rod} what={handWords.act.rodWhat} onPress={rod} />
+      <MoreItem
+        glyph="rod"
+        name={handWords.act.rod}
+        what={handWords.act.rodWhat}
+        toLook={hand.rodsLow}
+        onPress={rod}
+      />
       <MoreItem
         glyph="slab"
         name={roofs.floor}

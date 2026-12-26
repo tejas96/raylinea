@@ -1,6 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
-import { STEEL_SPAN_M } from '../format/steel-ranges';
 import type { LegEnd, PartId, SteelFramePart, SteelSize } from './steel';
+import { legEndsUp, legMiddlesOf, SIDEWAYS_IN_SHARE } from './steel-leg-places';
 import { type SteelTable, sizeH } from './steel-maker';
 import {
   carryOf,
@@ -38,14 +38,6 @@ export { type ClampLine, purlinNotes, type RunBar } from './steel-maker-purlins'
 
 /** Bars pass the outer panels by this much. */
 export const BAR_PAST_M = 0.05;
-/** A leg stands this far inside the first and the last purlin. */
-const LEG_IN_M = 0.06;
-/**
- * A sideways row's short rails run from this share of a panel in from its low edge to as far in from
- * its high edge; its legs, and the long bars that lie on them, stand 0.1 m further in.
- */
-const SIDEWAYS_IN_SHARE = 0.1;
-const SIDEWAYS_LEG_IN_M = 0.1;
 /** A tent's rafters stop this short of its top. */
 const RIDGE_GAP_M = 0.02;
 
@@ -174,9 +166,9 @@ export function tableRunsOf(ask: Pick<SteelRowAsk, 'form' | 'sides'>): SideRun[]
 
 /** Where the legs stand along the rafter: front, back, and the fewest middles that keep each span. */
 function legPlaces(sF: number, sB: number, most: number, top: boolean) {
-  const spans = Math.max(1, Math.ceil((sB - sF) / Math.max(most, STEEL_SPAN_M.min) - 1e-9));
-  const middles = Array.from({ length: spans - 1 }, (_, k) => ({
-    s: sF + ((k + 1) * (sB - sF)) / spans,
+  const between = legMiddlesOf(sF, sB, most);
+  const middles = Array.from({ length: between }, (_, k) => ({
+    s: sF + ((k + 1) * (sB - sF)) / (between + 1),
     end: 'middle' as const,
     mid: k,
   }));
@@ -221,9 +213,11 @@ function upTheTilt(ask: SteelRowAsk, run: SideRun, sideways: boolean) {
   const sR0 = sideways ? first.size.upM * SIDEWAYS_IN_SHARE : sFirst - rules.rafterPastM;
   const highEnd = sideways ? deep - first.size.upM * SIDEWAYS_IN_SHARE : sLast + rules.rafterPastM;
   const sR1 = ridge === null ? highEnd : ridge - RIDGE_GAP_M;
-  const sF = sideways ? sR0 + SIDEWAYS_LEG_IN_M : sFirst + LEG_IN_M;
-  const sB = ridge ?? (sideways ? sR1 - SIDEWAYS_LEG_IN_M : sLast - LEG_IN_M);
-  const legsAt = legPlaces(sF, sB, rules.rafterSpanM, tent);
+  const { front, back } = legEndsUp({
+    ...{ purlins: bars.map(({ s }) => s), deepM: deep, upM: first.size.upM, sideways },
+    ridgeM: ridge,
+  });
+  const legsAt = legPlaces(front, back, rules.rafterSpanM, tent);
   // A sideways row's long bars lie on its legs, a line of them for each line of legs up the tilt.
   const longBars = legsAt.map(({ s }) => ({ s, x0: run.x0, x1: run.x1, id: null }));
   return { sR0, sR1, legsAt, bars: sideways ? longBars : bars, clamps: sideways ? [] : clamps };

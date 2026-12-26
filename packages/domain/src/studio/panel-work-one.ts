@@ -7,7 +7,7 @@ import { insideRings, liesIn, meetsShape } from './panel-quads';
 import { panelSizeOf, type RowLay, rowCorners, rowLayOf } from './panel-rows';
 import { SETTLED_NEARER_M } from './panel-settle';
 import { type SunSide, sunSidesOn } from './panel-sun-side';
-import { walkedBeside } from './panel-way-floor';
+import { walkedBesideIn } from './panel-way-floor';
 import { closesNothing, rowsInPart } from './panel-way-near';
 import { winterShadeAmong } from './panel-winter-clear';
 import { keepsWinterGap, winterThrowsOf } from './panel-winter-gap';
@@ -90,8 +90,7 @@ function asksOf({ work, asked, room, rows }: Read, { row, ways }: ReturnType<typ
     new Set(),
     SETTLED_NEARER_M,
   );
-  const beside = (each: Pick<PanelRow, 'hold' | 'low'>) =>
-    walkedBeside(each.hold, each.low.metres, panel);
+  const beside = walkedBesideIn({ document, panel });
   const walked = room.side === null && beside(row);
   const stand = { input: work.input, roof: room.roof, rows: rows.filter(beside), kinds };
   return {

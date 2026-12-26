@@ -33,10 +33,12 @@ const FRAMES = {
   notSigned: /*i18n*/ { id: 'Not signed yet' },
   signedAgain: /*i18n*/ { id: 'Signed again on {day}. This design keeps the frame it took.' },
   headSigned: /*i18n*/ { id: 'Signed' },
+  headNamed: /*i18n*/ { id: 'Named' },
   headHere: /*i18n*/ { id: 'This roof' },
   upTo: /*i18n*/ { id: 'to {value}' },
   stripNot: /*i18n*/ { id: 'not signed' },
   stripYes: /*i18n*/ { id: 'signed for it' },
+  stripNamed: /*i18n*/ { id: 'named' },
   notNamed: /*i18n*/ { id: 'not named' },
   notKnown: /*i18n*/ { id: 'not known' },
   panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
@@ -138,7 +140,8 @@ export function studioSteelFramesWords(t: T) {
     signedBy: (name: string, day: string) => t(FRAMES.signedBy, { name, day }),
     notSigned: t(FRAMES.notSigned),
     signedAgain: (day: string) => t(FRAMES.signedAgain, { day }),
-    headSigned: t(FRAMES.headSigned),
+    /** The column of a frame's limits: what was signed, or while nobody did, what its source names. */
+    headLimits: (signed: boolean) => t(signed ? FRAMES.headSigned : FRAMES.headNamed),
     headHere: t(FRAMES.headHere),
     limit: (key: OwnLimitKey) => t(LIMIT[key]),
     field: (key: OwnLimitKey) => t(FIELD[key]),
@@ -146,6 +149,9 @@ export function studioSteelFramesWords(t: T) {
     upTo: (value: string | null): TranslatedText =>
       value === null ? t(FRAMES.notNamed) : t(FRAMES.upTo, { value }),
     strip: (signed: boolean) => t(signed ? FRAMES.stripYes : FRAMES.stripNot),
+    /** The same on a frame nobody signed yet. */
+    stripNamed: (named: boolean) => t(named ? FRAMES.stripNamed : FRAMES.notNamed),
+    landNot: t(FRAMES.notNamed),
     notKnown: t(FRAMES.notKnown),
     panels: (count: number) => t(FRAMES.panels, { count }),
     past: (count: number) => t(FRAMES.past, { count }),

@@ -7,14 +7,17 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
  * its legs; a frame lying on its roof has none, so its rails; rail-less has neither, so its
  * brackets on the ribs or its clamps on the seams, named with no count until they are in. One made with no
  * part at all has no steel yet: it waits on an answer. `null` where the counts are not in, or where its
- * steel has none of these: a maker's system, or a row that stands on its neighbour's legs. One rule, so a
- * frame with no legs never reads "0 legs".
+ * steel has none of these: a maker's system. A row of a pergola that stands on another row's posts names
+ * that row. One rule, so a frame with no legs never reads "0 legs".
  */
 export function holdsWord(
   counts: SteelHoldsShown,
   ready: SteelReady | null,
   words: StudioCanvasWords['steel'],
+  /** The number of the row whose posts it stands on; `null`: its own. */
+  postsOf: number | null = null,
 ): TranslatedText | null {
+  if (postsOf !== null) return words.rows.list.onPosts(postsOf);
   const { legs, rails, brackets, seamClamps, parts } = counts;
   if (legs === null || rails === null || brackets === null || seamClamps === null)
     return ready === 'railless' ? words.roofs.brackets : null;

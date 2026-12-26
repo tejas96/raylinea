@@ -4,13 +4,13 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The facts of the place in the engineer's list (`E25`, plan §10): the code's wind, the
+ * The facts of the place in the engineer's list: the code's wind, the
  * edge strip, cyclones, the sea beside the zinc, a factory, the land round the house, the quake zone,
  * each where it comes from. A fact still asked reads as not read yet, never as not known.
  */
 
 const PLACE = {
-  codeWindFrom: /*i18n*/ { id: '{code}, table of {version}' },
+  codeFrom: /*i18n*/ { id: '{code}, {source}, read {day}' },
   cyclones: /*i18n*/ {
     id: '{count, plural, =0 {No cyclone passed within 100 km} one {# cyclone passed within 100 km} other {# cyclones passed within 100 km}}',
   },
@@ -24,6 +24,10 @@ const PLACE = {
   factoryFrom: /*i18n*/ { id: 'What you said in Weather' },
   quake: /*i18n*/ { id: 'Earthquake zone {zone}' },
   quakeLoose: /*i18n*/ { id: 'Earthquake zone {zone}: loose weights can slide' },
+  quakeShares: /*i18n*/ { id: 'Earthquake zones of this district: {zones}' },
+  quakeSharesLoose: /*i18n*/ {
+    id: 'Earthquake zones of this district: {zones}. Loose weights can slide in zone {high}',
+  },
   quakeLooseFrom: /*i18n*/ { id: '{code}; for loose weights, SEAOC PV1 with ASCE 7-16 13.6.12' },
   land: /*i18n*/ {
     id: '{hill, select, yes {The land round the house: {terrain}, on a hill} no {The land round the house: {terrain}, not on a hill} other {The land round the house: {terrain}}}',
@@ -46,7 +50,9 @@ const PLACE = {
 
 export function studioSteelEngineerPlaceWords(t: T) {
   return {
-    codeWindFrom: (code: string, version: string) => t(PLACE.codeWindFrom, { code, version }),
+    /** "IS 875 Part 3: 2015, BMTPC, read 16 Dec 2026": the code, who printed its table, and the day it was read. */
+    codeFrom: (code: string, source: string, day: string) =>
+      t(PLACE.codeFrom, { code, source, day }),
     cyclones: (count: number) => t(PLACE.cyclones, { count }),
     nearest: (name: string, km: string, day: string) => t(PLACE.nearest, { name, km, day }),
     sea: (km: string, zinc: string, far: boolean) =>
@@ -57,6 +63,12 @@ export function studioSteelEngineerPlaceWords(t: T) {
       }),
     factoryFrom: t(PLACE.factoryFrom),
     quake: (zone: string, loose: boolean) => t(loose ? PLACE.quakeLoose : PLACE.quake, { zone }),
+    /**
+     * A district the code puts in several zones, each already with its share ("III on 95 %, IV on 5 %");
+     * `high`, the ones where loose weights can slide, `null` for none.
+     */
+    quakeShares: (zones: string, high: string | null) =>
+      high === null ? t(PLACE.quakeShares, { zones }) : t(PLACE.quakeSharesLoose, { zones, high }),
     /** Where the quake zone comes from, and the method for loose weights where they can slide. */
     quakeFrom: (code: string, loose: boolean) => (loose ? t(PLACE.quakeLooseFrom, { code }) : code),
     /**

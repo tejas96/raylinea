@@ -11,17 +11,10 @@ import {
 } from '@raylinea/domain';
 import { purlinCountsOf, type SteelMade } from '@raylinea/domain/studio-kernel';
 import { apartOf, apartRangeOf, rowEndsOf } from './steel-marks-of';
-import { steelLengthOf, steelRowAt } from './steel-number-of';
+import { rowNameOf, steelLengthOf, steelRowAt } from './steel-number-of';
 import { rowHeldOf, rowMakerOf, rowsToChange } from './steel-row-kind';
 import type { SteelBracesWay, SteelTablesTo } from './steel-rows-moves-view';
-import {
-  longRunsOf,
-  type RowsSource,
-  rowNameOf,
-  scopeOf,
-  tableAsksOf,
-  tablePanels,
-} from './steel-rows-of';
+import { longRunsOf, type RowsSource, scopeOf, tableAsksOf, tablePanels } from './steel-rows-of';
 import type { SteelRowNumbersView, SteelRowSheetView } from './steel-rows-view';
 
 /**

@@ -117,13 +117,13 @@ function noteFigures(
     case 'rods':
       return {
         rods: note.rods
-          .map(({ heightM, overM }, i) =>
+          .map(({ heightM, over }, i) =>
             words.steel.follow.engineer.rod(
               i + 1,
               format.steelLength(heightM, units),
-              overM === null
+              over === null
                 ? null
-                : { length: format.steelLength(Math.abs(overM), units), lower: overM < 0 },
+                : { length: format.steelLength(Math.abs(over.m), units), lower: over.low },
             ),
           )
           .join('. '),

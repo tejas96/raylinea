@@ -13,7 +13,7 @@ import {
   type StudioSteel,
   steelOwnUsed,
 } from '@raylinea/domain';
-import type { SteelKey } from './steel-card-keys';
+import { picksOffered, type SteelKey } from './steel-card-keys';
 
 /**
  * A company's own frames on the card. The decision: a company frame (from
@@ -70,16 +70,19 @@ export function steelOwnedOf(
 }
 
 /**
- * The card's picks apart, by line: the ready frames picked, and the company frames picked by their row
- * ids. A line holds one or the other.
+ * The card's picks apart, by line: the ready frames picked that their line still offers, and the company
+ * frames picked by their row ids. A line holds one or the other.
  */
-export function picksApart(picks: Readonly<Record<RoofLineKey, CardLinePick>>): {
+export function picksApart(
+  lines: readonly CardLine[],
+  picks: Readonly<Record<RoofLineKey, CardLinePick>>,
+): {
   readonly ready: Readonly<Record<RoofLineKey, CardFrame>>;
   readonly own: Readonly<Record<RoofLineKey, string>>;
 } {
   const ready: Record<RoofLineKey, CardFrame> = {};
   const own: Record<RoofLineKey, string> = {};
-  for (const [line, pick] of linesPickedOf(picks)) {
+  for (const [line, pick] of linesPickedOf(picksOffered(lines, picks))) {
     if ('own' in pick) own[line] = pick.own;
     else ready[line] = pick.ready;
   }
@@ -109,11 +112,15 @@ export function ownShownOf(
   each: CardOwn,
   hereOf: (steel: StudioSteel) => RoofHere,
   steel: StudioSteel | undefined,
+  land: readonly string[],
 ): CardOwnShown {
   const past =
     steel === undefined
       ? 0
-      : limitLinesOf(each.own.frame.limits, hereOf(steel)).filter((line) => line.past).length;
+      : limitLinesOf(each.own.frame.limits, hereOf(steel), {
+          signed: each.own.signed,
+          land,
+        }).filter((line) => line.past).length;
   return {
     line: each.line.key,
     id: each.own.id,

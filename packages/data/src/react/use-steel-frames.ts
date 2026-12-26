@@ -3,6 +3,7 @@ import type { SteelFrameRow } from '@raylinea/contracts';
 import {
   engineerFrameOf,
   holdsOutright,
+  landNamesOf,
   limitLinesOf,
   mapRead,
   type RoofHere,
@@ -10,6 +11,7 @@ import {
   type SteelFrame,
   type SteelFrameId,
   type SteelLimits,
+  type SteelMarketFacts,
   type StudioDocument,
   steelFrameKept,
   steelOwnUsed,
@@ -31,7 +33,7 @@ import type {
   OwnFrameShown,
 } from './steel-frames-view';
 import { useSession } from './use-session';
-import { useCompanyFrames } from './use-steel-makers';
+import { ownFrameOf, useCompanyFrames } from './use-steel-makers';
 
 /**
  * A company's own frames, from the Structure step: read while the sheet is open; *Keep this frame* sends the design's frame with what was typed and links the design's copy to
@@ -64,12 +66,13 @@ function companyShown(
   document: StudioDocument | null,
   here: RoofHere,
   approver: boolean,
+  land: readonly string[],
 ): OwnFrameShown[] {
   const steel = document?.steel;
   const counts = document === null ? new Map() : rowsOnFrames(document);
   return rows.map((row) => {
     const copy = steel?.frames.find((frame) => frame.own === row.id);
-    const lines = limitLinesOf(row.frame.limits, here);
+    const lines = limitLinesOf(row.frame.limits, here, { signed: row.signed !== null, land });
     const again =
       copy !== undefined && row.signed !== null && !sameLimits(copy.limits, row.frame.limits);
     return {
@@ -106,10 +109,12 @@ export function useSteelFrames(input: {
   readonly editable: boolean;
   readonly commit: PanelsCommit;
   readonly here: RoofHere;
+  /** The market's land classes; `null`: its code names none. */
+  readonly land: SteelMarketFacts['land'];
   readonly close: () => void;
   readonly engineer: () => void;
 }): FramesScreen | null {
-  const { open, document, editable, here } = input;
+  const { open, document, editable, here, land } = input;
   const repositories = useRepositories();
   const roles = useSession().user?.tenant?.roles;
   const approver = useMemo(() => holdsOutright(roles ?? [], 'studio.approve_designs'), [roles]);
@@ -205,8 +210,7 @@ export function useSteelFrames(input: {
       const row = rowOf(id);
       const now = input.latest();
       if (row === undefined || now === null) return;
-      const taken = { id: row.id, name: row.name, frame: row.frame };
-      const used = steelOwnUsed(now, taken, instead ?? null);
+      const used = steelOwnUsed(now, ownFrameOf(row), instead ?? null);
       if (used.kind === 'none') setSaid('no_rows');
       else if (used.kind === 'full') setPage({ kind: 'full', id, frames: used.frames });
       else {
@@ -221,13 +225,15 @@ export function useSteelFrames(input: {
   });
   const listed = useRead(query);
   const company = useMemo(
-    () => mapRead(listed, (all) => companyShown(all, document, here, approver)),
-    [listed, document, here, approver],
+    () =>
+      mapRead(listed, (all) => companyShown(all, document, here, approver, landNamesOf({ land }))),
+    [listed, document, here, approver, land],
   );
   const design = useSameData(designShown(document));
   const sending = keeping.pending || signing.pending || archiving.pending;
   return useMemo(
-    () => (open ? { page, design, company, here, approver, editable, sending, said, moves } : null),
-    [open, page, design, company, here, approver, editable, sending, said, moves],
+    () =>
+      open ? { page, design, company, here, land, approver, editable, sending, said, moves } : null,
+    [open, page, design, company, here, land, approver, editable, sending, said, moves],
   );
 }

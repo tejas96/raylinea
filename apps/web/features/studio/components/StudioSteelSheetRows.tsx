@@ -3,7 +3,7 @@ import type { SteelRowLine, SteelRowsView } from '@raylinea/data/react';
 import { CARD_FRAMES } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Checkbox, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
-import { type Ref, useState } from 'react';
+import { type Ref, useId, useState } from 'react';
 import { ROW_OPENS, useRowEnterOpens } from '../hooks/use-row-enter';
 import { SteelSectionGlyph } from './StudioSteelArt';
 import type { SheetStudio } from './StudioSteelSheetFrame';
@@ -25,12 +25,13 @@ function RowLine({
   const own = words.steel.rows.list;
   const { moves } = studio.steel.hand;
   const { picked } = rows;
+  const box = useId();
   const name = words.steel.rows.row.title(line.name);
   // Its legs, its rails or rail-less's brackets; a maker's kit or cable is said by its own name.
   const frame =
     line.ready === null ? null : (CARD_FRAMES.find((kind) => kind === line.ready) ?? null);
   const holds =
-    holdsWord(line, line.ready, words.steel) ??
+    holdsWord(line, line.ready, words.steel, line.postsOf) ??
     (frame === null ? words.steel.legs(line.legs) : words.steel.frame(frame));
   const said = own.line(line.panels, holds, line.changed);
   const kg = line.kg === null || line.kg === 0 ? null : format.withUnit(line.kg, 'kg');
@@ -49,13 +50,16 @@ function RowLine({
     return (
       <div className="hg-steel-hand-pick" data-on={on}>
         <Checkbox
+          id={box}
           checked={on}
           ariaLabel={own.pick(line.name)}
           onChange={(next) =>
             moves.pickRows(next ? [...picked, line.table] : picked.filter((t) => t !== line.table))
           }
         />
-        {body}
+        <label htmlFor={box} className="hg-steel-hand-line-press">
+          {body}
+        </label>
       </div>
     );
   }

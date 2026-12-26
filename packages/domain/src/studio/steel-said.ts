@@ -1,6 +1,7 @@
 import type { RoofMaterial } from './roof-material';
 import type { FaceEdgeKind } from './roof-scene';
 import type { PartId, SteelFramePart } from './steel';
+import type { FootReach } from './steel-floor-asks';
 
 /**
  * What the steel maker says of a table besides its parts: why a foot cannot stand where
@@ -61,6 +62,8 @@ export type SteelNote =
   | { readonly kind: 'beams_along' }
   | { readonly kind: 'beams_apart' }
   | { readonly kind: 'beams_unknown' }
+  /** One beam alone was tapped: they are taken to stand `m` apart, our start, until a person says it. */
+  | { readonly kind: 'beams_taken'; readonly m: number }
   /** The frame names no section for a part the row needs: `leg`, `rafter`, `purlin`, `rail`… */
   | { readonly kind: 'no_size'; readonly part: SteelFramePart }
   /** A part made in another part's section, the frame naming none of its own (a weights frame's posts). */
@@ -182,8 +185,13 @@ export type SteelRoofNote =
   | { readonly kind: 'roofer' }
   /** The hanger bolt reaches past the slab's share (60 %): a shorter bolt, the engineer decides; mm. */
   | { readonly kind: 'bolt_deep'; readonly mm: number; readonly mostMm: number }
-  /** A bolted foot's anchors reach past the slab's share: a shorter anchor or blocks, the engineer decides; mm. */
-  | { readonly kind: 'anchor_deep'; readonly mm: number; readonly mostMm: number }
+  /** A bolted foot's anchors, or a tied block's bars, reach past the slab's share: the engineer decides; mm. */
+  | {
+      readonly kind: 'anchor_deep';
+      readonly of: FootReach;
+      readonly mm: number;
+      readonly mostMm: number;
+    }
   /** A bolted foot's anchor nearer the slab's edge than the anchor's edge distance: the nearest, mm. */
   | { readonly kind: 'anchor_edge'; readonly mm: number; readonly leastMm: number }
   /** A rail up the slope that crosses one purlin alone. */

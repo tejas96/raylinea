@@ -11,6 +11,7 @@ import {
   type Roof,
   type RoofFacts,
   type RoofScene,
+  readyOfRow,
   rowCorners,
   rowLayOf,
   type SteelWalk,
@@ -28,6 +29,7 @@ import {
   type WalkUp,
   type WalkwayBuild,
   walkCarriersOf,
+  walkedUnder,
 } from '@raylinea/domain';
 import {
   edgeStripWidthOf,
@@ -99,12 +101,15 @@ function rowsLaidOf(document: StudioDocument) {
   });
 }
 
-/** A frame people walk under, or one whose low edge stands past the market's tall height. */
-const tallOf = (row: PanelRow, tallLowM: number): boolean =>
-  row.hold === 'walk_under' || row.low.metres >= tallLowM;
+/** Whether each row is one people walk under, or its low edge stands past the market's tall height. */
+function tallIn({ document, tallLowM }: LookInput): (row: PanelRow) => boolean {
+  const readyOf = readyOfRow(document);
+  return (row) => row.low.metres >= tallLowM || walkedUnder(row.hold, row.low.metres, readyOf(row));
+}
 
-function rowsOf({ document, tallLowM }: SiteInput): WalkRow[] {
-  return rowsLaidOf(document).map(({ row, number, lay }): WalkRow => {
+function rowsOf(input: SiteInput): WalkRow[] {
+  const tall = tallIn(input);
+  return rowsLaidOf(input.document).map(({ row, number, lay }): WalkRow => {
     const lowM = row.low.metres;
     return {
       id: row.id,
@@ -113,7 +118,7 @@ function rowsOf({ document, tallLowM }: SiteInput): WalkRow[] {
       ring: rowCorners(row, lay),
       lowM,
       topM: lowM + lay.riseM,
-      tall: tallOf(row, tallLowM),
+      tall: tall(row),
       panels: filledCells(row).map((cell) => panelCorners(row, lay, cell)),
     };
   });
@@ -233,11 +238,12 @@ interface SiteInput extends LookInput {
  * without the edges, the panels, the legs and the ways up a whole site reads.
  */
 export function walkLookSiteOf(input: LookInput): WalkLookSite {
-  const { document, facts, tallLowM } = input;
+  const { document, facts } = input;
+  const tall = tallIn(input);
   const sites = steelSiteOf(document, facts, document.steel).roofs;
   return {
     roofs: document.roofs.map((roof, index) => lookOf(roof, sites[index] as SteelRoofSite)),
-    rows: rowsLaidOf(document).map(({ row }) => ({ on: row.on, tall: tallOf(row, tallLowM) })),
+    rows: rowsLaidOf(document).map(({ row }) => ({ on: row.on, tall: tall(row) })),
   };
 }
 

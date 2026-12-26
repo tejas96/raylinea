@@ -1,5 +1,6 @@
 import type {
   CardFrame,
+  CodeSizes,
   CodeWindRange,
   ReadKind,
   ReadyAsk,
@@ -66,18 +67,18 @@ export type SteelTile = SteelTileFigures & {
   /** The ready kind it is: a company frame's own kind. */
   readonly ready: CardFrame;
   readonly picked: boolean;
+  readonly lightest: boolean;
+  /** Its sections against the market's table for the rows' height (`sizesCode`); `null`: not read yet. */
+  readonly sizes: CodeSizes | null;
 } & (
     | {
         readonly kind: 'ready';
-        readonly lightest: boolean;
         /** Why it stands grey; a grey frame is never picked. */
         readonly off: ReadyOff | null;
         /** Its yes waits for the answer to a question its roof asks first. */
         readonly waits: boolean;
         /** Its honest words: "Not on the purlins: MNRE asks it", "Needs the panels turned". */
         readonly says: readonly ReadyWord[];
-        /** Its sections are under the market's table for the rows' height: the table's name; `null`: not. */
-        readonly under: string | null;
       }
     | { readonly kind: 'own'; readonly id: string; readonly name: string; readonly past: number }
   );
@@ -209,6 +210,11 @@ export interface SteelCardView {
   readonly first: SteelCardAsk | null;
   /** The code its start sizes come from (`MNRE 318/17/2024`); `null`: the app's own sizes. */
   readonly code: string | null;
+  /**
+   * The market's table of sizes the tiles are read against (`SteelTile.sizes`): *Lightest* names it where
+   * the frame meets it, never goes to one under it, and one under it says so. `null` in a market with none.
+   */
+  readonly sizesCode: string | null;
   /** The code's wind of the place; `null` where it is not known here. */
   readonly codeWind: CodeWindRange | null;
   /** Block feet start tied into the slab, and why. */
@@ -216,7 +222,7 @@ export interface SteelCardView {
   /**
    * The storm facts are not in, so feet start plain: still asked, the weather could not be read (*Try
    * again*: `moves.weatherAgain`), or one is not known once the asking is done. `null` once they are in,
-   * or feet start tied from one that is.
+   * where feet start tied from one that is, or where the steel stands on no blocks.
    */
   readonly storm: SteelStormSaid | null;
   /** The yes; `null`: no roof can take steel until a question is answered. */

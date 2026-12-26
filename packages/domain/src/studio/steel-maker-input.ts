@@ -54,7 +54,13 @@ export interface SteelRoofSite {
   readonly stubs: readonly { readonly id: string; readonly ring: readonly P2[] }[];
   readonly fall: SteelFall | null;
   /** The beams below a slab, as a person marked them; `null`: not known. */
-  readonly beams: { readonly every: number; readonly from: P2; readonly deg: number } | null;
+  readonly beams: {
+    readonly every: number;
+    readonly from: P2;
+    readonly deg: number;
+    /** How far apart they stand is our start, as one beam alone was tapped: nothing is found wrong with them. */
+    readonly ours: boolean;
+  } | null;
   /** A stone slab: every leg line stands on a beam. */
   readonly onBeams: boolean;
   /** Tape corners a person chose: where the tape starts, and a point it runs toward. */

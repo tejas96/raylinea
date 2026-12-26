@@ -5,6 +5,7 @@ import {
   type FormatPack,
   type GroundPoint,
   type RoofFacts,
+  readyOfRow,
   rowsRaised,
   STEEL_WALK,
   type SteelStepEvent,
@@ -14,6 +15,7 @@ import {
   steelRelaid,
   steelTapeStarted,
   steelTapSnapped,
+  walkedUnder,
   withTables,
 } from '@raylinea/domain';
 import { steelFixingName, steelPartLinesOf } from '@raylinea/domain/studio-kernel';
@@ -169,14 +171,17 @@ export function useSteelViews(input: {
   );
 
   const askedM = formats.steel.rules.walkUnderFreeM ?? null;
-  const panelRows = document?.panels?.rows;
   const walkStart = useMemo(() => {
     if (kind !== 'walk' || ground === null || answer === null) return null;
-    const holds = new Map((panelRows ?? []).map((row) => [row.id, row.hold]));
-    const walkUnder = (rows: readonly string[]) =>
-      rows.some((row) => holds.get(row) === 'walk_under');
+    const readyOf = document === null ? () => null : readyOfRow(document);
+    const under = new Set(
+      (document?.panels?.rows ?? [])
+        .filter((row) => walkedUnder(row.hold, row.low.metres, readyOf(row)))
+        .map((row) => row.id),
+    );
+    const walkUnder = (rows: readonly string[]) => rows.some((row) => under.has(row));
     return steelWalkStartOf(ground, answer.made, walkUnder, STEEL_WALK.eyeM);
-  }, [kind, ground, answer, panelRows]);
+  }, [kind, ground, answer, document]);
   const asked = walkStart?.walkUnder === true ? askedM : null;
   const walk = useMemo(
     () =>
@@ -222,7 +227,7 @@ export function useSteelViews(input: {
     raise: () => {
       const by = walk?.raiseM ?? null;
       const rows = walkStart?.rows ?? [];
-      const lead = (panelRows ?? []).find((row) => row.id === rows[0]);
+      const lead = (document?.panels?.rows ?? []).find((row) => row.id === rows[0]);
       if (by === null || lead === undefined) return;
       // The panels and their steel in one change: the raised rows never read as changed while away.
       input.commitPanels((now) =>

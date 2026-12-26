@@ -61,6 +61,8 @@ export function useStudioSteel(input: {
   readonly toStep: (step: StepInHand) => boolean;
   /** Into the Panels step with that panel row picked; the way back leads here again. */
   readonly toRow: (row: string) => void;
+  /** Into the Panels step with a lightning rod to put up; its *Done* leads here again, to that rod. */
+  readonly toRod: () => void;
   /** What the customer sees is open. */
   readonly customer: boolean;
   /** What the Panels step's layout stands on, for the card's turned count (`R19`). */

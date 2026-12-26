@@ -143,6 +143,8 @@ export function linesOf(input: {
       facts,
       kinds: panelsOf(document).kinds.concat(input.kind ?? []),
       among: rows,
+      // Rows only offered: no frame stands under them yet.
+      readyOf: () => null,
     }),
     lifeline: used.some((roof) => roof.sides.length > 0 && !lifelined.has(roof.on)),
     wind: rows.some((row) => BY_WEIGHT.has(row.hold)),

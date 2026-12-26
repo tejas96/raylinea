@@ -74,7 +74,7 @@ export function StudioSteelSheetRails({
           ) : (
             <StudioSteelValue name={own.edges} value={said(rails.edges.metres)} />
           )}
-          <p className="hg-steel-hand-line">{own.why}</p>
+          <p className="hg-steel-hand-line">{own.why(rails.closer)}</p>
           {why ? (
             <p className="hg-steel-hand-line" role="note">
               {own.stripFrom(rails.strip.source)} {own.spacingFrom(rails.source)}

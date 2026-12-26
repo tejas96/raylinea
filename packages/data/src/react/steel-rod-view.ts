@@ -1,3 +1,4 @@
+import type { RodOver } from '@raylinea/domain';
 import type { SteelLengthView } from './steel-sizes-view';
 
 /**
@@ -9,8 +10,8 @@ export interface SteelRodActs {
   readonly id: string;
   readonly height: SteelLengthView;
   readonly fromRowM: number | null;
-  /** How far its top stands over the highest panel of its roof, below 0 when lower; `null`: no panel. */
-  readonly overM: number | null;
+  /** Its top against the panels of its roof: lower is said as a warning. */
+  readonly over: RodOver | null;
   readonly n: number | null;
   /** The number of a walkway that runs into it; `null`: none does. */
   readonly walk: number | null;

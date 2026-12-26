@@ -1,15 +1,15 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { CleatSide, SteelJoint } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { studioSteelFeetWords } from './studio-steel-feet';
 import { studioSteelRowActsWords } from './studio-steel-row-acts';
 import { STEEL_ROW_NUMBER } from './studio-steel-sizes';
 
 type T = Translator['t'];
 
 /**
- * The changes by hand to rows, joints and feet: a row's sheet, a joint's bolts, a leg's
- * feet and the slab, All steel, the floor's fall and a slab joint (`studio-steel-row-acts.ts`: a
- * part's own acts). Section and bolt names (C 70 × 40 × 15 × 2.0, M12 × 30), mm, kg, Nm and MNRE are
+ * The changes by hand to rows and joints: a row's sheet, a joint's bolts, All steel, the floor's fall
+ * and a slab joint (`studio-steel-feet.ts`: a leg's feet; `studio-steel-row-acts.ts`: a part's own acts). Section and bolt names (C 70 × 40 × 15 × 2.0, M12 × 30), mm, kg, Nm and MNRE are
  * never translated; never a word that says strong, safe, enough or passed.
  */
 
@@ -90,52 +90,13 @@ const SIDE: Readonly<Record<CleatSide, { id: string }>> = {
   rafter: /*i18n*/ { id: '{bolt}, through the plate and the rafter' },
 };
 
-const FEET = {
-  /** The sheet's name; its one branch keeps it apart from the length unit "Feet" (`studio-length.ts`). */
-  title: /*i18n*/ { id: '{sheet, select, other {Feet}}' },
-  block: /*i18n*/ { id: 'Blocks' },
-  tied: /*i18n*/ { id: 'Tied blocks' },
-  bolt: /*i18n*/ { id: 'Bolts' },
-  blocksSay: /*i18n*/ { id: 'Stuck with bonding grout on bare concrete. No hole in the slab.' },
-  tiedSay: /*i18n*/ {
-    id: '{count, plural, one {Tied blocks also take # bar glued into the slab; the engineer sets it.} other {Tied blocks also take # bars glued into the slab; the engineer sets them.}}',
-  },
-  shared: /*i18n*/ { id: 'This leg shares one block with the leg beside it.' },
-  depth: /*i18n*/ {
-    id: 'The bolt goes {depth} deep here, {share} of the slab. Your engineer decides.',
-  },
-  slab: /*i18n*/ { id: 'The slab of this roof' },
-  thickness: /*i18n*/ { id: 'Thickness' },
-  notSaid: /*i18n*/ { id: 'Not said yet: {start} to start' },
-  cables: /*i18n*/ { id: 'Cables or hollows in it?' },
-  cablesWhy: /*i18n*/ { id: 'then blocks, never bolts' },
-  useBlocks: /*i18n*/ { id: 'Use blocks' },
-  cabled: /*i18n*/ { id: 'This slab has cables or hollows. Do not drill it. Use blocks.' },
-  stone: /*i18n*/ { id: 'This slab is of stone. Do not drill it. Use blocks.' },
-  blocksCount: /*i18n*/ {
-    id: '{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on the roof}}',
-  },
-  boltsCount: /*i18n*/ {
-    id: '{count, plural, one {# foot on bolts, legs {longer} longer} other {# feet on bolts, legs {longer} longer}}',
-  },
-  slabPicture: /*i18n*/ { id: 'The slab {slab} thick, the bolt {depth} into it' },
-  other: /*i18n*/ { id: 'This leg stands on its roof’s own foot.' },
-  raised: /*i18n*/ {
-    id: 'A raised block on the slab, {above} over the soil, the plate in the dry. No bolt goes through the garden’s waterproofing.',
-  },
-  cap: /*i18n*/ {
-    id: 'A cap cast on the column stub, its J-bolts in it. An engineer checks the stub’s bars.',
-  },
-  stubLong: /*i18n*/ { id: 'Stub length' },
-  stubWide: /*i18n*/ { id: 'Stub width' },
-} as const;
-
 const LIST = {
   title: /*i18n*/ { id: 'All steel' },
   rows: /*i18n*/ {
     id: '{count, plural, one {# row and its numbers} other {# rows and their numbers}}',
   },
   line: /*i18n*/ { id: '{panels, plural, one {# panel} other {# panels}}, {holds}' },
+  onPosts: /*i18n*/ { id: 'on row {number}’s posts' },
   changed: /*i18n*/ { id: '{line}, changed by you' },
   undo: /*i18n*/ { id: 'All automatic…' },
   ask: /*i18n*/ {
@@ -232,31 +193,7 @@ export function studioSteelRowsWords(t: T) {
       named: (bolt: string, side: CleatSide | undefined): TranslatedText | string =>
         side === undefined ? bolt : t(SIDE[side], { bolt }),
     },
-    feet: {
-      /** The sheet's title: "Feet", on *This foot* too, as *Legs* is on *This leg*. */
-      title: t(FEET.title, { sheet: 'feet' }),
-      kind: { block: t(FEET.block), tied: t(FEET.tied), bolt: t(FEET.bolt) },
-      blocksSay: t(FEET.blocksSay),
-      tiedSay: (count: number) => t(FEET.tiedSay, { count }),
-      shared: t(FEET.shared),
-      depth: (depth: string, share: string) => t(FEET.depth, { depth, share }),
-      slab: t(FEET.slab),
-      thickness: t(FEET.thickness),
-      notSaid: (start: string) => t(FEET.notSaid, { start }),
-      cables: t(FEET.cables),
-      cablesWhy: t(FEET.cablesWhy),
-      useBlocks: t(FEET.useBlocks),
-      undrilled: { cabled: t(FEET.cabled), stone: t(FEET.stone) },
-      blocksCount: (count: number, kg: string) => t(FEET.blocksCount, { count, kg }),
-      boltsCount: (count: number, longer: string) => t(FEET.boltsCount, { count, longer }),
-      slabPicture: (slab: string, depth: string) => t(FEET.slabPicture, { slab, depth }),
-      other: t(FEET.other),
-      /** "A raised block on the slab, 150 mm over the soil…": `above` already in the reader's format. */
-      raised: (above: string) => t(FEET.raised, { above }),
-      cap: t(FEET.cap),
-      stubLong: t(FEET.stubLong),
-      stubWide: t(FEET.stubWide),
-    },
+    feet: studioSteelFeetWords(t),
     list: {
       title: t(LIST.title),
       rows: (count: number) => t(LIST.rows, { count }),
@@ -265,6 +202,8 @@ export function studioSteelRowsWords(t: T) {
         const line = t(LIST.line, { panels, holds });
         return changed ? t(LIST.changed, { line }) : line;
       },
+      /** A row of a pergola with no posts of its own: "9 panels, on row 1’s posts". */
+      onPosts: (number: number) => t(LIST.onPosts, { number }),
       undo: t(LIST.undo),
       ask: (count: number) => t(LIST.ask, { count }),
       askWhy: t(LIST.askWhy),

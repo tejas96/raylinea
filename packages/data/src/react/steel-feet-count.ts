@@ -56,6 +56,13 @@ export function feetCountOf(
   return { feet, kg: kind === 'bolt' ? null : concreteKgOf(m3) };
 }
 
+/** The rows of the tables with a foot that goes into its floor (`footReachOf`): one leg changed to bolts is enough. */
+export function rowsReaching(made: SteelMade): ReadonlySet<string> {
+  const reaches = ({ spots }: SteelMade['rows'][number]) =>
+    (['bolt', 'tied'] as const).some((kind) => feetCountOf(made, kind, [spots]).feet > 0);
+  return new Set(made.rows.filter(reaches).flatMap(({ rows }) => rows));
+}
+
 /**
  * The blocks made on a slab, plain and tied, and whether each plain one stands on a slab a bar may go into.
  * Blocks left on a roof that became one of sheets or tiles are none of these: no bar ties them to it.

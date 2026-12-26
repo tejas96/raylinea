@@ -47,7 +47,11 @@ export function useSteelFollow(input: {
     () => (document === null || asking ? NO_STEEL_AWAY : steelAwayOf(document)),
     [document, asking],
   );
-  const count = steelAwayCount(away);
+  const numbered = useMemo(
+    () => (document === null ? null : steelAwayNumbered(document, away)),
+    [document, away],
+  );
+  const count = numbered === null ? 0 : steelAwayCount(numbered);
   // A reader's × puts the note away for this opening only: nothing is saved for them.
   const [put, setPut] = useState(false);
   const [lit, setLit] = useState<readonly string[] | null>(null);
@@ -56,7 +60,7 @@ export function useSteelFollow(input: {
     if (!here || foot !== null) setLit(null);
   }, [here, foot]);
   const quiet = here && foot === null && count > 0 && !put;
-  const note = useSameData(quiet && document !== null ? steelAwayNumbered(document, away) : null);
+  const note = useSameData(quiet ? numbered : null);
   const moves = useStableMoves({
     show: () => {
       setLit([...away.fresh, ...away.kept]);

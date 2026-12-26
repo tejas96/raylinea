@@ -31,6 +31,10 @@ const WHY = {
   spreader: /*i18n*/ {
     id: 'The legs stand on a spreader beam from beam to beam: an engineer draws it.',
   },
+  join: /*i18n*/ { id: 'An engineer draws their joins.' },
+  cleat: /*i18n*/ { id: 'An engineer draws the purlin to rafter joints.' },
+  tilted: /*i18n*/ { id: 'An engineer draws that joint: a cleat angle or a bent plate.' },
+  beamsTaken: /*i18n*/ { id: 'Tap a second beam, or type how far apart they stand.' },
   noSize: /*i18n*/ { id: 'No steel stands here until the frame names one, in Your own frames.' },
   noFrameRows: /*i18n*/ {
     id: 'No frame for these rows yet: move them in Panels, or an engineer draws it.',
@@ -41,6 +45,9 @@ const WHY = {
   headOpen: /*i18n*/ { id: 'Its beams have no size yet: an engineer sizes them.' },
   boltDeep: /*i18n*/ { id: 'A shorter bolt: your engineer decides.' },
   anchorDeep: /*i18n*/ { id: 'A shorter anchor, or blocks in its place: your engineer decides.' },
+  barsDeep: /*i18n*/ {
+    id: 'Shorter bars, or blocks that are not tied: your engineer decides.',
+  },
   anchorEdge: /*i18n*/ {
     id: 'Move the leg in from the edge, or the anchor maker’s own distance: your engineer decides.',
   },
@@ -84,12 +91,14 @@ const WHY = {
 } as const;
 
 /** What to do about each maker's note. */
-const SAY_WHY: Readonly<Record<SteelMakerSaid['kind'], { id: string }>> = {
+const SAY_WHY: Readonly<
+  Record<Exclude<SteelMakerSaid['kind'], 'engineer' | 'anchor_deep'>, { id: string }>
+> = {
   failed: WHY.failed,
   no_frame: WHY.noFrame,
   beams_along: WHY.spreader,
   beams_apart: WHY.spreader,
-  engineer: READY_SAYS.engineer_draws,
+  beams_taken: WHY.beamsTaken,
   side_off: READY_SAYS.engineer_draws,
   no_size: WHY.noSize,
   cable_cannot: WHY.noFrameRows,
@@ -98,7 +107,6 @@ const SAY_WHY: Readonly<Record<SteelMakerSaid['kind'], { id: string }>> = {
   over_thing: WHY.overThing,
   head_room_open: WHY.headOpen,
   bolt_deep: WHY.boltDeep,
-  anchor_deep: WHY.anchorDeep,
   anchor_edge: WHY.anchorEdge,
   stub_off: WHY.stubOff,
   run_long: WHY.runLong,
@@ -136,10 +144,22 @@ function askedWhy(t: T, note: Extract<SteelSaidNote, { kind: 'asked' }>): Transl
   return t(ASKED.start);
 }
 
+/** What the engineer draws: the one joint the line names, else the whole frame. */
+function engineerWhy(
+  t: T,
+  why: Extract<SteelMakerSaid, { kind: 'engineer' }>['why'],
+  count: number,
+): TranslatedText {
+  if (why === 'drawn') return t(WHY.drawn, { count });
+  if (why === 'join' || why === 'cleat' || why === 'tilted') return t(WHY[why]);
+  return t(READY_SAYS.engineer_draws);
+}
+
 /** What to do about a line of the maker's. */
 export function saidWhy(t: T, note: SteelSaidNote): TranslatedText {
   if (note.kind === 'asked') return askedWhy(t, note);
-  if (note.say.kind === 'engineer' && note.say.why === 'drawn')
-    return t(WHY.drawn, { count: note.rows.length });
+  if (note.say.kind === 'engineer') return engineerWhy(t, note.say.why, note.rows.length);
+  if (note.say.kind === 'anchor_deep')
+    return t(note.say.of === 'bars' ? WHY.barsDeep : WHY.anchorDeep);
   return t(SAY_WHY[note.say.kind]);
 }

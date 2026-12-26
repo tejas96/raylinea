@@ -1,16 +1,20 @@
+import { MM_PER_M } from '../format/measurement';
 import type { Roof, StudioDocument } from './document';
 import { roofTakesPanels, rowsHeldWrong } from './panel-held';
 import { roofMaterialLike } from './panel-holds';
 import { isKnownHold, type KnownHold } from './panel-layout';
+import { panelSizeOf } from './panel-rows';
 import type { PanelRow } from './panels';
 import { panelsOf } from './panels-edit';
 import type { RoofFacts } from './roof-levels';
-import type { FootKind, SteelFrame, SteelRow, StudioSteel } from './steel';
+import type { FootKind, LegEnd, SteelFrame, SteelHand, SteelRow, StudioSteel } from './steel';
 import { steelAwayOf, steelRowsStanding } from './steel-away';
 import { floorOn } from './steel-card';
+import { purlinsUnderTier } from './steel-edit-purlins';
 import { footDrills, slabCabled, slabHangs, slabUndrilled } from './steel-floor-asks';
 import { handSidesOf } from './steel-hand-side';
 import type { SteelFrameId } from './steel-ids';
+import { legEndsUp, legMiddlesOf } from './steel-leg-places';
 import { type SteelLookNote, steelNotesToLook } from './steel-notes';
 import type { SteelGround } from './steel-ready';
 import { readyFramesFor } from './steel-ready-roofs';
@@ -133,12 +137,89 @@ export function steelLooksOf(document: StudioDocument, facts: RoofFacts): readon
   return notes;
 }
 
-/** The kinds of foot a row stands on: a hand's for the whole row takes the place of its frame's. */
-function feetKindsOf(own: SteelRow, frame: SteelFrame): readonly FootKind[] {
-  if (own.hand === undefined) return [frame.foot.kind];
-  return handSidesOf(own.hand).flatMap(({ feet = [] }) => [
-    ...(feet.some((one) => one.line === undefined) ? [] : [frame.foot.kind]),
-    ...feet.map((one) => one.foot.kind),
+/** A table with no maker asked: its frame, the row that leads it, and the rows joined to it. */
+interface Table {
+  readonly document: StudioDocument;
+  readonly frame: SteelFrame;
+  readonly row: PanelRow;
+  readonly joined: readonly PanelRow[];
+}
+
+/** One row of a table on its back: its panels, and how deep they stand up it. */
+function rowUp({ document, frame }: Table, row: PanelRow) {
+  const spec = panelsOf(document).kinds.find((one) => one.id === row.kind)?.spec;
+  const size = spec === undefined ? null : panelSizeOf(spec, row.way);
+  if (spec === undefined || size === null) return null;
+  const holesM = spec.holeSpacingMm == null ? null : spec.holeSpacingMm / MM_PER_M;
+  const stepM = size.upM + row.gap.metres;
+  return {
+    size,
+    deepM: row.up * stepM - row.gap.metres,
+    /** Its purlins from its own low edge, as its frame lays them. */
+    purlins: Array.from({ length: row.up }, (_, tier) =>
+      purlinsUnderTier(frame, size, holesM, tier * stepM, frame.purlins),
+    ).flat(),
+  };
+}
+
+/**
+ * How many middle legs a line of a table's side has, by the maker's own rule (`steel-leg-places.ts`): at
+ * the most where some lines run under the front row alone.
+ */
+function middlesOf(table: Table, side: SteelHand): number {
+  const { row, joined, frame } = table;
+  const front = rowUp(table, row);
+  if (front === null) return 0;
+  // A row of the other way lies behind the front one; the rest stand beside it, no deeper.
+  const behind = joined
+    .filter(({ way }) => way !== row.way)
+    .flatMap((each) => rowUp(table, each)?.purlins ?? [])
+    .map((at) => front.deepM + row.gap.metres + at);
+  const own = side.purlins?.map(({ at }) => at) ?? [...front.purlins, ...behind];
+  const ends = legEndsUp({
+    purlins: own.sort((p, q) => p - q),
+    deepM: front.deepM,
+    upM: front.size.upM,
+    sideways: joined.length === 0 && front.size.alongM > front.size.upM,
+    ridgeM: row.form === 'tent' ? front.deepM + row.gap.metres / 2 : null,
+  });
+  return legMiddlesOf(ends.front, ends.back, frame.rules.rafterSpanM);
+}
+
+/** Whether a hand gave every leg of one side of a table a foot of its own. */
+function everyLegFooted(table: Table, side: SteelHand, far: boolean): boolean {
+  const { feet = [], lines = [] } = side;
+  if (feet.some((one) => one.line === undefined)) return true;
+  // A tent's two sides share their top legs: the first side's feet hold them.
+  const high: readonly LegEnd[] = table.row.form !== 'tent' ? ['back'] : far ? [] : ['top'];
+  const ends = [
+    ...(['front', ...high] as const).map((end) => ({ end, mid: 0 })),
+    ...Array.from({ length: middlesOf(table, side) }, (_, mid) => ({
+      end: 'middle' as const,
+      mid,
+    })),
+  ];
+  return (
+    lines.length > 0 &&
+    lines.every(({ id }) =>
+      ends.every(({ end, mid }) =>
+        feet.some(
+          (one) =>
+            one.line === id &&
+            (one.end === undefined || (one.end === end && (one.mid ?? 0) === mid)),
+        ),
+      ),
+    )
+  );
+}
+
+/** The kinds of foot a table stands on: its frame's own, unless a hand gave each of its legs another. */
+function feetKindsOf({ hand }: SteelRow, table: Table): readonly FootKind[] {
+  const { kind } = table.frame.foot;
+  if (hand === undefined) return [kind];
+  return handSidesOf(hand).flatMap((side, i) => [
+    ...(everyLegFooted(table, side, i === 1) ? [] : [kind]),
+    ...(side.feet ?? []).map((one) => one.foot.kind),
   ]);
 }
 
@@ -155,13 +236,15 @@ function steelDrilled(document: StudioDocument, steel: StudioSteel): number {
   );
   if (cabled.size === 0) return 0;
   const frames = new Map(steel.frames.map((frame) => [frame.id, frame]));
-  const roofOf = new Map(panelsOf(document).rows.map((row) => [row.id, row.on]));
-  const leads = new Set(steelTablesOf(document, steel).leads);
+  const { leads, joined } = steelTablesOf(document, steel);
+  const rowOf = new Map(panelsOf(document).rows.map((row) => [row.id, row]));
   const drilled = steel.rows.flatMap((own) => {
-    const material = cabled.get(roofOf.get(own.row) ?? '');
+    const row = rowOf.get(own.row);
+    const material = cabled.get(row?.on ?? '');
     const frame = frames.get(own.frame);
-    if (!leads.has(own.row) || material === undefined || frame === undefined) return [];
-    const kinds = feetKindsOf(own, frame);
+    if (!leads.includes(own.row)) return [];
+    if (row === undefined || material === undefined || frame === undefined) return [];
+    const kinds = feetKindsOf(own, { document, frame, row, joined: joined.get(own.row) ?? [] });
     if (kinds.includes('roof') && slabHangs(material)) return ['hangers'];
     return kinds.some(footDrills) ? ['legs'] : [];
   });

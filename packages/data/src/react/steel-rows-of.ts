@@ -23,6 +23,7 @@ import {
   tablesKgOf,
 } from '@raylinea/domain/studio-kernel';
 import { legsOf } from './steel-legs-of';
+import { postsRowOf, rowNameOf } from './steel-number-of';
 import { rowsToChange } from './steel-row-kind';
 import type { SteelScopeView, SteelTablesTo } from './steel-rows-moves-view';
 import type { SteelRowLine, SteelRowsView, SteelSlopeView } from './steel-rows-view';
@@ -51,9 +52,6 @@ export function tableAsksOf(
   if (document === null || steel === undefined) return new Map();
   return new Map(steelAsksOf(document, scene, steel, leads).map((ask) => [ask.rows[0] ?? '', ask]));
 }
-
-/** A row's number as the list says it: its table's place, from 1. */
-export const rowNameOf = (table: number): number => table + 1;
 
 /** The panels a table holds, in every row it joins. */
 export const tablePanels = (document: StudioDocument | null, { rows }: SteelRowMade): number =>
@@ -132,10 +130,11 @@ export function rowsListOf(
       kg: kgs[table] ?? 0,
       changed: own?.hand !== undefined,
       size: shownOf(frames.get(row.frame)),
+      postsOf: postsRowOf(made, row),
     };
     groups.set(roof, [...(groups.get(roof) ?? []), line]);
   });
-  const changed = (steel?.rows ?? []).filter((row) => row.hand !== undefined).length;
+  const lines = [...groups.values()].flat();
   return {
     groups: [...groups].map(([roof, rows]) => ({
       roof: roofNameOf(
@@ -145,7 +144,7 @@ export function rowsListOf(
       rows,
     })),
     count: made.rows.length,
-    changed,
+    changed: lines.filter((line) => line.changed).length,
     picked,
     changes: rowsToChange({ document, made }, picked ?? []).length > 0,
     lit,

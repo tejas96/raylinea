@@ -2,9 +2,12 @@ import {
   feetAndInches,
   kmhOf,
   LENGTH_STEP,
+  landClassAt,
+  landNamesOf,
   lengthTypedOf,
   type MeasurementSystem,
   msOfKmh,
+  type SteelMarketFacts,
   type SteelRange,
 } from '@raylinea/domain';
 import type { SteelLengthView } from './steel-sizes-view';
@@ -57,6 +60,15 @@ export function steelLengthIn(
     max: Math.min(reader.max, Math.max(usual.max, metres)),
   };
 }
+
+/** The market's class a frame's land names, by the class's own name; `null` where it names none of them. */
+export const steelLandPicked = (
+  ground: string | null,
+  land: NonNullable<SteelMarketFacts['land']>,
+): string | null => {
+  const at = landClassAt(ground, landNamesOf({ land }));
+  return at === null ? null : (land.classes[at]?.short ?? null);
+};
 
 /** A frame's wind as its line and its field say it, in whole km/h, and as typed back into m/s. */
 export const steelWindTyping = { shown: kmhOf, read: msOfKmh } as const;

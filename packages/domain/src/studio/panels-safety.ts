@@ -215,6 +215,18 @@ export const safetyHeightSet = (
   }));
 };
 
+/**
+ * How far a rod's top stands over the highest panel of its roof (`rodsOverPanels`), below 0 when lower.
+ * `low`: it does stand lower, to the cm it is said in, so the panel would be struck first.
+ */
+export interface RodOver {
+  readonly m: number;
+  readonly low: boolean;
+}
+/** The same from that length; `null` where its roof has no panel. */
+export const rodOverOf = (m: number | null | undefined): RodOver | null =>
+  m == null ? null : { m, low: toCm(m) < 0 };
+
 /** Where every lightning rod of a design stands: a thing of its own, or put up with the panels' safety. */
 export const rodsOf = ({
   objects = [],

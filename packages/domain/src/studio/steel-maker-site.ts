@@ -150,7 +150,10 @@ function roofSite(
     beams:
       floor?.beams === undefined
         ? null
-        : { every: floor.beams.every.metres, from: p2(floor.beams.from), deg: floor.beams.deg },
+        : {
+            ...{ every: floor.beams.every.metres, from: p2(floor.beams.from) },
+            ...{ deg: floor.beams.deg, ours: floor.beams.every.setBy === 'system' },
+          },
     onBeams: material === 'stone_slab',
     starts: (floor?.start ?? []).map(({ at, toward }) => ({ at: p2(at), toward: p2(toward) })),
     material,

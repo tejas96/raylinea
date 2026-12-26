@@ -6,6 +6,7 @@ import {
   PANEL_ROD_SLIDE_M,
   type PanelMarketFacts,
   panelsOf,
+  rodOverOf,
   roofArea,
   type SafetyItem,
   type StudioDocument,
@@ -31,7 +32,7 @@ export function safetyItemOf(
   rodOverM: number | null,
 ): SafetyItemView | null {
   const { safety, keepFree } = panelsOf(document);
-  const none = { item, height: null, metres: null, areaM2: null, overM: null };
+  const none = { item, height: null, metres: null, areaM2: null, over: null };
   if (item.kind === 'area') {
     const area = keepFree.find(({ id }) => id === item.id);
     return area === undefined ? null : { ...none, areaM2: roofArea(area.corners) };
@@ -41,9 +42,9 @@ export function safetyItemOf(
     if (rod === undefined) return null;
     const { min, max, step } = ROD;
     const value = held ?? rod.height.metres;
-    const overM = rodOverM === null ? null : rodOverM + value - rod.height.metres;
     const height = { value, min, max: Math.max(max, value), step, mostM: PANEL_ROD_MAX_M };
-    return { ...none, overM, height };
+    const over = rodOverM === null ? null : rodOverM + value - rod.height.metres;
+    return { ...none, over: rodOverOf(over), height };
   }
   const line = safety.lines.find(({ id }) => id === item.id);
   if (line === undefined) return null;

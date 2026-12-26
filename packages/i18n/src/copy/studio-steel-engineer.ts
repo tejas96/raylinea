@@ -1,9 +1,9 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import type { EngineerNote, EngineerStart, SteelCardNote } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { STRUCTURE_DISCLAIMER } from './structure-disclaimer';
 import { studioSteelCheckedWords } from './studio-steel-checked';
+import { studioSteelEngineerFramesWords } from './studio-steel-engineer-frames';
 import { studioSteelEngineerPlaceWords } from './studio-steel-engineer-place';
 import { studioSteelEngineerWalksWords } from './studio-steel-engineer-walks';
 import { ROWS_NAMED_MOST, rowNumbersOf } from './studio-steel-rows-named';
@@ -25,15 +25,8 @@ const LIST = {
   notes: /*i18n*/ { id: 'Notes' },
   place: /*i18n*/ { id: 'The place' },
   weight: /*i18n*/ { id: 'Weight on the roof' },
-  frame: /*i18n*/ { id: '{count, plural, one {{name}, on # row} other {{name}, on # rows}}' },
-  frameFrom: /*i18n*/ { id: 'Sizes from {source}' },
-  frameOwn: /*i18n*/ { id: 'Raylinea’s own start sizes, not a code' },
-  company: /*i18n*/ { id: 'Your company’s frame' },
-  limits: /*i18n*/ { id: 'Up to: {limits}' },
-  limitsNone: /*i18n*/ { id: 'Its source names no limits' },
-  limit: /*i18n*/ { id: '{name} {value}' },
   startsCount: /*i18n*/ {
-    id: '{count, plural, one {# start value nobody changed} other {# start values nobody changed}}',
+    id: '{count, plural, one {# start value still in use} other {# start values still in use}}',
   },
   startsFrom: /*i18n*/ { id: 'Raylinea’s own and the market’s start values: check each' },
   torque: /*i18n*/ { id: '{nm} Nm' },
@@ -241,18 +234,7 @@ export function studioSteelEngineerWords(t: T) {
       place: t(LIST.place),
       weight: t(LIST.weight),
     },
-    frame: (name: TranslatedText | string, count: number) => t(LIST.frame, { name, count }),
-    /** Where a frame's sizes come from; `null`: the app's own start, not a code. */
-    frameFrom: (source: string | null) =>
-      source === null ? t(LIST.frameOwn) : t(LIST.frameFrom, { source }),
-    company: t(LIST.company),
-    /** The limits its source names, each "legs apart 2.00 m"; none named, a line that says so. */
-    limits: (named: readonly { readonly name: TranslatedText; readonly value: string }[]) =>
-      named.length === 0
-        ? t(LIST.limitsNone)
-        : t(LIST.limits, {
-            limits: assembled(named.map((one) => t(LIST.limit, one)).join(', ')),
-          }),
+    ...studioSteelEngineerFramesWords(t),
     starts: (count: number) => t(LIST.startsCount, { count }),
     startsFrom: t(LIST.startsFrom),
     /** The start values by name, the torque among them in its own unit. */

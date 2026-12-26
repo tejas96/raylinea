@@ -34,7 +34,7 @@ export interface SteelLost {
   readonly why: SteelLostWhy;
   /** One row changed with panels left under it: how many panels its table has now; `null` otherwise. */
   readonly panels: number | null;
-  /** The rows with steel the change leaves as they were. */
+  /** The tables of the steel the change leaves as they were. */
   readonly others: number;
   /** The rows after the change that hold what is left of that hand, by panel row id. */
   readonly into: readonly string[];
@@ -163,14 +163,15 @@ export function steelLostOf(before: StudioDocument, after: StudioDocument): Stee
   const lostRows = lost.flatMap((own) => rowBefore.get(own.row) ?? []);
   const standing = lostRows.filter((row) => rowAfter.has(row.id));
   const [only] = standing;
-  const intoSet = new Set(into);
+  const tablesAfter = steelTablesOf(after, now);
+  const intoLeads = new Set(into.map((row) => tablesAfter.leadOf.get(row) ?? row));
   return {
     rows: lost.map((own) => own.row),
     numbers: [...new Set(lost.flatMap((own) => steelRowNumberOf(tables, own.row) ?? []))],
     legLines,
     why: standing.length > 0 ? 'changed' : goneWhy(before, after, lostRows),
     panels: lost.length === 1 && only !== undefined ? panelsAt(after, now, only.id) : null,
-    others: now.rows.filter((own) => rowAfter.has(own.row) && !intoSet.has(own.row)).length,
+    others: tablesAfter.leads.filter((lead) => !intoLeads.has(lead)).length,
     into,
   };
 }

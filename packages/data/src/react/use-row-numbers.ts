@@ -4,6 +4,7 @@ import {
   panelsOf,
   type RowNumber,
   type RowStop,
+  readyOfRow,
   rowsMoved,
   tallIn,
 } from '@raylinea/domain';
@@ -63,6 +64,7 @@ export function useRowNumbers(
     const own = all.filter(({ id }) => ids.has(id));
     const tall = tallIn(own, {
       ...{ facts: design.panel, kinds: panelsOf(design.document).kinds, among: all },
+      readyOf: readyOfRow(design.document),
     });
     const tooHigh = own.some((each) => tooHighForBlocks(design.document, each));
     return {

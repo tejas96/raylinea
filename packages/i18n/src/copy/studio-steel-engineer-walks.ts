@@ -4,7 +4,7 @@ import type { Translator } from '../runtime';
 type T = Translator['t'];
 
 /**
- * The walkways in the engineer's list (`E25`, plan §7.6): the loads the codes give, the
+ * The walkways in the engineer's list: the loads the codes give, the
  * rule, how often people come, what the rule asks of a lifeline anchor and the earth question once; then
  * each walkway's kilos, the legs it stands on, the fall at each edge and its grating. A person stands
  * there: the app does not check that weight.
@@ -25,7 +25,9 @@ const WALKS = {
   loadsNone: /*i18n*/ { id: 'Loads for the engineer: the code’s, not in this market’s pack' },
   rule: /*i18n*/ { id: 'Rule: {source}' },
   ruleNone: /*i18n*/ { id: 'Check your country’s rule' },
-  use: /*i18n*/ { id: 'People come {days} days a year, {hours} hours a day' },
+  use: /*i18n*/ {
+    id: 'People come {days, plural, one {# day a year} other {# days a year}}, {hours, plural, one {# hour a day} other {# hours a day}}',
+  },
   useNone: /*i18n*/ { id: 'How often people come: not said' },
   useFrom: /*i18n*/ { id: 'Asked once on the walkways: it sets the width and the way up' },
   anchor: /*i18n*/ {

@@ -63,6 +63,7 @@ export function useStudioPanels(input: {
   readonly leadsBack: boolean;
   readonly changeAt: (at: ChangeAt) => void;
   readonly comeBack: () => void;
+  readonly rodDone: () => void;
   /** What the customer sees is open: it says what the panels give in a year. */
   readonly customer: boolean;
 }): {
@@ -107,7 +108,7 @@ export function useStudioPanels(input: {
     loadKw: opened?.site.sanctionedLoadKw ?? null,
     ...{ southern: latitude < 0, faults, leadsBack: input.leadsBack },
     heightsInDoubt,
-    ...{ changeAt: input.changeAt, comeBack: input.comeBack },
+    ...{ changeAt: input.changeAt, comeBack: input.comeBack, rodDone: input.rodDone },
   });
   const { hand, rowsHeld, ...offered } = offer;
   const {

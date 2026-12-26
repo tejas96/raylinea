@@ -3,6 +3,7 @@ import type { GroundPoint } from './ground';
 import { distanceToSegment, pointInside } from './roof-shape';
 import type { SteelFault, SteelFootPart } from './steel-faults-kinds';
 import {
+  barCodeOf,
   barKindOf,
   barSizeKey,
   footAt,
@@ -213,7 +214,10 @@ export function openingFaults(
   }
 }
 
-const RAIL_HOLDS: ReadonlySet<SteelSpotKind> = new Set([...SMALL_FEET, 'cleat']);
+/** What a rail stands on: a lower rail on the roof's own feet alone, as its cleats carry the rails over it. */
+const UNDER_RAIL = barCodeOf('under_rail');
+const holdsRail = (rail: number, kind: SteelSpotKind): boolean =>
+  SMALL_FEET.has(kind) || (kind === 'cleat' && rail !== UNDER_RAIL);
 /** A support stands under a rail when it is this near its line seen from above. */
 const UNDER_M = 0.15;
 
@@ -235,28 +239,40 @@ function railRuns(made: SteelMade, row: SteelRowMade): number[][] {
   return runs;
 }
 
+/** A place that may hold a rail. */
+interface RailHold {
+  readonly kind: SteelSpotKind;
+  readonly at: GroundPoint;
+}
+
+/** How many supports stand under a rail's run: points a few centimetres apart, a hook and its screws, are one. */
+function supportsUnder({ bars }: SteelMade, run: readonly number[], holds: readonly RailHold[]) {
+  const pieces = run.map(
+    (i) => [ground(pointOf(bars.from, i)), ground(pointOf(bars.to, i))] as const,
+  );
+  const rail = bars.kind[run[0] as number] as number;
+  const under: GroundPoint[] = [];
+  for (const { kind, at: p } of holds) {
+    if (!holdsRail(rail, kind)) continue;
+    const near = pieces.some(([a, b]) => distanceToSegment(p, a, b) <= UNDER_M);
+    if (near && under.every((q) => Math.hypot(q.east - p.east, q.north - p.north) > SPOT_HALF_M))
+      under.push(p);
+  }
+  return under.length;
+}
+
 /** The rails of a table that stand on fewer than two supports: a rail on one or none floats. */
 export function railFaults(made: SteelMade, row: SteelRowMade, out: SteelFault[]) {
-  const { bars, spots } = made;
+  const { spots } = made;
   const runs = railRuns(made, row);
   if (runs.length === 0) return;
-  const holds: GroundPoint[] = [];
+  const holds: RailHold[] = [];
   for (let i = row.spots[0]; i < row.spots[1]; i++) {
     const kind = spotKindOf(spots.kind[i] as number);
-    if (kind !== null && RAIL_HOLDS.has(kind)) holds.push(ground(pointOf(spots.at, i)));
+    if (kind !== null) holds.push({ kind, at: ground(pointOf(spots.at, i)) });
   }
   for (const run of runs) {
-    const pieces = run.map((i) => [ground(pointOf(bars.from, i)), ground(pointOf(bars.to, i))]);
-    // Points a few centimetres apart are one support: a hook and its screws.
-    const under: GroundPoint[] = [];
-    for (const p of holds) {
-      const near = pieces.some(
-        ([a, b]) => distanceToSegment(p, a as GroundPoint, b as GroundPoint) <= UNDER_M,
-      );
-      if (near && under.every((q) => Math.hypot(q.east - p.east, q.north - p.north) > SPOT_HALF_M))
-        under.push(p);
-    }
-    if (under.length < 2)
-      out.push({ kind: 'rail_supports', row: row.index, bar: run[0] as number, n: under.length });
+    const n = supportsUnder(made, run, holds);
+    if (n < 2) out.push({ kind: 'rail_supports', row: row.index, bar: run[0] as number, n });
   }
 }

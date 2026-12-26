@@ -20,6 +20,8 @@ export interface SteelRailsView {
   /** Near the edges: the middle's own while one spacing stands everywhere (`same`). */
   readonly edges: SteelLengthView;
   readonly same: boolean;
+  /** They stand closer near the edges than in the middle. */
+  readonly closer: boolean;
   /** The edge strip the closer spacing stands in, by the code that names it; `null` with none. */
   readonly strip: { readonly source: string } | null;
   /** Where the spacings come from; `null`: the app's own start. */

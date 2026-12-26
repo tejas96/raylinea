@@ -198,7 +198,10 @@ export interface PanelsMoves {
   readonly panelAdded: (key: string) => void;
   /** What could not be read or worked out is asked again. */
   readonly retry: () => void;
+  /** Done with what stands on top, or its ×: back to the Structure step where that asked for it. */
   readonly close: () => void;
+  /** The same for Measure, which takes the foot in this step: never into another. */
+  readonly clear: () => void;
   /** The phone's back and Esc; `false` with nothing open. */
   readonly back: () => boolean;
   /** Another step is taken: what is open here closes. */

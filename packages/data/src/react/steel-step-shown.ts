@@ -245,7 +245,9 @@ export function cardOf({ document, steels, said, cardShown, firstIn }: StepShown
   const { offers, tiles, answers, coming, before } = steels;
   if (!cardShown || !firstIn || said !== null || offers === null || document === null) return null;
   const failed = new Set([...answers].flatMap(([key, got]) => (got === 'failed' ? [key] : [])));
-  const sized = cardSizedOf(offers, document, card.steelFacts);
+  const { lines, open } = card;
+  const line = lines.length === 1 ? null : (lines.find(({ key }) => key === open) ?? null);
+  const sized = cardSizedOf(offers, document, card.steelFacts, line);
   const figures = tiles;
   return steelCardOf({ ...card, ...sized, document, offers, figures, failed, coming, before });
 }

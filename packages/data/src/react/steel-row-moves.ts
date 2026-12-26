@@ -61,6 +61,7 @@ export function steelRowMoves(context: {
   readonly source: () => RowsSource;
   /** The floor the open lightning rod may move on. */
   readonly rodFloor: RodFloor;
+  readonly rodsLow: readonly string[];
   /** All steel's lit row. */
   readonly light: (table: number | null) => void;
 }): Omit<
@@ -284,7 +285,7 @@ export function steelRowMoves(context: {
     openJointOf: (pick) => dispatch({ type: 'open_joint', pick, fromPart: true }),
     openFeetOf: (pick) => dispatch({ type: 'open_feet', pick, fromPart: true }),
     ...steelRodMoves({
-      ...{ state, dispatch, commit, rodFloor: context.rodFloor },
+      ...{ state, dispatch, commit, rodFloor: context.rodFloor, rodsLow: context.rodsLow },
       document: () => context.source().document,
     }),
   };

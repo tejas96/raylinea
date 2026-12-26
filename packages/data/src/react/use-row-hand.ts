@@ -18,6 +18,9 @@ import {
   panelsOf,
   type RoofFacts,
   type RowStop,
+  readyOfRow,
+  type StudioDocument,
+  walkedUnder,
 } from '@raylinea/domain';
 import {
   gapBox,
@@ -50,6 +53,14 @@ export interface RowHandNow {
 
 /** The distance lines stand this much over the roof. */
 const OVER_ROOF_M = 0.12;
+
+/** The one word for how rows are held; `null` where *Walk under* would name a frame nobody walks under. */
+function holdNamed(document: StudioDocument, rows: readonly PanelRow[]): RowInBar['hold'] {
+  const hold = PANEL_HOLDS.find((each) => each === rows[0]?.hold) ?? null;
+  const readyOf = readyOfRow(document);
+  const low = rows.some((row) => !walkedUnder(row.hold, row.low.metres, readyOf(row)));
+  return hold === 'walk_under' && low ? null : hold;
+}
 
 /** What a row is checked by in this market, at this place; `null` before the pin is read. */
 export function useHandDesign(
@@ -192,7 +203,7 @@ export function useRowHand(input: RowHandInput): RowHandNow {
       hold: all.every(
         ({ hold, tilt }) => hold === row.hold && (tilt.degrees === 0) === (row.tilt.degrees === 0),
       )
-        ? (PANEL_HOLDS.find((hold) => hold === row.hold) ?? null)
+        ? holdNamed(ready.design.document, all)
         : null,
       inAll: panelsInRows(panels.rows) - panelsIn(ready.row) + panelsIn(row),
       splits: all.length === 1 && row.across > 1 && filledCells(row).length > 1 && cellsOf(row) > 1,

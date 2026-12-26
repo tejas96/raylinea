@@ -189,7 +189,7 @@ export function usePanelsSafety(input: SafetyInput) {
     },
     keepWay: () => keepWay(way.now.current),
     setWay: (metres) => keepWay(metres),
-    drawSafety: (what) => dispatch({ type: 'draw_safety', what }),
+    drawSafety: (asked) => dispatch({ type: 'draw_safety', ...asked }),
     railAll: (roofs) => {
       const wanted = open.filter(({ on }) => roofs === undefined || roofs.includes(on));
       if (wanted.length > 0) railsOn(wanted);

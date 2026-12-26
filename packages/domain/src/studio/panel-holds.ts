@@ -7,6 +7,7 @@ import type { PanelHold, PanelKind } from './panels';
 import { roofMaterialNow } from './roof-levels';
 import { isRoofMaterial, type RoofMaterial, type RoofMounting } from './roof-material';
 import { floorIsSlab } from './steel-floor-asks';
+import type { SteelReady } from './steel-frame';
 import type { SteelFloor } from './steel-ground';
 
 /**
@@ -117,6 +118,8 @@ export interface TallFacts {
   readonly facts: PanelMarketFacts;
   readonly kinds: readonly PanelKind[];
   readonly among: readonly RowDraft[];
+  /** The kind of frame a row stands on (`readyOfRow`); `null` with none. */
+  readonly readyOf: (row: RowDraft) => SteelReady | null;
 }
 
 /** A height this much over where a row starts is a step of a saved number, not a raise. */
@@ -216,9 +219,19 @@ const STANDING: readonly KnownHold[] = ['blocks', 'bolted', 'weights'];
 export const onLowFrame = (hold: RowDraft['hold']): boolean =>
   STANDING.some((each) => each === hold);
 
+/** The low edge from which people walk under a frame on legs; over it an engineer draws the frame. */
+export const TALL_FRAME_M = 2;
+
+/**
+ * Whether people walk under a row. On a cover and a roof garden `walk_under` is the only frame on legs, at
+ * any height, so the hold alone does not say it: its low edge does, and a pergola (`ready`) always is one.
+ */
+export const walkedUnder = (hold: PanelHold, lowM: number, ready: SteelReady | null): boolean =>
+  hold === 'walk_under' && (ready === 'pergola' || lowM >= TALL_FRAME_M - 1e-6);
+
 /** Whether a row stands on a tall frame: people walk under it, or it was raised over where it starts. */
 export function standsTall(row: RowDraft, tall: TallFacts): boolean {
-  if (row.hold === 'walk_under') return true;
+  if (row.hold === 'walk_under') return walkedUnder(row.hold, row.low.metres, tall.readyOf(row));
   const hold = STANDING.find((each) => each === row.hold);
   if (hold === undefined) return false;
   const most = lowOf(hold, tall.facts) + STEP_M;

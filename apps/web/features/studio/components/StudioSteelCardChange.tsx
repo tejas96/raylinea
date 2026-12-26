@@ -47,6 +47,7 @@ export function useChangeLeads(
     off: null,
     waits: false,
     lightest: change.lightest === 'now',
+    sizes: change.sizes.now,
     pick: () => moves.cardNow(null),
     spoken: (kg, holds) =>
       now.anew === null ? said.asNowSaid(kg, holds ?? '') : said.anewSaid(kg, holds ?? ''),
@@ -63,6 +64,7 @@ export function useChangeLeads(
       off: fewer.off === null ? null : fewer.off === 'fewest' ? said.fewest : said.same,
       waits: false,
       lightest: change.lightest === 'fewer',
+      sizes: change.sizes.fewer,
       pick: () => moves.cardNow(fewer.metres),
     },
   ];
