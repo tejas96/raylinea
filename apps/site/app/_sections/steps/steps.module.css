@@ -1,0 +1,205 @@
+.steps {
+  counter-reset: step;
+}
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px clamp(28px, 5vw, 96px);
+  padding: clamp(28px, 3.6vw, 60px) var(--spacing-gutter);
+  counter-increment: step;
+  scroll-margin-top: 80px;
+}
+.picture {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 28px;
+  background: var(--muted);
+}
+/* A thing without a ground of its own is dark, so its ground stays light at night. */
+.picture[data-cut] {
+  background: var(--cool-ground);
+}
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.picture[data-cut] img {
+  padding: 76px 4% 4%;
+  object-fit: contain;
+}
+/* The bar of the studio: a point for each step, and the name of the open one. */
+.bar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 21px;
+  background: rgb(20 20 19 / 88%);
+  color: #131313;
+  font-size: 15px;
+  font-weight: 500;
+  translate: -50%;
+  white-space: nowrap;
+}
+.bar li {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 32%);
+}
+.bar li:has(~ [data-open="true"]) {
+  background: #4cd08a;
+}
+.bar li:not([data-open="true"]) span {
+  display: none;
+}
+.bar [data-open="true"] {
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 15px;
+  background: #fff;
+}
+/* The panel of the studio, with the numbers of this step. */
+.card {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  gap: 3px;
+  width: 236px;
+  padding: 17px 20px 19px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--muted-foreground);
+  font-size: 15px;
+}
+.card strong {
+  color: var(--foreground);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.card strong:is(:lang(hi), :lang(mr)) {
+  font-size: 21px;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+.card i[data-mark="sun"] {
+  height: 12px;
+  margin-top: 11px;
+  border-radius: 99px;
+  background: var(--sun-scale);
+}
+.card i[data-mark="good"] {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.card i[data-mark="good"]::after {
+  position: absolute;
+  top: 8px;
+  left: 7px;
+  width: 12px;
+  height: 6px;
+  border: solid light-dark(#fff, #131313);
+  border-width: 0 0 2.5px 2.5px;
+  content: "";
+  rotate: -45deg;
+}
+.words {
+  padding-top: 6px;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-foreground);
+  font-size: 16px;
+}
+.name::before {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--foreground);
+  color: var(--background);
+  content: counter(step);
+  font-size: 14px;
+}
+.words h2 {
+  margin-top: 14px;
+  font-size: clamp(30px, 3.2vw, 48px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.words h2:is(:lang(hi), :lang(mr)) {
+  font-size: clamp(26px, 2.7vw, 40px);
+  letter-spacing: normal;
+  line-height: 1.36;
+}
+.words > ul {
+  display: grid;
+  gap: 5px;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.groups {
+  display: grid;
+  gap: 20px;
+  padding-top: 24px;
+}
+.groups h3 {
+  padding-bottom: 2px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+@media (max-width: 860px) {
+  .step {
+    grid-template-columns: 1fr;
+    padding-block: 26px 34px;
+  }
+  .picture {
+    aspect-ratio: 1;
+    margin-inline: calc(var(--spacing-gutter) * -1);
+    border-radius: 0;
+  }
+  /* The whole thing stands above its card. */
+  .picture[data-cut] {
+    aspect-ratio: 4 / 5;
+  }
+  .picture[data-cut] img {
+    padding: 70px 4% 132px;
+  }
+  .card {
+    width: 214px;
+  }
+}
+@media (min-width: 861px) {
+  .step:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .step:nth-child(even) .picture {
+    order: 2;
+  }
+}

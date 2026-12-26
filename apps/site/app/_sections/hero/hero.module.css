@@ -146,15 +146,15 @@
   .words > p:last-child {
     max-width: 30ch;
     margin: 10px auto 0;
-    font-size: clamp(14px, 3.9vw, 18px);
+    font-size: clamp(13px, 3.5vw, 16px);
     text-wrap: balance;
   }
   .titles,
   .title {
-    font-size: clamp(29px, min(9.8vw, 5.2svh), 62px);
+    font-size: clamp(26px, min(8.6vw, 4.6svh), 54px);
   }
   :is(.titles, .title):is(:lang(hi), :lang(mr)) {
-    font-size: clamp(22px, min(7.2vw, 3.7svh), 46px);
+    font-size: clamp(20px, min(6.4vw, 3.3svh), 40px);
   }
   .dock {
     right: 4vw;

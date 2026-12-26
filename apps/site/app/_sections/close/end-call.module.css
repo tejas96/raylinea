@@ -1,0 +1,21 @@
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(72px, 9vw, 150px) var(--spacing-gutter);
+}
+.call h2 {
+  max-width: 13ch;
+  font-size: clamp(40px, 6.4vw, 100px);
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.call h2:is(:lang(hi), :lang(mr)) {
+  max-width: 16ch;
+  font-size: clamp(32px, 4.8vw, 74px);
+  letter-spacing: normal;
+  line-height: 1.3;
+}

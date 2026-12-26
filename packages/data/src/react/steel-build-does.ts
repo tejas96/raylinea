@@ -1,6 +1,7 @@
 import type { SteelBarKind, SteelBuildDoes, SteelBuildStep } from '@raylinea/domain';
 import {
   barKindOf,
+  SMALL_FEET,
   type SteelMade,
   type SteelRowMade,
   type SteelSpotKind,
@@ -45,16 +46,7 @@ const DOES: Partial<Record<SteelBuildStep, (has: TableHas) => SteelBuildDoes | n
   blocks: ({ spot }) => (spot('mat') && !spot('block') ? 'weights' : null),
   feet: ({ bar, spot }) => {
     if (bar('short_rail')) return 'short_rails';
-    const feet = [
-      'roof_foot',
-      'hook',
-      'bracket',
-      'seam_clamp',
-      'hanger',
-      'flashing',
-      'line_anchor',
-    ] as const;
-    return spot(...feet) ? 'feet' : null;
+    return spot(...SMALL_FEET) ? 'feet' : null;
   },
   rafters: ({ bar, spot }) => {
     if (bar('beam')) return 'beams';

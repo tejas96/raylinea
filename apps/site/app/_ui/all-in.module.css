@@ -1,0 +1,34 @@
+.all {
+  margin-top: 22px;
+}
+.all > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px 0 18px;
+  border-radius: 22px;
+  background: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.all svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+  transition: rotate var(--disclosure) ease-out;
+}
+.all > button[data-panel-open] svg {
+  rotate: 45deg;
+}
+.panel {
+  overflow: hidden;
+  height: var(--collapsible-panel-height);
+  transition: height var(--disclosure) ease-out;
+}
+.panel:is([data-starting-style], [data-ending-style]) {
+  height: 0;
+}

@@ -5,7 +5,7 @@ import { createLoop } from '../scene/loop';
 import { clamp, mix, read } from '../scene/maths';
 import type { CampusData } from './campus-data';
 import { createCampusDrawing, type Frame } from './campus-drawing';
-import { createLogoTone } from './logo-tone';
+import { createHeaderTone } from './header-tone';
 import {
   isScanning,
   landed,
@@ -27,8 +27,6 @@ export type CampusParts = {
   scene: HTMLElement;
   /** The round picture the scene grows out of. */
   icon: HTMLElement;
-  /** The name in the header, which lies over the picture. */
-  logo: HTMLElement | undefined;
   pictures: HTMLImageElement[];
   panels: HTMLCanvasElement;
   drawing: HTMLCanvasElement;
@@ -88,7 +86,7 @@ export function createCommercial(data: CampusData, options: Options) {
   const { form, locale, parts, words, calm, settled, onState, onClosed, onBroken } = options;
   const { hero, scene } = parts;
   const drawing = createCampusDrawing(form, data);
-  const tone = createLogoTone(hero, parts.logo);
+  const tone = createHeaderTone(hero);
   const panelPen = drawingOn(parts.panels);
   const pen = drawingOn(parts.drawing);
   const whole = numbers(locale);

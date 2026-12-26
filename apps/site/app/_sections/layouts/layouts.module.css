@@ -1,0 +1,57 @@
+.roof {
+  position: relative;
+  overflow: hidden;
+  height: min(78vh, 820px);
+}
+.roof picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 520ms;
+}
+.roof picture[data-on="true"] {
+  opacity: 1;
+}
+.roof img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.under {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  align-items: start;
+  gap: 28px 60px;
+  padding: clamp(30px, 3.6vw, 60px) var(--spacing-gutter) 0;
+}
+.choice {
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--muted);
+}
+.choice p {
+  display: grid;
+  padding: 16px 16px 14px;
+}
+.choice strong {
+  font-size: clamp(36px, 3.6vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.choice span {
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 860px) {
+  .under {
+    grid-template-columns: 1fr;
+  }
+  .choice {
+    order: -1;
+  }
+  .roof {
+    height: 100vw;
+  }
+}

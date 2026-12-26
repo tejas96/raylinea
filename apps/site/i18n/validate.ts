@@ -31,10 +31,19 @@ function collect(elements: MessageFormatElement[], locale: string, names: Set<st
   }
 }
 
+/** The items of a list inside a text: the marks that part its names, words and numbers. */
+function listShape(text: string) {
+  if (!/[\n|]/.test(text)) return '';
+  return text
+    .split('\n')
+    .map((line) => `${line.includes(': ') ? ':' : ''}${'|'.repeat(line.split('|').length - 1)}`)
+    .join('\n');
+}
+
 function signature(text: string, locale: string) {
   const names = new Set<string>();
   collect(parse(text, { requiresOtherClause: true }), locale, names);
-  return JSON.stringify([...names].sort());
+  return JSON.stringify([...names].sort()) + listShape(text);
 }
 
 export function object(value: unknown): value is Record<string, unknown> {
@@ -46,7 +55,7 @@ export function validateMessages(value: unknown, source: unknown, locale: string
     if (typeof value !== 'string' || !value.trim()) throw new Error(`${path} is missing or blank`);
     try {
       if (signature(value, locale) !== signature(source, 'en'))
-        throw new Error('ICU arguments or tags differ');
+        throw new Error('ICU arguments, tags or list items differ');
     } catch (error) {
       throw new Error(`${path}: ${String(error)}`);
     }

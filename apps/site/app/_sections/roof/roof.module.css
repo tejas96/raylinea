@@ -1,0 +1,135 @@
+.part {
+  position: relative;
+  background: #1b211b;
+}
+/* Wider than the window, so the house stands right of the card and all corners are in view. */
+.film {
+  position: absolute;
+  inset: 0 -20% 0 0;
+}
+/* The words stand on a card of the page, so they read well on every picture. */
+.words {
+  position: absolute;
+  bottom: clamp(20px, 3vw, 44px);
+  left: var(--spacing-gutter);
+  width: min(430px, calc(100% - 2 * var(--spacing-gutter)));
+  padding: 28px 28px 26px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.words h2 {
+  max-width: 11ch;
+  font-size: clamp(32px, 3.3vw, 48px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.words h2:is(:lang(hi), :lang(mr)) {
+  max-width: none;
+  font-size: clamp(26px, 2.6vw, 38px);
+  letter-spacing: normal;
+  line-height: 1.32;
+}
+.words ol {
+  display: grid;
+  gap: 2px;
+  margin: 18px 0 20px;
+}
+.words li {
+  position: relative;
+  padding: 8px 0 8px 22px;
+  color: var(--muted-foreground);
+  transition: color var(--disclosure);
+}
+.words li::before {
+  position: absolute;
+  top: 17px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  content: "";
+  transition: background-color var(--disclosure);
+}
+.words li[aria-current] {
+  color: var(--foreground);
+}
+.words li[aria-current]::before {
+  background: var(--sun);
+}
+.words strong {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.words strong:is(:lang(hi), :lang(mr)) {
+  letter-spacing: normal;
+}
+.words li p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1240px) {
+  .film {
+    right: -40%;
+  }
+}
+/* The picture on top with the whole roof in it, and the words below. */
+@media (max-width: 720px), (orientation: portrait) {
+  .part {
+    background: var(--background);
+  }
+  .film {
+    position: relative;
+    right: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 60svh;
+  }
+  .words {
+    position: static;
+    width: auto;
+    padding: 22px var(--spacing-gutter) 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .words h2 {
+    max-width: none;
+    font-size: 30px;
+  }
+  .words ol {
+    margin-block: 10px 12px;
+  }
+  .words li {
+    padding-block: 5px;
+  }
+  .words li::before {
+    top: 14px;
+  }
+  /* One step at a time, so all of it fits one screen. */
+  .words li:not([aria-current]) p {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film {
+    position: relative;
+    right: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .words {
+    position: static;
+    width: auto;
+    margin: 20px var(--spacing-gutter);
+    box-shadow: none;
+  }
+  .words li {
+    color: var(--foreground);
+  }
+  .words li:not([aria-current]) p {
+    display: block;
+  }
+}

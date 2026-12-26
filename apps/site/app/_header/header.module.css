@@ -1,0 +1,78 @@
+.header {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 92px;
+  padding: 20px clamp(18px, 4vw, 52px);
+}
+.logo {
+  position: relative;
+  display: block;
+  width: 150px;
+}
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The name flies to this place in the picture first. */
+.header .logo[data-on="false"] {
+  opacity: 0;
+  transition: none;
+}
+.header .logo[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+/* Dark and white lie on each other, and the picture behind says which one shows. */
+.mark > span {
+  position: absolute;
+  inset: 0;
+}
+.mark > * {
+  transition: opacity 0.7s;
+}
+[data-night="true"] .mark:not([data-cut]) > svg,
+[data-night="false"] .mark:not([data-cut]) > span {
+  opacity: 0;
+}
+.mark[data-cut] > svg {
+  clip-path: inset(0 0 0 max(0px, var(--cut)));
+}
+.mark[data-cut] > span {
+  clip-path: inset(0 max(0px, calc(100% - var(--cut))) 0 0);
+}
+.mark[data-cut] > * {
+  transition: none;
+}
+
+@media (max-width: 920px) {
+  .header {
+    min-height: 0;
+    padding: max(12px, env(safe-area-inset-top)) clamp(18px, 4vw, 52px) 0;
+  }
+}
+@media (max-width: 720px) {
+  .header {
+    padding-inline: 5vw 4vw;
+  }
+  .logo {
+    width: clamp(96px, 27vw, 130px);
+  }
+}
+@media (max-width: 359px) {
+  .logo {
+    width: 90px;
+  }
+}
+@media (max-height: 500px) {
+  .header {
+    min-height: 0;
+    padding-top: 8px;
+  }
+}

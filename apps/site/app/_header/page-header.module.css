@@ -1,0 +1,59 @@
+.floating {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  height: 0;
+}
+.floating > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 92px;
+  padding-inline: clamp(18px, 4vw, 52px);
+  pointer-events: none;
+}
+.floating > div > * {
+  pointer-events: auto;
+}
+/* Pictures and words go by under it, so the globe has the same dark ground as the bar. */
+.floating button[data-header-mark] {
+  color-scheme: dark;
+  margin-right: 0;
+  background: #171614;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%),
+    0 8px 24px rgb(0 0 0 / 12%);
+}
+.header {
+  display: flex;
+  align-items: center;
+  height: 92px;
+  padding-inline: clamp(18px, 4vw, 52px);
+}
+.logo {
+  display: block;
+  width: 150px;
+  color: light-dark(#0d1c3b, #fff);
+}
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 920px), (max-height: 500px) {
+  .floating > div,
+  .header {
+    height: 66px;
+  }
+}
+@media (max-width: 720px) {
+  .floating > div,
+  .header {
+    padding-inline: 5vw 4vw;
+  }
+  .logo {
+    width: clamp(96px, 27vw, 130px);
+  }
+}
