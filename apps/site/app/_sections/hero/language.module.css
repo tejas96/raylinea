@@ -6,21 +6,39 @@
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
-/* The same dark surface and height as the bar beside it. */
-.button {
+/* Only the globe shows. The room around it is for the hand, so it hangs out to the side. */
+.button,
+.button > span {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+}
+.button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
   border-radius: 50%;
-  color-scheme: dark;
-  color: var(--foreground);
-  background: var(--background);
-  box-shadow: var(--shadow-menu);
+  color: #0d1c3b;
   cursor: pointer;
 }
-.button:is(:hover, [aria-expanded="true"]) {
-  background: var(--muted);
+.button > span {
+  color: #fff;
+}
+/* The globe fills the button, so the dark and the white one are cut at the same place. */
+.button .globe {
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  stroke-width: 1.4;
+  transition:
+    opacity 0.7s,
+    transform var(--feedback);
+}
+.button[data-cut] .globe {
+  transition: transform var(--feedback);
+}
+.button:is(:hover, [aria-expanded="true"]) .globe {
+  transform: scale(1.12);
 }
 .panel {
   min-width: 168px;

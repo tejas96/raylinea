@@ -242,9 +242,31 @@
     display: flex;
   }
 }
+@media (max-width: 720px) {
+  .bar.small {
+    --bar: 42px;
+    padding-left: 4px;
+  }
+  .small .trial {
+    position: relative;
+    height: 34px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  /* The finger gets more room than the eye sees. */
+  .small .trial::after {
+    position: absolute;
+    inset: -5px 0;
+    content: "";
+  }
+  .toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+}
 @media (max-width: 359px) {
   .small .trial {
     padding: 0 10px;
-    font-size: 13px;
+    font-size: 12px;
   }
 }

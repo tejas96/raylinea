@@ -24,7 +24,13 @@ export function HeroHeader({ locale, languages, words, logo, named, onScene }: P
   const small = useSmallHeader();
   return (
     <header className={styles.header}>
-      <span ref={logo} className={styles.logo} data-on={named} data-appears data-header-logo>
+      <span
+        ref={logo}
+        className={`${styles.logo} ${styles.mark}`}
+        data-on={named}
+        data-appears
+        data-header-mark
+      >
         <Logo width={150} tone="navy" />
         <span aria-hidden="true">
           <Logo width={150} tone="white" />
