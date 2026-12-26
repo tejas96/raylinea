@@ -99,13 +99,13 @@ function structureStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {
 }
 
 /**
- * The Wiring step's parts: the Structure step's, whose 3D view it keeps. On a phone Redo and
- * Measure stay, as the step has no More to hold them; they step aside while a card stands at the foot.
+ * The Wiring step's parts: the Structure step's, whose 3D view it keeps. On a phone Measure stays, as the
+ * step has no More to hold it; it steps aside while a card stands at the foot.
  */
 function wiringStepParts(shown: FocusParts, facts: FocusFacts): FocusParts {
   const parts = structureStepParts(shown, facts);
   if (!facts.phone || facts.panelsFoot === true) return parts;
-  return { ...parts, redo: shown.redo, measure: shown.measure };
+  return { ...parts, measure: shown.measure };
 }
 
 /** What each step in hand keeps of the parts. */

@@ -41,7 +41,7 @@ export function StudioFootNote({
   chips?: ReactNode;
   /** ×, and what closing means for this note; `null`: a note with nothing to press. */
   close: FootNoteAct | null;
-  /** A job holds the foot: the note stands just above it. */
+  /** A job holds the foot: on a wide screen the note stands just above it. */
   aboveJob?: boolean;
   /** Where focus goes once a press swaps the note: its act, else its first control. */
   actsRef?: Ref<HTMLDivElement>;

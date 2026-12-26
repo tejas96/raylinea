@@ -13,7 +13,7 @@ import { WiringNote } from './StudioWiringParts';
 export interface WiringFacts {
   readonly studio: Pick<
     SteadyStudio,
-    'wiring' | 'canUndo' | 'moves' | 'units' | 'numberEntry' | 'panels'
+    'wiring' | 'canUndo' | 'canRedo' | 'moves' | 'units' | 'numberEntry' | 'panels'
   >;
   readonly words: StudioCanvasWords;
   readonly phone: boolean;
@@ -67,7 +67,7 @@ export function WiringCard({
   children?: ReactNode;
 }) {
   const { studio, words, phone, footRef } = facts;
-  const back = footUndoOf(studio, words.undo, phone && undo && studio.wiring.editable);
+  const back = footUndoOf(studio, words, phone && undo && studio.wiring.editable);
   return (
     <section
       ref={footRef}
@@ -94,7 +94,7 @@ export function WiringCard({
               <ShellGlyph name="chevron-right" size="sm" tone="current" />
             </Pressable>
           )}
-          {back === null ? null : <StudioFootUndo undo={back} />}
+          {back === null ? null : <StudioFootUndo undo={back} alone />}
           <IconButton label={words.closeCard} variant="ghost" onClick={onClose}>
             <ShellGlyph name="close" size="md" />
           </IconButton>

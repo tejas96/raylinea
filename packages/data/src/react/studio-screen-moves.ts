@@ -21,6 +21,7 @@ import { footHolderOf, studioOpenOf } from './studio-on-top';
 import type { StudioMoves, StudioScreen } from './studio-screen-view';
 import { jobIn, stripOnTop, studioBack, type undoRedoMoves } from './studio-undo-back';
 import { pickPictureOf } from './studio-views';
+import type { PageMoves } from './use-edit-turn';
 import type { useLidar } from './use-lidar';
 import type { useRoofStep } from './use-roof-step';
 import type { useRoofsPanel } from './use-roofs-panel';
@@ -65,6 +66,7 @@ export interface StudioMovesParts {
   readonly session: ReturnType<typeof useSession>;
   readonly documentQuery: ReturnType<typeof useStudioDocument>['documentQuery'];
   readonly queue: ReturnType<typeof useStudioDocument>['queue'];
+  readonly page: PageMoves;
   readonly see: StudioMoves['see'];
   readonly draw: StudioMoves['draw'];
   readonly step: RoofStep['step'];
@@ -149,6 +151,7 @@ export function useStudioScreenMoves(parts: StudioMovesParts): StudioMoves {
     },
     pickPicture: pickPictureOf(latest, change),
     ...undoRedo,
+    ...parts.page,
     drawFaces: faces.drawFaces,
     pickShape: faces.pickShape,
     chooseUnits: (system) => void session.setUnitPreference(system),

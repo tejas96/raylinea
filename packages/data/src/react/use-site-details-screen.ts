@@ -22,7 +22,7 @@ import {
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { ApiError } from '../errors/errors';
+import { isGone } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
 import { recordReadOf } from './read';
@@ -66,7 +66,7 @@ export interface SiteDetailsShown {
   readonly drawingStays: boolean;
 }
 
-/** The design read — never empty — or `unavailable` when it answered 404. */
+/** The design read — never empty — or `unavailable` where nothing is there for this reader (`isGone`). */
 export type SiteDetailsRead =
   | Exclude<Read<SiteDetailsShown>, { readonly kind: 'empty' }>
   | { readonly kind: 'unavailable' };
@@ -137,7 +137,10 @@ export function useSiteDetailsScreen(
   });
   const held = useSiteForm(designId, query.data, formats.utilities);
   const search = useSitePlaceSearch(held.form);
-  const { map, showAgain } = useSiteMapLoad();
+  const { map, showAgain } = useSiteMapLoad({
+    now: () => held.now()?.pin ?? null,
+    put: (point) => held.step({ kind: 'pin-moved', point }),
+  });
   /** A map move came while the save was out and was refused: the map is told the pin again after. */
   const dropped = useRef(false);
   /** The form as it was sent, and the design whose save has landed and whose page is still to open. */
@@ -277,8 +280,8 @@ function readOf(
   language: UiLanguage,
   started: boolean,
 ): SiteDetailsRead {
-  /* A 404 wins over a design already shown: a lead moved away leaves nothing this reader may see. */
-  if (query.error instanceof ApiError && query.error.status === 404) return { kind: 'unavailable' };
+  /* Gone wins over a design already shown: a lead moved away leaves nothing this reader may see. */
+  if (isGone(query.error)) return { kind: 'unavailable' };
   const answer = recordReadOf(query);
   if (answer.kind !== 'ready') return answer;
   if (form === null) return { kind: 'loading' };

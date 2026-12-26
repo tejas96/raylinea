@@ -22,7 +22,8 @@ interface LastSaid {
 /**
  * How many things of the Structure step wait for a look: no steel chosen after ×, or steel that could not
  * be made, and each note of the steel to put right. While the maker is not asked, in another step, what it
- * last said stands as long as its design does; past that the design alone says what is left.
+ * last said stands as long as its design does; past that the design alone says what is left. `inNotes`:
+ * how many of them the list of notes names.
  */
 export function useSteelToCheck(input: {
   readonly document: StudioDocument | null;
@@ -32,7 +33,7 @@ export function useSteelToCheck(input: {
   readonly failed: boolean;
   /** × on the first card. */
   readonly declined: boolean;
-}): number {
+}): { readonly count: number; readonly inNotes: number } {
   const { document, facts, own, failed, declined } = input;
   const [last, setLast] = useState<LastSaid | null>(null);
   useEffect(() => {
@@ -48,5 +49,5 @@ export function useSteelToCheck(input: {
   }, [own, document, facts, last]);
   const hasPanels = (document?.panels?.rows.length ?? 0) > 0;
   const waits = (hasPanels && !steelChosen(document) && declined) || failed;
-  return (waits ? 1 : 0) + toLook;
+  return { count: (waits ? 1 : 0) + toLook, inNotes: toLook };
 }

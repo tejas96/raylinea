@@ -103,7 +103,6 @@ const MORE = {
   title: /*i18n*/ { id: 'More' },
   change: /*i18n*/ { id: 'Change' },
   share: /*i18n*/ { id: 'See and share' },
-  redoWhat: /*i18n*/ { id: 'what you just took back' },
   measure: /*i18n*/ { id: 'Measure' },
   measureWhat: /*i18n*/ { id: 'a length, an area or a height' },
   count: /*i18n*/ { id: '{count, plural, one {# note waits} other {# notes wait}}' },
@@ -253,7 +252,6 @@ export function studioSteelNotesWords(t: T) {
     moreTitle: t(MORE.title),
     moreChange: t(MORE.change),
     moreShare: t(MORE.share),
-    redoWhat: t(MORE.redoWhat),
     measure: t(MORE.measure),
     measureWhat: t(MORE.measureWhat),
     /** What More's orange number says to a screen reader. */

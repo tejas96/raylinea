@@ -15,16 +15,17 @@ import { SITE_PIN_PLACEMENT, type SiteBigMapProps, sitePinOf } from './SiteDetai
  * The bigger map on the phone: the same map and pin on the whole screen, in a layer over the page.
  * Every control stands at its foot, above the home indicator — the one device band this package
  * is told — so none sits under the status bar: the way back with the hint beside it, then the
- * pin's figure and *Use this point*. Android's Back closes it first; either way out returns to the
- * form, and the screen reader to the button that opened it.
+ * pin's figure and *Use this point*. Android's Back closes it first. The way back and Android's leave
+ * the pin as it stood; either way out returns to the form, and the screen reader to the button that
+ * opened it.
  *
  * web-only part: Sheet — the web's Esc, focus trap and scroll lock are the overlay family's hook; the phone's are Portal, Back and a modal view
  */
 export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProps) {
   const leaving = useFocusAfter(focusAfter);
-  const close = leaving(map.onSmall);
+  const back = leaving(map.onBack);
   const bottomInset = usePortalBottomInset();
-  useCloseOnBack(true, close);
+  useCloseOnBack(true, back);
   return (
     <Portal>
       <View accessibilityViewIsModal style={styles.layer}>
@@ -44,7 +45,7 @@ export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProp
           style={[styles.foot, { paddingBottom: theme.spacing['sp-3'] + bottomInset }]}
         >
           <View pointerEvents="box-none" style={styles.back}>
-            <IconButton label={words.closeMap} onClick={close}>
+            <IconButton label={words.closeMap} onClick={back}>
               <ShellGlyph name="chevron-left" size="md" tone="primary" />
             </IconButton>
             <View style={styles.tip}>
@@ -61,7 +62,7 @@ export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProp
               variant="primary"
               size="md"
               iconRight={<ShellGlyph name="check" size="md" tone="inverse" />}
-              onClick={close}
+              onClick={leaving(map.onUse)}
             >
               {words.usePoint}
             </Button>

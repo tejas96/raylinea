@@ -72,8 +72,9 @@ export function SitePinMap(props: SitePinMapProps) {
  * Under the map: where the pin stands — its figure in mono, where the reader's language puts it —
  * then how to move it, or that it was moved and the way back.
  */
-function PinLine({ pin, pinMoved, map, saving, acts, words }: SitePinMapProps & { pin: string }) {
-  const note = pinNoteOf(pinMoved, map.tiles !== null, words);
+function PinLine(props: SitePinMapProps & { pin: string }) {
+  const { form, pin, pinMoved, map, saving, acts, words } = props;
+  const note = pinNoteOf({ form, pinMoved, map, words });
   return (
     <View style={styles.pinLine}>
       <Text variant="field-helper" color="secondary">

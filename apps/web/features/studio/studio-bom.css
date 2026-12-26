@@ -40,7 +40,7 @@
   flex: none;
 }
 
-.hg-studio .hg-bom-tools > .hg-icon-button {
+.hg-studio .hg-bom-tools .hg-icon-button {
   inline-size: var(--touch-min);
   block-size: var(--touch-min);
 }
@@ -103,7 +103,7 @@
   /* The room of a focus ring at its edge. */
   margin-inline: calc(-1 * var(--sp-1));
   padding-inline: var(--sp-1);
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
 }
 

@@ -2,7 +2,6 @@
 import type { StepInHand, StepPlace } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Menu, type MenuItem, ShellGlyph } from '@raylinea/ui';
-import { standingsOf } from './StudioStepLine';
 
 /** What waits in another step for a person's look, beside its name. */
 function checkOf({ toCheck, here }: StepPlace, words: StudioCanvasWords): Partial<MenuItem> {
@@ -16,7 +15,7 @@ function checkOf({ toCheck, here }: StepPlace, words: StudioCanvasWords): Partia
  * step after on each side; how far the design has come is the line on the screen's top edge
  * (`StudioStepLine`). The way to the site is the step before the roof: a press opens Site details
  * again, whose head leads out of the studio; for a reader who cannot change the site it leads out
- * at once.
+ * at once. The list ends with the way out of the design, the same from every step.
  */
 export function StudioStepSwitcher({
   rail,
@@ -35,13 +34,12 @@ export function StudioStepSwitcher({
   onSite: (() => void) | null;
   /** A change is still on its way: the site waits for it, with its reason. */
   siteWaits: boolean;
-  /** Out of the studio: where the step before the roof leads a reader who cannot open the site. */
+  /** Out of the studio: the list's last line, and where the step before the roof leads a reader who cannot open the site. */
   onLeave: () => void;
   /** Into a step a person works in: the roof, the objects or the panels. */
   onStep: (step: StepInHand) => void;
 }) {
-  const standings = standingsOf(rail);
-  const hereAt = standings.indexOf('here');
+  const hereAt = rail.findIndex((place) => place.here);
   const here = rail[hereAt];
   if (here === undefined) return null;
   const before = rail[hereAt - 1];
@@ -57,14 +55,13 @@ export function StudioStepSwitcher({
 
   const items: MenuItem[] = rail.map((place, at) => {
     const go = place.here ? null : reach(place);
-    const standing = standings[at];
     return {
       key: place.step,
       label: words.stepNumbered(at + 1, place.step),
       selected: place.here,
       ...(place.lock !== null
         ? { icon: <ShellGlyph name="lock" size="sm" tone="current" /> }
-        : standing === 'done'
+        : place.done && !place.here
           ? {
               icon: <ShellGlyph name="circle-check" size="sm" tone="success" />,
               meta: words.stepDone,
@@ -78,6 +75,24 @@ export function StudioStepSwitcher({
           : { disabled: true, disabledReason: go.reason }),
     };
   });
+  // Out of the design from any step, last and apart from the steps.
+  items.push(
+    { separator: true },
+    {
+      key: 'leave',
+      label: words.leave,
+      icon: <ShellGlyph name="chevron-left" size="sm" tone="current" />,
+      onSelect: onLeave,
+    },
+  );
+  const nameOf = (step: StepPlace['step'], at: number) =>
+    numbered ? words.stepNumbered(at + 1, step) : words.step(step);
+
+  const stepButton = (name: ReturnType<typeof nameOf>) => (
+    <Button variant="ghost" size="sm" iconRight={<ShellGlyph name="chevron" size="sm" />}>
+      {name}
+    </Button>
+  );
 
   /** The side button's name: the site by what a press does there, any other step by its name. */
   const sideLabel = (place: StepPlace, toward: 'before' | 'after') => {
@@ -86,7 +101,16 @@ export function StudioStepSwitcher({
   };
 
   const side = (place: StepPlace | undefined, toward: 'before' | 'after') => {
-    if (place === undefined) return null;
+    // The last step has none after it: its room stays, so the step before does not leave the finger.
+    if (place === undefined) {
+      return (
+        <span className="hg-studio-step-room" aria-hidden="true">
+          <IconButton label={words.back} variant="ghost" disabled>
+            <ShellGlyph name="chevron-right" size="md" />
+          </IconButton>
+        </span>
+      );
+    }
     if (place.step === 'site' && onSite === null) {
       return (
         <IconButton label={words.back} variant="ghost" onClick={onLeave}>
@@ -115,26 +139,33 @@ export function StudioStepSwitcher({
   return (
     <nav className="hg-studio-steps" aria-label={words.steps}>
       {side(before, 'before')}
-      <Menu
-        label={words.stepsSoFar(hereAt + 1, rail.length)}
-        selection="single"
-        align="end"
-        items={items}
-        trigger={
-          <Button variant="ghost" size="sm" iconRight={<ShellGlyph name="chevron" size="sm" />}>
-            {numbered ? words.stepNumbered(hereAt + 1, here.step) : words.step(here.step)}
-          </Button>
-        }
-      />
-      {/* What waits in the step in hand: the same amber dot the list gives another step (`M23`). */}
-      {here.toCheck > 0 ? (
-        <span
-          className="hg-studio-step-check"
-          data-alone="true"
-          role="img"
-          aria-label={words.panel.toCheck(here.toCheck)}
+      <span className="hg-studio-step-names">
+        {/* Every step's button, unseen: the room of the longest, so the steps beside it never move. */}
+        {rail.map((place, at) => (
+          <span key={place.step} className="hg-studio-step-room" aria-hidden="true">
+            {stepButton(nameOf(place.step, at))}
+          </span>
+        ))}
+        <Menu
+          label={words.stepsSoFar(hereAt + 1, rail.length)}
+          selection="single"
+          align="end"
+          items={items}
+          trigger={stepButton(nameOf(here.step, hereAt))}
         />
-      ) : null}
+      </span>
+      {/* What waits in the step in hand: the same amber dot the list gives another step. Its place
+          is there without it, so it moves nothing. */}
+      <span className="hg-studio-step-dot">
+        {here.toCheck > 0 ? (
+          <span
+            className="hg-studio-step-check"
+            data-alone="true"
+            role="img"
+            aria-label={words.panel.toCheck(here.toCheck)}
+          />
+        ) : null}
+      </span>
       {side(after, 'after')}
     </nav>
   );

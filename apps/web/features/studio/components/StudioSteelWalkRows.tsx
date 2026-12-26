@@ -6,17 +6,10 @@ import type {
   WalksOffersView,
 } from '@raylinea/data/react';
 import type { WalkKindName } from '@raylinea/domain';
-import {
-  Button,
-  Checkbox,
-  Chip,
-  Pressable,
-  ShellGlyph,
-  useFormat,
-  useLoadMore,
-} from '@raylinea/ui';
+import { Button, Chip, Pressable, ShellGlyph, useFormat, useLoadMore } from '@raylinea/ui';
 import { useState } from 'react';
 import { useFaultSaid } from './StudioSteelWalkChoices';
+import { WalkTickRow } from './StudioSteelWalkTick';
 import type { WalksFacts } from './walks-facts';
 
 /**
@@ -97,19 +90,13 @@ export function OfferRow({ offer, facts }: { offer: WalkOfferView; facts: WalksF
     });
   })();
   return (
-    <li className="hg-walks-offer">
-      <ShellGlyph name="walkway" size="md" tone="current" />
-      <span className="hg-walks-offer-said">
-        <b>{title}</b>
-        <span className="hg-panels-line">{what}</span>
-        {offer.noStairs ? <span className="hg-panels-line">{own.noStairs}</span> : null}
-      </span>
-      <Checkbox
-        checked={offer.ticked}
-        ariaLabel={title}
-        onChange={() => facts.walks.moves.tick(offer.key)}
-      />
-    </li>
+    <WalkTickRow
+      glyph="walkway"
+      title={title}
+      lines={[what, offer.noStairs ? own.noStairs : null]}
+      ticked={offer.ticked}
+      onTick={() => facts.walks.moves.tick(offer.key)}
+    />
   );
 }
 
@@ -145,26 +132,19 @@ export function GroupRow({
           height: metres(first.heightM ?? 0),
         });
   return (
-    <li className="hg-walks-offer">
-      <ShellGlyph name="walkway" size="md" tone="current" />
-      <span className="hg-walks-offer-said">
-        <b>{title}</b>
-        {what === null ? null : <span className="hg-panels-line">{what}</span>}
-        {group.noStairs > 0 ? (
-          <span className="hg-panels-line">{own.noStairsAt(group.noStairs)}</span>
-        ) : null}
-        {group.out > 0 ? (
-          <span className="hg-panels-line">{own.leftOut(group.out, most)}</span>
-        ) : null}
-      </span>
-      {group.keys.length === 0 ? null : (
-        <Checkbox
-          checked={group.ticked}
-          ariaLabel={title}
-          onChange={(ticked) => facts.walks.moves.tickAll(group.keys, ticked)}
-        />
-      )}
-    </li>
+    <WalkTickRow
+      glyph="walkway"
+      title={title}
+      lines={[
+        what,
+        group.noStairs > 0 ? own.noStairsAt(group.noStairs) : null,
+        group.out > 0 ? own.leftOut(group.out, most) : null,
+      ]}
+      ticked={group.ticked}
+      onTick={
+        group.keys.length === 0 ? null : (ticked) => facts.walks.moves.tickAll(group.keys, ticked)
+      }
+    />
   );
 }
 

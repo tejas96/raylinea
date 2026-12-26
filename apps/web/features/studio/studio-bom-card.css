@@ -44,7 +44,7 @@
   gap: var(--sp-4);
   min-block-size: 0;
   padding: var(--sp-3) var(--sp-5) var(--sp-5);
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
 }
 

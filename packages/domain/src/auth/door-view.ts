@@ -1,5 +1,5 @@
 import type { LoginState, SignInStep } from './login-state';
-import type { EndedAccess, SessionSnapshot, SignInDoor } from './session';
+import type { SessionSnapshot, SignInDoor } from './session';
 
 /** The panels the door can show; both screens render exactly one, chosen here. */
 export type DoorView = 'switch' | 'done' | 'code' | 'google-link' | 'phone';
@@ -20,21 +20,23 @@ export function doorView(
 }
 
 /** The one block the number step carries above the field; `null` when it carries none. */
-export type DoorNotice = 'not-reached' | 'access-removed';
+export type DoorNotice = 'not-reached' | 'access-removed' | 'signed-out';
 
 /**
- * The number step's block: a first send that got no answer says so (`m-not-reached`);
- * otherwise, on the front door, a removal the session ended on says that (`m-access-removed`,
- * `S1.wrong.4`) until the next sign-in clears it — unless a Google sign-in that did not finish is
- * saying its own block there. The signup door draws no removal. On the code step the frame speaks.
+ * The number step's block: a first send that got no answer says so;
+ * otherwise, on the front door, how the session ended — a removal,
+ * or a login that was lost — says that until the next sign-in clears it, unless a
+ * Google sign-in that did not finish is saying its own block there. The signup door draws neither.
+ * On the code step the frame speaks.
  */
 export function doorNotice(
   state: Pick<LoginState, 'step' | 'request' | 'googleEnded'>,
-  ended: EndedAccess | null,
+  { ended, lost }: Pick<SessionSnapshot, 'ended' | 'lost'>,
   door: SignInDoor,
 ): DoorNotice | null {
   if (state.step !== 'phone') return null;
   if (state.request === 'unreached') return 'not-reached';
-  const removalSaid = door === 'sign-in' && ended !== null && state.googleEnded !== 'failed';
-  return removalSaid ? 'access-removed' : null;
+  if (door !== 'sign-in' || state.googleEnded === 'failed') return null;
+  if (ended !== null) return 'access-removed';
+  return lost === null ? null : 'signed-out';
 }

@@ -136,6 +136,7 @@ export type {
   EndedAccess,
   HeldWorkSummary,
   KnownAccount,
+  LostLogin,
   OtpVerifyResult,
   PendingSwitch,
   ProfilePreference,

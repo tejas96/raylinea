@@ -7,7 +7,7 @@ import { BootSplash } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
 import { ROUTE_OF } from './constants';
-import { forgetReturnPath, keepReturnPath, keptReturnPath } from './return-path';
+import { keepReturnPath, keptReturnPath, visitorStays } from './return-path';
 import { UnreachableScreen } from './UnreachableScreen';
 
 /**
@@ -34,7 +34,8 @@ type GateProps = { children: ReactNode } & (
  *
  * A visitor the signed-in group turns away has their address kept, and the door sends them back to
  * it once they are in. One who was inside and left is not followed: after a sign-out the
- * next person in this tab starts at their own home.
+ * next person in this tab starts at their own home. One whose login was lost is: they alone come
+ * back to where they were.
  *
  * An owner who owes a setup step is inside, at the address they asked
  * for: the step is drawn there in the group's place and has no address of its own, so the link
@@ -42,7 +43,8 @@ type GateProps = { children: ReactNode } & (
  */
 export function SessionGate(props: GateProps) {
   const { need, children } = props;
-  const { unreachable, landing, leaves, opensTheLink, setupStep } = useSessionGate(need);
+  const { unreachable, landing, leaves, opensTheLink, setupStep, insideId, lostId } =
+    useSessionGate(need);
   const router = useRouter();
   const t = useTranslate();
   const sendTo = landing === 'wait' || !leaves ? null : ROUTE_OF[landing];
@@ -50,13 +52,13 @@ export function SessionGate(props: GateProps) {
   useEffect(() => {
     if (landing === 'wait') return;
     if (sendTo === null) {
-      if (need === 'signed-in') forgetReturnPath();
+      visitorStays(need, insideId ?? lostId);
       return;
     }
-    if (need === 'signed-in') keepReturnPath();
-    const backToTheLink = need === 'signed-out' && opensTheLink ? keptReturnPath() : null;
-    router.replace(backToTheLink ?? sendTo);
-  }, [need, landing, sendTo, opensTheLink, router]);
+    if (need === 'signed-in') keepReturnPath(lostId);
+    const goesBack = need === 'signed-out' && opensTheLink;
+    router.replace((goesBack ? keptReturnPath(insideId) : null) ?? sendTo);
+  }, [need, landing, sendTo, opensTheLink, insideId, lostId, router]);
 
   if (unreachable) return <UnreachableScreen />;
   /* The wait — and the redirect it ends in — draws the boot splash, never a blank window. */

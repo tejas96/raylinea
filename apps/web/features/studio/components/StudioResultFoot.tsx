@@ -49,7 +49,7 @@ export function StudioResultFoot({
   phone,
   footRef: given,
 }: {
-  studio: Pick<StudioScreen, 'result' | 'canUndo' | 'moves' | 'editing' | 'units'>;
+  studio: Pick<StudioScreen, 'result' | 'canUndo' | 'canRedo' | 'moves' | 'editing' | 'units'>;
   words: StudioCanvasWords;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
@@ -62,8 +62,7 @@ export function StudioResultFoot({
   if (customer.stands === 'asks') return <CustomerAsks {...{ customer, words, footRef }} />;
   if (customer.stands === 'open') return <StudioCustomerCard {...{ result, words, footRef }} />;
   if (list === null) return null;
-  const undo = footUndoOf(studio, words.undo, studio.editing.kind === 'editor');
-  const tools = undo === null ? null : { undo, onRedo: studio.moves.redo };
+  const tools = footUndoOf(studio, words, studio.editing.kind === 'editor');
   const { units } = studio;
   return <StudioBomWindow {...{ list, moves, acts, tools, words, units, phone, footRef }} />;
 }

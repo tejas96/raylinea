@@ -138,6 +138,13 @@ function firstCornerOf(layer: HTMLElement): KeepOff[] {
   return at === undefined ? [] : [{ at, width: FIRST_CORNER_PX, height: FIRST_CORNER_PX }];
 }
 
+/** How many screen pixels a metre takes at a place on the ground; 0 where it lands nowhere. */
+function metreSeen(at: GroundPoint | null, top: number, screenOf: ScreenOf): number {
+  const here = at === null ? null : screenOf(at, top);
+  const metreOn = at === null ? null : screenOf({ east: at.east + 1, north: at.north }, top);
+  return here === null || metreOn === null ? 0 : Math.hypot(metreOn.x - here.x, metreOn.y - here.y);
+}
+
 /**
  * A move or turn handle: placed by the roof's own rule, its gap a screen size in ground metres,
  * and kept between the tool columns so it never lands under one.
@@ -149,16 +156,8 @@ function placeHandle(
   room: ToolRoom,
 ): void {
   const middle = readPoint(node.dataset.middle);
-  const here = middle === null ? null : screenOf(middle, onTop(node));
-  const metreOn =
-    middle === null ? null : screenOf({ east: middle.east + 1, north: middle.north }, onTop(node));
-  const handles =
-    here === null || metreOn === null
-      ? null
-      : handlesOf(
-          Number(node.dataset.roof),
-          HANDLE_GAP_PX / (Math.hypot(metreOn.x - here.x, metreOn.y - here.y) || 1),
-        );
+  const metre = metreSeen(middle, onTop(node), screenOf);
+  const handles = metre === 0 ? null : handlesOf(Number(node.dataset.roof), HANDLE_GAP_PX / metre);
   const at = handles === null ? null : node.dataset.handle === 'turn' ? handles.turn : handles.move;
   const onScreen = at === null ? null : screenOf(at, onTop(node));
   node.hidden = onScreen === null;
@@ -232,7 +231,12 @@ const BESIDE_TAG =
  * on whichever side of its spot keeps it whole. Its holder is laid first. Every width is set before
  * any size is read, so the page lays out once for all of them.
  */
-function placeTags(layer: HTMLElement, room: TagRoom, placeTag: PlaceTag): void {
+function placeTags(
+  layer: HTMLElement,
+  room: TagRoom,
+  placeTag: PlaceTag,
+  screenOf: ScreenOf,
+): void {
   const width = `${Math.max(room.right - room.left, 0)}px`;
   const tags = [...layer.querySelectorAll<HTMLElement>(BESIDE_TAG)].flatMap((tag) => {
     const holder = tag.parentElement;
@@ -256,7 +260,9 @@ function placeTags(layer: HTMLElement, room: TagRoom, placeTag: PlaceTag): void 
     tag.style.setProperty('--hg-tag-x', `${place.x}px`);
     tag.style.setProperty('--hg-tag-y', `${place.y}px`);
   });
-  keepCurveTagsIn(layer, room, laidAt);
+  keepCurveTagsIn(layer, room, laidAt, (node) =>
+    metreSeen(readPoint(node.dataset.at), onTop(node), screenOf),
+  );
 }
 
 /**
@@ -307,6 +313,6 @@ export function placeRoofMarks(
   for (const path of layer.querySelectorAll<SVGPathElement>('path[data-pts]')) {
     placePath(path, screenOf);
   }
-  placeTags(layer, tagRoomOf(layer, columns), placeTag);
+  placeTags(layer, tagRoomOf(layer, columns), placeTag, screenOf);
   return markNear(layer);
 }

@@ -1,7 +1,6 @@
 'use client';
-import type { EditTurnWire, MemberRef } from '@raylinea/contracts';
+import type { MemberRef } from '@raylinea/contracts';
 import {
-  EDIT_TURN_RENEW_SECONDS,
   type FormatPack,
   type History,
   historyOf,
@@ -16,10 +15,11 @@ import {
 import { onlineManager, useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { DesignActRefusedError } from '../studio/studio-repository';
-import { useRepositories } from './context';
+import { useDataLayer } from './context';
+import { changeHolder, type KeptFor } from './kept-change';
 import { wireDocument } from './studio-document-wire';
 import { StudioSaveQueue, type StudioSaveState } from './studio-save-queue';
+import type { Turn } from './use-edit-turn';
 import { useSkyPicture } from './use-sky-picture';
 import { useTenantId } from './use-tenant-id';
 
@@ -34,15 +34,6 @@ export type StudioEditing =
 
 /** A change that could not go is tried again this often while it waits. */
 const RETRY_MS = 5_000;
-/** A first ask for the turn to edit that had no answer is asked again after this. */
-const FIRST_TURN_AGAIN_MS = 2_000;
-const MS_PER_SECOND = 1_000;
-
-export type Turn =
-  | { readonly kind: 'unknown' }
-  | { readonly kind: 'closed' }
-  | { readonly kind: 'mine' }
-  | { readonly kind: 'theirs'; readonly editor: MemberRef };
 
 /** Whether the reader may change the design now, and if not, whose turn it is. */
 export function editingOf(
@@ -60,72 +51,6 @@ export function editingOf(
   return { kind: 'editor' };
 }
 
-/**
- * The turn to edit: taken on opening, renewed while open, given back on leaving. While another person
- * holds it, each renewal reads the design again, so the reader sees their changes; a turn that comes
- * free reads it as its last editor left it.
- */
-/**
- * Whose turn it is after one ask: the reader's, another person's, or no one's on a closed lead,
- * which opens the studio view-only. `null` when no answer came: the turn stays as it was, and the
- * next renewal asks again.
- */
-async function turnTaken(ask: () => Promise<EditTurnWire>): Promise<Turn | null> {
-  try {
-    const answer = await ask();
-    return answer === null || answer.mine
-      ? { kind: 'mine' }
-      : { kind: 'theirs', editor: answer.editor };
-  } catch (error) {
-    return error instanceof DesignActRefusedError ? { kind: 'closed' } : null;
-  }
-}
-
-export function useEditTurn(
-  canEdit: boolean,
-  designId: string,
-  queue: StudioSaveQueue,
-  readAgain: () => unknown,
-): Turn {
-  const repositories = useRepositories();
-  const [turn, setTurn] = useState<Turn>({ kind: 'unknown' });
-  useEffect(() => {
-    if (!canEdit) return;
-    let live = true;
-    let held: Turn['kind'] = 'unknown';
-    let again: ReturnType<typeof setTimeout> | undefined;
-    const take = async () => {
-      const next = await turnTaken(() => repositories.studio.takeEditTurn(designId));
-      if (!live) return;
-      // No answer to the first ask: asked again soon, not at the next renewal, so the studio does
-      // not stay opening.
-      if (next === null) {
-        if (held === 'unknown') again = setTimeout(() => void take(), FIRST_TURN_AGAIN_MS);
-        return;
-      }
-      // A turn that comes free reads the design as its last editor left it; while another person
-      // holds it, each renewal reads it again, so the reader sees each change.
-      if (held === 'theirs') void readAgain();
-      held = next.kind;
-      setTurn(next);
-    };
-    void take();
-    const renew = setInterval(() => void take(), EDIT_TURN_RENEW_SECONDS * MS_PER_SECOND);
-    return () => {
-      live = false;
-      clearInterval(renew);
-      clearTimeout(again);
-      // A save still out or waiting keeps the turn: it is handed back once its last try lands, or
-      // does not — nothing tries again once the studio is closed.
-      void queue
-        .lastTry()
-        .then(() => repositories.studio.giveEditTurn(designId))
-        .catch(() => undefined);
-    };
-  }, [canEdit, repositories, designId, queue, readAgain]);
-  return turn;
-}
-
 /** A change that waits goes when the connection returns, and is tried again while it waits. */
 export function useSaveRetries(queue: StudioSaveQueue, saving: StudioSaveState): void {
   useEffect(() => onlineManager.subscribe((online) => online && void queue.flush()), [queue]);
@@ -141,8 +66,13 @@ export function useSaveRetries(queue: StudioSaveQueue, saving: StudioSaveState):
  * change since, and the one queue that saves each change. The sky picture is read beside it,
  * fetched for this opening and dropped with it — never kept.
  */
-export function useStudioDocument(designId: string, ready: boolean, formats: FormatPack) {
-  const repositories = useRepositories();
+export function useStudioDocument(
+  designId: string,
+  ready: boolean,
+  formats: FormatPack,
+  keeper: KeptFor,
+) {
+  const { repositories, session, onTokenAsked } = useDataLayer();
   const tenantId = useTenantId();
   const designKey = queryKeys.studio.design(tenantId, designId);
   const documentQuery = useQuery({
@@ -164,20 +94,31 @@ export function useStudioDocument(designId: string, ready: boolean, formats: For
     setHistoryShown(next);
   }, []);
   const [saving, setSaving] = useState<StudioSaveState>({ kind: 'saved' });
-  const queue = useMemo(
+  const holder = useMemo(
     () =>
-      new StudioSaveQueue({
-        send: (baseVersion, document, opening) =>
-          repositories.studio.saveDocument(designId, {
-            baseVersion,
-            document: wireDocument(document),
-            opening,
-          }),
-        online: () => onlineManager.isOnline(),
-        changed: setSaving,
+      // A person whose access was removed, or who left by *Sign out*, leaves nothing behind.
+      changeHolder(keeper, designId, () => {
+        const { user, lost, ended } = session.getSnapshot();
+        return ended === null ? (user?.id ?? lost?.userId ?? null) : null;
       }),
-    [repositories, designId],
+    [keeper, designId, session],
   );
+  const queue = useMemo(() => {
+    return new StudioSaveQueue({
+      send: (baseVersion, document, opening) =>
+        repositories.studio.saveDocument(designId, {
+          baseVersion,
+          document: wireDocument(document),
+          opening,
+        }),
+      online: () => onlineManager.isOnline(),
+      hold: (baseVersion, document, opening) =>
+        holder.hold({ baseVersion, document: wireDocument(document), opening }),
+      release: holder.release,
+      changed: setSaving,
+    });
+  }, [repositories, designId, holder]);
+  useEffect(() => onTokenAsked(() => queue.holdUnsaved()), [onTokenAsked, queue]);
 
   // A document read — the first, or the one "Open theirs" asks for — starts the history and the queue.
   const { data: stored } = documentQuery;
@@ -191,6 +132,8 @@ export function useStudioDocument(designId: string, ready: boolean, formats: For
   }, [facts]);
   useEffect(() => {
     if (stored === undefined) return;
+    // Read again, and nobody else changed it: the history and its Undo stand.
+    if (latest.current !== null && queue.madeVersion(stored.version)) return;
     // A design whose roofs are put back on the picture it shows takes what stands on them along,
     // and each thing on the ground to its place there.
     const read = stored.document;
@@ -198,5 +141,8 @@ export function useStudioDocument(designId: string, ready: boolean, formats: For
     setHistory(historyOf(objectPlacesAfter(read, aligned, factsNow.current)));
     queue.start(stored.version);
   }, [stored, queue, setHistory]);
-  return { documentQuery, ...sky, history, latest, setHistory, saving, queue, facts, wiringRules };
+  return {
+    ...{ documentQuery, ...sky, history, latest, setHistory, saving, queue, holder },
+    ...{ facts, wiringRules },
+  };
 }

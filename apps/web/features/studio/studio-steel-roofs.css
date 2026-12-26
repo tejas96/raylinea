@@ -8,7 +8,7 @@
   flex-direction: column;
   gap: var(--sp-3);
   min-block-size: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   overscroll-behavior: contain;
   padding-inline: max(0px, calc((var(--touch-min) - var(--studio-tool)) / 2));
   margin-inline: min(0px, calc((var(--studio-tool) - var(--touch-min)) / 2));

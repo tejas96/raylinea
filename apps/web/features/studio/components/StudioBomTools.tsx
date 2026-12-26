@@ -4,12 +4,6 @@ import type { BomFigures, StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph } from '@raylinea/ui';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 
-/** Undo and Redo of the BOM's window; `null` for a person who may only look. */
-export interface BomTools {
-  readonly undo: FootUndo;
-  readonly onRedo: () => void;
-}
-
 /** What the window says once of the last act: an Undo, the drawings changed, or no room for one more change. */
 function saidOf({ undone, redrawn, full }: BomShown, words: StudioCanvasWords, say: BomFigures) {
   const { bom } = words;
@@ -30,7 +24,7 @@ function saidOf({ undone, redrawn, full }: BomShown, words: StudioCanvasWords, s
 }
 
 /**
- * The end of a head in the BOM's window: Undo, Redo once something was taken back here, and ×; with the one
+ * The end of a head in the BOM's window: Undo and Redo, which a person who may only look has not, and ×; with the one
  * line under it that says what the last act did. Undo changes the design: nothing it takes back goes unsaid.
  */
 export function BomToolsAt({
@@ -44,7 +38,7 @@ export function BomToolsAt({
   list: BomShown;
   words: StudioCanvasWords;
   say: BomFigures;
-  tools: BomTools | null;
+  tools: FootUndo | null;
   /** The line is said here: the card, while one is open, says it in the list's place. */
   said: boolean;
   onClose: () => void;
@@ -53,12 +47,7 @@ export function BomToolsAt({
   return (
     <>
       <span className="hg-bom-tools">
-        {tools === null ? null : <StudioFootUndo undo={tools.undo} />}
-        {tools === null || list.undone === null ? null : (
-          <IconButton label={words.redo} variant="ghost" onClick={tools.onRedo}>
-            <ShellGlyph name="redo" size="md" />
-          </IconButton>
-        )}
+        {tools === null ? null : <StudioFootUndo undo={tools} />}
         <IconButton label={words.closeCard} variant="ghost" onClick={onClose}>
           <ShellGlyph name="close" size="md" />
         </IconButton>

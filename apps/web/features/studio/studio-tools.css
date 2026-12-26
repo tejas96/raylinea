@@ -239,28 +239,31 @@
   color: var(--text-primary);
 }
 
-/* While a job holds the foot (the drawing pill, the size card, a roof's sheet), a message that must
-   not wait stands just above it, between the tool columns. */
-.hg-studio-bar[data-above-job="true"] {
-  grid-row: 2;
-  grid-column: 2;
-  align-self: end;
-}
+/* On a wide screen, while a job holds the foot (the drawing pill, the size card, a roof's sheet), a
+   message that must not wait stands just above it, between the tool columns. On a phone it stands at the
+   top, as every note does (`studio-foot-note.css`). */
+@media (width >= 968px) {
+  .hg-studio-bar[data-above-job="true"] {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: end;
+  }
 
-/* A panel at the foot reaches up into the middle row: the message stands over the panel's top edge,
-   above it, so it is never hidden under it. */
-.hg-studio[data-panel="true"] .hg-studio-bar[data-above-job="true"] {
-  grid-row: 2 / -1;
-  grid-column: 1 / -1;
-  align-self: end;
-  z-index: 4;
-  /* Over the panel's top edge: its measured height (`use-chrome-room.ts`). */
-  /* Never past the room it has: over a tall picker the message stays in view under the head. A
-     margin's percentage reads the width, so the cap is the screen's height. */
-  margin-block-end: min(
-    calc(var(--hg-foot-room, 0px) + var(--studio-gap)),
-    calc(100dvh - var(--studio-tool) * 4)
-  );
+  /* A panel at the foot reaches up into the middle row: the message stands over the panel's top edge,
+     above it, so it is never hidden under it. */
+  .hg-studio[data-panel="true"] .hg-studio-bar[data-above-job="true"] {
+    grid-row: 2 / -1;
+    grid-column: 1 / -1;
+    align-self: end;
+    z-index: 4;
+    /* Over the panel's top edge: its measured height (`use-chrome-room.ts`). */
+    /* Never past the room it has: over a tall picker the message stays in view under the head. A
+       margin's percentage reads the width, so the cap is the screen's height. */
+    margin-block-end: min(
+      calc(var(--hg-foot-room, 0px) + var(--studio-gap)),
+      calc(100dvh - var(--studio-tool) * 4)
+    );
+  }
 }
 
 .hg-studio-kind-chips {

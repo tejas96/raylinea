@@ -45,6 +45,11 @@ export interface DataLayer {
    * stays in the jar. `null` on the web, and on a phone with no one signed in.
    */
   lendToken(): Promise<string | null>;
+  /**
+   * Heard as a page on a borrowed token asks its lender for a fresh one: a lender whose own login is over closes
+   * the page before it answers. Never, on a page or an app with its own session. Returns the way to stop listening.
+   */
+  onTokenAsked(listener: () => void): () => void;
 }
 
 /** One cookie's value out of the jar's `name=value; …` text. */
@@ -62,7 +67,7 @@ function cookieIn(jar: string | null, name: string): string | null {
  * platform: a jar means React Native, and the session opens as a mobile one.
  */
 export function createDataLayer(config: DataLayerConfig): DataLayer {
-  const { baseUrl, language, storage, heldWork } = config;
+  const { baseUrl, language, storage, heldWork, borrowed } = config;
   /*
    * The transport is built INSIDE the registry, and the store is built from the registry's
    * repositories — so the two cannot be handed to each other directly. This relay is the knot:
@@ -82,6 +87,7 @@ export function createDataLayer(config: DataLayerConfig): DataLayer {
     ? createUpgradeStore({ appVersion: config.appVersion, storePlatform: config.storePlatform })
     : NEVER_REFUSED;
   const blocked = createBlockedStore();
+  const askedListeners = new Set<() => void>();
   const repositories = config.storage
     ? createRepositoryRegistry({
         baseUrl,
@@ -93,11 +99,17 @@ export function createDataLayer(config: DataLayerConfig): DataLayer {
         upgrade: upgrade.signals,
         blocked: blocked.signals,
       })
-    : config.borrowed
+    : borrowed
       ? createRepositoryRegistry({
           baseUrl,
           mode: 'borrowed',
-          token: config.borrowed,
+          token: {
+            current: borrowed.current,
+            renew: () => {
+              for (const listener of askedListeners) listener();
+              return borrowed.renew();
+            },
+          },
           session: signals,
           language,
           blocked: blocked.signals,
@@ -123,5 +135,11 @@ export function createDataLayer(config: DataLayerConfig): DataLayer {
     await repositories.auth.session().catch(() => undefined);
     return cookieIn(await storage.get(), API_TOKEN_COOKIE);
   };
-  return { repositories, session, upgrade, blocked, lendToken };
+  const onTokenAsked = (listener: () => void) => {
+    askedListeners.add(listener);
+    return () => {
+      askedListeners.delete(listener);
+    };
+  };
+  return { repositories, session, upgrade, blocked, lendToken, onTokenAsked };
 }

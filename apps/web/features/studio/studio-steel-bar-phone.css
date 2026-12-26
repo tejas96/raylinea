@@ -28,7 +28,7 @@
     min-inline-size: 0;
   }
 
-  /* Two rows: the steel and the blue button, then Undo and the places under the thumb. */
+  /* Two rows: the steel and the blue button, then Undo, Redo and the places under the thumb. */
   .hg-steel-bar {
     display: grid;
     flex: 1;

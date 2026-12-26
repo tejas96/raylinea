@@ -91,6 +91,8 @@ export interface ResultScreen {
     readonly openBom: () => void;
     readonly closeBom: () => void;
     readonly toStep: (step: StepInHand) => void;
+    /** To where a note is put right. */
+    readonly toNote: (note: ResultNote) => void;
     readonly leave: () => void;
     /** What is open closes; `false` with nothing open. */
     readonly back: () => boolean;

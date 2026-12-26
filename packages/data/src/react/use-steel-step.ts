@@ -286,9 +286,9 @@ export function useSteelStep(input: SteelInput): {
   });
   const screen = useSameFields<Omit<SteelScreen, SteelAround>>({
     here,
-    ...{ foot, card, bar, more, notes, said, editable, moves },
-    toCheck: toCheck + walks.screen.toLook + hand.rodsLow,
-    places,
+    ...{ foot, card, bar, more, notes, said, editable, moves, places },
+    toCheck: toCheck.count + walks.screen.toLook + hand.rodsLow,
+    notesToLook: toCheck.inNotes,
     ...{ sizesOn: sized.on, sizes: sized.sizes, number: sized.number, views },
     ...{ roofs: roofs.roofs, walks: walks.screen },
     legs,

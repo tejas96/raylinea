@@ -161,7 +161,7 @@ export function StudioWiringMove({ facts, view }: { facts: WiringFacts; view: Mo
   const { moves } = studio.wiring;
   const said = words.wiring.place;
   const { glyph, title, tone } = headOf(view, facts);
-  const undo = footUndoOf(studio, words.undo, phone && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone);
   const { thing, back, guess, blue: inBlue } = view;
   const asks = thing.of === 'meter' && guess;
   const turns = hasRoom(thing) && view.on !== null && view.on !== 'roof';

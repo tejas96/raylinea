@@ -206,7 +206,11 @@
     gap: var(--sp-2);
   }
 
-  .hg-studio .hg-result-tools > .hg-icon-button {
+  .hg-result-tools > .hg-foot-undo {
+    gap: var(--sp-2);
+  }
+
+  .hg-studio .hg-result-tools .hg-icon-button {
     inline-size: var(--touch-min);
     block-size: var(--touch-min);
     background: var(--glass-strong);

@@ -152,7 +152,8 @@ export function SiteDetailsScreen({ route }: Props) {
               read: screen.map.read,
               big: screen.map.big,
               onBig: screen.map.open,
-              onSmall: screen.map.close,
+              onUse: screen.map.close,
+              onBack: screen.map.back,
             }}
             saving={screen.saving}
             failure={screen.failure === null ? null : page.saveFailed(screen.failure)}

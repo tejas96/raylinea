@@ -142,6 +142,8 @@ export function useStudioResult(
     readonly steelToCheck: number;
     readonly customer: CustomerShown;
     readonly toStep: (step: StepInHand) => boolean;
+    /** Into the Structure step, with what waits there open. */
+    readonly toSteelWaiting: () => void;
   } & Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
@@ -187,6 +189,8 @@ export function useStudioResult(
     },
     closeBom,
     toStep: (next) => void input.toStep(next),
+    toNote: (note) =>
+      note.kind === 'to_check' ? input.toSteelWaiting() : void input.toStep(note.step),
     leave: closeBom,
     back: () => {
       if (stands !== null) customer.close();

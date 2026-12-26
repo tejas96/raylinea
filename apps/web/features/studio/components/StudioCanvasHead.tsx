@@ -192,12 +192,14 @@ export const StudioCanvasHead = memo(function StudioCanvasHead({
         {/* Under the head, laid out together so none covers another: the hint in the middle, where
             the sun stands and LiDAR's card stacked at the end — on a phone, under the hint. */}
         <div className="hg-studio-under-head" data-phone={phone}>
+          {/* First in every step: with no connection a person must know that the work may go on. The
+              Structure step holds it with its own lines. */}
+          {studio.step === 'structure' ? null : (
+            <StudioSaveLine editing={studio.editing} saving={studio.saving} words={words} />
+          )}
           <MeasureHint studio={studio} words={words} />
           {studio.step === 'structure' ? (
             <StudioSteelHeadLines studio={studio} words={words} phone={phone} />
-          ) : null}
-          {studio.step === 'wiring' || studio.step === 'result' ? (
-            <StudioSaveLine editing={studio.editing} saving={studio.saving} words={words} />
           ) : null}
           <LidarHint studio={studio} words={words} />
           {studio.lineUp.sheet.open && studio.lineUp.sheet.match === null ? (

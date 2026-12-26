@@ -56,7 +56,8 @@ export function studioFacesMoves(args: {
     const now = step.current;
     const on = historyStep(at, undone, args.here);
     const { step: madeIn, next } = on;
-    act({ kind: 'history', undone, change: on.change, step: madeIn, after: next.present });
+    const said = { undone, change: on.change, step: madeIn, changes: next.past.length };
+    act({ kind: 'history', ...said, after: next.present });
     change(on.next);
     const faces = now.kind === 'drawing' ? now.faces : undefined;
     if (faces !== undefined && !facesStillDrawn(on.next.present, faces)) act({ kind: 'cancel' });

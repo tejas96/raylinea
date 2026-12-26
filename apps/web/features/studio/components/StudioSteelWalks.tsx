@@ -1,9 +1,10 @@
 'use client';
 import type { WalksOffersView } from '@raylinea/data/react';
-import { Button, Checkbox, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
+import { Button, IconButton, ShellGlyph, useFormat } from '@raylinea/ui';
 import { StudioSteelWalkBars } from './StudioSteelWalkBars';
 import { StudioSteelWalkOne } from './StudioSteelWalkOne';
 import { GroupRow, ListedRows, OfferRow, UseAsk } from './StudioSteelWalkRows';
+import { WalkTickRow } from './StudioSteelWalkTick';
 import type { WalksFacts } from './walks-facts';
 
 /**
@@ -133,30 +134,21 @@ function OffersSheet({ offers, ...facts }: WalksFacts & { offers: WalksOffersVie
             )}
             {raised === null ? null : (
               <>
-                <li className="hg-walks-offer">
-                  <ShellGlyph name="rail" size="md" tone="current" />
-                  <span className="hg-walks-offer-said">
-                    <b>{own.rails}</b>
-                    <span className="hg-panels-line">{own.railsWhat}</span>
-                  </span>
-                  <Checkbox
-                    checked={raised.rails}
-                    ariaLabel={own.rails}
-                    onChange={walks.moves.raisedRails}
-                  />
-                </li>
-                <li className="hg-walks-offer">
-                  <ShellGlyph name="steps" size="md" tone="current" />
-                  <span className="hg-walks-offer-said">
-                    <b>{own.up(raised.up === 'stairs')}</b>
-                    <span className="hg-panels-line">{own.upWhy(raised.up === 'stairs')}</span>
-                  </span>
-                  <Checkbox
-                    checked={raised.up === 'stairs'}
-                    ariaLabel={own.up(true)}
-                    onChange={(stairs) => walks.moves.raisedUp(stairs ? 'stairs' : 'ladder')}
-                  />
-                </li>
+                <WalkTickRow
+                  glyph="rail"
+                  title={own.rails}
+                  lines={[own.railsWhat]}
+                  ticked={raised.rails}
+                  onTick={walks.moves.raisedRails}
+                />
+                <WalkTickRow
+                  glyph="steps"
+                  title={own.up(raised.up === 'stairs')}
+                  spoken={own.up(true)}
+                  lines={[own.upWhy(raised.up === 'stairs')]}
+                  ticked={raised.up === 'stairs'}
+                  onTick={(stairs) => walks.moves.raisedUp(stairs ? 'stairs' : 'ladder')}
+                />
               </>
             )}
           </ul>

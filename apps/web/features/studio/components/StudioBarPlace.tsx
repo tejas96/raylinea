@@ -12,7 +12,6 @@ export function BarPlace({
   said,
   on,
   open,
-  disabled = false,
   className = '',
   onPress,
 }: {
@@ -27,8 +26,6 @@ export function BarPlace({
   on?: boolean;
   /** A place whose part opens over it (More on a laptop): whether that part stands open. */
   open?: boolean;
-  /** Off for now, still in its place (Undo with nothing to take back). */
-  disabled?: boolean;
   className?: string;
   onPress: () => void;
 }) {
@@ -41,7 +38,6 @@ export function BarPlace({
       className={`hg-steel-place ${className}`.trim()}
       accessibilityLabel={count > 0 && said !== undefined ? `${label}, ${said}` : label}
       accessibilityState={state}
-      disabled={disabled}
       onPress={onPress}
     >
       <span className="hg-steel-place-glyph">

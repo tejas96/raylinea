@@ -58,6 +58,18 @@ export function changeStepOf(before: StudioDocument, after: StudioDocument): Stu
   return part === undefined ? null : PART_STEP[part];
 }
 
+/**
+ * The step that made the change next to Undo (`undone`) or to Redo, as it was written down when it was made: a
+ * row's height set in the Structure step is that step's change, though it is kept on the panels. A change with
+ * no step written is named by the part it changed. `null` with no such change.
+ */
+export function walkStepOf(history: History<StudioDocument>, undone: boolean): StudioStep | null {
+  const { past, present, future, made } = history;
+  const [from, to] = undone ? [past.at(-1), present] : [present, future[0]];
+  if (from === undefined || to === undefined) return null;
+  return made[undone ? past.length - 1 : past.length] ?? changeStepOf(from, to);
+}
+
 /** What Undo and Redo may walk in a step, and the later step that holds a change it may not. */
 export interface StepWalks {
   readonly undo: boolean;
@@ -71,7 +83,9 @@ export interface StepWalks {
 /**
  * What Undo and Redo may walk in the step in hand: the change next to each only when the step shows
  * that change's step (`stepShows`), so a step never changes what it does not show — the Roof step
- * stops at a change the Objects step made, says where it waits, and Undo walks it from there.
+ * stops at a change the Objects step made, says where it waits, and Undo walks it from there. Whether it may
+ * is read from the parts the change touched; the step it waits in is the one that made it, where that one
+ * shows them.
  */
 export function undoRedoIn(here: StudioStep, history: History<StudioDocument>): StepWalks {
   const stepOf = (from: StudioDocument | undefined, to: StudioDocument | undefined) =>
@@ -79,10 +93,15 @@ export function undoRedoIn(here: StudioStep, history: History<StudioDocument>): 
   const undoStep = stepOf(history.past.at(-1), history.present);
   const redoStep = stepOf(history.present, history.future[0]);
   const may = (step: StudioStep | null) => step !== null && stepShows(here, step);
+  const waitsIn = (step: StudioStep | null, undone: boolean) => {
+    if (step === null || may(step)) return null;
+    const made = walkStepOf(history, undone);
+    return made !== null && stepShows(made, step) ? made : step;
+  };
   return {
     undo: may(undoStep),
     redo: may(redoStep),
-    undoWaitsIn: undoStep !== null && !may(undoStep) ? undoStep : null,
-    redoWaitsIn: redoStep !== null && !may(redoStep) ? redoStep : null,
+    undoWaitsIn: waitsIn(undoStep, true),
+    redoWaitsIn: waitsIn(redoStep, false),
   };
 }

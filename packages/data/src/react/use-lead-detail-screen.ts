@@ -18,7 +18,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { ApiError } from '../errors/errors';
+import { isGone } from '../errors/errors';
 import { useRepositories } from './context';
 import { readOf, recordReadOf } from './read';
 import { type LeadActs, type LeadSheetSend, useLeadActs } from './use-lead-acts';
@@ -41,8 +41,8 @@ export interface LeadDetailShown {
 }
 
 /**
- * The lead read — never empty, as one record's is not — or `unavailable` when it answered 404: gone
- * from the reader's scope or removed, the honest landing a notice opened after a reassignment meets.
+ * The lead read — never empty, as one record's is not — or `unavailable` where nothing is there (`isGone`): out
+ * of the reader's scope or removed, the honest landing a notice opened after a reassignment meets.
  */
 export type LeadDetailRead =
   | Exclude<Read<LeadDetailShown>, { readonly kind: 'empty' }>
@@ -155,8 +155,8 @@ export function useLeadDetailScreen(leadId: string, timeZone: string): LeadDetai
   const nowEpoch = Date.now();
   const days = leadActDaysOf(nowEpoch, timeZone);
 
-  /* A 404 wins over a lead already shown: a reassignment away leaves nothing this reader may see. */
-  const gone = query.error instanceof ApiError && query.error.status === 404;
+  /* Gone wins over a lead already shown: a reassignment away leaves nothing this reader may see. */
+  const gone = isGone(query.error);
   const answer = recordReadOf(query);
   const read: LeadDetailRead = gone
     ? { kind: 'unavailable' }

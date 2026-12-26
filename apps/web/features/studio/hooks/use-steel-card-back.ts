@@ -66,6 +66,12 @@ function closeUpOf(studio: StudioScreen) {
   return engineer === null ? null : 'engineer';
 }
 
+/** The picked part a sheet stands over: the sheet slides the view, and closes back to that part. */
+function sheetOverOf({ step, steel }: StudioScreen): string | null {
+  const kind = step === 'structure' ? steel.foot?.kind : null;
+  return kind === 'leg' || kind === 'joint' || kind === 'feet' ? steel.hand.inHand.nearKey : null;
+}
+
 /**
  * The parts of the step that frame the house for themselves and give the view back as they are left.
  * The card that changes the steel that stands (`M18`) frames the house over itself as it opens; left by
@@ -73,9 +79,10 @@ function closeUpOf(studio: StudioScreen) {
  * keeps it. The first card *No steel* leaves in its place keeps that view to give back
  * (`useSteelChangeStood`), framed over itself meanwhile (`useSteelCardBack`). The weather (`W01`–`W10`)
  * frames the house with what it draws round it, and a part that goes close to its own place
- * (`closeUpOf`) that place; closed, the view from before it opened comes back. A person who moved the
- * view while one stood keeps their own view, and one who picked a part on the steel keeps it in sight; a
- * frame the step asks as it goes flies on from there.
+ * (`closeUpOf`) that place; closed, the view from before it opened comes back. So does the view a picked
+ * part's own sheet slid, as the sheet closes back to that part. A person who moved the view while one
+ * stood keeps their own view, and one who picked another part on the steel keeps it in sight; a frame the
+ * step asks as it goes flies on from there.
  */
 export function useSteelViewKept(
   studio: StudioScreen,
@@ -84,9 +91,17 @@ export function useSteelViewKept(
 ): FrameKept {
   const here = studio.step === 'structure';
   const weather = here && studio.steel.weather !== null;
-  const which = changeStood ? 'change' : weather ? 'weather' : closeUpOf(studio);
+  const over = sheetOverOf(studio);
+  const which = changeStood ? 'change' : weather ? 'weather' : (closeUpOf(studio) ?? over);
   const part = useMemo(() => (which === null ? null : { which }), [which]);
   const moved = useMovedSince(ownView, which);
+  const { near, nearKey } = studio.steel.hand.inHand;
+  const under = useRef(over);
+  const another = near !== null && nearKey !== under.current;
   // Read as the part goes, before the move is forgotten: another step takes the camera on to its own view.
-  return useCardKept(part, !here || moved() || studio.steel.hand.inHand.near !== null);
+  const kept = useCardKept(part, !here || moved() || another);
+  useEffect(() => {
+    under.current = over;
+  }, [over]);
+  return kept;
 }

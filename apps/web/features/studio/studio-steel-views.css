@@ -231,7 +231,7 @@
   visibility: hidden;
 }
 
-/* A figure laid away from its line: a thin line from its edge back to it, in the lines' own ink
+/* A figure laid away from its line: a thin line from its edge back to it, white in a dark edge as the lines are
    (`moveFigure` sets the way, where the edge is and how long). */
 .hg-steel-plan-figure[data-far="true"] {
   position: relative;
@@ -244,7 +244,8 @@
   inset-inline-start: 50%;
   inline-size: var(--hg-lead-long);
   block-size: calc(var(--hg-studio-line) * 2);
-  background: var(--scene-shade);
+  background: var(--scene-mark);
+  box-shadow: 0 0 0 var(--hg-studio-line) var(--scene-shade);
   transform: translateY(-50%) rotate(var(--hg-lead-turn)) translateX(var(--hg-lead-edge));
   transform-origin: 0 50%;
   pointer-events: none;

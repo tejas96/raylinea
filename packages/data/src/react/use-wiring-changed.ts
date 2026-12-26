@@ -17,6 +17,13 @@ export interface WiringChanged {
 const lengthsOf = (wiring: StudioWiring): ReadonlyMap<string, number> =>
   new Map(wiring.strings.map(({ id, runs }) => [id, panelsInRuns(runs)]));
 
+/** The wirings looked at in the step, with this one. */
+const lookedAt = (
+  before: readonly StudioWiring[],
+  wiring: StudioWiring | null,
+): readonly StudioWiring[] =>
+  wiring === null || before.includes(wiring) ? before : [...before, wiring];
+
 function changedOf(before: StudioWiring, now: StudioWiring): WiringChanged | null {
   if (before === now) return null;
   const [was, is] = [lengthsOf(before), lengthsOf(now)];
@@ -35,7 +42,10 @@ function changedOf(before: StudioWiring, now: StudioWiring): WiringChanged | nul
   };
 }
 
-/** What the wiring was as the step was left, against what it is on the next visit: said until *OK*, or a change here. */
+/**
+ * What the wiring was as the step was left, against what it is on the next visit: said until *OK*, or a change
+ * here. A wiring already looked at here is no news: an Undo in another step brings it back as it was.
+ */
 export function useWiringChanged(
   here: boolean,
   wiring: StudioWiring | null,
@@ -47,19 +57,24 @@ export function useWiringChanged(
   readonly bare: boolean;
   readonly seen: () => void;
 } {
-  const [at, setAt] = useState({ here, left: wiring, came: wiring });
+  const [at, setAt] = useState({ here, left: wiring, came: wiring, looked: lookedAt([], wiring) });
+  const leave = { here, left: wiring, came: wiring, looked: lookedAt(at.looked, wiring) };
   // Known once the design is open; from then on what stood as the step was left.
-  if (at.left === null && wiring !== null) setAt({ here, left: wiring, came: wiring });
-  else if (at.here !== here) setAt({ here, left: here ? at.left : wiring, came: wiring });
-  const { left, came } = at;
+  if (at.left === null && wiring !== null) setAt(leave);
+  else if (at.here !== here) setAt(here ? { ...at, here, came: wiring } : leave);
+  const { left, came, looked } = at;
   // Away from the step it counts on; in it, a change by hand here ends what was said.
   const changed = useMemo(
     () =>
-      wiring !== null && left !== null && !asking && (!here || came === wiring)
+      wiring !== null &&
+      left !== null &&
+      !asking &&
+      (!here || came === wiring) &&
+      looked.every((one) => changedOf(one, wiring) !== null)
         ? changedOf(left, wiring)
         : null,
-    [here, wiring, left, came, asking],
+    [here, wiring, left, came, looked, asking],
   );
   const bare = here && wiring !== null && came === wiring && wiring.strings.length === 0;
-  return { changed, bare, seen: () => setAt({ here, left: wiring, came: wiring }) };
+  return { changed, bare, seen: () => setAt(leave) };
 }

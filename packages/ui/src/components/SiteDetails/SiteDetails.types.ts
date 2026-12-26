@@ -51,7 +51,10 @@ export interface SiteMapSlot {
   /** The bigger map is open: the same map on the whole screen, for a sure pick. */
   readonly big: boolean;
   readonly onBig: () => void;
-  readonly onSmall: () => void;
+  /** *Use this point*: closes it, and the pin stays where it was moved to. */
+  readonly onUse: () => void;
+  /** Its way back: closes it, and the pin stands again where it stood as it was opened. */
+  readonly onBack: () => void;
 }
 
 /** Every word Site details says, built in `@raylinea/i18n` (`siteDetailsWords`). */
@@ -87,6 +90,9 @@ export interface SiteDetailsWords {
   readonly mapWaits: TranslatedText;
   /** "Pin: 16.83670, 74.59660" — the figure is a code, shown as it is. */
   readonly pinAt: (pin: string) => TranslatedText;
+  /** Under the form's own map, where one finger scrolls the page and a tap places the pin. */
+  readonly tapHint: Readonly<Record<DesignMount, TranslatedText>>;
+  /** On the bigger map, which a finger drags under the pin. */
   readonly pinHint: TranslatedText;
   readonly pinMoved: TranslatedText;
   readonly putBack: TranslatedText;

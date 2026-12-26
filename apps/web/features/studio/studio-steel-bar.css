@@ -80,7 +80,7 @@
   outline: var(--sp-0-5) solid var(--accent);
 }
 
-/* On a phone, Undo keeps its place at the foot, dim when there is nothing to take back. */
+/* An act of a picked part that cannot go now keeps its place, dim. */
 .hg-steel-place:disabled {
   color: var(--text-disabled);
   cursor: default;
@@ -139,7 +139,13 @@
   gap: var(--sp-2);
 }
 
-/* A phone's Undo leads the acts, at the line's start; the worded acts keep the end. */
+/* Undo and Redo side by side, each a finger wide. */
+.hg-foot-undo {
+  display: inline-flex;
+  flex: none;
+}
+
+/* On a phone they lead the acts, at the line's start; the worded acts keep the end. */
 .hg-steel-said-acts > .hg-foot-undo {
   margin-inline-end: auto;
 }

@@ -12,18 +12,19 @@ import './SiteBigMap.css';
 /**
  * The bigger map: the same map and pin on the whole screen, for a sure pick. A layer of the
  * overlay family — Esc closes it, Tab stays inside it, the page behind does not scroll — with the
- * way back at its top, and the pin's figure beside *Use this point* at its foot. Either way out
- * returns to the form, and the focus to the button that opened it.
+ * way back at its top, and the pin's figure beside *Use this point* at its foot. The way back and
+ * Esc leave the pin as it stood; either way out returns to the form, and the focus to the button
+ * that opened it.
  */
 export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProps) {
   const layer = useRef<HTMLDivElement>(null);
   const leaving = useFocusAfter(focusAfter);
-  const close = leaving(map.onSmall);
+  const back = leaving(map.onBack);
   useOverlayDismiss({
     open: true,
     panelRef: layer,
     dismissible: true,
-    onClose: close,
+    onClose: back,
     modal: true,
     inset: false,
   });
@@ -59,7 +60,7 @@ export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProp
               variant="primary"
               size="md"
               iconRight={<ShellGlyph name="check" size="md" tone="inverse" />}
-              onClick={close}
+              onClick={leaving(map.onUse)}
             >
               {words.usePoint}
             </Button>
@@ -69,7 +70,7 @@ export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProp
         {map.tiles}
       </MapSurface>
       <div className="hg-site-bigmap-top">
-        <IconButton label={words.closeMap} onClick={close}>
+        <IconButton label={words.closeMap} onClick={back}>
           <ShellGlyph name="chevron-left" size="md" tone="primary" />
         </IconButton>
         <div className="hg-site-bigmap-tip">

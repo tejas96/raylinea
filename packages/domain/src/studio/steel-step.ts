@@ -143,7 +143,8 @@ export type SteelStepEvent =
   /** The yes was saved. */
   | { readonly type: 'used' }
   | { readonly type: 'open_more' }
-  | { readonly type: 'open_notes' }
+  /** The notes; `overCard`: the first card, which stands by itself with no foot, comes back after them. */
+  | { readonly type: 'open_notes'; readonly overCard: boolean }
   /** A view of the steel: Parts, the leg plan, how it is built or the walk. */
   | { readonly type: 'open_view'; readonly view: SteelViewKind }
   /** *Weather* on the bar: the facts of the place, closed with ×. */
@@ -217,9 +218,11 @@ const spanSet = (
   return spans[line] === metres ? spans : { ...spans, [line]: metres };
 };
 
-/** The notes open over what stands now: the card, or More. */
-const notesFrom = (foot: StructureFoot | null): 'card' | 'more' =>
-  foot?.kind === 'more' ? 'more' : 'card';
+/** The notes open over what stands now: the card, More, or the bar (`null`). */
+const notesFrom = (foot: StructureFoot | null, overCard: boolean): 'card' | 'more' | null => {
+  if (overCard) return 'card';
+  return foot?.kind === 'more' || foot?.kind === 'card' ? foot.kind : null;
+};
 
 /** The state after an event; the same object where nothing changed. */
 export function steelStepAfter(state: SteelStepState, event: SteelStepEvent): SteelStepState {
@@ -263,7 +266,7 @@ export function steelStepAfter(state: SteelStepState, event: SteelStepEvent): St
     case 'open_more':
       return footOpened(state, { kind: 'more' });
     case 'open_notes':
-      return { ...state, foot: { kind: 'notes', from: notesFrom(state.foot) } };
+      return { ...state, foot: { kind: 'notes', from: notesFrom(state.foot, event.overCard) } };
     case 'open_view':
       return footOpened(state, { kind: event.view });
     case 'open_weather':

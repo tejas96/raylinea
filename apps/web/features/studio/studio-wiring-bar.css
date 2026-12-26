@@ -105,7 +105,8 @@
 }
 
 @media (width < 968px) {
-  /* Two rows: the inverters with Undo beside them, then the places and the blue button under the thumb. */
+  /* Two rows: the inverters with Undo and Redo beside them, then the places and the blue button under
+     the thumb. */
   .hg-steel-bar.hg-wiring-bar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -119,8 +120,9 @@
     padding-inline: var(--sp-1);
   }
 
-  .hg-wiring-bar > .hg-wiring-undo {
+  .hg-wiring-bar > .hg-foot-undo {
     grid-area: undo;
+    justify-self: end;
   }
 
   .hg-wiring-bar > .hg-steel-places {
@@ -171,15 +173,15 @@
 }
 
 /* A phone on its side: the panel at the right (`studio-steel-bar-phone.css`), as wide as the name of the
-   inverters on one line with Undo beside it. */
+   inverters on one line with Undo and Redo beside it. */
 @media (width < 968px) and (orientation: landscape) {
   .hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-wiring-bar) {
     inline-size: min(100%, max(calc(var(--sp-20) * 4), 34ch));
   }
 }
 
-/* A phone's Measure and Redo while the bar rests: one small pill at the map's start, under the steps, in
-   line with metres or feet where those stand on a line of their own. */
+/* A phone's Measure while the bar rests: one small pill at the map's start, under the steps, in line with
+   metres or feet where those stand on a line of their own. */
 .hg-wiring-quick {
   z-index: 2;
   grid-row: 1 / 3;

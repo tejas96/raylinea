@@ -105,16 +105,22 @@ export type RoofSaid =
   | { readonly kind: 'roof_moved' }
   | { readonly kind: 'roof_turned'; readonly degrees: number }
   /**
-   * Undo or Redo walked the design's history: the bar names it, and what it changed; `step`: the step before
-   * the one in hand that made the change, `null` for a change of the step in hand. Result is always named.
+   * Undo or Redo walked the design's history: the bar names it, and what it changed; `step`: the step that
+   * made the change where it is another one, `null` for the step in hand. Result is always named.
+   * `changes`: how many changes the design held as it was said; with another number it is of another moment.
    */
-  | { readonly kind: 'undone'; readonly change: StudioChange; readonly step: StudioStep | null }
-  | { readonly kind: 'redone'; readonly change: StudioChange; readonly step: StudioStep | null }
+  | {
+      readonly kind: 'undone' | 'redone';
+      readonly change: StudioChange;
+      readonly step: StudioStep | null;
+      readonly changes: number;
+    }
   /** Undo or Redo would change what a later step made, which this step does not show: it waits there. */
   | {
       readonly kind: 'walk_waits';
       readonly undone: boolean;
       readonly step: StudioStep;
+      readonly changes: number;
       /** Each press is answered: the same words again are a new thing said. */
       readonly press: number;
     }

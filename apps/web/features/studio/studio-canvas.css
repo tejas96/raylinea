@@ -155,49 +155,9 @@
   pointer-events: none;
 }
 
-/* How far the design has come: one unbroken line on the screen's top edge, under the phone's own
-   bar, one piece a step with no gap between them. A step reached fills its piece forward. */
-.hg-studio-step-line {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: max(env(safe-area-inset-top), var(--hg-phone-inset-top, 0px));
-  inset-inline: 0;
-  display: flex;
-  block-size: calc(var(--sp-1) - var(--hg-studio-line));
-  background: color-mix(in srgb, var(--scene-mark) 30%, transparent);
-  pointer-events: none;
-}
-
-/* The steps are the top view's: the 3D view and LiDAR show the scene to the edge. */
-.hg-studio:not([data-view="top"]) .hg-studio-step-line {
-  display: none;
-}
-
-.hg-studio-step-piece {
-  flex: 1;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--dur-standard) var(--ease-standard);
-}
-
-.hg-studio-step-piece:is([data-standing="done"], [data-standing="here"]) {
-  transform: scaleX(1);
-}
-
 .hg-studio-head-steps {
   grid-area: middle;
   min-inline-size: 0;
-}
-
-/* The steps: the step before, the step in hand and the step after, bare on the map. */
-.hg-studio-steps {
-  /* The studio lets presses through to the map except on a part; with no glass, the part says so. */
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-0-5);
-  font-size: var(--fs-body-sm);
 }
 
 /* The end, the one place that grows: options before the save mark, then the compass, last. */
@@ -300,10 +260,6 @@
 
   .hg-studio-canvas-head > :is(.hg-studio-head-steps, .hg-studio-head-end) {
     margin-block-start: calc((var(--touch-min) - var(--studio-tool)) / 2);
-  }
-
-  .hg-studio-steps .hg-button {
-    padding-inline: var(--sp-1);
   }
 }
 

@@ -100,8 +100,8 @@ export type StructureFoot =
   | { readonly kind: 'card' }
   /** More: the notes first, then the acts with their names. */
   | { readonly kind: 'more' }
-  /** Every note, the most serious first; `from` comes back once it closes. */
-  | { readonly kind: 'notes'; readonly from: 'card' | 'more' }
+  /** Every note, the most serious first; `from` comes back once it closes, the bar with `null`. */
+  | { readonly kind: 'notes'; readonly from: 'card' | 'more' | null }
   /** A part picked on the steel: its sheet. */
   | { readonly kind: 'part'; readonly pick: SteelPick }
   /**
@@ -245,7 +245,7 @@ export const steelViewHoldsScene = (foot: StructureFoot | null): boolean =>
 export function structureFootUnder(foot: StructureFoot | null): StructureFoot | null {
   switch (foot?.kind) {
     case 'notes':
-      return { kind: foot.from };
+      return foot.from === null ? null : { kind: foot.from };
     case 'tap':
     case 'row':
     case 'floor':

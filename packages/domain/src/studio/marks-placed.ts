@@ -14,7 +14,7 @@ export type { ScreenBox } from './screen-room';
 /** A mark's height, and the gap it keeps round it. */
 export const MARK_H = 24;
 /** The room between two marks, and round a button: one that would stand nearer is hidden. */
-const MARK_GAP = 12;
+export const MARK_GAP = 12;
 
 /** A size on the steel, as the screen measured its ends. A mark with no `b` hangs on its one point. */
 export interface MarkAsk {

@@ -1,12 +1,15 @@
 'use client';
-import type { Read } from '@raylinea/domain';
-import { useCallback, useState } from 'react';
+import type { Coordinate, Read } from '@raylinea/domain';
+import { useCallback, useRef, useState } from 'react';
 
 /** The map under the pin as Site details holds it: its size, and how its live load stands. */
 export interface SiteMapHeld {
   readonly big: boolean;
   open(): void;
+  /** *Use this point*: the bigger map closes, and the pin stays where it was moved to. */
   close(): void;
+  /** Its way back: it closes, and the pin stands again where it stood as the map was opened. */
+  back(): void;
   /** The platform draws its live map: not after a load that failed, nor where it has none to draw. */
   readonly live: boolean;
   /** What the map's frame shows: the map (or its neutral grid), or that it did not load, with the retry. */
@@ -33,16 +36,27 @@ interface Load {
  * loaded or not. `showAgain` is for a move the form refused — the map rests where the person left
  * it, so it is told the pin once more.
  */
-export function useSiteMapLoad(): { readonly map: SiteMapHeld; showAgain(): void } {
+export function useSiteMapLoad(pin: { now(): Coordinate | null; put(point: Coordinate): void }): {
+  readonly map: SiteMapHeld;
+  showAgain(): void;
+} {
   const [big, setBig] = useState(false);
+  const openedAt = useRef<Coordinate | null>(null);
   const [load, setLoad] = useState<Load>({ state: 'live', attempt: 0, shown: 0 });
   const retry = () => setLoad((held) => ({ ...held, state: 'live', attempt: held.attempt + 1 }));
   const showAgain = useCallback(() => setLoad((held) => ({ ...held, shown: held.shown + 1 })), []);
   return {
     map: {
       big,
-      open: () => setBig(true),
+      open: () => {
+        openedAt.current = pin.now();
+        setBig(true);
+      },
       close: () => setBig(false),
+      back: () => {
+        if (openedAt.current !== null) pin.put(openedAt.current);
+        setBig(false);
+      },
       live: load.state === 'live',
       read:
         load.state === 'failed'

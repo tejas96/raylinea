@@ -32,6 +32,7 @@ export const CHECKING: SessionSnapshot = {
   chosenHome: null,
   setupPutOff: [],
   ended: null,
+  lost: null,
   unreachable: false,
   refusedPreferences: [],
 };
@@ -66,13 +67,17 @@ export function sessionAfter(current: SessionSnapshot, event: SessionEvent): Ses
  * A removal while signed in HOLDS the person, with its reason, so the shell can say what happened
  * (`S1.wrong.4`) instead of dropping them at a door that says nothing; they leave by signing out.
  * A removal found by the boot check has nobody to hold, so it goes to the door with the reason.
- * Every other loss opens the door. Once held or at the door, a later loss changes nothing — two
+ * Every other loss opens the door, and names who was inside: they come back to where they were. Once held or at the door, a later loss changes nothing — two
  * reads refused together report twice, and the second refresh can go out with a cookie the first
  * answer already cleared and come back `signed-out`.
  */
 function afterLoss(current: SessionSnapshot, loss: SessionLoss): SessionSnapshot {
   if (current.status === 'anonymous' || current.ended !== null) return current;
-  if (loss === 'signed-out') return SIGNED_OUT;
+  if (loss === 'signed-out') {
+    return current.user === null
+      ? SIGNED_OUT
+      : { ...SIGNED_OUT, lost: { userId: current.user.id } };
+  }
   if (current.status === 'authenticated') {
     return { ...current, ended: { tenantId: current.user?.tenant?.id ?? null } };
   }

@@ -128,7 +128,11 @@ const heldIf = (shown: boolean, held: SteelFootHeld): SteelFootHeld | null => (s
  * Whether a note is answered here: only the design's own steel is cut, or slid onto its ribs. A steel on
  * offer has no rows of it to change yet.
  */
-function answeredNow(set: SteelNoteAnswer | null, from: 'card' | 'more', cuts: boolean): boolean {
+function answeredNow(
+  set: SteelNoteAnswer | null,
+  from: Extract<StructureFoot, { kind: 'notes' }>['from'],
+  cuts: boolean,
+): boolean {
   if (set === 'split') return cuts;
   return set !== 'ribs' || from !== 'card';
 }

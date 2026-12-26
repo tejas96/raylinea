@@ -57,6 +57,7 @@ export type { PanelLook, PanelRowShown } from './panel-row-shown';
 export { type PanelSpot, panelSpotsOf } from './panel-spots';
 export type { AddMoves, AddView } from './panels-add-view';
 export type { PanelsDrawn, ScenePlate } from './panels-drawn';
+export { type PanelsLine, panelsLineOf } from './panels-line';
 export type { RowListed, RowsListed } from './panels-rows-view';
 export type {
   LengthOnSlider,
@@ -212,6 +213,7 @@ export {
 } from './sun-sky-view';
 export type { DesignRead, DesignScreen } from './use-design-screen';
 export { useDesignScreen } from './use-design-screen';
+export { useTurnGivenBack } from './use-edit-turn';
 export type {
   LeadDesignActFailure,
   LeadDesignsMoves,

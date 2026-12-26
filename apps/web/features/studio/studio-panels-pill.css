@@ -126,6 +126,11 @@
 }
 
 @media (width < 968px) {
+  /* The way on, at the end of the tools' row, over the others. */
+  .hg-studio-tools > :has(> .hg-panels-next) {
+    margin-inline-start: auto;
+  }
+
   .hg-panels-pill {
     gap: var(--sp-1);
     padding-inline-end: var(--sp-2);

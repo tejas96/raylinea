@@ -1,5 +1,4 @@
 import {
-  changeStepOf,
   type History,
   handFacesDrawn,
   historyRedone,
@@ -21,6 +20,7 @@ import {
   type UndoSlots,
   undoRedoIn,
   undoSlotsOf,
+  walkStepOf,
 } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { PanelsScreen } from './panels-screen-view';
@@ -262,7 +262,7 @@ export function historyStep(
   const [before, after] = undone
     ? [next.present, history.present]
     : [history.present, next.present];
-  const step = changeStepOf(before, after);
+  const step = walkStepOf(history, undone);
   // What a person changed in Result is in a list that may be closed: it is named there too.
   const seen = step === here && here !== 'result';
   return { next, change: studioChangeOf(before, after), step: seen ? null : step };
@@ -294,7 +294,7 @@ export function undoRedoMoves(args: {
       return;
     }
     const step = undone ? may.undoWaitsIn : may.redoWaitsIn;
-    if (step !== null) act({ kind: 'walk_waits', undone, step });
+    if (step !== null) act({ kind: 'walk_waits', undone, step, changes: at.past.length });
   };
   return {
     undo: () => {
@@ -316,8 +316,7 @@ export function undoRedoMoves(args: {
 }
 
 /**
- * Into another step: the Roof step's parts close and its job ends, so Undo there never takes the
- * Roof step's stopped drawing up again. `false` while a length or a height in hand keeps it.
+ * Into another step: the Roof step's parts close, and LiDAR goes off. `false` while a length or a height in hand keeps it.
  */
 export function roofStepLeft(input: {
   readonly keepLength: () => boolean;
@@ -327,7 +326,6 @@ export function roofStepLeft(input: {
   readonly lidarAct: (event: LidarEvent) => void;
 }): boolean {
   if (!input.keepLength() || !allClosed(input.panel, input.sheet)) return false;
-  input.act({ kind: 'step_left' });
   input.lidarAct({ kind: 'off' });
   return true;
 }

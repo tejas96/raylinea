@@ -4,6 +4,7 @@
  * bundles — the phone shows the studio in a web view. Its view model's types stay on `./react`.
  */
 
+export type { KeptFor } from './kept-change';
 export type { GroundOutline } from './site-layer';
 export {
   type DrawnOnPiece,

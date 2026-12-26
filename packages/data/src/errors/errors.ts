@@ -122,6 +122,14 @@ export function normalizeClientError(error: unknown): DataError {
   return new InvalidResponseError();
 }
 
+/**
+ * A read by its id alone that has nothing there for this reader: 404, or an id refused as no id at all — a
+ * link cut short or typed wrong. Never the network's failure, which a second try may heal.
+ */
+export function isGone(error: unknown): boolean {
+  return error instanceof ApiError && (error.status === 404 || error.code === 'VALIDATION_FAILED');
+}
+
 /** What the api answered to a write, as a screen's rule reads it; null when no answer came back. */
 export function answerOf(error: unknown): { status: number; code: string } | null {
   return error instanceof ApiError ? { status: error.status, code: error.code } : null;

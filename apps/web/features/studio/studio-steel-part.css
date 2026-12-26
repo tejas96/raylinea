@@ -116,7 +116,7 @@
   min-block-size: 0;
   /* The row the pinned switch cuts fades out, and the last one scrolls clear of the fade. */
   padding-block-end: var(--sp-4);
-  overflow-y: auto;
+  overflow: hidden auto;
   mask-image: linear-gradient(to bottom, var(--text-primary) calc(100% - var(--sp-4)), transparent);
 }
 

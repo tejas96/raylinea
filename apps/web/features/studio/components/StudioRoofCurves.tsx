@@ -85,6 +85,8 @@ export function StudioRoofCurves({
           {...holder}
           data-away={tools && !view.full ? pointText(roof.middle) : undefined}
           data-out={tools && !view.full ? LENGTH_OUT : undefined}
+          // A length read off the picture gives way on a small roof; a typed one, or the picked roof's, stays.
+          data-long={picked || !view.about ? undefined : view.metres}
         >
           <CurveLength {...{ view, index, studio, words, units }} />
         </span>

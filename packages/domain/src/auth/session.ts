@@ -18,9 +18,10 @@ import type { OtpVerifyOutcome } from './login-state';
 /**
  * What a device still holds for a user that has not reached the server: captured
  * work waiting to upload. The sign-in flow consults it before it lets a DIFFERENT user in, so
- * the person whose work would be lost is told first. V1 holds nothing on the device — no
- * capture feature has landed — so the default answers empty; the first task that holds a
- * capture implements this and the warning gains its count.
+ * the person whose work would be lost is told first. No capture feature has landed, so the
+ * default answers empty; the first task that holds a capture implements this and the warning
+ * gains its count. The studio's change a lost login turned away is held for its own person, and
+ * no switch takes it, so it is none of this.
  */
 export interface HeldWorkSummary {
   readonly count: number;
@@ -99,6 +100,14 @@ export interface EndedAccess {
   readonly tenantId: string | null;
 }
 
+/**
+ * A login that ended without this person pressing *Sign out* here: it ran out, or another tab or
+ * device ended it. The door says so, and what this device held for them waits for them alone.
+ */
+export interface LostLogin {
+  readonly userId: string;
+}
+
 export interface SessionSnapshot {
   status: SessionStatus;
   user: SessionUser | null;
@@ -121,6 +130,8 @@ export interface SessionSnapshot {
   setupPutOff: readonly OnboardingStep[];
   /** Set when the server removed this person's access: held while signed in, else at the door. */
   ended: EndedAccess | null;
+  /** Set at the door while the login that was open here was lost, not left; the next sign-in clears it. */
+  lost: LostLogin | null;
   /**
    * The boot check failed for anything but a lost session (a session ends only by its
    * own rules): still `checking`, the cookie untouched, until a retry answers.

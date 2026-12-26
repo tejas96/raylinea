@@ -32,6 +32,7 @@ type SteelStudio = Pick<
   | 'units'
   | 'numberEntry'
   | 'canUndo'
+  | 'canRedo'
   | 'panels'
   | 'result'
 >;
@@ -64,7 +65,7 @@ export function StudioSteelFoot({
   if (!steel.here || held === null) return null;
   const facts = { studio, words, footRef };
   // The card and the weather stand in the bar's place on a phone, so Undo stands at their foot too.
-  const undo = footUndoOf(studio, words.undo, phone && steel.editable);
+  const undo = footUndoOf(studio, words, phone && steel.editable);
   switch (held.kind) {
     case 'card':
       return (

@@ -5,6 +5,11 @@
   gap: var(--sp-5);
 }
 
+/* The studio opens with no sidebar beside it: what it says before the design is there stands in the middle. */
+:not(.hg-shell *).hg-studio-page {
+  margin-inline: auto;
+}
+
 /* The form's bar stands above what the shell floats at the page's foot (`shell.css`). */
 .hg-studio-page {
   --hg-site-bar-bottom: var(--hg-shell-foot-clear);

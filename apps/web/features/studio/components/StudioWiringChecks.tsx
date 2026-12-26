@@ -196,7 +196,7 @@ export function StudioWiringEarth({
   const { moves, editable } = studio.wiring;
   const said = words.wiring.place.earth;
   const title = said.title(pits, say.metres(allM));
-  const undo = footUndoOf(studio, words.undo, phone && editable && studio.canUndo);
+  const undo = footUndoOf(studio, words, phone && editable);
   return (
     <section
       ref={footRef}

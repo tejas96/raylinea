@@ -42,6 +42,8 @@ interface RoofStepViewFacts {
   readonly shown: StudioDocument | null;
   readonly document: StudioDocument | null;
   readonly facts: RoofFacts;
+  /** How many changes the design holds: what Undo said goes with the next one. */
+  readonly changes: number;
   readonly startHeightM: number;
   readonly picked: boolean;
   readonly helpersRefused: boolean;
@@ -90,18 +92,19 @@ function roundOfferIn(step: RoofStepState, document: StudioDocument | null): num
 /** The step with what it said last read against the design as it stands now. */
 function stepSaidNow(
   step: RoofStepState,
-  document: StudioDocument | null,
-  facts: RoofFacts,
+  { document, facts, changes }: Pick<RoofStepViewFacts, 'document' | 'facts' | 'changes'>,
 ): RoofStepState {
   if (step.kind !== 'idle' || document === null) return step;
-  const said = roofSaidNow(step.said, document, facts);
+  const { said: last } = step;
+  const past = last !== null && 'changes' in last && last.changes !== changes;
+  const said = past ? null : roofSaidNow(last, document, facts);
   return said === step.said ? step : { ...step, said };
 }
 
 /** The roof step's view, built from what it is built from alone: the same facts, the same view. */
 export function roofStepViewOf(at: RoofStepViewFacts): Omit<RoofStepView, keyof ShownParts> {
   const { shown, document, startHeightM, picked, helpersRefused } = at;
-  const roofStep = stepSaidNow(at.roofStep, document, at.facts);
+  const roofStep = stepSaidNow(at.roofStep, at);
   const { noPicture, units, sizing, numberEntry } = at;
   return {
     roofStep,

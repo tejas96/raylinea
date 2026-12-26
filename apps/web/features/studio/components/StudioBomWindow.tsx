@@ -8,7 +8,8 @@ import { useBomFigures } from '../hooks/use-bom-figures';
 import { StudioBomAdd } from './StudioBomAdd';
 import { StudioBomCard } from './StudioBomCard';
 import { BomGroupList, BomGroupRows } from './StudioBomGroup';
-import { type BomTools, BomToolsAt } from './StudioBomTools';
+import { BomToolsAt } from './StudioBomTools';
+import type { FootUndo } from './StudioFootUndo';
 import { ResultBomNote } from './StudioResultNote';
 import { Working } from './StudioSteelTile';
 
@@ -112,7 +113,7 @@ export function StudioBomWindow({
   list: BomShown;
   moves: ResultScreen['moves'];
   acts: BomMoves;
-  tools: BomTools | null;
+  tools: FootUndo | null;
   words: StudioCanvasWords;
   units: MeasurementSystem;
   phone: boolean;

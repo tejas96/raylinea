@@ -1,4 +1,5 @@
 'use client';
+import { panelsLineOf } from '@raylinea/data/react';
 import type { FocusParts, StudioView, ZoomEnds } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, ShellGlyph } from '@raylinea/ui';
@@ -9,6 +10,7 @@ import { useFocusBack } from '../hooks/use-focus-back';
 import { MagnetSwitch } from './StudioBarPills';
 import { LidarButton } from './StudioLidar';
 import { StudioObjectsTools } from './StudioObjectsTools';
+import { PanelsPhoneNext } from './StudioPanelsPill';
 import { StudioPanelsColumn, StudioPanelsTools } from './StudioPanelsTools';
 import { StudioPencil } from './StudioPencil';
 import { StudioRoofsButton } from './StudioRoofsButton';
@@ -21,6 +23,23 @@ function magnetShown(part: FocusParts['magnet'], studio: ToolsStudio): boolean {
   if (part === 'shown') return true;
   return part === 'picked' && studio.roofPicked;
 }
+
+/** On a phone the Panels step's way on stands with the step's own tools, for an editor. */
+const nextShown = ({
+  parts,
+  studio,
+  editable,
+  phone,
+}: Pick<
+  Parameters<typeof StudioStepTools>[0],
+  'parts' | 'studio' | 'editable' | 'phone'
+>): boolean =>
+  phone &&
+  editable &&
+  parts.measure === 'shown' &&
+  !studio.measure.on &&
+  studio.panels.here &&
+  panelsLineOf(studio.panels, editable) === 'total';
 
 /**
  * The Sun tool's place in the row: the panels' own one's in the Panels step, once the top view has that
@@ -46,7 +65,8 @@ function sunPlaced(
  * before; a tool coming moves only the ones after it. In 3D the Sun tool (in LiDAR's column on a phone)
  * stands where the switch stood, so no other tool comes under a finger that just pressed it; in the Panels
  * step, whose own Sun tool the top view has, it takes that one's place. Undo and Redo keep the place they
- * took (`useUndoSlots`), dim while they cannot act; in the Panels step from the start.
+ * took (`useUndoSlots`), dim while they cannot act; in the Panels step from the start. On a phone that
+ * step's way on ends the row (`PanelsPhoneNext`).
  */
 export const StudioToolRail = memo(function StudioToolRail({
   studio,
@@ -294,6 +314,9 @@ export const StudioToolRail = memo(function StudioToolRail({
           </span>
         </Shown>
         {sun.last}
+        <Shown when={nextShown({ parts, studio, editable, phone })}>
+          <PanelsPhoneNext studio={studio} words={words} />
+        </Shown>
       </div>
       {zoomTools}
     </>

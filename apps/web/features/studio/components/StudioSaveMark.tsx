@@ -118,7 +118,7 @@ export function StudioSaveMark({
   if (editing.kind === 'editor' && mark.tone === 'warning') {
     items.push({
       key: 'leave',
-      label: words.back,
+      label: words.leave,
       icon: <ShellGlyph name="chevron-left" size="sm" tone="current" />,
       onSelect: onLeave,
     });

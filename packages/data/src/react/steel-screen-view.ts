@@ -205,12 +205,14 @@ export interface SteelScreen {
   readonly bar: SteelBarView | null;
   /** More, with the notes of the design's own steel; `null` while it is closed. */
   readonly more: { readonly notes: number; readonly coming: boolean } | null;
-  /** The notes, opened from the card or from More; `null` while closed. */
+  /** The notes, opened from the card, from More or from the Result step's note; `null` while closed. */
   readonly notes: SteelNotesShown | null;
   /** The one line said while there is no steel to show; `null` with none. */
   readonly said: SteelSaid | null;
   /** What waits for a person's look: the amber dot in the step list. */
   readonly toCheck: number;
+  /** Those of them that the list of notes names. */
+  readonly notesToLook: number;
   /** The reader may change the design: a reader who may not sees the steel alone. */
   readonly editable: boolean;
   /** The bar's places, in their order. */

@@ -1,7 +1,7 @@
 import type { MemberRef, SavedDocument } from '@raylinea/contracts';
 import type { StudioDocument } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
-import { DataError, isUnanswered } from '../errors/errors';
+import { DataError, isUnanswered, UnauthorizedError } from '../errors/errors';
 import { DesignActRefusedError, DocumentConflictError } from '../studio/studio-repository';
 
 /**
@@ -25,18 +25,26 @@ interface QueueWiring {
   /** Sends one save, made by `opening` — this studio opening's own random id. */
   send(baseVersion: number, document: StudioDocument, opening: string): Promise<SavedDocument>;
   online(): boolean;
+  /** The login ended, or may have: this newest change, not saved yet, is held on the device. */
+  hold(baseVersion: number, document: StudioDocument, opening: string): void;
+  /** The change held is saved after all, or was answered another way: it is held no more. */
+  release(): void;
   changed(state: StudioSaveState): void;
 }
 
 /**
  * The design's one save queue: each change is saved the moment it is made, one save at a time,
- * the newest document winning over any still waiting. Nothing is kept on the device (`F4`): a
- * change that could not go waits in memory and goes when the connection returns.
+ * the newest document winning over any still waiting. Nothing is kept on the device but the one change a
+ * lost login turned away (`useLostChange`): a change that could not go waits in memory and goes when
+ * the connection returns.
  */
 export class StudioSaveQueue {
   private version = 0;
   private waiting: StudioDocument | null = null;
-  private sending = false;
+  /** The change on its way; `null` while none is. */
+  private out: StudioDocument | null = null;
+  /** The login is in doubt: the newest change not saved yet is held on the device until one is saved. */
+  private held = false;
   private stopped = false;
   /** This opening of the studio: the api names it when a save that came first was its own. */
   private readonly opening = aKey();
@@ -53,9 +61,31 @@ export class StudioSaveQueue {
     this.changed({ kind: 'saved' });
   }
 
+  /** Whether this version is the one this opening's own saves made: a read of it says nothing new. */
+  madeVersion(version: number): boolean {
+    return !this.stopped && version === this.version;
+  }
+
   /** Whether a change still waits to be saved. */
   get unsaved(): boolean {
-    return !this.stopped && (this.waiting !== null || this.sending);
+    return !this.stopped && (this.waiting !== null || this.out !== null);
+  }
+
+  /**
+   * The page asks whether its login still stands, and may be closed before the answer: the newest change not
+   * saved yet is held until it is, and so is one made while the page still waits.
+   */
+  holdUnsaved(): void {
+    if (this.stopped) return;
+    this.held = true;
+    const newest = this.waiting ?? this.out;
+    if (newest !== null) this.wiring.hold(this.version, newest, this.opening);
+  }
+
+  private release(): void {
+    if (!this.held) return;
+    this.held = false;
+    this.wiring.release();
   }
 
   /** Resolves once nothing waits or is out — at once when nothing does. */
@@ -85,27 +115,32 @@ export class StudioSaveQueue {
   put(document: StudioDocument): void {
     if (this.stopped) return;
     this.waiting = document;
+    if (this.held) this.holdUnsaved();
     void this.flush();
   }
 
   async flush(): Promise<void> {
-    if (this.sending || this.stopped || this.waiting === null) return;
+    if (this.out !== null || this.stopped || this.waiting === null) return;
     if (!this.wiring.online()) {
       this.changed({ kind: 'offline' });
       return;
     }
     const document = this.waiting;
     this.waiting = null;
-    this.sending = true;
+    this.out = document;
     this.changed({ kind: 'saving' });
     try {
       const saved = await this.wiring.send(this.version, document, this.opening);
       this.version = saved.version;
-      this.sending = false;
-      if (this.waiting === null) this.changed({ kind: 'saved' });
-      else void this.flush();
+      this.out = null;
+      if (this.waiting !== null) {
+        void this.flush();
+        return;
+      }
+      this.release();
+      this.changed({ kind: 'saved' });
     } catch (error) {
-      this.sending = false;
+      this.out = null;
       this.failed(error, document);
     }
   }
@@ -123,6 +158,7 @@ export class StudioSaveQueue {
       }
       this.stopped = true;
       this.waiting = null;
+      this.release();
       this.changed(
         conflict.kind === 'saved-first'
           ? { kind: 'saved-first', savedBy: conflict.savedBy, savedAt: conflict.savedAt }
@@ -133,6 +169,7 @@ export class StudioSaveQueue {
     if (error instanceof DesignActRefusedError) {
       this.stopped = true;
       this.waiting = null;
+      this.release();
       this.changed({ kind: 'closed' });
       return;
     }
@@ -146,7 +183,12 @@ export class StudioSaveQueue {
       this.changed({ kind: 'failed' });
       return;
     }
-    // Refused outright — the right to edit or to see the design is gone: no retry can land.
+    if (error instanceof UnauthorizedError) {
+      this.waiting ??= document;
+      this.holdUnsaved();
+    } else this.release();
+    // Refused outright — the login ended, or the right to edit or to see the design is gone: no
+    // retry can land.
     this.stopped = true;
     this.waiting = null;
     this.changed({ kind: 'refused' });

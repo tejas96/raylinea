@@ -41,6 +41,7 @@ type T = Translator['t'];
 
 const CANVAS = {
   back: /*i18n*/ { id: 'Back' },
+  leave: /*i18n*/ { id: 'Leave the design' },
   saved: /*i18n*/ { id: 'Saved' },
   saving: /*i18n*/ { id: 'Saving' },
   offline: /*i18n*/ { id: 'No connection · not saved' },
@@ -55,6 +56,12 @@ const CANVAS = {
   savedFirst: /*i18n*/ { id: '{name} saved at {time}. Your change is not saved.' },
   savedFirstUnknown: /*i18n*/ { id: 'Someone else saved at {time}. Your change is not saved.' },
   openTheirs: /*i18n*/ { id: 'Open theirs' },
+  lostChange: /*i18n*/ { id: 'You were signed out. Your last change was not saved.' },
+  lostChangeWaits: /*i18n*/ {
+    id: 'Your last change was not saved. To use it, first undo your new changes.',
+  },
+  useIt: /*i18n*/ { id: 'Use it' },
+  leaveIt: /*i18n*/ { id: 'Leave it' },
   closed: /*i18n*/ { id: 'This lead is closed. Changes are not saved.' },
   opening: /*i18n*/ { id: 'Opening the studio' },
 
@@ -137,6 +144,8 @@ export function studioCanvasWords(t: T) {
     designName: (siteName: string | null, ordinal: number): TranslatedText =>
       siteName === null ? designPageWords(t).named(ordinal) : shownAsSent(siteName),
     back: t(CANVAS.back),
+    /** Out of the studio, to the lead or the list the design was opened from. */
+    leave: t(CANVAS.leave),
     saved: t(CANVAS.saved),
     saving: t(CANVAS.saving),
     offline: t(CANVAS.offline),
@@ -153,6 +162,10 @@ export function studioCanvasWords(t: T) {
         ? t(CANVAS.savedFirstUnknown, { time })
         : t(CANVAS.savedFirst, { name, time }),
     openTheirs: t(CANVAS.openTheirs),
+    lostChange: t(CANVAS.lostChange),
+    lostChangeWaits: t(CANVAS.lostChangeWaits),
+    useIt: t(CANVAS.useIt),
+    leaveIt: t(CANVAS.leaveIt),
     closed: t(CANVAS.closed),
     opening: t(CANVAS.opening),
     steps: t(CANVAS.steps),
