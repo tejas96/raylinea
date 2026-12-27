@@ -9,7 +9,7 @@ import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
 /** What the lists of the step are read from. */
 interface ListFrom {
   readonly works: WiringWorks;
-  readonly facts: WiringFacts;
+  readonly facts: Pick<WiringFacts, 'saltKm' | 'supply' | 'airOurs' | 'rules'>;
   readonly editable: boolean;
   /** The wiring that stands is on the screen, and not an offer. */
   readonly stands: boolean;

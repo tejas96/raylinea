@@ -6,6 +6,7 @@ import { BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { DesignFigures } from './StudioResultFigures';
 import { ResultFirstNote } from './StudioResultNote';
+import { ResultSignsLine } from './StudioResultSigns';
 
 interface BarFacts {
   readonly studio: Pick<
@@ -73,22 +74,34 @@ function NoPanels({ studio, words, phone }: BarFacts) {
  */
 export function StudioResultBar(facts: BarFacts) {
   const { studio, words, phone } = facts;
-  const { size, note, moves } = studio.result;
+  const { size, note, moves, approval } = studio.result;
+  const { said, calls, moves: signs } = approval;
+  // A design sent back, or changed since it was signed, is said before all else; what a step still wants, before
+  // how its signs stand.
+  const before = said?.kind === 'returned' || said?.kind === 'outdated';
+  const first = note === null || before ? said : null;
   if (size.panels === 0) return <NoPanels {...facts} />;
   return (
     <span className="hg-result">
       {phone ? <PhoneTools {...{ studio, words }} /> : null}
       <span className="hg-studio-glass hg-result-card">
-        {note === null ? null : (
+        {first !== null ? (
+          <ResultSignsLine {...{ said: first, words }} onOpen={signs.openSaid} />
+        ) : note === null ? null : (
           <ResultFirstNote {...{ note, words, moves }} units={studio.units} />
         )}
         <span className="hg-result-row">
           <DesignFigures size={size} words={words} />
           <span className="hg-result-acts">
             {phone ? null : <ShowCustomer {...{ studio, words }} />}
-            <Button variant="primary" size="md" onClick={moves.openBom}>
+            <Button variant={calls ? 'secondary' : 'primary'} size="md" onClick={moves.openBom}>
               {words.bom.title}
             </Button>
+            {calls ? (
+              <Button variant="primary" size="md" onClick={() => signs.open()}>
+                {words.approval.checkAndSign}
+              </Button>
+            ) : null}
           </span>
         </span>
       </span>

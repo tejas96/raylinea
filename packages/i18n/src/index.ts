@@ -101,6 +101,7 @@ export * from './copy/data-table';
 export * from './copy/date-picker';
 export * from './copy/date-set';
 export * from './copy/derivation';
+export * from './copy/design-notices';
 export * from './copy/detail-panel';
 export { disclosureLead, disclosureLine } from './copy/disclosure';
 export { BASIS_LINE_WORD } from './copy/document-basis';

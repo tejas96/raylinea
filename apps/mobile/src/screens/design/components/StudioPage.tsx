@@ -14,6 +14,7 @@ import { StudioWebView } from './StudioWebView';
 export function StudioPage({
   designId,
   savedAt,
+  asked,
   onLeave,
   onSite,
   onUnsent,
@@ -22,6 +23,8 @@ export function StudioPage({
   designId: string;
   /** When Site details last saved a change: the studio opens again on the saved site. */
   savedAt: number | undefined;
+  /** The step a notice opens the design on; each notice is an ask of its own. */
+  asked: { readonly step?: string };
   onLeave: () => void;
   onSite: () => void;
   onUnsent: (unsent: boolean) => void;
@@ -42,6 +45,7 @@ export function StudioPage({
       <StudioWebView
         designId={designId}
         savedAt={savedAt}
+        asked={asked}
         onLeave={onLeave}
         onSite={onSite}
         onUnderBars={setUnderBars}

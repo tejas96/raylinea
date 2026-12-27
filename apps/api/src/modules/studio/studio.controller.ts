@@ -22,7 +22,7 @@ const PRICES = { capability: 'onboarding.manage_catalog' } as const;
 
 /**
  * Designs, their documents and their own pictures. Reading is every member's, on the leads their presets
- * reach; who prices or buys also opens any one design. Making and changing one is the create-and-edit
+ * reach; who prices or buys also opens any one design, and who is asked to sign one opens that one. Making and changing one is the create-and-edit
  * grant's, on a lead in their reach. In the billing matrix every write is the studio's own row, which pauses
  * with the plan; reading never pauses.
  */

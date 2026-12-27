@@ -175,12 +175,18 @@ function putHeading(
   const kw = formatWithUnit(formats, paper.kw, 'kW');
   const title = sheet.addRow([words.title(paper), words.projectOf(paper.project, kw), paper.site]);
   title.font = { bold: true };
+  const dayOf = (day: string) => formatDate(formats, day, PAPER_LANGUAGE);
+  const signs = words.signed(paper, dayOf);
   const made = sheet.addRow([
     words.issued(paper),
-    words.madeOn(paper.madeBy, formatDate(formats, paper.day, PAPER_LANGUAGE)),
-    words.notSigned,
+    words.madeOn(paper.madeBy, dayOf(paper.day)),
+    signs.map(({ text }) => text).join('\n'),
   ]);
-  made.getCell(SIGN_COLUMN).font = { bold: true, color: { argb: NOT_SIGNED_INK } };
+  const signed = made.getCell(SIGN_COLUMN);
+  signed.font = signs.every(({ counts }) => counts)
+    ? { bold: true }
+    : { bold: true, color: { argb: NOT_SIGNED_INK } };
+  if (signs.length > 1) made.alignment = { vertical: 'top', wrapText: true };
   sheet.addRow([words.basis(paper.money !== null)]);
 }
 

@@ -26,6 +26,8 @@ interface ServiceAccount {
 
 /** FCM's own words for a token that will never work again. */
 const DEAD_TOKEN_CODES = new Set(['UNREGISTERED', 'INVALID_ARGUMENT']);
+/** A person waits for the act that sends it; one that is late goes out with the drain. */
+const SEND_TIMEOUT_MS = 5_000;
 const MESSAGING_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
 
 @Injectable()
@@ -70,6 +72,7 @@ export class FcmPushDelivery implements PushDelivery {
           'content-type': 'application/json',
         },
         body: JSON.stringify(this.envelope(message, token)),
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       });
       if (response.ok) continue;
       const failure = (await response.json().catch(() => ({}))) as {

@@ -2,6 +2,7 @@
 import { type EngineerLooked, roofsTopM, type StudioScreen } from '@raylinea/data/react';
 import { useState } from 'react';
 import type { GroundBox } from '../components/camera-poses';
+import { boxRound } from '../components/wiring-framing';
 import type { SteelSplitFrame } from './use-steel-split-frame';
 
 interface Held {
@@ -10,20 +11,8 @@ interface Held {
 }
 
 /** A box round ground points, each grown by `reachM`; `null` with none. */
-function boxOf(
-  points: readonly { readonly east: number; readonly north: number }[],
-  reachM: number,
-): GroundBox | null {
-  if (points.length === 0) return null;
-  const easts = points.map((at) => at.east);
-  const norths = points.map((at) => at.north);
-  return {
-    west: Math.min(...easts) - reachM,
-    east: Math.max(...easts) + reachM,
-    south: Math.min(...norths) - reachM,
-    north: Math.max(...norths) + reachM,
-  };
-}
+const boxOf = (points: Parameters<typeof boxRound>[0], reachM: number): GroundBox | null =>
+  points.length === 0 ? null : boxRound(points, reachM);
 
 /** The place a line of the engineer's list names: its rows' panels, its walkway, or every roof. */
 function frameOf(studio: StudioScreen, looked: EngineerLooked): SteelSplitFrame | null {

@@ -241,7 +241,7 @@ export interface SteelScreen {
   readonly follow: SteelFollowScreen;
   /** The company's own frames, while their sheet is open. */
   readonly frames: FramesScreen | null;
-  /** The engineer's list, while it is open. */
+  /** The engineer's list, while it is open, or while a person who may sign is in the Result step. */
   readonly engineer: EngineerScreen | null;
   /** Rows whose steel changed by itself while the step was away: their numbers flash once. */
   readonly flash: SteelFlash | null;

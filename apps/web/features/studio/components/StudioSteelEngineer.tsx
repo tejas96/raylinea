@@ -13,6 +13,7 @@ import { StudioSteelEngineerFaults } from './StudioSteelEngineerFaults';
 import { EngineerGroup, EngineerLine, EngineerNotes, lookOf } from './StudioSteelEngineerLines';
 import { EngineerPlace } from './StudioSteelEngineerPlace';
 import { EngineerWalks } from './StudioSteelEngineerWalks';
+import { engineerStartsSaid } from './steel-engineer-said';
 import { frameNameOf } from './steel-frame-name';
 import { speed } from './weather-units';
 
@@ -51,7 +52,7 @@ function limitFigure(
 }
 
 /** The weight on the roof; before the steel is made it says the weight waits for it. */
-function EngineerWeight({
+export function EngineerWeight({
   engineer,
   words,
 }: {
@@ -87,17 +88,14 @@ function EngineerWeight({
   );
 }
 
-export function StudioSteelEngineer({
-  engineer,
-  words,
-  units,
-  footRef,
-}: {
-  engineer: EngineerScreen;
-  words: StudioCanvasWords;
-  units: MeasurementSystem;
-  footRef: Ref<HTMLElement> | null;
-}) {
+interface EngineerFacts {
+  readonly engineer: EngineerScreen;
+  readonly words: StudioCanvasWords;
+  readonly units: MeasurementSystem;
+}
+
+/** Each frame in use, with the limits its source names and where they are from. */
+export function EngineerFrames({ engineer, words, units }: EngineerFacts) {
   const format = useFormat();
   const said = words.steel.follow.engineer;
   const { list } = engineer;
@@ -106,7 +104,31 @@ export function StudioSteelEngineer({
       const value = limitFigure(frame, key, words, format, units);
       return value === null ? [] : [{ name: words.steel.follow.frames.limit(key), value }];
     });
-  const starts = list.starts.length + (list.torqueNm === null ? 0 : 1);
+  return (
+    <EngineerGroup head={said.group.frames}>
+      {list.frames.map((frame) => (
+        <EngineerLine
+          key={frame.id}
+          glyph="frame-side"
+          fact={said.frame(frameNameOf(frame, words), frame.rows)}
+          more={said.limits(limitsOf(frame))}
+          from={said.frameFrom(frame, list.code)}
+          tag={frame.own === null ? null : said.company}
+          onLook={lookOf(engineer, { kind: 'frame', id: frame.id })}
+        />
+      ))}
+    </EngineerGroup>
+  );
+}
+
+export function StudioSteelEngineer({
+  engineer,
+  words,
+  units,
+  footRef,
+}: EngineerFacts & { footRef: Ref<HTMLElement> | null }) {
+  const said = words.steel.follow.engineer;
+  const { list } = engineer;
   return (
     <section
       ref={footRef}
@@ -126,26 +148,12 @@ export function StudioSteelEngineer({
         </div>
         <div className="hg-steel-engineer-body">
           <StudioSteelEngineerFaults engineer={engineer} words={words} units={units} />
-          <EngineerGroup head={said.group.frames}>
-            {list.frames.map((frame) => (
-              <EngineerLine
-                key={frame.id}
-                glyph="frame-side"
-                fact={said.frame(frameNameOf(frame, words), frame.rows)}
-                more={said.limits(limitsOf(frame))}
-                from={said.frameFrom(frame, list.code)}
-                tag={frame.own === null ? null : said.company}
-                onLook={lookOf(engineer, { kind: 'frame', id: frame.id })}
-              />
-            ))}
-          </EngineerGroup>
-          {starts === 0 ? null : (
+          <EngineerFrames engineer={engineer} words={words} units={units} />
+          {list.starts.length === 0 && list.torqueNm === null ? null : (
             <EngineerGroup head={said.group.starts}>
               <EngineerLine
                 glyph="info"
-                fact={said.starts(starts)}
-                more={said.startsNamed(list.starts, list.torqueNm)}
-                from={said.startsFrom}
+                {...engineerStartsSaid(list.starts, list.torqueNm, words)}
                 onLook={lookOf(engineer)}
               />
             </EngineerGroup>

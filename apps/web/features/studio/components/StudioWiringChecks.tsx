@@ -1,58 +1,16 @@
 'use client';
 import type { ChecksView } from '@raylinea/data/react';
-import type { EarthWork, WiringCheck } from '@raylinea/domain';
+import type { EarthWork } from '@raylinea/domain';
 import { Button, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { WiringCard, WiringChoices, type WiringFacts, WiringFailed } from './StudioWiringCard';
 import { WiringNote, WiringRow } from './StudioWiringParts';
+import { checkGlyph } from './wiring-check-glyph';
 
-/** What each check is about. */
-const CHECK_GLYPH: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
-  cold: 'snowflake',
-  volts: 'bolt',
-  input: 'inverter',
-  small: 'inverter',
-  parts: 'box',
-  fuse: 'bolt',
-  dc_cable: 'cable',
-  surge_dc: 'bolt',
-  surge_ac: 'bolt',
-  dc_box: 'box',
-  dc_switch: 'box',
-  dc_inside: 'house',
-  breaker: 'box',
-  ac_cable: 'cable',
-  ac_switch: 'box',
-  leak: 'bolt',
-  export: 'meter',
-  solar_meter: 'meter',
-  lock_switch: 'box',
-  relay: 'box',
-  earth: 'pin',
-  breaker_strength: 'info',
-  joins: 'meter',
-  panel_bars: 'box',
-  diesel: 'info',
-  inside_metres: 'house',
-  salt: 'info',
-  no_load: 'info',
-  no_meter: 'meter',
-  combiners: 'box',
-  hot_cable: 'sun',
-  battery_cable: 'battery',
-  battery_place: 'battery',
-  battery_apart: 'battery',
-  cloudy: 'battery',
-  phases: 'meter',
-  no_rule: 'info',
-  panel_guess: 'info',
-  bridge: 'cable',
-  ground: 'info',
-};
-
-const lead = (glyph: ShellGlyphName): ReactNode => (
+/** The glyph at the start of a check's row. */
+export const lead = (glyph: ShellGlyphName): ReactNode => (
   <span className="hg-wiring-row-glyph">
     <ShellGlyph name={glyph} size="md" tone="current" />
   </span>
@@ -95,7 +53,7 @@ function Checks({ checks, facts }: Pick<ChecksFacts, 'checks' | 'facts'>) {
       <WiringRow
         // biome-ignore lint/suspicious/noArrayIndexKey: two checks of one kind differ only by their place in the list
         key={`${check.kind}:${i}`}
-        lead={lead(CHECK_GLYPH[check.kind])}
+        lead={lead(checkGlyph(check.kind))}
         title={title}
         line={line}
         tone={tone}

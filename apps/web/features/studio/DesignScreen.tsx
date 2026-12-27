@@ -20,7 +20,7 @@ import { StudioCanvas } from './components/StudioCanvas';
 import { StudioMoving } from './components/StudioMoving';
 import { livesIn3d, SITE_DETAILS_WIDE_FROM } from './constants';
 import { usePageGone } from './hooks/use-page-gone';
-import { usePhoneBack, usePhoneSwipe } from './hooks/use-phone-back';
+import { usePhoneBack, usePhoneStep, usePhoneSwipe } from './hooks/use-phone-back';
 import { useFilesLeave } from './hooks/use-phone-files';
 import { usePhoneInsets } from './hooks/use-phone-insets';
 import { StudioPageHead } from './StudioPageHead';
@@ -111,22 +111,28 @@ import './studio-road-size.css';
 import './studio-road-sun.css';
 import './studio-result.css';
 import './studio-bom.css';
+import './studio-approval.css';
+import './studio-approval-signs.css';
 import './studio-bom-list.css';
 import './studio-bom-card.css';
 import './studio-bom-money.css';
 import './studio-bom-papers.css';
 import './studio-customer.css';
 
+interface Props {
+  readonly designId: string;
+  /** The Proposals page opened it: the way back returns there. */
+  readonly fromProposals?: boolean;
+  /** The step its address asks for. */
+  readonly asked?: string | null;
+}
+
 /**
  * One design's own page: the studio. It opens on the site in the flat
  * top view on its picture, with the pin; a design whose site has no place yet asks for Site details first.
  * Inside the phone app's web view the way back hands the person back to the phone.
  */
-export function DesignScreen(props: {
-  designId: string;
-  /** The Proposals page opened it: the way back returns there. */
-  fromProposals?: boolean;
-}) {
+export function DesignScreen(props: Props) {
   // Each drawn roof is read on the height map in a Web Worker. Keyed by the
   // design: another design opened in place starts with none of this one's state.
   return (
@@ -136,13 +142,7 @@ export function DesignScreen(props: {
   );
 }
 
-function DesignStudio({
-  designId,
-  fromProposals = false,
-}: {
-  designId: string;
-  fromProposals?: boolean;
-}) {
+function DesignStudio({ designId, fromProposals = false, asked = null }: Props) {
   const t = useTranslate();
   // The same words while the language stays: a part kept from rendering by its props is not
   // drawn again for words that did not change.
@@ -151,7 +151,7 @@ function DesignStudio({
   const format = useFormat();
   // Back from Site details the design opens on the step they were opened from.
   const [leftAt] = useState(() => keptStep.read(designId));
-  const studio = useStudioScreen(designId, format.pack, { keeper: keptChange, leftAt });
+  const studio = useStudioScreen(designId, format.pack, { keeper: keptChange, leftAt, asked });
   // On the phone the page still stands behind Site details: the step held goes once another is in hand.
   // biome-ignore lint/correctness/useExhaustiveDependencies: the step is what it runs for
   useEffect(() => keptStep.drop(), [studio.step]);
@@ -196,6 +196,12 @@ function DesignStudio({
   const { result } = studio;
   usePhoneSwipe(studio.unsent || result.footOpen, () => {
     if (!result.moves.back()) back();
+  });
+  // A notice of this design, opened over it: its step, and the signs as they stand now.
+  usePhoneStep((step) => {
+    const place = studio.rail.find((each) => each.step === step);
+    if (place?.lock === null && place.opens !== null) studio.moves.toStep(place.opens);
+    result.approval.moves.readAgain();
   });
   // The way back and to Site details, made once: the canvas's parts keep them across renders.
   const ways = useStableMoves({

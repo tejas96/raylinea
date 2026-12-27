@@ -1,5 +1,6 @@
 import { DOOR_SEGMENT } from '../shell/doors';
 import { SETTINGS_SEGMENT } from '../shell/settings-rows';
+import { designResultAddress } from '../studio/steps';
 import type { SubjectKind } from '../subject/kinds';
 
 /**
@@ -24,6 +25,8 @@ const SUBJECT_ADDRESS: Partial<Record<SubjectKind, (ref: string | undefined) => 
   lead_import: (ref) => (ref === undefined ? null : `leads/import?job=${ref}`),
   /** A proposal notice — opened, accepted, declined — opens that proposal. */
   proposal: (ref) => (ref === undefined ? null : `${DOOR_SEGMENT.proposals}/${ref}`),
+  /** A design notice — asked to sign, sent back — opens that design where its signs stand. */
+  design: (ref) => (ref === undefined ? null : designResultAddress(ref)),
   /** A project notice opens that project — out of reach, it lands honestly. */
   project: (ref) => (ref === undefined ? null : `projects/${ref}`),
 };

@@ -9,7 +9,7 @@ import type { WalkHandlesFeed } from './StudioSteelWalkways';
 import type { SceneScreen } from './scene-screen';
 import { type SteelInScene, useSteelInScene } from './steel-in-scene';
 import type { SteelMarksHandle } from './steel-marks-tap';
-import type { WiringMarksHandle } from './wiring-marks-handle';
+import { type WiringMarksHandle, wiringMarksStand } from './wiring-marks-handle';
 
 /**
  * The Panels step as the scene takes it: what it draws, and what the marks round a row say and do; the
@@ -37,6 +37,7 @@ export interface PanelsInScene {
   /** The strings, the cables and the inverters, and their marks, which hear each frame. */
   readonly wiring: {
     readonly drawn: WiringDrawn;
+    readonly marked: boolean;
     readonly handle: RefObject<WiringMarksHandle | null>;
     readonly screen: SceneScreen;
   };
@@ -70,9 +71,10 @@ export function usePanelsInScene(
   const walks = useRef<WalkHandlesFeed>(null);
   const wires = useRef<WiringMarksHandle>(null);
   const { wiringDrawn } = studio;
+  const marked = wiringMarksStand(studio);
   const wiring = useMemo(
-    () => ({ drawn: wiringDrawn, handle: wires, screen }),
-    [wiringDrawn, screen],
+    () => ({ drawn: wiringDrawn, marked, handle: wires, screen }),
+    [wiringDrawn, marked, screen],
   );
   return useMemo(
     () => ({ drawn, steel, marks, sizes, views, walks, wiring }),

@@ -17,7 +17,7 @@ type T = Translator['t'];
 const HEAD = {
   title: /*i18n*/ { id: 'Checks' },
   line: /*i18n*/ { id: 'Each number, and where it is from' },
-  foot: /*i18n*/ { id: 'A draft. An engineer must check it and sign.' },
+  foot: /*i18n*/ { id: 'An engineer checks this list and signs in Result' },
   coming: /*i18n*/ { id: 'Working out the cables' },
 } as const;
 

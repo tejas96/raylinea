@@ -5,6 +5,7 @@ import {
   onPaperOf,
   PAPER_READERS,
   type ShownBom,
+  type SiteSeen,
   type StudioDocument,
 } from '@raylinea/domain';
 import { boughtOf } from '@raylinea/domain/studio-kernel';
@@ -126,6 +127,8 @@ export function useBomPapers(input: {
   readonly listNow: () => ShownBom | null;
   /** What the design counts, before those changes; `null` before its count. */
   readonly count: () => DesignCount | null;
+  /** The site it counts for. */
+  readonly site: () => SiteSeen | null;
   /** What the design makes in a year is still worked out. */
   readonly yearComing: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
@@ -163,7 +166,7 @@ export function useBomPapers(input: {
       bom: input.counting ? null : input.listNow(),
       ...{ kw: input.kw, notes: input.notes },
     }),
-    count: input.count,
+    ...{ count: input.count, site: input.site },
     yearComing: () => input.yearComing,
   });
 
@@ -174,8 +177,8 @@ export function useBomPapers(input: {
     if (version === null) throw new UnsavedError();
     const of = standsNow(ask);
     const { bom: list, ...facts } = now.list();
-    const counted = now.count();
-    if (list === null || counted === null) throw new ListMovedOnError();
+    const [counted, site] = [now.count(), now.site()];
+    if (list === null || counted === null || site === null) throw new ListMovedOnError();
     const { reader, size, withRates } = ask;
     const body = await hands.write({
       ...{ reader, size, withRates, ...facts, version },
@@ -183,7 +186,7 @@ export function useBomPapers(input: {
     });
     stillAsked(signal);
     try {
-      return { paper: await bomPaper.make(designId, { ...body, counted }), of };
+      return { paper: await bomPaper.make(designId, { ...body, counted, site }), of };
     } catch (error) {
       // The next press is for the design as it is saved now.
       if (error instanceof DesignMovedOnError) await input.readAgain();

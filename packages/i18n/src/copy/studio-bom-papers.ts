@@ -16,6 +16,7 @@ const PLAIN = {
   rates: /*i18n*/ { id: 'With rates' },
   look: /*i18n*/ { id: 'See the paper' },
   notSigned: /*i18n*/ { id: 'Each paper says “Not signed”' },
+  signed: /*i18n*/ { id: 'Each paper says who signed, and for which version' },
   save: /*i18n*/ { id: 'Save PDF' },
   send: /*i18n*/ { id: 'Send' },
   ready: /*i18n*/ { id: 'The PDF is ready. Press Send.' },

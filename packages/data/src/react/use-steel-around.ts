@@ -37,6 +37,8 @@ export function useSteelAround(input: {
   readonly facts: RoofFacts;
   readonly site: SiteWeatherRead;
   readonly foot: StructureFoot | null;
+  /** The Result step asks for the engineer's list: a person there may sign. */
+  readonly signing: boolean;
   readonly own: SteelOwnSaid;
   readonly moves: {
     readonly close: () => void;
@@ -76,7 +78,7 @@ export function useSteelAround(input: {
     engineer: () => moves.openOwn('engineer'),
   });
   const engineer = useSteelEngineer({
-    open: here && foot?.kind === 'engineer',
+    open: input.signing || (here && foot?.kind === 'engineer'),
     document,
     formats,
     scene,

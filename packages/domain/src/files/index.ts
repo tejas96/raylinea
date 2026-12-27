@@ -23,6 +23,7 @@ export {
   maxBytesOf,
   mayReadFile,
   mayUploadFile,
+  PAPER_CONTENT_TYPES,
   SPREADSHEET_CONTENT_TYPES,
   type SubjectAnswer,
 } from './rules';

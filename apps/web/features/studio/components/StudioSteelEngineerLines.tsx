@@ -1,30 +1,16 @@
 'use client';
 import type { EngineerLookAt, EngineerScreen } from '@raylinea/data/react';
-import {
-  type EngineerNote,
-  type MeasurementSystem,
-  STEEL_NOTE_ORDER,
-  type SteelCardNote,
-} from '@raylinea/domain';
+import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import {
-  type MarketFormat,
-  Pressable,
-  ShellGlyph,
-  type ShellGlyphName,
-  useFormat,
-} from '@raylinea/ui';
+import { Pressable, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
-import { noteFiguresOf } from './steel-note-line';
+import { engineerNoteSaid } from './steel-engineer-said';
 
 /**
  * The lines of the engineer's list: each a fact, what it means, and where it comes
  * from; the notes the design raised, and the facts of the place from the weather route. A line with a
  * place is one tap that flies the camera there, the list kept open.
  */
-
-const CARD_NOTES: ReadonlySet<string> = new Set(STEEL_NOTE_ORDER);
-const isCardNote = (note: EngineerNote): note is SteelCardNote => CARD_NOTES.has(note.kind);
 
 /** Where a line flies to: the roofs, unless it names its own place. */
 const ROOFS: EngineerLookAt = { kind: 'roofs' };
@@ -89,56 +75,6 @@ export function EngineerGroup({ head, children }: { head: string; children: Reac
   );
 }
 
-/** An extra note's figures, in the reader's format, by the names its words read. */
-function noteFigures(
-  note: EngineerNote,
-  words: StudioCanvasWords,
-  format: MarketFormat,
-  units: MeasurementSystem,
-): Readonly<Record<string, string>> {
-  switch (note.kind) {
-    case 'low_edge':
-      return { least: format.steelLength(note.leastM, units) };
-    case 'walk_under':
-      return note.freeM === null ? {} : { free: format.steelLength(note.freeM, units) };
-    case 'railless':
-      return { sheet: format.withUnit(note.sheetMm, 'mm'), rib: format.withUnit(note.ribMm, 'mm') };
-    case 'cable':
-      return note.anchor === null ? {} : { anchor: words.steel.roofs.sheets.pull(note.anchor) };
-    case 'caps':
-      return { stub: `${note.stubMm[0]} × ${format.withUnit(note.stubMm[1], 'mm')}` };
-    case 'cleats':
-      return {
-        plates: note.plates
-          .map(([wide, long, thick]) => `${wide} × ${long} × ${format.withUnit(thick, 'mm')}`)
-          .join(', '),
-        bolt: `M${note.d}`,
-      };
-    case 'rods':
-      return {
-        rods: note.rods
-          .map(({ heightM, over }, i) =>
-            words.steel.follow.engineer.rod(
-              i + 1,
-              format.steelLength(heightM, units),
-              over === null
-                ? null
-                : { length: format.steelLength(Math.abs(over.m), units), lower: over.low },
-            ),
-          )
-          .join('. '),
-      };
-    case 'soil':
-      return {
-        depth: format.withUnit(note.mm, 'mm'),
-        kg: format.withUnit(Math.round(note.kgM2), 'kg'),
-        per: format.withUnit(note.perKg, 'kg'),
-      };
-    default:
-      return {};
-  }
-}
-
 /** Every note the design raised, the card's own with what each means and what raised it. */
 export function EngineerNotes({
   engineer,
@@ -158,25 +94,14 @@ export function EngineerNotes({
   if (notes.length === 0) return null;
   return (
     <EngineerGroup head={said.group.notes}>
-      {notes.map(({ note, key }) => {
-        if (isCardNote(note)) {
-          const figures = noteFiguresOf(note, format, units);
-          return (
-            <EngineerLine
-              key={key}
-              glyph="note"
-              fact={words.steel.noteLine(note, figures)}
-              more={words.steel.noteWhy(note, figures)}
-              from={said.noteFrom(note.kind)}
-              onLook={lookOf(engineer)}
-            />
-          );
-        }
-        const [fact = '', from = ''] = said.note(note, noteFigures(note, words, format, units));
-        return (
-          <EngineerLine key={key} glyph="note" fact={fact} from={from} onLook={lookOf(engineer)} />
-        );
-      })}
+      {notes.map(({ note, key }) => (
+        <EngineerLine
+          key={key}
+          glyph="note"
+          {...engineerNoteSaid(note, words, format, units)}
+          onLook={lookOf(engineer)}
+        />
+      ))}
     </EngineerGroup>
   );
 }

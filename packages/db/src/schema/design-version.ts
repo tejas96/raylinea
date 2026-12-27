@@ -20,9 +20,10 @@ export interface DesignVersionFactsEnvelope {
 }
 
 /**
- * One version of a design, as it was when a paper of it was made: the drawing (`body`), and in `facts` the site
- * it was made for, its weather, and what was counted from it. A paper names the version it is of, so what was
- * printed can always be read again though the design went on. It holds no price: a new rate is no new design.
+ * One version of a design, as it was when a paper of it was made, or when it was signed or sent back: the drawing
+ * (`body`), and in `facts` the site it was made for, its weather, and what was counted from it. A paper and a sign
+ * name the version they are of, so what was printed or signed can always be read again though the design went on.
+ * It holds no price: a new rate is no new design.
  *
  * `number` is the N of "Version N", counted per design under the lead's row lock. `saved_version` is the save it
  * was made from (`design_document.version`). The same content is one version, so an undo leads back to the

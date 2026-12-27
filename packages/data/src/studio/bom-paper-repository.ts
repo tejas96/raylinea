@@ -12,7 +12,7 @@ export class DesignMovedOnError extends ApiError {
 
 /** A design's BOM on paper, and the paper's files; `null`: the file is still being made. */
 export interface BomPaperRepository {
-  /** The same list sent again on the same day answers the same paper. */
+  /** The same list with the same signs, sent again on the same day, answers the same paper. */
   make(designId: string, body: BomPaperWrite): Promise<BomPaper>;
   pdf(designId: string, paperId: string, signal?: AbortSignal): Promise<PaperFile | null>;
   excel(designId: string, paperId: string, signal?: AbortSignal): Promise<PaperFile | null>;

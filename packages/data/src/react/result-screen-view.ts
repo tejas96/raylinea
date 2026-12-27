@@ -1,4 +1,5 @@
 import type { BomOwn, StepInHand } from '@raylinea/domain';
+import type { ApprovalScreen } from './approval-view';
 import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-view';
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
@@ -7,7 +8,7 @@ import type { SideSaving } from './studio-save-queue';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
- * sees of it, and the BOM. It counts what the steps before made; what a person changes of the BOM is saved
+ * sees of it, the BOM, and the two signs. It counts what the steps before made; what a person changes of the BOM is saved
  * with the design.
  */
 
@@ -73,10 +74,12 @@ export interface ResultScreen {
   readonly note: ResultNote | null;
   /** The BOM stands open; `null`: it is closed. */
   readonly list: BomShown | null;
+  /** The two signs of the design, and their window. */
+  readonly approval: ApprovalScreen;
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
   readonly bomActs: BomActs;
-  /** The BOM, or what the customer sees, holds the foot. */
+  /** The BOM, the signs, or what the customer sees, holds the foot. */
   readonly footOpen: boolean;
   /** A rate, or an item for new designs, is not saved yet; or it waits for its card to close. */
   readonly unsent: boolean;

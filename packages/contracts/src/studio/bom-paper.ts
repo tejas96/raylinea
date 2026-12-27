@@ -23,7 +23,9 @@ import {
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { bomLineCostSchema, bomQuantitySchema, bomSumSchema, boughtThingSchema } from './bom-rates';
 import { designParamsSchema } from './design';
+import { signerSchema } from './design-sign';
 import { designCountSchema } from './design-version';
+import { siteSeenSchema } from './site';
 
 const c = initContract();
 
@@ -72,6 +74,8 @@ export const bomPaperWriteSchema = sharedSchema
     withRates: z.boolean(),
     /** What the design itself counts: the version the paper is of keeps it. A page of before versions sends none, and its paper has no version. */
     counted: designCountSchema.optional(),
+    /** The site it was counted for. Absent from an older page, whose count is taken as before. */
+    site: siteSeenSchema.optional(),
     /** What is bought, and nothing else. At least one: a paper with nothing on it is none. */
     groups: z
       .array(
@@ -111,6 +115,13 @@ const rowMoneySchema = z.object({
   cost: bomLineCostSchema,
 });
 
+/** A sign as a paper says it: whose, and of which version; `counts` `false`: what was signed is not what this paper is of. */
+const paperSignSchema = signerSchema.omit({ outside: true }).extend({
+  version: z.number().int().positive(),
+  counts: z.boolean(),
+});
+export type PaperSign = z.infer<typeof paperSignSchema>;
+
 /**
  * A paper as it is kept. Every read of one goes through this shape, so a field added later is optional, a new
  * reader is still read, and no limit is lowered later.
@@ -131,6 +142,10 @@ export const bomPaperContentSchema = sharedSchema.extend({
   design: z.number().int().positive(),
   /** The company's number for this design, and which version of it the paper is of; a paper of before versions has none. */
   issue: z.object({ job: said, version: z.number().int().positive() }).optional(),
+  /** The two signs as they stood that moment, `null`: not signed; a paper of before signs has neither. */
+  signs: z
+    .object({ steel: paperSignSchema.nullable(), electric: paperSignSchema.nullable() })
+    .optional(),
   groups: z.array(
     z.object({
       name: said,
@@ -188,7 +203,7 @@ export const bomPaperContract = c.router({
     pathParams: designParamsSchema,
     body: bomPaperWriteSchema,
     metadata: GROWING_BODY,
-    /** Sent again it makes no second one: the same list on the same day is the same paper. */
+    /** Sent again it makes no second one: the same list with the same signs on the same day is the same paper. */
     summary: 'A design’s BOM as a paper for one reader, counts only or with rates',
     responses: {
       201: bomPaperSchema,

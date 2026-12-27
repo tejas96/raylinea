@@ -163,7 +163,6 @@
 }
 
 .hg-paper-cell[data-of="approved"] dd {
-  color: var(--danger-text);
   font-family: var(--font-display);
 }
 
@@ -201,6 +200,14 @@
 
 .hg-paper-company p > span {
   color: var(--text-secondary);
+}
+
+.hg-paper-cell[data-of="approved"] span {
+  display: block;
+}
+
+.hg-paper-cell[data-of="approved"] span[data-counts="false"] {
+  color: var(--danger-text);
 }
 
 .hg-paper-title {

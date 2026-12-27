@@ -24,7 +24,7 @@
   flex-wrap: wrap;
 }
 
-.hg-bom-head > h2 {
+.hg-bom-head > h2:not(.hg-spoken-only) {
   flex: 1;
   min-inline-size: 0;
   margin: 0;
@@ -33,6 +33,10 @@
   font-weight: var(--fw-regular);
   line-height: 1.2;
   color: var(--text-primary);
+}
+
+.hg-bom-head > .hg-result-tabs {
+  margin-inline-end: auto;
 }
 
 .hg-bom-tools {

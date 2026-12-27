@@ -49,7 +49,7 @@ export const designPaper = pgTable(
     /** It holds money: only a person with the right to it may open its files. */
     withRates: boolean('with_rates').notNull(),
     content: jsonb('content').$type<DesignPaperEnvelope>().notNull(),
-    /** Of `content`, whose day and maker are in it: the same list made again that day is the same paper. */
+    /** Of `content`, whose day, maker and signs are in it: the same list made again that day is the same paper. */
     contentHash: text('content_hash').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
     createdBy: uuid('created_by')

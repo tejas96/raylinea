@@ -1,11 +1,12 @@
 'use client';
 import type { DesignDetail, SaveSite } from '@raylinea/contracts';
-import { PHASE_COUNT, type SiteSeen, SUPPLY_PHASES, type SupplyPhase } from '@raylinea/domain';
+import { PHASE_COUNT, SUPPLY_PHASES, type SupplyPhase } from '@raylinea/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '../cache/keys';
 import { useAction } from './action';
 import { useRepositories } from './context';
 import { type SiteSaveFailure, siteSaveFailureOf } from './use-roofs-off-site';
+import { siteSeenOf } from './use-site-form';
 import { useTenantId } from './use-tenant-id';
 
 /** What the Wiring step may tell of a site's supply. */
@@ -22,18 +23,18 @@ export function sitePhasesOf(site: DesignDetail['site'] | null): 1 | 3 | null {
 }
 
 /** The whole site as it was read, with what was told; `null` before it has a pin. */
-function saveOf({ site, design }: DesignDetail, told: SupplyTold): SaveSite | null {
+function saveOf(detail: DesignDetail, told: SupplyTold): SaveSite | null {
+  const { site, design } = detail;
   const { pin } = site;
   if (pin === null) return null;
   const { name, address, area, utilityOperator, sanctionedLoadKw } = site;
   const { mount } = design;
   const facts = { name, address, area, utilityOperator, sanctionedLoadKw };
-  const seen: SiteSeen = { ...facts, pin, supplyPhase: site.supplyPhase, mount };
   return {
     ...facts,
     ...{ pin, mount: mount === 'ground' ? 'ground' : 'roof', supplyPhase: supplyPhaseOf(site) },
     ...told,
-    ...{ seen, capturedAt: new Date().toISOString() },
+    ...{ seen: siteSeenOf(detail), capturedAt: new Date().toISOString() },
   };
 }
 

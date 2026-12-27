@@ -1,8 +1,6 @@
 'use client';
+import type { DesignDetail } from '@raylinea/contracts';
 import {
-  BOM_LEFT_STEP,
-  type Bom,
-  COUNTED_STEPS,
   type CountedStep,
   can,
   type FormatPack,
@@ -11,81 +9,34 @@ import {
   type StudioDocument,
 } from '@raylinea/domain';
 import { bomOf } from '@raylinea/domain/studio-kernel';
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import type { WiringSaid } from './approval-lines';
 import { designCountOf } from './design-count-of';
 import { designSizeOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
-import type { ResultNote } from './result-note-view';
+import { firstNoteOf, listNotesOf, noMeterOf, notesOf, type ResultReads } from './result-notes-of';
 import type { BomShown, CustomerLook, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { legOffersOf } from './steel-leg-sheets-of';
-import type { SteelCounted } from './steel-read-of';
-import type { StepRead } from './step-read';
 import { worstSaving } from './studio-save-queue';
+import { useApproval } from './use-approval';
 import { useBomChanges } from './use-bom-changes';
 import { useBomItems } from './use-bom-items';
 import { useBomMoney } from './use-bom-money';
 import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import type { PanelSuns } from './use-panel-suns';
+import type { ResultWindow } from './use-result-window';
 import { useSession } from './use-session';
+import { siteSeenOf } from './use-site-form';
 import type { SunYieldRead } from './use-sun-yield';
-import type { WiringCounted } from './wiring-counted';
-
-interface Reads extends Readonly<Record<CountedStep, StepRead<unknown>>> {
-  readonly structure: StepRead<SteelCounted>;
-  readonly wiring: StepRead<WiringCounted>;
-}
-
-/** Whether the design's wiring has no meter. */
-const noMeterOf = (wiring: Reads['wiring']): boolean =>
-  wiring.kind === 'made' && wiring.value.wired.wiring.grid === 'none';
-
-/** The warnings of the site, all in one note: one press puts any of them right. */
-function siteNoteOf([first, ...more]: WiringCounted['warns']): readonly ResultNote[] {
-  return first === undefined ? [] : [{ kind: 'site', step: 'wiring', faults: [first, ...more] }];
-}
-
-/** What each step before says of itself, the most serious first: panels that no longer fit, rows their roof does not hold, what Structure has to check, faults, a step that failed, one not done, panels left over, what the site still needs, a house with no meter. */
-function notesOf(
-  reads: Reads,
-  {
-    unfit,
-    held,
-    steelToCheck,
-  }: { readonly unfit: number; readonly held: number; readonly steelToCheck: number },
-): readonly ResultNote[] {
-  const wired = reads.wiring.kind === 'made' ? reads.wiring.value : null;
-  const failed = COUNTED_STEPS.flatMap((step): ResultNote[] => {
-    const read: StepRead<unknown> = reads[step];
-    return read.kind === 'failed' ? [{ kind: 'failed', step, retry: read.retry }] : [];
-  });
-  const notDone = COUNTED_STEPS.flatMap((step): ResultNote[] =>
-    reads[step].kind === 'none' ? [{ kind: 'not_done', step }] : [],
-  );
-  const wiring = (kind: 'faults' | 'free', count: number): readonly ResultNote[] =>
-    count > 0 ? [{ kind, step: 'wiring', count }] : [];
-  // Rows held wrong have their own line, which leads to the same step.
-  const steel = held === 0 && reads.structure.kind === 'made' ? steelToCheck : 0;
-  return [
-    ...(unfit > 0 ? [{ kind: 'unfit', step: 'panels', count: unfit } as const] : []),
-    ...(held > 0 ? [{ kind: 'hold', step: 'structure', count: held } as const] : []),
-    ...(steel > 0 ? [{ kind: 'to_check', step: 'structure', count: steel } as const] : []),
-    ...wiring('faults', wired?.red ?? 0),
-    ...failed,
-    ...notDone,
-    ...wiring('free', wired?.free ?? 0),
-    ...siteNoteOf(wired?.warns ?? []),
-    ...(noMeterOf(reads.wiring) ? [{ kind: 'no_meter', step: 'wiring' } as const] : []),
-  ];
-}
 
 /**
  * The steps done far enough that a line the BOM no longer has is gone. A wiring with no string yet is not,
  * though its boxes are counted: its cables wait for their strings.
  */
-function stepsDone({ structure, wiring }: Reads): ReadonlySet<CountedStep> {
+function stepsDone({ structure, wiring }: ResultReads): ReadonlySet<CountedStep> {
   const strung = wiring.kind === 'made' && wiring.value.wired.wiring.strings.length > 0;
   return new Set([
     ...(structure.kind === 'made' ? (['structure'] as const) : []),
@@ -94,13 +45,13 @@ function stepsDone({ structure, wiring }: Reads): ReadonlySet<CountedStep> {
 }
 
 /** The BOM of the design as it stands, counted behind the window that opens. */
-function useBomCounted(open: boolean, document: StudioDocument | null, reads: Reads) {
+function useBomCounted(open: boolean, document: StudioDocument | null, reads: ResultReads) {
   // The window stands first; the count comes a moment after it.
   const counts = useDeferredValue(open);
   const { structure: steel, wiring } = reads;
-  const bom = useMemo(() => {
+  const count = useCallback(() => {
     const waits = steel.kind === 'making' || wiring.kind === 'making';
-    if (!counts || document === null || waits) return null;
+    if (document === null || waits) return null;
     const made = steel.kind === 'made' ? steel.value : null;
     return bomOf({
       document,
@@ -109,36 +60,35 @@ function useBomCounted(open: boolean, document: StudioDocument | null, reads: Re
       screw: made?.screw ?? null,
       wired: wiring.kind === 'made' ? wiring.value.wired : null,
     });
-  }, [counts, document, steel, wiring]);
+  }, [document, steel, wiring]);
+  const bom = useMemo(() => (counts ? count() : null), [counts, count]);
   const coming =
     (steel.kind === 'made' && steel.coming) || (wiring.kind === 'made' && wiring.coming);
   const done = useMemo(() => stepsDone({ structure: steel, wiring }), [steel, wiring]);
-  return { bom, coming, done, wired: wiring.kind === 'made' ? wiring.value.wired : null };
+  return { bom, count, coming, done, wired: wiring.kind === 'made' ? wiring.value.wired : null };
 }
 
-/** The one line over the first screen: the most serious; with neither step done it names both. */
-function firstNoteOf(notes: readonly ResultNote[]): ResultNote | null {
-  const [first = null, ...others] = notes;
-  if (first?.kind !== 'not_done') return first;
-  const also = others.find((note) => note.kind === 'not_done');
-  return also === undefined ? first : { ...first, also: also.step };
-}
+type Approval = Parameters<typeof useApproval>[0];
 
-/** The notes over the BOM: the steps' own, and what they hold that no line counts. */
-const listNotesOf = (notes: readonly ResultNote[], bom: Bom | null): readonly ResultNote[] => [
-  ...notes,
-  ...COUNTED_STEPS.flatMap((step): ResultNote[] => {
-    const own = bom?.left.filter(({ kind }) => BOM_LEFT_STEP[kind] === step) ?? [];
-    return own.length === 0 ? [] : [{ kind: 'left', step, left: own }];
-  }),
-];
+/** The window over a design with panels. The signs in the place of the BOM close what stands open in it. */
+const windowOver = (
+  { at, to }: ResultWindow,
+  has: boolean,
+  closeBom: () => void,
+): ResultWindow => ({
+  at: has ? at : null,
+  to: (next) => {
+    if (next?.tab !== 'bom') closeBom();
+    to(next);
+  },
+});
 
 /**
  * The Result step as the studio holds it: the size of the design, the BOM counted from what the steps
- * before worked out, what a person changes of it, and what the customer sees.
+ * before worked out, what a person changes of it, the two signs, and what the customer sees.
  */
 export function useStudioResult(
-  input: Reads & {
+  input: ResultReads & {
     readonly designId: string;
     readonly step: StepInHand;
     readonly document: StudioDocument | null;
@@ -154,15 +104,25 @@ export function useStudioResult(
     readonly toStep: (step: StepInHand) => boolean;
     /** Into the Structure step, with what waits there open. */
     readonly toSteelWaiting: () => void;
-    readonly documentQuery: { readonly refetch: () => Promise<unknown> };
-  } & Pick<Parameters<typeof useBomPapers>[0], 'queue'> &
+    readonly opened: DesignDetail | null;
+    /** The design is read again, its drawing and its site: it was saved elsewhere. */
+    readonly readAgain: () => Promise<unknown>;
+    /** What stands open over the result. */
+    readonly window: ResultWindow;
+    /** What an engineer checks of the wiring before a sign. */
+    readonly signs: WiringSaid | null;
+    /** A quiet write: shown and saved, asked of nobody. */
+    readonly system: Approval['write'];
+  } & Pick<
+      Approval,
+      'queue' | 'saving' | 'facts' | 'scene' | 'rows' | 'objects' | 'drawn' | 'engineer' | 'toThing'
+    > &
     Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
   const { step, document, suns, sun, structure, wiring, unfit, heldWrong, steelToCheck, formats } =
     input;
   const here = step === 'result';
-  const [bomOpen, setBomOpen] = useState(false);
   const size = useMemo(() => designSizeOf(document, suns, sun), [document, suns, sun]);
   const has = size.panels > 0;
   const notes = useMemo(
@@ -171,8 +131,15 @@ export function useStudioResult(
     [here, has, structure, wiring, unfit, heldWrong, steelToCheck],
   );
   const firstNote = useMemo(() => firstNoteOf(notes), [notes]);
-  const open = here && has && bomOpen;
-  const { coming, ...counted } = useBomCounted(open, document, { structure, wiring });
+  const over = has ? input.window.at : null;
+  const open = over?.tab === 'bom';
+  // A sign keeps what its version counts, as a paper does.
+  const {
+    coming,
+    count: countBom,
+    ...counts
+  } = useBomCounted(over !== null, document, { structure, wiring });
+  const counted = { ...counts, bom: open ? counts.bom : null };
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
   // Who may see what things cost: without it no price is asked for, and none is shown.
   const roles = useSession().user?.tenant?.roles ?? [];
@@ -200,14 +167,20 @@ export function useStudioResult(
   if (apartNow !== apart) setApart(apartNow);
   const { items, setEvery, ...own } = useBomItems(open && input.editable);
   const { money } = rates;
+  // The window may be closed since a sign was pressed: what it is of is counted then.
+  const countNow = () => {
+    const now = counts.bom ?? countBom();
+    return now && document && designCountOf(now, document, size, { suns, sun });
+  };
+  const siteNow = () => input.opened && siteSeenOf(input.opened);
+  const yearComing =
+    size.year.kind === 'coming' || (size.year.kind === 'known' && size.year.coming);
   const { papers, ...paper } = useBomPapers({
     ...{ designId: input.designId, kw: size.kwp, open, choice: held.printing },
     ...{ bom: held.bom, counting: coming || held.counting, notes: listNotes },
     ...{ listNow: bom.listNow, latest: input.latest, rates: rates.queue },
-    count: () =>
-      counted.bom && document && designCountOf(counted.bom, document, size, { suns, sun }),
-    yearComing: size.year.kind === 'coming' || (size.year.kind === 'known' && size.year.coming),
-    ...{ queue: input.queue, readAgain: input.documentQuery.refetch },
+    ...{ count: countNow, site: siteNow, yearComing },
+    ...{ queue: input.queue, readAgain: input.readAgain },
   });
   const list = useMemo(
     (): BomShown | null =>
@@ -233,21 +206,35 @@ export function useStudioResult(
       if (more?.every) setEvery(item, true);
     },
   });
-  const closeBom = () => {
-    setBomOpen(false);
-    bom.closeIt();
-  };
+  const window = windowOver(input.window, has, bom.closeIt);
+  const closeWindow = () => window.to(null);
   const look = customerLookOf(input.customer, unfit, () => void input.toStep('panels'));
   const { stands, unfit: count, ...looks } = look;
   const customer = useSameFields<CustomerLook>({ stands, unfit: count, ...useStableMoves(looks) });
-  const footOpen = stands !== null || list !== null;
   const openBom = () => {
-    setBomOpen(true);
+    window.to({ tab: 'bom' });
     bom.openIt();
   };
+  const approval = useApproval({
+    ...input,
+    ...{ window, has, here, looked: stands === 'open' },
+    ...{ steel: structure, wiring: input.signs },
+    write: input.system,
+    timeZone: formats.timeZone,
+    now: {
+      ...{ count: () => (coming ? null : countNow()), site: siteNow },
+      yearComing: () => yearComing,
+    },
+    toStep: (next) => void input.toStep(next),
+    print: () => {
+      openBom();
+      bom.moves.startPrint();
+    },
+  });
+  const footOpen = stands !== null || list !== null || approval.screen.shown !== null;
   const saving = worstSaving([rates.saving, own.saving]);
   const moves = useStableMoves<ResultScreen['moves']>({
-    ...{ openBom, closeBom, letGo: rates.letGo },
+    ...{ openBom, closeBom: closeWindow, letGo: rates.letGo },
     sendAgain: () => {
       items.again();
       const line = rates.again();
@@ -258,16 +245,16 @@ export function useStudioResult(
     toStep: (next) => void input.toStep(next),
     toNote: (note) =>
       note.kind === 'to_check' ? input.toSteelWaiting() : void input.toStep(note.step),
-    leave: closeBom,
+    leave: closeWindow,
     back: () => {
       if (stands !== null) customer.close();
-      else if (!paper.back() && !bom.back()) closeBom();
+      else if (!approval.back() && !paper.back() && !bom.back()) closeWindow();
       return footOpen;
     },
   });
   return useSameFields<ResultScreen>({
     ...{ here, size, noMeter: noMeterOf(wiring), note: firstNote, list },
-    ...{ bomActs, customer, footOpen, moves, saving },
+    ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     unsent: rates.waits || saving !== 'saved',
   });
 }

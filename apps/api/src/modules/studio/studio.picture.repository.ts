@@ -19,7 +19,7 @@ import {
   isClosed,
   type LeadScope,
 } from '@raylinea/domain';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, type SQL } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
 import { TENANT_DB } from '../../common/db/tenant.token';
@@ -250,24 +250,31 @@ export class StudioPictureRepository {
     });
   }
 
-  /** Whether the design is in the company and on a lead in the scope given: a read's is wider than an upload's. */
+  /** Whether the design is in the company and on a lead in the scope given: who may change it. */
   designInScope(
     tenantId: string,
     designId: string,
     person: { readonly userId: string; readonly scope: LeadScope },
   ): Promise<boolean> {
+    return this.designIs(tenantId, designId, leadScopeWhere(person.scope, person.userId));
+  }
+
+  /** Whether the design is the reader's to read. */
+  designReadable(
+    tenantId: string,
+    designId: string,
+    reader: Pick<LeadReader, 'roles' | 'actorId'>,
+  ): Promise<boolean> {
+    return this.designIs(tenantId, designId, designReadWhere(reader));
+  }
+
+  private designIs(tenantId: string, designId: string, inReach: SQL): Promise<boolean> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [found] = await tx
         .select({ id: design.id })
         .from(design)
         .innerJoin(lead, and(eq(lead.id, design.leadId), eq(lead.tenantId, design.tenantId)))
-        .where(
-          and(
-            eq(design.tenantId, tenantId),
-            eq(design.id, designId),
-            leadScopeWhere(person.scope, person.userId),
-          ),
-        );
+        .where(and(eq(design.tenantId, tenantId), eq(design.id, designId), inReach));
       return found !== undefined;
     });
   }

@@ -1,4 +1,4 @@
-import { FILE_CONTENT_TYPES } from '@raylinea/domain';
+import { FILE_CONTENT_TYPES, STUDIO_STEPS } from '@raylinea/domain';
 import { z } from 'zod';
 import { extensibleEnum, fileNameSchema } from '../common';
 
@@ -74,6 +74,18 @@ export const webViewFileDoneSchema = z.object({
   ok: z.boolean(),
 });
 export type WebViewFileDone = z.infer<typeof webViewFileDoneSchema>;
+
+/**
+ * Phone → page: a notice of this design was opened while the design is on the screen: the step it is about. The
+ * page keeps what is not saved, where its address loaded again would lose it. A page older than this reads it as
+ * `null`, and stays where it is.
+ */
+export const webViewStepSchema = z.object({
+  v: version,
+  kind: z.literal('step'),
+  step: extensibleEnum(STUDIO_STEPS),
+});
+export type WebViewStep = z.infer<typeof webViewStepSchema>;
 
 /** A file at a short-lived address, which the phone reads itself: no byte goes through the bridge. */
 const fileAt = {

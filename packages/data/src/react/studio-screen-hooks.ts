@@ -1,5 +1,6 @@
 /** The design studio's view models (block 9): one per screen pair, the web's and the phone's alike. */
 
+export type * from './approval-view';
 export type * from './bom-money-view';
 export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
@@ -238,6 +239,7 @@ export { useSavedFlash } from './use-saved-flash';
 export type { SceneDetailView } from './use-scene-detail';
 export { useSceneDetail } from './use-scene-detail';
 export { useSettled } from './use-settled';
+export { type SignedPaper, useSignedPaper, useSignedPaperLink } from './use-signed-paper';
 export type {
   SiteDetailsMoves,
   SiteDetailsRead,

@@ -9,6 +9,9 @@ export type PaperFacts = Pick<
   'day' | 'madeBy' | 'company' | 'project' | 'site' | 'design'
 >;
 
+/** Which version of the design a paper is of, and who signed it; neither for a page that sends no count. */
+export type PaperOf = Pick<BomPaperContent, 'issue' | 'signs'>;
+
 const rowsOf = ({ groups }: BomPaperWrite) =>
   groups.flatMap(({ group, rows }) => rows.map((row) => ({ group, ...row })));
 
@@ -39,14 +42,14 @@ export function paperContentOf(
   write: BomPaperWrite,
   facts: PaperFacts,
   money: BomMoneyWire | null,
-  issue: BomPaperContent['issue'],
+  of: PaperOf,
 ): BomPaperContent {
   const { groups, version: _version, withRates: _withRates, counted: _counted, ...shared } = write;
   let next = 0;
   return {
     ...shared,
     ...facts,
-    ...(issue && { issue }),
+    ...of,
     groups: groups.map(({ group, name, rows }) => ({
       name,
       rows: rows.map(({ priced, ...row }) => ({

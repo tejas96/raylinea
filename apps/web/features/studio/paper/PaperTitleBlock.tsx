@@ -16,7 +16,7 @@ function Cell({ name, children, of }: { name: string; children: ReactNode; of?: 
   );
 }
 
-/** The foot of each sheet: whose paper it is, of what, which version, who made it, and that no engineer signed it. */
+/** The foot of each sheet: whose paper it is, of what, which version, who made it, and which engineers signed it. */
 export function PaperTitleBlock({
   paper,
   words,
@@ -56,7 +56,11 @@ export function PaperTitleBlock({
           <Cell name={words.site}>{site ?? '–'}</Cell>
           <Cell name={words.madeBy}>{madeBy}</Cell>
           <Cell name={words.approved} of="approved">
-            {words.notSigned}
+            {words.signed(paper, date).map(({ text, counts }) => (
+              <span key={text} data-counts={counts}>
+                {text}
+              </span>
+            ))}
           </Cell>
         </dl>
         <div className="hg-paper-title">

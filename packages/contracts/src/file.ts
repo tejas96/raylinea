@@ -1,7 +1,13 @@
 import { FILE_CONTENT_TYPES, FILE_SUBJECT_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { createHeadersSchema, extensibleEnum, fileDownloadSchema, uuidSchema } from './common';
+import {
+  createHeadersSchema,
+  extensibleEnum,
+  fileDownloadSchema,
+  fileNameSchema,
+  uuidSchema,
+} from './common';
 import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelope } from './error';
 
 const c = initContract();
@@ -81,6 +87,16 @@ export const fileErrorCodes = [
 export const fileErrorCodeSchema = z.enum(fileErrorCodes);
 export type FileErrorCode = z.infer<typeof fileErrorCodeSchema>;
 
+/**
+ * What it is saved as, and its type: the phone app saves it itself and never sees the store's own header. Neither
+ * is there from an api older than this.
+ */
+export const namedDownloadSchema = fileDownloadSchema.extend({
+  name: fileNameSchema.optional(),
+  type: extensibleEnum(FILE_CONTENT_TYPES).optional(),
+});
+export type NamedDownload = z.infer<typeof namedDownloadSchema>;
+
 const fileParamsSchema = z.object({ id: uuidSchema });
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
 const notUploaded = errorEnvelope(fileErrorCodeSchema.extract(['FILE_NOT_UPLOADED']));
@@ -125,7 +141,7 @@ export const fileContract = c.router({
     pathParams: fileParamsSchema,
     summary: 'A short-lived link to a confirmed file, served as an attachment of its declared type',
     responses: {
-      200: fileDownloadSchema,
+      200: namedDownloadSchema,
       401: unauthenticatedEnvelope,
       404: notFound,
       409: notUploaded,
