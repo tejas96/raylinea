@@ -26,6 +26,7 @@ import type { Eye } from './site-skyline';
 import { sunPassOf } from './site-skyline';
 import type { SunBlockers } from './site-sun-blockers';
 import { type SunSample, seenFrom, skyViewOf } from './site-sunlight';
+import type { PanelLight } from './string-sun';
 import { dotOf } from './view-pin';
 
 /**
@@ -99,6 +100,8 @@ function sunsOn(normal: Way, samples: readonly Sample[]) {
 }
 
 interface Sample extends SunSample {
+  /** Its place in the list of samples. */
+  readonly at: number;
   readonly toward: Way;
   /** The tangent of its height. */
   readonly steep: number;
@@ -110,14 +113,14 @@ function add(to: number[], month: number, sun: number): void {
   to[month] = (to[month] ?? 0) + sun;
 }
 
-/** What every other row takes of one panel's light, by the row's place in the list; `months`: by month too. */
+/** What every other row takes of one panel's light, by the row's place in the list; `each` hears it by sample. */
 function takenBy(
-  suns: readonly (Pick<Sample, 'toward' | 'steep' | 'month'> & { readonly left: number })[],
+  suns: readonly Lit[],
   near: readonly Caster[],
   at: Way,
   lay: RowLay,
   places: readonly Way[],
-  months: number[],
+  each: (sun: Lit, taking: number) => void,
 ): Map<number, number> {
   const taken = new Map<number, number>();
   for (const side of sidesNear(near, places)) {
@@ -127,7 +130,7 @@ function takenBy(
       if (sun.steep > highest) continue;
       const taking = (sun.left * placesShaded(side, sun.toward)) / GLASS_PLACES;
       loss += taking;
-      add(months, sun.month, taking);
+      each(sun, taking);
     }
     const { at: row } = side.caster;
     if (loss > 0) taken.set(row, (taken.get(row) ?? 0) + loss);
@@ -135,14 +138,23 @@ function takenBy(
   return taken;
 }
 
-/** One panel's sun. */
+/** A sample that reaches the panel, and what is left of it behind what stands round. */
+type Lit = Sample & { readonly left: number };
+
+/** One panel's sun; `light`: filled with what it gets at each sample, as a share of its year in full sun. */
 function panelSun(
-  input: { readonly blockers: SunBlockers | null; readonly skyShare: number },
+  input: {
+    readonly blockers: SunBlockers | null;
+    readonly skyShare: number;
+    /** The sky's light at each sample, as a share of its year: more while the sun is high. */
+    readonly skies: Float32Array;
+  },
   { lay }: RowStanding,
   middle: Way,
   cell: number,
   suns: ReturnType<typeof sunsOn>,
   near: readonly Caster[],
+  light: PanelLight | null,
 ): PanelSun {
   const at = addedTo(middle, cellPoint(lay, cell));
   const eye: Eye = { east: at.east, north: at.north, height: at.up };
@@ -155,12 +167,22 @@ function panelSun(
     return pass === 0 ? [] : [{ ...sun, left: sun.weight * pass }];
   });
   const kept = lit.reduce((sum, sun) => sum + sun.left, 0);
-  for (const sun of lit) add(keptIn, sun.month, sun.left);
-  const taken = takenBy(lit, near, at, lay, glassPlaces(middle, lay, cell), takenIn);
-  const standing = taken.get(STANDS_ALREADY) ?? 0;
-  taken.delete(STANDS_ALREADY);
   const direct = 1 - input.skyShare;
   const sky = skyline === null ? 1 : skyViewOf(skyline);
+  const get = (sun: Lit, much: number) => {
+    if (light !== null) light[sun.at] = (light[sun.at] ?? 0) + (direct * much) / all;
+  };
+  light?.set(input.skies.map((part) => part * input.skyShare * sky));
+  for (const sun of lit) {
+    add(keptIn, sun.month, sun.left);
+    get(sun, sun.left);
+  }
+  const taken = takenBy(lit, near, at, lay, glassPlaces(middle, lay, cell), (sun, taking) => {
+    add(takenIn, sun.month, taking);
+    get(sun, -taking);
+  });
+  const standing = taken.get(STANDS_ALREADY) ?? 0;
+  taken.delete(STANDS_ALREADY);
   return {
     cell,
     alone: all === 0 ? 1 : direct * ((kept - standing) / all) + input.skyShare * sky,
@@ -213,15 +235,24 @@ export function rowSunsOf(
   samples: readonly SunSample[],
   planeShare: PlaneShare,
   beside: readonly RowStanding[] = [],
+  /** The list to fill with a panel's light at each sample, in the measure of its worth; `null`: nobody asks for this one's. */
+  lightOf: (row: number, cell: number) => PanelLight | null = () => null,
 ): RowSun[] {
   const skyShare = blockers?.sky.share ?? 0;
   const suns = samples.map(
-    (sample): Sample => ({
+    (sample, at): Sample => ({
       ...sample,
+      at,
       toward: towardOf(sample),
       steep: Math.tan(sample.elevationDeg * RADIANS),
     }),
   );
+  const high = suns.reduce((sum, { toward }) => sum + toward.up, 0) || 1;
+  const input = {
+    blockers,
+    skyShare,
+    skies: Float32Array.from(suns, (sun) => sun.toward.up / high),
+  };
   const nearOf = rowsNearOf(rows, beside);
   return rows.map((standing, i): RowSun => {
     const { lay, row } = standing;
@@ -232,8 +263,12 @@ export function rowSunsOf(
       return planeShare(plane.tiltDeg, plane.facingDeg);
     });
     const panels = filledCells(row).map((cell) => {
-      const on = bySide[cellPlace(lay, cell).side] as ReturnType<typeof sunsOn>;
-      return panelSun({ blockers, skyShare }, standing, middle, cell, on, near);
+      const { side } = cellPlace(lay, cell);
+      const on = bySide[side] as ReturnType<typeof sunsOn>;
+      const light = lightOf(i, cell);
+      const sun = panelSun(input, standing, middle, cell, on, near, light);
+      light?.set(light.map((share) => share * (planeShares[side] ?? 1)));
+      return sun;
     });
     return { planeShares, panels };
   });
@@ -262,31 +297,3 @@ const PERCENT = 100;
 export const leastShareOf = (limitPercent: number): number => (limitPercent - 0.5) / PERCENT;
 export const underSun = (share: number, limitPercent: number): boolean =>
   share < leastShareOf(limitPercent);
-
-/**
- * What a plane makes of the best one where the energy source has not answered for the place: the sun's
- * own path and the sky's light, `estimated` and never kept.
- */
-export function planeShareBySun(
-  samples: readonly SunSample[],
-  skyShare: number,
-  latitude: number,
-): PlaneShare {
-  const suns = samples.map(towardOf);
-  const level = suns.reduce((sum, toward) => sum + toward.up, 0) || 1;
-  const read = (tiltDeg: number, facingDeg: number) => {
-    const tilt = tiltDeg * RADIANS;
-    const facing = facingDeg * RADIANS;
-    const normal: Way = {
-      east: Math.sin(tilt) * Math.sin(facing),
-      north: Math.sin(tilt) * Math.cos(facing),
-      up: Math.cos(tilt),
-    };
-    const direct =
-      suns.reduce((sum, toward) => sum + Math.max(0, dotOf(toward, normal)), 0) / level;
-    return (1 - skyShare) * direct + (skyShare * (1 + Math.cos(tilt))) / 2;
-  };
-  const toEquator = latitude >= 0 ? 180 : 0;
-  const best = Math.max(...Array.from({ length: 12 }, (_, i) => read(i * 5, toEquator)));
-  return (tiltDeg, facingDeg) => Math.min(1, read(tiltDeg, facingDeg) / best);
-}

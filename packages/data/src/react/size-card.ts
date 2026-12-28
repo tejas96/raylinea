@@ -234,7 +234,7 @@ export function objectsHolderOf(objects: ObjectsStepState | null): string | null
  * its slider; the box is picked on demand and holds only while what holds the number stays open —
  * a roof's sheet, a side's or a face's, a length's box, the size card, a thing's sheet or its gap's
  * box in the Objects step, a row's distance or numbers, the safety cards or the sun's limit in the
- * Panels step, a number card in the Wiring step. Once something else holds the number, or nothing
+ * Panels step, a number card in the Wiring step, a loss in the Result step. Once something else holds the number, or nothing
  * does, the pick is gone. It is never kept on the account.
  */
 export function useNumberEntry(roofStep: RoofStepState) {

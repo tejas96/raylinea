@@ -3,7 +3,7 @@ import type { ResultScreen } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { SegmentedControl } from '@raylinea/ui';
 
-/** The parts of the Result step's window: the BOM, and the two signs. */
+/** The tabs between the BOM and the two signs; the energy of a year stands alone. */
 export function StudioResultTabs({
   at,
   words,

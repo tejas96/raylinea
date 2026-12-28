@@ -1,5 +1,5 @@
 import { lossMeant } from '../format/digits';
-import type { PanelFacts } from './panels';
+import { PANEL_FALL_MAX_PCT, type PanelFacts } from './panels';
 
 /** The panel picker's own state: its page, its filter and what is picked on it. */
 
@@ -16,6 +16,8 @@ export const PANEL_NUMBERS = [
   'tempCoeffPmaxPct',
   'weightKg',
   'warrantyYears',
+  'firstYearFallPct',
+  'yearlyFallPct',
 ] as const satisfies readonly (keyof PanelFacts)[];
 export type PanelNumber = (typeof PANEL_NUMBERS)[number];
 
@@ -34,6 +36,8 @@ export const PANEL_NUMBER_ENDS: Readonly<
   tempCoeffPmaxPct: { min: -1, max: -0.01, decimals: 3 },
   weightKg: { min: 1, max: 100, decimals: 1 },
   warrantyYears: { min: 1, max: 50, decimals: 0 },
+  firstYearFallPct: { min: 0.01, max: PANEL_FALL_MAX_PCT.firstYearFallPct, decimals: 2 },
+  yearlyFallPct: { min: 0.01, max: PANEL_FALL_MAX_PCT.yearlyFallPct, decimals: 2 },
 };
 
 /** A number as its box means it: a loss per degree typed without its minus is read with it. */

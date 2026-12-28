@@ -8,8 +8,8 @@ import type {
   StudioDocument,
 } from '@raylinea/domain';
 import type { PanelOffered } from './panel-kind-of';
+import type { DesignYearRead } from './use-design-year';
 import type { PanelCatalog } from './use-panel-catalog';
-import type { SunYieldRead } from './use-sun-yield';
 
 /** What the card that offers a layout reads of the design and of the customer's need. */
 export interface CardInput {
@@ -26,7 +26,7 @@ export interface CardInput {
   readonly panel: PanelOffered | null;
   readonly catalog: PanelCatalog;
   readonly marksFirst: readonly string[];
-  readonly sun: SunYieldRead;
+  readonly sun: DesignYearRead;
   /** The roofs whose height is in doubt, each with the one to put right (`heightsInDoubtOf`); `null` until the map has read them. */
   readonly heightsInDoubt: ReadonlyMap<string, string> | null;
   /** The site lies south of the equator. */

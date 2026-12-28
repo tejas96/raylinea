@@ -28,8 +28,11 @@ export type PanelsCommit = (
 /** A person's change of the whole design, with what the step says of it itself, if anything. */
 export type DesignChange = (next: History<StudioDocument>, said?: SteelChangeSaid) => boolean;
 
-/** The part of the design a step changes: the panels, the steel, the wiring, or what a person changed of the BOM. */
-type StepPart = 'panels' | 'steel' | 'wiring' | 'bom';
+/**
+ * The part of the design a step changes: the panels, the steel, the wiring, what a person changed of the BOM,
+ * or what they said of the losses.
+ */
+type StepPart = 'panels' | 'steel' | 'wiring' | 'bom' | 'energy';
 
 /**
  * The part as a person sees it: who set a number changes nothing on the screen. Of the wiring it does: a

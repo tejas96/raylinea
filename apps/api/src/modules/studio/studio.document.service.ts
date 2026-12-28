@@ -12,7 +12,7 @@ import {
   type SkyPictureWire,
   studioDocumentSchema,
 } from '@raylinea/contracts';
-import { EMPTY_STUDIO_DOCUMENT, type GroundPoint } from '@raylinea/domain';
+import { EMPTY_STUDIO_DOCUMENT, type GroundPoint, type StudioDocument } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
 import { refusalWithFacts } from '../../common/errors/contract-exception';
@@ -31,6 +31,7 @@ import {
   type DocumentMember,
   StudioDocumentRepository,
 } from './studio.document.repository';
+import { StudioEnergyStartRepository } from './studio.energy-start.repository';
 import { StudioRepository } from './studio.repository';
 import { StudioSiteSources } from './studio.site-sources.service';
 
@@ -69,6 +70,7 @@ export class StudioDocumentService {
     @Inject(StudioDocumentRepository) private readonly documents: StudioDocumentRepository,
     @Inject(StudioRepository) private readonly designs: StudioRepository,
     @Inject(StudioBomItemsRepository) private readonly items: StudioBomItemsRepository,
+    @Inject(StudioEnergyStartRepository) private readonly starts: StudioEnergyStartRepository,
     @Inject(SKY_PICTURE_SOURCE) private readonly pictures: SkyPictureSource,
     @Inject(SKY_GROUND_SOURCE) private readonly grounds: SkyGroundSource,
     @Inject(StudioSiteSources) private readonly siteSources: StudioSiteSources,
@@ -83,8 +85,7 @@ export class StudioDocumentService {
     const row = await this.documents.documentOf(reader, designId);
     if (row === undefined) throw new NotFoundException('No such design.');
     // Nobody has drawn in it: it is new, and has what the company gives every new design.
-    const own = row === null || row.version === 0 ? await this.items.every(reader.tenantId) : [];
-    const given = own.length === 0 ? {} : { bom: { own } };
+    const given = row === null || row.version === 0 ? await this.givenTo(reader.tenantId) : {};
     if (row === null) {
       return {
         // The wire's lists are its own: the shared empty document's are never handed out.
@@ -101,6 +102,18 @@ export class StudioDocumentService {
       savedAt: row.savedAt?.toISOString() ?? null,
       savedBy: row.savedBy === null ? null : memberOf(row.savedBy),
       editTurn: turnOf(row.editor, reader, Date.now()),
+    };
+  }
+
+  /** What a company gives every new design: its own items in the BOM, and the losses it counts with. */
+  private async givenTo(tenantId: string): Promise<Pick<StudioDocument, 'bom' | 'energy'>> {
+    const [own, losses] = await Promise.all([
+      this.items.every(tenantId),
+      this.starts.losses(tenantId),
+    ]);
+    return {
+      ...(own.length === 0 ? {} : { bom: { own } }),
+      ...(Object.keys(losses).length === 0 ? {} : { energy: { losses } }),
     };
   }
 

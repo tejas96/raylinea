@@ -2,6 +2,7 @@ import { IN_MARKET, type MarketCode } from '../market/code';
 import type { AdministrativeArea } from './areas';
 import { IN_AREAS } from './areas-in';
 import { type ChecklistRow, IN_DOCUMENT_CHECKLIST } from './checklist';
+import { ENERGY_FACTS_DEFAULT, type EnergyMarketFacts } from './energy-facts';
 import type { CalendarDate } from './holidays';
 import { IN_INSTALL_STEPS, type InstallStepRow } from './install-steps';
 import type { PackLabel } from './languages';
@@ -157,6 +158,8 @@ export interface FormatPack {
   readonly steel: SteelMarketFacts;
   /** What the market asks of the wiring: volts, cables, fuses, earth and the supply. */
   readonly wiring: WiringMarketFacts;
+  /** What a design's year starts from where nothing drawn says more: dust, downtime, cables. */
+  readonly energy: EnergyMarketFacts;
 }
 
 /**
@@ -219,4 +222,5 @@ export const IN_FORMATS: FormatPack = {
   panels: IN_PANEL_FACTS,
   steel: IN_STEEL_FACTS,
   wiring: IN_WIRING_FACTS,
+  energy: ENERGY_FACTS_DEFAULT,
 };

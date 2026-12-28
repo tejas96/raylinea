@@ -1,4 +1,4 @@
-import type { Coordinate, EnergyDatabase } from '@raylinea/domain';
+import type { BareYear, Coordinate, EnergyDatabase, MonthlyFigures } from '@raylinea/domain';
 
 /**
  * The port the market's energy source of record answers through: one point in,
@@ -11,7 +11,7 @@ import type { Coordinate, EnergyDatabase } from '@raylinea/domain';
  * built-in estimate and labels it so — the step never waits on a third party.
  *
  * Its second question is what one plane of panels makes there in a year, so the studio
- * can say what a tilt and a direction cost a design.
+ * can say what a tilt and a direction cost a design; the best plane's answer is the year a design starts from.
  */
 export interface EnergyAnswer {
   readonly database: EnergyDatabase;
@@ -32,6 +32,10 @@ export interface PlaneAnswer {
   readonly facingDeg: number;
   /** A year, for 1 kWp at zero loss and with no far hills: the studio counts the site's own. */
   readonly kwhPerKwp: number;
+  /** Twelve months of that year, January first; `null` where the source did not say them. */
+  readonly monthsPerKwp: MonthlyFigures | null;
+  /** How the source came to it; `null` where it did not say. */
+  readonly parts: BareYear['parts'];
 }
 
 export interface EnergySourceOfRecord {

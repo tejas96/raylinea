@@ -169,3 +169,7 @@ export const optimisedPanels = ({
   optimisers,
 }: Pick<StudioWiring, 'optimisers'>): ReadonlySet<string> =>
   new Set(panelsOfRuns(optimisers?.under ?? []).map(panelKey));
+
+/** The panels that shade pulls down by themselves, by key: a part that only shuts off wins no power back. */
+export const panelsAlone = (wiring: Pick<StudioWiring, 'optimisers'>): ReadonlySet<string> =>
+  wiring.optimisers?.spec.does === 'shut_off' ? new Set() : optimisedPanels(wiring);

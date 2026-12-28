@@ -192,7 +192,7 @@ export interface StudioScreen
   readonly wiring: WiringScreen;
   /** What the scene draws of it, which a dragged inverter or a painted string moves. */
   readonly wiringDrawn: WiringDrawn;
-  /** The Result step: its first screen, the BOM, the two signs, and what the customer sees. */
+  /** The Result step: its first screen, the BOM, the energy of a year, the two signs, and what the customer sees. */
   readonly result: ResultScreen;
   /** Measure, in every step and view (owner 2026-12-11): its pill and its moves. */
   readonly measure: MeasureScreen;

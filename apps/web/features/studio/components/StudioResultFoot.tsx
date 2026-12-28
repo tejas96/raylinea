@@ -7,6 +7,7 @@ import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
 import { StudioApproval } from './StudioApproval';
 import { StudioBomWindow } from './StudioBomWindow';
 import { StudioCustomerCard } from './StudioCustomerCard';
+import { StudioEnergyWindow } from './StudioEnergyWindow';
 import { footUndoOf } from './StudioFootUndo';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
 import { StudioProposalAsk } from './StudioProposalAsk';
@@ -45,8 +46,8 @@ function CustomerAsks({
 }
 
 /**
- * What stands open at the foot of the Result step: the BOM, the two signs, what a proposal takes, or what the customer sees, which the
- * Structure step opens too.
+ * What stands open at the foot of the Result step: the BOM, the energy of a year, the two signs, what a
+ * proposal takes, or what the customer sees, which the Structure step opens too.
  */
 export function StudioResultFoot({
   studio,
@@ -54,15 +55,18 @@ export function StudioResultFoot({
   phone,
   footRef: given,
 }: {
-  studio: Pick<StudioScreen, 'result' | 'canUndo' | 'canRedo' | 'moves' | 'editing' | 'units'>;
+  studio: Pick<
+    StudioScreen,
+    'result' | 'canUndo' | 'canRedo' | 'moves' | 'editing' | 'units' | 'numberEntry'
+  >;
   words: StudioCanvasWords;
   phone: boolean;
   footRef: Ref<HTMLElement> | null;
 }) {
   const { result } = studio;
-  const { list, bomActs: acts, customer, approval, proposal } = result;
-  // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM covers the
-  // house: it is not measured, so the camera makes no room for it.
+  const { list, energy, bomActs: acts, customer, approval, proposal } = result;
+  // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM and the
+  // energy cover the house: they are not measured, so the camera makes no room for them.
   const { asks } = proposal;
   const measured = customer.stands !== null || asks !== null || approval.shown !== null;
   const footRef = useSteelFootFocus(measured ? given : null);
@@ -74,7 +78,11 @@ export function StudioResultFoot({
   if (shown !== null) {
     return <StudioApproval {...{ result, shown, words, units, phone, footRef }} />;
   }
-  if (list === null) return null;
   const tools = footUndoOf(studio, words, studio.editing.kind === 'editor');
+  if (energy !== null) {
+    const entry = { entry: studio.numberEntry, choose: studio.moves.chooseNumberEntry };
+    return <StudioEnergyWindow {...{ energy, result, tools, words, phone, entry, footRef }} />;
+  }
+  if (list === null) return null;
   return <StudioBomWindow {...{ list, result, acts, tools, words, units, phone, footRef }} />;
 }

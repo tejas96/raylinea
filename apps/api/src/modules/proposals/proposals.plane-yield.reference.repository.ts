@@ -1,17 +1,23 @@
 import { Inject, Injectable } from '@nestjs/common';
+import type { PlaneAnswer } from '@raylinea/contracts';
 import { type Db, energyPlaneYield } from '@raylinea/db';
-import type { Coordinate, EnergyDatabase } from '@raylinea/domain';
+import type { Coordinate } from '@raylinea/domain';
 import { and, desc, eq } from 'drizzle-orm';
 import { REFERENCE_DB } from '../../common/db/reference.token';
 
 /** What the energy source answered for one plane of a point: a year of 1 kWp at zero loss. */
-export interface KeptPlane {
-  readonly database: EnergyDatabase;
+export interface KeptPlane extends PlaneAnswer {
   /** The point's best plane: facing the equator, at the tilt the source picked. */
   readonly best: boolean;
-  readonly tiltDeg: number;
-  readonly facingDeg: number;
-  readonly kwhPerKwp: number;
+}
+
+type PlaneRow = typeof energyPlaneYield.$inferSelect;
+
+/** How the source came to it; `null` in a row of before it was kept, and where the source did not say. */
+function partsOf({ sunKwhM2, anglePercent, spreadKwh, yearFrom, yearTo }: PlaneRow) {
+  if (sunKwhM2 === null || anglePercent === null) return null;
+  const years = yearFrom === null || yearTo === null ? null : { from: yearFrom, to: yearTo };
+  return { sunKwhM2, anglePercent, spreadKwh, years };
 }
 
 /**
@@ -23,15 +29,9 @@ export class PlaneYieldReferenceRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(REFERENCE_DB) private readonly db: Db) {}
 
-  at(point: Coordinate): Promise<readonly KeptPlane[]> {
-    return this.db
-      .select({
-        database: energyPlaneYield.database,
-        best: energyPlaneYield.best,
-        tiltDeg: energyPlaneYield.tiltDeg,
-        facingDeg: energyPlaneYield.facingDeg,
-        kwhPerKwp: energyPlaneYield.kwhPerKwp,
-      })
+  async at(point: Coordinate): Promise<readonly KeptPlane[]> {
+    const rows = await this.db
+      .select()
       .from(energyPlaneYield)
       .where(
         and(
@@ -40,5 +40,10 @@ export class PlaneYieldReferenceRepository {
         ),
       )
       .orderBy(desc(energyPlaneYield.askedAt));
+    return rows.map((row) => ({
+      ...{ database: row.database, best: row.best },
+      ...{ tiltDeg: row.tiltDeg, facingDeg: row.facingDeg },
+      ...{ kwhPerKwp: row.kwhPerKwp, monthsPerKwp: row.monthsPerKwp, parts: partsOf(row) },
+    }));
   }
 }

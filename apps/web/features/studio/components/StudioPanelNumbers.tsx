@@ -36,6 +36,8 @@ const UNIT: Readonly<Partial<Record<PanelNumber, string>>> = {
   tempCoeffVocPct: '%',
   tempCoeffPmaxPct: '%',
   weightKg: 'kg',
+  firstYearFallPct: '%',
+  yearlyFallPct: '%',
 };
 /** The numbers drawn as the panel's own shape and title, so the list does not say them again. */
 const DRAWN: ReadonlySet<PanelNumber> = new Set(['watt', 'lengthMm', 'widthMm']);
@@ -94,7 +96,7 @@ export function StudioPanelNumbers(facts: PickedFacts) {
         <PanelMeasured spec={spec} units={facts.units} />
         <dl className="hg-panel-facts">
           {PANEL_NUMBERS.filter((fact) => !DRAWN.has(fact) || spec[fact] === null).map((fact) => {
-            const value = spec[fact];
+            const value = spec[fact] ?? null;
             return (
               <FactLine key={fact} name={words.number(fact)}>
                 {value === null ? (
@@ -161,7 +163,7 @@ export function StudioPanelFill(facts: PickedFacts) {
       <div className="hg-panel-fill">
         {asked.map((fact) => {
           const { min, max, decimals } = PANEL_NUMBER_ENDS[fact];
-          const value = picked.spec[fact];
+          const value = picked.spec[fact] ?? null;
           const unit = UNIT[fact];
           return (
             <NumberField

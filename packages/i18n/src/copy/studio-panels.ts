@@ -87,6 +87,8 @@ const NUMBER = {
   tempCoeffPmaxPct: /*i18n*/ { id: 'Pmax per °C' },
   weightKg: /*i18n*/ { id: 'Weight' },
   warrantyYears: /*i18n*/ { id: 'Warranty' },
+  firstYearFallPct: /*i18n*/ { id: 'First-year fall (LID)' },
+  yearlyFallPct: /*i18n*/ { id: 'Fall each later year' },
 } as const satisfies Record<PanelNumber, unknown>;
 
 const PILL = {

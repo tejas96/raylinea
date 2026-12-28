@@ -94,6 +94,6 @@ export function useAction<Input, Output>(
 }
 
 /** A save the billing gate refused: the denial the transport opened is its message. */
-function billingRefused(error: unknown): boolean {
+export function billingRefused(error: unknown): boolean {
   return error instanceof ApiError && error.code === 'ENTITLEMENT_BLOCKED';
 }

@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { type ItemFieldFailure, specFieldNamed } from '@raylinea/domain';
+import { type ItemFieldFailure, PANEL_FALL_MAX_PCT, specFieldNamed } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { addItemFieldWords } from './catalog-spec-words';
 
@@ -12,6 +12,7 @@ const FAILED = {
   belowZero: /*i18n*/ { id: 'Must be below 0.' },
   belowHundred: /*i18n*/ { id: 'Must be more than 0 and below 100.' },
   upToHundred: /*i18n*/ { id: 'Must be more than 0 and at most 100.' },
+  upTo: /*i18n*/ { id: 'Must be more than 0 and at most {max, number}.' },
   whole: /*i18n*/ { id: 'Must be a whole number above 0.' },
   exceeds: /*i18n*/ { id: '{field} must be more than {other}.' },
   atLeast: /*i18n*/ { id: '{field} must be at least {other}.' },
@@ -22,6 +23,8 @@ const FAILED = {
 const POSITIVE_ONE_HUNDRED = new Set(['bifacialityPct']);
 const BELOW_ONE_HUNDRED = new Set(['efficiencyPct']);
 
+const UP_TO: ReadonlyMap<string, number> = new Map(Object.entries(PANEL_FALL_MAX_PCT));
+
 function invalidWords(t: T, field: string): TranslatedText {
   const spec = specFieldNamed(field);
   if (field === 'brand' || field === 'model' || spec?.text) return t(FAILED.tooLong);
@@ -29,6 +32,8 @@ function invalidWords(t: T, field: string): TranslatedText {
   if (BELOW_ONE_HUNDRED.has(field)) return t(FAILED.belowHundred);
   if (POSITIVE_ONE_HUNDRED.has(field)) return t(FAILED.upToHundred);
   if (spec?.whole) return t(FAILED.whole);
+  const max = UP_TO.get(field);
+  if (max !== undefined) return t(FAILED.upTo, { max });
   return t(FAILED.positive);
 }
 

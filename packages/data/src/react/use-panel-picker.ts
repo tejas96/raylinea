@@ -202,7 +202,8 @@ export function pickerViewOf(
     asked: [...new Set([...input.marksFirst, ...input.marksAsked])],
     unmarked: unmarkedOf(markedOn(catalog, shelf), input.marksAsked),
     technologies: technologiesOf(shelf),
-    missing: card === null ? [] : PANEL_NUMBERS.filter((fact) => card.spec[fact] === null),
+    missing:
+      card === null ? [] : PANEL_NUMBERS.filter((fact) => (card.spec[fact] ?? null) === null),
     filled: Object.keys(input.state.filled[card?.key ?? ''] ?? {}) as PanelNumber[],
     meant: panelNumberMeant,
   };

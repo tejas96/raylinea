@@ -5,6 +5,7 @@ import type { MinorUnits } from '../money/minor-units';
 export const PROJECTION_ASSUMPTIONS = [
   'horizonYears',
   'escalationRate',
+  'yearlyFall',
   'interestRate',
   'margin',
   'incentive',
@@ -21,6 +22,8 @@ export interface ProjectionAssumptions {
   /** Years, fractions allowed — an 18-month EMI is `1.5`. */
   readonly horizonYears: number;
   readonly escalationRate?: BasisPoints;
+  /** How much less the panels of a design give each year than in the year before. */
+  readonly yearlyFall?: BasisPoints;
   readonly interestRate?: BasisPoints;
   readonly margin?: BasisPoints;
   readonly incentive?: MinorUnits;

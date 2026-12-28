@@ -43,8 +43,20 @@ import { useTenantId } from './use-tenant-id';
 
 const NOT_THERE = 404;
 
+/** The year is not worked out after the wait for it. */
+class YearLateError extends Error {}
+/** The year could not be worked out: with none, a proposal would say the district's, without this design's shade. */
+class NoYearError extends Error {}
+
+function refuseWithNoYear(now: CountedOnNow): void {
+  if (now.year().kind === 'failed') throw new NoYearError();
+  if (now.yearComing()) throw new YearLateError();
+}
+
 function troubleOf(error: unknown): ProposalTrouble {
   if (error instanceof UnsavedError) return 'unsaved';
+  if (error instanceof YearLateError) return 'counting';
+  if (error instanceof NoYearError) return 'no_year';
   if (error instanceof DesignMovedOnError) return 'moved_on';
   if (error instanceof DesignActRefusedError) {
     return error.refusal === 'no_panels' ? 'no_panels' : 'closed';
@@ -176,6 +188,7 @@ export function useDesignProposal(input: {
         return { answer: 'opened', proposalId };
       }
       const counted = await designCountedNow({ now, queue, latest });
+      if (counted.counted.energy === null) refuseWithNoYear(now);
       const drawn = latest.current?.present;
       const answer = await designProposal.make(designId, { ...counted, act });
       if (answer.answer !== 'asks') {
@@ -197,10 +210,12 @@ export function useDesignProposal(input: {
     },
   );
   const { clear, isOut } = send;
-  // What went wrong is of the design as it was then.
+  // What went wrong is of the design, and its year, as they were then.
+  const year = input.now.year();
+  const counted = year.kind === 'known' && !year.coming;
   useEffect(() => {
-    if (!on || saved) clear();
-  }, [on, saved, clear]);
+    if (!on || saved || counted) clear();
+  }, [on, saved, counted, clear]);
   /** One of the design's own that was made for the customer opens as it was made, unless it was filled again. */
   const doorTo = (proposalId: string, filled: boolean): ProposalDoor => {
     const own = data?.proposal?.id === proposalId ? data.proposal : null;

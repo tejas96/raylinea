@@ -20,6 +20,8 @@ const GROUP_OF: {
     weightKg: 'other',
     maxSystemV: 'other',
     maxFuseA: 'other',
+    firstYearFallPct: 'other',
+    yearlyFallPct: 'other',
   },
   inverter: {
     sort: 'other',

@@ -44,8 +44,14 @@ const ENERGY_STEPS = [
   { from: 100, step: 10 },
 ] as const;
 
+const stepOf = (kwh: number) => ENERGY_STEPS.find(({ from }) => kwh >= from)?.step ?? 1;
+const FINER = 10;
+
 /** A year's energy as the screen shows it, in kWh. */
 export function kwhShown(kwh: number): number {
-  const step = ENERGY_STEPS.find(({ from }) => kwh >= from)?.step ?? 1;
+  const step = stepOf(kwh);
   return Math.round(kwh / step) * step;
 }
+
+/** The step that the months and the losses of such a year are shown in: ten times finer than the year itself. */
+export const kwhPartStep = (kwh: number): number => Math.max(1, stepOf(kwh) / FINER);

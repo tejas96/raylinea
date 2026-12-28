@@ -80,6 +80,7 @@ import {
   createDesignSignRepository,
   type DesignSignRepository,
 } from './studio/design-sign-repository';
+import { createEnergyRepository, type EnergyRepository } from './studio/energy-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
 import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
@@ -139,6 +140,7 @@ export interface Repositories {
   studio: StudioRepository;
   /** What a design's BOM costs to buy, and the company's own items. */
   bom: BomRepository;
+  energy: EnergyRepository;
   /** A design's BOM on paper, and the paper's files. */
   bomPaper: BomPaperRepository;
   /** The two signs of a design, and who is asked for them. */
@@ -250,6 +252,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     savedParts: createSavedPartsRepository(api),
     studio: createStudioRepository(api),
     bom: createBomRepository(api),
+    energy: createEnergyRepository(api),
     bomPaper: createBomPaperRepository(api),
     designSign: createDesignSignRepository(api),
     designProposal: createDesignProposalRepository(api),

@@ -12,7 +12,7 @@ import { roofKindOf, roofsOn, SUN_YEAR, sameBesideWiring } from '@raylinea/domai
 import type { PanelDesign, SiteGrids } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { useSameData } from './same-data';
-import type { PanelAsk } from './site-readers';
+import type { PanelAsk } from './site-panels-reader';
 import { sunRoofsAt } from './site-surface';
 import type { SunYieldRead } from './use-sun-yield';
 

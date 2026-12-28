@@ -3,6 +3,7 @@ import {
   ENERGY_SOURCE_OF_RECORD,
   type EnergyPlane,
   type EnergySourceOfRecord,
+  type PlaneAnswer,
 } from '@raylinea/contracts';
 import {
   type AreaRef,
@@ -33,7 +34,7 @@ export type FilledYield = Pick<PerformanceFields, 'yieldPerKwp' | 'source' | 'gr
  * Step 4's fill: the source of record for the site's
  * point — asked once per point, at 1 kWp, then kept — and, when it does not answer in time, the
  * built-in estimate with its own label, so the step always completes. The studio reads the same
- * figures: the year a new proposal would show, and what one plane of panels makes.
+ * source: what one plane makes before losses, and, for a studio of before, the year a new proposal would show.
  */
 @Injectable()
 export class ProposalsEnergyService {
@@ -68,7 +69,7 @@ export class ProposalsEnergyService {
       : { yieldPerKwp: builtIn.yieldPerKwp, source: { kind: 'estimate' }, grain: builtIn.grain };
   }
 
-  /** What 1 kWp makes in a year after a new proposal's losses, from a yield at zero loss. */
+  /** What 1 kWp makes in a year after a new proposal's losses, from a yield at zero loss. Only a studio of before counts with it. */
   yearAfterLosses(perKwp: readonly number[]): number {
     return newDraftYearlyKwhPerKwp(perKwp);
   }
@@ -85,8 +86,20 @@ export class ProposalsEnergyService {
   async planeFor(point: Coordinate, plane: EnergyPlane): Promise<boolean> {
     const answer = await this.source.planeYield(point, plane);
     if (answer === null) return false;
+    if (plane === 'best') this.warnOfGaps(answer);
     await this.planeKeeper.keep(point, { ...answer, best: plane === 'best' }, new Date());
     return true;
+  }
+
+  /** A best plane kept without them shows a shorter list in the studio, for good: the log says why. */
+  private warnOfGaps({ monthsPerKwp, parts }: PlaneAnswer): void {
+    const missing = [
+      ...(monthsPerKwp === null ? ['months'] : []),
+      ...(parts === null ? ['sun or angle'] : []),
+      ...(parts !== null && parts.spreadKwh === null ? ['spread'] : []),
+      ...(parts !== null && parts.years === null ? ['years'] : []),
+    ];
+    if (missing.length > 0) this.logger.warn({ missing }, 'the energy source left parts out');
   }
 
   /** What the source of record says of a point: its kept answer, else a fresh one, else nothing. */

@@ -9,6 +9,7 @@ import {
   ENERGY_DATABASES,
   type EnergyDatabase,
   equatorBearing,
+  type MonthlyFigures,
 } from '@raylinea/domain';
 import { z } from 'zod';
 
@@ -17,7 +18,7 @@ import { z } from 'zod';
  * public service, asked with no account and no key. One point in; what 1 kWp of crystalline
  * silicon generates there each month, facing the equator at the optimal tilt, at ZERO system loss —
  * step 4's efficiency is applied once, by domain, so losses are never taken twice. Its second
- * question is what one plane of panels makes there in a year.
+ * question is what one plane of panels makes there in a year, and how it came to that.
  *
  * A fixed timeout and no retry: a source that does not answer in time is not waited for, and the
  * step fills from the built-in estimate with its own label.
@@ -28,29 +29,63 @@ const ENDPOINT = 'https://re.jrc.ec.europa.eu/api/v5_3/PVcalc';
 const ANSWER_TIMEOUT_MS = 6_000;
 
 const metSchema = z.object({ radiation_db: z.string() });
+const monthSchema = z.object({ month: z.number().int(), E_m: z.number().nonnegative() });
 
 const answerSchema = z.object({
   inputs: z.object({ meteo_data: metSchema }),
-  outputs: z.object({
-    monthly: z.object({
-      fixed: z.array(z.object({ month: z.number().int(), E_m: z.number().nonnegative() })),
-    }),
-  }),
+  outputs: z.object({ monthly: z.object({ fixed: z.array(monthSchema) }) }),
 });
+
+/** A figure beside the year's own: PVGIS leaves one out, or writes `?(0)`, where it cannot tell. */
+const told = z.number().finite().nullable().catch(null);
 
 const planeSchema = z.object({
   inputs: z.object({
-    meteo_data: metSchema,
+    meteo_data: metSchema.extend({ year_min: told, year_max: told }),
     mounting_system: z.object({
       fixed: z.object({ slope: z.object({ value: z.number() }) }),
     }),
   }),
   outputs: z.object({
-    totals: z.object({ fixed: z.object({ E_y: z.number().nonnegative() }) }),
+    monthly: z
+      .object({ fixed: z.array(monthSchema) })
+      .nullable()
+      .catch(null),
+    totals: z.object({
+      fixed: z.object({
+        E_y: z.number().nonnegative(),
+        /** The sun on a square metre of the plane, a year. */
+        'H(i)_y': told,
+        /** What the angle of the light changes of it, in percent: a loss is under 0. */
+        l_aoi: told,
+        /** How far one year stands from the next. */
+        SD_y: told,
+      }),
+    }),
   }),
 });
+type PlaneRead = z.output<typeof planeSchema>;
 
 const MONTHS = 12;
+
+/** The figures of twelve months, January first; `null` where they are not twelve. */
+function monthsOf(fixed: readonly z.infer<typeof monthSchema>[]): MonthlyFigures | null {
+  if (fixed.length !== MONTHS) return null;
+  return [...fixed].sort((a, b) => a.month - b.month).map(({ E_m }) => E_m);
+}
+
+/** How PVGIS came to a plane's year; `null` where it does not say the sun, or the angle. */
+function partsOf({ inputs, outputs }: PlaneRead): PlaneAnswer['parts'] {
+  const { 'H(i)_y': sunKwhM2, l_aoi: angle, SD_y: spreadKwh } = outputs.totals.fixed;
+  if (sunKwhM2 === null || sunKwhM2 <= 0 || angle === null) return null;
+  const { year_min: from, year_max: to } = inputs.meteo_data;
+  return {
+    sunKwhM2,
+    anglePercent: -angle,
+    spreadKwh,
+    years: from === null || to === null ? null : { from, to },
+  };
+}
 
 /** `PVGIS-ERA5` names the database `ERA5`; one this product does not know is no answer it can label. */
 function databaseOf(named: string): EnergyDatabase {
@@ -84,7 +119,7 @@ const NO_DATA_THERE = 400;
 async function askedOf<T>(
   point: Coordinate,
   mounting: Record<string, string>,
-  schema: z.ZodType<T>,
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
 ): Promise<T | null> {
   const query = new URLSearchParams({
     lat: String(point.latitude),
@@ -107,12 +142,10 @@ export class PvgisEnergySource implements EnergySourceOfRecord {
   async monthlyYield(point: Coordinate): Promise<EnergyAnswer> {
     const answer = await askedOf(point, bestTowardEquator(point), answerSchema);
     if (answer === null) throw new Error('PVGIS holds nothing for the point');
-    const months = [...answer.outputs.monthly.fixed].sort((a, b) => a.month - b.month);
-    if (months.length !== MONTHS) throw new Error(`PVGIS answered ${months.length} months`);
-    return {
-      database: databaseOf(answer.inputs.meteo_data.radiation_db),
-      yieldPerKwp: months.map((month) => month.E_m),
-    };
+    const { fixed } = answer.outputs.monthly;
+    const yieldPerKwp = monthsOf(fixed);
+    if (yieldPerKwp === null) throw new Error(`PVGIS answered ${fixed.length} months`);
+    return { database: databaseOf(answer.inputs.meteo_data.radiation_db), yieldPerKwp };
   }
 
   async planeYield(point: Coordinate, plane: EnergyPlane): Promise<PlaneAnswer | null> {
@@ -131,6 +164,8 @@ export class PvgisEnergySource implements EnergySourceOfRecord {
           }
         : { tiltDeg: plane.tiltDeg, facingDeg: plane.facingDeg }),
       kwhPerKwp: answer.outputs.totals.fixed.E_y,
+      monthsPerKwp: monthsOf(answer.outputs.monthly?.fixed ?? []),
+      parts: partsOf(answer),
     };
   }
 }

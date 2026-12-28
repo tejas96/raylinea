@@ -18,6 +18,7 @@ import * as designSign from './design-sign';
 import * as designVersion from './design-version';
 import * as dunning from './dunning';
 import * as energyEstimate from './energy-estimate';
+import * as energyStart from './energy-start';
 import * as entitlement from './entitlement';
 import * as file from './file';
 import * as identity from './identity';
@@ -103,6 +104,7 @@ export const schema = {
   ...steelFrame,
   ...customerLink,
   ...energyEstimate,
+  ...energyStart,
   ...siteWeather,
   ...stormPoint,
   ...coastline,
@@ -129,6 +131,7 @@ export * from './design-sign';
 export * from './design-version';
 export * from './dunning';
 export * from './energy-estimate';
+export * from './energy-start';
 export * from './entitlement';
 export * from './file';
 export * from './identity';

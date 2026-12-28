@@ -4,6 +4,7 @@
  */
 
 export * from './empty-why';
+export * from './energy-shown';
 export * from './house-sun-facts';
 export * from './house-sun-read';
 export * from './panel-card';
@@ -30,8 +31,22 @@ export * from './panels-news';
 export * from './panels-picker';
 export * from './panels-safety';
 export * from './panels-step';
-export * from './panels-year';
+export {
+  type MonthsAsk,
+  type PanelsYear,
+  panelsYearOf,
+  type YearAsk,
+  yearMonthsOf,
+} from './panels-year';
 export { roofMaterialNow, roofShapeNow, roofSloped } from './roof-levels';
 export * from './row-hand';
 export { readyOfRow } from './steel-row-ready';
 export * from './sun-ramp';
+export type {
+  SetLoss,
+  SheetFrom,
+  YearLoss,
+  YearLosses,
+  YearLossName,
+} from './year-loss';
+export * from './year-losses';

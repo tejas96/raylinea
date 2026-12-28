@@ -58,7 +58,7 @@ const WITH = {
   },
   backTo: /*i18n*/ { id: 'Back to version {version}' },
   backToWhy: /*i18n*/ {
-    id: 'Go back to version {version}, and the sign counts again. What you changed in the BOM stays.',
+    id: 'Go back to version {version}, and the sign counts again. What you changed in the BOM and in the energy stays.',
   },
   inMarks: /*i18n*/ { id: '“{note}”' },
   open: /*i18n*/ { id: 'Open {step}' },

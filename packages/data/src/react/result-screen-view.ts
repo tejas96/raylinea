@@ -4,24 +4,15 @@ import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-vi
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import type { DesignProposalScreen } from './design-proposal-view';
+import type { EnergyWindow, YearSaid } from './energy-view';
 import type { ResultNote } from './result-note-view';
 import type { SideSaving } from './studio-save-queue';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
- * sees of it, the BOM, and the two signs. It counts what the steps before made; what a person changes of the BOM is saved
- * with the design.
+ * sees of it, the BOM, the energy of a year, and the two signs. It counts what the steps before made; what a
+ * person changes of the BOM and of the losses is saved with the design.
  */
-
-/** What the panels give in a year, or why that is not said: never a zero for a figure that is not known. */
-export type YearSaid =
-  /** `coming`: a change since is still worked out. */
-  | { readonly kind: 'known'; readonly kwh: number; readonly coming: boolean }
-  | { readonly kind: 'coming' }
-  /** No source knows the sun of this place. */
-  | { readonly kind: 'unknown' }
-  | { readonly kind: 'offline' }
-  | { readonly kind: 'failed'; readonly retry: () => void };
 
 export interface DesignSize {
   readonly panels: number;
@@ -69,12 +60,18 @@ export interface ResultScreen {
   readonly here: boolean;
   /** Worked out in every step; the first screen and the customer's card show it. */
   readonly size: DesignSize;
+  /** The year leads to where it comes from. */
+  readonly yearOpens: boolean;
   /** The house has no meter: power it does not use or store is lost, which the customer's card says too. */
   readonly noMeter: boolean;
   /** The one line over the first screen: the most serious; `null` with nothing to say. */
   readonly note: ResultNote | null;
   /** The BOM stands open; `null`: it is closed. */
   readonly list: BomShown | null;
+  /** The energy of a year stands open; `null`: it is closed. */
+  readonly energy: EnergyWindow | null;
+  /** One of the two covers the house: nothing on it is framed, and its room stays as it was. */
+  readonly covers: boolean;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
   /** The proposal made from the design. */
@@ -82,15 +79,16 @@ export interface ResultScreen {
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
   readonly bomActs: BomActs;
-  /** The BOM, the signs, what the customer sees, or what a proposal would lose, holds the foot. */
+  /** What stands open holds the foot: the BOM, the year's energy, the signs, the customer's look, or a proposal's ask. */
   readonly footOpen: boolean;
-  /** A rate, or an item for new designs, is not saved yet; or it waits for its card to close. */
+  /** A rate, or what new designs start with, is not saved yet; or it waits for its card to close. */
   readonly unsent: boolean;
   /** Where those stand; what waits for its card is not on its way yet. */
   readonly saving: SideSaving;
   readonly moves: {
     readonly openBom: () => void;
     readonly closeBom: () => void;
+    readonly openEnergy: () => void;
     readonly toStep: (step: StepInHand) => void;
     /** To where a note is put right. */
     readonly toNote: (note: ResultNote) => void;

@@ -26,6 +26,8 @@ export function useSteelAhead(
     readonly here: boolean;
     /** Another step draws the design's own steel under the panels: Wiring. */
     readonly shown: boolean;
+    /** Another step reads it and draws none of it: the cables go down its legs. */
+    readonly counts: boolean;
     readonly document: StudioDocument | null;
     readonly editable: boolean;
   },
@@ -40,7 +42,7 @@ export function useSteelAhead(
     wants: {
       source: here || input.ahead,
       card: cardShown || ahead,
-      made: here || ahead || input.shown,
+      made: here || ahead || input.shown || input.counts,
     },
   };
 }

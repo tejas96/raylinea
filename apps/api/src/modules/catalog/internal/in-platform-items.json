@@ -18,7 +18,9 @@
       "warrantyYears": 30,
       "weightKg": 33.7,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_600_W_620_W_ES_Ver24_11_1_d7b0736ac4.pdf",
@@ -49,7 +51,9 @@
       "warrantyYears": 30,
       "weightKg": 33.7,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_610_W_630_W_DE_Ver26_8_1_b4e682ddb8.pdf",
@@ -80,7 +84,9 @@
       "warrantyYears": 30,
       "weightKg": 33.7,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://api.ae-solar.com/uploads/AE_CMER_132_BDS_610_W_630_W_DE_Ver26_8_1_b4e682ddb8.pdf",
@@ -111,7 +117,9 @@
       "warrantyYears": 30,
       "weightKg": 28,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 2,
+      "yearlyFallPct": 0.45
     },
     "source": {
       "url": "https://www.adanisolar.com/-/media/project/adanisolar/downloads/pdf/newdatasheet1/shine-g2tb-modules-gen-ii.pdf",
@@ -147,7 +155,9 @@
       "warrantyYears": 30,
       "weightKg": 28,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 2,
+      "yearlyFallPct": 0.45
     },
     "source": {
       "url": "https://www.adanisolar.com/-/media/project/adanisolar/downloads/pdf/newdatasheet1/shine-g2tb-modules-gen-ii.pdf",
@@ -183,7 +193,9 @@
       "warrantyYears": 30,
       "weightKg": 32.5,
       "maxSystemV": 1500,
-      "maxFuseA": 25
+      "maxFuseA": 25,
+      "firstYearFallPct": 2,
+      "yearlyFallPct": 0.55
     },
     "source": {
       "url": "https://www.waaree.com/upload/media/datasheet_bi_55_520_550_12_03012025_1768193543.pdf",
@@ -241,7 +253,9 @@
       "warrantyYears": 30,
       "weightKg": 32.5,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://www.waaree.com/upload/media/elite_series_wel_epd_bin_08_560_600_144_bin_hc_10_24062025_1768199135.pdf",
@@ -272,7 +286,9 @@
       "warrantyYears": 30,
       "weightKg": 33.4,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://cdn.enfsolar.com/z/pp/2024/5/53k7mydf25sq2j/hypersol-10-144-2023-gg.pdf",
@@ -383,7 +399,9 @@
       "warrantyYears": 25,
       "weightKg": 29,
       "maxSystemV": 1500,
-      "maxFuseA": 25
+      "maxFuseA": 25,
+      "firstYearFallPct": 2.5,
+      "yearlyFallPct": 0.72
     },
     "source": {
       "url": "https://www.tatapowersolar.com/wp-content/themes/tpsolar/assets/pdf/TP540HG10TB(Glass-Transparent-Backsheet).pdf",
@@ -466,7 +484,9 @@
       "warrantyYears": 30,
       "weightKg": 33.5,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://cdn.enfsolar.com/z/pp/2024/8/82qwlr3b4l/l-gi-le-pm-t-pmd-059-f151-lr-7-72-hgd-595-625-m-v2-30-30-and.pdf",
@@ -527,7 +547,9 @@
       "warrantyYears": 30,
       "weightKg": 32,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://cdn.prod.website-files.com/6aaa400bc102f8027b82c84a/6af30f9d40dffe97797d5905_M10R_PE-144%20HC%20TOPCon_Bifacial%20Dual%20Glass%20560-590W_India-35-33%20Frame_Rev05%20(1).pdf",
@@ -585,7 +607,9 @@
       "warrantyYears": 30,
       "weightKg": 31.5,
       "maxSystemV": 1500,
-      "maxFuseA": 30
+      "maxFuseA": 30,
+      "firstYearFallPct": 1,
+      "yearlyFallPct": 0.4
     },
     "source": {
       "url": "https://www.havells.com/media/wysiwyg/solar/Solar-PV-Module_TOPCon.pdf",

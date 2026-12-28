@@ -51,6 +51,12 @@ export {
   tierFitsBasis,
 } from './disclosure';
 export {
+  type EnergyMarketFacts,
+  type StartPercent,
+  WIRED_LOSSES,
+  type WiredLoss,
+} from './energy-facts';
+export {
   ENERGY_DATABASES,
   type EnergyDatabase,
   type EnergySource,

@@ -25,6 +25,8 @@ import type { HeightGrid, SiteLineUp } from './site-data';
 import type { RoofCut } from './site-map-cut';
 import type { Skyline } from './site-skyline';
 import { siteBlockersOf } from './site-sun-blockers';
+import { heldInStrings } from './string-sun';
+import { type PanelAt, panelKey } from './wiring-runs';
 
 /**
  * The Panels step's asks of its maths, answered off the page's thread: a design made
@@ -119,6 +121,8 @@ export interface PlacedRowSun {
   readonly shares: Float32Array;
   /** What each panel makes of one in full sun on the best plane: its shade and its tilt together. */
   readonly worths: Float32Array;
+  /** Its equal part of what its string loses by having one current, in the same measure; 0 for a panel that shares none. */
+  readonly held: Float32Array;
   /** Its panels' worths in each month's own sun, added up, January first. */
   readonly months: Float32Array;
 }
@@ -138,37 +142,52 @@ export const rowsPlaced = (
 export const sunsOfPlaced = (
   work: OfferWork,
   standing: ReturnType<typeof rowsPlaced>,
+  lightOf?: Parameters<typeof rowSunsOf>[5],
 ): readonly RowSun[] =>
   rowSunsOf(
     standing.map(({ on }) => on),
     work.input.blockers,
     work.samples,
     work.planeShare,
+    [],
+    lightOf,
   );
 
-/** The sun of every placed row. */
+/** The sun of every placed row; `strings`: the panels that one current goes through, string by string. */
 export function placedSunsOf(
   work: OfferWork,
   rows: readonly PanelRow[],
   kinds: readonly PanelKind[],
+  strings: readonly (readonly PanelAt[])[] = [],
 ): readonly PlacedRowSun[] {
   const standing = rowsPlaced(work, rows, kinds);
-  const suns = sunsOfPlaced(work, standing);
+  const lights = new Map(
+    strings.flat().map((panel) => [panelKey(panel), new Float32Array(work.samples.length)]),
+  );
+  const lightOf = (panel: PanelAt) => lights.get(panelKey(panel));
+  const suns = sunsOfPlaced(
+    work,
+    standing,
+    (row, cell) => lightOf({ row: standing[row]?.id ?? '', cell }) ?? null,
+  );
+  const heldBy = heldInStrings(strings, lightOf);
   return standing.map(({ id, on }, i): PlacedRowSun => {
     const cells = on.lay.across * on.lay.tiers * on.lay.sides.length;
     const shares = new Float32Array(cells);
     const worths = new Float32Array(cells);
+    const held = new Float32Array(cells);
     const months = new Float32Array(MONTHS_PER_YEAR);
     for (const panel of suns[i]?.panels ?? []) {
       const plane = suns[i]?.planeShares[cellPlace(on.lay, panel.cell).side] ?? 1;
       const share = sunWithRows(panel);
       shares[panel.cell] = share;
       worths[panel.cell] = share * plane;
+      held[panel.cell] = heldBy.get(panelKey({ row: id, cell: panel.cell })) ?? 0;
       panel.months.forEach((kept, month) => {
         months[month] = (months[month] ?? 0) + kept * plane;
       });
     }
-    return { row: id, shares, worths, months };
+    return { row: id, shares, worths, held, months };
   });
 }
 

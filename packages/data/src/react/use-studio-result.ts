@@ -12,7 +12,7 @@ import { bomOf } from '@raylinea/domain/studio-kernel';
 import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import type { WiringSaid } from './approval-lines';
 import { designCountOf } from './design-count-of';
-import { designSizeOf } from './design-size-of';
+import { designSizeOf, yearComingOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
 import { firstNoteOf, listNotesOf, noMeterOf, notesOf, type ResultReads } from './result-notes-of';
 import type { BomShown, CustomerLook, ResultScreen } from './result-screen-view';
@@ -27,12 +27,14 @@ import { useBomMoney } from './use-bom-money';
 import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import { useDesignProposal } from './use-design-proposal';
+import type { DesignYearRead } from './use-design-year';
+import type { useEnergyHand } from './use-energy-hand';
+import { useEnergyWindow } from './use-energy-window';
 import { type HouseSunGround, useHouseSun } from './use-house-sun';
 import type { PanelSuns } from './use-panel-suns';
 import type { ResultWindow } from './use-result-window';
 import { useSession } from './use-session';
 import { siteSeenOf } from './use-site-form';
-import type { SunYieldRead } from './use-sun-yield';
 
 /**
  * The steps done far enough that a line the BOM no longer has is gone. A wiring with no string yet is not,
@@ -85,6 +87,9 @@ const windowOver = (
   },
 });
 
+/** The BOM and the energy of a year stand over the whole house; the signs beside it. */
+const coversHouse = (at: ResultWindow['at']) => at?.tab === 'bom' || at?.tab === 'energy';
+
 const leadOf = (opened: DesignDetail | null) => opened?.subject.leadId ?? null;
 
 /**
@@ -98,7 +103,9 @@ export function useStudioResult(
       readonly step: StepInHand;
       readonly document: StudioDocument | null;
       readonly suns: PanelSuns;
-      readonly sun: SunYieldRead;
+      readonly sun: DesignYearRead;
+      /** What a person says of the losses of the year. */
+      readonly energy: ReturnType<typeof useEnergyHand>;
       /** The panels that no longer fit where they stand. */
       readonly unfit: number;
       /** The rows held in a way their roof does not take. */
@@ -144,7 +151,7 @@ export function useStudioResult(
     coming,
     count: countBom,
     ...counts
-  } = useBomCounted(over !== null, document, { structure, wiring });
+  } = useBomCounted(over !== null && over.tab !== 'energy', document, { structure, wiring });
   const counted = { ...counts, bom: open ? counts.bom : null };
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
   // Who may see what things cost: without it no price is asked for, and none is shown.
@@ -179,8 +186,7 @@ export function useStudioResult(
     return now && document && designCountOf(now, document, size, { suns, sun });
   };
   const siteNow = () => input.opened && siteSeenOf(input.opened);
-  const yearComing =
-    size.year.kind === 'coming' || (size.year.kind === 'known' && size.year.coming);
+  const yearComing = yearComingOf(size.year, sun);
   const { papers, ...paper } = useBomPapers({
     ...{ designId: input.designId, kw: size.kwp, open, choice: held.printing },
     ...{ bom: held.bom, counting: coming || held.counting, notes: listNotes },
@@ -224,6 +230,7 @@ export function useStudioResult(
   const countedOn = {
     ...{ count: () => (coming ? null : countNow()), site: siteNow },
     yearComing: () => yearComing,
+    year: () => size.year,
   };
   const approval = useApproval({
     ...input,
@@ -245,13 +252,21 @@ export function useStudioResult(
     ...{ now: countedOn, readAgain: input.readAgain, sunOf },
     house: input.customer.house,
   });
-  const footOpen =
-    stands !== null || list !== null || approval.screen.shown !== null || proposal.asks !== null;
-  const saving = worstSaving([rates.saving, own.saving]);
+  const year = useEnergyWindow({
+    ...{ document, size, suns, sun, formats, open: over?.tab === 'energy' },
+    ...{ editable: input.editable, hand: input.energy.hand, lossMoves: input.energy.moves },
+  });
+  const { energy } = year;
+  const footOpen = [stands, list, energy, approval.screen.shown, proposal.asks].some(
+    (part) => part !== null,
+  );
+  const saving = worstSaving([rates.saving, own.saving, year.saving]);
   const moves = useStableMoves<ResultScreen['moves']>({
     ...{ openBom, closeBom: closeWindow, letGo: rates.letGo },
+    openEnergy: () => window.to({ tab: 'energy' }),
     sendAgain: () => {
       items.again();
+      year.again();
       const line = rates.again();
       if (line === null) return;
       if (!open) openBom();
@@ -264,12 +279,21 @@ export function useStudioResult(
     back: () => {
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
-      else if (!approval.back() && !paper.back() && !bom.back()) closeWindow();
+      else if (![approval, paper, bom, year].some((part) => part.back())) closeWindow();
       return footOpen;
     },
   });
   return useSameFields<ResultScreen>({
-    ...{ here, size, noMeter: noMeterOf(wiring), note: firstNote, list },
+    ...{
+      here,
+      size,
+      yearOpens: year.opens,
+      noMeter: noMeterOf(wiring),
+      note: firstNote,
+      list,
+      energy,
+    },
+    covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     proposal,
     unsent: rates.waits || saving !== 'saved',

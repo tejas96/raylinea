@@ -71,6 +71,18 @@ const HEADER_WORDS: Readonly<Record<CatalogImportField, HeaderWords>> = {
     'temperature coefficient pmax',
     'temperature coefficient of pmax',
   ),
+  firstYearFallPct: ENGLISH_ONLY(
+    'first year degradation',
+    '1st year degradation',
+    'degradation first year',
+    'lid',
+  ),
+  yearlyFallPct: ENGLISH_ONLY(
+    'annual degradation',
+    'yearly degradation',
+    'degradation per year',
+    'annual power degradation',
+  ),
   bifacialityPct: ENGLISH_ONLY('bifaciality', 'bifacial factor'),
   warrantyYears: { en: ['warranty'], hi: ['वारंटी', 'वॉरंटी'], mr: ['हमी'] },
   weightKg: { en: ['weight'], hi: ['वजन'], mr: ['वजन'] },

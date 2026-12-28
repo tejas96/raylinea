@@ -47,6 +47,9 @@ function assumptionsOf(wire: ProjectionAssumptionsWire, read: Reading): Projecti
     ...(wire.escalationPercent === undefined
       ? {}
       : { escalationRate: percentToBasisPoints(wire.escalationPercent) }),
+    ...(wire.yearlyFallPercent === undefined
+      ? {}
+      : { yearlyFall: percentToBasisPoints(wire.yearlyFallPercent) }),
     ...(wire.interestPercent === undefined
       ? {}
       : { interestRate: percentToBasisPoints(wire.interestPercent) }),

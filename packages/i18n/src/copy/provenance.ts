@@ -48,6 +48,7 @@ const PROJECTION_ASSUMPTION_WORD: Record<ProjectionAssumption, MessageRef> = {
     id: '{years, plural, one {over # year} other {over # years}}',
   },
   escalationRate: /*i18n*/ { id: 'rising {value}% a year' },
+  yearlyFall: /*i18n*/ { id: 'with {value}% less energy each year' },
   interestRate: /*i18n*/ { id: 'at {value}% a year' },
   margin: /*i18n*/ { id: 'with a {value}% margin' },
   incentive: /*i18n*/ { id: 'after {value} of incentive' },

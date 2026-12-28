@@ -65,7 +65,7 @@ export function cardStartOf(input: CardInput, asks: CardAsks, layoutOf: LayoutOf
   const watt = input.panel?.spec.watt ?? null;
   if (typeof layout === 'string' || watt === null) return null;
   const need = needOf(input.subject, input.loadKw);
-  const perPanel = kwhPerPanelOf(watt, input.sun.value?.kwhPerKwp ?? null);
+  const perPanel = kwhPerPanelOf(input.panel?.spec, input.sun);
   return panelStartOf(
     need,
     countedOf(layout, watt, perPanel, besideOf(input, asks)),
@@ -102,7 +102,7 @@ function countedIn(input: CardInput, asks: CardAsks, layoutOf: LayoutOf): Counte
     want === null ? 0 : countIn(on, want, { watt, offKw: asks.kept.offKw });
   return {
     ...{ reads, layout, watt, fits, countOn },
-    perPanel: kwhPerPanelOf(watt, input.sun.value?.kwhPerKwp ?? null),
+    perPanel: kwhPerPanelOf(input.panel?.spec, input.sun),
     count: layout === null ? 0 : countOn(layout),
     need: needOf(input.subject, input.loadKw),
   };

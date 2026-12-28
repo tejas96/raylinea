@@ -4,9 +4,10 @@ import type { RowDraft } from './panel-layout';
 import { type PanelRoom, panelRoomsOf, type RoofRooms, type RoomsAs } from './panel-room';
 import type { RoomInput } from './panel-room-blocks';
 import { type PanelSize, rowLayOf } from './panel-rows';
-import { planeShareBySun, type RowStanding } from './panel-sun';
+import type { RowStanding } from './panel-sun';
 import { type PanelSunMap, panelSunMapOf } from './panel-sun-map';
 import { type WinterGap, winterGapOf } from './panel-winter-gap';
+import { planeShareBySun } from './plane-share-by-sun';
 import type { SunBlockers } from './site-sun-blockers';
 import { type SunSample, yearSunSamples } from './site-sunlight';
 

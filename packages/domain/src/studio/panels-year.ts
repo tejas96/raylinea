@@ -1,5 +1,5 @@
 import { panelsIn } from './panel-rows';
-import { kwOfPanels } from './panel-size';
+import { kwhPartStep, kwOfPanels } from './panel-size';
 import type { PanelKind, PanelRow } from './panels';
 
 /**
@@ -55,8 +55,8 @@ export interface MonthsAsk extends Pick<YearAsk, 'rows' | 'kinds'> {
 }
 
 /**
- * A design's year as its twelve months, in whole kWh that add up to it: the months of the place, each with the
- * shade the panels have in it. A tilt counts the same in each month: its yield is known for the year alone.
+ * A design's year as its twelve months, in round kWh that add up to it (`kwhPartStep`), so a proposal says the
+ * same months as the studio: the months of the place, each with the shade the panels have in it. A tilt counts the same in each month: its yield is known for the year alone.
  * `null` while a row's sun is not worked out, or no month has any.
  */
 export function yearMonthsOf({
@@ -76,11 +76,12 @@ export function yearMonthsOf({
         (weights[month] ?? 0) + yielded * (suns[month] ?? 0) * (watts.get(row.kind) ?? 0);
     });
   }
-  return sharedOut(kwh, weights);
+  const step = kwhPartStep(kwh);
+  return sharedOut(Math.round(kwh / step), weights)?.map((each) => each * step) ?? null;
 }
 
 /** A whole number shared out by weight in whole numbers that add up to it: what is left over goes to the largest rests. */
-function sharedOut(whole: number, weights: readonly number[]): readonly number[] | null {
+export function sharedOut(whole: number, weights: readonly number[]): readonly number[] | null {
   const all = weights.reduce((sum, weight) => sum + weight, 0);
   if (all <= 0) return null;
   const parts = weights.map((weight, at) => {

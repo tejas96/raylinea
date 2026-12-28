@@ -67,6 +67,9 @@ const SAVINGS = {
   projection: /*i18n*/ {
     id: 'A projection: tariff {tariff} a unit, rising {rise} a year. Savings never exceed your bill.',
   },
+  projectionFall: /*i18n*/ {
+    id: 'A projection: tariff {tariff} a unit, rising {rise} a year. The panels make {fall} less each year. Savings never exceed your bill.',
+  },
 } as const;
 
 const EMI = {
@@ -150,6 +153,8 @@ export interface ProposalBlockFacts extends ProposalPartsFacts {
   /** The savings projection's stated assumptions, each as the format prints it. */
   readonly tariffText: string;
   readonly tariffRiseText: string;
+  /** How much less the panels make each year; absent where the savings do not count it. */
+  readonly yearlyFallText?: string;
   /** The EMI example's stated assumptions. */
   readonly emiRateText: string;
   readonly emiMonths: number;
@@ -159,6 +164,15 @@ export interface ProposalBlockFacts extends ProposalPartsFacts {
 }
 
 const MONTHS_IN_YEAR = 12;
+
+function savingsProjection(
+  t: T,
+  { tariffText: tariff, tariffRiseText: rise, yearlyFallText: fall }: ProposalBlockFacts,
+): TranslatedText {
+  return fall === undefined
+    ? t(SAVINGS.projection, { tariff, rise })
+    : t(SAVINGS.projectionFall, { tariff, rise, fall });
+}
 
 function ownershipWords(t: T, facts: ProposalBlockFacts, builder: boolean): TranslatedText {
   const name = facts.customerName;
@@ -218,7 +232,7 @@ export function proposalBlockWords(t: T, facts: ProposalBlockFacts) {
       paybackLabel: wordsAroundFigure(t(SAVINGS.paybackLabel, { payback: FIGURE_SLOT })),
       lifetimeLabel: (years: number) => t(SAVINGS.lifetimeLabel, { years }),
       yearlyLabel: t(SAVINGS.yearlyLabel),
-      projection: t(SAVINGS.projection, { tariff: facts.tariffText, rise: facts.tariffRiseText }),
+      projection: savingsProjection(t, facts),
     },
     emi: {
       monthlyLabel: (months: number) =>

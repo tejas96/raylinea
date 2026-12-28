@@ -1,3 +1,4 @@
+import { basisPoints, basisPointsOfShare } from '../money/basis-points';
 import type { Bom, BomGroupName, BomLeftKind, BomLine } from '../studio/bom';
 import { BOM_GROUPS, COUNTED_STEPS } from '../studio/bom';
 import { namedAsStored } from '../studio/bom-stored-name';
@@ -21,7 +22,10 @@ import { PROPOSAL_LIMITS } from './vocabulary';
 
 /** A design as it was counted: its lines before any change of a person, which are in the drawing. */
 export interface CountedDesign {
-  readonly energy: { readonly months: readonly number[] | null } | null;
+  readonly energy: {
+    readonly months: readonly number[] | null;
+    readonly yearlyFallPercent?: number | null | undefined;
+  } | null;
   readonly lines: readonly (Omit<BomLine, 'amount' | 'spare'> & {
     readonly group: BomGroupName;
   })[];
@@ -31,7 +35,7 @@ export interface CountedDesign {
 export interface ProposedDesign
   extends Pick<
     ProposalDesign,
-    'capacityKw' | 'panels' | 'monthlyKwh' | 'systemType' | 'battery' | 'extras'
+    'capacityKw' | 'panels' | 'monthlyKwh' | 'yearlyFall' | 'systemType' | 'battery' | 'extras'
   > {
   /** The BOM as a person reads it. */
   readonly bom: ShownBom;
@@ -136,11 +140,13 @@ export function proposedOf(
   if (size === null) return null;
   const bom = bomWith(bomCounted(counted), document.bom ?? {}, new Set(COUNTED_STEPS));
   const lines = bom.groups.flatMap((group) => group.lines);
+  const fall = counted.energy?.yearlyFallPercent;
   const has = (is: (line: CountedDesign['lines'][number]) => boolean) => counted.lines.some(is);
   return {
     ...size,
     bom,
     monthlyKwh: counted.energy?.months ?? null,
+    yearlyFall: fall == null ? null : basisPoints(basisPointsOfShare(fall)),
     systemType: systemTypeOf(document),
     battery: batteryOf(lines, document),
     extras: extrasOf(lines),

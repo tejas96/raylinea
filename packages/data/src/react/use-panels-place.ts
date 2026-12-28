@@ -25,12 +25,12 @@ import { type WhyNow, type WhyWants, whyNowOf, whyWantsOf } from './panel-why-of
 import { roofAsksOf } from './panels-asks';
 import type { PanelsOnOffer } from './panels-on-offer';
 import { wayUpOf } from './panels-total';
+import type { DesignYearRead } from './use-design-year';
 import { type PlaceAsked, useEmptyPlace } from './use-empty-place';
 import type { CardNow } from './use-panel-card';
 import type { PanelGround } from './use-panel-design';
 import type { LayoutRead, LayoutWanted, PanelLayouts } from './use-panel-layouts';
 import { type PanelWays, usePanelWays } from './use-panel-ways';
-import type { SunYieldRead } from './use-sun-yield';
 
 /**
  * One place of a roof, pressed: why it is empty with the one button that changes
@@ -176,7 +176,7 @@ export function usePanelsAround(input: {
   readonly kinds: readonly PanelKind[];
   readonly card: CardNow | null;
   readonly cardKind: PanelKind | null;
-  readonly sun: SunYieldRead;
+  readonly sun: DesignYearRead;
   readonly layouts: Pick<PanelLayouts, 'of' | 'version'>;
   readonly asked: PlaceAsked | null;
   readonly read: ReturnType<typeof useWhyWants>;
@@ -196,7 +196,7 @@ export function usePanelsAround(input: {
   );
   const walks = input.here && input.editable && (showsWay || (card === null && rows.length > 0));
   const ways = usePanelWays(input.ground, offered, offeredKinds, walks);
-  const perPanel = kwhPerPanelOf(asked?.kind.spec.watt ?? 0, sun.value?.kwhPerKwp ?? null);
+  const perPanel = kwhPerPanelOf(asked?.kind.spec, sun);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the layouts' version stands for their answers
   const now = useMemo(
     () => panelsPlaceOf({ state, document, asked, ways, perPanel, layoutOf: layouts.of, ...read }),

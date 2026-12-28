@@ -22,6 +22,7 @@ export const DESIGN_FACT: Readonly<Record<keyof DesignTakenWire, MessageRef>> = 
   inverters: /*i18n*/ { id: 'Inverters' },
   batteryKwh: /*i18n*/ { id: 'Battery' },
   yearlyKwh: /*i18n*/ { id: 'Energy in a year' },
+  yearlyFallPercent: /*i18n*/ { id: 'Fall each later year' },
   extras: /*i18n*/ { id: 'Extras' },
   price: /*i18n*/ { id: 'Price' },
   batteryPrice: /*i18n*/ { id: 'Battery price' },

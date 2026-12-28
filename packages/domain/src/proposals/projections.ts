@@ -1,10 +1,11 @@
+import { madeInYear } from '../format/energy-facts';
 import type { EnergySource } from '../format/energy-source';
 import type { Freshness } from '../format/freshness';
 import { MONTHS_PER_YEAR } from '../format/month';
 import type { FormatPack } from '../format/pack';
 import type { ProjectionAssumptions } from '../format/projection';
 import { type QualifiedAmount, qualifyMinorUnits } from '../format/qualified';
-import type { BasisPoints } from '../money/basis-points';
+import { type BasisPoints, shareOfBasisPoints } from '../money/basis-points';
 import {
   amountForQuantity,
   type MinorUnits,
@@ -22,8 +23,10 @@ import type { EmiFields, FinancialFields, MonthlyFigures } from './field-set';
 
 export interface SavingsInput {
   readonly formats: FormatPack;
-  /** The system's kWh for each month (`systemMonthlyKwh`). */
+  /** The system's kWh for each month of its first year (`systemMonthlyKwh`). */
   readonly monthlyKwh: MonthlyFigures;
+  /** How much less it makes each year than in the year before; `null` where no design says it. */
+  readonly yearlyFall: BasisPoints | null;
   readonly source: EnergySource | null;
   readonly financials: FinancialFields & { readonly tariffPerKwh: MinorUnits };
   /** The lead's monthly bill; `null` where it is not known, and then nothing caps the saving. */
@@ -43,7 +46,7 @@ export interface ProposalSavings {
   readonly monthly: MinorUnits;
   /** The bill left after an average month's saving; `null` where the bill is not known. */
   readonly billWithSolar: MinorUnits | null;
-  /** The saving summed over the horizon, the tariff rising each year. */
+  /** The saving summed over the horizon, the tariff rising and the panels making less each year. */
   readonly lifetime: MinorUnits;
   /** The saving to date at the end of each year of the horizon — the curve the net cost crosses. */
   readonly cumulative: readonly MinorUnits[];
@@ -84,30 +87,38 @@ function monthSaving(input: SavingsInput, kwh: number): MinorUnits {
   return earned > monthlyBill ? monthlyBill : earned;
 }
 
-/** `1 + r + r² + …` over `years` terms: what a yearly figure growing at `rise` adds up to. */
-function growthSum(rise: BasisPoints, years: number): number {
-  let sum = 0;
-  for (let year = 0; year < years; year += 1) sum += (1 + rise / 10_000) ** year;
-  return sum;
+/** A year's saving at today's tariff, with this share of the first year's kWh still made. */
+const yearSaving = (input: SavingsInput, made: number): MinorUnits =>
+  sumMinorUnits(input.monthlyKwh.map((kwh) => monthSaving(input, kwh * made)));
+
+/**
+ * What each year of the horizon saves: the tariff rises, and the panels make less. Each month is held to the
+ * bill anew, so a system larger than the bill keeps its saving for longer.
+ */
+function savingByYear(input: SavingsInput): readonly number[] {
+  const { tariffRise, horizonYears } = input.financials;
+  const fall = shareOfBasisPoints(input.yearlyFall ?? 0);
+  return Array.from(
+    { length: horizonYears },
+    (_, year) => yearSaving(input, madeInYear(fall, year + 1)) * (1 + tariffRise / 10_000) ** year,
+  );
 }
 
 /**
- * Years until the growing saving has paid the net cost back: whole years passed, plus the part of
+ * Years until the savings have paid the net cost back: whole years passed, plus the part of
  * the year it is reached in. `null` where nothing is saved or the horizon ends first.
  */
 function paybackYearsOf(
   netCost: MinorUnits,
   yearly: MinorUnits,
-  rise: BasisPoints,
-  horizonYears: number,
+  byYear: readonly number[],
 ): number | null {
   if (yearly <= 0) return null;
   if (netCost <= 0) return 0;
   let paid = 0;
-  for (let year = 0; year < horizonYears; year += 1) {
-    const thisYear = yearly * (1 + rise / 10_000) ** year;
-    if (paid + thisYear >= netCost) return year + (netCost - paid) / thisYear;
-    paid += thisYear;
+  for (const [year, saved] of byYear.entries()) {
+    if (paid + saved >= netCost) return year + (netCost - paid) / saved;
+    paid += saved;
   }
   return null;
 }
@@ -117,16 +128,20 @@ export function proposalSavings(input: SavingsInput): ProposalSavings {
   const { tariffRise, horizonYears } = input.financials;
   const whole = (amount: number) => wholeMajorUnits(amount, input.formats.minorUnitDigits);
   /* Every figure is worked from the exact year and rounded once, so none rounds a rounded one. */
-  const exactYearly = sumMinorUnits(input.monthlyKwh.map((kwh) => monthSaving(input, kwh)));
+  const exactYearly = yearSaving(input, 1);
   const exactMonthly = exactYearly / MONTHS_PER_YEAR;
   const yearly = whole(exactYearly);
   const monthly = whole(exactMonthly);
-  const cumulative = Array.from({ length: horizonYears }, (_, year) =>
-    whole(exactYearly * growthSum(tariffRise, year + 1)),
-  );
+  const byYear = savingByYear(input);
+  let saved = 0;
+  const cumulative = byYear.map((year) => {
+    saved += year;
+    return whole(saved);
+  });
   const assumptions: ProjectionAssumptions = {
     horizonYears,
     escalationRate: tariffRise,
+    ...(input.yearlyFall === null ? {} : { yearlyFall: input.yearlyFall }),
     ...(input.incentive === null ? {} : { incentive: input.incentive }),
   };
   const figure = (amount: MinorUnits): QualifiedAmount =>
@@ -145,7 +160,7 @@ export function proposalSavings(input: SavingsInput): ProposalSavings {
       input.monthlyBill === null ? null : whole(Math.max(0, input.monthlyBill - exactMonthly)),
     lifetime,
     cumulative,
-    paybackYears: paybackYearsOf(input.netCost, exactYearly, tariffRise, horizonYears),
+    paybackYears: paybackYearsOf(input.netCost, exactYearly, byYear),
     assumptions,
     figures: { yearly: figure(yearly), monthly: figure(monthly), lifetime: figure(lifetime) },
   };

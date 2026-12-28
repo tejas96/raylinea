@@ -141,11 +141,17 @@ const DESIGN_KEYS: readonly (Exclude<keyof ProposalDesign, 'version'> | 'designV
   'capacityKw',
   'panels',
   'monthlyKwh',
+  'yearlyFall',
   'systemType',
   'battery',
   'extras',
   'price',
 ];
+
+/** What a row of before a fact holds of it. */
+const DESIGN_DEFAULTS: Partial<Readonly<Record<(typeof DESIGN_KEYS)[number], unknown>>> = {
+  yearlyFall: null,
+};
 
 /** What a proposal took from a design, read from its row; `null` for one with none. */
 export function proposalDesignOf(stored: unknown): ProposalDesign | null {
@@ -153,7 +159,7 @@ export function proposalDesignOf(stored: unknown): ProposalDesign | null {
   const what = "proposal's design";
   const row = objectOf(stored, what);
   versionOf(row, what, DESIGN_VERSION);
-  const { designVersion: version, ...facts } = keysOf(row, DESIGN_KEYS, {}, what);
+  const { designVersion: version, ...facts } = keysOf(row, DESIGN_KEYS, DESIGN_DEFAULTS, what);
   return { ...facts, version } as ProposalDesign;
 }
 

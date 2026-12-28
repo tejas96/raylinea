@@ -110,6 +110,8 @@ import './studio-road-marks.css';
 import './studio-road-size.css';
 import './studio-road-sun.css';
 import './studio-result.css';
+import './studio-energy.css';
+import './studio-energy-losses.css';
 import './studio-bom.css';
 import './studio-approval.css';
 import './studio-approval-signs.css';
@@ -192,7 +194,7 @@ function DesignStudio({ designId, fromProposals = false, asked = null }: Props) 
     if (leave.asking) leave.stay();
     else if (!studio.moves.back()) back();
   });
-  // The iPhone's swipe-back: over the BOM or what the customer sees it closes that; while a change is
+  // The iPhone's swipe-back: over what stands open in the Result step it closes that; while a change is
   // not saved it is the same ask as the way back.
   const { result } = studio;
   usePhoneSwipe(studio.unsent || result.footOpen, () => {

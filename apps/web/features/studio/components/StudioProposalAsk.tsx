@@ -38,6 +38,8 @@ function useValues(said: Said, { before, after }: Pick<ProposalAsks, 'before' | 
         return size(side.batteryKwh, 'kWh');
       case 'yearlyKwh':
         return size(side.yearlyKwh === null ? null : Math.round(side.yearlyKwh), 'kWh');
+      case 'yearlyFallPercent':
+        return size(side.yearlyFallPercent ?? null, '%');
       case 'systemType':
         return said.systemType(side.systemType);
       case 'panels':

@@ -57,6 +57,9 @@ import { StudioDesignSignRepository } from './studio.design-sign.repository';
 import { StudioDesignSignService } from './studio.design-sign.service';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
+import { StudioEnergyStartController } from './studio.energy-start.controller';
+import { StudioEnergyStartRepository } from './studio.energy-start.repository';
+import { StudioEnergyStartService } from './studio.energy-start.service';
 import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
 import { StudioPictureActivityRegistration } from './studio.picture.activities';
 import { StudioPictureRepository } from './studio.picture.repository';
@@ -204,6 +207,7 @@ const buildingOutlineProvider: Provider = {
     StudioBomPaperController,
     StudioDesignProposalController,
     StudioDesignSignController,
+    StudioEnergyStartController,
     PlacesController,
     StudioSteelFramesController,
   ],
@@ -230,6 +234,8 @@ const buildingOutlineProvider: Provider = {
     StudioDesignSignService,
     StudioDocumentRepository,
     StudioDocumentService,
+    StudioEnergyStartRepository,
+    StudioEnergyStartService,
     StudioPaperPrintAdminRepository,
     StudioPictureActivityRegistration,
     StudioPictureReadRepository,

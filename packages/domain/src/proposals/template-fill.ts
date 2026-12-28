@@ -41,9 +41,9 @@ const NEW_PERFORMANCE: PerformanceFields = {
 };
 
 /**
- * What 1 kWp makes in a year once a new proposal took its losses, from what the source
- * answered at zero loss — its months, or the year as one figure. The studio's kWh rests on it, so a
- * design and a new proposal for its lead start from the same year.
+ * What 1 kWp makes in a year once a new proposal took its flat losses, from what the source answered at
+ * zero loss: its months, or the year as one figure. A design takes its own losses instead
+ * (`yearLossesOf`); only a studio of before counts with this one.
  */
 export function newDraftYearlyKwhPerKwp(perKwp: MonthlyFigures): number {
   return yearlyKwh(systemMonthlyKwh({ ...NEW_PERFORMANCE, yieldPerKwp: perKwp }, 1, null) ?? []);

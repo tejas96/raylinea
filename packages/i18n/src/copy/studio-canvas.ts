@@ -6,6 +6,7 @@ import { MAP_SURFACE } from './map-surface';
 import { designPageWords } from './site-details';
 import { studioApprovalWords } from './studio-approval';
 import { studioBomWords } from './studio-bom';
+import { studioEnergyWords } from './studio-energy';
 import { studioFacesWords } from './studio-faces';
 import { studioHeightWords } from './studio-height';
 import { studioLengthWords } from './studio-length';
@@ -253,8 +254,9 @@ export function studioCanvasWords(t: T) {
     weather: studioWeatherWords(t),
     /** The Wiring step's own words. */
     wiring: studioWiringWords(t),
-    /** The Result step's own words, its BOM's, its signs' and its proposal's. */
+    /** The Result step's own words, its energy window's, its BOM's, its signs' and its proposal's. */
     result: studioResultWords(t),
+    energy: studioEnergyWords(t),
     approval: studioApprovalWords(t),
     proposal: studioProposalWords(t),
     bom: studioBomWords(t, steel),

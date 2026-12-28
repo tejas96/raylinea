@@ -18,6 +18,7 @@ import {
   SURGE_TYPES,
   YES_NO,
 } from '../studio/device-sheets';
+import { PANEL_FALL_MAX_PCT } from '../studio/panels';
 import { brokenOrders } from './spec-orders';
 import type { CatalogSpec, PanelSpec, SpecPath } from './spec-shapes';
 import { type ComponentKind, PANEL_TECHNOLOGIES } from './vocabulary';
@@ -70,6 +71,8 @@ const PANEL_ENVELOPE = z.object({
   weightKg: positive.optional(),
   maxSystemV: some,
   maxFuseA: some,
+  firstYearFallPct: positive.max(PANEL_FALL_MAX_PCT.firstYearFallPct).optional(),
+  yearlyFallPct: positive.max(PANEL_FALL_MAX_PCT.yearlyFallPct).optional(),
 } satisfies Gates<PanelSpec>);
 
 const INVERTER_ENVELOPE = z.object({

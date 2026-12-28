@@ -82,6 +82,7 @@
                               "bom.rate_saved",
                               "bom.item_saved",
                               "bom.item_removed",
+                              "energy.start_saved",
                               "price_book.version_published",
                               "billing.goodwill_credit_issued",
                               "billing.trial_extended",
@@ -173,6 +174,7 @@
                               "design_picture",
                               "bom_rate",
                               "bom_item",
+                              "energy_start",
                               "design_paper",
                               "design_paper_excel"
                             ]
@@ -14915,6 +14917,18 @@
                                     "type": "number",
                                     "minimum": 0,
                                     "exclusiveMinimum": 0
+                                  },
+                                  "firstYearFallPct": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 10
+                                  },
+                                  "yearlyFallPct": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "maximum": 5
                                   }
                                 },
                                 "required": [
@@ -16210,6 +16224,18 @@
                             "type": "number",
                             "minimum": 0,
                             "exclusiveMinimum": 0
+                          },
+                          "firstYearFallPct": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMinimum": 0,
+                            "maximum": 10
+                          },
+                          "yearlyFallPct": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMinimum": 0,
+                            "maximum": 5
                           }
                         },
                         "required": [
@@ -17029,6 +17055,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -18385,6 +18423,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -19730,6 +19780,18 @@
                             "type": "number",
                             "minimum": 0,
                             "exclusiveMinimum": 0
+                          },
+                          "firstYearFallPct": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMinimum": 0,
+                            "maximum": 10
+                          },
+                          "yearlyFallPct": {
+                            "type": "number",
+                            "minimum": 0,
+                            "exclusiveMinimum": 0,
+                            "maximum": 5
                           }
                         },
                         "required": [
@@ -20533,6 +20595,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -21998,6 +22072,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -23408,6 +23494,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -24865,6 +24963,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -26329,6 +26439,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -27771,6 +27893,18 @@
                               "type": "number",
                               "minimum": 0,
                               "exclusiveMinimum": 0
+                            },
+                            "firstYearFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 10
+                            },
+                            "yearlyFallPct": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "maximum": 5
                             }
                           },
                           "required": [
@@ -29786,6 +29920,8 @@
                               "impA",
                               "tempCoeffVocPct",
                               "tempCoeffPmaxPct",
+                              "firstYearFallPct",
+                              "yearlyFallPct",
                               "bifacialityPct",
                               "warrantyYears",
                               "weightKg",
@@ -31195,6 +31331,8 @@
                               "impA",
                               "tempCoeffVocPct",
                               "tempCoeffPmaxPct",
+                              "firstYearFallPct",
+                              "yearlyFallPct",
                               "bifacialityPct",
                               "warrantyYears",
                               "weightKg",
@@ -31881,6 +32019,8 @@
                         "impA",
                         "tempCoeffVocPct",
                         "tempCoeffPmaxPct",
+                        "firstYearFallPct",
+                        "yearlyFallPct",
                         "bifacialityPct",
                         "warrantyYears",
                         "weightKg",
@@ -32123,6 +32263,8 @@
                               "impA",
                               "tempCoeffVocPct",
                               "tempCoeffPmaxPct",
+                              "firstYearFallPct",
+                              "yearlyFallPct",
                               "bifacialityPct",
                               "warrantyYears",
                               "weightKg",
@@ -33184,6 +33326,18 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "exclusiveMinimum": 0
+                                        },
+                                        "firstYearFallPct": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 10
+                                        },
+                                        "yearlyFallPct": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 5
                                         }
                                       },
                                       "required": [
@@ -34800,6 +34954,18 @@
                                           "type": "number",
                                           "minimum": 0,
                                           "exclusiveMinimum": 0
+                                        },
+                                        "firstYearFallPct": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 10
+                                        },
+                                        "yearlyFallPct": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": 0,
+                                          "maximum": 5
                                         }
                                       },
                                       "required": [
@@ -36381,6 +36547,8 @@
                               "impA",
                               "tempCoeffVocPct",
                               "tempCoeffPmaxPct",
+                              "firstYearFallPct",
+                              "yearlyFallPct",
                               "bifacialityPct",
                               "warrantyYears",
                               "weightKg",
@@ -38396,6 +38564,18 @@
                                                 "type": "number",
                                                 "minimum": 0,
                                                 "exclusiveMinimum": 0
+                                              },
+                                              "firstYearFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 10
+                                              },
+                                              "yearlyFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 5
                                               }
                                             },
                                             "required": [
@@ -39276,6 +39456,18 @@
                                                 "type": "number",
                                                 "minimum": 0,
                                                 "exclusiveMinimum": 0
+                                              },
+                                              "firstYearFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 10
+                                              },
+                                              "yearlyFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 5
                                               }
                                             },
                                             "required": [
@@ -40737,6 +40929,18 @@
                                                 "type": "number",
                                                 "minimum": 0,
                                                 "exclusiveMinimum": 0
+                                              },
+                                              "firstYearFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 10
+                                              },
+                                              "yearlyFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 5
                                               }
                                             },
                                             "required": [
@@ -41617,6 +41821,18 @@
                                                 "type": "number",
                                                 "minimum": 0,
                                                 "exclusiveMinimum": 0
+                                              },
+                                              "firstYearFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 10
+                                              },
+                                              "yearlyFallPct": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": 0,
+                                                "maximum": 5
                                               }
                                             },
                                             "required": [
@@ -49971,6 +50187,7 @@
                               "design_picture",
                               "bom_rate",
                               "bom_item",
+                              "energy_start",
                               "design_paper",
                               "design_paper_excel"
                             ]
@@ -53171,6 +53388,7 @@
                         "design_picture",
                         "bom_rate",
                         "bom_item",
+                        "energy_start",
                         "design_paper",
                         "design_paper_excel"
                       ]
@@ -174495,6 +174713,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -174585,6 +174807,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -179403,6 +179629,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -179493,6 +179723,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -183414,6 +183648,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -183504,6 +183742,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -187426,6 +187668,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -187516,6 +187762,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -191432,6 +191682,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -191522,6 +191776,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -195438,6 +195696,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -195528,6 +195790,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -200317,6 +200583,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -200407,6 +200677,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -209122,6 +209396,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -209212,6 +209490,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -213060,6 +213342,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -213150,6 +213436,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -217589,6 +217879,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -217679,6 +217973,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -223453,6 +223751,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -223543,6 +223845,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -228102,6 +228408,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -228192,6 +228502,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -232751,6 +233065,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -232841,6 +233159,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -237976,6 +238298,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -238066,6 +238392,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -243476,6 +243806,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -243566,6 +243900,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -248062,6 +248400,10 @@
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
+                                    "yearlyFallPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
                                     "interestPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -248152,6 +248494,10 @@
                                       "exclusiveMinimum": 0
                                     },
                                     "escalationPercent": {
+                                      "type": "string",
+                                      "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                    },
+                                    "yearlyFallPercent": {
                                       "type": "string",
                                       "pattern": "^\\d{1,3}\\.\\d{2}$"
                                     },
@@ -252597,6 +252943,10 @@
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
+                                "yearlyFallPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
                                 "interestPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
@@ -252687,6 +253037,10 @@
                                   "exclusiveMinimum": 0
                                 },
                                 "escalationPercent": {
+                                  "type": "string",
+                                  "pattern": "^\\d{1,3}\\.\\d{2}$"
+                                },
+                                "yearlyFallPercent": {
                                   "type": "string",
                                   "pattern": "^\\d{1,3}\\.\\d{2}$"
                                 },
@@ -258237,6 +258591,11 @@
                             "minItems": 12,
                             "maxItems": 12,
                             "nullable": true
+                          },
+                          "yearlyFallPercent": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
                           }
                         },
                         "required": [
@@ -262420,6 +262779,11 @@
                             "minItems": 12,
                             "maxItems": 12,
                             "nullable": true
+                          },
+                          "yearlyFallPercent": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
                           }
                         },
                         "required": [
@@ -262855,6 +263219,10 @@
                               "type": "number",
                               "nullable": true
                             },
+                            "yearlyFallPercent": {
+                              "type": "number",
+                              "nullable": true
+                            },
                             "extras": {
                               "type": "array",
                               "items": {
@@ -262946,6 +263314,10 @@
                               "nullable": true
                             },
                             "yearlyKwh": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "yearlyFallPercent": {
                               "type": "number",
                               "nullable": true
                             },
@@ -266807,6 +267179,11 @@
                                 "minItems": 12,
                                 "maxItems": 12,
                                 "nullable": true
+                              },
+                              "yearlyFallPercent": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
                               }
                             },
                             "required": [
@@ -267172,6 +267549,11 @@
                                 "minItems": 12,
                                 "maxItems": 12,
                                 "nullable": true
+                              },
+                              "yearlyFallPercent": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
                               }
                             },
                             "required": [
@@ -271279,6 +271661,18 @@
                                         "type": "number",
                                         "minimum": -1000,
                                         "maximum": 10000,
+                                        "nullable": true
+                                      },
+                                      "firstYearFallPct": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 10,
+                                        "nullable": true
+                                      },
+                                      "yearlyFallPct": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 5,
                                         "nullable": true
                                       }
                                     },
@@ -283044,6 +283438,843 @@
                   },
                   "required": [
                     "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/energy/start": {
+      "get": {
+        "summary": "The losses of a year that every new design of the company starts with",
+        "tags": [
+          "energyStart"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "losses": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      }
+                    }
+                  },
+                  "required": [
+                    "losses"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Give every new design these losses, or none",
+        "tags": [
+          "energyStart"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "losses": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  }
+                },
+                "required": [
+                  "losses"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "204"
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
                   ]
                 }
               }
@@ -302169,6 +303400,18 @@
                                         "minimum": -1000,
                                         "maximum": 10000,
                                         "nullable": true
+                                      },
+                                      "firstYearFallPct": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 10,
+                                        "nullable": true
+                                      },
+                                      "yearlyFallPct": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 5,
+                                        "nullable": true
                                       }
                                     },
                                     "required": [
@@ -312575,6 +313818,18 @@
                                       "type": "number",
                                       "minimum": -1000,
                                       "maximum": 10000,
+                                      "nullable": true
+                                    },
+                                    "firstYearFallPct": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10,
+                                      "nullable": true
+                                    },
+                                    "yearlyFallPct": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 5,
                                       "nullable": true
                                     }
                                   },
@@ -327502,6 +328757,71 @@
                       "x-extensible-enum": [
                         "source",
                         "built_in"
+                      ],
+                      "nullable": true
+                    },
+                    "bare": {
+                      "type": "object",
+                      "properties": {
+                        "kwhPerKwp": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "basis": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "source",
+                            "built_in"
+                          ]
+                        },
+                        "parts": {
+                          "type": "object",
+                          "properties": {
+                            "sunKwhM2": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "anglePercent": {
+                              "type": "number",
+                              "minimum": -100,
+                              "maximum": 100
+                            },
+                            "spreadKwh": {
+                              "type": "number",
+                              "minimum": 0,
+                              "nullable": true
+                            },
+                            "years": {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": "integer"
+                                },
+                                "to": {
+                                  "type": "integer"
+                                }
+                              },
+                              "required": [
+                                "from",
+                                "to"
+                              ],
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "sunKwhM2",
+                            "anglePercent",
+                            "spreadKwh",
+                            "years"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "kwhPerKwp",
+                        "basis",
+                        "parts"
                       ],
                       "nullable": true
                     },
