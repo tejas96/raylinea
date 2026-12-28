@@ -48,7 +48,7 @@ interface RodWord {
 }
 
 /**
- * The words on the picked rod: dark pills in the page's own layer. Each
+ * The words on the picked rod: dark tags in the page's own layer. Each
  * drawn frame lays them by the studio's one placing rule (`steelPlanLaid`), as the sizes on the steel
  * are: inside the screen, clear of the bars and the tools over the map and of each other, so a phone
  * never cuts one at its edge.

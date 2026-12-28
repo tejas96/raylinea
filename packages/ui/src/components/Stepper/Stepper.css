@@ -2,7 +2,7 @@
    each has its own GLYPH and WORD. Reachability is the flow's decision; the default is
    free — a component that gates by inheritance makes a policy call no row asked for.
 
-   Every body a step draws — a marker not yet done, the indicator pill, the track, the dots and the
+   Every body a step draws — a marker not yet done, the indicator bar, the track, the dots and the
    lines — takes the control fill, the opposite of what holds it: the well on the page,
    white inside a tile. Never an outline ring. */
 .hg-stepper-marker {
@@ -49,7 +49,7 @@
 .hg-stepper-connector {
   position: absolute;
   left: 21px;
-  top: 42px;
+  top: 40px;
   bottom: -6px;
   width: 2px;
 }
@@ -66,13 +66,13 @@
 .hg-stepper-row {
   position: relative;
   width: 100%;
-  min-height: 52px;
+  min-height: var(--sp-12);
   display: flex;
   align-items: center;
   gap: var(--sp-3);
   padding: 6px 10px;
   border: none;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   text-align: left;
   background: transparent;
   cursor: default;
@@ -82,7 +82,7 @@
 .hg-stepper-node[data-clickable="true"] {
   cursor: pointer;
 }
-/* The step in view is a chosen row: the control fill, as OneOhm's quiet choice. */
+/* The step in view is a chosen row: the control fill, a quiet choice. */
 .hg-stepper-row[aria-current="step"] {
   background: var(--hg-control-fill);
 }
@@ -146,19 +146,19 @@
   align-items: center;
   gap: var(--sp-1);
   background: var(--hg-control-fill);
-  border-radius: var(--r-pill);
+  border-radius: calc(var(--r-control) + var(--sp-1));
   box-shadow: none;
   padding: var(--sp-1);
 }
 .hg-stepper-nav {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  min-width: var(--touch-min);
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
@@ -170,14 +170,14 @@
 .hg-stepper-open {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--touch-min);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
   padding: 0 var(--sp-2);
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   background: transparent;
   cursor: pointer;
   font-family: var(--font-sans);
@@ -258,16 +258,16 @@
 .hg-stepper-numbered-item[data-last="true"] {
   flex: 0 0 auto;
 }
-/* 44px target around the 28px marker; the extra is taken back as negative margin. Measured 28x28. */
+/* A press target around the 28px marker; the extra is taken back as negative margin. */
 .hg-stepper-node {
   border: none;
   background: transparent;
   padding: 0;
   flex-shrink: 0;
   cursor: default;
-  width: 44px;
-  height: 44px;
-  margin: -8px;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin: calc((28px - var(--touch-min)) / 2);
   display: grid;
   place-items: center;
 }

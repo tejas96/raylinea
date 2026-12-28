@@ -96,12 +96,12 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
 }
 
 /**
- * The one pressable. Owns the 44px minimum target, the focus ring, the pressed state and
+ * The one pressable. Owns the minimum press target, the focus ring, the pressed state and
  * the disabled treatment — a component never re-implements any of these.
  *
  * SEMANTICS COME THROUGH IT, NOT AROUND IT. `accessibilityRole` and `accessibilityState` are here
  * so that a checkbox, a radio, a tab or a menu row can say what it is and which one is on WITHOUT
- * dropping to the bare element — which is how four components lost the 44px floor and two lost
+ * dropping to the bare element — which is how four components lost the press floor and two lost
  * their semantics. `hg-pressable` is unconditional: the class carries the floor and the focus
  * ring, and no role can switch either off.
  */

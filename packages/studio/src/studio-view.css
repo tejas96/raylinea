@@ -13,7 +13,7 @@
   gap: var(--sp-1);
   box-sizing: border-box;
   padding: var(--sp-2);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   overflow: auto;
   overscroll-behavior: contain;
   pointer-events: auto;
@@ -54,7 +54,7 @@
   /* Half the screen it sees: the slot's own height comes from what it holds, so a share of it
      never resolved and a long list ran off the screen. With the keyboard up, half what shows. */
   max-block-size: calc(var(--hg-seen-height, 100dvh) / 2);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   animation: hg-sheet-up var(--dur-emphasised) var(--ease-enter) 1 both;
 }
 
@@ -72,7 +72,7 @@
   box-shadow: none;
 }
 
-/* LiDAR's key (the LiDAR board): one pill under the switch, the colours between its
+/* LiDAR's key (the LiDAR board): one tag under the switch, the colours between its
    two ends (`studio-lidar.css` lays it out). */
 .hg-studio-key {
   display: flex;

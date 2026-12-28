@@ -31,7 +31,7 @@ export interface DisclosureSpec {
   /** The particulars: which figures, whose survey, as of when. Never a replacement for the line. */
   detail?: TranslatedText;
   /**
-   * `screen` (default) — `--fs-body-lg` (17px) with a 700 lead clause, at or above every run of
+   * `screen` (default) — `--fs-body-lg` (15px) with a 700 lead clause, at or above every run of
    * prose around it, so the default surface is already in the reading flow.
    * `document` — the lead clause at `--doc-fs-figure` (22px = 16.5pt, **the money figure's own
    * size**) and the sentence at `--doc-fs` (12pt reading copy).

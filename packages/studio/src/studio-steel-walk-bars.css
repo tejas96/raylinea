@@ -39,7 +39,7 @@
   max-inline-size: min(100%, calc(var(--sp-24) * 7));
   margin: 0 auto;
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   font-size: var(--fs-body-sm);
   color: var(--text-primary);
   pointer-events: auto;
@@ -64,7 +64,7 @@
 }
 
 /* The rail line at a phone's foot (`K06`): alone and full width, its words in the body's own type
-   beside the warning glyph, then *Add a rail* and ×, each a finger's 44 px. */
+   beside the warning glyph, then *Add a rail* and ×, each a finger's room. */
 .hg-panels-card.hg-walks-foot-line {
   flex-direction: row;
   align-items: center;
@@ -97,7 +97,7 @@
   grid-column: 1;
 }
 
-/* The handles of the walkway being shaped: each a spot placed each frame, a 44 px target round a ring. */
+/* The handles of the walkway being shaped: each a spot placed each frame, a press target round a ring. */
 .hg-walks-handles {
   position: absolute;
   z-index: 1;

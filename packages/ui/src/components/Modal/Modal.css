@@ -29,9 +29,8 @@
 }
 
 .hg-modal {
-  /* 28 has no spacing token — it is the reference's own expressive padding. */
-  --hg-modal-pad: 28px;
-  --hg-modal-radius: var(--r-xl);
+  --hg-modal-pad: var(--sp-6);
+  --hg-modal-radius: var(--r-panel);
   --hg-modal-title: var(--fs-h3);
   --hg-modal-width: 520px;
 
@@ -49,9 +48,7 @@
 }
 
 .hg-modal[data-density="functional"] {
-  --hg-modal-pad: var(--sp-6);
-  --hg-modal-radius: var(--rf-xl);
-  --hg-modal-title: var(--fs-h3);
+  --hg-modal-pad: var(--sp-5);
 }
 
 .hg-modal[data-size="sm"] {
@@ -78,14 +75,14 @@
   padding: var(--hg-modal-pad) var(--hg-modal-pad) 0;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--sp-3);
 }
 
-/* The circular tint. neutral is the fallback pair for a caller-supplied icon with no tone. */
+/* The tinted tile. neutral is the fallback pair for a caller-supplied icon with no tone. */
 .hg-modal-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: var(--sp-10);
+  height: var(--sp-10);
+  border-radius: var(--r-md);
   flex-shrink: 0;
   display: grid;
   place-items: center;

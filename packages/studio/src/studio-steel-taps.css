@@ -51,12 +51,12 @@
   box-shadow: 0 0 0 var(--hg-studio-line) var(--scene-line);
 }
 
-/* "You tapped here" (`R02`) and a slab joint's name (`E04`): a dark pill. */
+/* "You tapped here" (`R02`) and a slab joint's name (`E04`): a dark tag. */
 .hg-steel-tap-here,
 .hg-steel-tap-name {
   display: block;
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--scene-shade) 82%, transparent);
   color: var(--scene-mark);
   white-space: nowrap;
@@ -96,12 +96,12 @@
   translate: -50% 0;
 }
 
-/* The spacing from the line tapped to the next: a white pill, as a picked size is drawn. */
+/* The spacing from the line tapped to the next: a white tag, as a picked size is drawn. */
 .hg-steel-tap-apart {
   display: block;
   padding: var(--sp-1) var(--sp-2);
   border: var(--hg-studio-line) solid var(--scene-line);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--scene-mark);
   color: var(--scene-shade);
   font-variant-numeric: tabular-nums;
@@ -109,7 +109,7 @@
   line-height: 1;
 }
 
-/* The bar of the taps has no page inside it: Undo and *Done* stand in from its round ends themselves. */
+/* The bar of the taps has no page inside it: Undo and *Done* stand in from its ends themselves. */
 .hg-steel-tap-foot {
   padding-inline: var(--sp-3);
 }

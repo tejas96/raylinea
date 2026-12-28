@@ -30,7 +30,7 @@
   gap: var(--sp-1);
   min-inline-size: 0;
   padding: var(--sp-2) var(--sp-2) var(--sp-3);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   /* biome-ignore lint/plugin/raw-white-css: a frame's picture is a tile on the glass, as a panel's card is */
   background: var(--surface);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
@@ -184,7 +184,7 @@
   align-self: flex-start;
   margin-block-start: var(--sp-1);
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--accent);
   color: var(--text-inverse);
   font-size: var(--fs-caption);
@@ -214,7 +214,7 @@
   gap: var(--sp-3);
   min-block-size: var(--touch-min);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--fill);
   color: var(--text-primary);
   text-align: start;

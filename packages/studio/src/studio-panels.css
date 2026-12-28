@@ -13,7 +13,7 @@
   min-inline-size: 0;
   box-sizing: border-box;
   padding-block: var(--sp-3);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   animation: hg-sheet-up var(--dur-emphasised) var(--ease-enter) 1 both;
 }
 
@@ -77,7 +77,7 @@
 .hg-panels-title {
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-card-title);
+  font-size: var(--fs-h2);
   line-height: 1.2;
   color: var(--text-primary);
   outline: none;

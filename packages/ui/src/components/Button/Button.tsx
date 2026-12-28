@@ -10,16 +10,16 @@ import type { ButtonProps } from './Button.types';
 
 interface WebButtonProps extends ButtonProps {
   className?: string;
-  /** Lands on the pill — the DS contract for `style`. */
+  /** Lands on the button — the DS contract for `style`. */
   style?: CSSProperties;
 }
 
 /**
- * Primary action is near-black — the strongest identity marker. Always pill-shaped.
+ * Primary action is near-black — the strongest identity marker.
  *
  * A DISABLED BUTTON CAN SAY WHY. `disabledReason` is the sentence — the precondition half of "when
  * unavailable the control STATES THE REASON" — and it opens in the Explainer bubble
- * above the pill (`ReasonExplainer`), never as a line under it. With a reason the button is
+ * above the button (`ReasonExplainer`), never as a line under it. With a reason the button is
  * `aria-disabled` and STAYS FOCUSABLE, its act suppressed and its press opening the bubble: a native
  * `disabled` leaves the tab order, and `aria-describedby` on an unreachable element is never
  * announced — so the keyboard user who most needs the sentence is the one who cannot get to it.
@@ -63,7 +63,7 @@ export function Button({
     }),
     [],
   );
-  /* A spec with no sentence opens nothing and describes nothing, so the pill keeps the native
+  /* A spec with no sentence opens nothing and describes nothing, so the button keeps the native
      `disabled` attribute. */
   const stated = isStatedOff(disabled, disabledReason);
   const toned = toneOf(variant, tone);

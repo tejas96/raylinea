@@ -1,13 +1,13 @@
 /* The controls on a roof: its corners, its lengths, the + that adds a corner,
    the × of a picked corner, and the move and turn handles. */
-/* Each mark is a `Pressable`: its 44px target round the small mark a finger finds without covering
+/* Each mark is a `Pressable`: its press target round the small mark a finger finds without covering
    the corner. The target is clear; the mark inside it is what shows. */
 .hg-roof-hit {
   touch-action: none;
 }
 
 /* A corner: a small dot in a thin ring, about 10 px in all, so the roof's own corner stays seen
-   under it; its touch target stays 44 px (`.hg-roof-hit`). */
+   under it; its press target stays whole (`.hg-roof-hit`). */
 .hg-roof-dot {
   display: block;
   inline-size: var(--sp-2);
@@ -99,10 +99,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-0-5);
-  /* Reslink's edge label: plain figures on a see-through dark box, no border, small and square. */
+  /* The edge label: plain figures on a see-through dark box, no border, small and square. */
   block-size: calc(var(--sp-4) + var(--sp-0-5));
   padding-inline: var(--sp-1);
-  border-radius: calc(var(--r-xs) / 4);
+  border-radius: calc(var(--r-sm) / 4);
   background: color-mix(in srgb, var(--scene-shade) 85%, transparent);
   color: var(--scene-mark);
   font-family: var(--font-sans);
@@ -173,7 +173,7 @@
   gap: var(--sp-2);
   border: 0;
   /* The pill and the figures it had: the small box is the edge labels' alone. */
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   background: var(--action-primary);
@@ -189,7 +189,7 @@
   place-items: center;
   inline-size: calc(var(--sp-6) + var(--sp-0-5));
   block-size: calc(var(--sp-6) + var(--sp-0-5));
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: color-mix(in srgb, currentColor 20%, transparent);
   color: inherit;
 }

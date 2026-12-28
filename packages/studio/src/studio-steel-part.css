@@ -83,7 +83,7 @@
   max-inline-size: calc(100% - 2 * (var(--studio-tool) + var(--studio-gap)));
   box-sizing: border-box;
   padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
-  border-radius: calc(var(--studio-bar) / 2);
+  border-radius: var(--r-card);
   /* biome-ignore lint/plugin/raw-white-css: the pill's words stand over the 3D, solid as the bar */
   background: var(--surface);
 }
@@ -92,7 +92,7 @@
   .hg-studio > .hg-studio-glass:is(.hg-steel-said, .hg-walks-bar, .hg-steel-picked) {
     justify-self: stretch;
     max-inline-size: none;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-panel);
   }
 
   /* Its blue button stands in the first of two rows: clear of the round corner. */
@@ -159,7 +159,7 @@
   gap: var(--sp-1);
   min-block-size: calc(var(--sp-12) + var(--sp-8));
   padding: var(--sp-2);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   /* biome-ignore lint/plugin/raw-white-css: a shape's picture is a tile on the glass, as a frame's is */
   background: var(--surface);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
@@ -181,7 +181,7 @@
   block-size: var(--sp-12);
 }
 
-/* A shape's sizes, and *Your own size*, as round chips a finger can take. */
+/* A shape's sizes, and *Your own size*, as chips a finger can take. */
 .hg-steel-sizes {
   display: flex;
   flex-wrap: wrap;
@@ -194,7 +194,7 @@
   gap: var(--sp-1);
   min-block-size: var(--touch-min);
   padding-inline: var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   /* biome-ignore lint/plugin/raw-white-css: a size is a chip on the glass, as a shape's tile is */
   background: var(--surface);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);

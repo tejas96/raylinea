@@ -3,7 +3,7 @@ import { fieldBox } from '../../primitives/FieldBox';
 import type { RangeEndBoxProps } from './RangeField.types';
 import { useEndDraft } from './use-end-draft';
 
-/** Compact commit-once numeric box. 44px target; the value it holds is one end of the range. */
+/** Compact commit-once numeric box, one press tall; the value it holds is one end of the range. */
 export function RangeEndBox({
   label,
   value,

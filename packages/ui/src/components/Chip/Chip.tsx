@@ -17,10 +17,9 @@ interface WebBadgeProps extends BadgeProps {
 }
 
 /**
- * Fully-pill filter chip. Active = the accent wash; a `count` rides after the words.
+ * Filter chip: a pill, but for `pick`. Active = ink words inside an ink outline; a `count` rides after the words.
  *
- * **With `onClick` it is a `<button>` with a 44×44 hit box around the 28px (24px functional)
- * pill** — the two-rectangles rule, with the extra height taken back as negative margin so no row
+ * **With `onClick` it is a `<button>` with a hit box around the smaller pill** — the two-rectangles rule, with the extra height taken back as negative margin so no row
  * grows. **Without `onClick` it is a `<span>`**: a decorative label is not a tab stop and is not
  * announced as a button.
  */
@@ -59,8 +58,8 @@ export function Chip({
 
   if (onClick === undefined) return pill;
 
-  /* The target is the outer rectangle and the pill is the inner one. Pressable owns the 44px
-     floor; the class only takes the extra height back as negative margin so no row grows. */
+  /* The target is the outer rectangle and the pill is the inner one. Pressable owns its
+     least size; the class only takes the extra height back as negative margin so no row grows. */
   return (
     <Pressable
       className={`hg-chip-target hg-chip-target--${density}`}

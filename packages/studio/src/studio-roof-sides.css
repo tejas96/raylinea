@@ -144,7 +144,7 @@
   align-items: center;
   block-size: var(--sp-5);
   padding-inline: var(--sp-1);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--scene-shade) 78%, transparent);
   color: var(--scene-mark);
   font-family: var(--font-sans);

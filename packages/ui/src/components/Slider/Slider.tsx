@@ -34,7 +34,7 @@ interface StepButtonProps {
   onPress: () => void;
 }
 
-/** A 44px minus/plus either side of the track. */
+/** The minus or the plus beside the track, a press target. */
 function StepButton({ disabled, glyph, label, onPress }: StepButtonProps) {
   return (
     <button

@@ -1,7 +1,7 @@
 /* The pencil's lines and round sides on a roof. */
 
 /* A face's arrow takes a tap: the arrow is drawn with the roof's sides,
-   and its 44 px target here holds nothing to see. */
+   and its press target here holds nothing to see. */
 .hg-roof-arrow-hit {
   display: block;
   inline-size: var(--sp-4);

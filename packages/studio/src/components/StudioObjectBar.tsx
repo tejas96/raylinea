@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 /**
  * The picked thing's one small bar (frame 10): its name, where it stands and its size, then Size, Settings, Turn 90°,
  * Copy, Rows, Mirror, Best spot, Lock and Delete — every act shows, nothing is in a menu, each its icon
- * alone, a full 44 px target. Inside LiDAR, Rows, Mirror and Best spot wait for its ×: their pill
+ * alone, a full press target. Inside LiDAR, Rows, Mirror and Best spot wait for its ×: their pill
  * is the foot's, and LiDAR holds the foot (owner 2026-12-11). It stands beside the thing (owner 2026-12-05: its controls open next
  * to it; `StudioObjectsOverlay`). A found thing still glass offers Remove and Keep. While a kind
  * waits to be placed, the slim pill at the foot names it, with ×.

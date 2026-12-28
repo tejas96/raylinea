@@ -44,7 +44,7 @@
   gap: 6px;
   padding: 10px var(--sp-2) 10px var(--sp-3);
   background: var(--hg-ground);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   box-shadow: var(--e2);
   min-width: 0;
 }
@@ -105,7 +105,7 @@
 .hg-import[data-wide="true"] .hg-import-map {
   gap: var(--sp-3);
   padding: 10px var(--sp-3) 10px var(--sp-4);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
 }
 
 .hg-import[data-wide="true"] .hg-import-map-header {

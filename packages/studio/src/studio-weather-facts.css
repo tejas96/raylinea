@@ -106,7 +106,7 @@
 .hg-weather-answer {
   flex: 1;
   min-block-size: var(--touch-min);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--fill);
   color: var(--text-primary);
   font-weight: var(--fw-medium);
@@ -126,7 +126,7 @@
 .hg-weather-mark {
   display: inline-block;
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   /* biome-ignore lint/plugin/raw-white-css: a mark over the roof is a tag on the picture */
   background: var(--surface);
   box-shadow: 0 0 0 var(--sp-0-5) var(--accent);

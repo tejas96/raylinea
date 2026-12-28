@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
-/** Expressive = the 28px "+N" pill; functional = the dense 24px one. Matches `Chip`. */
+/** Expressive = the "+N" pill at `chip-h`; functional = the dense one at `badge-h`. Matches `Chip`. */
 export type ChipGroupDensity = 'expressive' | 'functional';
 
 /**

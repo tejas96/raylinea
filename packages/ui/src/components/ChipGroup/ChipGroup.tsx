@@ -25,7 +25,7 @@ function gapVar(gap: number, style?: CSSProperties): CSSProperties {
  *
  * 1. Overflow is **by count, never by pixels** — the first `max` render whole, the rest collapse
  *    behind one "+N". A chip is never ellipsised, shrunk or cut off at a cell edge.
- * 2. "+N" is a **real control** — a 44px target around a chip-height pill, `aria-expanded`,
+ * 2. "+N" is a **real control** — a press target around a chip-height pill, `aria-expanded`,
  *    revealing the rest **in place**. Never a tooltip: a touch user never sees one.
  * 3. Expanded, the chips **wrap**. No horizontal scroller; the row grows.
  * 4. An empty set renders `empty` and **is not an error**.
@@ -68,7 +68,7 @@ export function ChipGroup({
           {expandable && more !== undefined ? (
             /* The "+N" is a real control and its whole contract is announcing whether it is open,
                so the expanded state goes through the primitive — one declaration, `aria-expanded` —
-               and the 44px floor and the focus ring come from `hg-pressable` rather than a second copy of the numbers. */
+               and the press floor and the focus ring come from `hg-pressable` rather than a second copy of the numbers. */
             <Pressable
               className="hg-chip-group-more"
               accessibilityState={{ expanded: open }}

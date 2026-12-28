@@ -4,7 +4,7 @@
 .hg-phone-field {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-1-5);
   min-width: 0;
 }
 
@@ -19,16 +19,15 @@
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 44px; /* the product's touch floor */
-  padding: 0 var(--sp-4);
+  padding: 0 var(--sp-3);
 }
 
 .hg-phone-field-shell[data-density="expressive"] {
-  height: var(--field-h);
+  height: var(--control-h-md);
 }
 
 .hg-phone-field-shell[data-density="functional"] {
-  height: var(--sp-10);
+  height: var(--control-h-sm);
 }
 
 /* THE CODE IS PART OF THE NUMBER, so it is read at the number's weight rather than dimmed to

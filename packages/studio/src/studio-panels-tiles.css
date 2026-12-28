@@ -24,7 +24,7 @@
   gap: var(--sp-1);
   min-inline-size: 0;
   padding: var(--sp-2);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   /* biome-ignore lint/plugin/raw-white-css: a layout's picture is a tile on the glass, as a panel's card is */
   background: var(--surface);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
@@ -201,7 +201,7 @@
   inset-block-start: var(--sp-1);
   inset-inline-start: var(--sp-1);
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--accent);
   color: var(--text-inverse);
   font-size: var(--fs-caption);

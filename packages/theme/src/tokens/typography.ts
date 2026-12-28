@@ -79,32 +79,27 @@ export interface TypeRole {
 }
 
 /**
- * The type scale. `hero` is the one figure a screen is about; `display` the large page title;
- * `display-phone` the page title on a phone; `figure` a hero's secondary numbers; `label` a field's label; `card-head` a card's own title; `cover` / `cover-wide` the title written on a cover picture,
- * phone and desktop; `card-title` a card's own heading on the customer's page. Line heights leave room for matras and conjuncts.
+ * The type scale. `hero` is the one figure a screen is about, `figure` its secondary numbers;
+ * `display` the title of a page that is one task, `h1` a list page's title, `h2` a panel's, `h3` a
+ * section's, `h4` a card's; `body` a value, an option and a table's cell, `body-sm` the text around
+ * them, `caption` the line under a thing; `label` a field's label. Line heights leave room for
+ * matras and conjuncts.
  */
 export const TYPE_ROLES = {
-  hero: { size: 72, lineHeight: 76, tracking: -0.03 },
-  'hero-phone': { size: 46, lineHeight: 52, tracking: -0.03 },
-  display: { size: 40, lineHeight: 44, tracking: -0.015 },
-  'display-phone': { size: 28, lineHeight: 34, tracking: -0.01 },
-  cover: { size: 36, lineHeight: 42, tracking: -0.02 },
-  'cover-wide': { size: 52, lineHeight: 58, tracking: -0.02 },
-  'card-title': { size: 24, lineHeight: 30, tracking: -0.01 },
-  figure: { size: 28, lineHeight: 34, tracking: -0.01 },
-  h1: { size: 32, lineHeight: 38, tracking: -0.015 },
+  hero: { size: 32, lineHeight: 40, tracking: -0.02 },
+  figure: { size: 22, lineHeight: 28, tracking: -0.01 },
+  display: { size: 28, lineHeight: 36, tracking: -0.02 },
+  h1: { size: 22, lineHeight: 28, tracking: -0.01 },
   h2: { size: 20, lineHeight: 28, tracking: -0.01 },
-  h3: { size: 17, lineHeight: 24, tracking: -0.005 },
+  h3: { size: 16, lineHeight: 24, tracking: 0 },
   h4: { size: 15, lineHeight: 22, tracking: 0 },
-  'body-lg': { size: 17, lineHeight: 26, tracking: 0 },
-  body: { size: 15, lineHeight: 22, tracking: 0 },
+  'body-lg': { size: 15, lineHeight: 24, tracking: 0 },
+  body: { size: 14, lineHeight: 20, tracking: 0 },
   'body-sm': { size: 13, lineHeight: 20, tracking: 0 },
   caption: { size: 12, lineHeight: 16, tracking: 0 },
-  label: { size: 12, lineHeight: 16, tracking: 0.02 },
-  'card-head': { size: 16, lineHeight: 24, tracking: -0.005 },
+  label: { size: 12, lineHeight: 16, tracking: 0 },
   overline: { size: 11, lineHeight: 16, tracking: 0.08 },
-  button: { size: 15, lineHeight: 20, tracking: -0.005 },
-  table: { size: 13, lineHeight: 19, tracking: 0 },
+  button: { size: 14, lineHeight: 20, tracking: 0 },
 } as const satisfies Record<string, TypeRole>;
 
 export type TypeRoleName = keyof typeof TYPE_ROLES;
@@ -147,7 +142,7 @@ export type DocumentTypeRole = keyof typeof DOCUMENT_TYPE;
 export const DOCUMENT_PREVIEW_SCALE = 480 / 794;
 
 /** The three sizes every field shares: its label, its value, its helper or error line. */
-export const FIELD_TYPE = { label: 12, value: 15, helper: 12 } as const;
+export const FIELD_TYPE = { label: 12, value: 14, helper: 12 } as const;
 
 /**
  * A field's value under a touch pointer on the web: a phone browser zooms the page into any field

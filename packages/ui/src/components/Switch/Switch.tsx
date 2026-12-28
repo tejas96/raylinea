@@ -10,7 +10,7 @@ interface WebSwitchProps extends SwitchProps {
 }
 
 /**
- * 52x32 switch, spring thumb. Track `--canvas-sunken` when off, `--accent` when on.
+ * 48x28 switch, spring thumb. Track `--canvas-sunken` when off, `--accent` when on.
  *
  * A switch can be the reason a send refused, so it takes `error`. The sentence CANNOT live inside
  * the `<label>` — clicking it would toggle the switch — so with an error the whole thing renders
@@ -45,7 +45,7 @@ export function Switch({
   const describedBy = [described ? descId : null, hasError ? errId : null]
     .filter((part) => part !== null)
     .join(' ');
-  /* The track is 52x32 and the target is 44 tall — the <label> is the hit box, because the real
+  /* The track is drawn smaller than its target — the <label> is the hit box, because the real
      control is the visually hidden input. */
   const control = (
     <label

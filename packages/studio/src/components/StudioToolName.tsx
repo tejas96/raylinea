@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { useToolNames } from '../hooks/use-tool-names';
 
 /**
- * The studio's one tooltip: a round tool draws no word, so its name shows over it while a mouse rests on
+ * The studio's one tooltip: a tool draws no word, so its name shows over it while a mouse rests on
  * it, the keyboard stands on it or a finger is held on it. It is the tool's spoken name, so a screen
  * reader has it already.
  */

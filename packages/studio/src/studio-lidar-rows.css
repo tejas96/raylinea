@@ -20,7 +20,7 @@
   box-sizing: border-box;
   block-size: var(--studio-bar);
   padding-inline: var(--sp-3) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
 }
 
 /* The app's Slider, laid on one line: word · rail · value. */
@@ -58,7 +58,7 @@
   white-space: nowrap;
 }
 
-/* A round piece in a row or above them — back to automatic, × — its 44 px target kept round it. */
+/* A piece in a row or above them — back to automatic, × — its press target kept round it. */
 .hg-lidar-row-back .hg-icon-button,
 .hg-lidar-rows-close .hg-icon-button {
   position: relative;
@@ -86,7 +86,7 @@
   justify-self: end;
   margin: 0;
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   color: var(--scene-mark);
   background: color-mix(in srgb, var(--scene-sun-glass) 64%, transparent);

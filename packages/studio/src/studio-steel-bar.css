@@ -18,7 +18,7 @@
   gap: var(--sp-1);
   min-block-size: var(--touch-min);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   font-weight: var(--fw-semibold);
   text-align: start;
 }
@@ -70,7 +70,7 @@
   min-inline-size: var(--touch-min);
   min-block-size: var(--touch-min);
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   color: var(--text-secondary);
   font-size: var(--fs-caption);
   white-space: nowrap;
@@ -181,7 +181,7 @@
   align-items: stretch;
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-1);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
 }
 
 .hg-steel-tool {
@@ -192,7 +192,7 @@
   min-inline-size: calc(var(--sp-12) + var(--sp-4));
   min-block-size: var(--touch-min);
   padding: var(--sp-1);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   color: var(--text-primary);
   font-size: var(--fs-caption);
 }

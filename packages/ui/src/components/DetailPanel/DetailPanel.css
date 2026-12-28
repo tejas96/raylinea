@@ -183,6 +183,6 @@
 .hg-detail-panel-skeleton-bar {
   width: var(--hg-skeleton-w);
   height: var(--hg-skeleton-h);
-  border-radius: var(--rf-lg);
+  border-radius: var(--r-md);
   --hg-skeleton-ground: var(--canvas);
 }

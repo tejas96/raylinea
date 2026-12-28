@@ -36,7 +36,7 @@ export function StudioPageHead({
   design?: { readonly label: TranslatedText; readonly onOpen: () => void } | null;
   /**
    * A started design in a narrow room, whose one way back is the studio: the lead — or Proposals,
-   * when they opened it — as a round act at the row's end, so the page still leads out of the design.
+   * when they opened it — as an icon act at the row's end, so the page still leads out of the design.
    */
   out?: {
     readonly label: TranslatedText;

@@ -23,7 +23,7 @@ export function SheetBackdrop({
 }: WebSheetBackdropProps) {
   const vars: BackdropVars = { '--hg-sheet-z': `${zIndex}` };
   /* The backdrop is aria-hidden and carries no keyboard route of its own on purpose: Esc and the
-     44px close button are the same dismissal, reachable without a pointer. */
+     close button are the same dismissal, reachable without a pointer. */
   return (
     <div
       aria-hidden="true"

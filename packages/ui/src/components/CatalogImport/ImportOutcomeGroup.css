@@ -15,7 +15,7 @@
   padding: var(--sp-3) 14px;
   text-align: left;
   background: var(--hg-ground);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }
 
@@ -80,7 +80,7 @@
   padding: 0;
   list-style: none;
   background: var(--hg-ground);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }
 

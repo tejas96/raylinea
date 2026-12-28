@@ -8,7 +8,7 @@
     grid-column: 1 / -1;
     justify-self: stretch;
     max-inline-size: none;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-panel);
   }
 
   /* The bar's room, measured in its own letters (`ch` follows the text size a phone sets; `em` does not):

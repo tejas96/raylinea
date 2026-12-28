@@ -1,23 +1,21 @@
-/* Card — the tile: one record. A data or list card is OneOhm's paper card — the card colour,
-   a hairline, radius 24, no shadow; a summary card (`data-tile="glass"`) a pane of frosted glass on
+/* Card — the tile: one record. A data or list card is a paper card — the card colour,
+   a hairline, the faintest shadow; a summary card (`data-tile="glass"`) a pane of frosted glass on
    the page. Its fill and its ground are drawn by the tiles' lists (primitives/Ground/Ground.css), so
    a control inside takes the fill. Under the pointer its edge strengthens and nothing moves; pressed
    it sinks; selected, the inset accent ring a focused field draws, so the frame never moves. Nothing
    depends on hover — a touch screen has none. */
 
-/* ── IconCircle ──────────────────────────────────────────────────────────────── */
+/* ── IconTile ────────────────────────────────────────────────────────────────── */
 
-.hg-icon-circle {
-  width: var(--hg-icon-circle-size);
-  height: var(--hg-icon-circle-size);
-  border-radius: var(--r-pill);
+.hg-icon-tile {
+  width: var(--hg-icon-tile-size);
+  height: var(--hg-icon-tile-size);
+  border-radius: var(--r-md);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--hg-icon-circle-color);
-  /* 6% of the colour over the ground that holds the circle — the tile's grey, or the white page. */
-  background: color-mix(in srgb, var(--hg-icon-circle-color) 6%, var(--hg-ground));
+  color: var(--hg-icon-tile-color);
+  /* 6% of the colour over the ground that holds the tile — the tile's grey, or the white page. */
+  background: color-mix(in srgb, var(--hg-icon-tile-color) 6%, var(--hg-ground));
 }
-
-/* ── CardHeader — OneOhm's card head ─────────────────────────────────────────── */

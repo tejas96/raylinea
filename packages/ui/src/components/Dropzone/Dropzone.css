@@ -15,10 +15,10 @@
 
 .hg-dropzone-surface {
   border: 1.5px dashed var(--text-disabled);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--surface-alt);
   padding: var(--sp-8);
-  min-height: 44px;
+  min-height: var(--touch-min);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -33,7 +33,7 @@
 }
 
 .hg-dropzone-surface[data-density="functional"] {
-  border-radius: var(--rf-xl);
+  border-radius: var(--r-control);
   padding: var(--sp-5);
 }
 
@@ -181,13 +181,13 @@
   color: var(--danger-text);
 }
 
-/* 44px, and the label survives the wait — the spinner sits beside the words, never in place. */
+/* The label survives the wait — the spinner sits beside the words, never in place. */
 .hg-dropzone-retry {
   flex-shrink: 0;
-  min-height: 44px;
+  min-height: var(--touch-min);
   padding: 0 var(--sp-4);
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   /* The opposite of what holds it, flat. */
   background: var(--hg-control-fill);
   display: inline-flex;
@@ -229,7 +229,7 @@
 .hg-dropzone-thumb {
   position: relative;
   aspect-ratio: 1;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   overflow: hidden;
   background: var(--canvas-sunken);
 }
@@ -263,14 +263,14 @@
   display: block;
 }
 
-/* 44px target around the 28px circle — the two-rectangles rule, on a control whose only caller is
-   a surveyor deleting a photo on a roof. */
+/* A press target around the 28px tile — the two-rectangles rule: the tile stands 4px in from the
+   photo's corner, whatever room the press takes. */
 .hg-dropzone-thumb-remove {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 44px;
-  height: 44px;
+  top: calc(var(--sp-1) + (28px - var(--touch-min)) / 2);
+  right: calc(var(--sp-1) + (28px - var(--touch-min)) / 2);
+  width: var(--touch-min);
+  height: var(--touch-min);
   display: grid;
   place-items: center;
   border: none;
@@ -289,7 +289,7 @@
   height: 28px;
   display: grid;
   place-items: center;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e2);

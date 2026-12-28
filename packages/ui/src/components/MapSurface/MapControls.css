@@ -1,4 +1,4 @@
-/* The 44px map controls, and the zoom level made legible on the surface — "Zoom 20" is a fact
+/* The map controls, and the zoom level made legible on the surface — "Zoom 20" is a fact
    a surveyor checks, not chrome. Imported by MapSurface.css. */
 
 .hg-map-surface-controls {
@@ -16,15 +16,15 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e3);
 }
 
 .hg-map-surface-ctrl {
-  width: 44px;
-  height: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   border-radius: 0;
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
@@ -41,7 +41,7 @@
 
 .hg-map-surface-zoom-level {
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e2);

@@ -20,7 +20,7 @@ export function ExplainerArrow({ placed }: { placed: PlacedExplainer }) {
   );
 }
 
-/** The one action: a link goes somewhere, so it reads as a link — still a 44px target. */
+/** The one action: a link goes somewhere, so it reads as a link — still a press target. */
 export function ExplainerActionControl({ action }: { action: ExplainerAction }) {
   if (action.href !== undefined) {
     return (

@@ -1,5 +1,5 @@
 /* Tone — the one place a tone becomes its tint and its ink, on the web. A toned part (a status
-   mark, a badge, a banner, a mark in a disc) takes the class `hg-tone` beside its `data-tone` and
+   mark, a badge, a banner, a mark in a tile) takes the class `hg-tone` beside its `data-tone` and
    writes no pair of its own; a part whose tone reads differently overrides only that tone. The ink
    is the tone's -text partner, the only semantic colour allowed to set words (packages/theme
    colors); the accent stays plain, measuring 4.65:1 on --accent-subtle unaided. */

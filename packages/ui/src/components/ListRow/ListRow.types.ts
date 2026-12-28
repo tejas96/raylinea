@@ -6,13 +6,13 @@ import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
 import type { ValueSourceLevel, ValueSourceSpec } from '../ValueSource';
 
 export interface ListRowProps {
-  /** icon node rendered inside a circular IconCircle — or the tile `iconShape` names */
+  /** icon node rendered on an `IconTile` — or on the pane `iconShape` names */
   icon?: ReactNode;
   /**
-   * `circle` (default) the tinted `IconCircle`; `tile` a soft accent pane lit from its top edge — a
-   * settings row's mark, never a control. The tile takes the icon as it is, in its own ink.
+   * `tint` (default) the tinted `IconTile`; `pane` a soft accent pane lit from its top edge — a
+   * settings row's mark, never a control. The pane takes the icon as it is, in its own ink.
    */
-  iconShape?: 'circle' | 'tile';
+  iconShape?: 'tint' | 'pane';
   /** A DS colour token reference — `var(--…)`. */
   iconColor?: ThemeColor;
   /** use instead of icon for an avatar leading element */

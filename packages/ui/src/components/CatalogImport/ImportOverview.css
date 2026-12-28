@@ -8,7 +8,7 @@
   gap: 6px;
   padding: 14px var(--sp-3);
   background: var(--hg-ground);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }
 

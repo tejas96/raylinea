@@ -46,7 +46,7 @@
   min-inline-size: 0;
   min-block-size: 0;
   padding: var(--sp-1) var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--accent-subtle);
   color: var(--accent-text);
   font-size: var(--fs-body-sm);
@@ -60,8 +60,11 @@
   content: "";
 }
 
+.hg-bom-rate:focus-visible {
+  border-radius: var(--r-xs);
+}
+
 :is(.hg-bom-rate, .hg-bom-add-rate):focus-visible {
-  border-radius: var(--rf-sm);
   outline: var(--sp-0-5) solid var(--accent);
   outline-offset: var(--sp-0-5);
 }
@@ -89,8 +92,8 @@
 }
 
 .hg-bom-table tr[data-priced="true"] > td:last-child::before {
-  border-start-end-radius: var(--r-md);
-  border-end-end-radius: var(--r-md);
+  border-start-end-radius: var(--r-control);
+  border-end-end-radius: var(--r-control);
 }
 
 .hg-bom-table > .hg-bom-bos > tr > :is(th, td) {
@@ -118,7 +121,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--fw-display);
-  font-size: var(--fs-card-title);
+  font-size: var(--fs-h2);
   line-height: 1.2;
   color: var(--text-primary);
   white-space: nowrap;
@@ -218,7 +221,7 @@
 
 .hg-bom-cost > [data-of="total"] > dd {
   font-family: var(--font-display);
-  font-size: var(--fs-card-title);
+  font-size: var(--fs-h2);
   font-weight: var(--fw-display);
   line-height: 1.2;
 }

@@ -130,7 +130,7 @@
   min-block-size: var(--studio-tag-h);
   padding-block: var(--sp-0-5);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   background: var(--scene-shade);
   color: var(--scene-mark);
   font-size: var(--fs-overline);

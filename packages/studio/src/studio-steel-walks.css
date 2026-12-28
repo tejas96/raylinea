@@ -72,7 +72,7 @@
 
 .hg-walks-waiting {
   block-size: var(--touch-min);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 /* The offers could not be worked out: said, with *Try again* under it. */

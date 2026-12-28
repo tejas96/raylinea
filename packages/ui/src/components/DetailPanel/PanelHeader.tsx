@@ -5,7 +5,7 @@ import type { OverlayStatus } from '../Sheet/Sheet.types';
 import { StatusChip } from '../StatusChip/StatusChip';
 
 interface PanelHeaderProps {
-  /** Leading node, usually an IconCircle or Avatar. */
+  /** Leading node, usually an IconTile or Avatar. */
   leading?: ReactNode;
   closeLabel: TranslatedText;
   onClose?: () => void;
@@ -20,7 +20,7 @@ interface PanelHeaderProps {
   titleId: string;
 }
 
-/** The panel's sticky header: a leading node, the heading block and the 44×44 dismissal. */
+/** The panel's sticky header: a leading node, the heading block and the dismissal. */
 export function PanelHeader({
   leading,
   closeLabel,

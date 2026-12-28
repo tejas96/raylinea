@@ -75,7 +75,7 @@
   gap: var(--sp-1);
   min-block-size: 0;
   min-inline-size: 0;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   color: var(--accent-text);
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
@@ -142,7 +142,7 @@
   gap: var(--sp-2);
   min-inline-size: 0;
   padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--fill);
   color: var(--text-primary);
   font-size: var(--fs-caption);
@@ -176,7 +176,7 @@
   justify-content: center;
   inline-size: var(--sp-8);
   block-size: var(--sp-8);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--warning-bg);
   color: var(--warning-text);
 }

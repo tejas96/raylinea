@@ -29,7 +29,7 @@ interface DetailPanelOwnProps extends OverlayCloseWords {
   // biome-ignore lint/plugin/copy-prop-type: a fact — a job id, coordinates, an invoice number — or words
   subtitle?: string;
   overline?: TranslatedText;
-  /** Leading node in the header, usually an IconCircle or Avatar. */
+  /** Leading node in the header, usually an IconTile or Avatar. */
   leading?: ReactNode;
   /** Node between header and body — a StatusChip row, provenance marker, etc. */
   meta?: ReactNode;

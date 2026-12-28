@@ -15,7 +15,7 @@ interface WebMapSurfaceProps extends MapSurfaceProps {
 
 /**
  * Map frame for field workforce — routes, day playback, geofences, **address confirmation**.
- * Owns the frame, overlays, 44px controls, the placement interaction and the states; the tiles
+ * Owns the frame, overlays, the controls, the placement interaction and the states; the tiles
  * come from your map library, passed as `children`.
  */
 export function MapSurface(props: WebMapSurfaceProps) {

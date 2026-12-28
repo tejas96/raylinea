@@ -1,4 +1,4 @@
-/* ListRow — circular leading, two-line text, trailing action. Rows separate by luminance and gap,
+/* ListRow — a leading mark, two-line text, trailing action. Rows separate by luminance and gap,
    NEVER a divider line.
 
    IT IS NOT HOVER-ONLY. At rest the row floats on nothing and its only edge used to be the hover
@@ -6,17 +6,16 @@
    the base scope (the no-borders law) and the sanctioned hairline in field mode. This is the
    densest repeated surface on a phone, so it is the one that most needed the edge in sun.
 
-   The 44px functional floor is Pressable's.
-   The 6/10px paddings have no step on the 4px scale — they are the DS's own row rhythm. */
+   The functional row's least height is a press's. */
 
 .hg-list-row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  min-height: var(--sp-16);
-  padding: 10px var(--sp-4);
+  min-height: var(--sp-12);
+  padding: var(--sp-2) var(--sp-3);
   background: transparent;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   box-shadow: var(--surface-edge);
   transition:
     background var(--dur-standard) var(--ease-standard),
@@ -24,9 +23,9 @@
 }
 
 .hg-list-row[data-density="functional"] {
-  min-height: 44px;
-  padding: 6px var(--sp-3);
-  border-radius: var(--rf-md);
+  min-height: var(--touch-min);
+  padding: var(--sp-1-5) var(--sp-2);
+  border-radius: var(--r-md);
 }
 
 /* The opposite of what holds it, flat — hover never lifts a row. */
@@ -56,8 +55,7 @@
 
 .hg-list-row-title {
   font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
+  font-weight: var(--fw-semibold);
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -115,15 +113,15 @@
   margin-top: var(--sp-1);
 }
 
-/* The tile mark (`iconShape="tile"`): a soft accent pane — the row's mark, never a control. */
-.hg-list-row-icon-tile {
+/* The pane mark (`iconShape="pane"`): a soft accent pane — the row's mark, never a control. */
+.hg-list-row-icon-pane {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--sp-10);
   height: var(--sp-10);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--accent-subtle);
   box-shadow: var(--e1);
 }

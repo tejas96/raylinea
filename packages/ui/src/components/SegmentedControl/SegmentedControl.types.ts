@@ -18,7 +18,7 @@ export interface SegmentedOption {
    */
   glyph?: ShellGlyphName;
   /**
-   * A tabular numeral inside the segment — no pill: a pill inside a 32px pill is mush. It takes
+   * A tabular numeral inside the segment — no pill: a pill inside the thumb is mush. It takes
    * `--text-secondary`, because the track is `--canvas-sunken` — a third background, where
    * `--text-tertiary` measures 4.48 — and a count is a value the reader must read.
    */
@@ -47,7 +47,7 @@ export interface SegmentedControlProps {
   value: string;
   onChange?: (value: string) => void;
   /**
-   * **The field's name** — a real label line above the pill, and the group's accessible name. A
+   * **The field's name** — a real label line above the track, and the group's accessible name. A
    * required choice needs one: step 3 of the proposal builder puts ONGRID / OFFGRID / HYBRID in
    * this control, and a highlighted field with no name is a highlight of nothing.
    */
@@ -59,7 +59,7 @@ export interface SegmentedControlProps {
    */
   ariaLabel?: TranslatedText;
   /**
-   * **The caller's validation failure** — danger ring on the pill container, danger words under
+   * **The caller's validation failure** — danger ring on the track, danger words under
    * it, `aria-invalid` on the group, described rather than announced. Next is never disabled, so
    * this highlight is the only validation rendering the eleven-step builder
    * has. Same axis as `Input.error`, and nothing to do with `option.disabled`, which is about one

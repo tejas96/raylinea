@@ -9,7 +9,7 @@ import type { OverlayCloseWords } from './OverlayClose.types';
 /** auto = hugs content (max 92%); half = 56%; full = 92%. */
 export type SheetSize = 'auto' | 'half' | 'full';
 
-/** Expressive = the 32px sheet radius and roomy padding; functional = 16px and tighter. */
+/** Expressive = roomy padding; functional = tighter. */
 export type SheetDensity = 'expressive' | 'functional';
 
 /** A status beside an overlay's title — the person's *Active* on Assign Roles. */
@@ -53,7 +53,7 @@ interface SheetOwnProps extends OverlayCloseWords {
   /** 36x4 grab handle. Also the drag target. */
   handle?: boolean;
   /**
-   * 44x44 close button in the header, for a pointer: a touch screen keeps it only for a screen
+   * A close button in the header, for a pointer: a touch screen keeps it only for a screen
    * reader — a drag, a tap outside and Back close the sheet there.
    */
   showClose?: boolean;

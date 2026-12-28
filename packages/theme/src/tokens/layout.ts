@@ -3,6 +3,7 @@ export const SPACING = {
   'sp-0': 0,
   'sp-0-5': 2,
   'sp-1': 4,
+  'sp-1-5': 6,
   'sp-2': 8,
   'sp-3': 12,
   'sp-4': 16,
@@ -17,54 +18,47 @@ export const SPACING = {
 } as const;
 
 /**
- * Layout sizes. A safe-area inset is never a token: CSS reads `env(safe-area-inset-*)`.
+ * Layout sizes, for a mouse. A safe-area inset is never a token: CSS reads
+ * `env(safe-area-inset-*)`.
  */
 export const LAYOUT = {
   'screen-pad-mobile': 20,
   'screen-pad-desktop': 32,
-  'screen-pad-mobile-fn': 16,
-  'screen-pad-desktop-fn': 24,
-  /** The sidebar open, and folded to its icons. */
-  'sidebar-w': 256,
-  'sidebar-w-folded': 72,
-  /** One sidebar row: OneOhm's packed nav row; the 44 px touch floor is the phone's, not the rail's. */
-  'nav-row-h': 34,
+  /** The side menu open, and folded to its icons; one of its rows; the bar over a page. */
+  'sidebar-w': 240,
+  'sidebar-w-folded': 64,
+  'nav-row-h': 36,
   'header-h': 64,
   'topbar-h-mobile': 56,
-  'bottomnav-pill-h': 64,
-  'bottomnav-inset': 16,
-  'bottomnav-gap': 20,
-  'bottomnav-h': 84,
-  'field-h': 44,
-  /** A button's three heights, OneOhm's `h-9` · `h-11` · `h-12`; a small one keeps the 44 px hit area. */
-  'button-h-sm': 36,
-  'button-h-md': 44,
-  'button-h-lg': 48,
-  /** A segment of a segmented control. */
-  'segment-h': 40,
-  /** A quick chip in a filter row, a choice chip, a status pill and a badge. */
-  'filter-chip-h': 32,
+  /** The three heights of whatever a person presses or types in: a button, a field, a select. */
+  'control-h-sm': 32,
+  'control-h-md': 36,
+  'control-h-lg': 40,
+  /** A chip, a status, and a badge or a tag. */
   'chip-h': 28,
-  'status-h': 28,
-  'badge-h': 24,
+  'status-h': 24,
+  'badge-h': 22,
   'section-gap': 24,
-  'tile-gap': 10,
   'tile-pad': 16,
   'content-max': 1160,
-  /** A page that reads as one column — a proposal's track, versions and links. */
-  'content-narrow': 860,
   'bp-desktop': 968,
   /** A wide window lower than this: a tall card stands beside the picture, not at its foot. */
   'bp-low': 704,
   'form-max': 480,
-  'gutter-mobile': 16,
-  'gutter-tablet': 20,
-  'gutter-desktop': 24,
-  'touch-min': 44,
+  /** The least room a press takes, whatever is drawn inside it. */
+  'touch-min': 36,
 } as const;
 
+/** The same sizes under a finger, which needs 44 px: the web writes them for a coarse pointer. */
+export const LAYOUT_TOUCH = {
+  'control-h-sm': 44,
+  'control-h-md': 44,
+  'control-h-lg': 48,
+  'touch-min': 44,
+} as const satisfies Partial<Record<keyof typeof LAYOUT, number>>;
+
 /**
- * The 3D studio's chrome over its canvas: its round tools, the edge and gap round
+ * The 3D studio's chrome over its canvas: its tools, the edge and gap round
  * them, the picture's thumb, the height of a tag on the picture, and its foot's note — a bar whose
  * mark, act, chips and × are pieces. Every part is drawn as small as it still reads, so the 3D
  * view keeps the screen, and smaller again on a phone; the tap area stays `touch-min`. Every studio
@@ -93,30 +87,24 @@ export const STUDIO_CHROME = {
   },
 } as const satisfies Record<'desk' | 'phone', Record<string, number>>;
 
+/** Corners, one per job, each rounder than the part it holds. */
 export const RADIUS = {
-  'r-xs': 8,
-  'r-sm': 12,
-  'r-md': 16,
-  'r-lg': 24,
-  'r-xl': 32,
-  'r-2xl': 40,
-  'rf-xs': 4,
-  'rf-sm': 6,
-  'rf-md': 8,
-  'rf-lg': 12,
-  'rf-xl': 16,
+  /** A mark inside a mark. */
+  'r-2xs': 4,
+  /** A checkbox, a key's cap. */
+  'r-xs': 6,
+  /** A badge, a tag, a status, a tip. */
+  'r-sm': 8,
+  /** A part inside a control or a card: a list's option, a glyph's tile. */
+  'r-md': 10,
+  /** Every control a person presses or types in. */
+  'r-control': 14,
+  /** A card, a table, and a float that opens from a control. */
+  'r-card': 16,
+  /** What covers the page: a dialog, a sheet. */
+  'r-panel': 20,
+  /** A dot, a handle, a count, a face, a line's end; and a chip that filters. */
   'r-pill': 999,
-  'r-card-expressive': 24,
-  'r-card-functional': 16,
-  'r-sheet-top': 28,
-  'r-input-expressive': 12,
-  'r-field': 12,
-  'r-tile': 18,
-  'r-input-functional': 12,
-  /** Every control a person presses or types in: a button, a field, a select, a segmented track. */
-  'r-control': 12,
-  /** A badge: a quiet label with a hairline, never a pill. */
-  'r-badge': 8,
 } as const;
 
 export interface Shadow {
@@ -132,30 +120,29 @@ export interface Shadow {
 export type ElevationLevel = 'e1' | 'e2' | 'e3' | 'e4' | 'e5';
 
 const ink = [9, 9, 11] as const;
-const ocean = [5, 52, 77] as const;
 const black = [0, 0, 0] as const;
 
-/** Light: soft neutral ink, felt more than seen; the largest lift is tinted ocean. */
+/**
+ * Light: a hairline holds a part's edge, and a shadow only says how far it floats — a control or a
+ * card barely (`e1`), a part over the picture (`e2`, `e3`), a menu (`e4`), a dialog (`e5`).
+ */
 export const ELEVATION_LIGHT: Readonly<Record<ElevationLevel, readonly Shadow[]>> = {
-  e1: [
-    { x: 0, y: 1, blur: 2, spread: 0, rgb: ink, opacity: 0.06 },
-    { x: 0, y: 1, blur: 1, spread: 0, rgb: ink, opacity: 0.04 },
-  ],
+  e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: ink, opacity: 0.05 }],
   e2: [
-    { x: 0, y: 2, blur: 4, spread: 0, rgb: ink, opacity: 0.05 },
-    { x: 0, y: 12, blur: 24, spread: -12, rgb: ink, opacity: 0.18 },
+    { x: 0, y: 1, blur: 3, spread: 0, rgb: ink, opacity: 0.08 },
+    { x: 0, y: 4, blur: 12, spread: -4, rgb: ink, opacity: 0.1 },
   ],
   e3: [
-    { x: 0, y: 4, blur: 8, spread: 0, rgb: ink, opacity: 0.06 },
-    { x: 0, y: 24, blur: 48, spread: -16, rgb: ink, opacity: 0.26 },
+    { x: 0, y: 2, blur: 4, spread: -1, rgb: ink, opacity: 0.07 },
+    { x: 0, y: 10, blur: 24, spread: -8, rgb: ink, opacity: 0.16 },
   ],
   e4: [
-    { x: 0, y: 2, blur: 4, spread: 0, rgb: ink, opacity: 0.06 },
-    { x: 0, y: 32, blur: 80, spread: -24, rgb: ocean, opacity: 0.42 },
+    { x: 0, y: 4, blur: 8, spread: -2, rgb: ink, opacity: 0.07 },
+    { x: 0, y: 16, blur: 32, spread: -8, rgb: ink, opacity: 0.18 },
   ],
   e5: [
-    { x: 0, y: 8, blur: 16, spread: 0, rgb: ink, opacity: 0.08 },
-    { x: 0, y: 40, blur: 96, spread: -24, rgb: ocean, opacity: 0.45 },
+    { x: 0, y: 8, blur: 16, spread: -4, rgb: ink, opacity: 0.08 },
+    { x: 0, y: 24, blur: 56, spread: -12, rgb: ink, opacity: 0.26 },
   ],
 };
 
@@ -163,15 +150,15 @@ export const ELEVATION_LIGHT: Readonly<Record<ElevationLevel, readonly Shadow[]>
 export const ELEVATION_DARK: Readonly<Record<ElevationLevel, readonly Shadow[]>> = {
   e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: black, opacity: 0.4 }],
   e2: [
-    { x: 0, y: 2, blur: 4, spread: 0, rgb: black, opacity: 0.3 },
-    { x: 0, y: 12, blur: 24, spread: -12, rgb: black, opacity: 0.5 },
+    { x: 0, y: 1, blur: 3, spread: 0, rgb: black, opacity: 0.4 },
+    { x: 0, y: 4, blur: 12, spread: -4, rgb: black, opacity: 0.5 },
   ],
   e3: [
-    { x: 0, y: 4, blur: 8, spread: 0, rgb: black, opacity: 0.3 },
-    { x: 0, y: 24, blur: 48, spread: -16, rgb: black, opacity: 0.6 },
+    { x: 0, y: 2, blur: 4, spread: -1, rgb: black, opacity: 0.4 },
+    { x: 0, y: 10, blur: 24, spread: -8, rgb: black, opacity: 0.6 },
   ],
-  e4: [{ x: 0, y: 32, blur: 80, spread: -24, rgb: black, opacity: 0.72 }],
-  e5: [{ x: 0, y: 40, blur: 96, spread: -24, rgb: black, opacity: 0.8 }],
+  e4: [{ x: 0, y: 16, blur: 32, spread: -8, rgb: black, opacity: 0.7 }],
+  e5: [{ x: 0, y: 24, blur: 56, spread: -12, rgb: black, opacity: 0.8 }],
 };
 
 /** Paper geometry: A4 and Letter at 96 dpi, and the reading floor of 12 pt. */

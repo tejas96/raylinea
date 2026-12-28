@@ -18,17 +18,9 @@
 }
 
 .hg-text[data-variant="hero"] {
-  font-size: var(--fs-hero-phone);
-  line-height: var(--lh-hero-phone);
-  letter-spacing: var(--tr-hero-phone);
-}
-
-@media (min-width: 968px) {
-  .hg-text[data-variant="hero"] {
-    font-size: var(--fs-hero);
-    line-height: var(--lh-hero);
-    letter-spacing: var(--tr-hero);
-  }
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--tr-hero);
 }
 
 .hg-text[data-variant="figure"] {

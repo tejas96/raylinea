@@ -10,28 +10,26 @@
   font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
-  margin-bottom: var(--sp-2);
+  margin-bottom: var(--sp-1-5);
 }
 
 .hg-number-field-box {
   display: flex;
   align-items: center;
-  height: var(--field-h);
-  min-height: 44px;
-  /* Pinned: the declared height is the height. Without this a flex column could shrink the box
-     to its min-height and every field in a tall form would silently be 44 instead of 54. */
+  height: var(--control-h-md);
+  /* Pinned: the declared height is the height, in a flex column too. */
   flex-shrink: 0;
-  padding: 0 var(--sp-4);
+  padding: 0 var(--sp-3);
 }
 
 .hg-number-field-box[data-density="functional"] {
-  height: 40px;
+  height: var(--control-h-sm);
 }
 
 /* The one large figure of a step (`hero`): a taller well and the display face, as a hero figure
    reads everywhere else. */
 .hg-number-field-box[data-hero] {
-  height: 60px;
+  height: var(--sp-12);
 }
 
 /* With steppers the buttons own the horizontal padding, so the box gives it up. */
@@ -65,16 +63,16 @@
 
 /* The hero's figure, in the display face. */
 .hg-number-field-box[data-hero] .hg-number-field-input {
-  font: var(--fw-display) var(--fs-card-title) / 1 var(--font-display);
+  font: var(--fw-display) var(--fs-h2) / 1 var(--font-display);
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: var(--tr-display);
 }
 
 .hg-number-field-step.hg-pressable {
-  width: 44px;
+  width: var(--touch-min);
   flex-shrink: 0;
   align-self: stretch;
-  border-radius: var(--r-input-expressive);
+  border-radius: var(--r-control);
   color: var(--text-secondary);
 }
 
@@ -135,40 +133,40 @@
 
 /* The figure is the field: no well, no edge, no inset — its holder draws the frame and the focus. */
 .hg-number-field-box[data-plain] {
-  height: 40px;
+  height: var(--control-h-lg);
   padding: 0;
   background: transparent;
   box-shadow: none;
 }
 .hg-number-field-box[data-plain] .hg-number-field-input {
   font-size: var(--fs-h1);
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tr-h1);
 }
 /* A plain figure in a dense row — a payment part's share — reads at the row's size. */
 .hg-number-field-box[data-plain][data-density="functional"] {
-  height: 32px;
+  height: var(--control-h-sm);
 }
 .hg-number-field-box[data-plain][data-density="functional"] .hg-number-field-input {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h3);
   letter-spacing: 0;
   text-align: end;
 }
 
 /* A stepped hero — step 3's size, the one figure a person steps with a thumb: the
-   figure large and its unit beside it, the pair centred between two 56-wide discs. */
+   figure large and its unit beside it, the pair centred between two wide steps. */
 .hg-number-field-box[data-hero][data-steppers="true"] {
-  height: 76px;
+  height: calc(var(--control-h-lg) + var(--sp-4));
 }
 .hg-number-field-box[data-hero] .hg-number-field-input[data-steppers="true"] {
   flex: 0 1 auto;
   width: auto;
   field-sizing: content;
-  /* Sized to itself, but never a target narrower than a thumb: a one-digit figure is still 44 wide,
-     its digits against the unit. */
+  /* Sized to itself, but never narrower than a press: a one-digit figure keeps that room, its digits
+     against the unit. */
   min-width: var(--touch-min);
   margin-inline-start: auto;
   font-size: var(--fs-display);
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tr-display);
   text-align: end;
 }
 .hg-number-field-box[data-hero][data-steppers="true"] .hg-number-field-unit {
@@ -177,8 +175,8 @@
   font-size: var(--fs-body-lg);
 }
 .hg-number-field-box[data-hero][data-steppers="true"] .hg-number-field-step.hg-pressable {
-  width: 56px;
-  margin: 10px;
+  width: var(--sp-12);
+  margin: var(--sp-2);
   border-radius: var(--r-md);
   background: var(--hg-control-fill);
 }

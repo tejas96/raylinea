@@ -11,7 +11,7 @@ import type { FocusHandle } from '../../primitives/FocusAfter';
  * shape stored or transported. The grouping is display; the caller never sees it.
  */
 
-/** Size only, matching `Input` — expressive 54px, functional 40px. Never the ground. */
+/** Size only, matching `Input` — expressive `control-h-md`, functional `control-h-sm`. Never the ground. */
 export type PhoneFieldDensity = 'expressive' | 'functional';
 
 export interface PhoneFieldProps {

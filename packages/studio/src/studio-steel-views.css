@@ -203,7 +203,7 @@
   max-inline-size: min(100%, calc(var(--sp-24) * 8));
   margin: 0;
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   font-size: var(--fs-body-sm);
   line-height: 1.4;
   color: var(--text-primary);
@@ -217,7 +217,7 @@
   min-block-size: var(--sp-6);
   padding-inline: var(--sp-2);
   box-sizing: border-box;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--scene-shade) 85%, transparent);
   color: var(--scene-mark);
   font-family: var(--font-sans);

@@ -28,8 +28,8 @@ const TOKENS = 'packages/theme/dist/tokens.json';
 const NOT_ONE_COLOUR = new Map([
   ['gradient-brand', 'the brand light on a line, a bar, a disc or a ring — no words sit on it'],
   [
-    'hg-icon-circle-color',
-    "Card's icon circle: a tone the caller picks over a wash of itself — not held, review",
+    'hg-icon-tile-color',
+    "Card's icon tile: a tone the caller picks over a wash of itself — not held, review",
   ],
 ]);
 

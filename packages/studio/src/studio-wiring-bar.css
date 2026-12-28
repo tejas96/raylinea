@@ -2,7 +2,7 @@
 
 .hg-wiring-who {
   gap: var(--sp-3);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 .hg-wiring-who-words {
@@ -96,7 +96,7 @@
   min-inline-size: var(--touch-min);
   min-block-size: var(--touch-min);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   font-size: var(--fs-body-sm);
 }
 
@@ -141,7 +141,7 @@
     justify-self: stretch;
     inline-size: auto;
     max-inline-size: none;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-panel);
   }
 
   /* The line, its acts beside it, and *Done* at the end: on a row of its own where they do not all fit. */
@@ -190,7 +190,7 @@
   justify-self: start;
   display: flex;
   margin-block-start: calc(var(--touch-min) + var(--sp-2));
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
 }
 
 .hg-studio .hg-wiring-quick .hg-icon-button:not([aria-pressed="true"]) {

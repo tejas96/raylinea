@@ -146,7 +146,7 @@
   gap: var(--sp-2);
   padding: 18px;
   background: var(--canvas-sunken);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 .hg-paged-document-annotation-label {
@@ -185,7 +185,7 @@
 .hg-paged-document-skeleton-bar {
   flex-shrink: 0;
   height: 12px;
-  border-radius: var(--rf-xs);
+  border-radius: var(--r-2xs);
   --hg-skeleton-ground: var(--canvas);
 }
 
@@ -216,7 +216,7 @@
   text-align: center;
   /* biome-ignore lint/plugin/raw-white-css: paper — a document, a drawing sheet, a QR code's quiet zone, a brand specimen */
   background: var(--surface);
-  border-radius: var(--r-card-functional);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }
 
@@ -242,6 +242,6 @@
   padding: var(--sp-6);
   /* biome-ignore lint/plugin/raw-white-css: paper — a document, a drawing sheet, a QR code's quiet zone, a brand specimen */
   background: var(--surface);
-  border-radius: var(--r-card-functional);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }

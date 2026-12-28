@@ -21,7 +21,7 @@
   place-items: center;
   width: var(--sp-10);
   height: var(--sp-10);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--danger-bg);
   color: var(--danger-text);
 }

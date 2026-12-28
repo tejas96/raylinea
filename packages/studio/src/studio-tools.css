@@ -1,5 +1,5 @@
 /* The studio's two tool columns and its one bottom bar. */
-/* The round tools stand on the foot on every screen, so a thumb or a mouse finds each in the same
+/* The tools stand on the foot on every screen, so a thumb or a mouse finds each in the same
    place on a phone and a laptop: Roofs over the pencil in the left column, Zoom in the right, and
    every other tool in one row along the foot beside the pencil. The pencil and Zoom never move. The
    bar stands above the row, so a bar coming and going never moves a tool. */
@@ -41,7 +41,7 @@
   pointer-events: auto;
 }
 
-/* LiDAR's × and Move stand in the head as the same round tools. */
+/* LiDAR's × and Move stand in the head as the same tools. */
 .hg-studio-tools .hg-icon-button,
 .hg-studio-canvas-head .hg-lidar-round .hg-icon-button {
   background: var(--glass-strong);
@@ -60,7 +60,7 @@
 .hg-studio-zoom-pill {
   display: flex;
   flex-direction: column;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
 }
 
 /* Each half is at least a whole touch target high, so the two never share a tap: the extra room
@@ -126,7 +126,7 @@
   fill: var(--scene-mark);
 }
 
-/* The 3D view's circle, just opened by the first roof: a small dot until it is first seen. */
+/* The 3D view's button, just opened by the first roof: a small dot until it is first seen. */
 .hg-studio-tool-new {
   position: relative;
   display: inline-flex;
@@ -153,10 +153,10 @@
   outline-offset: calc(-1 * var(--sp-1));
 }
 
-/* The one bottom bar (`StudioBarViews`, `StudioFootNote`): a compact glass capsule, 36px on one
-   row — a round tone mark, the words, its act at the end beside ×, every piece 28px on one centre
+/* The one bottom bar (`StudioBarViews`, `StudioFootNote`): a compact glass bar, `studio-bar` high on
+   one row — a tone mark, the words, its act at the end beside ×, every piece on one centre
    line and 4px from the edge. Every note keeps its act there (owner): long words wrap in their own
-   box and the act never moves under them; the corners keep the capsule's radius. */
+   box and the act never moves under them; the corners stay `r-card`. */
 .hg-studio-bar {
   grid-row: 3;
   grid-column: 1 / -1;
@@ -169,7 +169,7 @@
   min-inline-size: 0;
   box-sizing: border-box;
   padding: var(--sp-1);
-  border-radius: calc(var(--studio-bar) / 2);
+  border-radius: var(--r-card);
 }
 
 /* A note stands at the foot, on the tool row's centre line, between the tool columns; on a phone,
@@ -194,7 +194,7 @@
   place-items: center;
   inline-size: var(--studio-piece);
   block-size: var(--studio-piece);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--accent-subtle);
   color: var(--accent-text);
 }

@@ -11,7 +11,7 @@ import type {
 
 /**
  * The touch/pointer split is **additive**, not a preference: pointer keeps
- * drag-map-under-fixed-pin with the pill, touch **adds** tap-to-place and direct pin drag.
+ * drag-map-under-fixed-pin with the hint, touch **adds** tap-to-place and direct pin drag.
  * No mode ever removes the fixed-pin reading, so the rule lives in one function.
  */
 
@@ -31,7 +31,7 @@ interface PlacementInput {
   canDragPin: boolean;
 }
 
-/** The pill's own words: the pointer reading, and the touch reading that adds tapping. */
+/** The hint's own words: the pointer reading, and the touch reading that adds tapping. */
 type PillWords = Pick<MapSurfaceWords, 'dragMap' | 'tapToPlace'>;
 
 export function normalisePlacement(
@@ -161,10 +161,3 @@ export function pinReadingOf(
     y: fixed ? 50 : (pin.y ?? 50),
   };
 }
-
-/**
- * How far the pin's tip stands above the foot of its 44 target: the 24 glyph is centred in it
- * (10), and Lucide's pin ends 2 above its own box's foot. The surface drops the pin by this much,
- * so the tip — not the target's foot — stands on the point the surface reports.
- */
-export const MAP_PIN_TIP = 12;

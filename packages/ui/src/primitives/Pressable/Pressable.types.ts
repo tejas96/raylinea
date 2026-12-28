@@ -54,7 +54,7 @@ export interface PressableAccessibilityState {
 export type PressableRipple = 'bounded' | 'borderless' | 'none';
 
 /**
- * How far a press sinks the target: a `control` to `--press-scale` (0.98), a round `icon` control
+ * How far a press sinks the target: a `control` to `--press-scale` (0.98), an `icon` control
  * further, to `--press-scale-icon` (0.95) — OneOhm's button and icon button.
  */
 export type PressableSink = 'control' | 'icon';
@@ -73,7 +73,7 @@ export interface PressableProps {
    * WHAT THIS TARGET IS. Omitted means `button` — a bare `<button>`.
    *
    * A component that needs different semantics passes them HERE. It does not reach past the
-   * primitive for a bare element: the 44px floor and the focus ring are the reason this
+   * primitive for a bare element: the press floor and the focus ring are the reason this
    * file exists, and no role turns either of them off.
    */
   accessibilityRole?: PressableRole;

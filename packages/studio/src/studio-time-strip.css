@@ -16,7 +16,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--sp-2);
-  /* Room between the rows for both rows' 44 px targets: each reaches half a target's spare room
+  /* Room between the rows for both rows' press targets: each reaches half a target's spare room
      past its piece, so a press just under a chip is never the row under it. */
   row-gap: calc(var(--touch-min) - var(--studio-piece));
   inline-size: min(100%, calc(var(--sp-24) * 5));
@@ -26,7 +26,7 @@
   /* The fill of every part that holds words. */
   --hg-time-fill: color-mix(in srgb, var(--scene-sun-glass) 64%, transparent);
   isolation: isolate;
-  /* The bottom row's 44 px tap reaches past its pill: the strip stands that much and a little more
+  /* The bottom row's press target reaches past its tag: the strip stands that much and a little more
      above the foot's edge, so the whole tap stays clear of a phone's home bar. */
   margin-block-end: calc(max(0px, (var(--touch-min) - var(--studio-piece)) / 2) + var(--sp-1));
   /* Only its parts take a press: the scene between them stays the scene's. */
@@ -46,7 +46,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
 }
 
-/* A round piece — Play, × — with its 44 px target kept round it. */
+/* A piece — Play, × — with its press target kept round it. */
 .hg-time-play,
 .hg-time-close {
   grid-row: 2;
@@ -156,7 +156,7 @@
   align-items: center;
   block-size: var(--studio-piece);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--hg-time-fill);
 }
 
@@ -171,7 +171,7 @@
   block-size: var(--studio-piece);
   min-inline-size: calc(var(--sp-10) + var(--sp-0-5));
   padding-inline: var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--hg-time-fill);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-semibold);
@@ -180,7 +180,7 @@
 }
 
 /* Row 1: the days, always in view, one tap each; the last chip is the date of the day picked.
-   Where the room is narrow (English, 360 px or less), the two round buttons move up a line,
+   Where the room is narrow (English, 360 px or less), the two buttons move up a line,
    under their popovers. Lines and ends keep a target's spare room, so every target stays whole. */
 .hg-time-days {
   grid-column: 1 / -1;
@@ -206,7 +206,7 @@
   gap: var(--sp-1);
 }
 
-/* A chip is a piece of the strip: drawn small, its 44 px target kept above and below it. */
+/* A chip is a piece of the strip: drawn small, its press target kept above and below it. */
 .hg-time-chip {
   position: relative;
   flex-shrink: 0;
@@ -217,7 +217,7 @@
   min-block-size: 0;
   block-size: var(--studio-piece);
   padding-inline: var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   color: var(--scene-mark);
   background: var(--hg-time-fill);
@@ -272,7 +272,7 @@
   inset-inline-start: 50%;
   transform: translateX(-50%);
   padding: var(--sp-2);
-  border-radius: var(--r-card-functional);
+  border-radius: var(--r-card);
   color: var(--text-primary);
 }
 
@@ -294,7 +294,7 @@
   margin: 0;
   min-block-size: var(--studio-piece);
   padding-inline: var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--hg-time-fill);
   font-size: var(--fs-caption);
 }

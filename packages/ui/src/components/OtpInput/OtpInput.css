@@ -1,19 +1,18 @@
-/* OtpInput — the login / verification code field. Separate boxes, digits large enough to
-   hit with a thumb on a roof. 48x56 is the drawn size; 44 is the floor the target may never
-   cross (Pressable's law, applied here to a text box that cannot BE a Pressable). */
+/* OtpInput — the login / verification code field. Separate square boxes, large enough for a thumb;
+   `touch-min` is the least they may shrink to (Pressable's law, applied here to a text box that
+   cannot BE a Pressable). */
 
 .hg-otp-label {
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
-  margin-bottom: var(--sp-2);
+  margin-bottom: var(--sp-1-5);
 }
 
 .hg-otp-boxes {
   display: flex;
   /* WRAP, NEVER SHRINK. Six 48px boxes and five gaps need 328px. Anything narrower takes a second
-     line; a plain flex row would drop every box to its 44px minimum instead, and the touch-target
-     check measures 44 and passes, so nothing would report it. */
+     line; a plain flex row would squeeze every box to its minimum instead. */
   flex-wrap: wrap;
   gap: var(--sp-2);
 }
@@ -24,10 +23,10 @@
 }
 
 .hg-otp-box {
-  width: 48px;
+  width: var(--sp-12);
   flex-shrink: 0;
-  height: 56px;
-  min-width: 44px;
+  height: var(--sp-12);
+  min-width: var(--touch-min);
   text-align: center;
   outline: none;
   /* The well, its radius and its rings are the FieldBox primitive's. */

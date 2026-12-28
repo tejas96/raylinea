@@ -23,7 +23,7 @@
 }
 
 /* The close alone rides the handle's row, at its end, and takes no row of its own: a sheet whose
-   content opens on its own title lost a 44-pixel row to a lone ✕. */
+   content opens on its own title lost a whole row to a lone ✕. */
 .hg-sheet-header[data-bare="true"] {
   position: absolute;
   top: 0;

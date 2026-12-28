@@ -7,7 +7,7 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'wide';
 
 export type ModalDensity = 'expressive' | 'functional';
 
-/** Draws the leading circular icon tint. neutral = no icon unless `icon` is given. */
+/** Draws the leading tinted icon tile. neutral = no icon unless `icon` is given. */
 export type ModalTone = 'neutral' | 'danger' | 'warning' | 'success';
 
 export interface ModalProps extends OverlayCloseWords {
@@ -29,7 +29,7 @@ export interface ModalProps extends OverlayCloseWords {
    */
   label?: TranslatedText;
   density?: ModalDensity;
-  /** Draws the leading circular icon tint. neutral = no icon unless `icon` is given. */
+  /** Draws the leading tinted icon tile. neutral = no icon unless `icon` is given. */
   tone?: ModalTone;
   icon?: ReactNode;
   footer?: ReactNode;

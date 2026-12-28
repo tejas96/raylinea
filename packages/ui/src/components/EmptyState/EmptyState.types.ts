@@ -5,7 +5,7 @@ import type { EmptySceneName } from '../EmptyScene/EmptyScene.types';
 
 /**
  * Centred empty/error state — a calm line drawing (`scene`) for a place with nothing in it, or a
- * soft brand bloom behind a circular icon for an error or a status; a headline, an encouraging
+ * soft brand bloom behind an icon tile for an error or a status; a headline, an encouraging
  * description and a primary action. Never leave a screen blank.
  *
  * A read that failed is `FailedRead`; another failure takes the `failed` scene and a "Try again".
@@ -14,14 +14,14 @@ export interface EmptyStateProps {
   /** line-drawing icon or large glyph */
   icon?: ReactNode;
   /**
-   * A calm grey line drawing (`EmptyScene`) as the art instead of the icon disc, for a place with
+   * A calm grey line drawing (`EmptyScene`) as the art instead of the icon tile, for a place with
    * nothing in it. It draws in once and rests; with a scene there is no glow behind it.
    */
   scene?: EmptySceneName;
   title: TranslatedText;
   /** centred, text-secondary, max ~2 lines */
   description?: TranslatedText;
-  /** primary pill button */
+  /** primary button */
   action?: ReactNode;
   /** soft brand glow bloom behind the icon (default on; never behind a scene) */
   glow?: boolean;
@@ -40,5 +40,5 @@ export interface FailedReadProps {
   focusAfter: FocusAfter;
 }
 
-/** The bloom behind the icon disc: 180 across, an art dimension off the scale on purpose. */
+/** The bloom behind the icon tile: 180 across, an art dimension off the scale on purpose. */
 export const EMPTY_STATE_BLOOM = 180;

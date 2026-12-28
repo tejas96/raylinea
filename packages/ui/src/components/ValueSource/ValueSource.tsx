@@ -1,9 +1,9 @@
 /* ValueSource (web) — a plain word with a layers glyph, no pill and no tint: nothing happened to
-   this value, this is just where it lives. `FieldOverride` is the tinted pill with a dot; the two
+   this value, this is just where it lives. `FieldOverride` is the tinted tag with a dot; the two
    slots are mutually exclusive and the host enforces it.
 
    `inherited` carries "Override for this tenant" — the owner's next move, and the only action
-   attribution ever has. It goes through the Pressable primitive, which owns the 44px target. */
+   attribution ever has. It goes through the Pressable primitive, which owns the press target. */
 
 import type { CSSProperties, ReactNode } from 'react';
 import { classNames } from '../../primitives/class-names';

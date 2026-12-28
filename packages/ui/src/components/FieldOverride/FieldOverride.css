@@ -3,8 +3,8 @@
    Three things in one line, in this order: the MARKER (a word, never a colour or a dot alone),
    the SUPERSEDED VALUE (both values under `stale`), and the RESET, which names what it restores.
 
-   Values off the 4px spacing scale (6, 10) are the design system's own measurements; no token
-   carries them, so they are named here rather than left loose in the markup. */
+   The 10px gap and inset and the 6px dot are this part's own measures, named here rather than left
+   loose in the markup. */
 
 .hg-field-override {
   --hg-field-override-gap: 10px;
@@ -35,7 +35,7 @@
   gap: var(--sp-1);
   height: var(--sp-5);
   padding: 0 var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: inherit;
   font-weight: var(--fw-medium);
   white-space: nowrap;
@@ -87,7 +87,7 @@
 .hg-field-override-button {
   padding: 0 var(--hg-field-override-inset);
   margin: 0 calc(var(--hg-field-override-inset) * -1);
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-medium);

@@ -176,7 +176,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 44px;
+  min-height: var(--touch-min);
 }
 
 /* ── the ring (`size="ring"`) ──────────────────────────────────────────────────

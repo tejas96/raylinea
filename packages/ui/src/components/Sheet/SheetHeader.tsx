@@ -27,7 +27,7 @@ interface SheetHeaderProps {
   titleId: string;
 }
 
-/** The sheet's sticky header: overline, title, subtitle and the 44×44 dismissal. */
+/** The sheet's sticky header: overline, title, subtitle and the dismissal. */
 export function SheetHeader({
   leading,
   headerLook,

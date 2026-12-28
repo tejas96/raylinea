@@ -43,9 +43,9 @@ export interface ButtonProps {
   disabled?: boolean;
   /**
    * **Why it is off** — *"when unavailable the control **STATES THE REASON**"*. It opens
-   * in the `Explainer` bubble above the pill (`ReasonExplainer`): a tap or click opens it, a second
+   * in the `Explainer` bubble above the button (`ReasonExplainer`): a tap or click opens it, a second
    * one closes it, and keyboard focus or a hover (where the pointer can hover) opens it too; nothing
-   * is drawn under the pill. The sentence stays the button's description for a screen reader.
+   * is drawn under the button. The sentence stays the button's description for a screen reader.
    * Renders only when `disabled` is also true: an available act has no reason.
    *
    * With a reason the button is `aria-disabled` and **stays focusable**, activation suppressed — a
@@ -63,15 +63,15 @@ export interface ButtonProps {
    */
   loading?: boolean;
   /**
-   * Leading icon node — a glyph this package draws: 20px at stroke 1.5, and a row act's glyph 16px
-   * at stroke 1.8 (`ShellGlyph` size `sm`).
+   * Leading icon node — a glyph this package draws: 20px, and a row act's glyph 16px
+   * (`ShellGlyph` size `sm`).
    */
   icon?: ReactNode;
   iconRight?: ReactNode;
   fullWidth?: boolean;
   /**
-   * `danger` on a `secondary` or `ghost` pill: the danger words and glyph on the white pill, for a
-   * row's act that ends something (Deactivate). `inverse` on a `ghost` pill inside an ink surface
+   * `danger` on a `secondary` or `ghost` button: the danger words and glyph on the white button, for a
+   * row's act that ends something (Deactivate). `inverse` on a `ghost` button inside an ink surface
    * (a toast): the surface's own words, which the page's would fail on in the dark. Not read on
    * `primary` or `destructive`; the confirm itself stays `destructive`.
    */

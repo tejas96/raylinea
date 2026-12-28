@@ -77,7 +77,7 @@ export interface SliderProps {
   nudge?: SliderNudge;
   /** Custom value formatter — overrides value + unit. */
   format?: (value: number) => string;
-  /** 44px minus/plus buttons either side. On by default. */
+  /** Minus and plus buttons either side, each a press target. On by default. */
   steppers?: boolean;
   disabled?: boolean;
   /**

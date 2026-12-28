@@ -19,6 +19,7 @@ import {
   ELEVATION_LIGHT,
   type ElevationLevel,
   LAYOUT,
+  LAYOUT_TOUCH,
   PRINT,
   RADIUS,
   type Shadow,
@@ -212,12 +213,18 @@ const springEasings = Object.fromEntries(
   Object.entries(SPRING).map(([k, v]) => [`ease-spring-${k}`, springCurve(v).easing]),
 );
 
-/** `dist/tokens.css`: the faces, every token in light, dark and field, and reduced motion. */
 /** The studio's phone chrome: the same names, smaller, below the desktop breakpoint. */
 const studioPhone: Declarations = Object.fromEntries(
   Object.entries(STUDIO_CHROME.phone).map(([k, v]) => [k, px(v)]),
 );
 
+/** Under a finger: 44 px controls and presses, and field words a phone browser does not zoom into. */
+const touch: Declarations = {
+  ...Object.fromEntries(Object.entries(LAYOUT_TOUCH).map(([k, v]) => [k, px(v)])),
+  'fs-field-value': px(FIELD_VALUE_TOUCH),
+};
+
+/** `dist/tokens.css`: the faces, every token in light, dark and field, and reduced motion. */
 export function renderTokensCss(keyframes: string, fieldRules: string): string {
   const dark = (selector: string) =>
     block(selector, DARK_DECLS).replace('{\n', '{\n  color-scheme:dark;\n');
@@ -235,7 +242,7 @@ export function renderTokensCss(keyframes: string, fieldRules: string): string {
     `@supports (transition-timing-function:linear(0,1)){\n${block(':root', springEasings)}}\n`,
     `@media (prefers-reduced-motion:reduce){\n${block(':root', reducedMotion)}}\n`,
     `@media (width < ${px(LAYOUT['bp-desktop'])}){\n${block(':root', studioPhone)}}\n`,
-    `@media (pointer:coarse){\n${block(':root', { 'fs-field-value': px(FIELD_VALUE_TOUCH) })}}\n`,
+    `@media (pointer:coarse){\n${block(':root', touch)}}\n`,
     keyframes,
     fieldRules,
   ].join('\n');

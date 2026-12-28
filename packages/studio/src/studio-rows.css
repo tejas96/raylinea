@@ -86,7 +86,7 @@
   inset-block-start: 50%;
   inset-inline-start: calc(100% + var(--sp-1));
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--scene-mark);
   color: var(--scene-shade);
   font-family: var(--font-sans);
@@ -156,9 +156,9 @@
     grid-column: 1 / -1;
     justify-self: stretch;
     max-inline-size: 100%;
-    /* The first and the last round button stand clear of the round corners. */
+    /* The first and the last button stand clear of the round corners. */
     padding-inline: var(--sp-3);
-    border-radius: var(--r-xl);
+    border-radius: var(--r-panel);
   }
 
   .hg-studio-bar[data-kind="pill"]:has(.hg-row-line[data-mode]) .hg-studio-bar-acts,

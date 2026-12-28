@@ -9,7 +9,7 @@ export interface OtpInputWords {
 }
 
 /**
- * Verification-code field: digits in 48x56 boxes, auto-advance, paste fills the code.
+ * Verification-code field: digits in square boxes, auto-advance, paste fills the code.
  *
  * Field users log in on a roof with one hand, so the boxes are large and the paste path always
  * works — the code and the SMS are usually on the same phone.

@@ -1,5 +1,4 @@
-/* FileChip — one chosen file, named. A soft teal wash; the glyph in the teal words, and on `wide` in its own 36px tile.
-   14px is the board's chip radius, which the radius scale does not carry. */
+/* FileChip — one chosen file, named. A soft teal wash; the glyph in the teal words, and on `wide` in its own 36px tile. */
 
 .hg-file-chip {
   display: flex;
@@ -7,7 +6,7 @@
   gap: var(--sp-3);
   min-width: 0;
   padding: var(--sp-3) var(--sp-3) var(--sp-3) 14px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--hue-teal-bg);
   font-family: var(--font-sans);
 }
@@ -24,7 +23,7 @@
   height: 36px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--hue-teal-bg);
 }
 .hg-file-chip-words {

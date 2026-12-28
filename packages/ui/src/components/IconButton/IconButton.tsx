@@ -6,7 +6,7 @@ import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
 import { isStatedOff } from '../Button/Button.logic';
 import type { IconButtonProps } from './IconButton.types';
 
-/** The diameter lands as a custom property, so a surface with its own scale (the studio) can size it. */
+/** The side lands as a custom property, so a surface with its own scale (the studio) can size it. */
 type SizeVars = CSSProperties & Record<'--hg-icon-button-size', string>;
 
 const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => ({
@@ -16,21 +16,21 @@ const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => (
 
 interface WebIconButtonProps extends IconButtonProps {
   className?: string;
-  /** Lands on the circle — the DS contract for `style`. */
+  /** Lands on the button — the DS contract for `style`. */
   style?: CSSProperties;
 }
 
 /**
- * Perfect-circle icon button. White fill + e1 at rest.
+ * A square icon button with a control's corner. White fill + e1 at rest.
  *
  * A DISABLED ICON BUTTON CAN SAY WHY, on the same terms as Button: `disabledReason` opens in the
- * Explainer bubble above the circle (`ReasonExplainer`), the control becomes aria-disabled and stays
+ * Explainer bubble above the button (`ReasonExplainer`), the control becomes aria-disabled and stays
  * focusable, and its press opens the bubble instead of the act. A spec with no sentence leaves the
- * circle natively `disabled`.
+ * button natively `disabled`.
  */
 export function IconButton({
   children,
-  size = 40,
+  size = 36,
   label,
   variant = 'surface',
   disabled = false,

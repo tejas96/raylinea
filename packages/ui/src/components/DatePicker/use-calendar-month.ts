@@ -22,7 +22,7 @@ export function useCalendarMonth({
   const view = controlled === null ? innerMonth : monthStart(controlled);
 
   /* A `month` WITH NO `onMonthChange` IS A PINNED VIEW, AND A PINNED VIEW DRAWS NO MONTH ARROWS:
-     `view` reads `month` while `stepMonth` writes `innerMonth`, so the two 44px arrows would move
+     `view` reads `month` while `stepMonth` writes `innerMonth`, so the two arrows would move
      nothing. Either own the month or don't pass it. */
   const pinned = month !== undefined && onMonthChange === undefined;
   useEffect(() => {

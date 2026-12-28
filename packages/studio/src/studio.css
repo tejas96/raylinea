@@ -31,7 +31,7 @@
 /* Inside the phone app the page runs under the phone's bars: its states start below the clock's
    bar. The foot already keeps clear of the bottom bar. */
 :root[data-phone-insets] .hg-studio-page {
-  padding-block-start: calc(var(--sp-6) + var(--hg-phone-inset-top));
+  padding-block-start: calc(var(--sp-6) + var(--hg-phone-inset-top, 0px));
 }
 
 .hg-studio-head {

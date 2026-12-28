@@ -147,7 +147,7 @@
   inline-size: 100%;
   min-block-size: var(--touch-min);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   background: var(--fill);
   color: var(--text-primary);
   text-align: start;
@@ -195,7 +195,7 @@
   inline-size: 100%;
   min-block-size: var(--hg-wiring-row, calc(var(--sp-12) + var(--sp-2)));
   padding: var(--sp-2) var(--sp-1);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   color: var(--text-primary);
   text-align: start;
 }
@@ -247,14 +247,14 @@
   }
 }
 
-/* A word on a pill: what is in use, what there is in stock, an earth pit. */
+/* A word on a tag: what is in use, what there is in stock, an earth pit. */
 .hg-wiring-tag {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-0-5) var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--accent-subtle);
   color: var(--accent-text);
   font-size: var(--fs-caption);

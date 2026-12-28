@@ -23,7 +23,7 @@
   min-inline-size: 0;
   min-block-size: 0;
   padding: 0;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   overflow: hidden;
   animation: hg-sheet-up var(--dur-emphasised) var(--ease-enter) 1 both;
 }

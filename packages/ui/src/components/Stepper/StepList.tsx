@@ -11,7 +11,7 @@ interface WebStepListProps extends StepListProps {
 
 /**
  * The step list itself — put it in a `Sheet` opened by `variant="indicator"`, which is the mobile
- * half. Same reachability rule as `Stepper`; rows are 52px.
+ * half. Same reachability rule as `Stepper`; rows are 48px.
  */
 export function StepList({
   words,

@@ -54,7 +54,7 @@
   stroke: var(--warning);
 }
 
-/* A mark: its number on a dark pill; the weight on a foot on a white one. */
+/* A mark: its number on a dark tag; the weight on a foot on a white one. */
 .hg-steel-mark {
   position: absolute;
   display: flex;
@@ -64,7 +64,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--scene-shade) 82%, transparent);
   color: var(--scene-mark);
   font: inherit;
@@ -79,7 +79,7 @@
   position: absolute;
   inset-block: calc((100% - var(--touch-min)) / 2);
   inset-inline: min(0px, calc((100% - var(--touch-min)) / 2));
-  border-radius: var(--r-pill);
+  border-radius: inherit;
   pointer-events: auto;
 }
 
@@ -181,7 +181,7 @@
 }
 
 .hg-steel-number-sign {
-  font-size: var(--fs-card-title);
+  font-size: var(--fs-h2);
   font-weight: var(--fw-semibold);
   line-height: 1;
 }

@@ -78,7 +78,7 @@ export const STAGGER = { stepMs: 30, maxItems: 8, risePx: 6 } as const;
 /** Where a menu or a popover starts: it pops from `popPx` below at `popScale`. */
 export const ENTER = { popPx: 4, popScale: 0.98 } as const;
 
-/** How far a pressed control sinks: a button to `scale`, a round icon control further, to `iconScale`. */
+/** How far a pressed control sinks: a button to `scale`, an icon control further, to `iconScale`. */
 export const PRESS = { scale: 0.98, iconScale: 0.95, liftPx: 2 } as const;
 
 /** A page skeleton appears only when a load runs longer than this, so a fast load never flashes. */

@@ -74,7 +74,7 @@
   );
 }
 
-/* The time rides on the sun, just over its disc: the scene's own pill (`.hg-sun-time`). */
+/* The time rides on the sun, just over its disc: the scene's own tag (`.hg-sun-time`). */
 .hg-road-sun > .hg-sun-time {
   position: absolute;
   inset: 0 auto auto 0;

@@ -55,7 +55,7 @@
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -111,7 +111,7 @@
 .hg-panels-pill-energy {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: opacity var(--dur-base) var(--ease-standard);
+  transition: opacity var(--dur-standard) var(--ease-standard);
 }
 
 /* Worked out again after a change: the last figure stands, quiet, until the new one is in. */
