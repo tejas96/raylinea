@@ -1,4 +1,4 @@
-/* `bars` — one 4px bar per step under a sheet's head; done and current take the accent, those
+/* `bars` — one 4px bar per step under a panel's head; done and current take the accent, those
    ahead the sunken track the board draws. `numbered-bars` adds each step's number and name. */
 .hg-stepper-bars,
 .hg-stepper-numbered-bars {

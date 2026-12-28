@@ -7218,7 +7218,7 @@ msgid "Choose a product"
 msgstr "प्रॉडक्ट निवडा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:133
+#: src/copy/catalog-import.ts:140
 msgid "Choose a spreadsheet first."
 msgstr "आधी स्प्रेडशीट निवडा."
 
@@ -8265,6 +8265,7 @@ msgid "Discard"
 msgstr "टाकून द्या"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import.ts:116
 #: src/copy/site-details.ts:95
 msgid "Discard and leave"
 msgstr "काढून टाका आणि बाहेर जा"
@@ -9220,8 +9221,8 @@ msgid "Facts, not a check of the steel. As of {day}"
 msgstr "तथ्ये, स्टीलची तपासणी नाही. {day} पर्यंत"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:121
-#: src/copy/catalog-import.ts:129
+#: src/copy/catalog-import.ts:128
+#: src/copy/catalog-import.ts:136
 msgid "Failed"
 msgstr "अयशस्वी"
 
@@ -10596,7 +10597,7 @@ msgid "Import the column “{header}” as"
 msgstr "“{header}” कॉलम या रूपात इम्पोर्ट करा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:117
+#: src/copy/catalog-import.ts:124
 msgid "Imported"
 msgstr "इम्पोर्ट केलेले"
 
@@ -11576,6 +11577,11 @@ msgid "Keep it as it was"
 msgstr "होते तसे ठेवा"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import.ts:117
+msgid "Keep matching"
+msgstr "जुळवणे सुरू ठेवा"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-money.ts:51
 #: src/copy/studio-wiring.ts:117
 msgid "Keep mine"
@@ -11902,6 +11908,11 @@ msgid "Leave this column out"
 msgstr "हा कॉलम वगळा"
 
 #. js-lingui-explicit-id
+#: src/copy/catalog-import.ts:111
+msgid "Leave without saving your columns?"
+msgstr "तुमचे कॉलम जतन न करता बाहेर जायचे?"
+
+#. js-lingui-explicit-id
 #: src/copy/site-details.ts:93
 msgid "Leave without saving?"
 msgstr "जतन न करता बाहेर जायचे?"
@@ -11922,8 +11933,8 @@ msgid "Left open"
 msgstr "उघडी ठेवलेली"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:120
-#: src/copy/catalog-import.ts:128
+#: src/copy/catalog-import.ts:127
+#: src/copy/catalog-import.ts:135
 msgid "Left out"
 msgstr "वगळले"
 
@@ -13511,7 +13522,7 @@ msgstr "सर्वात जवळचे: {name}, {km} दूर, {day}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:82
-#: src/copy/catalog-import.ts:116
+#: src/copy/catalog-import.ts:123
 msgid "Need you"
 msgstr "तुमची गरज"
 
@@ -13636,17 +13647,17 @@ msgid "New numbers of the weather station. Strings may get another length"
 msgstr "हवामान केंद्राचे नवे आकडे. स्ट्रिंगची लांबी बदलू शकते"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:126
+#: src/copy/catalog-import.ts:133
 msgid "New price on your item"
 msgstr "तुमच्या आयटमवर नवी किंमत"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:127
+#: src/copy/catalog-import.ts:134
 msgid "New product"
 msgstr "नवीन प्रॉडक्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:115
+#: src/copy/catalog-import.ts:122
 msgid "New products"
 msgstr "नवीन प्रॉडक्ट"
 
@@ -14180,7 +14191,7 @@ msgid "No rates on this paper."
 msgstr "या कागदावर दर नाहीत."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:135
+#: src/copy/catalog-import.ts:142
 msgid "No readable file"
 msgstr "वाचता येईल अशी फाइल नाही"
 
@@ -14225,7 +14236,7 @@ msgid "No room to split it: a design keeps at most {most} walkways."
 msgstr "हा विभागायला जागा नाही: एका डिझाइनमध्ये जास्तीत जास्त {most} वॉकवे राहतात."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:139
+#: src/copy/catalog-import.ts:146
 msgid "No row is ready to import yet."
 msgstr "अजून कोणतीही ओळ इम्पोर्टसाठी तयार नाही."
 
@@ -14787,6 +14798,11 @@ msgstr "रात्री वीज देणारे काही नाह�
 #: src/copy/catalog-add-item.ts:82
 msgid "Nothing has been created."
 msgstr "काहीही तयार झालेले नाही."
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import.ts:112
+msgid "Nothing has been imported."
+msgstr "काहीही इम्पोर्ट झालेले नाही."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:35
@@ -16277,12 +16293,12 @@ msgid "Place {count, number} more"
 msgstr "आणखी {count, number} लावा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:136
+#: src/copy/catalog-import.ts:143
 msgid "Place brand, model and price on a column each."
 msgstr "ब्रँड, मॉडेल आणि किंमत प्रत्येकी एका कॉलमवर ठेवा."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:137
+#: src/copy/catalog-import.ts:144
 msgid "Place each field on one column only."
 msgstr "प्रत्येक फील्ड फक्त एकाच कॉलमवर ठेवा."
 
@@ -16483,12 +16499,12 @@ msgid "price book"
 msgstr "किंमत यादी"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:125
+#: src/copy/catalog-import.ts:132
 msgid "Price override"
 msgstr "किंमत ओव्हरराइड"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:114
+#: src/copy/catalog-import.ts:121
 msgid "Price overrides"
 msgstr "किंमत ओव्हरराइड"
 
@@ -16508,7 +16524,7 @@ msgid "Prices and subsidy move"
 msgstr "किंमती आणि अनुदान बदलतात"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:118
+#: src/copy/catalog-import.ts:125
 msgid "Prices applied"
 msgstr "लागू केलेल्या किंमती"
 
@@ -16524,7 +16540,7 @@ msgid "Print or send"
 msgstr "प्रिंट करा किंवा पाठवा"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:119
+#: src/copy/catalog-import.ts:126
 msgid "Products created"
 msgstr "तयार केलेले प्रॉडक्ट"
 
@@ -20677,7 +20693,7 @@ msgid "The file did not upload. Try again."
 msgstr "फाइल अपलोड झाली नाही. पुन्हा प्रयत्न करा."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:134
+#: src/copy/catalog-import.ts:141
 msgid "The file is still being read."
 msgstr "फाइल अजून वाचली जात आहे."
 
@@ -21275,7 +21291,7 @@ msgid "The power company sets no limit here"
 msgstr "वीज कंपनी इथे मर्यादा घालत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:138
+#: src/copy/catalog-import.ts:145
 msgid "The preview opens when matching ends."
 msgstr "जुळवणी पूर्ण झाल्यावर प्रिव्ह्यू उघडेल."
 
@@ -25227,6 +25243,11 @@ msgstr "तुमची फाइल आणि आमच्याकडील �
 #: src/copy/catalog-import-rows.ts:108
 msgid "Your file and the product we carry do not agree — which is right?"
 msgstr "तुमची फाइल आणि आमच्याकडील प्रॉडक्ट यांत फरक आहे — कोणते बरोबर आहे?"
+
+#. js-lingui-explicit-id
+#: src/copy/catalog-import.ts:113
+msgid "Your file stays in Kept reports. What you chose for its columns does not."
+msgstr "तुमची फाइल “जतन केलेले रिपोर्ट” मध्ये राहील. तिच्या कॉलमसाठी तुम्ही जे निवडले, ते राहणार नाही."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:53

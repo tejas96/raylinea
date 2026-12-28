@@ -43,8 +43,11 @@
   to domain's maths; it implements nothing.
 - **Navigation chrome is drawn here; routing is not.** No router import: a component takes its
   items and an onNavigate from the app.
-- **An "ask" is always `Explainer`**: the one anchored popover behind an information
-  control. Never write a per-screen one.
+- **What opens over the page, besides a menu or a list, is one of these**: a `Dialog` to read or to
+  choose; a `ConfirmDialog` before something is lost; a `SidePanel` for a form beside the page that
+  opened it; an `Explainer` behind an information control. Never a per-screen one; only the bigger
+  map takes the whole window (`DialogScreen`). A part mounted only while it is open stands under
+  `AnimatePresence`, or it leaves with no motion.
 
 ## Folder shape — a closed set; never invent a folder
 
@@ -98,8 +101,8 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).
 - A page's `data-layout="narrow"` holds every width under its wide breakpoint (a 673 px editor at 1280), not only 375, so a squeeze written for 375 under it — 2 px segment sides — shows on a roomy editor once the part stops stretching → size a tight-room rule from the part's own room (`@container`).
 - A category wash with its words (a hue tile, a kind badge, a face) mixed by hand is a pair `ui-colour-pairs` cannot measure and a colour dark mode cannot follow → take the token pair: `hg-hue` with `data-hue` (`Avatar.css`).
-- `Sheet` and `EditorSurface` take `inset` only for a part drawn inside a device frame; in an app it measures against the nearest positioned ancestor and, inside a scrolled page at 375, opens off-screen → an app sheet never takes `inset` (`Explainer`'s `inset` is a different prop, a hit-box margin).
+- An ask stands beside the panel it covers, not inside it, so Android's Back still reaches the panel under it, which then closes or asks again → open and close a layer through `useOverlay`, where the top one answers.
 - A focus handle that returns what it calls (a timer id, `focus()`'s result) becomes an effect's cleanup when a caller writes `useEffect(() => ref.focus())`, and React crashes the page on unmount (the merge's done page) → a focus handle returns nothing.
-- `backdrop-filter`, a `transform` or a `filter` on a host that holds fixed overlays — even for the length of an entrance animation — makes it their containing block, so the overlays move with it or open inside it → put the blur on a `::before` layer, and animate a host of overlays (the shell page) by opacity only.
+- `backdrop-filter`, a `transform` or a `filter` on a host — even for the length of an entrance animation — makes it the box every `position: fixed` part inside it is placed by, so the part moves with it (a dialog, a panel and a float do not: they are drawn on the page's root) → put the blur on a `::before` layer, and animate the host by opacity only.
 - A hand-written arrow-key walk in a one-tab-stop group (radios, tabs, chips) is too short for jscpd to catch, and five copies had drifted on Home, End and disabled options → walk the keys through `rovingTargetOf` (`primitives/press-keys.ts`); a `Pressable` option joins the group through `focusGroup`.
 - A press that unmounts a field's step (a builder's Next, Back or ✕) leaves before the field blurs, so a field that commits on blur drops its edit even outside a form → hold it with `useCommitOnUnmount` (`primitives/use-commit-on-unmount.ts`), as `NumberField` does.

@@ -20,14 +20,11 @@
    must remember to set only for this file — at most one condition it already renders for its own
    state or content (an off option, a stacked record that holds an editor). A tile's selector stays
    at one class and one condition and never names a state: the tile's own state rules — selected,
-   played, flagged — tie it or beat it, and win by loading later. A float is a ground of its own: a sheet
-   opened inside a tile would otherwise take the tile's ground, and a list or a bubble, which is drawn
-   on the page's root (`shadcn/float.ts`), the page's, and draw its controls white on white. */
+   played, flagged — tie it or beat it, and win by loading later. A float is a ground of its own: a
+   dialog, a panel, a list or a bubble is drawn on the page's root (`shadcn/overlay.ts`,
+   `shadcn/float.ts`), so it would take the page's ground and draw its controls white on white. */
 
-/* A sheet, a modal, a list or a bubble over the page: white, so a control takes the fill. */
-.hg-sheet,
-.hg-modal,
-.hg-detail-panel,
+/* A dialog, a panel, a list or a bubble over the page: white, so a control takes the fill. */
 .hg-float,
 .hg-number-field-box[data-steppers="true"],
 .hg-item-card,

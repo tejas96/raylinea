@@ -41,8 +41,8 @@ export type StepReachability = 'free' | 'entered';
 /**
  * progress = overline + track (sheets, phone wizards) · numbered = horizontal with connectors ·
  * dots = minimal (onboarding) · **rail** = the desktop step rail · **indicator** = the
- * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a step-list sheet ·
- * **bars** = one thin bar per step, those done and current filled, under a sheet's head — the
+ * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a list of steps ·
+ * **bars** = one thin bar per step, those done and current filled, under a panel's head — the
  * location only, read by no screen reader (the head names the step) · **numbered-bars** = the same
  * bars with each step's number and name under its bar, the current one marked, a panel's step
  * location.
@@ -134,7 +134,7 @@ export interface StepperProps {
   onStepClick?: (index: number) => void;
   /** `free` (default) or `entered`. Per-step `reachable` overrides it. */
   reachability?: StepReachability;
-  /** `variant="indicator"` only: opens the step-list sheet. Without it the centre button is inert. */
+  /** `variant="indicator"` only: opens the list of steps. Without it the centre button is inert. */
   onOpenStepList?: () => void;
   /**
    * `bars` and `numbered-bars` only: the bar in view fills from its start once as the step opens

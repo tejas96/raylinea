@@ -7,9 +7,9 @@ import { useI18n } from '@raylinea/i18n/react';
 import { CatalogItemForm } from '@raylinea/ui';
 
 /**
- * The add sheet a studio picker opens for a missing item: `useAddCatalogItem` holds
- * the draft and the write, `catalogAddItemWords` words it, `CatalogItemForm` draws it as the 900px
- * panel. Mounted only while open, so each opening starts on a fresh form.
+ * The add form a studio picker opens for a missing item: `useAddCatalogItem` holds
+ * the draft and the write, `catalogAddItemWords` words it, `CatalogItemForm` draws it in a side
+ * panel. It stays mounted until it has moved away; an opening after that starts on a fresh form.
  */
 export function AddItemPanel({
   priced,

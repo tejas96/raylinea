@@ -1,6 +1,7 @@
 'use client';
 import type { SteadyStudio } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
+import { AnimatePresence } from '@raylinea/ui';
 import { type Ref, useEffect, useState } from 'react';
 import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
 import { useWiringFigures } from '../hooks/use-wiring-figures';
@@ -150,20 +151,23 @@ export function StudioWiringFoot({
   return (
     <>
       <Part facts={facts} added={added.key} onAdd={rights.adds ? () => setAdding('one') : null} />
-      {adding === 'one' ? (
-        <AddItemPanel
-          kind="inverter"
-          caller="picker"
-          priced={rights.prices}
-          onClose={() => setAdding(null)}
-          onAdded={(item) => {
-            setAdding(null);
-            added.put(item.id);
-          }}
-          onSpreadsheet={() => setAdding('many')}
-        />
-      ) : null}
-      {adding === 'many' ? <ImportPanel onClose={() => setAdding(null)} /> : null}
+      <AnimatePresence>
+        {adding === 'one' ? (
+          <AddItemPanel
+            key="one"
+            kind="inverter"
+            caller="picker"
+            priced={rights.prices}
+            onClose={() => setAdding(null)}
+            onAdded={(item) => {
+              setAdding(null);
+              added.put(item.id);
+            }}
+            onSpreadsheet={() => setAdding('many')}
+          />
+        ) : null}
+        {adding === 'many' ? <ImportPanel key="many" onClose={() => setAdding(null)} /> : null}
+      </AnimatePresence>
     </>
   );
 }

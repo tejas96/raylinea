@@ -4,9 +4,9 @@ import type { ImportFootProps } from './Import.types';
 import './ImportFoot.css';
 
 /**
- * The step's act and the one line read before it. At 375 one full-width act with its line centred
- * under it; at 1536 *Back* (or *Close*, where there is nothing to go back to), the line and the act
- * share one row. A gated act says why in its tip, never in a drawn line.
+ * The step's act and the one line read before it. On a narrow panel one full-width act with its line
+ * centred under it; on a wide one *Back* (or *Close*, where there is nothing to go back to), the
+ * line and the act share one row. A gated act says why in its tip, never in a drawn line.
  */
 export function ImportFoot(props: ImportFootProps) {
   const { act, wide } = props;

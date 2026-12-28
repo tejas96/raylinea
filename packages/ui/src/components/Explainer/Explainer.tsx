@@ -7,7 +7,6 @@ import { cn } from '../../shadcn/cn';
 import type { OpenerProps } from '../../shadcn/opener';
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../../shadcn/popover';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
 import type { ExplainerProps } from './Explainer.types';
 import { ExplainerPage } from './ExplainerPage';
 
@@ -26,7 +25,6 @@ export function Explainer({
 }: ExplainerProps) {
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
-  useOverlayLayer(open);
   const { kept } = capExplainerPages(pages);
   const { pager } = explainerView(page, kept.length);
   const turn = (move: 'back' | 'next') =>

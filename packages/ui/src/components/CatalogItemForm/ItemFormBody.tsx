@@ -23,14 +23,15 @@ import { SpecFields } from './SpecFields';
 
 interface BodyProps {
   props: CatalogItemFormProps;
-  /** The 1536 panel, or the 375 sheet. */
+  /** `useSidePanelWide`'s answer. */
   wide: boolean;
 }
 
 /**
- * The add sheet's body, top to bottom: the pre-fill's banner or the spreadsheet
+ * The add form's body, top to bottom: the pre-fill's banner or the spreadsheet
  * tile with *What this form needs*, then the item, its specification, its
- * certification and — for a person who may write one — its price; at 1536 the last two side by side.
+ * certification and — for a person who may write one — its price; on a wide panel the last
+ * two side by side.
  */
 export function ItemFormBody({ props, wide }: BodyProps) {
   const head = bodyHeadOf(props);
@@ -129,7 +130,7 @@ function SpecificationCard({ props, wide }: BodyProps) {
   );
 }
 
-/** Certification and Price: side by side at 1536 when both are drawn, else each full width. */
+/** Certification and Price: side by side on a wide panel, else each full width. */
 function CertificationAndPrice({ props, wide }: BodyProps) {
   const certification =
     props.schemes.length === 0 ? null : <CertificationCard props={props} wide={wide} />;

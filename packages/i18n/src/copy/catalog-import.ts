@@ -108,6 +108,13 @@ const WORDS = {
   fixRows: /*i18n*/ { id: 'Fix the {count, plural, one {# row} other {# rows}}' },
   kept: /*i18n*/ { id: 'Kept — reopen it from Import a file.' },
   opening: /*i18n*/ { id: 'Opening the report you kept.' },
+  discardTitle: /*i18n*/ { id: 'Leave without saving your columns?' },
+  discardLead: /*i18n*/ { id: 'Nothing has been imported.' },
+  discardBody: /*i18n*/ {
+    id: 'Your file stays in Kept reports. What you chose for its columns does not.',
+  },
+  discard: /*i18n*/ { id: 'Discard and leave' },
+  keepMatching: /*i18n*/ { id: 'Keep matching' },
 } as const;
 
 const GROUP = {
@@ -243,5 +250,12 @@ export function catalogImportWordsBase(t: T) {
     fixRows: (count: number) => t(WORDS.fixRows, { count }),
     kept: t(WORDS.kept),
     opening: t(WORDS.opening),
+    discard: {
+      title: t(WORDS.discardTitle),
+      lead: t(WORDS.discardLead),
+      body: t(WORDS.discardBody),
+      confirm: t(WORDS.discard),
+      cancel: t(WORDS.keepMatching),
+    },
   };
 }

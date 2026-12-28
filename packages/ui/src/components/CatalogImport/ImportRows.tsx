@@ -93,7 +93,7 @@ function Lists(props: ImportRowsProps & { phase: Phase }) {
 
 /**
  * *Need you*: the rows this visit settled, green with *Undo*, then a card for each row still
- * asking — two to a line at 1536. *K of N fixed* counts both.
+ * asking — two to a line on a wide panel. *K of N fixed* counts both.
  */
 function NeedYou(props: ImportRowsProps & { attention: ImportRowList }) {
   const { attention, fixed, words, formats } = props;

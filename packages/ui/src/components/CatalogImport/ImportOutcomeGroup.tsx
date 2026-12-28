@@ -130,8 +130,8 @@ export function MoreRows({ list, words }: { list: ImportRowList; words: CatalogI
 
 /**
  * The rows of one outcome: the name, what it matched, the report's reason where the row was not
- * written, the outcome as a word plus a dot, and the price change. At 375 each row stacks; at 1536
- * it is one line with the price change in a box of its own.
+ * written, the outcome as a word plus a dot, and the price change. On a narrow panel each
+ * row stacks; on a wide one it is one line with the price change in a box of its own.
  */
 export function ImportOutcomeList({
   rows,

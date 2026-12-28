@@ -34,7 +34,7 @@ export interface AddCatalogItemOptions {
   /** The person may write a price (`F2.M01.manage-catalog` outright): only then is a rate sent. */
   readonly priced: boolean;
   readonly onAdded: (item: CatalogItemWire) => void;
-  /** The sheet closes: a clean draft at once, a dirty one after the discard confirm. */
+  /** The form closes: a clean draft at once, a dirty one after the discard confirm. */
   readonly onClose: () => void;
   /** *Add many at once from a spreadsheet*: offered only to a person who may price. */
   readonly onSpreadsheet: () => void;
@@ -70,7 +70,7 @@ function failuresOf(error: unknown, sent: OwnItemCreateBody): readonly ItemField
 }
 
 /**
- * The add sheet's write: the draft, the market's schemes with their evidence, the
+ * The add form's write: the draft, the market's schemes with their evidence, the
  * pre-fill read, and one keyed create. A second press while one is out sends nothing; a failed
  * send keeps every typed value and its key, so *Try again* makes one item.
  */
@@ -112,7 +112,8 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
   );
   const [failures, setFailures] = useState<readonly ItemFieldFailure[]>([]);
   const [returned, setReturned] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  /** Where a person who typed something was going, while the ask stands. */
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
   /** Counts the refused sends: each lands focus on the first field it names. */
   const [refusal, setRefusal] = useState(0);
   const create = useAction(
@@ -157,40 +158,46 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
   );
   const dismissReturned = useCallback(() => setReturned(false), []);
   const dirty = draftIsDirty(state.draft, state.opened);
-  /** Cancel, close, Esc or the backdrop: nothing typed leaves at once; anything typed asks first. */
-  const cancel = useCallback(() => {
-    /* A create that is out may land: leaving now would say nothing was created when it was. */
-    if (create.isOut()) return;
-    if (dirty) setConfirming(true);
-    else onClose();
-  }, [create.isOut, dirty, onClose]);
-  const keep = useCallback(() => setConfirming(false), []);
+  /** Any way out of the form: nothing typed leaves at once; anything typed asks first. */
+  const leaveFor = useCallback(
+    (go: () => void) => {
+      /* A create that is out may land: leaving now would say nothing was created when it was. */
+      if (create.isOut()) return;
+      if (dirty) setLeaving(() => go);
+      else go();
+    },
+    [create.isOut, dirty],
+  );
+  const keep = useCallback(() => setLeaving(null), []);
 
   const prefill = fromItemId === null ? NOTHING_TO_READ : readOf(selected);
   return {
     /** The selected item's name, for *Filled in from …*; `null` for a fresh form. */
     copiedFrom: selected.data ? `${selected.data.brand} ${selected.data.model}` : null,
     failures: shown,
-    /** The confirm is open, and each way in and out of the sheet, as the add sheet names them. */
-    confirming,
+    /** The ask is open, and each way in and out of the form, as the add form names them. */
+    confirming: leaving !== null,
     form: {
       draft: state.draft,
       refusal,
-      onSpreadsheet: priced ? onSpreadsheet : null,
+      onSpreadsheet: priced ? () => leaveFor(onSpreadsheet) : null,
       schemes,
       /** The pre-fill's read: while it is out, the spec block is its placeholder. */
       read: prefill,
       saving: create.pending,
       returned,
-      confirmingDiscard: confirming,
+      confirmingDiscard: leaving !== null,
       onChange: change,
       onSubmit: () => void submit(),
-      onCancel: cancel,
+      onCancel: () => leaveFor(onClose),
       onRetry: () => void submit(),
       onDismissReturned: dismissReturned,
       onKeep: keep,
-      /** *Discard*: nothing was created, so the sheet closes. */
-      onDiscard: onClose,
+      /** *Discard*: nothing was created, so the person goes where they were going. */
+      onDiscard: () => {
+        setLeaving(null);
+        leaving?.();
+      },
     },
     submit,
   };

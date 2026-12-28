@@ -9,8 +9,8 @@ import { useSpreadsheetFile } from '../hooks/use-spreadsheet-file';
 /**
  * The spreadsheet import a studio picker opens: what it draws is
  * `useCatalogImportPanel`'s; the catalog's words name it, `CatalogImport` draws
- * it. The web's own part is the file picker. Mounted only while open, so each opening starts on
- * the file step with nothing held from the last.
+ * it. The web's own part is the file picker. It stays mounted until it has moved away; an opening
+ * after that starts on the file step with nothing held from the last.
  */
 export function ImportPanel({ onClose }: { onClose: () => void }) {
   const { t } = useI18n();
@@ -38,6 +38,7 @@ export function ImportPanel({ onClose }: { onClose: () => void }) {
       onFiles={chooseFiles}
       onReplace={wizard.replace}
       mapping={wizard.draft}
+      unsent={wizard.unsent}
       onSheet={wizard.chooseSheet}
       onHeaderRow={wizard.chooseHeaderRow}
       kept={panel.kept}

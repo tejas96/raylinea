@@ -31,7 +31,6 @@
 @import "./components/Chip/Chip.css";
 @import "./components/ChipGroup/ChipGroup.css";
 @import "./components/DatePicker/Calendar.css";
-@import "./components/DetailPanel/DetailPanel.css";
 @import "./components/Disclosure/Disclosure.css";
 @import "./components/DoorCodeStep/DoorCodeStep.css";
 @import "./components/DoorFrame/DoorFrame.css";
@@ -54,7 +53,6 @@
 @import "./components/MapSurface/MapFrame.css";
 @import "./components/MapSurface/MapMarkers.css";
 @import "./components/MapSurface/MapSurface.css";
-@import "./components/Modal/Modal.css";
 @import "./components/NamedGap/NamedGap.css";
 @import "./components/NoConnection/NoConnection.css";
 @import "./components/NumberField/NumberField.css";
@@ -72,9 +70,6 @@
 @import "./components/RollingNumber/RollingNumber.css";
 @import "./components/SearchField/SearchField.css";
 @import "./components/SegmentBar/SegmentBar.css";
-@import "./components/Sheet/OverlayShared.css";
-@import "./components/Sheet/Sheet.css";
-@import "./components/Sheet/SheetHeader.css";
 @import "./components/Slider/Slider.css";
 @import "./components/StateBody/StateBody.css";
 @import "./components/StatusMark/StatusMark.css";

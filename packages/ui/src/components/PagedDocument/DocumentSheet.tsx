@@ -21,10 +21,9 @@ interface DocumentSheetProps {
 }
 
 /**
- * One emitted sheet at real paper size. print.css puts one sheet on one page by this class: never
- * `hg-sheet`, which is the sheet that opens over a screen and is fixed to its foot. The head, foot and flow gap take their heights from the
- * same constants the cut measures against; a second copy of those numbers in CSS would let the
- * layout and the arithmetic disagree.
+ * One emitted sheet at real paper size. print.css puts one sheet on one page by this class. The
+ * head, foot and flow gap take their heights from the same constants the cut measures against; a
+ * second copy of those numbers in CSS would let the layout and the arithmetic disagree.
  */
 export function DocumentSheet({
   geometry,

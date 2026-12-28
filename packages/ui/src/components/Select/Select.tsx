@@ -13,7 +13,6 @@ import {
   SelectValue,
 } from '../../shadcn/select';
 import { ActionReason } from '../ActionReason';
-import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
 import type { SelectOption, SelectProps } from './Select.types';
 
 interface WebSelectProps extends SelectProps {
@@ -42,7 +41,6 @@ export function Select({
   style,
 }: WebSelectProps) {
   const [open, setOpen] = useState(false);
-  useOverlayLayer(open);
   const noteId = useId();
   const items = options.map((option) =>
     typeof option === 'string' ? { value: option, label: option } : option,

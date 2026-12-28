@@ -177,10 +177,3 @@
 .hg-studio[data-step="panels"] .hg-roof-lines .hg-roof-fill {
   fill: none;
 }
-
-/* The catalog's own form, opened here on a phone (*Add your own panel*): a shared sheet is glass over
-   a page, and the studio blurs nothing, so the card under it showed through its words. */
-.hg-studio > .hg-sheet {
-  /* biome-ignore lint/plugin/raw-white-css: the glass's own colour, solid — a form's words are read on it */
-  --glass-strong: var(--surface);
-}

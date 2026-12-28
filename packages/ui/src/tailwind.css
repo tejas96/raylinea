@@ -52,6 +52,7 @@
   --color-raised: var(--surface-raised);
   --color-disabled: var(--text-disabled);
   --color-placeholder: var(--text-tertiary);
+  --color-scrim: var(--scrim);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--on-ink);
   /* A control's fill, the opposite of what holds it, and the fill of one that is off
@@ -98,6 +99,7 @@
   --shadow-md: var(--e2);
   --shadow-lg: var(--e3);
   --shadow-xl: var(--e4);
+  --shadow-2xl: var(--e5);
 
   --default-transition-duration: var(--dur-standard);
   --default-transition-timing-function: var(--ease-standard);

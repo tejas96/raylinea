@@ -33,7 +33,7 @@ export function ImportFileStep(props: ImportFileStepProps) {
     );
   }
   return (
-    <div className="hg-import-step" data-step="file" data-fills="true">
+    <div className="hg-import-step" data-step="file">
       {frame === 'unreadable' ? (
         <>
           <Banner
@@ -77,11 +77,11 @@ function Chip(props: ImportFileStepProps) {
   );
 }
 
-/** The drop surface: the step's whole room before a file, a second chance once one is read. */
+/** The drop surface: the step's first act before a file, a second chance once one is read. */
 function Drop(props: ImportFileStepProps & { again: boolean }) {
   const { upload, words, again } = props;
   return (
-    <div className="hg-import-drop" data-fills={again ? 'false' : 'true'}>
+    <div className="hg-import-drop">
       <Dropzone
         words={words.dropzone}
         label={again ? words.dropAnother : words.choose}

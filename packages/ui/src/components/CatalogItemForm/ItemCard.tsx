@@ -4,8 +4,8 @@ import './ItemCard.css';
 import type { ItemCardProps, WideProps } from './CatalogItemForm.parts.types';
 
 /**
- * One raised card of the add sheet: its glyph on its iris, its title as the
- * section's heading, then its fields. A page ground over the sheet, so a field in it takes the well.
+ * One raised card of the add form: its glyph on its iris, its title as the
+ * section's heading, then its fields. A page ground over the panel, so a field in it takes the well.
  */
 export function ItemCard({
   glyph,

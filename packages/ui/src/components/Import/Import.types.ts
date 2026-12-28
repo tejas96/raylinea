@@ -139,7 +139,7 @@ export interface ImportAct {
 export interface ImportFileStepProps {
   frame: ImportWizardFrame;
   words: ImportFileWords;
-  /** The 1536 form: the selects side by side, a second drop under the read file. */
+  /** On a wide panel: the selects side by side, a second drop under the read file. */
   wide: boolean;
   formats: ImportFormats;
   /** The job as last read; `null` before a file is chosen. */
@@ -167,7 +167,7 @@ export interface ImportColumnsProps<Field extends string> {
   columns: ImportColumnViews<Field>;
   /** Draw each column's first values under its header (the lead import); the catalog draws none. */
   samples: boolean;
-  /** The 1536 form: two columns to a line. */
+  /** On a wide panel: two columns to a line. */
   wide: boolean;
   onPlace: (column: number, field: Field | null) => void;
 }
@@ -186,15 +186,15 @@ export interface ImportRunningProps {
 }
 
 /**
- * The step's act and the one line read with it. At 375 one full-width act with its line under it;
- * at 1536 *Back* (or *Close*, where there is nothing to go back to), the line and the act share
- * one row. A gated act says why in its tip, never in a drawn line.
+ * The step's act and the one line read with it. On a narrow panel one full-width act with its line
+ * under it; on a wide one *Back* (or *Close*, where there is nothing to go back to), the line and
+ * the act share one row. A gated act says why in its tip, never in a drawn line.
  */
 export interface ImportFootProps {
   act: ImportAct | null;
   /** The line drawn when there is no act (a kept report's), else null. */
   quiet: TranslatedText | null;
-  /** The 1536 row (Back · line · act); else the narrow form. */
+  /** The wide row (Back · line · act); else the narrow form. */
   wide: boolean;
   frame: ImportWizardFrame;
   words: ImportFootWords;

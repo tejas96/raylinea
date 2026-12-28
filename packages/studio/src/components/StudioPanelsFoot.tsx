@@ -1,7 +1,7 @@
 'use client';
 import type { NothingFits, PanelCardView, StudioScreen } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
+import { AnimatePresence, Button, ShellGlyph, useFormat } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
 import { AddItemPanel } from './AddItemPanel';
 import { ImportPanel } from './ImportPanel';
@@ -297,20 +297,23 @@ export function StudioPanelsFoot(facts: FootFacts & { upright: boolean }) {
           <StudioPanelsAdd panels={studio.panels} words={words} footRef={footRef} at="foot" />
         </>
       ) : null}
-      {adding === 'one' ? (
-        <AddItemPanel
-          kind="panel"
-          caller="picker"
-          priced={rights.prices}
-          onClose={() => setAdding(null)}
-          onAdded={(item) => {
-            setAdding(null);
-            moves.panelAdded(item.id);
-          }}
-          onSpreadsheet={() => setAdding('many')}
-        />
-      ) : null}
-      {adding === 'many' ? <ImportPanel onClose={() => setAdding(null)} /> : null}
+      <AnimatePresence>
+        {adding === 'one' ? (
+          <AddItemPanel
+            key="one"
+            kind="panel"
+            caller="picker"
+            priced={rights.prices}
+            onClose={() => setAdding(null)}
+            onAdded={(item) => {
+              setAdding(null);
+              moves.panelAdded(item.id);
+            }}
+            onSpreadsheet={() => setAdding('many')}
+          />
+        ) : null}
+        {adding === 'many' ? <ImportPanel key="many" onClose={() => setAdding(null)} /> : null}
+      </AnimatePresence>
     </>
   );
 }

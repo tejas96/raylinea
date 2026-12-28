@@ -18,8 +18,8 @@ interface ImportOverviewProps
 
 /**
  * The overview card that opens steps 3 and 4: the row count and what is ready (or written), the
- * filters onto each part — three rings at 375, a stacked bar over three count buttons at 1536 —
- * and the search over the lists.
+ * filters onto each part — three rings on a narrow panel, a stacked bar over three count buttons on
+ * a wide one — and the search over the lists.
  */
 export function ImportOverview(props: ImportOverviewProps) {
   const { job, phase, words, wide } = props;

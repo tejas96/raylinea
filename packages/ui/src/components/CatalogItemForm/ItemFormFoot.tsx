@@ -7,12 +7,12 @@ import './ItemFormFoot.css';
 
 export interface ItemFormFootProps {
   props: CatalogItemFormProps;
-  /** The 1536 panel's line and spacing, or the 375 sheet's. */
+  /** `useSidePanelWide`'s answer. */
   wide: boolean;
 }
 
 /**
- * The sheet's foot: the line read before acting, centred — or, when the create came
+ * The form's foot: the line read before acting, centred — or, when the create came
  * back unsent, the returned line with *Try again* and *Dismiss* in its place — then *Cancel* and
  * the primary side by side, the primary busy while the create is out.
  */
@@ -39,7 +39,13 @@ export function ItemFormFoot({ props, wide }: ItemFormFootProps) {
         <p className="hg-item-foot-line">{wide ? words.consequence : words.consequenceNarrow}</p>
       )}
       <div className="hg-item-foot-acts">
-        <Button className="hg-item-foot-act" variant="secondary" onClick={props.onCancel}>
+        <Button
+          className="hg-item-foot-act"
+          variant="secondary"
+          // A create that is out may land, so no way out answers until it has.
+          disabled={props.saving}
+          onClick={props.onCancel}
+        >
           {words.cancel}
         </Button>
         <Button

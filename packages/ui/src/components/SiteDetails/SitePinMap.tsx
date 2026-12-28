@@ -1,6 +1,5 @@
-import type { CSSProperties } from 'react';
-import { useRef } from 'react';
-import { focusAfterWithin } from '../../primitives/FocusAfter/focus-after-within';
+import { AnimatePresence } from 'motion/react';
+import { type CSSProperties, useRef, useState } from 'react';
 import { Text } from '../../primitives/Text/Text';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button/Button';
@@ -22,13 +21,15 @@ type MapVars = CSSProperties & Record<`--${string}`, string>;
 /**
  * The map with its pin, as one wide field of the form. Until a pin stands it is a quiet box that
  * says so. The bigger map draws the same map on the whole screen: the app's map is one node, so it
- * is drawn there while the bigger map is open and here while it is not.
+ * is drawn there until the bigger map has moved away, and here while there is none.
  */
 export function SitePinMap(props: SitePinMapProps) {
   const { room, form, pin, map, words } = props;
-  const frame = useRef<HTMLDivElement>(null);
   const height = SITE_MAP_HEIGHT[room];
   const vars: MapVars = { '--hg-site-map-h': `${height}px` };
+  const opener = useRef<HTMLButtonElement>(null);
+  const [away, setAway] = useState(true);
+  if (map.big && away) setAway(false);
   return (
     <div className="hg-site-field hg-site-wide">
       <Text variant="field-label" color="secondary">
@@ -42,7 +43,7 @@ export function SitePinMap(props: SitePinMapProps) {
           </Text>
         </div>
       ) : (
-        <div ref={frame} className="hg-site-map">
+        <div className="hg-site-map">
           <MapSurface
             className="hg-site-map-surface"
             read={map.read}
@@ -52,28 +53,25 @@ export function SitePinMap(props: SitePinMapProps) {
             controls={false}
             height={height}
           >
-            {map.big ? null : map.tiles}
+            {away ? map.tiles : null}
           </MapSurface>
           <IconButton
             className="hg-site-map-bigger"
             label={words.biggerMap}
             disabled={props.saving}
             onClick={map.onBig}
+            opener={{ ref: opener }}
           >
             <ShellGlyph name="expand" size="md" tone="primary" />
           </IconButton>
         </div>
       )}
       {pin === null ? null : <PinLine {...props} pin={pin} />}
-      {map.big && form.pin !== null ? (
-        <SiteBigMap
-          form={form}
-          pin={pin}
-          map={map}
-          words={words}
-          focusAfter={focusAfterWithin(frame, '.hg-site-map-bigger')}
-        />
-      ) : null}
+      <AnimatePresence onExitComplete={() => setAway(true)}>
+        {map.big && form.pin !== null ? (
+          <SiteBigMap form={form} pin={pin} map={map} words={words} opener={opener} />
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

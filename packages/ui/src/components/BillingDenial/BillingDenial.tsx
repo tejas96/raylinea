@@ -1,22 +1,23 @@
+import { useState } from 'react';
 import { ShellGlyph } from '../AppShell';
-import { EditorSurface } from '../EditorSurface/EditorSurface';
+import { Dialog } from '../Dialog';
 import { FactRow } from '../FactRow/FactRow';
 import { FactRows } from '../FactRow/FactRows';
 import type { BillingDenialProps } from './BillingDenial.types';
 
 export function BillingDenial({ denial, words, onClose }: BillingDenialProps) {
-  const lists = denial?.lists ?? null;
+  // The last one stays drawn while the dialog moves away: `denial` is already `null` then.
+  const [shown, setShown] = useState(denial);
+  if (denial !== null && denial !== shown) setShown(denial);
+  if (shown === null) return null;
+  const { lists } = shown;
   return (
-    <EditorSurface
+    <Dialog
       open={denial !== null}
       onClose={onClose}
-      desktop="modal"
-      size="auto"
-      density="expressive"
-      showClose
       closeLabel={words.closeLabel}
-      title={denial?.title}
-      overline={denial?.overline ?? undefined}
+      title={shown.title}
+      overline={shown.overline ?? undefined}
     >
       {lists === null ? null : (
         <FactRows label={words.lists} density="expressive" form="lead">
@@ -32,6 +33,6 @@ export function BillingDenial({ denial, words, onClose }: BillingDenialProps) {
           />
         </FactRows>
       )}
-    </EditorSurface>
+    </Dialog>
   );
 }
