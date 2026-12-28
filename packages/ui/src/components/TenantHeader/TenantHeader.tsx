@@ -71,9 +71,7 @@ function TenantMarkGlyph({
 /**
  * The mark + name lockup. Inline, one line, sized for a top bar by default.
  *
- * Identity, never theme. The fallback monogram fills with `--tenant-mark` where a surface sets it,
- * and is neutral where none does, so the operator chrome looks the same for every tenant. The
- * monogram is a fill WITH LETTERS ON IT: a surface that sets the token checks the contrast first.
+ * Identity, never theme: without a logo the monogram is neutral, the same for every tenant.
  */
 export function TenantMark({
   logo,

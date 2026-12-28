@@ -1,10 +1,7 @@
 /* TenantMark — the lockup that says WHOSE Raylinea this is.
 
-   IDENTITY, NEVER THEME. The rule lets a tenant configure a logo and a brand colour and forbids
-   restyling the OPERATOR application per tenant. The fallback monogram is what keeps that
-   honest: it fills with --tenant-mark where a surface sets it, and with the neutral fallback
-   below where none does, so the operator chrome is identical for every tenant. A monogram is a
-   fill WITH LETTERS ON IT: a surface that sets the token checks the contrast first.
+   IDENTITY, NEVER THEME. A tenant sets its logo, never the colours of the app: without a logo
+   the monogram is neutral, the same for every tenant.
 
    `--hg-tenant-mark-*` are per-instance numbers set from the `size`/`radius` props. */
 
@@ -37,8 +34,8 @@
   width: var(--hg-tenant-mark-size);
   height: var(--hg-tenant-mark-size);
   border-radius: var(--hg-tenant-mark-radius);
-  background: var(--tenant-mark, var(--neutral-bg));
-  color: var(--tenant-mark-on, var(--neutral-text));
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
   font-family: var(--font-sans);
   font-weight: var(--fw-bold);
   font-size: var(--hg-tenant-mark-type);
