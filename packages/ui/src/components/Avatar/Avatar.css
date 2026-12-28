@@ -1,8 +1,4 @@
-/* Avatar — perfect circle, initials on a category tint when there is no image.
-   The diameter and the initials size arrive as custom properties because they are a numeric
-   prop, not a token step; every colour and radius below is a token. */
-
-/* THE CATEGORY HUES — a person's initials, and a Badge's kind tone, which takes this class too.
+/* THE CATEGORY HUES — a person's face, and a Badge's kind tone, which takes this class too.
    Each hue is a token pair, its wash and its words, measured in light and dark. */
 .hg-hue[data-hue="ocean"] {
   background: var(--hue-ocean-bg);

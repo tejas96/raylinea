@@ -24,8 +24,10 @@
    dialog, a panel, a list or a bubble is drawn on the page's root (`shadcn/overlay.ts`,
    `shadcn/float.ts`), so it would take the page's ground and draw its controls white on white. */
 
-/* A dialog, a panel, a list or a bubble over the page: white, so a control takes the fill. */
+/* A dialog, a panel, a list or a bubble over the page, and the bar over it: white, so a control takes
+   the fill. */
 .hg-float,
+.hg-top-bar,
 .hg-item-card,
 .hg-item-accelerator,
 .hg-item-scheme[data-on="false"] {
@@ -46,14 +48,14 @@
   }
 }
 
-/* The tiles: one record, or one item of a list, and a tile ground, so a control inside takes
-   the fill. The ONE place a tile is drawn, in two lists, so a tile's fill and its ground cannot part.
-   Loaded before every component, so a tile's own state rule — an off option, a played turn — still
-   wins over this fill at rest.
-
-   SOLID — a data or list tile: a paper card. The card colour, a 1 px hairline, the faintest shadow
-   and no lift; a list of records reads as rows of paper, never panes of glass. */
-.hg-account-tile {
+/* The tiles: one record, one list or one figure, and a tile ground, so a control inside takes the
+   fill. The ONE place a tile is drawn, so its fill and its ground cannot part: the card colour, a 1 px
+   hairline, the faintest shadow and no lift. Loaded before every component, so a tile's own state
+   rule — an off option, a played turn — still wins over this fill at rest. */
+.hg-account-tile,
+.hg-data-table,
+.hg-board-card,
+.hg-figure-tile {
   /* biome-ignore lint/plugin/raw-white-css: ground — a tile is the white card on the page */
   --hg-ground-fill: var(--surface);
   background: var(--hg-ground-fill);

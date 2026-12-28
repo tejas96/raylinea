@@ -9,12 +9,13 @@ export const TooltipProvider = TooltipPrimitive.Provider;
 export const TooltipTrigger = TooltipPrimitive.Trigger;
 
 type TooltipContentProps = Styled<TooltipPrimitive.Popup.Props> &
-  Pick<TooltipPrimitive.Positioner.Props, 'side' | 'sideOffset'>;
+  Pick<TooltipPrimitive.Positioner.Props, 'side' | 'sideOffset' | 'anchor'>;
 
 export function TooltipContent({
   className,
   side = 'top',
   sideOffset = 8,
+  anchor,
   ...props
 }: TooltipContentProps) {
   const host = useFloatHost();
@@ -24,6 +25,7 @@ export function TooltipContent({
         className={FLOAT_PLACE}
         side={side}
         sideOffset={sideOffset}
+        anchor={anchor}
         collisionPadding={FLOAT_EDGE}
       >
         <TooltipPrimitive.Popup

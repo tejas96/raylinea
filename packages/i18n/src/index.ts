@@ -11,6 +11,7 @@
  * package exists to prevent.
  */
 
+export { appFrameWords, searchPaletteWords } from './copy/app-frame';
 export { billingDenialOf, billingDenialWords } from './copy/billing-denial';
 export { billingNoticeWords } from './copy/billing-notices';
 export { bomFiguresOf } from './copy/bom-figures';
@@ -27,6 +28,7 @@ export * from './copy/charts';
 export { connectionWords } from './copy/connection';
 export * from './copy/crm';
 export * from './copy/customer-link-notices';
+export { boardWords, dataTableWords } from './copy/data-table';
 export * from './copy/date-picker';
 export * from './copy/design-notices';
 export { documentDefaults } from './copy/document-defaults';

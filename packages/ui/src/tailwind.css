@@ -54,8 +54,20 @@
   --color-disabled: var(--text-disabled);
   --color-placeholder: var(--text-tertiary);
   --color-scrim: var(--scrim);
+  /* A chart's bars, what stands beside them to compare with, and its grid. */
+  --color-chart: var(--chart-1);
+  --color-chart-beside: var(--chart-8);
+  --color-chart-gridline: var(--chart-gridline);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--on-ink);
+  --color-sidebar: var(--nav);
+  --color-sidebar-border: var(--nav-line);
+  --color-sidebar-foreground: var(--on-nav);
+  --color-sidebar-quiet: var(--on-nav-quiet);
+  --color-sidebar-hover: var(--nav-hover);
+  --color-sidebar-accent: var(--nav-active);
+  --color-sidebar-accent-foreground: var(--on-nav-active);
+  --color-sidebar-mark: var(--nav-active-mark);
   /* A control's fill, the opposite of what holds it, and the fill of one that is off
      (primitives/Ground). */
   --color-control: var(--hg-control-fill);
@@ -85,10 +97,17 @@
   --spacing-touch: var(--touch-min);
   --spacing-chip: var(--chip-h);
   --spacing-badge: var(--badge-h);
+  --spacing-sidebar: var(--sidebar-w);
+  --spacing-sidebar-icon: var(--sidebar-w-folded);
+  --spacing-nav-row: var(--nav-row-h);
+  --spacing-topbar: var(--header-h);
+  --spacing-page: var(--screen-pad-desktop);
+  --spacing-page-narrow: var(--screen-pad-mobile);
 
   /* By job, as shadcn uses them: `sm` a row in a menu or a small control, `md` and `lg` a control,
      `xl` a card, `2xl` a dialog. */
   --radius-*: initial;
+  --radius-2xs: var(--r-2xs);
   --radius-xs: var(--r-xs);
   --radius-sm: var(--r-md);
   --radius-md: var(--r-control);
@@ -107,4 +126,20 @@
   --default-transition-duration: var(--dur-standard);
   --default-transition-timing-function: var(--ease-standard);
   --animate-spin: hg-spin var(--amb-spin) linear infinite;
+}
+
+/* The shade beside a column that stays, where others slid under it: at its end, or at its start. */
+@utility shade-start {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--scrim) 15%, transparent),
+    transparent
+  );
+}
+@utility shade-end {
+  background-image: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--scrim) 15%, transparent),
+    transparent
+  );
 }

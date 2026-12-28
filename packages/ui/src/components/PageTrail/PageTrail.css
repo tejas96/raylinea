@@ -56,3 +56,41 @@
   font-weight: var(--fw-medium);
   overflow-wrap: anywhere;
 }
+
+.hg-page-trail[data-one-line="true"] {
+  flex: 1;
+}
+
+.hg-page-trail[data-one-line="true"] ol {
+  flex-wrap: nowrap;
+}
+
+.hg-page-trail[data-one-line="true"] li {
+  flex: 0 1 auto;
+}
+
+/* The page's own name takes what the way to it leaves, and never less than 60% if it needs that. */
+.hg-page-trail[data-one-line="true"] li:last-child:not(:only-child) {
+  flex: 1 0 60%;
+  max-width: max-content;
+}
+
+.hg-page-trail[data-one-line="true"] :is(.hg-page-trail-crumb, .hg-page-trail-here) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A block, so its words can end in dots; the line's height is the press's. */
+.hg-page-trail-back {
+  max-width: 100%;
+  line-height: var(--touch-min);
+}
+
+.hg-page-trail-back svg {
+  display: inline-block;
+  margin-inline-end: var(--sp-1);
+  vertical-align: middle;
+}

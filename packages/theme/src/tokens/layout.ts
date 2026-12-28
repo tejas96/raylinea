@@ -55,6 +55,7 @@ export const LAYOUT_TOUCH = {
   'control-h-md': 44,
   'control-h-lg': 48,
   'touch-min': 44,
+  'nav-row-h': 44,
 } as const satisfies Partial<Record<keyof typeof LAYOUT, number>>;
 
 /**
