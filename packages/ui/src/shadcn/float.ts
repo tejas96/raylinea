@@ -1,0 +1,17 @@
+/** A float: the card colour, its hairline and its shadow. `hg-float` is its ground (`primitives/Ground`). */
+export const FLOAT =
+  'hg-float rounded-xl bg-popover text-popover-foreground shadow-xl ring ring-border outline-none';
+
+/** Where a float stands: over every sheet and dialog (in a native one, `FloatHost`). */
+export const FLOAT_PLACE = 'z-70 outline-none';
+
+/** Its room from the window's edge, in px. */
+export const FLOAT_EDGE = 8;
+
+/** A float of rows: it scrolls inside the room it has, never sideways as a row slides in. */
+export const FLOAT_LIST =
+  'max-h-(--available-height) max-w-(--available-width) overflow-x-hidden overflow-y-auto p-1.5';
+
+/** One row of a float. Its fill is what Animate UI glides to the next row. */
+export const FLOAT_ROW =
+  'relative flex min-h-touch cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none data-highlighted:bg-accent off:cursor-not-allowed off:text-muted-foreground off:data-highlighted:bg-transparent';

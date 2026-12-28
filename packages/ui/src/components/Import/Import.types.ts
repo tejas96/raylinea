@@ -122,7 +122,7 @@ export interface ImportFootWords {
 /** A step's one act and the line read with it. */
 export interface ImportAct {
   readonly label: TranslatedText;
-  /** Why the act waits, said in its bubble; `null` when it may go. */
+  /** Why the act waits, said in its tip; `null` when it may go. */
   readonly gate: TranslatedText | null;
   readonly onPress: () => void;
   readonly secondary: boolean;
@@ -188,7 +188,7 @@ export interface ImportRunningProps {
 /**
  * The step's act and the one line read with it. At 375 one full-width act with its line under it;
  * at 1536 *Back* (or *Close*, where there is nothing to go back to), the line and the act share
- * one row. A gated act says why in its bubble, never in a drawn line.
+ * one row. A gated act says why in its tip, never in a drawn line.
  */
 export interface ImportFootProps {
   act: ImportAct | null;

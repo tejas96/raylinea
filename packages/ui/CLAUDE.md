@@ -29,7 +29,9 @@
   `hg-skeleton` (`primitives/Skeleton`); a tone's tint and
   ink is the class `hg-tone` beside `data-tone` (`primitives/Tone`), never a map of a component's own; an overline is
   `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
-  control's undrawn words on hover and focus are `hg-tip` with `data-tip` (`primitives/Tip`); a share
+  control's undrawn words, and why it is off, are a `Tip`, which `Button`, `IconButton` and an icon-only
+  `SegmentedControl` carry already; a list or a bubble over the page is a float
+  (`shadcn/float.ts`); a share
   of a whole round a centre is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
   screen role (`TYPE_ROLES`), the nearest one that does the same job.
 - **A size and a corner are the theme's** (`LAYOUT`, `RADIUS`): a control's height is `control-h-*` and
@@ -86,7 +88,10 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 ## Traps
 
 - `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate` (`.hg-roof-at > *`), or on a holder.
-- Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by, so a name tip lands in the wrong place → press through `Press`, which rests at none.
+- Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by → press through `Press`, which rests at none.
+- A float is drawn on the page's root, so a rule scoped to a screen never reaches it, and a press or the focus in it is outside the part that opened it → style it by its own classes, and let an "outside" check pass `.hg-float` by (`usePressAway`).
+- A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref (`StudioBomPaper`).
+- `Button`'s `ref` is a focus handle, not the element, so a menu or a bubble that opens from it by `ref` stands in the window's corner → hand it the layer's props through `opener`.
 - Classes sit in Tailwind's layer, and the CSS files and the studio's CSS sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
 - The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as `DatePicker`'s `datesChosen` does.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).

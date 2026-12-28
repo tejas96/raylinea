@@ -1,12 +1,19 @@
 import type { MenuItem, MenuProps } from './Menu.types';
 
-/** The list's gap from its trigger — `Menu.css`'s `calc(100% + var(--sp-1-5))`, both ways. */
-export const MENU_GAP = 6;
+/** What the menu calls a row: its key, else its words. */
+export function menuItemName(item: MenuItem): string | undefined {
+  return item.key ?? item.label;
+}
 
-/** A chosen row's own act runs first; then the menu hears its key — `key ?? label`. */
+/** A row's name, else its place among the rows. */
+export function menuRowKey(item: MenuItem, index: number): string {
+  return menuItemName(item) ?? `row-${index}`;
+}
+
+/** A chosen row's own act runs first; then the menu hears its name. */
 export function actOnChoice(item: MenuItem, onSelect: MenuProps['onSelect']): void {
   item.onSelect?.();
-  const key = item.key ?? item.label;
+  const key = menuItemName(item);
   if (onSelect !== undefined && key !== undefined) {
     onSelect(key);
   }
@@ -23,10 +30,4 @@ export function menuInSafeOrder(items: readonly MenuItem[]): MenuItem[] {
   if (risky.length === 0) return safe;
   if (safe.length === 0) return risky;
   return [...safe, { key: 'destructive-gap', separator: true }, ...risky];
-}
-
-/** How far a list moves sideways so that it stands whole in the window, a gap from its side. */
-export function shiftIntoView(left: number, width: number, windowWidth: number): number {
-  const most = windowWidth - MENU_GAP - width;
-  return Math.max(MENU_GAP, Math.min(left, most)) - left;
 }

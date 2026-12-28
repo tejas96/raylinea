@@ -1,193 +1,66 @@
-import type { CSSProperties, KeyboardEvent } from 'react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { classNames } from '../../primitives/class-names';
+import { useRef, useState } from 'react';
+import { Menu as BaseMenu, MenuContent, MenuRadioGroup, MenuTrigger } from '../../shadcn/menu';
+import type { OpenerProps } from '../../shadcn/opener';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { IconButton } from '../IconButton/IconButton';
 import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
-import { actOnChoice, MENU_GAP, menuInSafeOrder, shiftIntoView } from './Menu.logic';
-import type { MenuItem, MenuProps } from './Menu.types';
-import { MenuItemRow } from './MenuItemRow';
-import { MenuTrigger } from './MenuTrigger';
-import { menuRowKey, resolveMenuKey, walkableItems, walkStart } from './menu-walk';
-
-/** The menu's width is a live number; the rest of the geometry stays in Menu.css. */
-type MenuVars = CSSProperties & Record<`--${string}`, string>;
-
-interface WebMenuProps extends MenuProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
-const FOCUSABLE = 'button,[href],[tabindex]:not([tabindex="-1"])';
+import { menuInSafeOrder, menuItemName, menuRowKey } from './Menu.logic';
+import type { MenuProps } from './Menu.types';
+import { MenuRow } from './MenuRow';
 
 /**
- * Actions / overflow menu with real menu semantics: button → menu → menuitem roles,
- * arrow-key navigation with wrap, Home/End, type-ahead, Escape, and focus returned to the trigger.
- *
- * A destructive item never relies on colour alone — it carries its own trash glyph, so the meaning
- * survives a colourblind reader and a greyscale print.
- *
- * `selection="single"` turns the list into a SWITCHER: `menuitemradio`, `aria-checked`,
- * a tick as the non-colour channel, and a reserved tick column so labels stay put whichever entry
- * is current. Every later picker — language, tenant, saved view — takes this rather than copying
- * whatever the shell did.
- *
- * The list drops under its trigger, and rises above it when it would not fit below and there is
- * more room above — the account menu at the rail's foot. One that
- * would reach past the window's side moves in from it.
+ * A button that opens a list of acts, or of one set's options (`selection="single"`): shadcn's menu,
+ * moved by Animate UI, under this package's contract. The arrows, Home, End and a typed letter walk
+ * the list, Escape closes it, and the focus goes back to the button.
  */
 export function Menu({
-  items: given = [],
-  trigger,
-  triggerLook = 'plain',
+  items: given,
+  trigger = (opener) => dots(label, opener),
   label,
   align = 'end',
   width = 220,
   selection = 'none',
   onSelect,
-  disabled = false,
-  className,
-  style,
-}: WebMenuProps) {
-  const items = menuInSafeOrder(given);
+}: MenuProps) {
   const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   useOverlayLayer(open);
-  const [active, setActive] = useState(0);
-  const [rises, setRises] = useState(false);
-  const [shift, setShift] = useState(0);
-  const wrapRef = useRef<HTMLSpanElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLSpanElement>(null);
-  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const entries = walkableItems(items);
-
-  const focusTrigger = () => {
-    const wrap = triggerRef.current;
-    if (wrap === null) {
-      return;
-    }
-    const target = wrap.matches(FOCUSABLE) ? wrap : wrap.querySelector<HTMLElement>(FOCUSABLE);
-    target?.focus();
-  };
-
-  const close = (restore = true) => {
-    setOpen(false);
-    if (restore) {
-      focusTrigger();
-    }
-  };
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: where the walk starts is read ONCE, as the menu opens — recomputing it on every items identity would fight the arrow keys.
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    setActive(walkStart(entries));
-    const onDoc = (event: MouseEvent) => {
-      const wrap = wrapRef.current;
-      if (wrap !== null && !wrap.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
-  }, [open]);
-
-  // Measured before the first paint, so an open list never shows on the side it leaves.
-  useLayoutEffect(() => {
-    const wrap = wrapRef.current;
-    const list = listRef.current;
-    if (!open || wrap === null || list === null) {
-      setRises(false);
-      setShift(0);
-      return;
-    }
-    const trigger = wrap.getBoundingClientRect();
-    const below = window.innerHeight - trigger.bottom - MENU_GAP;
-    const above = trigger.top - MENU_GAP;
-    setRises(below < list.offsetHeight && above > below);
-    // By the trigger and the list's own width: its box is still growing as it opens.
-    const left = align === 'end' ? trigger.right - list.offsetWidth : trigger.left;
-    setShift(shiftIntoView(left, list.offsetWidth, window.innerWidth));
-  }, [open, align]);
-
-  useEffect(() => {
-    if (open) {
-      itemRefs.current[active]?.focus();
-    }
-  }, [open, active]);
-
-  const choose = (item: MenuItem) => {
-    if (item.disabled === true) {
-      return;
-    }
-    close();
-    actOnChoice(item, onSelect);
-  };
-
-  const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const result = resolveMenuKey(event.key, entries, active);
-    if (result.preventDefault) {
-      event.preventDefault();
-    }
-    if (result.action === 'close-restore') {
-      close();
-    } else if (result.action === 'close-quiet') {
-      close(false);
-    } else if (result.action === 'move' && result.index !== undefined) {
-      setActive(result.index);
-    }
-  };
-
-  const vars: MenuVars = { '--hg-menu-w': `${width}px`, '--hg-menu-shift': `${shift}px` };
-
+  const items = menuInSafeOrder(given);
+  const single = selection === 'single';
+  const chosen = items.find((item) => item.selected === true);
+  const rows = items.map((item, index) => (
+    <MenuRow
+      key={menuRowKey(item, index)}
+      item={item}
+      single={single}
+      onSelect={onSelect}
+      toOpener={() => button.current?.focus()}
+    />
+  ));
   return (
-    <span className={classNames('hg-menu', className)} ref={wrapRef} style={style}>
-      <MenuTrigger
-        disabled={disabled}
-        label={label}
-        onOpen={() => setOpen(true)}
-        onToggle={() => setOpen((current) => !current)}
-        open={open}
-        trigger={trigger}
-        look={triggerLook}
-        wrapRef={triggerRef}
-      />
-
-      {open ? (
-        // The key handler sits on the menu, not on each row: the walk is the menu's, and every
-        // activation lives on the menuitem buttons inside it.
-        <div
-          aria-label={label}
-          className="hg-menu-list"
-          data-align={align}
-          data-rises={rises ? 'true' : undefined}
-          onKeyDown={onKey}
-          ref={listRef}
-          role="menu"
-          style={vars}
-        >
-          {items.map((item, index) =>
-            item.separator === true ? (
-              <div
-                aria-hidden="true"
-                className="hg-menu-separator"
-                key={`separator-${menuRowKey(item, index)}`}
-              />
-            ) : (
-              <MenuItemRow
-                active={index === active}
-                item={item}
-                itemRef={(element) => {
-                  itemRefs.current[index] = element;
-                }}
-                key={menuRowKey(item, index)}
-                onHover={() => setActive(index)}
-                onSelect={() => choose(item)}
-                radio={selection === 'single'}
-              />
-            ),
-          )}
-        </div>
-      ) : null}
-    </span>
+    <BaseMenu open={open} onOpenChange={setOpen} modal={false}>
+      <MenuTrigger ref={button} render={trigger} />
+      <MenuContent
+        align={align}
+        // The list's own name: its button may show only the option in hand.
+        aria-labelledby={undefined}
+        aria-label={label}
+        style={{ width }}
+      >
+        {single ? (
+          <MenuRadioGroup value={chosen === undefined ? null : menuItemName(chosen)}>
+            {rows}
+          </MenuRadioGroup>
+        ) : (
+          rows
+        )}
+      </MenuContent>
+    </BaseMenu>
   );
 }
+
+const dots = (label: MenuProps['label'], opener: OpenerProps) => (
+  <IconButton label={label} variant="ghost" opener={opener}>
+    <ShellGlyph name="dots" size="sm" tone="current" />
+  </IconButton>
+);

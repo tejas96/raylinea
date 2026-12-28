@@ -1,6 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
-import type { ActionReasonInput } from '../ActionReason/ActionReason.types';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 
 export interface SegmentedOption {
@@ -37,7 +36,7 @@ export interface SegmentedOption {
    * **still focusable**, and the sentence renders under the control, tied to it by
    * `aria-describedby`.
    */
-  disabledReason?: ActionReasonInput;
+  disabledReason?: TranslatedText;
 }
 
 export interface SegmentedControlProps {

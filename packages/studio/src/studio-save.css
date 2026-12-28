@@ -19,6 +19,6 @@
 }
 
 /* A change that is not saved is amber on the picture as well: the theme's own warning ink is for paper. */
-.hg-studio-save .hg-shell-glyph[data-tone="warning"]:not(.hg-menu-list *) {
+.hg-studio-save .hg-shell-glyph[data-tone="warning"] {
   color: var(--scene-look);
 }

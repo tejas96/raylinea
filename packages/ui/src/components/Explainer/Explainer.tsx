@@ -1,175 +1,106 @@
-import type { CSSProperties, FocusEvent } from 'react';
-import { useEffect, useId, useMemo, useRef } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { Pressable } from '../../primitives/Pressable/Pressable';
-import { explainerGeometry, INERT_TRIGGER } from './Explainer.logic';
-import type { ExplainerOpenReason, ExplainerProps, ExplainerTriggerProps } from './Explainer.types';
-import { ExplainerBubble } from './ExplainerBubble';
-import { InfoGlyph } from './ExplainerParts';
-import { useExplainer } from './use-explainer';
-import { useExplainerPlace } from './use-explainer-place';
-import { useHoverDelay } from './use-hover-delay';
+import type { TranslatedText } from '@raylinea/contracts';
+import { capExplainerPages, explainerPageAfter, explainerView } from '@raylinea/domain';
+import { theme } from '@raylinea/theme';
+import { useState } from 'react';
+import { Button } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
+import type { OpenerProps } from '../../shadcn/opener';
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '../../shadcn/popover';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
+import type { ExplainerProps } from './Explainer.types';
+import { ExplainerPage } from './ExplainerPage';
 
-type WebExplainerProps = ExplainerProps & {
-  className?: string;
-  style?: CSSProperties;
-};
-
-function pointerCanHover(): boolean {
+/**
+ * The ask: a press opens it, and a mouse that rests on it. It holds back nothing on the page, and it
+ * opens on its first page each time.
+ */
+export function Explainer({
+  label,
+  title,
+  pages,
+  inset = false,
+  nextLabel,
+  backLabel,
+  positionLabel,
+}: ExplainerProps) {
+  const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(0);
+  useOverlayLayer(open);
+  const { kept } = capExplainerPages(pages);
+  const { pager } = explainerView(page, kept.length);
+  const turn = (move: 'back' | 'next') =>
+    setPage((from) => explainerPageAfter(from, move, kept.length));
   return (
-    typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setPage(0);
+        setOpen(next);
+      }}
+    >
+      <PopoverTrigger
+        openOnHover
+        delay={theme.motion.tipDelayMs}
+        aria-label={label}
+        render={(props: OpenerProps) => (
+          <Button
+            {...props}
+            variant="ghost"
+            size="icon"
+            // The press keeps its size over the words beside it.
+            className={cn(inset && '-m-[calc((var(--touch-min)-var(--sp-7))/2)]')}
+          >
+            <ShellGlyph name="info" size="md" tone="current" />
+          </Button>
+        )}
+      />
+      <PopoverContent className="w-72 p-4">
+        <PopoverTitle>{title}</PopoverTitle>
+        <ExplainerPage at={page}>{kept[page]}</ExplainerPage>
+        {pager === null ? null : (
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-placeholder tabular-nums">
+              {positionLabel?.(pager.page, pager.total)}
+            </span>
+            <span className="flex gap-1.5">
+              <PagerButton label={backLabel} off={!pager.canBack} onPress={() => turn('back')} />
+              <PagerButton
+                label={nextLabel}
+                off={!pager.canNext}
+                onPress={() => turn('next')}
+                main
+              />
+            </span>
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
   );
 }
 
-/**
- * The ask. Opens on tap and on keyboard focus; hover opens it too where the pointer can
- * hover. Closes on Escape, an outside tap and scrolling away, and focus returns to the trigger —
- * the "i", or the host's control given as `trigger`, which the wrapper's hover, focus and Escape
- * listeners serve alike.
- * NOT modal: the bubble sits right after the trigger in the DOM, so it is in reading order and Tab
- * carries on through the page.
- */
-export function Explainer(props: WebExplainerProps) {
-  const { label, density = 'expressive', hover = 'auto', inset = false, glyph } = props;
-  const ask = useExplainer(props);
-  const uid = useId();
-  const wrap = useRef<HTMLSpanElement>(null);
-  const bubble = useRef<HTMLDivElement>(null);
-  const hostControl = useRef<HTMLElement | null>(null);
-  const reopenGuard = useRef(false);
-  const canHover = useMemo(pointerCanHover, []);
-  const hoverOpens = hover === 'auto' ? canHover : hover;
-  const hovering = useHoverDelay(() => !ask.isOpen && ask.show('hover'));
-
-  const trigger = () =>
-    props.trigger === undefined
-      ? wrap.current?.querySelector<HTMLElement>(':scope > .hg-explainer-trigger')
-      : hostControl.current;
-  /* Returning focus must not reopen: programmatic focus can match :focus-visible. */
-  const focusTrigger = () => {
-    reopenGuard.current = true;
-    trigger()?.focus({ preventScroll: true });
-    setTimeout(() => {
-      reopenGuard.current = false;
-    }, 0);
-  };
-  /** Focus goes back to the trigger when the bubble held it, and always for Escape and the trigger;
-   *  an outside tap that landed on another control leaves that control its focus. */
-  const close = (reason: ExplainerOpenReason) => {
-    const held = bubble.current?.contains(document.activeElement) === true;
-    ask.hide(reason);
-    if (held || reason === 'escape' || reason === 'trigger') focusTrigger();
-  };
-
-  const placed = useExplainerPlace({
-    isOpen: ask.isOpen,
-    content: ask.content,
-    wrap,
-    bubble,
-    trigger,
-    within: props.within,
-    placement: props.placement ?? 'bottom',
-    density,
-    maxWidth: props.maxWidth,
-    onScrolledAway: () => close('scroll'),
-  });
-
-  /* A deliberate tap moves focus into the bubble so a screen reader reads it on opening. */
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs as the ask opens, and `openedBy` is a ref.
-  useEffect(() => {
-    if (ask.isOpen && ask.openedBy.current === 'trigger') {
-      bubble.current?.focus({ preventScroll: true });
-    }
-  }, [ask.isOpen]);
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: listens only while open; `close` is rebuilt every render.
-  useEffect(() => {
-    if (!ask.isOpen) return;
-    const outside = (event: Event) => {
-      if (wrap.current !== null && !wrap.current.contains(event.target as Node)) close('outside');
-    };
-    document.addEventListener('mousedown', outside);
-    document.addEventListener('touchstart', outside, { passive: true });
-    return () => {
-      document.removeEventListener('mousedown', outside);
-      document.removeEventListener('touchstart', outside);
-    };
-  }, [ask.isOpen]);
-
-  const press = () => {
-    if (!ask.isOpen) return ask.show('trigger');
-    /* Opened by focus or hover and now deliberately pressed: take it over and move focus in, so a
-       keyboard user's Enter never dismisses what their Tab just opened. A second press closes. */
-    if (ask.openedBy.current === 'focus' || ask.openedBy.current === 'hover') {
-      ask.openedBy.current = 'trigger';
-      bubble.current?.focus({ preventScroll: true });
-      return;
-    }
-    close('trigger');
-  };
-
-  const onFocus = (event: FocusEvent<HTMLSpanElement>) => {
-    if (event.target !== trigger() || ask.isOpen || reopenGuard.current) return;
-    if (event.target.matches(':focus-visible')) ask.show('focus');
-  };
-
-  const triggerProps: ExplainerTriggerProps = {
-    onPress: press,
-    expanded: ask.isOpen,
-    ref: (node) => {
-      hostControl.current = node instanceof HTMLElement ? node : null;
-    },
-  };
-
-  /* A host's control is the host's act, not an ask for nothing: it stays, with no bubble behind it. */
-  if (ask.empty) return props.trigger === undefined ? null : props.trigger(INERT_TRIGGER);
+/** Off at an end, and still focusable: the keyboard that stands on it is not dropped there. */
+function PagerButton({
+  label,
+  off,
+  main = false,
+  onPress,
+}: {
+  label: TranslatedText | undefined;
+  off: boolean;
+  main?: boolean;
+  onPress: () => void;
+}) {
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: the wrapper only mirrors its trigger's hover, focus and Escape; the trigger inside keeps every semantic it has.
-    <span
-      ref={wrap}
-      className={classNames('hg-explainer', props.className)}
-      data-density={density}
-      data-inset={inset ? 'true' : undefined}
-      style={props.style}
-      onMouseEnter={() => hoverOpens && !ask.isOpen && hovering.enter()}
-      onMouseLeave={() => {
-        hovering.leave();
-        if (ask.isOpen && ask.openedBy.current === 'hover') close('hover-out');
-      }}
-      onFocus={onFocus}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && ask.isOpen) {
-          event.stopPropagation();
-          close('escape');
-        }
+    <Button
+      variant={main ? 'default' : 'ghost'}
+      size="sm"
+      aria-disabled={off}
+      onClick={() => {
+        if (!off) onPress();
       }}
     >
-      {props.trigger === undefined ? (
-        <Pressable
-          className="hg-explainer-trigger"
-          accessibilityLabel={label}
-          accessibilityState={{ expanded: ask.isOpen }}
-          onPress={press}
-        >
-          {glyph ?? <InfoGlyph size={explainerGeometry(density).glyph} />}
-        </Pressable>
-      ) : (
-        props.trigger(triggerProps)
-      )}
-      {ask.isOpen ? (
-        <ExplainerBubble
-          bubbleRef={bubble}
-          titleId={`${uid}-title`}
-          label={label}
-          title={props.title}
-          placed={placed}
-          content={ask.content}
-          pager={ask.pager}
-          action={props.action}
-          showsAction={ask.showsAction}
-          onMove={ask.move}
-        />
-      ) : null}
-    </span>
+      {label}
+    </Button>
   );
 }

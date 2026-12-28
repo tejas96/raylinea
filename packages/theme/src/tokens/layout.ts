@@ -93,9 +93,9 @@ export const RADIUS = {
   'r-2xs': 4,
   /** A checkbox, a key's cap. */
   'r-xs': 6,
-  /** A badge, a tag, a status, a tip. */
+  /** A badge, a tag, a status. */
   'r-sm': 8,
-  /** A part inside a control or a card: a list's option, a glyph's tile. */
+  /** A part inside a control or a card: a list's option, a glyph's tile; and a tip. */
   'r-md': 10,
   /** Every control a person presses or types in. */
   'r-control': 14,

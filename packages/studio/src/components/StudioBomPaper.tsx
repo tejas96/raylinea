@@ -1,6 +1,6 @@
 'use client';
 import type { BomPaper } from '@raylinea/contracts';
-import { Button } from '@raylinea/ui';
+import { Button, FloatHost } from '@raylinea/ui';
 import {
   type CSSProperties,
   useCallback,
@@ -94,7 +94,9 @@ export function StudioBomPaper({ paper, ...facts }: PaperFacts & { paper: BomPap
         <Button variant="secondary" size="md" onClick={acts.closePaper}>
           {words.closeCard}
         </Button>
-        <PaperActs {...facts} />
+        <FloatHost value={page}>
+          <PaperActs {...facts} />
+        </FloatHost>
       </div>
     </dialog>
   );

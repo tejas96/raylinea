@@ -6,7 +6,6 @@
 
 export * from './components/AccessRemoved';
 export * from './components/AccountTile';
-export * from './components/ActionReason';
 export * from './components/AmbientSky';
 export * from './components/AppShell';
 export * from './components/Avatar';
@@ -88,11 +87,12 @@ export * from './components/UnavailableNote';
 export * from './components/ValueSource';
 export * from './components/Wordmark';
 export { usePalette } from './primitives/Color';
+export { FloatHost } from './primitives/FloatHost';
 export type { FocusAfter } from './primitives/FocusAfter';
 export { landFocusOn } from './primitives/FocusAfter';
-export { PortalHost } from './primitives/Portal';
 export { Pressable } from './primitives/Pressable';
 export { Text } from './primitives/Text';
+export { TipProvider } from './primitives/Tip';
 export { useOwnWidth } from './primitives/use-own-width';
 export { useReducedMotion } from './primitives/use-reduced-motion';
 // END COMPONENT EXPORTS

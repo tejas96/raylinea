@@ -1,10 +1,8 @@
 import type { CSSProperties } from 'react';
-import { useId } from 'react';
+import { Tip } from '../../primitives/Tip';
 import { Button as BaseButton } from '../../shadcn/button';
 import { cn } from '../../shadcn/cn';
-import { ReasonExplainer } from '../ActionReason';
-import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
-import { isStatedOff } from '../Button/Button.logic';
+import { joinOpeners, type OpenerProps } from '../../shadcn/opener';
 import type { IconButtonProps, IconButtonVariant } from './IconButton.types';
 
 const VARIANT = {
@@ -30,12 +28,8 @@ interface WebIconButtonProps extends IconButtonProps {
 }
 
 /**
- * shadcn's icon button, moved by Animate UI, under this package's contract.
- *
- * A DISABLED ICON BUTTON CAN SAY WHY, on the same terms as Button: `disabledReason` opens in the
- * Explainer bubble above the button (`ReasonExplainer`), the control becomes aria-disabled and stays
- * focusable, and its press opens the bubble instead of the act. A spec with no sentence leaves the
- * button natively `disabled`.
+ * shadcn's icon button, moved by Animate UI, under this package's contract. It draws no word, so a tip
+ * says its name (`Tip`), or why it is off. Off, it stays focusable with or without a reason.
  */
 export function IconButton({
   children,
@@ -44,19 +38,23 @@ export function IconButton({
   variant = 'surface',
   disabled = false,
   disabledReason,
-  reasonOpen,
   pressed,
   busy,
   onClick,
   className,
   style,
+  opener,
 }: WebIconButtonProps) {
-  const reasonId = useId();
-  const stated = isStatedOff(disabled, disabledReason);
+  const reason = disabled ? disabledReason : undefined;
 
-  const square = (reason?: ReasonTriggerProps) => (
+  const held = disabled || busy === true;
+  const press = () => {
+    if (!held) onClick?.();
+  };
+
+  const square = (layer: OpenerProps) => (
     <BaseButton
-      ref={reason?.ref}
+      {...layer}
       variant={VARIANT[variant]}
       size="icon"
       className={cn(SQUARE, className)}
@@ -64,32 +62,21 @@ export function IconButton({
       style={sizeVars(size, style)}
       busy={busy}
       aria-label={label}
-      disabled={disabled && !stated}
+      // Never the native attribute: a button with no words must still say what it is.
       aria-disabled={disabled ? true : undefined}
       aria-pressed={pressed}
-      aria-describedby={reason?.describedBy}
-      aria-expanded={reason?.expanded}
-      onClick={() => {
-        if (reason !== undefined) {
-          reason.onPress();
-          return;
-        }
-        if (disabled || busy === true) {
-          return;
-        }
-        onClick?.();
-      }}
     >
       {children}
     </BaseButton>
   );
 
-  if (!stated) {
-    return square();
-  }
   return (
-    <ReasonExplainer spec={disabledReason} id={reasonId} open={reasonOpen}>
+    <Tip
+      name={label}
+      reason={reason}
+      opener={joinOpeners({ onClick: press }, held ? { ref: opener?.ref } : opener)}
+    >
       {square}
-    </ReasonExplainer>
+    </Tip>
   );
 }

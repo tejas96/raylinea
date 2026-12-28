@@ -36,7 +36,6 @@ import {
   SKELETON_DELAY_MS,
   SPRING,
   STAGGER,
-  TIP_DELAY_MS,
 } from './tokens/motion';
 import {
   BUNDLED_FACES,
@@ -133,7 +132,6 @@ function rootDeclarations(): Declarations {
   }
   motion['pop-rise'] = px(ENTER.popPx);
   motion['pop-scale'] = ENTER.popScale;
-  motion['tip-delay'] = `${TIP_DELAY_MS}ms`;
   motion['stagger-step'] = `${STAGGER.stepMs}ms`;
   motion.rise = px(STAGGER.risePx);
   motion['skeleton-delay'] = `${SKELETON_DELAY_MS}ms`;

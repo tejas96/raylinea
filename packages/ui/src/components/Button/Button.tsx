@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react';
-import { useId, useImperativeHandle, useRef } from 'react';
-import type { FocusHandle } from '../../primitives/FocusAfter';
+import { useImperativeHandle, useRef } from 'react';
+import { Tip } from '../../primitives/Tip';
 import { Button as BaseButton } from '../../shadcn/button';
 import { cn } from '../../shadcn/cn';
-import { ReasonExplainer } from '../ActionReason';
-import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
-import { isStatedOff, labelRunsOf, toneOf } from './Button.logic';
+import { joinOpeners, type OpenerProps, useJoinedRef } from '../../shadcn/opener';
+import { labelRunsOf, toneOf } from './Button.logic';
 import type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './Button.types';
 
 const VARIANT = {
@@ -39,13 +38,10 @@ interface WebButtonProps extends ButtonProps {
 /**
  * shadcn's button, moved by Animate UI, under this package's contract.
  *
- * A DISABLED BUTTON CAN SAY WHY. `disabledReason` is the sentence — the precondition half of "when
- * unavailable the control STATES THE REASON" — and it opens in the Explainer bubble
- * above the button (`ReasonExplainer`), never as a line under it. With a reason the button is
- * `aria-disabled` and STAYS FOCUSABLE, its act suppressed and its press opening the bubble: a native
- * `disabled` leaves the tab order, and `aria-describedby` on an unreachable element is never
- * announced — so the keyboard user who most needs the sentence is the one who cannot get to it.
- * `disabled` with no reason keeps the native attribute; there is nothing to go and hear.
+ * A DISABLED BUTTON CAN SAY WHY. With a `disabledReason` the button is `aria-disabled` and STAYS
+ * FOCUSABLE, its act held back, and the sentence opens in a tip over it (`Tip`): a native
+ * `disabled` leaves the tab order, so the keyboard user who most needs the sentence could never reach
+ * it. `disabled` with no reason keeps the native attribute; there is nothing to go and hear.
  *
  * Where the act is ABSENT rather than off, this is the wrong component: don't render a button at all
  * and let the surface carry a `ScopeNote`.
@@ -57,7 +53,6 @@ export function Button({
   size = 'lg',
   disabled = false,
   disabledReason,
-  reasonOpen,
   loading,
   icon = null,
   iconRight = null,
@@ -69,9 +64,9 @@ export function Button({
   onClick,
   className,
   style,
+  opener,
 }: WebButtonProps) {
-  const reasonId = useId();
-  const element = useRef<FocusHandle | null>(null);
+  const element = useRef<HTMLButtonElement>(null);
   /* One turn late: a caller asks in the turn it closes an overlay or redraws
      this button, and the element to focus is the one drawn after it. */
   useImperativeHandle(
@@ -85,17 +80,19 @@ export function Button({
     }),
     [],
   );
-  /* A spec with no sentence opens nothing and describes nothing, so the button keeps the native
-     `disabled` attribute. */
-  const stated = isStatedOff(disabled, disabledReason);
+  const reason = disabled ? disabledReason : undefined;
   const toned = toneOf(variant, tone);
 
-  const button = (reason?: ReasonTriggerProps) => (
+  // A working button sends nothing more: its first press is still out.
+  const held = disabled || loading === true;
+  const press = () => {
+    if (!held) onClick?.();
+  };
+  const joined = useJoinedRef(element, opener?.ref);
+
+  const button = (layer: OpenerProps) => (
     <BaseButton
-      ref={(node) => {
-        element.current = node;
-        reason?.ref?.(node);
-      }}
+      {...layer}
       variant={VARIANT[variant]}
       size={SIZE[size]}
       className={cn(
@@ -103,7 +100,7 @@ export function Button({
         toned !== undefined && TONE[toned],
         fullWidth && FULL_WIDTH,
         /* A label with a reason is there to be read, so it keeps the readable ink. */
-        stated && 'off:text-muted-foreground',
+        reason !== undefined && 'off:text-muted-foreground',
         className,
       )}
       data-variant={variant}
@@ -111,22 +108,10 @@ export function Button({
       data-tone={toned}
       style={style}
       busy={loading}
-      disabled={disabled && !stated}
+      disabled={disabled && reason === undefined}
       aria-disabled={disabled ? true : undefined}
-      aria-describedby={reason?.describedBy}
-      aria-expanded={expanded ?? reason?.expanded}
+      aria-expanded={expanded ?? layer['aria-expanded']}
       aria-label={spokenName ?? figures?.spoken}
-      onClick={() => {
-        if (reason !== undefined) {
-          reason.onPress();
-          return;
-        }
-        // A working button sends nothing more: its first press is still out.
-        if (disabled || loading === true) {
-          return;
-        }
-        onClick?.();
-      }}
     >
       {icon}
       <Label label={children} figures={figures?.values} />
@@ -134,13 +119,13 @@ export function Button({
     </BaseButton>
   );
 
-  if (!stated) {
-    return button();
-  }
   return (
-    <ReasonExplainer spec={disabledReason} id={reasonId} open={reasonOpen} block={fullWidth}>
+    <Tip
+      reason={reason}
+      opener={{ ...joinOpeners({ onClick: press }, held ? undefined : opener), ref: joined }}
+    >
       {button}
-    </ReasonExplainer>
+    </Tip>
   );
 }
 

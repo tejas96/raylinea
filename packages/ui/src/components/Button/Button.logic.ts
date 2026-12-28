@@ -1,20 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { FIGURE_SLOT } from '@raylinea/domain';
-import { reasonPage } from '../ActionReason/ActionReason.logic';
-import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
 import type { ButtonTone, ButtonVariant } from './Button.types';
-
-/**
- * Off WITH a sentence to hear: the control stays reachable and its press opens the reason — a
- * `Button` or an `IconButton` alike. A spec with no sentence opens nothing and
- * describes nothing, so the control stays natively disabled.
- */
-export function isStatedOff(
-  disabled: boolean,
-  disabledReason: ActionReasonSentence | undefined,
-): boolean {
-  return disabled && reasonPage(disabledReason) !== '';
-}
 
 /** A tone colours a secondary or ghost button's words; the filled pills keep their own. */
 export function toneOf(

@@ -131,11 +131,11 @@ export function StudioSaveMark({
           label={mark.text}
           align="end"
           items={items}
-          trigger={
-            <IconButton label={mark.text} variant="ghost">
+          trigger={(opener) => (
+            <IconButton label={mark.text} variant="ghost" opener={opener}>
               {glyph}
             </IconButton>
-          }
+          )}
         />
       ) : (
         <span className="hg-studio-save-quiet" data-shown={mark.shown}>

@@ -233,12 +233,11 @@
     flex-basis: 100%;
   }
 
-  /* Side by side, each half of the line, whatever holds its button. */
-  .hg-studio :is(.hg-bom-out, .hg-bom-paper-foot) > :is(.hg-button, .hg-menu, .hg-explainer) {
+  /* Side by side, each half of the line. */
+  .hg-studio :is(.hg-bom-out, .hg-bom-paper-foot) > .hg-button {
     flex: 1 1 0;
   }
 
-  .hg-bom-out > .hg-menu > .hg-menu-trigger,
   .hg-studio :is(.hg-bom-out, .hg-bom-paper-foot) > :not(p) .hg-button {
     inline-size: 100%;
   }

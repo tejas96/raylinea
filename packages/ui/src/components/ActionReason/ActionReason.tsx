@@ -1,57 +1,28 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { classNames } from '../../primitives/class-names';
-import type { ShellGlyphSize } from '../AppShell/AppShell.types';
+import type { TranslatedText } from '@raylinea/contracts';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { actionReasonFor, noteLineScale } from './ActionReason.logic';
-import type { ActionReasonInput, ActionReasonSpec } from './ActionReason.types';
 
-interface WebActionReasonProps extends ActionReasonSpec {
-  className?: string;
-  style?: CSSProperties;
-}
-
-/* A barred circle: "not yet". Deliberately not UnavailableNote's SLASHED circle (that says "not a
-   thing here"), and deliberately not error's exclamation — nothing has gone wrong. The px are SVG
-   geometry, not layout: the glyph tracks the sentence at one step above its size. */
-function BarredCircle({ size }: { size: ShellGlyphSize }) {
-  return <ShellGlyph name="minus-circle" size={size} tone="current" />;
-}
-
-/** The precondition sentence beside a control that is off. Renders nothing without a reason. */
+/**
+ * Why something is off, as a line on the page: "Draw a roof first", never "Invalid state". The words
+ * are never the colour of the control they explain, which may be grey, and never a warning's: what is
+ * missing is no fault. The barred circle says "not yet" beside them.
+ */
 export function ActionReason({
   reason,
   id,
-  size = 12,
-  align = 'left',
-  className,
-  style,
-}: WebActionReasonProps) {
-  if (!reason) {
-    return null;
-  }
-  const scale = noteLineScale(size);
+}: {
+  reason: TranslatedText;
+  /** What the control's `aria-describedby` names. */
+  id?: string;
+}) {
   return (
     <span
       id={id}
-      className={classNames('hg-action-reason', className)}
-      data-align={align}
-      data-size={scale.large ? '13' : '12'}
-      style={style}
+      className="flex items-start gap-1.5 text-xs font-normal text-pretty whitespace-normal text-muted-foreground"
     >
-      <span className="hg-action-reason-glyph">
-        <BarredCircle size={scale.glyphSize} />
+      <span className="mt-0.5 inline-flex shrink-0 text-placeholder">
+        <ShellGlyph name="minus-circle" size="dense" tone="current" />
       </span>
-      <span className="hg-action-reason-words">{reason}</span>
+      <span className="min-w-0">{reason}</span>
     </span>
   );
 }
-
-/** What every `disabledReason` host prop runs through: a string, a spec, or a ready node. */
-export function renderActionReason(
-  spec?: ActionReasonInput | null,
-  extra: Partial<ActionReasonSpec> = {},
-): ReactNode {
-  return actionReasonFor(spec, (plain) => <ActionReason {...plain} {...extra} />);
-}
-
-ActionReason.render = renderActionReason;

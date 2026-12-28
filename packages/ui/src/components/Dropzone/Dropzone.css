@@ -138,8 +138,7 @@
    danger: nothing has failed — the photos exist and are waiting. Only what a flush REPORTED is
    danger.
 
-   The 10px offset and gap are the DS source's own values; the 4px spacing scale has no step at 10,
-   the same reason ActionReason keeps its 6px gap raw. */
+   The 10px offset and gap are the DS source's own values; the 4px spacing scale has no step at 10. */
 .hg-dropzone-held {
   margin-top: 10px;
   display: flex;

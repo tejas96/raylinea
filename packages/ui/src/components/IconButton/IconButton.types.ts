@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
-import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
+import type { OpenerProps } from '../../shadcn/opener';
 
 export type IconButtonVariant = 'surface' | 'dark' | 'ghost';
 
@@ -12,15 +12,8 @@ export interface IconButtonProps {
   label: TranslatedText;
   variant?: IconButtonVariant;
   disabled?: boolean;
-  /**
-   * **Why it is off**, opened in the `Explainer` bubble above the button on a tap, click, focus or
-   * hover (`ReasonExplainer`); the control becomes `aria-disabled` and stays focusable, and nothing
-   * is drawn under it. Only with `disabled`. Where the act is someone else's, the surface owes a
-   * `ScopeNote` instead.
-   */
-  disabledReason?: ActionReasonSentence;
-  /** Holds the reason bubble open (`true`) or shut (`false`); unset lets a tap open it. */
-  reasonOpen?: boolean;
+  /** **Why it is off**, in a tip over the button, in place of its name. */
+  disabledReason?: TranslatedText;
   /**
    * A toggle's state — a star, a hide: set, the button is a pressed toggle a screen reader hears as
    * on or off (`aria-pressed`); unset, a plain act.
@@ -32,4 +25,8 @@ export interface IconButtonProps {
    */
   busy?: boolean;
   onClick?: () => void;
+  /**
+   * What the layer it opens adds to it, on the same terms as `Button`'s.
+   */
+  opener?: OpenerProps;
 }

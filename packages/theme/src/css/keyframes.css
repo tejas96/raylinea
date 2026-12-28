@@ -45,14 +45,15 @@
   }
 }
 /* A shell page arriving with its route fades in. Opacity only: a transform, even for 320ms, makes
-   the page the box every `position: fixed` overlay inside it measures against, so a sheet or menu
-   opened as the page lands opens inside the page, not the window. */
+   the page the box every `position: fixed` overlay inside it measures against, so a sheet opened
+   as the page lands opens inside the page, not the window. */
 @keyframes hg-page-enter {
   from {
     opacity: 0;
   }
 }
-/* A menu or a popover arriving: up from a little below, from a touch smaller (OneOhm's pop). */
+/* A note arriving over the page: from `--pop-rise` away (a phone's foot note drops from the head),
+   from a touch smaller. */
 @keyframes hg-pop-in {
   from {
     opacity: 0;

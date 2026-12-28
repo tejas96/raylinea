@@ -61,10 +61,10 @@
    length draws its tick. */
 .hg-roof-dot,
 .hg-roof-len[data-kind="measured"] svg {
-  animation: hg-pop-in var(--dur-spring-snappy) var(--ease-spring-snappy) backwards;
+  animation: hg-corner-in var(--dur-spring-snappy) var(--ease-spring-snappy) backwards;
 }
 
-@keyframes hg-pop-in {
+@keyframes hg-corner-in {
   from {
     opacity: 0;
     scale: 0.2;
@@ -104,7 +104,7 @@
 /* The ghost corner breathes while it offers the fourth corner. */
 .hg-roof-dot[data-ghost="true"] {
   animation:
-    hg-pop-in var(--dur-spring-snappy) var(--ease-spring-snappy) backwards,
+    hg-corner-in var(--dur-spring-snappy) var(--ease-spring-snappy) backwards,
     hg-ghost-breathe var(--dur-data) var(--ease-in-out) infinite alternate;
 }
 

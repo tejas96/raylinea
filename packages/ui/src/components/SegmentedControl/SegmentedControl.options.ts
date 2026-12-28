@@ -1,26 +1,23 @@
-import { reasonText } from '../ActionReason/ActionReason.logic';
+import type { TranslatedText } from '@raylinea/contracts';
 import type { SegmentedControlProps, SegmentedOption } from './SegmentedControl.types';
 
-/**
- * Mirrors `!spec` at the design system's own call sites: a segment is "reasoned" only when there is
- * something to say, and that is what keeps it `aria-disabled` and focusable rather than natively
- * `disabled` (law 9). The sentence itself is `ActionReason`'s and the marks are `MarkRow`'s.
- */
-export function hasReason(option: SegmentedOption): boolean {
-  return reasonText(option.disabledReason) !== null;
-}
+/** An off segment that says why: `aria-disabled` and reachable, never natively `disabled`. */
+type ReasonedOption = SegmentedOption & { disabledReason: TranslatedText };
 
 /** The off segments that say why — each one's sentence is drawn under the control. */
-export function reasonedOptions(options: SegmentedOption[]): SegmentedOption[] {
-  return options.filter((option) => option.disabled === true && hasReason(option));
+export function reasonedOptions(options: SegmentedOption[]): ReasonedOption[] {
+  return options.filter(
+    (option): option is ReasonedOption =>
+      option.disabled === true && option.disabledReason !== undefined,
+  );
 }
 
-/** Where the active thumb sits — the first segment when no option holds the value. */
 /** Whether an option holds the value: with none chosen yet, no thumb is drawn on any of them. */
 export function isChosen(options: SegmentedOption[], value: string): boolean {
   return options.some((option) => option.value === value);
 }
 
+/** Where the active thumb sits — the first segment when no option holds the value. */
 export function selectedIndex(options: SegmentedOption[], value: string): number {
   return Math.max(
     0,

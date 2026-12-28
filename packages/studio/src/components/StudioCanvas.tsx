@@ -48,7 +48,6 @@ import { StudioRoofMarks } from './StudioRoofMarks';
 import type { RoofMarksHandle } from './StudioRoofs';
 import { StudioSteelMarks } from './StudioSteelMarks';
 import { StudioSteelWalkHandles, walkTaps } from './StudioSteelWalkHandles';
-import { StudioToolName } from './StudioToolName';
 import { StudioToolRail } from './StudioToolRail';
 import { StudioWiringMarks } from './StudioWiringMarks';
 import { StudioScene } from './studio-scene-loading';
@@ -332,7 +331,6 @@ export function StudioCanvas({
           upright={phoneFoot}
           slot={footSlot.ref}
         />
-        <StudioToolName within={frame} />
       </div>
     </StudioFilePick>
   );

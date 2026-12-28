@@ -33,7 +33,8 @@ function swallowPress(down: PointerEvent) {
 
 /**
  * A press outside a part that is open (a platform adapter): it runs `onAway`. A press inside the
- * part is not away, nor one inside `keep` — the control that opened the part, which closes it
+ * part is not away, nor one in a list or a bubble that floats over the page (one of the part's own is
+ * drawn outside it), nor one inside `keep` — the control that opened the part, which closes it
  * itself. A press inside `closesOnly` runs `onAway` and does nothing else: it is aimed at no
  * control, so what lies under it (a roof, a day's path, the camera) must not answer it.
  */
@@ -57,6 +58,7 @@ export function usePressAway(
     const pressed = (event: PointerEvent) => {
       const at = event.target;
       if (!(at instanceof Element) || part.current?.contains(at)) return;
+      if (at.closest('.hg-float') !== null) return;
       if (keep !== undefined && at.closest(keep) !== null) return;
       if (closesOnly !== undefined && at.closest(closesOnly) !== null) swallowPress(event);
       awayNow.current(event);
