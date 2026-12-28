@@ -178,7 +178,7 @@ export interface NumberFieldProps {
    * The +/− buttons and the ArrowUp/ArrowDown nudge. Defaults to `!currency`: **`step` and stepper
    * buttons are a dimension's grammar**, and nobody arrives at a received payment by pressing + eleven
    * times. With them the figure sits centred between them; without, it starts at the left in
-   * `Input`'s sans face, an amount in the mono face, and the unit closes the field.
+   * `Input`'s face, and the unit closes the field.
    */
   steppers?: boolean;
   /**

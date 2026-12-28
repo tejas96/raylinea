@@ -129,6 +129,7 @@
 
 .hg-wiring-number-value {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-figure);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;

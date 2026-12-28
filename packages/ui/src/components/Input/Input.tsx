@@ -43,7 +43,6 @@ export function Input({
   success,
   helper,
   disabled = false,
-  mono = false,
   leading = null,
   trailing = null,
   commitOnBlur = false,
@@ -105,7 +104,6 @@ export function Input({
         <input
           ref={control}
           className="hg-input-control"
-          data-mono={mono ? 'true' : undefined}
           id={fieldId}
           type={TYPED_AS_TEXT.has(type) ? 'text' : type}
           // A number takes the decimal pad on a phone's browser:

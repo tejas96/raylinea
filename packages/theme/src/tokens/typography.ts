@@ -1,63 +1,75 @@
 /**
- * Three faces: Newsreader, an editorial serif, for page titles and hero figures; Geist for every
- * word of the interface; Geist Mono for phones, IDs and money in lists. Newsreader and Geist carry
- * no Devanagari, so each stack names the Noto face that matches its tone, and Hindi and Marathi
- * read as designed; Geist closes the display stack for the symbols the serif lacks (→, ≈). A browser falls back per character.
+ * Two faces: Geist for every title and hero figure, Inter for every other word and number. Neither
+ * carries Devanagari, so both stacks name Noto Sans Devanagari, and Hindi and Marathi read as
+ * designed. Each face closes the other's stack for the letters and symbols it lacks (Inter draws no
+ * → or ≥, Geist no Greek). A browser falls back per character.
  */
 export const FONT_STACKS = {
-  display: ['Newsreader', 'Noto Serif Devanagari', 'Geist', 'Georgia', 'serif'],
-  sans: ['Geist', 'Noto Sans Devanagari', '-apple-system', 'system-ui', 'sans-serif'],
-  mono: [
-    'Geist Mono',
-    'Noto Sans Devanagari',
-    'ui-monospace',
-    'SFMono-Regular',
-    'Menlo',
-    'monospace',
-  ],
+  display: ['Geist', 'Noto Sans Devanagari', 'Inter', 'system-ui', 'sans-serif'],
+  sans: ['Inter', 'Noto Sans Devanagari', 'Geist', 'system-ui', 'sans-serif'],
 } as const;
 
 export type FontStack = keyof typeof FONT_STACKS;
 
 /** The bundled faces: each a variable face, split by `unicodeRange` where the source is. */
 export const BUNDLED_FACES = [
+  { family: 'Geist', web: [{ file: 'Geist[wght].woff2' }] },
   {
-    family: 'Newsreader',
+    family: 'Inter',
     web: [
       {
-        file: 'Newsreader-latin[opsz,wght].woff2',
+        file: 'Inter-latin[wght].woff2',
         unicodeRange:
           'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD',
       },
       {
-        file: 'Newsreader-latin-ext[opsz,wght].woff2',
+        file: 'Inter-latin-ext[wght].woff2',
         unicodeRange:
-          'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+          'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF',
+      },
+      {
+        file: 'Inter-vietnamese[wght].woff2',
+        unicodeRange:
+          'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB',
+      },
+      {
+        file: 'Inter-greek[wght].woff2',
+        unicodeRange: 'U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF',
+      },
+      {
+        file: 'Inter-greek-ext[wght].woff2',
+        unicodeRange: 'U+1F00-1FFF',
+      },
+      {
+        file: 'Inter-cyrillic[wght].woff2',
+        unicodeRange: 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',
+      },
+      {
+        file: 'Inter-cyrillic-ext[wght].woff2',
+        unicodeRange: 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F',
       },
     ],
   },
   {
-    family: 'Noto Serif Devanagari',
-    web: [{ file: 'NotoSerifDevanagari[wght].woff' }],
-  },
-  { family: 'Geist', web: [{ file: 'Geist[wght].woff2' }] },
-  {
     family: 'Noto Sans Devanagari',
     web: [{ file: 'NotoSansDevanagari[wght].woff2' }],
-  },
-  {
-    family: 'Geist Mono',
-    web: [{ file: 'GeistMono[wght].woff2' }],
   },
 ] as const satisfies readonly {
   family: string;
   web: readonly { file: string; unicodeRange?: string }[];
 }[];
 
-export const WEIGHTS = { regular: 400, medium: 500, semibold: 600, bold: 700 } as const;
+/** `display` is a page title's and a hero figure's weight; a card's title takes `semibold`. */
+export const WEIGHTS = {
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  display: 500,
+} as const;
 
-/** The weights the display face sets: a title and a hero figure never go heavier. */
-export const DISPLAY_WEIGHTS = [400, 500] as const;
+/** The weights the display face sets: a title and a hero figure never go lighter or heavier. */
+export const DISPLAY_WEIGHTS = [500, 600] as const;
 
 export interface TypeRole {
   readonly size: number;
@@ -68,8 +80,8 @@ export interface TypeRole {
 
 /**
  * The type scale. `hero` is the one figure a screen is about; `display` the large page title;
- * `display-phone` the page title on a phone; `figure` a hero's secondary numbers; `label` a field's label; `card-head` a card's own title in the sans face; `cover` / `cover-wide` the title written on a cover picture,
- * phone and desktop; `card-title` a card's own serif heading on the customer's page. Line heights leave room for matras and conjuncts.
+ * `display-phone` the page title on a phone; `figure` a hero's secondary numbers; `label` a field's label; `card-head` a card's own title; `cover` / `cover-wide` the title written on a cover picture,
+ * phone and desktop; `card-title` a card's own heading on the customer's page. Line heights leave room for matras and conjuncts.
  */
 export const TYPE_ROLES = {
   hero: { size: 72, lineHeight: 76, tracking: -0.03 },

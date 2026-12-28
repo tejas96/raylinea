@@ -79,7 +79,7 @@ export function SitePinMap(props: SitePinMapProps) {
 }
 
 /**
- * Under the map: where the pin stands — its figure in mono, where the reader's language puts it —
+ * Under the map: where the pin stands — its figure where the reader's language puts it —
  * then how to move it, or that it was moved and the way back.
  */
 function PinLine(props: SitePinMapProps & { pin: string }) {
@@ -89,7 +89,7 @@ function PinLine(props: SitePinMapProps & { pin: string }) {
     <div className="hg-site-pin-line">
       <Text variant="field-helper" color="secondary">
         {pinRunsOf(words, pin).map((run) =>
-          run.mono ? (
+          run.figure ? (
             <span key={run.text} className="hg-site-pin-figure">
               {run.text}
             </span>

@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode, PointerEvent as ReactPointerEvent } from 'react';
 import { StatusChip } from '../StatusChip/StatusChip';
 import { OverlayClose } from './OverlayClose';
-import type { OverlayStatus, OverlaySubtitleFace } from './Sheet.types';
+import type { OverlayStatus } from './Sheet.types';
 
 interface SheetHeaderProps {
   /** The title's own mark, before the heading block; nothing is drawn for it when absent. */
@@ -23,7 +23,6 @@ interface SheetHeaderProps {
   showClose: boolean;
   status?: OverlayStatus;
   subtitle?: string;
-  subtitleFace: OverlaySubtitleFace;
   title?: string;
   titleId: string;
 }
@@ -42,7 +41,6 @@ export function SheetHeader({
   showClose,
   status,
   subtitle,
-  subtitleFace,
   title,
   titleId,
 }: SheetHeaderProps) {
@@ -77,11 +75,7 @@ export function SheetHeader({
               )}
             </div>
           )}
-          {subtitle === undefined ? null : (
-            <div className="hg-sheet-subtitle" data-face={subtitleFace}>
-              {subtitle}
-            </div>
-          )}
+          {subtitle === undefined ? null : <div className="hg-sheet-subtitle">{subtitle}</div>}
         </div>
       </Lead>
       {showClose ? (

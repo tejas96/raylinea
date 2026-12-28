@@ -3,12 +3,7 @@ import type { ReactNode } from 'react';
 import type { DetailPanelProps, DetailPanelSide } from '../DetailPanel/DetailPanel.types';
 import type { ModalProps } from '../Modal/Modal.types';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
-import type {
-  OverlayStatus,
-  OverlaySubtitleFace,
-  SheetProps,
-  SheetSize,
-} from '../Sheet/Sheet.types';
+import type { OverlayStatus, SheetProps, SheetSize } from '../Sheet/Sheet.types';
 import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
 
 /**
@@ -60,8 +55,6 @@ interface EditorSurfaceOwnProps extends OverlayCloseWords {
   status?: OverlayStatus;
   /** The line under the title — a decision's modal draws it as its description, so it is words. */
   subtitle?: TranslatedText;
-  /** The sheet's subtitle face; the panel always sets its subtitle in mono. */
-  subtitleFace?: OverlaySubtitleFace;
   overline?: TranslatedText;
   /**
    * The editor's content. A function child receives `{panel, layerWidth}` for content that has to

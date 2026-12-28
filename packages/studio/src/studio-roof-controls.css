@@ -174,7 +174,8 @@
   border: 0;
   /* The pill and the figures it had: the small box is the edge labels' alone. */
   border-radius: var(--r-pill);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   background: var(--action-primary);
   color: var(--text-inverse);
   font-size: var(--fs-body-sm);

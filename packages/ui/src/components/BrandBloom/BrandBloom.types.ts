@@ -1,10 +1,9 @@
 /**
- * Where the brand's light sits. `page` is the soft brand-colour glow along the top of a page — its
- * one owner is the `body` (`--glow-page`, theme `base.css`), so this draws nothing for it;
- * `centre` an art bloom behind a centred moment; `size` an art bloom behind a mark (an empty state, the no-connection sun); nothing set fills the
- * parent's box. It is atmosphere and never carries information; field mode turns it off.
+ * Where the brand's light sits: `centre` an art bloom behind a centred moment; `size` an art bloom
+ * behind a mark (an empty state, the no-connection sun); nothing set fills the parent's box. It is
+ * atmosphere and never carries information; field mode turns it off.
  */
-export type BloomPlacement = 'page' | 'centre';
+export type BloomPlacement = 'centre';
 
 export interface BrandBloomProps {
   placement?: BloomPlacement;

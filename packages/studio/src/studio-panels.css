@@ -76,6 +76,7 @@
 
 .hg-panels-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-card-title);
   line-height: 1.2;
   color: var(--text-primary);

@@ -30,8 +30,9 @@
 /* The sheet's own name: the document's heading role. */
 .hg-title-block-name {
   margin: 6px 0 0;
+  font-family: var(--font-display);
   font-size: var(--doc-fs-heading);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h2);
   line-height: 1.15;
   color: var(--text-primary);
@@ -98,7 +99,8 @@
 
 .hg-title-block-value {
   margin: 3px 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--doc-fs-small);
   color: var(--text-primary);
 }

@@ -98,11 +98,11 @@
   margin-bottom: 6px;
 }
 
-/* A sheet's title is the UI face at semibold, as a system sheet's is — the display face is the
-   page's large title, and over a list it read heavy. A functional sheet takes the compact size. */
+/* A sheet's title: the display face at a card title's weight. A functional sheet takes the compact
+   size. */
 .hg-sheet-title {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--hg-sheet-title);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h2);
@@ -118,10 +118,6 @@
   margin-top: var(--sp-0-5);
   font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
-}
-
-/* A number under the title — a phone — is set in the mono face. */
-.hg-sheet-subtitle[data-face="mono"] {
-  font-family: var(--font-mono);
 }

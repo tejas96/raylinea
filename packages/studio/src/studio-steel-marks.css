@@ -145,11 +145,7 @@
   }
 }
 
-/* A steel number's value in the sans face, its figures in step: the mono face spreads ′ and ″ away from
-   their figures and a long feet-and-inches value wraps its name on a phone (`M19`). The value and its
-   keyboard stand at the row's end, so the name keeps one line beside them. */
 .hg-steel-number .hg-sheet-number-value {
-  font-family: var(--font-sans);
   font-weight: var(--fw-semibold);
 }
 

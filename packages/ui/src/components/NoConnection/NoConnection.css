@@ -37,8 +37,9 @@
 
 .hg-no-connection-title {
   margin: var(--sp-4) 0 0;
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h1);
   color: var(--text-primary);
 }

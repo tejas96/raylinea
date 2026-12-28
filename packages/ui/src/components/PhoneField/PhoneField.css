@@ -35,7 +35,7 @@
    furniture — a +91 nobody can read is a number nobody can check. */
 .hg-phone-field-dial {
   flex-shrink: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-field-value);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
@@ -48,7 +48,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-field-value);
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);

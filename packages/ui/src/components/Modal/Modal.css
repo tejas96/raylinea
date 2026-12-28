@@ -105,9 +105,9 @@
 
 .hg-modal-title {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--hg-modal-title);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h2);
   color: var(--text-primary);
   line-height: 1.3;

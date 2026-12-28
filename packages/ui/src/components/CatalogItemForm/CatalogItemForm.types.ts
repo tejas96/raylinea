@@ -65,7 +65,7 @@ export interface CatalogItemFormField {
 
 /** Every word the sheet shows: `@raylinea/i18n`'s `catalogAddItemWords`. */
 export interface CatalogItemFormWords {
-  /** The caller's line over the title; a record id in it is the caller's to set in mono. */
+  /** The caller's line over the title. */
   readonly overline: TranslatedText;
   readonly title: TranslatedText;
   readonly spreadsheet: TranslatedText;

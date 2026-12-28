@@ -55,7 +55,7 @@
   background: var(--neutral-bg);
 }
 
-/* A note a customer reads: the room of a card and its serif title. */
+/* A note a customer reads: the room of a card and its larger title. */
 .hg-tinted-block[data-face="display"] {
   gap: var(--sp-2);
   padding: var(--sp-5);
@@ -64,7 +64,7 @@
 .hg-tinted-block-display {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   font-size: var(--fs-card-title);
   line-height: var(--lh-card-title);
   letter-spacing: var(--tr-card-title);

@@ -44,10 +44,10 @@ export function retryOf(
   return { retry: onRetry, label };
 }
 
-/** One stretch of a label: words, or a figure drawn in mono. */
+/** One stretch of a label: words, or a figure, its digits all one width. */
 export interface LabelRun {
   readonly text: string;
-  readonly mono: boolean;
+  readonly figure: boolean;
 }
 
 /** The label's runs, each `FIGURE_SLOT` filled with its figure in the order the words hold them. */
@@ -56,8 +56,8 @@ export function labelRunsOf(label: string, figures: readonly string[]): readonly
   return pieces.flatMap((words, index) => {
     const filled = index < pieces.length - 1 ? figures[index] : undefined;
     return [
-      ...(words === '' ? [] : [{ text: words, mono: false }]),
-      ...(filled === undefined ? [] : [{ text: filled, mono: true }]),
+      ...(words === '' ? [] : [{ text: words, figure: false }]),
+      ...(filled === undefined ? [] : [{ text: filled, figure: true }]),
     ];
   });
 }

@@ -27,7 +27,7 @@ export interface ChipProps {
    */
   active?: boolean;
   /**
-   * How many records the chip's filter holds — drawn in a small mono slot after the words. A `0`
+   * How many records the chip's filter holds — drawn in a small slot after the words. A `0`
    * chip stays, quiet: hiding it would hide that the kind exists. Spoken with the words.
    */
   count?: number;

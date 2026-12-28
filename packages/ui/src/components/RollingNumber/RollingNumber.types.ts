@@ -5,7 +5,7 @@ import type { TextColor, TextVariant } from '../../primitives/Text/Text.types';
  * 0–9 that slides to its digit, moved by transform only,
  * so nothing is set per frame. Grouping, currency and the face are the caller's: it formats the
  * figure with the product's formatters (lakh and crore, the tenant's currency) and names the type
- * role the figure is set in — a hero in Newsreader, a list figure in `mono`. Only ASCII digits
+ * role the figure is set in — a hero in the display face, a list figure in the text face. Only ASCII digits
  * roll; every other mark (₹, commas, %, a unit) stands still. Under reduced motion the figure is
  * simply there, and a screen reader hears the settled figure once.
  */

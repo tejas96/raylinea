@@ -18,9 +18,6 @@ export interface OverlayStatus {
   readonly tone: StatusTone;
 }
 
-/** The face of the line under the title: `mono` when it carries a number. */
-export type OverlaySubtitleFace = 'sans' | 'mono';
-
 interface SheetOwnProps extends OverlayCloseWords {
   open?: boolean;
   /** Called on backdrop click, Esc, Back, close button, and drag-past-threshold. */
@@ -30,10 +27,8 @@ interface SheetOwnProps extends OverlayCloseWords {
   title?: string;
   /** Drawn beside the title, on its line. */
   status?: OverlayStatus;
-  // biome-ignore lint/plugin/copy-prop-type: a fact as often as words — a phone set in mono
+  // biome-ignore lint/plugin/copy-prop-type: a fact as often as words — a phone
   subtitle?: string;
-  /** `sans` by default; `mono` for a number such as a phone. */
-  subtitleFace?: OverlaySubtitleFace;
   /**
    * Drawn before the heading block, the title's own mark — a role's disc. The same
    * slot as `DetailPanel`'s `leading`.

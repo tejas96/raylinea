@@ -147,7 +147,7 @@
   color: var(--warning-text);
 }
 
-/* The price change: figures in mono, one token each. */
+/* The price change: figures in step, one token each. */
 .hg-import-pair {
   display: inline-flex;
   align-items: baseline;
@@ -168,7 +168,7 @@
 }
 
 .hg-import-money {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

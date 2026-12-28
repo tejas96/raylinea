@@ -77,7 +77,7 @@
   flex-wrap: wrap;
   gap: 0 var(--sp-2);
   min-inline-size: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-medium);
   line-height: var(--lh-body-sm);

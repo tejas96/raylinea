@@ -7,7 +7,7 @@ import { TIER_LABEL } from './invoice-document';
  * The plans screen's words. Plan names are `TIER_LABEL`'s; the limits'
  * labels, the cycle and the sets are the pricing page's own (`PRICING`); the plan region's pairs
  * are Billing's (`BILLING_HOME`). A figure sits in a sentence as domain's `FIGURE_SLOT`, so the
- * reader's language places it and the screen draws it in mono.
+ * reader's language places it and the screen draws it with its digits in step.
  */
 
 type T = Translator['t'];

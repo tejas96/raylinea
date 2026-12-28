@@ -121,7 +121,6 @@ export function NumberFieldBox({
         id={id}
         className="hg-number-field-input"
         data-steppers={steppers}
-        data-currency={currency}
         inputMode={signed ? 'text' : 'decimal'}
         placeholder={plain ? EMPTY_PLAIN_FIGURE : undefined}
         value={draft.draft}

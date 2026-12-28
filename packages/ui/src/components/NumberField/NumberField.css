@@ -34,13 +34,6 @@
   height: 60px;
 }
 
-.hg-number-field-box[data-hero]
-  :is(.hg-number-field-input, .hg-number-field-input[data-currency="true"]) {
-  font: var(--fw-regular) var(--fs-card-title) / 1 var(--font-display);
-  font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: var(--tr-display);
-}
-
 /* With steppers the buttons own the horizontal padding, so the box gives it up. */
 .hg-number-field-box[data-steppers="true"] {
   padding: 0;
@@ -70,9 +63,11 @@
   text-align: center;
 }
 
-/* An amount is money, and money is mono wherever it is read. */
-.hg-number-field-input[data-currency="true"] {
-  font-family: var(--font-mono);
+/* The hero's figure, in the display face. */
+.hg-number-field-box[data-hero] .hg-number-field-input {
+  font: var(--fw-display) var(--fs-card-title) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: var(--tr-display);
 }
 
 .hg-number-field-step.hg-pressable {
@@ -84,10 +79,11 @@
 }
 
 /* A unit is part of the number, so it is load-bearing and never tertiary. */
-/* Money's currency symbol (`CurrencyMark`): mono and quiet, a hairline between it and the amount. */
+/* Money's currency symbol (`CurrencyMark`): quiet, a hairline between it and the amount. */
 .hg-number-field-currency {
   flex-shrink: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-body);
   color: var(--text-secondary);
   white-space: nowrap;

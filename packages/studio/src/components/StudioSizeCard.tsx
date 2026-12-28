@@ -187,7 +187,6 @@ export function StudioSizeCard({
             <Input
               label={words.sizePair}
               labelSpokenOnly
-              mono
               density="functional"
               value={pairText}
               focusRequest={1}

@@ -117,6 +117,7 @@
 .hg-bom-sums-foot dd {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-card-title);
   line-height: 1.2;
   color: var(--text-primary);
@@ -218,7 +219,7 @@
 .hg-bom-cost > [data-of="total"] > dd {
   font-family: var(--font-display);
   font-size: var(--fs-card-title);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   line-height: 1.2;
 }
 

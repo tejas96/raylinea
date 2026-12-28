@@ -74,7 +74,7 @@
 
 /* The value as it changes: one value with the label on the roof and the line. */
 .hg-length-box-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-body-lg);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;

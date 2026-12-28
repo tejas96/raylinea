@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import type { EmptySceneName } from '../EmptyScene/EmptyScene.types';
 import type { OverlayCloseWords } from '../Sheet/OverlayClose.types';
-import type { OverlayStatus, OverlaySubtitleFace } from '../Sheet/Sheet.types';
+import type { OverlayStatus } from '../Sheet/Sheet.types';
 import type { SurfaceRead } from '../UnavailableNote/UnavailableNote.types';
 
 export type DetailPanelSide = 'right' | 'left';
@@ -25,11 +25,9 @@ interface DetailPanelOwnProps extends OverlayCloseWords {
   title?: string;
   /** Drawn beside the title, on its line. */
   status?: OverlayStatus;
-  /** Rendered in Geist Mono — job IDs, coordinates, invoice numbers — unless `subtitleFace` is `sans`. */
+  /** The line under the title: words, or a job ID, coordinates, an invoice number. */
   // biome-ignore lint/plugin/copy-prop-type: a fact — a job id, coordinates, an invoice number — or words
   subtitle?: string;
-  /** `sans` for a subtitle of words (*Starts from version 7*), as `Sheet` takes it. Default `mono`. */
-  subtitleFace?: OverlaySubtitleFace;
   overline?: TranslatedText;
   /** Leading node in the header, usually an IconCircle or Avatar. */
   leading?: ReactNode;

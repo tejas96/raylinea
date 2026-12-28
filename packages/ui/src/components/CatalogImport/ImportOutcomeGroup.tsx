@@ -78,7 +78,7 @@ export function ImportOutcomeGroup(props: ImportOutcomeGroupProps) {
   );
 }
 
-/** The sample: each row's name with its price change in mono, kept to one line. */
+/** The sample: each row's name with its price change, kept to one line. */
 function Sample({
   items,
   more,
@@ -198,7 +198,7 @@ function OutcomeRow({
   );
 }
 
-/** The price before and after, in mono: *No price* where none was, *Unchanged* where none came. */
+/** The price before and after: *No price* where none was, *Unchanged* where none came. */
 function PricePair({ view, words }: { view: ImportListRowView; words: CatalogImportWords }) {
   return (
     <span className="hg-import-pair">

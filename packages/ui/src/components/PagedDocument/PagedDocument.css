@@ -61,6 +61,7 @@
 /* The running head names the document in the display face, as its cover does. */
 .hg-paged-document-head-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--doc-fs);
   color: var(--text-secondary);
   overflow: hidden;
@@ -107,7 +108,7 @@
 
 .hg-paged-document-foot-number {
   flex-shrink: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 

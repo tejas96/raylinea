@@ -177,7 +177,7 @@ function ReadFile(props: ImportFileStepProps) {
   );
 }
 
-/** The header row's cells as the file wrote them: file data, in mono, never translated. */
+/** The header row's cells as the file wrote them: file data, never translated. */
 function HeaderCells({
   cells,
   label,

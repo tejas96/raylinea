@@ -4,7 +4,7 @@
    knob.
 
    THE TRACK DECLARES --control-edge, and it has to be here rather than in field-mode.css. In field
-   mode an OFF track is #E9ECF0 on a #FFFFFF surface — 1.15:1, invisible in direct sun — and the
+   mode an OFF track is a grey close to its white surface, invisible in direct sun, and the
    blanket rule in the token layer cannot reach it: that rule keys on CONTROL semantics (button,
    [role="button"], [role="tab"]) and this track is a presentational <span>, because the real control
    is the visually hidden <input role="switch"> beside it. --control-edge is `none` in the base

@@ -121,7 +121,7 @@ function CodeTitle({ words, phone }: { words: DoorCodeStepWords; phone: string }
       <Text variant="body-sm" color="secondary">
         {words.sub}
       </Text>
-      <Text variant="mono" bold>
+      <Text variant="body-sm" bold>
         {format.phone(phone)}
       </Text>
       {words.links === null ? null : (

@@ -14,7 +14,7 @@ interface WebOtpInputProps extends OtpInputProps {
 }
 
 /**
- * OtpInput — the login/verification code field. Mono digits in separate 48px boxes,
+ * OtpInput — the login/verification code field. Digits in separate 48px boxes,
  * auto-advance, backspace steps back, arrow keys move, and pasting the whole code fills every
  * box (the path a rep actually uses when the SMS is on the same phone).
  */

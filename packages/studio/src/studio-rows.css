@@ -89,7 +89,8 @@
   border-radius: var(--r-pill);
   background: var(--scene-mark);
   color: var(--scene-shade);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-caption);
   line-height: 1.4;
   white-space: nowrap;

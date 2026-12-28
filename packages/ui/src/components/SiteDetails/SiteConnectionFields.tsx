@@ -75,7 +75,6 @@ export function SiteConnectionFields({
       />
       <Input
         label={words.load}
-        mono
         value={form.sanctionedLoad}
         maxLength={SITE_LOAD_MAX_LENGTH}
         trailing={

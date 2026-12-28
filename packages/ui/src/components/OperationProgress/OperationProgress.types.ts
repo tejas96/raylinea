@@ -66,7 +66,7 @@ export interface OperationProgressProps {
    * `aria-valuenow`. A bar with an invented number on it is a claim.
    */
   value?: number | null;
-  /** "142 of 400 rows" — the row-by-row import. Printed in mono, under the rail. */
+  /** "142 of 400 rows" — the row-by-row import. Printed under the rail. */
   count?: OperationCount | null;
   /** What the count counts — *rows*. */
   unit?: TranslatedText;

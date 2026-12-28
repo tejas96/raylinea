@@ -129,14 +129,14 @@ export function Button({
   );
 }
 
-/** The words, or the words with each figure in mono; the button's name carries the whole line. */
+/** The words, or the words with each figure's digits in step; the button's name carries the whole line. */
 function Label({ label, figures }: { label: string; figures: readonly string[] | undefined }) {
   if (figures === undefined) return label;
   return (
     <span aria-hidden="true">
       {labelRunsOf(label, figures).map((run, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: runs are positional slices of one label
-        <span key={index} className={run.mono ? 'hg-button-figure' : undefined}>
+        <span key={index} className={run.figure ? 'hg-button-figure' : undefined}>
           {run.text}
         </span>
       ))}

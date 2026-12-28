@@ -10,7 +10,7 @@ import { PROPOSAL_LIMITS } from './vocabulary';
  * It measures by characters, not by drawing, so the phone, the web and the print page — which
  * cannot all measure a drawn line — agree on the same pages. The measures below are the terms
  * page's room on the 794 × 1123 sheet at 16 px over a 1.6 line, each set a little short of what
- * the page holds (Geist sets about 88 Latin or 100 Devanagari code units to the 666 px line, and
+ * the page holds (about 85 Inter or 100 Devanagari code units to the 666 px line, and
  * the body has 809 px under a one-line title), so a page planned here is never fuller than its
  * sheet. Raising one lets a planned page run past its foot.
  */

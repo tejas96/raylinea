@@ -1,4 +1,4 @@
-/* OtpInput — the login / verification code field. Separate boxes, mono digits, large enough to
+/* OtpInput — the login / verification code field. Separate boxes, digits large enough to
    hit with a thumb on a roof. 48x56 is the drawn size; 44 is the floor the target may never
    cross (Pressable's law, applied here to a text box that cannot BE a Pressable). */
 
@@ -31,7 +31,7 @@
   text-align: center;
   outline: none;
   /* The well, its radius and its rings are the FieldBox primitive's. */
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-h2);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
