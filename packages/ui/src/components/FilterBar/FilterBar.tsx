@@ -10,10 +10,9 @@ interface WebFiltersButtonProps extends FiltersButtonProps {
 }
 
 /**
- * The filter circle that opens the filter body — `FilterPanel`, **at every width**, beside the
- * search pill (`SearchField`'s `onFilterClick` draws it). 50 across, the primary fill
- * (pressed darker), radius `--r-field`, white sliders; the active count rides its top-right
- * corner. Not a phone affordance: on desktop the same body opens as a side panel, because a
+ * The button that opens the filter body — `FilterPanel`, **at every width**, beside the
+ * search field (`SearchField`'s `onFilterClick` draws it) and shaped as it. The primary fill
+ * (pressed darker), white sliders; the active count rides its top-right corner. Not a phone affordance: on desktop the same body opens as a side panel, because a
  * six-dimension set has no room in a toolbar row at either size.
  */
 export function FiltersButton({

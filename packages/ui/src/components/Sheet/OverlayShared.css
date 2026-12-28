@@ -1,37 +1,37 @@
-/* The Sheet family's shared chrome — the 44×44 close, the footer action row and the two state
+/* The Sheet family's shared chrome — the close, the footer action row and the two state
    bodies (`empty` and `error`). Imported once from Sheet.css; Modal and DetailPanel render the
    same classes rather than owning three copies of them. */
 
-/* ── the 44×44 dismissal ───────────────────────────────────────────────────── */
+/* ── the dismissal ─────────────────────────────────────────────────────────── */
 
 .hg-overlay-close {
-  width: 44px;
-  height: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   transition: background var(--dur-standard) var(--ease-standard);
 }
 
-/* The negative pulls keep the 44px target from growing the header. No spacing token is negative,
-   so these mirror the reference's own -8/-10 and -10/-12. */
+/* The pulls keep the press target from growing the header: it is centred on the title's first line,
+   and its glyph ends where the panel's padding does. */
 .hg-overlay-close[data-offset="sheet"] {
-  margin-top: -8px;
-  margin-right: -10px;
+  margin-top: calc((var(--lh-h2) - var(--touch-min)) / 2);
+  margin-right: calc((var(--sp-6) - var(--touch-min)) / 2);
 }
 
 .hg-overlay-close[data-offset="handle"] {
-  margin-right: -10px;
+  margin-right: calc((var(--sp-6) - var(--touch-min)) / 2);
 }
 
 .hg-overlay-close[data-offset="modal"] {
-  margin-top: -10px;
-  margin-right: -12px;
+  margin-top: calc((var(--lh-h3) - var(--touch-min)) / 2);
+  margin-right: calc((var(--sp-5) - var(--touch-min)) / 2);
 }
 
 .hg-overlay-close:hover {
@@ -57,7 +57,7 @@
   gap: var(--sp-2);
 }
 
-/* Nothing here clips: a primary's glow and a focus ring reach past the pill, and clipping cut them
+/* Nothing here clips: a focus ring reaches past the button, and clipping cut them
    into a box under it. A long label wraps inside its full-width button instead (`Button.css`). */
 .hg-sheet-actions-slot {
   flex: 1 1 0;
@@ -79,7 +79,7 @@
   gap: var(--sp-2);
 }
 
-/* 28 and 48 are the reference's own state paddings; the 4px scale carries neither. */
+/* 28 has no step on the spacing scale. */
 .hg-overlay-state[data-variant="sheet"] {
   padding: 28px var(--sp-2) var(--sp-6);
 }
@@ -93,7 +93,7 @@
 .hg-overlay-state-mark {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--r-control);
   display: grid;
   place-items: center;
   background: var(--warning-bg);
@@ -103,7 +103,7 @@
 
 .hg-overlay-state-title {
   font-family: var(--font-display);
-  font-size: var(--fs-card-head);
+  font-size: var(--fs-h3);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h4);
   color: var(--text-primary);

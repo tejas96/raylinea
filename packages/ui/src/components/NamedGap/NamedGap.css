@@ -4,7 +4,7 @@
    contrast law never carries a word a user must read. The hollow ring is the second, non-colour
    channel: it says "a value belongs here and is missing" without being a dash.
 
-   The 6/7/9px ring and gap values have no step on the 4px spacing scale — they are the design
+   The 7/9px ring and gap values have no step on the 4px spacing scale — they are the design
    system's own sub-step sizing for a mark that must not outweigh the sentence beside it. */
 
 .hg-named-gap {
@@ -78,12 +78,12 @@
 }
 
 /* The act that fills the gap. Never required — the rule forbids inventing the value, not asking
-   for it. The negative margin pulls the 44px target back flush with the sentence. */
+   for it. The negative margin pulls the press target back flush with the sentence. */
 .hg-named-gap-fill {
   min-width: 0;
   padding: 0 10px;
   margin: 0 -10px;
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-medium);

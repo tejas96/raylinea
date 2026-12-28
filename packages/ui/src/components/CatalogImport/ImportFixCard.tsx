@@ -14,7 +14,7 @@ import { useFocusOnMount } from './use-focus-on-mount';
 
 /**
  * One row that needs the person (m17-c): the row and what it matched, what is wrong asked as a
- * question, its fix in place, and *Leave out* last — a red raised pill. The act is domain's.
+ * question, its fix in place, and *Leave out* last — a red button. The act is domain's.
  */
 export function ImportFixCard({
   card,

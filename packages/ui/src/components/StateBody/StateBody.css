@@ -1,6 +1,6 @@
 /* StateBody — the one body a frame draws for its read's states, and the centred region form. */
 
-/* ── the region form: a mark in a tinted disc, a title, a sentence and one act, centred ── */
+/* ── the region form: a mark in a tinted tile, a title, a sentence and one act, centred ── */
 
 .hg-state-region {
   display: flex;
@@ -19,7 +19,7 @@
   width: var(--sp-12);
   height: var(--sp-12);
   margin-bottom: var(--sp-1);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
 }
 
 /* Its tint and ink are `hg-tone`'s; a neutral mark is the quiet tertiary ink. */

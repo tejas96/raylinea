@@ -36,11 +36,10 @@ function unreachable(options: SegmentedOption[]) {
 }
 
 /**
- * Pill segmented control on a sunken track; the active accent wash springs between segments.
+ * Segmented control on a sunken track; the raised thumb springs between segments.
  *
- * THE SEGMENT IS A 44px TARGET AROUND THE 32px PILL — the button is 44 tall and the extra 12px
- * is taken back as negative margin, so the control still renders 40px tall and the sliding
- * indicator is untouched.
+ * THE SEGMENT IS A PRESS TARGET AROUND THE THUMB — the track's inset is taken back as negative
+ * margin, so the control is one press tall and the sliding thumb is untouched.
  *
  * A NAMED OR ERRORED CONTROL IS A FIELD, so it is a real `radiogroup` of `radio`s: one tab
  * stop, arrow keys move the selection, `aria-checked` on each. `aria-invalid` is not supported

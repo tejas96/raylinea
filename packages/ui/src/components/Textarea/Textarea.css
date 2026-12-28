@@ -8,24 +8,20 @@
   font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-1-5);
 }
 
 .hg-textarea-input {
   width: 100%;
   box-sizing: border-box;
   resize: vertical;
-  min-height: 88px;
-  padding: var(--sp-3) var(--sp-4);
+  min-height: 80px;
+  padding: var(--sp-2) var(--sp-3);
   outline: none;
   font-family: var(--font-sans);
   font-size: var(--fs-field-value);
   line-height: var(--lh-body);
   color: var(--text-primary);
-}
-
-.hg-textarea-input[data-density="functional"] {
-  padding: 10px var(--sp-3);
 }
 
 /* Attribution sits UNDER the field and ABOVE helper/error, so a validation message appearing

@@ -10,7 +10,7 @@
   control is the card colour; inside a card or tile it is `--fill`. A surface that holds controls
   joins `Ground.css`'s list. **A tile is
   drawn only by `Ground`**, in one of two kinds: a data or list tile (a record, a row, a settings
-  list, a data card) is **solid** — the card colour, a hairline, no shadow and no lift; a summary
+  list, a data card) is **solid** — the card colour, a hairline, the faintest shadow and no lift; a summary
   tile (a figure, a meter, a dashboard block, a choice) is **glass**. Its class joins the kind's list
   in `Ground.css`; a `Card` says its kind by `tile`. A tile keeps only its radius,
   padding and ring states, and nothing on it lifts under the pointer. A page's large title is `LargeTitle`; a moment
@@ -22,7 +22,12 @@
   `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
   control's undrawn words on hover and focus are `hg-tip` with `data-tip` (`primitives/Tip`); a share
   of a whole round a centre is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
-  screen role (`TYPE_ROLES`), the nearest one that does the same job. A dot, a line's end or a thumb is `r-pill`.
+  screen role (`TYPE_ROLES`), the nearest one that does the same job.
+- **A size and a corner are the theme's** (`LAYOUT`, `RADIUS`): a control's height is `control-h-*` and
+  its corner `r-control`, a row inside a control or a menu `r-md`, a card or a menu `r-card`, a sheet
+  or a dialog `r-panel`; a badge is `r-sm`. Round (`r-pill`) is only a filter chip, a count, an avatar,
+  a dot, a line's end and a thumb. A press takes at least `touch-min`, which grows under a finger
+  (`LAYOUT_TOUCH`), so an offset round a press is a `calc` from it, never a number.
 - **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` only binds a pack
   to domain's maths; it implements nothing.
 - **Navigation chrome is drawn here; routing is not.** No router import: a component takes its
@@ -55,8 +60,8 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 - **An icon is Lucide's, drawn only by name with `ShellGlyph`**: `SHELL_GLYPHS`
   (`AppShell/ShellGlyph.icons.ts`) maps each name to a Lucide icon, one name per meaning, reused
   before a new one joins; the two Lucide lacks (`alert`'s bare mark, `inverter`) are drawn there in
-  its style. Size is a `ShellGlyphSize` step (12 · 14 · 16 · 18 · 20 · 24 · 32, OneOhm's web
-  steps; 18, `nav`, is the sidebar row's), the stroke Lucide's 2 at every size; colour is `tone`,
+  its style. Size is a `ShellGlyphSize` step (12 · 14 · 16 · 18 · 20 · 24 · 32; 18, `nav`,
+  is the side menu row's), the stroke Lucide's 2 at every size; colour is `tone`,
   `current` (the holder's) or a chosen `ink`.
 - **No English lives here**: every copy prop takes `TranslatedText` with no default,
   and words a component says itself — a counter, an announcement, an error line — arrive as a

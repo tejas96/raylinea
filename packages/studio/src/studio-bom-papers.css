@@ -55,7 +55,7 @@
   gap: var(--sp-2);
   min-block-size: calc(var(--touch-min) + var(--sp-1));
   padding-inline: var(--sp-2);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--fill);
   color: var(--text-primary);
   font-size: var(--fs-body-sm);

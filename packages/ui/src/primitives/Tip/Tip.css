@@ -18,7 +18,7 @@
   left: 50%;
   translate: -50% 0;
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   background: var(--ink);
   color: var(--on-ink);
   font-family: var(--font-sans);

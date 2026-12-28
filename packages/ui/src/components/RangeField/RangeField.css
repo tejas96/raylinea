@@ -12,7 +12,7 @@
 }
 
 .hg-range-label {
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
 }
@@ -99,12 +99,11 @@
   -webkit-appearance: none;
   appearance: none;
   pointer-events: auto;
-  /* 44px TARGET, 22px DISC — the drag target must meet the 44px floor, but the
-     design system draws a 22px thumb. The box is 44px and the paint is a gradient disc, so
-     the target grows without the thumb looking bigger. */
-  width: 44px;
-  height: 44px;
-  margin-top: -19px;
+  /* PRESS TARGET, 22px DISC — the box is the least room a press takes and the paint is a 22px
+     gradient disc, so the target grows without the thumb looking bigger. */
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin-top: calc((6px - var(--touch-min)) / 2);
   border: none;
   border-radius: 50%;
   background: radial-gradient(
@@ -119,9 +118,9 @@
 
 .hg-range-input::-moz-range-thumb {
   pointer-events: auto;
-  /* Firefox half of the 44px-target / 22px-disc pair above. */
-  width: 44px;
-  height: 44px;
+  /* Firefox half of the press target / 22px-disc pair above. */
+  width: var(--touch-min);
+  height: var(--touch-min);
   border: none;
   border-radius: 50%;
   background: radial-gradient(
@@ -171,7 +170,7 @@
 }
 
 .hg-range-dash {
-  height: 44px;
+  height: var(--touch-min);
   display: grid;
   place-items: center;
   color: var(--text-tertiary);
@@ -197,12 +196,12 @@
   display: flex;
   align-items: center;
   gap: var(--sp-1);
-  height: 44px;
+  height: var(--touch-min);
   padding: 0 var(--sp-3);
   /* The well, its functional radius and its rings are the FieldBox primitive's. */
 }
 
-/* Stretched, so the tap lands anywhere in the 44px box — it measured 145x18 before. */
+/* Stretched, so a tap anywhere in the box lands in the input. */
 .hg-range-end-input {
   flex: 1;
   min-width: 0;

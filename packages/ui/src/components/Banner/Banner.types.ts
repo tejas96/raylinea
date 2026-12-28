@@ -67,7 +67,7 @@ interface BannerOwnProps {
   icon?: ReactNode;
   /**
    * Below this much of the banner's **own** width (never the viewport), the action drops to its own
-   * line under the body — its 44px target kept — so the copy keeps the whole width. Default 400: a
+   * line under the body — its press target kept — so the copy keeps the whole width. Default 400: a
    * phone-width banner (343 inside 375) falls below it, a 600px strip does not. A pill ignores it.
    */
   actionBelow?: number;

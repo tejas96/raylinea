@@ -212,8 +212,8 @@
   block-size: var(--studio-tool);
 }
 
-/* Every round control in the studio takes the studio's own size: smaller on a phone, so the roof
-   keeps the screen. A circle drawn under the touch floor keeps a 44 px target round it. */
+/* Every icon button in the studio takes the studio's own size: smaller on a phone, so the roof
+   keeps the screen. One drawn under the press floor keeps a press target round it. */
 .hg-studio .hg-icon-button {
   position: relative;
   inline-size: var(--studio-tool);
@@ -223,7 +223,7 @@
   min-height: 0;
 }
 
-/* A worded button stands as high as the round tools beside it, or as tall as a part asks for its own
+/* A worded button stands as high as the tools beside it, or as tall as a part asks for its own
    acts (`--hg-studio-act`, a whole finger on a phone's Structure foot), with no rule to out-weigh. */
 .hg-studio .hg-button:is([data-size="sm"], [data-size="md"]) {
   position: relative;

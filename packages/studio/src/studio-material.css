@@ -18,7 +18,7 @@
   min-block-size: var(--sp-20);
   padding: var(--sp-2) var(--sp-1);
   box-sizing: border-box;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--hg-control-fill);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
   color: var(--text-primary);

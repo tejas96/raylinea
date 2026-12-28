@@ -47,7 +47,7 @@ export interface MapContentProps {
 
 /**
  * Everything the surface draws when it is not blocked, in stacking order: tiles, vectors,
- * markers, the placement layer (z 1), the pin and pill (z 2), the controls, and the overlay
+ * markers, the placement layer (z 1), the pin and hint (z 2), the controls, and the overlay
  * (z 3) — which is above the placement layer because it carries the button that consumes the
  * pending pin.
  */
@@ -81,7 +81,7 @@ export function MapContent(props: MapContentProps) {
         />
       )}
 
-      {/* The pill is the pointer reading and stays on touch too — nothing is taken away. */}
+      {/* The hint is the pointer reading and stays on touch too — nothing is taken away. */}
       {place.pill === null ? null : (
         <div className="hg-map-surface-pill" data-overlay={hasOverlay ? 'true' : undefined}>
           {place.pill}

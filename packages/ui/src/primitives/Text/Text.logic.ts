@@ -99,7 +99,7 @@ export function scriptFloorFor(
 
 /**
  * A field's three parts take the design system's field sizes (`--fs-field-*`) on the line box of
- * the role each stands in for — the label OneOhm's label line, the value a body line, the helper a caption.
+ * the role each stands in for — the label a label line, the value a body line, the helper a caption.
  */
 const FIELD_ROLES = {
   'field-label': {
@@ -126,7 +126,6 @@ export function roleOf(variant: TextVariant): { fontSize: number; lineHeight?: n
   if (variant === 'field-label' || variant === 'field-value' || variant === 'field-helper') {
     return FIELD_ROLES[variant];
   }
-  if (variant === 'hero') return theme.type.roles['hero-phone'];
   if (variant === 'overline') {
     const { fontSize } = theme.type.roles.overline;
     return { fontSize, lineHeight: onBodyLeading(fontSize) };

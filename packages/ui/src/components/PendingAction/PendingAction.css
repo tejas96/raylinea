@@ -17,7 +17,7 @@
   gap: var(--sp-2);
   font-family: var(--font-sans);
   font-size: var(--hg-pending-action-size, var(--fs-caption));
-  line-height: var(--lh-table);
+  line-height: var(--lh-body-sm);
   letter-spacing: normal;
   text-transform: none;
   color: var(--text-secondary);

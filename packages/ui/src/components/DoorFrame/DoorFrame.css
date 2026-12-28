@@ -65,9 +65,9 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
-  margin-top: calc(var(--r-sheet-top) * -1);
+  margin-top: calc(var(--r-panel) * -1);
   padding: var(--sp-2) var(--screen-pad-mobile) 0;
-  border-radius: var(--r-sheet-top) var(--r-sheet-top) 0 0;
+  border-radius: var(--r-panel) var(--r-panel) 0 0;
   border-top: 1px solid color-mix(in srgb, var(--hg-ground) 70%, transparent);
   background: color-mix(in srgb, var(--hg-ground) 94%, transparent);
   box-shadow: var(--e4);
@@ -184,7 +184,7 @@
     min-height: 0;
     max-height: none;
     overflow: hidden;
-    border-radius: var(--r-2xl);
+    border-radius: var(--r-panel);
     box-shadow: var(--e3);
   }
 
@@ -206,9 +206,9 @@
   }
 
   .hg-door-story > :first-child {
-    font-size: var(--fs-hero-phone);
-    line-height: var(--lh-hero-phone);
-    letter-spacing: var(--tr-hero-phone);
+    font-size: var(--fs-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: var(--tr-hero);
   }
 
   .hg-door-header {

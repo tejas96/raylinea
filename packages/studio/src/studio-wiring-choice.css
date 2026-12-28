@@ -7,7 +7,7 @@
   gap: var(--sp-3);
   min-block-size: calc(var(--sp-12) + var(--sp-1));
   padding-inline: var(--sp-4) var(--sp-3);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   background: var(--fill);
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
   inline-size: 100%;
   block-size: calc(var(--sp-12) + var(--sp-1));
   margin: 0;
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   background: var(--fill);
 }
 

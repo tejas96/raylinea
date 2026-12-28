@@ -39,7 +39,7 @@
   white-space: nowrap;
 }
 
-/* The one action attribution ever carries. It is a Pressable, so the 44px floor is the
+/* The one action attribution ever carries. It is a Pressable, so the press floor is the
    primitive's; only the words' treatment and the optical outdent are here. */
 .hg-pressable.hg-value-source-action {
   margin-inline: 0 calc(var(--sp-2) * -1);

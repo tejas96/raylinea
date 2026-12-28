@@ -28,7 +28,7 @@
   align-items: center;
   block-size: var(--studio-tag-h);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   white-space: nowrap;
@@ -72,7 +72,7 @@
   transform: rotate(90deg);
 }
 
-/* Its 44 px target round it. */
+/* Its press target round it. */
 .hg-lidar-wipe-grip::before {
   content: "";
   position: absolute;

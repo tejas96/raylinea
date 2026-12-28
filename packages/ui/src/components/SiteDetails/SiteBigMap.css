@@ -37,7 +37,7 @@
 .hg-site-bigmap-tip {
   min-width: 0;
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e2);
@@ -55,7 +55,7 @@
   max-width: 560px;
   margin: 0 auto calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
   padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e4);

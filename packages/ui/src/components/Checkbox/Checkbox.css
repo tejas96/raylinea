@@ -1,14 +1,15 @@
-/* Checkbox — 20px box, 6px radius. Unchecked = the control fill inside the quiet mark's edge;
-   checked = accent fill + a white tick; disabled = Ground's disabled fill. The visible box is 20px
-   and the TARGET is 44: two rectangles, the FilterBar rule. The <label> is the hit box, because the real control is the visually hidden input. */
+/* Checkbox — a 20px box with a small corner. Unchecked = the control fill inside the quiet mark's edge;
+   checked = accent fill + a white tick; disabled = Ground's disabled fill. The visible box is
+   smaller than its TARGET: two rectangles, the FilterBar rule. The <label> is the hit box, because the
+   real control is the visually hidden input. */
 
 .hg-checkbox {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
   gap: var(--sp-2);
   cursor: pointer;
 }
@@ -25,7 +26,7 @@
 .hg-checkbox-box {
   width: var(--sp-5);
   height: var(--sp-5);
-  border-radius: var(--rf-sm);
+  border-radius: var(--r-xs);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -54,7 +55,7 @@
 
 /* The real control: visually hidden, still focusable, still the thing the label points at. */
 .hg-checkbox-input {
-  /* The input fills the whole 44 target: a 0-size input is "not visible", so a screen reader's
+  /* The input fills the whole press target: a 0-size input is "not visible", so a screen reader's
      touch and a test's click on the control itself never land on it. */
   position: absolute;
   inset: 0;

@@ -15,7 +15,7 @@ const TENTHS = 10;
  * 4, 5, 8–10, 13): the studio's short sheet at the foot — the roof sheet's own, so nothing is new
  * to learn — with the photo's offset and the 10 cm cross, Compare, and Back to automatic, Match a
  * corner and Done. The lines never move; the photo moves under them. On a phone it spans the foot,
- * every control 44 px, Back to automatic beside the line.
+ * every control a press tall, Back to automatic beside the line.
  */
 export function StudioLineUpSheet({
   lineUp,

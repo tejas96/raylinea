@@ -1,2 +1,2 @@
-export { IconCircle } from './Card';
+export { IconTile } from './Card';
 export * from './Card.types';

@@ -1,4 +1,4 @@
-/* Switch — 52x32 track, 24px thumb, spring easing. The track is the control, so it takes the
+/* Switch — 48x28 track, 20px thumb, spring easing. The track is the control, so it takes the
    control fill (the well on the page, white in a tile) -> --accent; the thumb is the opposite of
    the track, the ground, and white on the accent. Disabled: the disabled fill, and a --text-disabled
    knob.
@@ -14,7 +14,7 @@
 .hg-switch {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--touch-min);
   gap: var(--sp-3);
   cursor: pointer;
 }
@@ -24,8 +24,8 @@
 }
 
 .hg-switch-track {
-  width: 52px;
-  height: 32px;
+  width: var(--sp-12);
+  height: var(--chip-h);
   border-radius: var(--r-pill);
   flex-shrink: 0;
   position: relative;
@@ -71,8 +71,8 @@
   position: absolute;
   top: var(--sp-1);
   left: var(--sp-1);
-  width: 24px;
-  height: 24px;
+  width: var(--sp-5);
+  height: var(--sp-5);
   border-radius: var(--r-pill);
   /* The opposite of the track that holds it: white on the page's grey track, the tile's grey on
      a tile's white one. */
@@ -90,7 +90,7 @@
 
 /* It travels by transform, never `left`: a moved edge lays the row out again on every frame. */
 .hg-switch[data-checked="true"] .hg-switch-thumb {
-  transform: translateX(calc(var(--sp-6) - var(--sp-1)));
+  transform: translateX(var(--sp-5));
 }
 
 /* White on the accent — which a disabled track never shows. */
@@ -150,7 +150,7 @@
 }
 
 /* THE TRACK AT THE ROW'S END: the words lead and take the rest of the width. The track keeps its
-   52px (`flex-shrink: 0` above), so a long translation wraps the words and never squeezes it. */
+   width (`flex-shrink: 0` above), so a long translation wraps the words and never squeezes it. */
 .hg-switch[data-toggle-at="end"] {
   display: flex;
   flex-direction: row-reverse;

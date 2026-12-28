@@ -19,7 +19,7 @@ interface ImportHeadProps {
 }
 
 /**
- * The 375 sheet's head: the round close, the title with the location line under it — which opens
+ * The 375 sheet's head: the close, the title with the location line under it — which opens
  * the step list — *Back* from step 2, and the thin four-part step bar.
  */
 export function ImportHead({

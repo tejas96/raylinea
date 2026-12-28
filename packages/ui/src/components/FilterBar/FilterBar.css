@@ -1,32 +1,23 @@
 /* FilterBar — the list-screen filtering vocabulary: scope toggle, kind and stage chips, facet
-   chips, sort pills, the filter circle. The same parts on 375 and 1440; only the arrangement
+   chips, sort options, the filter button. The same parts at every width; only the arrangement
    changes.
 
-   THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES.
-   The BUTTON is 44 and the pill drawn inside it may be shorter:
+   THE TOUCH TARGET AND THE VISIBLE PILL ARE TWO DIFFERENT RECTANGLES: the button is at least a press
+   (`touch-min`) and the pill drawn inside it may be shorter. The gap is transparent padding
+   belonging to the target, expressed here once rather than left to twenty screens to remember. The
+   scope toggle is the segmented control and a chip is `Chip`. */
 
-       .hg-filter-target   min-height/width 44        ← the target
-         .hg-filter-pill   height 40 / 32             ← what you see: scope / sort
-         .hg-chip          height 32                  ← a kind, stage or facet chip: `Chip`'s `filter`
-
-   The gap is transparent padding belonging to the target, expressed here once rather than left
-   to twenty screens to remember. The filter circle is 50 across. The look is OneOhm's: the scope
-   toggle is its segmented control (a sunken track, a white raised thumb), a chip is `Chip`, a sort
-   option a radius-12 control. The 18px option glyph, the
-   circle and its 20px badge are the design system's own and sit off the token scales. Never set a
-   scope or sort pill above the touch floor — the button would grow. */
-
-/* The filter circle: the primary fill, white sliders, round as the search pill beside it. */
+/* The filter button: the primary fill, white sliders, the shape of the search field beside it. */
 .hg-filters-button {
   position: relative;
-  width: 50px;
-  height: 50px;
+  width: var(--control-h-md);
+  height: var(--control-h-md);
   flex-shrink: 0;
   display: grid;
   place-items: center;
   padding: 0;
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   background: var(--action-primary);
   color: var(--text-inverse);
   cursor: pointer;
@@ -42,7 +33,7 @@
   outline-offset: 2px;
 }
 
-/* The active count sits on the circle's top-right edge, ringed in what holds the circle so it
+/* The active count sits on the button's top-right corner, ringed in what holds the button so it
    reads as lifted off it on any ground. */
 .hg-filters-badge {
   position: absolute;

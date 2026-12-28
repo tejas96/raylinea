@@ -2,7 +2,7 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import type { OverlayCloseProps } from './OverlayClose.types';
 
 /**
- * The 44×44 dismissal shared by Sheet, Modal and DetailPanel. Under a handle
+ * The dismissal shared by Sheet, Modal and DetailPanel. Under a handle
  * `handle` pulls only sideways. Hover is a background tint only, so
  * nothing about the control is hover-only: the glyph, the target and the name are always present.
  */

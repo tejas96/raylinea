@@ -69,7 +69,7 @@ interface PendingActionLeaving {
 
 /** A returned line the reader may only try again. */
 interface PendingActionRetried extends PendingActionLeaving {
-  /** A 44px retry on a returned act. The act is the caller's to re-fire, not the row's. */
+  /** A retry on a returned act. The act is the caller's to re-fire, not the row's. */
   onRetry: () => void;
   onDismiss?: undefined;
   dismissLabel?: undefined;
@@ -80,7 +80,7 @@ interface PendingActionRetried extends PendingActionLeaving {
  * pass it — and may try again.
  */
 interface PendingActionClearable extends PendingActionLeaving {
-  /** A 44px retry on a returned act. The act is the caller's to re-fire, not the row's. */
+  /** A retry on a returned act. The act is the caller's to re-fire, not the row's. */
   onRetry?: () => void;
   /** Clears the returned line. */
   onDismiss: () => void;

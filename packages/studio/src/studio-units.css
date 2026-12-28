@@ -1,23 +1,23 @@
-/* Metres or feet in the head's end (`StudioUnitsSwitch`): a small pill, each half a whole tap
+/* Metres or feet in the head's end (`StudioUnitsSwitch`): a small switch, each half a whole tap
    wide, a step clear of the steps. Scoped under `.hg-studio`, so it wins over the studio's own segment
    size (`studio-lidar.css`) whatever the import order. */
 .hg-studio-units {
   --hg-units-size: var(--studio-tool);
-  /* The control is a block: inline, its holder stood a line taller and the pill sat low. */
+  /* The control is a block: inline, its holder stood a line taller and the switch sat low. */
   display: flex;
-  /* Clear of the steps' own targets, which reach past their round marks. */
+  /* Clear of the steps' own targets, which reach past their buttons. */
   margin-inline-start: var(--sp-2);
 }
 
 .hg-studio .hg-studio-units .hg-segmented-control-segment {
   flex-shrink: 0;
   height: var(--hg-units-size);
-  /* Each half is a whole 44 px target across: the pill grows, no target overlaps its neighbour. */
+  /* Each half is a whole press target across: the switch grows, no target overlaps its neighbour. */
   min-width: var(--touch-min);
   padding-inline: var(--sp-2);
 }
 
-/* The 44 px target grows up and down only: across, the segment is the target, ending where its
+/* The press target grows up and down only: across, the segment is the target, ending where its
    neighbour's starts. */
 .hg-studio .hg-studio-units .hg-segmented-control-segment::before {
   inset-block: min(0px, calc((var(--hg-units-size) - var(--touch-min)) / 2));
@@ -30,6 +30,15 @@
     --hg-units-size: calc(var(--studio-tool) - var(--sp-1));
   }
 
+  /* Small here, so a small control's corner, and its thumb that less the track's inset. */
+  .hg-studio-units .hg-segmented-control-pill {
+    border-radius: var(--r-md);
+  }
+
+  .hg-studio-units :is(.hg-segmented-control-indicator, .hg-segmented-control-segment) {
+    border-radius: calc(var(--r-md) - var(--sp-0-5));
+  }
+
   .hg-studio .hg-studio-units .hg-segmented-control-segment {
     padding-inline: var(--sp-1);
     font-size: var(--fs-caption);
@@ -38,7 +47,7 @@
 
 /* A phone whose head cannot hold the end whole (320 px): metres or feet drop under the save mark
    and the compass, each half keeping its whole target. The end is laid from its far edge, so the
-   pill is the part that wraps, and the order it shows in stays. */
+   switch is the part that wraps, and the order it shows in stays. */
 @media (width < 968px) {
   .hg-studio-head-end {
     flex-direction: row-reverse;

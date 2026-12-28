@@ -74,7 +74,7 @@ const EDITOR = { kind: 'editor' } as const;
  * a laptop, four on a tablet or a phone held sideways, one on an upright phone; the options past it
  * wait behind one ⋯ in their rank's order, and when they all fit there is no ⋯. A tool that changes
  * the model belongs to the tool columns, a step's main act to the foot. Metres or feet stand
- * first, as a small pill.
+ * first, as a small switch.
  */
 function HeadEnd({
   studio,

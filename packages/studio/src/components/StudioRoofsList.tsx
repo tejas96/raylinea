@@ -113,7 +113,7 @@ function RoofsRow({
  * roof and opens its sheet in the list's place; what a roof is made of opens the picker; Copy and
  * Delete are on each row. A person who may only view sees the same rows with nothing to change.
  * Metres or feet sits at the end of its title, for anyone, editor or not: it is the person's own
- * pick, the one the head's pill holds, so a flip there shows here and on every device.
+ * pick, the one the head's switch holds, so a flip there shows here and on every device.
  */
 export function StudioRoofsList({
   footRef,

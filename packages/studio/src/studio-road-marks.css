@@ -186,7 +186,7 @@
   clip-path: inset(
     calc(50% - var(--hg-road-small-h) / var(--hg-road-small-by) / 2)
       calc(50% - var(--hg-road-small-w) / var(--hg-road-small-by) / 2) round
-      calc(var(--r-lg) / var(--hg-road-small-by))
+      calc(var(--r-card) / var(--hg-road-small-by))
   );
   transform: translate(
       calc(var(--hg-studio-pad-start) + var(--hg-road-small-w) / 2 - 50vw),
@@ -212,7 +212,7 @@
 
 .hg-road-design {
   z-index: 4;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   box-shadow:
     var(--e3),
     inset 0 0 0 var(--sp-0-5) var(--scene-mark);

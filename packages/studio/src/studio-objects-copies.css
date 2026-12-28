@@ -36,7 +36,7 @@
   .hg-studio-bar[data-kind="pill"]:has(.hg-studio-object-bar[data-rows]) {
     inline-size: 100%;
     max-inline-size: 100%;
-    border-radius: var(--r-lg);
+    border-radius: var(--r-card);
   }
 
   .hg-studio-bar[data-kind="pill"]:has(.hg-studio-object-bar[data-rows]) .hg-studio-bar-acts,

@@ -17,7 +17,7 @@
   min-inline-size: 0;
   max-inline-size: 100%;
   padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   color: var(--scene-mark);
   text-align: start;
   transition: background var(--dur-fast) var(--ease-standard);
@@ -45,7 +45,7 @@
   inline-size: var(--studio-thumb);
   block-size: var(--studio-thumb);
   overflow: hidden;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--fill);
   color: var(--text-secondary);
   box-shadow:
@@ -105,7 +105,7 @@
   gap: var(--sp-0-5);
   inline-size: min(calc(100vw - var(--sp-8)), calc(var(--sp-24) * 3.5));
   padding: var(--sp-2);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   transition:
     opacity var(--dur-fast) var(--ease-enter),
     transform var(--dur-fast) var(--ease-enter);
@@ -139,7 +139,7 @@
   inline-size: 100%;
   gap: var(--sp-3);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   text-align: start;
   color: var(--text-primary);
 }
@@ -165,7 +165,7 @@
 /* A row with an act — Line up on the straight-down picture, Remove on yours — holds it under its
    words. */
 .hg-studio-picker-card[data-checked="true"] {
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--fill);
 }
 

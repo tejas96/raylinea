@@ -4,7 +4,7 @@
 .hg-studio .hg-studio-bar[data-kind="pill"]:has(.hg-result) {
   max-inline-size: 100%;
   padding: 0;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   background: none;
   box-shadow: none;
 }
@@ -24,7 +24,7 @@
   gap: var(--sp-2);
   min-inline-size: 0;
   padding: var(--sp-2);
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   /* biome-ignore lint/plugin/raw-white-css: the card's figures stand over the 3D, nearly solid, as a card is */
   background: color-mix(in srgb, var(--surface) 95%, transparent);
 }
@@ -96,7 +96,7 @@
   align-items: center;
   gap: var(--sp-3);
   min-block-size: var(--touch-min);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--accent-subtle);
   color: var(--text-primary);
   font-size: var(--fs-body-sm);
@@ -201,14 +201,14 @@
   }
 
   .hg-result-figure > b {
-    font-size: var(--fs-card-title);
+    font-size: var(--fs-h2);
   }
 
   .hg-result-acts > .hg-button {
     flex: 1;
   }
 
-  /* The round tools, and what the customer sees at the end; a longer word takes a row of its own. */
+  /* The tools, and what the customer sees at the end; a longer word takes a row of its own. */
   .hg-result-tools {
     display: flex;
     flex-wrap: wrap;
@@ -232,11 +232,12 @@
   .hg-result-show {
     display: flex;
     margin-inline-start: auto;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-control);
   }
 
-  .hg-studio .hg-result-show > .hg-button {
-    border-radius: inherit;
+  /* They stand on the map by themselves here, in no bar: a control's own corner. */
+  .hg-studio .hg-studio-bar[data-kind="pill"] .hg-result-tools :is(.hg-button, .hg-icon-button) {
+    border-radius: var(--r-control);
   }
 }
 

@@ -11,7 +11,7 @@ interface CalendarNavProps {
   onClick: () => void;
 }
 
-/** A month arrow. 44px, and drawn only when the month is actually movable. */
+/** A month arrow, drawn only when the month is actually movable. */
 export function CalendarNav({ dir, label, onClick }: CalendarNavProps) {
   return (
     <button

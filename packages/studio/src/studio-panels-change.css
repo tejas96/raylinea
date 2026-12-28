@@ -40,7 +40,7 @@
   place-items: center;
   block-size: var(--hg-change-plan);
   padding: var(--sp-2);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   /* biome-ignore lint/plugin/raw-white-css: the ground a small roof stands on, as its tile is on the card */
   background: var(--surface);
 }
@@ -73,7 +73,7 @@
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--glass-strong);
   box-shadow: var(--e3);
   color: var(--text-primary);

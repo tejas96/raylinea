@@ -62,7 +62,7 @@ export const SITE_MAP_HEIGHT: Readonly<Record<SiteDetailsProps['room'], number>>
 export const SITE_LOAD_MAX_LENGTH = 8;
 
 /**
- * The map moves under the pin, which stays at the centre. The frame's own pill is left out: the
+ * The map moves under the pin, which stays at the centre. The frame's own hint is left out: the
  * line under the map (`tapHint`), and on the bigger one (`pinHint`), is the one place each says how.
  */
 export const SITE_PIN_PLACEMENT: MapPlacementSpec = { pill: null };

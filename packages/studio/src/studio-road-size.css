@@ -66,7 +66,7 @@
 .hg-road-size-hit {
   position: absolute;
   inset: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   touch-action: none;
 }
 

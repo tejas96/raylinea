@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { pressOnEnterOrSpace } from '../../primitives/press-keys';
-import { IconCircle } from '../Card';
+import { IconTile } from '../Card';
 import { renderMarks } from '../ChipGroup';
 import { renderGap } from '../NamedGap';
 import { renderPending } from '../PendingAction';
 import { renderProvenance } from '../Provenance';
 import { renderAttribution } from '../ValueSource';
-import { leadingCircleSize } from './ListRow.logic';
+import { leadingTileSize } from './ListRow.logic';
 import { isPendingInFlight } from './ListRow.pending';
 import type { ListRowProps } from './ListRow.types';
 
@@ -17,7 +17,7 @@ interface WebListRowProps extends ListRowProps {
 }
 
 /**
- * List row: circular leading, two-line text, provenance slot, trailing action. No divider lines.
+ * List row: a leading mark, two-line text, provenance slot, trailing action. No divider lines.
  *
  * At rest it reads `--surface-edge` — `none` in the base scope, the sanctioned hairline in
  * high-contrast field mode. Its edge is **not** hover-only; nothing in this system is.
@@ -29,7 +29,7 @@ interface WebListRowProps extends ListRowProps {
 export function ListRow({
   icon,
   iconColor = 'var(--accent)',
-  iconShape = 'circle',
+  iconShape = 'tint',
   avatar,
   title,
   subtitle,
@@ -92,7 +92,7 @@ export function ListRow({
   );
 }
 
-/** The row's leading mark: the icon in its circle, or in its tile; none without an icon. */
+/** The row's leading mark: the icon on its tint, or on a lit pane; none without an icon. */
 function Leading({
   icon,
   iconColor,
@@ -101,10 +101,10 @@ function Leading({
 }: Required<Pick<ListRowProps, 'iconColor' | 'iconShape' | 'density'>> &
   Pick<ListRowProps, 'icon'>) {
   if (icon === undefined || icon === null) return null;
-  if (iconShape === 'tile') return <span className="hg-list-row-icon-tile">{icon}</span>;
+  if (iconShape === 'pane') return <span className="hg-list-row-icon-pane">{icon}</span>;
   return (
-    <IconCircle color={iconColor} size={leadingCircleSize(density)}>
+    <IconTile color={iconColor} size={leadingTileSize(density)}>
       {icon}
-    </IconCircle>
+    </IconTile>
   );
 }

@@ -44,8 +44,8 @@
   filter: none;
 }
 
-/* Every segmented choice in the studio takes the studio's own size, as its round tools do: smaller
-   on a phone, a 44 px target kept round it. */
+/* Every segmented choice in the studio takes the studio's own size, as its tools do: smaller
+   on a phone, a press target kept round it. */
 .hg-studio .hg-segmented-control-segment {
   height: var(--studio-tool);
   min-width: var(--studio-tool);
@@ -58,7 +58,7 @@
 }
 
 /* Every slider in the studio is drawn at the studio's own size too: the rail in a row a piece
-   high, − and + as pieces, each with its 44 px target kept round it. */
+   high, − and + as pieces, each with its press target kept round it. */
 .hg-studio .hg-slider-track {
   margin-block: calc((var(--studio-piece) - var(--touch-min)) / 2);
 }
@@ -93,8 +93,8 @@
   gap: var(--studio-gap);
 }
 
-/* The key: one pill a piece high — its low end, the colours, its high end with the unit. Its tap
-   area is 44 px; the pill alone takes room under the switch. */
+/* The key: one tag a piece high — its low end, the colours, its high end with the unit. Its press
+   target reaches past it; the tag alone takes room under the switch. */
 .hg-lidar-key.hg-studio-key {
   flex-direction: row;
   align-items: center;
@@ -102,7 +102,7 @@
   box-sizing: border-box;
   block-size: var(--studio-piece);
   padding-inline: var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
@@ -123,11 +123,11 @@
   display: grid;
   min-inline-size: 0;
   min-block-size: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   pointer-events: auto;
 }
 
-/* Its 44 px tap area round the pill: a ring (focus, field mode) hugs the pill itself. */
+/* Its press target round the tag: a ring (focus, field mode) hugs the tag itself. */
 .hg-lidar-key-press::before {
   content: "";
   position: absolute;
@@ -141,7 +141,7 @@
   gap: var(--sp-0-5);
   max-inline-size: calc(var(--sp-24) * 3);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   font-size: var(--fs-caption);
   font-weight: var(--fw-medium);
   text-align: center;

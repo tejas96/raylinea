@@ -1,13 +1,13 @@
 /* SchemeSwitchRow — one certification scheme of the add sheet. On: the success
    wash, a tinted ground; off: white on the card inside a thin edge, a page ground (Ground.css).
-   The board's corner 16, 14 at each side, 14 under a reference field, 10 between. */
+   A control's corner, 14 at each side, 14 under a reference field, 10 between. */
 
 .hg-item-scheme {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 0 14px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 .hg-item-scheme[data-on="true"] {

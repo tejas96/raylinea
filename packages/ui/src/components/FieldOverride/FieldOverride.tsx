@@ -17,7 +17,7 @@ const sizeAttr = (size: number) => (size >= 13 ? 'sm' : 'xs');
  * **The one override treatment.** An overridden value renders three things, in this order, in one
  * line under the value it qualifies: the **marker** (a word), the **superseded value** (both
  * values under `stale`, because one of them is what the user is deciding against), and the
- * **reset**, a 44px target that **names what it restores** — visibly and in its accessible name,
+ * **reset**, a press target that **names what it restores** — visibly and in its accessible name,
  * which contains the visible words (WCAG 2.5.3).
  */
 export function FieldOverride({

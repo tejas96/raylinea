@@ -9,7 +9,7 @@ interface WebEmptyStateProps extends EmptyStateProps {
   style?: CSSProperties;
 }
 
-/** Empty state: a calm line drawing, or a soft brand-glow bloom behind a circular icon. */
+/** Empty state: a calm line drawing, or a soft brand-glow bloom behind an icon tile. */
 export function EmptyState({
   icon,
   scene,
@@ -24,8 +24,8 @@ export function EmptyState({
     <div className={classNames('hg-empty-state', className)} style={style}>
       <div className="hg-empty-state-art">
         {glow && scene === undefined ? <BrandBloom size={EMPTY_STATE_BLOOM} /> : null}
-        {/* No glyph, no circle. The rule forbids inventing imagery, so a caller with no honest icon
-            must be able to omit it — an unguarded container renders a blank 72px disc. */}
+        {/* No glyph, no tile. The rule forbids inventing imagery, so a caller with no honest icon
+            must be able to omit it — an unguarded container renders a blank tile. */}
         {scene === undefined ? null : <EmptyScene name={scene} />}
         {icon && scene === undefined ? <span className="hg-empty-state-icon">{icon}</span> : null}
       </div>

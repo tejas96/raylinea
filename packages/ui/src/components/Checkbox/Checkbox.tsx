@@ -12,8 +12,8 @@ interface WebCheckboxProps extends CheckboxProps {
 /**
  * 20px checkbox. Unchecked = white + e1, checked = accent fill + white check.
  *
- * THE VISIBLE BOX IS 20px AND THE TARGET IS 44 — two rectangles, the FilterBar rule. The <label> is
- * the hit box (the real input is visually hidden). A bare box centres itself in its 44px target; a
+ * THE VISIBLE BOX IS SMALLER THAN ITS TARGET — two rectangles, the FilterBar rule. The <label> is
+ * the hit box (the real input is visually hidden). A bare box centres itself in its press target; a
  * labelled one starts at the left edge. A tick with no visible label — the `DataTable`'s selection
  * column — is named by `ariaLabel`, so nothing prints beside it and nothing is unnamed.
  *

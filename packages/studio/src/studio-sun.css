@@ -29,7 +29,7 @@
     drop-shadow(0 0 var(--sp-0-5) color-mix(in srgb, var(--scene-shade) 80%, transparent));
 }
 
-/* The time rides on the sun (board frame 2): a small pill just over the disc. */
+/* The time rides on the sun (board frame 2): a small tag just over the disc. */
 .hg-sun-time-at {
   pointer-events: none;
 }
@@ -38,7 +38,7 @@
   display: inline-block;
   transform: translateY(calc(-100% - var(--sp-3)));
   padding: 0 var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;

@@ -1,17 +1,17 @@
-/* Chip / Badge — fully-pill label, filter chip and tinted semantic badge.
+/* Chip / Badge — a pill label, a filter chip and a tinted semantic badge.
 
    THE TARGET AND THE PILL ARE TWO DIFFERENT RECTANGLES. An interactive chip's <button> is the
-   44px floor (Pressable owns it) and the pill drawn inside keeps its own height — 28px
-   expressive, 24px functional. The difference is transparent padding owned by the target, taken
+   least room a press takes (Pressable owns it) and the pill drawn inside keeps its own height, the
+   chip's or the badge's. The difference is transparent padding owned by the target, taken
    back as negative margin so no row grows. A label's height is a floor instead, so larger words
    grow it rather than clip. A filter chip carries the count of what it holds; the chip in force is
-   OneOhm's quiet choice: ink words inside an ink outline, on the fill it had. A badge is a label a
-   record has: radius 8, 24 tall. */
+   a quiet choice: ink words inside an ink outline, on the fill it had. A badge is a label a record
+   has: a small corner, never a pill. */
 
 .hg-chip,
 .hg-badge,
 .hg-chip-target {
-  /* The pill heights and the product's touch floor are tokens; the dot and the gap are this
+  /* The pill heights and the least a press takes are tokens; the dot and the gap are this
      component's own, named here rather than left as loose numbers. */
   --hg-chip-h-expressive: var(--chip-h);
   --hg-chip-h-functional: var(--badge-h);
@@ -42,24 +42,26 @@
   font-size: var(--fs-caption);
 }
 
-/* OneOhm's badge: one height and the label's size at either density, radius 8. */
+/* One height and the label's size at either density. */
 .hg-badge {
   min-height: var(--badge-h);
   padding: 0 var(--sp-2);
-  border-radius: var(--r-badge);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
 }
 
-/* A pick: a quick choice a form offers a thumb — taller, a strong hairline, the ink ring in force. */
+/* A pick: a quick choice a form offers — a control's height and corner, a strong hairline, the ink
+   ring in force. */
 .hg-chip[data-density="pick"] {
-  min-height: 36px;
-  padding: 0 var(--sp-4);
+  min-height: var(--control-h-md);
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-control);
   font-size: var(--fs-body-sm);
 }
 
-/* A list's kind, stage or facet chip: the filter bar's height. */
+/* A list's kind, stage or facet chip. */
 .hg-chip[data-density="filter"] {
-  min-height: var(--filter-chip-h);
+  min-height: var(--chip-h);
   font-size: var(--fs-body-sm);
 }
 
@@ -90,7 +92,7 @@
   transform: scale(var(--press-scale));
 }
 
-/* The chip in force is OneOhm's quiet choice: ink words inside an ink outline, on the fill it had. */
+/* The chip in force is a quiet choice: ink words inside an ink outline, on the fill it had. */
 .hg-chip[data-active="true"] {
   color: var(--text-primary);
   box-shadow: inset 0 0 0 1px var(--text-primary);
@@ -151,11 +153,15 @@
   background: var(--accent);
 }
 
-/* ── the 44px target around the pill ──────────────────────────────────────── */
+/* ── the press target around the pill ─────────────────────────────────────── */
 
 .hg-chip-target {
   flex-shrink: 0;
   border-radius: var(--r-pill);
+}
+
+.hg-chip-target--pick {
+  border-radius: var(--r-control);
 }
 
 .hg-chip-target--expressive {
@@ -179,7 +185,7 @@
 /* ── Badge — the -text partner sets the words, the -bg sets the tint ──────── */
 
 /* Neutral has no tint to carry it: --neutral-bg on a tile is ~1.01:1, so it takes the control
-   fill and reads white inside a tile, the well on the page — inside OneOhm's outline badge's hairline. */
+   fill and reads white inside a tile, the well on the page — inside a hairline. */
 .hg-badge[data-tone="neutral"] {
   color: var(--neutral-text);
   background: var(--hg-control-fill);

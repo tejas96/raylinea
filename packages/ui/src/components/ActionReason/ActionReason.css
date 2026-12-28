@@ -8,8 +8,7 @@
    is not. The glyph is one step quieter at --text-tertiary, because it is the second channel and
    not the message.
 
-   The 6px gap and the 1.45 leading are the DS source's own values; the 4px spacing scale has no
-   step at 6 and the type scale no leading at 1.45. */
+   The 1.45 leading is this part's own: the type scale has none at 1.45. */
 
 .hg-action-reason {
   display: flex;

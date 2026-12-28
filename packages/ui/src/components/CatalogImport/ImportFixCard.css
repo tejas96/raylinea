@@ -46,7 +46,7 @@
   min-width: 0;
   padding: 14px;
   background: var(--hg-ground);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
   border-left: var(--sp-1) solid var(--warning);
 }
@@ -133,7 +133,7 @@
   align-items: center;
   gap: 10px;
   padding: var(--sp-3) 14px;
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   background: color-mix(in srgb, var(--success) 10%, var(--hg-ground));
 }
 

@@ -22,11 +22,9 @@ type SearchPillProps = Omit<
 };
 
 /**
- * Borderless search input with a leading magnifier: a well (`FieldBox`) with the system focus
- * ring, never a border. Expressive is the open page's grey pill, 50 tall; functional is the dense
- * 40px box; both clear the 44px touch floor. It is the first control on every records screen:
- * leads, projects, payments, call log. With `onFilterClick` the 50 filter circle rides beside
- * the pill — the one way into the filter sheet on a list screen.
+ * A search input with a leading magnifier: a field (`FieldBox`), its height every field's. It is the
+ * first control on every records screen: leads, projects, payments, call log. With `onFilterClick`
+ * the filter button rides beside it — the one way into the filter sheet on a list screen.
  */
 export function SearchField(props: WebSearchFieldProps) {
   if (props.onFilterClick === undefined) return <SearchPill {...props} />;

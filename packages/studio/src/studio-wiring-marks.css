@@ -22,7 +22,7 @@
   justify-content: center;
   gap: calc(var(--sp-1) + var(--sp-0-5));
   box-sizing: border-box;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: color-mix(in srgb, var(--scene-shade) 82%, transparent);
   color: var(--scene-mark);
   font-variant-numeric: tabular-nums;
@@ -49,7 +49,7 @@
   position: absolute;
   inset-block: calc((100% - var(--touch-min)) / 2);
   inset-inline: min(0px, calc((100% - var(--touch-min)) / 2));
-  border-radius: var(--r-pill);
+  border-radius: inherit;
   pointer-events: auto;
 }
 
@@ -62,6 +62,11 @@
   background: var(--hg-string);
   color: var(--scene-string-ink);
   font-size: var(--fs-caption);
+}
+
+/* A number on a panel, a dot to pull and a part's picture are round; a tag with words is not. */
+.hg-wiring-mark:is([data-of="panel"], [data-of="dot"], [data-of="part"]) {
+  border-radius: var(--r-pill);
 }
 
 /* The numbers of the string in hand: small, one on each panel; its two ends wear a white ring. */

@@ -56,13 +56,15 @@
    Loaded before every component, so a tile's own state rule — an off option, a played turn — still
    wins over this fill at rest.
 
-   SOLID — a data or list tile: OneOhm's paper card. The card colour, a 1 px hairline, no shadow and
-   no lift; a list of records reads as rows of paper, never panes of glass. */
+   SOLID — a data or list tile: a paper card. The card colour, a 1 px hairline, the faintest shadow
+   and no lift; a list of records reads as rows of paper, never panes of glass. */
 .hg-account-tile {
   /* biome-ignore lint/plugin/raw-white-css: ground — a tile is the white card on the page */
   --hg-ground-fill: var(--surface);
   background: var(--hg-ground-fill);
-  box-shadow: 0 0 0 1px var(--line-soft);
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    var(--e1);
   /* biome-ignore lint/plugin/raw-white-css: ground — a tile is the white card on the page */
   --hg-ground: var(--surface);
   --hg-control-fill: var(--fill);
@@ -82,7 +84,7 @@
 }
 
 /* A field's well that holds controls of its own — `RichText`'s toolbar and link address, the search
-   pill's clear button: the well is `FieldBox`'s, and a control in it turns white, as in a tile. */
+   field's clear button: the well is `FieldBox`'s, and a control in it turns white, as in a tile. */
 .hg-search-field {
   --hg-ground: var(--surface-form);
   --hg-control-fill: var(--fill);
@@ -90,7 +92,7 @@
 }
 
 /* The page: the canvas, under its glow. A control set straight on it is the white card colour, as
-   the sidebar's search and a top bar's round buttons are. A disabled control is sunk, one step
+   the side menu's search and a top bar's buttons are. A disabled control is sunk, one step
    below every ground. */
 :root {
   --hg-ground: var(--canvas);

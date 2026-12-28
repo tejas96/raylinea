@@ -30,7 +30,7 @@
   box-sizing: border-box;
   block-size: var(--studio-tag-h);
   padding-inline: var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
@@ -67,7 +67,7 @@
   background: var(--warning-bg);
 }
 
-/* Close pins as one mark: a real button, its tap area 44 px round the tag. */
+/* Close pins as one mark: a real button, its press target round the tag. */
 .hg-lidar-pin-join {
   display: grid;
 }
@@ -77,11 +77,11 @@
   display: grid;
   min-inline-size: 0;
   min-block-size: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   pointer-events: auto;
 }
 
-/* Its 44 px tap area round the tag: a ring (focus, field mode) hugs the tag itself. */
+/* Its press target round the tag: a ring (focus, field mode) hugs the tag itself. */
 .hg-lidar-pin-press::before {
   content: "";
   position: absolute;

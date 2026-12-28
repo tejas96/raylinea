@@ -1,26 +1,26 @@
 import type { CSSProperties } from 'react';
 import { classNames } from '../../primitives/class-names';
-import type { IconCircleProps } from './Card.types';
+import type { IconTileProps } from './Card.types';
 
-interface WebIconCircleProps extends IconCircleProps {
+interface WebIconTileProps extends IconTileProps {
   className?: string;
   style?: CSSProperties;
 }
 
-/** Signature circular icon container — a soft 6% tint of a semantic/brand colour. */
-export function IconCircle({
+/** A glyph's tile — a soft 6% tint of a semantic/brand colour. */
+export function IconTile({
   children,
   color = 'var(--accent)',
   size = 40,
   className,
   style,
-}: WebIconCircleProps) {
+}: WebIconTileProps) {
   const vars = {
-    '--hg-icon-circle-size': `${size}px`,
-    '--hg-icon-circle-color': color,
+    '--hg-icon-tile-size': `${size}px`,
+    '--hg-icon-tile-color': color,
   } as CSSProperties;
   return (
-    <span className={classNames('hg-icon-circle', className)} style={{ ...vars, ...style }}>
+    <span className={classNames('hg-icon-tile', className)} style={{ ...vars, ...style }}>
       {children}
     </span>
   );

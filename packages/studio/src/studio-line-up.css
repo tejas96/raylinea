@@ -1,6 +1,6 @@
 /* Line up the picture (`StudioLineUpSheet`, board v7): the roof sheet's shell (`studio-sheet.css`)
    with its own rows — the offset and its cross, Compare — and its foot. On a phone every control is
-   44px, the offset reads large on two lines, and Match a corner and Done share the width. */
+   a press tall, the offset reads large on two lines, and Match a corner and Done share the width. */
 /* × stands on the title's line, as the board draws it; the line under it wraps below. */
 .hg-line-up-sheet .hg-roof-sheet-head {
   align-items: flex-start;
@@ -95,7 +95,7 @@
   color: var(--text-secondary);
 }
 
-/* The cross's arrows are the studio's 28px pieces on a quiet tile, each with its 44px target. */
+/* The cross's arrows are the studio's pieces on a quiet tile, each with its press target. */
 .hg-line-up-sheet .hg-lidar-cross {
   grid-template-columns: repeat(3, var(--studio-piece));
   grid-template-rows: repeat(2, var(--studio-piece));
@@ -105,7 +105,7 @@
 .hg-line-up-sheet .hg-lidar-cross .hg-icon-button {
   inline-size: var(--studio-piece);
   block-size: var(--studio-piece);
-  border-radius: var(--r-badge);
+  border-radius: var(--r-sm);
   background: var(--hg-control-fill);
 }
 
@@ -164,8 +164,8 @@
 }
 
 /* The line-up's word beside the picture chip, shown only while it needs the person (RFC "Finish the
-   line-up"): still lining up on the quiet fill, not lined up in the warning's. The pill is drawn
-   24px; its button keeps the studio's 44px target round it and takes no room for it. */
+   line-up"): still lining up on the quiet fill, not lined up in the warning's. The tag is drawn
+   24px; its button keeps the studio's press target round it and takes no room for it. */
 .hg-studio-line-up-tag {
   pointer-events: auto;
   display: inline-flex;
@@ -173,7 +173,7 @@
   align-self: center;
   align-items: center;
   block-size: var(--sp-6);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--hg-ground);
   color: var(--text-secondary);
   font-size: var(--fs-caption);
@@ -208,7 +208,7 @@
   gap: var(--sp-1);
 }
 
-/* Match a corner's step, in the foot's round mark (frames 6, 7). */
+/* Match a corner's step, in the foot's mark (frames 6, 7). */
 .hg-studio-bar-step {
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);

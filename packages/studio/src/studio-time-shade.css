@@ -79,8 +79,8 @@
   box-shadow: 0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-sun-disc) 75%, transparent);
 }
 
-/* The two shade buttons at the row's end: the sun path, then the shade times. Round and small,
-   their 44 px target kept round them on every side; gold while what each opens is open. */
+/* The two shade buttons at the row's end: the sun path, then the shade times. Small,
+   their press target kept round them on every side; gold while what each opens is open. */
 .hg-time-chip.hg-time-icon {
   justify-content: center;
   inline-size: var(--studio-piece);
@@ -95,7 +95,7 @@
   padding-inline: 0;
 }
 
-/* Its 44 px target kept on every side. */
+/* Its press target kept on every side. */
 .hg-time-icon::before {
   content: "";
   position: absolute;
@@ -104,7 +104,7 @@
 
 /* The day chips' gap, widened to half a target's spare room before the first button and a whole
    one between the two, so no target lies over its neighbour's. */
-/* The two round buttons stay together: on the narrowest phones they move up a line as one. */
+/* The two buttons stay together: on the narrowest phones they move up a line as one. */
 .hg-time-tools {
   display: flex;
   flex-shrink: 0;
@@ -181,12 +181,12 @@
   font-size: var(--fs-caption);
   text-align: start;
   color: var(--scene-mark);
-  border-radius: var(--r-card-functional);
+  border-radius: var(--r-card);
   background: color-mix(in srgb, var(--scene-sun-glass) 88%, transparent);
   box-shadow: var(--e2);
 }
 
-/* A retry's 44 px target, kept above the thin row: under it stand the day chips' own. */
+/* A retry's press target, kept above the thin row: under it stand the day chips' own. */
 button.hg-time-shade-line::before {
   content: "";
   position: absolute;
@@ -234,7 +234,7 @@ button.hg-time-shade-line::before {
   inset-inline: 0;
   inset-block-end: calc(100% + var(--sp-2));
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
 }
 
 .hg-roof-sheet-far > .hg-sheet-check {

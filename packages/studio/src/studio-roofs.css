@@ -71,7 +71,7 @@
   max-block-size: min(100%, 40dvh);
   box-sizing: border-box;
   padding: var(--sp-2);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   overflow: auto;
   overscroll-behavior: contain;
   animation: hg-sheet-up var(--dur-emphasised) var(--ease-enter) 1 both;
@@ -110,11 +110,20 @@
 }
 
 /* Roofs' metres or feet, at the end of its title: drawn small, so the title stays the head, and it
-   keeps its size while the title wraps. Each half still takes a 44px tap: its reach runs past its
+   keeps its size while the title wraps. Each half still takes a press target: its reach runs past its
    face, up, down and outward, into the margin kept round the switch, never over the ×. */
 .hg-roofs-units {
   flex-shrink: 0;
   margin-inline: var(--sp-3);
+}
+
+/* A small switch takes a small control's corner, and its thumb that less the track's inset. */
+.hg-roofs-units .hg-segmented-control-pill {
+  border-radius: var(--r-md);
+}
+
+.hg-roofs-units :is(.hg-segmented-control-indicator, .hg-segmented-control-segment) {
+  border-radius: calc(var(--r-md) - var(--sp-0-5));
 }
 
 .hg-roofs-units .hg-segmented-control-segment {
@@ -159,7 +168,7 @@
   gap: var(--sp-3);
   min-block-size: calc(var(--sp-12) + var(--sp-2));
   padding-inline-start: var(--sp-2);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 .hg-roofs-row > * {
@@ -192,7 +201,7 @@
   place-items: center;
   inline-size: var(--sp-8);
   block-size: var(--sp-8);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
   background: var(--hg-control-fill);
   box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-soft);
   color: var(--text-secondary);
@@ -274,7 +283,7 @@
   .hg-studio[data-upright="true"] .hg-roofs-panel {
     justify-self: stretch;
     inline-size: auto;
-    border-radius: var(--r-xl);
+    border-radius: var(--r-panel);
   }
 
   .hg-studio[data-upright="true"] .hg-roofs-acts > * {

@@ -39,5 +39,5 @@
   inset-block-end: 50%;
   inline-size: calc(var(--sp-3) + var(--hg-studio-line) / 2);
   border-block-end: var(--hg-studio-line) solid var(--line-strong);
-  border-end-start-radius: var(--r-sm);
+  border-end-start-radius: var(--r-md);
 }

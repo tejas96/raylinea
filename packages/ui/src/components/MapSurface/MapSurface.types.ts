@@ -62,7 +62,7 @@ export interface MapPlacementSpec {
   input?: 'auto' | 'pointer' | 'touch' | 'both';
   /** The fixed centre pin. Default true. */
   fixedPin?: boolean;
-  /** The pill's words — "Drag map to adjust". `null` renders none. */
+  /** The hint's words — "Drag map to adjust". `null` renders none. */
   pill?: TranslatedText | null;
   /** Force tap-to-place on or off, overriding the input reading. */
   tapToPlace?: boolean;
@@ -108,7 +108,7 @@ export interface MapImagerySpec {
 
 /**
  * The words the surface says of its own, from `packages/i18n`'s `mapSurfaceWords`: its states and
- * retry, its controls' names, the placement pill, the pin's two states, a marker's name and the
+ * retry, its controls' names, the placement hint, the pin's two states, a marker's name and the
  * imagery line. The surface's own `emptyTitle` … `errorMessage` replace one state's words.
  */
 export interface MapSurfaceWords {
@@ -132,7 +132,7 @@ export interface MapSurfaceWords {
   recentre: TranslatedText;
   /** The tap-to-place layer's name, which also says the keyboard's way. */
   placePin: TranslatedText;
-  /** The placement pill's words: the pointer reading, and the touch reading that adds tapping. */
+  /** The placement hint's words: the pointer reading, and the touch reading that adds tapping. */
   dragMap: TranslatedText;
   tapToPlace: TranslatedText;
   pinPending: TranslatedText;

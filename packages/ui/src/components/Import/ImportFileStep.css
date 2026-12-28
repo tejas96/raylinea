@@ -27,7 +27,7 @@
 /* The file's own header text: data, never translated (brief decision 4). */
 .hg-import-cell {
   padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   background: var(--fill);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
@@ -59,7 +59,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--hg-ground);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
   box-shadow: var(--e2);
 }
 

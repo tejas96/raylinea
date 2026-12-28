@@ -175,7 +175,7 @@ export function placeLabels(
     const to = readPoint(node.dataset.to);
     const a = from === null ? null : screenOf(from, 0);
     const b = to === null ? null : screenOf(to, 0);
-    // The pill as drawn, not its wider tap area: labels give way where they are seen to touch.
+    // The tag as drawn, not its wider tap area: labels give way where they are seen to touch.
     const pill = node.querySelector<HTMLElement>('.hg-roof-len');
     if (a === null || b === null || pill === null || !shapes.has(roof)) {
       node.dataset.unseen = 'true';

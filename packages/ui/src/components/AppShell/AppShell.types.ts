@@ -10,14 +10,14 @@ export type ShellGlyphSize = 'xs' | 'dense' | 'sm' | 'nav' | 'md' | 'lg' | 'xl';
 export interface ShellGlyphProps {
   name: ShellGlyphName;
   /**
-   * `lg` (24) on the pill, `md` (20) in a menu or a field, `nav` (18) on a sidebar row, `sm` (16) in a row act's `Button`,
+   * `lg` (24) on a state's mark, `md` (20) in a menu or a field, `nav` (18) on a sidebar row, `sm` (16) in a row act's `Button`,
    * `dense` (14) beside small words (a chip, a badge, a meta line, a checkbox's tick), `xs` (12) in
    * a dot or a tiny mark, `xl` (32) on a full-screen state. The stroke is the same at every size.
    */
   size?: ShellGlyphSize;
   /**
-   * `secondary` at rest, `inverse` on the near-black pill, `primary` on a state's mark and in a
-   * round shell button, `accent` in a settings row's icon circle (*More*), `danger`
+   * `secondary` at rest, `inverse` on an ink ground, `primary` on a state's mark and in a
+   * round shell button, `accent` in a settings row's icon tile (*More*), `danger`
    * on a `Button` whose `tone` is `danger`, so the glyph matches its words, `info` in an info icon
    * circle, `success` on a granted line,
    * `warning` on the billing strip's `Paused` mark. `current` takes the colour of

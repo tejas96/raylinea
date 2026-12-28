@@ -1,25 +1,23 @@
 /* SearchField — a well (the FieldBox primitive owns its ground and its focus ring), NEVER a border.
-   One look on every screen, the sidebar's included: a field (OneOhm's search is one), its radius
-   FieldBox's, 50 tall, 18 of side padding. The height, the side padding and the 10px gaps are the design system's own and sit off
-   the 4px spacing scale, so no token carries them.
+   One look on every screen, the side menu's included: a field, its corner FieldBox's and its height
+   every field's.
 
-   With `onFilterClick` the pill and the 50 filter circle ride side by side in
-   `.hg-search-field-row`, which takes the caller's className and style; the pill fills the rest. */
+   With `onFilterClick` the field and the filter button ride side by side in
+   `.hg-search-field-row`, which takes the caller's className and style; the field fills the rest. */
 
 .hg-search-field {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 50px;
-  min-height: 44px;
+  gap: var(--sp-2);
+  height: var(--control-h-md);
   flex-shrink: 0;
-  padding: 0 18px;
+  padding: 0 var(--sp-3);
 }
 
 .hg-search-field-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-2);
   flex-shrink: 0;
 }
 
@@ -37,7 +35,7 @@
   flex-shrink: 0;
 }
 
-/* alignSelf stretch: the box is 44+ tall, so the input must be too — it measured 244x19. */
+/* Stretched, so a tap anywhere in the box lands in the input. */
 .hg-search-field-input {
   flex: 1;
   min-width: 0;
@@ -57,19 +55,19 @@
   appearance: none;
 }
 
-/* 44px target, 28px pill: the two rectangles again. The negative margin takes the extra width
-   back out of the row so the box geometry is unchanged. */
+/* A press target round a smaller mark: the negative margin takes the extra width back out of the
+   row, so the box keeps its shape. */
 .hg-search-field-clear {
-  width: 44px;
-  height: 44px;
-  margin: 0 -12px 0 -8px;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  margin: 0 calc((var(--sp-5) - var(--touch-min)) / 2) 0 calc((var(--sp-6) - var(--touch-min)) / 2);
   display: grid;
   place-items: center;
   border: none;
   background: none;
   padding: 0;
   cursor: pointer;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-md);
 }
 
 .hg-search-field-clear:focus-visible {
@@ -78,13 +76,13 @@
 }
 
 /* A control inside the well: the opposite of the well, read from Ground (the well is a ground in
-   Ground.css's list, as RichText's frame is), so it is white on the grey pill. */
+   Ground.css's list, as RichText's frame is). */
 .hg-search-field-clear-pill {
-  width: 28px;
-  height: 28px;
+  width: var(--sp-5);
+  height: var(--sp-5);
   display: grid;
   place-items: center;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background: var(--hg-control-fill);
   color: var(--text-secondary);
 }

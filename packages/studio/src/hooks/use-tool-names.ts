@@ -18,7 +18,7 @@ export interface ToolName {
   readonly isHeld: boolean;
 }
 
-/** The round tool under a pointer. One that rests and says why has its own bubble, never its name too. */
+/** The tool under a pointer. One that rests and says why has its own bubble, never its name too. */
 const toolOf = (target: EventTarget | null): HTMLElement | null =>
   target instanceof Element
     ? target.closest<HTMLElement>('.hg-icon-button[aria-label]:not([aria-disabled="true"]:enabled)')
@@ -41,7 +41,7 @@ function nameOf(tool: HTMLElement, within: HTMLElement, isHeld: boolean): ToolNa
 }
 
 /**
- * The name of the round tool a mouse rests on, the keyboard stands on or a finger is held on; `null` with
+ * The name of the tool a mouse rests on, the keyboard stands on or a finger is held on; `null` with
  * none. A finger held for the name presses nothing as it lifts.
  */
 export function useToolNames(within: RefObject<HTMLElement | null>): ToolName | null {

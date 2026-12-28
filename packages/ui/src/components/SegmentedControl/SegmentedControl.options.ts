@@ -15,8 +15,8 @@ export function reasonedOptions(options: SegmentedOption[]): SegmentedOption[] {
   return options.filter((option) => option.disabled === true && hasReason(option));
 }
 
-/** Where the active pill sits — the first segment when no option holds the value. */
-/** Whether an option holds the value: with none chosen yet, no pill is drawn on any of them. */
+/** Where the active thumb sits — the first segment when no option holds the value. */
+/** Whether an option holds the value: with none chosen yet, no thumb is drawn on any of them. */
 export function isChosen(options: SegmentedOption[], value: string): boolean {
   return options.some((option) => option.value === value);
 }

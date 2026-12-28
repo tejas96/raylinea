@@ -6,7 +6,7 @@ import type { ButtonTone, ButtonVariant } from './Button.types';
 
 /**
  * Off WITH a sentence to hear: the control stays reachable and its press opens the reason — a
- * `Button`'s pill or an `IconButton`'s circle alike. A spec with no sentence opens nothing and
+ * `Button` or an `IconButton` alike. A spec with no sentence opens nothing and
  * describes nothing, so the control stays natively disabled.
  */
 export function isStatedOff(
@@ -16,7 +16,7 @@ export function isStatedOff(
   return disabled && reasonPage(disabledReason) !== '';
 }
 
-/** A tone colours a secondary or ghost pill's words; the filled pills keep their own. */
+/** A tone colours a secondary or ghost button's words; the filled pills keep their own. */
 export function toneOf(
   variant: ButtonVariant,
   tone: ButtonTone | undefined,

@@ -46,7 +46,7 @@ export type MenuSelection = 'none' | 'single';
 
 export interface MenuProps {
   items: MenuItem[];
-  /** Custom trigger element. Defaults to a 44×44 overflow button. */
+  /** Custom trigger element. Defaults to an overflow button. */
   trigger?: ReactElement;
   /**
    * The default trigger's look: `plain`, the default, bare; `surface`, on the control fill, for an

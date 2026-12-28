@@ -5,7 +5,7 @@ import type { FocusHandle } from '../../primitives/FocusAfter';
 interface SearchFieldOwnProps {
   value?: string;
   onChange?: (value: string) => void;
-  /** The words in the empty pill, and its spoken name when there is no `ariaLabel`. Required. */
+  /** The words in the empty field, and its spoken name when there is no `ariaLabel`. Required. */
   placeholder: TranslatedText;
   disabled?: boolean;
   ariaLabel?: TranslatedText;
@@ -37,7 +37,7 @@ interface SearchFieldNotClearing {
   clearLabel?: undefined;
 }
 
-/** The search pill alone. */
+/** The search field alone. */
 interface SearchFieldAloneProps extends SearchFieldOwnProps {
   onFilterClick?: undefined;
   filterCount?: undefined;
@@ -45,14 +45,14 @@ interface SearchFieldAloneProps extends SearchFieldOwnProps {
   filterActiveLabel?: undefined;
 }
 
-/** The search pill with the filter circle beside it. */
+/** The search field with the filter button beside it. */
 interface SearchFieldWithFilterProps extends SearchFieldOwnProps {
-  /** Draws the 50 filter circle beside the pill; opens the filter sheet. */
+  /** Draws the filter button beside the field; opens the filter sheet. */
   onFilterClick: () => void;
-  /** Active filter count on the circle — feed `FilterSet.countActive`. */
+  /** Active filter count on the button — feed `FilterSet.countActive`. */
   filterCount?: number;
   /**
-   * Accessible name of the filter circle. Required with `onFilterClick`: the circle carries no
+   * Accessible name of the filter button. Required with `onFilterClick`: the button carries no
    * words, so this is all a screen reader hears, and the caller passes it from `@raylinea/i18n`.
    */
   filterLabel: TranslatedText;
@@ -64,9 +64,9 @@ interface SearchFieldWithFilterProps extends SearchFieldOwnProps {
 }
 
 /**
- * The one search look (direction A): a 50-tall pill, magnifier left, tertiary placeholder, the accent
+ * The one search look (direction A): a field as tall as every other, magnifier left, tertiary placeholder, the accent
  * ring on focus — in a page's list, a sheet and the sidebar alike, so no screen draws its own. Pass
- * `onFilterClick` with its `filterLabel` for the filter circle beside it.
+ * `onFilterClick` with its `filterLabel` for the filter button beside it.
  */
 export type SearchFieldProps = (SearchFieldAloneProps | SearchFieldWithFilterProps) &
   (SearchFieldClearing | SearchFieldNotClearing);

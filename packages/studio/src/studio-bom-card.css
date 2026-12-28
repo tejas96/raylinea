@@ -17,7 +17,7 @@
     inset-block: var(--sp-2);
     inset-inline: auto var(--sp-2);
     inline-size: min(52ch, 50%);
-    border-radius: var(--r-lg);
+    border-radius: var(--r-card);
     box-shadow:
       0 0 0 var(--hg-studio-line) var(--line-soft),
       var(--e3);
@@ -102,7 +102,7 @@
   display: flex;
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--warning-bg);
   color: var(--warning-text);
 }
@@ -132,7 +132,7 @@
 .hg-bom-sums {
   margin: 0;
   padding: 0 var(--sp-4);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   background: var(--fill);
   font-size: var(--fs-body-sm);
   font-variant-numeric: tabular-nums;

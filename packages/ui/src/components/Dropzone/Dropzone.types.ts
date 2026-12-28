@@ -109,7 +109,7 @@ export interface DropzoneProps {
   heldCount?: number;
   /**
    * **The retry the rule requires, on the capture surface** — attempt the held queue now. It sits
-   * beside the count at 44px and **keeps its label while it works** (a spinner beside the words,
+   * beside the count, a press tall, and **keeps its label while it works** (a spinner beside the words,
    * never instead of them).
    *
    * **It reports what actually happened**, the same contract `NoConnection.onRetry` has and for the

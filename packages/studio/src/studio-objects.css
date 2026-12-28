@@ -22,13 +22,13 @@
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-1);
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
   border: var(--hg-studio-line) solid transparent;
   color: var(--text-primary);
   text-align: center;
   transition:
-    background var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
+    background var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
 }
 
 /* A finger leaves no hover behind: the type tile that takes the pressed tile's place stays clear. */
@@ -48,7 +48,7 @@
   justify-content: center;
   inline-size: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   object-fit: cover;
   background: var(--surface-alt);
   color: var(--text-secondary);
@@ -71,7 +71,7 @@
   border: 0;
 }
 
-/* A slim pill's × and its worded act each keep a 44 px target the other never covers: the act,
+/* A slim pill's × and its worded act each keep a press target the other never covers: the act,
    drawn later, would win the overlap, and a finger on × would place the thing it meant to drop. */
 .hg-studio-object-bar:not([data-acts], [data-rows]) {
   gap: max(var(--sp-1), calc(var(--touch-min) - (var(--studio-tool) + var(--studio-bar)) / 2));
@@ -193,13 +193,18 @@
   display: flex;
   flex-direction: column;
   padding: var(--sp-1);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   pointer-events: auto;
 }
 
-/* Two lines are a rounded card, not a pill. */
+/* The float's corner less its inset. */
+.hg-studio .hg-studio-object-float :is(.hg-button, .hg-icon-button) {
+  border-radius: var(--r-md);
+}
+
+/* Two lines are a rounded card. */
 .hg-studio-object-float:has(> .hg-studio-object-bar + .hg-studio-object-sun) {
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
 }
 
 /* On a phone a pill or the sheet at the foot stands alone there: the tools step aside until it goes
@@ -229,11 +234,6 @@
   .hg-studio-bar[data-kind="pill"] .hg-studio-bar-acts > .hg-studio-object-bar[data-acts] {
     flex: 1 1 auto;
     min-inline-size: 0;
-  }
-
-  /* Beside the thing, its name over its acts: a rounded card, not a pill. */
-  .hg-studio-object-float {
-    border-radius: var(--r-lg);
   }
 
   .hg-studio-object-bar[data-acts] .hg-studio-object-bar-name {

@@ -40,7 +40,7 @@
 .hg-road[data-box="panel"] {
   /* Over the design's own marks (the photo's camera among them), which stand over the scene. */
   z-index: 3;
-  border-radius: var(--r-md);
+  border-radius: var(--r-control);
 }
 
 /* A phone: the box holds the foot alone, across the width (the owner's foot rule). */
@@ -53,7 +53,7 @@
 }
 
 .hg-road[data-box="pip"] {
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
 }
 
 /* A panel that takes the foot hides the box until it closes: one thing at the foot at a time. */
@@ -129,7 +129,7 @@
   margin-inline-start: auto;
 }
 
-/* The road view's round acts are the studio's tools: its size, with the 44px target round it. */
+/* The road view's acts are the studio's tools: its size, with the press target round it. */
 .hg-road .hg-icon-button,
 .hg-road-top .hg-icon-button {
   inline-size: var(--studio-tool);
@@ -144,7 +144,7 @@
 
 .hg-road-sides {
   min-inline-size: 0;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   box-shadow: var(--e2);
 }
 
@@ -166,7 +166,7 @@
   inset: 50% auto auto 50%;
   inline-size: min(calc(100% - var(--sp-8)), calc(var(--sp-10) * 9));
   padding: var(--sp-4);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   box-shadow: var(--e3);
   transform: translate(-50%, -50%);
 }

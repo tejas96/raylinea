@@ -21,7 +21,7 @@ interface SelectListboxProps {
 }
 
 /**
- * The e4 popover listbox. Options are 44px, a disabled one keeps `aria-disabled` and a readable
+ * The e4 popover listbox. An option is a press tall, a disabled one keeps `aria-disabled` and a readable
  * label, and its reason is the SECOND LINE of the row — never a tooltip, never the label.
  *
  * The reason goes through `ActionReason`, which owns the barred-circle second channel and the

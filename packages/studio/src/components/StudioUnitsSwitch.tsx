@@ -4,7 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { SegmentedControl } from '@raylinea/ui';
 
 /**
- * Metres or feet, one small pill: the person's own pick, kept on their profile, changes every length
+ * Metres or feet, one small switch: the person's own pick, kept on their profile, changes every length
  * and height in the studio at once. It stands in the head's end and at the end of Roofs' title;
  * `className` says which, each laying it out for its place.
  */

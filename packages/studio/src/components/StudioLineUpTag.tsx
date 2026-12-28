@@ -21,7 +21,7 @@ export function LineUpTag({ lineUp }: { lineUp: ChipLineUp }) {
       {lineUp.word}
     </>
   );
-  // The look sits on the holder: the button takes the press and its 44px target.
+  // The look sits on the holder: the button takes the press and its press target.
   return (
     <span className="hg-studio-line-up-tag" data-tone={tone}>
       {lineUp.onAdjust === null ? (

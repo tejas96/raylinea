@@ -92,7 +92,7 @@
   flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-3);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--accent-subtle);
   color: var(--text-primary);
   font-size: var(--fs-body-sm);
@@ -164,7 +164,7 @@
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 320 / 132;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--fill);
   color: var(--text-primary);
 }
@@ -292,8 +292,8 @@
   white-space: normal;
 }
 
-/* A sheet's body scrolls up and down only. A round control at its side reaches past its circle to a
-   44 px target (`studio-canvas.css`): the body holds that reach inside its own padding, so a row ending
+/* A sheet's body scrolls up and down only. An icon button at its side reaches past its box to a
+   press target (`studio-canvas.css`): the body holds that reach inside its own padding, so a row ending
    in one never makes it scroll sideways under a focused box. */
 .hg-steel-leg-body {
   --hg-reach: max(0px, calc((var(--touch-min) - var(--studio-tool)) / 2));

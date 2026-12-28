@@ -54,7 +54,7 @@
   padding: var(--sp-2) var(--sp-4);
   overflow: hidden auto;
   overscroll-behavior: contain;
-  border-radius: var(--r-xl);
+  border-radius: var(--r-panel);
   /* biome-ignore lint/plugin/raw-white-css: the pop-up's words stand over the 3D, solid as the bar */
   background: var(--surface);
   font-size: var(--fs-body-sm);

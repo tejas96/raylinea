@@ -5,7 +5,7 @@
 .hg-import-block {
   display: block;
   flex-shrink: 0;
-  border-radius: var(--rf-sm);
+  border-radius: var(--r-xs);
   background: var(--canvas-sunken);
 }
 

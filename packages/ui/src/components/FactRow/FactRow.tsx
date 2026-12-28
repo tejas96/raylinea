@@ -73,7 +73,7 @@ export function useBoxProbe(ref: RefObject<HTMLElement | null>): {
   return box;
 }
 
-/** One value's own words: a gap's sentence, not the 44px target of its fill act. */
+/** One value's own words: a gap's sentence, not the press target of its fill act. */
 function valueWraps(value: HTMLElement): boolean {
   const words = value.querySelector<HTMLElement>('.hg-named-gap-words') ?? value;
   const line = Number.parseFloat(getComputedStyle(words).lineHeight);

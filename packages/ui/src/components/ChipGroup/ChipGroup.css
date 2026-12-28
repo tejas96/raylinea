@@ -1,16 +1,15 @@
 /* ChipGroup — several labels in one cell, and the one behaviour they all get.
 
-   The "+N" is a REAL control: a 44px target around a chip-height pill (the two-rectangles rule
+   The "+N" is a REAL control: a press target around a chip-height pill (the two-rectangles rule
    Chip and FilterBar use), never a tooltip. Expanded, the chips WRAP — there is no horizontal
    scroller anywhere in this system, so the row grows instead. */
 
 .hg-chip-group,
 .hg-mark-row,
 .hg-chip-group-more {
-  /* The DS pill heights and the touch floor. No token carries either. */
-  --hg-chip-group-h-expressive: 28px;
-  --hg-chip-group-h-functional: 24px;
-  --hg-chip-group-touch: 44px;
+  --hg-chip-group-h-expressive: var(--chip-h);
+  --hg-chip-group-h-functional: var(--badge-h);
+  --hg-chip-group-touch: var(--touch-min);
 }
 
 .hg-chip-group {
@@ -31,10 +30,10 @@
 
 /* The target is the outer rectangle; the count pill drawn inside keeps its own height, with the
    extra taken back as negative margin so a dense row keeps its line height. */
-/* The "+N" is the Pressable primitive, so the 44px floor, the focus ring, the reset and the
-   pressed treatment all come from `hg-pressable`. What stays here is what this control alone
-   wants: the pill radius over the primitive's default, and the negative margin that pulls the
-   44px target back to the chip's own height — which is what `--hg-chip-group-touch` is for. */
+/* The "+N" is the Pressable primitive, so its target, the focus ring, the reset and the pressed
+   treatment all come from `hg-pressable`. What stays here is what this control alone wants: the
+   pill radius over the primitive's default, and the negative margin that pulls the target back to
+   the chip's own height — which is what `--hg-chip-group-touch` is for. */
 .hg-chip-group-more {
   flex-shrink: 0;
   border-radius: var(--r-pill);

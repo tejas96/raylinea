@@ -1,18 +1,18 @@
-/* IconButton — a perfect circle. The `size` prop is the VISUAL diameter and lands inline as
-   `--hg-icon-button-size`; the 44px minimum target is this file's, so a caller cannot shrink the
-   hit box below the floor.
+/* IconButton — a square with a control's corner. The `size` prop is its side and lands inline as
+   `--hg-icon-button-size`; the least a press takes is this file's, so a caller cannot shrink it
+   below that.
 
    The ghost variant reads --control-edge rather than hardcoding `none`: an inline none beats field
    mode's blanket rule, which would leave the lowest-contrast control in the system without an edge
-   in sunlight. --control-edge is `none` in the base scope, and stays so. A surface bead is found
+   in sunlight. --control-edge is `none` in the base scope, and stays so. A surface button is found
    by its fill — the opposite of what holds it — with a glass light and a hairline. */
 
 .hg-icon-button {
   inline-size: var(--hg-icon-button-size);
   block-size: var(--hg-icon-button-size);
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 50%;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border-radius: var(--r-control);
   border: none;
   padding: 0;
   display: inline-flex;
@@ -31,7 +31,7 @@
 
 .hg-icon-button[data-variant="surface"] {
   /* The opposite of what holds it: the well on the page or a sheet, white in a tile — with
-     a light on its top edge and a hairline, so a round control reads as a glass bead, not a dot. */
+     a light on its top edge and a hairline, so it reads as a control and not a tint. */
   background: var(--hg-control-fill);
   color: var(--text-primary);
   box-shadow:
@@ -53,7 +53,7 @@
 }
 
 /* Hover only where a pointer hovers: a touch screen keeps `:hover` on the last button tapped, which
-   left a grey disc on it after the tap. */
+   left it grey after the tap. */
 @media (hover: hover) {
   .hg-icon-button[data-variant="surface"]:hover:not(:disabled):not([aria-disabled="true"]) {
     /* Hover lifts it a step. */
@@ -69,7 +69,7 @@
 }
 
 .hg-icon-button:active:not(:disabled):not([aria-disabled="true"]) {
-  /* A round icon control sinks further than a worded button, as OneOhm's does. */
+  /* An icon control sinks further than a worded button. */
   transform: scale(var(--press-scale-icon));
 }
 
@@ -82,20 +82,20 @@
   cursor: not-allowed;
 }
 
-/* A ghost circle has no disc: off, it stays bare and only its glyph greys, so an Undo with nothing to
+/* A ghost has no ground: off, it stays bare and only its glyph greys, so an Undo with nothing to
    take back never reads as one pressed. */
 .hg-icon-button[data-variant="ghost"]:disabled,
 .hg-icon-button[data-variant="ghost"][aria-disabled="true"] {
   background: transparent;
 }
 
-/* The glyph in it greys with it: a `ShellGlyph` paints its own tone, which beat the circle's ink. */
+/* The glyph in it greys with it: a `ShellGlyph` paints its own tone, which beat the button's ink. */
 .hg-icon-button:disabled .hg-shell-glyph,
 .hg-icon-button[aria-disabled="true"] .hg-shell-glyph {
   color: inherit;
 }
 
-/* A circle that is a link (`href`) keeps the circle's look, never a link's underline. */
+/* One that is a link (`href`) keeps the button's look, never a link's underline. */
 a.hg-icon-button {
   text-decoration: none;
 }

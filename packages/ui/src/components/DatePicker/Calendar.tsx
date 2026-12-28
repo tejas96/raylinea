@@ -14,8 +14,8 @@ interface WebCalendarProps extends CalendarProps {
 
 /**
  * Month grid. The market pack supplies the month and day names, the field order and the first
- * column (India starts Sunday). 44px cells at BOTH densities — functional means removing chrome,
- * not squeezing air out of a target.
+ * column. A day is a press at BOTH densities — functional means removing chrome, not squeezing a
+ * target.
  */
 export function Calendar({
   words,
@@ -71,7 +71,7 @@ export function Calendar({
         <>
           {/* The grid roles ride on divs, not table elements: the month is laid out with CSS grid
               (`repeat(7, 1fr)` plus a 320px floor) so that no caller can squeeze a day cell under
-              the 44px touch floor, which a table's own layout algorithm would not guarantee. */}
+              the press floor, which a table's own layout algorithm would not guarantee. */}
           {/* biome-ignore lint/a11y/useSemanticElements: see above — CSS-grid layout, ARIA roles. */}
           {/* biome-ignore lint/a11y/useFocusableInteractive: a static header row is not a target. */}
           <div className="hg-calendar-weekdays" role="row">

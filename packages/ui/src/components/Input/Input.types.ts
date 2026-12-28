@@ -4,7 +4,7 @@ import type { FieldOverrideSpec } from '../FieldOverride/FieldOverride.types';
 import type { ValueSourceLevel, ValueSourceSpec } from '../ValueSource/ValueSource.types';
 
 /** Density changes the SIZE only — the well is the same in both.
- *  expressive = 54px, functional = 40px. */
+ *  expressive = `control-h-md`, functional = `control-h-sm`. */
 export type InputDensity = 'expressive' | 'functional';
 
 export interface InputProps {
@@ -32,7 +32,7 @@ export interface InputProps {
    * kinds the field honours.
    */
   type?: InputType;
-  /** expressive = 54px, functional = 40px — size only, never the ground */
+  /** expressive = `control-h-md`, functional = `control-h-sm` — size only, never the ground */
   density?: InputDensity;
   /**
    * Each new number moves focus into the field — the caller's way to land a person on the first

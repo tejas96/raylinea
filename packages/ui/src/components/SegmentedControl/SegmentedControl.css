@@ -1,7 +1,7 @@
-/* SegmentedControl — OneOhm's: a sunken track, radius 12, with a hairline and a 2 px inset; the
-   choice in view is a white raised thumb (radius 6, a hairline and the first lift) that springs
-   between positions, its words ink at medium weight, the others muted. Quiet, as every chosen
-   option is: no accent wash.
+/* SegmentedControl — a sunken track with a control's corner, a hairline and a 2 px inset; the
+   choice in view is a white raised thumb (the track's corner less its inset, a hairline and the
+   first lift) that springs between positions, its words ink at medium weight, the others muted.
+   Quiet, as every chosen option is: no accent wash.
 
    THE TRACK IS A THIRD BACKGROUND AND THE NUMERALS ARE MEASURED ON IT. The well is not
    one of the two backgrounds colors.css certifies text tokens on, and --text-tertiary lands at
@@ -13,11 +13,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--sp-2);
+  gap: var(--sp-1-5);
 }
 
-/* Equal columns, each as wide as the widest word: the sliding pill is one column wide, so a
-   segment sized to its own word left the pill over its neighbour's first letter. */
+/* Equal columns, each as wide as the widest word: the sliding thumb is one column wide, so a
+   segment sized to its own word left the thumb over its neighbour's first letter. */
 .hg-segmented-control-pill {
   position: relative;
   display: inline-grid;
@@ -41,7 +41,7 @@
   bottom: var(--sp-0-5);
   left: var(--sp-0-5);
   width: calc((100% - calc(2 * var(--sp-0-5))) / var(--hg-segmented-control-count));
-  border-radius: var(--rf-sm);
+  border-radius: calc(var(--r-control) - var(--sp-0-5));
   /* The raised step on the well: white in light, a step lighter than the well in dark. */
   background: var(--surface-raised);
   box-shadow:
@@ -52,8 +52,8 @@
   transition: transform var(--dur-spring-snappy) var(--ease-spring-snappy);
 }
 
-/* The 44px target around the 40px thumb: the track's 2px inset is borrowed back as negative
-   margin, so the control renders 44px tall and the indicator above is untouched. */
+/* A press target around the thumb: the track's 2px inset is borrowed back as negative margin, so the
+   control is one press tall and the thumb above is untouched. */
 .hg-segmented-control-segment {
   position: relative;
   z-index: 1;
@@ -61,13 +61,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  /* A short word ("m", "ft") still gets the 44px target. */
+  gap: var(--sp-1-5);
+  /* A short word ("m", "ft") still gets a press's room. */
   min-width: var(--touch-min);
   height: var(--touch-min);
   margin: calc(-1 * var(--sp-0-5)) 0;
   border: none;
-  border-radius: var(--rf-sm);
+  border-radius: calc(var(--r-control) - var(--sp-0-5));
   padding: 0 var(--sp-3);
   background: transparent;
   color: var(--text-secondary);
@@ -111,7 +111,7 @@
 .hg-segmented-control-label {
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
 }
 

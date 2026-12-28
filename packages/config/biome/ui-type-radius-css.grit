@@ -2,8 +2,8 @@ language css
 
 // A ui stylesheet types no font size and no corner: a non-zero px, rem or em in a `font-size` or a
 // `border-*-radius`. A size is a screen role (var(--fs-<role>)) or, on a page drawn at a document's
-// scale, a document role (var(--doc-fs-<role>)); a corner is a named radius (var(--r-*),
-// var(--rf-*)) — each from @raylinea/theme's tokens. 0 and % pass; comments are never read.
+// scale, a document role (var(--doc-fs-<role>)); a corner is a named radius (var(--r-*)) —
+// each from @raylinea/theme's tokens. 0 and % pass; comments are never read.
 CssGenericProperty() as $declaration where {
   $declaration <: or {
     includes "font-size",

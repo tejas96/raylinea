@@ -12,9 +12,9 @@ export type ChipTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | '
 export type BadgeTone = ChipTone | CategoryHue;
 
 /**
- * Expressive = the brand's 28px pill; functional = the dense 24px working set; pick = a quick
- * choice a form offers a thumb (a size, a plan) — 36px, a strong hairline, ringed in ink when in
- * force; filter = a list's kind, stage or facet chip — 32px (`filter-chip-h`).
+ * Expressive = a pill (`chip-h`); functional = the dense working set (`badge-h`); pick = a quick
+ * choice a form offers (a size, a plan) — a control's height and corner, a strong hairline, ringed in
+ * ink when in force; filter = a list's kind, stage or facet chip (`chip-h`).
  */
 export type ChipDensity = 'expressive' | 'functional' | 'pick' | 'filter';
 
@@ -31,7 +31,7 @@ export interface ChipProps {
    * chip stays, quiet: hiding it would hide that the kind exists. Spoken with the words.
    */
   count?: number;
-  /** With a handler the chip is a button inside a 44px target; without one it is a plain span. */
+  /** With a handler the chip is a button inside a press target; without one it is a plain span. */
   onClick?: () => void;
   /** show a leading status dot */
   dot?: boolean;

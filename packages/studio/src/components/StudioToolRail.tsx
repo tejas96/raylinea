@@ -55,7 +55,7 @@ function sunPlaced(
 }
 
 /**
- * The round tools at the foot (the owner's layout, after the studio tools board, round 4). The left
+ * The tools at the foot (the owner's layout, after the studio tools board, round 4). The left
  * column holds Roofs with their count once a roof stands (`StudioRoofsButton`) over the pencil (×,
  * while drawing), which keeps the bottom place. The right column holds Zoom in over Zoom out in one
  * pill. Every other tool stands in one row along the foot from the pencil's side: Undo, Redo, the
@@ -105,7 +105,7 @@ export const StudioToolRail = memo(function StudioToolRail({
   editable: boolean;
   canUndo: boolean;
   canRedo: boolean;
-  /** The 3D view just opened for the first roof: its circle carries a small dot until seen. */
+  /** The 3D view just opened for the first roof: its button carries a small dot until seen. */
   newView: boolean;
   /** Which parts show for the job in hand (focus mode). */
   parts: FocusParts;

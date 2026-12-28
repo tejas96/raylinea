@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 
 /**
  * The type scale. `hero`, `display`, `figure` and `h1` to `h4` are set in Geist, the display face:
- * `hero` the one figure a screen is about (smaller on a phone), `display` the large page title,
- * `figure` a hero's secondary numbers. `overline` is the 11px/600/uppercase/0.08em signature —
+ * `hero` the one figure a screen is about, `figure` its secondary numbers, `display` the title of a
+ * page that is one task, `h1` a list page's title, then a panel's, a section's and a card's. `overline` is the 11px/600/uppercase/0.08em signature —
  * the one sanctioned appearance below the 12px floor. The three `field-` variants are a field's label, typed value and helper
  * or error line, at the field sizes (`--fs-field-*`).
  */

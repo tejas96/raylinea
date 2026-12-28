@@ -81,7 +81,7 @@ export interface ExplainerBaseProps {
   hover?: 'auto' | boolean;
   /** Overrides the width cap; still clamped to the box minus its edge. */
   maxWidth?: number;
-  /** Takes the extra hit box back as negative margin, so the 44px target fits a dense row. */
+  /** Takes the extra hit box back as negative margin, so the press target fits a dense row. */
   inset?: boolean;
   /** A glyph this package draws, in place of the default "i". */
   glyph?: ReactNode;

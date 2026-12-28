@@ -9,7 +9,7 @@ interface ModalMarkProps {
 }
 
 /**
- * The leading circular icon tint. `neutral` draws nothing unless the caller hands an `icon` — a
+ * The leading tinted icon tile. `neutral` draws nothing unless the caller hands an `icon` — a
  * decision with no weight to it gets no mark at all.
  *
  * The tint carries the weight; the primary button stays near-black unless the action is genuinely

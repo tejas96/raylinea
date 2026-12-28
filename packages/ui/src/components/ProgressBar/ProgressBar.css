@@ -2,8 +2,7 @@
    indeterminate form, no "n of m", no stage, no cancel, no destination. Anything with those takes
    OperationProgress, which draws with this rail.
 
-   6px is the rail's own dimension, not a spacing step — the scale has no 6px token (--sp-1 is 4,
-   --sp-2 is 8), so the DS value stands as written. Everything else is a token. */
+   6px is the rail's own dimension, not a spacing step, so it stands as written. Everything else is a token. */
 
 .hg-progress-bar {
   height: 6px;

@@ -24,7 +24,7 @@
 }
 
 .hg-slider-label {
-  font-size: var(--fs-body-sm);
+  font-size: var(--fs-field-label);
   font-weight: var(--fw-medium);
   color: var(--text-secondary);
 }
@@ -55,13 +55,13 @@
 }
 
 .hg-slider-step {
-  width: 44px;
-  height: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border: none;
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   /* A control is the opposite of what holds it: the well on the page, white in a tile. */
   background: var(--hg-control-fill);
   box-shadow: none;
@@ -81,12 +81,12 @@
   outline-offset: 2px;
 }
 
-/* The row is 44 tall and the rail is 6px inside it: the input covers the whole 44px band, so a
-   thumb on a roof is grabbable anywhere in it. */
+/* The row is one press tall and the rail is 6px inside it: the input covers the whole band, so the
+   knob is grabbable anywhere in it. */
 .hg-slider-track {
   position: relative;
   min-width: 0;
-  height: 44px;
+  height: var(--touch-min);
   /* The track reads the pointer (Slider.tsx): a sideways move is the slider's from its first
      pixel; an up-and-down move still scrolls the box that holds it, and gives the value back. */
   touch-action: pan-y;
@@ -100,7 +100,7 @@
 .hg-slider-rail,
 .hg-slider-fill {
   position: absolute;
-  top: 19px;
+  top: calc((var(--touch-min) - 6px) / 2);
   height: 6px;
   border-radius: var(--r-pill);
 }
@@ -133,7 +133,7 @@
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 44px;
+  height: var(--touch-min);
   background: transparent;
   margin: 0;
   /* The track under it reads the pointer; the input keeps the keyboard, focus and speech. */

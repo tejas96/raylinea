@@ -32,10 +32,10 @@ export const COLOR_TOKENS = [
   'text-disabled',
   'text-inverse',
   'mark-subtle',
-  // The ink pill: a tooltip. A chosen chip is drawn by an ink outline, quiet, on the card colour.
+  // The ink tag: a tooltip. A chosen chip is drawn by an ink outline, quiet, on the card colour.
   'ink',
   'on-ink',
-  // The sidebar item in view: the ink pill on light paper, a soft accent wash in the dark; its icon
+  // The sidebar item in view: the ink row on light paper, a soft accent wash in the dark; its icon
   // is `nav-active-mark`.
   'nav-active',
   'on-nav-active',

@@ -19,7 +19,7 @@
   align-items: center;
   gap: var(--sp-1);
   margin: 0;
-  /* The first crumb's words sit on the title's edge, not its pill's. */
+  /* The first crumb's words sit on the title's edge, not its box's. */
   margin-inline-start: calc(-1 * var(--sp-2));
   padding: 0;
   list-style: none;
@@ -34,7 +34,7 @@
 
 .hg-page-trail-crumb {
   padding-inline: var(--sp-2);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
