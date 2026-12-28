@@ -9,7 +9,7 @@ import {
 } from '@raylinea/domain';
 import { datePickerWords, numberFieldWords, type StudioCanvasWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import { type CalendarValue, DatePicker, Input, NumberField, Select } from '@raylinea/ui';
+import { DatePicker, Input, NumberField, Select } from '@raylinea/ui';
 import { typedRefused } from '../hooks/use-done-keeps';
 import { FrameField, NUMBER_LIMITS, type NumberLimit, type Typing } from './StudioSteelFrameField';
 import { FrameLengthInput } from './StudioSteelFrameLength';
@@ -232,7 +232,7 @@ export function SignerFields({
             label={keep.on}
             words={datePickerWords(t)}
             {...(on === null ? {} : { value: on })}
-            onChange={(value: CalendarValue) => setOn(typeof value === 'string' ? value : null)}
+            onChange={setOn}
           />
         </div>
       </div>

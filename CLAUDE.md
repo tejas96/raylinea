@@ -16,10 +16,11 @@ This file holds only what you cannot know from the code. How to do the work well
   stop there and note it for the owner (§3). Never pass it by script or pose as a person.
 - **Rich and alive.** Every component is animated, and calm for a person who asks for less motion. A
   screen works in every language, in light and dark.
-- **One set of parts, and no other UI, motion or icon library is installed** (`lottie-web` stays, for
-  `LottieMoment` alone). Base: shadcn/ui on Base
-  UI (coss ui only for a part it lacks). Motion: Animate UI, or its skill for a part it lacks. Icons:
-  Lucide only, animated, in one ink. Arc UI and Collect UI show how a part can look. Check these first.
+- **One set of parts, and no other UI, motion or icon library is installed**, but for what a shadcn part
+  itself stands on (`input-otp`, `react-day-picker`) and `lottie-web`, for `LottieMoment` alone. Base:
+  shadcn/ui on Base UI (coss ui only for a part it lacks). Motion: Animate UI, or its skill for a part
+  it lacks. Icons: Lucide only, animated, in one ink. Arc UI and Collect UI show how a part can look.
+  Check these first.
 - **Global.** No field, word, rule or format assumes India: country, currency, tax, address, phone,
   units and subsidy come from the company's market (§9).
 - **The 3D studio is connected, not changed.** What the app needs of it is a `StudioHost` field

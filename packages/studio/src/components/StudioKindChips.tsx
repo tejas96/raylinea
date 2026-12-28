@@ -40,7 +40,7 @@ export function StudioKindChips({
       {chips.map((chip) => (
         <Chip
           key={chip.choice}
-          density="pick"
+          pick
           active={chip.lit}
           glyph={CHOICE_GLYPH[chip.choice]}
           onClick={() => onChoose(chip.choice)}

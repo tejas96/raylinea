@@ -134,10 +134,7 @@ function RowNumbers({
             ariaLabel={own.braces}
             value={sheet.braces}
             options={BRACES.map((way) => ({ value: way, label: own.bracesWay[way] }))}
-            onChange={(value) => {
-              const way = BRACES.find((one) => one === value);
-              if (way !== undefined) moves.braces(way);
-            }}
+            onChange={moves.braces}
           />
         </div>
       ) : (

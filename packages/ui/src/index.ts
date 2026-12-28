@@ -21,7 +21,6 @@ export * from './components/CatalogItemForm';
 export * from './components/CatalogItems';
 export * from './components/Checkbox';
 export * from './components/Chip';
-export * from './components/ChipGroup';
 export * from './components/CoachMark';
 export * from './components/ConfirmDialog';
 export * from './components/DatePicker';
@@ -93,10 +92,5 @@ export { useOwnWidth } from './primitives/use-own-width';
 export { useReducedMotion } from './primitives/use-reduced-motion';
 // END COMPONENT EXPORTS
 export * from './proposal-after';
-/* MarketFormat / IN_FORMAT / useFormat were declared TWICE — once here and once in the
-   calendar's own `DatePicker/market-format.ts` — which made a bare `export *` ambiguous (TS2308)
-   and had to be resolved by hand. The second declaration is GONE: `utils/format` is the one
-   contract and `MarketProvider` the one provider, so the collision it settled no longer exists.
-   Named re-exports are kept because they say who owns the contract. */
-export type { MarketFormat } from './utils/format';
+/* The market's formats; `MarketProvider` hands them out. */
 export * from './utils/format';

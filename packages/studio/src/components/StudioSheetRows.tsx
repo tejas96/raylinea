@@ -191,9 +191,7 @@ function ParapetBuiltRow({ facts, parapet }: { facts: SheetFacts; parapet: Parap
             { value: 'wall', label: words.built('wall') },
             { value: 'railing', label: words.built('railing') },
           ]}
-          onChange={(build) =>
-            studio.moves.setParapetBuilt(build === 'railing' ? 'railing' : 'wall')
-          }
+          onChange={studio.moves.setParapetBuilt}
         />
       ) : null}
     </div>
@@ -221,7 +219,7 @@ function MeasuredRow({ facts, parapet }: { facts: SheetFacts; parapet: ParapetRo
             { value: 'outside', label: words.measured('outside') },
             { value: 'inside', label: words.measured('inside') },
           ]}
-          onChange={(to) => studio.moves.setLengthsMeasured(to === 'inside' ? 'inside' : 'outside')}
+          onChange={studio.moves.setLengthsMeasured}
         />
       ) : null}
     </div>

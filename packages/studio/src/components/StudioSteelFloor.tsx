@@ -201,12 +201,9 @@ function SlabRows({ floor, moves, words }: FloorFacts) {
       />
       <SegmentedControl
         label={own.coat}
-        value={now?.coat ?? ''}
+        value={now?.coat ?? null}
         options={FLOOR_COATS.map((value) => ({ value, label: said.coat(value) }))}
-        onChange={(value) => {
-          const coat = FLOOR_COATS.find((each) => each === value);
-          if (coat !== undefined) moves.floorSaid({ coat });
-        }}
+        onChange={(coat) => moves.floorSaid({ coat })}
       />
       {coated ? (
         <Switch

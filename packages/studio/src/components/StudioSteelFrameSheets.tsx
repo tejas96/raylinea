@@ -112,10 +112,7 @@ export function StudioSteelPergola({
         label={own.rain}
         value={pergola.rain}
         options={PERGOLA_RAINS.map((value) => ({ value, label: said.rain(value) }))}
-        onChange={(value) => {
-          const rain = PERGOLA_RAINS.find((each) => each === value);
-          if (rain !== undefined) facts.moves.pergolaSaid({ rain });
-        }}
+        onChange={(rain) => facts.moves.pergolaSaid({ rain })}
       />
       {pergola.headM === null ? null : (
         <div className="hg-steel-ask-row">

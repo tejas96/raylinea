@@ -1,8 +1,4 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
-
-/** Density mode — expressive is the brand's roomy default, functional the dense working set. */
-export type SliderDensity = 'expressive' | 'functional';
 
 /** The steppers' spoken names, in the reader's language. */
 export interface SliderWords {
@@ -48,15 +44,8 @@ export interface SliderProps {
   max?: number;
   step?: number;
   label?: TranslatedText;
-  /**
-   * The label is spoken, not shown, nor the value beside it: the caller draws both in its own
-   * head (the length field's). The hint, if any, still shows.
-   */
+  /** The label is spoken, not shown, nor the value beside it: the caller draws both in its own head. */
   labelSpokenOnly?: boolean;
-  /** Displayed after the value; the unit toggle itself is a SegmentedControl. */
-  unit?: string;
-  /** Role-aware line under the track. */
-  hint?: TranslatedText;
   /** The steppers' names — `sliderWords(t)`. */
   words: SliderWords;
   /**
@@ -75,24 +64,14 @@ export interface SliderProps {
    * — a count whose ticks only mark its limits (how many panels).
    */
   nudge?: SliderNudge;
-  /** Custom value formatter — overrides value + unit. */
+  /** The value as it is written and spoken: its figure and its unit. */
   format?: (value: number) => string;
   /** Minus and plus buttons either side, each a press target. On by default. */
   steppers?: boolean;
   disabled?: boolean;
   /**
-   * Each new number moves focus onto the slider, so its keys answer at once — a card opened for a
-   * new value. The range takes the keyboard's focus. Leave it unset and the slider never takes focus on its own.
+   * Each new number moves focus onto the slider, so its keys answer at once: a card opened for a
+   * new value. Leave it unset and the slider never takes focus on its own.
    */
   focusRequest?: number;
-  density?: SliderDensity;
-  id?: string;
-  /**
-   * Provenance for the value, directly under the track and above the hint.
-   *
-   * A full props object or a bare tier — both go through `renderProvenance`, which resolves them
-   * into `Provenance` at the 12px type floor. `"unmarked"` renders nothing and records that the
-   * absence is deliberate.
-   */
-  provenance?: ProvenanceProps | ProvenanceTierSpec;
 }

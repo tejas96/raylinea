@@ -1,6 +1,6 @@
 import { lossMeant } from '../format/digits';
 import type { ItemDraft, ItemDraftEvent, ItemFieldFailure } from './item-draft-shapes';
-import { brokenOrders, PANEL_SIDE_ENDS, sidesPastEnds } from './spec-orders';
+import { PANEL_SIDE_ENDS, sidesPastEnds } from './spec-orders';
 import { specFieldNamed } from './specs';
 
 /**
@@ -20,17 +20,6 @@ export function sideFailures({ kind, spec }: ItemDraft): readonly ItemFieldFailu
     issue: 'range',
     ends: PANEL_SIDE_ENDS,
   }));
-}
-
-/**
- * The inverter's volts window typed the wrong way round. Each of its ends is kept as its box is left, so
- * it is said at once, not at the next press.
- */
-export function windowFailures({ kind, spec }: ItemDraft): readonly ItemFieldFailure[] {
-  const typed = { kind, mppt: { minV: spec['mppt.minV'], maxV: spec['mppt.maxV'] } };
-  return brokenOrders(typed)
-    .filter(({ field }) => field === 'mppt.maxV')
-    .map(({ field, than }) => ({ path: `spec.${field}`, issue: 'exceeds', than }));
 }
 
 /** How far a panel's volts times amps may be from its watts, as a share: past it one of them is wrong. Ours. */

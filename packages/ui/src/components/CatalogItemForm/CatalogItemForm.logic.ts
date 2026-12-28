@@ -56,11 +56,9 @@ export function choiceEvent(cell: ListCell, value: string): ItemDraftEvent {
   return { type: 'spec', path: cell.path, value: value === UNSET ? null : picked };
 }
 
-const WINDOW_ENDS = new Set(['spec.mppt.minV', 'spec.mppt.maxV']);
-
-/** A field a person types into: a list and the window take no keyboard focus from outside. */
+/** A field a person types into: a list takes no keyboard focus from outside. */
 const isTyped = (words: CatalogItemFormWords, path: string) =>
-  !WINDOW_ENDS.has(path) && !words.choices[path.replace(/^spec\./, '')]?.length;
+  !words.choices[path.replace(/^spec\./, '')]?.length;
 
 /** Where a refused send lands focus: the first typed field `failures` names, in their order. */
 export function fieldFocusOf({ failures, words, refusal }: CatalogItemFormProps): FieldFocus {
@@ -73,10 +71,8 @@ export const focusFor = (focus: FieldFocus, path: string): number | undefined =>
   focus.path === path ? focus.request : undefined;
 
 /** A spec field's words under it, by the body's own path (`spec.vocV`). */
-export function specFailureOf(failures: CatalogItemFormProps['failures'], cell: SpecCell) {
-  if (cell.as === 'window') return failures['spec.mppt.minV'] ?? failures['spec.mppt.maxV'];
-  return failures[`spec.${cell.path}`];
-}
+const specFailureOf = (failures: CatalogItemFormProps['failures'], cell: SpecCell) =>
+  failures[`spec.${cell.path}`];
 
 /** What one spec cell is handed: the draft, its words, the gate's verdicts and the way back. */
 export interface SpecCellFacts {

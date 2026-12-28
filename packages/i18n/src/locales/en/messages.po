@@ -485,11 +485,6 @@ msgid "{count, plural, one {# combiner box} other {# combiner boxes}}, {strings,
 msgstr "{count, plural, one {# combiner box} other {# combiner boxes}}, {strings, plural, one {# string} other {# strings}} at most on one"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:25
-msgid "{count, plural, one {# date} other {# dates}}"
-msgstr "{count, plural, one {# date} other {# dates}}"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-objects-copies.ts:12
 msgid "{count, plural, one {# does not fit here} other {# do not fit here}}"
 msgstr "{count, plural, one {# does not fit here} other {# do not fit here}}"
@@ -2004,21 +1999,6 @@ msgstr "{current} of {total}, {name}"
 #: src/copy/stepper.ts:25
 msgid "{current} of {total}, {name}, {errors} to fix"
 msgstr "{current} of {total}, {name}, {errors} to fix"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:15
-msgid "{date}, {marker}"
-msgstr "{date}, {marker}"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:17
-msgid "{date}, {marker}, supplied by the market pack, cannot be removed"
-msgstr "{date}, {marker}, supplied by the market pack, cannot be removed"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:16
-msgid "{date}, supplied by the market pack, cannot be removed"
-msgstr "{date}, supplied by the market pack, cannot be removed"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sun.ts:23
@@ -7188,7 +7168,7 @@ msgid "Chimney"
 msgstr "Chimney"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:24
+#: src/copy/date-picker.ts:14
 msgid "Choose a date"
 msgstr "Choose a date"
 
@@ -12282,11 +12262,6 @@ msgid "Little room to walk past {count, number} inverters"
 msgstr "Little room to walk past {count, number} inverters"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:13
-msgid "Loading"
-msgstr "Loading"
-
-#. js-lingui-explicit-id
 #: src/copy/map-surface.ts:11
 msgid "Loading map"
 msgstr "Loading map"
@@ -13688,7 +13663,7 @@ msgid "Next cable"
 msgstr "Next cable"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:12
+#: src/copy/date-picker.ts:9
 msgid "Next month"
 msgstr "Next month"
 
@@ -14189,11 +14164,6 @@ msgstr "No rates on this paper."
 #: src/copy/catalog-import.ts:142
 msgid "No readable file"
 msgstr "No readable file"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:14
-msgid "No records for this month."
-msgstr "No records for this month."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:77
@@ -16473,7 +16443,7 @@ msgid "Preview"
 msgstr "Preview"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:11
+#: src/copy/date-picker.ts:8
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -17802,7 +17772,7 @@ msgid "SELCO Foundation’s guide: the code’s wind is high"
 msgstr "SELCO Foundation’s guide: the code’s wind is high"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:23
+#: src/copy/date-picker.ts:13
 msgid "Select a date"
 msgstr "Select a date"
 

@@ -3,7 +3,7 @@ import { Text } from '../../primitives/Text/Text';
 import { Input } from '../Input/Input';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { SiteConnectionFields } from './SiteConnectionFields';
-import { mountOf, mountOptionsOf } from './SiteDetails.logic';
+import { mountOptionsOf } from './SiteDetails.logic';
 import type { SiteDetailsProps } from './SiteDetails.types';
 import { SiteFormBar } from './SiteFormBar';
 import { SiteLocationField } from './SiteLocationField';
@@ -33,9 +33,8 @@ export function SiteDetails(props: SiteDetailsProps) {
             fill
             value={form.mount}
             options={mountOptionsOf(words)}
-            onChange={(value) => {
-              const mount = mountOf(value);
-              if (mount !== null && !saving) acts.onMount(mount);
+            onChange={(mount) => {
+              if (!saving) acts.onMount(mount);
             }}
           />
           <Text variant="field-helper" color="secondary">

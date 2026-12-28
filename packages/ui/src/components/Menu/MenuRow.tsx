@@ -7,7 +7,6 @@ import {
 } from '../../shadcn/menu';
 import { ActionReason } from '../ActionReason/ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { renderMarks } from '../ChipGroup/ChipGroup';
 import { actOnChoice, menuItemName } from './Menu.logic';
 import type { MenuItem, MenuProps } from './Menu.types';
 
@@ -43,7 +42,7 @@ export function MenuRow({ item, single, onSelect, toOpener }: MenuRowProps) {
           <span className={cn('min-w-0 wrap-break-word', item.selected === true && 'font-medium')}>
             {item.label}
           </span>
-          {renderMarks(item.marks)}
+          {item.mark}
         </span>
         {/* Why it is off is the second line; `meta` keeps its own job. */}
         {reason === undefined ? null : <ActionReason reason={reason} />}

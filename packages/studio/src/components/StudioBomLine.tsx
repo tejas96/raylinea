@@ -39,13 +39,13 @@ function Named({ line, words, say, money }: LineFacts) {
         {line.labels.map((label) => {
           const { said, tone } = words.change.label(label, say);
           return (
-            <Badge key={label.kind} tone={tone} density="functional">
+            <Badge key={label.kind} tone={tone}>
               {said}
             </Badge>
           );
         })}
         {taxed === null || money === null ? null : (
-          <Badge tone="warning" density="functional">
+          <Badge tone="warning">
             {words.money.card.askTax(words.money.taxOf(money.tax.name, taxed))}
           </Badge>
         )}

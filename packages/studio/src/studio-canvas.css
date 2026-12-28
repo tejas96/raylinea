@@ -92,8 +92,8 @@
 /* White frosted glass over the picture, as the approved sample draws it: the theme's strong glass,
    which follows dark and field mode. */
 .hg-studio-glass {
-  /* A ground that holds controls: a slider's rail, a stepper, a chip take the fill, which reads on
-     the glass; the card colour they take on the page was the glass's own, and the rail vanished. */
+  /* A ground that holds controls: − and +, and a chip, take the fill, which reads on the glass; the
+     card colour they take on the page is the glass's own. */
   --hg-control-fill: var(--fill);
   background: var(--glass-strong);
   -webkit-backdrop-filter: var(--glass-blur);

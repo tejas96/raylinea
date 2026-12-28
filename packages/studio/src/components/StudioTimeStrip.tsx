@@ -142,14 +142,7 @@ function DateCalendar({ open, date, moves }: { open: boolean; date: string; move
   if (!open) return null;
   return (
     <div ref={box} className="hg-studio-glass hg-time-calendar">
-      <Calendar
-        words={calendarWords(t)}
-        value={date}
-        density="functional"
-        onChange={(value) => {
-          if (typeof value === 'string') moves.pickSunDate(value);
-        }}
-      />
+      <Calendar words={calendarWords(t)} value={date} onChange={moves.pickSunDate} />
     </div>
   );
 }

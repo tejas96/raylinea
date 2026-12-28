@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { useId, useRef, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
 import { cn } from '../../shadcn/cn';
@@ -7,42 +6,30 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../shadcn/popover';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../MarketProvider/market-context';
 import { Calendar } from './Calendar';
-import { closesPicker } from './calendar-selection';
 import type { DatePickerProps } from './DatePicker.types';
-import { triggerText } from './date-text';
-
-interface WebDatePickerProps extends DatePickerProps {
-  className?: string;
-  style?: CSSProperties;
-}
 
 /**
  * A field that opens the calendar over the page. The date it shows is the active market's — "12 Mar
- * 2026" in one, that market's own order and language in another. There is no `firstDayOfWeek` prop:
- * the week's start is a market fact.
+ * 2026" in one, that market's own order and language in another. A date chosen closes it.
  */
 export function DatePicker({
   words,
   value,
   onChange,
-  mode = 'single',
+  min,
+  max,
   label,
-  placeholder = words.selectDate,
-  density = 'expressive',
   disabled = false,
   helper,
   error,
-  className,
-  style,
-  ...days
-}: WebDatePickerProps) {
+}: DatePickerProps) {
   const mkt = useFormat();
   const id = useId();
   const [open, setOpen] = useState(false);
   const calendar = useRef<HTMLDivElement>(null);
-  const text = triggerText(mode, value, mkt, words);
+  const chosen = value === undefined || value === '' ? undefined : value;
   return (
-    <div className={cn('min-w-0', className)} style={style}>
+    <div className="min-w-0">
       {label === undefined ? null : (
         <span id={`${id}-label`} className={FIELD_LABEL}>
           {label}
@@ -52,7 +39,7 @@ export function DatePicker({
         <PopoverTrigger
           className={cn(
             'flex min-h-control w-full cursor-pointer items-center justify-between gap-3 px-3 text-left text-field text-foreground tabular-nums off:cursor-not-allowed',
-            text === '' && 'not-off:text-placeholder',
+            chosen === undefined && 'not-off:text-placeholder',
           )}
           disabled={disabled}
           aria-labelledby={label === undefined ? undefined : `${id}-label ${id}-value`}
@@ -61,10 +48,12 @@ export function DatePicker({
             focused: open,
             tone: error === undefined ? 'none' : 'error',
             disabled,
-            density,
+            density: 'expressive',
           })}
         >
-          <span id={`${id}-value`}>{text === '' ? placeholder : text}</span>
+          <span id={`${id}-value`}>
+            {chosen === undefined ? words.selectDate : mkt.date(chosen)}
+          </span>
           <span className="inline-flex shrink-0 text-placeholder">
             <ShellGlyph name="calendar" size="sm" tone="current" />
           </span>
@@ -74,19 +63,13 @@ export function DatePicker({
           aria-label={label ?? words.chooseDate}
           initialFocus={() => dayInHand(calendar.current)}
         >
-          <div ref={calendar}>
+          <div ref={calendar} className="p-3">
             <Calendar
-              words={words}
-              value={value}
-              mode={mode}
-              density={density}
+              {...{ words, value, min, max }}
               onChange={(next) => {
-                onChange?.(next);
-                if (closesPicker(mode, next)) {
-                  setOpen(false);
-                }
+                onChange(next);
+                setOpen(false);
               }}
-              {...days}
             />
           </div>
         </PopoverContent>
@@ -96,11 +79,7 @@ export function DatePicker({
   );
 }
 
-/** Where the keyboard lands in the calendar: the day chosen, else today, else its first control. */
+/** Where the keyboard lands: the calendar's one tab stop among its days (the one chosen, else today). */
 function dayInHand(calendar: HTMLElement | null): HTMLElement | true {
-  return (
-    calendar?.querySelector<HTMLElement>('[data-selected="true"]:not(:disabled)') ??
-    calendar?.querySelector<HTMLElement>('[data-today="true"]:not(:disabled)') ??
-    true
-  );
+  return calendar?.querySelector<HTMLElement>('[role="grid"] button[tabindex="0"]') ?? true;
 }

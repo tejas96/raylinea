@@ -92,7 +92,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   const missing = name.trim() === '';
   // A paper picked and not stored would be left out of the sign without a word.
   const waits = outside && paper.picked !== null && paper.fileId === null;
-  const toWho = (who: string) => {
+  const toWho = (who: 'me' | 'outside') => {
     const other = who === 'outside';
     setOutside(other);
     setName(other ? '' : me.name);
@@ -152,9 +152,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
             words={datePickerWords(t)}
             value={day}
             max={today}
-            onChange={(to) => {
-              if (typeof to === 'string') setDay(to);
-            }}
+            onChange={setDay}
           />
         </div>
         {outside ? <PaperField paper={paper} words={form} /> : null}

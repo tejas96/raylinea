@@ -102,13 +102,10 @@ function Ways({ card, moves, words }: CardFacts) {
   const ways = ['best', 'upright', 'sideways'] as const;
   return (
     <SegmentedControl
-      value={card.ways.now ?? ''}
+      value={card.ways.now ?? null}
       ariaLabel={words.panel.wayHow}
       options={ways.map((way) => ({ value: way, label: words.panel.way(way) }))}
-      onChange={(value) => {
-        const way = ways.find((one) => one === value);
-        if (way !== undefined) moves.pickWay(way);
-      }}
+      onChange={moves.pickWay}
     />
   );
 }

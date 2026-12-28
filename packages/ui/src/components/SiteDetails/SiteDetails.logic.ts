@@ -79,7 +79,7 @@ export function sitePinOf(
 }
 
 /** Where the panels go: the two answers, each with its mark. */
-export function mountOptionsOf(words: SiteDetailsWords): SegmentedOption[] {
+export function mountOptionsOf(words: SiteDetailsWords): SegmentedOption<DesignMount>[] {
   const glyph = { roof: 'house', ground: 'solar-panel' } as const;
   return DESIGN_MOUNTS.map((mount) => ({
     value: mount,
@@ -88,25 +88,12 @@ export function mountOptionsOf(words: SiteDetailsWords): SegmentedOption[] {
   }));
 }
 
-export function modeOptionsOf(words: SiteDetailsWords): SegmentedOption[] {
+export function modeOptionsOf(words: SiteDetailsWords): SegmentedOption<SiteLocationMode>[] {
   return SITE_LOCATION_MODES.map((mode) => ({ value: mode, label: words.modes[mode] }));
 }
 
-export function phaseOptionsOf(words: SiteDetailsWords): SegmentedOption[] {
+export function phaseOptionsOf(words: SiteDetailsWords): SegmentedOption<SupplyPhase>[] {
   return SUPPLY_PHASES.map((phase) => ({ value: phase, label: words.phases[phase] }));
-}
-
-/* A segmented control hands back a string: one of its own answers, or nothing. */
-export function mountOf(value: string): DesignMount | null {
-  return DESIGN_MOUNTS.find((mount) => mount === value) ?? null;
-}
-
-export function modeOf(value: string): SiteLocationMode | null {
-  return SITE_LOCATION_MODES.find((mode) => mode === value) ?? null;
-}
-
-export function phaseOf(value: string): SupplyPhase | null {
-  return SUPPLY_PHASES.find((phase) => phase === value) ?? null;
 }
 
 /** The line under the location: a fault, what was found, or what to do. */

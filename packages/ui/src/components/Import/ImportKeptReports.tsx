@@ -1,7 +1,7 @@
 import { Text } from '../../primitives/Text/Text';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button';
-import { ListRow } from '../ListRow/ListRow';
+import { ListRow } from '../ListRow';
 import type { ImportFileWords, ImportFormats, ImportKept } from './Import.types';
 import './ImportFileStep.css';
 
@@ -30,8 +30,6 @@ export function ImportKeptReports({
         {kept.rows.map((report) => (
           <ListRow
             key={report.id}
-            className="hg-import-kept-row"
-            density="functional"
             icon={<ShellGlyph name="document" size="md" tone="secondary" />}
             title={report.fileName}
             subtitle={words.saved(formats.date(report.savedAt ?? report.createdAt))}

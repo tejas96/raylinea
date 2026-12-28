@@ -93,10 +93,7 @@ export function StudioPanelsSun({
           value={show}
           ariaLabel={panel.sunTool}
           options={SHOWS.map((each) => ({ value: each, label: panel.sunShow(each) }))}
-          onChange={(value) => {
-            const next = SHOWS.find((each) => each === value);
-            if (next !== undefined) sunMoves.showSun(next);
-          }}
+          onChange={sunMoves.showSun}
         />
         <span className="hg-panels-sun-scale">
           <span>{percent(least)}</span>

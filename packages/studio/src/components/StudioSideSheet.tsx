@@ -80,7 +80,7 @@ function SideRoleRow({ facts, role }: { facts: SheetFacts; role: SideRole }) {
               { value: 'gable', label: words.end('gable') },
               { value: 'hip', label: words.end('hip') },
             ]}
-            onChange={(end) => moves.endSide(end === 'gable' ? 'gable' : 'hip')}
+            onChange={moves.endSide}
           />
         ) : null}
       </div>

@@ -164,10 +164,7 @@ export function StudioUnitCard({
         ariaLabel={words.unitTitle}
         value={unit}
         options={card.units.map((each) => ({ value: each, label: words.unitLabel(each) }))}
-        onChange={(next) => {
-          const picked = card.units.find((each) => each === next);
-          if (picked !== undefined) ownMoves.pickUnit(picked);
-        }}
+        onChange={ownMoves.pickUnit}
       />
       <p className="hg-length-box-hint">
         {words.unitLine(

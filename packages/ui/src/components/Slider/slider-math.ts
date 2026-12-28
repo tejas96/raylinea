@@ -14,41 +14,19 @@ export function clampToRange(value: number, min: number, max: number, step: numb
   return Math.min(max, Math.max(min, roundToStep(value, step)));
 }
 
-/**
- * The value under a point of the track: `start` and `length` are the track's, `inset` how far the
- * knob's centre stands from each end at the ends of the range (its half width; none where the
- * knob may reach the edge). Past either end it holds at that end.
- */
-export function valueAtPoint(
-  point: number,
-  start: number,
-  length: number,
-  inset: number,
-  range: { readonly min: number; readonly max: number; readonly step: number },
+/** The value `share` of the way along the track, 0 to 1. */
+export function valueAt(
+  share: number,
+  { min, max, step }: { readonly min: number; readonly max: number; readonly step: number },
 ): number {
-  const { min, max, step } = range;
-  const span = length - 2 * inset;
-  const share = span <= 0 ? 0 : Math.max(0, Math.min(1, (point - start - inset) / span));
   return clampToRange(min + share * (max - min), min, max, step);
 }
 
-/** How much of the track is filled, 0–100. A degenerate range reads as empty, never as NaN. */
-export function fillPercent(value: number, min: number, max: number): number {
+/** How far along the track a value stands, 0–100. A track of no length reads as its start, never as NaN. */
+function percentAt(value: number, min: number, max: number): number {
   const span = max - min;
   const raw = ((value - min) / (span === 0 ? 1 : span)) * 100;
   return Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
-}
-
-/** The words beside the label — the formatter wins, else the value with its unit. */
-export function formatValue(
-  value: number,
-  unit: string | undefined,
-  format: ((value: number) => string) | undefined,
-): string {
-  if (format !== undefined) {
-    return format(value);
-  }
-  return unit === undefined ? String(value) : `${value} ${unit}`;
 }
 
 /** One step from `value` in `direction` (−1 or +1), snapped and held inside the range. */
@@ -67,10 +45,9 @@ export function stepperOff(
   return disabled || (direction < 0 ? value <= min : value >= max);
 }
 
-/** Where the system's mark sits on the track, as a share in percent; `null` with none, or off it. */
-export function markPercent(mark: number | undefined, min: number, max: number): number | null {
-  if (mark === undefined || mark < min || mark > max) return null;
-  return fillPercent(mark, min, max);
+/** Where a mark stands along the track, in percent; `null` for one off the track. */
+export function placeOf(mark: number, min: number, max: number): number | null {
+  return mark < min || mark > max ? null : percentAt(mark, min, max);
 }
 
 /** Within half a step a value stands on a tick. */
@@ -117,25 +94,6 @@ export function stepped(
   return tickNudged(value, direction, ticks, step);
 }
 
-/** Half the knob's width (`Slider.css`, the thumb's 22px): its centre's inset at either end. */
-export const KNOB_HALF_PX = 11;
-
-/**
- * Where the knob's middle stands for a share of the range, `percent`, along a row: its half width in
- * from either end, so `fixed` pixels plus `share` of the row's length. A tick, its word and the mark
- * stand there too.
- */
-export function knobCentre(percent: number): { readonly fixed: number; readonly share: number } {
-  const share = percent / 100;
-  return { fixed: KNOB_HALF_PX * (1 - 2 * share), share };
-}
-
-/** The knob's middle as a CSS length, for a part laid inside the track's row. */
-export function underKnob(percent: number): string {
-  const { fixed, share } = knobCentre(percent);
-  return `calc(${fixed}px + ${share * 100}%)`;
-}
-
 /** A tick on the track, with its place in percent. */
 export interface TickOnTrack<Tick> {
   readonly tick: Tick;
@@ -148,9 +106,10 @@ export function ticksOnTrack<Tick extends { readonly value: number }>(
   min: number,
   max: number,
 ): TickOnTrack<Tick>[] {
-  return (ticks ?? [])
-    .filter((tick) => tick.value >= min && tick.value <= max)
-    .map((tick) => ({ tick, percent: fillPercent(tick.value, min, max) }));
+  return (ticks ?? []).flatMap((tick) => {
+    const percent = placeOf(tick.value, min, max);
+    return percent === null ? [] : [{ tick, percent }];
+  });
 }
 
 /**

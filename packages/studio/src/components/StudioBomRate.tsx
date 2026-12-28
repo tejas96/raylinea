@@ -288,7 +288,7 @@ export function BomNames({
       {names.map(({ key, said }) => (
         <Chip
           key={key}
-          density="pick"
+          pick
           {...(picked === undefined ? {} : { active: picked === key })}
           onClick={() => onPick(key)}
         >

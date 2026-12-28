@@ -5,10 +5,8 @@ import { useId, useRef } from 'react';
 import { rovingTargetOf } from '../../primitives/press-keys';
 import { Tip } from '../../primitives/Tip';
 import { cn } from '../../shadcn/cn';
-import { clampCount } from '../../utils/count';
 import { ActionReason } from '../ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { renderMarks } from '../ChipGroup';
 import {
   isChosen,
   isFieldControl,
@@ -19,7 +17,7 @@ import type { SegmentedControlProps, SegmentedOption } from './SegmentedControl.
 
 type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
 
-interface WebSegmentedControlProps extends SegmentedControlProps {
+interface WebSegmentedControlProps<Value extends string> extends SegmentedControlProps<Value> {
   className?: string;
   style?: CSSProperties;
 }
@@ -42,7 +40,7 @@ function fieldState(
 }
 
 /** Arrow keys skip the natively-disabled segments — those are not focusable to land on. */
-function unreachable(options: SegmentedOption[]) {
+function unreachable(options: readonly SegmentedOption[]) {
   return (index: number) => {
     const candidate = options[index];
     return (
@@ -59,12 +57,11 @@ function unreachable(options: SegmentedOption[]) {
  * A segment is a press target around the thumb: the track's inset is taken back as negative margin,
  * so the control is one press tall.
  *
- * A NAMED OR ERRORED CONTROL IS A FIELD, so it is a real `radiogroup` of `radio`s: one tab
- * stop, arrow keys move the selection, `aria-checked` on each. `aria-invalid` is not supported
- * on `role="group"`, so the errored state used to announce nothing. Without `label` or `error`
- * it is a view switcher: a row of buttons, the one in view pressed.
+ * With a `label`, an `ariaLabel` or an `error` it is a field: a `radiogroup` with one tab stop, whose
+ * arrow keys move the choice. Without them it is a view switcher: a row of buttons, the one in view
+ * pressed.
  */
-export function SegmentedControl({
+export function SegmentedControl<Value extends string>({
   options,
   value,
   onChange,
@@ -75,7 +72,7 @@ export function SegmentedControl({
   fill = false,
   className,
   style,
-}: WebSegmentedControlProps) {
+}: WebSegmentedControlProps<Value>) {
   const index = selectedIndex(options, value);
   const autoId = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -256,7 +253,7 @@ function Segment({
   );
 }
 
-/** What a segment shows: its icon, its words unless the icon stands for them, its count, its marks. */
+/** What a segment shows: its icon, its words unless the icon stands for them, its count. */
 function SegmentFace({
   option,
   active,
@@ -266,18 +263,13 @@ function SegmentFace({
   active: boolean;
   iconOnly: boolean;
 }) {
-  const words =
-    option.lang === undefined ? option.label : <span lang={option.lang}>{option.label}</span>;
   return (
     <>
       {option.glyph === undefined ? null : (
         <ShellGlyph name={option.glyph} size="md" tone={active ? 'primary' : 'secondary'} />
       )}
-      {iconOnly ? null : words}
-      {option.count === undefined ? null : (
-        <span className="tabular-nums">{clampCount(option.count, option.countMax)}</span>
-      )}
-      {renderMarks(option.marks)}
+      {iconOnly ? null : option.label}
+      {option.count === undefined ? null : <span className="tabular-nums">{option.count}</span>}
     </>
   );
 }

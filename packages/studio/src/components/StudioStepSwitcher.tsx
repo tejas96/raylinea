@@ -13,7 +13,7 @@ import {
 /** What waits in another step for a person's look, beside its name. */
 function checkOf({ toCheck, here }: StepPlace, words: StudioCanvasWords): Partial<MenuItem> {
   if (toCheck === 0 || here) return {};
-  return { marks: <span className="hg-studio-step-check">{words.panel.toCheck(toCheck)}</span> };
+  return { mark: <span className="hg-studio-step-check">{words.panel.toCheck(toCheck)}</span> };
 }
 
 /**

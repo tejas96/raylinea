@@ -168,7 +168,6 @@ export {
   type PanelPowerOff,
   panelPowerOff,
   specFigureMeant,
-  windowFailures,
 } from './item-draft-reads';
 export type {
   ItemDraft,

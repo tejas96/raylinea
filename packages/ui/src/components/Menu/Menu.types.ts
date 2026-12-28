@@ -6,10 +6,10 @@ export interface MenuItem {
   key?: string;
   label?: TranslatedText;
   icon?: ReactNode;
-  /** Right-aligned micro text — a shortcut, a count. **Not a mark**: use `marks`. */
+  /** Right-aligned micro text — a shortcut, a count. */
   meta?: string;
-  /** Marks the entry carries — "Default", "Read-only". Nodes, rendered through `MarkRow`. */
-  marks?: ReactNode | ReactNode[];
+  /** A mark beside the words: what waits there. Never a control. */
+  mark?: ReactNode;
   /**
    * Whether this is the set's option in hand, under `selection="single"`: a tick beside it, never
    * colour alone. Leave it out on a row that is an act among the options.

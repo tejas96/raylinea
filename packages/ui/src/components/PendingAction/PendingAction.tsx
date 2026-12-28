@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { useRef } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { focusAfterFirst, NO_FOCUS_AFTER, useFocusAfter } from '../../primitives/FocusAfter';
@@ -7,8 +7,8 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button/Button';
 import { RetryButton } from '../Button/RetryButton';
 import { IndeterminateRail } from './IndeterminateRail';
-import { pendingLine, readPendingInput } from './PendingAction.logic';
-import type { PendingActionProps, PendingActionSpec } from './PendingAction.types';
+import { pendingLine } from './PendingAction.logic';
+import type { PendingActionProps } from './PendingAction.types';
 
 type NoteVars = CSSProperties & Record<`--${string}`, string>;
 
@@ -97,16 +97,4 @@ export function PendingAction(props: WebPendingActionProps) {
       ) : null}
     </span>
   );
-}
-
-/** What every host's `pending` prop runs through: a string, a spec, or a ready node. */
-export function renderPending(
-  spec: PendingActionSpec | ReactNode,
-  extra: Pick<PendingActionProps, 'size' | 'align'> = {},
-): ReactNode {
-  const input = readPendingInput(spec);
-  if (input === null) {
-    return null;
-  }
-  return 'node' in input ? input.node : <PendingAction {...input.spec} {...extra} />;
 }

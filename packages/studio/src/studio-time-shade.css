@@ -6,7 +6,7 @@
    handle's own travel — the Slider's thumb rides inside the track's ends, half its width in — and a
    stretch that runs to sunrise or sunset dims the line's end too. */
 .hg-time-shades {
-  --hg-time-thumb-half: calc((var(--sp-5) + var(--sp-0-5)) / 2);
+  --hg-time-thumb-half: calc(var(--sp-5) / 2);
   --hg-time-dim: color-mix(in srgb, var(--scene-sun-glass) 76%, transparent);
   --hg-time-dim-part: color-mix(in srgb, var(--scene-sun-glass) 38%, transparent);
   position: absolute;
@@ -69,12 +69,7 @@
 /* The sun under the horizon, in the dawn and the dusk: a dim sun with no glow, its bright rim
    keeping the handle clear over the line's dark ends. The handle's own look is in
    `studio-time-strip.css`. */
-.hg-time-rail[data-down="true"] .hg-slider-range::-webkit-slider-thumb {
-  background: color-mix(in srgb, var(--scene-sun-disc) 35%, var(--scene-sky-night-zenith));
-  box-shadow: 0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-sun-disc) 75%, transparent);
-}
-
-.hg-time-rail[data-down="true"] .hg-slider-range::-moz-range-thumb {
+.hg-time-rail[data-down="true"] [data-slot="slider-thumb"] {
   background: color-mix(in srgb, var(--scene-sun-disc) 35%, var(--scene-sky-night-zenith));
   box-shadow: 0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-sun-disc) 75%, transparent);
 }

@@ -87,10 +87,8 @@ interface PendingActionClearable extends PendingActionLeaving {
   dismissLabel: TranslatedText;
 }
 
-export type PendingActionSpec = PendingActionOwnSpec &
+export type PendingActionProps = PendingActionOwnSpec &
   (PendingActionKept | PendingActionRetried | PendingActionClearable);
-
-export type PendingActionProps = PendingActionSpec;
 
 /**
  * The travelling segment on its own — an operation whose end is not known. Under

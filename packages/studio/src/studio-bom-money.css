@@ -156,7 +156,7 @@
 }
 
 /* A long name takes more lines: cut at both ends it names nothing. */
-.hg-bom-names .hg-chip {
+.hg-bom-names [data-slot="chip"] {
   max-inline-size: 100%;
   padding-block: var(--sp-1);
   white-space: normal;
