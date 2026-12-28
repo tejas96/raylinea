@@ -12,7 +12,20 @@ export const cn = createCn({
   extend: {
     theme: {
       text: ['body-sm', 'body-lg', 'field'],
-      spacing: ['control-sm', 'control', 'control-lg', 'touch', 'chip', 'badge'],
+      spacing: [
+        'control-sm',
+        'control',
+        'control-lg',
+        'touch',
+        'chip',
+        'badge',
+        'sidebar',
+        'sidebar-icon',
+        'nav-row',
+        'topbar',
+        'page',
+        'page-narrow',
+      ],
     },
   },
 });

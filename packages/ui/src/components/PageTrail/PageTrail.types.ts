@@ -23,6 +23,8 @@ export interface PageTrailProps {
    * Below the desktop's room: the last crumb alone, as one way back with its chevron.
    */
   readonly narrow?: boolean;
+  /** Never a second line, in a bar of one height: names that do not fit are cut. */
+  readonly oneLine?: boolean;
   /** What stands at the row's other end: the page's own acts. */
   readonly acts?: ReactNode;
 }

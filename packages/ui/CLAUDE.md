@@ -21,14 +21,12 @@
   `var(--hg-control-fill)`. On the page (the canvas) a
   control is the card colour; inside a card or tile it is `--fill`. A surface that holds controls
   joins `Ground.css`'s list. **A tile is
-  drawn only by `Ground`**, in one of two kinds: a data or list tile (a record, a row, a settings
-  list, a data card) is **solid** — the card colour, a hairline, the faintest shadow and no lift; a summary
-  tile (a figure, a meter, a dashboard block, a choice) is **glass**. Its class joins the kind's list
-  in `Ground.css`; a `Card` says its kind by `tile`. A tile keeps only its radius,
-  padding and ring states, and nothing on it lifts under the pointer. A page's large title is `LargeTitle`; a moment
+  drawn only by `Ground`**: the card colour, a hairline and the faintest shadow. Its class joins the
+  tiles' list in `Ground.css`; a tile keeps only its radius, padding and ring states, and nothing on
+  it lifts under the pointer. A page's large title is `LargeTitle`; a moment
   that matters is `LottieMoment`; a place with nothing in it is `EmptyScene`'s grey line drawing.
-- **One part per job, never a copy.** A read's five states inside a frame are `StateBody` (a roomy surface's
-  centred form `StateRegion`); a waiting box is the class
+- **One part per job, never a copy.** A list's or a chart's read — waiting, none, failed, and the last value
+  kept while the next is out — is `ReadFrame` (a roomy surface's centred form `StateRegion`); a waiting box is the class
   `hg-skeleton` (`primitives/Skeleton`); a tone's tint and
   ink is the class `hg-tone` beside `data-tone` (`primitives/Tone`), never a map of a component's own; an overline is
   `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
@@ -46,6 +44,16 @@
   to domain's maths; it implements nothing.
 - **Navigation chrome is drawn here; routing is not.** No router import: a component takes its
   items and an onNavigate from the app.
+- **What stands round a page is `AppFrame`**: the side menu, the bar with the page's trail, and the
+  page. A page draws no menu, bar or search of its own; the one search over everything is
+  `SearchPalette`. The fill that slides from line to line of a list is `Glide` (`shadcn/glide.tsx`).
+- **Records of one kind are a `DataTable`; by stage, a `Board`.** They are two views of one list, so a
+  module gives both the same reads and words. A person's face is `Avatar`. A box that scrolls, and whose
+  children slide to new places in it, is `SlideBox` (`primitives/SlideBox.tsx`), or they also slide when
+  something above it comes or goes.
+- **Figures over time are a `ColumnChart`, things beside each other `RankedBars`, one figure a
+  `FigureTile`.** Bars only, on one scale from zero, in one ink with one quiet ink beside it; a colour
+  never says what a name does not.
 - **What opens over the page, besides a menu or a list, is one of these**: a `Dialog` to read or to
   choose; a `ConfirmDialog` before something is lost; a `SidePanel` for a form beside the page that
   opened it; an `Explainer` behind an information control. Never a per-screen one; only the bigger

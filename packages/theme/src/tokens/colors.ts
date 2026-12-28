@@ -7,6 +7,7 @@
  * their floors are `contrast.ts`, measured in every mode by `build.ts`.
  */
 import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS } from './brand';
+import { NAV_DARK, NAV_LIGHT, NAV_TOKENS } from './nav';
 import { DAYLIGHT, SCENE_TOKENS } from './scene';
 export const COLOR_TOKENS = [
   // The ladder: page → card → raised control, each one brighter than what holds it.
@@ -35,11 +36,8 @@ export const COLOR_TOKENS = [
   // The ink tag: a tooltip. A chosen chip is not one: it keeps its fill, inside an ink outline.
   'ink',
   'on-ink',
-  // The sidebar item in view: the ink row on light paper, a soft accent wash in the dark; its icon
-  // is `nav-active-mark`.
-  'nav-active',
-  'on-nav-active',
-  'nav-active-mark',
+  // The side menu (`nav.ts`).
+  ...NAV_TOKENS,
   // The logo and the app icon (`brand.ts`).
   ...LOGO_TOKENS,
   // The brand's light (`brand.ts`).
@@ -129,9 +127,7 @@ export const LIGHT: ThemePalette = {
   'mark-subtle': '#808089',
   ink: '#09090B',
   'on-ink': '#FAFAFA',
-  'nav-active': '#09090B',
-  'on-nav-active': '#FAFAFA',
-  'nav-active-mark': '#FAFAFA',
+  ...NAV_LIGHT,
   ...LOGO_LIGHT,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',
@@ -213,9 +209,7 @@ export const DARK: ThemePalette = {
   'mark-subtle': '#7F7F88',
   ink: '#FAFAFA',
   'on-ink': '#0E0E10',
-  'nav-active': '#10283A',
-  'on-nav-active': '#A6D8F4',
-  'nav-active-mark': '#5BB8EC',
+  ...NAV_DARK,
   ...LOGO_DARK,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',

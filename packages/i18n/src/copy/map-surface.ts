@@ -4,7 +4,7 @@
  * line beside the attribution — authored once, in three languages.
  */
 import type { Translator } from '../runtime';
-import { CHARTS } from './charts';
+import { SHELL } from './shell';
 import { SIGN_IN } from './sign-in';
 
 export const MAP_SURFACE = {
@@ -47,7 +47,7 @@ export function mapSurfaceWords(t: Translator['t']) {
     unavailableTitle: t(MAP_SURFACE.unavailableTitle),
     unavailableMessage: t(MAP_SURFACE.unavailableMessage),
     errorTitle: t(MAP_SURFACE.errorTitle),
-    errorMessage: t(CHARTS.errorMessage),
+    errorMessage: t(SHELL.keepsFailing),
     retry: t(SIGN_IN.tryAgain),
     zoomIn: t(MAP_SURFACE.zoomIn),
     zoomOut: t(MAP_SURFACE.zoomOut),
