@@ -62,7 +62,7 @@ authoritative doc for that layer; this table is only the index.
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
 | `tests/qa-seed` | Makes the QA companies live QA signs in as; how to run the app for QA | [tests/qa-seed/CLAUDE.md](tests/qa-seed/CLAUDE.md) |
 | `<package>/tests` | Tests of the api, the worker, `domain` and `contracts`, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
-| `.claude/` | The output hook, the settings and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
+| `.claude/` | The settings and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
 
 ## Prerequisites
 
