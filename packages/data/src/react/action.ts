@@ -65,7 +65,7 @@ export function useAction<Input, Output>(
       await now.onDone?.(output, input);
       return { kind: 'done', output };
     } catch (error) {
-      // The billing gate's refusal is told once, by the app's denial: no second line.
+      // The billing gate's refusal is told once, by the app's one denial (`useBlockedSave`): no second line.
       if (!billingRefused(error)) setFailure(error);
       now.onFailed?.(error, input);
       return { kind: 'failed', error };

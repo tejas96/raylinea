@@ -4,6 +4,5 @@
  */
 
 export { keptChange, keptInTab } from './kept-for';
-export { LeaveGuardProvider } from './leave-guard';
 export { inPhoneWebView, tokenFromPhone } from './phone-host';
 export { type StudioHost, StudioHostProvider, type StudioMoves } from './studio-host';

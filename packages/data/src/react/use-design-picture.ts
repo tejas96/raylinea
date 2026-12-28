@@ -19,7 +19,7 @@ import { useMemo } from 'react';
 import { queryKeys } from '../cache/keys';
 import { DataError } from '../errors/errors';
 import { useRepositories } from './context';
-import { pausedWithNoValue, useRead } from './read';
+import { useOpenedRead, useRead } from './read';
 import { skyLaidOf } from './sky-picture-laid';
 import { pictureOf, piecesOf, type StudioPicture } from './studio-picture';
 
@@ -77,15 +77,8 @@ export function useDesignPicture(
     refetchInterval: LINK_RENEW_MS,
     gcTime: 0,
   });
-  const read = useRead(query);
-  const paused = pausedWithNoValue(query);
-  const { refetch } = query;
   // With no connection the ask waits and never fails: the pencil would wait with it, and say nothing.
-  return useMemo(
-    () =>
-      paused ? { kind: 'failed', failure: 'no_connection', retry: () => void refetch() } : read,
-    [paused, read, refetch],
-  );
+  return useOpenedRead(query);
 }
 
 /** One page's lines of a laid plan, fetched once its picture is read. */

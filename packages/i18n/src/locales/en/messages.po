@@ -2838,6 +2838,11 @@ msgid "{message} Last tried at {time}."
 msgstr "{message} Last tried at {time}."
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:16
+msgid "{meter} limit reached"
+msgstr "{meter} limit reached"
+
+#. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:34
 msgid "{meter}: {quantity} beyond the bundle at {rate} each"
 msgstr "{meter}: {quantity} beyond the bundle at {rate} each"
@@ -4852,6 +4857,11 @@ msgid "AC voltage"
 msgstr "AC voltage"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:52
+msgid "Account halted"
+msgstr "Account halted"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-objects-copies.ts:8
 msgid "Across"
 msgstr "Across"
@@ -6038,6 +6048,11 @@ msgid "billing"
 msgstr "billing"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:30
+msgid "Billing is paused"
+msgstr "Billing is paused"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:31
 msgid "Block {size}, its own {kg}"
 msgstr "Block {size}, its own {kg}"
@@ -7082,6 +7097,7 @@ msgstr "Clips"
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:87
 #: src/copy/catalog-import.ts:13
+#: src/copy/shell.ts:15
 #: src/copy/studio-height.ts:18
 #: src/copy/studio-objects.ts:88
 #: src/copy/studio-picture.ts:38
@@ -7639,6 +7655,11 @@ msgid "creating and editing records"
 msgstr "creating and editing records"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:31
+msgid "Creating and editing records is paused"
+msgstr "Creating and editing records is paused"
+
+#. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:15
 msgid "Credit note"
 msgstr "Credit note"
@@ -7677,6 +7698,11 @@ msgstr "Customer backed out"
 #: src/copy/billing-notices.ts:25
 msgid "customer links"
 msgstr "customer links"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:29
+msgid "Customer links are paused"
+msgstr "Customer links are paused"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-kinds.ts:82
@@ -8470,6 +8496,11 @@ msgid "editing designs"
 msgstr "editing designs"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:32
+msgid "Editing designs is paused"
+msgstr "Editing designs is paused"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:27
 msgid "Efficiency"
 msgstr "Efficiency"
@@ -8695,6 +8726,11 @@ msgid "Every length is yours. Drag a + out for an L."
 msgstr "Every length is yours. Drag a + out for an L."
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:17
+msgid "every other feature"
+msgstr "every other feature"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:146
 #: src/copy/studio-panels-place.ts:160
 msgid "Every panel can be reached."
@@ -8734,6 +8770,16 @@ msgstr "Excel or CSV · up to {size} MB · one row per item"
 #: src/copy/catalog-import.ts:27
 msgid "Excel or CSV · up to {size} MB · or browse for it"
 msgstr "Excel or CSV · up to {size} MB · or browse for it"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:19
+msgid "export"
+msgstr "export"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:28
+msgid "Export is paused"
+msgstr "Export is paused"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-notices.ts:24
@@ -9437,7 +9483,7 @@ msgid "Go to {step}"
 msgstr "Go to {step}"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:20
+#: src/copy/shell.ts:27
 #: src/copy/site-details.ts:189
 msgid "Go to home"
 msgstr "Go to home"
@@ -9454,7 +9500,7 @@ msgid "Go to Roof"
 msgstr "Go to Roof"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:19
+#: src/copy/shell.ts:26
 msgid "Go to sign in"
 msgstr "Go to sign in"
 
@@ -10457,6 +10503,11 @@ msgstr "Inverter type"
 #: src/copy/studio-wiring-models.ts:10
 msgid "Inverters"
 msgstr "Inverters"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:37
+msgid "Inviting a teammate is paused"
+msgstr "Inviting a teammate is paused"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:12
@@ -13090,6 +13141,11 @@ msgid "new file uploads"
 msgstr "new file uploads"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:34
+msgid "New file uploads are paused"
+msgstr "New file uploads are paused"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:107
 msgid "New numbers of the weather station. Strings may get another length"
 msgstr "New numbers of the weather station. Strings may get another length"
@@ -13113,6 +13169,11 @@ msgstr "New products"
 #: src/copy/studio-wiring-strings.ts:72
 msgid "new string"
 msgstr "new string"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:21
+msgid "New uploads"
+msgstr "New uploads"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:108
@@ -14254,6 +14315,11 @@ msgid "Nothing turns before your yes."
 msgstr "Nothing turns before your yes."
 
 #. js-lingui-explicit-id
+#: src/copy/shell.ts:18
+msgid "Nothing you captured on this device is lost. Ask your admin to restore your access, or sign in with another account."
+msgstr "Nothing you captured on this device is lost. Ask your admin to restore your access, or sign in with another account."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-card.ts:52
 msgid "Now"
 msgstr "Now"
@@ -14741,6 +14807,11 @@ msgstr "Open the frames of {roof}"
 #: src/copy/studio-canvas.ts:57
 msgid "Open theirs"
 msgstr "Open theirs"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:22
+msgid "opening and downloading existing files"
+msgstr "opening and downloading existing files"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:85
@@ -15282,6 +15353,11 @@ msgid "Pause"
 msgstr "Pause"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:13
+msgid "Paused"
+msgstr "Paused"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:26
 msgid "Paused for"
 msgstr "Paused for"
@@ -15330,6 +15406,11 @@ msgstr "Payment falls due in the tranches listed in the payment schedule. Work a
 #: src/copy/freshness.ts:35
 msgid "payment methods"
 msgstr "payment methods"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:44
+msgid "Payment overdue"
+msgstr "Payment overdue"
 
 #. js-lingui-explicit-id
 #: src/copy/receipt-document.ts:7
@@ -16246,6 +16327,11 @@ msgid "Reactivate with one payment in Billing."
 msgstr "Reactivate with one payment in Billing."
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:18
+msgid "reading"
+msgstr "reading"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-picture.ts:20
 msgid "Reading {name}…"
 msgstr "Reading {name}…"
@@ -16254,6 +16340,11 @@ msgstr "Reading {name}…"
 #: src/copy/billing-notices.ts:23
 msgid "reading and search"
 msgstr "reading and search"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:27
+msgid "Reading is paused"
+msgstr "Reading is paused"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-card.ts:15
@@ -17027,6 +17118,11 @@ msgid "selling and delivery"
 msgstr "selling and delivery"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:33
+msgid "Selling and delivery are paused"
+msgstr "Selling and delivery are paused"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:28
 msgid "Send a new code"
 msgstr "Send a new code"
@@ -17437,6 +17533,11 @@ msgstr "Sign in again to go on from where you were."
 #: src/copy/sign-in.ts:79
 msgid "Sign in and discard"
 msgstr "Sign in and discard"
+
+#. js-lingui-explicit-id
+#: src/copy/shell.ts:21
+msgid "Sign in with another account"
+msgstr "Sign in with another account"
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:2
@@ -18267,6 +18368,11 @@ msgid "Still nothing to upload over — they stay on this phone."
 msgstr "Still nothing to upload over — they stay on this phone."
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:14
+msgid "Still works"
+msgstr "Still works"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:73
 msgid "Stone slab"
 msgstr "Stone slab"
@@ -18306,6 +18412,11 @@ msgstr "Stop watching"
 #: src/copy/operation-progress.ts:10
 msgid "Stops the work — nothing further is computed."
 msgstr "Stops the work — nothing further is computed."
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:20
+msgid "Storage"
+msgstr "Storage"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer-place.ts:37
@@ -18482,6 +18593,11 @@ msgstr "Stub width"
 #: src/copy/studio-steel-feet.ts:18
 msgid "Stuck with bonding grout on bare concrete. No hole in the slab."
 msgstr "Stuck with bonding grout on bare concrete. No hole in the slab."
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:54
+msgid "Subscription ended"
+msgstr "Subscription ended"
 
 #. js-lingui-explicit-id
 #: src/copy/freshness.ts:33
@@ -21360,6 +21476,11 @@ msgid "This is not saved yet."
 msgstr "This is not saved yet."
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:41
+msgid "This is paused"
+msgstr "This is paused"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:101
 msgid "This is the low side"
 msgstr "This is the low side"
@@ -21451,7 +21572,7 @@ msgid "This number is linked to another Google account"
 msgstr "This number is linked to another Google account"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:18
+#: src/copy/shell.ts:25
 msgid "This page does not exist"
 msgstr "This page does not exist"
 
@@ -21586,7 +21707,7 @@ msgid "This row’s price is used — ready to import."
 msgstr "This row’s price is used — ready to import."
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:16
+#: src/copy/shell.ts:23
 msgid "This screen arrives in a later update."
 msgstr "This screen arrives in a later update."
 
@@ -22036,6 +22157,11 @@ msgid "Tree"
 msgstr "Tree"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:43
+msgid "Trial ended"
+msgstr "Trial ended"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-length.ts:9
 msgid "True length"
 msgstr "True length"
@@ -22464,6 +22590,11 @@ msgid "uploading field photos already taken"
 msgstr "uploading field photos already taken"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:35
+msgid "Uploading field photos is paused"
+msgstr "Uploading field photos is paused"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:76
 msgid "Uploading held photographs arrives with the survey capture."
 msgstr "Uploading held photographs arrives with the survey capture."
@@ -22795,6 +22926,11 @@ msgstr "Voc per °C"
 #: src/copy/catalog-spec-words.ts:19
 msgid "Voc temp. coefficient"
 msgstr "Voc temp. coefficient"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:36
+msgid "Voice calls are paused"
+msgstr "Voice calls are paused"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:49
@@ -23291,6 +23427,11 @@ msgstr "What is it like?"
 #: src/copy/studio-roof-list.ts:49
 msgid "What is it made of?"
 msgstr "What is it made of?"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:15
+msgid "What is paused and what still works"
+msgstr "What is paused and what still works"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:152
@@ -23878,7 +24019,7 @@ msgid "Your {kw} inverter stays."
 msgstr "Your {kw} inverter stays."
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:14
+#: src/copy/shell.ts:17
 msgid "Your access was removed"
 msgstr "Your access was removed"
 

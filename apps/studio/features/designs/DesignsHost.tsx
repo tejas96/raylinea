@@ -1,5 +1,5 @@
 'use client';
-import { LeaveGuardProvider, type StudioHost, StudioHostProvider } from '@raylinea/studio/host';
+import { type StudioHost, StudioHostProvider } from '@raylinea/studio/host';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useMemo } from 'react';
 import { GOOGLE_MAPS_KEY } from '../../lib/env';
@@ -25,9 +25,5 @@ export function DesignsHost({ children }: { children: ReactNode }) {
     }),
     [router],
   );
-  return (
-    <StudioHostProvider value={host}>
-      <LeaveGuardProvider>{children}</LeaveGuardProvider>
-    </StudioHostProvider>
-  );
+  return <StudioHostProvider value={host}>{children}</StudioHostProvider>;
 }

@@ -12,16 +12,16 @@
 
 - `.` — `DesignScreen`.
 - `./site-details` — `SiteDetailsScreen`, the form a design starts with; its page loads no 3D code.
-- `./host` — what the app mounts and reads: `StudioHostProvider`, `LeaveGuardProvider`, the tab's
-  kept things, the phone web view's token. It holds no screen, so a sign-in page that imports it
+- `./host` — what the app mounts and reads: `StudioHostProvider`, the tab's kept things,
+  the phone web view's token. It holds no screen, so a sign-in page that imports it
   loads no 3D code.
 - `./site-map` — the map page a phone's web view shows. It stands alone: its route hands it the key.
 
 ## What an app must give it
 
-1. The providers `apps/studio/app/providers.tsx` mounts: data, language, market, portal host and
-   the shared words.
-2. `StudioHostProvider` (the moves and the map key), then `LeaveGuardProvider`, as
+1. The providers `apps/studio/app/providers.tsx` mounts: data, language, market, portal host,
+   the shared words, and `BillingDenialHost`: a save the billing gate refuses is said nowhere else.
+2. `StudioHostProvider` (the moves and the map key), as
    `apps/studio/features/designs/DesignsHost.tsx` does.
 3. The stylesheets, in the order `apps/studio/app/layout.tsx` imports them. The studio brings its own.
 4. This package's `public/` folder at `/studio` (`STUDIO_ASSETS` in `src/assets.ts`):

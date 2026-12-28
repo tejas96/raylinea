@@ -66,6 +66,28 @@ export function pausedWithNoValue(query: UseQueryResult<unknown>): boolean {
 }
 
 /**
+ * `recordReadOf` for the one read a page opens on: held back while the device is offline it has
+ * failed for want of a connection, with its retry — left as loading, the page would wait and say nothing.
+ */
+export function openedReadOf<T>(query: UseQueryResult<T>): Exclude<Read<T>, { kind: 'empty' }> {
+  return pausedWithNoValue(query)
+    ? { kind: 'failed', failure: 'no_connection', retry: () => void query.refetch() }
+    : recordReadOf(query);
+}
+
+/** `openedReadOf`, the same object while what it is read from is the same (`useRecordRead`). */
+export function useOpenedRead<T>(query: UseQueryResult<T>): Exclude<Read<T>, { kind: 'empty' }> {
+  const record = useRecordRead(query);
+  const paused = pausedWithNoValue(query);
+  const { refetch } = query;
+  return useMemo(
+    () =>
+      paused ? { kind: 'failed', failure: 'no_connection', retry: () => void refetch() } : record,
+    [paused, record, refetch],
+  );
+}
+
+/**
  * No value yet, and a read of it has already failed — so a retry is what is out now, which React
  * Query reports as pending.
  */

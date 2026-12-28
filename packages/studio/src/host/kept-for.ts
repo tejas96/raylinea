@@ -30,12 +30,12 @@ function slotIn(storage: () => Storage) {
   };
 }
 
-/** What lives as long as the keptInTab. */
+/** What lives as long as the tab. */
 export const keptInTab = slotIn(() => sessionStorage);
 
 const changeKeyOf = (who: string) => `hg.studio.unsaved.${who}`;
 /**
- * In a browser a change lives as long as the keptInTab. The phone's app closes the page with the login, so there
+ * In a browser a change lives as long as the tab. The phone's app closes the page with the login, so there
  * it waits in the app's own storage.
  */
 const changes = slotIn(() => (inPhoneWebView() ? localStorage : sessionStorage));

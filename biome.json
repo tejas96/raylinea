@@ -15,6 +15,7 @@
       "!packages/i18n/src/locales/**/messages.ts",
       "!packages/ui/src/components/LottieMoment/moments",
       "!packages/studio/public/draco",
+      "!apps/studio/public/studio",
       "!apps/site/app/_sections/hero/**/measured"
     ]
   },

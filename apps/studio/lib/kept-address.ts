@@ -22,7 +22,7 @@ function heldAddress(): KeptAddress | null {
   }
 }
 
-/** The address a visitor was turned away from. It lives as long as the keptInTab. */
+/** The address a visitor was turned away from. It lives as long as the tab. */
 export const keptAddress = {
   keep(who: string | null, address: string): void {
     keptInTab.write(ADDRESS_KEY, JSON.stringify({ who, address } satisfies KeptAddress));

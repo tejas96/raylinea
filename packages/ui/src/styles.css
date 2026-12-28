@@ -17,6 +17,7 @@
    BEGIN COMPONENT IMPORTS — the assemble step appends one @import per
    src/components/<Name>/<Name>.css between these markers and regenerates the
    block wholesale. Hand edits between the markers are overwritten. */
+@import "./components/AccessRemoved/AccessRemoved.css";
 @import "./components/AccountTile/AccountTile.css";
 @import "./components/ActionReason/ActionReason.css";
 @import "./components/AppShell/ShellGlyph.css";

@@ -5,6 +5,7 @@ import { useTranslate } from '@raylinea/i18n/react';
 import { BootSplash } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
+import { AccessRemovedScreen } from './AccessRemovedScreen';
 import { ROUTE_OF } from './constants';
 import { HomeScreen } from './HomeScreen';
 import { keepReturnPath, keptReturnPath, visitorStays } from './return-path';
@@ -23,7 +24,8 @@ import { UnreachableScreen } from './UnreachableScreen';
  * back to where they were.
  *
  * A signed-in person with no company belongs to no page here: the signed-in group draws them the
- * home, where they can sign out, on whichever address is open.
+ * home, where they can sign out, on whichever address is open. One whose company removed them is
+ * told so there.
  */
 export function SessionGate({ need, children }: { need: GateNeed; children: ReactNode }) {
   const { unreachable, landing, leaves, opensTheLink, insideId, lostId } = useSessionGate(need);
@@ -46,5 +48,6 @@ export function SessionGate({ need, children }: { need: GateNeed; children: Reac
   if (unreachable) return <UnreachableScreen />;
   /* The wait — and the redirect it ends in — draws the boot splash, never a blank window. */
   if (landing === 'wait' || sendTo !== null) return <BootSplash label={bootLabel(t)} />;
+  if (need === 'signed-in' && landing === 'access-removed') return <AccessRemovedScreen />;
   return noCompany ? <HomeScreen /> : children;
 }

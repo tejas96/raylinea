@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { queryKeys } from '../cache/keys';
 import { isGone } from '../errors/errors';
 import { useRepositories } from './context';
-import { useRecordRead } from './read';
+import { useOpenedRead } from './read';
 import { useTenantId } from './use-tenant-id';
 
 /** The design read — never empty — or `unavailable` where nothing is there for this reader (`isGone`). */
@@ -39,7 +39,7 @@ export function useDesignScreen(designId: string): DesignScreen {
   });
   /* Gone wins over a design already shown: a lead moved away leaves nothing this reader may see. */
   const gone = isGone(query.error);
-  const record = useRecordRead(query);
+  const record = useOpenedRead(query);
   return useMemo<DesignScreen>(
     () => ({ read: gone ? { kind: 'unavailable' } : record }),
     [gone, record],
@@ -55,7 +55,7 @@ export function useDrawnRead(
   drawing: UseQueryResult<unknown>,
   drawn: boolean,
 ): DesignRead {
-  const record = useRecordRead(drawing);
+  const record = useOpenedRead(drawing);
   const waits = read.kind === 'ready' && read.value.site.pin !== null && !drawn;
   const gone = isGone(drawing.error);
   return useMemo<DesignRead>(() => {

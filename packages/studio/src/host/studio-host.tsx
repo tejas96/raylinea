@@ -1,5 +1,6 @@
 'use client';
 import { createContext, type ReactNode, useContext } from 'react';
+import { LeaveGuardProvider } from './leave-guard';
 
 /** The moves off a studio page. Each host maps them to its own router and its own addresses. */
 export interface StudioMoves {
@@ -23,7 +24,10 @@ export interface StudioHost {
 
 const StudioHostContext = createContext<StudioHost | null>(null);
 
-/** Mounted once by the app, around the studio's screens. `value` keeps its identity across renders. */
+/**
+ * Mounted once by the app, around the studio's screens, with the guard that asks before an unsaved
+ * change is left. `value` keeps its identity across renders.
+ */
 export function StudioHostProvider({
   value,
   children,
@@ -31,7 +35,11 @@ export function StudioHostProvider({
   value: StudioHost;
   children: ReactNode;
 }) {
-  return <StudioHostContext.Provider value={value}>{children}</StudioHostContext.Provider>;
+  return (
+    <StudioHostContext.Provider value={value}>
+      <LeaveGuardProvider>{children}</LeaveGuardProvider>
+    </StudioHostContext.Provider>
+  );
 }
 
 export function useStudioHost(): StudioHost {

@@ -4,12 +4,14 @@
  * src/components/<Name>/, one folder each.
  */
 
+export * from './components/AccessRemoved';
 export * from './components/AccountTile';
 export * from './components/ActionReason';
 export * from './components/AmbientSky';
 export * from './components/AppShell';
 export * from './components/Avatar';
 export * from './components/Banner';
+export * from './components/BillingDenial';
 export * from './components/BootSplash';
 export * from './components/BrandBloom';
 export * from './components/Button';

@@ -2838,6 +2838,11 @@ msgid "{message} Last tried at {time}."
 msgstr "{message} पिछली कोशिश: {time}।"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:16
+msgid "{meter} limit reached"
+msgstr "{meter} की सीमा पूरी हुई"
+
+#. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:34
 msgid "{meter}: {quantity} beyond the bundle at {rate} each"
 msgstr "{meter}: बंडल से {quantity} ज़्यादा, {rate} प्रति इकाई"
@@ -4852,6 +4857,11 @@ msgid "AC voltage"
 msgstr "AC वोल्टेज"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:52
+msgid "Account halted"
+msgstr "खाता रुका"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-objects-copies.ts:8
 msgid "Across"
 msgstr "आड़ी"
@@ -6038,6 +6048,11 @@ msgid "billing"
 msgstr "बिलिंग"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:30
+msgid "Billing is paused"
+msgstr "बिलिंग रुकी है"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:31
 msgid "Block {size}, its own {kg}"
 msgstr "ब्लॉक {size}, अपना वज़न {kg}"
@@ -7082,6 +7097,7 @@ msgstr "क्लिप"
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:87
 #: src/copy/catalog-import.ts:13
+#: src/copy/shell.ts:15
 #: src/copy/studio-height.ts:18
 #: src/copy/studio-objects.ts:88
 #: src/copy/studio-picture.ts:38
@@ -7639,6 +7655,11 @@ msgid "creating and editing records"
 msgstr "रिकॉर्ड बनाना और बदलना"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:31
+msgid "Creating and editing records is paused"
+msgstr "रिकॉर्ड बनाना और बदलना रुका है"
+
+#. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:15
 msgid "Credit note"
 msgstr "क्रेडिट नोट"
@@ -7677,6 +7698,11 @@ msgstr "ग्राहक पीछे हट गए"
 #: src/copy/billing-notices.ts:25
 msgid "customer links"
 msgstr "ग्राहक लिंक"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:29
+msgid "Customer links are paused"
+msgstr "ग्राहक लिंक रुके हैं"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-kinds.ts:82
@@ -8470,6 +8496,11 @@ msgid "editing designs"
 msgstr "डिज़ाइन बदलना"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:32
+msgid "Editing designs is paused"
+msgstr "डिज़ाइन बदलना रुका है"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:27
 msgid "Efficiency"
 msgstr "दक्षता"
@@ -8695,6 +8726,11 @@ msgid "Every length is yours. Drag a + out for an L."
 msgstr "हर लंबाई आपकी है। L के लिए + बाहर खींचें।"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:17
+msgid "every other feature"
+msgstr "बाकी हर सुविधा"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:146
 #: src/copy/studio-panels-place.ts:160
 msgid "Every panel can be reached."
@@ -8734,6 +8770,16 @@ msgstr "Excel या CSV · {size} MB तक · हर आइटम की ए�
 #: src/copy/catalog-import.ts:27
 msgid "Excel or CSV · up to {size} MB · or browse for it"
 msgstr "Excel या CSV · {size} MB तक · या ढूँढकर चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:19
+msgid "export"
+msgstr "एक्सपोर्ट"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:28
+msgid "Export is paused"
+msgstr "एक्सपोर्ट रुका है"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-notices.ts:24
@@ -9437,7 +9483,7 @@ msgid "Go to {step}"
 msgstr "{step} पर जाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:20
+#: src/copy/shell.ts:27
 #: src/copy/site-details.ts:189
 msgid "Go to home"
 msgstr "होम पर जाएँ"
@@ -9454,7 +9500,7 @@ msgid "Go to Roof"
 msgstr "छत पर जाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:19
+#: src/copy/shell.ts:26
 msgid "Go to sign in"
 msgstr "साइन इन पर जाएँ"
 
@@ -10457,6 +10503,11 @@ msgstr "इन्वर्टर का प्रकार"
 #: src/copy/studio-wiring-models.ts:10
 msgid "Inverters"
 msgstr "इन्वर्टर"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:37
+msgid "Inviting a teammate is paused"
+msgstr "साथी को आमंत्रित करना रुका है"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:12
@@ -13090,6 +13141,11 @@ msgid "new file uploads"
 msgstr "नई फ़ाइलें अपलोड करना"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:34
+msgid "New file uploads are paused"
+msgstr "नई फ़ाइल अपलोड रुके हैं"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:107
 msgid "New numbers of the weather station. Strings may get another length"
 msgstr "मौसम केंद्र के नए आँकड़े। स्ट्रिंग की लंबाई बदल सकती है"
@@ -13113,6 +13169,11 @@ msgstr "नए प्रोडक्ट"
 #: src/copy/studio-wiring-strings.ts:72
 msgid "new string"
 msgstr "नई स्ट्रिंग"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:21
+msgid "New uploads"
+msgstr "नए अपलोड"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:108
@@ -14254,6 +14315,11 @@ msgid "Nothing turns before your yes."
 msgstr "आपकी हाँ से पहले कुछ नहीं घूमता।"
 
 #. js-lingui-explicit-id
+#: src/copy/shell.ts:18
+msgid "Nothing you captured on this device is lost. Ask your admin to restore your access, or sign in with another account."
+msgstr "इस डिवाइस पर आपने जो कुछ दर्ज किया है, वह खोया नहीं है। अपनी पहुँच वापस पाने के लिए अपने एडमिन से कहें, या दूसरे खाते से साइन इन करें।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-card.ts:52
 msgid "Now"
 msgstr "अभी"
@@ -14741,6 +14807,11 @@ msgstr "{roof} के फ्रेम खोलें"
 #: src/copy/studio-canvas.ts:57
 msgid "Open theirs"
 msgstr "उनका खोलें"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:22
+msgid "opening and downloading existing files"
+msgstr "मौजूदा फ़ाइलें खोलना और डाउनलोड करना"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:85
@@ -15282,6 +15353,11 @@ msgid "Pause"
 msgstr "रोकें"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:13
+msgid "Paused"
+msgstr "रुका"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:26
 msgid "Paused for"
 msgstr "इस नंबर के लिए रुका"
@@ -15330,6 +15406,11 @@ msgstr "भुगतान भुगतान-अनुसूची में �
 #: src/copy/freshness.ts:35
 msgid "payment methods"
 msgstr "भुगतान के तरीके"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:44
+msgid "Payment overdue"
+msgstr "भुगतान बकाया"
 
 #. js-lingui-explicit-id
 #: src/copy/receipt-document.ts:7
@@ -16246,6 +16327,11 @@ msgid "Reactivate with one payment in Billing."
 msgstr "बिलिंग में एक भुगतान से दोबारा शुरू करें।"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:18
+msgid "reading"
+msgstr "पढ़ना"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-picture.ts:20
 msgid "Reading {name}…"
 msgstr "{name} पढ़ी जा रही है…"
@@ -16254,6 +16340,11 @@ msgstr "{name} पढ़ी जा रही है…"
 #: src/copy/billing-notices.ts:23
 msgid "reading and search"
 msgstr "पढ़ना और खोज"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:27
+msgid "Reading is paused"
+msgstr "पढ़ना रुका है"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-card.ts:15
@@ -17027,6 +17118,11 @@ msgid "selling and delivery"
 msgstr "बिक्री और डिलीवरी"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:33
+msgid "Selling and delivery are paused"
+msgstr "बिक्री और डिलीवरी रुकी है"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:28
 msgid "Send a new code"
 msgstr "नया कोड भेजें"
@@ -17437,6 +17533,11 @@ msgstr "जहाँ थे वहीं से आगे बढ़ने के
 #: src/copy/sign-in.ts:79
 msgid "Sign in and discard"
 msgstr "साइन इन करें और हटा दें"
+
+#. js-lingui-explicit-id
+#: src/copy/shell.ts:21
+msgid "Sign in with another account"
+msgstr "दूसरे खाते से साइन इन करें"
 
 #. js-lingui-explicit-id
 #: src/copy/company-signup.ts:2
@@ -18267,6 +18368,11 @@ msgid "Still nothing to upload over — they stay on this phone."
 msgstr "अपलोड करने के लिए अब भी कनेक्शन नहीं है — ये इसी फ़ोन पर रहेंगे।"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:14
+msgid "Still works"
+msgstr "अब भी चलता है"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:73
 msgid "Stone slab"
 msgstr "पत्थर की पटिया"
@@ -18306,6 +18412,11 @@ msgstr "देखना बंद करें"
 #: src/copy/operation-progress.ts:10
 msgid "Stops the work — nothing further is computed."
 msgstr "काम रोक देता है — आगे कुछ भी गणना नहीं होगी।"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:20
+msgid "Storage"
+msgstr "स्टोरेज"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer-place.ts:37
@@ -18482,6 +18593,11 @@ msgstr "स्टब की चौड़ाई"
 #: src/copy/studio-steel-feet.ts:18
 msgid "Stuck with bonding grout on bare concrete. No hole in the slab."
 msgstr "खुले कंक्रीट पर बॉन्डिंग ग्राउट से चिपके। स्लैब में कोई छेद नहीं।"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:54
+msgid "Subscription ended"
+msgstr "सब्सक्रिप्शन खत्म"
 
 #. js-lingui-explicit-id
 #: src/copy/freshness.ts:33
@@ -21360,6 +21476,11 @@ msgid "This is not saved yet."
 msgstr "यह अभी सेव नहीं हुआ।"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:41
+msgid "This is paused"
+msgstr "यह रुका है"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:101
 msgid "This is the low side"
 msgstr "यह निचली तरफ़ है"
@@ -21451,7 +21572,7 @@ msgid "This number is linked to another Google account"
 msgstr "यह नंबर किसी दूसरे Google खाते से जुड़ा है"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:18
+#: src/copy/shell.ts:25
 msgid "This page does not exist"
 msgstr "यह पेज मौजूद नहीं है"
 
@@ -21586,7 +21707,7 @@ msgid "This row’s price is used — ready to import."
 msgstr "इस पंक्ति की कीमत ली गई — इम्पोर्ट के लिए तैयार।"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:16
+#: src/copy/shell.ts:23
 msgid "This screen arrives in a later update."
 msgstr "यह स्क्रीन बाद के किसी अपडेट में आएगी।"
 
@@ -22036,6 +22157,11 @@ msgid "Tree"
 msgstr "पेड़"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:43
+msgid "Trial ended"
+msgstr "ट्रायल खत्म"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-length.ts:9
 msgid "True length"
 msgstr "असली लंबाई"
@@ -22464,6 +22590,11 @@ msgid "uploading field photos already taken"
 msgstr "पहले से ली गई फ़ील्ड फ़ोटो अपलोड करना"
 
 #. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:35
+msgid "Uploading field photos is paused"
+msgstr "फ़ील्ड फ़ोटो अपलोड करना रुका है"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:76
 msgid "Uploading held photographs arrives with the survey capture."
 msgstr "रोके गए फ़ोटो अपलोड करने की सुविधा सर्वे कैप्चर के साथ आएगी।"
@@ -22795,6 +22926,11 @@ msgstr "Voc प्रति °C"
 #: src/copy/catalog-spec-words.ts:19
 msgid "Voc temp. coefficient"
 msgstr "Voc तापमान गुणांक"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:36
+msgid "Voice calls are paused"
+msgstr "वॉइस कॉल रुकी हैं"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:49
@@ -23291,6 +23427,11 @@ msgstr "यह किसके जैसी है?"
 #: src/copy/studio-roof-list.ts:49
 msgid "What is it made of?"
 msgstr "यह किससे बनी है?"
+
+#. js-lingui-explicit-id
+#: src/copy/billing-denial.ts:15
+msgid "What is paused and what still works"
+msgstr "क्या रुका है और क्या अब भी चलता है"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:152
@@ -23878,7 +24019,7 @@ msgid "Your {kw} inverter stays."
 msgstr "आपका {kw} इन्वर्टर रहता है।"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:14
+#: src/copy/shell.ts:17
 msgid "Your access was removed"
 msgstr "आपकी पहुँच हटा दी गई है"
 

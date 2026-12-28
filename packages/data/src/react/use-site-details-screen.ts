@@ -17,13 +17,13 @@ import {
   siteSaveOf,
   type UiLanguage,
 } from '@raylinea/domain';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
 import { isGone } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
-import { recordReadOf } from './read';
+import { openedReadOf } from './read';
 import { type SiteLists, siteListsOf } from './site-lists';
 import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
 import { usePointGiven } from './use-point-given';
@@ -257,7 +257,7 @@ export function useSiteDetailsScreen(
 
 /** The screen's read: the design's own, with the form over it once the first read opened one. */
 function readOf(
-  query: Parameters<typeof recordReadOf<DesignDetail>>[0],
+  query: UseQueryResult<DesignDetail>,
   form: SiteForm | null,
   search: SitePlaceSearchState,
   formats: FormatPack,
@@ -266,7 +266,7 @@ function readOf(
 ): SiteDetailsRead {
   /* Gone wins over a design already shown: a lead moved away leaves nothing this reader may see. */
   if (isGone(query.error)) return { kind: 'unavailable' };
-  const answer = recordReadOf(query);
+  const answer = openedReadOf(query);
   if (answer.kind !== 'ready') return answer;
   if (form === null) return { kind: 'loading' };
   const { pin: kept } = answer.value.site;

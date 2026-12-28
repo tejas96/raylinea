@@ -12,7 +12,7 @@ import {
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
-import { pausedWithNoValue, readOf } from './read';
+import { openedReadOf } from './read';
 import { useSession } from './use-session';
 
 /**
@@ -39,9 +39,7 @@ export function useLanding(phase: SessionPhase): SessionLanding {
   // A read held back while the device is offline is no answer either: left as loading it would
   // keep the person on a blank wait, where the home has the no-connection screen and its retry.
   // What is held wins: a later read that fails never sends a person back to a step answered.
-  const held: Read<OnboardingProgress> = pausedWithNoValue(progress)
-    ? { kind: 'failed', failure: 'no_connection', retry: () => void progress.refetch() }
-    : readOf(progress);
+  const held: Read<OnboardingProgress> = openedReadOf(progress);
   const owed = setupStepOwed(
     user,
     setupPutOff,

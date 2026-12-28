@@ -11,6 +11,7 @@
  * package exists to prevent.
  */
 
+export { billingDenialOf, billingDenialWords } from './copy/billing-denial';
 export { billingNoticeWords } from './copy/billing-notices';
 export { bootLabel } from './copy/boot';
 export type { AddItemCaller } from './copy/catalog-add-item';

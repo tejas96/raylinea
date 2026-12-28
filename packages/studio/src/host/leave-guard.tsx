@@ -18,9 +18,8 @@ interface LeaveGuardHolder {
 const LeaveGuardContext = createContext<LeaveGuardHolder | null>(null);
 
 /**
- * The one place a page with an unsaved change is asked about before an in-app move: the shell's
- * rail, its search and the settings side list go through `useGuardedMove`.
- * Mounted once by the shell around every inside page.
+ * The one place a page with an unsaved change is asked about before an in-app move, which goes
+ * through `useGuardedMove`. `StudioHostProvider` mounts it.
  */
 export function LeaveGuardProvider({ children }: { children: ReactNode }) {
   const holder = useRef<Ask | null>(null);
@@ -29,7 +28,7 @@ export function LeaveGuardProvider({ children }: { children: ReactNode }) {
 
 /**
  * A move that asks first while a page holds a change: `move` runs at once when nothing is held.
- * Outside the shell (no provider) it moves at once.
+ * With no provider it moves at once.
  */
 export function useGuardedMove(): (move: () => void) => void {
   const holder = useContext(LeaveGuardContext);
