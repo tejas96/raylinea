@@ -2,7 +2,7 @@
 import type { BomActs, BomShown, PaperAsk, PaperOut } from '@raylinea/data/react';
 import type { MeasurementSystem, PaperReader } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, Menu, ShellGlyph } from '@raylinea/ui';
+import { Button, type ButtonProps, Menu, ShellGlyph } from '@raylinea/ui';
 import { usePaperHands } from '../hooks/use-paper-hands';
 import { useFilesLeave } from '../hooks/use-phone-files';
 import { inPhoneWebView } from '../host/phone-host';
@@ -109,14 +109,14 @@ export function BomFootActs({ list, acts, words, units }: PaperFacts) {
   const take = (ask: PaperAsk) => acts.takePaper(ask, hands(ask.use));
   const excel = (withRates: boolean) =>
     take({ use: 'excel', reader: 'office', size: 'a4', withRates });
-  const button = (onClick?: () => void) => (
+  const button = (does: Pick<ButtonProps, 'onClick' | 'opener'>) => (
     <Button
       variant="secondary"
       size="md"
       icon={<ShellGlyph name="download" size="md" />}
       loading={papers.foot.kind === 'making'}
       {...facts}
-      onClick={onClick}
+      {...does}
     >
       {said.excel}
     </Button>
@@ -125,12 +125,12 @@ export function BomFootActs({ list, acts, words, units }: PaperFacts) {
     <div className="hg-bom-out">
       <PaperSaid out={papers.foot} words={words} onAgain={take} />
       {money === null || money.unsaved === 0 ? null : <p>{said.unsavedRate(money.unsaved)}</p>}
-      {leaves && (money === null || off !== null) ? button(() => excel(false)) : null}
+      {leaves && (money === null || off !== null) ? button({ onClick: () => excel(false) }) : null}
       {leaves && money !== null && off === null ? (
         <Menu
           label={said.excel}
           align="start"
-          trigger={button()}
+          trigger={(opener) => button({ opener })}
           items={[
             { key: 'counts', label: said.counts, onSelect: () => excel(false) },
             { key: 'rates', label: said.rates, onSelect: () => excel(true) },

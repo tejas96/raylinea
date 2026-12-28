@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode, Ref } from 'react';
 import type { FocusAfter, FocusHandle } from '../../primitives/FocusAfter';
-import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
+import type { OpenerProps } from '../../shadcn/opener';
 
 /** A label's figures, and the whole line as a screen reader hears it. */
 export interface ButtonFigures {
@@ -39,20 +39,12 @@ export interface ButtonProps {
   size?: ButtonSize;
   disabled?: boolean;
   /**
-   * **Why it is off** — *"when unavailable the control **STATES THE REASON**"*. It opens
-   * in the `Explainer` bubble above the button (`ReasonExplainer`): a tap or click opens it, a second
-   * one closes it, and keyboard focus or a hover (where the pointer can hover) opens it too; nothing
-   * is drawn under the button. The sentence stays the button's description for a screen reader.
-   * Renders only when `disabled` is also true: an available act has no reason.
-   *
-   * With a reason the button is `aria-disabled` and **stays focusable**, activation suppressed — a
-   * native `disabled` leaves the tab order, and a description on an unreachable element is never
-   * announced. Where the act is *absent* rather than off, render no button and let the surface carry
-   * a `ScopeNote`.
+   * **Why it is off**, in a tip over the button on a hover, on the keyboard's focus or on a tap
+   * (`Tip`); nothing is drawn under it. Read only while `disabled`: an act that is there has no
+   * reason. The button is then `aria-disabled` and stays focusable. Where the act is *absent* rather
+   * than off, render no button and let the surface carry a `ScopeNote`.
    */
-  disabledReason?: ActionReasonSentence;
-  /** Holds the reason bubble open (`true`) or shut (`false`); unset lets a tap open it. */
-  reasonOpen?: boolean;
+  disabledReason?: TranslatedText;
   /**
    * Its act is out: a spinner comes over the words, which keep their room and their voice, and the
    * button is `aria-busy`. A press then sends nothing: the first is still out. Give `true` or `false`
@@ -87,6 +79,11 @@ export interface ButtonProps {
   /** A focus handle: focuses the `<button>`. */
   ref?: Ref<FocusHandle>;
   onClick?: () => void;
+  /**
+   * What the layer it opens adds to it (`Menu`'s `trigger` hands it over). Off or at work, the button
+   * opens nothing.
+   */
+  opener?: OpenerProps;
 }
 
 /**

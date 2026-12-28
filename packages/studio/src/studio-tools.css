@@ -103,7 +103,7 @@
 }
 
 /* The leg plan and the walk have their own camera: the needle still points north there. */
-.hg-studio .hg-studio-compass .hg-icon-button:disabled {
+.hg-studio .hg-studio-compass .hg-icon-button[aria-disabled="true"] {
   opacity: 1;
 }
 

@@ -56,15 +56,7 @@ function OptionalValues(props: SpecFieldsProps & WideProps) {
   const { words, draft, disabled, onChange } = props;
   const ask = words.optionalAsk;
   const explainer =
-    ask === null ? null : (
-      <Explainer
-        label={ask.label}
-        title={ask.title}
-        pages={ask.body}
-        density="functional"
-        placement="bottom"
-      />
-    );
+    ask === null ? null : <Explainer label={ask.label} title={ask.title} pages={ask.body} />;
   if (optionalFolded(draft)) {
     return (
       <div className="hg-item-optional-head">

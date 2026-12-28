@@ -2,8 +2,8 @@
    belong to the primitives — the ask's box, once; every other value a token var(). */
 
 .hg-tinted-block {
-  /* The ask's box once its inset gives the hit box back (`Explainer.css`,
-     `data-inset`): a component pixel, written once here. */
+  /* The ask's box once its `inset` gives the press's own room back (`Explainer`): a component pixel,
+     written once here. */
   --hg-tinted-block-ask: 28px;
   position: relative;
   display: flex;

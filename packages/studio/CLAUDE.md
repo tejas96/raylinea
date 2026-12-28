@@ -21,7 +21,7 @@
 
 ## What an app must give it
 
-1. The providers `apps/studio/app/providers.tsx` mounts: data, language, market, portal host,
+1. The providers `apps/studio/app/providers.tsx` mounts: data, language, market, the tips,
    the shared words, and `BillingDenialHost`: a save the billing gate refuses is said nowhere else.
 2. `StudioHostProvider` (the moves and the map key), as
    `apps/studio/features/designs/DesignsHost.tsx` does.

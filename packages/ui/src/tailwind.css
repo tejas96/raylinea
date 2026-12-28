@@ -43,6 +43,7 @@
   --color-accent-foreground: var(--text-primary);
   --color-destructive: var(--danger-text);
   --color-destructive-hover: var(--danger);
+  --color-destructive-soft: var(--danger-bg);
   --color-border: var(--line-soft);
   --color-input: var(--line-strong);
   --color-input-hover: var(--mark-subtle);
@@ -50,6 +51,9 @@
   --color-track: var(--canvas-sunken);
   --color-raised: var(--surface-raised);
   --color-disabled: var(--text-disabled);
+  --color-placeholder: var(--text-tertiary);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--on-ink);
   /* A control's fill, the opposite of what holds it, and the fill of one that is off
      (primitives/Ground). */
   --color-control: var(--hg-control-fill);
@@ -70,6 +74,8 @@
   --text-base--line-height: var(--lh-h3);
   --text-lg: var(--fs-h2);
   --text-lg--line-height: var(--lh-h2);
+  /* What a field holds; its label and the note under it are `xs`. */
+  --text-field: var(--fs-field-value);
 
   --spacing-control-sm: var(--control-h-sm);
   --spacing-control: var(--control-h-md);

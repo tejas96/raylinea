@@ -61,7 +61,7 @@ export interface GoogleLinkWords {
   readonly title: TranslatedText;
   readonly body: TranslatedText;
   /** Beside the title on the open step, with its pager's words; the locked step drops it. */
-  readonly explainer: (ExplainerWords & ExplainerPagerWords) | null;
+  readonly explainer: (ExplainerWords & ExplainerPagerWords<TranslatedText>) | null;
   readonly tileOverline: TranslatedText;
   readonly email: string;
   /** The phone puts "Not you?" under the tile; the desktop's shorter link sits under Send code. */

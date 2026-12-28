@@ -139,11 +139,6 @@
   min-inline-size: 0;
 }
 
-/* While a list of the head stands open it lies over the note under the head too. */
-.hg-studio-canvas-head:has(.hg-menu-list) {
-  z-index: 5;
-}
-
 /* A soft shade fading down from the screen's top edge, under the head: white words read on a white
    roof, a grey sky and in sunlight. It takes no press. */
 .hg-studio-head-shade {
@@ -182,8 +177,8 @@
     color-mix(in srgb, var(--scene-shade) 60%, transparent);
 }
 
-/* Only the row's own marks: a menu that opens from them keeps its own colours. */
-:is(.hg-studio-head-steps, .hg-studio-head-end) .hg-shell-glyph:not(.hg-menu-list *) {
+/* The row's own marks; a menu that opens from them is drawn outside it, in its own colours. */
+:is(.hg-studio-head-steps, .hg-studio-head-end) .hg-shell-glyph {
   filter: drop-shadow(
     0 var(--hg-studio-line) var(--sp-0-5) color-mix(in srgb, var(--scene-shade) 70%, transparent)
   );
@@ -203,9 +198,8 @@
 
 :is(.hg-studio-head-steps, .hg-studio-head-end)
   :is(.hg-icon-button, .hg-button)
-  .hg-shell-glyph[data-tone="secondary"]:not(.hg-menu-list *),
-.hg-studio-save
-  .hg-shell-glyph:is([data-tone="success"], [data-tone="secondary"]):not(.hg-menu-list *) {
+  .hg-shell-glyph[data-tone="secondary"],
+.hg-studio-save .hg-shell-glyph:is([data-tone="success"], [data-tone="secondary"]) {
   color: var(--scene-mark);
 }
 

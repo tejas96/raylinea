@@ -31,7 +31,7 @@ const staysStill = (props: PressProps): boolean =>
 /**
  * Animate UI's button: a press sinks it and it springs back. It is given `scale`, which leaves no
  * transform at rest. The library's own resting `scale(1)` would make every button the box its fixed
- * children are placed by, and a name tip (`Tip`) is one.
+ * children are placed by.
  */
 export function Press({ sink = 'control', ...props }: PressProps) {
   const calm = useShouldReduceMotion();

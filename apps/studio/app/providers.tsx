@@ -14,8 +14,8 @@ import { inPhoneWebView, tokenFromPhone } from '@raylinea/studio/host';
 import {
   DisclosureWordsProvider,
   MarketProvider,
-  PortalHost,
   ProvenanceWordsProvider,
+  TipProvider,
 } from '@raylinea/ui';
 import { type ReactNode, useCallback, useState } from 'react';
 import { BillingDenialHost } from '../features/billing';
@@ -54,12 +54,12 @@ export function Providers({ children }: { children: ReactNode }) {
     <DataProvider layer={dataLayer}>
       <SessionLanguage runtime={i18nRuntime} device={device}>
         {/* The launch market until a tenant's pack is read — the door runs before any tenant exists
-            — and the ONE portal host every menu, sheet and modal escapes its screen through. */}
+            — and the ONE wait every tip shares. */}
         <ReaderMarket>
-          <PortalHost>
+          <TipProvider>
             {children}
             <BillingDenialHost />
-          </PortalHost>
+          </TipProvider>
         </ReaderMarket>
       </SessionLanguage>
     </DataProvider>

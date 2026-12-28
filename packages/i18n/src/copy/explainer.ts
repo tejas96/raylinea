@@ -22,7 +22,9 @@ export type ExplainerWords = {
 } & PagesOneCountAtATime<Exclude<ExplainerPages<TranslatedText>, TranslatedText>>;
 
 /** A paged ask's words in the reader's language — spread onto `Explainer`; `translate` is the mount's `t`. */
-export function explainerPagerWords(translate: Translator['t']): ExplainerPagerWords {
+export function explainerPagerWords(
+  translate: Translator['t'],
+): ExplainerPagerWords<TranslatedText> {
   return {
     nextLabel: translate(EXPLAINER.next),
     backLabel: translate(EXPLAINER.back),

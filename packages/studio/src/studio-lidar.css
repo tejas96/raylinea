@@ -36,10 +36,7 @@
   text-shadow: none;
 }
 
-.hg-studio-canvas-head
-  .hg-lidar-round
-  .hg-icon-button
-  .hg-shell-glyph[data-tone]:not(.hg-menu-list *) {
+.hg-studio-canvas-head .hg-lidar-round .hg-icon-button .hg-shell-glyph[data-tone] {
   color: var(--text-secondary);
   filter: none;
 }

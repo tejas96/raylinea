@@ -3,13 +3,13 @@ import { motion } from 'motion/react';
 import type { AriaAttributes, CSSProperties, KeyboardEvent } from 'react';
 import { useId, useRef } from 'react';
 import { rovingTargetOf } from '../../primitives/press-keys';
+import { Tip } from '../../primitives/Tip';
 import { cn } from '../../shadcn/cn';
 import { clampCount } from '../../utils/count';
-import { renderActionReason } from '../ActionReason';
+import { ActionReason } from '../ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { renderMarks } from '../ChipGroup';
 import {
-  hasReason,
   isChosen,
   isFieldControl,
   reasonedOptions,
@@ -45,7 +45,11 @@ function fieldState(
 function unreachable(options: SegmentedOption[]) {
   return (index: number) => {
     const candidate = options[index];
-    return candidate !== undefined && candidate.disabled === true && !hasReason(candidate);
+    return (
+      candidate !== undefined &&
+      candidate.disabled === true &&
+      candidate.disabledReason === undefined
+    );
   };
 }
 
@@ -116,7 +120,7 @@ export function SegmentedControl({
           iconOnly={iconOnly}
           roving={position === index}
           reasonId={
-            option.disabled === true && hasReason(option)
+            option.disabled === true && option.disabledReason !== undefined
               ? `${autoId}-r-${option.value}`
               : undefined
           }
@@ -149,9 +153,11 @@ export function SegmentedControl({
       )}
       {pill}
       {reasoned.map((option) => (
-        <span key={option.value}>
-          {renderActionReason(option.disabledReason, { id: `${autoId}-r-${option.value}` })}
-        </span>
+        <ActionReason
+          key={option.value}
+          id={`${autoId}-r-${option.value}`}
+          reason={option.disabledReason}
+        />
       ))}
       {error === undefined ? null : (
         <span id={`${autoId}-err`} className="text-xs text-pretty text-destructive">
@@ -192,6 +198,12 @@ interface SegmentProps {
   onSelect: () => void;
 }
 
+/** One of a field's radios, and its one tab stop while `roving`; else a button that is pressed. */
+const segmentState = (isField: boolean, active: boolean, roving: boolean) =>
+  isField
+    ? { role: 'radio', 'aria-checked': active, tabIndex: roving ? 0 : -1 }
+    : { 'aria-pressed': active };
+
 function Segment({
   option,
   active,
@@ -204,38 +216,43 @@ function Segment({
   onSelect,
 }: SegmentProps) {
   const off = option.disabled === true;
+  /* An icon is named by its words, and a tip draws them. */
+  const name = iconOnly ? option.label : undefined;
   return (
-    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: runtime radio owns aria-checked
-    <button
-      type="button"
-      ref={buttonRef}
-      role={isField ? 'radio' : undefined}
-      aria-checked={isField ? active : undefined}
-      aria-pressed={isField ? undefined : active}
-      tabIndex={isField ? (roving ? 0 : -1) : undefined}
-      onKeyDown={onKeyDown}
-      disabled={off && !hasReason(option)}
-      aria-disabled={off ? true : undefined}
-      aria-describedby={reasonId}
-      /* An icon is named by its words, and tipped with them (`Tip`). */
-      aria-label={iconOnly ? option.label : undefined}
-      data-tip={iconOnly ? option.label : undefined}
-      className={cn(
-        'hg-segmented-control-segment relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
-        INNER_CORNER,
-        iconOnly ? 'hg-tip px-0' : 'px-3',
-        active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
-        off && 'hover:text-muted-foreground',
-      )}
-      onClick={() => {
-        if (!off) {
-          onSelect();
-        }
+    <Tip
+      name={name}
+      opener={{
+        ref: buttonRef,
+        onKeyDown,
+        onClick: () => {
+          if (!off) {
+            onSelect();
+          }
+        },
       }}
     >
-      {off ? <OffGlyph /> : null}
-      <SegmentFace option={option} active={active} iconOnly={iconOnly} />
-    </button>
+      {(opener) => (
+        <button
+          {...opener}
+          type="button"
+          {...segmentState(isField, active, roving)}
+          disabled={off && option.disabledReason === undefined}
+          aria-disabled={off ? true : undefined}
+          aria-describedby={reasonId}
+          aria-label={name}
+          className={cn(
+            'hg-segmented-control-segment relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
+            INNER_CORNER,
+            iconOnly ? 'px-0' : 'px-3',
+            active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+            off && 'hover:text-muted-foreground',
+          )}
+        >
+          {off ? <OffGlyph /> : null}
+          <SegmentFace option={option} active={active} iconOnly={iconOnly} />
+        </button>
+      )}
+    </Tip>
   );
 }
 

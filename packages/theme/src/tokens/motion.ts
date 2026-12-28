@@ -75,7 +75,7 @@ export const SPRING = {
 /** A list rises in, item by item, up to `maxItems`; the rest are there at once. */
 export const STAGGER = { stepMs: 30, maxItems: 8, risePx: 6 } as const;
 
-/** Where a menu or a popover starts: it pops from `popPx` below at `popScale`. */
+/** Where a note over the page starts: `popPx` below, unless it sets its own `--pop-rise`, at `popScale`. */
 export const ENTER = { popPx: 4, popScale: 0.98 } as const;
 
 /** How far a pressed control sinks: a button to `scale`, an icon control further, to `iconScale`. */

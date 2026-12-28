@@ -15,11 +15,6 @@
   animation: hg-page-enter var(--dur-emphasised) var(--ease-out-quint) backwards;
 }
 
-/* A menu opened inside the page stays inside the window on a phone width. */
-.hg-studio-page .hg-menu-list {
-  max-width: calc(100vw - 2 * var(--screen-pad-mobile));
-}
-
 /* The breakpoint is the --bp-desktop token's value. */
 @media (min-width: 968px) {
   .hg-studio-page {

@@ -192,7 +192,7 @@ export interface SignInWords {
   readonly sub: TranslatedText;
   readonly block: { readonly tone: FrameTone; readonly title: TranslatedText } | null;
   /** The rule behind the frame, in an Explainer beside the title, with its pager's words; `null` when the frame has none. */
-  readonly explainer: (ExplainerWords & ExplainerPagerWords) | null;
+  readonly explainer: (ExplainerWords & ExplainerPagerWords<TranslatedText>) | null;
   /** The code field's label: it names how many digits a code has. */
   readonly codeLabel: TranslatedText;
   /** The code boxes' spoken names. */

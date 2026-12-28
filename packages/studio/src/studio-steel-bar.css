@@ -208,7 +208,12 @@
 }
 
 @media (hover: hover) {
-  .hg-steel-tool:not([aria-disabled="true"], [aria-pressed="true"], [aria-expanded="true"]):hover {
+  .hg-steel-tool:not(
+    :disabled,
+    [aria-disabled="true"],
+    [aria-pressed="true"],
+    [aria-expanded="true"]
+  ):hover {
     background: var(--fill);
   }
 }

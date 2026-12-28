@@ -74,8 +74,8 @@ export function TintedBlock({
       </div>
     );
   }
-  /* The words are the live region and the ask stands outside it: the ask's bubble opens inside its
-     own box, and a region that grows is said again whole. */
+  /* The words are the live region and the ask stands outside it, so its name is never part of what is
+     announced. */
   return (
     <div {...frame}>
       <div className="hg-tinted-block-words" role={announce}>

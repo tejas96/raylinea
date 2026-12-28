@@ -1,7 +1,14 @@
 'use client';
 import type { StepInHand, StepPlace } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, IconButton, Menu, type MenuItem, ShellGlyph } from '@raylinea/ui';
+import {
+  Button,
+  type ButtonProps,
+  IconButton,
+  Menu,
+  type MenuItem,
+  ShellGlyph,
+} from '@raylinea/ui';
 
 /** What waits in another step for a person's look, beside its name. */
 function checkOf({ toCheck, here }: StepPlace, words: StudioCanvasWords): Partial<MenuItem> {
@@ -88,8 +95,13 @@ export function StudioStepSwitcher({
   const nameOf = (step: StepPlace['step'], at: number) =>
     numbered ? words.stepNumbered(at + 1, step) : words.step(step);
 
-  const stepButton = (name: ReturnType<typeof nameOf>) => (
-    <Button variant="ghost" size="sm" iconRight={<ShellGlyph name="chevron" size="sm" />}>
+  const stepButton = (name: ReturnType<typeof nameOf>, opener?: ButtonProps['opener']) => (
+    <Button
+      variant="ghost"
+      size="sm"
+      iconRight={<ShellGlyph name="chevron" size="sm" />}
+      opener={opener}
+    >
       {name}
     </Button>
   );
@@ -151,7 +163,7 @@ export function StudioStepSwitcher({
           selection="single"
           align="end"
           items={items}
-          trigger={stepButton(nameOf(here.step, hereAt))}
+          trigger={(opener) => stepButton(nameOf(here.step, hereAt), opener)}
         />
       </span>
       {/* What waits in the step in hand: the same amber dot the list gives another step. Its place

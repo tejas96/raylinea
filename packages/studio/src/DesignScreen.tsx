@@ -98,7 +98,7 @@ import './studio-time-shade.css';
 import './studio-time-strip.css';
 import './studio-sun-chart.css';
 import './studio-focus.css';
-import './studio-tool-name.css';
+import './studio-tool-state.css';
 import './studio-lidar.css';
 import './studio-lidar-pins.css';
 import './studio-lidar-rows.css';
