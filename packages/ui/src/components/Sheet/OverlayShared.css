@@ -58,7 +58,7 @@
 }
 
 /* Nothing here clips: a focus ring reaches past the button, and clipping cut them
-   into a box under it. A long label wraps inside its full-width button instead (`Button.css`). */
+   into a box under it. A long label wraps inside its full-width button instead (`Button`'s `fullWidth`). */
 .hg-sheet-actions-slot {
   flex: 1 1 0;
   min-width: 0;

@@ -1,9 +1,9 @@
 import { spring, transition, useTempoTransition } from '@animate-ui/react/utils/motion';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { AnimatePresence, motion } from 'motion/react';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from './cn';
-import { Press, PressLink, type PressProps } from './press';
+import { Press, type PressProps } from './press';
 import { Spinner } from './spinner';
 
 export const buttonVariants = cva(
@@ -34,10 +34,8 @@ export const buttonVariants = cva(
   },
 );
 
-type Look = VariantProps<typeof buttonVariants>;
-
-export type ButtonProps = PressProps &
-  Look & {
+export type ButtonProps = Omit<PressProps, 'sink'> &
+  VariantProps<typeof buttonVariants> & {
     /**
      * Its act is out: a spinner comes over the words, which keep their room, so the button does not
      * change width. Give `true` or `false` where an act can be out, and nothing where it cannot.
@@ -49,28 +47,13 @@ export function Button({ className, variant, size, busy, children, ...props }: B
   return (
     <Press
       data-slot="button"
+      sink={size === 'icon' ? 'icon' : 'control'}
       className={cn(buttonVariants({ variant, size }), className)}
       aria-busy={busy}
       {...props}
     >
       {busy === undefined ? children : <Working busy={busy}>{children}</Working>}
     </Press>
-  );
-}
-
-/** Looks and moves as a button, and opens an address. */
-export function ButtonLink({
-  className,
-  variant,
-  size,
-  ...props
-}: ComponentProps<typeof PressLink> & Look) {
-  return (
-    <PressLink
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
-    />
   );
 }
 

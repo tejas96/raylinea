@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useId } from 'react';
-import { Button as BaseButton, ButtonLink } from '../../shadcn/button';
+import { Button as BaseButton } from '../../shadcn/button';
 import { cn } from '../../shadcn/cn';
 import { ReasonExplainer } from '../ActionReason';
 import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
@@ -48,7 +48,6 @@ export function IconButton({
   pressed,
   busy,
   onClick,
-  href,
   className,
   style,
 }: WebIconButtonProps) {
@@ -60,11 +59,9 @@ export function IconButton({
       ref={reason?.ref}
       variant={VARIANT[variant]}
       size="icon"
-      sink="icon"
       className={cn(SQUARE, className)}
       data-variant={variant}
       style={sizeVars(size, style)}
-      still={disabled}
       busy={busy}
       aria-label={label}
       disabled={disabled && !stated}
@@ -77,7 +74,7 @@ export function IconButton({
           reason.onPress();
           return;
         }
-        if (disabled) {
+        if (disabled || busy === true) {
           return;
         }
         onClick?.();
@@ -87,22 +84,6 @@ export function IconButton({
     </BaseButton>
   );
 
-  if (href !== undefined && !disabled) {
-    return (
-      <ButtonLink
-        href={href}
-        aria-label={label}
-        variant={VARIANT[variant]}
-        size="icon"
-        sink="icon"
-        className={cn(SQUARE, className)}
-        data-variant={variant}
-        style={sizeVars(size, style)}
-      >
-        {children}
-      </ButtonLink>
-    );
-  }
   if (!stated) {
     return square();
   }

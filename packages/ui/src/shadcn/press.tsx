@@ -4,51 +4,44 @@ import {
 } from '@animate-ui/react/primitives/buttons/button';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
 import { PRESS } from '@raylinea/theme';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { PressableSink } from '../primitives/Pressable/Pressable.types';
 
-/** How far a press sinks: a worded control, or an icon, which is smaller and so sinks further. */
-const SINK = { control: PRESS.scale, icon: PRESS.iconScale } as const;
+const SINK: Record<PressableSink, number> = { control: PRESS.scale, icon: PRESS.iconScale };
 
-type Sink = keyof typeof SINK;
-
-/**
- * A press sinks the control and it springs back. It is given `scale`, which leaves no transform at
- * rest. The library's own resting `scale(1)` would make every button the box its fixed children are
- * placed by, and a name tip (`Tip`) is one.
- */
-function useSink(sink: Sink, still: boolean) {
-  const calm = useShouldReduceMotion();
-  return {
-    initial: undefined,
-    whileHover: undefined,
-    whileTap: still || calm ? undefined : { scale: SINK[sink] },
-  };
-}
+/** What `Press` decides for itself, so no caller moves a press another way. */
+type Decided = 'asChild' | 'initial' | 'whileHover' | 'whileTap' | 'hoverScale' | 'tapScale';
 
 export type PressProps = Omit<
   Extract<AnimatedButtonProps, { asChild?: false }>,
-  'asChild' | 'children'
+  Decided | 'children'
 > & {
   children?: ReactNode;
-  sink?: Sink;
-  /** Does not sink: it is off, or it opens a layer that is placed by measuring it. */
-  still?: boolean;
+  /** An `icon` is smaller, so it sinks further. */
+  sink?: PressableSink;
 };
 
-/** Animate UI's button. */
-export function Press({ sink = 'control', still = false, ...props }: PressProps) {
-  return <AnimatedButton type="button" {...useSink(sink, still)} {...props} />;
-}
+/** Off, at work, or the opener of a layer, which is placed by measuring it. */
+const staysStill = (props: PressProps): boolean =>
+  props.disabled === true ||
+  props['aria-disabled'] === true ||
+  props['aria-busy'] === true ||
+  props['aria-expanded'] !== undefined;
 
-/** A link that moves as a button does. */
-export function PressLink({
-  sink = 'control',
-  children,
-  ...props
-}: ComponentProps<'a'> & { sink?: Sink }) {
+/**
+ * Animate UI's button: a press sinks it and it springs back. It is given `scale`, which leaves no
+ * transform at rest. The library's own resting `scale(1)` would make every button the box its fixed
+ * children are placed by, and a name tip (`Tip`) is one.
+ */
+export function Press({ sink = 'control', ...props }: PressProps) {
+  const calm = useShouldReduceMotion();
   return (
-    <AnimatedButton asChild {...useSink(sink, false)}>
-      <a {...props}>{children}</a>
-    </AnimatedButton>
+    <AnimatedButton
+      type="button"
+      {...props}
+      initial={undefined}
+      whileHover={undefined}
+      whileTap={calm || staysStill(props) ? undefined : { scale: SINK[sink] }}
+    />
   );
 }

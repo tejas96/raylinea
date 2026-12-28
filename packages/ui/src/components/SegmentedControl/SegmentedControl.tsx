@@ -266,9 +266,8 @@ function SegmentFace({
 }
 
 /**
- * Off-ness is a GLYPH, not a colour step. Every non-active segment already lacks the accent wash,
- * and no colour clears 4.5:1 on `--canvas-sunken` while still reading as "off" — so the
- * circle-minus is the second channel, and the label keeps `--text-secondary`.
+ * Off is a glyph, not a colour step: no colour clears 4.5:1 on the track and still reads as off, so
+ * the label keeps the secondary ink.
  */
 function OffGlyph() {
   return (

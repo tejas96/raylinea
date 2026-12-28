@@ -98,7 +98,8 @@
   opacity: 0.85;
 }
 
-/* A mark's holder: a point on the screen. Its child centres on it. */
+/* A mark's holder: a point on the screen. Its child centres on it, by `translate`: a press writes
+   `transform`, and would undo a place set there. */
 .hg-roof-at {
   position: absolute;
   inset-block-start: 0;
@@ -115,14 +116,14 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   pointer-events: auto;
 }
 
 /* A tag beside the spot: what it snapped to, or why it cannot go there. The marks layer lays it
    on the side of the spot that keeps it whole, and its words wrap where the room ends. */
 .hg-roof-at > .hg-roof-tag {
-  transform: translate(var(--hg-tag-x), var(--hg-tag-y));
+  translate: var(--hg-tag-x) var(--hg-tag-y);
   display: inline-flex;
   align-items: center;
   inline-size: max-content;
@@ -145,7 +146,7 @@
 }
 
 .hg-roof-at > .hg-roof-angle {
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
 }
 
 /* The one small celebration when a roof closes: a soft ring that widens and fades, once. */
@@ -163,11 +164,11 @@
 @keyframes hg-roof-ring {
   from {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(0.3);
+    scale: 0.3;
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1);
+    scale: 1;
   }
 }
 

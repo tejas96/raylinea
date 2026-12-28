@@ -125,7 +125,6 @@ export function Pressable({
   return (
     <Press
       sink={sink}
-      still={disabled || accessibilityState?.expanded !== undefined}
       /* `button` is the element's own role — naming it again is the redundancy lint's whole point. */
       role={accessibilityRole === 'button' ? undefined : accessibilityRole}
       className={classNames('hg-pressable', className)}

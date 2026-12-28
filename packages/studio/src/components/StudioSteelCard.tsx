@@ -215,8 +215,8 @@ export function CardFoot({
       <FootLead lead={lead} making={card.yesState === 'making'} words={words} />
       <span className="hg-panels-acts">
         {hand?.drop}
-        {/* While the steel it saves is worked out, the yes holds a quiet ring in place of its words: it
-            never says legs of a steel not made yet, and a press sends nothing. */}
+        {/* While the steel it saves is worked out, a spinner covers the yes's words: it never shows
+            legs of a steel not made yet, and a press sends nothing. */}
         <Button variant="primary" size="md" {...yesButtonOf(card.yesState)} onClick={yes}>
           {turn ? yesWord(card.yes, words) : (change ?? yesWord(card.yes, words))}
         </Button>

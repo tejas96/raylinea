@@ -139,7 +139,7 @@
 
 /* A roof on another says its height on it: "+3.0 m", quiet, in the roof's middle. */
 .hg-roof-at > .hg-roof-above {
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   display: inline-flex;
   align-items: center;
   block-size: var(--sp-5);
@@ -160,7 +160,6 @@
 .hg-roof-at > .hg-roof-key {
   /* A key's stop alone, seen once it holds the focus: field mode draws no edge round it. */
   --control-edge: none;
-  transform: translate(-50%, -50%);
   pointer-events: none;
   inline-size: var(--sp-10);
   block-size: var(--sp-10);
@@ -195,7 +194,6 @@
 .hg-stairs-mark {
   display: grid;
   place-items: center;
-  transform: translate(-50%, -50%);
   inline-size: var(--sp-8);
   block-size: var(--sp-8);
   border-radius: var(--r-pill);

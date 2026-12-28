@@ -195,7 +195,7 @@
   color: var(--scene-mark);
 }
 
-/* Over the buttons' own hover, which is a page's: a white ground. */
+/* Over the buttons' own hover, which is a page's grey: here a little white, let through. */
 :is(.hg-studio-head-steps, .hg-studio-head-end)
 :is(.hg-icon-button, .hg-button):hover:not(:disabled, [aria-disabled="true"]) {
   background: color-mix(in srgb, var(--scene-mark) 16%, transparent);

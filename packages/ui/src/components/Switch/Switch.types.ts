@@ -20,8 +20,7 @@ export interface SwitchProps {
   /**
    * A second line under `label`, in the caption size and the secondary ink — what the setting
    * does. It sits INSIDE the hit box, so a tap on the words throws
-   * the switch. It is the switch's description, never part of its name: `aria-describedby`
-   * on the input.
+   * the switch. It is the switch's description, never part of its name (`aria-describedby`).
    */
   description?: TranslatedText;
   /**
@@ -33,14 +32,14 @@ export interface SwitchProps {
   /**
    * The switch's name when its words sit outside it — a row whose name carries an `Explainer`
    * beside it, which a label inside the switch could not hold. Given with `label`, it is the
-   * spoken name: `aria-label` on the input.
+   * spoken name (`aria-label`).
    */
   ariaLabel?: TranslatedText;
   disabled?: boolean;
   /**
    * **The caller's validation failure** — a required consent or confirmation flag that is why a send
    * refused. Danger ring on the track, danger words **under** the label (never inside it: a sentence
-   * inside the `<label>` would toggle the switch when tapped), `aria-invalid` on the input, described
+   * inside the `<label>` would toggle the switch when tapped), `aria-invalid` on the switch, described
    * rather than announced. With an error present the control renders inside a column wrapper and
    * the caller's `style` lands on that wrapper.
    */

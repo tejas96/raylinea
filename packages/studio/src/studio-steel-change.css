@@ -63,11 +63,6 @@
   color: var(--text-primary);
 }
 
-/* The yes while its steel is worked out: its ring keeps about the width of its words. */
-.hg-steel-foot .hg-button[aria-busy="true"] {
-  min-inline-size: calc(var(--sp-24) + var(--sp-8));
-}
-
 /* The card that changes the steel (M18) keeps the building large over it: the spacing's range is said only
    when a typed length falls outside it, and the frames never give up their room. The spacing's value and
    its keyboard stand at its row's end, as every steel number's do (`studio-steel-marks.css`). On a laptop

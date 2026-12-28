@@ -25,7 +25,6 @@ const SIZE = {
 /** The glyph takes the words' colour, over the tone it sets on itself. */
 const TONE: Record<ButtonTone, string> = {
   danger: 'text-destructive hover:text-destructive [&_svg]:text-inherit!',
-  inverse: 'text-ink-foreground hover:text-ink-foreground',
 };
 
 /** A label sized by its button wraps instead of running over, and the button grows to hold it. */
@@ -111,7 +110,6 @@ export function Button({
       data-size={size}
       data-tone={toned}
       style={style}
-      still={disabled || loading === true || expanded !== undefined}
       busy={loading}
       disabled={disabled && !stated}
       aria-disabled={disabled ? true : undefined}

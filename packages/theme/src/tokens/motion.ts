@@ -6,7 +6,7 @@
 export const DURATION = {
   /** A state answering at once: a hover tint, a check. */
   instant: 80,
-  /** A press sinking and rising; the sidebar folding. */
+  /** A small part answering: a row's fill, a mark growing under the pointer. */
   fast: 140,
   /** Opacity alone, and the one duration reduced motion keeps: a fade carries nothing travelling. */
   fade: 120,
@@ -65,7 +65,7 @@ export const EASING = {
   'in-out': [0.65, 0, 0.35, 1],
 } as const;
 
-/** `snappy` a control's thumb or a row settling; `layout` a sheet, a dialog, a toast; `gentle` a slow settle. */
+/** `snappy` a small mark landing; `layout` a sheet, a dialog, a toast; `gentle` a slow settle. */
 export const SPRING = {
   snappy: { stiffness: 500, damping: 40, mass: 1 },
   layout: { stiffness: 380, damping: 32, mass: 1 },
@@ -79,7 +79,7 @@ export const STAGGER = { stepMs: 30, maxItems: 8, risePx: 6 } as const;
 export const ENTER = { popPx: 4, popScale: 0.98 } as const;
 
 /** How far a pressed control sinks: a button to `scale`, an icon control further, to `iconScale`. */
-export const PRESS = { scale: 0.97, iconScale: 0.94, liftPx: 2 } as const;
+export const PRESS = { scale: 0.97, iconScale: 0.94 } as const;
 
 /** A page skeleton appears only when a load runs longer than this, so a fast load never flashes. */
 export const SKELETON_DELAY_MS = 150;

@@ -1,6 +1,6 @@
-/* The names shadcn's parts are written in, each pointing at one of our tokens. No value lives here:
-   a colour, a size or a corner changes in @raylinea/theme. Tailwind's own palette, sizes, corners and
-   shadows are switched off first, so a class outside this list draws nothing. */
+/* The names shadcn's parts are written in, each pointing at one of our tokens: a colour, a size or a
+   corner changes in @raylinea/theme. Tailwind's own colours, text sizes, corners and shadows are
+   switched off first, so a class that names one of those draws nothing. Its 4 px spacing steps stay. */
 @source ".";
 
 /* Dark: the person's own choice, or the device's while they have made none. */
@@ -49,7 +49,6 @@
   --color-ring: var(--focus-ring);
   --color-track: var(--canvas-sunken);
   --color-raised: var(--surface-raised);
-  --color-ink-foreground: var(--on-ink);
   --color-disabled: var(--text-disabled);
   /* A control's fill, the opposite of what holds it, and the fill of one that is off
      (primitives/Ground). */

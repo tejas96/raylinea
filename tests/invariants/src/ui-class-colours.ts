@@ -13,8 +13,9 @@ const NAMED_COLOUR = /--color-([\w-]+)\s*:\s*var\(--([\w-]+)\)/g;
 const COMMENT = /\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/[^\n]*/g;
 const STRING = /(['"`])((?:(?!\1)[^\\]|\\.)*?)\1/g;
 /** The states before the name, then what it sets, then its colour. */
-const COLOUR_CLASS = /^((?:[^\s[\]:]+:)*)(bg|text)-(.+?)!?$/;
-/** A value written in the class itself, or a colour let through: no name says what it is. */
+const COLOUR_CLASS = /^((?:(?:\[[^\]]*\]|[^\s[\]:])+:)*)(bg|text)-(.+?)!?$/;
+/** A value written in the class itself, or a colour let through: no name says what it is. A `text-` may
+    be a size, so only a `bg-` with a name the map lacks is a finding too. */
 const UNNAMED = /^[([]|\//;
 
 interface ClassColour {
@@ -58,7 +59,7 @@ function coloursOf(
     const [, state = '', sets, name = ''] = COLOUR_CLASS.exec(word) ?? [];
     const token = names.get(name);
     if (token !== undefined) colours.push({ state, sets: sets === 'bg' ? 'bg' : 'text', token });
-    else if (UNNAMED.test(name)) unnamed.push(word);
+    else if (UNNAMED.test(name) || (sets === 'bg' && name !== 'transparent')) unnamed.push(word);
   }
   return { colours, unnamed };
 }

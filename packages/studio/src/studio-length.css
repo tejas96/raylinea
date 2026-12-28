@@ -216,6 +216,6 @@
 
 /* The area sits on the rectangle's middle, not beside a spot as a tag does. */
 .hg-roof-at > .hg-size-area {
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   font-size: var(--fs-caption);
 }

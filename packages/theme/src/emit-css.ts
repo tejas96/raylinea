@@ -32,7 +32,6 @@ import {
   DURATION,
   EASING,
   ENTER,
-  PRESS,
   REDUCED_DURATION,
   SKELETON_DELAY_MS,
   SPRING,
@@ -132,7 +131,6 @@ function rootDeclarations(): Declarations {
     motion[`dur-spring-${k}`] = `${springCurve(v).durationMs}ms`;
     motion[`ease-spring-${k}`] = cssEasing(EASING['out-quint']);
   }
-  motion['press-scale'] = PRESS.scale;
   motion['pop-rise'] = px(ENTER.popPx);
   motion['pop-scale'] = ENTER.popScale;
   motion['tip-delay'] = `${TIP_DELAY_MS}ms`;

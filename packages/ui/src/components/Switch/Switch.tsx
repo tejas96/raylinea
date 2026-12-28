@@ -18,8 +18,8 @@ interface WebSwitchProps extends SwitchProps {
  * inside a column wrapper, the track takes a danger ring, and `style` lands on the wrapper.
  *
  * A `description` is the opposite case: it lives inside the `<label>` so a click on it throws the
- * switch. The `<label>` would then name the input with both lines, so the input takes its name
- * from the title alone (`aria-labelledby`) and the description as its description.
+ * switch. The `<label>` would then name the switch with both lines, so it takes its name from the
+ * title alone (`aria-labelledby`) and the description as its description.
  */
 export function Switch({
   checked = false,
