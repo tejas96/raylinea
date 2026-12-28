@@ -62,12 +62,15 @@ function SheetFrame({
   /* A body longer than its page is fitted to it whole. The fit only ever tightens while the page is
      mounted: once fitted, the body is laid out wider and so measures shorter, and a fit that
      followed that measure back up would swing between the two. A shorter body fills the page by its
-     measured room: `minHeight: '100%'` left what stands at the foot (`marginTop: 'auto'`) cut off. */
-  const [room, setRoom] = useState(0);
-  const [natural, setNatural] = useState(0);
-  const [fit, setFit] = useState(1);
-  const tighten = (space: number, height: number) =>
-    setFit((held) => Math.min(held, bodyFit(space, height)));
+     measured room: `minHeight: '100%'` left what stands at the foot (`marginTop: 'auto'`) cut off.
+     The room and the body are measured in one pass, before a render: the three are one state, or each
+     would be weighed against the other's old size and a long body would never be fitted. */
+  const [{ room, natural, fit }, setSized] = useState({ room: 0, natural: 0, fit: 1 });
+  const measured = (size: { readonly room: number } | { readonly natural: number }) =>
+    setSized((held) => {
+      const next = { ...held, ...size };
+      return { ...next, fit: Math.min(held.fit, bodyFit(next.room, next.natural)) };
+    });
   const { company } = snapshot;
   const { number, count } = sheetPlace({ page, part, snapshot });
   return (
@@ -109,16 +112,10 @@ function SheetFrame({
         )}
         <View
           style={styles.body}
-          onLayout={(event) => {
-            setRoom(event.nativeEvent.layout.height);
-            tighten(event.nativeEvent.layout.height, natural);
-          }}
+          onLayout={(event) => measured({ room: event.nativeEvent.layout.height })}
         >
           <View
-            onLayout={(event) => {
-              setNatural(event.nativeEvent.layout.height);
-              tighten(room, event.nativeEvent.layout.height);
-            }}
+            onLayout={(event) => measured({ natural: event.nativeEvent.layout.height })}
             style={[
               styles.bodyFit,
               page === 'system' && band === undefined ? styles.bodyHouse : undefined,

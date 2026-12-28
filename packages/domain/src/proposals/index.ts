@@ -83,13 +83,31 @@ export type {
 } from './forecast';
 export { FORECAST_STAGES, type ForecastStage } from './forecast-stage';
 export {
+  HOUSE_PICTURE_KINDS,
   HOUSE_PICTURES,
   type HousePicture,
+  type HousePictureKind,
   type HousePictures,
   type HouseSeen,
-  housePicturesOf,
+  type HouseWanted,
+  type KeptPicture,
+  NOTHING_WANTED,
+  type PicturedHouse,
   type PrintedHouse,
+  type PrintedSun,
+  picturedHouseOf,
+  SUN_DAYS_READ,
+  SUN_PICTURES,
+  type SunPicture,
+  sunPictureOf,
 } from './house-pictures';
+export {
+  type HouseSunRead,
+  type HouseSunShown,
+  houseSunShown,
+  type ShadeTaken,
+  type SunHourShown,
+} from './house-sun-shown';
 export {
   type ListSlice,
   type PriceSheet,

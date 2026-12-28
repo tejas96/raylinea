@@ -41,7 +41,7 @@ import { documentWire, type LiveDocument, verdictWire } from './internal/documen
 import type { FieldSetReader } from './internal/field-set-wire';
 import { rightsOf } from './internal/proposal-rights';
 import { ProposalDesignsRegistry } from './proposals.designs.registry';
-import { houseShown, type NamedPerson } from './proposals.facts.repository';
+import { drawnFrom, type NamedPerson } from './proposals.facts.repository';
 import { ProposalsPicturesService } from './proposals.pictures.service';
 import type { ProposalFacts } from './proposals.read.repository';
 import { shareBlockOf, standingOf, trackingOf, versionSummaries } from './proposals.track-wire';
@@ -115,7 +115,7 @@ export class ProposalsAssembler {
   /** The document as it stands now, or — with `freshness` null — as Generate freezes it. */
   document(
     context: AssemblyContext,
-    { fields, design, house }: DocumentStands,
+    { fields, design, house, sun }: DocumentStands,
     deal: ProposalDealFacts,
     preparedBy: Pick<NamedPerson, 'name' | 'phoneE164'>,
     freshness: Freshness | null = computedNow(),
@@ -123,7 +123,7 @@ export class ProposalsAssembler {
     return assemble({
       fields,
       design,
-      house,
+      ...{ house, sun },
       extras: design === null ? [] : extrasSaid(design.extras, context.words),
       deal,
       company: context.company,
@@ -140,7 +140,7 @@ export class ProposalsAssembler {
   /** The payable and the discount of a proposal: what a write stores beside it. They name no person. */
   figures(context: AssemblyContext, stands: Stands, deal: ProposalDealFacts) {
     // No picture is in a figure.
-    const drawn = { ...stands, house: null };
+    const drawn = { ...stands, house: null, sun: null };
     const { money } = this.document(context, drawn, deal, { name: '', phoneE164: null });
     return { payable: money?.payable ?? null, discount: money?.discount ?? null };
   }
@@ -179,12 +179,7 @@ export class ProposalsAssembler {
       seesCost: rights.seesCost,
     };
     const { design } = proposal;
-    const live = this.document(
-      context,
-      { fields: proposal.fieldSet, design, house: houseShown(proposal) },
-      deal.deal,
-      facts.maker,
-    );
+    const live = this.document(context, drawnFrom(proposal), deal.deal, facts.maker);
     const standing = {
       fields: live.fields,
       deal: live.deal,

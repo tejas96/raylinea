@@ -33,6 +33,7 @@ type Kind =
   | 'street'
   | 'layout'
   | 'suns'
+  | 'house_sun'
   | 'ways'
   | 'why'
   | 'roof_suns'
@@ -300,6 +301,7 @@ export const workerSiteReaders: SiteReaders = {
   panels: {
     layout: (input) => panelLane('layout', numberedDesign(input)),
     suns: (input) => panelLane('suns', numberedDesign(input)),
+    houseSun: (input) => panelLane('house_sun', numberedDesign(input)),
     ways: (input) => panelLane('ways', numberedDesign(input)),
     why: (input) => panelLane('why', numberedDesign(input)),
     roofSuns: (input) => panelLane('roof_suns', numberedDesign(input)),

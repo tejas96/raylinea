@@ -12,6 +12,7 @@ import {
   ProposalPriceBlock,
   ProposalSavingsBlock,
   ProposalSplitBlock,
+  ProposalSunBlock,
   ProposalTermsBlock,
   ProposalTimelineBlock,
   ProposalTrackRecordBlock,
@@ -142,6 +143,10 @@ const BODY = {
   price: PriceBody,
   bank: BankBody,
   system: SystemBody,
+  shade: (props: ProposalPageProps) => {
+    const sun = paperBlock.sun(props);
+    return sun && <ProposalSunBlock {...sun} />;
+  },
   generation: (props: ProposalPageProps) => {
     const generation = paperBlock.generation(props);
     return generation && <ProposalGenerationBlock {...generation} />;

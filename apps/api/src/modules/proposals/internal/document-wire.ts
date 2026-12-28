@@ -14,7 +14,6 @@ import {
   capacityChangedSinceEdit,
   compliantShades,
   type GenerateVerdict,
-  type HousePicture,
   type MinorUnits,
   type ProjectionAssumptions,
   type ProposalEmi,
@@ -27,6 +26,7 @@ import {
 } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { type FieldSetReader, fieldSetWire } from './field-set-wire';
+import { fromDesignWire, type HouseAddresses } from './from-design-wire';
 
 /*
  * The proposal's one value set as the wire carries it: a draft's live assembly
@@ -36,15 +36,13 @@ import { type FieldSetReader, fieldSetWire } from './field-set-wire';
  */
 
 /** What the wire names of a document that its snapshot does not hold. */
-export interface DocumentFacts {
+export interface DocumentFacts extends HouseAddresses {
   readonly number: string | null;
   readonly version: number | null;
   readonly date: Date;
   /** Short-lived addresses of the company's pictures; `null` where it has none. */
   readonly logoUrl: string | null;
   readonly coverPhotoUrl: string | null;
-  /** The pictures of the design's house; `null` where it has none. */
-  readonly houseUrls: Readonly<Record<HousePicture, string>> | null;
   /** Who prepared it, for the operator's side; absent on the customer's. */
   readonly preparedByUserId: string | null;
 }
@@ -216,25 +214,12 @@ export function documentWire(
     generation: generationWire(snapshot),
     savings: snapshot.savings === null ? null : savingsWire(snapshot.savings, digits),
     emi: snapshot.emi === null ? null : emiWire(snapshot.emi, digits),
-    fromDesign: fromDesignWire(snapshot, facts),
+    fromDesign: fromDesignWire(snapshot.design, facts),
     pages: [...snapshot.pages],
     basisLine: snapshot.basisLine,
     validityDays: snapshot.validityDays,
     language: snapshot.language,
     preparedBy: { userId: facts.preparedByUserId, ...snapshot.preparedBy },
-  };
-}
-
-function fromDesignWire(
-  { design }: LiveDocument,
-  { houseUrls }: DocumentFacts,
-): ProposalDocument['fromDesign'] {
-  if (design === null) return null;
-  const { version, extras, house } = design;
-  return {
-    ...{ version, extras: [...extras] },
-    house: house &&
-      houseUrls && { ...houseUrls, onCover: house.onCover, googleMap: house.googleMap },
   };
 }
 

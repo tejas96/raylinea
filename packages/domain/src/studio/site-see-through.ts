@@ -156,10 +156,30 @@ export function seeAlong(
   see: SeeThroughGround,
   eye: GroundPoint & { readonly height: number },
   way: GroundPoint,
-  march: { readonly startM: number; readonly reachM: number; readonly stridePerM: number },
+  march: SeeMarch,
 ): readonly SeeBand[] {
-  const rise = see.topM - eye.height;
   let bands: SeeBand[] = [];
+  eachSeenAlong(see, eye, way, march, (band) => {
+    bands = bandsWith(bands, band);
+  });
+  return bands;
+}
+
+interface SeeMarch {
+  readonly startM: number;
+  readonly reachM: number;
+  readonly stridePerM: number;
+}
+
+/** Each spot of a way that a see-through solid stands at, the nearest first, with the band of sky it takes there. */
+export function eachSeenAlong(
+  see: SeeThroughGround,
+  eye: GroundPoint & { readonly height: number },
+  way: GroundPoint,
+  march: SeeMarch,
+  met: (band: SeeBand, at: GroundPoint) => void,
+): void {
+  const rise = see.topM - eye.height;
   let d = march.startM;
   while (d <= march.reachM && rise / d > LOWEST_SLOPE) {
     const spot = { east: eye.east + way.east * d, north: eye.north + way.north * d };
@@ -170,9 +190,8 @@ export function seeAlong(
     if (!Number.isNaN(top)) {
       const { bottom, pass } = cellAt(see, index, spot);
       const low = Number.isNaN(bottom) ? Number.NEGATIVE_INFINITY : (bottom - eye.height) / d;
-      bands = bandsWith(bands, { low, high: (top - eye.height) / d, pass });
+      met({ low, high: (top - eye.height) / d, pass }, spot);
     }
     d += Math.max(layer.stepM / 2, d / march.stridePerM);
   }
-  return bands;
 }

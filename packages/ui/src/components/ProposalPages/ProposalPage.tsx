@@ -9,6 +9,7 @@ import {
   ProposalPriceBlock,
   ProposalSavingsBlock,
   ProposalSplitBlock,
+  ProposalSunBlock,
   ProposalTermsBlock,
   ProposalTimelineBlock,
   ProposalTrackRecordBlock,
@@ -104,6 +105,7 @@ function BankBody(props: ProposalPageProps) {
 function PageBody(props: ProposalPageProps) {
   const generation = paperBlock.generation(props);
   const savings = paperBlock.savings(props);
+  const sun = paperBlock.sun(props);
   switch (props.page) {
     case 'about':
       return <AboutBody {...props} />;
@@ -113,6 +115,8 @@ function PageBody(props: ProposalPageProps) {
       return <BankBody {...props} />;
     case 'system':
       return <SystemBody {...props} />;
+    case 'shade':
+      return sun && <ProposalSunBlock {...sun} />;
     case 'generation':
       return generation && <ProposalGenerationBlock {...generation} />;
     case 'savings':

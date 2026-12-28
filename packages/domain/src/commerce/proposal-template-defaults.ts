@@ -13,6 +13,8 @@ export const PROPOSAL_SECTIONS = [
   'components',
   'terms',
   'bank_details',
+  // No step of the builder is of it: a design brings it.
+  'shade',
 ] as const;
 export type ProposalSection = (typeof PROPOSAL_SECTIONS)[number];
 

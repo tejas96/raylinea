@@ -3,8 +3,10 @@ import type { DesignProposalWrite } from '@raylinea/contracts';
 import { type DbTransaction, proposal, type TenantPool } from '@raylinea/db';
 import {
   type FormatPack,
+  type HouseWanted,
   isClosed,
   type MinorUnits,
+  NOTHING_WANTED,
   type ProposalDealFacts,
   type ProposalDesign,
   type ProposalFieldSet,
@@ -29,7 +31,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 import { findLeadInScope, type LeadReader, leadWorkedOn, lockLeadInScope } from '../crm/crm.public';
 import { type DraftSeedFacts, insertDraft, seedFactsOf } from './proposals.draft-writes.repository';
 import { dealOf, type ProposalRecord } from './proposals.facts.repository';
-import { houseOfVersion } from './proposals.house.repository';
+import { houseWantedOf } from './proposals.house.repository';
 import { askedFor, type DesignsStand, standOfDesign } from './proposals.of-design.repository';
 
 /** A version of a design as its proposal names it. */
@@ -58,8 +60,8 @@ export type FromDesignOutcome =
   | {
       readonly outcome: 'opened' | 'taken';
       readonly proposalId: string;
-      /** The version it stands on, where no device gave that one its pictures yet. */
-      readonly houseWantedFor: string | null;
+      /** What no device gave yet to the version it stands on. */
+      readonly wanted: HouseWanted;
     }
   | {
       readonly outcome: 'asks';
@@ -128,7 +130,7 @@ async function makeIn(
   const asked = await askedFor(tx, reader, { leadId, designId, ask });
   if (asked.is === 'none') return { outcome: 'not-found' };
   if (asked.is === 'open') {
-    return { outcome: 'opened', proposalId: asked.proposalId, houseWantedFor: null };
+    return { outcome: 'opened', proposalId: asked.proposalId, wanted: NOTHING_WANTED };
   }
   const stored = asked.is === 'fill' ? asked.stored : null;
   if (ask.do === 'take' && stored?.revision !== ask.revision) return { outcome: 'stale' };
@@ -139,11 +141,8 @@ async function makeIn(
   const answer = stored && answeredFirst({ ...writing, stored }, ask);
   if (answer?.outcome === 'asks') return answer;
   const proposalId = answer?.proposalId ?? (await write(tx, tenantId, writing, fill, act));
-  const pictured = await houseOfVersion(tx, tenantId, version.id);
-  return {
-    ...{ outcome: ask.do === 'open' ? 'opened' : 'taken', proposalId },
-    houseWantedFor: pictured === null ? version.id : null,
-  };
+  const wanted = await houseWantedOf(tx, tenantId, version.id);
+  return { outcome: ask.do === 'open' ? 'opened' : 'taken', proposalId, wanted };
 }
 
 /** What writes nothing: it opens as it is, or the person says first; `null`: it is filled. */

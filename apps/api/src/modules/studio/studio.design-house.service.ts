@@ -1,11 +1,14 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { DesignSet, KeepHouse } from '@raylinea/contracts';
-import { HOUSE_PICTURES } from '@raylinea/domain';
+import type { DesignSet, KeepHouse, KeepSun } from '@raylinea/contracts';
 import type { Act } from '../../common/auth/session-context';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { ProposalsFromDesignService } from '../proposals/proposals.public';
-import { StudioDesignHouseRepository } from './studio.design-house.repository';
+import {
+  type DesignVersionAt,
+  type KeptOutcome,
+  StudioDesignHouseRepository,
+} from './studio.design-house.repository';
 import { fileRefused, StudioPictureService } from './studio.picture.service';
 import { StudioRepository } from './studio.repository';
 
@@ -27,24 +30,31 @@ export class StudioDesignHouseService {
   ) {}
 
   /** `kept: false`: the version had its pictures already, and keeps those. */
-  async keep(
+  async keep(reader: LeadReader, on: DesignVersionAt, house: KeepHouse, act: Act) {
+    await this.holdFiles(reader, on.designId, Object.values(house.files));
+    return keptOf(await this.rows.keep(reader, on, house, act));
+  }
+
+  /** The sun on its panels with the pictures of it: `kept: false` as above. */
+  async keepSun(reader: LeadReader, on: DesignVersionAt, sun: KeepSun, act: Act) {
+    await this.holdFiles(reader, on.designId, Object.values(sun.files));
+    return keptOf(await this.rows.keepSun(reader, on, sun, act));
+  }
+
+  /** The reader may keep pictures of this design, and each file is one: a JPEG of its own, named once. */
+  private async holdFiles(
     reader: LeadReader,
-    on: { readonly designId: string; readonly versionId: string },
-    house: KeepHouse,
-    act: Act,
-  ): Promise<{ readonly kept: boolean }> {
-    const facts = await this.designs.factsOf(reader, on.designId);
+    designId: string,
+    ids: readonly string[],
+  ): Promise<void> {
+    const facts = await this.designs.factsOf(reader, designId);
     if (facts === null) throw new NotFoundException('No such design.');
     this.proposals.holdToRight(reader);
-    const ids = HOUSE_PICTURES.map((picture) => house.files[picture]);
     if (new Set(ids).size !== ids.length) throw fileRefused('A file is named twice.');
     for (const id of ids) {
-      const stored = await this.pictures.designFile(reader.tenantId, on.designId, id);
+      const stored = await this.pictures.designFile(reader.tenantId, designId, id);
       if (stored.contentType !== 'image/jpeg') throw fileRefused('A picture is not a JPEG.');
     }
-    const outcome = await this.rows.keep(reader, on, house, act);
-    if (outcome === 'not-found') throw new NotFoundException('No such version of the design.');
-    return { kept: outcome === 'kept' };
   }
 
   /** How big each design is, and its house, for its card. */
@@ -66,4 +76,9 @@ export class StudioDesignHouseService {
     );
     return (designId) => ({ size: sizes.get(designId), picture: pictures.get(designId) ?? null });
   }
+}
+
+function keptOf(outcome: KeptOutcome): NonNullable<KeptOutcome> {
+  if (outcome === null) throw new NotFoundException('No such version of the design.');
+  return outcome;
 }

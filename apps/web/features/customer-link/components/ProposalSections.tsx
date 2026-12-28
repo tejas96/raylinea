@@ -11,6 +11,7 @@ import {
   ProposalPriceBlock,
   ProposalSavingsBlock,
   ProposalSplitBlock,
+  ProposalSunBlock,
   ProposalTermsBlock,
   ProposalTimelineBlock,
   ProvenanceTier,
@@ -156,6 +157,16 @@ export function ProposalCards({
           ) : null}
         </PageCard>
       ) : null}
+      {facts.sun === undefined || !prints('shade') ? null : (
+        <PageCard>
+          <ProposalSunBlock
+            mode="link"
+            sun={facts.sun}
+            words={words.sun}
+            imagery={words.house.imagery}
+          />
+        </PageCard>
+      )}
       <PageCard section="payment">
         <ProposalSplitBlock
           mode="link"

@@ -1,11 +1,16 @@
 import type { DesignProposalWrite } from '@raylinea/contracts';
 import { type DbTransaction, designVersion, lead, proposal } from '@raylinea/db';
-import { isClosedState, type ProposalStatus } from '@raylinea/domain';
+import {
+  type HouseWanted,
+  isClosedState,
+  NOTHING_WANTED,
+  type ProposalStatus,
+} from '@raylinea/domain';
 import { and, desc, eq, notInArray, sql } from 'drizzle-orm';
 import { findLeadInScope, type LeadReader } from '../crm/crm.public';
 import { openDraftOf } from './proposals.draft-writes.repository';
 import { type ProposalRecord, proposalInScope } from './proposals.facts.repository';
-import { houseOfVersion } from './proposals.house.repository';
+import { houseWantedOf } from './proposals.house.repository';
 import { versionOf } from './proposals.track.repository';
 
 /* Which proposal a design has, and which one an act on the design's screen is of. */
@@ -28,8 +33,8 @@ export interface DesignsStand {
   readonly proposal: Awaited<ReturnType<typeof newestOf>>;
   /** The version of the design that the customer has; `null`: nothing was shared. */
   readonly sentVersion: number | null;
-  /** The version it stands on has its pictures. */
-  readonly pictured: boolean;
+  /** What the version it stands on still lacks of its pictures. */
+  readonly wanted: HouseWanted;
 }
 
 /**
@@ -58,8 +63,10 @@ export async function standOfDesign(
     closed: isClosedState(on?.state ?? null),
     proposal,
     sentVersion: sent?.snapshot.design?.version ?? null,
-    pictured:
-      proposal !== null && (await houseOfVersion(tx, tenantId, proposal.designVersionId)) !== null,
+    wanted:
+      proposal === null
+        ? NOTHING_WANTED
+        : await houseWantedOf(tx, tenantId, proposal.designVersionId),
   };
 }
 

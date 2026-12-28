@@ -3,6 +3,7 @@ import type { ProposalDocument } from '@raylinea/contracts';
 import {
   type FormatPack,
   type ProposalVersionSnapshot,
+  TEMPLATE_SAMPLE_SUN,
   type UiLanguage,
   uiLanguageOfTag,
 } from '@raylinea/domain';
@@ -104,6 +105,7 @@ export function defaultsSampleSource(
       generationTier: 'estimated',
       ...(logoSrc === undefined ? {} : { logoSrc }),
       ...(coverSrc === null ? {} : { coverSrc }),
+      sun: { facts: TEMPLATE_SAMPLE_SUN, pictures: null, googleMap: false },
     },
   };
 }

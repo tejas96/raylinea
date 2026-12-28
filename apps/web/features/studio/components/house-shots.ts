@@ -4,7 +4,7 @@ import {
   type SceneLightView,
   sceneLightViewOf,
 } from '@raylinea/data/react';
-import { type HousePicture, type ShadowBox, VIEW_TILT_3D } from '@raylinea/domain';
+import { type HousePicture, type ShadowBox, type SunPicture, VIEW_TILT_3D } from '@raylinea/domain';
 import { MathUtils, Matrix4, type PerspectiveCamera, Vector3 } from 'three';
 import { fieldOfView } from './camera-limits';
 import type { SceneFit } from './camera-poses';
@@ -33,7 +33,9 @@ const FRAME: Readonly<Record<HousePicture, Frame>> = {
   top: { widthPx: 900, heightPx: 600, over: 0.16, under: 0.16, beside: 0.06 },
   close: { widthPx: 900, heightPx: 600, over: 0.13, under: 0.13, beside: 0.02 },
 };
-export const shotSizeOf = (picture: HousePicture) => FRAME[picture];
+/** The sun on the panels: the year is the large one of its page, the hours stand three beside each other. */
+const YEAR_FRAME: Frame = { widthPx: 1000, heightPx: 910, over: 0.05, under: 0.05, beside: 0.05 };
+const HOUR_FRAME: Frame = { widthPx: 660, heightPx: 440, over: 0.05, under: 0.05, beside: 0.05 };
 
 /** How far round from the side the panels look to: two sides of the house show, and the glass of the panels. */
 const CORNER_TURN_DEGREES = 30;
@@ -179,10 +181,14 @@ export function houseShadeOf({ tops = [] }: HouseStood, room: ShadowBox): Shadow
   return { ...room, halfM: Math.max(room.halfM, ...far) };
 }
 
-interface Aim {
+export interface Aim {
+  readonly frame: Frame;
   readonly pose: Pose;
   readonly points: readonly Vector3[];
 }
+
+/** North is up in what is seen from straight above. */
+const ABOVE: Pose = { turn: 0, tilt: 0 };
 
 /** What each picture is of, and from where; `null` with no house. */
 export function houseAimsOf(stood: HouseStood): Readonly<Record<HousePicture, Aim>> | null {
@@ -191,16 +197,28 @@ export function houseAimsOf(stood: HouseStood): Readonly<Record<HousePicture, Ai
   const row = chiefRowOf(stood.rows);
   const { facing, side } = sideOf(stood);
   const turn = facing + side * CORNER_TURN;
-  const corner = { pose: { turn, tilt: VIEW_TILT_3D }, points: house };
+  const corner = { turn, tilt: VIEW_TILT_3D };
   return {
-    cover: corner,
-    whole: corner,
-    top: { pose: { turn: 0, tilt: 0 }, points: house },
+    cover: { frame: FRAME.cover, pose: corner, points: house },
+    whole: { frame: FRAME.whole, pose: corner, points: house },
+    top: { frame: FRAME.top, pose: ABOVE, points: house },
     close: {
+      frame: FRAME.close,
       pose: { turn, tilt: CLOSE_TILT_DEGREES * MathUtils.DEG2RAD },
       points: row === null ? house : middlePanels(row),
     },
   };
+}
+
+/** The same for a picture of the sun on the panels: the whole house from straight above, in each of them alike. */
+export function sunAimOf<Picture extends SunPicture>(
+  stood: HouseStood,
+  picture: Picture,
+): Readonly<Record<Picture, Aim>> | null {
+  if (stood.tops === undefined || stood.tops.length === 0) return null;
+  const frame = picture === 'sun_year' ? YEAR_FRAME : HOUR_FRAME;
+  const aim: Aim = { frame, pose: ABOVE, points: cornersOf(stood) };
+  return { [picture]: aim } as Record<Picture, Aim>;
 }
 
 /** The room one way of a picture: how far each side of it reaches, per metre before the camera. */
@@ -223,8 +241,8 @@ function stoodAlong(
 }
 
 /** The camera put where the picture holds all of what it is of, as large as its room lets it stand. */
-export function aimAt(camera: PerspectiveCamera, picture: HousePicture, { pose, points }: Aim) {
-  const { widthPx, heightPx, over, under, beside } = FRAME[picture];
+export function aimAt(camera: PerspectiveCamera, { frame, pose, points }: Aim) {
+  const { widthPx, heightPx, over, under, beside } = frame;
   const { turn, tilt } = pose;
   const back = new Vector3(
     Math.sin(turn) * Math.sin(tilt),

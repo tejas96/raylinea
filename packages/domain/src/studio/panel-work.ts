@@ -12,7 +12,7 @@ import type { RoofAsk } from './panel-offers-ask';
 import { type OfferWork, offerWorkOf } from './panel-offers-work';
 import { cellPlace } from './panel-rows';
 import type { Settling } from './panel-settle';
-import { type RowStanding, rowSunsOf, sunWithRows } from './panel-sun';
+import { type RowStanding, type RowSun, rowSunsOf, sunWithRows } from './panel-sun';
 import { standingOf } from './panel-work-room';
 import type { PanelKind, PanelRow } from './panels';
 import type { PanelFault } from './panels-cut';
@@ -123,22 +123,37 @@ export interface PlacedRowSun {
   readonly months: Float32Array;
 }
 
-/** The sun of every placed row, those of a roof that is gone or holds none left out. */
-export function placedSunsOf(
+/** The placed rows as they stand, those of a roof that is gone or holds none left out. */
+export const rowsPlaced = (
   work: OfferWork,
   rows: readonly PanelRow[],
   kinds: readonly PanelKind[],
-): readonly PlacedRowSun[] {
-  const standing = rows.flatMap((row) => {
+): readonly { readonly id: string; readonly on: RowStanding }[] =>
+  rows.flatMap((row) => {
     const on = standingOf(work, row, kinds);
     return on === null ? [] : [{ id: row.id, on }];
   });
-  const suns = rowSunsOf(
+
+/** The sun of rows as they stand, each shaded by the others. */
+export const sunsOfPlaced = (
+  work: OfferWork,
+  standing: ReturnType<typeof rowsPlaced>,
+): readonly RowSun[] =>
+  rowSunsOf(
     standing.map(({ on }) => on),
     work.input.blockers,
     work.samples,
     work.planeShare,
   );
+
+/** The sun of every placed row. */
+export function placedSunsOf(
+  work: OfferWork,
+  rows: readonly PanelRow[],
+  kinds: readonly PanelKind[],
+): readonly PlacedRowSun[] {
+  const standing = rowsPlaced(work, rows, kinds);
+  const suns = sunsOfPlaced(work, standing);
   return standing.map(({ id, on }, i): PlacedRowSun => {
     const cells = on.lay.across * on.lay.tiers * on.lay.sides.length;
     const shares = new Float32Array(cells);

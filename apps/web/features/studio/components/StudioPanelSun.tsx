@@ -5,9 +5,8 @@ import type { ThemePalette } from '@raylinea/theme';
 import { Html, Line } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { memo, type RefObject, useEffect, useMemo } from 'react';
-import { DoubleSide, InstancedMesh, Matrix4, MeshBasicMaterial } from 'three';
-import { panelFaceOf } from './panel-meshes';
-import { sunColourOf } from './panel-sun-look';
+import type { Matrix4 } from 'three';
+import { PanelSunFaces } from './PanelSunFaces';
 import {
   facesOf,
   groundOf,
@@ -27,9 +26,6 @@ import {
  */
 
 const FLAT_M = 0.045;
-/** A panel's frame shows round its colour. */
-const FACE_SHARE = 0.95;
-const FACE_ORDER = 7;
 /** Under the things in the top view. */
 const ROOF_ORDER = 1;
 const RING_ORDER = 8;
@@ -39,45 +35,6 @@ const EDGE_PX = 1.5;
 const MARK_Z: [number, number] = [2, 0];
 
 const untouched = () => null;
-
-/** Each panel's face in its colour: one draw for them all. */
-function Faces({
-  lit,
-  matrices,
-  palette,
-}: {
-  lit: readonly PanelLit[];
-  matrices: readonly Matrix4[];
-  palette: ThemePalette;
-}) {
-  const mesh = useMemo(() => {
-    const colourOf = sunColourOf(palette);
-    const made = new InstancedMesh(
-      panelFaceOf(),
-      new MeshBasicMaterial({ transparent: true, toneMapped: false, side: DoubleSide }),
-      Math.max(1, matrices.length),
-    );
-    const smaller = new Matrix4().makeScale(FACE_SHARE, 1, FACE_SHARE);
-    matrices.forEach((matrix, i) => {
-      made.setMatrixAt(i, matrix.clone().multiply(smaller));
-      made.setColorAt(i, colourOf(lit[i]?.tone ?? 1));
-    });
-    made.count = matrices.length;
-    made.renderOrder = FACE_ORDER;
-    made.raycast = untouched;
-    made.frustumCulled = false;
-    return made;
-  }, [lit, matrices, palette]);
-  useEffect(
-    () => () => {
-      mesh.geometry.dispose();
-      (mesh.material as MeshBasicMaterial).dispose();
-      mesh.dispose();
-    },
-    [mesh],
-  );
-  return <primitive object={mesh} />;
-}
 
 /** Each panel's number, one draw for them all. */
 function Numbers({
@@ -231,7 +188,7 @@ export const StudioPanelSun = memo(function StudioPanelSun({
         <>
           {matrices.length === 0 ? null : (
             <>
-              <Faces {...{ lit, matrices, palette }} />
+              <PanelSunFaces {...{ lit, matrices, palette }} />
               <Numbers {...{ lit, matrices, flat, palette }} />
             </>
           )}

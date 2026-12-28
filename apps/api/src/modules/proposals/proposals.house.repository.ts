@@ -1,15 +1,20 @@
-import { type DbTransaction, designVersion, designVersionHouse } from '@raylinea/db';
-import { type HousePictures, housePicturesOf } from '@raylinea/domain';
+import {
+  type DbTransaction,
+  designVersion,
+  designVersionHouse,
+  designVersionSun,
+} from '@raylinea/db';
+import { type HouseWanted, type PicturedHouse, picturedHouseOf } from '@raylinea/domain';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 
 /* The pictures of a design's house, as a proposal and a design's card read them, on the CALLER's transaction. */
 
-/** The house of one version of a design; `null` where none was pictured. */
-export async function houseOfVersion(
+/** What one version of a design keeps of its house: its pictures, and the sun on its panels. */
+export async function housePicturedOf(
   tx: DbTransaction,
   tenantId: string,
   designVersionId: string,
-): Promise<HousePictures | null> {
+): Promise<PicturedHouse> {
   const { picture, fileId, googleMap } = designVersionHouse;
   const kept = await tx
     .select({ picture, fileId, googleMap })
@@ -20,7 +25,28 @@ export async function houseOfVersion(
         eq(designVersionHouse.designVersionId, designVersionId),
       ),
     );
-  return housePicturesOf(kept);
+  const [sun] = await tx
+    .select({ facts: designVersionSun.facts })
+    .from(designVersionSun)
+    .where(
+      and(
+        eq(designVersionSun.tenantId, tenantId),
+        eq(designVersionSun.designVersionId, designVersionId),
+      ),
+    );
+  return picturedHouseOf(kept, sun?.facts ?? null);
+}
+
+export async function houseWantedOf(
+  tx: DbTransaction,
+  tenantId: string,
+  designVersionId: string,
+): Promise<HouseWanted> {
+  const { house, sun } = await housePicturedOf(tx, tenantId, designVersionId);
+  return {
+    houseWantedFor: house === null ? designVersionId : null,
+    sunWantedFor: sun === null ? designVersionId : null,
+  };
 }
 
 /** Each design's whole house, from the newest version that has one, by the design. */

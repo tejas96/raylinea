@@ -1,0 +1,230 @@
+/* The sun and the shade on the roof: the year in one picture beside its figure, then the hours of two days. The
+   colours of the key are the ones the panels have in the pictures, the same in light and dark. */
+.hg-pb-sun {
+  container-type: inline-size;
+  gap: var(--sp-4);
+}
+.hg-pb-sun-top {
+  display: grid;
+  gap: var(--sp-4);
+}
+.hg-pb-sun-top > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.hg-pb-sun .hg-proposal-picture {
+  border-radius: var(--r-sm);
+}
+.hg-pb-sun-roof {
+  aspect-ratio: 1.1;
+}
+/* A disc with a point to the north, which is the top of every picture. */
+.hg-pb-sun-north {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+  /* biome-ignore lint/plugin/raw-white-css: a mark on a photograph, the same in light and dark */
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+}
+.hg-pb-sun-north::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 3px);
+  border: 6px solid transparent;
+  border-top: 0;
+  /* biome-ignore lint/plugin/raw-white-css: as above */
+  border-bottom: 9px solid var(--surface);
+}
+
+.hg-pb-sun-figure {
+  margin: 0;
+}
+.hg-pb-sun-figure b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-hero-phone);
+  line-height: 60px;
+  letter-spacing: -0.03em;
+}
+.hg-pb-sun-figure span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.hg-pb-sun-key {
+  align-self: stretch;
+  margin: var(--sp-4) 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  row-gap: var(--sp-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-secondary);
+}
+.hg-pb-sun-key i {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    90deg,
+    var(--scene-sun-1),
+    var(--scene-sun-2),
+    var(--scene-sun-3),
+    var(--scene-sun-4)
+  );
+}
+
+.hg-pb-sun-rows {
+  align-self: stretch;
+  margin: 0;
+}
+.hg-pb-sun-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+.hg-pb-sun-rows dt {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+.hg-pb-sun-rows dd {
+  margin: 0;
+  text-align: end;
+  font-weight: var(--fw-semibold);
+}
+
+.hg-pb-sun-day h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+.hg-pb-sun-hours {
+  display: grid;
+  gap: var(--sp-3);
+}
+.hg-pb-sun-hours figure {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.hg-pb-sun-hours .hg-proposal-picture {
+  aspect-ratio: 1.5;
+}
+.hg-pb-sun-hours figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+.hg-pb-sun-hours figcaption span,
+.hg-pb-sun-how,
+.hg-pb-sun-credit {
+  color: var(--text-secondary);
+}
+.hg-pb-sun-hours figcaption b {
+  font-weight: var(--fw-semibold);
+}
+.hg-pb-sun-how {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+.hg-pb-sun-credit {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* Room for the picture beside its figure, and for the three hours of a day side by side. */
+@container (min-width: 520px) {
+  .hg-pb-sun-top {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: var(--sp-6);
+  }
+  .hg-pb-sun-hours {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hg-pb-sun-hours figure {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--sp-2);
+  }
+}
+
+.hg-pb-sun[data-mode="paper"] {
+  flex: 1;
+  gap: 22px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-top {
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 30px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-figure b {
+  font-size: var(--doc-fs-cover);
+  line-height: 84px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-figure span {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--doc-fs-lead);
+  line-height: 26px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-key {
+  margin: 14px 0 10px;
+  row-gap: 6px;
+  font-size: var(--doc-fs-small);
+  line-height: 18px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-rows {
+  margin-top: auto;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-rows > div {
+  gap: 16px;
+  padding: 8px 0;
+  font-size: var(--doc-fs);
+  line-height: 24px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-rows > div:last-child {
+  padding-bottom: 0;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-day h3 {
+  margin-bottom: 8px;
+  font-size: var(--doc-fs);
+  line-height: 22px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-hours {
+  gap: 14px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-hours figure {
+  gap: 6px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-hours figcaption,
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-how {
+  font-size: var(--doc-fs-small);
+  line-height: 20px;
+}
+.hg-pb-sun[data-mode="paper"] .hg-pb-sun-how {
+  margin: auto 0 12px;
+}

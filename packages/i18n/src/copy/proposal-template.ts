@@ -101,6 +101,7 @@ const SECTION_NAME: Record<ProposalSection, MessageRef> = {
   components: /*i18n*/ { id: 'Components' },
   terms: /*i18n*/ { id: 'Terms and conditions' },
   bank_details: /*i18n*/ { id: 'Bank details' },
+  shade: /*i18n*/ { id: 'Sun and shade' },
 };
 
 /** What each section says it is; the timeline's is its phase count, said in `sectionWords`. */
@@ -113,6 +114,7 @@ const SECTION_ABOUT: Record<Exclude<ProposalSection, 'timeline'>, MessageRef> = 
   components: /*i18n*/ { id: 'Every panel, inverter and part, by make.' },
   terms: /*i18n*/ { id: 'The terms you write.' },
   bank_details: /*i18n*/ { id: 'From Business profile' },
+  shade: /*i18n*/ { id: 'Only in a proposal made from a 3D design.' },
 };
 
 const PHASE_COUNT = /*i18n*/ { id: '{count, plural, one {# phase} other {# phases}}' };

@@ -67,7 +67,10 @@ const RADIANS = Math.PI / 180;
 /** A row farther than this shades nothing worth counting. */
 const ROW_REACH_M = 10;
 /** The sun's way for each sample. */
-const towardOf = ({ azimuthDeg, elevationDeg }: SunSample): Way => {
+export const towardOf = ({
+  azimuthDeg,
+  elevationDeg,
+}: Pick<SunSample, 'azimuthDeg' | 'elevationDeg'>): Way => {
   const az = azimuthDeg * RADIANS;
   const el = elevationDeg * RADIANS;
   return {
@@ -174,6 +177,35 @@ function panelSun(
 /** The place in the list of every row that stands already: it is none of those asked for. */
 const STANDS_ALREADY = -1;
 
+/** The rows as they shade one another: by a row's place, where its middle stands in the shade model, and the rows near it. */
+export function rowsNearOf(
+  rows: readonly RowStanding[],
+  beside: readonly RowStanding[] = [],
+): (i: number) => { readonly middle: Way; readonly near: readonly Caster[] } {
+  const casters = [...rows, ...beside].map((standing, i): Caster => {
+    const at = i < rows.length ? i : STANDS_ALREADY;
+    const middle = middleOf(standing);
+    const topUp = middle.up + standing.lay.riseM / 2;
+    const { by } = standing.step;
+    const ring = rowCorners(standing.row, standing.lay).map((p) => ({
+      east: p.east + by.east,
+      north: p.north + by.north,
+    }));
+    return { at, lay: standing.lay, middle, out: new Set(standing.row.out), topUp, ring };
+  });
+  const index = new NearIndex<Caster>(ROW_REACH_M);
+  for (const caster of casters) index.add(caster.ring, caster);
+  return (i) => {
+    const { middle, ring, lay } = casters[i] as Caster;
+    const lowUp = middle.up - lay.riseM / 2;
+    const tent = lay.sides.length > 1;
+    const near = [...index.near(grown(ring))].filter(
+      (caster) => (caster.at !== i || tent) && caster.topUp > lowUp + 0.02,
+    );
+    return { middle, near };
+  };
+}
+
 /** Each row's sun, in the order given; `beside`: rows that stand already, which only shade them. */
 export function rowSunsOf(
   rows: readonly RowStanding[],
@@ -190,27 +222,10 @@ export function rowSunsOf(
       steep: Math.tan(sample.elevationDeg * RADIANS),
     }),
   );
-  const casters = [...rows, ...beside].map((standing, i): Caster => {
-    const at = i < rows.length ? i : STANDS_ALREADY;
-    const middle = middleOf(standing);
-    const topUp = middle.up + standing.lay.riseM / 2;
-    const { by } = standing.step;
-    const ring = rowCorners(standing.row, standing.lay).map((p) => ({
-      east: p.east + by.east,
-      north: p.north + by.north,
-    }));
-    return { at, lay: standing.lay, middle, out: new Set(standing.row.out), topUp, ring };
-  });
-  const index = new NearIndex<Caster>(ROW_REACH_M);
-  for (const caster of casters) index.add(caster.ring, caster);
+  const nearOf = rowsNearOf(rows, beside);
   return rows.map((standing, i): RowSun => {
     const { lay, row } = standing;
-    const middle = (casters[i] as Caster).middle;
-    const lowUp = middle.up - lay.riseM / 2;
-    const tent = lay.sides.length > 1;
-    const near = [...index.near(grown((casters[i] as Caster).ring))].filter(
-      (caster) => (caster.at !== i || tent) && caster.topUp > lowUp + 0.02,
-    );
+    const { middle, near } = nearOf(i);
     const bySide = lay.sides.map((side) => sunsOn(side.normal, suns));
     const planeShares = lay.sides.map((side) => {
       const plane = planeOfNormal(side.normal);

@@ -113,6 +113,10 @@ function drawnTopAt(
   return top;
 }
 
+/** How high the drawn parts stand at a spot, whatever they are; `NaN` where none does. */
+export const drawnTopOver = (drawn: DrawnRoofs, at: GroundPoint): number =>
+  drawnTopAt(drawn, at, () => true);
+
 /** The plan boxes of the drawn parts that cast, each with its own top; see-through things apart. */
 function drawnCastersOf(drawn: DrawnRoofs) {
   const prisms = drawn.prisms

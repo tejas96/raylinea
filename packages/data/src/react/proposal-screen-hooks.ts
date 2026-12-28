@@ -15,7 +15,6 @@ export type {
 export { useNewProposalFlow } from './use-new-proposal-flow';
 export type { ProjectProposalMoves, ProjectProposalRows } from './use-project-proposal-rows';
 export { useProjectProposalRows } from './use-project-proposal-rows';
-export { useProposalDefaultsSample } from './use-proposal-defaults-sample';
 export type {
   LinkActName,
   LinksSaid,

@@ -27,6 +27,7 @@ import { useBomMoney } from './use-bom-money';
 import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import { useDesignProposal } from './use-design-proposal';
+import { type HouseSunGround, useHouseSun } from './use-house-sun';
 import type { PanelSuns } from './use-panel-suns';
 import type { ResultWindow } from './use-result-window';
 import { useSession } from './use-session';
@@ -91,32 +92,33 @@ const leadOf = (opened: DesignDetail | null) => opened?.subject.leadId ?? null;
  * before worked out, what a person changes of it, the two signs, and what the customer sees.
  */
 export function useStudioResult(
-  input: ResultReads & {
-    readonly designId: string;
-    readonly step: StepInHand;
-    readonly document: StudioDocument | null;
-    readonly suns: PanelSuns;
-    readonly sun: SunYieldRead;
-    /** The panels that no longer fit where they stand. */
-    readonly unfit: number;
-    /** The rows held in a way their roof does not take. */
-    readonly heldWrong: number;
-    /** What the Structure step has to put right. */
-    readonly steelToCheck: number;
-    readonly customer: CustomerShown;
-    readonly toStep: (step: StepInHand) => boolean;
-    /** Into the Structure step, with what waits there open. */
-    readonly toSteelWaiting: () => void;
-    readonly opened: DesignDetail | null;
-    /** The design is read again, its drawing and its site: it was saved elsewhere. */
-    readonly readAgain: () => Promise<unknown>;
-    /** What stands open over the result. */
-    readonly window: ResultWindow;
-    /** What an engineer checks of the wiring before a sign. */
-    readonly signs: WiringSaid | null;
-    /** A quiet write: shown and saved, asked of nobody. */
-    readonly system: Approval['write'];
-  } & Pick<
+  input: ResultReads &
+    HouseSunGround & {
+      readonly designId: string;
+      readonly step: StepInHand;
+      readonly document: StudioDocument | null;
+      readonly suns: PanelSuns;
+      readonly sun: SunYieldRead;
+      /** The panels that no longer fit where they stand. */
+      readonly unfit: number;
+      /** The rows held in a way their roof does not take. */
+      readonly heldWrong: number;
+      /** What the Structure step has to put right. */
+      readonly steelToCheck: number;
+      readonly customer: CustomerShown;
+      readonly toStep: (step: StepInHand) => boolean;
+      /** Into the Structure step, with what waits there open. */
+      readonly toSteelWaiting: () => void;
+      readonly opened: DesignDetail | null;
+      /** The design is read again, its drawing and its site: it was saved elsewhere. */
+      readonly readAgain: () => Promise<unknown>;
+      /** What stands open over the result. */
+      readonly window: ResultWindow;
+      /** What an engineer checks of the wiring before a sign. */
+      readonly signs: WiringSaid | null;
+      /** A quiet write: shown and saved, asked of nobody. */
+      readonly system: Approval['write'];
+    } & Pick<
       Approval,
       'queue' | 'saving' | 'facts' | 'scene' | 'rows' | 'objects' | 'drawn' | 'engineer' | 'toThing'
     > &
@@ -236,10 +238,12 @@ export function useStudioResult(
       bom.moves.startPrint();
     },
   });
+  const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
     ...{ saving: input.saving, queue: input.queue, latest: input.latest, rates: rates.queue },
-    ...{ now: countedOn, readAgain: input.readAgain, house: input.customer.house },
+    ...{ now: countedOn, readAgain: input.readAgain, sunOf },
+    house: input.customer.house,
   });
   const footOpen =
     stands !== null || list !== null || approval.screen.shown !== null || proposal.asks !== null;

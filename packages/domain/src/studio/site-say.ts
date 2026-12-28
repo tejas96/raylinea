@@ -55,9 +55,14 @@ export function siteSayOf(input: SiteSayFacts): SiteSay | null {
   return input.source === 'google_solar' ? googleSay(input) : noGoogleSay(input, floorsAsked);
 }
 
+/** Google may have heights here and did not say: asked again later, it may answer. */
+export const heightsUnanswered = (gaps: readonly string[]): boolean =>
+  gaps.includes('heights_not_answered' satisfies SiteDataGap) ||
+  gaps.includes('capped' satisfies SiteDataGap);
+
 /** Where Google has no heights: which source did not answer, else the floors. */
 function noGoogleSay(input: SiteSayFacts, floorsAsked: boolean): SiteSay | null {
-  if (input.gaps.includes('heights_not_answered') || input.gaps.includes('capped')) {
+  if (heightsUnanswered(input.gaps)) {
     return { kind: 'not_answered' };
   }
   return floorsAsked ? { kind: 'floors' } : null;

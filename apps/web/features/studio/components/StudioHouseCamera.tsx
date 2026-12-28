@@ -1,26 +1,29 @@
 'use client';
-import type { HouseCamera, HouseShots, StudioPicture } from '@raylinea/data/react';
-import { HOUSE_PICTURES, type HousePicture } from '@raylinea/domain';
+import type { HouseCamera, HouseShots, PanelRowShown, StudioPicture } from '@raylinea/data/react';
+import { type SunShot, sunShotsOf } from '@raylinea/data/react/studio';
+import type { HouseSun, SunPicture } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
-import { type RootState, useThree } from '@react-three/fiber';
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { Color, Fog, type Group, Light, PerspectiveCamera, Vector2 } from 'three';
-import { type ClearGround, hazeOf } from './camera-limits';
+import { useThree } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Group } from 'three';
+import type { ClearGround } from './camera-limits';
+import { shoot } from './house-shoot';
 import {
-  aimAt,
+  type Aim,
   type HouseStood,
   houseAimsOf,
   houseShadeOf,
   houseSunOf,
-  shotSizeOf,
+  sunAimOf,
 } from './house-shots';
 import { modelsRead } from './object-models';
+import { StudioHouseSunShot } from './StudioHouseSunShot';
 import type { RoofRise } from './StudioRoofs';
 import { StudioSunLight, type useSunLamp } from './StudioSceneLight';
-import { stageColourOf } from './StudioSkyDome';
-import { keepPlanes, nearPlaneOf, type SceneRoom } from './scene-room';
+import type { SceneRoom } from './scene-room';
 
 interface Stood extends HouseStood {
+  readonly rows: readonly PanelRowShown[];
   /** What lies under the house is not all there yet, or marks still stand over it. */
   readonly waits: boolean;
   readonly rise: RoofRise;
@@ -34,7 +37,6 @@ const READY_MS = 8_000;
 const LOOK_AGAIN_MS = 60;
 /** The scene stood ready for this long: the steel and the roofs drew themselves in it. */
 const STOOD_MS = 300;
-const QUALITY = 0.8;
 
 const pause = (ms: number) => new Promise<void>((done) => window.setTimeout(done, ms));
 
@@ -51,58 +53,30 @@ async function stands(waits: () => boolean): Promise<boolean> {
   return false;
 }
 
-async function jpegOf(canvas: HTMLCanvasElement): Promise<Uint8Array<ArrayBuffer>> {
-  const blob = await new Promise<Blob | null>((made) => canvas.toBlob(made, 'image/jpeg', QUALITY));
-  if (blob === null) throw new Error('A picture of the house could not be made.');
-  return new Uint8Array(await blob.arrayBuffer());
-}
-
 /**
- * Draws the scene once for each picture from a camera of its own, and then again as the person sees it: all in one go,
- * so no frame of it is ever on the screen. The pictures have a sun of their own, `day`, in place of the scene's.
+ * One picture of the sun after the other is laid in the scene; the one that waits is told once its shot stands in it, or
+ * when the scene goes. None may be laid after that.
  */
-function shoot(
-  { gl, scene, camera }: RootState,
-  aims: NonNullable<ReturnType<typeof houseAimsOf>>,
-  { clear, room }: Stood,
-  day: Group,
-): Promise<readonly (readonly [HousePicture, Uint8Array<ArrayBuffer>])[]> {
-  const size = gl.getSize(new Vector2());
-  const ratio = gl.getPixelRatio();
-  const fog = scene.fog instanceof Fog ? scene.fog : null;
-  const haze = fog && { near: fog.near, far: fog.far };
-  const own = new PerspectiveCamera();
-  const lights = scene.children.filter((one) => one instanceof Light);
-  // A proposal is light whatever the person's own scheme: the far ground fades into the light one's air.
-  const air = [scene.background, fog?.color].filter((one) => one instanceof Color);
-  const seen = air.map((colour) => colour.clone());
-  const lit = (pictured: boolean) => {
-    day.visible = pictured;
-    for (const one of lights) one.visible = !pictured;
-  };
-  try {
-    lit(true);
-    for (const colour of air) colour.set(stageColourOf(theme.palettes.light, false, false, null));
-    gl.setPixelRatio(1);
-    return Promise.all(
-      HOUSE_PICTURES.map((picture) => {
-        const { widthPx, heightPx } = shotSizeOf(picture);
-        const { distance, tilt, looked } = aimAt(own, picture, aims[picture]);
-        keepPlanes(own, room, distance, nearPlaneOf(distance));
-        if (fog !== null) Object.assign(fog, hazeOf(own.position, looked, tilt, distance, clear));
-        gl.setSize(widthPx, heightPx, false);
-        gl.render(scene, own);
-        return jpegOf(gl.domElement).then((bytes) => [picture, bytes] as const);
-      }),
-    );
-  } finally {
-    lit(false);
-    for (const [i, colour] of air.entries()) colour.copy(seen[i] ?? colour);
-    if (fog !== null) Object.assign(fog, haze);
-    gl.setPixelRatio(ratio);
-    gl.setSize(size.x, size.y, false);
-    gl.render(scene, camera);
-  }
+function useShotLaid() {
+  const [shot, setShot] = useState<SunShot | null>(null);
+  const laid = useRef<(() => void) | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it answers for the shot that is laid now
+  useLayoutEffect(() => {
+    laid.current?.();
+  }, [shot]);
+  useEffect(() => () => laid.current?.(), []);
+  const lay = useMemo(
+    () => ({
+      next: (next: SunShot) =>
+        new Promise<void>((done) => {
+          laid.current = done;
+          setShot(next);
+        }),
+      none: () => setShot(null),
+    }),
+    [],
+  );
+  return { shot, lay };
 }
 
 /** The camera that takes the pictures of the house for its proposal, from the scene that is drawn. */
@@ -113,8 +87,9 @@ export function StudioHouseCamera({
 }: Stood & { readonly house: HouseCamera; readonly lamp: ReturnType<typeof useSunLamp> }) {
   const { tops, rows, things } = stood;
   const { room } = lamp;
-  const day = useRef<Group>(null);
-  const sun = useMemo(() => {
+  const own = useRef<Group>(null);
+  const { shot, lay } = useShotLaid();
+  const day = useMemo(() => {
     if (!on) return null;
     const house = { tops, rows, things };
     return { light: houseSunOf(house), room: houseShadeOf(house, room) };
@@ -126,31 +101,64 @@ export function StudioHouseCamera({
   });
   useEffect(() => {
     let gone = false;
-    const press = async (): Promise<HouseShots> => {
+    const ready = async () => {
       if (!(await modelsRead(now.current.things))) throw new Error('A model could not be read.');
       const waits = () => gone || now.current.waits || now.current.rise.current < 1;
       if (!(await stands(waits))) throw new Error('The scene did not stand in time.');
-      const state = get();
-      const aims = houseAimsOf(now.current);
-      if (aims === null || day.current === null) throw new Error('No house stands in the scene.');
-      const shots = Object.fromEntries(await shoot(state, aims, now.current, day.current));
-      // A context that was lost on the way draws nothing, and says nothing: the pictures are empty.
-      if (state.gl.getContext().isContextLost()) throw new Error('The graphics were lost.');
-      return {
-        shots: shots as HouseShots['shots'],
-        googleMap: now.current.picture === 'sky',
-      };
     };
-    shutter.current = press;
+    const take = <Picture extends string>(aims: Readonly<Record<Picture, Aim>> | null) => {
+      if (aims === null) throw new Error('No house stands in the scene.');
+      if (own.current === null) throw new Error('The scene is gone.');
+      return shoot(get(), aims, now.current, own.current);
+    };
+    const onMap = () => now.current.picture === 'sky';
+    const house = async (): Promise<HouseShots> => {
+      await ready();
+      return { shots: await take(houseAimsOf(now.current)), googleMap: onMap() };
+    };
+    const sun = async (of: HouseSun): Promise<HouseShots<SunPicture>> => {
+      await ready();
+      const taken: ReturnType<typeof take<SunPicture>>[] = [];
+      try {
+        // Drawn one after the other: each has a light and colours of its own. Their JPEGs are made side by side, as a
+        // browser that is busy, or whose tab is hidden, may leave each one waiting a second.
+        for (const next of sunShotsOf(of)) {
+          if (gone) throw new Error('The scene is gone.');
+          await lay.next(next);
+          const one = take(sunAimOf(now.current, next.picture));
+          // Its fault is thrown below; it may come while the next one is still laid.
+          one.catch(() => undefined);
+          taken.push(one);
+        }
+      } finally {
+        lay.none();
+      }
+      const shots: HouseShots<SunPicture>['shots'] = Object.assign(
+        {},
+        ...(await Promise.all(taken)),
+      );
+      return { shots, googleMap: onMap() };
+    };
+    shutter.current = { house, sun };
     return () => {
       gone = true;
       shutter.current = null;
     };
-  }, [shutter, get]);
-  if (sun === null) return null;
+  }, [shutter, get, lay]);
+  if (day === null) return null;
   return (
-    <group ref={day} visible={false}>
-      <StudioSunLight {...lamp} {...sun} sunOpen lidar={false} whole />
+    <group ref={own} visible={false}>
+      <StudioSunLight
+        {...lamp}
+        room={day.room}
+        light={shot?.light ?? day.light}
+        sunOpen
+        lidar={false}
+        whole
+      />
+      {shot === null ? null : (
+        <StudioHouseSunShot shot={shot} rows={rows} palette={theme.palettes.light} />
+      )}
     </group>
   );
 }

@@ -16,6 +16,7 @@ import type {
   ProposalPriceBlockProps,
   ProposalSavingsBlockProps,
   ProposalSplitBlockProps,
+  ProposalSunBlockProps,
   ProposalTermsBlockProps,
   ProposalTimelineBlockProps,
   ProposalTrackRecordBlockProps,
@@ -88,6 +89,10 @@ export const paperBlock = {
           small: partsLeaveRoom(page),
           words: page.words.house,
         },
+  sun: ({ facts: { sun }, words }: Page): ProposalSunBlockProps | null =>
+    sun === undefined
+      ? null
+      : { mode: 'paper', sun, words: words.sun, imagery: words.house.imagery },
   parts: ({ snapshot, facts, words }: Page): ProposalPartsBlockProps => ({
     mode: 'paper',
     tight: facts.house !== undefined,

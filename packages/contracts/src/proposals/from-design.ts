@@ -5,7 +5,7 @@ import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designActRefusedEnvelope, designParamsSchema } from '../studio/design';
 import { designLookedAt } from '../studio/design-version';
 import { designPictureFileRefusedEnvelope } from '../studio/picture';
-import { houseFilesSchema } from './house';
+import { houseFilesSchema, houseSunFactsSchema, sunFilesSchema } from './house';
 import { designPriceWaitSchema, proposalStatusReadSchema, systemTypeSchema } from './vocabulary';
 
 const c = initContract();
@@ -21,6 +21,9 @@ const c = initContract();
  * device has given it its pictures. `null`: nothing to take. Absent from an api of before.
  */
 const houseWantedFor = uuidSchema.nullable().optional();
+/** The version whose sun is to be worked out and pictured: as above, and apart from it, for one may be there without the other. */
+const sunWantedFor = uuidSchema.nullable().optional();
+const wanted = { houseWantedFor, sunWantedFor };
 
 /** The proposal a design has, as the design's own screen says it. */
 export const designProposalSchema = z.object({
@@ -41,7 +44,7 @@ export const designProposalSchema = z.object({
       saved: z.number().int().positive(),
       /** The version of the design that the customer has; `null`: nothing was shared. */
       sentVersion: z.number().int().positive().nullable(),
-      houseWantedFor,
+      ...wanted,
     })
     .nullable(),
 });
@@ -86,9 +89,9 @@ export type DesignTakenWire = z.infer<typeof takenSchema>;
 
 export const designProposalAnswerSchema = z.discriminatedUnion('answer', [
   /** Go there. */
-  z.object({ answer: z.literal('opened'), proposalId: uuidSchema, houseWantedFor }),
+  z.object({ answer: z.literal('opened'), proposalId: uuidSchema, ...wanted }),
   /** The proposal has what the design has now. */
-  z.object({ answer: z.literal('taken'), proposalId: uuidSchema, houseWantedFor }),
+  z.object({ answer: z.literal('taken'), proposalId: uuidSchema, ...wanted }),
   /** Something that stands would give way: the person says. */
   z.object({
     answer: z.literal('asks'),
@@ -114,6 +117,14 @@ export const keepHouseSchema = z
   })
   .strict();
 export type KeepHouse = z.infer<typeof keepHouseSchema>;
+
+/** The sun on the house's panels: what was worked out of it, and its pictures, stored as the house's are. */
+export const keepSunSchema = z
+  .object({ facts: houseSunFactsSchema, files: sunFilesSchema, googleMap: z.boolean() })
+  .strict();
+export type KeepSun = z.infer<typeof keepSunSchema>;
+
+const versionParams = designParamsSchema.extend({ versionId: uuidSchema });
 
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
 
@@ -144,11 +155,26 @@ export const designProposalContract = c.router({
   keepHouse: {
     method: 'PUT',
     path: '/designs/:id/versions/:versionId/house',
-    pathParams: designParamsSchema.extend({ versionId: uuidSchema }),
+    pathParams: versionParams,
     body: keepHouseSchema,
     metadata: GROWING_BODY,
     summary:
       "Keep the pictures of a design version's house; one that has them already keeps its own",
+    responses: {
+      200: z.object({ kept: z.boolean() }),
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      422: designPictureFileRefusedEnvelope,
+    },
+  },
+  keepSun: {
+    method: 'PUT',
+    path: '/designs/:id/versions/:versionId/sun',
+    pathParams: versionParams,
+    body: keepSunSchema,
+    metadata: GROWING_BODY,
+    summary:
+      "Keep the sun on a design version's panels, its numbers and its pictures; one that has it already keeps its own",
     responses: {
       200: z.object({ kept: z.boolean() }),
       401: unauthenticatedEnvelope,

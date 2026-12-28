@@ -24,7 +24,7 @@ import type { LiveDocument } from './internal/document-wire';
 import {
   type DealRecord,
   dealOf,
-  houseShown,
+  drawnFrom,
   leadIdOfProposal,
   type NamedPerson,
   type ProposalRecord,
@@ -105,11 +105,7 @@ export class ProposalsGenerateRepository {
       const { stored, locked, leadId } = admitted;
       const deal = await dealOf(tx, tenantId, leadId, context.formats);
       const by = await personNamed(tx, act.actorUserId);
-      const { document, verdict } = context.freeze(
-        { fields: stored.fieldSet, design: stored.design, house: houseShown(stored) },
-        deal,
-        by,
-      );
+      const { document, verdict } = context.freeze(drawnFrom(stored), deal, by);
       const money = moneyToFreeze(document, verdict, ask.belowCostConfirmed);
       if (money === null) return { outcome: 'not-ready', verdict };
       const version = (stored.latestVersion ?? 0) + 1;

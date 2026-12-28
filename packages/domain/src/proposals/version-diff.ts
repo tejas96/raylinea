@@ -175,6 +175,7 @@ export function versionDiff(
   const touched = new Set(changes.flatMap((change) => PAGES_OF[change.fact]));
   // The system page prints the house whether or not it is the cover: no figure moves with it.
   if (!sameContent(from.design?.house?.files, to.design?.house?.files)) touched.add('system');
+  if (!sameContent(from.design?.sun, to.design?.sun)) touched.add('shade');
   return {
     changes,
     pagesUnchanged: to.pages.filter((page) => !touched.has(page)).length,

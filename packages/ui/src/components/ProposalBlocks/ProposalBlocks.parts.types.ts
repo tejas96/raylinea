@@ -1,5 +1,13 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ComponentCategory, ComponentLine, ProjectChainStage } from '@raylinea/domain';
+import type {
+  ComponentCategory,
+  ComponentLine,
+  ProjectChainStage,
+  ShadeSource,
+  ShadeTaken,
+  SunDayEnd,
+  SunDayMonth,
+} from '@raylinea/domain';
 
 /**
  * The blocks' own words, built in `packages/i18n` (`proposalBlockWords`) for one voice: the person
@@ -91,6 +99,34 @@ export interface ProposalSplitWords {
 export interface ProposalHouseWords {
   readonly top: TranslatedText;
   readonly close: TranslatedText;
+}
+
+/** The page and the card of the sun on the customer's roof (`houseSunWords`). */
+export interface ProposalSunWords {
+  readonly title: TranslatedText;
+  readonly percent: (percent: number) => TranslatedText;
+  /** After the large figure: `of the year's sun reaches your panels.` */
+  readonly reaches: TranslatedText;
+  /** The dark and the bright end of the colours. */
+  readonly keyFrom: (percent: number) => TranslatedText;
+  readonly keyTo: TranslatedText;
+  readonly takes: TranslatedText;
+  readonly taken: (taken: ShadeTaken) => TranslatedText;
+  readonly leastPanel: TranslatedText;
+  readonly from: TranslatedText;
+  readonly sources: (from: readonly ShadeSource[]) => TranslatedText;
+  readonly day: (end: SunDayEnd, month: SunDayMonth) => TranslatedText;
+  readonly hour: (clock: number) => TranslatedText;
+  /** `Shade on 17 panels`, or `No shade`. */
+  readonly shaded: (count: number) => TranslatedText;
+  /** The letter of the north. */
+  readonly north: TranslatedText;
+  readonly colours: TranslatedText;
+  /** What it was worked out on, and whether the houses near it are in it. */
+  readonly how: (scanned: boolean) => TranslatedText;
+  /** `link`: shows and hides the hours. */
+  readonly see: TranslatedText;
+  readonly hide: TranslatedText;
 }
 
 export interface ProposalPartsWords {

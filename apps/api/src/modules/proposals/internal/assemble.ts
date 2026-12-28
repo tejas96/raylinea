@@ -10,6 +10,7 @@ import {
   PROPOSAL_ENGINES,
   type PrintedDesign,
   type PrintedHouse,
+  type PrintedSun,
   type ProposalCompanyFacts,
   type ProposalDealFacts,
   type ProposalFieldSet,
@@ -56,6 +57,8 @@ export interface CompanyNow {
 export interface DocumentStands extends Stands {
   /** `null`: there are no pictures of it. */
   readonly house: PrintedHouse | null;
+  /** `null`: the sun on its panels was not worked out. */
+  readonly sun: PrintedSun | null;
 }
 
 export interface AssemblyInput extends DocumentStands {
@@ -95,7 +98,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
   const printed: PrintedDesign | null = design && {
     version: design.version,
     extras: input.extras,
-    house: input.house,
+    ...{ house: input.house, sun: input.sun },
   };
   const money = proposalMoney({
     scheme: pack,
@@ -159,7 +162,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
         ? null
         : proposalEmi(pack.formats, money.payable, fields.system.emi, freshness),
     design: printed,
-    pages: pagesPrinted(input.sectionsIncluded),
+    pages: pagesPrinted(input.sectionsIncluded, { sun: printed?.sun != null }),
     basisLine: basisLineOf(proposalBasisOf(printed)),
     validityDays: termsValidityDays(fields.terms, input.platformTerms),
     language: input.language,

@@ -12,7 +12,6 @@ import {
   type FormatPack,
   type LeadLifecycle,
   minorUnits,
-  type PrintedHouse,
   type ProposalDealFacts,
   phoneDigitsMismatch,
   type UiLanguage,
@@ -26,7 +25,8 @@ import {
   lifecycleOf,
   memberNameOf,
 } from '../crm/crm.public';
-import { houseOfVersion } from './proposals.house.repository';
+import type { DocumentStands } from './internal/assemble';
+import { housePicturedOf } from './proposals.house.repository';
 
 /*
  * What a proposal reads of itself, its lead and its company, each on the CALLER's
@@ -88,20 +88,24 @@ export async function proposalInScope(
     ...found,
     fieldSet: fieldSetOf(found.fieldSet),
     design: proposalDesignOf(found.design),
-    /** The pictures of the design's house; `null` for none. */
-    house:
+    /** What the design's version keeps of its house. */
+    pictured:
       found.designVersionId === null
-        ? null
-        : await houseOfVersion(tx, reader.tenantId, found.designVersionId),
+        ? { house: null, sun: null }
+        : await housePicturedOf(tx, reader.tenantId, found.designVersionId),
   };
 }
 
-/** The house as this proposal shows it now: on its cover, until a person picked another picture. */
-export const houseShown = ({
-  house,
+/** What a document of this proposal is drawn from now: its house is on the cover until a person picked another picture. */
+export const drawnFrom = ({
+  fieldSet: fields,
+  design,
+  pictured: { house, sun },
   houseCover,
-}: Pick<ProposalRecord, 'house' | 'houseCover'>): PrintedHouse | null =>
-  house && { ...house, onCover: houseCover };
+}: Pick<ProposalRecord, 'fieldSet' | 'design' | 'pictured' | 'houseCover'>): DocumentStands => ({
+  ...{ fields, design, sun },
+  house: house && { ...house, onCover: houseCover },
+});
 
 /** The lead a proposal hangs on, by the proposal's id — what an act locks before it reads the proposal. */
 export async function leadIdOfProposal(

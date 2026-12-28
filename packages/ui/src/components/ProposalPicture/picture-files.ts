@@ -8,6 +8,13 @@ import panels from './pictures/panels.jpg';
 import roof from './pictures/roof.jpg';
 import site from './pictures/site.jpg';
 import society from './pictures/society.jpg';
+import sunLongestAfternoon from './pictures/sun-longest-afternoon.jpg';
+import sunLongestMorning from './pictures/sun-longest-morning.jpg';
+import sunLongestNoon from './pictures/sun-longest-noon.jpg';
+import sunShortestAfternoon from './pictures/sun-shortest-afternoon.jpg';
+import sunShortestMorning from './pictures/sun-shortest-morning.jpg';
+import sunShortestNoon from './pictures/sun-shortest-noon.jpg';
+import sunYear from './pictures/sun-year.jpg';
 import villa from './pictures/villa.jpg';
 
 /** A picture's address on the web: Vite hands one over as it is, Next inside an object. */
@@ -26,6 +33,13 @@ const FILES: Readonly<Record<ProposalPictureName, string | undefined>> = {
   dusk: addressOf(dusk),
   panels: addressOf(panels),
   evening: addressOf(evening),
+  sun_year: addressOf(sunYear),
+  sun_longest_morning: addressOf(sunLongestMorning),
+  sun_longest_noon: addressOf(sunLongestNoon),
+  sun_longest_afternoon: addressOf(sunLongestAfternoon),
+  sun_shortest_morning: addressOf(sunShortestMorning),
+  sun_shortest_noon: addressOf(sunShortestNoon),
+  sun_shortest_afternoon: addressOf(sunShortestAfternoon),
 };
 
 /** The address the web draws a platform picture from. */

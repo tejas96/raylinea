@@ -26,8 +26,14 @@ export class StudioDesignProposalController {
   @RouteBillingMap(designProposalContract, {
     make: 'create_edit_records',
     keepHouse: 'create_edit_records',
+    keepSun: 'create_edit_records',
   })
-  @RouteAccessMap(designProposalContract, { read: 'member', make: 'member', keepHouse: 'member' })
+  @RouteAccessMap(designProposalContract, {
+    read: 'member',
+    make: 'member',
+    keepHouse: 'member',
+    keepSun: 'member',
+  })
   handler(@Req() req: Request) {
     return tsRestHandler(designProposalContract, {
       read: async ({ params }) => ({
@@ -43,6 +49,13 @@ export class StudioDesignProposalController {
         return {
           status: 200 as const,
           body: await this.houses.keep(readerOf(req), on, body, actOf(req)),
+        };
+      },
+      keepSun: async ({ params, body }) => {
+        const on = { designId: params.id, versionId: params.versionId };
+        return {
+          status: 200 as const,
+          body: await this.houses.keepSun(readerOf(req), on, body, actOf(req)),
         };
       },
     });

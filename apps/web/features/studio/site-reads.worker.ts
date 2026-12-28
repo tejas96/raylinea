@@ -15,6 +15,7 @@ import type {
 import {
   automaticLineUpOf,
   emptyPlaceOf,
+  houseSunOf,
   type OfferWork,
   type PanelCheck,
   type PicturePixels,
@@ -96,6 +97,7 @@ type Ask =
     }
   | { readonly id: number; readonly kind: 'layout'; readonly input: OnDesign<'layout'> }
   | { readonly id: number; readonly kind: 'suns'; readonly input: OnDesign<'suns'> }
+  | { readonly id: number; readonly kind: 'house_sun'; readonly input: OnDesign<'houseSun'> }
   | { readonly id: number; readonly kind: 'ways'; readonly input: OnDesign<'ways'> }
   | { readonly id: number; readonly kind: 'why'; readonly input: OnDesign<'why'> }
   | { readonly id: number; readonly kind: 'roof_suns'; readonly input: OnDesign<'roofSuns'> }
@@ -234,6 +236,11 @@ async function answerOf(
     case 'suns':
       return {
         answer: placedSunsOf(panelWorkFor(ask.input), ask.input.rows, ask.input.kinds),
+        moved: [],
+      };
+    case 'house_sun':
+      return {
+        answer: houseSunOf(ask.input.design, panelWorkFor(ask.input), ask.input),
         moved: [],
       };
     case 'ways':
