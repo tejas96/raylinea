@@ -103,7 +103,7 @@ export const RADIUS = {
   'r-card': 16,
   /** What covers the page: a dialog, a sheet. */
   'r-panel': 20,
-  /** A dot, a handle, a count, a face, a line's end; and a chip that filters. */
+  /** A dot, a handle, a count, a face, a line's end; and a chip, but for a `pick`. */
   'r-pill': 999,
 } as const;
 

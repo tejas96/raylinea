@@ -116,7 +116,7 @@
   min-inline-size: 0;
 }
 
-.hg-time-rail .hg-slider-rail {
+.hg-time-rail [data-slot="slider-rail"] {
   background: linear-gradient(
     90deg,
     var(--scene-sun-dawn),
@@ -127,27 +127,24 @@
   box-shadow: 0 0 0 var(--hg-studio-line) color-mix(in srgb, var(--scene-shade) 55%, transparent);
 }
 
-.hg-time-rail .hg-slider-fill {
+.hg-time-rail [data-slot="slider-fill"] {
   background: transparent;
 }
 
-/* The handle rides over the roof's shade on the line (`studio-time-shade.css`). */
-.hg-time-rail .hg-slider-range {
-  z-index: 2;
-}
-
-.hg-time-rail .hg-slider-range::-webkit-slider-thumb {
+/* The handle rides over the roof's shade on the line (`studio-time-shade.css`), and keeps up with
+   Play, which moves it every frame. */
+.hg-time-rail [data-slot="slider-thumb"] {
+  z-index: 1;
   background: var(--scene-sun-disc);
   box-shadow:
     0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-sun-gold) 35%, transparent),
     0 0 var(--sp-4) var(--scene-sun-noon);
+  transition: none;
 }
 
-.hg-time-rail .hg-slider-range::-moz-range-thumb {
-  background: var(--scene-sun-disc);
-  box-shadow:
-    0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-sun-gold) 35%, transparent),
-    0 0 var(--sp-4) var(--scene-sun-noon);
+.hg-time-rail [data-slot="slider-thumb"]:has(:focus-visible) {
+  outline: var(--sp-0-5) solid var(--scene-mark);
+  outline-offset: var(--sp-1);
 }
 
 /* First and last light at the line's two ends, where there is room. */

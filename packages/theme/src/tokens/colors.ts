@@ -32,7 +32,7 @@ export const COLOR_TOKENS = [
   'text-disabled',
   'text-inverse',
   'mark-subtle',
-  // The ink tag: a tooltip. A chosen chip is drawn by an ink outline, quiet, on the card colour.
+  // The ink tag: a tooltip. A chosen chip is not one: it keeps its fill, inside an ink outline.
   'ink',
   'on-ink',
   // The sidebar item in view: the ink row on light paper, a soft accent wash in the dark; its icon

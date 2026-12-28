@@ -1,5 +1,5 @@
-/* StatusChip (web) — a lifecycle state: something a record IS, that changes over time. `Chip` is
-   for a tag, a facet or a filter token, which is something a record HAS.
+/* StatusChip (web) — a lifecycle state: something a record IS, that changes over time. What
+   a record HAS is a `Badge`; a `Chip` is always pressed.
 
    It renders THROUGH StatusMark rather than drawing its own tag:
    label plus mark, never colour alone, is that primitive's law, and a component that re-implements

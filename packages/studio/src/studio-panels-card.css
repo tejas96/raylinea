@@ -21,11 +21,6 @@
   }
 }
 
-/* The part of a slider still to go reads on the card's white. */
-.hg-panels-card .hg-slider-rail {
-  background: var(--line-strong);
-}
-
 /* Which panel, how it is held, and how many: one row, the slider at its end; on a line of its own where the
    words before it leave it no room to be pulled. */
 .hg-panels-row {

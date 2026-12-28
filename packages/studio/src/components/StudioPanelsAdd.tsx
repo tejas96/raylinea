@@ -177,10 +177,7 @@ export function StudioPanelsAdd({
           value={add.way}
           ariaLabel={said.wayHow}
           options={WAYS.map((way) => ({ value: way, label: said.way(way) }))}
-          onChange={(value) => {
-            const way = WAYS.find((one) => one === value);
-            if (way !== undefined) addMoves.addWay(way);
-          }}
+          onChange={addMoves.addWay}
         />
         {typeof fits === 'number' && fits > 0 ? (
           <Button variant="primary" size="md" onClick={addMoves.placeArea}>

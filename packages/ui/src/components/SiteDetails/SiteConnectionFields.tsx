@@ -8,7 +8,6 @@ import {
   areaOptionsOf,
   districtFieldOf,
   operatorFieldOf,
-  phaseOf,
   phaseOptionsOf,
   SITE_LOAD_MAX_LENGTH,
   type SiteConnectionFieldsProps,
@@ -66,11 +65,10 @@ export function SiteConnectionFields({
       <SegmentedControl
         label={words.phase}
         fill
-        value={form.supplyPhase ?? ''}
+        value={form.supplyPhase}
         options={phaseOptionsOf(words)}
-        onChange={(value) => {
-          const phase = phaseOf(value);
-          if (phase !== null && !saving) acts.onPhase(phase);
+        onChange={(phase) => {
+          if (!saving) acts.onPhase(phase);
         }}
       />
       <Input

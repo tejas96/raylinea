@@ -4,8 +4,8 @@
    Two custom properties, inherited through the DOM, so a control reads its fill from whatever
    holds it and is never told.
 
-   --hg-ground                  the colour behind a control: what a knob on a track, or a tint,
-                                sits over.
+   --hg-ground                  the colour behind a control: what a tint, a ring or a pinned
+                                part sits over.
    --hg-control-fill            the fill a control takes here.
    --hg-control-fill-disabled   the fill a disabled control takes, the same on every ground.
    --hg-ground-fill             what the holder paints where that is not its ground — a glass tile's

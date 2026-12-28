@@ -1,5 +1,5 @@
 'use client';
-import { PART_SCOPES, type PartScope, type SizedPart } from '@raylinea/domain';
+import type { PartScope, SizedPart } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { SegmentedControl } from '@raylinea/ui';
 
@@ -36,10 +36,7 @@ export function StudioSteelPartScope({
         value={scope}
         fill
         options={scopes.map((one) => ({ value: one, label: words.scope(one, rows, part) }))}
-        onChange={(value) => {
-          const picked = PART_SCOPES.find((one) => one === value);
-          if (picked !== undefined) onScope(picked);
-        }}
+        onChange={onScope}
       />
       {scope === 'all' && keep > 0 ? (
         <span className="hg-steel-leg-keeps">{words.keeps(keep)}</span>

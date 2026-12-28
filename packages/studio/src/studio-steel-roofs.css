@@ -10,8 +10,9 @@
   min-block-size: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding-inline: max(0px, calc((var(--touch-min) - var(--studio-tool)) / 2));
-  margin-inline: min(0px, calc((var(--studio-tool) - var(--touch-min)) / 2));
+  /* Room for a press's own room and for the glow round a field in focus: what scrolls cuts both. */
+  padding-inline: max(var(--sp-1), calc((var(--touch-min) - var(--studio-tool)) / 2));
+  margin-inline: min(calc(-1 * var(--sp-1)), calc((var(--studio-tool) - var(--touch-min)) / 2));
 }
 
 .hg-steel-ask-number {

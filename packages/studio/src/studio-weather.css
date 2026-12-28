@@ -251,8 +251,13 @@ button.hg-weather-title:focus-visible,
   min-inline-size: 0;
 }
 
-.hg-weather-track .hg-slider-tick-word,
-.hg-weather-track .hg-slider-value {
+/* The track runs on the picture, not on a card: white, as every mark there. */
+.hg-weather-track [data-slot="slider-rail"] {
+  background: var(--scene-mark);
+}
+
+.hg-weather-track [data-slot="slider-tick-word"],
+.hg-weather-track [data-slot="slider-value"] {
   color: var(--scene-mark);
   font-weight: var(--fw-semibold);
   text-shadow:

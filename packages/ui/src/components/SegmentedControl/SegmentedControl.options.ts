@@ -5,7 +5,7 @@ import type { SegmentedControlProps, SegmentedOption } from './SegmentedControl.
 type ReasonedOption = SegmentedOption & { disabledReason: TranslatedText };
 
 /** The off segments that say why — each one's sentence is drawn under the control. */
-export function reasonedOptions(options: SegmentedOption[]): ReasonedOption[] {
+export function reasonedOptions(options: readonly SegmentedOption[]): ReasonedOption[] {
   return options.filter(
     (option): option is ReasonedOption =>
       option.disabled === true && option.disabledReason !== undefined,
@@ -13,12 +13,12 @@ export function reasonedOptions(options: SegmentedOption[]): ReasonedOption[] {
 }
 
 /** Whether an option holds the value: with none chosen yet, no thumb is drawn on any of them. */
-export function isChosen(options: SegmentedOption[], value: string): boolean {
+export function isChosen(options: readonly SegmentedOption[], value: string | null): boolean {
   return options.some((option) => option.value === value);
 }
 
-/** Where the active thumb sits — the first segment when no option holds the value. */
-export function selectedIndex(options: SegmentedOption[], value: string): number {
+/** The chosen segment's place; with none chosen the first, which then takes the tab stop. */
+export function selectedIndex(options: readonly SegmentedOption[], value: string | null): number {
   return Math.max(
     0,
     options.findIndex((option) => option.value === value),

@@ -70,12 +70,11 @@ export function Purlins({ ask, moves, words, units }: RoofOwnFacts) {
       />
       <SegmentedControl
         label={said.purlinKind}
-        value={kind ?? ''}
+        value={kind ?? null}
         options={FLOOR_PURLINS.map((value) => ({ value, label: said.purlin(value) }))}
-        onChange={(value) => {
-          const picked = FLOOR_PURLINS.find((each) => each === value);
+        onChange={(picked) => {
           const mm = ask.floor?.purlin?.mm;
-          if (picked !== undefined) moves.answer({ purlin: { kind: picked, ...(mm && { mm }) } });
+          moves.answer({ purlin: { kind: picked, ...(mm && { mm }) } });
         }}
       />
       <StudioSteelAskNumber

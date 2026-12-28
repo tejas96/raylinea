@@ -2,9 +2,12 @@
 
 ## What lives here / what must never live here
 
-- **`src/shadcn/` — the base of every control**: shadcn's part on Base UI, moved by Animate UI's.
+- **`src/shadcn/` — the base of every control**: shadcn's part, on Base UI where it has one (the
+  calendar is on React DayPicker, the code field on `input-otp`), moved by Animate UI's.
   `src/components/<Name>` puts our contract, words and rules on it and is what the apps use;
-  nothing outside this package imports `src/shadcn/`. A part not yet built on it still has its own
+  nothing outside this package imports `src/shadcn/`. A style outside reaches a part by its `data-slot`,
+  or by the `hg-` class an earlier part keeps: search the studio's CSS before renaming one, as nothing
+  fails. A part not yet built on it still has its own
   CSS file, which goes when the part moves. A button sinks under a
   press only through `Press` (`shadcn/press.tsx`), never by a rule of its own.
 - **A class is a name from `src/tailwind.css`**, which maps shadcn's names to our tokens and
@@ -36,7 +39,7 @@
   screen role (`TYPE_ROLES`), the nearest one that does the same job.
 - **A size and a corner are the theme's** (`LAYOUT`, `RADIUS`): a control's height is `control-h-*` and
   its corner `r-control`, a row inside a control or a menu `r-md`, a card or a menu `r-card`, a sheet
-  or a dialog `r-panel`; a badge is `r-sm`. Round (`r-pill`) is only a filter chip, a count, an avatar,
+  or a dialog `r-panel`; a badge is `r-sm`. Round (`r-pill`) is only a chip that is not a `pick`, a count, an avatar,
   a dot, a line's end and a thumb. A press takes at least `touch-min`, which grows under a finger
   (`LAYOUT_TOUCH`), so an offset round a press is a `calc` from it, never a number.
 - **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` only binds a pack
@@ -96,7 +99,7 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 - A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref (`StudioBomPaper`).
 - `Button`'s `ref` is a focus handle, not the element, so a menu or a bubble that opens from it by `ref` stands in the window's corner → hand it the layer's props through `opener`.
 - Classes sit in Tailwind's layer, and the CSS files and the studio's CSS sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
-- The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as `DatePicker`'s `datesChosen` does.
+- The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as the import's `ofRows` does.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).
 - A page's `data-layout="narrow"` holds every width under its wide breakpoint (a 673 px editor at 1280), not only 375, so a squeeze written for 375 under it — 2 px segment sides — shows on a roomy editor once the part stops stretching → size a tight-room rule from the part's own room (`@container`).

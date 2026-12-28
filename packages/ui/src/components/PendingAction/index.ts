@@ -1,2 +1,2 @@
-export { renderPending } from './PendingAction';
+export { PendingAction } from './PendingAction';
 export * from './PendingAction.types';

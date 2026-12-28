@@ -157,7 +157,6 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     role: "the note under a chat message's words",
     floor: 4.5,
   },
-  { fg: 'neutral-text', bg: 'fill', role: 'neutral chip words on the control fill', floor: 4.5 },
   { fg: 'text-inverse', bg: 'danger-text', role: 'a destructive button label', floor: 4.5 },
   { fg: 'scene-mark', bg: 'scene-shade', role: "a tag's words on the studio picture", floor: 7 },
   {

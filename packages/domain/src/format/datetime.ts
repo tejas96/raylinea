@@ -38,6 +38,14 @@ function toEpoch(value: string | Date | number): number | null {
   return Number.isNaN(epoch) ? null : epoch;
 }
 
+/** A day with no time of its own — `2026-03-12`. */
+const BARE_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** The zone a value is written in: the tenant's; a bare day's is the one it is read in, so it stays itself. */
+function zoneOf(pack: FormatPack, value: string | Date | number): string {
+  return typeof value === 'string' && BARE_DAY.test(value) ? 'UTC' : pack.timeZone;
+}
+
 /** The reader's words in the market's region — `hi-IN` — so English keeps the market's `Sept`. */
 function namesLocale(pack: FormatPack, language: UiLanguage): string {
   return `${language}-${pack.id}`;
@@ -47,10 +55,12 @@ function namesLocale(pack: FormatPack, language: UiLanguage): string {
 function withReaderMonth(
   pack: FormatPack,
   language: UiLanguage,
-  epoch: number,
+  value: string | Date | number,
   options: Intl.DateTimeFormatOptions,
-): string {
-  const zoned = { ...options, timeZone: pack.timeZone };
+): string | null {
+  const epoch = toEpoch(value);
+  if (epoch === null) return null;
+  const zoned = { ...options, timeZone: zoneOf(pack, value) };
   const names = new Intl.DateTimeFormat(namesLocale(pack, language), zoned).formatToParts(epoch);
   return new Intl.DateTimeFormat(pack.locale, zoned)
     .formatToParts(epoch)
@@ -68,13 +78,12 @@ export function formatDate(
   value: string | Date | number,
   language: UiLanguage,
 ): string {
-  const epoch = toEpoch(value);
-  if (epoch === null) return typeof value === 'string' ? value : '';
-  return withReaderMonth(pack, language, epoch, {
+  const said = withReaderMonth(pack, language, value, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   });
+  return said ?? (typeof value === 'string' ? value : '');
 }
 
 /** `2026-08-30` → `30 Aug`: a date close enough that its year goes without saying. */
@@ -83,15 +92,13 @@ export function formatDayMonth(
   value: string | number,
   language: UiLanguage,
 ): string {
-  const epoch = toEpoch(value);
-  if (epoch === null) return '';
-  return withReaderMonth(pack, language, epoch, { day: 'numeric', month: 'short' });
+  return withReaderMonth(pack, language, value, { day: 'numeric', month: 'short' }) ?? '';
 }
 
 /** Whether an instant falls on the tenant's calendar day that `now` falls on — never the device's. */
 export function isTenantToday(pack: FormatPack, value: string | number, now: number): boolean {
   const epoch = toEpoch(value);
-  return epoch !== null && localDate(epoch, pack.timeZone) === localDate(now, pack.timeZone);
+  return epoch !== null && localDate(epoch, zoneOf(pack, value)) === localDate(now, pack.timeZone);
 }
 
 /**
@@ -108,7 +115,7 @@ export function formatWeekday(
   if (epoch === null) return '';
   return new Intl.DateTimeFormat(namesLocale(pack, language), {
     weekday: 'long',
-    timeZone: pack.timeZone,
+    timeZone: zoneOf(pack, value),
   }).format(epoch);
 }
 
@@ -130,9 +137,7 @@ export function formatMonthYear(
   value: string | Date | number,
   language: UiLanguage,
 ): string {
-  const epoch = toEpoch(value);
-  if (epoch === null) return '';
-  return withReaderMonth(pack, language, epoch, { month: 'long', year: 'numeric' });
+  return withReaderMonth(pack, language, value, { month: 'long', year: 'numeric' }) ?? '';
 }
 
 /**

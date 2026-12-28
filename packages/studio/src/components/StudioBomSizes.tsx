@@ -120,7 +120,7 @@ function BarSizes({
           { value: 'steel', label: card.steel },
           { value: 'aluminium', label: card.aluminium },
         ]}
-        onChange={(to) => act({ do: 'metal', to: to === 'aluminium' ? to : 'steel' })}
+        onChange={(to) => act({ do: 'metal', to })}
       />
     </>
   );

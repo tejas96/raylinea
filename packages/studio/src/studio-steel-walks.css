@@ -189,14 +189,12 @@
 
 /* A chip a sheet of the step picks takes the step's own pick (`hg-steel-size`, `hg-steel-tile`): white,
    the studio's blue round the one picked. */
-.hg-steel-ask-chips .hg-chip,
-.hg-walks-chips .hg-chip {
+:is(.hg-steel-ask-chips, .hg-walks-chips) [data-slot="chip"] {
   /* biome-ignore lint/plugin/raw-white-css: a pick is a chip on the glass, as a size's chip is */
   background: var(--surface);
 }
 
-.hg-steel-ask-chips .hg-chip[data-active="true"],
-.hg-walks-chips .hg-chip[data-active="true"] {
+:is(.hg-steel-ask-chips, .hg-walks-chips) [data-slot="chip"][aria-pressed="true"] {
   box-shadow: inset 0 0 0 var(--sp-0-5) var(--accent);
 }
 
@@ -204,7 +202,7 @@
 .hg-walks-number {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-1);
+  gap: var(--sp-2);
 }
 
 .hg-walks-number-head {

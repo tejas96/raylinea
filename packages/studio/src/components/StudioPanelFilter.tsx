@@ -40,7 +40,7 @@ export function StudioPanelFilter({ picker, moves, words }: PickerFacts) {
         {technologies.map((technology) => (
           <Chip
             key={technology}
-            density="pick"
+            pick
             active={filter.technologies.includes(technology)}
             onClick={() => moves.filter({ technologies: toggled(filter.technologies, technology) })}
           >

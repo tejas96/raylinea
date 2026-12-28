@@ -96,7 +96,7 @@ function Offers({ group: { offers }, words, say, acts }: GroupFacts) {
     <div className="hg-bom-offers">
       <span>{words.change.optional}</span>
       {offers.map((option) => (
-        <Chip key={option} density="pick" glyph="plus" onClick={() => acts.addOption(option)}>
+        <Chip key={option} pick glyph="plus" onClick={() => acts.addOption(option)}>
           {words.option(option, say)}
         </Chip>
       ))}

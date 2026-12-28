@@ -330,11 +330,10 @@ export function StudioSteelSheetFeet({
         <SegmentedControl
           ariaLabel={title}
           fill
-          value={kind ?? ''}
+          value={kind ?? null}
           options={feet.choices.map((one) => ({ value: one, label: own.kind[one] }))}
-          onChange={(value) => {
-            const choice = STEEL_FEET_CHOICES.find((one) => one === value);
-            if (choice !== undefined && editable) moves.foot(choice);
+          onChange={(choice) => {
+            if (editable) moves.foot(choice);
           }}
         />
       ) : (

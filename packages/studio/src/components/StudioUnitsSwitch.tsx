@@ -28,7 +28,7 @@ export function StudioUnitsSwitch({
           { value: 'metric', label: words.unitMetres },
           { value: 'imperial', label: words.unitFeet },
         ]}
-        onChange={(value) => onUnits(value === 'imperial' ? 'imperial' : 'metric')}
+        onChange={onUnits}
       />
     </span>
   );

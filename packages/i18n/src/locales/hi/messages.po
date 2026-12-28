@@ -485,11 +485,6 @@ msgid "{count, plural, one {# combiner box} other {# combiner boxes}}, {strings,
 msgstr "{count, plural, one {# कंबाइनर बॉक्स} other {# कंबाइनर बॉक्स}}, एक पर ज़्यादा से ज़्यादा {strings, plural, one {# स्ट्रिंग} other {# स्ट्रिंग}}"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:25
-msgid "{count, plural, one {# date} other {# dates}}"
-msgstr "{count, plural, one {# तारीख} other {# तारीखें}}"
-
-#. js-lingui-explicit-id
 #: src/copy/studio-objects-copies.ts:12
 msgid "{count, plural, one {# does not fit here} other {# do not fit here}}"
 msgstr "{count, plural, one {# यहाँ नहीं आता} other {# यहाँ नहीं आते}}"
@@ -2004,21 +1999,6 @@ msgstr "{total} में से {current}, {name}"
 #: src/copy/stepper.ts:25
 msgid "{current} of {total}, {name}, {errors} to fix"
 msgstr "{total} में से {current}, {name}, {errors} ठीक करने हैं"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:15
-msgid "{date}, {marker}"
-msgstr "{date}, {marker}"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:17
-msgid "{date}, {marker}, supplied by the market pack, cannot be removed"
-msgstr "{date}, {marker}, मार्केट पैक से आई है, हटाई नहीं जा सकती"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:16
-msgid "{date}, supplied by the market pack, cannot be removed"
-msgstr "{date}, मार्केट पैक से आई है, हटाई नहीं जा सकती"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sun.ts:23
@@ -7188,7 +7168,7 @@ msgid "Chimney"
 msgstr "चिमनी"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:24
+#: src/copy/date-picker.ts:14
 msgid "Choose a date"
 msgstr "तारीख चुनें"
 
@@ -12282,11 +12262,6 @@ msgid "Little room to walk past {count, number} inverters"
 msgstr "{count, number} इन्वर्टर के पास से निकलने की जगह कम है"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:13
-msgid "Loading"
-msgstr "लोड हो रहा है"
-
-#. js-lingui-explicit-id
 #: src/copy/map-surface.ts:11
 msgid "Loading map"
 msgstr "नक्शा लोड हो रहा है"
@@ -13688,7 +13663,7 @@ msgid "Next cable"
 msgstr "अगली केबल"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:12
+#: src/copy/date-picker.ts:9
 msgid "Next month"
 msgstr "अगला महीना"
 
@@ -14189,11 +14164,6 @@ msgstr "इस काग़ज़ पर दर नहीं हैं।"
 #: src/copy/catalog-import.ts:142
 msgid "No readable file"
 msgstr "पढ़ने लायक फ़ाइल नहीं"
-
-#. js-lingui-explicit-id
-#: src/copy/date-picker.ts:14
-msgid "No records for this month."
-msgstr "इस महीने का कोई रिकॉर्ड नहीं।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:77
@@ -16473,7 +16443,7 @@ msgid "Preview"
 msgstr "प्रीव्यू"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:11
+#: src/copy/date-picker.ts:8
 msgid "Previous month"
 msgstr "पिछला महीना"
 
@@ -17802,7 +17772,7 @@ msgid "SELCO Foundation’s guide: the code’s wind is high"
 msgstr "SELCO Foundation की गाइड: कोड की हवा तेज़ है"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:23
+#: src/copy/date-picker.ts:13
 msgid "Select a date"
 msgstr "तारीख चुनें"
 

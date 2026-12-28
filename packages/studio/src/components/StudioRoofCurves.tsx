@@ -133,7 +133,7 @@ export function RoundChip({
   const roof = studio.roundOffer;
   if (roof === null) return null;
   return (
-    <Chip density="pick" glyph="arc" onClick={() => studio.moves.makeRound(roof)}>
+    <Chip pick glyph="arc" onClick={() => studio.moves.makeRound(roof)}>
       {words.round}
     </Chip>
   );

@@ -1,6 +1,5 @@
 'use client';
 import type { FootHolder, SteadyStudio } from '@raylinea/data/react';
-import { LIDAR_LOOKS } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, SegmentedControl, ShellGlyph, useFormat } from '@raylinea/ui';
 import { memo, type Ref, useRef } from 'react';
@@ -86,10 +85,7 @@ export function LidarLooks({ studio, words, phone }: LidarFacts & { readonly pho
           { value: 'heights', label: words.lidarHeights, glyph: 'storeys' },
           { value: 'sunlight', label: words.siteSunlight, glyph: 'bolt' },
         ]}
-        onChange={(value) => {
-          const look = LIDAR_LOOKS.find((one) => one === value);
-          if (look !== undefined) lidar.moves.look(look);
-        }}
+        onChange={lidar.moves.look}
       />
     </div>
   );

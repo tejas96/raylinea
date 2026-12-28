@@ -41,6 +41,8 @@ export function useSlide({
     [],
   );
   return {
+    /** What a finger, the mouse or a key holds now; `null` between slides. */
+    held,
     shown: held ?? value,
     live: (next: number) => {
       const now = slide.current;

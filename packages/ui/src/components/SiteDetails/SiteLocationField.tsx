@@ -6,7 +6,6 @@ import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import {
   firstPlaceOf,
   locationNoteOf,
-  modeOf,
   modeOptionsOf,
   placeListOf,
   type SiteLocationFieldProps,
@@ -36,9 +35,8 @@ export function SiteLocationField(props: SiteLocationFieldProps) {
           ariaLabel={words.modeLabel}
           value={form.mode}
           options={modeOptionsOf(words)}
-          onChange={(value) => {
-            const mode = modeOf(value);
-            if (mode !== null && !saving) acts.onMode(mode);
+          onChange={(mode) => {
+            if (!saving) acts.onMode(mode);
           }}
         />
       </div>

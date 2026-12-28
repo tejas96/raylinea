@@ -14,7 +14,6 @@ import {
   judgeItemDraft,
   type OwnItemCreateBody,
   type Read,
-  windowFailures,
 } from '@raylinea/domain';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
@@ -152,10 +151,6 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
     dispatch(event);
     setFailures((now) => failuresAfter(now, event));
   }, []);
-  const shown = useMemo(
-    () => [...failures, ...windowFailures(state.draft)],
-    [failures, state.draft],
-  );
   const dismissReturned = useCallback(() => setReturned(false), []);
   const dirty = draftIsDirty(state.draft, state.opened);
   /** Any way out of the form: nothing typed leaves at once; anything typed asks first. */
@@ -174,7 +169,7 @@ export function useAddCatalogItem(options: AddCatalogItemOptions) {
   return {
     /** The selected item's name, for *Filled in from …*; `null` for a fresh form. */
     copiedFrom: selected.data ? `${selected.data.brand} ${selected.data.model}` : null,
-    failures: shown,
+    failures,
     /** The ask is open, and each way in and out of the form, as the add form names them. */
     confirming: leaving !== null,
     form: {

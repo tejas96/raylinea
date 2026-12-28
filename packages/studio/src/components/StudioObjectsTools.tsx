@@ -143,12 +143,7 @@ function ObjectKinds({
         {asking === null ? (
           <fieldset className="hg-studio-kind-chips" aria-label={list}>
             {OBJECT_TABS.map((tab) => (
-              <Chip
-                key={tab}
-                density="pick"
-                active={state.tab === tab}
-                onClick={() => moves.tab(tab)}
-              >
+              <Chip key={tab} pick active={state.tab === tab} onClick={() => moves.tab(tab)}>
                 {words.objectsTab(tab)}
               </Chip>
             ))}

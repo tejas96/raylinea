@@ -117,10 +117,7 @@ function OtherType({ picker, studio, words }: PickerFacts) {
           value: family,
           label: words.fixedLike(family),
         }))}
-        onChange={(value) => {
-          const family = other.families.find((one) => one === value);
-          if (family !== undefined) studio.moves.typeOther({ fixedLike: family });
-        }}
+        onChange={(family) => studio.moves.typeOther({ fixedLike: family })}
       />
       <div className="hg-roofs-acts">
         <Button

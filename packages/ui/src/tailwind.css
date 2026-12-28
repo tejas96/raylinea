@@ -83,6 +83,8 @@
   --spacing-control: var(--control-h-md);
   --spacing-control-lg: var(--control-h-lg);
   --spacing-touch: var(--touch-min);
+  --spacing-chip: var(--chip-h);
+  --spacing-badge: var(--badge-h);
 
   /* By job, as shadcn uses them: `sm` a row in a menu or a small control, `md` and `lg` a control,
      `xl` a card, `2xl` a dialog. */

@@ -108,13 +108,7 @@ function SpecificationCard({ props, wide, focus }: CardProps) {
       hue="teal"
       title={words.specification}
       wide={wide}
-      trailing={
-        loading ? null : (
-          <Badge tone="neutral" density="functional">
-            {words.yourOwn}
-          </Badge>
-        )
-      }
+      trailing={loading ? null : <Badge tone="neutral">{words.yourOwn}</Badge>}
     >
       {loading ? (
         <LoadingBars

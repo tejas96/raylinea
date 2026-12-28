@@ -99,7 +99,7 @@ function OptionalValues(props: SpecFieldsProps & WideProps) {
 
 /** One field of the block: a figure, a choice, a line of words, or the inverter's MPPT window. */
 function SpecCellField({ cell, ...facts }: CellProps) {
-  if (cell.as === 'window') return <RangeField {...windowFieldOf(facts, cell)} />;
+  if (cell.as === 'window') return <RangeField {...windowFieldOf(facts)} />;
   if (cell.as === 'number') return <NumberField {...figureFieldOf(facts, cell)} />;
   if (cell.as === 'text') return <Input {...textFieldOf(facts, cell)} />;
   return <Select {...choiceFieldOf(facts, cell)} />;

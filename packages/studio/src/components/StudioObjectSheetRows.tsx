@@ -31,10 +31,7 @@ export function TypeLine({
         label={words.objectStandsOn}
         options={types.map((kind) => ({ value: kind, label: words.objectTypeName(kind) }))}
         value={picked.kind}
-        onChange={(value) => {
-          const kind = types.find((each) => each === value);
-          if (kind !== undefined) objects.moves.setType(kind);
-        }}
+        onChange={objects.moves.setType}
       />
     </div>
   );
@@ -61,10 +58,7 @@ export function ShapeLine({
         label={words.objectShape}
         options={OBJECT_SHAPES.map((each) => ({ value: each, label: words.objectShapeName(each) }))}
         value={shape}
-        onChange={(value) => {
-          const next = OBJECT_SHAPES.find((each) => each === value);
-          if (next !== undefined) objects.moves.setShape(next);
-        }}
+        onChange={objects.moves.setShape}
       />
     </div>
   );

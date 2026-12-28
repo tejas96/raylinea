@@ -1,5 +1,5 @@
 'use client';
-import type { WalkEdgeChoice, WalkOneView } from '@raylinea/data/react';
+import type { WalkOneView } from '@raylinea/data/react';
 import { WALK_UPS } from '@raylinea/domain';
 import { Button, Checkbox, SegmentedControl, useFormat } from '@raylinea/ui';
 import { StudioSteelPartFoot } from './StudioSteelPartFoot';
@@ -42,7 +42,7 @@ function EdgeChoice({
         value={railed ? 'rail' : now}
         options={options}
         fill
-        onChange={(choice) => moves.edge(side, choice as WalkEdgeChoice)}
+        onChange={(choice) => moves.edge(side, choice)}
       />
       {railed ? (
         <Checkbox
@@ -96,7 +96,7 @@ function EdgesAndUp({ one, facts }: { one: WalkOneView; facts: WalksFacts }) {
           fill
           value={one.up?.kind ?? 'none'}
           options={upOptions}
-          onChange={(value) => moves.up(WALK_UPS.find((up) => up === value) ?? null)}
+          onChange={(up) => moves.up(up === 'none' ? null : up)}
         />
         {guarded && one.up !== null && one.guardFrom !== null ? (
           <span className="hg-panels-line">
@@ -211,7 +211,7 @@ export function StudioSteelWalkOne({ one, ...facts }: WalksFacts & { one: WalkOn
               fill
               value={one.fix}
               options={one.fixes.map((fix) => ({ value: fix, label: own.fix(fix) }))}
-              onChange={(fix) => moves.fix(fix as WalkOneView['fix'])}
+              onChange={moves.fix}
             />
           ) : (
             <p className="hg-walks-held">

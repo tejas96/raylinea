@@ -1,6 +1,6 @@
 'use client';
 import type { SteelRoofMoves } from '@raylinea/data/react';
-import { STEEL_MAKER_FRAMES, STEEL_NAME_MAX, type SteelMakerFrame } from '@raylinea/domain';
+import { STEEL_NAME_MAX, type SteelMakerFrame } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Input, SegmentedControl, ShellGlyph } from '@raylinea/ui';
 import { type Ref, useState } from 'react';
@@ -75,9 +75,7 @@ export function StudioSteelMaker({
               { value: 'cable', label: said.cable },
               { value: 'in_roof', label: said.inRoof },
             ]}
-            onChange={(value) =>
-              setReady(STEEL_MAKER_FRAMES.find((one) => one === value) ?? 'cable')
-            }
+            onChange={setReady}
           />
           <Input label={said.name} value={name} onChange={setName} maxLength={STEEL_NAME_MAX} />
           <MakerNumbers {...{ ready, numbers, setNumbers, words }} />

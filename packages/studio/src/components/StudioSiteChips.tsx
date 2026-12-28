@@ -21,7 +21,7 @@ export function StudioSiteChips({
   return (
     <fieldset className="hg-studio-kind-chips" aria-label={name}>
       {chips.map((chip) => (
-        <Chip key={chip.key} density="pick" onClick={chip.onPress}>
+        <Chip key={chip.key} pick onClick={chip.onPress}>
           {chip.label}
         </Chip>
       ))}

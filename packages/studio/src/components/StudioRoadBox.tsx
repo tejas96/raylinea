@@ -45,7 +45,7 @@ export function RoadSides({
       <SegmentedControl
         ariaLabel={words.roadSeeFrom}
         value={side}
-        onChange={(picked) => pick(picked as RoadSide)}
+        onChange={pick}
         options={ROAD_SIDES.map((one) => ({
           value: one,
           label: words.roadSide(one, short),
