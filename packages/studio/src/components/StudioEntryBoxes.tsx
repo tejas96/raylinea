@@ -38,7 +38,6 @@ export function StudioEntryBoxes({
           label={feet ? words.lengthFeet : label}
           labelSpokenOnly
           type="decimal"
-          mono
           density="functional"
           value={entry.main}
           focusRequest={focusRequest}
@@ -53,7 +52,6 @@ export function StudioEntryBoxes({
             label={words.lengthInches}
             labelSpokenOnly
             type="decimal"
-            mono
             density="functional"
             value={entry.inches}
             selectOnFocus

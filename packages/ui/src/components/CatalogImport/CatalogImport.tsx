@@ -68,7 +68,6 @@ export function CatalogImport(given: CatalogImportProps) {
         panelProps={{
           title: words.title,
           subtitle: file?.subtitle,
-          subtitleFace: 'sans',
           showClose: true,
           meta: (
             <Stepper

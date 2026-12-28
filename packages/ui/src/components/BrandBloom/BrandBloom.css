@@ -1,4 +1,4 @@
-/* BrandBloom — the brand's light: the page glow, or a soft bloom behind a mark. `pointer-events:
+/* BrandBloom — the brand's light: a soft bloom behind a mark. `pointer-events:
    none`, `aria-hidden`, and gone in field mode, where the tokens are `none`. */
 .hg-brand-bloom {
   position: absolute;

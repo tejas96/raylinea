@@ -7,7 +7,8 @@
 
 .hg-studio-object-count-value {
   min-inline-size: var(--sp-6);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 

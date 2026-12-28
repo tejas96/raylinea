@@ -33,7 +33,7 @@ export interface ButtonProps {
   children: TranslatedText;
   /**
    * The figures the words hold as `FIGURE_SLOT`s — an amount in *Pay ₹3,999.00 now* — each drawn
-   * in mono where the translation placed it. The drawn runs are hidden from a screen
+   * with its digits in step where the translation placed it. The drawn runs are hidden from a screen
    * reader, so the line it hears, figures in place, comes with them.
    */
   figures?: ButtonFigures;

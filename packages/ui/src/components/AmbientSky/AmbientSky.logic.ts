@@ -12,5 +12,5 @@ export const LIGHT_FIELDS: Readonly<Record<AmbientStrength, readonly LightField[
   door: DOOR,
 };
 
-/** The dark canvas's light is drawn stronger, as the page glow is. */
+/** The dark canvas's light is drawn stronger. */
 export const DARK_LIFT = 1.35;

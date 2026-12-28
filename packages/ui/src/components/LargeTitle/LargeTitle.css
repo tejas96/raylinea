@@ -9,7 +9,7 @@
 .hg-large-title-name {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   font-size: var(--fs-display);
   line-height: var(--lh-display);
   letter-spacing: var(--tr-display);
@@ -24,11 +24,6 @@
     line-height: var(--lh-display-phone);
     letter-spacing: var(--tr-display-phone);
   }
-}
-
-/* A record's number as the title: the mono face, as an ID reads everywhere. */
-.hg-large-title-name[data-mono="true"] {
-  font-family: var(--font-mono);
 }
 
 /* The name and the page's own acts at its end; a long name wraps under itself, the acts keep theirs. */

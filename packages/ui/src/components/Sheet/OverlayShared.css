@@ -102,9 +102,9 @@
 }
 
 .hg-overlay-state-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--fs-card-head);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h4);
   color: var(--text-primary);
 }

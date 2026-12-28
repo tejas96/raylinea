@@ -20,9 +20,8 @@
   `hg-skeleton` (`primitives/Skeleton`); a tone's tint and
   ink is the class `hg-tone` beside `data-tone` (`primitives/Tone`), never a map of a component's own; an overline is
   `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
-  control's undrawn words on hover and focus are `hg-tip` with `data-tip` (`primitives/Tip`); a
-  page's top glow is the web's `body`; a share of a whole round a centre
-  is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
+  control's undrawn words on hover and focus are `hg-tip` with `data-tip` (`primitives/Tip`); a share
+  of a whole round a centre is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
   screen role (`TYPE_ROLES`), the nearest one that does the same job. A dot, a line's end or a thumb is `r-pill`.
 - **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` only binds a pack
   to domain's maths; it implements nothing.

@@ -87,7 +87,8 @@
 }
 
 .hg-studio-object-bar-size {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-caption);
   font-weight: var(--fw-regular);
   color: var(--text-secondary);

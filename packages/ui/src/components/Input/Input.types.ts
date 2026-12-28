@@ -54,8 +54,6 @@ export interface InputProps {
   success?: TranslatedText;
   helper?: TranslatedText;
   disabled?: boolean;
-  /** monospace value (IDs, kWh, coordinates, invoice numbers) */
-  mono?: boolean;
   leading?: ReactNode;
   trailing?: ReactNode;
   /**

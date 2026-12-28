@@ -114,7 +114,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
   /* A count is information, so it never takes the quiet role. */

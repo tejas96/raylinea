@@ -147,7 +147,7 @@
   border-radius: var(--r-xs);
   background: color-mix(in srgb, var(--scene-shade) 78%, transparent);
   color: var(--scene-mark);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

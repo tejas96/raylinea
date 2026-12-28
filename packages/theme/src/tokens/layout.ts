@@ -131,7 +131,7 @@ export interface Shadow {
 
 export type ElevationLevel = 'e1' | 'e2' | 'e3' | 'e4' | 'e5';
 
-const ink = [20, 23, 26] as const;
+const ink = [9, 9, 11] as const;
 const ocean = [5, 52, 77] as const;
 const black = [0, 0, 0] as const;
 

@@ -44,7 +44,6 @@ export function Sheet({
   title,
   status,
   subtitle,
-  subtitleFace = 'sans',
   overline,
   leading,
   headerLook = 'row',
@@ -121,7 +120,6 @@ export function Sheet({
       showClose={showClose}
       status={status}
       subtitle={subtitle}
-      subtitleFace={subtitleFace}
       title={title}
       titleId={titleId}
     />

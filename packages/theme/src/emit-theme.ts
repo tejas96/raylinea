@@ -51,13 +51,11 @@ export function buildThemeObject(scriptStacks: { sans: BundledFace[]; display: B
       families: {
         display: FONT_STACKS.display[0],
         sans: FONT_STACKS.sans[0],
-        mono: FONT_STACKS.mono[0],
       },
       /**
        * Each stack as DATA: which bundled family draws which codepoints, in the stack's order, and
        * the ink its own share needs. A browser falls back per character; `packages/ui`'s
        * `Text` reads it from here to give a line the room its faces need.
-       * Mono has none: the figures and identifiers it sets are Latin in every language.
        */
       scriptStack: scriptStacks.sans,
       displayScriptStack: scriptStacks.display,

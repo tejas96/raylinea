@@ -108,23 +108,19 @@
 
 .hg-detail-panel-title {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-h2);
   color: var(--text-primary);
   line-height: 1.2;
 }
 
-/* Geist Mono, because this line carries job IDs, coordinates and invoice numbers. */
 .hg-detail-panel-subtitle {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-body-sm);
   color: var(--text-secondary);
-}
-
-.hg-detail-panel-subtitle[data-face="sans"] {
-  font-family: var(--font-sans);
 }
 
 /* ── meta, body, footer ────────────────────────────────────────────────────── */

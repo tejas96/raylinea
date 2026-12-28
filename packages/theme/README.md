@@ -8,6 +8,6 @@ the rules for changing it: `CLAUDE.md` in this folder.
 | `@raylinea/theme` | the phone's `theme` object, the palettes, the token constants and the contrast pairs |
 | `@raylinea/theme/tokens.css` | the web faces and every token, light, dark (device or `data-theme`) and field (`data-field-mode`) |
 | `@raylinea/theme/base.css` · `print.css` | the element base and the print surface |
-| `@raylinea/theme/fonts/*` | Newsreader, Noto Serif Devanagari, Geist, Noto Sans Devanagari, Geist Mono |
+| `@raylinea/theme/fonts/*` | Geist (titles), Inter (everything else), Noto Sans Devanagari |
 
 The fonts are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).

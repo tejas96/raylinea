@@ -48,11 +48,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* IDs, readings, coordinates, invoice numbers. */
-.hg-input-control[data-mono="true"] {
-  font-family: var(--font-mono);
-}
-
 .hg-input-error,
 .hg-input-helper {
   font-family: var(--font-sans);

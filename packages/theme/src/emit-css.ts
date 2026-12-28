@@ -89,16 +89,10 @@ function elevation(levels: Readonly<Record<ElevationLevel, readonly Shadow[]>>):
   );
 }
 
-/** The soft brand-colour glow at the top of the page, and the lit glass of the one hero. */
+/** The soft brand-colour bloom behind a mark, and the lit glass of the one hero. */
 function glows(scheme: 'light' | 'dark'): Declarations {
-  const a = scheme === 'light' ? [0.1, 0.09, 0.07] : [0.14, 0.08, 0.1];
   const h = scheme === 'light' ? [0.22, 0.24, 0.16] : [0.34, 0.42, 0.34];
   return {
-    'glow-page': [
-      `radial-gradient(52rem 26rem at 88% -9rem,rgba(33,153,140,${a[0]}),transparent 70%)`,
-      `radial-gradient(44rem 22rem at 58% -11rem,rgba(86,189,57,${a[1]}),transparent 70%)`,
-      `radial-gradient(40rem 26rem at 8% -10rem,rgba(0,120,185,${a[2]}),transparent 70%)`,
-    ].join(','),
     'glow-mark': `radial-gradient(circle,rgba(33,153,140,${scheme === 'light' ? 0.18 : 0.24}) 0%,rgba(86,189,57,${scheme === 'light' ? 0.1 : 0.14}) 40%,transparent 70%)`,
     'panel-glow': [
       `radial-gradient(70% 95% at 96% -12%,rgba(86,189,57,${h[0]}) 0%,transparent 58%)`,
@@ -113,7 +107,6 @@ function rootDeclarations(): Declarations {
   const type: Record<string, string | number> = {
     'font-display': stack(FONT_STACKS.display),
     'font-sans': stack(FONT_STACKS.sans),
-    'font-mono': stack(FONT_STACKS.mono),
   };
   for (const [name, w] of Object.entries(WEIGHTS)) type[`fw-${name}`] = w;
   for (const [role, r] of Object.entries(TYPE_ROLES)) {
@@ -156,7 +149,7 @@ function rootDeclarations(): Declarations {
     ...type,
     ...sizes,
     'doc-lh': 1.5,
-    'doc-rule': 'rgba(20,23,26,0.10)',
+    'doc-rule': 'rgba(9,9,11,0.10)',
     e0: 'none',
     ...elevation(ELEVATION_LIGHT),
     'control-edge': 'none',
@@ -178,13 +171,12 @@ const FIELD_DECLS: Declarations = {
   ...palette({ ...LIGHT, ...FIELD }),
   'field-edge': FIELD_EDGE,
   ...glows('light'),
-  'glow-page': 'none',
   'glow-mark': 'none',
-  e1: `0 0 0 1px ${FIELD_EDGE},0 1px 2px rgba(20,23,26,0.10)`,
-  e2: `0 0 0 1px ${FIELD_EDGE},0 2px 6px rgba(20,23,26,0.10)`,
-  e3: `0 0 0 1px ${FIELD_EDGE},0 6px 16px rgba(20,23,26,0.12)`,
-  e4: `0 0 0 1px ${FIELD_EDGE},0 10px 28px rgba(20,23,26,0.14)`,
-  e5: `0 0 0 1.5px ${FIELD_EDGE},0 18px 44px rgba(20,23,26,0.18)`,
+  e1: `0 0 0 1px ${FIELD_EDGE},0 1px 2px rgba(9,9,11,0.10)`,
+  e2: `0 0 0 1px ${FIELD_EDGE},0 2px 6px rgba(9,9,11,0.10)`,
+  e3: `0 0 0 1px ${FIELD_EDGE},0 6px 16px rgba(9,9,11,0.12)`,
+  e4: `0 0 0 1px ${FIELD_EDGE},0 10px 28px rgba(9,9,11,0.14)`,
+  e5: `0 0 0 1.5px ${FIELD_EDGE},0 18px 44px rgba(9,9,11,0.18)`,
   'control-edge': `inset 0 0 0 1.5px ${FIELD_EDGE}`,
   'surface-edge': `0 0 0 1px ${FIELD_EDGE}`,
   'track-edge': `0 0 0 1px ${FIELD_EDGE}`,
@@ -204,9 +196,8 @@ const PAPER_DECLS: Declarations = {
 function fontFaces(): string {
   return BUNDLED_FACES.flatMap((face) =>
     face.web.map((w) => {
-      const format = w.file.endsWith('.woff2') ? 'woff2' : 'woff';
       const range = 'unicodeRange' in w ? `unicode-range:${w.unicodeRange};` : '';
-      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("${format}");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
+      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
     }),
   ).join('\n');
 }

@@ -32,7 +32,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-card-title);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   line-height: 1.2;
   color: var(--text-primary);
 }

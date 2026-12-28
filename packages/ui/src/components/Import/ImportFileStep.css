@@ -24,12 +24,12 @@
   list-style: none;
 }
 
-/* The file's own header text: data, in mono, never translated (brief decision 4). */
+/* The file's own header text: data, never translated (brief decision 4). */
 .hg-import-cell {
   padding: var(--sp-1) var(--sp-2);
   border-radius: var(--rf-md);
   background: var(--fill);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);

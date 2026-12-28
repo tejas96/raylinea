@@ -113,7 +113,6 @@ function headFormProps(props: EditorSurfaceProps, meta: ReactNode) {
     modal: props.modal ?? true,
     status: props.status,
     subtitle: props.subtitle,
-    subtitleFace: props.subtitleFace,
   };
 }
 

@@ -40,6 +40,7 @@
 
 .hg-roof-sheet-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-display);
   font-size: var(--fs-card-title);
   color: var(--text-primary);
 }
@@ -50,7 +51,7 @@
 }
 
 .hg-roof-sheet-area {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -180,7 +181,7 @@
 }
 
 .hg-sheet-number-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-body-lg);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;

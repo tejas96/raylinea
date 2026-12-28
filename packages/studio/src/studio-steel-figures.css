@@ -24,7 +24,7 @@
 .hg-steel-figure > b {
   font-family: var(--font-display);
   font-size: var(--fs-card-title);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   color: var(--text-primary);

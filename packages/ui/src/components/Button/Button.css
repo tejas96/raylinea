@@ -204,8 +204,8 @@
   animation: hg-spin var(--amb-spin) linear infinite;
 }
 
-/* A figure inside the words keeps the label's size and colour, in the mono face. */
+/* A figure inside the words keeps the label's size and colour, its digits all one width. */
 .hg-button-figure {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }

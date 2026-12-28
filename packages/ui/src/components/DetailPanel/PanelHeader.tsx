@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import { OverlayClose } from '../Sheet/OverlayClose';
-import type { OverlayStatus, OverlaySubtitleFace } from '../Sheet/Sheet.types';
+import type { OverlayStatus } from '../Sheet/Sheet.types';
 import { StatusChip } from '../StatusChip/StatusChip';
 
 interface PanelHeaderProps {
@@ -14,9 +14,8 @@ interface PanelHeaderProps {
   scrolled: boolean;
   showClose: boolean;
   status?: OverlayStatus;
-  /** Rendered in Geist Mono — job IDs, coordinates, invoice numbers. */
+  /** Words, or a job ID, coordinates, an invoice number. */
   subtitle?: string;
-  subtitleFace: OverlaySubtitleFace;
   title?: string;
   titleId: string;
 }
@@ -31,7 +30,6 @@ export function PanelHeader({
   showClose,
   status,
   subtitle,
-  subtitleFace,
   title,
   titleId,
 }: PanelHeaderProps) {
@@ -59,9 +57,7 @@ export function PanelHeader({
             </div>
           )}
           {subtitle === undefined ? null : (
-            <div className="hg-detail-panel-subtitle" data-face={subtitleFace}>
-              {subtitle}
-            </div>
+            <div className="hg-detail-panel-subtitle">{subtitle}</div>
           )}
         </div>
       </div>

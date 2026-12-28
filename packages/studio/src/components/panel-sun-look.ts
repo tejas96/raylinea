@@ -35,8 +35,8 @@ export function numbersPicture(palette: ThemePalette) {
   canvas.height = down * tall;
   const pen = canvas.getContext('2d');
   if (pen !== null) {
-    const mono = getComputedStyle(document.documentElement).getPropertyValue('--font-mono');
-    pen.font = `600 ${Math.round(tall * LETTER_SHARE)}px ${mono.trim() || 'monospace'}`;
+    const face = getComputedStyle(document.documentElement).getPropertyValue('--font-sans');
+    pen.font = `600 ${Math.round(tall * LETTER_SHARE)}px ${face.trim() || 'sans-serif'}`;
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
     pen.fillStyle = palette['scene-mark'];

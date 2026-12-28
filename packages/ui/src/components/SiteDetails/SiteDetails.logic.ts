@@ -196,7 +196,7 @@ export function operatorFieldOf(
   return { disabled: false, placeholder, helper };
 }
 
-/** The pin's line as runs: its figure apart, in mono, where the reader's language puts it. */
+/** The pin's line as runs: its figure apart, where the reader's language puts it. */
 export function pinRunsOf(words: SiteDetailsWords, pin: string): readonly LabelRun[] {
   return labelRunsOf(words.pinAt(FIGURE_SLOT), [pin]);
 }

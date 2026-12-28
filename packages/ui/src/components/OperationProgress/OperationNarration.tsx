@@ -5,7 +5,7 @@ interface OperationNarrationProps {
   /** "Step 2 of 3", when the caller has both halves. */
   step: string | null;
   stage: ReactNode;
-  /** "142 of 400 rows", printed in mono. */
+  /** "142 of 400 rows". */
   counted: string | null;
 }
 

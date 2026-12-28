@@ -51,7 +51,7 @@ export function SiteBigMap({ form, pin, map, words, focusAfter }: SiteBigMapProp
           <div className="hg-site-bigmap-bar">
             {pin === null ? null : (
               <span className="hg-site-bigmap-figure">
-                <Text variant="mono" color="primary">
+                <Text variant="body-sm" color="primary">
                   {pin}
                 </Text>
               </span>

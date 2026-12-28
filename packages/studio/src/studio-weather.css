@@ -47,7 +47,7 @@
 .hg-weather-title {
   font-family: var(--font-display);
   font-size: var(--fs-card-title);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-display);
   line-height: 1.2;
   color: inherit;
   text-align: center;
