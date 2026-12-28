@@ -10,14 +10,13 @@ import {
   type DeclaredFile,
   type DeclareFile,
   type FileContentType,
-  type FileDownload,
   fileContract,
+  type NamedDownload,
   OBJECT_STORE,
   type ObjectStore,
   type StoredFile,
 } from '@raylinea/contracts';
 import {
-  FILE_DOWNLOAD_LINK_SECONDS,
   FILE_SIGNATURE_BYTES,
   FILE_SUBJECT_RULES,
   FILE_UPLOAD_LINK_SECONDS,
@@ -34,13 +33,13 @@ import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { ContractException } from '../../common/errors/contract-exception';
+import { fileNames } from '../../common/file-names';
 import { UsageService } from '../billing/billing.public';
 import { FileRepository, type FileRow } from './file.repository';
 import { FileSubjectRegistry } from './file.subject.registry';
+import { expiresAt, savedNameOf, signedLink } from './internal/signed-link';
 import { isFileSubjectKind, isTheCaller, ruleOf } from './internal/subject-kind';
 import { SUBJECT_LOOKUPS } from './internal/subject-lookup';
-
-const SECOND_MS = 1_000;
 
 /**
  * The one files table's three acts: declare a file and hand back a link the
@@ -156,7 +155,7 @@ export class FileService {
     id: string,
     now: number,
     reader: Pick<Act, 'actorUserId'>,
-  ): Promise<FileDownload> {
+  ): Promise<NamedDownload> {
     const row = await this.files.find(tenantId, id);
     // A document the platform made is served by its own record's route, never this one.
     if (row === null || !isFileSubjectKind(row.subjectKind)) throw new NotFoundException();
@@ -173,12 +172,18 @@ export class FileService {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();
-    const url = await this.store.signDownload({
-      key: row.externalId,
-      contentType: row.contentType,
-      expiresInSeconds: FILE_DOWNLOAD_LINK_SECONDS,
-    });
-    return { url, expiresAt: expiresAt(now, FILE_DOWNLOAD_LINK_SECONDS) };
+    const name =
+      row.subjectKind === 'design'
+        ? await this.signedPaperName(tenantId, row)
+        : await this.files.typedNameOf(tenantId, id);
+    const link = await signedLink(this.store, row, name, now);
+    return { ...link, name: savedNameOf(row, name), type: row.contentType };
+  }
+
+  /** The signed paper of a design by the sign it is of; `null` while no sign names it. */
+  private async signedPaperName(tenantId: string, row: FileRow): Promise<string | null> {
+    const kind = await this.files.signOfPaper(tenantId, row.subjectRef, row.id);
+    return kind === null ? null : (await fileNames()).signedPaper(kind);
   }
 
   /**
@@ -290,10 +295,6 @@ function notUploaded(): ContractException {
     'Nothing is stored for this file yet.',
     HttpStatus.CONFLICT,
   );
-}
-
-function expiresAt(now: number, seconds: number): string {
-  return new Date(now + seconds * SECOND_MS).toISOString();
 }
 
 function toWire(row: FileRow): StoredFile {

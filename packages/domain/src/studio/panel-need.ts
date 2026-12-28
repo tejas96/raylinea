@@ -1,3 +1,4 @@
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { LoadRaiseRule } from '../format/panel-facts';
 import { panelsReaching, panelsWithin } from './panel-size';
 
@@ -39,11 +40,11 @@ export interface CountedLayout {
   readonly kwhAfter: readonly number[] | null;
 }
 
-const MONTHS = 12;
-
 /** The units of a year the bill pays for. */
 export const yearlyNeedOf = (need: PanelNeed): number | null =>
-  need.monthlyUnitsKwh === null || need.monthlyUnitsKwh <= 0 ? null : need.monthlyUnitsKwh * MONTHS;
+  need.monthlyUnitsKwh === null || need.monthlyUnitsKwh <= 0
+    ? null
+    : need.monthlyUnitsKwh * MONTHS_PER_YEAR;
 
 /** The panels that cover a year's units; every panel that fits where they cannot. */
 export function panelsCovering(yearlyKwh: number, { fits, kwhAfter }: CountedLayout): number {

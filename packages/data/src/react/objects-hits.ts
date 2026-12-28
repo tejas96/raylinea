@@ -26,7 +26,11 @@ function hitHeight(thing: ObjectShown, sight: SightAt): number | null {
   return null;
 }
 
-export function hitOf(shown: readonly ObjectShown[], sight: SightAt): ObjectPick | null {
+/** The thing a sight line meets first, and how high it meets it. */
+export function objectMet(
+  shown: readonly ObjectShown[],
+  sight: SightAt,
+): { readonly pick: ObjectPick; readonly up: number } | null {
   let best: { pick: ObjectPick; up: number } | null = null;
   for (const thing of shown) {
     if (thing.id === 'ghost') continue;
@@ -37,5 +41,8 @@ export function hitOf(shown: readonly ObjectShown[], sight: SightAt): ObjectPick
       : { kind: 'placed', id: thing.id };
     best = { pick, up };
   }
-  return best?.pick ?? null;
+  return best;
 }
+
+export const hitOf = (shown: readonly ObjectShown[], sight: SightAt): ObjectPick | null =>
+  objectMet(shown, sight)?.pick ?? null;

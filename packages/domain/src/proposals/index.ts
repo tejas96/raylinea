@@ -36,7 +36,6 @@ export {
   bestMonth,
   capacityChangedSinceEdit,
   isMonthlyFigures,
-  MONTHS_PER_YEAR,
   systemMonthlyKwh,
   yearlyKwh,
 } from './energy';
@@ -123,6 +122,7 @@ export {
 } from './status';
 export {
   isPageOptional,
+  isProposalPage,
   PAGES_ALWAYS_PRINTED,
   PROPOSAL_PAGES,
   PROPOSAL_STEPS,

@@ -37,7 +37,7 @@ export {
   personOf,
 } from './crm.lead-lock.repository';
 export { siblingOf as siblingProposalOf } from './crm.lead-proposals.repository';
-export { activeMemberOf } from './crm.member-roles.repository';
+export { activeMemberOf, activeMembersHolding } from './crm.member-roles.repository';
 export { CrmModule } from './crm.module';
 export {
   closeTasksRaisedBy,

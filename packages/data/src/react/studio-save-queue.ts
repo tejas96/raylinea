@@ -76,6 +76,11 @@ export class StudioSaveQueue {
     return !this.stopped && version === this.version;
   }
 
+  /** Whether something read at this version is of a design before the last save of this opening. */
+  isPast(version: number): boolean {
+    return version < this.version;
+  }
+
   /** Whether a change still waits to be saved. */
   get unsaved(): boolean {
     return !this.stopped && (this.waiting !== null || this.out !== null);
@@ -105,14 +110,21 @@ export class StudioSaveQueue {
   }
 
   /**
-   * On closing: one more try to send what waits. Resolves once nothing waits, or once that try did
-   * not land (no connection, or the api did not save): nothing will try again after it.
+   * One more try, now, to send what waits. Resolves once nothing waits, or once that try did not land (no
+   * connection, or the api did not save). While the studio is open its own tries go on after it; once it is
+   * closed nothing tries again.
    */
   lastTry(): Promise<void> {
     if (!this.unsaved) return Promise.resolve();
     const tried = new Promise<void>((resolve) => this.triedWaiters.push(resolve));
     void this.flush();
     return tried;
+  }
+
+  /** The save that holds everything drawn so far, once nothing waits; `null`: it could not be saved. */
+  async savedVersion(): Promise<number | null> {
+    await this.lastTry();
+    return this.unsaved || this.stopped ? null : this.version;
   }
 
   private changed(state: StudioSaveState): void {

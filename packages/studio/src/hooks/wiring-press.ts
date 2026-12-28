@@ -60,7 +60,7 @@ interface Drag {
  * loupe. Each part returns `true` when the press was the wiring's.
  */
 export function useWiringDrag(
-  studio: Pick<StudioScreen, 'wiring' | 'step'>,
+  studio: Pick<StudioScreen, 'wiring' | 'step' | 'result'>,
   drive: RefObject<StudioDrive | null>,
   marks: RefObject<WiringMarksHandle | null>,
   onAim: (at: Xy | null) => void,
@@ -69,6 +69,8 @@ export function useWiringDrag(
   const frame = useRef<number | null>(null);
   const here = studio.step === 'wiring';
   const { press } = studio.wiring;
+  const { shown: signs, moves: signMoves } = studio.result.approval;
+  const picks = signs?.picking === true;
   const letGo = () => {
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     frame.current = null;
@@ -167,12 +169,16 @@ export function useWiringDrag(
       if (held === null || (event !== undefined && event.pointerId !== held.finger.id)) return;
       cancel();
     },
-    /** A tap on the house is the step's own: no roof's sheet opens here. */
+    /**
+     * A tap on the house is the step's own: no roof's sheet opens here. In the Result step it names the thing
+     * that a note of the signs is about, while one is picked.
+     */
     tap: (event: PointerEvent<HTMLDivElement>): boolean => {
-      if (!here) return false;
+      if (!here && !picks) return false;
       const at = { x: event.clientX, y: event.clientY };
       const seen = pressAt(drive, marks, at, isTouch(event));
-      if (seen !== null) press.tapAt(seen);
+      if (seen !== null && picks) signMoves.pickAt(seen);
+      else if (seen !== null) press.tapAt(seen);
       // A number typed in a card is kept where it was typed, once the tap was read.
       const field = document.activeElement;
       if (field instanceof HTMLInputElement) field.blur();

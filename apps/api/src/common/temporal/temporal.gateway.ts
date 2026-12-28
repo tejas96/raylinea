@@ -5,6 +5,7 @@ import {
   ScheduleAlreadyRunning,
   ScheduleOverlapPolicy,
   WorkflowExecutionAlreadyStartedError,
+  WorkflowFailedError,
   type WorkflowHandle,
 } from '@temporalio/client';
 import type { z } from 'zod';
@@ -13,6 +14,9 @@ import { TEMPORAL_CLIENT } from './temporal.tokens';
 
 /** How long an ask waits for a run a person is watching before it answers "not yet". */
 const PERSON_WAIT_MS = 15_000;
+
+/** Whether a wait ended because the run itself failed, and not because Temporal is out of reach. */
+export const isFailedRun = (error: unknown): boolean => error instanceof WorkflowFailedError;
 
 /**
  * The ONE seam through which this app starts, signals, queries and schedules workflows.
@@ -140,24 +144,22 @@ export class TemporalGateway {
 
   /**
    * Starts a workflow — or joins its run — and waits for its result while a person is watching
-   * (`PERSON_WAIT_MS`): a run still going after the wait, or one that failed, answers null, and the
-   * next ask joins the same run (its id is the record's). A Temporal that cannot be reached throws.
+   * (`PERSON_WAIT_MS`): a run still going after the wait answers null, and the next ask joins the same
+   * run (its id is the record's). A run that fails inside the wait throws (`isFailedRun`), and so
+   * does a Temporal that cannot be reached.
    */
   async resultWhileAPersonWaits<D extends WorkflowDefinition>(
     definition: D,
     input: z.infer<D['input']>,
   ): Promise<z.infer<D['result']> | null> {
     await this.start(definition, input);
-    // A run that fails after the wait gave up answers nobody: its failure is let go here.
-    const result = this.result(
-      definition,
-      definition.workflowId(definition.input.parse(input)),
-    ).catch(() => null);
+    const result = this.result(definition, definition.workflowId(definition.input.parse(input)));
     let timer: ReturnType<typeof setTimeout> | undefined;
     const waited = new Promise<null>((resolve) => {
       timer = setTimeout(() => resolve(null), PERSON_WAIT_MS);
     });
     try {
+      // The race hears both to their end: a run that fails after the wait is let go, never unhandled.
       return await Promise.race([result, waited]);
     } finally {
       clearTimeout(timer);

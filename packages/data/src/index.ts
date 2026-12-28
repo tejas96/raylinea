@@ -1,4 +1,5 @@
 export { createDataLayer } from './data-layer';
+export { documentBytesAt } from './file/bytes';
 export { droneRgbaOf } from './studio/drone-pixels';
 export {
   type DevicePart,

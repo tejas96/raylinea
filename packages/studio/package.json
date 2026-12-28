@@ -11,6 +11,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./host": "./src/host/index.ts",
+    "./print": "./src/print/index.ts",
     "./site-details": "./src/site-details/index.ts",
     "./site-map": "./src/site-map/index.ts"
   },

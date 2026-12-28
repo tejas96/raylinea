@@ -1,0 +1,246 @@
+/* The BOM leaves its window: the buttons under the list, the card that asks who the paper is for, and the paper
+   itself over everything. */
+.hg-bom-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  padding-block-start: var(--sp-3);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-bom-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2) var(--sp-3);
+  margin-inline-start: auto;
+}
+
+.hg-studio :is(.hg-bom-out, .hg-bom-paper-foot, .hg-bom-paper-acts) .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: var(--touch-min);
+}
+
+:is(.hg-bom-out, .hg-bom-paper-foot, .hg-bom-paper-acts) > p {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-bom-paper-said:empty {
+  position: absolute;
+}
+
+/* ── who it is for ────────────────────────────────────────────────────────────────────────── */
+
+/* Three on a line; where a language's words are longer, on two. */
+.hg-bom-readers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.hg-pressable.hg-bom-reader {
+  display: flex;
+  flex: 1 1 30%;
+  min-inline-size: min-content;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-2);
+  min-block-size: calc(var(--touch-min) + var(--sp-1));
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--fill);
+  color: var(--text-primary);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  text-align: start;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+
+.hg-pressable.hg-bom-reader[aria-checked="true"] {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+:is(.hg-bom-reader, .hg-bom-paper-row):focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}
+
+.hg-bom-fields .hg-bom-field > p[data-tone="warning"] {
+  color: var(--warning-text);
+}
+
+.hg-pressable.hg-bom-paper-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  min-block-size: calc(var(--touch-min) + var(--sp-3));
+  border-block: var(--hg-studio-line) solid var(--line-soft);
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.hg-bom-paper-row > span:not(.hg-steel-spin) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: var(--fs-body-sm);
+}
+
+.hg-bom-paper-row small {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
+
+.hg-bom-paper-row b {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-bom-paper-foot {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hg-bom-paper-foot > p:not(:empty) {
+  flex: 1;
+}
+
+/* ── the paper on the screen ──────────────────────────────────────────────────────────────── */
+
+.hg-bom-paper {
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--scene-shade) 94%, transparent);
+}
+
+.hg-bom-paper[open] {
+  display: flex;
+}
+
+.hg-bom-paper::backdrop {
+  background: none;
+}
+
+.hg-bom-paper-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  padding: max(var(--sp-5), env(safe-area-inset-top), var(--hg-phone-inset-top, 0px)) var(--sp-5)
+    var(--sp-3);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* A bar that comes and goes would make the sheets smaller and larger without end. */
+  scrollbar-gutter: stable;
+}
+
+/* It takes the focus as the paper opens, so the arrow keys scroll at once. Its ring is for a keyboard that comes to
+   it with Tab: round the whole screen it would only be a frame to a person who tapped. */
+.hg-bom-paper-scroll:focus {
+  outline: none;
+}
+
+.hg-bom-paper[data-tabbed="true"] .hg-bom-paper-scroll:focus-visible {
+  outline: var(--sp-0-5) solid var(--scene-mark);
+  outline-offset: calc(-1 * var(--sp-1));
+}
+
+/* A sheet lower than its room stands in the middle of it. */
+.hg-bom-paper-room {
+  margin-block: auto;
+}
+
+.hg-bom-paper-fit {
+  position: relative;
+  inline-size: var(--hg-paper-w, 100%);
+  block-size: var(--hg-paper-h, auto);
+  margin-inline: auto;
+}
+
+.hg-bom-paper-fit > div {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  transform: scale(var(--hg-paper-scale, 1));
+  transform-origin: 0 0;
+}
+
+.hg-bom-paper-fit[data-drawn="false"] {
+  visibility: hidden;
+}
+
+.hg-bom-paper-room > .hg-steel-spin {
+  display: block;
+  margin-inline: auto;
+}
+
+.hg-bom-paper-acts {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-4)
+    max(var(--sp-4), env(safe-area-inset-bottom), var(--hg-phone-inset-bottom, 0px));
+}
+
+.hg-bom-paper-acts > p,
+.hg-studio .hg-bom-paper-acts > p .hg-button {
+  color: var(--scene-mark);
+}
+
+.hg-bom-paper-acts > p:not(:empty) {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+@media (width < 968px) {
+  .hg-bom-out {
+    inline-size: 100%;
+  }
+
+  :is(.hg-bom-out, .hg-bom-paper-foot) > p:not(:empty) {
+    flex-basis: 100%;
+  }
+
+  /* Side by side, each half of the line, whatever holds its button. */
+  .hg-studio :is(.hg-bom-out, .hg-bom-paper-foot) > :is(.hg-button, .hg-menu, .hg-explainer) {
+    flex: 1 1 0;
+  }
+
+  .hg-bom-out > .hg-menu > .hg-menu-trigger,
+  .hg-studio :is(.hg-bom-out, .hg-bom-paper-foot) > :not(p) .hg-button {
+    inline-size: 100%;
+  }
+
+  .hg-pressable.hg-bom-reader {
+    flex: 0 1 calc((100% - var(--sp-2)) / 2);
+    padding-inline: var(--sp-4);
+  }
+
+  .hg-bom-paper-scroll {
+    padding-inline: var(--sp-2);
+  }
+}

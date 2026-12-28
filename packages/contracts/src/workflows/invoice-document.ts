@@ -71,8 +71,8 @@ export interface DocumentRenderActivities {
   /**
    * A page the web draws from the product's own parts, printed as it stands: the proposal document
    * has one renderer, so its PDF cannot differ from its preview or the customer's link.
-   * The browser may load from `origins` alone — the web and the api — and every other request is
-   * refused. It prints once the page marks itself ready (`PRINT_READY_ATTRIBUTE`), never before, and
+   * The browser may load from `origins` alone — the web, the api and the file store — and every other
+   * request is refused. It prints once the page marks itself ready (`PRINT_READY_ATTRIBUTE`), never before, and
    * fails at once on a page that answers an error or marks itself refused (`PRINT_REFUSED_ATTRIBUTE`).
    * Its bytes go to the store through `put`, never into the answer: a proposal with its pictures
    * prints at megabytes, past what a Temporal payload may carry.
@@ -90,6 +90,15 @@ export interface PageToPrint {
   readonly put: SignedUpload;
 }
 
+/** A record's page to print; its PDF kept already, so nothing is made again; or null: no such record. */
+export type RecordToPrint =
+  | ({ readonly kind: 'page' } & PageToPrint)
+  | { readonly kind: 'kept'; readonly fileId: string }
+  | null;
+
+/** What a print page of the web app draws: the part of its address after `/print/`, and what its grant is for. */
+export type PrintKind = 'proposal' | 'paper';
+
 /** What the renderer PUT, for the keep step to check the store against. */
 export interface PrintedDocument {
   readonly byteSize: number;
@@ -101,8 +110,8 @@ export interface PrintedDocument {
 export const PRINT_READY_ATTRIBUTE = 'data-print-ready';
 
 /**
- * The attribute a print page sets on its root element at once when its read is refused — a grant
- * expired or not its own — so the renderer fails the print now instead of waiting out its timeout,
- * and never keeps an empty page as the PDF.
+ * The attribute a print page sets on its root element at once when it cannot print its paper whole —
+ * a grant expired or not its own, a page of the document its web does not know — so the renderer fails
+ * the print now instead of waiting out its timeout, and never keeps an empty or a short PDF.
  */
 export const PRINT_REFUSED_ATTRIBUTE = 'data-print-refused';

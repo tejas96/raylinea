@@ -115,6 +115,12 @@ function footOfMark(said: WiringMarkSaid, offered: boolean): WiringFoot | null {
   }
 }
 
+/** The red pin of a design sent back, over the thing that must change. */
+export const pinMark = (name: string, at: ModelPoint): WiringMark => ({
+  ...{ ...BARE, key: 'pin', at, tone: 'red', opens: false },
+  said: { of: 'pin', name },
+});
+
 /** Every mark of the wiring as it is drawn, those that matter most first. */
 export function wiringMarksOf(drawn: WiringDrawn, spots: Spots): readonly WiringMark[] {
   const offered = drawn.look === 'offer';

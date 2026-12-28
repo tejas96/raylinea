@@ -26,7 +26,10 @@ interface Draft {
 }
 
 /** The site and the mount exactly as the read gave them. */
-const seenOf = (detail: DesignDetail): SiteSeen => ({ ...detail.site, mount: detail.design.mount });
+export const siteSeenOf = (detail: DesignDetail): SiteSeen => ({
+  ...detail.site,
+  mount: detail.design.mount,
+});
 
 /** The form a read opens. */
 const formOf = (detail: DesignDetail): SiteForm =>
@@ -95,7 +98,7 @@ export function useSiteForm(
   }, [draft]);
   useEffect(() => {
     if (detail === undefined) return;
-    const seen = seenOf(detail);
+    const seen = siteSeenOf(detail);
     const before = latest.current?.designId === designId ? latest.current : null;
     if (before !== null && sameSiteSeen(before.seen, seen)) return;
     const newer = formOf(detail);
@@ -123,7 +126,7 @@ export function useSiteForm(
     saved: (sent, answer) => {
       const before = held();
       if (before === null) return;
-      latest.current = { ...before, opened: sent, seen: seenOf(answer) };
+      latest.current = { ...before, opened: sent, seen: siteSeenOf(answer) };
       setDraft(latest.current);
     },
     discard: () => {

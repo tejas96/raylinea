@@ -15,6 +15,8 @@
 - `./host` — what the app mounts and reads: `StudioHostProvider`, the tab's kept things,
   the phone web view's token. It holds no screen, so a sign-in page that imports it
   loads no 3D code.
+- `./print` — `PrintPaperScreen`, the page the api's document renderer prints a paper's PDF from; the
+  app mounts it at `/print/paper/<paperId>`, with `@raylinea/theme/print.css`.
 - `./site-map` — the map page a phone's web view shows. It stands alone: its route hands it the key.
 
 ## What an app must give it

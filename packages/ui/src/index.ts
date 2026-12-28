@@ -80,6 +80,8 @@ export * from './components/StatusChip';
 export * from './components/Stepper';
 export * from './components/SuccessDwell';
 export * from './components/Switch';
+export * from './components/TenantHeader';
+export * from './components/Textarea';
 export * from './components/TextDivider';
 export * from './components/TintedBlock';
 export * from './components/UnavailableNote';

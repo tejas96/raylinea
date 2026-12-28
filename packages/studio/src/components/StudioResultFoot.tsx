@@ -4,6 +4,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button } from '@raylinea/ui';
 import type { Ref } from 'react';
 import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
+import { StudioApproval } from './StudioApproval';
 import { StudioBomWindow } from './StudioBomWindow';
 import { StudioCustomerCard } from './StudioCustomerCard';
 import { footUndoOf } from './StudioFootUndo';
@@ -42,7 +43,10 @@ function CustomerAsks({
   );
 }
 
-/** What stands open at the foot of the Result step: the BOM, or what the customer sees, which the Structure step opens too. */
+/**
+ * What stands open at the foot of the Result step: the BOM, the two signs, or what the customer sees, which the
+ * Structure step opens too.
+ */
 export function StudioResultFoot({
   studio,
   words,
@@ -55,14 +59,19 @@ export function StudioResultFoot({
   footRef: Ref<HTMLElement> | null;
 }) {
   const { result } = studio;
-  const { list, bomActs: acts, customer, moves } = result;
+  const { list, bomActs: acts, customer, approval } = result;
   // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM covers the
   // house: it is not measured, so the camera makes no room for it.
-  const footRef = useSteelFootFocus(customer.stands === null ? null : given);
+  const measured = customer.stands !== null || approval.shown !== null;
+  const footRef = useSteelFootFocus(measured ? given : null);
   if (customer.stands === 'asks') return <CustomerAsks {...{ customer, words, footRef }} />;
   if (customer.stands === 'open') return <StudioCustomerCard {...{ result, words, footRef }} />;
+  const { shown } = approval;
+  const { units } = studio;
+  if (shown !== null) {
+    return <StudioApproval {...{ result, shown, words, units, phone, footRef }} />;
+  }
   if (list === null) return null;
   const tools = footUndoOf(studio, words, studio.editing.kind === 'editor');
-  const { units } = studio;
-  return <StudioBomWindow {...{ list, moves, acts, tools, words, units, phone, footRef }} />;
+  return <StudioBomWindow {...{ list, result, acts, tools, words, units, phone, footRef }} />;
 }

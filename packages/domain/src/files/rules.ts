@@ -23,6 +23,12 @@ export const CAD_PLAN_CONTENT_TYPES = [
   'image/vnd.dxf',
 ] as const satisfies readonly FileContentType[];
 
+/**
+ * A document that we make ourselves: a proposal with all its pictures prints near 2 MB, so one past this is
+ * broken. No store keeps it, and no device reads it into its memory.
+ */
+export const MADE_DOCUMENT_MAX_BYTES = 20_971_520;
+
 /** How long an upload link works: one slow mobile upload. */
 export const FILE_UPLOAD_LINK_SECONDS = 15 * 60;
 /** How long a download link works: long enough to fetch, short enough that a leaked one dies. */
@@ -62,6 +68,13 @@ export interface FileSubjectRule {
 export const SPREADSHEET_CONTENT_TYPES = [
   'text/csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+] as const satisfies readonly FileContentType[];
+
+/** What a person adds as a paper or a photo: a PDF, a PNG or a JPEG. A phone's photo is shrunk to a JPEG first. */
+export const PAPER_CONTENT_TYPES = [
+  'image/png',
+  'image/jpeg',
+  'application/pdf',
 ] as const satisfies readonly FileContentType[];
 
 /**
@@ -131,7 +144,7 @@ export const FILE_SUBJECT_RULES = {
     upload: 'subject',
     read: 'subject',
     maxBytes: FILE_MAX_BYTES,
-    contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+    contentTypes: PAPER_CONTENT_TYPES,
   },
   /**
    * A project's documents, install photos and other files (ruling 2026-11-10):
@@ -142,7 +155,7 @@ export const FILE_SUBJECT_RULES = {
     upload: 'subject',
     read: 'subject',
     maxBytes: FILE_MAX_BYTES,
-    contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+    contentTypes: PAPER_CONTENT_TYPES,
   },
   /**
    * A payment's receipt photo: stored after the payment is saved, so a slow upload never
@@ -168,8 +181,9 @@ export const FILE_SUBJECT_RULES = {
   },
   /**
    * A design's own picture: the cut-out pieces of a photo, a drone map or a picture
-   * page, the plan's lines, and a CAD plan read on the server. Who may see the design reads them,
-   * and who may also change it adds one — the studio's own judge decides, as the CRM does for a lead.
+   * page, the plan's lines, and a CAD plan read on the server; and the paper that an engineer from
+   * outside signed, a PDF or a photo of it. Who may see the design reads them, and who may also
+   * change it or sign it adds one — the studio's own judge decides, as the CRM does for a lead.
    */
   design: {
     upload: 'subject',
@@ -181,6 +195,7 @@ export const FILE_SUBJECT_RULES = {
       'image/webp',
       'image/png',
       'application/json',
+      'application/pdf',
       ...CAD_PLAN_CONTENT_TYPES,
     ],
   },

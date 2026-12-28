@@ -2,6 +2,7 @@
 import {
   type PanelRowShown,
   panelSpotsOf,
+  pinMark,
   type StudioScreen,
   useViewCalm,
   type WiringMark,
@@ -21,13 +22,15 @@ import {
   useRef,
   useState,
 } from 'react';
+import { aboutSaid } from '../approval-said';
 import { stringTintStyle } from '../constants';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
+import { useSaidWith } from '../hooks/use-said-with';
 import { useWiringFigures } from '../hooks/use-wiring-figures';
 import { keptOf, lensUpOf, standOf } from './steel-marks-lines';
 import { type MarkMeasure, markMeasureOf } from './steel-marks-say';
 import { hidesFrom } from './wiring-facing';
-import type { WiringMarksHandle } from './wiring-marks-handle';
+import { type WiringMarksHandle, wiringMarksStand } from './wiring-marks-handle';
 import { wiringMarkAct, wiringMarkGlyph, wiringMarkSay } from './wiring-marks-say';
 
 /**
@@ -80,7 +83,7 @@ export function StudioWiringMarks({
   handle: RefObject<WiringMarksHandle | null>;
   studio: Pick<
     StudioScreen,
-    'wiring' | 'wiringDrawn' | 'panelsDrawn' | 'units' | 'view' | 'shown' | 'scene'
+    'wiring' | 'wiringDrawn' | 'panelsDrawn' | 'units' | 'view' | 'shown' | 'scene' | 'result'
   >;
   words: StudioCanvasWords;
   /** The room the bars and the tools take over the map. */
@@ -96,7 +99,13 @@ export function StudioWiringMarks({
   const calm = useViewCalm();
   const rows = drawn.here ? panelsDrawn.rows : NO_ROWS;
   const spots = useMemo(() => panelSpotsOf(rows), [rows]);
-  const marks = useMemo(() => wiringMarksOf(drawn, spots), [drawn, spots]);
+  const { shown: signs, pin } = studio.result.approval;
+  const said = useSaidWith(words, studio.units, signs);
+  const named = pin === null ? null : aboutSaid(pin.named, said);
+  const marks = useMemo(() => {
+    const wired = wiringMarksOf(drawn, spots);
+    return pin === null || named === null ? wired : [pinMark(named, pin.at), ...wired];
+  }, [drawn, spots, pin, named]);
   const text = useMemo(() => wiringMarkSay(words.wiring, say, phone), [words, say, phone]);
   const kept = useMemo<readonly ScreenBox[]>(() => keptOf(free), [free]);
   const [laid, setLaid] = useState<readonly WiringMarkLaid[]>(NONE);
@@ -190,7 +199,7 @@ export function StudioWiringMarks({
     latest.current.follow();
   }, [laid]);
 
-  if (!drawn.here && drawn.no === null) return null;
+  if (!wiringMarksStand(studio)) return null;
   // A thing in hand is carried by its tag too: the press goes on to the house.
   const holds = drawn.hand === 'carry' || drawn.hand === 'dig';
   return (

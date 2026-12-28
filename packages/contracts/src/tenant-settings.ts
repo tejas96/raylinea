@@ -16,6 +16,7 @@ import {
   brandingSchema,
   proposalTemplateReadSchema,
   proposalTemplateSchema,
+  proposalTemplateWriteSchema,
   timelineTemplateReadSchema,
   timelineTemplateSchema,
   trancheTemplateWriteSchema,
@@ -221,7 +222,7 @@ export const tenantSettingsContract = c.router({
   saveProposalTemplate: {
     method: 'PUT',
     path: '/settings/proposal-template',
-    body: proposalTemplateSchema,
+    body: proposalTemplateWriteSchema,
     summary:
       'Replace the document defaults; sent documents are unchanged, new generations use these',
     responses: { 200: proposalTemplateReadSchema, ...guarded },

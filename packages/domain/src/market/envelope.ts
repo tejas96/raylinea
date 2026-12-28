@@ -1,5 +1,6 @@
+import { canonicalJson } from '../format/same-content';
 import type { MarketPack } from './pack';
-import { canonicalJson, type PackPayload, payloadOf } from './payload';
+import { type PackPayload, payloadOf } from './payload';
 import { packVersion, revisionOf } from './version';
 
 /**

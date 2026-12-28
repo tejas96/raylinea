@@ -4,6 +4,7 @@ import { PinoLogger } from 'nestjs-pino';
 import { ENV } from '../../config/env';
 import { CatalogModule } from '../catalog/catalog.public';
 import { FileModule } from '../file/file.public';
+import { NotificationModule } from '../notification/notification.public';
 import { ProposalsModule } from '../proposals/proposals.public';
 import { SettingsModule } from '../settings/settings.public';
 import {
@@ -39,10 +40,19 @@ import { StudioBomController } from './studio.bom.controller';
 import { StudioBomCostService } from './studio.bom-cost.service';
 import { StudioBomItemsRepository } from './studio.bom-items.repository';
 import { StudioBomItemsService } from './studio.bom-items.service';
+import { StudioBomPaperActivityRegistration } from './studio.bom-paper.activities';
+import { StudioBomPaperController } from './studio.bom-paper.controller';
+import { StudioBomPaperRepository } from './studio.bom-paper.repository';
+import { StudioBomPaperService } from './studio.bom-paper.service';
+import { StudioBomPaperFilesService } from './studio.bom-paper-files.service';
 import { StudioBomRatesRepository } from './studio.bom-rates.repository';
 import { PlacesController, StudioController } from './studio.controller';
+import { StudioDesignSignController } from './studio.design-sign.controller';
+import { StudioDesignSignRepository } from './studio.design-sign.repository';
+import { StudioDesignSignService } from './studio.design-sign.service';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
+import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
 import { StudioPictureActivityRegistration } from './studio.picture.activities';
 import { StudioPictureRepository } from './studio.picture.repository';
 import { StudioPictureService } from './studio.picture.service';
@@ -182,10 +192,12 @@ const buildingOutlineProvider: Provider = {
  * the CRM module's public surface, and the price book and the catalog's prices only through the catalog's.
  */
 @Module({
-  imports: [SettingsModule, FileModule, ProposalsModule, CatalogModule],
+  imports: [SettingsModule, FileModule, NotificationModule, ProposalsModule, CatalogModule],
   controllers: [
     StudioController,
     StudioBomController,
+    StudioBomPaperController,
+    StudioDesignSignController,
     PlacesController,
     StudioSteelFramesController,
   ],
@@ -199,9 +211,16 @@ const buildingOutlineProvider: Provider = {
     StudioBomCostService,
     StudioBomItemsRepository,
     StudioBomItemsService,
+    StudioBomPaperActivityRegistration,
+    StudioBomPaperFilesService,
+    StudioBomPaperRepository,
+    StudioBomPaperService,
     StudioBomRatesRepository,
+    StudioDesignSignRepository,
+    StudioDesignSignService,
     StudioDocumentRepository,
     StudioDocumentService,
+    StudioPaperPrintAdminRepository,
     StudioPictureActivityRegistration,
     StudioPictureReadRepository,
     StudioPictureRepository,

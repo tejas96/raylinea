@@ -60,6 +60,11 @@ export const PROPOSAL_PAGES = [
 ] as const;
 export type ProposalPage = (typeof PROPOSAL_PAGES)[number];
 
+/** Whether a page read is one this build knows; a later release may add one. */
+export function isProposalPage(page: string): page is ProposalPage {
+  return PROPOSAL_PAGES.some((known) => known === page);
+}
+
 /** The cover, the price page and the terms always print. */
 export const PAGES_ALWAYS_PRINTED: readonly ProposalPage[] = ['cover', 'price', 'terms'];
 

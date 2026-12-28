@@ -4,6 +4,7 @@ import {
   backFromPhone,
   inPhoneWebView,
   leaveAskFromPhone,
+  stepFromPhone,
   unsentToPhone,
 } from '../host/phone-host';
 
@@ -39,5 +40,17 @@ export function usePhoneSwipe(held: boolean, onSwipe: () => void): void {
   useEffect(() => {
     if (!inPhoneWebView()) return;
     return leaveAskFromPhone(() => swipeNow.current());
+  }, []);
+}
+
+/** Inside the phone app's web view: a notice of this design, opened while it is on the screen, asks for a step. */
+export function usePhoneStep(onStep: (step: string) => void): void {
+  const stepNow = useRef(onStep);
+  useInsertionEffect(() => {
+    stepNow.current = onStep;
+  });
+  useEffect(() => {
+    if (!inPhoneWebView()) return;
+    return stepFromPhone((step) => stepNow.current(step));
   }, []);
 }

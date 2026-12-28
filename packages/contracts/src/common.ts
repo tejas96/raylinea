@@ -77,6 +77,24 @@ export function extensibleEnum<const K extends readonly [string, ...string[]]>(
  */
 export const capturedAtSchema = z.string().datetime();
 
+/** A short-lived signed address of a stored file, which saves it under its own name. */
+export const fileDownloadSchema = z.object({
+  url: z.string().url(),
+  expiresAt: z.string().datetime(),
+});
+export type FileDownload = z.infer<typeof fileDownloadSchema>;
+/** No file system takes a longer one. */
+const FILE_NAME_MAX = 255;
+/** What a file is saved as on a device, its ending with it: a name, never a path. */
+export const fileNameSchema = z
+  .string()
+  .min(1)
+  .max(FILE_NAME_MAX)
+  .regex(/^[^/\\]+$/);
+/** A file made on the first ask and kept from then on; `null` while it is made. */
+export const madeFileSchema = z.object({ download: fileDownloadSchema.nullable() });
+export type MadeFile = z.infer<typeof madeFileSchema>;
+
 /** A member as a record names them — an owner, an assignee, an author, an actor. */
 export const memberRefSchema = z.object({ userId: uuidSchema, name: z.string() });
 export type MemberRef = z.infer<typeof memberRefSchema>;

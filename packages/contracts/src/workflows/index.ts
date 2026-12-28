@@ -38,6 +38,12 @@ export { creditNoteDocumentWorkflow } from './credit-note-document';
 export type { CrmDailySweepActivities } from './crm-daily-sweep';
 export { CRM_DAILY_SWEEP_SCHEDULE_ID, crmDailySweepWorkflow } from './crm-daily-sweep';
 export type {
+  DesignPaperActivities,
+  DesignPaperStepInput,
+  DesignPaperStepResult,
+} from './design-paper';
+export { designPaperWorkflow } from './design-paper';
+export type {
   CadPlanRead,
   CadPlanReadActivities,
   DesignPlanReadActivities,
@@ -66,6 +72,8 @@ export type {
   InvoiceDocumentStepResult,
   PageToPrint,
   PrintedDocument,
+  PrintKind,
+  RecordToPrint,
   RenderedDocument,
 } from './invoice-document';
 export {
@@ -109,7 +117,6 @@ export { paymentReceiptWorkflow } from './payment-receipt';
 export { platformHealthcheckWorkflow } from './platform';
 export type {
   ProposalDocumentActivities,
-  ProposalDocumentPage,
   ProposalDocumentStepInput,
   ProposalDocumentStepResult,
 } from './proposal-document';

@@ -4,7 +4,7 @@ import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { useFormat } from '@raylinea/ui';
 import { EngineerGroup, EngineerLine, lookOf } from './StudioSteelEngineerLines';
-import { faultFiguresOf } from './steel-note-line';
+import { engineerFaultSaid } from './steel-engineer-said';
 
 /**
  * The checker's marks at the head of the engineer's list: each place by
@@ -24,26 +24,18 @@ export function StudioSteelEngineerFaults({
   const said = words.steel.follow.engineer.checked;
   const { faults, sagRodM } = engineer;
   if (faults.length === 0) return null;
-  const sag = format.steelLength(sagRodM, units);
   return (
     <EngineerGroup head={said.group}>
-      {faults.map((one, i) => {
-        const { fault } = one.marks;
-        const past = fault.kind === 'span' && fault.m > sagRodM;
-        const figures = { ...faultFiguresOf(fault, format, units), sag };
-        const [fact, from] = said.fault(one.marks, figures, past);
-        return (
-          <EngineerLine
-            // A row may hold two lines of a kind: the place in the list keeps each its own.
-            // biome-ignore lint/suspicious/noArrayIndexKey: the checker's marks have no id of their own
-            key={i}
-            glyph="alert-triangle"
-            fact={fact}
-            from={from}
-            onLook={lookOf(engineer, { kind: 'rows', rows: one.rows })}
-          />
-        );
-      })}
+      {faults.map((one, i) => (
+        <EngineerLine
+          // A row may hold two lines of a kind: the place in the list keeps each its own.
+          // biome-ignore lint/suspicious/noArrayIndexKey: the checker's marks have no id of their own
+          key={i}
+          glyph="alert-triangle"
+          {...engineerFaultSaid(one, sagRodM, words, format, units)}
+          onLook={lookOf(engineer, { kind: 'rows', rows: one.rows })}
+        />
+      ))}
     </EngineerGroup>
   );
 }

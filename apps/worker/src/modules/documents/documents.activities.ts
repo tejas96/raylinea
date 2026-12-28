@@ -86,7 +86,7 @@ async function printedPage(
   put: PageToPrint['put'],
 ): Promise<PrintedDocument> {
   const page = await context.newPage();
-  // The page loads from the product's own web and api alone; anything else it asks for is refused.
+  // The page loads from the product's own web, api and file store alone; anything else is refused.
   await page.route('**/*', (route) =>
     origins.includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
   );
@@ -95,7 +95,7 @@ async function printedPage(
     throw new Error(`the print page answered ${answer.status()}`);
   }
   // Its data arrives after load: it prints once the page says every sheet is drawn, and a
-  // page whose read was refused says so at once, so it is never waited out or printed empty.
+  // page that cannot print its paper whole says so at once: never waited out, printed empty or short.
   const settled = await page.waitForSelector(
     `[${PRINT_READY_ATTRIBUTE}], [${PRINT_REFUSED_ATTRIBUTE}]`,
     { state: 'attached', timeout: PAGE_LOAD_TIMEOUT_MS },
@@ -103,7 +103,7 @@ async function printedPage(
   if (
     await settled.evaluate((root, refused) => root.hasAttribute(refused), PRINT_REFUSED_ATTRIBUTE)
   ) {
-    throw new Error('the print page refused its grant');
+    throw new Error('the print page refused: its grant does not hold, or it does not know a page');
   }
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   return await stored(context.request, pdf, put);
@@ -114,7 +114,7 @@ const STORE_PUT_TIMEOUT_MS = 30_000;
 
 /**
  * The PDF PUT to the store by the context's own request client, which runs in this process and
- * outside the page's routes — so the store's host is never an origin the page may reach. No
+ * outside the page's routes — so the page never holds the address its PDF goes to. No
  * redirect is followed: the bytes go to the signed address alone.
  */
 async function stored(

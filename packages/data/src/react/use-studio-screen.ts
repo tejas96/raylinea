@@ -64,7 +64,7 @@ import { useWiringLost } from './use-wiring-lost';
 export function useStudioScreen(
   designId: string,
   formats: FormatPack,
-  { keeper, leftAt }: StudioHeld,
+  { keeper, ...held }: StudioHeld,
 ): StudioScreen {
   const session = useSession();
   const { read, ready, opened, opening, page, editing, editable } = useStudioOpening(
@@ -82,7 +82,7 @@ export function useStudioScreen(
 
   const document = useBesideBom(history?.present ?? null);
   const made = history?.past.length ?? 0; // how many changes the design holds
-  const steps = useStepInHand(document, leftAt);
+  const steps = useStepInHand(document, held);
   const changes = useStudioChanges(
     ...([editable, latest, setHistory, queue, facts, wiringRules, opened, steps.madeIn] as const),
   );
@@ -186,9 +186,9 @@ export function useStudioScreen(
     {
       ...{ designId, formats, opened, document, latest, change, editable, site, pin, shown, facts },
       ...{ units, designFull: full, setFull, closeFull, scene: model.scene, steps, lidarAct, view },
-      ...{ history, system, toRoof: draw, asking: steelAsk !== null },
+      ...{ history, system, toRoof: draw, queue, saving, lidar, readAgain: opening.readAgain },
       ...{ sunOpen: sun.view.sunBar.view !== null, lidarOn: lidarView.on, scan: lidar.screen.scan },
-      ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting, lidar },
+      ...{ see: (to) => see(to), roofsWaiting: model.roofList.waiting, asking: steelAsk !== null },
       roofStep: () => ({ act, panel, sheet, keepLength: roof.keepLength }),
       openRoof: roofOpenerOf({ latest, roof: roof.moves, place, sheet }),
     },

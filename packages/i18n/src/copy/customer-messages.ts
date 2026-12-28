@@ -122,9 +122,9 @@ export function proposalMoneyLineWords(
   };
 }
 
-const INSTALL_DURATION = /*i18n*/ {
+const INSTALL_DURATION: MessageRef = /*i18n*/ {
   id: '{days, plural, one {# day} other {# days}}',
-} satisfies MessageRef;
+};
 
 /** How long the crew is on site, as the crew message says it: `2 days`, `1.5 days`. */
 export function installDurationWords(translate: Translator['t'], days: number): string {

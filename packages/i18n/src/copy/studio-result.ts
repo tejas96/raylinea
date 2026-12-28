@@ -28,6 +28,7 @@ const CUSTOMER = {
   title: /*i18n*/ { id: 'Your solar roof' },
   about: /*i18n*/ { id: 'about {figure}' },
   draft: /*i18n*/ { id: 'Draft. An engineer checks it before we build.' },
+  signed: /*i18n*/ { id: 'An engineer signed this design.' },
   unfit: /*i18n*/ {
     id: '{count, plural, one {The customer would see it.} other {The customer would see them.}}',
   },
@@ -99,6 +100,7 @@ export function studioResultWords(t: T) {
       /** "about 32,100", over "kWh a year": a customer reads it as what comes, not as a promise. */
       about: (figure: string): TranslatedText => t(CUSTOMER.about, { figure }),
       draft: t(CUSTOMER.draft),
+      signed: t(CUSTOMER.signed),
       /** Asked first, where panels no longer fit: under how many they are. */
       unfit: (count: number) => t(CUSTOMER.unfit, { count }),
       anyway: t(CUSTOMER.anyway),

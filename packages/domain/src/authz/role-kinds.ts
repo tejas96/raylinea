@@ -1,3 +1,4 @@
+import { holdsOutright } from './outright';
 import type { RolePreset } from './roles';
 
 /**
@@ -26,3 +27,9 @@ const KIND_OF: Record<RolePreset, RoleKind> = {
 export function roleKind(preset: RolePreset): RoleKind {
   return KIND_OF[preset];
 }
+
+/** To sign designs is a part of their own planning work: a design waits for them, not for an owner, who may sign too. */
+export const signsAsOwnWork = (roles: readonly RolePreset[]): boolean =>
+  roles.some(
+    (role) => roleKind(role) === 'plan' && holdsOutright([role], 'studio.approve_designs'),
+  );

@@ -1,5 +1,6 @@
 import type { EnergySource } from '../format/energy-source';
 import type { Freshness } from '../format/freshness';
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { FormatPack } from '../format/pack';
 import type { ProjectionAssumptions } from '../format/projection';
 import { type QualifiedAmount, qualifyMinorUnits } from '../format/qualified';
@@ -11,7 +12,6 @@ import {
   sumMinorUnits,
   wholeMajorUnits,
 } from '../money/minor-units';
-import { MONTHS_PER_YEAR } from './energy';
 import type { EmiFields, FinancialFields, MonthlyFigures } from './field-set';
 
 /**

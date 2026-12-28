@@ -26,7 +26,7 @@ import {
   CAD_PLAN_CONTENT_TYPES,
   can,
   type DesignPictureFileRole,
-  designScopeOf,
+  holdsOutright,
   leadScopeOf,
   METRES_PER_PLAN_UNIT,
 } from '@raylinea/domain';
@@ -37,6 +37,7 @@ import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
 import { FileDocumentService, FileService, FileSubjectRegistry } from '../file/file.public';
 import { refusedAct } from './internal/design-wire';
+import { SIGN } from './studio.design-read.repository';
 import {
   type NewPicture,
   type PictureFileRow,
@@ -86,8 +87,13 @@ export class StudioPictureService implements OnModuleInit {
 
   onModuleInit(): void {
     this.registry.register('design', async (tenantId, designId, person, act) => {
-      if (act === 'upload' && !can(person.roles, DESIGN)) return false;
-      const scope = (act === 'upload' ? leadScopeOf : designScopeOf)(person.roles);
+      // Who may sign the design adds the paper that an engineer from outside signed.
+      if (act !== 'upload' || holdsOutright(person.roles, SIGN)) {
+        const reader = { actorId: person.userId, roles: person.roles };
+        return this.pictures.designReadable(tenantId, designId, reader);
+      }
+      if (!can(person.roles, DESIGN)) return false;
+      const scope = leadScopeOf(person.roles);
       return this.pictures.designInScope(tenantId, designId, { userId: person.userId, scope });
     });
   }
@@ -137,7 +143,7 @@ export class StudioPictureService implements OnModuleInit {
     if (toRead === null) return null;
     const source = await this.files.confirmed(input.tenantId, toRead.sourceFileId, 'design');
     const contentType = CAD_PLAN_CONTENT_TYPES.find((type) => type === source.contentType);
-    const link = await this.documents.signedDownload(input.tenantId, source.id, Date.now());
+    const link = await this.documents.signedDownload(input.tenantId, source.id, null, Date.now());
     if (contentType === undefined || link === null) return null;
     const put = await this.documents.putAddress(this.linesOf(input), 'application/json');
     return { sourceUrl: link.url, contentType, put };
@@ -239,7 +245,7 @@ export class StudioPictureService implements OnModuleInit {
     // A picture still reading, or refused, shows none of its parts.
     if (row.state === 'ready') {
       for (const part of row.files) {
-        const link = await this.documents.signedDownload(tenantId, part.fileId, now);
+        const link = await this.documents.signedDownload(tenantId, part.fileId, null, now);
         if (link === null) throw new Error(`picture ${row.id} names a file the company lacks`);
         files.push({ page: part.page, role: part.role, box: part.box, ...link });
       }

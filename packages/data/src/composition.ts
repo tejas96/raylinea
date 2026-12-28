@@ -9,7 +9,12 @@ import { createFileRepository, type FileRepository } from './file/repository';
 import { createInvitationRepository, type InvitationRepository } from './invitation/repository';
 import { createMarketRepository, type MarketRepository } from './market/repository';
 import { createOnboardingRepository, type OnboardingRepository } from './onboarding/repository';
+import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
 import { type BomRepository, createBomRepository } from './studio/bom-repository';
+import {
+  createDesignSignRepository,
+  type DesignSignRepository,
+} from './studio/design-sign-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
 import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
@@ -40,6 +45,10 @@ export interface Repositories {
   studio: StudioRepository;
   /** What a design's BOM costs to buy, and the company's own items. */
   bom: BomRepository;
+  /** A design's BOM on paper, and the paper's files. */
+  bomPaper: BomPaperRepository;
+  /** The two signs of a design, and who is asked for them. */
+  designSign: DesignSignRepository;
   places: PlacesRepository;
 }
 
@@ -111,6 +120,8 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
 
     studio: createStudioRepository(api),
     bom: createBomRepository(api),
+    bomPaper: createBomPaperRepository(api),
+    designSign: createDesignSignRepository(api),
     places: createPlacesRepository(api),
   };
 }

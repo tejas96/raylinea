@@ -1,13 +1,17 @@
 /**
- * Whether a design is structurally signed off. The product never decides
+ * Whether a sign of a design stands. The product never decides
  * adequacy: it reads the decisions people recorded and says whether one of them approved the
  * design that exists now. Decided by comparison, never stored as a flag — the rule `freshnessOf`
  * applies to a design pin — so an edit un-approves and an undo to the reviewed version does not.
  */
 
-/** The two decisions a sign-off holder records; the log is append-only. */
-export const SIGN_OFF_DECISIONS = ['approved', 'returned'] as const;
+/** What a sign-off holder records; the log is append-only, so an approval is taken back by a line of its own. */
+export const SIGN_OFF_DECISIONS = ['approved', 'returned', 'taken_back'] as const;
 export type SignOffDecision = (typeof SIGN_OFF_DECISIONS)[number];
+
+/** Where a sign stands: no line in the log, its newest line, or an approval of a design that is no more. */
+export const SIGN_OFF_STATES = ['awaiting', ...SIGN_OFF_DECISIONS, 'outdated'] as const;
+export type SignOffStateKind = (typeof SIGN_OFF_STATES)[number];
 
 /** One recorded decision: what was decided, by whom, when, on which version of the design. */
 export interface SignOffRecord {
@@ -16,7 +20,7 @@ export interface SignOffRecord {
   readonly decidedBy: string;
   /** Epoch milliseconds. */
   readonly decidedAt: number;
-  /** The design fingerprint reviewed — the string `InputPins.design` pins. */
+  /** What was reviewed, as one text (`signedText`); empty where the line is no approval. */
   readonly designVersion: string;
 }
 
@@ -25,7 +29,7 @@ type SignOffState = {
   readonly readAgainst: string;
 } & (
   | { readonly kind: 'awaiting' }
-  | { readonly kind: 'approved' | 'outdated' | 'returned'; readonly decision: SignOffRecord }
+  | { readonly kind: SignOffDecision | 'outdated'; readonly decision: SignOffRecord }
 );
 
 declare const SIGN_OFF: unique symbol;
@@ -42,8 +46,8 @@ function minted(state: SignOffState): SignOff {
 
 /**
  * The design's sign-off as the log stands. The latest instant decides, and the answer never
- * depends on the order the log was read in: when decisions share that instant, a return outranks
- * an approval, and an approval counts only if every approval there describes the design. A
+ * depends on the order the log was read in: when decisions share that instant, a return outranks one taken
+ * back, that one an approval, and an approval counts only if every approval there describes the design. A
  * decision with no readable time cannot be placed, so it is read as the latest and never approves.
  * An approval counts only while it names its approver and the version it reviewed is the one that
  * exists now; otherwise it no longer describes the design.
@@ -56,9 +60,9 @@ export function signOffOf(log: readonly SignOffRecord[], currentVersion: string)
   const latest = log.filter((entry) => instantOf(entry) === latestAt);
   const [first] = latest;
   if (first === undefined) return minted({ kind: 'awaiting', readAgainst: currentVersion });
-  const giveBack = latest.find((entry) => entry.decision === 'returned');
-  if (giveBack !== undefined) {
-    return minted({ kind: 'returned', decision: giveBack, readAgainst: currentVersion });
+  for (const kind of ['returned', 'taken_back'] as const) {
+    const decision = latest.find((entry) => entry.decision === kind);
+    if (decision !== undefined) return minted({ kind, decision, readAgainst: currentVersion });
   }
   const lapsed = latest.find((approval) => !approvesVersion(approval, currentVersion));
   return lapsed === undefined

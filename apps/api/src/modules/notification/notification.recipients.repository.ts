@@ -13,8 +13,8 @@ import type { NoticeRecipient } from './notification.writes.repository';
 
 /**
  * The people a notice's subject names, for the recipient rules to read: its owner, its
- * assignee where that is someone else, and the act it waits on for the capability holders. A rule
- * whose fact is `null` matches nobody.
+ * assignee where that is someone else, or the one person the act names, and the act it waits on for the
+ * capability holders. A rule whose fact is `null` matches nobody.
  */
 export interface NoticeSubjectPeople {
   readonly ownerUserId: string | null;

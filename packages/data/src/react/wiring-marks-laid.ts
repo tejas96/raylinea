@@ -73,7 +73,8 @@ const isRound = (said: WiringMarkSaid): boolean =>
   said.of === 'dot' ||
   (said.of === 'box' && said.number && said.boxes.length === 1);
 /** One that a person must find: it is laid over what it meets. */
-const mustShow = ({ said }: WiringMark): boolean => said.of === 'dot' || said.of === 'no';
+const MUST_SHOW: ReadonlySet<WiringMark['said']['of']> = new Set(['dot', 'no', 'pin']);
+const mustShow = ({ said }: WiringMark): boolean => MUST_SHOW.has(said.of);
 
 const boxAt = ({ x, y }: ScreenPoint, w: number, h: number): ScreenBox => ({
   ...{ x: Math.round(x - w / 2), y: Math.round(y - h / 2) },

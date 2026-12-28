@@ -62,6 +62,8 @@ export const wiringMarkSay =
         return marks.sun(said.hours);
       case 'no':
         return place.no(said.why);
+      case 'pin':
+        return said.name;
       case 'shade':
         return words.shade.tag;
       case 'part':
@@ -72,6 +74,7 @@ export const wiringMarkSay =
 
 const GLYPHS: Partial<Record<WiringMarkSaid['of'], ShellGlyphName>> = {
   ...{ free: 'unplug', box: 'inverter', sun: 'sun', no: 'alert-triangle', pit: 'bolt' },
+  pin: 'pin',
   part: 'gauge',
 };
 

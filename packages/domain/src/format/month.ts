@@ -7,6 +7,8 @@ import { localInstant } from './zone';
  */
 export type Month = string;
 
+export const MONTHS_PER_YEAR = 12;
+
 /** `YYYY-MM`: how much of a company day names its month. */
 const MONTH_TEXT = 'YYYY-MM'.length;
 
@@ -18,9 +20,9 @@ export function monthOf(day: CalendarDate): Month {
 /** The month `by` months from `month`: January's one before is the December before it. */
 export function monthShifted(month: Month, by: number): Month {
   const [year = 0, number = 1] = month.split('-').map(Number);
-  const index = year * 12 + (number - 1) + by;
-  const shiftedYear = Math.floor(index / 12);
-  return `${String(shiftedYear).padStart(4, '0')}-${String((index % 12) + 1).padStart(2, '0')}`;
+  const index = year * MONTHS_PER_YEAR + (number - 1) + by;
+  const shiftedYear = Math.floor(index / MONTHS_PER_YEAR);
+  return `${String(shiftedYear).padStart(4, '0')}-${String((index % MONTHS_PER_YEAR) + 1).padStart(2, '0')}`;
 }
 
 /** The month's first day — how a month-keyed row (a target, a summary's claim) is keyed. */

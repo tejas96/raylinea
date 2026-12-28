@@ -1,6 +1,8 @@
 /** The design studio's view models (block 9): one per screen. */
 
+export type * from './approval-view';
 export type * from './bom-money-view';
+export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type { LidarCut, LidarMesh, LidarScanCard, LidarScreen, LidarSheet } from './lidar-view';
@@ -60,6 +62,7 @@ export type {
   RoofSunDrawn,
   SunMoves,
 } from './panels-sun-view';
+export type * from './result-note-view';
 export type * from './result-screen-view';
 export { roadCameraOnDesign, useRoadSight } from './road-frame';
 export type { RoadDraw, RoadLook, RoadPhotoFound, RoadScreen } from './road-screen-view';
@@ -144,9 +147,11 @@ export type { PictureFile } from './use-own-picture';
 export type { PassingMessage } from './use-passing-message';
 export { usePassingMessage } from './use-passing-message';
 export { useRepeatPress } from './use-press-timing';
+export { usePrintablePaper } from './use-printable-paper';
 export type { SiteSaveFailure } from './use-roofs-off-site';
 export { useSavedFlash } from './use-saved-flash';
 export { useSceneDetail } from './use-scene-detail';
+export { type SignedPaper, useSignedPaper, useSignedPaperLink } from './use-signed-paper';
 export type { SiteDetailsScreen, SiteDetailsShown } from './use-site-details-screen';
 export { useSiteDetailsScreen } from './use-site-details-screen';
 export {

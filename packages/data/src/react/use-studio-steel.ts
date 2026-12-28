@@ -8,7 +8,6 @@ import {
   type RoofScene,
   type StepInHand,
   type StudioDocument,
-  type StudioView,
   showsSteel,
 } from '@raylinea/domain';
 import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
@@ -57,8 +56,6 @@ export function useStudioSteel(input: {
   readonly pin: Coordinate | null;
   readonly opened: DesignDetail | null;
   readonly steps: StepsInHand;
-  readonly view: StudioView;
-  readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
   /** Into the Panels step with that panel row picked; the way back leads here again. */
   readonly toRow: (row: string) => void;
@@ -66,6 +63,8 @@ export function useStudioSteel(input: {
   readonly toRod: () => void;
   /** What the customer sees is open. */
   readonly customer: boolean;
+  /** Of the Result step: a person who may sign has the engineer's list there; `marks`: over the steel too. */
+  readonly signing: { readonly lists: boolean; readonly marks: boolean };
   /** What the Panels step's layout stands on, for the card's turned count (`R19`). */
   readonly ground: PanelGround | null;
 }): {
@@ -129,6 +128,7 @@ export function useStudioSteel(input: {
   });
   const around = useSteelAround({
     ...{ here, editable, site, own: steel.own, foot: steel.screen.foot, moves: steel.screen.moves },
+    signing: input.signing.lists,
     ...{ document: input.document, asking: input.asking, latest: input.latest },
     system: input.system,
     ...{ formats: input.formats, scene: input.scene, facts: input.facts },
@@ -155,7 +155,8 @@ export function useStudioSteel(input: {
       toCheck: steel.screen.toCheck + around.screen.follow.count,
     };
   }, [steel.screen, moves, weather.screen, around.screen]);
-  const marked = useSteelMarked(screen, steel.own.answer, steel.drawn.made);
+  const listOpen = around.screen.engineer !== null && (here || input.signing.marks);
+  const marked = useSteelMarked(screen, listOpen, steel.own.answer, steel.drawn.made);
   const drawn = useMemo(
     () => ({ ...steel.drawn, weather: weather.drawn, lit: around.lit, marked }),
     [steel.drawn, weather.drawn, around.lit, marked],
@@ -192,10 +193,11 @@ function stormOf(
  */
 function useSteelMarked(
   screen: SteelScreen,
+  /** The engineer's list stands open, here or before a sign. */
+  listOpen: boolean,
   answer: SteelAnswer | null,
   made: SteelDrawn['made'],
 ): SteelMarkedDrawn {
-  const listOpen = screen.engineer !== null;
   const stuckShown = screen.held?.kind === 'roofs' && screen.roofs.feet?.stuck != null;
   const ribsOpen = screen.roofs.ribs !== null;
   const own = answer !== null && made === answer.made ? answer : null;

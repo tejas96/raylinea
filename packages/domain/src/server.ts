@@ -79,6 +79,15 @@ export {
   timelineFromTemplate,
 } from './proposals/template-fill';
 export { versionDiff } from './proposals/version-diff';
+export { type DrawnDesign, drawnOf, drawnText } from './studio/design-drawn';
+export { designJobOf } from './studio/design-job';
+export {
+  designChanges,
+  type SignedDesign,
+  type SignedSite,
+  signedOf,
+  signedText,
+} from './studio/design-sign';
 export { subsidyAmount } from './subsidy/amount';
 export { inclusiveTaxBreakdown, taxBreakdown } from './tax/breakdown';
 export { creditNoteNumber, fiscalYearOf, invoiceNumber } from './tax/fiscal-year';

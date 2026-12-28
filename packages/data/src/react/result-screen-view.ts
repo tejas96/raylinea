@@ -1,12 +1,14 @@
-import type { BomLeft, BomOwn, CountedStep, StepInHand } from '@raylinea/domain';
+import type { BomOwn, StepInHand } from '@raylinea/domain';
+import type { ApprovalScreen } from './approval-view';
 import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-view';
+import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
+import type { ResultNote } from './result-note-view';
 import type { SideSaving } from './studio-save-queue';
-import type { FaultShown } from './wiring-parts-shown';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
- * sees of it, and the BOM. It counts what the steps before made; what a person changes of the BOM is saved
+ * sees of it, the BOM, and the two signs. It counts what the steps before made; what a person changes of the BOM is saved
  * with the design.
  */
 
@@ -26,32 +28,6 @@ export interface DesignSize {
   readonly year: YearSaid;
 }
 
-/** What a person must know of a step before they trust the count. */
-export type ResultNote =
-  /** Panels that no longer fit where they stand: they are counted all the same. */
-  | { readonly kind: 'unfit'; readonly step: 'panels'; readonly count: number }
-  /** Rows held in a way their roof does not take: put right in the Structure step, where the roof takes a frame at all. */
-  | { readonly kind: 'hold'; readonly step: 'structure'; readonly count: number }
-  /** What the Structure step's own dot counts: faults, and what nobody has said yet. */
-  | { readonly kind: 'to_check'; readonly step: 'structure'; readonly count: number }
-  /** The Wiring step holds its way on for these. */
-  | { readonly kind: 'faults'; readonly step: 'wiring'; readonly count: number }
-  /** The warnings of the site that a person went past in the Wiring step: over the load, the meter, the phases. */
-  | {
-      readonly kind: 'site';
-      readonly step: 'wiring';
-      readonly faults: readonly [FaultShown, ...FaultShown[]];
-    }
-  | { readonly kind: 'failed'; readonly step: CountedStep; readonly retry: () => void }
-  /** `also`: neither of the two is done, said in one line. */
-  | { readonly kind: 'not_done'; readonly step: CountedStep; readonly also?: CountedStep }
-  /** No line comes to the house: the year's kWh is what the panels can make, not what it uses. */
-  | { readonly kind: 'no_meter'; readonly step: 'wiring' }
-  /** Panels on no string. */
-  | { readonly kind: 'free'; readonly step: 'wiring'; readonly count: number }
-  /** What the step holds and no line of the BOM counts. */
-  | { readonly kind: 'left'; readonly step: CountedStep; readonly left: readonly BomLeft[] };
-
 export interface BomShown extends BomHeld {
   /** A change since is still counted. */
   readonly coming: boolean;
@@ -59,10 +35,11 @@ export interface BomShown extends BomHeld {
   /** What it costs to buy; `null` for a person without the right to money. */
   readonly money: BomMoney | null;
   readonly items: BomItems;
+  readonly papers: BomPapers;
 }
 
-/** What a person does in the BOM's window: to the list, to its rates, and to what every new design has. */
-export interface BomActs extends Omit<BomMoves, 'add'>, BomRateMoves {
+/** What a person does in the BOM's window: to the list, to its rates and its papers, and to what every new design has. */
+export interface BomActs extends Omit<BomMoves, 'add'>, BomRateMoves, BomPaperMoves {
   /** A new item; `priced`: with its rate, `every`: every new design has it too. */
   readonly add: (
     item: Omit<BomOwn, 'id'>,
@@ -97,10 +74,12 @@ export interface ResultScreen {
   readonly note: ResultNote | null;
   /** The BOM stands open; `null`: it is closed. */
   readonly list: BomShown | null;
+  /** The two signs of the design, and their window. */
+  readonly approval: ApprovalScreen;
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
   readonly bomActs: BomActs;
-  /** The BOM, or what the customer sees, holds the foot. */
+  /** The BOM, the signs, or what the customer sees, holds the foot. */
   readonly footOpen: boolean;
   /** A rate, or an item for new designs, is not saved yet; or it waits for its card to close. */
   readonly unsent: boolean;

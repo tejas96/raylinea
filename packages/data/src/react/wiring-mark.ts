@@ -43,6 +43,8 @@ export type WiringMarkSaid =
   | { readonly of: 'part' }
   /** Over the first panel in shade, while the card about them stands. */
   | { readonly of: 'shade' }
+  /** The thing that a note of the signs is about, by its name. */
+  | { readonly of: 'pin'; readonly name: string }
   | { readonly of: 'no'; readonly why: NonNullable<WiringDrawn['no']>['why'] };
 
 export interface WiringMark {

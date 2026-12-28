@@ -41,7 +41,9 @@ import { projectsContract } from './projects/projects';
 import { proposalsContract } from './proposals/proposals';
 import { savedPartsContract } from './proposals/saved-parts';
 import { searchContract } from './search';
+import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
+import { designSignContract } from './studio/design-sign';
 import { steelFramesContract } from './studio/steel-frames';
 import { placesContract, studioContract } from './studio/studio';
 import { tenantContract } from './tenant';
@@ -148,8 +150,11 @@ export * from './proposals/vocabulary';
 // Global search: leads, customers, people and catalog items in one read.
 export * from './search';
 export * from './session';
+export * from './studio/bom-paper';
 export * from './studio/bom-rates';
 export * from './studio/design';
+export * from './studio/design-sign';
+export * from './studio/design-version';
 export * from './studio/document';
 export * from './studio/objects';
 export * from './studio/picture';
@@ -259,10 +264,12 @@ const proposalRouters = c.router(
 
 /**
  * The design studio: a lead's designs and their site, the search that finds a site's place,
- * and the company's own steel frames.
+ * the company's own steel frames, and what a BOM costs and says on paper.
  */
 const studioRouters = c.router(
   {
+    bomPaper: bomPaperContract,
+    designSign: designSignContract,
     bomRates: bomRatesContract,
     places: placesContract,
     steelFrames: steelFramesContract,

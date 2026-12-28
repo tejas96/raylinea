@@ -17,13 +17,13 @@ import {
   amountSchema,
   currencyCodeSchema,
   extensibleEnum,
+  fileDownloadSchema,
   paginated,
   paginationQuerySchema,
   uuidSchema,
 } from './common';
 import { packLabelSchema } from './document-content';
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from './error';
-import { fileDownloadSchema } from './file';
 import { limitSchema } from './pricing';
 
 const c = initContract();

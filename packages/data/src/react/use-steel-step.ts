@@ -13,7 +13,6 @@ import {
   type SteelTiedWhy,
   type StepInHand,
   type StudioDocument,
-  type StudioView,
   steelAskStartsOf,
   steelStepAfter,
 } from '@raylinea/domain';
@@ -84,8 +83,6 @@ export interface SteelInput {
   readonly latitude: number;
   /** The roofs as the 3D draws them: a walkway stands on their floors. */
   readonly scene: RoofScene;
-  readonly view: StudioView;
-  readonly see: (view: StudioView) => void;
   readonly toStep: (step: StepInHand) => boolean;
   readonly toRow: (row: string) => void;
   readonly toRod: () => void;
@@ -159,11 +156,6 @@ export function useSteelStep(input: SteelInput): {
   const now = steelNowOf(steels, cardShown);
   const making = useSettled(now.waiting || null, MAKING_SAID_MS) === true;
 
-  // Into the step, the view is 3D: the steel has no other.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only as the step is taken in hand
-  useEffect(() => {
-    if (here && input.view === 'top') input.see('3d');
-  }, [here]);
   // An Undo or a Redo ends legs being placed or a leg taken out; a picked part and its sheets stay.
   useDesignWalked(input.latest, document, () => dispatch({ type: 'walked' }));
 

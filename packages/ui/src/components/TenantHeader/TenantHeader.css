@@ -1,0 +1,69 @@
+/* TenantMark — the lockup that says WHOSE Raylinea this is.
+
+   IDENTITY, NEVER THEME. The rule lets a tenant configure a logo and a brand colour and forbids
+   restyling the OPERATOR application per tenant. The fallback monogram is what keeps that
+   honest: it fills with --tenant-mark where a surface sets it, and with the neutral fallback
+   below where none does, so the operator chrome is identical for every tenant. A monogram is a
+   fill WITH LETTERS ON IT: a surface that sets the token checks the contrast first.
+
+   `--hg-tenant-mark-*` are per-instance numbers set from the `size`/`radius` props. */
+
+.hg-tenant-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.hg-tenant-mark-logo {
+  display: block;
+  flex-shrink: 0;
+  height: var(--hg-tenant-mark-size);
+  width: auto;
+  max-width: var(--hg-tenant-mark-logo-max);
+  object-fit: contain;
+}
+
+.hg-tenant-mark-node {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hg-tenant-mark-monogram {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--hg-tenant-mark-size);
+  height: var(--hg-tenant-mark-size);
+  border-radius: var(--hg-tenant-mark-radius);
+  background: var(--tenant-mark, var(--neutral-bg));
+  color: var(--tenant-mark-on, var(--neutral-text));
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--hg-tenant-mark-type);
+  letter-spacing: var(--tr-h2);
+}
+
+.hg-tenant-mark-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hg-tenant-mark-name {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-h2);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hg-tenant-mark-meta {
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  color: var(--text-tertiary);
+}

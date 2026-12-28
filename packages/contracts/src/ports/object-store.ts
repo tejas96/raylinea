@@ -34,6 +34,8 @@ export interface DownloadLinkRequest {
   readonly key: string;
   /** Forced onto the response whatever type the bytes were uploaded with. */
   readonly contentType: FileContentType;
+  /** What the file is saved as, its ending included, already safe on any device. */
+  readonly fileName: string;
   readonly expiresInSeconds: number;
 }
 

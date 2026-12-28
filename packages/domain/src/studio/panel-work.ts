@@ -1,4 +1,5 @@
 import type { Coordinate } from '../format/areas';
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { PanelMarketFacts } from '../format/panel-facts';
 import type { StudioDocument } from './document';
 import { objectShadeOf } from './objects-shade';
@@ -118,6 +119,8 @@ export interface PlacedRowSun {
   readonly shares: Float32Array;
   /** What each panel makes of one in full sun on the best plane: its shade and its tilt together. */
   readonly worths: Float32Array;
+  /** Its panels' worths in each month's own sun, added up, January first. */
+  readonly months: Float32Array;
 }
 
 /** The sun of every placed row, those of a roof that is gone or holds none left out. */
@@ -140,12 +143,17 @@ export function placedSunsOf(
     const cells = on.lay.across * on.lay.tiers * on.lay.sides.length;
     const shares = new Float32Array(cells);
     const worths = new Float32Array(cells);
+    const months = new Float32Array(MONTHS_PER_YEAR);
     for (const panel of suns[i]?.panels ?? []) {
+      const plane = suns[i]?.planeShares[cellPlace(on.lay, panel.cell).side] ?? 1;
       const share = sunWithRows(panel);
       shares[panel.cell] = share;
-      worths[panel.cell] = share * (suns[i]?.planeShares[cellPlace(on.lay, panel.cell).side] ?? 1);
+      worths[panel.cell] = share * plane;
+      panel.months.forEach((kept, month) => {
+        months[month] = (months[month] ?? 0) + kept * plane;
+      });
     }
-    return { row: id, shares, worths };
+    return { row: id, shares, worths, months };
   });
 }
 

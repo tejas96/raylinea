@@ -9,9 +9,12 @@ import { StudioBomAdd } from './StudioBomAdd';
 import { StudioBomCard } from './StudioBomCard';
 import { BomBosRow, BomGroupList, BomGroupRows } from './StudioBomGroup';
 import { BomFirstRates, BomMoneyFacts, BomMoneyFoot } from './StudioBomMoney';
+import { BomFootActs } from './StudioBomPapers';
+import { StudioBomPrint } from './StudioBomPrint';
 import { BomToolsAt } from './StudioBomTools';
 import type { FootUndo } from './StudioFootUndo';
 import { ResultBomNote } from './StudioResultNote';
+import { StudioResultTabs } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
 
 interface ListFacts {
@@ -131,8 +134,8 @@ function ByHand({
   );
 }
 
-/** Under the list: what it costs to buy, or how many items it has. */
-function Foot({
+/** What the list costs to buy, or how many items it has. */
+function Sums({
   list: { bom, coming, money, notes },
   words,
 }: Pick<ListFacts, 'list'> & { words: StudioCanvasWords }) {
@@ -149,11 +152,12 @@ function Foot({
 /**
  * The BOM: everything to buy for the design, counted from what the steps before worked out, with what a
  * person changed on top. What it leaves out stands over it. It covers the house, so the camera keeps its view
- * under it. An open line, or a new item, stands over the list: beside it on a laptop, on all of it on a phone.
+ * under it. An open line, a new item, or what is to be printed stands over the list: beside it on a laptop, on all
+ * of it on a phone.
  */
 export function StudioBomWindow({
   list,
-  moves,
+  result,
   acts,
   tools,
   words,
@@ -162,7 +166,7 @@ export function StudioBomWindow({
   footRef,
 }: {
   list: BomShown;
-  moves: ResultScreen['moves'];
+  result: Pick<ResultScreen, 'moves' | 'approval'>;
   acts: BomActs;
   tools: FootUndo | null;
   words: StudioCanvasWords;
@@ -171,9 +175,10 @@ export function StudioBomWindow({
   footRef: Ref<HTMLElement> | null;
 }) {
   const say = useBomFigures();
-  const { bom, counting, notes, card, adding, money } = list;
+  const { moves } = result;
+  const { bom, counting, notes, card, adding, printing, money } = list;
   const { bom: own } = words;
-  const over = card !== null || adding !== null;
+  const over = card !== null || adding !== null || printing !== null;
   const body = useOpenInSight(card?.line.key);
   const facts = { list, words, say, moves, acts, tools };
   return (
@@ -185,7 +190,10 @@ export function StudioBomWindow({
     >
       <div className="hg-bom-page" inert={(over && phone) || counting}>
         <div className="hg-panels-head hg-bom-head">
-          <h2 tabIndex={-1}>{own.title}</h2>
+          <h2 tabIndex={-1} className="hg-spoken-only">
+            {own.title}
+          </h2>
+          <StudioResultTabs at="bom" {...{ words, result }} />
           {bom === null ? null : (
             <>
               <ByHand {...{ list, bom, words: own, acts }} />
@@ -212,11 +220,17 @@ export function StudioBomWindow({
             <BomGroups {...{ list, bom, say, phone, words: own, acts }} />
           )}
         </div>
-        <Foot {...{ list, words }} />
+        <div className="hg-bom-end">
+          <Sums {...{ list, words }} />
+          <BomFootActs {...{ list, acts, words, units }} />
+        </div>
       </div>
       {card === null ? null : <StudioBomCard key={card.line.key} {...facts} card={card} />}
       {adding === null || bom === null ? null : (
         <StudioBomAdd key={adding} {...facts} bom={bom} group={adding} />
+      )}
+      {printing === null ? null : (
+        <StudioBomPrint {...facts} {...{ units }} names={result.approval.names} choice={printing} />
       )}
     </section>
   );

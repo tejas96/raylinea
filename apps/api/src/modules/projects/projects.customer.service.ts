@@ -22,6 +22,7 @@ import {
 import { minorUnitsToDecimal, receiptNumberOf } from '@raylinea/domain/server';
 import { createTranslator, type Translator } from '@raylinea/i18n';
 import type { z } from 'zod';
+import { fileNames } from '../../common/file-names';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsCollectionsService, SettingsService } from '../settings/settings.public';
 import { duePartOf, moneyFormatOf, type StoodPart, stoodPartsOf } from './internal/money';
@@ -134,14 +135,17 @@ export class ProjectsCustomerService {
   ): Promise<FileDownload | null> {
     const facts = await this.projects.facts(tenantId, leadId);
     if (facts === null) return null;
-    const receipts = new Set(facts.receiptFiles.values());
-    const listed =
-      receipts.has(fileId) ||
-      (facts.stage === 'handed_over' &&
-        (await this.projects.documents(tenantId, facts.projectId)).some(
-          (one) => one.fileId === fileId,
-        ));
-    return listed ? this.documents.signedDownload(tenantId, fileId, now) : null;
+    const receipt = facts.entries.find(({ id }) => facts.receiptFiles.get(id) === fileId);
+    if (receipt !== undefined) {
+      const name = (await fileNames()).receipt(receiptNumberOf(receipt.receiptNumber ?? 0));
+      return this.documents.signedDownload(tenantId, fileId, name, now);
+    }
+    if (facts.stage !== 'handed_over') return null;
+    const documents = await this.projects.documents(tenantId, facts.projectId);
+    const listed = documents.find((one) => one.fileId === fileId);
+    return listed === undefined
+      ? null
+      : this.documents.signedDownload(tenantId, fileId, listed.name, now);
   }
 }
 

@@ -77,8 +77,13 @@ export function footRoomKey(studio: StudioScreen, holder: FootHolder): string | 
   if (studio.panels.besideOpen || listed) return `${holder}:beside`;
   // The cards of the Wiring step differ in height, and each one frames the house over itself.
   const { foot } = studio.wiring;
-  const { customer } = studio.result;
+  const { customer, approval } = studio.result;
   if (customer.stands !== null) return `${holder}:customer:${customer.stands}`;
+  // On a phone the window of the signs steps back for a line's place, and for a tap on the house.
+  const { shown } = approval;
+  if (shown !== null) {
+    return `${holder}:approval:${shown.page}:${shown.at !== null || shown.picking}`;
+  }
   if (studio.step === 'wiring' && foot !== null) return `${holder}:${foot.kind}`;
   return card === null ? holder : `${holder}:${card}`;
 }

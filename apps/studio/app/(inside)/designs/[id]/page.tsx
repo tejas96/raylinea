@@ -16,17 +16,25 @@ export const viewport: Viewport = {
 
 /**
  * Route entry for /designs/<id> — routing only: one design's own page;
- * `?from=proposals` when the Proposals page opened it, so its way back returns there.
+ * `?from=proposals` when the Proposals page opened it, so its way back returns there; `?step=result`
+ * from a notice of its signs, which opens it there.
  */
 export default async function DesignPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ from?: string }>;
+  searchParams: Promise<{ from?: string; step?: string }>;
 }) {
   const { id } = await params;
-  const { from } = await searchParams;
+  const { from, step } = await searchParams;
   // A second design keeps this page mounted with new params: keyed by the id, it starts afresh.
-  return <DesignScreen key={id} designId={id} fromProposals={from === FROM_PROPOSALS} />;
+  return (
+    <DesignScreen
+      key={id}
+      designId={id}
+      fromProposals={from === FROM_PROPOSALS}
+      asked={step ?? null}
+    />
+  );
 }

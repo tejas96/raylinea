@@ -1,6 +1,6 @@
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { createHeadersSchema, extensibleEnum } from '../common';
+import { createHeadersSchema, extensibleEnum, madeFileSchema } from '../common';
 import { leadParamsSchema } from '../crm/leads';
 import { capturedAtSchema } from '../crm/schemas';
 import {
@@ -9,7 +9,6 @@ import {
   IDEMPOTENCY_KEY_REUSED,
   unauthenticatedEnvelope,
 } from '../error';
-import { fileDownloadSchema } from '../file';
 import {
   editProposalSchema,
   fillEnergySchema,
@@ -182,7 +181,7 @@ export const proposalsContract = c.router({
     summary:
       'A version’s PDF: made on first ask, then kept; null while it is made — reading it never pauses for billing',
     responses: {
-      200: z.object({ download: fileDownloadSchema.nullable() }),
+      200: madeFileSchema,
       401: unauthenticatedEnvelope,
       404: notFound,
     },

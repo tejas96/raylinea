@@ -1,6 +1,19 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { file, type TenantPool, type TenantScopedDb, uuidv7 } from '@raylinea/db';
-import type { FileContentType, StorageProvider, SubjectKind } from '@raylinea/domain';
+import {
+  designSign,
+  file,
+  leadFile,
+  projectFile,
+  type TenantPool,
+  type TenantScopedDb,
+  uuidv7,
+} from '@raylinea/db';
+import type {
+  DesignSignKind,
+  FileContentType,
+  StorageProvider,
+  SubjectKind,
+} from '@raylinea/domain';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
@@ -100,6 +113,44 @@ export class FileRepository {
         .where(and(eq(file.tenantId, tenantId), eq(file.id, id)))
         .limit(1);
       return row ?? null;
+    });
+  }
+
+  /** The sign of the design that this file is the signed paper of; `null` while no sign names it. */
+  async signOfPaper(
+    tenantId: string,
+    designId: string,
+    id: string,
+  ): Promise<DesignSignKind | null> {
+    return this.db.withTenantTransaction(tenantId, async (tx) => {
+      const [signed] = await tx
+        .select({ kind: designSign.kind })
+        .from(designSign)
+        .where(
+          and(
+            eq(designSign.tenantId, tenantId),
+            eq(designSign.designId, designId),
+            eq(designSign.paperFileId, id),
+          ),
+        )
+        .limit(1);
+      return signed?.kind ?? null;
+    });
+  }
+
+  /** What a person called the file on the lead or the project that lists it; `null` where nothing does. */
+  async typedNameOf(tenantId: string, id: string): Promise<string | null> {
+    return this.db.withTenantTransaction(tenantId, async (tx) => {
+      const [onLead] = await tx
+        .select({ name: leadFile.name })
+        .from(leadFile)
+        .where(and(eq(leadFile.tenantId, tenantId), eq(leadFile.fileId, id)));
+      if (onLead !== undefined) return onLead.name;
+      const [onProject] = await tx
+        .select({ name: projectFile.name })
+        .from(projectFile)
+        .where(and(eq(projectFile.tenantId, tenantId), eq(projectFile.fileId, id)));
+      return onProject?.name ?? null;
     });
   }
 
