@@ -54,6 +54,9 @@ export const queryKeys = {
     /** A design's sky picture, or the straight-down photo in its place. */
     skyPicture: (tenantId: string, designId: string, straightDown: boolean) =>
       ['studio', tenantId, 'design', designId, 'sky-picture', straightDown] as const,
+    /** The two signs of a design: a sign's answer replaces them. */
+    signs: (tenantId: string, designId: string) =>
+      ['studio', tenantId, 'design', designId, 'signs'] as const,
     /** The company's own items of the BOM. */
     bomItems: (tenantId: string) => ['studio', tenantId, 'bom-items'] as const,
     placeSuggestions: (tenantId: string, query: string) =>

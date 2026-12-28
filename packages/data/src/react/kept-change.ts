@@ -20,6 +20,8 @@ export interface StudioHeld {
   readonly keeper: KeptFor;
   /** The step a person last left this design in for its Site details, and opens it on again; `null`: none is held. */
   readonly leftAt: StepInHand | null;
+  /** The step the page's address asks for; `null`: it names none. */
+  readonly asked: string | null;
 }
 
 /** The save that did not go, and the design it was for. */

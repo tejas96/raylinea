@@ -43,6 +43,7 @@ import { savedPartsContract } from './proposals/saved-parts';
 import { searchContract } from './search';
 import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
+import { designSignContract } from './studio/design-sign';
 import { steelFramesContract } from './studio/steel-frames';
 import { placesContract, studioContract } from './studio/studio';
 import { tenantContract } from './tenant';
@@ -152,6 +153,7 @@ export * from './session';
 export * from './studio/bom-paper';
 export * from './studio/bom-rates';
 export * from './studio/design';
+export * from './studio/design-sign';
 export * from './studio/design-version';
 export * from './studio/document';
 export * from './studio/objects';
@@ -267,6 +269,7 @@ const proposalRouters = c.router(
 const studioRouters = c.router(
   {
     bomPaper: bomPaperContract,
+    designSign: designSignContract,
     bomRates: bomRatesContract,
     places: placesContract,
     steelFrames: steelFramesContract,

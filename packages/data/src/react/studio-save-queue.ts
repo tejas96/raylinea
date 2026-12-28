@@ -76,6 +76,11 @@ export class StudioSaveQueue {
     return !this.stopped && version === this.version;
   }
 
+  /** Whether something read at this version is of a design before the last save of this opening. */
+  isPast(version: number): boolean {
+    return version < this.version;
+  }
+
   /** Whether a change still waits to be saved. */
   get unsaved(): boolean {
     return !this.stopped && (this.waiting !== null || this.out !== null);

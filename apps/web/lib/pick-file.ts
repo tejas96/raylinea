@@ -6,7 +6,7 @@ import type {
   PickedFile,
   ProjectScreen,
 } from '@raylinea/data/react';
-import { FILE_SUBJECT_RULES } from '@raylinea/domain';
+import { FILE_SUBJECT_RULES, PAPER_CONTENT_TYPES } from '@raylinea/domain';
 
 /** A photo's longest side once shrunk: readable, and light on a slow network. */
 const PHOTO_SIDE_PX = 2048;
@@ -30,6 +30,11 @@ export function pickProjectFile(screen: ProjectScreen, place: FilePlace): void {
     },
     FILE_SUBJECT_RULES.project.contentTypes,
   );
+}
+
+/** The paper that an engineer from outside signed: a PDF, or a photo of it. */
+export function pickSignedPaper(target: FilePickTarget): void {
+  pickFile(target, PAPER_CONTENT_TYPES);
 }
 
 /** A receipt photo: the browser's chooser for images, shrunk, with a local preview. */

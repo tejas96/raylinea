@@ -56,8 +56,14 @@ function Readers({
 export function StudioBomPrint({
   choice,
   units,
+  names,
   ...facts
-}: OverListFacts & Pick<PaperFacts, 'units'> & { choice: PaperChoice }) {
+}: OverListFacts &
+  Pick<PaperFacts, 'units'> & {
+    choice: PaperChoice;
+    /** Each paper says who signed, or for which version where the design changed since; `null`: not known yet. */
+    names: boolean | null;
+  }) {
   const { list, words, acts } = facts;
   const { bom } = words;
   const { papers: said } = bom;
@@ -129,7 +135,9 @@ export function StudioBomPrint({
       </div>
       <div className="hg-bom-card-foot hg-bom-paper-foot">
         <PaperSaid out={out} words={words} onAgain={(ask) => acts.takePaper(ask, hands(ask.use))} />
-        {out.kind === 'idle' ? <p>{said.notSigned}</p> : null}
+        {out.kind === 'idle' && names !== null ? (
+          <p>{names ? said.signed : said.notSigned}</p>
+        ) : null}
         <PaperActs {...paper} />
       </div>
       {shown === null ? null : <StudioBomPaper {...paper} paper={shown} />}

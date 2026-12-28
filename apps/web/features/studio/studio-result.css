@@ -113,7 +113,17 @@
   color: var(--accent-text);
 }
 
-.hg-result-note[data-tone="warning"] svg {
+.hg-result-note[data-tone="danger"] {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.hg-result-note[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.hg-result-note:is([data-tone="warning"], [data-tone="danger"], [data-tone="success"]) svg {
   color: currentcolor;
 }
 
@@ -242,9 +252,10 @@
   }
 }
 
-/* The iPhone's swipe-back starts at this edge, and closes the BOM or what the customer sees: the strip
+/* The iPhone's swipe-back starts at this edge, and closes the BOM, the signs or what the customer sees: the strip
    lies over the map and under the cards, so the same finger never turns the map. */
-:root[data-phone-insets] .hg-studio:has(> :is([data-part="bom"], [data-part="customer"]))::after {
+:root[data-phone-insets]
+.hg-studio:has(> :is([data-part="bom"], [data-part="approval"], [data-part="customer"]))::after {
   content: "";
   position: absolute;
   inset-block: 0;

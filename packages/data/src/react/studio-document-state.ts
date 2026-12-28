@@ -12,7 +12,7 @@ import {
   wiringRulesOf,
   withRiders,
 } from '@raylinea/domain';
-import { onlineManager, useQuery } from '@tanstack/react-query';
+import { onlineManager, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useDataLayer } from './context';
@@ -121,7 +121,13 @@ export function useStudioDocument(
   useEffect(() => onTokenAsked(() => queue.holdUnsaved()), [onTokenAsked, queue]);
 
   // A document read — the first, or the one "Open theirs" asks for — starts the history and the queue.
-  const { data: stored } = documentQuery;
+  const { data: stored, refetch } = documentQuery;
+  const client = useQueryClient();
+  /** The design as it is saved now, its drawing and its site: a write was refused, as one of the two is another. */
+  const readAgain = useCallback(async () => {
+    const queryKey = queryKeys.studio.design(tenantId, designId);
+    await Promise.all([refetch(), client.invalidateQueries({ queryKey, exact: true })]);
+  }, [refetch, client, tenantId, designId]);
   // The roof facts the studio reads its roofs' heights with, and a read is placed with: read when it
   // lands, never a reason to read it again.
   const facts = useMemo(() => roofFactsOf(formats), [formats]);
@@ -142,7 +148,7 @@ export function useStudioDocument(
     queue.start(stored.version);
   }, [stored, queue, setHistory]);
   return {
-    ...{ documentQuery, ...sky, history, latest, setHistory, saving, queue, holder },
+    ...{ documentQuery, readAgain, ...sky, history, latest, setHistory, saving, queue, holder },
     ...{ facts, wiringRules },
   };
 }

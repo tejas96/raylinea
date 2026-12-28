@@ -1,17 +1,32 @@
 'use client';
-import type { History, StepInHand, StudioDocument, StudioStep, StudioView } from '@raylinea/domain';
+import {
+  type History,
+  holdsOutright,
+  isBoxId,
+  isCableName,
+  isStringId,
+  STEPS_IN_HAND,
+  type StepInHand,
+  type StudioDocument,
+  type StudioStep,
+  type StudioView,
+} from '@raylinea/domain';
 import { useMemo, useState } from 'react';
+import { caseNameOf } from './approval-points';
 import { boxInWayOf } from './box-in-way';
 import type { ChangeAt, PanelsScreen } from './panels-screen-view';
 import { objectsHolderOf } from './size-card';
 import { openSteelWaiting } from './steel-waiting';
 import { roofStepLeft } from './studio-undo-back';
 import { measureClears } from './studio-views';
+import { SIGNS_DESIGNS } from './use-approval';
 import { useCustomerLook } from './use-customer-look';
 import { useObjectsFeet } from './use-objects-feet';
 import { usePointing } from './use-pointing';
+import { useResultWindow } from './use-result-window';
 import { useRowsHeld } from './use-rows-held';
-import { type StepsInHand, stepTaken } from './use-step-in-hand';
+import { useSession } from './use-session';
+import { type StepsInHand, stepTaken, useStepIn3d } from './use-step-in-hand';
 import { useStudioMeasure } from './use-studio-measure';
 import { useStudioObjects } from './use-studio-objects';
 import { useStudioPanels } from './use-studio-panels';
@@ -50,6 +65,18 @@ function wiringHolderOf(foot: WiringFootShown | null): string | null {
   return foot?.kind === 'number' ? `wiring:${JSON.stringify(foot.number.number)}` : null;
 }
 
+/** A thing of the wiring by its name, with what can be done with it: a case, an inverter, a string or a cable. */
+function openWired(
+  name: string,
+  { drawn, screen: { moves } }: Pick<ReturnType<typeof useStudioWiring>, 'drawn' | 'screen'>,
+) {
+  const stands = drawn.things.find(({ key }) => caseNameOf(key) === name);
+  if (stands !== undefined) moves.openMove(stands.thing);
+  else if (isBoxId(name)) moves.openBox(name);
+  else if (isStringId(name)) moves.openString(name);
+  else if (isCableName(name)) moves.openCable(name);
+}
+
 /** The step that can change what stands in the way of a panel. */
 const stepThatChanges = (at: ChangeAt): StepInHand => {
   if ('stood' in at) return 'wiring';
@@ -63,10 +90,13 @@ const stepThatChanges = (at: ChangeAt): StepInHand => {
 export function useLaterSteps(
   input: Objects &
     Omit<Panels, 'leadsBack' | 'changeAt' | 'comeBack' | 'rodDone' | 'customer'> &
-    Omit<Steel, 'toStep' | 'toRow' | 'toRod' | 'ground' | 'customer'> &
-    Omit<Wiring, 'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack'> &
+    Omit<Steel, 'toStep' | 'toRow' | 'toRod' | 'ground' | 'customer' | 'signing'> &
+    Omit<
+      Wiring,
+      'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack' | 'signing'
+    > &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> &
-    Pick<Result, 'queue' | 'documentQuery'> & {
+    Pick<Result, 'queue' | 'readAgain' | 'saving'> & {
       readonly steps: StepsInHand;
       /** The design with its changes: only the BOM's window reads it, which says what an Undo took back. */
       readonly history: History<StudioDocument> | null;
@@ -82,8 +112,13 @@ export function useLaterSteps(
     },
 ) {
   const { steps, roofStep, lidarAct, site, roofsWaiting } = input;
+  useStepIn3d(steps.step, input.view, input.see);
   const objects = useStudioObjects(input);
   const look = useCustomerLook(steps.step);
+  const window = useResultWindow(steps.step);
+  // Who may sign is told there how many things are to check, before the window stands open.
+  const signer = holdsOutright(useSession().user?.tenant?.roles ?? [], SIGNS_DESIGNS);
+  const signing = signer && steps.step === 'result';
   const customer = look.stands === 'open';
   // The step that opened another one, to change what is in its way there: *Back to* leads to it.
   const [sentBy, setSentBy] = useState<StepInHand | null>(null);
@@ -108,6 +143,10 @@ export function useLaterSteps(
   const steel = useStudioSteel({
     ...input,
     ...{ ground: panels.ground, customer },
+    signing: {
+      lists: signing,
+      marks: signing && window.at?.tab === 'approval' && window.at.kind === 'steel',
+    },
     toStep: (next) => toStep(next),
     toRow: (row) => {
       const from = steps.step;
@@ -126,6 +165,7 @@ export function useLaterSteps(
     leads: { toRoof: () => void toStep('roof'), toPanels: () => void toStep('panels') },
     leadsBack: sentBy !== null && steps.step === 'wiring',
     comeBack: () => void toStep(sentBy ?? 'wiring'),
+    signing,
   });
   // Panels a roof made of something else no longer holds: said in the Roof step and over the result.
   const held = useRowsHeld({
@@ -137,6 +177,16 @@ export function useLaterSteps(
   });
   const result = useStudioResult({
     ...input,
+    ...{ window, engineer: steel.screen.engineer, signs: wiring.signs },
+    ...{ rows: panels.drawn.rows, objects: objects.drawn.shown, drawn: wiring.drawn },
+    toThing: ({ step, things: [thing] }) => {
+      const next = STEPS_IN_HAND.find((each) => each === step);
+      if (next === undefined || !toStep(next) || thing === undefined) return;
+      if (next === 'panels') panels.screen.rowMoves.pickRow(thing);
+      else if (next === 'roof') input.openRoof({ roof: thing });
+      else if (next === 'objects') objects.screen.moves.pick(thing);
+      else openWired(thing, wiring);
+    },
     ...{ step: steps.step, suns: panels.suns, sun: panels.sun },
     ...{ structure: steel.read, wiring: wiring.read, customer: look },
     ...{ unfit: panels.screen.cutCount, heldWrong: held.rows, steelToCheck: steel.screen.toCheck },

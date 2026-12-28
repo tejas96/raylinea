@@ -5,14 +5,14 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { BomPaper, BomPaperContent, BomPaperWrite } from '@raylinea/contracts';
+import type { BomPaper, BomPaperWrite } from '@raylinea/contracts';
 import { can, localDate, type MarketPack, roofFactsOf } from '@raylinea/domain';
 import type { Act } from '../../common/auth/session-context';
 import { companyAddress } from '../../common/company-address';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
-import { askOfPaper, type PaperFacts, paperContentOf } from './internal/bom-paper';
+import { askOfPaper, type PaperFacts, type PaperOf, paperContentOf } from './internal/bom-paper';
 import { StudioBomCostService } from './studio.bom-cost.service';
 import {
   type PaperToKeep,
@@ -51,7 +51,7 @@ export class StudioBomPaperService {
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
   ) {}
 
-  /** The same list, made again by the same person on the same day, is the same paper. */
+  /** The same list with the same signs, made again by the same person on the same day, is the same paper. */
   async make(
     reader: LeadReader,
     designId: string,
@@ -80,7 +80,7 @@ export class StudioBomPaperService {
     );
     const paper = {
       ...{ designId, saved: version, version: await this.versionOf(reader, designId, write, pack) },
-      contentOf: (issue: BomPaperContent['issue']) => paperContentOf(write, facts, money, issue),
+      contentOf: (of: PaperOf) => paperContentOf(write, facts, money, of),
     };
     const kept = await this.papers.keep(tenantId, paper, act);
     if (kept === null) throw savedSince();
@@ -120,12 +120,15 @@ export class StudioBomPaperService {
   private async versionOf(
     reader: LeadReader,
     designId: string,
-    { counted }: BomPaperWrite,
+    { counted, site }: BomPaperWrite,
     { version, formats }: MarketPack,
   ): Promise<PaperToKeep['version']> {
     if (counted === undefined) return null;
     const weather = await this.weather.weather(reader, designId);
-    return { count: counted, weather, packVersion: version, roofs: roofFactsOf(formats) };
+    return {
+      ...{ count: counted, seenSite: site, weather },
+      ...{ packVersion: version, roofs: roofFactsOf(formats) },
+    };
   }
 
   private async factsOf(

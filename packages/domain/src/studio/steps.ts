@@ -58,13 +58,23 @@ export type StepInHand = (typeof STEPS_IN_HAND)[number];
 const isStepInHand = (step: StudioStep): step is StepInHand =>
   (STEPS_IN_HAND as readonly StudioStep[]).includes(step);
 
+const RESULT = 'result' satisfies StepInHand;
+/** A design's address that opens it on its result, where its signs stand; both apps read `step` off it. */
+export const designResultAddress = (designId: string): string =>
+  `designs/${designId}?step=${RESULT}`;
+
 /**
  * The step a design opens on: the last work a person did is what they come back to, also while a roof
  * waits to be checked, which the list of steps says — its wiring, else its steel, else its panels, else
- * its roof. Never the result: nothing says that a person was in it.
+ * its roof. The result only where the address asks for it (`designResultAddress`): nothing in a design says
+ * that a person was in it.
  */
-export const openingStep = (work: Omit<StepWork, 'roofs' | 'things'>): StepInHand => {
+export const openingStep = (
+  work: Omit<StepWork, 'roofs' | 'things'>,
+  asked: string | null,
+): StepInHand => {
   if (work.panelRows === 0) return 'roof';
+  if (asked === RESULT) return RESULT;
   if (work.strings > 0) return 'wiring';
   return work.steelRows > 0 ? 'structure' : 'panels';
 };

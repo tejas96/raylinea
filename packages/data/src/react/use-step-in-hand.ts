@@ -11,7 +11,7 @@ import {
   stepRail,
   stepShows,
 } from '@raylinea/domain';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { StudioHeld } from './kept-change';
 
 /** The step a person is in, and what it shows of the steps before it (`stepShows`). */
@@ -37,7 +37,7 @@ export interface StepsInHand {
  */
 export function useStepInHand(
   document: StudioDocument | null,
-  leftAt: StudioHeld['leftAt'],
+  { leftAt, asked }: Pick<StudioHeld, 'leftAt' | 'asked'>,
 ): StepsInHand {
   const roofs = document?.roofs.length ?? 0;
   const things = document?.objects?.length ?? 0;
@@ -56,7 +56,7 @@ export function useStepInHand(
   if (at === null && document !== null) {
     // A new pin may have taken the roofs away: then nothing is left of the step a person was in.
     const back = roofs > 0 ? leftAt : null;
-    setInHand(back ?? openingStep({ panelRows, steelRows, strings }));
+    setInHand(back ?? openingStep({ panelRows, steelRows, strings }, asked));
   }
   // With every roof gone nothing else has a place to stand on: the Roof step is in hand.
   const step: StepInHand = roofs > 0 ? (at?.step ?? 'roof') : 'roof';
@@ -74,6 +74,14 @@ export function useStepInHand(
 
 /** The view a step starts in: the top view, where 3D waits to be asked; the steel, the wiring and the result live in 3D. */
 export const startViewOf = (step: StepInHand): StudioView => (showsSteel(step) ? '3d' : 'top');
+
+/** A step that lives in 3D is shown in it, also where a design opens on that step. */
+export function useStepIn3d(step: StepInHand, view: StudioView, see: (view: StudioView) => void) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only as the step is taken in hand
+  useEffect(() => {
+    if (showsSteel(step) && view === 'top') see('3d');
+  }, [step]);
+}
 
 /**
  * Into another step: what is open in the step left closes, `left` hears of it, and the next one starts in its

@@ -13,7 +13,8 @@ import {
   type WiringStepState,
   wiringStepAfter,
 } from '@raylinea/domain';
-import { useEffect, useMemo, useReducer, useState } from 'react';
+import { useMemo, useReducer, useState } from 'react';
+import type { WiringSaid } from './approval-lines';
 import type { PanelRowShown } from './panel-row-shown';
 import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameFields } from './same-data';
@@ -27,11 +28,13 @@ import { useWiringChanged } from './use-wiring-changed';
 import { useWiringDrawn } from './use-wiring-drawn';
 import { useWiringFacts, type WiringFacts } from './use-wiring-facts';
 import { useWiringFoot } from './use-wiring-foot';
+import { useWiringIn3d } from './use-wiring-in-3d';
 import { useWiringLooked } from './use-wiring-looked';
 import { useWiringMove } from './use-wiring-move';
 import { useWiringNews } from './use-wiring-news';
 import { useWiringPart } from './use-wiring-optimisers';
 import { useWiringPress } from './use-wiring-press';
+import { useWiringSaid } from './use-wiring-said';
 import { useWiringShare, type WiringShare } from './use-wiring-share';
 import { wiringBatteryActs } from './wiring-battery-acts';
 import { aloneViewOf } from './wiring-battery-view';
@@ -80,6 +83,8 @@ export interface WiringInput {
   readonly leads: Pick<WiringMoves, 'toRoof' | 'toPanels'>;
   /** Another step sent a person here to move an inverter: *Done* leads back to it. */
   readonly leadsBack: boolean;
+  /** The Result step asks what there is to check: a person there may sign. */
+  readonly signing: boolean;
   readonly comeBack: () => void;
 }
 
@@ -90,18 +95,6 @@ const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set([
   'structure',
   'result',
 ]);
-
-/** Into the step, and with a thing in hand, the view is 3D: a wall has no width from above. */
-function useWiringIn3d(
-  { view, see }: Pick<WiringInput, 'view' | 'see'>,
-  here: boolean,
-  carries: boolean,
-): void {
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only as the step or a thing is taken in hand
-  useEffect(() => {
-    if ((here || carries) && view === 'top') see('3d');
-  }, [here, carries]);
-}
 
 /** The part in hand: over an offer, over the wiring that stands, or none where there is neither. */
 function footOf(
@@ -126,7 +119,7 @@ const notSharedOf = ({ last }: WiringShare): WiringScreen['notShared'] => {
 
 /** What of the wiring the step in hand shows. */
 function shownIn(
-  { steps, document, editable: may, lidarOn }: WiringInput,
+  { steps, document, editable: may, lidarOn, signing }: WiringInput,
   state: WiringStepState,
   /** Panels laid anew left no string of the one that stands: it is offered as the first one was. */
   bare: boolean,
@@ -143,7 +136,8 @@ function shownIn(
   const shown = wired && steps.step === 'result';
   /** With no panels Wiring and Result show the bare house: a case on its wall wires nothing. */
   const bareHouse = !panelled && (here || steps.step === 'result');
-  return { here, editable, wired, plain, shown, wires, inHere, offering, bareHouse };
+  const signed = shown && signing;
+  return { here, editable, wired, plain, shown, signed, wires, inHere, offering, bareHouse };
 }
 
 /**
@@ -156,6 +150,8 @@ export function useStudioWiring(input: WiringInput): {
   readonly drawn: WiringDrawn;
   /** The wiring that stands, for the Result step. */
   readonly read: StepRead<WiringCounted>;
+  /** What an engineer checks of it before a sign; `null` while nobody there may sign, or it is worked out. */
+  readonly signs: WiringSaid | null;
 } {
   const { designId, opened, document, latest, scene, ground, legs, formats } = input;
   const [state, dispatch] = useReducer(wiringStepAfter, WIRING_STEP_START);
@@ -195,7 +191,7 @@ export function useStudioWiring(input: WiringInput): {
     ...{ foot, works, facts, models, ground, legs, state, share, move, supply, stands: !offering },
     ...{ units: input.units, editable, dragged: held !== null, battery, part },
   });
-  useWiringIn3d(input, here, inHand.thing !== null);
+  useWiringIn3d(input, inHand.thing !== null);
   const own = useOwnGoing(document, facts.fewer);
   const atFoot =
     over ??
@@ -298,5 +294,6 @@ export function useStudioWiring(input: WiringInput): {
     () => wiringReadFor(shown ? works : null, wired, market, retry),
     [shown, works, wired, market, retry],
   );
-  return useMemo(() => ({ screen, drawn, read }), [screen, drawn, read]);
+  const signs = useWiringSaid(at.signed ? works : null, facts, retry);
+  return useMemo(() => ({ screen, drawn, read, signs }), [screen, drawn, read, signs]);
 }

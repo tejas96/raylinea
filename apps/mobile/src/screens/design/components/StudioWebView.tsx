@@ -5,6 +5,7 @@ import {
   type WebViewInsets,
   type WebViewLeaveAsk,
   type WebViewLend,
+  type WebViewStep,
   webViewAskSchema,
 } from '@raylinea/contracts';
 import { useLendToken } from '@raylinea/data/react';
@@ -43,6 +44,7 @@ const ownPage = (url: string): boolean => url === WEB_URL || url.startsWith(`${W
 export function StudioWebView({
   designId,
   savedAt,
+  asked,
   onLeave,
   onSite,
   onUnderBars,
@@ -52,6 +54,8 @@ export function StudioWebView({
   designId: string;
   /** When Site details last saved a change; a new one opens the page again. */
   savedAt: number | undefined;
+  /** The step a notice opens the design on; each notice is an ask of its own. */
+  asked: { readonly step?: string };
   onLeave: () => void;
   /** The page asked to change the site details: the phone opens its own Site details. */
   onSite: () => void;
@@ -66,6 +70,11 @@ export function StudioWebView({
   leaveAsks: number;
 }) {
   const view = useRef<StudioView>(null);
+  // The address stands as long as the view does: a new one would load the page again, unsent work and all.
+  const [address] = useState(
+    () =>
+      `${WEB_URL}/designs/${designId}${asked.step ? `?step=${encodeURIComponent(asked.step)}` : ''}`,
+  );
   const lendToken = useLendToken();
   const states = siteDetailsPageWords(useTranslate()).states;
   const frame = useRef<View>(null);
@@ -115,6 +124,15 @@ export function StudioWebView({
     const ask: WebViewLeaveAsk = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'leave-ask' };
     view.current?.postMessage(JSON.stringify(ask));
   }, [leaveAsks]);
+  // A notice of this design opened while it is on the screen: the page takes its step, unsent work and all.
+  const lastAsked = useRef(asked);
+  useEffect(() => {
+    if (lastAsked.current === asked) return;
+    lastAsked.current = asked;
+    if (asked.step === undefined) return;
+    const step: WebViewStep = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'step', step: asked.step };
+    view.current?.postMessage(JSON.stringify(step));
+  }, [asked]);
   // Back from a save in Site details: the page opens again on the site as it now stands. A way
   // back with nothing saved leaves the page as it was, its picture with it.
   const loadedFor = useRef(savedAt);
@@ -145,7 +163,7 @@ export function StudioWebView({
   return (
     <WebView<object>
       ref={view}
-      source={{ uri: `${WEB_URL}/designs/${designId}` }}
+      source={{ uri: address }}
       style={styles.page}
       originWhitelist={[WEB_URL]}
       // iOS asks for each frame's load: only the web app's own pages load in the view.

@@ -7,7 +7,7 @@ import {
   studioDocumentSchema,
 } from '@raylinea/contracts';
 import { type DbTransaction, design, designVersion } from '@raylinea/db';
-import { canonicalJson, type RoofFacts } from '@raylinea/domain';
+import { canonicalJson, type RoofFacts, type SiteSeen, sameSiteSeen } from '@raylinea/domain';
 import { type DrawnDesign, designJobOf, drawnOf, drawnText } from '@raylinea/domain/server';
 import { and, eq, max } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
@@ -22,6 +22,8 @@ export interface VersionAsk {
   readonly designId: string;
   /** The save the count is of. */
   readonly saved: number;
+  /** The site the count is for, as its reader saw it; `undefined`: an older page did not say. */
+  readonly seenSite: SiteSeen | undefined;
   readonly count: DesignCount;
   readonly weather: SiteWeatherWire;
   readonly packVersion: string;
@@ -37,7 +39,8 @@ export interface FrozenVersion {
 
 /**
  * The version of a design as it stands, inside the write that needs it: the one it has already where nothing of
- * it changed, else its next. `null`: the design was saved since it was counted, so the count is not its own.
+ * it changed, else its next. `null`: the design or its site was saved since it was counted, so the count is not
+ * its own.
  *
  * It asks nobody's right: its caller did. It locks the design's lead, then its drawing, as every write of a
  * design does, so two papers at once get one version, and the drawing, the site and the number are of one moment.
@@ -45,7 +48,7 @@ export interface FrozenVersion {
 export async function versionIn(
   tx: DbTransaction,
   tenantId: string,
-  { designId, saved, roofs, ...known }: VersionAsk,
+  { designId, saved, seenSite, roofs, ...known }: VersionAsk,
   act: Act,
 ): Promise<FrozenVersion | null> {
   const leadId = await leadIdOfDesign(tx, tenantId, designId);
@@ -53,6 +56,7 @@ export async function versionIn(
   const row = await documentRowOf(tx, tenantId, designId, true);
   const site = await siteSeenNowOf(tx, tenantId, designId);
   if (row === null || site === null || saved < 1 || row.version !== saved) return null;
+  if (seenSite !== undefined && !sameSiteSeen(seenSite, site)) return null;
   const drawn = drawnOf(studioDocumentSchema.parse(row.body), roofs);
   const contentHash = hashOf(drawn, site, known.count);
   const kept = await versionOf(tx, tenantId, designId, contentHash);

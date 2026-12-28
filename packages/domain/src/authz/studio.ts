@@ -31,7 +31,7 @@ export const STUDIO_ROWS = {
       marketing: DENIED,
     },
   },
-  // Approve designs (sign-off) — approval capability, the author rule applies
+  // Approve designs (sign-off): sign one, send it back, take a sign back; who drew it may too
   'studio.approve_designs': {
     rowKey: 'F2.M05.approve-designs',
     grants: {

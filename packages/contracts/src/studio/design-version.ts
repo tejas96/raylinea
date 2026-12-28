@@ -9,7 +9,7 @@ import { designMountSchema } from './vocabulary';
 import { siteWeatherSchema } from './weather';
 
 /*
- * A design as it was when a paper of it was made. The device sends what it counted, as its screen shows it; the
+ * A design as it was when a paper of it was made, or when it was signed or sent back. The device sends what it counted, as its screen shows it; the
  * server takes the drawing and the site from its own rows, and keeps them together. It is never changed, so
  * every shape here is read for good: a field added later is optional, and no limit is lowered later.
  */

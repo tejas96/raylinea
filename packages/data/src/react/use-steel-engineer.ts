@@ -33,7 +33,7 @@ import { weatherFactsOf } from './weather-shown';
 import type { WeatherSaid } from './weather-view';
 
 /**
- * The engineer's list in the Structure step: the design's frames, their sources and
+ * The engineer's list, in the Structure step and before a sign: the design's frames, their sources and
  * limits, the start values nobody changed, every note the maker raised, the facts of the place from the
  * weather route, and the weight on the feet with no wind counted. It only shows: nothing is
  * signed, printed or sent here.
@@ -202,21 +202,29 @@ export function useSteelEngineer(input: {
     const over = rodsOverPanels(document, input.scene, own);
     return own.map(({ height }, i) => ({ heightM: height.metres, over: rodOverOf(over[i]) }));
   }, [open, document, input.scene]);
-  const list = useSameData(
-    open && document !== null
-      ? engineerListOf(document, {
-          market: facts,
-          notes,
-          shieldAsked: facts.shield,
-          walkUnderFreeM: facts.rules.walkUnderFreeM ?? null,
-          caps: capLegsOf(answer),
-          cleats: cleatsOf(answer),
-          rods,
-          soilKgM2Per10Cm: facts.soilKgM2Per10Cm,
-          tables: answer?.made.rows.map((table) => table.rows) ?? [],
-        })
-      : null,
+  const tables = useMemo(
+    () => (open ? (answer?.made.rows.map(({ rows }) => rows) ?? []) : []),
+    [open, answer],
   );
+  // A big site's list and its edge strip take long to count: only what they read counts them again.
+  const counted = useMemo(
+    () =>
+      open && document !== null
+        ? engineerListOf(document, {
+            market: facts,
+            notes,
+            shieldAsked: facts.shield,
+            walkUnderFreeM: facts.rules.walkUnderFreeM ?? null,
+            caps: capLegsOf(answer),
+            cleats: cleatsOf(answer),
+            rods,
+            soilKgM2Per10Cm: facts.soilKgM2Per10Cm,
+            tables,
+          })
+        : null,
+    [open, document, facts, notes, answer, rods, tables],
+  );
+  const list = useSameData(counted);
   const faults = useMemo(() => (open ? faultsOf(answer) : []), [open, answer]);
   const noteKeys = useMemo(() => list?.notes.map(engineerNoteKeyOf) ?? [], [list]);
   const walkFacts = useSameData(walkFactsOf(facts, document));
@@ -234,10 +242,13 @@ export function useSteelEngineer(input: {
   const { close, scene } = input;
   const rule = facts.edgeStrip;
   const roofFacts = input.facts;
-  const edges =
-    open && document !== null
-      ? weatherEdgesOf(document, scene, roofFacts, rule, roofsWithPanels(document)).shown
-      : null;
+  const edges = useMemo(
+    () =>
+      open && document !== null
+        ? weatherEdgesOf(document, scene, roofFacts, rule, roofsWithPanels(document)).shown
+        : null,
+    [open, document, scene, roofFacts, rule],
+  );
   const strip = useSameData(
     edges === null ? null : { inStrip: edges.inStrip, panels: edges.panels, source: edges.source },
   );
@@ -257,7 +268,7 @@ export function useSteelEngineer(input: {
         ? null
         : {
             ...{ list, place, zincUm, weights, weight, made, weatherRetry, walks, close },
-            ...{ faults, noteKeys, sagRodM, walkFacts, strip, looked, look },
+            ...{ faults, tables, noteKeys, sagRodM, walkFacts, strip, looked, look },
           },
     [
       list,
@@ -270,6 +281,7 @@ export function useSteelEngineer(input: {
       walks,
       close,
       faults,
+      tables,
       noteKeys,
       sagRodM,
       walkFacts,

@@ -69,11 +69,14 @@ export type NotificationUrgency = (typeof NOTIFICATION_URGENCIES)[number];
  * says only which relationship to the subject the recipient stands in.
  */
 export const NOTIFICATION_RECIPIENT_RULES = [
-  /** Whoever owns the record the notification points at — the deal's rep, the design's author. */
+  /** Whoever owns the record the notification points at: the deal's rep, the project's manager. */
   'subject_owner',
-  /** Whoever the record is assigned to, where that is someone other than its owner. */
+  /**
+   * Whoever the record is assigned to, where that is not its owner, or the one person an act names: who is asked
+   * to sign, who gets a design back.
+   */
   'subject_assignee',
-  /** Everyone whose presets grant the act the subject is waiting on — a sign-off queue. */
+  /** Everyone whose presets grant the act the subject is waiting on: who answers for a payment. */
   'capability_holders',
   /** The company's EPC Owner, who is also the recipient of last resort when nothing else matches. */
   'epc_owner',

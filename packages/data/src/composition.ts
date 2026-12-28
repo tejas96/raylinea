@@ -72,6 +72,10 @@ import { createSearchRepository, type SearchRepository } from './search/reposito
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
 import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
 import { type BomRepository, createBomRepository } from './studio/bom-repository';
+import {
+  createDesignSignRepository,
+  type DesignSignRepository,
+} from './studio/design-sign-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
 import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
@@ -133,6 +137,8 @@ export interface Repositories {
   bom: BomRepository;
   /** A design's BOM on paper, and the paper's files. */
   bomPaper: BomPaperRepository;
+  /** The two signs of a design, and who is asked for them. */
+  designSign: DesignSignRepository;
   places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
   /** The customer's own side of a link: signed-out, the token its whole authority. */
@@ -240,6 +246,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     studio: createStudioRepository(api),
     bom: createBomRepository(api),
     bomPaper: createBomPaperRepository(api),
+    designSign: createDesignSignRepository(api),
     places: createPlacesRepository(api),
     customerLinks: createCustomerLinksRepository(api),
     customerLinkPublic: createCustomerLinkPublicRepository(api),

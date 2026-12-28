@@ -1,4 +1,5 @@
 import type { BomPaperContent, BomSumWire, TranslatedText } from '@raylinea/contracts';
+import { DESIGN_SIGN_KINDS } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
 import { studioBomMoneyWords } from './studio-bom-money';
@@ -55,6 +56,22 @@ const WITH = {
   issued: /*i18n*/ { id: 'Design {number}, job {job}, version {version}' },
 } as const;
 
+/** What a paper says of each of the two signs. */
+const SIGNS = {
+  steel: /*i18n*/ { id: 'Steel: {who}' },
+  electric: /*i18n*/ { id: 'Electric: {who}' },
+  steelNot: /*i18n*/ { id: 'Steel: not signed' },
+  electricNot: /*i18n*/ { id: 'Electric: not signed' },
+  steelOld: /*i18n*/ { id: 'Steel: signed for version {signed}. This is version {version}' },
+  electricOld: /*i18n*/ { id: 'Electric: signed for version {signed}. This is version {version}' },
+} as const;
+
+/** One line of who signed; `counts`: what was signed is what this paper is of, also where its version is another. */
+export interface PaperSignLine {
+  readonly text: TranslatedText;
+  readonly counts: boolean;
+}
+
 type Cost = NonNullable<BomSumWire['cost']>;
 
 /** A sum on a paper: its name, what it has not, and its amounts; `null`: it has none to say. */
@@ -87,6 +104,26 @@ export function bomPaperWords(t: T) {
     /** "Design 1, job 0042, version 2"; a paper of before versions says its design alone. */
     issued: ({ design: number, issue }: Pick<BomPaperContent, 'design' | 'issue'>) =>
       t(issue ? WITH.issued : WITH.design, { number, ...issue }),
+    /**
+     * Who signed the design this paper is of: one line for each sign, or that there is none. `dayOf`: as the day of a
+     * sign is printed.
+     */
+    signed: (
+      { signs, issue }: Pick<BomPaperContent, 'signs' | 'issue'>,
+      dayOf: (day: string) => string,
+    ): readonly PaperSignLine[] => {
+      if (!signs?.steel && !signs?.electric) return [{ text: all.notSigned, counts: false }];
+      return DESIGN_SIGN_KINDS.map((kind): PaperSignLine => {
+        const sign = signs[kind];
+        if (sign === null) return { text: t(SIGNS[`${kind}Not`]), counts: false };
+        if (!sign.counts) {
+          const of = { signed: sign.version, version: issue?.version ?? '–' };
+          return { text: t(SIGNS[`${kind}Old`], of), counts: false };
+        }
+        const who = [sign.name, sign.qualification, sign.licence, dayOf(sign.day)];
+        return { text: t(SIGNS[kind], { who: who.filter(Boolean).join(', ') }), counts: true };
+      });
+    },
     sheetOf: (sheet: number, count: number) => t(WITH.sheetOf, { sheet, count }),
     /** "Kulkarni, 23.4 kW"; `size`: as it is printed. */
     projectOf: (project: string | null, size: string): TranslatedText =>

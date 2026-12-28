@@ -26,7 +26,7 @@ import {
   CAD_PLAN_CONTENT_TYPES,
   can,
   type DesignPictureFileRole,
-  designScopeOf,
+  holdsOutright,
   leadScopeOf,
   METRES_PER_PLAN_UNIT,
 } from '@raylinea/domain';
@@ -37,6 +37,7 @@ import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
 import { FileDocumentService, FileService, FileSubjectRegistry } from '../file/file.public';
 import { refusedAct } from './internal/design-wire';
+import { SIGN } from './studio.design-read.repository';
 import {
   type NewPicture,
   type PictureFileRow,
@@ -86,8 +87,13 @@ export class StudioPictureService implements OnModuleInit {
 
   onModuleInit(): void {
     this.registry.register('design', async (tenantId, designId, person, act) => {
-      if (act === 'upload' && !can(person.roles, DESIGN)) return false;
-      const scope = (act === 'upload' ? leadScopeOf : designScopeOf)(person.roles);
+      // Who may sign the design adds the paper that an engineer from outside signed.
+      if (act !== 'upload' || holdsOutright(person.roles, SIGN)) {
+        const reader = { actorId: person.userId, roles: person.roles };
+        return this.pictures.designReadable(tenantId, designId, reader);
+      }
+      if (!can(person.roles, DESIGN)) return false;
+      const scope = leadScopeOf(person.roles);
       return this.pictures.designInScope(tenantId, designId, { userId: person.userId, scope });
     });
   }

@@ -70,6 +70,13 @@ export const SPREADSHEET_CONTENT_TYPES = [
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 ] as const satisfies readonly FileContentType[];
 
+/** What a person adds as a paper or a photo: a PDF, a PNG or a JPEG. A phone's photo is shrunk to a JPEG first. */
+export const PAPER_CONTENT_TYPES = [
+  'image/png',
+  'image/jpeg',
+  'application/pdf',
+] as const satisfies readonly FileContentType[];
+
 /**
  * The subjects a file may be stored against. It GROWS with the slice that first stores a file
  * for its subject (Law 9); a subject kind absent here owns no file, and the wire refuses it.
@@ -137,7 +144,7 @@ export const FILE_SUBJECT_RULES = {
     upload: 'subject',
     read: 'subject',
     maxBytes: FILE_MAX_BYTES,
-    contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+    contentTypes: PAPER_CONTENT_TYPES,
   },
   /**
    * A project's documents, install photos and other files (ruling 2026-11-10):
@@ -148,7 +155,7 @@ export const FILE_SUBJECT_RULES = {
     upload: 'subject',
     read: 'subject',
     maxBytes: FILE_MAX_BYTES,
-    contentTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+    contentTypes: PAPER_CONTENT_TYPES,
   },
   /**
    * A payment's receipt photo: stored after the payment is saved, so a slow upload never
@@ -174,8 +181,9 @@ export const FILE_SUBJECT_RULES = {
   },
   /**
    * A design's own picture: the cut-out pieces of a photo, a drone map or a picture
-   * page, the plan's lines, and a CAD plan read on the server. Who may see the design reads them,
-   * and who may also change it adds one — the studio's own judge decides, as the CRM does for a lead.
+   * page, the plan's lines, and a CAD plan read on the server; and the paper that an engineer from
+   * outside signed, a PDF or a photo of it. Who may see the design reads them, and who may also
+   * change it or sign it adds one — the studio's own judge decides, as the CRM does for a lead.
    */
   design: {
     upload: 'subject',
@@ -187,6 +195,7 @@ export const FILE_SUBJECT_RULES = {
       'image/webp',
       'image/png',
       'application/json',
+      'application/pdf',
       ...CAD_PLAN_CONTENT_TYPES,
     ],
   },

@@ -107,6 +107,8 @@ export interface EngineerScreen {
    * edge is named on its note instead (`low_edge`).
    */
   readonly faults: readonly EngineerFault[];
+  /** The panel rows of each row of steel, in the order it is numbered; empty before the steel is made. */
+  readonly tables: readonly (readonly string[])[];
   /** A bay past this takes a sag rod (the pack's rule), m. */
   readonly sagRodM: number;
   readonly place: EngineerPlace;

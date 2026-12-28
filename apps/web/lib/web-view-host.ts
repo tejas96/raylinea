@@ -10,6 +10,7 @@ import {
   webViewInsetsSchema,
   webViewLeaveAskSchema,
   webViewLendSchema,
+  webViewStepSchema,
 } from '@raylinea/contracts';
 import type { BorrowedToken } from '@raylinea/data';
 
@@ -93,6 +94,11 @@ export function backFromPhone(onBack: () => void): () => void {
     stop();
     ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'back-gone' });
   };
+}
+
+/** A notice of the design on the screen was opened: the step it is about. Returns the way to stop listening. */
+export function stepFromPhone(onStep: (step: string) => void): () => void {
+  return hear(webViewStepSchema, ({ step }) => onStep(step));
 }
 
 /**

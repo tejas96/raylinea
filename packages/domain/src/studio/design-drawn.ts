@@ -3,7 +3,10 @@ import type { Roof, StudioDocument } from './document';
 import { objectsAtPlaces } from './object-places';
 import { documentOn, placesShownOf } from './picture-places';
 import type { PicturePlace } from './pictures';
-import type { RoofFacts } from './roof-levels';
+import { roofOverhangM, roofSlopeDeg } from './roof-built';
+import { roofKindOf } from './roof-kind';
+import { type RoofFacts, roofMaterialNow, roofOwnHeightM, roofShapeNow } from './roof-levels';
+import { parapetNow } from './roof-open-edges';
 
 /**
  * What of the design document is the design itself, and what is only how a person looks at it: the picture
@@ -37,15 +40,32 @@ type DesignPart = {
   [K in keyof typeof PART_OF_DESIGN]: (typeof PART_OF_DESIGN)[K] extends true ? K : never;
 }[keyof typeof PART_OF_DESIGN];
 
-/** A roof as it is built: its colour on the screen and the picture it was traced on are not it. */
-export type DrawnRoof = Omit<Roof, 'colour' | 'tracedOn'>;
+export type DrawnRoof = ReturnType<typeof drawnRoof>;
 export type DrawnDesign = Pick<StudioDocument, Exclude<DesignPart, 'roofs'>> & {
   readonly roofs: readonly DrawnRoof[];
 };
 
 const READ_FIRST = ['straight_down', 'sky', 'own'] as const satisfies readonly PicturePlace[];
 
-const drawnRoof = ({ colour: _colour, tracedOn: _tracedOn, ...roof }: Roof): DrawnRoof => roof;
+/**
+ * A roof as it is built: its colour on the screen and the picture it was traced on are not it. What is not stored
+ * is written as it reads, so a value of the studio's that a person says is right leaves the roof the same.
+ */
+function drawnRoof(document: StudioDocument, stored: Roof, facts: RoofFacts) {
+  const { colour: _colour, tracedOn: _tracedOn, ...roof } = stored;
+  const { byPerson: _byPerson, ...parapet } = parapetNow(document, stored, facts);
+  return {
+    ...roof,
+    kind: { is: roofKindOf(stored), ...roof.kind },
+    height: { metres: roofOwnHeightM(document, stored, facts) },
+    material: { type: roofMaterialNow(stored), ...roof.material },
+    shape: { is: roofShapeNow(stored, facts), ...roof.shape },
+    slope: { degrees: roofSlopeDeg(stored, facts) },
+    overhang: { metres: roofOverhangM(stored, facts) },
+    parapet,
+    setback: { metres: roof.setback?.metres ?? facts.setbackM },
+  };
+}
 
 /** The one picture a design's places are read on, whichever is on the screen: the straight-down one, once opened. */
 function placeRead(document: StudioDocument): PicturePlace {
@@ -67,14 +87,15 @@ export function drawnOf(document: StudioDocument, facts: RoofFacts): DrawnDesign
   );
   return {
     ...(Object.fromEntries(kept) as Pick<StudioDocument, DesignPart>),
-    roofs: placed.roofs.map(drawnRoof),
+    roofs: placed.roofs.map((roof) => drawnRoof(placed, roof, facts)),
   };
 }
 
 /**
  * Kept beside a thing, and no part of what is built: its place on other pictures, the sum of the row its steel
- * was made for, a lock against a slip, the layout a roof was filled by, and an offer or a warning a person put
- * off.
+ * was made for, a lock against a slip, the layout a roof was filled by, an offer or a warning a person put off,
+ * who gave a value and whether a person confirmed it, and the numbers given last, which only keep a new string or
+ * inverter from an old one's name.
  */
 const BESIDE: ReadonlySet<string> = new Set([
   'shiftBy',
@@ -83,6 +104,11 @@ const BESIDE: ReadonlySet<string> = new Set([
   'setups',
   'walkLater',
   'shadeLeft',
+  'setBy',
+  'tier',
+  'confirmed',
+  'lastString',
+  'lastBox',
 ]);
 /** A place is kept to the centimetre: one moved to another picture and back comes home to it. */
 const PLACE_KEYS: ReadonlySet<string> = new Set(['east', 'north']);

@@ -7,6 +7,7 @@ import type { CameraAsked, CameraFrame, FrameKept } from '../components/camera-r
 import { panelFrames } from '../components/canvas-foot';
 import type { StudioDrive } from '../components/StudioCameraRig';
 import { livesIn3d } from '../constants';
+import { useApprovalFrame, useApprovalRoom } from './use-approval-frame';
 import { useCardKept } from './use-card-kept';
 import { REST, useCardRoom } from './use-card-room';
 import { useCheckFrame } from './use-check-frame';
@@ -84,6 +85,8 @@ export function useCanvasFrame(
   const wiring = useWiringFrames(studio);
   const wiringThing = useWiringThingReveal(studio);
   const wiringKept = useWiringViewKept(studio, wiring, ownView);
+  const approval = useApprovalFrame(studio, free.bottom);
+  const approvalRoom = useApprovalRoom(studio, free.end);
   const { inPanels, whole, inRows } = rowsStepOf(studio.step);
   // The BOM covers the house, so nothing is framed for it.
   const panelsOpen = footHolder === 'panels' && studio.result.list === null;
@@ -109,6 +112,8 @@ export function useCanvasFrame(
     askOf('room', cardBack),
     askOf('goes', wiring.goes?.ask),
     askOf('room', wiring.room?.ask),
+    askOf('goes', approval?.ask),
+    askOf('room', approvalRoom),
   ];
   const frameOn = useNewestFrame(asks.map((ask) => ask?.on ?? null));
   // A later frame ends the landing, so the camera never flies back to it when that frame clears.
@@ -134,7 +139,7 @@ export function useCanvasFrame(
   const own = [sightBox, check, rowClose, steelBox, ...steelBoxes].find(
     (each) => each !== null && frameOn === each.ask,
   );
-  const wired = wiredFrameOf(wiring, frameOn);
+  const wired = wiredFrameOf(wiring, approval, frameOn);
   const box = own?.box ?? wired.box;
   // A thing checked is looked at its middle height; every other frame at the roofs' top.
   const upM = own?.upM ?? wired.upM ?? aimM;
@@ -240,7 +245,8 @@ function cardAt(
 ): string | null {
   const { stands } = result.customer;
   if (stands !== null) return holder === 'panels' ? `customer:${stands}` : REST;
-  if (step === 'result') return REST;
+  // A phone's window of the signs steps back for a line's place: its room is the one it takes now.
+  if (step === 'result') return result.approval.shown === null ? REST : null;
   if (step === 'structure') return steelCardAt(steel, holder);
   if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;
   if (step !== 'panels') return null;

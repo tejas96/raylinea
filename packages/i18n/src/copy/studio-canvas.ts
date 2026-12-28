@@ -4,6 +4,7 @@ import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 import { MAP_SURFACE } from './map-surface';
 import { designPageWords } from './site-details';
+import { studioApprovalWords } from './studio-approval';
 import { studioBomWords } from './studio-bom';
 import { studioFacesWords } from './studio-faces';
 import { studioHeightWords } from './studio-height';
@@ -251,8 +252,9 @@ export function studioCanvasWords(t: T) {
     weather: studioWeatherWords(t),
     /** The Wiring step's own words. */
     wiring: studioWiringWords(t),
-    /** The Result step's own words, and its BOM's. */
+    /** The Result step's own words, its BOM's and its signs'. */
     result: studioResultWords(t),
+    approval: studioApprovalWords(t),
     bom: studioBomWords(t, steel),
     noScene: t(CANVAS.noScene),
   };

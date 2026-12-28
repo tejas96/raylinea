@@ -11,6 +11,8 @@ type Props = StaticScreenProps<{
   designId: string;
   /** Site details saved a change: the studio opens again on the saved site. */
   siteSavedAt?: number;
+  /** The step a notice opens the design on. */
+  step?: string;
 }>;
 
 /**
@@ -35,9 +37,12 @@ export function DesignScreen({ route }: Props) {
     // Site details open over the studio; their save, Cancel and the system back come back to it.
     const toSite = () => navigation.navigate('SiteDetails', { designId });
     return (
+      // Another design opened in place is another page.
       <StudioPage
+        key={designId}
         designId={designId}
         savedAt={siteSavedAt}
+        asked={route.params}
         onLeave={studioLeave.leave}
         onSite={toSite}
         onUnsent={studioLeave.onUnsent}

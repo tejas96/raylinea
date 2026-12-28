@@ -57,7 +57,7 @@ export async function fileOnceMade(
   }
 }
 
-/** How long a paper waits for the year of its design, which no list of what to buy shows. */
+/** How long a paper, or a sign, waits for what its design counts. */
 const YEAR_WAIT_MS = 10_000;
 const YEAR_LOOK_MS = 250;
 

@@ -14,6 +14,7 @@ import { StudioBomPrint } from './StudioBomPrint';
 import { BomToolsAt } from './StudioBomTools';
 import type { FootUndo } from './StudioFootUndo';
 import { ResultBomNote } from './StudioResultNote';
+import { StudioResultTabs } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
 
 interface ListFacts {
@@ -156,7 +157,7 @@ function Sums({
  */
 export function StudioBomWindow({
   list,
-  moves,
+  result,
   acts,
   tools,
   words,
@@ -165,7 +166,7 @@ export function StudioBomWindow({
   footRef,
 }: {
   list: BomShown;
-  moves: ResultScreen['moves'];
+  result: Pick<ResultScreen, 'moves' | 'approval'>;
   acts: BomActs;
   tools: FootUndo | null;
   words: StudioCanvasWords;
@@ -174,6 +175,7 @@ export function StudioBomWindow({
   footRef: Ref<HTMLElement> | null;
 }) {
   const say = useBomFigures();
+  const { moves } = result;
   const { bom, counting, notes, card, adding, printing, money } = list;
   const { bom: own } = words;
   const over = card !== null || adding !== null || printing !== null;
@@ -188,7 +190,10 @@ export function StudioBomWindow({
     >
       <div className="hg-bom-page" inert={(over && phone) || counting}>
         <div className="hg-panels-head hg-bom-head">
-          <h2 tabIndex={-1}>{own.title}</h2>
+          <h2 tabIndex={-1} className="hg-spoken-only">
+            {own.title}
+          </h2>
+          <StudioResultTabs at="bom" {...{ words, result }} />
           {bom === null ? null : (
             <>
               <ByHand {...{ list, bom, words: own, acts }} />
@@ -224,7 +229,9 @@ export function StudioBomWindow({
       {adding === null || bom === null ? null : (
         <StudioBomAdd key={adding} {...facts} bom={bom} group={adding} />
       )}
-      {printing === null ? null : <StudioBomPrint {...facts} {...{ units }} choice={printing} />}
+      {printing === null ? null : (
+        <StudioBomPrint {...facts} {...{ units }} names={result.approval.names} choice={printing} />
+      )}
     </section>
   );
 }

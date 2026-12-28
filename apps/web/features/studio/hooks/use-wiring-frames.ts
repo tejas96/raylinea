@@ -177,19 +177,28 @@ interface WiringFrames {
   readonly house: Frame;
 }
 
-/** The step's own frame while it is the newest ask, else the house from its side; the same one while it stays. */
-export const wiredFrameOf = ({ goes, room, house }: WiringFrames, on: object | null): Frame =>
-  [goes, room].find((each) => each !== null && each.ask === on) ?? house;
+/**
+ * The step's own frame while it is the newest ask, or `place`, a line of the signs; else the house from its side.
+ * The same one while it stays.
+ */
+export const wiredFrameOf = (
+  { goes, room, house }: WiringFrames,
+  place: WiringFrame | null,
+  on: object | null,
+): Frame => [goes, room, place].find((each) => each !== null && each.ask === on) ?? house;
 
 /** What the camera frames, looked at from the frame's side and down to its foot. */
 export function wiredFitOf(
   fit: SceneFit | null,
-  { box, dropM, facing, whole }: Frame,
+  { box, dropM, facing, whole, round }: Frame,
 ): SceneFit | null {
   if (fit === null) return null;
   const side = { ...fit, ...(facing && { facing }) };
   if (box === null || dropM === null) return side;
-  return { ...side, dropM, ...(whole && { tops: cornersOf(box, fit.upM ?? 0, dropM) }) };
+  const tops =
+    round?.map(({ up: upM, ...at }) => ({ ...at, upM })) ??
+    (whole ? cornersOf(box, fit.upM ?? 0, dropM) : null);
+  return { ...side, dropM, ...(tops && { tops }) };
 }
 
 /** The box's corners, at its top and at its foot. */

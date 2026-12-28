@@ -74,6 +74,20 @@ export function failedBefore(query: UseQueryResult<unknown>): boolean {
 }
 
 /**
+ * Why the newest value is not here, whether an older one is or none: it is on its way, the device is offline, or
+ * the last ask failed.
+ */
+export function missingOf({
+  fetchStatus,
+  isError,
+  error,
+}: UseQueryResult<unknown>): 'coming' | 'offline' | 'failed' {
+  if (fetchStatus === 'paused') return 'offline';
+  if (!isError || fetchStatus === 'fetching') return 'coming';
+  return readFailureOf(error) === 'no_connection' ? 'offline' : 'failed';
+}
+
+/**
  * Where a read that has a value stands since it was last asked again: `out` while an ask is out,
  * `failed` when the last ask failed and none is out — React Query keeps such a read failed while it is
  * asked again, so it is `out` from the moment an ask goes — else `in`.

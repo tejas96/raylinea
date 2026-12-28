@@ -15,6 +15,8 @@ export interface WiringFrame {
   readonly facing: Facing | null;
   /** All of the box lies in the room, its near side too, which shows larger. */
   readonly whole: boolean;
+  /** Just these lie in the room, where the box round them is wider than they are: a house that stands askew. */
+  readonly round?: readonly ModelPoint[];
   /** Asked for by its name in a list: the camera goes to it, also from a view of the person's own. */
   readonly named: boolean;
 }
@@ -41,6 +43,8 @@ const HOUSE_ROOM_M = 2;
 /** A meter this near to the panels and the inverters is in one look with them. */
 const METER_NEAR_M = 15;
 const PANELS_ROOM_M = 2.5;
+/** Half a panel round its middle, and a little. */
+const PLACE_ROOM_M = 1.2;
 
 type Kind = WiringFootShown['kind'];
 /** What each card looks at; a card that is not here leaves the house as it is framed for the step. */
@@ -82,7 +86,10 @@ const spanOf = (all: readonly number[]): readonly [number, number] =>
     [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY],
   );
 
-const boxRound = (at: readonly Pick<ModelPoint, 'east' | 'north'>[], room: number): GroundBox => {
+export const boxRound = (
+  at: readonly Pick<ModelPoint, 'east' | 'north'>[],
+  room: number,
+): GroundBox => {
   const [west, east] = spanOf(at.map((one) => one.east));
   const [south, north] = spanOf(at.map((one) => one.north));
   return { west: west - room, east: east + room, south: south - room, north: north + room };
@@ -194,6 +201,25 @@ function moveFrame(studio: StudioScreen): Frame {
       south: Math.max(near.south, Math.min(house.box.south, least.south)),
       north: Math.min(near.north, Math.max(house.box.north, least.north)),
     },
+  };
+}
+
+const aroundOf = ({ east, north, up }: ModelPoint): readonly ModelPoint[] =>
+  [-PLACE_ROOM_M, PLACE_ROOM_M].flatMap((x) =>
+    [-PLACE_ROOM_M, PLACE_ROOM_M].map((y) => ({ east: east + x, north: north + y, up })),
+  );
+
+/** The place of a sign's line: a case from before its wall, anything else from where the person looks. */
+export function placeFrame(points: readonly ModelPoint[], faceDeg: number | null): Frame | null {
+  if (faceDeg === null || points.length === 0) {
+    const found = pointsFrame(points, PANELS_ROOM_M, null);
+    return found && { ...found, round: points.flatMap(aroundOf) };
+  }
+  const [lowM, highM] = spanOf(points.map(({ up }) => up));
+  const upM = highM + WALL_OVER_M;
+  return {
+    ...{ box: boxRound(points, WALL_ROOM_M), upM, dropM: upM - lowM + WALL_UNDER_M },
+    ...{ facing: before(faceDeg, 'near'), whole: false, named: false },
   };
 }
 

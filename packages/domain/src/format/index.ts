@@ -194,9 +194,11 @@ export {
 export {
   mayReachCustomer,
   SIGN_OFF_DECISIONS,
+  SIGN_OFF_STATES,
   type SignOff,
   type SignOffDecision,
   type SignOffRecord,
+  type SignOffStateKind,
   signOffOf,
 } from './sign-off';
 export {

@@ -5,6 +5,9 @@ import { type DbTransaction, designPaper, type TenantPool } from '@raylinea/db';
 import { and, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
+import type { PaperOf } from './internal/bom-paper';
+import { paperSignsOf } from './internal/design-signs';
+import { signsNowIn } from './studio.design-sign-log.repository';
 import { type VersionAsk, versionIn } from './studio.design-version.repository';
 
 /** A paper as it was made, of which design, and whether it holds money. */
@@ -21,13 +24,13 @@ export interface PaperToKeep {
   readonly saved: number;
   /** `null`: the page it comes from sends no count, so the paper is of no version. */
   readonly version: Omit<VersionAsk, 'designId' | 'saved'> | null;
-  /** The paper, once it is known which version it is of; whether it holds money is read from it. */
-  readonly contentOf: (issue: BomPaperContent['issue']) => BomPaperContent;
+  /** The paper, once it is known which version it is of and who signed that; whether it holds money is read from it. */
+  readonly contentOf: (of: PaperOf) => BomPaperContent;
 }
 
 type PaperRow = typeof designPaper.$inferInsert;
 
-/** Of all it says, its day and its maker with it: the same list made again that day is the same paper. */
+/** Of all it says, its day, its maker and its signs with it: the same list made again that day is the same paper. */
 const hashOf = (content: BomPaperContent): string =>
   createHash('sha256').update(JSON.stringify(content)).digest('hex');
 
@@ -62,8 +65,8 @@ export class StudioBomPaperRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * Keeps the paper and the version of the design it is of, both or neither; `null`: the design was saved since it
-   * was counted, and nothing is kept.
+   * Keeps the paper and the version of the design it is of, both or neither; `null`: the design or its site was
+   * saved since it was counted, and nothing is kept.
    */
   keep(
     tenantId: string,
@@ -73,7 +76,14 @@ export class StudioBomPaperRepository {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const of = version && (await versionIn(tx, tenantId, { designId, saved, ...version }, act));
       if (version !== null && of === null) return null;
-      const content = contentOf(of === null ? undefined : { job: of.job, version: of.number });
+      const content = contentOf(
+        version && of
+          ? {
+              issue: { job: of.job, version: of.number },
+              signs: paperSignsOf((await signsNowIn(tx, tenantId, designId, version.roofs)).signs),
+            }
+          : {},
+      );
       const id = await keptIn(tx, {
         ...{ tenantId, designId, version: saved, designVersionId: of?.id },
         ...{ content, contentHash: hashOf(content), withRates: content.money !== null },

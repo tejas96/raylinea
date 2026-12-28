@@ -249,6 +249,7 @@ function Cables({
 
 export const StudioWiringScene = memo(function StudioWiringScene({
   drawn,
+  marked,
   rows,
   flat,
   still,
@@ -257,6 +258,8 @@ export const StudioWiringScene = memo(function StudioWiringScene({
   screen,
 }: {
   drawn: WiringDrawn;
+  /** Its marks stand over the house (`wiringMarksStand`). */
+  marked: boolean;
   /** The design's panels, as the scene draws them. */
   rows: readonly PanelRowShown[];
   flat: boolean;
@@ -269,14 +272,12 @@ export const StudioWiringScene = memo(function StudioWiringScene({
   const { camera, size } = useThree();
   const invalidate = useThree((state) => state.invalidate);
   const { here, look, flash, walls } = drawn;
-  // Another step has one mark of it: where an inverter stands in the way.
-  const marked = here || drawn.no !== null;
   useFrame(() => {
     if (marked) {
       handle.current?.frame(screenOfFrame(screen, camera, size), size, cameraPoseOf(camera));
     }
   });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the step's first frame tells its marks
+  // biome-ignore lint/correctness/useExhaustiveDependencies: their first frame tells the marks where the view stands
   useEffect(() => invalidate(), [marked, flat, invalidate]);
   const shown = here ? rows : NONE;
   const faces = useMemo(() => panelFacesOf(shown, flat ? FLAT_M : null), [shown, flat]);

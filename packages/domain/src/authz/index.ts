@@ -41,7 +41,7 @@ export {
   roleCard,
 } from './role-card';
 export type { RoleKind } from './role-kinds';
-export { ROLE_KINDS, roleKind } from './role-kinds';
+export { ROLE_KINDS, roleKind, signsAsOwnWork } from './role-kinds';
 export type { RolePreset } from './roles';
 export { FOUNDER_ROLE, inMatrixOrder, ROLE_PRESETS } from './roles';
 export type { HeldCell, ReachedThrough, ResolvedVisibility } from './visibility';

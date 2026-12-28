@@ -59,17 +59,18 @@ export const NOTIFICATION_REGISTRY: Record<NotificationType, NotificationRegistr
     channels: ['in_app', 'push'],
     urgency: 'standard',
   },
+  /** An engineer sent a design back: the one person they picked hears what must change. */
   design_returned: {
     raisedBy: 'design',
-    recipients: ['subject_owner'],
+    recipients: ['subject_assignee'],
     channels: ['in_app', 'push'],
     urgency: 'standard',
   },
-  /** No push: the sign-off queue is the surface a holder works from. */
+  /** A person asked one engineer to sign a design: there is no queue to find it in, so it sounds. */
   signoff_requested: {
     raisedBy: 'design',
-    recipients: ['capability_holders'],
-    channels: ['in_app'],
+    recipients: ['subject_assignee'],
+    channels: ['in_app', 'push'],
     urgency: 'standard',
   },
   payment_due: {
