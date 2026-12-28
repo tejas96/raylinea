@@ -1,4 +1,10 @@
-import { BOM_COST_LINES_MAX, BOM_KEY_MAX, BOM_MAKE_MAX, MONTHS_PER_YEAR } from '@raylinea/domain';
+import {
+  BOM_COST_LINES_MAX,
+  BOM_KEY_MAX,
+  BOM_MAKE_MAX,
+  type DesignLosses,
+  MONTHS_PER_YEAR,
+} from '@raylinea/domain';
 import { z } from 'zod';
 import { uuidSchema } from '../common';
 import { bomLineNameSchema } from './bom';
@@ -30,6 +36,29 @@ const countedLineSchema = z.object({
 });
 
 const kwh = z.number().int().nonnegative();
+/** More than any release takes off: a list past it is no list of losses. */
+const LOSSES_MAX = 40;
+
+/** One loss of the year. */
+export const designLossSchema = z.object({
+  name: storedName,
+  /** Below 0 where a cold place adds to the year. */
+  kwh: z.number().int(),
+  /** Of what was left before it. */
+  percent: z.number().max(100),
+});
+
+/** From what a year starts at to what the design gives. */
+export const designLossesSchema = z.object({
+  startKwh: kwh,
+  /** It starts at the sun on the panels; else at what they give with no losses. */
+  fromSun: z.boolean(),
+  /** The years of weather behind it; `null` where the source does not say them. */
+  years: z.object({ from: z.number().int(), to: z.number().int() }).nullable(),
+  /** In the order they are taken off. */
+  lines: z.array(designLossSchema).max(LOSSES_MAX),
+}) satisfies z.ZodType<DesignLosses, z.ZodTypeDef, unknown>;
+
 const yearSchema = z
   .object({
     kwh,
@@ -40,11 +69,23 @@ const yearSchema = z
      * Its limit is no catalog's: a version is read for good.
      */
     yearlyFallPercent: z.number().min(0).max(100).optional(),
+    /** Where the sun's energy goes; absent where the year before its losses is not known, and from an app of before. */
+    losses: designLossesSchema.optional(),
   })
   .refine(
     ({ kwh: year, months }) => months === null || months.reduce((sum, m) => sum + m, 0) === year,
     { message: 'The months add up to the year.', path: ['months'] },
-  );
+  )
+  .refine(
+    ({ kwh: year, losses }) =>
+      losses === undefined ||
+      losses.lines.reduce((left, line) => left - line.kwh, losses.startKwh) === year,
+    { message: 'The losses lead from the start to the year.', path: ['losses'] },
+  )
+  .refine(({ losses }) => losses === undefined || losses.fromSun || losses.years === null, {
+    message: 'Years of weather are of a list that starts at the sun.',
+    path: ['losses', 'years'],
+  });
 
 /** What a device counted from a design. */
 export const designCountSchema = z.object({

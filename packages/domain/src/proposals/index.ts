@@ -32,7 +32,9 @@ export {
   type DesignBehind,
   type DesignMonths,
   type DesignPrice,
+  designLossesPrinted,
   designMonthsAt,
+  designMonthsStated,
   hasBatteryApart,
   isDesignPart,
   type PrintedDesign,
@@ -43,6 +45,12 @@ export {
   statedBattery,
   type WaitingDesignPrice,
 } from './design-facts';
+export {
+  type CustomerLossName,
+  customerLosses,
+  type DesignLosses,
+  type PrintedLosses,
+} from './design-losses';
 export {
   type ProposalSheet,
   proposalSheetsOf,

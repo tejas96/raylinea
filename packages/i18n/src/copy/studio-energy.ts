@@ -3,6 +3,14 @@ import type { MessageRef, Translator } from '../runtime';
 
 type T = Translator['t'];
 
+/** The list of a year's losses: its name, and its first and last line. */
+export const YEAR_LIST = {
+  goes: /*i18n*/ { id: 'Where the sun’s energy goes, in kWh' },
+  sun: /*i18n*/ { id: '{count, plural, one {Sun on # panel} other {Sun on # panels}}' },
+  bare: /*i18n*/ { id: 'With no losses' },
+  get: /*i18n*/ { id: 'You get' },
+} as const;
+
 /**
  * The energy window of the Result step: what a design gives in a year, month by month, where the sun's energy
  * goes, and what stands behind the number. The trade's own names stand beside the plain ones: LID, CUF, P90.
@@ -15,13 +23,9 @@ const ENERGY = {
   size: /*i18n*/ { id: '{size}, {panels}' },
   inverter: /*i18n*/ { id: 'Inverter {size}' },
   months: /*i18n*/ { id: 'Each month, in kWh' },
-  goes: /*i18n*/ { id: 'Where the sun’s energy goes, in kWh' },
-  sun: /*i18n*/ { id: '{count, plural, one {Sun on # panel} other {Sun on # panels}}' },
-  bare: /*i18n*/ { id: 'With no losses' },
   bareWhy: /*i18n*/ {
     id: 'How much sun falls on the panels is not known here. The list starts at what they give with no losses.',
   },
-  get: /*i18n*/ { id: 'You get' },
   guessed: /*i18n*/ {
     id: 'This is an estimate for the district: the exact sun at this place is not known yet.',
   },
@@ -54,7 +58,7 @@ const FIGURES = {
   lastUsual: /*i18n*/ { id: '{percent} less each year after the first. A usual value' },
 } as const;
 
-const LOSS: Readonly<Record<YearLossName, MessageRef>> = {
+export const YEAR_LOSS: Readonly<Record<YearLossName, MessageRef>> = {
   angle: /*i18n*/ { id: 'Angle and reflection' },
   heat_light: /*i18n*/ { id: 'Heat and low light' },
   shade: /*i18n*/ { id: 'Shade' },
@@ -112,11 +116,11 @@ export function studioEnergyWords(t: T) {
     size: (size: string, panels: string) => t(ENERGY.size, { size, panels }),
     inverter: (size: string) => t(ENERGY.inverter, { size }),
     months: t(ENERGY.months),
-    goes: t(ENERGY.goes),
-    sun: (count: number) => t(ENERGY.sun, { count }),
-    bare: t(ENERGY.bare),
+    goes: t(YEAR_LIST.goes),
+    sun: (count: number) => t(YEAR_LIST.sun, { count }),
+    bare: t(YEAR_LIST.bare),
     bareWhy: t(ENERGY.bareWhy),
-    get: t(ENERGY.get),
+    get: t(YEAR_LIST.get),
     guessed: t(ENERGY.guessed),
     limitUnknown: t(ENERGY.limitUnknown),
     /** `null`: the design says all of them. */
@@ -127,7 +131,7 @@ export function studioEnergyWords(t: T) {
     everyUnread: t(ENERGY.everyUnread),
     others: t(ENERGY.others),
     same: t(ENERGY.same),
-    loss: (name: YearLossName) => t(LOSS[name]),
+    loss: (name: YearLossName) => t(YEAR_LOSS[name]),
     from: (from: SetLoss['from']) => t(FROM[from]),
     figures: {
       sun: t(FIGURES.sun),

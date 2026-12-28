@@ -8,8 +8,8 @@ import { DESIGN_FACT, designPriceWaits } from './proposal-design-said';
 type T = Translator['t'];
 
 /**
- * The proposal of a design in the Result step: the one button, the line that says it stands on an older version,
- * and what a person sees before anything of a proposal gives way.
+ * The proposal of a design in the Result step: the one button, the line that says it stands on an older version or
+ * states another year, and what a person sees before anything of a proposal gives way.
  */
 const PLAIN = {
   make: /*i18n*/ { id: 'Make proposal' },
@@ -26,6 +26,8 @@ const BEHIND = {
   sent: /*i18n*/ { id: 'Proposal {number} went out from version {version}. It stays as it is.' },
   made: /*i18n*/ { id: 'Proposal {number} is from version {version}.' },
   draft: /*i18n*/ { id: 'The draft proposal is from version {version}.' },
+  madeYear: /*i18n*/ { id: '{number} still says {kwh} kWh a year.' },
+  draftYear: /*i18n*/ { id: 'The draft still says {kwh} kWh a year.' },
 } as const;
 
 /** A draft of something else, or this design's own proposal. */
@@ -100,6 +102,9 @@ export function studioProposalWords(t: T) {
         keep: t(number === null ? KEEP.draft : KEEP.made),
       };
     },
+    /** Where only the year of the design is another than the one the proposal states. */
+    behindYear: (number: string | null, kwh: string) =>
+      number === null ? t(BEHIND.draftYear, { kwh }) : t(BEHIND.madeYear, { number, kwh }),
     row: (of: keyof DesignTakenWire) => t(DESIGN_FACT[of]),
     systemType: (type: SystemType) => t(SYSTEM_TYPE_NAME[type]),
     /** `40 × Adani ELAN Shine 540`: a model has one name in each language. */

@@ -11,6 +11,7 @@
    the duration tokens fall to 1 ms, and a `[data-still]` page (a print) holds everything at rest. */
 
 @import "./GenerationBlock.css";
+@import "./LossesBlock.css";
 @import "./SavingsBlock.css";
 @import "./HouseBlock.css";
 @import "./SunBlock.css";

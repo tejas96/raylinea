@@ -2,6 +2,8 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type {
   ComponentCategory,
   ComponentLine,
+  CustomerLossName,
+  PrintedLosses,
   ProjectChainStage,
   ShadeSource,
   ShadeTaken,
@@ -52,6 +54,18 @@ export interface ProposalGenerationWords {
   readonly chart: (peakMonth: string) => TranslatedText;
   /** The line under the bars — `About {units} units a month. …`. */
   readonly average: (units: string) => TranslatedText;
+}
+
+/** Where the sun's energy goes (`proposalLossesWords`). */
+export interface ProposalLossesWords {
+  readonly title: TranslatedText;
+  /** The first line — `Sun on 40 panels`, or `With no losses`. */
+  readonly start: (losses: Pick<PrintedLosses, 'sunOnPanels'>) => TranslatedText;
+  readonly loss: (name: CustomerLossName) => TranslatedText;
+  /** The last line — `You get`. */
+  readonly get: TranslatedText;
+  /** Under the list: the weather it was worked out on, and that it is an estimate. */
+  readonly note: (losses: Pick<PrintedLosses, 'years'>) => TranslatedText;
 }
 
 export interface ProposalSavingsWords {

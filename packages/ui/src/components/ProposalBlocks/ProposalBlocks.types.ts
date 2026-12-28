@@ -5,6 +5,7 @@ import type {
   ComponentLine,
   FrozenGeneration,
   MinorUnits,
+  PrintedLosses,
   ProposalCover,
   ProposalEmi,
   ProposalMoney,
@@ -20,6 +21,7 @@ import type {
   ProposalEmiWords,
   ProposalGenerationWords,
   ProposalHouseWords,
+  ProposalLossesWords,
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
@@ -62,6 +64,15 @@ export interface ProposalGenerationBlockProps {
   /** `estimated` for figures the source filled, `assumed` for a person's own. */
   tier: ProvenanceTier;
   words: ProposalGenerationWords;
+}
+
+/** Where the sun's energy goes, under the months of the design it is of. */
+export interface ProposalLossesBlockProps {
+  mode: Extract<ProposalBlockMode, 'paper' | 'link'>;
+  losses: PrintedLosses;
+  /** The year of the months over it, which the list ends at. */
+  yearlyKwh: number;
+  words: ProposalLossesWords;
 }
 
 export interface ProposalSavingsBlockProps {

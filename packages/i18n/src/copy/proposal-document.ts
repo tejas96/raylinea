@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { FIGURE_SLOT, type ProjectChainStage, type ProposalType } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { wordsAroundFigure } from './assembled';
+import { proposalLossesWords } from './proposal-losses';
 import { type ProposalPartsFacts, proposalPartsWords } from './proposal-parts';
 
 /**
@@ -218,6 +219,7 @@ export function proposalBlockWords(t: T, facts: ProposalBlockFacts) {
           ? t(GENERATION.average, { units })
           : t(GENERATION.averageWithSeason, { units, season: facts.seasonName }),
     },
+    losses: proposalLossesWords(t),
     savings: {
       overline: builder ? t(SAVINGS.overlineBuilder) : t(SAVINGS.overline),
       perMonth: t(SAVINGS.perMonth),

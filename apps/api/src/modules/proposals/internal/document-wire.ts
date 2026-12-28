@@ -162,7 +162,7 @@ function emiWire(emi: ProposalEmi, digits: number): ProposalEmiWire {
 function generationWire(snapshot: LiveDocument): ProposalGeneration | null {
   const made = snapshot.generation;
   if (made === null) return null;
-  const { source } = made;
+  const { source, losses } = made;
   return {
     monthlyKwh: [...made.monthlyKwh],
     yearlyKwh: made.yearlyKwh,
@@ -180,6 +180,7 @@ function generationWire(snapshot: LiveDocument): ProposalGeneration | null {
       snapshot.fields.performance,
       snapshot.fields.system.capacityKw,
     ),
+    losses: losses && { ...losses, lines: [...losses.lines] },
   };
 }
 

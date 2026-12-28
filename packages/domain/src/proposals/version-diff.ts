@@ -180,6 +180,8 @@ export function versionDiff(
   // The code that opens its 3D stands there too, where the customer may turn it.
   if (turns(from) !== turns(to)) touched.add('system');
   if (!sameContent(from.design?.sun, to.design?.sun)) touched.add('shade');
+  // The same year may come to be in another way.
+  if (!sameContent(from.generation?.losses, to.generation?.losses)) touched.add('generation');
   return {
     changes,
     pagesUnchanged: to.pages.filter((page) => !touched.has(page)).length,

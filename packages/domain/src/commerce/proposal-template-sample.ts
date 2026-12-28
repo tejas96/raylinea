@@ -273,6 +273,7 @@ export function templateSampleSnapshot(input: TemplateSampleInput): ProposalVers
       yearlyKwh: YEARLY_KWH,
       source: { kind: 'record', databases: ['ERA5'] },
       grain: 'district',
+      losses: null,
     },
     savings: savingsOf(input.formats),
     emi: null,

@@ -1,11 +1,14 @@
 import type { DesignProposalWrite } from '@raylinea/contracts';
 import { type DbTransaction, designVersion, lead, proposal } from '@raylinea/db';
 import {
+  designMonthsStated,
   type HouseWanted,
   isClosedState,
   NOTHING_WANTED,
   type ProposalStatus,
+  yearlyKwh,
 } from '@raylinea/domain';
+import { fieldSetOf, proposalDesignOf } from '@raylinea/domain/server';
 import { and, desc, eq, notInArray, sql } from 'drizzle-orm';
 import { findLeadInScope, type LeadReader } from '../crm/crm.public';
 import { openDraftOf } from './proposals.draft-writes.repository';
@@ -31,6 +34,8 @@ export type Asked =
 export interface DesignsStand {
   readonly closed: boolean;
   readonly proposal: Awaited<ReturnType<typeof newestOf>>;
+  /** The year it states, where that is its design's own. */
+  readonly yearlyKwh: number | null;
   /** The version of the design that the customer has; `null`: nothing was shared. */
   readonly sentVersion: number | null;
   /** What the version it stands on still lacks of its pictures. */
@@ -62,12 +67,18 @@ export async function standOfDesign(
   return {
     closed: isClosedState(on?.state ?? null),
     proposal,
+    yearlyKwh: proposal && designsYear(proposal),
     sentVersion: sent?.snapshot.design?.version ?? null,
     wanted:
       proposal === null
         ? NOTHING_WANTED
         : await houseWantedOf(tx, tenantId, proposal.designVersionId),
   };
+}
+
+function designsYear({ fieldSet, design }: NonNullable<DesignsStand['proposal']>): number | null {
+  const months = designMonthsStated(fieldSetOf(fieldSet), proposalDesignOf(design));
+  return months && yearlyKwh(months);
 }
 
 async function newestOf(tx: DbTransaction, tenantId: string, designId: string) {
@@ -80,6 +91,8 @@ async function newestOf(tx: DbTransaction, tenantId: string, designId: string) {
       sharedVersion: proposal.sharedVersion,
       designVersionId: designVersion.id,
       version: designVersion.number,
+      fieldSet: proposal.fieldSet,
+      design: proposal.design,
     })
     .from(proposal)
     .innerJoin(

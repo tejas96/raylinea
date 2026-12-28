@@ -12,6 +12,7 @@ import type {
   ProposalEmiBlockProps,
   ProposalGenerationBlockProps,
   ProposalHouseBlockProps,
+  ProposalLossesBlockProps,
   ProposalPartsBlockProps,
   ProposalPriceBlockProps,
   ProposalSavingsBlockProps,
@@ -124,6 +125,15 @@ export const paperBlock = {
           tier: facts.generationTier,
           words: words.blocks.generation,
         },
+  losses: ({ snapshot: { generation }, words }: Page): ProposalLossesBlockProps | null =>
+    generation?.losses
+      ? {
+          mode: 'paper',
+          losses: generation.losses,
+          yearlyKwh: generation.yearlyKwh,
+          words: words.blocks.losses,
+        }
+      : null,
   savings: ({ snapshot, words }: Page): ProposalSavingsBlockProps | null =>
     snapshot.savings === null
       ? null

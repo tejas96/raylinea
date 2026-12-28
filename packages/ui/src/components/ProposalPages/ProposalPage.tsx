@@ -5,6 +5,7 @@ import {
   ProposalEmiBlock,
   ProposalGenerationBlock,
   ProposalHouseBlock,
+  ProposalLossesBlock,
   ProposalPartsBlock,
   ProposalPriceBlock,
   ProposalSavingsBlock,
@@ -84,6 +85,18 @@ function SystemBody(props: ProposalPageProps) {
   );
 }
 
+/** The months, and under them where the sun's energy goes. */
+function GenerationBody(props: ProposalPageProps) {
+  const generation = paperBlock.generation(props);
+  const losses = paperBlock.losses(props);
+  return (
+    <>
+      {generation && <ProposalGenerationBlock {...generation} />}
+      {losses && <ProposalLossesBlock {...losses} />}
+    </>
+  );
+}
+
 function BankBody(props: ProposalPageProps) {
   const { words } = props;
   const bank = paperBlock.bank(props);
@@ -106,7 +119,6 @@ function BankBody(props: ProposalPageProps) {
 
 /** A page's body: its blocks, each over the facts the plan reads for it. */
 function PageBody(props: ProposalPageProps) {
-  const generation = paperBlock.generation(props);
   const savings = paperBlock.savings(props);
   const sun = paperBlock.sun(props);
   switch (props.page) {
@@ -121,7 +133,7 @@ function PageBody(props: ProposalPageProps) {
     case 'shade':
       return sun && <ProposalSunBlock {...sun} />;
     case 'generation':
-      return generation && <ProposalGenerationBlock {...generation} />;
+      return <GenerationBody {...props} />;
     case 'savings':
       return savings && <ProposalSavingsBlock {...savings} />;
     case 'timeline':

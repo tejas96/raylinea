@@ -142,6 +142,7 @@ const DESIGN_KEYS: readonly (Exclude<keyof ProposalDesign, 'version'> | 'designV
   'panels',
   'monthlyKwh',
   'yearlyFall',
+  'losses',
   'systemType',
   'battery',
   'extras',
@@ -151,6 +152,7 @@ const DESIGN_KEYS: readonly (Exclude<keyof ProposalDesign, 'version'> | 'designV
 /** What a row of before a fact holds of it. */
 const DESIGN_DEFAULTS: Partial<Readonly<Record<(typeof DESIGN_KEYS)[number], unknown>>> = {
   yearlyFall: null,
+  losses: null,
 };
 
 /** What a proposal took from a design, read from its row; `null` for one with none. */
@@ -180,7 +182,14 @@ export function versionSnapshotOf(stored: unknown): ProposalVersionSnapshot {
     throw new RangeError('a stored version snapshot has no fields');
   // A design printed before its house was pictured, its sun worked out or its 3D made, names none.
   const design = facts.design && { house: null, sun: null, house3d: null, ...facts.design };
-  return { ...facts, design, fields: fieldSetOf(row.fields) } as ProposalVersionSnapshot;
+  // Nor does a year printed before its losses were kept say them.
+  const generation = facts.generation && { losses: null, ...facts.generation };
+  return {
+    ...facts,
+    design,
+    generation,
+    fields: fieldSetOf(row.fields),
+  } as ProposalVersionSnapshot;
 }
 
 /** A version's snapshot as its row is written, marked with the schema version it is. */

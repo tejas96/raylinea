@@ -1,7 +1,7 @@
 'use client';
-import type { DesignProposalScreen, ToProposal } from '@raylinea/data/react';
+import type { DesignProposalScreen, ProposalBehind, ToProposal } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, ShellGlyph } from '@raylinea/ui';
+import { Button, ShellGlyph, useFormat } from '@raylinea/ui';
 
 interface ProposalFacts {
   readonly proposal: DesignProposalScreen;
@@ -13,7 +13,20 @@ interface ProposalFacts {
 /** Said to an app too old to open one: the proposal is there, and it is made all the same. */
 const NOWHERE: ToProposal = () => undefined;
 
-/** That its pictures are being taken; why the last press gave none; or that it stands on an older version, with *Update from design*. */
+function Behind({ behind, said }: { behind: ProposalBehind; said: StudioCanvasWords['proposal'] }) {
+  const format = useFormat();
+  const { number, statedKwh } = behind;
+  return (
+    <span className="hg-result-note-said">
+      {statedKwh === null ? said.behind(behind) : said.behindYear(number, format.number(statedKwh))}
+    </span>
+  );
+}
+
+/**
+ * That its pictures are being taken; why the last press gave none; or that it stands on an older version or states
+ * another year than the design, with *Update from design*.
+ */
 export function ProposalLine({ proposal, words: { proposal: said }, door }: ProposalFacts) {
   const { act, behind, trouble, sending, moves, house } = proposal;
   const go = door ?? NOWHERE;
@@ -43,7 +56,7 @@ export function ProposalLine({ proposal, words: { proposal: said }, door }: Prop
     return (
       <span className="hg-result-note" data-tone="quiet">
         <ShellGlyph name="document" size="md" tone="current" />
-        <span className="hg-result-note-said">{said.behind(behind)}</span>
+        <Behind behind={behind} said={said} />
         {update}
       </span>
     );

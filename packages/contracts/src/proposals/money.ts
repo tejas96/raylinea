@@ -1,4 +1,4 @@
-import { type Freshness, MONTHS_PER_YEAR } from '@raylinea/domain';
+import { type Freshness, MONTHS_PER_YEAR, YEAR_LOSSES } from '@raylinea/domain';
 import { z } from 'zod';
 import {
   amountSchema,
@@ -10,6 +10,7 @@ import {
   provenanceTierSchema,
 } from '../common';
 import { projectChainStageSchema } from '../document-templates';
+import { designLossesSchema, designLossSchema } from '../studio/design-version';
 import { energySourceSchema } from './field-set';
 import { areaGrainSchema, incentiveReceiverSchema } from './vocabulary';
 
@@ -111,6 +112,13 @@ export interface ProposalMoneySchema extends z.ZodObject<typeof moneyShape> {}
 export const proposalMoneySchema: ProposalMoneySchema = z.object(moneyShape);
 export type ProposalMoneyWire = z.infer<typeof proposalMoneySchema>;
 
+/** Where the sun's energy goes, as the design behind a document counted it (domain's `PrintedLosses`). */
+const printedLossesSchema = designLossesSchema.omit({ fromSun: true }).extend({
+  /** How many panels the sun it starts at falls on; `null`: it starts at what they give with no losses. */
+  sunOnPanels: z.number().int().positive().nullable(),
+  lines: z.array(designLossSchema.extend({ name: extensibleEnum(YEAR_LOSSES) })),
+});
+
 /** The system's generation as a document states it, with the source that fed it. */
 export const proposalGenerationSchema = z.object({
   monthlyKwh: z.array(z.number().nonnegative()).length(MONTHS_PER_YEAR),
@@ -126,6 +134,8 @@ export const proposalGenerationSchema = z.object({
   tier: provenanceTierSchema,
   /** The person's figures were typed at another size: the step offers Reset. */
   capacityChangedSinceEdit: z.boolean(),
+  /** `null` where the months are no design's, or it said none; absent from an api of before. */
+  losses: printedLossesSchema.nullable().optional(),
 });
 export type ProposalGeneration = z.infer<typeof proposalGenerationSchema>;
 

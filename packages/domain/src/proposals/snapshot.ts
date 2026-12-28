@@ -4,6 +4,7 @@ import type { BasisLine } from '../format/disclosure';
 import type { EnergySource } from '../format/energy-source';
 import type { UiLanguage } from '../format/languages';
 import type { PrintedDesign } from './design-facts';
+import type { PrintedLosses } from './design-losses';
 import type { MonthlyFigures, ProposalDealFacts, ProposalFieldSet } from './field-set';
 import type { ProposalMoney } from './money';
 import type { ProposalEmi, ProposalSavings } from './projections';
@@ -35,6 +36,8 @@ export interface FrozenGeneration {
   readonly yearlyKwh: number;
   readonly source: EnergySource | null;
   readonly grain: AreaGrain | null;
+  /** Where the sun's energy goes; `null` where the months are no design's, or it does not say. */
+  readonly losses: PrintedLosses | null;
 }
 
 export interface ProposalVersionSnapshot {

@@ -11,6 +11,7 @@ import type { StudioPanels } from '../studio/panels';
 import { panelsYearOf } from '../studio/panels-year';
 import type { ShownBom, ShownLine } from '../studio/shown-bom';
 import type { ProposalDesign, ProposalExtra } from './design-facts';
+import type { DesignLosses } from './design-losses';
 import { sizeRead } from './design-parts';
 import type { SystemType } from './system-type';
 import { PROPOSAL_LIMITS } from './vocabulary';
@@ -25,6 +26,7 @@ export interface CountedDesign {
   readonly energy: {
     readonly months: readonly number[] | null;
     readonly yearlyFallPercent?: number | null | undefined;
+    readonly losses?: DesignLosses | undefined;
   } | null;
   readonly lines: readonly (Omit<BomLine, 'amount' | 'spare'> & {
     readonly group: BomGroupName;
@@ -35,7 +37,14 @@ export interface CountedDesign {
 export interface ProposedDesign
   extends Pick<
     ProposalDesign,
-    'capacityKw' | 'panels' | 'monthlyKwh' | 'yearlyFall' | 'systemType' | 'battery' | 'extras'
+    | 'capacityKw'
+    | 'panels'
+    | 'monthlyKwh'
+    | 'yearlyFall'
+    | 'losses'
+    | 'systemType'
+    | 'battery'
+    | 'extras'
   > {
   /** The BOM as a person reads it. */
   readonly bom: ShownBom;
@@ -147,6 +156,7 @@ export function proposedOf(
     bom,
     monthlyKwh: counted.energy?.months ?? null,
     yearlyFall: fall == null ? null : basisPoints(basisPointsOfShare(fall)),
+    losses: counted.energy?.losses ?? null,
     systemType: systemTypeOf(document),
     battery: batteryOf(lines, document),
     extras: extrasOf(lines),

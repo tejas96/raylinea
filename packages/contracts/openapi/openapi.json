@@ -174536,6 +174536,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -179452,6 +179527,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -183471,6 +183621,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -187491,6 +187716,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -191505,6 +191805,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -195519,6 +195894,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -200406,6 +200856,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -209219,6 +209744,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -213165,6 +213765,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -217702,6 +218377,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -223574,6 +224324,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -228231,6 +229056,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -232888,6 +233788,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -238121,6 +239096,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -243629,6 +244679,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -248223,6 +249348,81 @@
                                 },
                                 "capacityChangedSinceEdit": {
                                   "type": "boolean"
+                                },
+                                "losses": {
+                                  "type": "object",
+                                  "properties": {
+                                    "startKwh": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "years": {
+                                      "type": "object",
+                                      "properties": {
+                                        "from": {
+                                          "type": "integer"
+                                        },
+                                        "to": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "from",
+                                        "to"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "lines": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "angle",
+                                              "heat_light",
+                                              "shade",
+                                              "string",
+                                              "dust",
+                                              "mismatch",
+                                              "first_year",
+                                              "dc_cable",
+                                              "inverter",
+                                              "limit",
+                                              "ac_cable",
+                                              "downtime"
+                                            ]
+                                          },
+                                          "kwh": {
+                                            "type": "integer"
+                                          },
+                                          "percent": {
+                                            "type": "number",
+                                            "maximum": 100
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kwh",
+                                          "percent"
+                                        ]
+                                      }
+                                    },
+                                    "sunOnPanels": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "startKwh",
+                                    "years",
+                                    "lines",
+                                    "sunOnPanels"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -252766,6 +253966,81 @@
                             },
                             "capacityChangedSinceEdit": {
                               "type": "boolean"
+                            },
+                            "losses": {
+                              "type": "object",
+                              "properties": {
+                                "startKwh": {
+                                  "type": "integer",
+                                  "minimum": 0
+                                },
+                                "years": {
+                                  "type": "object",
+                                  "properties": {
+                                    "from": {
+                                      "type": "integer"
+                                    },
+                                    "to": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "from",
+                                    "to"
+                                  ],
+                                  "nullable": true
+                                },
+                                "lines": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "x-extensible-enum": [
+                                          "angle",
+                                          "heat_light",
+                                          "shade",
+                                          "string",
+                                          "dust",
+                                          "mismatch",
+                                          "first_year",
+                                          "dc_cable",
+                                          "inverter",
+                                          "limit",
+                                          "ac_cable",
+                                          "downtime"
+                                        ]
+                                      },
+                                      "kwh": {
+                                        "type": "integer"
+                                      },
+                                      "percent": {
+                                        "type": "number",
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "kwh",
+                                      "percent"
+                                    ]
+                                  }
+                                },
+                                "sunOnPanels": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "startKwh",
+                                "years",
+                                "lines",
+                                "sunOnPanels"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -258596,6 +259871,65 @@
                             "type": "number",
                             "minimum": 0,
                             "maximum": 100
+                          },
+                          "losses": {
+                            "type": "object",
+                            "properties": {
+                              "startKwh": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "fromSun": {
+                                "type": "boolean"
+                              },
+                              "years": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "integer"
+                                  },
+                                  "to": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "nullable": true
+                              },
+                              "lines": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "kwh": {
+                                      "type": "integer"
+                                    },
+                                    "percent": {
+                                      "type": "number",
+                                      "maximum": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "kwh",
+                                    "percent"
+                                  ]
+                                },
+                                "maxItems": 40
+                              }
+                            },
+                            "required": [
+                              "startKwh",
+                              "fromSun",
+                              "years",
+                              "lines"
+                            ]
                           }
                         },
                         "required": [
@@ -262174,6 +263508,11 @@
                           "minimum": 0,
                           "exclusiveMinimum": 0
                         },
+                        "yearlyKwh": {
+                          "type": "number",
+                          "minimum": 0,
+                          "nullable": true
+                        },
                         "sentVersion": {
                           "type": "integer",
                           "minimum": 0,
@@ -262784,6 +264123,65 @@
                             "type": "number",
                             "minimum": 0,
                             "maximum": 100
+                          },
+                          "losses": {
+                            "type": "object",
+                            "properties": {
+                              "startKwh": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "fromSun": {
+                                "type": "boolean"
+                              },
+                              "years": {
+                                "type": "object",
+                                "properties": {
+                                  "from": {
+                                    "type": "integer"
+                                  },
+                                  "to": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "from",
+                                  "to"
+                                ],
+                                "nullable": true
+                              },
+                              "lines": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "kwh": {
+                                      "type": "integer"
+                                    },
+                                    "percent": {
+                                      "type": "number",
+                                      "maximum": 100
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "kwh",
+                                    "percent"
+                                  ]
+                                },
+                                "maxItems": 40
+                              }
+                            },
+                            "required": [
+                              "startKwh",
+                              "fromSun",
+                              "years",
+                              "lines"
+                            ]
                           }
                         },
                         "required": [
@@ -267184,6 +268582,65 @@
                                 "type": "number",
                                 "minimum": 0,
                                 "maximum": 100
+                              },
+                              "losses": {
+                                "type": "object",
+                                "properties": {
+                                  "startKwh": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "fromSun": {
+                                    "type": "boolean"
+                                  },
+                                  "years": {
+                                    "type": "object",
+                                    "properties": {
+                                      "from": {
+                                        "type": "integer"
+                                      },
+                                      "to": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "from",
+                                      "to"
+                                    ],
+                                    "nullable": true
+                                  },
+                                  "lines": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string",
+                                          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                        },
+                                        "kwh": {
+                                          "type": "integer"
+                                        },
+                                        "percent": {
+                                          "type": "number",
+                                          "maximum": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "kwh",
+                                        "percent"
+                                      ]
+                                    },
+                                    "maxItems": 40
+                                  }
+                                },
+                                "required": [
+                                  "startKwh",
+                                  "fromSun",
+                                  "years",
+                                  "lines"
+                                ]
                               }
                             },
                             "required": [
@@ -267554,6 +269011,65 @@
                                 "type": "number",
                                 "minimum": 0,
                                 "maximum": 100
+                              },
+                              "losses": {
+                                "type": "object",
+                                "properties": {
+                                  "startKwh": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "fromSun": {
+                                    "type": "boolean"
+                                  },
+                                  "years": {
+                                    "type": "object",
+                                    "properties": {
+                                      "from": {
+                                        "type": "integer"
+                                      },
+                                      "to": {
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "from",
+                                      "to"
+                                    ],
+                                    "nullable": true
+                                  },
+                                  "lines": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string",
+                                          "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                        },
+                                        "kwh": {
+                                          "type": "integer"
+                                        },
+                                        "percent": {
+                                          "type": "number",
+                                          "maximum": 100
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "kwh",
+                                        "percent"
+                                      ]
+                                    },
+                                    "maxItems": 40
+                                  }
+                                },
+                                "required": [
+                                  "startKwh",
+                                  "fromSun",
+                                  "years",
+                                  "lines"
+                                ]
                               }
                             },
                             "required": [

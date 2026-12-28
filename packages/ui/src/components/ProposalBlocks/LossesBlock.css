@@ -1,0 +1,108 @@
+/* Where the sun's energy goes: name, bar, kWh and share, each in its own column down the whole list. */
+.hg-pb-losses {
+  container-type: inline-size;
+}
+.hg-pb-losses:not([data-mode="paper"]) {
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line-soft);
+}
+.hg-pb-losses h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-semibold);
+}
+.hg-pb-losses ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hg-pb-losses li {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 11fr) minmax(0, 7fr) minmax(max-content, 4fr)
+    var(--sp-10);
+  align-items: center;
+  column-gap: var(--sp-2);
+  padding: var(--sp-1) 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-variant-numeric: tabular-nums;
+}
+.hg-pb-losses li > b {
+  font-weight: inherit;
+  text-align: end;
+}
+.hg-pb-losses li > small {
+  font-size: var(--fs-caption);
+  text-align: end;
+  color: var(--text-secondary);
+}
+.hg-pb-losses li:not([data-tone="left"]) {
+  font-weight: var(--fw-semibold);
+}
+.hg-pb-losses li:not([data-tone="left"]) > b {
+  grid-column: 3 / -1;
+}
+.hg-pb-losses p {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+}
+
+/* What is left, and beside it the piece that this line takes. */
+.hg-pb-loss-bar {
+  display: flex;
+  gap: 1px;
+  height: 12px;
+}
+.hg-pb-loss-bar i {
+  width: var(--kept);
+  border-radius: var(--rf-xs);
+  background: var(--chart-1);
+  opacity: 0.24;
+  transform-origin: left;
+  animation: hg-pb-grow-across var(--dur-data) var(--ease-enter) backwards;
+  animation-delay: calc(var(--i) * var(--stagger-step));
+}
+.hg-pb-loss-bar i + i {
+  flex: none;
+  width: var(--lost);
+  min-width: 2px;
+  background: var(--chart-4);
+  opacity: 1;
+}
+[data-tone="start"] > .hg-pb-loss-bar i {
+  opacity: 0.48;
+}
+[data-tone="get"] > .hg-pb-loss-bar i {
+  opacity: 1;
+}
+
+/* Room for a long bar beside the longest name. */
+@container (min-width: 520px) {
+  .hg-pb-losses li {
+    grid-template-columns:
+      minmax(0, 11fr) minmax(0, 13fr) minmax(max-content, 4fr)
+      var(--sp-12);
+    column-gap: var(--sp-3);
+  }
+}
+
+/* Ten lines at the most stand under the months of the same page. */
+.hg-pb-losses[data-mode="paper"] h3 {
+  margin-bottom: 6px;
+  font-size: var(--doc-fs);
+  line-height: 22px;
+}
+.hg-pb-losses[data-mode="paper"] li {
+  padding: 0;
+}
+.hg-pb-losses[data-mode="paper"] :is(li, small, p) {
+  font-size: var(--doc-fs-small);
+  line-height: 19px;
+}
+.hg-pb-losses[data-mode="paper"] p {
+  margin-top: 8px;
+}

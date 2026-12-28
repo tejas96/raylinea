@@ -2,7 +2,6 @@
 import {
   type EnergyHand,
   type EnergySet,
-  energyShownOf,
   type FormatPack,
   kwhInYear,
   LOSS_SLIDE,
@@ -13,8 +12,8 @@ import {
   yearMonthsOf,
 } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
+import { energyShownNow } from './energy-shown-now';
 import type { EnergyFigures, EnergyWindow, LossMoves, LossOpen } from './energy-view';
-import { standingOf } from './panels-total';
 import type { DesignSize } from './result-screen-view';
 import type { SideSaving } from './studio-save-queue';
 import type { DesignYearRead } from './use-design-year';
@@ -31,22 +30,21 @@ interface EnergyAsk {
 
 /** The figures of a year that is known; `null` where its server told no year before losses. */
 function figuresOf({ document, size, suns, sun, formats }: EnergyAsk): EnergyFigures | null {
-  const { losses, value } = sun;
-  const bare = value?.bare ?? null;
-  const { rows, kinds } = document?.panels ?? { rows: [], kinds: [] };
-  const { kw } = standingOf({ rows, kinds, suns, sun });
-  if (size.year.kind !== 'known' || losses === null || bare === null || kw === 0) return null;
+  if (size.year.kind !== 'known') return null;
   const { kwh } = size.year;
+  const shown = energyShownNow({ document, kwh, suns, sun });
+  if (shown === null) return null;
+  const { rows, kinds } = document?.panels ?? { rows: [], kinds: [] };
+  const { fall, value } = sun;
   const months = value?.months
     ? yearMonthsOf({
         ...{ rows, kinds, place: value.months, kwh },
         monthsOf: (row) => suns.byRow?.get(row)?.months,
       })
     : null;
-  const { fall } = sun;
   const year = formats.proposal?.lifetimeYears;
   return {
-    ...energyShownOf({ losses, bare, kw, kwh }),
+    ...shown,
     months: months && { kwh: months, lines: monthLinesOf(months) },
     last:
       year === undefined

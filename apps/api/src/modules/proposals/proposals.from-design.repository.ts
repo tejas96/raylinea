@@ -155,10 +155,16 @@ function answeredFirst(
     return now === null || sawPricesOf(now.after, ask, filling) ? null : now;
   }
   // Nothing new comes from the design: what a person changed since they took it is their own.
-  const same = stored.designVersionId === version.id && sameContent(stored.design, filling.design);
-  if (ask.do === 'open' && same) return { outcome: 'opened', proposalId: stored.id };
-  return askedFirst(stored, filling);
+  const opened = { outcome: 'opened', proposalId: stored.id } as const;
+  const unmoved = ask.do === 'open' && stored.designVersionId === version.id;
+  if (unmoved && sameContent(stored.design, filling.design)) return opened;
+  const asks = askedFirst(stored, filling);
+  // The same year may be better accounted for since: nobody gives up what they typed for that alone.
+  const sameYear = sameContent(unaccounted(stored.design), unaccounted(filling.design));
+  return asks !== null && unmoved && sameYear ? opened : asks;
 }
+
+const unaccounted = (design: ProposalDesign | null) => design && { ...design, losses: null };
 
 /** Whether the prices are the ones the person took: a rate or the margin may have changed since they looked. */
 function sawPricesOf(

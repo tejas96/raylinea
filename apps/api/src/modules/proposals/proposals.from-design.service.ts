@@ -53,7 +53,7 @@ export class ProposalsFromDesignService {
   async of(reader: LeadReader, leadId: string, designId: string): Promise<DesignProposal> {
     const stand = await this.rows.standOf(reader, leadId, designId);
     if (stand === null) return { mayMake: false, proposal: null };
-    const { closed, proposal: found, sentVersion, wanted } = stand;
+    const { closed, proposal: found, yearlyKwh, sentVersion, wanted } = stand;
     const mayMake = !closed && can(reader.roles, 'proposals.create_edit_proposals');
     if (found === null) return { mayMake, proposal: null };
     const stands = await this.designs.studio.compared(reader.tenantId, found.designVersionId);
@@ -65,7 +65,7 @@ export class ProposalsFromDesignService {
         status: found.status,
         version: found.version,
         ...stands,
-        sentVersion,
+        ...{ yearlyKwh, sentVersion },
         // A design that changed is not the one the version is of.
         ...(mayMake && !stands.changed
           ? await this.pictureable(reader.tenantId, wanted, Date.now())
