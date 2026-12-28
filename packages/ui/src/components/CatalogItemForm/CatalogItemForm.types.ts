@@ -10,12 +10,11 @@ import type {
 import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /**
- * **The add sheet**: one own item typed into the catalog — what
+ * **The add form**: one own item typed into the catalog — what
  * it is, its brand and model, its typed specification, the market's certification schemes and,
- * for a person who may write one, its price. A sheet at 375 and a 900px non-modal side panel at
- * 1536, as `EditorSurface` lays it out. The draft and its judge are domain's, the write is
- * `packages/data`'s `useAddCatalogItem`, every word is `@raylinea/i18n`'s `catalogAddItemWords`;
- * this draws them and hands each change back as a draft event.
+ * for a person who may write one, its price, in a `SidePanel`. The draft and its judge are
+ * domain's, the write is `packages/data`'s `useAddCatalogItem`, every word is `@raylinea/i18n`'s
+ * `catalogAddItemWords`; this draws them and hands each change back as a draft event.
  */
 export interface CatalogItemFormProps {
   open: boolean;
@@ -37,17 +36,17 @@ export interface CatalogItemFormProps {
   saving: boolean;
   /** The create came back unsent: the foot's returned line with *Try again* and *Dismiss*. */
   returned: boolean;
-  /** The discard confirm is open over the sheet. */
+  /** The discard ask is open over the form. */
   confirmingDiscard: boolean;
   onChange: (event: ItemDraftEvent) => void;
   onSubmit: () => void;
-  /** Cancel, close, Esc or the backdrop: the app asks first when the draft is dirty. */
+  /** *Cancel*, or any way the panel closes: the app asks first when the draft is dirty. */
   onCancel: () => void;
   onRetry: () => void;
   onDismissReturned: () => void;
-  /** The confirm's *Keep filling it in*. */
+  /** The ask's *Keep filling it in*. */
   onKeep: () => void;
-  /** The confirm's *Discard*: nothing was created, so the sheet closes. */
+  /** The ask's *Discard*: nothing was created, so the form closes. */
   onDiscard: () => void;
 }
 
@@ -63,7 +62,7 @@ export interface CatalogItemFormField {
   readonly unit: string | null;
 }
 
-/** Every word the sheet shows: `@raylinea/i18n`'s `catalogAddItemWords`. */
+/** Every word the form shows: `@raylinea/i18n`'s `catalogAddItemWords`. */
 export interface CatalogItemFormWords {
   /** The caller's line over the title. */
   readonly overline: TranslatedText;
@@ -117,7 +116,7 @@ export interface CatalogItemFormWords {
   readonly cancel: TranslatedText;
   readonly close: TranslatedText;
   readonly primary: TranslatedText;
-  /** The line over the acts at 1536, and at 375 (`consequenceNarrow`). */
+  /** The line over the acts on a wide panel, and on a narrow one (`consequenceNarrow`). */
   readonly consequence: TranslatedText;
   readonly consequenceNarrow: TranslatedText;
   readonly returned: TranslatedText;

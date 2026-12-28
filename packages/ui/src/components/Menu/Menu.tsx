@@ -3,7 +3,6 @@ import { Menu as BaseMenu, MenuContent, MenuRadioGroup, MenuTrigger } from '../.
 import type { OpenerProps } from '../../shadcn/opener';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { IconButton } from '../IconButton/IconButton';
-import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
 import { menuInSafeOrder, menuItemName, menuRowKey } from './Menu.logic';
 import type { MenuProps } from './Menu.types';
 import { MenuRow } from './MenuRow';
@@ -24,7 +23,6 @@ export function Menu({
 }: MenuProps) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
-  useOverlayLayer(open);
   const items = menuInSafeOrder(given);
   const single = selection === 'single';
   const chosen = items.find((item) => item.selected === true);

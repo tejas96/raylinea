@@ -16,13 +16,13 @@ export interface BillingDenialWords {
 }
 
 /**
- * The denial: a sheet on a phone and a centred modal on a wide page. The blocked control is never
- * disabled beforehand. It holds no act until a billing page exists to lead to.
+ * The denial, a dialog over the page. The blocked control is never disabled beforehand. It holds no
+ * act until a billing page exists to lead to.
  */
 export interface BillingDenialProps {
   /** The refusal being shown; `null` keeps the denial closed. */
   denial: BillingDenialView | null;
   words: BillingDenialWords;
-  /** Closing returns focus to the control that was refused (the overlay's own return). */
+  /** Closing returns focus to the control that was refused (the dialog's own return). */
   onClose: () => void;
 }

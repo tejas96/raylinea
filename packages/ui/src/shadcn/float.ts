@@ -2,7 +2,7 @@
 export const FLOAT =
   'hg-float rounded-xl bg-popover text-popover-foreground shadow-xl ring ring-border outline-none';
 
-/** Where a float stands: over every sheet and dialog (in a native one, `FloatHost`). */
+/** Where a float stands: over every dialog and panel (in a native one, `FloatHost`). */
 export const FLOAT_PLACE = 'z-70 outline-none';
 
 /** Its room from the window's edge, in px. */

@@ -1,6 +1,5 @@
-/* ItemFormFoot — the add sheet's foot; see CatalogItemForm.css. The line over the
-   acts, centred; the two acts share the row equally, 12 apart. The board spaces the line from the
-   acts 10 at 1536 and 8 at 375. */
+/* ItemFormFoot — the add form's foot; see CatalogItemForm.css. The line over the
+   acts, centred; the two acts share the row equally. */
 
 .hg-item-foot {
   display: flex;

@@ -8,14 +8,19 @@ export function keyFieldOf(target: EventTarget | null): KeyField | null {
 }
 
 /**
- * The parts that keep a letter or Delete typed in them: a menu, a list of options, a sheet. A panel
+ * The parts that keep a letter or Delete typed in them: a menu, a list of options, a dialog, a sheet. A panel
  * marked `data-studio-keys` (Roofs) keeps none: the studio's letters work from inside it.
  */
-const OWN_KEYS = '[role="dialog"], [role="menu"], [role="listbox"], [contenteditable="true"]';
+const OWN_KEYS =
+  '[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [contenteditable="true"]';
 export const keysOwnedAt = (target: EventTarget | null) => {
   const owner = target instanceof Element ? target.closest(OWN_KEYS) : null;
   return owner !== null && !owner.hasAttribute('data-studio-keys');
 };
+
+/** Whether a key was pressed in what opens over the page: a menu, a list, a dialog, a side panel. */
+export const keyOverPage = (target: EventTarget | null) =>
+  target instanceof Element && target.closest('.hg-float') !== null;
 
 /** A control that answers Enter, Space or an arrow itself: a button, a link, a slider, a switch. */
 const CONTROL =

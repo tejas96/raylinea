@@ -1,5 +1,5 @@
-/* ItemCard — a raised card of the add sheet; see CatalogItemForm.css. White at e2
-   over the sheet, its corner a card's; a page ground (Ground.css), so it paints its ground. */
+/* ItemCard — a raised card of the add form; see CatalogItemForm.css. White at e2
+   over the panel, its corner a card's; a page ground (Ground.css), so it paints its ground. */
 
 .hg-item-card {
   display: flex;

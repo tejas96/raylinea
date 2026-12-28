@@ -6,7 +6,6 @@ import { FIELD_LABEL, FieldNote } from '../../shadcn/field';
 import { Popover, PopoverContent, PopoverTrigger } from '../../shadcn/popover';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../MarketProvider/market-context';
-import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
 import { Calendar } from './Calendar';
 import { closesPicker } from './calendar-selection';
 import type { DatePickerProps } from './DatePicker.types';
@@ -41,7 +40,6 @@ export function DatePicker({
   const id = useId();
   const [open, setOpen] = useState(false);
   const calendar = useRef<HTMLDivElement>(null);
-  useOverlayLayer(open);
   const text = triggerText(mode, value, mkt, words);
   const note = error ?? helper;
   return (

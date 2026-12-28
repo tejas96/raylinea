@@ -6,8 +6,8 @@ import { designPageWords, siteDetailsPageWords, studioCanvasWords } from '@rayli
 import { useTranslate } from '@raylinea/i18n/react';
 import {
   Button,
+  ConfirmDialog,
   LeadDetailStates,
-  LeaveConfirm,
   StateRegion,
   useFormat,
   useOwnWidth,
@@ -235,14 +235,14 @@ function DesignStudio({ designId, fromProposals = false, asked = null }: Props) 
           onSite={detail.canEdit ? ways.toSite : null}
         />
       </StudioMoving>
-      <LeaveConfirm
+      <ConfirmDialog
         open={leave.asking}
         title={page.leaveTitle}
         body={words.leaveUnsaved}
-        discard={page.leaveConfirm}
-        keep={page.keepEditing}
-        onKeep={leave.stay}
-        onLeave={leave.leave}
+        confirm={page.leaveConfirm}
+        cancel={page.keepEditing}
+        onCancel={leave.stay}
+        onConfirm={leave.leave}
       />
     </>
   );

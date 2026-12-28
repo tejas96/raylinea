@@ -55,7 +55,7 @@ export interface SpecFieldsProps {
   onChange: (event: ItemDraftEvent) => void;
 }
 
-/** The 1536 panel, or the 375 sheet drawn below it. */
+/** `useSidePanelWide`'s answer. */
 export interface WideProps {
   wide: boolean;
 }

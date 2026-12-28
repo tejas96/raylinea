@@ -16,6 +16,7 @@ import type {
   ImportWizardFrame,
   Read,
 } from '@raylinea/domain';
+import type { ConfirmDialogProps } from '../ConfirmDialog';
 import type { PickedFile } from '../Dropzone/Dropzone.types';
 import type {
   ImportColumnsWords,
@@ -30,17 +31,16 @@ import type { StepperWords } from '../Stepper/Stepper.types';
 
 /**
  * **The catalog import wizard**: File · Columns · Preview · Import report,
- * with the matching wait and the run between them, on its own surface — a full sheet at 375 (an
- * auto-height sheet for the two waits) and a 960px non-modal side panel at 1536 over the page that
- * opened it. The frame is domain's `importWizardFrame`; the job, its rows and every act are
+ * with the matching wait and the run between them, in a `SidePanel` over the page that opened it.
+ * The frame is domain's `importWizardFrame`; the job, its rows and every act are
  * `@raylinea/data`'s import hooks'; every word is `@raylinea/i18n`'s `catalogImportWords`. Which
  * card a row asks with, and the request its fix sends, are domain's (`importFixAct`,
- * `importFixRequest`); this part only draws them, and holds what is drawn: the open groups and the
- * step-list sheet.
+ * `importFixRequest`); this part only draws them, and holds what is drawn: the open groups, the
+ * list of steps and the ask before it closes.
  */
 export interface CatalogImportProps {
   open: boolean;
-  /** Close and Esc, and *Back* on step 1 at 1536: a dismissal, never a navigation. */
+  /** Any way the panel closes, and *Back* on step 1 of a wide one: a dismissal, never a navigation. */
   onClose: () => void;
   words: CatalogImportWords;
   frame: ImportWizardFrame;
@@ -54,6 +54,8 @@ export interface CatalogImportProps {
   onFiles: (files: PickedFile[]) => void;
   onReplace: () => void;
   mapping: CatalogImportMapping | null;
+  /** The mapping holds a choice that is not sent yet: closing asks first. */
+  unsent: boolean;
   onSheet: (sheet: number) => void;
   onHeaderRow: (headerRow: number) => void;
   kept: ImportKept;
@@ -87,7 +89,7 @@ export interface CatalogImportProps {
   onBack: () => void;
   onContinue: () => void;
   onRun: () => void;
-  /** *Stop watching*: the sheet closes, the run goes on. */
+  /** *Stop watching*: the panel closes, the run goes on. */
   onStopWatching: () => void;
   /** *Fix the N rows*. */
   onFixOpenRows: () => void;
@@ -244,6 +246,8 @@ export interface CatalogImportWords
   readonly fixRows: (count: number) => TranslatedText;
   readonly kept: TranslatedText;
   readonly opening: TranslatedText;
+  /** The ask before a choice not sent yet is lost. */
+  readonly discard: Pick<ConfirmDialogProps, 'title' | 'lead' | 'body' | 'confirm' | 'cancel'>;
   /** What the search, the steps and a price field say of their own. */
   readonly clearSearch: TranslatedText;
   readonly stepper: StepperWords;

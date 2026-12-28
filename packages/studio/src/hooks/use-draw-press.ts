@@ -14,7 +14,7 @@ import type { WiringMarksHandle } from '../components/wiring-marks-handle';
 import { livesIn3d } from '../constants';
 import { pointerScaleAt, pressMoved } from '../snap-reach';
 import { type Finger, replayDown } from './finger-replay';
-import { keyFieldOf, keysOwnedAt } from './key-field';
+import { keyFieldOf, keyOverPage, keysOwnedAt } from './key-field';
 import { sightsNear, sightThrough } from './map-sights';
 import { measureKey, useMeasurePress } from './measure-press';
 import { objectsTookTap, useObjectsMiddleAim, withObjectsHover } from './objects-hover';
@@ -67,10 +67,10 @@ function drawKey(
   can: { readonly close: boolean; readonly undo: boolean; readonly redo: boolean },
 ): void {
   const { roofStep, moves } = studio;
-  // Backspace and Undo typed into a text field are that field's own; on a slider or a switch they
-  // are the studio's.
+  // Backspace and Undo typed into a text field, or in what opens over the page, are its own; on a
+  // slider or a switch of the studio they are the studio's.
   const target = event.target;
-  const typing = typesText(keyFieldOf(target));
+  const typing = typesText(keyFieldOf(target)) || keyOverPage(target);
   if (studio.measure.on) {
     measureKey(event, studio, typing);
     return;

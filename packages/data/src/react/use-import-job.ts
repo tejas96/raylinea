@@ -77,6 +77,7 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
   const [jobId, setJobId] = useState<string | null>(opened);
   const [view, setView] = useState(IMPORT_WIZARD_START);
   const [draft, setDraft] = useState<ImportMapping<Field> | null>(null);
+  const [unsent, setUnsent] = useState(false);
   const [upload, setUpload] = useState<ImportUpload>({ state: 'idle' });
   const [failure, setFailure] = useState<ImportActFailure | null>(null);
   const stored = useRef<{ readonly file: ChosenSpreadsheet; readonly fileId: string } | null>(null);
@@ -113,6 +114,14 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
     setView((now) => importWizardViewAfter(now, frame, event));
   const settle = (next: Job) => queryClient.setQueryData(source.jobKey(tenantId, next.id), next);
   const rule = FILE_SUBJECT_RULES[source.subjectKind];
+  const choose = (next: ImportMapping<Field>) => {
+    setDraft(next);
+    setUnsent(true);
+  };
+  const forget = () => {
+    setDraft(null);
+    setUnsent(false);
+  };
 
   const start = async (file: ChosenSpreadsheet, contentType: SpreadsheetType) => {
     setUpload({ state: 'storing', name: file.name });
@@ -132,7 +141,7 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
       stored.current = { file, fileId };
       const next = await source.start({ fileId, fileName: file.name, savedAt: file.savedAt });
       settle(next);
-      setDraft(null);
+      forget();
       setView(IMPORT_WIZARD_START);
       setJobId(next.id);
       setUpload({ state: 'idle' });
@@ -183,6 +192,8 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
     /** A failed upload holds a file to send again; a file the device could not read does not. */
     canRetry: pending.current !== null,
     draft,
+    /** The person chose a sheet, a header row or a column that *Continue* has not sent yet. */
+    unsent,
     upload,
     failure,
     /** The run is out: its act is inert and a second press sends nothing. */
@@ -221,15 +232,15 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
         void start(held, contentType);
     },
     chooseSheet(sheet: number) {
-      if (sheets !== null) setDraft(source.columns.mappingForHeader(sheets, sheet, 0));
+      if (sheets !== null) choose(source.columns.mappingForHeader(sheets, sheet, 0));
     },
     chooseHeaderRow(headerRow: number) {
       if (sheets !== null && draft !== null)
-        setDraft(source.columns.mappingForHeader(sheets, draft.sheet, headerRow));
+        choose(source.columns.mappingForHeader(sheets, draft.sheet, headerRow));
     },
     placeColumn(column: number, field: Field | null) {
       if (draft === null) return;
-      setDraft({
+      choose({
         ...draft,
         columns: draft.columns.map((placed, at) => (at === column ? field : placed)),
       });
@@ -241,6 +252,7 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
       setFailure(null);
       try {
         settle(await source.map(jobId, { ...draft, columns: [...draft.columns] }));
+        setUnsent(false);
         move({ type: 'mapped' });
       } catch (error) {
         setFailure({ act: 'map', conflict: error instanceof ApiError && error.status === 409 });
@@ -253,14 +265,14 @@ export function useImportJob<Job extends ImportJobWire, Field extends string>(
     fixOpenRows: () => move({ type: 'fix_opened' }),
     /** A kept job opened where it stands. */
     reopen(id: string) {
-      setDraft(null);
+      forget();
       setView(IMPORT_WIZARD_START);
       setJobId(id);
     },
     /** A new file in place of this one: the job stays kept, and nothing is imported. */
     replace() {
       stored.current = null;
-      setDraft(null);
+      forget();
       setJobId(null);
       setUpload({ state: 'idle' });
       move({ type: 'replaced' });

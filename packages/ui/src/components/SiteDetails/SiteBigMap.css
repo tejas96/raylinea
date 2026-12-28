@@ -2,15 +2,6 @@
    the page. The way back and the hint stand at its top, clear of the device's top band; the pin's
    figure and the one act stand at its foot, in the map frame's own overlay slot. */
 
-.hg-site-bigmap {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  outline: none;
-  background: var(--canvas-sunken);
-  animation: hg-fade-in var(--dur-standard) var(--ease-standard) backwards;
-}
-
 /* `MapSurface` states its height as a number of pixels, which this layer passes as none: the
    surface is as tall as the screen through its least height. */
 .hg-site-bigmap .hg-site-bigmap-surface {

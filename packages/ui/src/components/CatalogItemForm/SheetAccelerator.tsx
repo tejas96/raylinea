@@ -5,7 +5,7 @@ import './SheetAccelerator.css';
 import type { SheetAcceleratorProps, WideProps } from './CatalogItemForm.parts.types';
 
 /**
- * *Add many at once from a spreadsheet*: the one accelerator the add sheet offers,
+ * *Add many at once from a spreadsheet*: the one accelerator the add form offers,
  * a raised tile that fills its row and hands the person to the import wizard.
  */
 export function SheetAccelerator({

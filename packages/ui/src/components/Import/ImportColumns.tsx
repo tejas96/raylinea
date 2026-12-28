@@ -11,7 +11,7 @@ import './ImportColumns.css';
 /**
  * Step 2, Columns (m17-b, m17-g): each column by the file's own header, an arrow and the field it
  * fills — the ones the guess could not place first, then *Matched automatically — check them*
- * once over the rest. At 1536 every row is on screen, two to a line.
+ * once over the rest. On a wide panel the rows stand two to a line.
  */
 export function ImportColumns<Field extends string>(props: ImportColumnsProps<Field>) {
   const { words, wide, fields, samples } = props;

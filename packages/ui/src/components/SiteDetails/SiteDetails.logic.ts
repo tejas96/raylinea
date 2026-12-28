@@ -10,7 +10,7 @@ import {
   SUPPLY_PHASES,
   type SupplyPhase,
 } from '@raylinea/domain';
-import type { FocusAfter } from '../../primitives/FocusAfter';
+import type { RefObject } from 'react';
 import { type LabelRun, labelRunsOf } from '../Button/Button.logic';
 import type { MapPin, MapPlacementSpec } from '../MapSurface/MapSurface.types';
 import type { SegmentedOption } from '../SegmentedControl/SegmentedControl.types';
@@ -48,8 +48,8 @@ export interface SitePlaceListProps {
   readonly onPick: (placeId: string) => void;
 }
 export interface SiteBigMapProps extends Pick<SiteDetailsProps, 'form' | 'pin' | 'map' | 'words'> {
-  /** The bigger-map button: where focus lands once the layer has closed. */
-  readonly focusAfter: FocusAfter;
+  /** The button that opened it, which takes the focus back. */
+  readonly opener: RefObject<HTMLButtonElement | null>;
 }
 
 /** The map field's height in each room, as the approved frame draws it. */

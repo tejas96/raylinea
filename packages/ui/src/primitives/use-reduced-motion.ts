@@ -1,12 +1,4 @@
-import { useSyncExternalStore } from 'react';
-
-const QUERY = '(prefers-reduced-motion: reduce)';
-
-function subscribe(onChange: () => void): () => void {
-  const media = window.matchMedia(QUERY);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-}
+import { useMedia } from './use-media';
 
 /**
  * Whether the person asked for reduced motion: read once here for every
@@ -14,9 +6,5 @@ function subscribe(onChange: () => void): () => void {
  * tokens fall to 1ms on their own; a motion the web drives from script asks this.
  */
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(QUERY).matches,
-    () => false,
-  );
+  return useMedia('(prefers-reduced-motion: reduce)');
 }

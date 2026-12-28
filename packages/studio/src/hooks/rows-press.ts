@@ -5,7 +5,7 @@ import type { StudioDrive } from '../components/StudioCameraRig';
 import type { WiringMarksHandle } from '../components/wiring-marks-handle';
 import { pointerScaleAt } from '../snap-reach';
 import { useBoxDrag, useGroundDrag } from './area-press';
-import { keyFieldOf } from './key-field';
+import { keyFieldOf, keysOwnedAt } from './key-field';
 import { sightsNear, sightThrough } from './map-sights';
 import { useObjectsDrag } from './objects-hover';
 import { useSteelLegPress } from './steel-leg-press';
@@ -103,14 +103,15 @@ function useRowsDrag(studio: Pick<StudioScreen, 'panels'>, drive: RefObject<Stud
   };
 }
 
-/** Delete and Backspace take the row in hand away (G18); a key typed in a field is that field's own. */
+/** Delete and Backspace take the row in hand away (G18); one pressed in a field or a panel is its own. */
 function useRowKeys({ panels, measure }: Pick<StudioScreen, 'panels' | 'measure'>): void {
   const { here, row, rowMoves: moves } = panels;
   const deletes = here && row !== null && row.mode === 'row' && row.holds === null && !measure.on;
   useEffect(() => {
     if (!deletes) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || typesText(keyFieldOf(event.target))) return;
+      const { target } = event;
+      if (event.defaultPrevented || typesText(keyFieldOf(target)) || keysOwnedAt(target)) return;
       if (event.key !== 'Delete' && event.key !== 'Backspace') return;
       event.preventDefault();
       moves.deleteRow();

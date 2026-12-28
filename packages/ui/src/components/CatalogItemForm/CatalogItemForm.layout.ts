@@ -16,13 +16,13 @@ export interface SpecRow {
 }
 
 export interface SpecLayout {
-  /** The 1536 rows. */
+  /** The rows on a wide panel. */
   readonly wide: readonly SpecRow[];
-  /** The 375 rows: pairs, a lone field full width. */
+  /** The rows on a narrow one: pairs, a lone field full width. */
   readonly narrow: readonly SpecRow[];
 }
 
-/** The optional fields stand three across at 1536 and two at 375 (`optionalGroupsOf` orders them). */
+/** The optional fields stand three across, two on a narrow panel (`optionalGroupsOf` orders them). */
 export const OPTIONAL_COLUMNS = { wide: 3, narrow: 2 } as const;
 
 /** The field an optional fact takes. */

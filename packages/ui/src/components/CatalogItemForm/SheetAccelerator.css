@@ -1,5 +1,5 @@
-/* SheetAccelerator — the add sheet's spreadsheet tile; see CatalogItemForm.css.
-   White at e2 over the sheet, its corner a card's; a page ground (Ground.css). Two classes:
+/* SheetAccelerator — the add form's spreadsheet tile; see CatalogItemForm.css.
+   White at e2 over the panel, its corner a card's; a page ground (Ground.css). Two classes:
    `Pressable`'s reset loads later and would clear a one-class fill. */
 
 .hg-pressable.hg-item-accelerator {

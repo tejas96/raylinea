@@ -55,9 +55,7 @@
 }
 
 /* The column: a glass sheet that rides up over the sky's foot, painted over the sky by coming after
-   it. A `position: fixed` overlay inside a door (a `Sheet`, a `Modal`) must still stand on the
-   window: a backdrop-filter or a transform here would make the sheet the box it measures against
-   (it falls below the window), and a z-index would hold it under the door's head. */
+   it. */
 .hg-door-page {
   position: relative;
   flex: 1;

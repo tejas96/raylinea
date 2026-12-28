@@ -1,9 +1,9 @@
 'use client';
 
 import { importWizardStepIndex } from '@raylinea/domain';
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { Banner } from '../Banner';
-import { EditorSurface } from '../EditorSurface/EditorSurface';
+import { ConfirmDialog } from '../ConfirmDialog';
 import { importFileOf } from '../Import/Import.logic';
 import type { ImportFormats } from '../Import/Import.types';
 import { ImportColumns } from '../Import/ImportColumns';
@@ -11,65 +11,44 @@ import { ImportFileStep } from '../Import/ImportFileStep';
 import { ImportFoot } from '../Import/ImportFoot';
 import { ImportMatching, ImportRunning } from '../Import/ImportWaits';
 import { useImportFormats } from '../Import/use-import-formats';
+import { SidePanel, useSidePanelWide } from '../SidePanel';
 import { Stepper } from '../Stepper';
 import { actOf, quietLineOf } from './CatalogImport.steps';
 import type { CatalogImportProps } from './CatalogImport.types';
 import { columnFieldsOf, columnsOf, readyNowOf, scopeIn } from './CatalogImport.view';
-import { ImportHead } from './ImportHead';
 import { ImportRows } from './ImportRows';
 import { ImportSkeleton } from './ImportSkeleton';
 import { ImportStepList } from './ImportStepList';
+import { ImportWhere } from './ImportWhere';
 import './CatalogImport.css';
 
-/** The panel's width at 1536, and the layer width under which the wizard is a sheet. */
-const PANEL_WIDTH = 960;
-const PANEL_ABOVE = 720;
-
-/**
- * The catalog import wizard on the web: a 960px non-modal side panel over the page
- * that opened it, drawing the 1536 frames, and below the panel's width a sheet drawing the 375
- * frames — full height for the four steps, sized to its content for the two waits. Which width is
- * drawn is `EditorSurface`'s answer, never the window's.
- */
+/** The catalog import wizard, in a side panel beside the page that opened it. */
 export function CatalogImport(given: CatalogImportProps) {
   // A filter the step cannot show is dropped, so the report never opens empty.
   const props = { ...given, scope: scopeIn(given.scope, given.frame) };
   const { words, frame, job } = props;
   const formats = useImportFormats();
-  const titleId = useId();
+  const wide = useSidePanelWide();
   const [stepsOpen, setStepsOpen] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const close = () => (props.unsent ? setAsking(true) : props.onClose());
   const step = importWizardStepIndex(frame);
   const readyNow = readyNowOf(props);
   // A report still opening draws its line alone, no act (m17-j).
   const act = reportUnread(props) ? null : actOf(props, readyNow);
   const file = job === null ? null : importFileOf(job, words, formats, props.mapping);
   const quiet = quietLineOf(props);
-  const wait = frame === 'matching' || frame === 'running';
 
   return (
     <>
-      <EditorSurface
+      <SidePanel
         open={props.open}
-        onClose={props.onClose}
+        onClose={close}
         closeLabel={words.close}
-        panelAbove={PANEL_ABOVE}
-        width={PANEL_WIDTH}
-        modal={false}
-        density="functional"
-        sheetProps={{
-          modal: true,
-          showClose: false,
-          handle: wait,
-          size: wait ? 'auto' : 'full',
-          bodyScrolls: false,
-          labelId: titleId,
-          footer: <ImportFoot {...props} act={act} quiet={quiet} wide={false} />,
-        }}
-        panelProps={{
-          title: words.title,
-          subtitle: file?.subtitle,
-          showClose: true,
-          meta: (
+        title={words.title}
+        subtitle={file?.subtitle}
+        meta={
+          wide ? (
             <Stepper
               variant="numbered-bars"
               steps={[...words.steps]}
@@ -77,52 +56,49 @@ export function CatalogImport(given: CatalogImportProps) {
               label={words.stepsLabel}
               words={words.stepper}
             />
-          ),
-          footer: <ImportFoot {...props} act={act} quiet={quiet} wide />,
-        }}
+          ) : (
+            <ImportWhere
+              words={words}
+              frame={frame}
+              onBack={props.onBack}
+              onSteps={() => setStepsOpen(true)}
+            />
+          )
+        }
+        footer={<ImportFoot {...props} onClose={close} act={act} quiet={quiet} wide={wide} />}
       >
-        {({ panel }) => (
-          <div
-            className="hg-import"
-            data-wide={panel ? 'true' : 'false'}
-            data-wait={wait ? 'true' : 'false'}
-          >
-            {panel ? null : (
-              <ImportHead
-                words={words}
-                frame={frame}
-                step={step}
-                titleId={titleId}
-                onClose={props.onClose}
-                onBack={props.onBack}
-                onSteps={() => setStepsOpen(true)}
-              />
-            )}
-            <div className="hg-import-body" data-frame={frame}>
-              {props.notice === null ? null : (
-                <Banner
-                  kind="state"
-                  title={props.notice.title}
-                  dismissible={false}
-                  density="functional"
-                >
-                  {props.notice.message}
-                </Banner>
-              )}
-              <ImportStep props={props} wide={panel} formats={formats} readyNow={readyNow} />
-            </div>
-          </div>
-        )}
-      </EditorSurface>
+        <div className="hg-import" data-wide={wide}>
+          {props.notice === null ? null : (
+            <Banner
+              kind="state"
+              title={props.notice.title}
+              dismissible={false}
+              density="functional"
+            >
+              {props.notice.message}
+            </Banner>
+          )}
+          <ImportStep props={props} wide={wide} formats={formats} readyNow={readyNow} />
+        </div>
+      </SidePanel>
       <ImportStepList
-        open={props.open && stepsOpen}
+        open={props.open && stepsOpen && !wide}
         words={words}
-        step={step}
+        frame={frame}
         onClose={() => setStepsOpen(false)}
         onBack={() => {
           setStepsOpen(false);
           props.onBack();
         }}
+      />
+      <ConfirmDialog
+        open={props.open && asking}
+        {...words.discard}
+        onConfirm={() => {
+          setAsking(false);
+          props.onClose();
+        }}
+        onCancel={() => setAsking(false)}
       />
     </>
   );

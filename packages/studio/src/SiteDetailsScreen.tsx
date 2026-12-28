@@ -7,8 +7,8 @@ import {
 import { type siteDetailsPageWords, siteDetailsWords, studioCanvasWords } from '@raylinea/i18n';
 import { useI18n, useTranslate } from '@raylinea/i18n/react';
 import {
+  ConfirmDialog,
   LeadDetailStates,
-  LeaveConfirm,
   SiteDetails,
   type SiteDetailsActs,
   useFormat,
@@ -154,14 +154,14 @@ export function SiteDetailsScreen({
           />
         </>
       )}
-      <LeaveConfirm
+      <ConfirmDialog
         open={screen.leave.asking}
         title={page.leaveTitle}
         body={page.leaveBody}
-        discard={page.leaveConfirm}
-        keep={page.keepEditing}
-        onKeep={screen.leave.stay}
-        onLeave={screen.leave.leave}
+        confirm={page.leaveConfirm}
+        cancel={page.keepEditing}
+        onCancel={screen.leave.stay}
+        onConfirm={screen.leave.leave}
       />
       <RoofsOffSite ask={screen.roofsOffSite} words={page.roofsOffSite} />
     </div>
@@ -222,14 +222,14 @@ function RoofsOffSite({
   words: ReturnType<typeof siteDetailsPageWords>['roofsOffSite'];
 }) {
   return (
-    <LeaveConfirm
+    <ConfirmDialog
       open={ask.asking}
       title={words.title}
       body={words.body}
-      discard={words.remove}
-      keep={words.keep}
-      onKeep={ask.keep}
-      onLeave={ask.remove}
+      confirm={words.remove}
+      cancel={words.keep}
+      onCancel={ask.keep}
+      onConfirm={ask.remove}
     />
   );
 }

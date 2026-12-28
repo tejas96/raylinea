@@ -173,9 +173,8 @@
   width: 55%;
 }
 
-/* 480 sits between the widest sheet's text column (a 430 phone, less the card's padding) and the
-   560 side panel's: below it the description wraps as `m-loading` draws it, above it fits one
-   line as `d-loading` does. Written raw: `@container` cannot read a custom property. */
+/* 480 sits between a phone's text column and a side panel's: below it the description wraps, above
+   it fits one line. Written raw: `@container` cannot read a custom property. */
 @container (min-width: 480px) {
   .hg-loading-option-title > span {
     width: 35%;
