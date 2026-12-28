@@ -10,7 +10,7 @@ import {
   proposalMoneySchema,
   proposalSavingsSchema,
 } from './money';
-import { basisLineSchema, proposalPageSchema, supplyPhaseSchema } from './vocabulary';
+import { basisLineSchema, proposalPageReadSchema, supplyPhaseSchema } from './vocabulary';
 
 /*
  * The proposal document's one value set: what the builder's stage,
@@ -83,7 +83,7 @@ const documentShape = {
   savings: proposalSavingsSchema.nullable(),
   emi: proposalEmiSchema.nullable(),
   /** The pages this document prints, in order (`pagesPrinted`). */
-  pages: z.array(proposalPageSchema),
+  pages: z.array(proposalPageReadSchema),
   /** The line that names the document's basis; the words are the catalog's. */
   basisLine: basisLineSchema.nullable(),
   /**

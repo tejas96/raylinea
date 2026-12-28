@@ -202,7 +202,9 @@ export function ProposalTemplateSettings(props: ProposalTemplateSettingsProps) {
         onClose={() => props.onPreview(false)}
         closeLabel={words.closeLabel}
         title={words.peek}
-        pageLine={sample === null ? words.peek : stagePageLine(words, part, sample)}
+        pageLine={
+          sample === null ? words.peek : stagePageLine(words, part, sample, props.pages.unread)
+        }
         page={sample === null ? null : pageOrWall(props, sample)}
       />
     </>

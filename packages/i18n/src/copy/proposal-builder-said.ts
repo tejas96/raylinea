@@ -62,6 +62,7 @@ export interface BuilderSaidFrame {
   readonly recomputing: boolean;
   readonly page: ProposalPage;
   readonly pages: readonly ProposalPage[];
+  readonly pagesUnread: number;
   readonly pageAt: number | null;
   readonly snapshot: ProposalVersionSnapshot | null;
   /** The value set before a price is typed: the cover's words read it from step 1. */
@@ -71,15 +72,20 @@ export interface BuilderSaidFrame {
 }
 
 /**
- * The sheets the document prints as the draft stands — the terms take as many as their plan does
- * — so every "N pages" line counts what prints, and the page in view its own place.
+ * The sheets of the document as the draft stands — the terms take as many as their plan does: how many
+ * this build draws and where the page in view sits among them, and how many print, which every
+ * "N pages" line says.
  */
 export function builderSheets(
-  frame: Pick<BuilderSaidFrame, 'pages' | 'page' | 'pageAt' | 'fieldSet'>,
+  frame: Pick<BuilderSaidFrame, 'pages' | 'pagesUnread' | 'page' | 'pageAt' | 'fieldSet'>,
 ) {
   const sheets = proposalSheetsOf(frame.pages, frame.fieldSet);
   const at = frame.pageAt === null ? 0 : sheetNumber(sheets, frame.page, 0);
-  return { count: sheets.length, at: at === 0 ? null : at };
+  return {
+    count: sheets.length,
+    printed: sheets.length + frame.pagesUnread,
+    at: at === 0 ? null : at,
+  };
 }
 
 export interface BuilderSaidInput {

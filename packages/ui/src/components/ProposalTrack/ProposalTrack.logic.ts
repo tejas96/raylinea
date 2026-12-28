@@ -117,7 +117,9 @@ export function trackRowViewsOf(props: ProposalTrackProps, detail: ProposalDetai
   };
   const { shown } = props;
   const sheets =
-    shown === null ? null : proposalSheetsOf(shown.snapshot.pages, shown.snapshot.fields).length;
+    shown === null
+      ? null
+      : proposalSheetsOf(shown.snapshot.pages, shown.snapshot.fields).length + shown.pagesUnread;
   return trackRowsOf(detail, props.crewMessageDue).map((row) => {
     const text = props.words.row(row.kind, detail, sheets);
     return {

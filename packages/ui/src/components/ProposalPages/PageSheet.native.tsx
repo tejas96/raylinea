@@ -59,7 +59,8 @@ function SheetFrame({
   const ink = useBlockInk('paper');
   /* A body longer than its page is fitted to it whole. The fit only ever tightens while the page is
      mounted: once fitted, the body is laid out wider and so measures shorter, and a fit that
-     followed that measure back up would swing between the two. */
+     followed that measure back up would swing between the two. A shorter body fills the page by its
+     measured room: `minHeight: '100%'` left what stands at the foot (`marginTop: 'auto'`) cut off. */
   const [room, setRoom] = useState(0);
   const [natural, setNatural] = useState(0);
   const [fit, setFit] = useState(1);
@@ -119,7 +120,7 @@ function SheetFrame({
             style={[
               styles.bodyFit,
               fit === 1
-                ? styles.bodyWhole
+                ? { minHeight: room }
                 : {
                     width: `${100 / fit}%`,
                     transform: [
@@ -178,7 +179,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: theme.palettes.light.surface,
   },
-  band: { height: 216 },
+  band: { height: 216, marginBottom: 36 },
   padded: { flex: 1, paddingHorizontal: SIDE, paddingBottom: 44 },
   paddedTop: { paddingTop: 56 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -203,7 +204,6 @@ const styles = StyleSheet.create({
   },
   body: { flex: 1, marginTop: 36, overflow: 'hidden' },
   bodyFit: { gap: 36 },
-  bodyWhole: { minHeight: '100%' },
   foot: {
     flexDirection: 'row',
     justifyContent: 'space-between',

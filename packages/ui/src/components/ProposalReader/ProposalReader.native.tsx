@@ -93,6 +93,13 @@ export function ProposalReader(props: ProposalReaderProps) {
         onScroll={onScroll}
         showsVerticalScrollIndicator={false}
       >
+        {document.pagesUnread > 0 ? (
+          <View style={styles.unread}>
+            <Text variant="body-sm" color="secondary" align="center">
+              {words.pagesUnread(document.pagesUnread)}
+            </Text>
+          </View>
+        ) : null}
         {pages.map((sheet, index) => (
           <View
             key={sheetKey(sheet)}
@@ -131,6 +138,7 @@ const styles = StyleSheet.create({
     paddingTop: theme.spacing['sp-12'],
     paddingBottom: theme.spacing['sp-16'] + theme.spacing['sp-8'],
   },
+  unread: { paddingHorizontal: theme.spacing['sp-4'] },
   sheet: { borderRadius: theme.radius['r-xs'], overflow: 'hidden' },
   pill: {
     position: 'absolute',

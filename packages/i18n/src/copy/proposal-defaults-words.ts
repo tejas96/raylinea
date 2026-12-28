@@ -37,6 +37,9 @@ const DEFAULTS = {
   pagesPrint: /*i18n*/ { id: '{printing} of {of} pages print' },
   printPage: /*i18n*/ { id: 'Print {name}' },
   always: /*i18n*/ { id: 'Always' },
+  pagesUnread: /*i18n*/ {
+    id: '{count, plural, one {# page needs the newer app to show. It stays as it is.} other {# pages need the newer app to show. They stay as they are.}}',
+  },
   pagesHint: /*i18n*/ {
     id: 'A page that is off is left out of the PDF and the customer’s link. Its step stays in the builder.',
   },
@@ -173,6 +176,7 @@ export function proposalDefaultsWords(t: T) {
     pagesPrint: (printing: number, of: number) => t(DEFAULTS.pagesPrint, { printing, of }),
     printPage: (name: TranslatedText) => t(DEFAULTS.printPage, { name }),
     always: t(DEFAULTS.always),
+    pagesUnread: (count: number) => t(DEFAULTS.pagesUnread, { count }),
     pagesHint: t(DEFAULTS.pagesHint),
     coverPicture: t(DEFAULTS.coverPicture),
     coverPictureTag: t(DEFAULTS.coverPictureTag),

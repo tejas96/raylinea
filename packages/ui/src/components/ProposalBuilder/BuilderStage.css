@@ -58,6 +58,7 @@
 /* A page that runs on (the terms, a long timeline or price list) stacks its sheets. */
 .hg-pbf-stage-paper {
   position: relative;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;

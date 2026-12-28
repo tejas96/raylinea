@@ -57,6 +57,8 @@ export interface BuilderFrame {
   /** The document page the step in view feeds, and where it sits among the pages printed. */
   readonly page: ProposalPage;
   readonly pages: readonly ProposalPage[];
+  /** How many of the document's pages this build does not know: they print, and are not in `pages`. */
+  readonly pagesUnread: number;
   /** Zero-based; `null` where the company's pages setting leaves this page out. */
   readonly pageAt: number | null;
   /** The document's one value set, for the stage, the preview and the step's own block. */
@@ -109,10 +111,11 @@ export function builderFrameOf(input: FrameInput): BuilderFrame {
   const current = stepInView(input.asked, quick);
   const page = STEP_PAGE[current];
   const { document } = detail;
-  const at = document.pages.indexOf(page);
   const payable = document.money?.payable.amount ?? null;
   /* The document never prints a refused value: those stay in the fields, as typed. */
   const printable = draft.printable ?? input.fields;
+  const valueSet = proposalValueSetOf({ ...document, fields: printable }, formats);
+  const at = valueSet.pages.indexOf(page);
   return {
     allSteps: PROPOSAL_STEPS.map(fact),
     steps: presentedSteps(quick).map(fact),
@@ -129,10 +132,11 @@ export function builderFrameOf(input: FrameInput): BuilderFrame {
     segment: document.deal.segment,
     city: detail.lead.city,
     page,
-    pages: document.pages,
+    pages: valueSet.pages,
+    pagesUnread: document.pages.length - valueSet.pages.length,
     pageAt: at < 0 ? null : at,
     snapshot: proposalSnapshotOf({ ...document, fields: printable }, formats),
-    valueSet: proposalValueSetOf({ ...document, fields: printable }, formats),
+    valueSet,
     fieldSet: fieldSetOfDocument(printable, formats.minorUnitDigits),
     taxName: input.taxName,
   };

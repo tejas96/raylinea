@@ -5,8 +5,8 @@ import type {
   BusinessProfileWrite,
   CollectionsSettings,
   CollectionsSettingsWrite,
-  ProposalTemplate,
   ProposalTemplateRead,
+  ProposalTemplateSave,
   TaxRegistrations,
   TimelineTemplate,
   TimelineTemplateRead,
@@ -36,7 +36,7 @@ export interface SettingsRepository {
   /** The document defaults and who saved them last; the platform's where unset. */
   proposalTemplate(reader: UiLanguage, signal?: AbortSignal): Promise<ProposalTemplateRead>;
   /** Replaces the document defaults whole; the terms always stay in the section set. */
-  saveProposalTemplate(template: ProposalTemplate): Promise<ProposalTemplateRead>;
+  saveProposalTemplate(template: ProposalTemplateSave): Promise<ProposalTemplateRead>;
   /** The project phases in order and who saved them last; the platform's where unset. */
   timelineTemplate(reader: UiLanguage, signal?: AbortSignal): Promise<TimelineTemplateRead>;
   /** Replaces the phases whole, in the order sent. */

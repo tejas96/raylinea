@@ -43,7 +43,8 @@ export function usePrintReady(drawn: boolean): void {
 }
 
 /**
- * A print page whose read was refused — a grant expired or not its own — says so on its root
+ * A print page that cannot print its paper whole — a grant expired or not its own, a page of the
+ * document this web does not know — says so on its root
  * element at once (`PRINT_REFUSED_ATTRIBUTE`), so the renderer fails the print now rather than
  * waiting out its timeout, and no empty page is ever kept as the PDF.
  */

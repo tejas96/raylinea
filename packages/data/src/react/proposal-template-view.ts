@@ -32,6 +32,8 @@ export interface ProposalTemplateView {
       readonly on: boolean;
       readonly always: boolean;
     }[];
+    /** How many sections this build does not know. */
+    readonly unread: number;
   };
   readonly terms: {
     /** In the wire's own lists, which every renderer of rich text takes. */
@@ -70,13 +72,16 @@ const NO_RECORD: ProposalCover = {
 const NOTHING_READ: ProposalTemplateView = {
   look: { chosen: DEFAULT_COVER_PICTURE.kind === 'platform' ? DEFAULT_COVER_PICTURE.key : 'own' },
   record: NO_RECORD,
-  pages: { rows: [] },
+  pages: { rows: [], unread: 0 },
   terms: { value: { version: 1, blocks: [] } },
   timeline: { phases: [], atCap: false },
 };
 
 /** The view of the draft; while the reads are out (`draft` null), an empty view the loading frame draws over. */
-export function templateViewOf(draft: TemplateDraft | null): ProposalTemplateView {
+export function templateViewOf(
+  draft: TemplateDraft | null,
+  unreadSections: number,
+): ProposalTemplateView {
   if (draft === null) return NOTHING_READ;
   const { cover, sectionsIncluded, defaultTerms } = draft.template;
   const picture = draft.template.coverPicture ?? DEFAULT_COVER_PICTURE;
@@ -92,6 +97,7 @@ export function templateViewOf(draft: TemplateDraft | null): ProposalTemplateVie
           always: !isPageOptional(page),
         };
       }),
+      unread: unreadSections,
     },
     terms: { value: richTextWireOf(defaultTerms) },
     timeline: {

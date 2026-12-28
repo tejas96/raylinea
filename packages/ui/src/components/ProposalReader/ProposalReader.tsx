@@ -1,6 +1,7 @@
 import { proposalSheetsOf, sheetKey } from '@raylinea/domain';
 import { type UIEvent, useRef, useState } from 'react';
 import { Pressable } from '../../primitives/Pressable';
+import { Text } from '../../primitives/Text';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button';
 import { FailedRead } from '../EmptyState';
@@ -137,6 +138,13 @@ function Pages(props: Ready) {
             {words.pagePill(at + 1, pages.length, document.words.titles[current.page])}
           </span>
         )}
+        {document.pagesUnread > 0 ? (
+          <div className="hg-reader-unread">
+            <Text variant="body-sm" color="secondary" align="center">
+              {words.pagesUnread(document.pagesUnread)}
+            </Text>
+          </div>
+        ) : null}
         <ol className="hg-reader-pages">
           {pages.map((sheet, index) => (
             <li

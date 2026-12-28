@@ -52,7 +52,7 @@ export interface BuilderCheckInput {
   };
   readonly frame: Pick<
     BuilderSaidFrame,
-    'quick' | 'pages' | 'page' | 'pageAt' | 'payableText' | 'fieldSet'
+    'quick' | 'pages' | 'pagesUnread' | 'page' | 'pageAt' | 'payableText' | 'fieldSet'
   >;
   readonly said: Pick<ProposalBuilderSaid, 'names' | 'partsWords' | 'screenWords' | 'shared'>;
   readonly format: BuilderSaidFormat;
@@ -178,7 +178,7 @@ export function proposalBuilderCheckSaid(t: T, input: BuilderCheckInput) {
   const { check, frame } = input;
   const { blocks, warnings } = rowsOf(t, input);
   const standing = standingOf(check, blocks.length > 0);
-  const pages = builderSheets(frame).count;
+  const pages = builderSheets(frame).printed;
   const firstStep = blocks[0] === undefined ? '' : input.said.names[blocks[0].step].title;
   const version = input.versionsMade + 1;
   const words = proposalCheckWords(t, {

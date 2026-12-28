@@ -16,6 +16,9 @@ const READER = {
   share: /*i18n*/ { id: 'Share with {name}' },
   sharePlain: /*i18n*/ { id: 'Share' },
   opening: /*i18n*/ { id: 'Opening the document' },
+  pagesUnread: /*i18n*/ {
+    id: '{count, plural, one {# page needs the newer app to show. It is still in the proposal.} other {# pages need the newer app to show. They are still in the proposal.}}',
+  },
   failedTitle: /*i18n*/ { id: 'The document did not open' },
   failedMessage: /*i18n*/ { id: 'The customer’s link still works. Try again.' },
   retry: /*i18n*/ { id: 'Try again' },
@@ -39,6 +42,7 @@ export function proposalReaderWords(
     pdf: t(READER.pdf),
     share: name === null ? t(READER.sharePlain) : t(READER.share, { name }),
     opening: t(READER.opening),
+    pagesUnread: (count: number) => t(READER.pagesUnread, { count }),
     failedTitle: t(READER.failedTitle),
     failedMessage: t(READER.failedMessage),
     retry: t(READER.retry),

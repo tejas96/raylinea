@@ -190,12 +190,14 @@ export function DefaultsPages({
                   checked={row.on}
                   onChange={() => view.onToggle(row.page)}
                   ariaLabel={words.printPage(name)}
+                  style={styles.pageSwitch}
                 />
               )}
             </View>
           );
         })}
       </StepTile>
+      {view.unread > 0 ? <StepHint>{words.pagesUnread(view.unread)}</StepHint> : null}
       <StepHint>{words.pagesHint}</StepHint>
     </View>
   );
@@ -291,6 +293,8 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing['sp-3'],
     paddingHorizontal: theme.spacing['sp-4'],
   },
+  /* The switch hugs the start of its row by itself; here it stands level with *Always*. */
+  pageSwitch: { alignSelf: 'center' },
   pageRowNext: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.hairline },
   thumb: {
     borderRadius: theme.radius['r-xs'],

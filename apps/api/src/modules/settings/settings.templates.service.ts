@@ -7,8 +7,8 @@ import {
 } from '@nestjs/common';
 import {
   type CreateHeaders,
-  type ProposalTemplate,
   type ProposalTemplateRead,
+  type ProposalTemplateWrite,
   type TimelineTemplate,
   type TimelineTemplateRead,
   type TrancheSchedulePreview,
@@ -24,7 +24,9 @@ import {
   basisPointsToPercent,
   type CoverPicture,
   DEFAULT_COVER_PICTURE,
+  isProposalSection,
   minorUnits,
+  type ProposalSection,
   percentToBasisPoints,
   sameContent,
   sectionsIncluded,
@@ -105,10 +107,11 @@ export class SettingsTemplatesService {
   /** The terms stay in whatever the list said: the set is made whole in domain before it lands. */
   async saveProposalTemplate(
     tenantId: string,
-    body: ProposalTemplate,
+    body: ProposalTemplateWrite,
     act: Act,
     reader: UiLanguage,
   ): Promise<ProposalTemplateRead> {
+    refuseUnknownSection(body.sectionsIncluded);
     // Terms sent back as the platform's, in the saver's words, stay the platform's: stored as
     // null, they keep reading in each reader's words — a cover edit never freezes them.
     if (body.coverPicture?.kind === 'own') {
@@ -228,6 +231,27 @@ export class SettingsTemplatesService {
   ): Promise<TrancheTemplateWire> {
     return admitted(await this.tranches.makeDefaultTrancheTemplate(tenantId, id, act));
   }
+}
+
+/**
+ * The wire takes any text as a section, so an app sends back one it could not read. One this api does
+ * not know is refused by its place, never dropped: the company would lose a page it did not switch off.
+ */
+function refuseUnknownSection(
+  sections: readonly string[],
+): asserts sections is readonly ProposalSection[] {
+  const refused = sections.flatMap((section, index) =>
+    isProposalSection(section)
+      ? []
+      : [{ path: `sectionsIncluded.${index}`, issue: 'a save does not take this section' }],
+  );
+  if (refused.length === 0) return;
+  throw new ContractException(
+    'VALIDATION_FAILED',
+    'A save does not take this section yet.',
+    HttpStatus.BAD_REQUEST,
+    refused,
+  );
 }
 
 /** The lines as domain holds them, admitted only when they total the whole. */

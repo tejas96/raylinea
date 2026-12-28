@@ -10,6 +10,7 @@ import {
 import {
   type EnergySource,
   type FormatPack,
+  isProposalPage,
   type MinorUnits,
   minorUnits,
   minorUnitsOfDecimal,
@@ -278,7 +279,7 @@ export function proposalValueSetOf(
           },
     savings: document.savings === null ? null : savingsOf(document.savings, read, source),
     emi: document.emi === null ? null : emiOf(document.emi, read),
-    pages: document.pages,
+    pages: document.pages.filter(isProposalPage),
     basisLine: document.basisLine,
     validityDays: document.validityDays,
     // A language a newer server has learned reads in the source language here.

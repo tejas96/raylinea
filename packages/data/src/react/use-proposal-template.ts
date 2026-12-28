@@ -1,8 +1,10 @@
 'use client';
-import type {
-  ProposalTemplate,
-  ProposalTemplateRead,
-  TimelineTemplateRead,
+import {
+  type ProposalSectionUnread,
+  type ProposalTemplateRead,
+  type ProposalTemplateSave,
+  proposalSectionsSplit,
+  type TimelineTemplateRead,
 } from '@raylinea/contracts';
 import {
   allReads,
@@ -51,6 +53,8 @@ export interface ProposalTemplatePage {
   /** Why the last save did not land; `null` while none failed. */
   readonly saveFailure: DataError | null;
   readonly draft: TemplateDraft | null;
+  /** The sections this build does not know: counted on the page, and sent back by a save as they were read. */
+  readonly unreadSections: readonly ProposalSectionUnread[];
   readonly standing: SettingsStanding | null;
   /** Which record differs from what is saved: any raises the act bar; the stage notes only the template. */
   readonly changed: {
@@ -92,13 +96,23 @@ const COVER_FAILED = { kind: 'ready', value: null } as const;
 
 function savedOf(template: ProposalTemplateRead, timeline: TimelineTemplateRead): TemplateSaved {
   const { changed: _template, coverPhotoUrl: _photo, ...content } = template;
-  return { template: content, phases: timeline.phases };
+  const { known: sectionsIncluded } = proposalSectionsSplit(content.sectionsIncluded);
+  return { template: { ...content, sectionsIncluded }, phases: timeline.phases };
 }
 
-function templateWireOf(template: TemplateSaved['template']): ProposalTemplate {
+function unreadSectionsOf(
+  template: ProposalTemplateRead | undefined,
+): readonly ProposalSectionUnread[] {
+  return proposalSectionsSplit(template?.sectionsIncluded ?? []).unread;
+}
+
+function templateWireOf(
+  template: TemplateSaved['template'],
+  unreadSections: readonly ProposalSectionUnread[],
+): ProposalTemplateSave {
   return {
     cover: template.cover,
-    sectionsIncluded: [...template.sectionsIncluded],
+    sectionsIncluded: [...template.sectionsIncluded, ...unreadSections],
     defaultTerms: richTextWireOf(template.defaultTerms),
     ...(template.coverPicture === undefined ? {} : { coverPicture: template.coverPicture }),
   };
@@ -113,6 +127,7 @@ function photoUrlOf(template: ProposalTemplateRead | undefined): string | null {
 interface Sent {
   readonly saved: TemplateSaved;
   readonly draft: TemplateDraft;
+  readonly unreadSections: readonly ProposalSectionUnread[];
   readonly bank: BankDetails | null;
 }
 
@@ -161,6 +176,7 @@ export function useProposalTemplate(defaults: TemplateDefaults): ProposalTemplat
   const opened = saved === null ? null : templateDraftOf(saved);
   const [typed, setTyped] = useState<TemplateDraft | null>(null);
   const draft = typed ?? opened;
+  const unreadSections = unreadSectionsOf(template.data);
   const bank = useBankTyped(profile.data);
 
   // A save changes the template for every reader; the copies held in other languages are let go,
@@ -176,7 +192,7 @@ export function useProposalTemplate(defaults: TemplateDefaults): ProposalTemplat
       const writes = templateWritesOf(sent.saved, sent.draft);
       if (writes.template !== undefined) {
         const answer = await repositories.settings.saveProposalTemplate(
-          templateWireOf(writes.template),
+          templateWireOf(writes.template, sent.unreadSections),
         );
         queryClient.setQueryData(templateKey, answer);
         dropOtherReaders(queryKeys.settings.proposalTemplates(tenantId));
@@ -216,6 +232,7 @@ export function useProposalTemplate(defaults: TemplateDefaults): ProposalTemplat
     read,
     saveFailure: save.failure === null ? null : (save.failure as DataError),
     draft,
+    unreadSections,
     // Read off what is saved, never the draft: an edit not yet saved says nothing about the last save.
     standing:
       opened === null
@@ -243,7 +260,7 @@ export function useProposalTemplate(defaults: TemplateDefaults): ProposalTemplat
     },
     save: () => {
       if (saved !== null && draft !== null && templateSendable(draft)) {
-        void save.run({ saved, draft, bank: bank.changed ? bank.typed : null });
+        void save.run({ saved, draft, unreadSections, bank: bank.changed ? bank.typed : null });
       }
     },
   };

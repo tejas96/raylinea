@@ -165,10 +165,16 @@
 
 /* ── the wall of every page ────────────────────────────────────────────── */
 .hg-pdf-wall {
+  /* As many whole pages a row as the room holds, five at most: a page is never cut at the edge, and
+     the last row starts at the left, as a document's pages are read. */
   display: grid;
-  grid-template-columns: repeat(var(--hg-pdf-wall-columns), minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, var(--hg-pdf-wall-page));
+  justify-content: center;
   justify-items: center;
-  gap: var(--sp-5) var(--sp-4);
+  gap: var(--sp-5) var(--sp-3);
+  width: 100%;
+  max-width: calc(5 * var(--hg-pdf-wall-page) + 4 * var(--sp-3));
+  margin: 0 auto;
   padding: var(--sp-4) 0;
 }
 .hg-pdf-wall-page {
@@ -188,6 +194,7 @@
   transform: scale(0.94);
 }
 .hg-pdf-wall-line {
+  text-align: center;
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
   color: var(--text-secondary);
