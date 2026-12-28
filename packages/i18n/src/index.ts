@@ -25,17 +25,13 @@ export { billingCapabilityName, billingNoticeWords } from './copy/billing-notice
 export * from './copy/billing-records';
 export * from './copy/billing-strip';
 export * from './copy/block';
+export { bomFiguresOf } from './copy/bom-figures';
+export { type BomPaperWords, bomPaperWords, type PaperSum } from './copy/bom-paper';
+export { bomPaperOf } from './copy/bom-paper-rows';
 export { BOOT, bootLabel } from './copy/boot';
 export type { BrandColourFieldWords } from './copy/brand-colour-field';
 export { brandColourFieldWords } from './copy/brand-colour-field';
-export type { BrandingFormats, BrandingPageFacts, BrandingWords } from './copy/branding';
-export {
-  brandingLogoRefusal,
-  brandingPageWords,
-  brandingStandingLine,
-  brandingWords,
-  letterheadRefusalWords,
-} from './copy/branding';
+export * from './copy/branding';
 export * from './copy/card';
 export type { AddItemCaller, AddItemFacts, CatalogAddItemWords } from './copy/catalog-add-item';
 export { catalogAddItemWords, catalogItemAddedToast } from './copy/catalog-add-item';
@@ -116,6 +112,7 @@ export { energySourceLabel } from './copy/energy-source';
 export type { ExplainerWords } from './copy/explainer';
 export { explainerPagerWords } from './copy/explainer';
 export * from './copy/field-override';
+export { fileNameWords } from './copy/file-names';
 export * from './copy/filter-bar';
 export { FILTER_PANEL, filterPanelWords } from './copy/filter-panel';
 export * from './copy/finding-list';

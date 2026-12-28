@@ -114,8 +114,6 @@
   align-items: center;
   gap: var(--sp-2);
   margin: 0;
-  padding-block-start: var(--sp-3);
-  border-block-start: var(--hg-studio-line) solid var(--line-soft);
   font-family: var(--font-display);
   font-size: var(--fs-card-title);
   font-variant-numeric: lining-nums tabular-nums;

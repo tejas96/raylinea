@@ -27,11 +27,11 @@ const TOAST = {
   notSent: /*i18n*/ { id: 'Not sent · Retry' },
   copied: /*i18n*/ { id: 'Copied — paste it in your chat' },
   notCopied: /*i18n*/ { id: 'Not copied. Try again.' },
+  fileNotOpened: /*i18n*/ { id: 'The file did not open. Try again.' },
   fileTooLarge: /*i18n*/ { id: '{name} is too large. A project takes files up to {size} MB.' },
   fileTypeNotTaken: /*i18n*/ { id: '{name} can’t be added. A project takes {types} files.' },
 } satisfies Record<string, MessageRef>;
 
-/** What an act's toast says, with its *Undo* where the move can be taken back. */
 /** An act's news, as `useProjectScreen` hands it over — by shape. */
 export type ProjectToastFacts =
   | { readonly kind: 'moved' | 'movedBack'; readonly stage: string; readonly undoable: boolean }
@@ -43,7 +43,8 @@ export type ProjectToastFacts =
         | 'cancelled'
         | 'handedOver'
         | 'copied'
-        | 'notCopied';
+        | 'notCopied'
+        | 'fileNotOpened';
     }
   | { readonly kind: 'waitSaved'; readonly party: string; readonly date: string }
   | { readonly kind: 'documentDone' | 'notNeeded'; readonly row: string }
@@ -53,6 +54,12 @@ export type ProjectToastFacts =
       readonly why: 'too-large' | 'type-not-taken';
       readonly name: string;
     };
+
+const DID_NOT_HAPPEN: ReadonlySet<ProjectToastFacts['kind']> = new Set([
+  'fileRefused',
+  'notCopied',
+  'fileNotOpened',
+]);
 
 /** What an act's toast says, with its *Undo* where the move can be taken back. */
 export function projectToastWords(t: T, word: PackWord, day: (date: string) => string) {
@@ -86,7 +93,7 @@ export function projectToastWords(t: T, word: PackWord, day: (date: string) => s
     },
     /** A toast that says something did not happen is a warning, never a success. */
     tone: (toast: ProjectToastFacts): 'warning' | 'success' =>
-      toast.kind === 'fileRefused' || toast.kind === 'notCopied' ? 'warning' : 'success',
+      DID_NOT_HAPPEN.has(toast.kind) ? 'warning' : 'success',
     undo: t(TOAST.undo),
     uploading: t(TOAST.uploading),
     notSent: t(TOAST.notSent),

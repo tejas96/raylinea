@@ -2,11 +2,22 @@
 import { PRINT_READY_ATTRIBUTE, PRINT_REFUSED_ATTRIBUTE } from '@raylinea/contracts/workflows';
 import { useEffect } from 'react';
 
+/** A company's logo in its mark, which draws the first letters in its place where it does not load. */
+const LOGO = 'img.hg-tenant-mark-logo';
+const isBroken = ({ complete, naturalWidth }: HTMLImageElement) => complete && naturalWidth === 0;
+
+/** The letters come a moment after the picture failed: a page printed before that keeps a hole for good. */
+async function lettersDrawn(): Promise<void> {
+  while ([...document.querySelectorAll<HTMLImageElement>(LOGO)].some(isBroken)) {
+    await new Promise(requestAnimationFrame);
+  }
+}
+
 /**
  * The print page tells the renderer when to print: the document is light whatever the
  * machine prefers, and the root element carries `PRINT_READY_ATTRIBUTE` only once every sheet is
- * drawn, its faces are loaded and its pictures decoded — never before, and never for a page that
- * drew nothing.
+ * drawn, its faces are loaded, its pictures decoded and no logo is a hole — never before, and never
+ * for a page that drew nothing.
  */
 export function usePrintReady(drawn: boolean): void {
   useEffect(() => {
@@ -19,9 +30,11 @@ export function usePrintReady(drawn: boolean): void {
     const pictures = [...document.images].map((picture) =>
       picture.complete ? Promise.resolve() : picture.decode().catch(() => undefined),
     );
-    void Promise.all([document.fonts.ready, ...pictures]).then(() => {
-      if (!left) document.documentElement.setAttribute(PRINT_READY_ATTRIBUTE, '');
-    });
+    void Promise.all([document.fonts.ready, ...pictures])
+      .then(lettersDrawn)
+      .then(() => {
+        if (!left) document.documentElement.setAttribute(PRINT_READY_ATTRIBUTE, '');
+      });
     return () => {
       left = true;
       document.documentElement.removeAttribute(PRINT_READY_ATTRIBUTE);

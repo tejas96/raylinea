@@ -56,7 +56,16 @@ export function AfterRows({ children }: AfterRowsProps) {
   return <View style={[tileSurface, styles.rows]}>{children}</View>;
 }
 
-function RowFace({ glyph, hue = 'ocean', title, line, leading, aside, onOpen }: AfterRowProps) {
+function RowFace({
+  glyph,
+  hue = 'ocean',
+  title,
+  line,
+  leading,
+  aside,
+  onOpen,
+  openGlyph = 'chevron-right',
+}: AfterRowProps) {
   return (
     <View style={styles.row}>
       {leading ?? (glyph === undefined ? null : <HueTile glyph={glyph} hue={hue} size={36} />)}
@@ -71,15 +80,13 @@ function RowFace({ glyph, hue = 'ocean', title, line, leading, aside, onOpen }: 
         )}
       </View>
       {aside ??
-        (onOpen === undefined ? null : (
-          <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
-        ))}
+        (onOpen === undefined ? null : <ShellGlyph name={openGlyph} size="sm" tone="secondary" />)}
     </View>
   );
 }
 
 export function AfterRow(props: AfterRowProps) {
-  if (props.onOpen === undefined || props.aside !== undefined) return <RowFace {...props} />;
+  if (props.onOpen === undefined) return <RowFace {...props} />;
   return (
     <Pressable onPress={props.onOpen}>
       <RowFace {...props} />

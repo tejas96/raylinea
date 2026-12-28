@@ -18,6 +18,7 @@ import type {
   UploadLinkRequest,
 } from '@raylinea/contracts';
 import type { StorageProvider } from '@raylinea/domain';
+import { asAttachment } from './file-name';
 
 export interface S3StoreSettings {
   readonly provider: StorageProvider;
@@ -111,7 +112,7 @@ export class S3ObjectStore implements ObjectStore {
       Bucket: this.bucket,
       Key: request.key,
       ResponseContentType: request.contentType,
-      ResponseContentDisposition: 'attachment',
+      ResponseContentDisposition: asAttachment(request.fileName),
     });
     return getSignedUrl(this.client, command, { expiresIn: request.expiresInSeconds });
   }

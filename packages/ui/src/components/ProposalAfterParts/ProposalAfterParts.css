@@ -66,7 +66,8 @@
   overflow: hidden;
 }
 
-.hg-after-row {
+.hg-after-row,
+.hg-pressable.hg-after-row {
   display: flex;
   align-items: center;
   gap: var(--sp-3);

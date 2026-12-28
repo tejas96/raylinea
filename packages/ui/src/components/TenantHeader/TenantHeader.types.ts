@@ -2,7 +2,10 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 export interface TenantMarkProps {
-  /** The tenant's logo: a URL string, or a ready node. Omit and the monogram renders. */
+  /**
+   * The tenant's logo: a URL string, or a ready node. Without one, or where the picture does not load, the
+   * monogram renders.
+   */
   logo?: string | ReactNode;
   /**
    * The tenant's name. Also the monogram source, and — when the mark stands alone — the accessible

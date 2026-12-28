@@ -22,6 +22,9 @@ export interface ProposalReadyWords {
   readonly lineFigures: readonly string[];
   readonly share: TranslatedText;
   readonly download: TranslatedText;
+  /** What became of the PDF where it did not come: still being made, or not opened. */
+  readonly pdfLate: TranslatedText;
+  readonly pdfFailed: TranslatedText;
   /** `Back to Anil's lead`. */
   readonly back: TranslatedText;
   /** The moment, spoken. */
@@ -37,6 +40,8 @@ export interface ProposalReadyProps {
   readonly onDownload: () => void;
   /** The PDF is being made: the act waits and says so. */
   readonly downloading?: boolean;
+  /** Why the PDF last asked for did not come, said under the acts; `null`: nothing to say. */
+  readonly pdfNote: TranslatedText | null;
   readonly onBack: () => void;
   /** The device's safe areas, dp, from the app's own reader; a browser reads its own. */
   readonly safe?: { readonly top: number; readonly bottom: number };

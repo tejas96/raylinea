@@ -97,7 +97,7 @@ export class SettingsTemplatesService {
     const coverPicture = template.coverPicture ?? DEFAULT_COVER_PICTURE;
     const photo =
       coverPicture.kind === 'own'
-        ? await this.documents.signedDownload(tenantId, coverPicture.fileId, Date.now())
+        ? await this.documents.signedDownload(tenantId, coverPicture.fileId, null, Date.now())
         : null;
     return { ...template, coverPicture, coverPhotoUrl: photo?.url ?? null };
   }

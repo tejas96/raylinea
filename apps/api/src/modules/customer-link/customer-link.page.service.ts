@@ -123,7 +123,12 @@ export class CustomerLinkPageService {
     const logo =
       identity.logoFileId === null
         ? null
-        : await this.documents.signedDownload(visit.tenantId, identity.logoFileId, Date.now());
+        : await this.documents.signedDownload(
+            visit.tenantId,
+            identity.logoFileId,
+            null,
+            Date.now(),
+          );
     const language: UiLanguage = visit.preferredLanguage ?? inForce.locale.value.defaultLanguage;
     return {
       language,

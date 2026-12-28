@@ -2,23 +2,22 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { FileDownload, ProposalVersion, ProposalVersionSummary } from '@raylinea/contracts';
 import {
   type PrintedDocument,
-  type ProposalDocumentPage,
   type ProposalDocumentStepInput,
   type ProposalDocumentStepResult,
   proposalDocumentWorkflow,
+  type RecordToPrint,
 } from '@raylinea/contracts/workflows';
 import { proposalNumberOf, versionDiff } from '@raylinea/domain/server';
 import { proposalDocumentFailedNotice } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
+import { fileNames } from '../../common/file-names';
 import { stepCannotSucceed } from '../../common/temporal/temporal.activity-host';
 import { TemporalGateway } from '../../common/temporal/temporal.gateway';
-import { ENV } from '../../config/env';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { renderedInEveryLanguage } from '../notification/notification.public';
 import { SettingsService } from '../settings/settings.public';
 import { diffWire, documentWire } from './internal/document-wire';
-import { mintPrintGrant } from './internal/print-grant';
 import { ProposalsAssembler } from './proposals.assembler.service';
 import { ProposalsReadRepository, type VersionFacts } from './proposals.read.repository';
 import { ProposalsVersionsRepository } from './proposals.versions.repository';
@@ -104,24 +103,22 @@ export class ProposalsVersionsService {
     const kept =
       (await this.documents.kept(tenantId, 'proposal_version', versionId)) ??
       (await this.made({ tenantId, versionId }));
-    return kept === null ? null : this.documents.signedDownload(tenantId, kept, Date.now());
+    if (kept === null) return null;
+    const served = await this.versionRows.byId(tenantId, versionId);
+    const name = served && (await fileNames()).proposal(served);
+    return this.documents.signedDownload(tenantId, kept, name, Date.now());
   }
 
   /**
    * The page to print — the web's own print page, behind a short-lived grant — and the store's
    * signed address its PDF is PUT to; nothing when the PDF is kept.
    */
-  async page({ tenantId, versionId }: ProposalDocumentStepInput): Promise<ProposalDocumentPage> {
+  async page({ tenantId, versionId }: ProposalDocumentStepInput): Promise<RecordToPrint> {
     const kept = await this.documents.kept(tenantId, 'proposal_version', versionId);
     if (kept !== null) return { kind: 'kept', fileId: kept };
     if (!(await this.versionRows.exists(tenantId, versionId))) return null;
-    const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, versionId, Date.now());
-    return {
-      kind: 'page',
-      url: `${ENV.WEB_ORIGIN}/print/proposal/${versionId}?grant=${encodeURIComponent(grant)}`,
-      origins: [ENV.WEB_ORIGIN, ENV.API_PUBLIC_ORIGIN],
-      put: await this.documents.putAddress(pdfOfVersion(tenantId, versionId), PDF),
-    };
+    const page = await this.documents.pageToPrint('proposal', pdfOfVersion(tenantId, versionId));
+    return { kind: 'page', ...page };
   }
 
   /**

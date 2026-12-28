@@ -39,10 +39,16 @@ import { StudioBomController } from './studio.bom.controller';
 import { StudioBomCostService } from './studio.bom-cost.service';
 import { StudioBomItemsRepository } from './studio.bom-items.repository';
 import { StudioBomItemsService } from './studio.bom-items.service';
+import { StudioBomPaperActivityRegistration } from './studio.bom-paper.activities';
+import { StudioBomPaperController } from './studio.bom-paper.controller';
+import { StudioBomPaperRepository } from './studio.bom-paper.repository';
+import { StudioBomPaperService } from './studio.bom-paper.service';
+import { StudioBomPaperFilesService } from './studio.bom-paper-files.service';
 import { StudioBomRatesRepository } from './studio.bom-rates.repository';
 import { PlacesController, StudioController } from './studio.controller';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
+import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
 import { StudioPictureActivityRegistration } from './studio.picture.activities';
 import { StudioPictureRepository } from './studio.picture.repository';
 import { StudioPictureService } from './studio.picture.service';
@@ -186,6 +192,7 @@ const buildingOutlineProvider: Provider = {
   controllers: [
     StudioController,
     StudioBomController,
+    StudioBomPaperController,
     PlacesController,
     StudioSteelFramesController,
   ],
@@ -199,9 +206,14 @@ const buildingOutlineProvider: Provider = {
     StudioBomCostService,
     StudioBomItemsRepository,
     StudioBomItemsService,
+    StudioBomPaperActivityRegistration,
+    StudioBomPaperFilesService,
+    StudioBomPaperRepository,
+    StudioBomPaperService,
     StudioBomRatesRepository,
     StudioDocumentRepository,
     StudioDocumentService,
+    StudioPaperPrintAdminRepository,
     StudioPictureActivityRegistration,
     StudioPictureReadRepository,
     StudioPictureRepository,

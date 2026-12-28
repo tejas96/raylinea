@@ -7,9 +7,13 @@ import {
   type ObjectStore,
   type SignedUpload,
 } from '@raylinea/contracts';
-import { FILE_DOWNLOAD_LINK_SECONDS, type SubjectKind } from '@raylinea/domain';
+import type { PageToPrint, PrintKind } from '@raylinea/contracts/workflows';
+import { MADE_DOCUMENT_MAX_BYTES, type SubjectKind } from '@raylinea/domain';
+import { mintPrintGrant } from '../../common/auth/print-grant';
+import { ENV } from '../../config/env';
 import { FileRepository } from './file.repository';
 import { documentKeyOf } from './internal/object-key';
+import { signedLink } from './internal/signed-link';
 
 /** The record a document belongs to. */
 export interface DocumentOf {
@@ -104,6 +108,22 @@ export class FileDocumentService {
   }
 
   /**
+   * What the renderer needs to print a record on the web app's own print page: the page behind a
+   * short-lived grant, the origins it may load from, and where its PDF is PUT. The store is one of those
+   * origins, as the company's logo lies there; a signed address says where it stands, whichever way it is
+   * set up.
+   */
+  async pageToPrint(kind: PrintKind, of: DocumentOf): Promise<PageToPrint> {
+    const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, kind, of.subjectRef, Date.now());
+    const put = await this.putAddress(of, 'application/pdf');
+    return {
+      url: `${ENV.WEB_ORIGIN}/print/${kind}/${of.subjectRef}?grant=${encodeURIComponent(grant)}`,
+      origins: [ENV.WEB_ORIGIN, ENV.API_PUBLIC_ORIGIN, new URL(put.url).origin],
+      put,
+    };
+  }
+
+  /**
    * Records the document PUT through `putAddress`, once, after reading it back: the address held
    * the bytes to no length or checksum, so the row describes only bytes checked against what the
    * renderer printed. A record whose row exists answers it. `null`: the store does not hold what
@@ -119,7 +139,11 @@ export class FileDocumentService {
     if (kept !== null) return kept;
     const key = documentKeyOf(put.tenantId, put.subjectKind, put.subjectRef);
     const stored = await this.store.head(key);
-    if (stored === null || stored.byteSize !== put.byteSize || put.byteSize > MAX_PUT_BYTES) {
+    if (
+      stored === null ||
+      stored.byteSize !== put.byteSize ||
+      put.byteSize > MADE_DOCUMENT_MAX_BYTES
+    ) {
       return null;
     }
     const bytes = await this.store.read(key);
@@ -141,37 +165,21 @@ export class FileDocumentService {
   /**
    * A short-lived link to a document the platform made for this company — an invoice's or a credit
    * note's PDF, which its own record's route asks for; `null` when the company holds no
-   * such file.
+   * such file. `name`: what it is saved as, its ending left out; `null` for a picture that a page draws.
    */
   async signedDownload(
     tenantId: string,
     fileId: string,
+    name: string | null,
     now: number,
   ): Promise<FileDownload | null> {
     const row = await this.files.find(tenantId, fileId);
-    if (row === null) return null;
-    const url = await this.store.signDownload({
-      key: row.externalId,
-      contentType: row.contentType,
-      expiresInSeconds: FILE_DOWNLOAD_LINK_SECONDS,
-    });
-    return {
-      url,
-      expiresAt: new Date(now + FILE_DOWNLOAD_LINK_SECONDS * MS_PER_SECOND).toISOString(),
-    };
+    return row === null ? null : signedLink(this.store, row, name, now);
   }
 }
 
-const MS_PER_SECOND = 1_000;
-
 /** Covers both of a render's tries (two minutes each, ten seconds apart) and the print's own grant. */
 const DOCUMENT_PUT_SECONDS = 600;
-
-/**
- * 20 MB: a proposal with all its pictures prints near 2 MB; past this the print is broken, and the keep
- * refuses it before reading it back into memory.
- */
-const MAX_PUT_BYTES = 20_971_520;
 
 /** A Temporal payload is held to 2 MB; a document's PDF is tens of KB, so this is a broken render. */
 const MAX_PDF_BYTES = 1_048_576;

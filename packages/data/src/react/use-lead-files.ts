@@ -28,6 +28,9 @@ export interface LeadFiles extends FilePickTarget {
   readonly refused: PickRefusal | null;
   /** A file's short-lived link, to open it. */
   fileLink(fileId: string): Promise<string>;
+  /** The file the last tap did not open, by its `fileId`. */
+  readonly notOpened: string | null;
+  sayNotOpened(fileId: string): void;
 }
 
 const now = () => new Date().toISOString();
@@ -43,6 +46,7 @@ export function useLeadFiles(leadId: string, shown: boolean): LeadFiles {
   const [uploadFailed, setUploadFailed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [refused, setRefused] = useState<PickRefusal | null>(null);
+  const [notOpened, setNotOpened] = useState<string | null>(null);
   const lastPick = useRef<PickedFile | null>(null);
   const out = useRef(false);
   const query = useQuery({
@@ -116,6 +120,11 @@ export function useLeadFiles(leadId: string, shown: boolean): LeadFiles {
     retryUpload: () => {
       if (lastPick.current !== null) store(lastPick.current);
     },
-    fileLink: (fileId) => repositories.file.downloadUrl(fileId).then((link) => link.url),
+    fileLink: (fileId) => {
+      setNotOpened(null);
+      return repositories.file.downloadUrl(fileId).then((link) => link.url);
+    },
+    notOpened,
+    sayNotOpened: setNotOpened,
   };
 }

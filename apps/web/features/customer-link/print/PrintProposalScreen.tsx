@@ -10,8 +10,8 @@ import { proposalDocumentReadWords, proposalDocumentTitle } from '@raylinea/i18n
 import { useI18n } from '@raylinea/i18n/react';
 import { useFormat } from '@raylinea/ui';
 import { ProposalPrintDocument } from '@raylinea/ui/print';
+import { usePrintReady, usePrintRefused, usePrintTitle } from '../../../lib/use-print-ready';
 import { CustomerReader } from '../components/CustomerReader';
-import { usePrintReady, usePrintRefused, usePrintTitle } from './hooks/use-print-ready';
 
 /**
  * The printer's page: one frozen version, drawn by the same parts as the preview, the

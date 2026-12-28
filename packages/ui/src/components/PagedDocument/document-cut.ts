@@ -3,7 +3,11 @@
    `measureFlow` reads the hidden layout (every atom's height, and for a `rows` section the per-row
    heights, the chrome and the footer separately). `packSheets` is pure, so the rule that keeps a
    total off its own page is readable in one place. */
+import type { PageGeometry } from './PagedDocument.types';
 import { FLOW_GAP } from './page-geometry';
+
+/** Names the sheet's own foot in the hidden layout. */
+export const SHEET_FOOT = '__foot';
 
 /** The pre-measure shape the document hands in. */
 export interface FlowAtom {
@@ -188,6 +192,13 @@ export function packSheets(items: readonly MeasuredItem[], flowH: number): Sheet
   return s.sheets;
 }
 
+/** The columns laid on their sheets, `across` on each. */
+export function sheetsOf(columns: readonly SheetPart[][], across: number): SheetPart[][][] {
+  const sheets: SheetPart[][][] = [];
+  for (let at = 0; at < columns.length; at += across) sheets.push(columns.slice(at, at + across));
+  return sheets;
+}
+
 function measureRows(box: HTMLElement, it: FlowAtom, h: number): MeasuredRows {
   let els = Array.from(box.querySelectorAll<HTMLElement>('[data-flow-row],[data-flow-row-note]'));
   if (els.length === 0) els = Array.from(box.querySelectorAll<HTMLElement>('tbody tr'));
@@ -215,6 +226,15 @@ function measureRows(box: HTMLElement, it: FlowAtom, h: number): MeasuredRows {
     footH,
     chromeH: Math.max(0, h - sum - footH),
   };
+}
+
+/** The height the flow has on a sheet: what the document's own foot leaves of it, where it has one. */
+export function measureFlowHeight(
+  root: HTMLElement,
+  { flowH, contentH }: Pick<PageGeometry, 'flowH' | 'contentH'>,
+): number {
+  const foot = root.querySelector<HTMLElement>(`[data-mid="${SHEET_FOOT}"]`);
+  return foot === null ? flowH : contentH - foot.getBoundingClientRect().height;
 }
 
 /** Reads the hidden layout. Web only — the cut has no meaning without a laid-out DOM. */

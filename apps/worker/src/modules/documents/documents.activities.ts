@@ -86,7 +86,7 @@ async function printedPage(
   put: PageToPrint['put'],
 ): Promise<PrintedDocument> {
   const page = await context.newPage();
-  // The page loads from the product's own web and api alone; anything else it asks for is refused.
+  // The page loads from the product's own web, api and file store alone; anything else is refused.
   await page.route('**/*', (route) =>
     origins.includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
   );
@@ -114,7 +114,7 @@ const STORE_PUT_TIMEOUT_MS = 30_000;
 
 /**
  * The PDF PUT to the store by the context's own request client, which runs in this process and
- * outside the page's routes — so the store's host is never an origin the page may reach. No
+ * outside the page's routes — so the page never holds the address its PDF goes to. No
  * redirect is followed: the bytes go to the signed address alone.
  */
 async function stored(

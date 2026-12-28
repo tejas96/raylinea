@@ -59,6 +59,8 @@ export interface LeadDetailCardsScreen<Failure> {
     readonly picked: string | null;
     /** Why the last pick never went up, or `null`. */
     readonly refused: LeadFileRefusal | null;
+    /** The file the last tap did not open, by its `fileId`, or `null`. */
+    readonly notOpened: string | null;
     retryUpload(): void;
   };
 }

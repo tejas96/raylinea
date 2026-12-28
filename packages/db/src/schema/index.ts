@@ -12,6 +12,7 @@ import * as customer from './customer';
 import * as customerLink from './customer-link';
 import * as dashboard from './dashboard';
 import * as design from './design';
+import * as designPaper from './design-paper';
 import * as dunning from './dunning';
 import * as energyEstimate from './energy-estimate';
 import * as entitlement from './entitlement';
@@ -92,6 +93,7 @@ export const schema = {
   ...proposal,
   ...design,
   ...bomRates,
+  ...designPaper,
   ...steelFrame,
   ...customerLink,
   ...energyEstimate,
@@ -115,6 +117,7 @@ export * from './customer';
 export * from './customer-link';
 export * from './dashboard';
 export * from './design';
+export * from './design-paper';
 export * from './dunning';
 export * from './energy-estimate';
 export * from './entitlement';

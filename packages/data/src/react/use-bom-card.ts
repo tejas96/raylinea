@@ -13,10 +13,11 @@ import { type BomAsk, bomDrawn, bomWith, twinOf } from '@raylinea/domain/studio-
 import { useMemo } from 'react';
 import { aKey } from '../client/creation-key';
 import { changedFrom, lineIn, linesApart, type SectionOffers, sizesOf } from './bom-lines-of';
+import type { PaperChoice } from './bom-papers-view';
 import type { BomCard, BomUndone } from './bom-screen-view';
 import type { PanelsCommit } from './panels-commit';
 
-/** What stands open in the BOM's window: a line's card, an item to add, and what the last Undo took back. */
+/** What stands open in the BOM's window: a line's card, an item to add, the BOM on paper, and what the last Undo took back. */
 
 /** `rate`: opened for its rate; `walk`: from one line with none to the next. */
 export type LineAt = {
@@ -35,7 +36,7 @@ export const openedAt = (line: string, as?: Pick<LineAt, 'rate'>): LineAt => ({
 
 /** What stands open in the window. It ends with the window: the next one opens on the whole list. */
 export interface Held {
-  readonly at: LineAt | { readonly group: BomGroupName } | null;
+  readonly at: LineAt | { readonly group: BomGroupName } | { readonly paper: PaperChoice } | null;
   readonly only: boolean;
   /** The list as it was when the drawings changed, and the line it was changed on. */
   readonly drew: { readonly before: ShownBom; readonly key: string } | null;
@@ -74,14 +75,14 @@ export const lineAtOf = (held: Held | null): LineAt | null =>
 /**
  * What stands open closes, and stays closed: its line is gone, or another person took the turn (the card of a
  * person who sees what it costs stays). The turn that comes back, or an Undo that brings the line back, opens
- * nothing by itself.
+ * nothing by itself. A paper changes nothing: whoever sees the list has it.
  */
 export const mustClose = (
   held: Held | null,
   { editable, looks }: BomChangesInput,
   gone: boolean,
 ): boolean => {
-  if (held?.at == null) return false;
+  if (held?.at == null || 'paper' in held.at) return false;
   return 'line' in held.at ? gone || !(editable || looks) : !editable;
 };
 
@@ -151,6 +152,10 @@ export const redrawnOf = (drew: Held['drew'], counted: ShownBom | null) =>
 /** The last act did not fit, and nothing changed since. */
 export const isFull = ({ full }: Held, history: BomChangesInput['history']): boolean =>
   full !== null && full === history?.present;
+
+/** What the paper is asked for. */
+export const paperPicked = (held: Held | null): PaperChoice | null =>
+  held?.at && 'paper' in held.at ? held.at.paper : null;
 
 /** The group that an item is added to. */
 export const groupAddedTo = (held: Held | null): BomGroupName | null =>

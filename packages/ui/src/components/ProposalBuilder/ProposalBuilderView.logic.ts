@@ -145,6 +145,12 @@ function readyOf(props: ProposalBuilderViewProps, drawn: BuilderDrawn): Proposal
     onShare: ready.share,
     onDownload: () => ready.pdf.get(props.onOpenFile),
     downloading: file.kind === 'making',
+    pdfNote:
+      file.kind === 'late'
+        ? said.ready.pdfLate
+        : file.kind === 'unread'
+          ? said.ready.pdfFailed
+          : null,
     onBack: ready.back,
     ...(props.safe === undefined ? {} : { safe: props.safe }),
   };

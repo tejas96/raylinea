@@ -136,7 +136,7 @@ export interface ProposalBuilderViewModel {
     readonly pdf: {
       readonly file: MadeFile;
       /** Opens the file for a tap: at once while its address lives, else once a fresh one comes. */
-      get(open: (url: string) => void): void;
+      get(open: ProposalBuilderViewProps['onOpenFile']): void;
     };
     share(): void;
     back(): void;
@@ -202,8 +202,10 @@ export interface ProposalBuilderViewProps<Step extends ProposalStepModel = Propo
   /** *See plans* at the plan's limit, for a viewer who may change the plan. */
   readonly onPlans: () => void;
   /**
-   * Opens the made PDF the platform's way — a tab, the phone's viewer. Called for Ready's *Download
-   * PDF* tap alone (`MadeFileRead.get`), never because a fresh address was read.
+   * Hands over the made PDF the platform's way: a browser saves it, the phone app gives it to the
+   * phone's own browser.
+   * Called for Ready's *Download PDF* tap alone (`MadeFileRead.get`), never because a fresh address
+   * was read. `refused`, where the platform can tell that no file came from the address.
    */
-  readonly onOpenFile: (url: string) => void;
+  readonly onOpenFile: (url: string, refused: () => void) => void;
 }

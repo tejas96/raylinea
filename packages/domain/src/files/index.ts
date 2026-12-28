@@ -19,6 +19,7 @@ export {
   FILE_SUBJECT_RULES,
   FILE_UPLOAD_LINK_SECONDS,
   judgeFileDeclaration,
+  MADE_DOCUMENT_MAX_BYTES,
   maxBytesOf,
   mayReadFile,
   mayUploadFile,

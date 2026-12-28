@@ -7,8 +7,8 @@ import type {
 } from '@raylinea/data/react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useInsertionEffect, useRef } from 'react';
-import { openExternal } from '../../../lib/open-external';
 import { pickLeadFile } from '../../../lib/pick-file';
+import { saveFile } from '../../../lib/save-file';
 import {
   designPath,
   designSitePath,
@@ -34,7 +34,7 @@ export interface LeadDetailMoves {
   openProject(projectId: string | null): void;
   /** The browser's own chooser for a file to add — or the pick that came back undone, sent again. */
   addFile(): void;
-  /** A file of the lead, opened in a new tab. */
+  /** A file of the lead, saved. */
   openFile(fileId: string): void;
   /** Where the lead's proposals lead: the builder, a proposal's own page, a sibling lead. */
   readonly proposals: LeadProposalsMoves;
@@ -67,10 +67,8 @@ export function useLeadDetailMoves(files: LeadFiles): LeadDetailMoves {
       toDesign: (designId) => router.push(designPath(designId)),
     },
     openFile: (fileId) => {
-      void files.fileLink(fileId).then(
-        (url) => openExternal(url),
-        () => undefined,
-      );
+      const failed = () => files.sayNotOpened(fileId);
+      void files.fileLink(fileId).then((url) => saveFile(url, failed), failed);
     },
   };
 }

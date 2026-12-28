@@ -100,6 +100,13 @@ export function ProposalReady(props: ProposalReadyProps) {
             {words.download}
           </Button>
         </View>
+        {props.pdfNote === null ? null : (
+          <View accessibilityLiveRegion="polite">
+            <Text variant="body-sm" color="danger" align="center">
+              {props.pdfNote}
+            </Text>
+          </View>
+        )}
         <Pressable style={styles.back} onPress={props.onBack}>
           <Text variant="body-sm" color="secondary" bold>
             {words.back}

@@ -73,6 +73,9 @@ function FileRows({
             <li key={file.id} className="hg-lead-file">
               <FileLink name={file.name} onOpen={() => files.onOpen(file.fileId)} />
               <span className="hg-lead-section-line">{file.line}</span>
+              {files.notOpened === file.fileId ? (
+                <PendingAction state="returned" reason={words.fileNotOpened} />
+              ) : null}
             </li>
           ))}
         </ul>

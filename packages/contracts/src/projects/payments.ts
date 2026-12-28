@@ -13,12 +13,12 @@ import {
   amountSchema,
   createHeadersSchema,
   extensibleEnum,
+  madeFileSchema,
   nonNegativeAmountSchema,
   uuidSchema,
 } from '../common';
 import { capturedAtSchema, memberRefSchema } from '../crm/schemas';
 import { errorEnvelopeWithFacts, keyReusedEnvelope, unauthenticatedEnvelope } from '../error';
-import { fileDownloadSchema } from '../file';
 import { calendarDateSchema } from '../tenant-settings';
 import { projectMoneySchema } from './money';
 import { moneyDueQuerySchema, moneyDueSchema } from './money-due';
@@ -202,10 +202,6 @@ export const paymentReceiptSchema = z.object({
 });
 export type PaymentReceipt = z.infer<typeof paymentReceiptSchema>;
 
-/** A payment's receipt PDF: its link, or null while it is still being made. */
-export const receiptPdfSchema = z.object({ download: fileDownloadSchema.nullable() });
-export type ReceiptPdf = z.infer<typeof receiptPdfSchema>;
-
 /** Whether a reference is already on a receipt that stands — said while it is typed. */
 export const referenceCheckQuerySchema = z.object({
   reference: z.string().trim().min(1).max(PAYMENT_REFERENCE_LIMIT),
@@ -279,7 +275,7 @@ export const paymentsContract = c.router({
     pathParams: entryParamsSchema,
     summary:
       'A payment’s receipt PDF in the customer’s language: made on first ask, then kept; null while it is made',
-    responses: { 200: receiptPdfSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
+    responses: { 200: madeFileSchema, 401: unauthenticatedEnvelope, 404: projectNotFound },
   },
   referenceCheck: {
     method: 'GET',

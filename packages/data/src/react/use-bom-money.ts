@@ -28,6 +28,7 @@ import {
   truthsOf,
 } from './bom-money-of';
 import type { BomMoney, BomPriced, BomRateMoves, BomSums } from './bom-money-view';
+import type { BomRateQueue } from './bom-rate-queue';
 import { designHidden, differing, evened, savingOf, waitsForClose } from './bom-rates-held';
 import { renamedOf } from './bom-renamed';
 import { useRepositories } from './context';
@@ -127,6 +128,8 @@ export function useBomMoney({
   readonly again: () => string | null;
   /** The person leaves without what waits for the card to close. */
   readonly letGo: () => void;
+  /** The rates as they stand this moment, also between two renders. */
+  readonly queue: Pick<BomRateQueue, 'held' | 'settled'>;
 } {
   const { online } = useConnection();
   const { queue, held } = useBomRateQueue(designId, opening, online);
@@ -237,6 +240,7 @@ export function useBomMoney({
   });
   return {
     money: allowed ? money : null,
+    queue,
     saving: savingOf(held, things),
     waits: waitsForClose(held, things),
     moves,

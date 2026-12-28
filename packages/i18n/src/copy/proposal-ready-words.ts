@@ -11,6 +11,8 @@ const READY = {
   },
   share: /*i18n*/ { id: 'See it and share' },
   download: /*i18n*/ { id: 'Download PDF' },
+  pdfLate: /*i18n*/ { id: 'The PDF is still being made. Try again in a moment.' },
+  pdfFailed: /*i18n*/ { id: 'The PDF did not open. Try again.' },
   back: /*i18n*/ { id: 'Back to {name}’s lead' },
   moment: /*i18n*/ { id: 'Proposal generated' },
 } as const;
@@ -36,6 +38,8 @@ export function proposalReadyWords(t: T, facts: ReadyFacts) {
     line: t(READY.line, { ...facts, number: FIGURE_SLOT, amount: FIGURE_SLOT }),
     lineFigures: readyFiguresOf(t, facts),
     share: t(READY.share),
+    pdfLate: t(READY.pdfLate),
+    pdfFailed: t(READY.pdfFailed),
     download: t(READY.download),
     back: t(READY.back, { name: facts.name }),
     moment: t(READY.moment),

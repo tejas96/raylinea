@@ -103,6 +103,8 @@ export const queryKeys = {
     /** A frozen version for the renderer, by the version and its grant. */
     print: (versionId: string, grant: string) => ['proposal-print', versionId, grant] as const,
   },
+  /** A design's paper for the renderer, by the paper and its grant. */
+  paperPrint: (paperId: string, grant: string) => ['paper-print', paperId, grant] as const,
   /** The owner dashboard: its own prefix — a periodic read, asked again on its target. */
   dashboards: {
     owner: (tenantId: string) => ['dashboards', tenantId, 'owner'] as const,

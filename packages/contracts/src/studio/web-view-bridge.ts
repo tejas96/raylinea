@@ -1,4 +1,6 @@
+import { FILE_CONTENT_TYPES } from '@raylinea/domain';
 import { z } from 'zod';
+import { extensibleEnum, fileNameSchema } from '../common';
 
 /**
  * What a phone and a web page it shows in its web view say to each other, so the page is signed in
@@ -54,6 +56,33 @@ export const webViewInsetsSchema = z.object({
 export type WebViewInsets = z.infer<typeof webViewInsetsSchema>;
 
 /**
+ * Phone → page: this app saves files and sends them on, said when the page asks (`files-needed`). An app
+ * older than this never says it, and the page then offers neither. A page older than this reads it as `null`.
+ */
+export const webViewFilesSchema = z.object({ v: version, kind: z.literal('files') });
+export type WebViewFiles = z.infer<typeof webViewFilesSchema>;
+
+/**
+ * Phone → page: what became of a `save-file` or a `send-file`, by the file's address. `ok`: the phone took it,
+ * also where the person closed its sheet again; not `ok`: it could not get the file or hand it on, and
+ * the page says so.
+ */
+export const webViewFileDoneSchema = z.object({
+  v: version,
+  kind: z.literal('file-done'),
+  url: z.string().url(),
+  ok: z.boolean(),
+});
+export type WebViewFileDone = z.infer<typeof webViewFileDoneSchema>;
+
+/** A file at a short-lived address, which the phone reads itself: no byte goes through the bridge. */
+const fileAt = {
+  url: z.string().url(),
+  name: fileNameSchema,
+  type: extensibleEnum(FILE_CONTENT_TYPES),
+};
+
+/**
  * Page → phone. `token-needed`: the page is ready, or its token lapsed — send one. `leave`: the
  * person pressed the way back; the phone goes back a screen. `site`: the person asked to change the
  * site details; the phone opens its own Site details in the studio's place. `haptic`: the phone taps
@@ -63,7 +92,11 @@ export type WebViewInsets = z.infer<typeof webViewInsetsSchema>;
  * hears it leaves the screen on back, as before. `insets-needed`: the page runs under the phone's
  * bars — send `insets`. `unsent`: whether the page holds the swipe-back, for work not saved yet (a
  * change waiting or still out) or for something open that a swipe closes first — while it does, the
- * phone sends `leave-ask` instead.
+ * phone sends `leave-ask` instead. `files-needed`: does this app save and send files — say `files`.
+ * `save-file`: the phone keeps the file — Android's browser downloads it, an iPhone asks in its Files sheet where
+ * to. `send-file`: the phone's own share sheet opens with the file. Each is answered by `file-done`, but for one
+ * that was dropped, and only the page of our own web app is heard. `drop-file`: nobody waits for the file any
+ * more — one still on its way opens nothing.
  * A phone app older than a kind reads it as `null` and does nothing.
  */
 export const webViewAskSchema = z.discriminatedUnion('kind', [
@@ -75,5 +108,9 @@ export const webViewAskSchema = z.discriminatedUnion('kind', [
   z.object({ v: version, kind: z.literal('insets-needed') }),
   z.object({ v: version, kind: z.literal('haptic'), strength: z.enum(['selection', 'impact']) }),
   z.object({ v: version, kind: z.literal('unsent'), unsent: z.boolean() }),
+  z.object({ v: version, kind: z.literal('files-needed') }),
+  z.object({ v: version, kind: z.literal('save-file'), ...fileAt }),
+  z.object({ v: version, kind: z.literal('send-file'), ...fileAt }),
+  z.object({ v: version, kind: z.literal('drop-file'), url: fileAt.url }),
 ]);
 export type WebViewAsk = z.infer<typeof webViewAskSchema>;

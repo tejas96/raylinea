@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ProposalDocument } from '@raylinea/contracts';
+import { printGrantHolds } from '../../common/auth/print-grant';
 import { ENV } from '../../config/env';
 import { SettingsService } from '../settings/settings.public';
 import { documentWire } from './internal/document-wire';
-import { printGrantHolds } from './internal/print-grant';
 import { ProposalsAssembler } from './proposals.assembler.service';
 import type { ServedVersion } from './proposals.link.repository';
 import { ProposalsPrintAdminRepository } from './proposals.print.admin.repository';
@@ -26,7 +26,7 @@ export class ProposalsPrintService {
 
   /** The version a print grant names, or `null`: no such version, or a grant that does not hold. */
   async printable(versionId: string, grant: string, now: number): Promise<ProposalDocument | null> {
-    if (!printGrantHolds(ENV.AUTH_TOKEN_SECRET, versionId, grant, now)) return null;
+    if (!printGrantHolds(ENV.AUTH_TOKEN_SECRET, 'proposal', versionId, grant, now)) return null;
     const tenantId = await this.owners.tenantOf(versionId);
     if (tenantId === null) return null;
     const version = await this.versions.byId(tenantId, versionId);

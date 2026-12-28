@@ -27,7 +27,7 @@ export type {
 export { useCustomerLinkPage } from './use-customer-link-page';
 export type { CustomerLinksRead, LinkAddress, MintAsk } from './use-customer-links';
 export { useCustomerLinks } from './use-customer-links';
-export type { MadeFile, MadeFileRead } from './use-made-file';
+export type { MadeFile, MadeFileRead, OpenMadeFile } from './use-made-file';
 export type { ProposalRead } from './use-proposal';
 export { useProposal } from './use-proposal';
 export type { ProposalDraft } from './use-proposal-draft';

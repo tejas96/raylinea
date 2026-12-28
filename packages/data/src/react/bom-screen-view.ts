@@ -10,6 +10,7 @@ import type {
   ShownLine,
   StudioStep,
 } from '@raylinea/domain';
+import type { PaperChoice } from './bom-papers-view';
 import type { SteelSizeOffer } from './steel-legs-view';
 import type { SteelOwnSize } from './steel-own-size';
 
@@ -75,6 +76,8 @@ export interface BomHeld {
   readonly card: BomCard | null;
   /** *Add an item* stands open for this group. */
   readonly adding: BomGroupName | null;
+  /** *Print or send* stands open, for this paper. */
+  readonly printing: PaperChoice | null;
   /** The drawings changed from here, and the new count is still worked out: until then nothing is changed. */
   readonly counting: boolean;
   /** How many items became others when the drawings were changed. */
@@ -100,6 +103,9 @@ export interface BomMoves {
   /** *Change the drawings too*. */
   readonly draw: () => void;
   readonly startAdd: (group: BomGroupName) => void;
+  /** *Print or send*. */
+  readonly startPrint: () => void;
+  readonly choosePaper: (to: Partial<PaperChoice>) => void;
   /** `false`: it did not go into the design, as where that is full of changes. */
   readonly add: (item: Omit<BomOwn, 'id'>) => boolean;
   /** So many more of a line that is there, with the words typed for them; its card opens. `false` as for `add`. */

@@ -12,7 +12,7 @@ import type { DisclosureKind, DisclosureSpec } from '../Disclosure';
 import type { RichTextMetrics } from '../RichText/RichText.types';
 import type { SurfaceRead } from '../UnavailableNote';
 
-export type Paper = 'a4' | 'letter';
+export type Paper = 'a4' | 'a3' | 'letter';
 export type PageOrientation = 'portrait' | 'landscape';
 /** The audience variants of the same pages. */
 export type DocumentAudience = 'customer' | 'internal';
@@ -217,7 +217,10 @@ export interface PagedDocumentProps<Row = unknown> {
    * Not a second authored document: one `sections` array, one order, one set of disclosures.
    */
   rendering?: DocumentRendering;
-  /** **never internal by default** on a customer artefact. Internal stamps every sheet. */
+  /**
+   * **never internal by default** on a customer artefact. Internal stamps every sheet, but for one with a
+   * foot of its own (`sheetFoot`).
+   */
   audience?: DocumentAudience;
   titleBlock?: TitleBlockSpec;
   sections?: DocumentSection<Row>[];
@@ -234,6 +237,17 @@ export interface PagedDocumentProps<Row = unknown> {
   footNote?: ReactNode;
   /** The numbering words. Default the words' `sheetOf`. The **count is counted**, never passed in. */
   numbering?: (sheet: number, sheets: number) => TranslatedText;
+  /**
+   * A foot of the document's own on every sheet, in place of the running head, its internal mark and the
+   * foot: a drawing sheet's title block, which says itself what the sheet is. Its height is measured, so a long name in it takes room from the flow and is
+   * never cut. The sheet is its containing block, for a frame drawn round the whole.
+   */
+  sheetFoot?: (sheet: number, sheets: number) => ReactNode;
+  /**
+   * How many columns the flow fills on a sheet, one after the other; one without it. A column is cut as a
+   * sheet is, so a section that `startsPage` starts a column.
+   */
+  columns?: number;
   /** Accessible name for the document and its sheets — "Proposal"; the head without a title block. */
   label: TranslatedText;
   /**

@@ -58,8 +58,8 @@ function RowFace({ glyph, hue = 'ocean', title, line, leading }: AfterRowProps) 
 }
 
 export function AfterRow(props: AfterRowProps) {
-  const { onOpen, aside } = props;
-  if (onOpen === undefined || aside !== undefined) {
+  const { onOpen, openGlyph = 'chevron-right', aside } = props;
+  if (onOpen === undefined) {
     return (
       <div className="hg-after-row">
         <RowFace {...props} />
@@ -70,7 +70,7 @@ export function AfterRow(props: AfterRowProps) {
   return (
     <Pressable className="hg-after-row" onPress={onOpen}>
       <RowFace {...props} />
-      <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
+      <ShellGlyph name={openGlyph} size="sm" tone="secondary" />
     </Pressable>
   );
 }

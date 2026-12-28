@@ -1,5 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { PaymentReceipt, ReceiptPdf } from '@raylinea/contracts';
+import type { MadeFile, PaymentReceipt } from '@raylinea/contracts';
 import {
   type PaymentReceiptPage,
   type PaymentReceiptStepInput,
@@ -10,6 +10,8 @@ import { packLabel, type UiLanguage } from '@raylinea/domain';
 import { receiptNumberOf } from '@raylinea/domain/server';
 import { createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
+import { companyAddress } from '../../common/company-address';
+import { fileNames } from '../../common/file-names';
 import { TemporalGateway } from '../../common/temporal/temporal.gateway';
 import { FileDocumentService, pdfBytesOf } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
@@ -18,7 +20,10 @@ import { languageOfCustomer } from './internal/payments-view';
 import type { ProjectReader } from './internal/reader';
 import { paymentModeIn, receiptTextOf } from './internal/receipt-text';
 import { ProjectsPaymentReceiptRepository } from './projects.payment-receipt.repository';
-import { ProjectsPaymentsReadRepository } from './projects.payments-read.repository';
+import {
+  type EntryFacts,
+  ProjectsPaymentsReadRepository,
+} from './projects.payments-read.repository';
 
 /**
  * A payment's receipt: as text to share, and as a PDF made the first time someone asks
@@ -73,14 +78,15 @@ export class ProjectsPaymentReceiptService {
    * render still going after the wait a person is given (`resultWhileAPersonWaits`) — or a renderer that cannot be reached — answers null,
    * and the next ask joins the same run (its id is the payment's).
    */
-  async pdf(reader: ProjectReader, projectId: string, entryId: string): Promise<ReceiptPdf> {
-    await this.paymentSeenBy(reader, projectId, entryId);
+  async pdf(reader: ProjectReader, projectId: string, entryId: string): Promise<MadeFile> {
+    const { receiptNumber } = await this.paymentSeenBy(reader, projectId, entryId);
     const { tenantId } = reader;
     const kept =
       (await this.documents.kept(tenantId, 'project_payment', entryId)) ??
       (await this.made({ tenantId, entryId }));
     if (kept === null) return { download: null };
-    return { download: await this.documents.signedDownload(tenantId, kept, Date.now()) };
+    const name = (await fileNames()).receipt(receiptNumberOf(receiptNumber ?? 0));
+    return { download: await this.documents.signedDownload(tenantId, kept, name, Date.now()) };
   }
 
   /** The page to print, in the customer's language; nothing when the PDF is kept already. */
@@ -134,13 +140,14 @@ export class ProjectsPaymentReceiptService {
     reader: ProjectReader,
     projectId: string,
     entryId: string,
-  ): Promise<void> {
+  ): Promise<EntryFacts> {
     const facts = await this.reads.payments(reader, projectId);
     const entries = facts?.entries ?? [];
-    const found = entries.some((one) => one.id === entryId && one.kind === 'payment');
+    const found = entries.find((one) => one.id === entryId && one.kind === 'payment');
     // A payment taken back has no receipt: a paper saying it was received would be untrue.
     const reversed = entries.some((one) => one.reversesId === entryId);
-    if (!found || reversed) throw new NotFoundException('No such payment.');
+    if (found === undefined || reversed) throw new NotFoundException('No such payment.');
+    return found;
   }
 
   /** The company the receipt is from: its name, address and the registration it holds. */
@@ -156,10 +163,9 @@ export class ProjectsPaymentReceiptService {
         ? null
         : (pack.tax.registrationTypes.find((known) => known.type === held.registrationType)?.name ??
           null);
-    const place = [profile.city, profile.postalCode].filter((part) => part !== null).join(' ');
     return {
       name: profile.companyName ?? '',
-      address: [profile.address, place].filter((part) => part !== null && part !== '').join(', '),
+      address: companyAddress(profile, ', '),
       registration:
         held === null
           ? null

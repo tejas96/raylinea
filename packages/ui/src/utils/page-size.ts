@@ -17,7 +17,7 @@
 import { createContext, useEffect, useId } from 'react';
 import type { PageOrientation, Paper } from '../components/PagedDocument/PagedDocument.types';
 
-export const PAPER_CSS: Record<Paper, string> = { a4: 'A4', letter: 'letter' };
+export const PAPER_CSS: Record<Paper, string> = { a4: 'A4', a3: 'A3', letter: 'letter' };
 
 export interface PageSizeSpec {
   paper?: Paper;

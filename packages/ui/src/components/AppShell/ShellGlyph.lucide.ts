@@ -100,6 +100,7 @@ export {
   PlayIcon,
   PlugZapIcon,
   PlusIcon,
+  PrinterIcon,
   Redo2Icon,
   RotateCwIcon,
   RulerDimensionLineIcon,

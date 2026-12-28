@@ -1,6 +1,7 @@
 /** The design studio's view models (block 9): one per screen pair, the web's and the phone's alike. */
 
 export type * from './bom-money-view';
+export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type {
@@ -84,6 +85,7 @@ export type {
   RoofSunDrawn,
   SunMoves,
 } from './panels-sun-view';
+export type * from './result-note-view';
 export type * from './result-screen-view';
 export { type RoadSight, roadCameraOnDesign, useRoadSight } from './road-frame';
 export type {
@@ -230,6 +232,7 @@ export type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 export type { PassingMessage, PassingMessageView } from './use-passing-message';
 export { usePassingMessage } from './use-passing-message';
 export { useRepeatPress } from './use-press-timing';
+export { usePrintablePaper } from './use-printable-paper';
 export type { RoofsOffSiteAsk, SiteSaveFailure } from './use-roofs-off-site';
 export { useSavedFlash } from './use-saved-flash';
 export type { SceneDetailView } from './use-scene-detail';

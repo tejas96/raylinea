@@ -50,7 +50,8 @@ export class MemoryObjectStore implements ObjectStore {
   }
 
   async signDownload(request: DownloadLinkRequest): Promise<string> {
-    return `${LINK_PREFIX}${request.key}?type=${encodeURIComponent(request.contentType)}`;
+    const asked = new URLSearchParams({ type: request.contentType, name: request.fileName });
+    return `${LINK_PREFIX}${request.key}?${asked}`;
   }
 
   async head(key: string): Promise<StoredObject | null> {

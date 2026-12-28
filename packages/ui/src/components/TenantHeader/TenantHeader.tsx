@@ -1,5 +1,5 @@
 import type { CSSProperties, JSX } from 'react';
-import { createElement } from 'react';
+import { createElement, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
 import type { TenantHeaderProps, TenantMarkProps } from './TenantHeader.types';
 import { isLogoUrl, tenantInitials } from './tenant-initials';
@@ -58,10 +58,18 @@ function TenantMarkGlyph({
   name: string;
   showName: boolean;
 }) {
-  if (isLogoUrl(logo)) {
-    return <img className="hg-tenant-mark-logo" src={logo} alt={showName ? '' : name} />;
+  const [notThere, setNotThere] = useState<TenantMarkProps['logo']>(undefined);
+  if (isLogoUrl(logo) && logo !== notThere) {
+    return (
+      <img
+        className="hg-tenant-mark-logo"
+        src={logo}
+        alt={showName ? '' : name}
+        onError={() => setNotThere(logo)}
+      />
+    );
   }
-  if (logo) {
+  if (logo && !isLogoUrl(logo)) {
     return <span className="hg-tenant-mark-node">{logo}</span>;
   }
   return <Monogram name={name} showName={showName} />;

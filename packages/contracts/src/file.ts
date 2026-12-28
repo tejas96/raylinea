@@ -1,7 +1,7 @@
 import { FILE_CONTENT_TYPES, FILE_SUBJECT_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { createHeadersSchema, extensibleEnum, uuidSchema } from './common';
+import { createHeadersSchema, extensibleEnum, fileDownloadSchema, uuidSchema } from './common';
 import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelope } from './error';
 
 const c = initContract();
@@ -65,12 +65,6 @@ export const declaredFileSchema = z.object({
   upload: fileUploadSchema.nullable(),
 });
 export type DeclaredFile = z.infer<typeof declaredFileSchema>;
-
-export const fileDownloadSchema = z.object({
-  url: z.string().url(),
-  expiresAt: z.string().datetime(),
-});
-export type FileDownload = z.infer<typeof fileDownloadSchema>;
 
 export const fileErrorCodes = [
   /** Larger than the subject kind takes. */

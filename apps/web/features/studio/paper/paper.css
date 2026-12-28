@@ -1,0 +1,217 @@
+/* A design's paper: a drawing sheet, its frame round the whole and its title block at the foot. The type is
+   the paper's own (`--doc-*`), so it reads the same printed, and nothing is cut: a long word goes on. */
+.hg-paper :is(.hg-paged-document-sheet, .hg-paged-document-measurer) {
+  /* The frame stands between the edge of the sheet and its margin (`--hg-paper-margin`, from the part that
+     sets it). */
+  --hg-paper-frame-in: var(--sp-6);
+  /* Named on the sheet, which is light whatever the app's scheme is. */
+  --hg-paper-line: var(--sp-0-5) solid var(--ink);
+  font-size: var(--doc-fs-small);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.hg-paper-frame {
+  position: absolute;
+  inset: var(--hg-paper-frame-in) var(--hg-paper-frame-in) var(--hg-paper-margin);
+  border: var(--hg-paper-line);
+  pointer-events: none;
+}
+
+/* ── the tables ───────────────────────────────────────────────────────────────────────────── */
+
+.hg-paper-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.hg-paper-table :is(th, td) {
+  padding: var(--sp-0-5) var(--sp-2);
+  font-weight: var(--fw-regular);
+  text-align: start;
+  vertical-align: top;
+}
+
+.hg-paper-table [data-figure="true"] {
+  /* A figure goes on whole: where it may be long, its column is as wide as the longest. */
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.hg-paper-table thead th {
+  background: var(--canvas-sunken);
+  border-block: thin solid var(--ink);
+  color: var(--text-secondary);
+  vertical-align: bottom;
+}
+
+.hg-paper-table b {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-paper-table thead b {
+  color: var(--text-primary);
+  font-weight: var(--fw-bold);
+}
+
+.hg-paper-table tbody tr {
+  border-block-end: thin solid var(--hairline);
+}
+
+.hg-paper-table tfoot :is(th, td) {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-paper-table tfoot tr[data-grand="true"]:first-child,
+.hg-paper-table tfoot tr:not([data-grand="true"]) + tr {
+  border-block-start: thin solid var(--ink);
+}
+
+.hg-paper-spec {
+  color: var(--text-secondary);
+}
+
+.hg-paper-label {
+  color: var(--accent-text);
+  font-weight: var(--fw-bold);
+}
+
+.hg-paper-beside {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.hg-paper-missing {
+  color: var(--danger-text);
+}
+
+/* A box the crew ticks by hand. */
+.hg-paper-tick {
+  display: inline-block;
+  block-size: var(--sp-3);
+  inline-size: var(--sp-3);
+  border: thin solid var(--ink);
+  vertical-align: text-bottom;
+}
+
+/* ── the title block ──────────────────────────────────────────────────────────────────────── */
+
+.hg-paper-foot {
+  flex-shrink: 0;
+  padding-block-start: var(--sp-4);
+}
+
+/* Out to the frame, whose foot it stands on. */
+.hg-paper-block {
+  display: grid;
+  grid-template-columns: 26fr 40fr 22fr 12fr;
+  margin-inline: calc(var(--hg-paper-frame-in) - var(--hg-paper-margin));
+  border-block-start: var(--hg-paper-line);
+}
+
+.hg-paper-block > * + * {
+  border-inline-start: thin solid var(--ink);
+}
+
+.hg-paper-block dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+}
+
+.hg-paper-block dl[data-of="sheet"] {
+  grid-template-columns: 1fr;
+}
+
+.hg-paper-cell {
+  min-inline-size: 0;
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.hg-paper-block dl:not([data-of]) .hg-paper-cell:nth-child(even) {
+  border-inline-start: thin solid var(--ink);
+}
+
+.hg-paper-block dl:not([data-of]) .hg-paper-cell:nth-child(n + 3),
+.hg-paper-block dl[data-of="sheet"] .hg-paper-cell + .hg-paper-cell {
+  border-block-start: thin solid var(--ink);
+}
+
+.hg-paper-cell dt {
+  color: var(--text-secondary);
+}
+
+.hg-paper-cell dd {
+  margin: 0;
+  font-size: var(--doc-fs);
+}
+
+.hg-paper-cell[data-of="approved"] dd {
+  color: var(--danger-text);
+  font-family: var(--font-display);
+}
+
+.hg-paper-company {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+  padding: var(--sp-2);
+}
+
+.hg-paper-company > span {
+  display: flex;
+  flex: none;
+}
+
+.hg-paper-company > span[data-logo="true"] {
+  justify-content: center;
+}
+
+.hg-paper-company .hg-tenant-mark-logo {
+  max-inline-size: 100%;
+}
+
+.hg-paper-company p {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.hg-paper-company b {
+  display: block;
+  font-size: var(--doc-fs);
+}
+
+.hg-paper-company p > span {
+  color: var(--text-secondary);
+}
+
+.hg-paper-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-inline-size: 0;
+  padding: var(--sp-1) var(--sp-2);
+  color: var(--text-secondary);
+}
+
+.hg-paper-title h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--doc-fs-subtitle);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+}
+
+/* Under the frame, small: the paper is the company's own. */
+.hg-paper-made-with {
+  position: absolute;
+  inset-block-end: var(--sp-2);
+  inset-inline-end: var(--hg-paper-frame-in);
+  margin: 0;
+  color: var(--text-secondary);
+}

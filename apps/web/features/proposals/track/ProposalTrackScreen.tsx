@@ -37,7 +37,7 @@ import '../shared/proposals.css';
  * the one next thing — share, call, make a version, confirm the win — and could be frustrated by a
  * screen that claims a delivery it never saw, or an act they must hunt for. What is read and sent is
  * `useProposalTrackScreen`'s, the phone's too; the web's own parts are the router, the chat opened
- * in a tab, the clipboard and the PDF's tab.
+ * in a tab, the clipboard and the PDF it saves.
  */
 export function ProposalTrackScreen({
   proposalId,

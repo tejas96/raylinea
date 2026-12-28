@@ -20,7 +20,8 @@ src/screens/shared/       phone-only parts two screens share (the door's inset w
                           `packages/data`'s `useLeaveAsk`, fed by `usePreventRemove`
 src/navigation/           React Navigation static config
 src/auth/ · src/push/ · src/files/   native adapters, one per capability; push isolates
-                          Firebase/Notifee, files the system's photo and document pickers
+                          Firebase/Notifee, files the system's photo and document pickers, its
+                          share sheet and the iPhone's Files sheet
 src/react-query-host.tsx  the ONE host-lifecycle adapter (AppState → focus, NetInfo → online)
 ```
 

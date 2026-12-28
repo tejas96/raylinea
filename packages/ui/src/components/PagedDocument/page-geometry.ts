@@ -17,10 +17,12 @@ import type {
 // biome-ignore lint/plugin/copy-prop-type: the paper's standard name and size, as the standard writes it
 export const PAGE_GEOMETRY: Record<Paper, { w: number; h: number; label: string }> = {
   a4: { w: 794, h: 1123, label: 'A4 · 210 × 297 mm' },
+  a3: { w: 1123, h: 1587, label: 'A3 · 297 × 420 mm' },
   letter: { w: 816, h: 1056, label: 'Letter · 8.5 × 11 in' },
 };
 
 export const FLOW_GAP = 18;
+export const COLUMN_GAP = 24;
 export const HEAD_H = 30;
 export const FOOT_H = 44;
 
