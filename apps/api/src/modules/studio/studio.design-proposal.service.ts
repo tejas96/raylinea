@@ -39,6 +39,7 @@ import {
 import { SettingsService } from '../settings/settings.public';
 import { refusedAct } from './internal/design-wire';
 import { StudioBomCostService } from './studio.bom-cost.service';
+import { StudioDesignHouseRepository } from './studio.design-house.repository';
 import { StudioDesignProposalRepository } from './studio.design-proposal.repository';
 import { versionIn } from './studio.design-version.repository';
 import { StudioDocumentRepository } from './studio.document.repository';
@@ -65,6 +66,7 @@ export class StudioDesignProposalService implements ProposalDesigns, OnModuleIni
     @Inject(StudioRepository) private readonly designs: StudioRepository,
     @Inject(StudioDocumentRepository) private readonly drawings: StudioDocumentRepository,
     @Inject(StudioDesignProposalRepository) private readonly rows: StudioDesignProposalRepository,
+    @Inject(StudioDesignHouseRepository) private readonly houses: StudioDesignHouseRepository,
     @Inject(StudioBomCostService) private readonly costs: StudioBomCostService,
     @Inject(StudioWeatherService) private readonly weather: StudioWeatherService,
     @Inject(CatalogService) private readonly catalog: CatalogService,
@@ -81,6 +83,10 @@ export class StudioDesignProposalService implements ProposalDesigns, OnModuleIni
   async compared(tenantId: string, designVersionId: string): Promise<DesignCompared> {
     const { formats } = await this.settings.packOf(tenantId);
     return this.rows.compared(tenantId, designVersionId, roofFactsOf(formats));
+  }
+
+  sizes(tenantId: string, designIds: readonly string[]) {
+    return this.houses.sizes(tenantId, designIds);
   }
 
   async read(reader: LeadReader, designId: string): Promise<DesignProposal> {

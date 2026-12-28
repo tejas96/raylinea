@@ -1,4 +1,4 @@
-import type { ProvenanceTier } from '@raylinea/contracts';
+import type { ProvenanceTier, ShownHouse } from '@raylinea/contracts';
 import type {
   BankDetails,
   ComponentCategory,
@@ -19,6 +19,7 @@ import type {
   ProposalCompanyWords,
   ProposalEmiWords,
   ProposalGenerationWords,
+  ProposalHouseWords,
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
@@ -96,8 +97,19 @@ export interface ProposalSplitBlockProps {
   words: ProposalSplitWords;
 }
 
+/** The customer's house in pictures of its design. */
+export interface ProposalHouseBlockProps {
+  mode: Extract<ProposalBlockMode, 'paper' | 'link'>;
+  house: Pick<ShownHouse, 'whole' | 'top' | 'close'>;
+  /** `false`: the page has no room under the whole house. */
+  small?: boolean;
+  words: ProposalHouseWords;
+}
+
 export interface ProposalPartsBlockProps {
   mode: ProposalBlockMode;
+  /** The rows stand closer: the page holds pictures too. */
+  tight?: boolean;
   /** The categories this proposal must fill (`requiredCategories`), in their order. */
   categories: readonly ComponentCategory[];
   /** Step 8's lines; the two or three a person picked for a category read as alternatives, a design's as all of it. */

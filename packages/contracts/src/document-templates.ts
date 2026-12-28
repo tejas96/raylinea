@@ -122,7 +122,7 @@ export const proposalTemplateSchema = z.object({
   sectionsIncluded: z.array(proposalSectionReadSchema),
   defaultTerms: richTextValueSchema,
   /**
-   * The picture every new proposal's cover starts with. Optional: a save without it
+   * The picture every new proposal's cover starts with, unless its design's house is the cover. Optional: a save without it
    * keeps what is stored, and an api built before the field answers without it — the platform's
    * first picture then stands.
    */

@@ -77,7 +77,11 @@ export class StudioController {
     const act = actOf(req);
     const ok = <Body>(body: Body) => ({ status: 200 as const, body });
     return tsRestHandler(studioContract, {
-      leadDesigns: async ({ params }) => ok(await this.studio.designsOf(reader, params.id)),
+      leadDesigns: async ({ params }) => {
+        // The address of a design's picture is short-lived: no browser or web view keeps the answer.
+        responseOf(req).setHeader('Cache-Control', 'no-store');
+        return ok(await this.studio.designsOf(reader, params.id, act.now));
+      },
       create: async ({ params, body, headers }) => ({
         status: 201 as const,
         body: await this.studio.create(reader, params.id, body, headers, act),
@@ -86,7 +90,7 @@ export class StudioController {
       saveSite: async ({ params, body }) =>
         ok(await this.studio.saveSite(reader, params.id, body, act)),
       recommend: async ({ params, body }) =>
-        ok(await this.studio.recommend(reader, params.id, body.recommended)),
+        ok(await this.studio.recommend(reader, params.id, body.recommended, act.now)),
       document: async ({ params }) => {
         // Nothing of a design is kept on the device (`F4`): no browser or web view caches it.
         responseOf(req).setHeader('Cache-Control', 'no-store');
@@ -113,9 +117,9 @@ export class StudioController {
         return ok(await this.pictures.picture(reader, params.id, params.pictureId, Date.now()));
       },
       skyPicture: async ({ params, query }) => {
-        // Google's picture is never stored by us: no browser or web view keeps this answer. Only
-        // the pictures the browser loads from Google itself are kept, for the 24 hours Google
-        // allows (the owner's ruling of 11 Dec 2026).
+        // No browser or web view keeps this answer, and we store no sky picture: the straight-down one is read
+        // from the height data, which we keep for 30 days. The pictures of the house in a proposal are another
+        // thing: they show the map under a design, and stay.
         responseOf(req).setHeader('Cache-Control', 'no-store');
         return ok(await this.documents.skyPicture(reader, params.id, query.view));
       },

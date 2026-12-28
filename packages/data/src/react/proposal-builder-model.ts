@@ -42,7 +42,7 @@ export interface CompanyStepModel {
   readonly step: 'company';
   readonly proposalType: ProposalType;
   readonly onProposalType: (type: ProposalType) => void;
-  /** The platform's pictures, and the company's own photo while this proposal holds it. */
+  /** The customer's house, the platform's pictures, and the company's own photo where it has one. */
   readonly covers: readonly { key: string; picture?: CoverPictureKey; src?: string }[];
   readonly cover: string;
   readonly onCover: (key: string) => void;

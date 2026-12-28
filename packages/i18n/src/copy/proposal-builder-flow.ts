@@ -2,7 +2,6 @@ import type { MissingCompanyFact, TranslatedText } from '@raylinea/contracts';
 import { customerShortNameOf, type DealSegment, FIGURE_SLOT, type Read } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
-import { designPreviewWord } from './lead-designs';
 import { proposalPageHeadWords } from './proposal-screens-words';
 
 /**
@@ -116,8 +115,6 @@ export function proposalStartWords(
       full: { title: t(START.full), line: t(START.fullLine) },
       design: { title: t(START.design), line: t(START.designLine) },
     },
-    /** Where the 3D option will show a model: the placeholder until the studio draws one. */
-    designPreview: designPreviewWord(t),
     or: t(START.or),
     /** A recent proposal's row — `Same as Meena Deshpande`. */
     sameAs: (customer: string) => t(START.sameAs, { name: customer }),

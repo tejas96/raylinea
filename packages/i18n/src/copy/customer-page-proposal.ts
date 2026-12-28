@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { customerShortNameOf, type DealSegment } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { housePictureWords } from './house-pictures';
 import { ENGINEER_CHECKS } from './proposal-design-said';
 
 /**
@@ -170,6 +171,7 @@ export function customerProposalWords(t: T, facts: CustomerPageFacts) {
         : t(PAGE.hello, {
             name: customerShortNameOf(facts.customerName, facts.customerSegment),
           }),
+    house: housePictureWords(t),
     engineerChecks: t(ENGINEER_CHECKS),
     title: (size: string | null) => (size === null ? t(PAGE.titlePlain) : t(PAGE.title, { size })),
     hero: {

@@ -96,12 +96,12 @@ export function StudioProposalAsk({
   words,
   footRef,
 }: {
-  proposal: Pick<DesignProposalScreen, 'sending' | 'moves'>;
+  proposal: Pick<DesignProposalScreen, 'sending' | 'moves' | 'house'>;
   asks: ProposalAsks;
   words: StudioCanvasWords;
   footRef: Ref<HTMLElement> | null;
 }) {
-  const { sending, moves } = proposal;
+  const { sending, moves, house } = proposal;
   const { proposal: said } = words;
   const door = useProposalDoor() ?? (() => undefined);
   const { title, why, take, keep } = said.ask(asks.from, asks.number);
@@ -124,6 +124,11 @@ export function StudioProposalAsk({
           <AskRow key={row} {...{ row, asks, said }} />
         ))}
       </dl>
+      {house.on ? (
+        <p className="hg-ask-why" role="status">
+          {said.picturing}
+        </p>
+      ) : null}
       <div className="hg-ask-acts">
         <Button variant="ghost" size="md" disabled={sending} onClick={() => moves.keep(door)}>
           {keep}

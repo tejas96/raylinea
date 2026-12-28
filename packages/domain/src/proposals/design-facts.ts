@@ -6,6 +6,7 @@ import type { BatteryChemistry } from '../studio/device-sheets';
 import type { BomOption, StoredBomName } from '../studio/hand-bom';
 import type { Stored } from '../studio/roof-parts';
 import type { ComponentLine, MonthlyFigures } from './field-set';
+import type { PrintedHouse } from './house-pictures';
 import type { SystemType } from './system-type';
 
 /**
@@ -90,6 +91,8 @@ export interface PrintedDesign {
   readonly version: number;
   /** *Also for you*: the names, in the document's language. */
   readonly extras: readonly string[];
+  /** `null`: none were taken. */
+  readonly house: PrintedHouse | null;
 }
 
 /** What a document says of its basis: a design's figures are modelled on it, though nobody measured its roof. */

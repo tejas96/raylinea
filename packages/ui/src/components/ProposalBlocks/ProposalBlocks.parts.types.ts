@@ -87,6 +87,12 @@ export interface ProposalSplitWords {
   readonly due: (stage: ProjectChainStage) => TranslatedText;
 }
 
+/** What the small pictures of the house show. */
+export interface ProposalHouseWords {
+  readonly top: TranslatedText;
+  readonly close: TranslatedText;
+}
+
 export interface ProposalPartsWords {
   /** A category's name — `Solar panels`. */
   readonly kind: (category: ComponentCategory) => TranslatedText;

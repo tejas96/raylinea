@@ -1,5 +1,8 @@
 import type { DesignProposalAnswer, DesignTakenWire, ProposalPageOpen } from '@raylinea/contracts';
 import { sameContent } from '@raylinea/domain';
+import type { HouseCamera } from './use-house-camera';
+
+export type { HouseCamera, HouseShots, HouseShutter } from './use-house-camera';
 
 /**
  * The proposal of the design, as the Result step shows it: the one button that makes or opens it, the line that
@@ -82,6 +85,8 @@ export interface DesignProposalScreen {
   readonly act: 'coming' | 'make' | 'open' | null;
   readonly behind: ProposalBehind | null;
   readonly sending: boolean;
+  /** `on`: the button waits for the pictures of the house. */
+  readonly house: HouseCamera;
   readonly trouble: ProposalTrouble | null;
   /** The person sends proposals, and the customer has none of this design yet. */
   readonly maySend: boolean;

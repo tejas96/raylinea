@@ -50,6 +50,7 @@ export type ProposalStepModel =
       readonly design?: {
         readonly price: DesignPriceMove | null;
         readonly batteryPrice: DesignPriceMove | null;
+        readonly house: DesignCardView['cover']['picture'];
         readonly onOpen: () => void;
       };
       readonly batteryNeeded: 'danger' | 'warning' | null;
@@ -123,6 +124,7 @@ export type ProposalStepSaid =
       readonly battery?: Notice & { readonly act: TranslatedText };
       readonly noTax?: Notice;
       readonly design?: Pick<DesignCardView, 'title' | 'changed' | 'rows'> & {
+        readonly house: DesignCardView['cover']['words'];
         readonly open: TranslatedText;
         readonly size: TranslatedText;
         readonly sizeValue: TranslatedText;

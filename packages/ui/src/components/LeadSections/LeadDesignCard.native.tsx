@@ -25,13 +25,15 @@ interface LeadDesignCardProps {
 export function LeadDesignCard({ design, panel }: LeadDesignCardProps) {
   const { words } = panel;
   const open = () => panel.onOpen(design.id);
+  const size = words.size(design);
   return (
     <View style={[tileSurface, styles.card]}>
       {/* A tile's controls take the tile's fill, so the overflow and *View* show on the white card. */}
       <GroundProvider ground="tile">
         <Pressable accessibilityLabel={words.openNamed(design)} onPress={open} style={styles.open}>
           <DesignCover
-            word={words.preview}
+            picture={design.picture ?? null}
+            words={words.house}
             {...(design.recommended
               ? {
                   mark: (
@@ -53,7 +55,7 @@ export function LeadDesignCard({ design, panel }: LeadDesignCardProps) {
             density="functional"
           />
         </View>
-        <Text variant="body-sm">{words.noPanels}</Text>
+        {size && <Text variant="body-sm">{size}</Text>}
         <Text variant="body-sm" color="secondary">
           {words.line(design)}
         </Text>

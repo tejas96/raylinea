@@ -2,6 +2,7 @@
 import type { StepInHand } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { CustomerLook, CustomerStands } from './result-screen-view';
+import { useHouseCamera } from './use-house-camera';
 
 /** The customer's view as one step holds it, before anyone counts what it would show wrong. */
 export interface CustomerShown {
@@ -9,6 +10,8 @@ export interface CustomerShown {
   /** The person was asked, and wants to show the design as it is. */
   readonly anyway: boolean;
   readonly to: (stands: CustomerStands | null, anyway?: boolean) => void;
+  /** The proposal's pictures are of what the customer sees too, while they are taken. */
+  readonly house: ReturnType<typeof useHouseCamera>;
 }
 
 /** What the customer sees, open over the step it was opened from: another step in hand closes it. */
@@ -21,13 +24,14 @@ export function useCustomerLook(step: StepInHand): CustomerShown {
   if (on !== null && on.step !== step) setOn(null);
   const stands = on?.step === step ? on.stands : null;
   const anyway = on?.step === step && on.anyway;
+  const house = useHouseCamera(step === 'result');
   return useMemo(
     () => ({
-      ...{ stands, anyway },
+      ...{ stands, anyway, house },
       to: (next, asked = false) =>
         setOn(next === null ? null : { step, stands: next, anyway: asked }),
     }),
-    [stands, anyway, step],
+    [stands, anyway, house, step],
   );
 }
 

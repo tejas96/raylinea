@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { DesignSizeWire } from '@raylinea/contracts';
 
 /** A design as it is saved now, beside a version of it. */
 export interface DesignCompared {
@@ -11,6 +12,11 @@ export interface DesignCompared {
 /** What a proposal asks of the studio about the design it stands on. */
 export interface ProposalDesigns {
   compared(tenantId: string, designVersionId: string): Promise<DesignCompared>;
+  /** How big each design is; `null` with no panels. One whose drawing cannot be read is left out. */
+  sizes(
+    tenantId: string,
+    designIds: readonly string[],
+  ): Promise<ReadonlyMap<string, DesignSizeWire | null>>;
 }
 
 /**
@@ -25,9 +31,9 @@ export class ProposalDesignsRegistry {
     this.designs = designs;
   }
 
-  async compared(tenantId: string, designVersionId: string): Promise<DesignCompared> {
-    if (this.designs === null)
-      throw new Error('a proposal has a design, and no studio is registered');
-    return this.designs.compared(tenantId, designVersionId);
+  /** The studio, for a question about a design that there is. */
+  get studio(): ProposalDesigns {
+    if (this.designs === null) throw new Error('there is a design, and no studio is registered');
+    return this.designs;
   }
 }

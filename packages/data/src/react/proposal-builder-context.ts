@@ -1,10 +1,17 @@
-import type { ProposalDetail, ProposalFieldSetWire } from '@raylinea/contracts';
+import type {
+  ProposalDetail,
+  ProposalFieldSetWire,
+  ShownHouse,
+  UiLanguage,
+} from '@raylinea/contracts';
 import {
   AMOUNT_TOO_LARGE,
   amountFitsWire,
   type ComponentCategory,
   type FormatPack,
+  formatDate,
 } from '@raylinea/domain';
+import { type ProposalPageFactsRead, proposalPageFactsOf } from '../proposals/document-snapshot';
 import type { BuilderFieldSave } from './proposal-builder-model';
 import type { ProposalActFailure } from './proposal-cache';
 import type { DraftChange, DraftFieldState, ProposalDealEdit } from './proposal-draft-queue';
@@ -19,6 +26,8 @@ export interface StepContext {
   readonly fields: ProposalFieldSetWire;
   /** The lead's facts as the person left them. */
   readonly deal: ProposalDetail['document']['deal'];
+  /** The house of its design in pictures, the cover as the person left it; `null` for none. */
+  readonly house: ShownHouse | null;
   readonly formats: FormatPack;
   /** The battery's tax rate for a battery added here — the market pack's; `null` until it is read. */
   readonly batteryTaxPercent: string | null;
@@ -31,6 +40,28 @@ export interface StepContext {
   /** A switch's next value: flipped from the last one asked for, never from what the control says. */
   readonly flipped: (key: string, stored: boolean) => boolean;
   readonly acts: StepActs;
+}
+
+/** The house in pictures, with a choice of cover that waits laid over what is stored. */
+export function houseOf(detail: ProposalDetail, onCover: boolean | null): ShownHouse | null {
+  // An api of before has no pictures of a house.
+  const house = detail.document.fromDesign?.house ?? null;
+  return house && { ...house, onCover: onCover ?? house.onCover };
+}
+
+/** The document's own facts, its date in the reader's words — as every page prints it. */
+export function pageFactsOf(
+  detail: ProposalDetail | null,
+  houseCover: boolean | null,
+  formats: FormatPack,
+  reader: UiLanguage,
+): ProposalPageFactsRead | null {
+  if (detail === null) return null;
+  const house = houseOf(detail, houseCover);
+  return {
+    ...proposalPageFactsOf(detail.document, (value) => formatDate(formats, value, reader)),
+    ...(house && { house }),
+  };
 }
 
 /** What a step opens or asks for outside its own fields. */

@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { BankDetails, ProposalType } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { housePictureWords } from './house-pictures';
 import { numberFieldWords } from './number-field';
 
 /**
@@ -100,6 +101,7 @@ export function proposalCompanyStepWords(t: T, facts: { name: string; owner?: st
     },
     /** The cover pictures' names. */
     covers: {
+      house: housePictureWords(t).cover,
       home: t(COMPANY.coverHome),
       villa: t(COMPANY.coverVilla),
       factory: t(COMPANY.coverFactory),

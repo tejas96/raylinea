@@ -13,6 +13,7 @@ import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { type LeadReader, moneyOf } from '../crm/crm.public';
 import { SettingsService } from '../settings/settings.public';
 import { designDetailOf, designWireOf, refusedAct } from './internal/design-wire';
+import { StudioDesignHouseService } from './studio.design-house.service';
 import { StudioRepository } from './studio.repository';
 import { StudioWritesRepository } from './studio.writes.repository';
 
@@ -28,15 +29,21 @@ export class StudioService {
   constructor(
     @Inject(StudioRepository) private readonly designs: StudioRepository,
     @Inject(StudioWritesRepository) private readonly writes: StudioWritesRepository,
+    @Inject(StudioDesignHouseService) private readonly houses: StudioDesignHouseService,
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
   ) {}
 
   /** The lead's designs; 404 where the lead is not the reader's to see. */
-  async designsOf(reader: LeadReader, leadId: string): Promise<DesignSet> {
+  async designsOf(reader: LeadReader, leadId: string, now: number): Promise<DesignSet> {
     const rows = await this.designs.designsOf(reader, leadId);
     if (rows === null) throw new NotFoundException('No such lead.');
-    return { designs: rows.map(designWireOf), canDesign: can(reader.roles, DESIGN) };
+    const ids = rows.map(({ id }) => id);
+    const lookOf = await this.houses.looksOf(reader.tenantId, ids, now);
+    return {
+      designs: rows.map((row) => ({ ...designWireOf(row), ...lookOf(row.id) })),
+      canDesign: can(reader.roles, DESIGN),
+    };
   }
 
   /** One design opened; 404 where it is not the reader's to read. A change goes through its lead. */
@@ -87,9 +94,14 @@ export class StudioService {
   }
 
   /** The recommended mark set or taken off, answered with the lead's designs as they now stand. */
-  async recommend(reader: LeadReader, designId: string, recommended: boolean): Promise<DesignSet> {
+  async recommend(
+    reader: LeadReader,
+    designId: string,
+    recommended: boolean,
+    now: number,
+  ): Promise<DesignSet> {
     const leadId = await this.writes.recommend(reader, designId, recommended);
     if (leadId === null) throw new NotFoundException('No such design.');
-    return this.designsOf(reader, leadId);
+    return this.designsOf(reader, leadId, now);
   }
 }

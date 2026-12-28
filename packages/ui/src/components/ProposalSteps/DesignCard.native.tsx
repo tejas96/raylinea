@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { colors } from '../../primitives/Color/colors.native';
 import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
+import { DesignCover } from '../DesignCover/DesignCover.native';
 import type { StepSaid } from './ProposalSteps.shared.types';
 import { LinkAct, StepTile } from './StepParts.native';
 import type { HeldControl } from './step-controls';
@@ -11,6 +12,9 @@ import type { HeldControl } from './step-controls';
 export function DesignCard({ card }: Pick<HeldControl<'design'>, 'card'>) {
   return (
     <StepTile>
+      <View style={styles.cover}>
+        <DesignCover {...card.cover} />
+      </View>
       <View style={styles.head}>
         <Text variant="body" bold style={styles.title}>
           {card.title}
@@ -63,6 +67,7 @@ export function SaidLine({ said }: { said: StepSaid }) {
 }
 
 const styles = StyleSheet.create({
+  cover: { padding: theme.spacing['sp-2'], paddingBottom: 0 },
   head: {
     flexDirection: 'row',
     flexWrap: 'wrap',

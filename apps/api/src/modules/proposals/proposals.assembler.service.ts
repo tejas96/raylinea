@@ -29,25 +29,20 @@ import {
   proposalMoneyLineWords,
 } from '@raylinea/i18n';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
-import { FileDocumentService } from '../file/file.public';
 import {
   documentDefaultsIn,
   type ProposalSettings,
   SettingsService,
   trancheTemplateWire,
 } from '../settings/settings.public';
-import { assemble, type CompanyNow, computedNow } from './internal/assemble';
+import { assemble, type CompanyNow, computedNow, type DocumentStands } from './internal/assemble';
 import { extrasSaid, saleOf, standsOnWire } from './internal/design-taken-wire';
-import {
-  type DocumentFacts,
-  documentWire,
-  type LiveDocument,
-  verdictWire,
-} from './internal/document-wire';
+import { documentWire, type LiveDocument, verdictWire } from './internal/document-wire';
 import type { FieldSetReader } from './internal/field-set-wire';
 import { rightsOf } from './internal/proposal-rights';
 import { ProposalDesignsRegistry } from './proposals.designs.registry';
-import type { NamedPerson } from './proposals.facts.repository';
+import { houseShown, type NamedPerson } from './proposals.facts.repository';
+import { ProposalsPicturesService } from './proposals.pictures.service';
 import type { ProposalFacts } from './proposals.read.repository';
 import { shareBlockOf, standingOf, trackingOf, versionSummaries } from './proposals.track-wire';
 
@@ -77,7 +72,7 @@ export class ProposalsAssembler {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(SettingsService) private readonly settings: SettingsService,
-    @Inject(FileDocumentService) private readonly documents: FileDocumentService,
+    @Inject(ProposalsPicturesService) private readonly pictures: ProposalsPicturesService,
     @Inject(ProposalDesignsRegistry) private readonly designs: ProposalDesignsRegistry,
   ) {}
 
@@ -120,7 +115,7 @@ export class ProposalsAssembler {
   /** The document as it stands now, or — with `freshness` null — as Generate freezes it. */
   document(
     context: AssemblyContext,
-    { fields, design }: Stands,
+    { fields, design, house }: DocumentStands,
     deal: ProposalDealFacts,
     preparedBy: Pick<NamedPerson, 'name' | 'phoneE164'>,
     freshness: Freshness | null = computedNow(),
@@ -128,6 +123,7 @@ export class ProposalsAssembler {
     return assemble({
       fields,
       design,
+      house,
       extras: design === null ? [] : extrasSaid(design.extras, context.words),
       deal,
       company: context.company,
@@ -143,7 +139,9 @@ export class ProposalsAssembler {
 
   /** The payable and the discount of a proposal: what a write stores beside it. They name no person. */
   figures(context: AssemblyContext, stands: Stands, deal: ProposalDealFacts) {
-    const { money } = this.document(context, stands, deal, { name: '', phoneE164: null });
+    // No picture is in a figure.
+    const drawn = { ...stands, house: null };
+    const { money } = this.document(context, drawn, deal, { name: '', phoneE164: null });
     return { payable: money?.payable ?? null, discount: money?.discount ?? null };
   }
 
@@ -171,34 +169,6 @@ export class ProposalsAssembler {
     });
   }
 
-  /** The short-lived addresses of the company's pictures a document draws. */
-  async pictures(
-    tenantId: string,
-    live: Pick<LiveDocument, 'company' | 'fields'>,
-  ): Promise<Pick<DocumentFacts, 'logoUrl' | 'coverPhotoUrl'>> {
-    const now = Date.now();
-    const cover = live.fields.company.coverPicture;
-    const [logo, photo] = await Promise.all([
-      live.company.logoFileId === null
-        ? null
-        : this.documents.signedDownload(tenantId, live.company.logoFileId, null, now),
-      cover.kind === 'own'
-        ? this.documents.signedDownload(tenantId, cover.fileId, null, now)
-        : null,
-    ]);
-    return { logoUrl: logo?.url ?? null, coverPhotoUrl: photo?.url ?? null };
-  }
-
-  /** The company's own cover photo, where Proposal defaults keep one, with its short-lived address. */
-  private async companyCover(
-    tenantId: string,
-    picture: ProposalSettings['coverPicture'],
-  ): Promise<ProposalDetail['companyCover']> {
-    if (picture?.kind !== 'own') return null;
-    const link = await this.documents.signedDownload(tenantId, picture.fileId, null, Date.now());
-    return link === null ? null : { fileId: picture.fileId, url: link.url };
-  }
-
   /** One proposal's whole read, for the reader given. */
   async detail(reader: LeadReader, facts: ProposalFacts): Promise<ProposalDetail> {
     const { proposal, deal } = facts;
@@ -211,7 +181,7 @@ export class ProposalsAssembler {
     const { design } = proposal;
     const live = this.document(
       context,
-      { fields: proposal.fieldSet, design },
+      { fields: proposal.fieldSet, design, house: houseShown(proposal) },
       deal.deal,
       facts.maker,
     );
@@ -255,7 +225,7 @@ export class ProposalsAssembler {
           number: proposal.number === null ? null : proposalNumberOf(proposal.number),
           version: null,
           date: new Date(),
-          ...(await this.pictures(reader.tenantId, live)),
+          ...(await this.pictures.ofDocument(reader.tenantId, live)),
           preparedByUserId: facts.maker.userId,
         },
         wire,
@@ -265,8 +235,9 @@ export class ProposalsAssembler {
           ? null
           : standsOnWire(design, proposal.fieldSet, {
               sale: saleOf(context),
-              changed: (await this.designs.compared(reader.tenantId, proposal.designVersionId))
-                .changed,
+              changed: (
+                await this.designs.studio.compared(reader.tenantId, proposal.designVersionId)
+              ).changed,
             }),
       steps: PROPOSAL_STEPS.map((step) => ({ step, standing: standings[step] })),
       progress: draftProgress(standing),
@@ -278,7 +249,10 @@ export class ProposalsAssembler {
       companyFactsBy:
         rights.writesCompanyFacts || facts.owner === null ? null : { name: facts.owner.name },
       missingCompanyFacts: missing,
-      companyCover: await this.companyCover(reader.tenantId, context.settings.coverPicture),
+      companyCover: await this.pictures.companyCover(
+        reader.tenantId,
+        context.settings.coverPicture,
+      ),
       paymentPlans: context.settings.paymentPlans.map(trancheTemplateWire),
       termsPrintIn:
         template.source === 'tenant' && ownLanguage !== context.language ? ownLanguage : null,

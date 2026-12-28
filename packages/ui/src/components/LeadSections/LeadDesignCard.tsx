@@ -21,6 +21,7 @@ interface LeadDesignCardProps {
 export function LeadDesignCard({ design, panel }: LeadDesignCardProps) {
   const { words } = panel;
   const open = () => panel.onOpen(design.id);
+  const size = words.size(design);
   return (
     <li className="hg-lead-design">
       <Pressable
@@ -29,7 +30,8 @@ export function LeadDesignCard({ design, panel }: LeadDesignCardProps) {
         onPress={open}
       >
         <DesignCover
-          word={words.preview}
+          picture={design.picture ?? null}
+          words={words.house}
           {...(design.recommended
             ? {
                 mark: (
@@ -49,7 +51,7 @@ export function LeadDesignCard({ design, panel }: LeadDesignCardProps) {
           density="functional"
         />
       </div>
-      <span className="hg-lead-design-facts">{words.noPanels}</span>
+      {size && <span className="hg-lead-design-facts">{size}</span>}
       <span className="hg-lead-design-line">{words.line(design)}</span>
       <div className="hg-lead-design-acts">
         {mayChangeDesigns(panel) ? (

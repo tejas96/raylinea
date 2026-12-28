@@ -27,7 +27,7 @@
   background: var(--line-strong);
 }
 
-/* A design's customer cell: the model's picture, the name, the 3D mark. */
+/* A design's customer: the name and the 3D mark. */
 .hg-plist-customer {
   display: inline-flex;
   flex-wrap: wrap;
@@ -44,11 +44,6 @@
   border-radius: var(--r-sm);
   background: var(--canvas-sunken);
   box-shadow: inset 0 0 0 1px var(--line-soft);
-}
-
-/* A 3D card's cover, then its facts. */
-.hg-plist-card .hg-design-cover {
-  margin-block-end: var(--sp-2);
 }
 
 .hg-plist-cards {

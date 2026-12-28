@@ -29,6 +29,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 import { findLeadInScope, type LeadReader, leadWorkedOn, lockLeadInScope } from '../crm/crm.public';
 import { type DraftSeedFacts, insertDraft, seedFactsOf } from './proposals.draft-writes.repository';
 import { dealOf, type ProposalRecord } from './proposals.facts.repository';
+import { houseOfVersion } from './proposals.house.repository';
 import { askedFor, type DesignsStand, standOfDesign } from './proposals.of-design.repository';
 
 /** A version of a design as its proposal names it. */
@@ -54,7 +55,12 @@ export interface FromDesignFill {
 }
 
 export type FromDesignOutcome =
-  | { readonly outcome: 'opened' | 'taken'; readonly proposalId: string }
+  | {
+      readonly outcome: 'opened' | 'taken';
+      readonly proposalId: string;
+      /** The version it stands on, where no device gave that one its pictures yet. */
+      readonly houseWantedFor: string | null;
+    }
   | {
       readonly outcome: 'asks';
       readonly proposalId: string;
@@ -121,24 +127,30 @@ async function makeIn(
   if (isClosed(locked.lifecycle)) return { outcome: 'closed' };
   const asked = await askedFor(tx, reader, { leadId, designId, ask });
   if (asked.is === 'none') return { outcome: 'not-found' };
-  if (asked.is === 'open') return { outcome: 'opened', proposalId: asked.proposalId };
+  if (asked.is === 'open') {
+    return { outcome: 'opened', proposalId: asked.proposalId, houseWantedFor: null };
+  }
   const stored = asked.is === 'fill' ? asked.stored : null;
   if (ask.do === 'take' && stored?.revision !== ask.revision) return { outcome: 'stale' };
   const version = await versionOf(tx);
   if (version === null) return { outcome: 'design-moved' };
-  const writing = { leadId, stored, version, filling: fill.fillOf(version.number) };
+  const { customerId } = locked;
+  const writing = { leadId, customerId, stored, version, filling: fill.fillOf(version.number) };
   const answer = stored && answeredFirst({ ...writing, stored }, ask);
-  if (answer !== null) return answer;
-  const { proposalId, changed } = await write(tx, tenantId, writing, fill, act);
-  if (changed) await leadWorkedOn(tx, tenantId, locked.customerId, leadId);
-  return { outcome: ask.do === 'open' ? 'opened' : 'taken', proposalId };
+  if (answer?.outcome === 'asks') return answer;
+  const proposalId = answer?.proposalId ?? (await write(tx, tenantId, writing, fill, act));
+  const pictured = await houseOfVersion(tx, tenantId, version.id);
+  return {
+    ...{ outcome: ask.do === 'open' ? 'opened' : 'taken', proposalId },
+    houseWantedFor: pictured === null ? version.id : null,
+  };
 }
 
-/** The answer that writes nothing: it opens as it is, or the person says first; `null`: it is filled. */
+/** What writes nothing: it opens as it is, or the person says first; `null`: it is filled. */
 function answeredFirst(
   { stored, version, filling }: Writing & { readonly stored: ProposalRecord },
   ask: FromDesignAsk['act'],
-): FromDesignOutcome | null {
+): { readonly outcome: 'opened'; readonly proposalId: string } | ReturnType<typeof askedFirst> {
   if (ask.do === 'take') {
     const now = askedFirst(stored, filling);
     return now === null || sawPricesOf(now.after, ask, filling) ? null : now;
@@ -179,20 +191,21 @@ function askedFirst(
 
 interface Writing {
   readonly leadId: string;
+  readonly customerId: string;
   /** `null`: a new one. */
   readonly stored: ProposalRecord | null;
   readonly version: MadeVersion;
   readonly filling: DesignFill;
 }
 
-/** The proposal as the design fills it; one that has all of it already is not written again. */
+/** The proposal as the design fills it, by its id; one that has all of it already is not written again. */
 async function write(
   tx: DbTransaction,
   tenantId: string,
-  { leadId, stored, version, filling }: Writing,
+  { leadId, customerId, stored, version, filling }: Writing,
   { seed, formats, payableOf }: Omit<FromDesignFill, 'fillOf'>,
   act: Act,
-): Promise<{ readonly proposalId: string; readonly changed: boolean }> {
+): Promise<string> {
   const { design } = filling;
   const stands: Stands = {
     fields: stored?.fieldSet ?? seed,
@@ -207,11 +220,11 @@ async function write(
       from: { design, versionId: version.id },
     };
     const proposalId = await insertDraft(tx, { tenantId, leadId }, begin, null, act);
-    return { proposalId, changed: true };
+    await leadWorkedOn(tx, tenantId, customerId, leadId);
+    return proposalId;
   }
   const same = sameContent(fields, stored.fieldSet) && sameContent(design, stored.design);
-  if (same && stored.designVersionId === version.id)
-    return { proposalId: stored.id, changed: false };
+  if (same && stored.designVersionId === version.id) return stored.id;
   await tx
     .update(proposal)
     .set({
@@ -224,5 +237,6 @@ async function write(
       updatedBy: act.actorUserId,
     })
     .where(and(eq(proposal.tenantId, tenantId), eq(proposal.id, stored.id)));
-  return { proposalId: stored.id, changed: true };
+  await leadWorkedOn(tx, tenantId, customerId, leadId);
+  return stored.id;
 }

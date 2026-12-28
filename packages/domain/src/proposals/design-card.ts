@@ -1,4 +1,5 @@
 import type { MinorUnits } from '../money/minor-units';
+import type { HouseSeen } from './house-pictures';
 
 /** The design a proposal stands on, as step 3's card shows it: what the view model works out and the words say. */
 
@@ -24,6 +25,8 @@ export interface DesignCardShown<Use = unknown> {
   readonly version: number;
   /** The design is not as it was in that version. */
   readonly changed: boolean;
+  /** Its house in a picture; `null` for none. */
+  readonly house: HouseSeen | null;
   readonly capacityKw: number;
   readonly panels: readonly DesignPartShown[];
   readonly inverters: readonly DesignPartShown[];

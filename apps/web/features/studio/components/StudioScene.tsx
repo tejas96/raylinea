@@ -1,5 +1,6 @@
 'use client';
 import {
+  type HouseCamera,
   type PlanShown,
   type SceneLightView,
   type StudioPicture,
@@ -7,12 +8,13 @@ import {
   useSceneDetail,
 } from '@raylinea/data/react';
 import type { StudioPointing } from '@raylinea/data/react/studio';
-import type { GroundPoint, RoofScene, SceneMotion, StudioView, ZoomEnds } from '@raylinea/domain';
+import type { RoofScene, SceneMotion, StudioView, ZoomEnds } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { Canvas } from '@react-three/fiber';
 import { type ReactNode, type RefObject, useRef, useState } from 'react';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { deviceHintsNow } from '../hooks/use-device-hints';
+import type { LineUpInScene } from '../hooks/use-line-up-scene';
 import type { OwnView } from '../hooks/use-own-view';
 import type { SunSkyShown } from '../hooks/use-sun-sky';
 import type { SceneFit } from './camera-poses';
@@ -23,9 +25,10 @@ import type { ObjectsInScene } from './objects-bar-note';
 import { ObjectsFollower } from './objects-follower';
 import type { PanelsInScene } from './panels-in-scene';
 import { StudioCameraRig, type StudioDrive, StudioSteelCameraSwap } from './StudioCameraRig';
+import { StudioHouseCamera } from './StudioHouseCamera';
 import { drawnSide } from './StudioLidarCompare';
 import { type LidarLayerShown, StudioLidarLayer } from './StudioLidarLayer';
-import { type MatchCorner, StudioLineUpMarks } from './StudioLineUpMarks';
+import { StudioLineUpMarks } from './StudioLineUpMarks';
 import { MeasureMark } from './StudioMeasureMark';
 import { StudioObjects } from './StudioObjects';
 import { StudioObjectsFlat } from './StudioObjectsFlat';
@@ -35,7 +38,7 @@ import { type RoadMarkShown, StudioRoadMark } from './StudioRoadMark';
 import { type RoofMarksHandle, type RoofRise, StudioRoofs } from './StudioRoofs';
 import { StudioScaleTween } from './StudioScaleTween';
 import { type GroundTold, StudioGround } from './StudioSceneGround';
-import { StudioSunLight, useShadowBox } from './StudioSceneLight';
+import { StudioSunLight, useSunLamp } from './StudioSceneLight';
 import { SceneSun } from './StudioSceneSun';
 import { StageColour, StudioSceneSky } from './StudioSkyDome';
 import { useSunPath } from './StudioSunSky';
@@ -43,7 +46,7 @@ import { SceneCannotStart } from './scene-cannot-start';
 import { ContextKept } from './scene-context-kept';
 import { FrameClock, PinFollower } from './scene-followers';
 import { useSceneGround } from './scene-ground-room';
-import { type GroundShift, groundScaleOf } from './scene-pictures';
+import { groundScaleOf } from './scene-pictures';
 import { useRoofTops } from './scene-roof-tops';
 import type { SceneScreen } from './scene-screen';
 import { useSceneSky } from './scene-sky-hour';
@@ -62,7 +65,9 @@ export interface StudioSceneProps {
   objects: ObjectsInScene;
   /** The design's panels, placed and offered, and the steel under them. */
   panels: PanelsInScene;
-  /** Measure's marks, in every step and view; `null` while Measure is off. */
+  /** The camera that takes the house for its proposal. */
+  house: HouseCamera;
+  /** Measure's marks, in every step and view; `null` while Measure is off, or a proposal's pictures are taken. */
   measure: MeasureInScene | null;
   /** The room the bars take at the top and the foot, in CSS pixels: the view frames the rest. */
   free: ChromeRoom;
@@ -83,8 +88,7 @@ export interface StudioSceneProps {
   roofScene: RoofScene;
   /** How the model moves into the last change. */
   roofMotion: (SceneMotion & { readonly id: number }) | null;
-  /** How much the picture is stretched about the pin to its true size. */
-  /** `null` until the design is read: its stored stretch then lands, never grown into. */
+  /** How much the picture is stretched to its true size; `null` until read, and it then lands, never grown into. */
   pictureScale: number | null;
   /** The roofs' ground, which the view frames; `null` before a roof. */
   fit: SceneFit | null;
@@ -110,26 +114,11 @@ export interface StudioSceneProps {
    * goes dark and the flat picture steps aside for the scan.
    */
   lidar: LidarLayerShown;
-  /** The time strip's sky and the day's path (part g); `null` while the bar is closed. */
+  /** The time strip's sky and the day's path; `null` while the bar is closed, or a proposal's pictures are taken. */
   sunSky: SunSkyShown | null;
-  /**
-   * Line up the picture: the straight-down picture's move, laid at its true size (`null`: the
-   * picture lies at its own place), and Compare's sky picture under it with the photo's share.
-   */
   /** What the ground plan's layers tell the page (`GroundTold`). */
   groundTold: GroundTold;
-  lineUp: {
-    readonly shift: GroundShift | null;
-    readonly under: StudioPicture | null;
-    readonly see: number;
-    /** A move made at once glides the photo; a drag, or reduced motion, lands at once. */
-    readonly glide: boolean;
-    /** Match a corner's marks: the photo's corner tapped, and the lines' corners to aim at. */
-    readonly marks: {
-      readonly photo: GroundPoint | null;
-      readonly corners: readonly MatchCorner[];
-    };
-  };
+  lineUp: LineUpInScene;
 }
 
 /**
@@ -144,6 +133,7 @@ export function StudioScene({
   palette,
   objects,
   panels,
+  house,
   measure,
   free,
   still,
@@ -191,7 +181,7 @@ export function StudioScene({
   const sunPath = useSunPath(fit, sunSky, rigFit, roofScene);
   // The same room while the picture, its stretch and the scan's ground stay.
   const { sharpness, clear, room } = useSceneGround(picture, pictureScale, designScale, lidar);
-  const shadowRoom = useShadowBox(roofScene, designScale, lidar.ground);
+  const lamp = useSunLamp(roofScene, designScale, lidar.ground, { look, sky, palette });
   // The words for a 3D that cannot start are in the page only until it starts: a screen reader
   // never reads them over a running map.
   const [started, setStarted] = useState(false);
@@ -220,14 +210,10 @@ export function StudioScene({
         <StageColour colour={stage} />
         <StudioSunLight
           key={look.shadowMapPx}
+          {...lamp}
           light={light}
-          palette={palette}
-          shadowMapPx={look.shadowMapPx}
-          room={shadowRoom}
-          roofs={roofScene}
           sunOpen={sunSky !== null}
           lidar={lidar.on}
-          skyColour={sky.skyLight}
         />
         <StudioSceneSky
           {...{ shown: sky.shown, sky: sky.day, side: sky.side, palette, radius: room.skyRadius }}
@@ -315,6 +301,16 @@ export function StudioScene({
             {road === null ? null : <StudioRoadMark road={road} screen={screen} />}
           </StudioScaleTween>
         </GroundTint>
+        <StudioHouseCamera
+          house={house}
+          lamp={lamp}
+          waits={!house.on || tops.stageWaits || tops.roofsComing}
+          tops={asked.house?.tops}
+          rows={panels.drawn.rows}
+          things={objects.shown}
+          picture={picture.kind}
+          {...{ clear, room, rise }}
+        />
         <StudioLidarLayer
           {...lidar}
           screen={screen}

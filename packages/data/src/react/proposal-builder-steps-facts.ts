@@ -12,6 +12,7 @@ import type {
 
 type Wire = ProposalFieldSetWire;
 const OWN_COVER = 'own';
+const HOUSE_COVER = 'house';
 
 function present<T extends { value: string | null }>(facts: readonly T[]) {
   return facts.flatMap((fact) =>
@@ -22,8 +23,13 @@ function present<T extends { value: string | null }>(facts: readonly T[]) {
 export function companyStepOf(ctx: StepContext): CompanyStepModel {
   const { coverPicture, proposalType } = ctx.fields.company;
   const { company } = ctx.detail.document;
-  const edit = (key: string, change: (stored: Wire['company']) => Wire['company']) =>
-    editStep(ctx, key, 'company', change);
+  const { house } = ctx;
+  /* The house is a choice beside the stored picture, so taking another one lets it go. */
+  const pick = (picture: Wire['company']['coverPicture']) =>
+    ctx.commit('company.cover', {
+      fields: (stored) => ({ company: { ...stored.company, coverPicture: picture } }),
+      ...(house && { houseCover: false }),
+    });
   /* The company's own photo: the one Proposal defaults keep, offered whatever this proposal holds,
      else the one this proposal was started on. */
   const kept = ctx.detail.companyCover;
@@ -36,23 +42,25 @@ export function companyStepOf(ctx: StepContext): CompanyStepModel {
   return {
     step: 'company',
     proposalType,
-    onProposalType: (type) => edit('company.type', (stored) => ({ ...stored, proposalType: type })),
-    covers: [...COVER_PICTURES.map((picture) => ({ key: picture, picture })), ...own],
-    cover: coverPicture.kind === 'own' ? OWN_COVER : coverPicture.key,
+    onProposalType: (type) =>
+      editStep(ctx, 'company.type', 'company', (stored) => ({ ...stored, proposalType: type })),
+    covers: [
+      ...(house === null ? [] : [{ key: HOUSE_COVER, src: house.whole }]),
+      ...COVER_PICTURES.map((picture) => ({ key: picture, picture })),
+      ...own,
+    ],
+    cover: house?.onCover
+      ? HOUSE_COVER
+      : coverPicture.kind === 'own'
+        ? OWN_COVER
+        : coverPicture.key,
     onCover: (key) => {
-      const picture = COVER_PICTURES.find((one) => one === key);
-      if (picture !== undefined) {
-        edit('company.cover', (stored) => ({
-          ...stored,
-          coverPicture: { kind: 'platform', key: picture },
-        }));
-        return;
+      if (key === HOUSE_COVER && house !== null) {
+        ctx.commit('company.cover', { houseCover: true });
       }
-      if (key !== OWN_COVER || ownFileId === null) return;
-      edit('company.cover', (stored) => ({
-        ...stored,
-        coverPicture: { kind: 'own', fileId: ownFileId },
-      }));
+      const picture = COVER_PICTURES.find((one) => one === key);
+      if (picture !== undefined) pick({ kind: 'platform', key: picture });
+      if (key === OWN_COVER && ownFileId !== null) pick({ kind: 'own', fileId: ownFileId });
     },
     facts: present([
       { key: 'company' as const, value: company.name },

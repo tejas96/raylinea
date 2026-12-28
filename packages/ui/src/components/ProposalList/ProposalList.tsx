@@ -11,7 +11,6 @@ import { Button } from '../Button';
 import { Badge, Chip } from '../Chip';
 import { DataTable } from '../DataTable';
 import type { DataTableColumn } from '../DataTable/DataTableColumn.types';
-import { DesignCover } from '../DesignCover';
 import { DesignStatus } from '../DesignStatus';
 import { EmptyState, FailedRead } from '../EmptyState';
 import { IconButton } from '../IconButton';
@@ -69,7 +68,7 @@ function NewVersion({ row, words, onNewVersion }: ProposalListProps & { row: Pro
   );
 }
 
-/** A design with no proposal yet, on a phone's width: its cover with the 3D mark, then its facts. */
+/** A design with no proposal yet, on a phone's width: the 3D mark by its name, then its facts. */
 function DesignCard({ row, words, onOpen }: ProposalListProps & { row: ProposalEntryDesign }) {
   return (
     <Pressable
@@ -78,9 +77,11 @@ function DesignCard({ row, words, onOpen }: ProposalListProps & { row: ProposalE
       onPress={() => onOpen(row)}
     >
       <span className="hg-plist-card-face">
-        <DesignCover word={words.design.preview} mark={<Mark3d words={words} />} />
         <span className="hg-plist-card-top">
-          <b>{words.customer(row)}</b>
+          <span className="hg-plist-customer">
+            <b>{words.customer(row)}</b>
+            <Mark3d words={words} />
+          </span>
           <span className="hg-plist-standing">
             <DesignStatus
               status={row.status}
@@ -90,7 +91,7 @@ function DesignCard({ row, words, onOpen }: ProposalListProps & { row: ProposalE
           </span>
         </span>
         <span className="hg-plist-card-mid">
-          <span>{words.design.noPanels}</span>
+          <span>{words.design.size(row)}</span>
         </span>
         <span className="hg-plist-card-line">{words.design.latest(row)}</span>
       </span>
@@ -164,7 +165,7 @@ function Cards(props: ProposalListProps & { rows: readonly ProposalEntry[] }) {
   );
 }
 
-/** The customer cell: a design's model picture — a house until there is one — its name and the 3D mark. */
+/** The customer cell: a design's has a house before the name, and the 3D mark. */
 function Customer({ row, words }: { row: ProposalEntry; words: Words }) {
   if (row.kind === 'proposal') return <b className="hg-plist-name">{words.customer(row)}</b>;
   return (
@@ -196,7 +197,10 @@ function Table(props: ProposalListProps & { rows: readonly ProposalEntry[] }) {
     {
       key: 'system',
       label: words.columns.system,
-      render: (row) => (row.kind === 'design' ? words.design.noPanels : words.system(row)),
+      render: (row) =>
+        row.kind === 'design'
+          ? (words.design.size(row) ?? words.design.noFigure)
+          : words.system(row),
     },
     {
       key: 'price',

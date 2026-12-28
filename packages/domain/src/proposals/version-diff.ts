@@ -106,7 +106,8 @@ const VALUE_OF: Readonly<
 const CONTENT_OF: Readonly<Record<ContentFact, (snapshot: ProposalVersionSnapshot) => unknown>> = {
   timeline: ({ fields }) => fields.timeline,
   terms: ({ fields }) => fields.terms,
-  cover: ({ fields }) => fields.company.coverPicture,
+  cover: ({ fields, design }) =>
+    design?.house?.onCover === true ? design.house.files.cover : fields.company.coverPicture,
   proposal_type: ({ fields }) => fields.company.proposalType,
   about: ({ fields }) => fields.achievements,
   client: ({ deal }) => [deal.clientName, deal.siteAddress],
@@ -172,6 +173,8 @@ export function versionDiff(
     return change === null ? [] : [change];
   });
   const touched = new Set(changes.flatMap((change) => PAGES_OF[change.fact]));
+  // The system page prints the house whether or not it is the cover: no figure moves with it.
+  if (!sameContent(from.design?.house?.files, to.design?.house?.files)) touched.add('system');
   return {
     changes,
     pagesUnchanged: to.pages.filter((page) => !touched.has(page)).length,

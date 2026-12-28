@@ -2,6 +2,7 @@
    and under the line limit. The contract is `ProposalBlocks.types.ts`. */
 export { ProposalEmiBlock } from './EmiBlock';
 export { ProposalGenerationBlock } from './GenerationBlock';
+export { ProposalHouseBlock } from './HouseBlock';
 export { ProposalPartsBlock } from './PartsBlock';
 export { ProposalPriceBlock } from './PriceBlock';
 export { ProposalSavingsBlock } from './SavingsBlock';

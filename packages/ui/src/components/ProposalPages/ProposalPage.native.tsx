@@ -7,6 +7,7 @@ import {
   ProposalBankBlock,
   ProposalEmiBlock,
   ProposalGenerationBlock,
+  ProposalHouseBlock,
   ProposalPartsBlock,
   ProposalPriceBlock,
   ProposalSavingsBlock,
@@ -112,14 +113,24 @@ function BankBody(props: ProposalPageProps) {
 
 function SystemBody(props: ProposalPageProps) {
   const ink = useBlockInk('paper');
-  const { engineerChecks } = props.words;
+  const { facts, words } = props;
+  const { engineerChecks } = words;
+  const house = paperBlock.house(props);
   return (
     <>
+      {house && <ProposalHouseBlock {...house} />}
       <ProposalPartsBlock {...paperBlock.parts(props)} />
       {engineerChecks === undefined ? null : (
-        <Text variant="body" style={[styles.checks, { color: ink.text }]}>
-          {engineerChecks}
-        </Text>
+        <View style={styles.checks}>
+          <Text variant="body" style={[styles.checksWords, { color: ink.text }]}>
+            {engineerChecks}
+          </Text>
+          {facts.house?.googleMap ? (
+            <Text variant="caption" style={[styles.imagery, { color: ink.tertiary }]}>
+              {words.house.imagery}
+            </Text>
+          ) : null}
+        </View>
       )}
     </>
   );
@@ -211,6 +222,14 @@ const styles = StyleSheet.create({
   checks: {
     marginTop: 'auto',
     marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 16,
+  },
+  imagery: { fontSize: theme.type.document['doc-fs-small'], lineHeight: 18 },
+  checksWords: {
+    flexShrink: 1,
     fontSize: theme.type.document['doc-fs-lead'],
     lineHeight: 26,
   },

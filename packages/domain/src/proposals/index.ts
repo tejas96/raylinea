@@ -83,6 +83,14 @@ export type {
 } from './forecast';
 export { FORECAST_STAGES, type ForecastStage } from './forecast-stage';
 export {
+  HOUSE_PICTURES,
+  type HousePicture,
+  type HousePictures,
+  type HouseSeen,
+  housePicturesOf,
+  type PrintedHouse,
+} from './house-pictures';
+export {
   type ListSlice,
   type PriceSheet,
   type PriceSheetFields,

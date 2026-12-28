@@ -34,12 +34,28 @@ const UP = new Vector3(0, 1, 0);
  * Where the shadows fall (S2.5, H14): over the scan's ground while the scan shows, in LiDAR, with
  * the time strip open or not; else round the roofs as the picture scales them.
  */
-export function useShadowBox(
-  scene: RoofScene,
+function useShadowBox(scene: RoofScene, scale: number, scanGround: GroundBox | null): ShadowBox {
+  return useMemo(() => sceneShadowBoxOf(scene, scale, scanGround), [scene, scale, scanGround]);
+}
+
+/** What a sun over these roofs is drawn with, wherever it stands: the scene's own, and that of a proposal's pictures. */
+export function useSunLamp(
+  roofs: RoofScene,
   scale: number,
   scanGround: GroundBox | null,
-): ShadowBox {
-  return useMemo(() => sceneShadowBoxOf(scene, scale, scanGround), [scene, scale, scanGround]);
+  {
+    look,
+    sky,
+    palette,
+  }: {
+    readonly look: { readonly shadowMapPx: number };
+    readonly sky: { readonly skyLight: Color };
+    readonly palette: ThemePalette;
+  },
+) {
+  const room = useShadowBox(roofs, scale, scanGround);
+  const { shadowMapPx } = look;
+  return { ...{ shadowMapPx, room, roofs, palette }, skyColour: sky.skyLight };
 }
 
 /**
@@ -83,6 +99,7 @@ export const StudioSunLight = memo(function StudioSunLight({
   roofs,
   sunOpen,
   lidar,
+  whole = false,
   skyColour,
 }: {
   light: SceneLightView;
@@ -95,11 +112,13 @@ export const StudioSunLight = memo(function StudioSunLight({
   /** The roofs as drawn: the shadow map is turned off their edges. */
   roofs: RoofScene;
   /**
-   * Shadows are cast only where they are what is shown — the sun's view and LiDAR. The picture
-   * holds its own; elsewhere a cast shade over it is only ever a false one on some chips.
+   * Shadows are cast only where they are what is shown — the sun's view, LiDAR and a proposal's
+   * pictures. The picture under the roofs holds its own; elsewhere a cast shade over it is only ever a false one on some chips.
    */
   sunOpen: boolean;
   lidar: boolean;
+  /** The shadows of the whole room, wherever the person looks: another camera draws them. */
+  whole?: boolean;
 }) {
   // The sun casts while it is up; how deep its shadows are is the light's own share (`shade`),
   // which fades to none toward the horizon — on the picture, the roofs and the scan alike — so
@@ -111,7 +130,9 @@ export const StudioSunLight = memo(function StudioSunLight({
   const [fitted, setFitted] = useState<SceneShadowMap>(() => sceneShadowMapOf(room, null, null));
   const way = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
-    setFitted((now) => sceneShadowMapOf(room, casts ? groundSeenOf(camera, size, way) : null, now));
+    setFitted((now) =>
+      sceneShadowMapOf(room, casts && !whole ? groundSeenOf(camera, size, way) : null, now),
+    );
   });
   // A new box of the scene's own (the scan shown, a roof moved) is the box at once.
   const map = fitted.box.halfM > room.halfM ? sceneShadowMapOf(room, null, null) : fitted;

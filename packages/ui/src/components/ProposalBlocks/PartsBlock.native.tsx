@@ -8,7 +8,7 @@ import { Text } from '../../primitives/Text/Text.native';
 import { categoryHueOf, hueTintOf } from '../Avatar/Avatar.logic';
 import { BlockTile, InkGlyph } from './BlockParts.native';
 import { type BlockInk, paperTileTint, useBlockInk } from './block-ink.native';
-import { type PartKindView, partKindViews } from './ProposalBlocks.facts';
+import { type PartKindView, partKindViews, partRows } from './ProposalBlocks.facts';
 import { brandLetter } from './ProposalBlocks.logic';
 import type { ProposalPartsWords } from './ProposalBlocks.parts.types';
 import type { ProposalBlockMode, ProposalPartsBlockProps } from './ProposalBlocks.types';
@@ -183,16 +183,45 @@ function AppTile({
   );
 }
 
+/** A kind on paper and on the customer's page. */
+function FlatPart({
+  mode,
+  kind,
+  words,
+  ink,
+}: {
+  mode: 'paper' | 'link';
+  kind: PartKindView;
+  words: ProposalPartsWords;
+  ink: BlockInk;
+}) {
+  const empty = kind.brands.length === 0;
+  return (
+    <View style={styles.flat}>
+      <BlockTile mode={mode} glyph={kind.glyph} hue={empty ? 'neutral' : 'ocean'} size={40} />
+      <KindWords
+        mode={mode}
+        kind={kind}
+        words={words}
+        empty={empty ? words.notPicked : undefined}
+        ink={ink}
+      />
+      {empty || kind.flag === null ? null : <Flag flag={kind.flag} ink={ink} />}
+    </View>
+  );
+}
+
 /**
  * What goes on the roof: one row per kind — its brands, read as alternatives where a person picked two
  * or three and as all of the system where the design holds them, the specification and warranty, and the
- * certification mark — and last what comes along with it.
+ * certification mark — and last what comes along with it. On a tight page up to three brief kinds share a row.
  * In the builder a kind is a tile that opens its picker, and an empty one is drawn in the danger
  * tint with its line; on paper an empty kind says it is left out; on the customer's page it is
  * simply absent — no placeholder is ever sent.
  */
 export function ProposalPartsBlock({
   mode,
+  tight = false,
   categories,
   components,
   words,
@@ -202,6 +231,7 @@ export function ProposalPartsBlock({
   const ink = useBlockInk(mode);
   const kinds = partKindViews(categories, components, words);
   const paper = mode === 'paper';
+  const rowPaper = tight ? styles.rowTight : styles.rowPaper;
   const shown = mode === 'link' ? kinds.filter((kind) => kind.brands.length > 0) : kinds;
   if (mode === 'app') {
     return (
@@ -216,51 +246,44 @@ export function ProposalPartsBlock({
   }
   return (
     <View>
-      {shown.map((kind, index) => {
-        const empty = kind.brands.length === 0;
-        return (
-          <View
-            key={kind.category}
-            style={[
-              styles.row,
-              paper ? styles.rowPaper : undefined,
-              index === 0 ? styles.rowFirst : { borderTopWidth: 1, borderTopColor: ink.lineSoft },
-            ]}
-          >
-            <BlockTile mode={mode} glyph={kind.glyph} hue={empty ? 'neutral' : 'ocean'} size={40} />
-            <KindWords
-              mode={mode}
-              kind={kind}
-              words={words}
-              empty={empty ? words.notPicked : undefined}
-              ink={ink}
-            />
-            {empty || kind.flag === null ? null : <Flag flag={kind.flag} ink={ink} />}
-          </View>
-        );
-      })}
+      {partRows(shown, tight).map((row, index) => (
+        <View
+          key={row[0]?.category}
+          style={[
+            styles.row,
+            paper ? rowPaper : undefined,
+            index === 0 ? styles.rowFirst : { borderTopWidth: 1, borderTopColor: ink.lineSoft },
+          ]}
+        >
+          {row.map((kind) => (
+            <FlatPart key={kind.category} mode={mode} kind={kind} words={words} ink={ink} />
+          ))}
+        </View>
+      ))}
       {extras.length === 0 ? null : (
         <View
           style={[
             styles.row,
-            paper ? styles.rowPaper : undefined,
+            paper ? rowPaper : undefined,
             { borderTopWidth: 1, borderTopColor: ink.lineSoft },
           ]}
         >
-          <BlockTile mode={mode} glyph="plus" hue="ocean" size={40} />
-          <View style={styles.words}>
-            <Text
-              variant="caption"
-              style={[{ color: ink.tertiary }, paper ? styles.kindPaper : undefined]}
-            >
-              {words.also}
-            </Text>
-            <Text
-              variant="body"
-              style={[{ color: ink.text }, paper ? styles.brandPaper : undefined]}
-            >
-              {extras.join(', ')}
-            </Text>
+          <View style={styles.flat}>
+            <BlockTile mode={mode} glyph="plus" hue="ocean" size={40} />
+            <View style={styles.words}>
+              <Text
+                variant="caption"
+                style={[{ color: ink.tertiary }, paper ? styles.kindPaper : undefined]}
+              >
+                {words.also}
+              </Text>
+              <Text
+                variant="body"
+                style={[{ color: ink.text }, paper ? styles.brandPaper : undefined]}
+              >
+                {extras.join(', ')}
+              </Text>
+            </View>
           </View>
         </View>
       )}
@@ -282,10 +305,18 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: theme.spacing['sp-3'],
+    gap: theme.spacing['sp-4'],
     paddingVertical: theme.spacing['sp-3'],
   },
+  flat: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing['sp-3'],
+  },
   rowPaper: { paddingVertical: 20 },
+  rowTight: { paddingVertical: 10 },
   rowFirst: { paddingTop: 0 },
   words: { flex: 1, minWidth: 0, gap: theme.spacing['sp-0-5'] },
   kindPaper: { fontSize: theme.type.document['doc-fs-small'], lineHeight: 18 },

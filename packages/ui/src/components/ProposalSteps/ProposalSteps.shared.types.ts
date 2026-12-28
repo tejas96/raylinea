@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { BankDetails, CoverCount } from '@raylinea/domain';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
+import type { DesignCoverProps } from '../DesignCover/DesignCover.types';
 import type { ProposalPictureName } from '../ProposalPicture/ProposalPicture.types';
 
 /** What the steps' views and their words both stand on: the small shapes neither owns. */
@@ -64,6 +65,7 @@ export interface DesignCardView {
   readonly title: TranslatedText;
   /** The design is another one since. */
   readonly changed?: TranslatedText;
+  readonly cover: Pick<DesignCoverProps, 'picture' | 'words'>;
   readonly open: { readonly label: TranslatedText; readonly onPress: () => void };
   readonly rows: readonly DesignRow[];
   /** The size a person may still set: its row, and what another one does. */
@@ -77,11 +79,11 @@ export interface DesignCardView {
   readonly batteryPrice: StepSaid | null;
 }
 
-/** One cover picture a proposal may open with: the platform's four, or the company's own photo. */
+/** One cover picture a proposal may open with: the customer's house, the platform's four, or the company's own photo. */
 export interface CoverChoice {
   readonly key: string;
   readonly name: TranslatedText;
-  /** A platform picture; absent for the company's own photo, which names its `src`. */
+  /** A platform picture; absent for the house and for the company's own photo, which name their `src`. */
   readonly picture?: ProposalPictureName;
   readonly src?: string;
 }

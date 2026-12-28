@@ -111,7 +111,10 @@ export const PRINT_READY_ATTRIBUTE = 'data-print-ready';
 
 /**
  * The attribute a print page sets on its root element at once when it cannot print its paper whole —
- * a grant expired or not its own, a page of the document its web does not know — so the renderer fails
- * the print now instead of waiting out its timeout, and never keeps an empty or a short PDF.
+ * a grant expired or not its own, a page of the document its web does not know, or, once all have
+ * loaded, a picture that did not — so the renderer fails the print now instead of waiting out its
+ * timeout, and never keeps an empty or a short PDF. It holds a `PrintRefusal`; a web of before, nothing.
  */
 export const PRINT_REFUSED_ATTRIBUTE = 'data-print-refused';
+/** Why, for the renderer's log. `document`: its grant, or a page of it. */
+export type PrintRefusal = 'document' | 'picture';

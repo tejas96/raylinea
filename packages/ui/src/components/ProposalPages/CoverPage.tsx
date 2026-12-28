@@ -3,7 +3,7 @@ import { ProposalPicture } from '../ProposalPicture';
 import { ProvenanceTier } from '../Provenance';
 import { TenantMark } from '../TenantHeader';
 import { brandVars } from './PageSheet';
-import { coverFiguresOf, sheetPlace } from './ProposalPages.logic';
+import { coverFiguresOf, coverPictureOf, sheetPlace } from './ProposalPages.logic';
 import type { ProposalCoverProps } from './ProposalPages.types';
 
 /** The middle dot between the number and the date: a mark, not a word. */
@@ -25,7 +25,6 @@ export function CoverPage({
   const { company } = snapshot;
   const figures = coverFiguresOf({ snapshot, facts, words }, format);
   const place = sheetPlace({ page: 'cover', snapshot });
-  const picture = snapshot.fields.company.coverPicture;
   const cover = words.cover;
   return (
     <article
@@ -37,8 +36,7 @@ export function CoverPage({
       style={brandVars(company.brandColour ?? undefined)}
     >
       <ProposalPicture
-        name={picture.kind === 'platform' ? picture.key : undefined}
-        src={picture.kind === 'own' ? facts.coverSrc : undefined}
+        {...coverPictureOf({ snapshot, facts })}
         shade="cover"
         className="hg-pp-cover-picture"
       >
@@ -81,6 +79,9 @@ export function CoverPage({
         )}
         <footer className="hg-pp-cover-foot">
           <span>{cover.preparedBy}</span>
+          {facts.house?.onCover && facts.house.googleMap ? (
+            <span>{words.house.imagery}</span>
+          ) : null}
           <span>{cover.validity}</span>
         </footer>
       </ProposalPicture>

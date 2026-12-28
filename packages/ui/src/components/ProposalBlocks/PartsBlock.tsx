@@ -4,7 +4,7 @@ import { Pressable } from '../../primitives/Pressable';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { categoryHueOf } from '../Avatar/Avatar.logic';
 import { HueTile } from '../HueTile';
-import { type PartKindView, partKindViews } from './ProposalBlocks.facts';
+import { type PartKindView, partKindViews, partRows } from './ProposalBlocks.facts';
 import { brandLetter, riseOrder } from './ProposalBlocks.logic';
 import type { ProposalPartsWords } from './ProposalBlocks.parts.types';
 import type { ProposalPartsBlockProps } from './ProposalBlocks.types';
@@ -137,16 +137,29 @@ function AppTile({
   );
 }
 
+/** A kind on paper and on the customer's page. */
+function FlatPart({ kind, words }: { kind: PartKindView; words: ProposalPartsWords }) {
+  const empty = kind.brands.length === 0;
+  return (
+    <div className={classNames('hg-pb-part', empty ? 'hg-pb-part-empty' : undefined)}>
+      <HueTile glyph={kind.glyph} hue={empty ? 'neutral' : 'ocean'} size={40} />
+      <KindWords kind={kind} words={words} empty={empty ? words.notPicked : undefined} />
+      {empty || kind.flag === null ? null : <Flag flag={kind.flag} />}
+    </div>
+  );
+}
+
 /**
  * What goes on the roof: one row per kind — its brands, read as alternatives where a person picked two
  * or three and as all of the system where the design holds them, the specification and warranty, and the
- * certification mark — and last what comes along with it.
+ * certification mark — and last what comes along with it. On a tight page up to three brief kinds share a row.
  * In the builder a kind is a tile that opens its picker, and an empty one is drawn in the danger
  * tint with its line; on paper an empty kind says it is left out; on the customer's page it is
  * simply absent — no placeholder is ever sent.
  */
 export function ProposalPartsBlock({
   mode,
+  tight = false,
   categories,
   components,
   words,
@@ -154,13 +167,12 @@ export function ProposalPartsBlock({
   extras = [],
 }: ProposalPartsBlockProps) {
   const kinds = partKindViews(categories, components, words);
+  const shown = mode === 'link' ? kinds.filter((kind) => kind.brands.length > 0) : kinds;
   return (
-    <div className="hg-pb hg-pb-parts" data-mode={mode}>
+    <div className="hg-pb hg-pb-parts" data-mode={mode} data-tight={tight ? '' : undefined}>
       <div className="hg-pb-parts-list">
-        {kinds.map((kind, index) => {
-          const empty = kind.brands.length === 0;
-          if (mode === 'app') {
-            return (
+        {mode === 'app'
+          ? shown.map((kind, index) => (
               <AppTile
                 key={kind.category}
                 kind={kind}
@@ -168,26 +180,22 @@ export function ProposalPartsBlock({
                 onPick={onPick}
                 order={index}
               />
-            );
-          }
-          if (empty && mode === 'link') return null;
-          return (
-            <div
-              className={classNames('hg-pb-part', empty ? 'hg-pb-part-empty' : undefined)}
-              key={kind.category}
-            >
-              <HueTile glyph={kind.glyph} hue={empty ? 'neutral' : 'ocean'} size={40} />
-              <KindWords kind={kind} words={words} empty={empty ? words.notPicked : undefined} />
-              {empty || kind.flag === null ? null : <Flag flag={kind.flag} />}
-            </div>
-          );
-        })}
+            ))
+          : partRows(shown, tight).map((row) => (
+              <div className="hg-pb-part-row" key={row[0]?.category}>
+                {row.map((kind) => (
+                  <FlatPart key={kind.category} kind={kind} words={words} />
+                ))}
+              </div>
+            ))}
         {extras.length === 0 ? null : (
-          <div className="hg-pb-part">
-            <HueTile glyph="plus" hue="ocean" size={40} />
-            <div className="hg-pb-part-words">
-              <span className="hg-pb-part-kind">{words.also}</span>
-              <span className="hg-pb-part-extras">{extras.join(', ')}</span>
+          <div className="hg-pb-part-row">
+            <div className="hg-pb-part">
+              <HueTile glyph="plus" hue="ocean" size={40} />
+              <div className="hg-pb-part-words">
+                <span className="hg-pb-part-kind">{words.also}</span>
+                <span className="hg-pb-part-extras">{extras.join(', ')}</span>
+              </div>
             </div>
           </div>
         )}

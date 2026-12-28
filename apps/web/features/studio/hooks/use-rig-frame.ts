@@ -8,13 +8,7 @@ import type { CameraFraming } from '../components/camera-framing';
 import type { CameraGrip } from '../components/camera-grip';
 import { hazeOf } from '../components/camera-limits';
 import { rigZoomEnds } from '../components/camera-moves';
-import { keepPlanes, type SceneRoom } from '../components/scene-room';
-
-/**
- * The camera's near plane, at most this share of its distance: depth stays fine enough at every zoom that
- * the ground's layers, a centimetre apart, never show through each other.
- */
-const NEAR_SHARE = 0.02;
+import { keepPlanes, nearPlaneOf, type SceneRoom } from '../components/scene-room';
 
 /**
  * Each drawn frame places the camera for the person's hold on the map, then sets the haze from where the
@@ -55,7 +49,7 @@ export function useRigFrame(
       fog.near = haze.near;
       fog.far = haze.far;
     }
-    const near = grip.roomRound(rig.distance * NEAR_SHARE);
+    const near = grip.roomRound(nearPlaneOf(rig.distance));
     keepPlanes(camera, room, rig.distance, near);
     if (told.current !== rig.azimuthAngle) {
       told.current = rig.azimuthAngle;

@@ -6,7 +6,8 @@ import type { Coordinate, DesignMount } from '@raylinea/domain';
  * the browser loads from the provider itself. `setUp` is false where no provider is configured;
  * `groundAt` REJECTS when the provider does not answer, and answers `null` when it holds no
  * picture of the place. We store none of it: only the browser keeps the pictures, for the 24 hours
- * the provider allows.
+ * the provider allows. The pictures of a design's house, taken over it for its proposal, are stored:
+ * a proposal that was sent keeps showing them.
  */
 export interface SkyGroundSource {
   readonly setUp: boolean;

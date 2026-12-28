@@ -6,6 +6,7 @@ import { RouteAccessMap } from '../../common/auth/access';
 import { RouteBillingMap } from '../../common/auth/route-billing';
 import { actOf } from '../../common/auth/session-context';
 import { readerOf } from '../crm/crm.public';
+import { StudioDesignHouseService } from './studio.design-house.service';
 import { StudioDesignProposalService } from './studio.design-proposal.service';
 
 /**
@@ -14,15 +15,19 @@ import { StudioDesignProposalService } from './studio.design-proposal.service';
  */
 @Controller()
 export class StudioDesignProposalController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(StudioDesignProposalService) private readonly proposals: StudioDesignProposalService,
+    @Inject(StudioDesignHouseService) private readonly houses: StudioDesignHouseService,
   ) {}
 
   // Topmost, so it is applied last: it serves each route from what the maps below declared.
   @TsRestHandler(designProposalContract)
-  @RouteBillingMap(designProposalContract, { make: 'create_edit_records' })
-  @RouteAccessMap(designProposalContract, { read: 'member', make: 'member' })
+  @RouteBillingMap(designProposalContract, {
+    make: 'create_edit_records',
+    keepHouse: 'create_edit_records',
+  })
+  @RouteAccessMap(designProposalContract, { read: 'member', make: 'member', keepHouse: 'member' })
   handler(@Req() req: Request) {
     return tsRestHandler(designProposalContract, {
       read: async ({ params }) => ({
@@ -33,6 +38,13 @@ export class StudioDesignProposalController {
         status: 200 as const,
         body: await this.proposals.make(readerOf(req), params.id, body, actOf(req)),
       }),
+      keepHouse: async ({ params, body }) => {
+        const on = { designId: params.id, versionId: params.versionId };
+        return {
+          status: 200 as const,
+          body: await this.houses.keep(readerOf(req), on, body, actOf(req)),
+        };
+      },
     });
   }
 }

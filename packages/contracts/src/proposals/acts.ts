@@ -92,6 +92,8 @@ const editProposalObject = z
     deal: proposalDealEditSchema.optional(),
     /** The Quick switch; the hidden steps keep their values either way. */
     quickMode: z.boolean().optional(),
+    /** The house of the design is the cover, or the picture of step 1 is. A step 1 with another picture says the second by itself. */
+    houseCover: z.boolean().optional(),
     capturedAt: capturedAtSchema,
   })
   .strict();

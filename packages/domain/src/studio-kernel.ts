@@ -33,6 +33,7 @@ export { boughtOf } from './catalog/bom-rates';
 export {
   BATTERY_PART,
   type CountedDesign,
+  designSizeOf,
   extraNamed,
   type ProposedDesign,
   proposedOf,

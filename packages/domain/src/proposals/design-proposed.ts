@@ -6,6 +6,7 @@ import { BATTERY_CHEMISTRIES } from '../studio/device-sheets';
 import type { StudioDocument } from '../studio/document';
 import type { BomOwn } from '../studio/hand-bom';
 import { kwpShown } from '../studio/panel-size';
+import type { StudioPanels } from '../studio/panels';
 import { panelsYearOf } from '../studio/panels-year';
 import type { ShownBom, ShownLine } from '../studio/shown-bom';
 import type { ProposalDesign, ProposalExtra } from './design-facts';
@@ -113,23 +114,32 @@ export function extraNamed(extra: ProposalExtra): Pick<ShownLine, 'name' | 'word
   }
 }
 
+/** How big a design is, as its own screens say it; `null` with no panels, or panels of no size. */
+export function designSizeOf({
+  rows,
+  kinds,
+}: Pick<StudioPanels, 'rows' | 'kinds'>): Pick<ProposalDesign, 'capacityKw' | 'panels'> | null {
+  const { count: panels, kw } = panelsYearOf({
+    ...{ rows, kinds, kwhPerKwp: null },
+    worthsOf: () => undefined,
+  });
+  const capacityKw = kwpShown(kw);
+  return panels === 0 || capacityKw <= 0 ? null : { capacityKw, panels };
+}
+
 /** `null`: it has no panels, and a proposal of nothing is none. */
 export function proposedOf(
   document: StudioDocument,
   counted: CountedDesign,
 ): ProposedDesign | null {
-  const { rows, kinds } = document.panels ?? { rows: [], kinds: [] };
-  const { count, kw } = panelsYearOf({
-    ...{ rows, kinds, kwhPerKwp: null },
-    worthsOf: () => undefined,
-  });
-  const capacityKw = kwpShown(kw);
-  if (count === 0 || capacityKw <= 0) return null;
+  const size = document.panels === undefined ? null : designSizeOf(document.panels);
+  if (size === null) return null;
   const bom = bomWith(bomCounted(counted), document.bom ?? {}, new Set(COUNTED_STEPS));
   const lines = bom.groups.flatMap((group) => group.lines);
   const has = (is: (line: CountedDesign['lines'][number]) => boolean) => counted.lines.some(is);
   return {
-    ...{ capacityKw, panels: count, bom },
+    ...size,
+    bom,
     monthlyKwh: counted.energy?.months ?? null,
     systemType: systemTypeOf(document),
     battery: batteryOf(lines, document),

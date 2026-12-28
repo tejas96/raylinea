@@ -98,7 +98,7 @@ export interface DefaultsCoverChoice {
   readonly line: TranslatedText;
 }
 
-/** *Look*: the picture every new proposal's cover starts with, and where the brand comes from. */
+/** *Look*: the picture every new proposal's cover starts with, unless its design's house is the cover, and where the brand comes from. */
 export interface DefaultsLookView {
   readonly covers: readonly DefaultsCoverChoice[];
   /** The picture in force: one of the platform's, or the company's own photo. */

@@ -19,6 +19,7 @@ import { renderedInEveryLanguage } from '../notification/notification.public';
 import { SettingsService } from '../settings/settings.public';
 import { diffWire, documentWire } from './internal/document-wire';
 import { ProposalsAssembler } from './proposals.assembler.service';
+import { ProposalsPicturesService } from './proposals.pictures.service';
 import { ProposalsReadRepository, type VersionFacts } from './proposals.read.repository';
 import { ProposalsVersionsRepository } from './proposals.versions.repository';
 
@@ -40,6 +41,7 @@ export class ProposalsVersionsService {
     @Inject(ProposalsReadRepository) private readonly reads: ProposalsReadRepository,
     @Inject(ProposalsVersionsRepository) private readonly versionRows: ProposalsVersionsRepository,
     @Inject(ProposalsAssembler) private readonly assembler: ProposalsAssembler,
+    @Inject(ProposalsPicturesService) private readonly pictures: ProposalsPicturesService,
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
     @Inject(TemporalGateway) private readonly temporal: TemporalGateway,
@@ -72,7 +74,7 @@ export class ProposalsVersionsService {
           number: proposal.number === null ? null : proposalNumberOf(proposal.number),
           version,
           date: new Date(summary.generatedAt),
-          ...(await this.assembler.pictures(reader.tenantId, frozen.snapshot)),
+          ...(await this.pictures.ofDocument(reader.tenantId, frozen.snapshot)),
           preparedByUserId: summary.generatedBy?.userId ?? null,
         },
         wire,

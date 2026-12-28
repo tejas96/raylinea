@@ -2,6 +2,7 @@ import type {
   DesignProposal,
   DesignProposalAnswer,
   DesignProposalWrite,
+  KeepHouse,
 } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { bodyAt, bodyOrRefusalsAt } from '../errors/errors';
@@ -16,6 +17,8 @@ export interface DesignProposalRepository {
    * `DesignMovedOnError`; a closed lead's, or a design with no panels, as `DesignActRefusedError`.
    */
   make(designId: string, body: DesignProposalWrite): Promise<DesignProposalAnswer>;
+  /** The pictures of the house as that version of the design has it; one that has its own keeps those. */
+  keepHouse(designId: string, versionId: string, body: KeepHouse): Promise<void>;
 }
 
 export function createDesignProposalRepository(api: ApiClient): DesignProposalRepository {
@@ -36,6 +39,9 @@ export function createDesignProposalRepository(api: ApiClient): DesignProposalRe
         throw new DesignActRefusedError(facts.refusal, message, code);
       }
       throw new DesignMovedOnError(refused.body.error.message, refused.body.error.code);
+    },
+    keepHouse: async (id, versionId, body) => {
+      await bodyAt(() => routes.keepHouse({ params: { id, versionId }, body }), 200);
     },
   };
 }

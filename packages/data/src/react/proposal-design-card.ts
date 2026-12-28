@@ -44,7 +44,7 @@ const partsOf = (
  * place of the one that stands.
  */
 export function designCardOf(
-  { detail, fields, formats, acts }: StepContext,
+  { detail, fields, formats, acts, house }: StepContext,
   use: { readonly price: (text: string) => void; readonly battery: (text: string) => void },
 ): DesignCardModel | null {
   const design = detail.design ?? null;
@@ -66,6 +66,7 @@ export function designCardOf(
   const batteries = partsOf(components, 'battery');
   return {
     ...{ version, changed, capacityKw, standsKw: system.capacityKw },
+    house: house && { url: house.whole, googleMap: house.googleMap },
     panels: partsOf(components, 'panel'),
     inverters: partsOf(components, 'inverter'),
     batteries,

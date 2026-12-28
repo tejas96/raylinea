@@ -33,7 +33,12 @@ import {
   type StartOutcome,
   startedWith,
 } from './proposals.draft-writes.repository';
-import { dealOf, leadIdOfProposal, proposalInScope } from './proposals.facts.repository';
+import {
+  dealOf,
+  leadIdOfProposal,
+  type ProposalRecord,
+  proposalInScope,
+} from './proposals.facts.repository';
 
 export type { CommitOutcome, StartOutcome } from './proposals.draft-writes.repository';
 
@@ -43,6 +48,7 @@ export interface DraftChange {
   readonly fields?: (stored: ProposalFieldSet) => ProposalFieldSet;
   readonly deal?: LeadFieldEdit;
   readonly quickMode?: boolean;
+  readonly houseCover?: boolean;
 }
 
 /** What a commit needs worked out for the row it writes: the server's own figures. */
@@ -121,13 +127,13 @@ export class ProposalsRepository {
       const stored = await proposalInScope(tx, reader, proposalId, true);
       if (stored === null) return { outcome: 'not-found' };
       if (stored.revision !== revision) return { outcome: 'stale', revision: stored.revision };
-      const fields = change.fields?.(stored.fieldSet) ?? stored.fieldSet;
-      const quickMode = change.quickMode ?? stored.quickMode;
+      const { fields, ...choices } = changed(stored, change);
       const dealBefore = await dealOf(tx, tenantId, leadId, figures.formats);
       const dealAfter = await this.dealEdited(tx, reader, leadId, change, capturedAt, act, figures);
       const same =
         sameContent(fields, stored.fieldSet) &&
-        quickMode === stored.quickMode &&
+        choices.quickMode === stored.quickMode &&
+        choices.houseCover === stored.houseCover &&
         sameContent(dealAfter.deal, dealBefore.deal);
       if (same) return { outcome: 'unchanged' };
       const { payable, discount } = figures.figuresOf(
@@ -138,7 +144,7 @@ export class ProposalsRepository {
         .update(proposal)
         .set({
           fieldSet: fieldSetEnvelopeOf(fields),
-          quickMode,
+          ...choices,
           revision: stored.revision + 1,
           payableMinor: payable,
           updatedAt: new Date(act.now),
@@ -188,4 +194,19 @@ export class ProposalsRepository {
       return 'discarded';
     });
   }
+}
+
+/** What the person's change makes of the draft: its fields, and its two choices. */
+function changed(
+  stored: Pick<ProposalRecord, 'fieldSet' | 'quickMode' | 'houseCover'>,
+  change: DraftChange,
+) {
+  const fields = change.fields?.(stored.fieldSet) ?? stored.fieldSet;
+  // An app of before the house was a cover says no more than the picture that was picked.
+  const picked = !sameContent(stored.fieldSet.company.coverPicture, fields.company.coverPicture);
+  return {
+    fields,
+    quickMode: change.quickMode ?? stored.quickMode,
+    houseCover: change.houseCover ?? (stored.houseCover && !picked),
+  };
 }

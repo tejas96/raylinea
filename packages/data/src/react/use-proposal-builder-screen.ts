@@ -2,7 +2,6 @@
 import type { ProposalDetail, ProposalFieldSetWire, UiLanguage } from '@raylinea/contracts';
 import {
   type FormatPack,
-  formatDate,
   incentiveOfferedTo,
   mapRead,
   PROPOSAL_STEPS,
@@ -11,8 +10,8 @@ import {
   type Read,
 } from '@raylinea/domain';
 import { useState } from 'react';
-import { type ProposalPageFactsRead, proposalPageFactsOf } from '../proposals/document-snapshot';
-import type { StepContext } from './proposal-builder-context';
+import type { ProposalPageFactsRead } from '../proposals/document-snapshot';
+import { houseOf, pageFactsOf, type StepContext } from './proposal-builder-context';
 import { type BuilderFrame, builderFrameOf } from './proposal-builder-frame';
 import { builderHoldsChange } from './proposal-builder-leave';
 import type { BuilderStepModel } from './proposal-builder-model';
@@ -109,6 +108,7 @@ function contextOf(
     detail,
     fields,
     deal: { ...detail.document.deal, ...draft.deal },
+    house: houseOf(detail, draft.houseCover),
     commit: draft.commit,
     hold: draft.hold,
     stateOf: draft.stateOf,
@@ -234,7 +234,7 @@ export function useProposalBuilderScreen(
           })
         : { kind: 'ready', value: { frame, step: stepModelOf(frame.current, ctx) } },
     detail,
-    pageFacts: pageFactsOf(detail, formats, options.reader),
+    pageFacts: pageFactsOf(detail, draft.houseCover, formats, options.reader),
     moved:
       draft.conflict?.kind === 'lead_moved'
         ? { to: draft.conflict.to, reload: draft.reload }
@@ -270,16 +270,6 @@ export function useProposalBuilderScreen(
     ),
     ready: checked.ready,
   };
-}
-
-/** The document's own facts, its date in the reader's words — as every page prints it. */
-function pageFactsOf(
-  detail: ProposalDetail | null,
-  formats: FormatPack,
-  reader: UiLanguage,
-): ProposalPageFactsRead | null {
-  if (detail === null) return null;
-  return proposalPageFactsOf(detail.document, (value) => formatDate(formats, value, reader));
 }
 
 /**

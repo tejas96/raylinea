@@ -97,12 +97,7 @@ export function ProposalPhase({
       pageRef={pageRef}
       main={
         <>
-          <ProposalHero
-            snapshot={snapshot}
-            coverSrc={document.company.coverPhotoUrl}
-            taxName={taxName}
-            words={words}
-          />
+          <ProposalHero snapshot={snapshot} facts={facts} taxName={taxName} words={words} />
           <AnswerNote proposal={proposal} payable={payable} words={words} noteRef={note} />
           <CallNote proposal={proposal} words={words} />
           <ProposalCards
@@ -110,7 +105,7 @@ export function ProposalPhase({
             categories={screen.categories}
             logoSrc={document.company.logoUrl}
             blocks={blocks}
-            generationTier={facts.generationTier}
+            facts={facts}
             words={words}
           />
           <QuestionsCard questions={page.questions ?? []} words={words} />

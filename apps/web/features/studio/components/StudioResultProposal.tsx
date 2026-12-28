@@ -13,10 +13,18 @@ interface ProposalFacts {
 /** Said to an app too old to open one: the proposal is there, and it is made all the same. */
 const NOWHERE: ToProposal = () => undefined;
 
-/** Why the last press gave none, or that the proposal stands on an older version, with *Update from design*. */
+/** That its pictures are being taken; why the last press gave none; or that it stands on an older version, with *Update from design*. */
 export function ProposalLine({ proposal, words: { proposal: said }, door }: ProposalFacts) {
-  const { act, behind, trouble, sending, moves } = proposal;
+  const { act, behind, trouble, sending, moves, house } = proposal;
   const go = door ?? NOWHERE;
+  if (house.on) {
+    return (
+      <span className="hg-result-note" data-tone="quiet" role="status">
+        <ShellGlyph name="camera" size="md" tone="current" />
+        <span className="hg-result-note-said">{said.picturing}</span>
+      </span>
+    );
+  }
   const update = behind?.mayUpdate ? (
     <Button variant="ghost" size="md" disabled={sending} onClick={() => moves.update(go)}>
       {said.update}

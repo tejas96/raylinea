@@ -132,21 +132,35 @@
   font-weight: var(--fw-medium);
 }
 
+/* A row of kinds that say no more than who makes them: side by side, each its even share. */
+.hg-pb-part-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.hg-pb-part-row > .hg-pb-part {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /* Flat rows: paper, and the customer's page, where the block already stands in a card. */
 .hg-pb-parts[data-mode="paper"] .hg-pb-parts-list,
 .hg-pb-parts[data-mode="link"] .hg-pb-parts-list {
   gap: 0;
 }
-.hg-pb-parts[data-mode="link"] .hg-pb-part {
+.hg-pb-parts[data-mode="link"] .hg-pb-part-row {
   padding: var(--sp-3) 0;
   border-top: 1px solid var(--line-soft);
 }
-.hg-pb-parts[data-mode="paper"] .hg-pb-part {
+.hg-pb-parts[data-mode="paper"] .hg-pb-part-row {
   padding: 20px 0;
   border-top: 1px solid var(--line-soft);
 }
-.hg-pb-parts[data-mode="paper"] .hg-pb-part:first-child,
-.hg-pb-parts[data-mode="link"] .hg-pb-part:first-child {
+.hg-pb-parts[data-mode="paper"][data-tight] .hg-pb-part-row {
+  padding: 10px 0;
+}
+.hg-pb-parts[data-mode="paper"] .hg-pb-part-row:first-child,
+.hg-pb-parts[data-mode="link"] .hg-pb-part-row:first-child {
   border-top: 0;
   padding-top: 0;
 }

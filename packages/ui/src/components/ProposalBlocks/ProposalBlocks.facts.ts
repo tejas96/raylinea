@@ -115,6 +115,45 @@ export function partKindViews(
   });
 }
 
+/** No more is said of the kind than who makes it. */
+const isBrief = ({ details, description, flag }: PartKindView): boolean =>
+  details.length === 0 && description === null && flag === null;
+/** So many brief kinds stand side by side. */
+const BESIDE = 3;
+
+/** The kinds row by row. `tight`: the page holds pictures too, and the brief ones share a row. */
+export function partRows(
+  kinds: readonly PartKindView[],
+  tight: boolean,
+): readonly (readonly PartKindView[])[] {
+  const rows: PartKindView[][] = [];
+  for (const kind of kinds) {
+    const last = rows.at(-1);
+    if (tight && last !== undefined && last.length < BESIDE && [...last, kind].every(isBrief)) {
+      last.push(kind);
+    } else rows.push([kind]);
+  }
+  return rows;
+}
+
+/** What a row of a tight page takes in height: its rule and its name, then each line of brands or facts. */
+const TIGHT_ROW = 42;
+const TIGHT_LINE = 24;
+/** So many brands stand on one line. */
+const BRANDS_ON_A_LINE = 3;
+
+const linesOf = ({ brands, details, description }: PartKindView): number =>
+  Math.max(1, Math.ceil(brands.length / BRANDS_ON_A_LINE)) +
+  details.length +
+  (description === null ? 0 : 1);
+
+/** The height the kinds take on a page that holds pictures too, `more` rows of one line under them. */
+export function tightPartsHeight(kinds: readonly PartKindView[], more: number): number {
+  const rows = partRows(kinds, true).map((row) => Math.max(...row.map(linesOf)));
+  const lines = rows.reduce((sum, each) => sum + each, more);
+  return (rows.length + more) * TIGHT_ROW + lines * TIGHT_LINE;
+}
+
 export interface PhaseView {
   // biome-ignore lint/plugin/copy-prop-type: a step's name, as the company wrote it
   readonly title: string;

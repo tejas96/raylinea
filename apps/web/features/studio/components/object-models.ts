@@ -93,6 +93,18 @@ function partsAt(file: string): Promise<readonly ModelPart[]> {
   return read;
 }
 
+/** Waits for the models of these things; `false`: one could not be read, and its thing stands as a plain shape. */
+export async function modelsRead(things: readonly ObjectShown[]): Promise<boolean> {
+  const read = await Promise.allSettled(
+    things.flatMap((thing) => {
+      const file = shownFileOf(thing);
+      // The scene asked for each as it drew its things: one that is not kept failed then, and is not drawn yet.
+      return file === null ? [] : [kept.get(file) ?? Promise.reject(new Error(file))];
+    }),
+  );
+  return read.every(({ status }) => status === 'fulfilled');
+}
+
 /** Each file's parts once they have come; a file still on its way, or failed, is absent. */
 export function useModelParts(files: readonly string[]): {
   readonly come: ReadonlyMap<string, readonly ModelPart[]>;

@@ -1,3 +1,4 @@
+import { theme } from '@raylinea/theme';
 import type { CSSProperties } from 'react';
 import { classNames } from '../../primitives/class-names';
 import type { ProposalPictureProps } from './ProposalPicture.types';
@@ -17,6 +18,7 @@ interface WebProposalPictureProps extends ProposalPictureProps {
 export function ProposalPicture({
   name,
   src,
+  wideSrc,
   shade = 'none',
   children,
   className,
@@ -26,7 +28,12 @@ export function ProposalPicture({
   return (
     <div className={classNames('hg-proposal-picture', className)} data-paper="" style={style}>
       {address === undefined ? null : (
-        <img className="hg-proposal-picture-file" src={address} alt="" decoding="async" />
+        <picture>
+          {wideSrc && (
+            <source media={`(min-width: ${theme.layout['bp-desktop']}px)`} srcSet={wideSrc} />
+          )}
+          <img className="hg-proposal-picture-file" src={address} alt="" decoding="async" />
+        </picture>
       )}
       {shade === 'none' ? null : (
         <span className="hg-proposal-picture-shade" data-shade={shade} aria-hidden="true" />

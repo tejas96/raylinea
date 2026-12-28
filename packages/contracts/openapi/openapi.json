@@ -174610,6 +174610,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -179123,6 +179159,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -182739,6 +182811,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -186356,6 +186464,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -189967,6 +190111,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -193578,6 +193758,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -198062,6 +198278,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -203423,6 +203675,26 @@
                                     "minimum": 0,
                                     "exclusiveMinimum": 0
                                   },
+                                  "size": {
+                                    "type": "object",
+                                    "properties": {
+                                      "capacityKw": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": 0
+                                      },
+                                      "panels": {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": 0
+                                      }
+                                    },
+                                    "required": [
+                                      "capacityKw",
+                                      "panels"
+                                    ],
+                                    "nullable": true
+                                  },
                                   "mount": {
                                     "type": "string",
                                     "x-extensible-enum": [
@@ -206452,6 +206724,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -209995,6 +210303,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -214129,6 +214473,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -217109,6 +217489,9 @@
                   "quickMode": {
                     "type": "boolean"
                   },
+                  "houseCover": {
+                    "type": "boolean"
+                  },
                   "capturedAt": {
                     "type": "string",
                     "format": "date-time"
@@ -219592,6 +219975,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -223846,6 +224265,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -228100,6 +228555,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -232930,6 +233421,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -238035,6 +238562,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -242226,6 +242789,42 @@
                                   "items": {
                                     "type": "string"
                                   }
+                                },
+                                "house": {
+                                  "type": "object",
+                                  "properties": {
+                                    "cover": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "whole": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "top": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "close": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "onCover": {
+                                      "type": "boolean"
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "cover",
+                                    "whole",
+                                    "top",
+                                    "close",
+                                    "onCover",
+                                    "googleMap"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -246366,6 +246965,42 @@
                               "items": {
                                 "type": "string"
                               }
+                            },
+                            "house": {
+                              "type": "object",
+                              "properties": {
+                                "cover": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "whole": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "top": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "close": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "onCover": {
+                                  "type": "boolean"
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "cover",
+                                "whole",
+                                "top",
+                                "close",
+                                "onCover",
+                                "googleMap"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -255061,6 +255696,11 @@
                           "minimum": 0,
                           "exclusiveMinimum": 0,
                           "nullable": true
+                        },
+                        "houseWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -255925,6 +256565,11 @@
                         "proposalId": {
                           "type": "string",
                           "format": "uuid"
+                        },
+                        "houseWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -255944,6 +256589,11 @@
                         "proposalId": {
                           "type": "string",
                           "format": "uuid"
+                        },
+                        "houseWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -256726,6 +257376,596 @@
                         "message",
                         "requestId",
                         "facts"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/designs/{id}/versions/{versionId}/house": {
+      "put": {
+        "summary": "Keep the pictures of a design version's house; one that has them already keeps its own",
+        "tags": [
+          "designProposal"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "object",
+                    "properties": {
+                      "cover": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "whole": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "top": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "close": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    },
+                    "required": [
+                      "cover",
+                      "whole",
+                      "top",
+                      "close"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "googleMap": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "files",
+                  "googleMap"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kept": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kept"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "DESIGN_PICTURE_FILE_REFUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
                       ]
                     }
                   },
@@ -288155,6 +289395,43 @@
                           "updatedAt": {
                             "type": "string",
                             "format": "date-time"
+                          },
+                          "size": {
+                            "type": "object",
+                            "properties": {
+                              "capacityKw": {
+                                "type": "number",
+                                "minimum": 0,
+                                "exclusiveMinimum": 0
+                              },
+                              "panels": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "capacityKw",
+                              "panels"
+                            ],
+                            "nullable": true
+                          },
+                          "picture": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "googleMap": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "googleMap"
+                            ],
+                            "nullable": true
                           }
                         },
                         "required": [
@@ -291204,6 +292481,43 @@
                           "updatedAt": {
                             "type": "string",
                             "format": "date-time"
+                          },
+                          "size": {
+                            "type": "object",
+                            "properties": {
+                              "capacityKw": {
+                                "type": "number",
+                                "minimum": 0,
+                                "exclusiveMinimum": 0
+                              },
+                              "panels": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": 0
+                              }
+                            },
+                            "required": [
+                              "capacityKw",
+                              "panels"
+                            ],
+                            "nullable": true
+                          },
+                          "picture": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "googleMap": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "url",
+                              "googleMap"
+                            ],
+                            "nullable": true
                           }
                         },
                         "required": [
@@ -316324,7 +317638,7 @@
     },
     "/designs/{id}/sky-picture": {
       "get": {
-        "summary": "The sky picture of the design’s site, fetched now and never stored — or why there is none; `view=straight_down` asks for Google’s straight-down picture from the site’s height data",
+        "summary": "The sky picture of the design’s site, fetched now and never stored — or why there is none; `view=straight_down` asks for Google’s straight-down picture, from the site’s height data that is kept for 30 days",
         "tags": [
           "studio"
         ],

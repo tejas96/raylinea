@@ -3,7 +3,7 @@ import type { ProposalEntryFilter, ProposalStanding } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 import { dataTableWords } from './data-table';
-import { designPreviewWord, designStatusWord } from './lead-designs';
+import { designSizeWord, designStatusWord } from './lead-designs';
 import { proposalStandingWord } from './proposal-after-standing';
 
 type T = Translator['t'];
@@ -44,7 +44,6 @@ const LIST = {
   more: /*i18n*/ { id: 'Show more' },
   openDesign: /*i18n*/ { id: 'Open the design for {name}' },
   openDesignPlain: /*i18n*/ { id: 'Open this design' },
-  noPanels: /*i18n*/ { id: 'No panels yet' },
   byWhen: /*i18n*/ { id: '{name} · {when}' },
   you: /*i18n*/ { id: 'You' },
   empty3dTitle: /*i18n*/ { id: 'No 3D design yet' },
@@ -183,8 +182,7 @@ export function proposalListWords(
         const name = named(row);
         return name === null ? t(LIST.openDesignPlain) : t(LIST.openDesign, { name });
       },
-      noPanels: t(LIST.noPanels),
-      preview: designPreviewWord(t),
+      size: (row: ProposalEntryDesign) => designSizeWord(t, row.size, formats.number),
       /** A design's number and price cells: a dash, not yet — never an empty cell. */
       noFigure: shownAsSent('—'),
       status: (status: string) => designStatusWord(t, status),

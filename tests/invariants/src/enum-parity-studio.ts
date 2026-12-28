@@ -7,12 +7,13 @@ import {
   designSignDecisionSchema,
   designSignKindSchema,
   designStatusSchema,
+  housePictureSchema,
   numberEntrySchema,
   studioHelperSchema,
 } from '@raylinea/contracts';
 
 /**
- * The design studio's pg enums (migrations 0071, 0073, 0074 and 0083) → the contract schema each must match,
+ * The design studio's pg enums (migrations 0071, 0073, 0074, 0083 and 0085) → the contract schema each must match,
  * exactly.
  */
 export const STUDIO_ENUMS: Record<string, { options: readonly string[]; contract: string }> = {
@@ -23,6 +24,7 @@ export const STUDIO_ENUMS: Record<string, { options: readonly string[]; contract
     options: designSignDecisionSchema.options,
     contract: 'designSignDecisionSchema',
   },
+  house_picture: { options: housePictureSchema.options, contract: 'housePictureSchema' },
   studio_helper: { options: studioHelperSchema.options, contract: 'studioHelperSchema' },
   number_entry: { options: numberEntrySchema.options, contract: 'numberEntrySchema' },
   design_picture_kind: {

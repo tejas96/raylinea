@@ -4,6 +4,8 @@ import { amountSchema, GROWING_BODY, uuidSchema } from '../common';
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designActRefusedEnvelope, designParamsSchema } from '../studio/design';
 import { designLookedAt } from '../studio/design-version';
+import { designPictureFileRefusedEnvelope } from '../studio/picture';
+import { houseFilesSchema } from './house';
 import { designPriceWaitSchema, proposalStatusReadSchema, systemTypeSchema } from './vocabulary';
 
 const c = initContract();
@@ -13,6 +15,12 @@ const c = initContract();
  * server works out all the rest: the parts, the price and what the customer reads. Nothing a person typed in a
  * proposal gives way before they saw it and said yes.
  */
+
+/**
+ * The version of the design whose house is to be pictured: a proposal stands on it, it is as the design is now, and no
+ * device has given it its pictures. `null`: nothing to take. Absent from an api of before.
+ */
+const houseWantedFor = uuidSchema.nullable().optional();
 
 /** The proposal a design has, as the design's own screen says it. */
 export const designProposalSchema = z.object({
@@ -33,6 +41,7 @@ export const designProposalSchema = z.object({
       saved: z.number().int().positive(),
       /** The version of the design that the customer has; `null`: nothing was shared. */
       sentVersion: z.number().int().positive().nullable(),
+      houseWantedFor,
     })
     .nullable(),
 });
@@ -77,9 +86,9 @@ export type DesignTakenWire = z.infer<typeof takenSchema>;
 
 export const designProposalAnswerSchema = z.discriminatedUnion('answer', [
   /** Go there. */
-  z.object({ answer: z.literal('opened'), proposalId: uuidSchema }),
+  z.object({ answer: z.literal('opened'), proposalId: uuidSchema, houseWantedFor }),
   /** The proposal has what the design has now. */
-  z.object({ answer: z.literal('taken'), proposalId: uuidSchema }),
+  z.object({ answer: z.literal('taken'), proposalId: uuidSchema, houseWantedFor }),
   /** Something that stands would give way: the person says. */
   z.object({
     answer: z.literal('asks'),
@@ -95,6 +104,16 @@ export const designProposalAnswerSchema = z.discriminatedUnion('answer', [
   }),
 ]);
 export type DesignProposalAnswer = z.infer<typeof designProposalAnswerSchema>;
+
+/** The house's pictures, each a stored JPEG of this design (`subjectKind: 'design'`). */
+export const keepHouseSchema = z
+  .object({
+    files: houseFilesSchema,
+    /** Google's map lies under the house. */
+    googleMap: z.boolean(),
+  })
+  .strict();
+export type KeepHouse = z.infer<typeof keepHouseSchema>;
 
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
 
@@ -120,6 +139,21 @@ export const designProposalContract = c.router({
       /** The design was saved since the person looked, or the proposal was changed. */
       409: errorEnvelope(baseError('CONFLICT')),
       422: designActRefusedEnvelope,
+    },
+  },
+  keepHouse: {
+    method: 'PUT',
+    path: '/designs/:id/versions/:versionId/house',
+    pathParams: designParamsSchema.extend({ versionId: uuidSchema }),
+    body: keepHouseSchema,
+    metadata: GROWING_BODY,
+    summary:
+      "Keep the pictures of a design version's house; one that has them already keeps its own",
+    responses: {
+      200: z.object({ kept: z.boolean() }),
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      422: designPictureFileRefusedEnvelope,
     },
   },
 });

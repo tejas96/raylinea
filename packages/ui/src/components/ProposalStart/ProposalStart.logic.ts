@@ -30,8 +30,6 @@ export function startModeChoice(props: ProposalStartSheetProps) {
       title: words.modes[mode].title,
       description: words.modes[mode].line,
       glyph: MODE_GLYPH[mode],
-      /** Where the model will show: the design's cover, its placeholder until the studio draws one. */
-      preview: mode === 'design' ? words.designPreview : null,
     })),
   };
 }

@@ -81,6 +81,7 @@ export {
   invoiceDocumentWorkflow,
   PRINT_READY_ATTRIBUTE,
   PRINT_REFUSED_ATTRIBUTE,
+  type PrintRefusal,
 } from './invoice-document';
 export type {
   LeadImportActivities,

@@ -4,6 +4,7 @@ import { dealSegmentSchema } from '../crm/vocabulary';
 import { compliantShadesSchema, hexColourSchema } from '../document-templates';
 import { uiLanguageResponseSchema } from '../locale';
 import { proposalFieldSetSchema } from './field-set';
+import { shownHouseSchema } from './house';
 import {
   proposalEmiSchema,
   proposalGenerationSchema,
@@ -92,6 +93,8 @@ const documentShape = {
       version: z.number().int().positive(),
       /** *Also for you*: the names, in the document's language. */
       extras: z.array(z.string()),
+      /** Its house, in pictures of its 3D; `null` where none were taken. Absent from an api of before. */
+      house: shownHouseSchema.nullable().optional(),
     })
     .nullable()
     .optional(),

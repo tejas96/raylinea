@@ -37,8 +37,17 @@
 /* What the page ends with: who looks at the design before it is built. */
 .hg-pp-checks {
   margin: auto 0 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
   font-size: var(--doc-fs-lead);
   line-height: 1.55;
+}
+.hg-pp-checks small {
+  flex: none;
+  font-size: var(--doc-fs-small);
+  color: var(--text-tertiary);
 }
 
 /* The closing card at the document's foot. */

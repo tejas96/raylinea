@@ -14,6 +14,7 @@ import {
   capacityChangedSinceEdit,
   compliantShades,
   type GenerateVerdict,
+  type HousePicture,
   type MinorUnits,
   type ProjectionAssumptions,
   type ProposalEmi,
@@ -42,6 +43,8 @@ export interface DocumentFacts {
   /** Short-lived addresses of the company's pictures; `null` where it has none. */
   readonly logoUrl: string | null;
   readonly coverPhotoUrl: string | null;
+  /** The pictures of the design's house; `null` where it has none. */
+  readonly houseUrls: Readonly<Record<HousePicture, string>> | null;
   /** Who prepared it, for the operator's side; absent on the customer's. */
   readonly preparedByUserId: string | null;
 }
@@ -213,15 +216,25 @@ export function documentWire(
     generation: generationWire(snapshot),
     savings: snapshot.savings === null ? null : savingsWire(snapshot.savings, digits),
     emi: snapshot.emi === null ? null : emiWire(snapshot.emi, digits),
-    fromDesign: snapshot.design && {
-      version: snapshot.design.version,
-      extras: [...snapshot.design.extras],
-    },
+    fromDesign: fromDesignWire(snapshot, facts),
     pages: [...snapshot.pages],
     basisLine: snapshot.basisLine,
     validityDays: snapshot.validityDays,
     language: snapshot.language,
     preparedBy: { userId: facts.preparedByUserId, ...snapshot.preparedBy },
+  };
+}
+
+function fromDesignWire(
+  { design }: LiveDocument,
+  { houseUrls }: DocumentFacts,
+): ProposalDocument['fromDesign'] {
+  if (design === null) return null;
+  const { version, extras, house } = design;
+  return {
+    ...{ version, extras: [...extras] },
+    house: house &&
+      houseUrls && { ...houseUrls, onCover: house.onCover, googleMap: house.googleMap },
   };
 }
 

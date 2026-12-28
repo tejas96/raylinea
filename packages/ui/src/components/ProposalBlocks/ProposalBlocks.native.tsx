@@ -3,6 +3,7 @@
    tsconfig project from pulling a web `.tsx` in through a bare path. */
 export { ProposalEmiBlock } from './EmiBlock.native';
 export { ProposalGenerationBlock } from './GenerationBlock.native';
+export { ProposalHouseBlock } from './HouseBlock.native';
 export { ProposalPartsBlock } from './PartsBlock.native';
 export { ProposalPriceBlock } from './PriceBlock.native';
 export { ProposalSavingsBlock } from './SavingsBlock.native';
