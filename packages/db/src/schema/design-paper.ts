@@ -16,18 +16,23 @@ import { designVersion } from './design-version';
 import { userAccount } from './identity';
 import { tenant } from './tenant';
 
-/** A paper's envelope: the whole is parsed by the studio's contract (`bomPaperContentSchema`), never here. */
+/**
+ * A paper's envelope: the whole is parsed by the studio's contracts (`bomPaperContentSchema`,
+ * `energyPaperContentSchema`), never here.
+ */
 export interface DesignPaperEnvelope {
-  readonly reader: string;
-  readonly size: string;
+  /** Which paper it is; a BOM says none. */
+  readonly kind?: string;
+  /** The company's own calendar day it was made on. */
+  readonly day: string;
 }
 
 /**
  * One paper of a design as it was made: its words, its counts and, where it was made with rates, its money.
- * Its PDF and its Excel are read from this row and kept as files of their own. A copy of a design starts
+ * Its files, a PDF and a BOM's Excel, are read from this row and kept as files of their own. A copy of a design starts
  * with no paper: a paper is of the drawing it was counted from.
  *
- * Tenant-scoped, all four: SELECT and INSERT for `app_user`. No UPDATE and no DELETE: a changed list is a
+ * Tenant-scoped, all four: SELECT and INSERT for `app_user`. No UPDATE and no DELETE: what changed is a
  * new paper, and one already sent still says what it said.
  */
 export const designPaper = pgTable(
@@ -49,7 +54,7 @@ export const designPaper = pgTable(
     /** It holds money: only a person with the right to it may open its files. */
     withRates: boolean('with_rates').notNull(),
     content: jsonb('content').$type<DesignPaperEnvelope>().notNull(),
-    /** Of `content`, whose day, maker and signs are in it: the same list made again that day is the same paper. */
+    /** Of `content`, its day and its maker with it: the same made again that day is the same paper. */
     contentHash: text('content_hash').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
     createdBy: uuid('created_by')

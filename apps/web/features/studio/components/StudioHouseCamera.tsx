@@ -51,10 +51,10 @@ const STOOD_MS = 300;
 const pause = (ms: number) => new Promise<void>((done) => window.setTimeout(done, ms));
 
 /** Waits for the scene to stand; `false`: it did not in time, or is gone. */
-async function stands(waits: () => boolean): Promise<boolean> {
+async function stands(waits: () => boolean, gone: () => boolean): Promise<boolean> {
   const until = performance.now() + READY_MS;
   let since: number | null = null;
-  while (performance.now() < until) {
+  while (performance.now() < until && !gone()) {
     if (waits()) since = null;
     else since ??= performance.now();
     if (since !== null && performance.now() - since >= STOOD_MS) return true;
@@ -89,7 +89,10 @@ function useShotLaid() {
   return { shot, lay };
 }
 
-/** The camera that takes the pictures of the house for its proposal, from the scene that is drawn. */
+/**
+ * The camera that takes the pictures of the house for its proposal and its energy report, from the scene that is
+ * drawn. It has a shutter only while it is on: switched off, what is being taken ends at once.
+ */
 export function StudioHouseCamera({
   house: { shutter, on },
   lamp,
@@ -110,11 +113,13 @@ export function StudioHouseCamera({
     now.current = { ...stood, way };
   });
   useEffect(() => {
+    if (!on) return;
     let gone = false;
     const ready = async () => {
       if (!(await modelsRead(now.current.things))) throw new Error('A model could not be read.');
-      const waits = () => gone || now.current.waits || now.current.rise.current < 1;
-      if (!(await stands(waits))) throw new Error('The scene did not stand in time.');
+      const waits = () => now.current.waits || now.current.rise.current < 1;
+      if (await stands(waits, () => gone)) return;
+      throw new Error(gone ? 'The scene is gone.' : 'The scene did not stand in time.');
     };
     const take = <Picture extends string>(aims: Readonly<Record<Picture, Aim>> | null) => {
       if (aims === null) throw new Error('No house stands in the scene.');
@@ -163,7 +168,7 @@ export function StudioHouseCamera({
       gone = true;
       shutter.current = null;
     };
-  }, [shutter, get, lay]);
+  }, [on, shutter, get, lay]);
   if (day === null) return null;
   return (
     <group ref={own} visible={false}>

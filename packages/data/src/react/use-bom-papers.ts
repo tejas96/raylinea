@@ -9,9 +9,9 @@ import {
   type StudioDocument,
 } from '@raylinea/domain';
 import { boughtOf } from '@raylinea/domain/studio-kernel';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
-import { fileOnceMade, LateError, stillAsked, yearWorkedOut } from './bom-paper-waits';
+import { fileOnceMade, stillAsked, yearWorkedOut } from './bom-paper-waits';
 import type {
   BomPaperFrom,
   BomPaperMoves,
@@ -19,26 +19,14 @@ import type {
   PaperAsk,
   PaperChoice,
   PaperHands,
-  PaperOut,
-  PaperTrouble,
 } from './bom-papers-view';
 import type { BomRateQueue } from './bom-rate-queue';
 import { useRepositories } from './context';
 import { UnsavedError } from './design-counted-now';
-import { readFailureOf } from './read';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue } from './studio-save-queue';
-
-/** The list is another by now, or is being counted again. */
-class ListMovedOnError extends Error {}
-
-function troubleOf(error: unknown): PaperTrouble {
-  if (error instanceof UnsavedError) return 'unsaved';
-  if (error instanceof LateError) return 'late';
-  if (error instanceof DesignMovedOnError || error instanceof ListMovedOnError) return 'moved_on';
-  return readFailureOf(error) === 'no_connection' ? 'offline' : 'failed';
-}
+import { PaperMovedOnError, type PaperPressed, usePaperPresses } from './use-paper-presses';
 
 /** What a paper is of. One with no rate on it is the same paper, whatever a rate becomes. */
 interface Stands {
@@ -48,65 +36,15 @@ interface Stands {
 const isStill = (of: Stands, now: Stands): boolean =>
   of.design === now.design && of.round === now.round;
 
-/** Where a press stands, with what only the next one needs. */
-type Out =
-  | Exclude<PaperOut, { kind: 'made' }>
-  | (Extract<PaperOut, { kind: 'made' }> & {
-      readonly of: Stands;
-      readonly go: () => Promise<void>;
-    });
+/** What a file that waits for its press is of. */
+interface Held {
+  readonly of: Stands;
+}
+type Out = PaperPressed<PaperAsk, Held>;
 type Place = 'card' | 'foot';
 
 const IDLE: Out = { kind: 'idle' };
 const placeOf = ({ use }: PaperAsk): Place => (use === 'excel' ? 'foot' : 'card');
-
-interface Press {
-  readonly left: AbortController;
-  going: boolean;
-}
-
-/**
- * One press at a time in each place. A place that is left lets go of its press: nothing of it comes later, and
- * the place takes the next press at once. One that ended may still turn out to have given no file (`refused`).
- */
-function usePresses() {
-  const [out, setOut] = useState<Readonly<Record<Place, Out>>>({ card: IDLE, foot: IDLE });
-  const last = useRef<Partial<Record<Place, Press>>>({});
-  const say = useCallback(
-    (place: Place, to: Out) => setOut((was) => ({ ...was, [place]: to })),
-    [],
-  );
-  const press = async (
-    ask: PaperAsk,
-    work: (signal: AbortSignal, refused: () => void) => Promise<Out>,
-  ) => {
-    const place = placeOf(ask);
-    if (last.current[place]?.going === true) return;
-    const mine: Press = { left: new AbortController(), going: true };
-    last.current[place] = mine;
-    const end = (to: Out) => {
-      if (last.current[place] !== mine) return;
-      mine.going = false;
-      say(place, to);
-    };
-    const failed = (why: PaperTrouble): Out => ({ kind: 'failed', ask, why });
-    say(place, { kind: 'making', ask });
-    end(
-      await work(mine.left.signal, () => end(failed('failed'))).catch((error: unknown) =>
-        failed(troubleOf(error)),
-      ),
-    );
-  };
-  const leave = useCallback(
-    (place: Place) => {
-      last.current[place]?.left.abort();
-      delete last.current[place];
-      say(place, IDLE);
-    },
-    [say],
-  );
-  return { out, press, leave };
-}
 
 /**
  * The BOM on paper: made by the server from the newest list there is, looked at, saved and sent. What is made is
@@ -144,7 +82,7 @@ export function useBomPapers(input: {
 } {
   const { designId, bom, open, choice, latest, rates } = input;
   const { bomPaper } = useRepositories();
-  const { out, press, leave } = usePresses();
+  const { outOf, press, leave } = usePaperPresses<Place, PaperAsk, Held>();
   const [shown, setShown] = useState<{ readonly paper: BomPaper; readonly of: Stands } | null>(
     null,
   );
@@ -178,7 +116,7 @@ export function useBomPapers(input: {
     const of = standsNow(ask);
     const { bom: list, ...facts } = now.list();
     const [counted, site] = [now.count(), now.site()];
-    if (list === null || counted === null || site === null) throw new ListMovedOnError();
+    if (list === null || counted === null || site === null) throw new PaperMovedOnError();
     const { reader, size, withRates } = ask;
     const body = await hands.write({
       ...{ reader, size, withRates, ...facts, version },
@@ -210,7 +148,7 @@ export function useBomPapers(input: {
     const read = ask.use === 'excel' ? bomPaper.excel : bomPaper.pdf;
     const file = await fileOnceMade((asked) => read(designId, paper.id, asked), signal);
     stillAsked(signal);
-    if (!isStill(of, standsNow(ask))) throw new ListMovedOnError();
+    if (!isStill(of, standsNow(ask))) throw new PaperMovedOnError();
     const go = await hands.take(file, signal, refused);
     return go === null ? IDLE : { kind: 'made', ask, of, go };
   };
@@ -225,17 +163,18 @@ export function useBomPapers(input: {
     papers: useSameFields<BomPapers>({
       empty,
       shown: shown?.paper ?? null,
-      card: out.card,
-      foot: out.foot,
+      card: outOf('card'),
+      foot: outOf('foot'),
     }),
     moves: {
       takePaper: (ask, hands) => {
-        const before = out[placeOf(ask)];
+        const place = placeOf(ask);
+        const before = outOf(place);
         const waits =
           before.kind === 'made' &&
           before.ask.use === ask.use &&
           isStill(before.of, standsNow(ask));
-        void press(ask, (signal, refused) =>
+        void press(place, ask, (signal, refused) =>
           waits ? before.go().then(() => IDLE) : take(ask, hands, signal, refused),
         );
       },

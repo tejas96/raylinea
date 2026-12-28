@@ -16,8 +16,8 @@ import { StudioRepository } from './studio.repository';
 type CardLook = Pick<DesignSet['designs'][number], 'size' | 'picture'>;
 
 /**
- * The house of a design in pictures and in 3D. The device that makes the proposal makes them of the 3D it shows, and they
- * stay with the version of the design they are of.
+ * The house of a design in pictures and in 3D. The device that makes the proposal or the energy report makes them of the
+ * 3D it shows, and they stay with the version of the design they are of.
  */
 @Injectable()
 export class StudioDesignHouseService {

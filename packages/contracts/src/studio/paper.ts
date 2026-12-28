@@ -1,0 +1,68 @@
+import { FILE_CONTENT_TYPES, PAPER_TEXT_MAX } from '@raylinea/domain';
+import { z } from 'zod';
+import { extensibleEnum, fileDownloadSchema, fileNameSchema, uuidSchema } from '../common';
+import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
+import { designParamsSchema } from './design';
+
+/*
+ * What the papers of a design have in common: whose each is, of which version of the design, and its file. A
+ * paper is kept as it was made, so a field added here later is optional, and no limit is lowered.
+ */
+
+/** A text on a paper. */
+export const paperText = z.string().trim().min(1).max(PAPER_TEXT_MAX);
+
+/** The company's number for the design, and which version of it the paper is of. */
+export const paperIssueSchema = z.object({
+  job: paperText,
+  version: z.number().int().positive(),
+});
+
+/** What the server says of a paper: a device never does. */
+export const paperHeadShape = {
+  /** The company's own calendar day. */
+  day: z.string().date(),
+  madeBy: z.string(),
+  company: z.object({
+    name: z.string(),
+    address: z.string().nullable(),
+    logoFileId: uuidSchema.nullable(),
+  }),
+  project: z.string().nullable(),
+  site: z.string().nullable(),
+  /** The number of the design on its site. */
+  design: z.number().int().positive(),
+};
+export type PaperHead = z.infer<z.ZodObject<typeof paperHeadShape>>;
+
+/** The same as it is drawn: the logo by an address that opens for some minutes. */
+export const paperShownShape = {
+  id: uuidSchema,
+  company: paperHeadShape.company
+    .omit({ logoFileId: true })
+    .extend({ logoUrl: z.string().url().nullable() }),
+};
+
+export const paperParamsSchema = designParamsSchema.extend({ paperId: uuidSchema });
+
+/** A paper's file, with the name it is saved under: a device that sends it on itself never sees the store's. */
+export const paperFileSchema = fileDownloadSchema.extend({
+  name: fileNameSchema,
+  type: extensibleEnum(FILE_CONTENT_TYPES),
+});
+export type PaperFile = z.infer<typeof paperFileSchema>;
+
+export const paperNotFound = errorEnvelope(baseError('NOT_FOUND'));
+
+/** `null`: it is still being made. */
+export const paperFileAnswers = {
+  200: z.object({ download: paperFileSchema.nullable() }),
+  401: unauthenticatedEnvelope,
+  404: paperNotFound,
+};
+
+/** The document renderer's ask: a paper by its id, behind a signed grant of some minutes. */
+export const paperPrintAsk = {
+  pathParams: z.object({ paperId: uuidSchema }),
+  query: z.object({ grant: z.string().min(16).max(200) }),
+};

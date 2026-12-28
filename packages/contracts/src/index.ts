@@ -45,6 +45,7 @@ import { searchContract } from './search';
 import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
 import { designSignContract } from './studio/design-sign';
+import { energyPaperContract } from './studio/energy-paper';
 import { energyStartContract } from './studio/energy-start';
 import { steelFramesContract } from './studio/steel-frames';
 import { placesContract, studioContract } from './studio/studio';
@@ -160,9 +161,12 @@ export * from './studio/design';
 export * from './studio/design-sign';
 export * from './studio/design-version';
 export * from './studio/document';
+export * from './studio/energy-paper';
 export * from './studio/energy-start';
+export * from './studio/house-sun';
 export * from './studio/objects';
 export { studioPanelsSchema } from './studio/panels';
+export * from './studio/paper';
 export * from './studio/picture';
 export * from './studio/places';
 export * from './studio/site';
@@ -275,6 +279,7 @@ const proposalRouters = c.router(
 const studioRouters = c.router(
   {
     bomPaper: bomPaperContract,
+    energyPaper: energyPaperContract,
     designProposal: designProposalContract,
     designSign: designSignContract,
     bomRates: bomRatesContract,

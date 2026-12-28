@@ -26,6 +26,7 @@ export {
 } from './proposals.link.repository';
 export { type ProposalLinks, ProposalLinksRegistry } from './proposals.links.repository';
 export { ProposalsModule } from './proposals.module';
+export { ProposalsPicturesService } from './proposals.pictures.service';
 export {
   type AcceptedVersion,
   dealWon,

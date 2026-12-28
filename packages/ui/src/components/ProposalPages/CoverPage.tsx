@@ -2,7 +2,7 @@ import { useFormat } from '../MarketProvider/market-context';
 import { ProposalPicture } from '../ProposalPicture';
 import { ProvenanceTier } from '../Provenance';
 import { TenantMark } from '../TenantHeader';
-import { brandVars } from './PageSheet';
+import { brandVars } from './PaperSheet';
 import { coverFiguresOf, coverPictureOf, sheetPlace } from './ProposalPages.logic';
 import type { ProposalCoverProps } from './ProposalPages.types';
 

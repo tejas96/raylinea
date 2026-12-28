@@ -5,8 +5,9 @@ import { amountSchema, GROWING_BODY, uuidSchema } from '../common';
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designActRefusedEnvelope, designParamsSchema } from '../studio/design';
 import { designLookedAt } from '../studio/design-version';
+import { houseSunFactsSchema, sunFilesSchema } from '../studio/house-sun';
 import { designPictureFileRefusedEnvelope } from '../studio/picture';
-import { house3dFilesSchema, houseFilesSchema, houseSunFactsSchema, sunFilesSchema } from './house';
+import { house3dFilesSchema, houseFilesSchema } from './house';
 import { designPriceWaitSchema, proposalStatusReadSchema, systemTypeSchema } from './vocabulary';
 
 const c = initContract();

@@ -49,5 +49,5 @@ export type {
   YearLosses,
   YearLossName,
 } from './year-loss';
-export { YEAR_LOSSES } from './year-loss';
+export { SHEET_FROMS, sheetFromOf, YEAR_LOSSES } from './year-loss';
 export * from './year-losses';

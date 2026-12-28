@@ -23,12 +23,12 @@ export type PaperTrouble =
   | 'failed';
 
 /** Where the last press stands. */
-export type PaperOut =
+export type PaperOut<Ask = PaperAsk> =
   | { readonly kind: 'idle' }
-  | { readonly kind: 'making'; readonly ask: PaperAsk }
+  | { readonly kind: 'making'; readonly ask: Ask }
   /** The file is there, and the device hands it on only at a press: the next one does. */
-  | { readonly kind: 'made'; readonly ask: PaperAsk }
-  | { readonly kind: 'failed'; readonly ask: PaperAsk; readonly why: PaperTrouble };
+  | { readonly kind: 'made'; readonly ask: Ask }
+  | { readonly kind: 'failed'; readonly ask: Ask; readonly why: PaperTrouble };
 
 export interface BomPapers {
   /** For these the list has nothing to put on a paper. */
@@ -47,10 +47,8 @@ export interface BomPaperFrom extends PaperChoice, Readonly<Pick<BomPaperWrite, 
   readonly notes: readonly ResultNote[];
 }
 
-/** What only the page can do of it: it has the words, and the device. */
-export interface PaperHands {
-  /** The list said in the papers' language. */
-  write(from: BomPaperFrom): Promise<BomPaperWrite>;
+/** What only the page can do of a paper's file: it has the device. */
+export interface PaperTaker {
   /**
    * The device takes the file: it saves it, or sends it on. The answer is what the next press does, where the
    * device wants one of its own for this file; else `null`. `refused`, also after that answer: the device heard
@@ -61,6 +59,12 @@ export interface PaperHands {
     signal: AbortSignal,
     refused: () => void,
   ): Promise<(() => Promise<void>) | null>;
+}
+
+/** And of the BOM's own: the page has the words too. */
+export interface PaperHands extends PaperTaker {
+  /** The list said in the papers' language. */
+  write(from: BomPaperFrom): Promise<BomPaperWrite>;
 }
 
 export interface BomPaperMoves {

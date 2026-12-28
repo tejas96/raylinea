@@ -1,10 +1,17 @@
 import { z } from 'zod';
-import { areaRefSchema, nonNegativeAmountSchema, phoneE164Schema, uuidSchema } from '../common';
+import {
+  areaRefSchema,
+  hexColourSchema,
+  nonNegativeAmountSchema,
+  phoneE164Schema,
+  uuidSchema,
+} from '../common';
 import { dealSegmentSchema } from '../crm/vocabulary';
-import { compliantShadesSchema, hexColourSchema } from '../document-templates';
+import { compliantShadesSchema } from '../document-templates';
 import { uiLanguageResponseSchema } from '../locale';
+import { shownSunSchema } from '../studio/house-sun';
 import { proposalFieldSetSchema } from './field-set';
-import { shownHouse3dSchema, shownHouseSchema, shownSunSchema } from './house';
+import { shownHouse3dSchema, shownHouseSchema } from './house';
 import {
   proposalEmiSchema,
   proposalGenerationSchema,

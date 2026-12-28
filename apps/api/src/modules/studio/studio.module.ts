@@ -40,7 +40,6 @@ import { StudioBomController } from './studio.bom.controller';
 import { StudioBomCostService } from './studio.bom-cost.service';
 import { StudioBomItemsRepository } from './studio.bom-items.repository';
 import { StudioBomItemsService } from './studio.bom-items.service';
-import { StudioBomPaperActivityRegistration } from './studio.bom-paper.activities';
 import { StudioBomPaperController } from './studio.bom-paper.controller';
 import { StudioBomPaperRepository } from './studio.bom-paper.repository';
 import { StudioBomPaperService } from './studio.bom-paper.service';
@@ -57,9 +56,16 @@ import { StudioDesignSignRepository } from './studio.design-sign.repository';
 import { StudioDesignSignService } from './studio.design-sign.service';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
+import { StudioEnergyPaperController } from './studio.energy-paper.controller';
+import { StudioEnergyPaperRepository } from './studio.energy-paper.repository';
+import { StudioEnergyPaperService } from './studio.energy-paper.service';
 import { StudioEnergyStartController } from './studio.energy-start.controller';
 import { StudioEnergyStartRepository } from './studio.energy-start.repository';
 import { StudioEnergyStartService } from './studio.energy-start.service';
+import { StudioPaperActivityRegistration } from './studio.paper.activities';
+import { StudioPaperRepository } from './studio.paper.repository';
+import { StudioPaperService } from './studio.paper.service';
+import { StudioPaperFilesService } from './studio.paper-files.service';
 import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
 import { StudioPictureActivityRegistration } from './studio.picture.activities';
 import { StudioPictureRepository } from './studio.picture.repository';
@@ -207,6 +213,7 @@ const buildingOutlineProvider: Provider = {
     StudioBomPaperController,
     StudioDesignProposalController,
     StudioDesignSignController,
+    StudioEnergyPaperController,
     StudioEnergyStartController,
     PlacesController,
     StudioSteelFramesController,
@@ -221,7 +228,6 @@ const buildingOutlineProvider: Provider = {
     StudioBomCostService,
     StudioBomItemsRepository,
     StudioBomItemsService,
-    StudioBomPaperActivityRegistration,
     StudioBomPaperFilesService,
     StudioBomPaperRepository,
     StudioBomPaperService,
@@ -234,9 +240,15 @@ const buildingOutlineProvider: Provider = {
     StudioDesignSignService,
     StudioDocumentRepository,
     StudioDocumentService,
+    StudioEnergyPaperRepository,
+    StudioEnergyPaperService,
     StudioEnergyStartRepository,
     StudioEnergyStartService,
+    StudioPaperActivityRegistration,
+    StudioPaperFilesService,
     StudioPaperPrintAdminRepository,
+    StudioPaperRepository,
+    StudioPaperService,
     StudioPictureActivityRegistration,
     StudioPictureReadRepository,
     StudioPictureRepository,

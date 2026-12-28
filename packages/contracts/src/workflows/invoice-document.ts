@@ -97,7 +97,7 @@ export type RecordToPrint =
   | null;
 
 /** What a print page of the web app draws: the part of its address after `/print/`, and what its grant is for. */
-export type PrintKind = 'proposal' | 'paper';
+export type PrintKind = 'proposal' | 'paper' | 'energy';
 
 /** What the renderer PUT, for the keep step to check the store against. */
 export interface PrintedDocument {

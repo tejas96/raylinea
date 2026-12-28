@@ -43,15 +43,15 @@ export interface HouseShutter {
   readonly house3d: (of: House3dOf) => Promise<House3dMade>;
 }
 
-/** The camera that a design's 3D has for its proposal. */
+/** The camera that a design's 3D has for its proposal and its energy report. */
 export interface HouseCamera {
-  /** Filled by the scene while it stands. */
+  /** Filled by the scene while it stands and the house is being pictured. */
   readonly shutter: RefObject<HouseShutter | null>;
   /** The house is being pictured: the 3D shows what the customer sees, and nothing over it. */
   readonly on: boolean;
 }
 
-/** The longest a proposal waits for its pictures: past it the proposal opens, and only what is pictured by then is still kept. */
+/** The longest a paper waits for its pictures: past it the paper opens, and only what is pictured by then is still kept. */
 const WAIT_MS = 20_000;
 /** The 3D, or the site, may still be on its way when a person presses: it is given this long to come. */
 const COMES_MS = 4_000;
@@ -68,37 +68,86 @@ export async function comeIn<Value>(read: () => Value | null, missing: string): 
   }
 }
 
+/** The camera as one job has it: let go, it takes nothing more. `asked` gets every shot, and with it when it ended. */
+function cameraOf(
+  { house, sun, house3d }: HouseShutter,
+  holds: () => boolean,
+  asked: Promise<unknown>[],
+): HouseShutter {
+  const take = <Made>(shot: () => Promise<Made>): Promise<Made> => {
+    if (!holds()) return Promise.reject(new Error('The camera was let go.'));
+    const made = shot();
+    asked.push(made);
+    return made;
+  };
+  return {
+    house: () => take(house),
+    sun: (of) => take(() => sun(of)),
+    house3d: (of) => take(() => house3d(of)),
+  };
+}
+
 /**
- * The house pictured and kept, while a proposal waits to open. Nothing that goes wrong here stands in the way of the
- * proposal: it opens with the picture its company picked, and the next opening from the design tries again.
+ * The house pictured and kept, while a proposal or an energy report waits to open. Nothing that goes wrong here stands
+ * in its way: a proposal opens with the picture its company picked, a report without its page of the shade, and the
+ * next ask tries again.
  */
 export function useHouseCamera(
   /** The step they are taken in is in hand: another step shows the design as its own work needs it. */
   inHand: boolean,
 ): HouseCamera & {
-  /** Where the proposal opened before `work` ended the 3D is given back: `work` still stores what it has, and takes no more. */
-  readonly take: (work: (camera: HouseShutter) => Promise<void>) => Promise<void>;
+  /**
+   * One at a time: the next waits until the one before it has the camera no more. Where nobody waits any more before
+   * `work` ended, or `left` says so, the 3D is given back: `work` still stores what it has, and takes no more.
+   */
+  readonly take: (
+    work: (camera: HouseShutter) => Promise<void>,
+    left?: AbortSignal,
+  ) => Promise<void>;
 } {
   const shutter = useRef<HouseShutter | null>(null);
   const [taking, setTaking] = useState(false);
   const on = taking && inHand;
-  const take = useCallback(async (work: (camera: HouseShutter) => Promise<void>) => {
-    setTaking(true);
-    let wait: ReturnType<typeof setTimeout> | undefined;
-    const long = new Promise<void>((done) => {
-      wait = setTimeout(() => {
-        console.error('The pictures of the house are late: its proposal opens before them');
-        done();
-      }, WAIT_MS);
-    });
-    // The proposal opens without them: this alone says why.
-    const ended = comeIn(() => shutter.current, 'No 3D is drawn.')
-      .then(work)
-      .catch((error: unknown) => console.error('The pictures of the house were not kept', error));
-    await Promise.race([ended, long]);
-    clearTimeout(wait);
-    setTaking(false);
-  }, []);
+  const last = useRef<Promise<void>>(Promise.resolve());
+  const take = useCallback(
+    async (work: (camera: HouseShutter) => Promise<void>, left?: AbortSignal) => {
+      let waits = true;
+      let wait: ReturnType<typeof setTimeout> | undefined;
+      const letGo = new Promise<void>((done) => {
+        const end = () => {
+          waits = false;
+          done();
+        };
+        wait = setTimeout(() => {
+          console.error('The pictures of the house are late: its paper opens before them');
+          end();
+        }, WAIT_MS);
+        left?.addEventListener('abort', end, { once: true });
+      });
+      const mine = last.current.then(async () => {
+        if (!waits) return;
+        setTaking(true);
+        const asked: Promise<unknown>[] = [];
+        // The paper opens without them: this alone says why.
+        const ended = comeIn(() => shutter.current, 'No 3D is drawn.')
+          .then((camera) => work(cameraOf(camera, () => waits, asked)))
+          .catch((error: unknown) => {
+            if (left?.aborted !== true) {
+              console.error('The pictures of the house were not kept', error);
+            }
+          });
+        await Promise.race([ended, letGo]);
+        setTaking(false);
+        // The scene holds one light at a time: the next one starts once this one's last shot has ended. What is stored
+        // after that holds nobody up.
+        await Promise.allSettled(asked);
+      });
+      last.current = mine;
+      await Promise.race([mine, letGo]);
+      clearTimeout(wait);
+    },
+    [],
+  );
   return useMemo(() => ({ shutter, on, take }), [on, take]);
 }
 

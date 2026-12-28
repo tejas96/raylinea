@@ -20,9 +20,9 @@ import { tenant } from './tenant';
 export const housePicture = pgEnum('house_picture', HOUSE_PICTURE_KINDS);
 
 /**
- * One picture of the house, or a file of its 3D, taken of a version of its design by the device that made the proposal. A version is
- * given the four of the house in one write, those of the sun in another and the two files of its 3D in a third, and keeps
- * them: a proposal names their files, and the one that was sent goes on showing them.
+ * One picture of the house, or a file of its 3D, taken of a version of its design by the device that made the proposal or
+ * the energy report. A version is given the four of the house in one write, those of the sun in another and the two files
+ * of its 3D in a third, and keeps them: a proposal names their files, and the one that was sent goes on showing them.
  *
  * `google_map`: Google's map lies under the house in it, so its credit is printed with it.
  *

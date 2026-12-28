@@ -1,4 +1,5 @@
-import type { SetLoss, SheetFrom, WiredLoss, YearLossName } from '@raylinea/domain';
+import type { TranslatedText } from '@raylinea/contracts';
+import type { EnergyShown, SetLoss, SheetFrom, WiredLoss, YearLossName } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 
 type T = Translator['t'];
@@ -38,6 +39,11 @@ const ENERGY = {
   everyUnread: /*i18n*/ { id: 'We could not read what new designs start with' },
   others: /*i18n*/ { id: 'New designs start with other losses now' },
   same: /*i18n*/ { id: 'The same number stands in the Panels step and in the proposal' },
+  report: /*i18n*/ { id: 'Energy report' },
+  noShadePage: /*i18n*/ { id: 'The page about sun and shade is not in this paper' },
+  shadePageFailed: /*i18n*/ {
+    id: 'We could not make the pictures of the shade. The page about sun and shade is not in this paper',
+  },
 } as const;
 
 const FIGURES = {
@@ -105,6 +111,72 @@ const FALL: Readonly<Record<SheetFrom, MessageRef>> = {
   start: FIGURES.lastUsual,
 };
 
+/** What stands behind a year's number, as the screen and the paper have it. */
+export interface EnergyBehind extends Pick<EnergyShown, 'kwh' | 'loadPercent' | 'sun'> {
+  readonly last: {
+    readonly year: number;
+    readonly kwh: number;
+    readonly fallPercent: number;
+    readonly from: SheetFrom;
+  } | null;
+}
+
+/** How a figure is printed in the reader's market. */
+export interface EnergySay {
+  readonly number: (value: number) => string;
+  readonly percent: (value: number, digits: number) => string;
+}
+
+/** One figure: its value large, its name, and how it is meant. */
+export interface EnergyNumber {
+  readonly value: string;
+  readonly name: TranslatedText;
+  readonly why: TranslatedText;
+}
+
+function sunNumbers(
+  t: T,
+  { sun, kwh }: EnergyBehind,
+  { number, percent }: EnergySay,
+): readonly EnergyNumber[] {
+  if (sun === null) return [];
+  const { kwhM2, performancePercent, ninetyKwh, years } = sun;
+  const weather =
+    years === null
+      ? t(FIGURES.sunWhy)
+      : t(FIGURES.sunYears, { from: String(years.from), to: String(years.to) });
+  return [
+    { value: number(kwhM2), name: t(FIGURES.sun), why: weather },
+    { value: percent(performancePercent, 0), name: t(FIGURES.ratio), why: t(FIGURES.ratioWhy) },
+    ...(ninetyKwh === null
+      ? []
+      : [
+          {
+            value: number(ninetyKwh),
+            name: t(FIGURES.ninety),
+            why: t(FIGURES.ninetyWhy, { figure: number(kwh) }),
+          },
+        ]),
+  ];
+}
+
+function numbersOf(t: T, behind: EnergyBehind, say: EnergySay): readonly EnergyNumber[] {
+  const { loadPercent, last } = behind;
+  return [
+    ...sunNumbers(t, behind, say),
+    { value: say.percent(loadPercent, 1), name: t(FIGURES.load), why: t(FIGURES.loadWhy) },
+    ...(last === null
+      ? []
+      : [
+          {
+            value: say.number(last.kwh),
+            name: t(FIGURES.last, { year: String(last.year) }),
+            why: t(FALL[last.from], { percent: say.percent(last.fallPercent, 2) }),
+          },
+        ]),
+  ];
+}
+
 /** The energy window's words, a group of the studio canvas's. */
 export function studioEnergyWords(t: T) {
   return {
@@ -131,22 +203,12 @@ export function studioEnergyWords(t: T) {
     everyUnread: t(ENERGY.everyUnread),
     others: t(ENERGY.others),
     same: t(ENERGY.same),
+    /** The year on paper, and what its paper has not. */
+    report: t(ENERGY.report),
+    noShadePage: t(ENERGY.noShadePage),
+    shadePageFailed: t(ENERGY.shadePageFailed),
     loss: (name: YearLossName) => t(YEAR_LOSS[name]),
     from: (from: SetLoss['from']) => t(FROM[from]),
-    figures: {
-      sun: t(FIGURES.sun),
-      sunWhy: (years: { readonly from: number; readonly to: number } | null) =>
-        years === null
-          ? t(FIGURES.sunWhy)
-          : t(FIGURES.sunYears, { from: String(years.from), to: String(years.to) }),
-      ratio: t(FIGURES.ratio),
-      ratioWhy: t(FIGURES.ratioWhy),
-      ninety: t(FIGURES.ninety),
-      ninetyWhy: (figure: string) => t(FIGURES.ninetyWhy, { figure }),
-      load: t(FIGURES.load),
-      loadWhy: t(FIGURES.loadWhy),
-      last: (year: number) => t(FIGURES.last, { year: String(year) }),
-      lastWhy: (percent: string, from: SheetFrom) => t(FALL[from], { percent }),
-    },
+    numbers: (behind: EnergyBehind, say: EnergySay) => numbersOf(t, behind, say),
   };
 }

@@ -1,6 +1,7 @@
 import { extendZodWithOpenApi } from '@anatine/zod-openapi';
 import {
   AMOUNT_WHOLE_DIGITS_MAX,
+  HEX_COLOUR,
   LOGIN_PROVIDERS,
   MEASUREMENT_SYSTEMS,
   MEMBERSHIP_STATUSES,
@@ -25,6 +26,9 @@ export const uuidSchema = z.string().uuid();
 /** A name a person types, and one line of their words. */
 export const labelSchema = z.string().trim().min(1).max(120);
 export const lineSchema = z.string().trim().min(1).max(200);
+
+/** `#RRGGBB` or `#RGB` — the same pattern the derivation accepts. */
+export const hexColourSchema = z.string().regex(HEX_COLOUR, 'a colour is #RRGGBB');
 
 /**
  * The largest request body the api reads, in bytes: a larger one answers `PAYLOAD_TOO_LARGE`. A

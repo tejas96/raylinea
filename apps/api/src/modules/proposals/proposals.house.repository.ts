@@ -7,7 +7,7 @@ import {
 import { type HouseWanted, type PicturedHouse, picturedHouseOf } from '@raylinea/domain';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 
-/* The pictures of a design's house, as a proposal and a design's card read them, on the CALLER's transaction. */
+/* The pictures of a design's house, as a proposal, a design's card and its energy report read them, on the CALLER's transaction. */
 
 /** What one version of a design keeps of its house: its pictures, the sun on its panels, and its 3D. */
 export async function housePicturedOf(

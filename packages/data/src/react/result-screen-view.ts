@@ -4,6 +4,7 @@ import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-vi
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import type { DesignProposalScreen } from './design-proposal-view';
+import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
 import type { ResultNote } from './result-note-view';
 import type { SideSaving } from './studio-save-queue';
@@ -70,6 +71,8 @@ export interface ResultScreen {
   readonly list: BomShown | null;
   /** The energy of a year stands open; `null`: it is closed. */
   readonly energy: EnergyWindow | null;
+  /** That year on paper, asked for in its window. */
+  readonly energyPaper: EnergyPaperScreen;
   /** One of the two covers the house: nothing on it is framed, and its room stays as it was. */
   readonly covers: boolean;
   /** The two signs of the design, and their window. */
