@@ -1,0 +1,100 @@
+/* The names shadcn's parts are written in, each pointing at one of our tokens. No value lives here:
+   a colour, a size or a corner changes in @raylinea/theme. Tailwind's own palette, sizes, corners and
+   shadows are switched off first, so a class outside this list draws nothing. */
+@source ".";
+
+/* Dark: the person's own choice, or the device's while they have made none. */
+@custom-variant dark {
+  &:where(:root[data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* Off: a control that cannot be used, however it says so. */
+@custom-variant off (&:is(:disabled, [aria-disabled="true"], [data-disabled]));
+
+/* Field mode: sunlight, where an edge is a line and never a shade. */
+@custom-variant field (&:where([data-field-mode="on"] *));
+
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--canvas);
+  --color-foreground: var(--text-primary);
+  /* biome-ignore lint/plugin/raw-white-css: the name map — a card is the card colour */
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-primary);
+  /* biome-ignore lint/plugin/raw-white-css: the name map — a float is the card colour */
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--action-primary);
+  --color-primary-hover: var(--action-primary-hover);
+  --color-primary-pressed: var(--action-primary-pressed);
+  --color-primary-foreground: var(--text-inverse);
+  --color-secondary: var(--fill);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--fill);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--fill-hover);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--danger-text);
+  --color-destructive-hover: var(--danger);
+  --color-border: var(--line-soft);
+  --color-input: var(--line-strong);
+  --color-input-hover: var(--mark-subtle);
+  --color-ring: var(--focus-ring);
+  --color-track: var(--canvas-sunken);
+  --color-raised: var(--surface-raised);
+  --color-ink-foreground: var(--on-ink);
+  --color-disabled: var(--text-disabled);
+  /* A control's fill, the opposite of what holds it, and the fill of one that is off
+     (primitives/Ground). */
+  --color-control: var(--hg-control-fill);
+  --color-control-off: var(--hg-control-fill-disabled);
+
+  --font-heading: var(--font-display);
+
+  --text-*: initial;
+  --text-xs: var(--fs-caption);
+  --text-xs--line-height: var(--lh-caption);
+  --text-body-sm: var(--fs-body-sm);
+  --text-body-sm--line-height: var(--lh-body-sm);
+  --text-sm: var(--fs-body);
+  --text-sm--line-height: var(--lh-body);
+  --text-body-lg: var(--fs-body-lg);
+  --text-body-lg--line-height: var(--lh-body-lg);
+  --text-base: var(--fs-h3);
+  --text-base--line-height: var(--lh-h3);
+  --text-lg: var(--fs-h2);
+  --text-lg--line-height: var(--lh-h2);
+
+  --spacing-control-sm: var(--control-h-sm);
+  --spacing-control: var(--control-h-md);
+  --spacing-control-lg: var(--control-h-lg);
+  --spacing-touch: var(--touch-min);
+
+  /* By job, as shadcn uses them: `sm` a row in a menu or a small control, `md` and `lg` a control,
+     `xl` a card, `2xl` a dialog. */
+  --radius-*: initial;
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-md);
+  --radius-md: var(--r-control);
+  --radius-lg: var(--r-control);
+  --radius-xl: var(--r-card);
+  --radius-2xl: var(--r-panel);
+
+  --shadow-*: initial;
+  --shadow-xs: var(--e1);
+  --shadow-sm: var(--e1);
+  --shadow-md: var(--e2);
+  --shadow-lg: var(--e3);
+  --shadow-xl: var(--e4);
+
+  --default-transition-duration: var(--dur-standard);
+  --default-transition-timing-function: var(--ease-standard);
+  --animate-spin: hg-spin var(--amb-spin) linear infinite;
+}

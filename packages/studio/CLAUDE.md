@@ -25,7 +25,8 @@
    the shared words, and `BillingDenialHost`: a save the billing gate refuses is said nowhere else.
 2. `StudioHostProvider` (the moves and the map key), as
    `apps/studio/features/designs/DesignsHost.tsx` does.
-3. The stylesheets, in the order `apps/studio/app/layout.tsx` imports them. The studio brings its own.
+3. The stylesheets, in the order `apps/studio/app/layout.tsx` imports them, the last with Tailwind and
+   `@raylinea/ui/tailwind.css`, or the parts have no look. The studio brings its own.
 4. This package's `public/` folder at `/studio` (`STUDIO_ASSETS` in `src/assets.ts`):
    `apps/studio/public/studio` is a link to it.
 5. A bundler that compiles this source and follows `new Worker(new URL(…, import.meta.url))`: in

@@ -1,4 +1,7 @@
 /* The element base: the page and the global focus ring. Every value is a token. */
+/* Tailwind's layers, named before its own sheet loads: a class then wins over a rule set in
+   `components`, and any rule in no layer wins over a class. */
+@layer theme, base, components, utilities;
 /* Glass: what a tile, a sheet or a bar is made of — a frosted part of the page, mixed from the card
    colour so it follows light, dark and field mode. `--glass-edge` is the 1 px light on its top
    edge. Field mode (sunlight) turns the frost off: every edge there is a line, never a shade. */
@@ -59,12 +62,14 @@ body {
     background-color var(--dur-standard) var(--ease-standard),
     color var(--dur-standard) var(--ease-standard);
 }
-a {
-  color: var(--link);
-  text-decoration: none;
-}
-a:hover {
-  color: var(--link-hover);
+@layer components {
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
 }
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);

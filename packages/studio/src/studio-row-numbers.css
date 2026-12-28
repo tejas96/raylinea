@@ -17,11 +17,6 @@
   white-space: nowrap;
 }
 
-/* Off, the switch's track is darker than the glass it lies on, so its white knob is seen. */
-.hg-panels-card .hg-switch:not([data-checked="true"], [data-disabled="true"]) .hg-switch-track {
-  background: var(--line-strong);
-}
-
 .hg-row-numbers-foot {
   display: flex;
   flex-wrap: wrap;

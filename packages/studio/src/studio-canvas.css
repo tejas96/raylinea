@@ -177,7 +177,6 @@
 }
 
 :is(.hg-studio-head-steps, .hg-studio-head-end) :is(.hg-icon-button, .hg-button) {
-  color: var(--scene-mark);
   background: transparent;
   text-shadow: 0 var(--hg-studio-line) var(--sp-0-5)
     color-mix(in srgb, var(--scene-shade) 60%, transparent);
@@ -190,11 +189,15 @@
   );
 }
 
-/* Over the buttons' own hover, which is a page's: a white ground and dark words. */
-.hg-studio
-  :is(.hg-studio-head-steps, .hg-studio-head-end)
-  :is(.hg-icon-button, .hg-button):hover:not(:disabled):not([aria-disabled="true"]) {
+/* White words while they can be pressed; off, they keep the button's own grey. */
+:is(.hg-studio-head-steps, .hg-studio-head-end)
+:is(.hg-icon-button, .hg-button):not(:disabled, [aria-disabled="true"]) {
   color: var(--scene-mark);
+}
+
+/* Over the buttons' own hover, which is a page's: a white ground. */
+:is(.hg-studio-head-steps, .hg-studio-head-end)
+:is(.hg-icon-button, .hg-button):hover:not(:disabled, [aria-disabled="true"]) {
   background: color-mix(in srgb, var(--scene-mark) 16%, transparent);
 }
 

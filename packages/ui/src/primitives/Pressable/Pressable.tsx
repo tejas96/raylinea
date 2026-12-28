@@ -1,4 +1,5 @@
 import type { AriaAttributes, CSSProperties, KeyboardEvent, PointerEvent } from 'react';
+import { Press } from '../../shadcn/press';
 import { classNames } from '../class-names';
 import { useReducedMotion } from '../use-reduced-motion';
 import type {
@@ -96,8 +97,8 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
 }
 
 /**
- * The one pressable. Owns the minimum press target, the focus ring, the pressed state and
- * the disabled treatment — a component never re-implements any of these.
+ * The one pressable: Animate UI's press, with the minimum press target, the focus ring and the
+ * disabled treatment on it — a component never re-implements any of these.
  *
  * SEMANTICS COME THROUGH IT, NOT AROUND IT. `accessibilityRole` and `accessibilityState` are here
  * so that a checkbox, a radio, a tab or a menu row can say what it is and which one is on WITHOUT
@@ -122,12 +123,12 @@ export function Pressable({
   const reduced = useReducedMotion();
   const inks = ripple !== 'none' && !reduced;
   return (
-    <button
-      type="button"
+    <Press
+      sink={sink}
+      still={disabled || accessibilityState?.expanded !== undefined}
       /* `button` is the element's own role — naming it again is the redundancy lint's whole point. */
       role={accessibilityRole === 'button' ? undefined : accessibilityRole}
       className={classNames('hg-pressable', className)}
-      data-sink={sink === 'icon' ? sink : undefined}
       style={style}
       disabled={disabled}
       aria-label={accessibilityLabel}
@@ -139,7 +140,7 @@ export function Pressable({
       onPointerDown={inks ? (event) => drawInk(event, ripple) : undefined}
     >
       {children}
-    </button>
+    </Press>
   );
 }
 

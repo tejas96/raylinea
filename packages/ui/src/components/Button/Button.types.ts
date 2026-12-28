@@ -9,7 +9,7 @@ export interface ButtonFigures {
   readonly spoken: TranslatedText;
 }
 
-/** primary = near-black (default, the identity marker); never make it coloured. */
+/** `primary` is the screen's main act, in the main colour; `secondary` any other act beside it. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 
 /**
@@ -37,7 +37,7 @@ export interface ButtonProps {
    * reader, so the line it hears, figures in place, comes with them.
    */
   figures?: ButtonFigures;
-  /** primary = near-black (default, the identity marker); never make it coloured */
+  /** Default `primary`. */
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
@@ -57,9 +57,9 @@ export interface ButtonProps {
   /** Holds the reason bubble open (`true`) or shut (`false`); unset lets a tap open it. */
   reasonOpen?: boolean;
   /**
-   * Replaces the label with a spinner for the eye; a screen reader still hears the words, and the
-   * button is busy: a `spokenOnly` copy of the words and `aria-busy`. A press while loading sends
-   * nothing: the first press is still out.
+   * Its act is out: a spinner comes over the words, which keep their room and their voice, and the
+   * button is `aria-busy`. A press then sends nothing: the first is still out. Give `true` or `false`
+   * where the act can be out, so the change moves.
    */
   loading?: boolean;
   /**

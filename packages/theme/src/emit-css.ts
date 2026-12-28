@@ -133,7 +133,6 @@ function rootDeclarations(): Declarations {
     motion[`ease-spring-${k}`] = cssEasing(EASING['out-quint']);
   }
   motion['press-scale'] = PRESS.scale;
-  motion['press-scale-icon'] = PRESS.iconScale;
   motion['pop-rise'] = px(ENTER.popPx);
   motion['pop-scale'] = ENTER.popScale;
   motion['tip-delay'] = `${TIP_DELAY_MS}ms`;

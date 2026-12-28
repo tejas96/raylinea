@@ -1,12 +1,35 @@
 import type { CSSProperties } from 'react';
 import { useId, useImperativeHandle, useRef } from 'react';
-import { classNames } from '../../primitives/class-names';
 import type { FocusHandle } from '../../primitives/FocusAfter';
-import { Text } from '../../primitives/Text/Text';
+import { Button as BaseButton } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
 import { ReasonExplainer } from '../ActionReason';
 import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
 import { isStatedOff, labelRunsOf, toneOf } from './Button.logic';
-import type { ButtonProps } from './Button.types';
+import type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './Button.types';
+
+const VARIANT = {
+  primary: 'default',
+  secondary: 'outline',
+  ghost: 'ghost',
+  destructive: 'destructive',
+} as const satisfies Record<ButtonVariant, string>;
+
+const SIZE = {
+  prominent: 'xl',
+  lg: 'lg',
+  md: 'default',
+  sm: 'sm',
+} as const satisfies Record<ButtonSize, string>;
+
+/** The glyph takes the words' colour, over the tone it sets on itself. */
+const TONE: Record<ButtonTone, string> = {
+  danger: 'text-destructive hover:text-destructive [&_svg]:text-inherit!',
+  inverse: 'text-ink-foreground hover:text-ink-foreground',
+};
+
+/** A label sized by its button wraps instead of running over, and the button grows to hold it. */
+const FULL_WIDTH = 'h-auto min-h-(--button-h) w-full py-1.5 whitespace-normal';
 
 interface WebButtonProps extends ButtonProps {
   className?: string;
@@ -15,7 +38,7 @@ interface WebButtonProps extends ButtonProps {
 }
 
 /**
- * Primary action is near-black — the strongest identity marker.
+ * shadcn's button, moved by Animate UI, under this package's contract.
  *
  * A DISABLED BUTTON CAN SAY WHY. `disabledReason` is the sentence — the precondition half of "when
  * unavailable the control STATES THE REASON" — and it opens in the Explainer bubble
@@ -36,7 +59,7 @@ export function Button({
   disabled = false,
   disabledReason,
   reasonOpen,
-  loading = false,
+  loading,
   icon = null,
   iconRight = null,
   fullWidth = false,
@@ -68,25 +91,32 @@ export function Button({
   const stated = isStatedOff(disabled, disabledReason);
   const toned = toneOf(variant, tone);
 
-  const pill = (reason?: ReasonTriggerProps) => (
-    <button
+  const button = (reason?: ReasonTriggerProps) => (
+    <BaseButton
       ref={(node) => {
         element.current = node;
         reason?.ref?.(node);
       }}
-      type="button"
-      className={classNames('hg-button', className)}
+      variant={VARIANT[variant]}
+      size={SIZE[size]}
+      className={cn(
+        'hg-button',
+        toned !== undefined && TONE[toned],
+        fullWidth && FULL_WIDTH,
+        /* A label with a reason is there to be read, so it keeps the readable ink. */
+        stated && 'off:text-muted-foreground',
+        className,
+      )}
       data-variant={variant}
       data-size={size}
       data-tone={toned}
-      data-full-width={fullWidth ? 'true' : undefined}
-      data-stated={stated ? 'true' : undefined}
       style={style}
+      still={disabled || loading === true || expanded !== undefined}
+      busy={loading}
       disabled={disabled && !stated}
       aria-disabled={disabled ? true : undefined}
       aria-describedby={reason?.describedBy}
       aria-expanded={expanded ?? reason?.expanded}
-      aria-busy={loading ? true : undefined}
       aria-label={spokenName ?? figures?.spoken}
       onClick={() => {
         if (reason !== undefined) {
@@ -94,37 +124,24 @@ export function Button({
           return;
         }
         // A working button sends nothing more: its first press is still out.
-        if (disabled || loading) {
+        if (disabled || loading === true) {
           return;
         }
         onClick?.();
       }}
     >
-      {loading ? (
-        /* The spinner is drawn for the eye; the words stay for a screen reader, so a button that is
-           working keeps its name. */
-        <>
-          <span className="hg-button-spinner" aria-hidden="true" />
-          <Text as="span" spokenOnly>
-            {spokenName ?? figures?.spoken ?? children}
-          </Text>
-        </>
-      ) : (
-        <>
-          {icon}
-          <Label label={children} figures={figures?.values} />
-          {iconRight}
-        </>
-      )}
-    </button>
+      {icon}
+      <Label label={children} figures={figures?.values} />
+      {iconRight}
+    </BaseButton>
   );
 
   if (!stated) {
-    return pill();
+    return button();
   }
   return (
     <ReasonExplainer spec={disabledReason} id={reasonId} open={reasonOpen} block={fullWidth}>
-      {pill}
+      {button}
     </ReasonExplainer>
   );
 }
@@ -136,7 +153,7 @@ function Label({ label, figures }: { label: string; figures: readonly string[] |
     <span aria-hidden="true">
       {labelRunsOf(label, figures).map((run, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: runs are positional slices of one label
-        <span key={index} className={run.figure ? 'hg-button-figure' : undefined}>
+        <span key={index} className={run.figure ? 'tabular-nums' : undefined}>
           {run.text}
         </span>
       ))}

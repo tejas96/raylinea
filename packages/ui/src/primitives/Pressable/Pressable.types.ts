@@ -54,8 +54,7 @@ export interface PressableAccessibilityState {
 export type PressableRipple = 'bounded' | 'borderless' | 'none';
 
 /**
- * How far a press sinks the target: a `control` to `--press-scale` (0.98), an `icon` control
- * further, to `--press-scale-icon` (0.95) — OneOhm's button and icon button.
+ * How far a press sinks the target (`PRESS` in @raylinea/theme): an `icon` further than a `control`.
  */
 export type PressableSink = 'control' | 'icon';
 
