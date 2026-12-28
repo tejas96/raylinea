@@ -3,4 +3,5 @@
 export * from './bom';
 export * from './design-paper';
 export * from './hand-bom';
+export * from './hand-energy';
 export * from './shown-bom';

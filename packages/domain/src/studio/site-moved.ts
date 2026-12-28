@@ -125,8 +125,8 @@ function drawingMovedBy(document: StudioDocument, shift: GroundPoint): StudioDoc
  * changed, the map's line-up, the floors), which would else turn the new site's heights off or lay
  * its scan off its roofs. The wiring goes whole: its air is the old place's, and a string of no panel is
  * none. A picked sky, straight-down or bare picture, how flat roofs wear, the
- * design's main panel and its steel frames stay: they are the person's choices, not facts of the
- * place; their own photo was the old place's.
+ * design's main panel, its steel frames and its losses stay: they are the person's choices, not facts of
+ * the place; their own photo was the old place's.
  */
 const drawingCleared = (document: StudioDocument): StudioDocument => ({
   ...EMPTY_STUDIO_DOCUMENT,
@@ -135,6 +135,7 @@ const drawingCleared = (document: StudioDocument): StudioDocument => ({
   ...(document.flatRoofs === undefined ? {} : { flatRoofs: document.flatRoofs }),
   ...(document.panels === undefined ? {} : { panels: panelsCleared(document.panels) }),
   ...(document.steel === undefined ? {} : { steel: steelCleared(document.steel) }),
+  ...(document.energy === undefined ? {} : { energy: document.energy }),
 });
 
 /**

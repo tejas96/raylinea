@@ -11,7 +11,7 @@ import { parapetNow } from './roof-open-edges';
 /**
  * What of the design document is the design itself, and what is only how a person looks at it: the picture
  * under it, where the roofs lie on another one, what was asked and answered. The site's own data are left out:
- * what they say stands in the roofs' heights and in the design's energy.
+ * what they say stands in the roofs' heights and in the design's year in kWh.
  */
 const PART_OF_DESIGN = {
   roofs: true,
@@ -20,6 +20,7 @@ const PART_OF_DESIGN = {
   steel: true,
   wiring: true,
   bom: true,
+  energy: true,
   schemaVersion: false,
   picture: false,
   drawnOn: false,
