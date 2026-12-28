@@ -19,7 +19,7 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
         data-slot="checkbox-indicator"
         className="grid place-items-center text-primary-foreground off:text-disabled"
       >
-        <ShellGlyph name="check" size="dense" tone="current" />
+        <ShellGlyph name="check" size="dense" tone="current" still />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

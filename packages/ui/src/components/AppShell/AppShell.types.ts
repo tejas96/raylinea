@@ -37,6 +37,8 @@ export interface ShellGlyphProps {
   ink?: ThemeColor;
   /** The inside of a closed shape: `ink`, its own colour (a preferred star); a colour (a map pin over the tiles). */
   fill?: 'ink' | ThemeColor;
+  /** What holds it moves it already, as the checkbox draws its own tick. */
+  still?: boolean;
   /**
    * Its spoken name, only when the glyph alone carries a meaning the words around it do not (a
    * chosen chip's tick). Omitted, it is decoration and hidden from assistive tech.

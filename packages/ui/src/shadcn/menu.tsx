@@ -70,7 +70,7 @@ export function MenuRadioItem({
     >
       <MenuTickColumn>
         <MenuPrimitive.RadioItemIndicator className="grid place-items-center">
-          <ShellGlyph name="check" size="dense" tone="current" />
+          <ShellGlyph name="check" size="dense" tone="current" still />
         </MenuPrimitive.RadioItemIndicator>
       </MenuTickColumn>
       {children}
