@@ -7,7 +7,7 @@
  * never reaches it (dependency-cruiser `roof-kernel-has-its-own-entry`), and the phone, which
  * opens the studio as a page of the web app, never bundles it.
  *
- * Part g's site maths lives here too: the height map read onto the site, the roof fit, the
+ * The site maths lives here too: the height map read onto the site, the roof fit, the
  * outlines and eaves, the line-up, the skyline and the sunlight — heavy, and run by the server and
  * the studio's Web Worker alone.
  *
@@ -22,14 +22,21 @@
  * the index: the page answers each tap itself.
  *
  * And the count of the BOM (`bomOf`), which reads what those makers worked out, with what a person changes of it
- * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`);
- * the shapes of all are on the index.
+ * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`):
+ * the shapes of all are on the index. And what a proposal takes of the design (`proposedOf`), with its shapes.
  *
  * Belongs here: the studio's pure maths that the index may not carry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.
  */
 
 export { boughtOf } from './catalog/bom-rates';
+export {
+  BATTERY_PART,
+  type CountedDesign,
+  extraNamed,
+  type ProposedDesign,
+  proposedOf,
+} from './proposals/design-proposed';
 export * from './studio/bom-index';
 export * from './studio/objects-kernel';
 export * from './studio/panels-kernel';

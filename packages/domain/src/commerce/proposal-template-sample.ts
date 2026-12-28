@@ -252,6 +252,7 @@ export function templateSampleSnapshot(input: TemplateSampleInput): ProposalVers
     },
     savings: savingsOf(input.formats),
     emi: null,
+    design: null,
     pages: pagesPrinted(input.sectionsIncluded),
     basisLine: 'indicative-basis',
     validityDays: input.validityDays,

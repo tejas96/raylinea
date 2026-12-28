@@ -1,5 +1,5 @@
 import type { ProposalFieldSetWire } from '@raylinea/contracts';
-import { basisPointsToPercent, PROPOSAL_LIMITS } from '@raylinea/domain';
+import { basisPointsToPercent, lacksBattery, PROPOSAL_LIMITS } from '@raylinea/domain';
 import {
   amountWire,
   editDeal,
@@ -10,6 +10,7 @@ import {
   typedOf,
 } from './proposal-builder-context';
 import type { BatteryModel, SystemStepModel } from './proposal-builder-model';
+import { designCardOf } from './proposal-design-card';
 
 type System = ProposalFieldSetWire['system'];
 
@@ -68,8 +69,8 @@ function batteryWire(ctx: StepContext, stored: System, typed: BatteryModel | nul
 }
 
 /** Off-grid with no battery cannot work; hybrid should hold one. Said at once, blocked at Generate. */
-function batteryNeeded(system: System): SystemStepModel['batteryNeeded'] {
-  if (system.battery !== null || system.systemType === 'on_grid') return null;
+function batteryNeeded(system: System, apart: boolean): SystemStepModel['batteryNeeded'] {
+  if (!lacksBattery(system, apart)) return null;
   return system.systemType === 'off_grid' ? 'danger' : 'warning';
 }
 
@@ -90,8 +91,17 @@ export function systemStepOf(ctx: StepContext): SystemStepModel {
     amounts: readonly (number | null)[] = [],
   ) => editStep(ctx, key, 'system', change, amounts);
   const { seesCost } = ctx.detail.rights;
+  const design = designCardOf(ctx, {
+    price: (priceInclusive) => edit(KEYS.price, (stored) => ({ ...stored, priceInclusive })),
+    battery: (costInclusive) =>
+      edit(KEYS.batteryCost, (stored) => ({
+        ...stored,
+        battery: stored.battery && { ...stored.battery, costInclusive },
+      })),
+  });
   return {
     step: 'system',
+    ...(design === null ? {} : { design }),
     capacityKw: system.capacityKw,
     onCapacity: (kw) =>
       edit(KEYS.capacity, (stored) => ({
@@ -102,7 +112,7 @@ export function systemStepOf(ctx: StepContext): SystemStepModel {
     onSystemType: (systemType) => edit('system.type', (stored) => ({ ...stored, systemType })),
     segment: ctx.deal.segment,
     onSegment: (segment) => editDeal(ctx, 'system.segment', { segment }),
-    batteryNeeded: batteryNeeded(system),
+    batteryNeeded: batteryNeeded(system, ctx.detail.design?.batteryApart === true),
     onPickBattery: () => ctx.acts.pickCategory('battery'),
     priceInclusive: typedOf(system.priceInclusive),
     onPrice: (price) =>

@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   customer,
   design,
+  designVersion,
   lead,
   project,
   proposal,
@@ -16,7 +17,7 @@ import {
   type ProposalEntryFilter,
   type ProposalListFilter,
 } from '@raylinea/domain';
-import { fieldSetOf } from '@raylinea/domain/server';
+import { fieldSetOf, proposalDesignOf } from '@raylinea/domain/server';
 import { and, count, desc, eq, inArray, not, or, type SQL, sql } from 'drizzle-orm';
 import { payableOnLink, versionOnLink } from '../../common/db/proposal-on-link.repository';
 import { TENANT_DB } from '../../common/db/tenant.token';
@@ -41,6 +42,14 @@ const proposalOnLead = and(eq(lead.id, proposal.leadId), eq(lead.tenantId, propo
 const designOnLead = and(eq(lead.id, design.leadId), eq(lead.tenantId, design.tenantId));
 const customerOfLead = and(eq(customer.id, lead.customerId), eq(customer.tenantId, lead.tenantId));
 
+/** A design stands in the list until it has a proposal: that one is then its row. */
+const withNoProposal = sql`not exists (
+  select 1 from ${proposal}
+  join ${designVersion} on ${designVersion.id} = ${proposal.designVersionId}
+    and ${designVersion.tenantId} = ${proposal.tenantId}
+  where ${proposal.tenantId} = ${design.tenantId} and ${designVersion.designId} = ${design.id}
+)`;
+
 /** One proposal as a list row reads it: its lead, its customer, its creator, its deal and its latest version. */
 function proposalRows(tx: TenantScopedDb) {
   const onLatest = and(
@@ -62,6 +71,7 @@ function proposalRows(tx: TenantScopedDb) {
       answer: proposal.answer,
       answeredAt: proposal.answeredAt,
       fieldSet: proposal.fieldSet,
+      design: proposal.design,
       payableMinor: payableOnLink,
       updatedAt: proposal.updatedAt,
       createdBy: proposal.createdBy,
@@ -86,6 +96,13 @@ function proposalRows(tx: TenantScopedDb) {
     )
     .leftJoin(proposalVersion, onLatest);
 }
+
+/** A row with its two stored values read. */
+const storedOf = (row: Awaited<ReturnType<typeof proposalRows>>[number]) => ({
+  ...row,
+  fieldSet: fieldSetOf(row.fieldSet),
+  design: proposalDesignOf(row.design),
+});
 
 /** Each chip's count over the reader's proposals, with what each group is worth. */
 function proposalGroups(tx: TenantScopedDb, reach: SQL | undefined, won: SQL) {
@@ -147,7 +164,7 @@ export class ProposalsListRepository {
         .where(shown);
       const byStatus = await proposalGroups(tx, reach, won);
       return {
-        rows: rows.map((row) => ({ ...row, fieldSet: fieldSetOf(row.fieldSet) })),
+        rows: rows.map(storedOf),
         totalCount: total?.n ?? 0,
         byStatus,
       };
@@ -163,7 +180,7 @@ export class ProposalsListRepository {
     const { tenantId } = reader;
     const inScope = leadScopeWhere(reader.scope, reader.actorId);
     const proposalReach = and(eq(proposal.tenantId, tenantId), inScope);
-    const designReach = and(eq(design.tenantId, tenantId), inScope);
+    const designReach = and(eq(design.tenantId, tenantId), inScope, withNoProposal);
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const won = dealWon(tx);
       const proposalsShown =
@@ -234,7 +251,7 @@ export class ProposalsListRepository {
         .where(designReach);
       return {
         page: page.map(({ kind, id }) => ({ kind, id })),
-        proposals: proposals.map((row) => ({ ...row, fieldSet: fieldSetOf(row.fieldSet) })),
+        proposals: proposals.map(storedOf),
         designs,
         byStatus,
         designCount: designTotal?.n ?? 0,

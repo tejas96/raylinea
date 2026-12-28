@@ -14,6 +14,7 @@ import type {
 } from '@raylinea/domain';
 import type { DataError } from '../errors/errors';
 import type { ProposalActFailure } from './proposal-cache';
+import type { DesignCardModel } from './proposal-design-model';
 
 /**
  * The builder's eleven steps as both screens draw them: one model per
@@ -79,6 +80,8 @@ export type SystemField =
 
 export interface SystemStepModel {
   readonly step: 'system';
+  /** Absent for a proposal of a size and a place alone. */
+  readonly design?: DesignCardModel;
   readonly capacityKw: number | null;
   readonly onCapacity: (kw: number) => void;
   readonly systemType: SystemType;
@@ -127,7 +130,10 @@ export interface SystemStepModel {
 
 export interface PerformanceStepModel {
   readonly step: 'performance';
-  readonly fill: 'source' | 'built_in' | 'none' | 'filling';
+  /** `design`: they are the design's own, which know its losses, so no efficiency is taken of them. */
+  readonly fill: 'source' | 'built_in' | 'none' | 'filling' | 'design';
+  /** A person typed a month of their own. */
+  readonly edited: boolean;
   /**
    * What the fill still needs — the size, the site's state — and whether the server refused the
    * last fill; step 4's card says which, where Fill it in was pressed.

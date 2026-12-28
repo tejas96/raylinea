@@ -1,0 +1,125 @@
+import { initContract } from '@ts-rest/core';
+import { z } from 'zod';
+import { amountSchema, GROWING_BODY, uuidSchema } from '../common';
+import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
+import { designActRefusedEnvelope, designParamsSchema } from '../studio/design';
+import { designLookedAt } from '../studio/design-version';
+import { designPriceWaitSchema, proposalStatusReadSchema, systemTypeSchema } from './vocabulary';
+
+const c = initContract();
+
+/*
+ * A proposal made from a design. The device sends what the design counts, as a sign and a paper do, and the
+ * server works out all the rest: the parts, the price and what the customer reads. Nothing a person typed in a
+ * proposal gives way before they saw it and said yes.
+ */
+
+/** The proposal a design has, as the design's own screen says it. */
+export const designProposalSchema = z.object({
+  /** The reader may make one here, or fill this one again: the right, on an open lead in their reach. */
+  mayMake: z.boolean(),
+  /** `null`: none yet, or its lead is out of the reader's reach. */
+  proposal: z
+    .object({
+      id: uuidSchema,
+      /** `null` until its first Generate. */
+      number: z.string().nullable(),
+      status: proposalStatusReadSchema,
+      /** The version of the design it stands on. */
+      version: z.number().int().positive(),
+      /** The design is not as it was in that version. */
+      changed: z.boolean(),
+      /** The save of the design that was compared with it: a page that saved since asks again. */
+      saved: z.number().int().positive(),
+      /** The version of the design that the customer has; `null`: nothing was shared. */
+      sentVersion: z.number().int().positive().nullable(),
+    })
+    .nullable(),
+});
+export type DesignProposal = z.infer<typeof designProposalSchema>;
+
+export const designProposalWriteSchema = z.object({
+  ...designLookedAt,
+  act: z.discriminatedUnion('do', [
+    /** The one act of the design's screen: its proposal opens, made where there is none. */
+    z.object({ do: z.literal('open') }),
+    /** *Update from design*: what would change in this proposal, and nothing is changed where anything gives way. */
+    z.object({ do: z.literal('look'), proposalId: uuidSchema }),
+    /** The person saw what changes and takes it: with the two prices as they saw them, for a rate may change since. */
+    z.object({
+      do: z.literal('take'),
+      proposalId: uuidSchema,
+      revision: z.number().int().nonnegative(),
+      price: amountSchema.nullable(),
+      batteryPrice: amountSchema.nullable(),
+    }),
+  ]),
+});
+export type DesignProposalWrite = z.infer<typeof designProposalWriteSchema>;
+
+const partSchema = z.object({ brand: z.string(), count: z.number().int().positive().nullable() });
+
+/** What a proposal says of a design, for a person to compare. */
+const takenSchema = z.object({
+  capacityKw: z.number().nullable(),
+  systemType: systemTypeSchema,
+  panels: z.array(partSchema),
+  inverters: z.array(partSchema),
+  batteryKwh: z.number().nullable(),
+  yearlyKwh: z.number().nullable(),
+  /** By the names the customer reads. */
+  extras: z.array(z.string()),
+  /** With the tax of the sale. */
+  price: amountSchema.nullable(),
+  batteryPrice: amountSchema.nullable(),
+});
+export type DesignTakenWire = z.infer<typeof takenSchema>;
+
+export const designProposalAnswerSchema = z.discriminatedUnion('answer', [
+  /** Go there. */
+  z.object({ answer: z.literal('opened'), proposalId: uuidSchema }),
+  /** The proposal has what the design has now. */
+  z.object({ answer: z.literal('taken'), proposalId: uuidSchema }),
+  /** Something that stands would give way: the person says. */
+  z.object({
+    answer: z.literal('asks'),
+    proposalId: uuidSchema,
+    revision: z.number().int().nonnegative(),
+    /** The "Design N" the proposal is from; `null`: from none. */
+    from: z.object({ ordinal: z.number().int().positive(), same: z.boolean() }).nullable(),
+    before: takenSchema,
+    after: takenSchema,
+    /** What the person typed that stays. */
+    stays: z.object({ price: z.boolean(), batteryPrice: z.boolean(), months: z.boolean() }),
+    priceWaits: designPriceWaitSchema.nullable(),
+  }),
+]);
+export type DesignProposalAnswer = z.infer<typeof designProposalAnswerSchema>;
+
+const notFound = errorEnvelope(baseError('NOT_FOUND'));
+
+export const designProposalContract = c.router({
+  read: {
+    method: 'GET',
+    path: '/designs/:id/proposal',
+    pathParams: designParamsSchema,
+    summary: 'The proposal a design has, and whether the design changed since',
+    responses: { 200: designProposalSchema, 401: unauthenticatedEnvelope, 404: notFound },
+  },
+  make: {
+    method: 'POST',
+    path: '/designs/:id/proposal',
+    pathParams: designParamsSchema,
+    body: designProposalWriteSchema,
+    metadata: GROWING_BODY,
+    summary: 'Open the proposal of a design, make it, or fill it again from the design',
+    responses: {
+      200: designProposalAnswerSchema,
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      /** The design was saved since the person looked, or the proposal was changed. */
+      409: errorEnvelope(baseError('CONFLICT')),
+      422: designActRefusedEnvelope,
+    },
+  },
+});

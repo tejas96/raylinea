@@ -13,6 +13,7 @@ export * from './proposal-after-track';
 export type { ProposalTrackFormats } from './proposal-after-track-rows';
 export * from './proposal-after-versions';
 export * from './proposal-after-won';
+export { designChangedNoticeWords } from './proposal-design-said';
 export * from './proposal-document-notice';
 export * from './proposal-document-title';
 export * from './proposal-screens';

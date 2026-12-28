@@ -81,6 +81,7 @@ const CARD = {
   nameNeeded: /*i18n*/ { id: 'Type a name' },
   spec: /*i18n*/ { id: 'Specification' },
   note: /*i18n*/ { id: 'Note' },
+  told: /*i18n*/ { id: 'Show it in the proposal' },
   remove: /*i18n*/ { id: 'Remove' },
   putBack: /*i18n*/ { id: 'Put it back' },
   done: /*i18n*/ { id: 'Done' },

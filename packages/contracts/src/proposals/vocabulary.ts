@@ -5,6 +5,7 @@ import {
   COMPONENT_CATEGORIES,
   COMPONENT_LINE_SOURCES,
   COVER_PICTURES,
+  DESIGN_PRICE_WAITS,
   DISCOUNT_MODES,
   ENERGY_DATABASES,
   FORECAST_STAGES,
@@ -86,3 +87,9 @@ export const incentiveReceiverSchema = z.enum(INCENTIVE_RECEIVERS);
 export const forecastStageSchema = z.enum(FORECAST_STAGES);
 export const proposalActRefusalSchema = extensibleEnum(PROPOSAL_ACT_REFUSALS);
 export const versionFactSchema = extensibleEnum(VERSION_FACTS);
+/** Why a proposal's design gives it no price; `lines`: how many of its BOM have no rate, or no tax rate where the company pays it. */
+export const designPriceWaitSchema = z.object({
+  why: extensibleEnum(DESIGN_PRICE_WAITS),
+  lines: z.number().int().positive().nullable(),
+});
+export type DesignPriceWaitWire = z.infer<typeof designPriceWaitSchema>;

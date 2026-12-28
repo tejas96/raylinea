@@ -132,6 +132,20 @@ export class CatalogSliceRepository {
     });
   }
 
+  /** These items as a design holds them, whatever their flags; one that is not in the market is left out. */
+  async items(
+    tenantId: string,
+    marketCode: string,
+    ids: readonly string[],
+    pricedOn: string,
+  ): Promise<readonly SliceRow[]> {
+    if (ids.length === 0) return [];
+    return this.db.withTenantTransaction(tenantId, async (tx) => {
+      const rows = await tx.execute<UnionRow>(unionOf(tenantId, marketCode, { ids }));
+      return completed(tx, tenantId, rows, pricedOn);
+    });
+  }
+
   /**
    * The items an import's rows name, by brand and model exactly as given — archived and hidden ones
    * too, since a second SKU for a product the tenant already has is what an import must never make.

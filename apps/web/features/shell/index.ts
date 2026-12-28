@@ -3,6 +3,7 @@ export { EmptyShellPage } from './components/EmptyShellPage';
 export {
   DOOR_PATH,
   designPath,
+  designResultPath,
   designSitePath,
   EARLY_PROOF_ASK,
   LEAD_INBOX_PATH,

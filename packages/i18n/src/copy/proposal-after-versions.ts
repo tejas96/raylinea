@@ -69,6 +69,7 @@ const FACT: Record<VersionFact, MessageRef> = {
   panels: /*i18n*/ { id: 'Panels' },
   inverters: /*i18n*/ { id: 'Inverter' },
   other_parts: /*i18n*/ { id: 'Other parts' },
+  extras: /*i18n*/ { id: 'Extras' },
   incentive: /*i18n*/ { id: 'Subsidy' },
   yearly_generation: /*i18n*/ { id: 'Generation a year' },
   yearly_saving: /*i18n*/ { id: 'Saving a year' },

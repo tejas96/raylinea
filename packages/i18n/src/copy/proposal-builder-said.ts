@@ -44,6 +44,7 @@ const schemeName = (scheme: string): string => scheme;
 /** How the caller prints the company's figures: `packages/ui`'s `useFormat`, bound to the pack. */
 export interface BuilderSaidFormat {
   readonly number: (value: number) => string;
+  readonly withUnit: (value: number, unit: string) => string;
   readonly amountPlain: (amount: MinorUnits, beside?: readonly MinorUnits[]) => string;
   readonly phone: (value: string) => string;
   readonly date: (value: string) => string;
@@ -106,6 +107,7 @@ export interface BuilderSaidInput {
 /** `packages/ui`'s bound format as these words take it. */
 export function builderSaidFormatOf(format: {
   readonly number: BuilderSaidFormat['number'];
+  readonly withUnit: BuilderSaidFormat['withUnit'];
   readonly amountPlain: BuilderSaidFormat['amountPlain'];
   readonly phone: BuilderSaidFormat['phone'];
   readonly date: BuilderSaidFormat['date'];
@@ -114,6 +116,7 @@ export function builderSaidFormatOf(format: {
 }): BuilderSaidFormat {
   return {
     number: format.number,
+    withUnit: format.withUnit,
     amountPlain: format.amountPlain,
     phone: format.phone,
     date: format.date,
@@ -121,12 +124,6 @@ export function builderSaidFormatOf(format: {
     routingLabel: format.pack.bankRoutingLabel,
   };
 }
-
-type PerformanceFacts = Extract<BuilderSaidStep, { step: 'performance' }>;
-/** The step in view as its model states it; whether its months were edited is the field set's to say. */
-export type BuilderStepFacts =
-  | Exclude<BuilderSaidStep, PerformanceFacts>
-  | Omit<PerformanceFacts, 'edited'>;
 
 export function proposalBuilderSaid(t: T, input: BuilderSaidInput) {
   const { frame, format } = input;
@@ -164,7 +161,7 @@ export function proposalBuilderSaid(t: T, input: BuilderSaidInput) {
         })
       : proposalBuilderBlockWords(t, pageInput);
   const partsWords = proposalPartsWords(t, { schemeName, numberText: format.number });
-  const saidOf = (step: BuilderStepFacts, termsEstimate?: { pages: number; chars: number }) =>
+  const saidOf = (step: BuilderSaidStep, termsEstimate?: { pages: number; chars: number }) =>
     proposalBuilderStepSaid(
       t,
       {
@@ -175,13 +172,11 @@ export function proposalBuilderSaid(t: T, input: BuilderSaidInput) {
         energySource: ENERGY_SOURCE,
         snapshot: frame.snapshot,
         monthNames: format.monthNames,
-        format: { amount: format.amountPlain, number: format.number, phone: format.phone },
+        format: { ...wordsFormat, withUnit: format.withUnit },
         ...(termsEstimate === undefined ? {} : { termsEstimate }),
         due: blocks.split.due,
       },
-      step.step === 'performance'
-        ? { ...step, edited: frame.fieldSet.performance.editedMonthlyKwh !== null }
-        : step,
+      step,
     );
   return {
     name,

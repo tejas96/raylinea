@@ -16,8 +16,8 @@ import type { ProposalBlockMode, ProposalPartsBlockProps } from './ProposalBlock
 // web-only parts: AppShell, HueTile — glyphs and tiles come through BlockParts.native.
 
 /** A brand's letter on its hue: the scheme's pair on a screen, the light palette's on paper. */
-function BrandMark({ mode, name }: { mode: ProposalBlockMode; name: string }) {
-  const hue = categoryHueOf(name);
+function BrandMark({ mode, brand }: { mode: ProposalBlockMode; brand: string }) {
+  const hue = categoryHueOf(brand);
   const tint = mode === 'paper' ? paperTileTint(hue) : hueTintOf(hue);
   return (
     <View
@@ -25,7 +25,7 @@ function BrandMark({ mode, name }: { mode: ProposalBlockMode; name: string }) {
       importantForAccessibility="no-hide-descendants"
     >
       <Text variant="caption" style={[styles.markLetter, { color: tint.fg }]}>
-        {brandLetter(name)}
+        {brandLetter(brand)}
       </Text>
     </View>
   );
@@ -58,14 +58,14 @@ function KindWords({
       {empty === undefined ? (
         <>
           <View style={styles.brands}>
-            {kind.brands.map((brand, index) => (
-              <View key={brand} style={styles.brand}>
-                {index > 0 ? (
+            {kind.brands.map(({ brand, name, after }) => (
+              <View key={name} style={styles.brand}>
+                {after === null ? null : (
                   <Text variant="caption" style={{ color: ink.tertiary }}>
-                    {words.or}
+                    {words[after]}
                   </Text>
-                ) : null}
-                <BrandMark mode={mode} name={brand} />
+                )}
+                <BrandMark mode={mode} brand={brand} />
                 <Text
                   variant="body"
                   style={[
@@ -74,12 +74,12 @@ function KindWords({
                     paper ? styles.brandPaper : undefined,
                   ]}
                 >
-                  {brand}
+                  {name}
                 </Text>
               </View>
             ))}
           </View>
-          {[kind.detail, kind.description].map((line) =>
+          {[...kind.details, kind.description].map((line) =>
             line === null ? null : (
               <Text
                 key={line}
@@ -184,8 +184,9 @@ function AppTile({
 }
 
 /**
- * What goes on the roof: one row per kind — its brands, read as alternatives where two
- * or three are listed, the first brand's specification and warranty, and the certification mark.
+ * What goes on the roof: one row per kind — its brands, read as alternatives where a person picked two
+ * or three and as all of the system where the design holds them, the specification and warranty, and the
+ * certification mark — and last what comes along with it.
  * In the builder a kind is a tile that opens its picker, and an empty one is drawn in the danger
  * tint with its line; on paper an empty kind says it is left out; on the customer's page it is
  * simply absent — no placeholder is ever sent.
@@ -196,6 +197,7 @@ export function ProposalPartsBlock({
   components,
   words,
   onPick,
+  extras = [],
 }: ProposalPartsBlockProps) {
   const ink = useBlockInk(mode);
   const kinds = partKindViews(categories, components, words);
@@ -237,6 +239,31 @@ export function ProposalPartsBlock({
           </View>
         );
       })}
+      {extras.length === 0 ? null : (
+        <View
+          style={[
+            styles.row,
+            paper ? styles.rowPaper : undefined,
+            { borderTopWidth: 1, borderTopColor: ink.lineSoft },
+          ]}
+        >
+          <BlockTile mode={mode} glyph="plus" hue="ocean" size={40} />
+          <View style={styles.words}>
+            <Text
+              variant="caption"
+              style={[{ color: ink.tertiary }, paper ? styles.kindPaper : undefined]}
+            >
+              {words.also}
+            </Text>
+            <Text
+              variant="body"
+              style={[{ color: ink.text }, paper ? styles.brandPaper : undefined]}
+            >
+              {extras.join(', ')}
+            </Text>
+          </View>
+        </View>
+      )}
     </View>
   );
 }

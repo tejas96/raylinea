@@ -1,5 +1,7 @@
-import { leadToOpen, useDesignScreen } from '@raylinea/data/react';
+import type { ProposalPageOpen } from '@raylinea/contracts';
+import { leadToOpen, useDesignScreen, useProposalFilled } from '@raylinea/data/react';
 import { type StaticScreenProps, useNavigation } from '@react-navigation/native';
+import { useProposalMoves } from '../shared/use-proposal-moves';
 import { tabRoute } from '../shell/doors';
 import { useOpenTab } from '../shell/use-open-tab';
 import { DesignHolding } from './components/DesignHolding';
@@ -23,6 +25,8 @@ type Props = StaticScreenProps<{
 export function DesignScreen({ route }: Props) {
   const navigation = useNavigation();
   const openTab = useOpenTab();
+  const proposals = useProposalMoves();
+  const filled = useProposalFilled();
   const { designId, siteSavedAt } = route.params;
   const { read } = useDesignScreen(designId);
   const detail = read.kind === 'ready' ? read.value : null;
@@ -36,6 +40,11 @@ export function DesignScreen({ route }: Props) {
   if (detail !== null && detail.site.pin !== null) {
     // Site details open over the studio; their save, Cancel and the system back come back to it.
     const toSite = () => navigation.navigate('SiteDetails', { designId });
+    const toProposal = (proposalId: string, page: ProposalPageOpen) => {
+      filled(proposalId, leadToOpen(detail.subject));
+      if (page === 'builder') proposals.toBuilder(proposalId);
+      else proposals.toProposal(proposalId);
+    };
     return (
       // Another design opened in place is another page.
       <StudioPage
@@ -45,6 +54,7 @@ export function DesignScreen({ route }: Props) {
         asked={route.params}
         onLeave={studioLeave.leave}
         onSite={toSite}
+        onProposal={toProposal}
         onUnsent={studioLeave.onUnsent}
         leaveAsks={studioLeave.leaveAsks}
       />

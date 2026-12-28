@@ -6,9 +6,8 @@ import {
   type InputPins,
   isClosed,
   type ProposalActRefusal,
-  type ProposalFieldSet,
 } from '@raylinea/domain';
-import { proposalNumberOf } from '@raylinea/domain/server';
+import { proposalNumberOf, type Stands } from '@raylinea/domain/server';
 import { and, count, eq, gte } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import type { CreationKey } from '../../common/creation-key';
@@ -72,7 +71,7 @@ export interface GenerateContext {
   readonly pins: InputPins;
   /** The document as Generate freezes it, with the one checklist's verdict over it. */
   freeze(
-    fields: ProposalFieldSet,
+    stands: Stands,
     deal: DealRecord,
     by: NamedPerson,
   ): { readonly document: LiveDocument; readonly verdict: GenerateVerdict };
@@ -104,7 +103,11 @@ export class ProposalsGenerateRepository {
       const { stored, locked, leadId } = admitted;
       const deal = await dealOf(tx, tenantId, leadId, context.formats);
       const by = await personNamed(tx, act.actorUserId);
-      const { document, verdict } = context.freeze(stored.fieldSet, deal, by);
+      const { document, verdict } = context.freeze(
+        { fields: stored.fieldSet, design: stored.design },
+        deal,
+        by,
+      );
       const money = moneyToFreeze(document, verdict, ask.belowCostConfirmed);
       if (money === null) return { outcome: 'not-ready', verdict };
       const version = (stored.latestVersion ?? 0) + 1;

@@ -30,7 +30,7 @@ import type {
   TimelineStepView,
   TrackRecordStepView,
 } from './ProposalSteps.parts.types';
-import type { CoverChoice, ProposalStepView } from './ProposalSteps.types';
+import type { CoverChoice, DesignCardView, ProposalStepView } from './ProposalSteps.types';
 
 /**
  * What a step's view is joined from (`step-view.ts`): its model — what the pair's `packages/data`
@@ -46,7 +46,12 @@ export type ProposalStepModel =
       readonly facts: readonly { readonly key: string; readonly value: string }[];
     })
   | Bare<TrackRecordStepView, 'about'>
-  | (Bare<SystemStepView, 'price' | 'batteryNotice' | 'noTax'> & {
+  | (Bare<SystemStepView, 'price' | 'batteryNotice' | 'noTax' | 'design'> & {
+      readonly design?: {
+        readonly price: DesignPriceMove | null;
+        readonly batteryPrice: DesignPriceMove | null;
+        readonly onOpen: () => void;
+      };
       readonly batteryNeeded: 'danger' | 'warning' | null;
       readonly onPickBattery: () => void;
       readonly noTax: boolean;
@@ -84,6 +89,17 @@ export type ProposalStepModel =
     })
   | (Bare<BankStepView, 'bank'> & { readonly mayEdit: boolean });
 
+/** A price beside the BOM's: another one stands, and the BOM's can be taken. */
+export type DesignPriceMove =
+  | { readonly kind: 'same' | 'waits' }
+  | { readonly kind: 'other'; readonly onUse: () => void };
+
+/** The same in words. */
+export interface DesignPriceSaid {
+  readonly line: TranslatedText;
+  readonly act?: TranslatedText;
+}
+
 type Notice = { readonly title: TranslatedText; readonly line: TranslatedText };
 type WordsOf<Step extends ProposalStepView['step']> = Extract<
   ProposalStepView,
@@ -106,6 +122,14 @@ export type ProposalStepSaid =
       readonly words: WordsOf<'system'>;
       readonly battery?: Notice & { readonly act: TranslatedText };
       readonly noTax?: Notice;
+      readonly design?: Pick<DesignCardView, 'title' | 'changed' | 'rows'> & {
+        readonly open: TranslatedText;
+        readonly size: TranslatedText;
+        readonly sizeValue: TranslatedText;
+        readonly sizeWhy: TranslatedText;
+        readonly price: DesignPriceSaid | null;
+        readonly batteryPrice: DesignPriceSaid | null;
+      };
     }
   | {
       readonly step: 'performance';

@@ -1,5 +1,6 @@
-/** The proposal screens' view models (block 8): one per screen pair, the web's and the phone's alike. */
+/** The proposal screens' view models: one per screen pair, the web's and the phone's alike. */
 
+export type { ProposalTrackMoves } from './proposal-track-moves';
 export type {
   LeadProposalsMoves,
   LeadProposalsSection,
@@ -43,7 +44,6 @@ export {
 export type { ProposalReaderMoves, ProposalReaderScreen } from './use-proposal-reader-screen';
 export { useProposalReaderScreen } from './use-proposal-reader-screen';
 export type {
-  ProposalTrackMoves,
   ProposalTrackScreen,
   TrackSaid,
   TrackSheet,

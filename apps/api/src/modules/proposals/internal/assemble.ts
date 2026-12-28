@@ -2,12 +2,13 @@ import {
   type BankDetails,
   basisLineOf,
   type CompanyIdentity,
+  designMonthsAt,
   type Freshness,
   freshnessOf,
   type MarketPack,
   minorUnits,
-  PROPOSAL_BASIS_WITHOUT_DESIGN,
   PROPOSAL_ENGINES,
+  type PrintedDesign,
   type ProposalCompanyFacts,
   type ProposalDealFacts,
   type ProposalFieldSet,
@@ -15,6 +16,7 @@ import {
   type ProposalSection,
   pagesPrinted,
   placeOfRegistration,
+  proposalBasisOf,
   type RichTextValue,
   systemMonthlyKwh,
   type TaxRegistration,
@@ -22,7 +24,7 @@ import {
   type UiLanguage,
   yearlyKwh,
 } from '@raylinea/domain';
-import { proposalEmi, proposalMoney, proposalSavings } from '@raylinea/domain/server';
+import { proposalEmi, proposalMoney, proposalSavings, type Stands } from '@raylinea/domain/server';
 import type { LiveDocument } from './document-wire';
 
 /*
@@ -49,8 +51,9 @@ export interface CompanyNow {
   readonly phoneE164: string | null;
 }
 
-export interface AssemblyInput {
-  readonly fields: ProposalFieldSet;
+export interface AssemblyInput extends Stands {
+  /** What a person ticked of the design's BOM for the customer, as the document says it. */
+  readonly extras: readonly string[];
   readonly deal: ProposalDealFacts;
   readonly company: CompanyNow;
   readonly pack: MarketPack;
@@ -81,7 +84,11 @@ function bankPrinted(fields: ProposalFieldSet, company: CompanyNow): BankDetails
 }
 
 export function assemble(input: AssemblyInput): LiveDocument {
-  const { fields, deal, company, pack, freshness } = input;
+  const { fields, design, deal, company, pack, freshness } = input;
+  const printed: PrintedDesign | null = design && {
+    version: design.version,
+    extras: input.extras,
+  };
   const money = proposalMoney({
     scheme: pack,
     subsidy: pack.subsidy,
@@ -91,7 +98,11 @@ export function assemble(input: AssemblyInput): LiveDocument {
     lineLabels: input.lineLabels,
     freshness,
   });
-  const monthlyKwh = systemMonthlyKwh(fields.performance, fields.system.capacityKw);
+  const monthlyKwh = systemMonthlyKwh(fields.performance, fields.system.capacityKw, design);
+  // The place's source names the months it filled, not a design's.
+  const designed =
+    fields.performance.editedMonthlyKwh === null &&
+    designMonthsAt(design, fields.system.capacityKw) !== null;
   const { tariffPerKwh } = fields.financials;
   const incentive = money?.incentive ?? null;
   const savings =
@@ -131,7 +142,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
         : {
             monthlyKwh,
             yearlyKwh: yearlyKwh(monthlyKwh),
-            source: fields.performance.source,
+            source: designed ? null : fields.performance.source,
             grain: fields.performance.grain,
           },
     savings,
@@ -139,8 +150,9 @@ export function assemble(input: AssemblyInput): LiveDocument {
       fields.system.emi === null || money === null
         ? null
         : proposalEmi(pack.formats, money.payable, fields.system.emi, freshness),
+    design: printed,
     pages: pagesPrinted(input.sectionsIncluded),
-    basisLine: basisLineOf(PROPOSAL_BASIS_WITHOUT_DESIGN),
+    basisLine: basisLineOf(proposalBasisOf(printed)),
     validityDays: termsValidityDays(fields.terms, input.platformTerms),
     language: input.language,
     preparedBy: input.preparedBy,

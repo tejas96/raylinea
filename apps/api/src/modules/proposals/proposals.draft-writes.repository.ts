@@ -4,11 +4,17 @@ import type {
   DealSegment,
   MinorUnits,
   ProposalActRefusal,
+  ProposalDesign,
   ProposalFieldSet,
   UiLanguage,
 } from '@raylinea/domain';
-import { sameContent } from '@raylinea/domain';
-import { fieldSetEnvelopeOf, minorUnitsToDecimal } from '@raylinea/domain/server';
+import { partsWithoutDesign, sameContent } from '@raylinea/domain';
+import {
+  designCostOf,
+  fieldSetEnvelopeOf,
+  minorUnitsToDecimal,
+  proposalDesignEnvelopeOf,
+} from '@raylinea/domain/server';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import type { CreationKey } from '../../common/creation-key';
@@ -39,11 +45,17 @@ export type CommitOutcome =
 
 /**
  * A copy's field set: every step as its source holds it, components included — but not
- * what the energy source answered for the other site, nor the month figures typed for it.
+ * what the energy source answered for the other site, nor the month figures typed for it. A copy is of
+ * another house, so it stands on no design: that one's parts are a person's own pick here, and what its BOM
+ * cost to buy is no cost of this one.
  */
-export function copied(source: ProposalFieldSet): ProposalFieldSet {
+export function copied(source: ProposalFieldSet, design: ProposalDesign | null): ProposalFieldSet {
+  const { ourCost } = source.system;
+  const bomCost = design && designCostOf(design);
   return {
     ...source,
+    system: { ...source.system, ourCost: ourCost === bomCost ? null : ourCost },
+    components: partsWithoutDesign(source.components),
     performance: {
       ...source.performance,
       yieldPerKwp: null,
@@ -171,7 +183,7 @@ export async function beginOf(
   if (source === null) return null;
   return {
     quickMode: source.quickMode,
-    fieldSet: copied(source.fieldSet),
+    fieldSet: copied(source.fieldSet, source.design),
     duplicatedFrom: source.id,
   };
 }
@@ -181,12 +193,16 @@ export interface DraftStart {
   readonly quickMode: boolean;
   readonly fieldSet: ProposalFieldSet;
   readonly duplicatedFrom: string | null;
+  /** What it comes to at the start; absent where no price is known yet. */
+  readonly payable?: MinorUnits | null;
+  /** The design it is made from, and the version of it; absent for one that is made with none. */
+  readonly from?: { readonly design: ProposalDesign; readonly versionId: string };
 }
 
 export async function insertDraft(
   tx: DbTransaction,
   on: { readonly tenantId: string; readonly leadId: string },
-  begin: DraftStart,
+  { from, payable = null, ...begin }: DraftStart,
   key: CreationKey | null,
   act: Act,
 ): Promise<string> {
@@ -197,6 +213,11 @@ export async function insertDraft(
       ...on,
       ...begin,
       fieldSet: fieldSetEnvelopeOf(begin.fieldSet),
+      ...(from && {
+        designVersionId: from.versionId,
+        design: proposalDesignEnvelopeOf(from.design),
+      }),
+      payableMinor: payable,
       status: 'draft',
       revision: 0,
       createdAt: now,

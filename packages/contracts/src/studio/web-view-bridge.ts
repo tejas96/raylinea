@@ -1,6 +1,6 @@
 import { FILE_CONTENT_TYPES, STUDIO_STEPS } from '@raylinea/domain';
 import { z } from 'zod';
-import { extensibleEnum, fileNameSchema } from '../common';
+import { extensibleEnum, fileNameSchema, uuidSchema } from '../common';
 
 /**
  * What a phone and a web page it shows in its web view say to each other, so the page is signed in
@@ -87,6 +87,18 @@ export const webViewStepSchema = z.object({
 });
 export type WebViewStep = z.infer<typeof webViewStepSchema>;
 
+/**
+ * Phone → page: this app opens a proposal in its own screens, said when the page asks (`proposals-needed`). An app
+ * older than this never says it, and the page then says where the proposal is. A page older than this reads it as
+ * `null`.
+ */
+export const webViewProposalsSchema = z.object({ v: version, kind: z.literal('proposals') });
+export type WebViewProposals = z.infer<typeof webViewProposalsSchema>;
+
+/** Where a proposal opens: to be filled in, or as it was made for the customer. */
+export const PROPOSAL_PAGES = ['builder', 'proposal'] as const;
+export type ProposalPageOpen = (typeof PROPOSAL_PAGES)[number];
+
 /** A file at a short-lived address, which the phone reads itself: no byte goes through the bridge. */
 const fileAt = {
   url: z.string().url(),
@@ -108,7 +120,8 @@ const fileAt = {
  * `save-file`: the phone keeps the file — Android's browser downloads it, an iPhone asks in its Files sheet where
  * to. `send-file`: the phone's own share sheet opens with the file. Each is answered by `file-done`, but for one
  * that was dropped, and only the page of our own web app is heard. `drop-file`: nobody waits for the file any
- * more — one still on its way opens nothing.
+ * more — one still on its way opens nothing. `proposals-needed`: does this app open proposals — say `proposals`.
+ * `proposal`: the person goes on with the design's proposal; the phone opens its own page of it over the studio.
  * A phone app older than a kind reads it as `null` and does nothing.
  */
 export const webViewAskSchema = z.discriminatedUnion('kind', [
@@ -124,5 +137,12 @@ export const webViewAskSchema = z.discriminatedUnion('kind', [
   z.object({ v: version, kind: z.literal('save-file'), ...fileAt }),
   z.object({ v: version, kind: z.literal('send-file'), ...fileAt }),
   z.object({ v: version, kind: z.literal('drop-file'), url: fileAt.url }),
+  z.object({ v: version, kind: z.literal('proposals-needed') }),
+  z.object({
+    v: version,
+    kind: z.literal('proposal'),
+    proposalId: uuidSchema,
+    page: z.enum(PROPOSAL_PAGES),
+  }),
 ]);
 export type WebViewAsk = z.infer<typeof webViewAskSchema>;

@@ -33,11 +33,13 @@ import {
   trackRecordStepOf,
 } from './proposal-builder-steps-facts';
 import { systemStepOf } from './proposal-builder-system-step';
+import { designCounts } from './proposal-design-card';
 
 type Wire = ProposalFieldSetWire;
 const WHOLE = 100;
 
 function fillOf(ctx: StepContext): PerformanceStepModel['fill'] {
+  if (designCounts(ctx.detail, ctx.fields)) return 'design';
   if (ctx.acts.energyState?.kind === 'saving') return 'filling';
   const { source } = ctx.fields.performance;
   if (source === null) return 'none';
@@ -62,6 +64,7 @@ function performanceStepOf(ctx: StepContext): PerformanceStepModel {
   return {
     step: 'performance',
     fill: fillOf(ctx),
+    edited: performance.editedMonthlyKwh !== null,
     fillWants: {
       size: ctx.fields.system.capacityKw === null,
       state: ctx.deal.area === null,

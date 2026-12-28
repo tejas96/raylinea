@@ -11,3 +11,9 @@ export type SystemType = (typeof SYSTEM_TYPES)[number];
 export function needsBattery(type: SystemType): boolean {
   return type !== 'on_grid';
 }
+
+/** A system that needs storage and has none. `apart`: its design has a battery that step 3 does not state. */
+export const lacksBattery = (
+  system: { readonly systemType: SystemType; readonly battery: object | null },
+  apart: boolean,
+): boolean => needsBattery(system.systemType) && system.battery === null && !apart;

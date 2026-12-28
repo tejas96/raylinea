@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { CustomerSurface } from '../CustomerSurface';
+import { MadeWith } from '../MadeWith';
 import { ProposalPicture } from '../ProposalPicture';
 import { TenantMark } from '../TenantHeader';
 import { sheetPlace } from './ProposalPages.logic';
@@ -93,6 +94,7 @@ export function PageSheet({
       </div>
       <footer className="hg-pp-foot">
         <span>{words.foot ?? snapshot.deal.clientName}</span>
+        <MadeWith line={words.madeWith} ground={tone === 'deep' ? 'dark' : 'paper'} />
         <span className="hg-pb-mono">{`${number} / ${count}`}</span>
       </footer>
     </article>

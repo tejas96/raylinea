@@ -1,18 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ProposalDetail } from '@raylinea/contracts';
 import {
-  can,
   draftProgress,
   type Freshness,
-  holdsOutright,
   type MarketPack,
-  PROPOSAL_BASIS_WITHOUT_DESIGN,
   PROPOSAL_STEPS,
   PROPOSAL_TASK_PROVENANCES,
   type ProposalDealFacts,
-  type ProposalFieldSet,
+  type ProposalDesign,
+  proposalBasisOf,
   type RichTextValue,
-  type RolePreset,
   stepStandings,
   UI_LANGUAGES,
   type UiLanguage,
@@ -21,9 +18,16 @@ import {
   generateVerdict,
   projectNumberOf,
   proposalNumberOf,
+  type Stands,
   templateFilledSteps,
 } from '@raylinea/domain/server';
-import { createTranslator, proposalMoneyLineWords } from '@raylinea/i18n';
+import {
+  bomFiguresOf,
+  createTranslator,
+  type ProposalDesignWords,
+  proposalDesignWords,
+  proposalMoneyLineWords,
+} from '@raylinea/i18n';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import {
@@ -33,6 +37,7 @@ import {
   trancheTemplateWire,
 } from '../settings/settings.public';
 import { assemble, type CompanyNow, computedNow } from './internal/assemble';
+import { extrasSaid, saleOf, standsOnWire } from './internal/design-taken-wire';
 import {
   type DocumentFacts,
   documentWire,
@@ -40,6 +45,8 @@ import {
   verdictWire,
 } from './internal/document-wire';
 import type { FieldSetReader } from './internal/field-set-wire';
+import { rightsOf } from './internal/proposal-rights';
+import { ProposalDesignsRegistry } from './proposals.designs.registry';
 import type { NamedPerson } from './proposals.facts.repository';
 import type { ProposalFacts } from './proposals.read.repository';
 import { shareBlockOf, standingOf, trackingOf, versionSummaries } from './proposals.track-wire';
@@ -51,28 +58,13 @@ export interface AssemblyContext {
   readonly language: UiLanguage;
   readonly company: CompanyNow;
   readonly lineLabels: ReturnType<typeof proposalMoneyLineWords>;
+  /** The name of a design's extra, and a part's warranty, as the document says them. */
+  readonly words: ProposalDesignWords;
   /**
    * The platform's default terms in EVERY launch language: a draft's terms may have been filled in
    * any of them (the customer's, else the company's), so the validity never depends on the reader.
    */
   readonly platformTerms: readonly RichTextValue[];
-}
-
-/** What the reader may do with proposals, from the presets they hold (`F2.M06.*`, `F2.M01.*`). */
-export function rightsOf(roles: readonly RolePreset[]): ProposalDetail['rights'] {
-  // A limited catalog grant — Finance's "view prices & margins" — reads cost and changes no part.
-  const managesParts = holdsOutright(roles, 'onboarding.manage_catalog');
-  return {
-    edit: can(roles, 'proposals.create_edit_proposals'),
-    share: can(roles, 'proposals.send_proposals'),
-    seesCost: can(roles, 'onboarding.manage_catalog'),
-    writesCompanyFacts: can(roles, 'onboarding.manage_tenant_settings'),
-    addsParts: managesParts || can(roles, 'onboarding.add_own_catalog_items'),
-    managesParts,
-    mintsLinks: can(roles, 'customer_link.mint_customer_link'),
-    revokesLinks: can(roles, 'customer_link.revoke_customer_link'),
-    managesBilling: can(roles, 'billing.manage_billing'),
-  };
 }
 
 /**
@@ -86,6 +78,7 @@ export class ProposalsAssembler {
   constructor(
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
+    @Inject(ProposalDesignsRegistry) private readonly designs: ProposalDesignsRegistry,
   ) {}
 
   /** The company's settings and words, in the document's language: the customer's, else the company's. */
@@ -119,6 +112,7 @@ export class ProposalsAssembler {
         taxName: pack.tax.scheme,
         incentiveName: pack.subsidy.offered ? pack.subsidy.scheme : '',
       }),
+      words: proposalDesignWords(t, bomFiguresOf(pack.formats, language)),
       platformTerms,
     };
   }
@@ -126,13 +120,15 @@ export class ProposalsAssembler {
   /** The document as it stands now, or — with `freshness` null — as Generate freezes it. */
   document(
     context: AssemblyContext,
-    fields: ProposalFieldSet,
+    { fields, design }: Stands,
     deal: ProposalDealFacts,
-    preparedBy: NamedPerson,
+    preparedBy: Pick<NamedPerson, 'name' | 'phoneE164'>,
     freshness: Freshness | null = computedNow(),
   ): LiveDocument {
     return assemble({
       fields,
+      design,
+      extras: design === null ? [] : extrasSaid(design.extras, context.words),
       deal,
       company: context.company,
       pack: context.pack,
@@ -145,8 +141,19 @@ export class ProposalsAssembler {
     });
   }
 
+  /** The payable and the discount of a proposal: what a write stores beside it. They name no person. */
+  figures(context: AssemblyContext, stands: Stands, deal: ProposalDealFacts) {
+    const { money } = this.document(context, stands, deal, { name: '', phoneE164: null });
+    return { payable: money?.payable ?? null, discount: money?.discount ?? null };
+  }
+
   /** The checklist over a document — the one Generate runs. */
-  verdict(context: AssemblyContext, live: LiveDocument, viewerSeesCost: boolean) {
+  verdict(
+    context: AssemblyContext,
+    live: LiveDocument,
+    design: ProposalDesign | null,
+    viewerSeesCost: boolean,
+  ) {
     const { pack } = context;
     return generateVerdict({
       fields: live.fields,
@@ -156,7 +163,8 @@ export class ProposalsAssembler {
       subsidy: pack.subsidy,
       certification: pack.certificationSchemes,
       market: pack.formats.proposal ?? null,
-      basis: PROPOSAL_BASIS_WITHOUT_DESIGN,
+      basis: proposalBasisOf(live.design),
+      design,
       viewerSeesCost,
       taxRegistered: live.company.taxRegistration !== null,
       supplyRates: pack.tax.systemSupplyRates,
@@ -200,11 +208,18 @@ export class ProposalsAssembler {
       minorUnitDigits: context.pack.formats.minorUnitDigits,
       seesCost: rights.seesCost,
     };
-    const live = this.document(context, proposal.fieldSet, deal.deal, facts.maker);
+    const { design } = proposal;
+    const live = this.document(
+      context,
+      { fields: proposal.fieldSet, design },
+      deal.deal,
+      facts.maker,
+    );
     const standing = {
       fields: live.fields,
       deal: live.deal,
       templates: templateFilledSteps({ settings: context.settings.inForce }),
+      design,
     };
     const standings = stepStandings(standing);
     const { identity } = context.company;
@@ -245,9 +260,20 @@ export class ProposalsAssembler {
         },
         wire,
       ),
+      design:
+        design === null || proposal.designVersionId === null
+          ? null
+          : standsOnWire(design, proposal.fieldSet, {
+              sale: saleOf(context),
+              changed: (await this.designs.compared(reader.tenantId, proposal.designVersionId))
+                .changed,
+            }),
       steps: PROPOSAL_STEPS.map((step) => ({ step, standing: standings[step] })),
       progress: draftProgress(standing),
-      checklist: verdictWire(this.verdict(context, live, rights.seesCost), wire.minorUnitDigits),
+      checklist: verdictWire(
+        this.verdict(context, live, design, rights.seesCost),
+        wire.minorUnitDigits,
+      ),
       rights,
       companyFactsBy:
         rights.writesCompanyFacts || facts.owner === null ? null : { name: facts.owner.name },

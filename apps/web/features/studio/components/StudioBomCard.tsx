@@ -222,6 +222,13 @@ function Fields(facts: FieldsFacts) {
       <BomNameField {...field} toStep={moves.toStep} />
       <BomWordField {...field} of="spec" />
       <BomWordField {...field} of="note" />
+      {line.own === null ? null : (
+        <Checkbox
+          label={words.change.card.told}
+          checked={line.own.told === true}
+          onChange={(to) => act({ do: 'told', to })}
+        />
+      )}
       <BomInEvery {...{ line, list, acts }} words={canvas} />
     </>
   );

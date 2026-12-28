@@ -150,6 +150,62 @@
   animation: hg-rise var(--dur-standard) var(--ease-enter) backwards;
 }
 
+/* The design behind the proposal: its name and the way to it, then its facts with a figure at the end. */
+.hg-pst-design {
+  display: flex;
+  flex-direction: column;
+}
+.hg-pst-design-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-1) var(--sp-2) var(--sp-4);
+}
+.hg-pst-design-title {
+  font-weight: var(--fw-semibold);
+}
+.hg-pst-design-changed {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--warning-text);
+}
+.hg-pst-design-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line-soft);
+}
+.hg-pst-design-value {
+  flex: none;
+  max-width: 60%;
+  margin: 0;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: end;
+}
+.hg-pst-said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+}
+/* On a line of its own the act starts where the words over it do. */
+.hg-pst-design-head > .hg-pst-link,
+.hg-pst-said > .hg-pst-link {
+  margin-inline-start: calc(-1 * var(--sp-3));
+}
+
 /* step 4 */
 .hg-pst-auto {
   display: flex;

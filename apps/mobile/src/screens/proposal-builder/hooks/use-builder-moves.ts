@@ -2,6 +2,7 @@ import type { BuilderIntents } from '@raylinea/data/react';
 import { PROPOSAL_STEPS, type ProposalStep, SETTINGS_SEGMENT } from '@raylinea/domain';
 import { CommonActions, StackActions, useNavigation } from '@react-navigation/native';
 import { openOutside } from '../../shared/open-outside';
+import { useToDesignResult } from '../../shared/use-proposal-moves';
 
 /**
  * The builder's phone moves — the platform adapter. The step rides the route's params, so a link
@@ -18,11 +19,13 @@ export function useBuilderMoves(asked: string | undefined): {
   toPlans: () => void;
 } {
   const navigation = useNavigation();
+  const toDesign = useToDesignResult();
   return {
     step: PROPOSAL_STEPS.find((step) => step === asked) ?? null,
     intents: {
       toStep: (step) => navigation.dispatch(CommonActions.setParams({ step })),
       toLead: (leadId) => navigation.dispatch(StackActions.popTo('LeadDetail', { leadId })),
+      toDesign,
       toProposal: (proposalId) =>
         navigation.dispatch(StackActions.replace('ProposalTrack', { proposalId })),
     },

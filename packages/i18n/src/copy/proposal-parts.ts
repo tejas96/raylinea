@@ -20,8 +20,14 @@ const KIND: Record<ComponentCategory, { id: string }> = {
   battery: /*i18n*/ { id: 'Battery' },
 };
 
-const PARTS = {
+/** What stands between two brands of a section. */
+export const BETWEEN_BRANDS = {
   or: /*i18n*/ { id: 'or' },
+  and: /*i18n*/ { id: 'and' },
+} as const;
+
+const PARTS = {
+  also: /*i18n*/ { id: 'Also for you' },
   pick: /*i18n*/ { id: 'Pick a brand' },
   notPicked: /*i18n*/ { id: 'Not picked yet — left out until you pick' },
   pickKind: /*i18n*/ { id: 'Pick {kind}' },
@@ -114,7 +120,9 @@ export function proposalPartsWords(t: T, facts: ProposalPartsFacts) {
       return printed.length === 0 ? null : printed.join(DOT);
     },
     scheme: facts.schemeName,
-    or: t(PARTS.or),
+    or: t(BETWEEN_BRANDS.or),
+    and: t(BETWEEN_BRANDS.and),
+    also: t(PARTS.also),
     pick: t(PARTS.pick),
     notPicked: t(PARTS.notPicked),
     pickKind: (kind: TranslatedText) => t(PARTS.pickKind, { kind }),

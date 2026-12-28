@@ -174597,6 +174597,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -179089,6 +179110,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -182681,6 +182723,27 @@
                                 "monthly",
                                 "months",
                                 "assumptions"
+                              ],
+                              "nullable": true
+                            },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
                               ],
                               "nullable": true
                             },
@@ -186280,6 +186343,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -189870,6 +189954,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -193457,6 +193562,27 @@
                                 "monthly",
                                 "months",
                                 "assumptions"
+                              ],
+                              "nullable": true
+                            },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
                               ],
                               "nullable": true
                             },
@@ -197920,6 +198046,27 @@
                             "monthly",
                             "months",
                             "assumptions"
+                          ],
+                          "nullable": true
+                        },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
                           ],
                           "nullable": true
                         },
@@ -206292,6 +206439,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -206372,6 +206540,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -209695,6 +209982,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -209775,6 +210083,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -213689,6 +214116,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -213769,6 +214217,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -219012,6 +219579,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -219092,6 +219680,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -223126,6 +223833,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -223206,6 +223934,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -227240,6 +228087,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -227320,6 +228188,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -231930,6 +232917,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -232010,6 +233018,125 @@
                             "language",
                             "preparedBy"
                           ]
+                        },
+                        "design": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "ordinal": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "changed": {
+                              "type": "boolean"
+                            },
+                            "capacityKw": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "panels": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "monthlyKwh": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "minItems": 12,
+                              "maxItems": 12,
+                              "nullable": true
+                            },
+                            "batteryApart": {
+                              "type": "boolean"
+                            },
+                            "price": {
+                              "discriminator": {
+                                "propertyName": "state"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "known"
+                                      ]
+                                    },
+                                    "system": {
+                                      "type": "string",
+                                      "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                    },
+                                    "battery": {
+                                      "type": "string",
+                                      "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "state",
+                                    "system",
+                                    "battery"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "why": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "rates_missing",
+                                        "unfinished",
+                                        "too_large"
+                                      ]
+                                    },
+                                    "lines": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "waits"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "why",
+                                    "lines",
+                                    "state"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "ordinal",
+                            "version",
+                            "changed",
+                            "capacityKw",
+                            "panels",
+                            "monthlyKwh",
+                            "batteryApart",
+                            "price"
+                          ],
+                          "nullable": true
                         },
                         "steps": {
                           "type": "array",
@@ -236895,6 +238022,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -236995,6 +238143,7 @@
                                   "panels",
                                   "inverters",
                                   "other_parts",
+                                  "extras",
                                   "incentive",
                                   "yearly_generation",
                                   "yearly_saving",
@@ -241064,6 +242213,27 @@
                               ],
                               "nullable": true
                             },
+                            "fromDesign": {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "extras": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "extras"
+                              ],
+                              "nullable": true
+                            },
                             "pages": {
                               "type": "array",
                               "items": {
@@ -241144,6 +242314,125 @@
                             "language",
                             "preparedBy"
                           ]
+                        },
+                        "design": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "ordinal": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "changed": {
+                              "type": "boolean"
+                            },
+                            "capacityKw": {
+                              "type": "number",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "panels": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "monthlyKwh": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "minimum": 0
+                              },
+                              "minItems": 12,
+                              "maxItems": 12,
+                              "nullable": true
+                            },
+                            "batteryApart": {
+                              "type": "boolean"
+                            },
+                            "price": {
+                              "discriminator": {
+                                "propertyName": "state"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "known"
+                                      ]
+                                    },
+                                    "system": {
+                                      "type": "string",
+                                      "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                    },
+                                    "battery": {
+                                      "type": "string",
+                                      "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "state",
+                                    "system",
+                                    "battery"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "why": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "rates_missing",
+                                        "unfinished",
+                                        "too_large"
+                                      ]
+                                    },
+                                    "lines": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "exclusiveMinimum": 0,
+                                      "nullable": true
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "enum": [
+                                        "waits"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "why",
+                                    "lines",
+                                    "state"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "ordinal",
+                            "version",
+                            "changed",
+                            "capacityKw",
+                            "panels",
+                            "monthlyKwh",
+                            "batteryApart",
+                            "price"
+                          ],
+                          "nullable": true
                         },
                         "steps": {
                           "type": "array",
@@ -245064,6 +246353,27 @@
                           ],
                           "nullable": true
                         },
+                        "fromDesign": {
+                          "type": "object",
+                          "properties": {
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "version",
+                            "extras"
+                          ],
+                          "nullable": true
+                        },
                         "pages": {
                           "type": "array",
                           "items": {
@@ -245144,6 +246454,125 @@
                         "language",
                         "preparedBy"
                       ]
+                    },
+                    "design": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "ordinal": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "capacityKw": {
+                          "type": "number",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "panels": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "monthlyKwh": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": 0
+                          },
+                          "minItems": 12,
+                          "maxItems": 12,
+                          "nullable": true
+                        },
+                        "batteryApart": {
+                          "type": "boolean"
+                        },
+                        "price": {
+                          "discriminator": {
+                            "propertyName": "state"
+                          },
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "known"
+                                  ]
+                                },
+                                "system": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$"
+                                },
+                                "battery": {
+                                  "type": "string",
+                                  "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "state",
+                                "system",
+                                "battery"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "why": {
+                                  "type": "string",
+                                  "x-extensible-enum": [
+                                    "rates_missing",
+                                    "unfinished",
+                                    "too_large"
+                                  ]
+                                },
+                                "lines": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0,
+                                  "nullable": true
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "waits"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "why",
+                                "lines",
+                                "state"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "ordinal",
+                        "version",
+                        "changed",
+                        "capacityKw",
+                        "panels",
+                        "monthlyKwh",
+                        "batteryApart",
+                        "price"
+                      ],
+                      "nullable": true
                     },
                     "steps": {
                       "type": "array",
@@ -253486,6 +254915,1817 @@
                         "code",
                         "message",
                         "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/designs/{id}/proposal": {
+      "get": {
+        "summary": "The proposal a design has, and whether the design changed since",
+        "tags": [
+          "designProposal"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mayMake": {
+                      "type": "boolean"
+                    },
+                    "proposal": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "number": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "status": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "draft",
+                            "shared",
+                            "accepted",
+                            "declined",
+                            "superseded",
+                            "withdrawn"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "changed": {
+                          "type": "boolean"
+                        },
+                        "saved": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0
+                        },
+                        "sentVersion": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": 0,
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "number",
+                        "status",
+                        "version",
+                        "changed",
+                        "saved",
+                        "sentVersion"
+                      ],
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "mayMake",
+                    "proposal"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Open the proposal of a design, make it, or fill it again from the design",
+        "tags": [
+          "designProposal"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": 0
+                  },
+                  "site": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "address": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "pin": {
+                        "type": "object",
+                        "properties": {
+                          "latitude": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                          }
+                        },
+                        "required": [
+                          "latitude",
+                          "longitude"
+                        ],
+                        "nullable": true
+                      },
+                      "area": {
+                        "type": "object",
+                        "properties": {
+                          "area": {
+                            "type": "string"
+                          },
+                          "district": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "area",
+                          "district"
+                        ],
+                        "nullable": true
+                      },
+                      "utilityOperator": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "supplyPhase": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "sanctionedLoadKw": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "mount": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "address",
+                      "pin",
+                      "area",
+                      "utilityOperator",
+                      "supplyPhase",
+                      "sanctionedLoadKw",
+                      "mount"
+                    ]
+                  },
+                  "counted": {
+                    "type": "object",
+                    "properties": {
+                      "energy": {
+                        "type": "object",
+                        "properties": {
+                          "kwh": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "months": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "minItems": 12,
+                            "maxItems": 12,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "kwh",
+                          "months"
+                        ],
+                        "nullable": true
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "group": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            },
+                            "key": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "part": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "name": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "of": {
+                                      "type": "string",
+                                      "enum": [
+                                        "model"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 500
+                                    }
+                                  },
+                                  "required": [
+                                    "of",
+                                    "name"
+                                  ],
+                                  "additionalProperties": true
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "of": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "part": {
+                                      "type": "string",
+                                      "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                    },
+                                    "size": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120
+                                    },
+                                    "cores": {
+                                      "type": "number",
+                                      "enum": [
+                                        2,
+                                        4
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "of",
+                                    "part"
+                                  ],
+                                  "additionalProperties": true
+                                }
+                              ]
+                            },
+                            "make": {
+                              "type": "string",
+                              "maxLength": 60,
+                              "nullable": true
+                            },
+                            "item": {
+                              "type": "string",
+                              "format": "uuid",
+                              "nullable": true
+                            },
+                            "spec": {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ],
+                              "additionalProperties": true,
+                              "nullable": true
+                            },
+                            "qty": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "wastage": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "order": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100000000000
+                            },
+                            "unit": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            }
+                          },
+                          "required": [
+                            "group",
+                            "key",
+                            "part",
+                            "name",
+                            "make",
+                            "item",
+                            "spec",
+                            "qty",
+                            "wastage",
+                            "order",
+                            "unit"
+                          ]
+                        },
+                        "maxItems": 2000
+                      },
+                      "left": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]{0,39}$"
+                            },
+                            "count": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "count"
+                          ]
+                        },
+                        "maxItems": 2000
+                      }
+                    },
+                    "required": [
+                      "energy",
+                      "lines",
+                      "left"
+                    ]
+                  },
+                  "act": {
+                    "discriminator": {
+                      "propertyName": "do"
+                    },
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "do": {
+                            "type": "string",
+                            "enum": [
+                              "open"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "do"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "do": {
+                            "type": "string",
+                            "enum": [
+                              "look"
+                            ]
+                          },
+                          "proposalId": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "required": [
+                          "do",
+                          "proposalId"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "do": {
+                            "type": "string",
+                            "enum": [
+                              "take"
+                            ]
+                          },
+                          "proposalId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "revision": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "price": {
+                            "type": "string",
+                            "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                            "nullable": true
+                          },
+                          "batteryPrice": {
+                            "type": "string",
+                            "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "do",
+                          "proposalId",
+                          "revision",
+                          "price",
+                          "batteryPrice"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "version",
+                  "site",
+                  "counted",
+                  "act"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "discriminator": {
+                    "propertyName": "answer"
+                  },
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string",
+                          "enum": [
+                            "opened"
+                          ]
+                        },
+                        "proposalId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "proposalId"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string",
+                          "enum": [
+                            "taken"
+                          ]
+                        },
+                        "proposalId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "proposalId"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "answer": {
+                          "type": "string",
+                          "enum": [
+                            "asks"
+                          ]
+                        },
+                        "proposalId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "revision": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "from": {
+                          "type": "object",
+                          "properties": {
+                            "ordinal": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0
+                            },
+                            "same": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "ordinal",
+                            "same"
+                          ],
+                          "nullable": true
+                        },
+                        "before": {
+                          "type": "object",
+                          "properties": {
+                            "capacityKw": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "systemType": {
+                              "type": "string",
+                              "enum": [
+                                "on_grid",
+                                "hybrid",
+                                "off_grid"
+                              ]
+                            },
+                            "panels": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "count"
+                                ]
+                              }
+                            },
+                            "inverters": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "count"
+                                ]
+                              }
+                            },
+                            "batteryKwh": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "yearlyKwh": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "price": {
+                              "type": "string",
+                              "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                              "nullable": true
+                            },
+                            "batteryPrice": {
+                              "type": "string",
+                              "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "capacityKw",
+                            "systemType",
+                            "panels",
+                            "inverters",
+                            "batteryKwh",
+                            "yearlyKwh",
+                            "extras",
+                            "price",
+                            "batteryPrice"
+                          ]
+                        },
+                        "after": {
+                          "type": "object",
+                          "properties": {
+                            "capacityKw": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "systemType": {
+                              "type": "string",
+                              "enum": [
+                                "on_grid",
+                                "hybrid",
+                                "off_grid"
+                              ]
+                            },
+                            "panels": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "count"
+                                ]
+                              }
+                            },
+                            "inverters": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": 0,
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "count"
+                                ]
+                              }
+                            },
+                            "batteryKwh": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "yearlyKwh": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "extras": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "price": {
+                              "type": "string",
+                              "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                              "nullable": true
+                            },
+                            "batteryPrice": {
+                              "type": "string",
+                              "pattern": "^-?\\d{1,12}(\\.\\d{1,3})?$",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "capacityKw",
+                            "systemType",
+                            "panels",
+                            "inverters",
+                            "batteryKwh",
+                            "yearlyKwh",
+                            "extras",
+                            "price",
+                            "batteryPrice"
+                          ]
+                        },
+                        "stays": {
+                          "type": "object",
+                          "properties": {
+                            "price": {
+                              "type": "boolean"
+                            },
+                            "batteryPrice": {
+                              "type": "boolean"
+                            },
+                            "months": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "price",
+                            "batteryPrice",
+                            "months"
+                          ]
+                        },
+                        "priceWaits": {
+                          "type": "object",
+                          "properties": {
+                            "why": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "rates_missing",
+                                "unfinished",
+                                "too_large"
+                              ]
+                            },
+                            "lines": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": 0,
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "why",
+                            "lines"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "answer",
+                        "proposalId",
+                        "revision",
+                        "from",
+                        "before",
+                        "after",
+                        "stays",
+                        "priceWaits"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "CONFLICT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "DESIGN_ACT_REFUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "facts": {
+                          "type": "object",
+                          "properties": {
+                            "refusal": {
+                              "type": "string",
+                              "x-extensible-enum": [
+                                "host_closed",
+                                "roofs_off_site",
+                                "site_changed",
+                                "no_panels"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "refusal"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId",
+                        "facts"
                       ]
                     }
                   },
@@ -267460,6 +270700,12 @@
                                     "minLength": 1,
                                     "maxLength": 20
                                   },
+                                  "told": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      true
+                                    ]
+                                  },
                                   "name": {
                                     "type": "string",
                                     "minLength": 1,
@@ -269724,7 +272970,8 @@
                                   "x-extensible-enum": [
                                     "host_closed",
                                     "roofs_off_site",
-                                    "site_changed"
+                                    "site_changed",
+                                    "no_panels"
                                   ]
                                 }
                               },
@@ -269967,6 +273214,12 @@
                             "type": "string",
                             "minLength": 1,
                             "maxLength": 20
+                          },
+                          "told": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           },
                           "name": {
                             "type": "string",
@@ -286073,7 +289326,8 @@
                                   "x-extensible-enum": [
                                     "host_closed",
                                     "roofs_off_site",
-                                    "site_changed"
+                                    "site_changed",
+                                    "no_panels"
                                   ]
                                 }
                               },
@@ -287759,7 +291013,8 @@
                               "x-extensible-enum": [
                                 "host_closed",
                                 "roofs_off_site",
-                                "site_changed"
+                                "site_changed",
+                                "no_panels"
                               ]
                             }
                           },
@@ -298246,6 +301501,12 @@
                                     "minLength": 1,
                                     "maxLength": 20
                                   },
+                                  "told": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      true
+                                    ]
+                                  },
                                   "name": {
                                     "type": "string",
                                     "minLength": 1,
@@ -308633,6 +311894,12 @@
                                   "minLength": 1,
                                   "maxLength": 20
                                 },
+                                "told": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    true
+                                  ]
+                                },
                                 "name": {
                                   "type": "string",
                                   "minLength": 1,
@@ -309317,7 +312584,8 @@
                               "x-extensible-enum": [
                                 "host_closed",
                                 "roofs_off_site",
-                                "site_changed"
+                                "site_changed",
+                                "no_panels"
                               ]
                             }
                           },
@@ -309885,7 +313153,8 @@
                               "x-extensible-enum": [
                                 "host_closed",
                                 "roofs_off_site",
-                                "site_changed"
+                                "site_changed",
+                                "no_panels"
                               ]
                             }
                           },
@@ -311332,7 +314601,8 @@
                                   "x-extensible-enum": [
                                     "host_closed",
                                     "roofs_off_site",
-                                    "site_changed"
+                                    "site_changed",
+                                    "no_panels"
                                   ]
                                 }
                               },
@@ -312219,7 +315489,8 @@
                                   "x-extensible-enum": [
                                     "host_closed",
                                     "roofs_off_site",
-                                    "site_changed"
+                                    "site_changed",
+                                    "no_panels"
                                   ]
                                 }
                               },

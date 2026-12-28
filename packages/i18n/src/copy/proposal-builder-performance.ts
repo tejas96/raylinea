@@ -28,6 +28,9 @@ const PERFORMANCE = {
   filling: /*i18n*/ { id: 'Filling it in' },
   fillingLine: /*i18n*/ { id: 'Asking {source} for {place}' },
   fillingSourceLine: /*i18n*/ { id: 'Asking {source}' },
+  design: /*i18n*/ { id: 'From your design' },
+  designLine: /*i18n*/ { id: 'Its panels, its place, its shade and its losses, for {size} kW' },
+  designEdited: /*i18n*/ { id: 'You changed the months. Reset brings the design’s back.' },
   reset: /*i18n*/ { id: 'Reset' },
   tryAgain: /*i18n*/ { id: 'Try {source}' },
   fill: /*i18n*/ { id: 'Fill it in' },
@@ -44,7 +47,7 @@ const PERFORMANCE = {
 
 /** How step 4's figures came, as its words need it. */
 export interface PerformanceStepFacts {
-  readonly fill: 'source' | 'built_in' | 'none' | 'filling';
+  readonly fill: 'source' | 'built_in' | 'none' | 'filling' | 'design';
   /**
    * The source of record's name — `PVGIS`; the district or state the fill is asked for and its size
    * as text, each `null` where the draft holds none, so the words leave that part out.
@@ -99,25 +102,37 @@ function filledLine(t: T, facts: PerformanceStepFacts): TranslatedText {
   return t(PERFORMANCE.filledLine, { source, place, size });
 }
 
+/** What the figures are, or what they still wait for. */
+function fillLine(t: T, facts: PerformanceStepFacts): TranslatedText {
+  const { source, place } = facts;
+  switch (facts.fill) {
+    case 'source':
+      return filledLine(t, facts);
+    case 'design':
+      return facts.edited
+        ? t(PERFORMANCE.designEdited)
+        : t(PERFORMANCE.designLine, { size: facts.sizeText ?? '–' });
+    case 'built_in':
+      return t(PERFORMANCE.downLine, { tolerance: facts.tolerance });
+    case 'filling':
+      return place === null
+        ? t(PERFORMANCE.fillingSourceLine, { source })
+        : t(PERFORMANCE.fillingLine, { source, place });
+    case 'none':
+      return fillWantsLine(t, facts.wants, { source, place });
+  }
+}
+
 /** Step 4's words. */
 export function proposalPerformanceStepWords(t: T, facts: PerformanceStepFacts) {
-  const { fill, source, place } = facts;
+  const { fill, source } = facts;
   const title = {
+    design: PERFORMANCE.design,
     source: PERFORMANCE.filled,
     built_in: PERFORMANCE.down,
     none: PERFORMANCE.none,
     filling: PERFORMANCE.filling,
   };
-  const line =
-    fill === 'source'
-      ? filledLine(t, facts)
-      : fill === 'built_in'
-        ? t(PERFORMANCE.downLine, { tolerance: facts.tolerance })
-        : fill === 'filling'
-          ? place === null
-            ? t(PERFORMANCE.fillingSourceLine, { source })
-            : t(PERFORMANCE.fillingLine, { source, place })
-          : fillWantsLine(t, facts.wants, { source, place });
   const refill =
     fill === 'built_in'
       ? t(PERFORMANCE.tryAgain, { source })
@@ -126,7 +141,7 @@ export function proposalPerformanceStepWords(t: T, facts: PerformanceStepFacts) 
         : t(PERFORMANCE.reset);
   return {
     fillTitle: t(title[fill], { source }),
-    fillLine: line,
+    fillLine: fillLine(t, facts),
     refill,
     efficiency: t(PERFORMANCE.efficiency),
     efficiencyHelper: t(PERFORMANCE.efficiencyHelper),

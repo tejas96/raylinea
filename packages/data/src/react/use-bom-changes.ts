@@ -195,21 +195,28 @@ export function useBomChanges(input: BomChangesInput): {
         if (printing !== null) set({ at: { paper: { ...printing, ...to } } });
       },
       add: (item) => addItem(item, false),
-      addTo: (key, more, typed) =>
+      addTo: (key, more, typed, told) =>
         change(
           (own, list) => {
             const line = lineIn(list, key);
             if (line === null) return own;
             const to = line.order + more;
-            const next = bomActed(own, list, [key], { do: 'order', to }, aKey);
-            if (next === null || bom === null) return null;
-            return bomActed(
-              next,
-              bomWith(bom, next, done),
-              [key],
+            const acts: readonly BomAct[] = [
+              { do: 'order', to },
               { do: 'words', to: typed },
-              aKey,
-            );
+              // What the customer reads already stays so.
+              ...(told ? [{ do: 'told', to: true } as const] : []),
+            ];
+            return acts.reduce<ReturnType<typeof bomActed>>((next, act) => {
+              if (next === null || bom === null) return null;
+              return bomActed(
+                next,
+                next === own ? list : bomWith(bom, next, done),
+                [key],
+                act,
+                aKey,
+              );
+            }, own);
           },
           { at: openedAt(key) },
         ),

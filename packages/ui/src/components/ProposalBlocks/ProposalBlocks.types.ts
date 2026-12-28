@@ -100,11 +100,13 @@ export interface ProposalPartsBlockProps {
   mode: ProposalBlockMode;
   /** The categories this proposal must fill (`requiredCategories`), in their order. */
   categories: readonly ComponentCategory[];
-  /** Step 8's lines; a category's two or three read as alternatives. */
+  /** Step 8's lines; the two or three a person picked for a category read as alternatives, a design's as all of it. */
   components: readonly ComponentLine[];
   words: ProposalPartsWords;
   /** `app` only: opens the picker for a category. Without it a tile is read, not pressed. */
   onPick?: (category: ComponentCategory) => void;
+  /** What the design has besides for the customer, by name. */
+  extras?: readonly string[];
 }
 
 export interface ProposalTimelineBlockProps {

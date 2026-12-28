@@ -1,6 +1,8 @@
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
-import type { FieldSave, ProposalStepView } from './ProposalSteps.types';
+import type { DesignCardView, FieldSave, ProposalStepView, StepSaid } from './ProposalSteps.types';
 import type {
+  DesignPriceMove,
+  DesignPriceSaid,
   ModelOf,
   ProposalStepModel,
   ProposalStepSaid,
@@ -43,16 +45,47 @@ function companyView(
   };
 }
 
+/** A price beside the BOM's: its line, and either the BOM's put in its place or the way to the rates. */
+function designPrice(
+  move: DesignPriceMove | null,
+  said: DesignPriceSaid | null,
+  onOpen: () => void,
+): StepSaid | null {
+  if (move === null || said === null) return null;
+  const { line, act } = said;
+  if (act === undefined) return { line };
+  return { line, act: { label: act, onPress: move.kind === 'other' ? move.onUse : onOpen } };
+}
+
+function designView(
+  design: NonNullable<ModelOf<'system'>['design']>,
+  said: NonNullable<SaidOf<'system'>['design']>,
+): DesignCardView {
+  const { title, changed, rows } = said;
+  const { onOpen } = design;
+  return {
+    ...{ title, rows },
+    ...(changed === undefined ? {} : { changed }),
+    open: { label: said.open, onPress: onOpen },
+    size: { title: said.size, value: said.sizeValue, why: said.sizeWhy },
+    price: designPrice(design.price, said.price, onOpen),
+    batteryPrice: designPrice(design.batteryPrice, said.batteryPrice, onOpen),
+  };
+}
+
 function systemView(
   model: ModelOf<'system'>,
   said: SaidOf<'system'>,
   parts: StepViewParts,
 ): ProposalStepView {
-  const { batteryNeeded, onPickBattery, noTax, ...view } = model;
+  const { batteryNeeded, onPickBattery, noTax, design, ...view } = model;
   const money = parts.snapshot?.money ?? null;
   return {
     ...view,
     words: said.words,
+    ...(design === undefined || said.design === undefined
+      ? {}
+      : { design: designView(design, said.design) }),
     price: money === null ? null : { money, words: parts.blocks.price },
     ...(batteryNeeded === null || said.battery === undefined
       ? {}

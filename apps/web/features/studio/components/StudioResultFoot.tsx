@@ -9,6 +9,7 @@ import { StudioBomWindow } from './StudioBomWindow';
 import { StudioCustomerCard } from './StudioCustomerCard';
 import { footUndoOf } from './StudioFootUndo';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
+import { StudioProposalAsk } from './StudioProposalAsk';
 
 /** Panels that no longer fit, said before the customer sees them in the air. It warns, and never locks. */
 function CustomerAsks({
@@ -44,7 +45,7 @@ function CustomerAsks({
 }
 
 /**
- * What stands open at the foot of the Result step: the BOM, the two signs, or what the customer sees, which the
+ * What stands open at the foot of the Result step: the BOM, the two signs, what a proposal takes, or what the customer sees, which the
  * Structure step opens too.
  */
 export function StudioResultFoot({
@@ -59,13 +60,15 @@ export function StudioResultFoot({
   footRef: Ref<HTMLElement> | null;
 }) {
   const { result } = studio;
-  const { list, bomActs: acts, customer, approval } = result;
+  const { list, bomActs: acts, customer, approval, proposal } = result;
   // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM covers the
   // house: it is not measured, so the camera makes no room for it.
-  const measured = customer.stands !== null || approval.shown !== null;
+  const { asks } = proposal;
+  const measured = customer.stands !== null || asks !== null || approval.shown !== null;
   const footRef = useSteelFootFocus(measured ? given : null);
   if (customer.stands === 'asks') return <CustomerAsks {...{ customer, words, footRef }} />;
   if (customer.stands === 'open') return <StudioCustomerCard {...{ result, words, footRef }} />;
+  if (asks !== null) return <StudioProposalAsk {...{ proposal, asks, words, footRef }} />;
   const { shown } = approval;
   const { units } = studio;
   if (shown !== null) {

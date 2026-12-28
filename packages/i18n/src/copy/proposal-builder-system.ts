@@ -96,7 +96,7 @@ const SYSTEM = {
   ourCostHelper: /*i18n*/ { id: 'Only people who manage the catalog see this.' },
 } as const;
 
-const SYSTEM_TYPE_NAME: Record<SystemType, { id: string }> = {
+export const SYSTEM_TYPE_NAME: Record<SystemType, { id: string }> = {
   on_grid: /*i18n*/ { id: 'On-grid' },
   hybrid: /*i18n*/ { id: 'Hybrid' },
   off_grid: /*i18n*/ { id: 'Off-grid' },

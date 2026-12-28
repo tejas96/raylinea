@@ -108,8 +108,11 @@ export interface BomMoves {
   readonly choosePaper: (to: Partial<PaperChoice>) => void;
   /** `false`: it did not go into the design, as where that is full of changes. */
   readonly add: (item: Omit<BomOwn, 'id'>) => boolean;
-  /** So many more of a line that is there, with the words typed for them; its card opens. `false` as for `add`. */
-  readonly addTo: (key: string, more: number, words: BomTyped) => boolean;
+  /**
+   * So many more of a line that is there, with the words typed for them, and `told` where the customer shall read of
+   * it too; its card opens. `false` as for `add`.
+   */
+  readonly addTo: (key: string, more: number, words: BomTyped, told: boolean) => boolean;
   /** One of the optional items: it is added at once, and its card opens. */
   readonly addOption: (option: BomOption) => void;
   readonly showByHand: (only: boolean) => void;

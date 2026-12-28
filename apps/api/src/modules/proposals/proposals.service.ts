@@ -11,7 +11,7 @@ import {
   proposalsContract,
   type StartProposal,
 } from '@raylinea/contracts';
-import { type ProposalActRefusal, type ProposalFieldSet } from '@raylinea/domain';
+import { designMonthsAt, type ProposalActRefusal, type ProposalFieldSet } from '@raylinea/domain';
 import { paymentFromTemplate, timelineFromTemplate } from '@raylinea/domain/server';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
@@ -19,9 +19,10 @@ import { ContractException, refusalWithFacts } from '../../common/errors/contrac
 import { minorUnitsOnField } from '../../common/errors/minor-units-on-field';
 import type { LeadReader } from '../crm/crm.public';
 import { SettingsService } from '../settings/settings.public';
-import { nobody, refuseTooManyBrands, seededFieldSet } from './internal/draft-seed';
+import { refuseTooManyBrands, seededFieldSet } from './internal/draft-seed';
 import { amountsTyped, fieldSetWithEdit } from './internal/field-set-wire';
-import { type AssemblyContext, ProposalsAssembler, rightsOf } from './proposals.assembler.service';
+import { rightsOf } from './internal/proposal-rights';
+import { type AssemblyContext, ProposalsAssembler } from './proposals.assembler.service';
 import { ProposalsEnergyService } from './proposals.energy.service';
 import { ProposalsReadRepository } from './proposals.read.repository';
 import {
@@ -172,7 +173,10 @@ export class ProposalsService {
     if (facts === null) throw new NotFoundException('No such proposal.');
     const site = facts.deal.deal.area;
     const filled = site === null ? null : await this.energy.yieldFor(context.pack, site);
-    if (filled === null) {
+    const { design, fieldSet } = facts.proposal;
+    // The design's own months need no estimate of the place: *Reset* goes back to them.
+    const designed = designMonthsAt(design, fieldSet.system.capacityKw) !== null;
+    if (filled === null && !(designed && body.mode === 'reset')) {
       throw new ContractException(
         'DOMAIN_RULE_VIOLATION',
         site === null
@@ -263,10 +267,7 @@ export class ProposalsService {
     return {
       money: { currencyCode: formats.currency, minorUnitDigits: formats.minorUnitDigits },
       formats,
-      figuresOf: (fields, deal) => {
-        const { money } = this.assembler.document(context, fields, deal, nobody);
-        return { payable: money?.payable ?? null, discount: money?.discount ?? null };
-      },
+      figuresOf: (stands, deal) => this.assembler.figures(context, stands, deal),
     };
   }
 }

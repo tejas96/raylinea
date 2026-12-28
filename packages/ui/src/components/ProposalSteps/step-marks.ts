@@ -12,6 +12,14 @@ const FIELD_AT: Readonly<Record<string, string>> = {
 /** Fields a step's own part marks at the field itself: step 10's address and State. */
 const MARKED_BY_THE_STEP: readonly string[] = ['deal.siteAddress', 'deal.area'];
 
+/** Whether the step draws the field in view: with a design, the size is behind its row. */
+function holds(controls: readonly StepControl[], trail: readonly string[] = []): boolean {
+  const [key, ...rest] = trail;
+  const here = controls.find((control) => control.key === key);
+  if (here === undefined) return false;
+  return rest.length === 0 || ('items' in here && holds(here.items, rest));
+}
+
 function marked(control: StepControl, trail: string, at: ReadonlyMap<string, FieldMark>) {
   const here = trail === '' ? control.key : `${trail}/${control.key}`;
   const mark = at.get(here);
@@ -36,7 +44,7 @@ export function markedControls(controls: readonly StepControl[], marks: FieldMar
     const place = FIELD_AT[path];
     if (place !== undefined) at.set(place, mark);
   }
-  const drawn = Object.keys(marks).filter((path) => FIELD_AT[path] !== undefined);
+  const drawn = Object.keys(marks).filter((path) => holds(controls, FIELD_AT[path]?.split('/')));
   return [...markNotes(marks, drawn), ...controls.map((control) => marked(control, '', at))];
 }
 

@@ -17,6 +17,7 @@ import { studioObjectsCopiesWords } from './studio-objects-copies';
 import { studioObjectsListWords } from './studio-objects-list';
 import { studioPanelsWords } from './studio-panels';
 import { studioPictureWords } from './studio-picture';
+import { studioProposalWords } from './studio-proposal';
 import { studioResultWords } from './studio-result';
 import { studioRoadWords } from './studio-road';
 import { studioRoofWords } from './studio-roof';
@@ -252,9 +253,10 @@ export function studioCanvasWords(t: T) {
     weather: studioWeatherWords(t),
     /** The Wiring step's own words. */
     wiring: studioWiringWords(t),
-    /** The Result step's own words, its BOM's and its signs'. */
+    /** The Result step's own words, its BOM's, its signs' and its proposal's. */
     result: studioResultWords(t),
     approval: studioApprovalWords(t),
+    proposal: studioProposalWords(t),
     bom: studioBomWords(t, steel),
     noScene: t(CANVAS.noScene),
   };

@@ -46,7 +46,7 @@ const NEW_PERFORMANCE: PerformanceFields = {
  * design and a new proposal for its lead start from the same year.
  */
 export function newDraftYearlyKwhPerKwp(perKwp: MonthlyFigures): number {
-  return yearlyKwh(systemMonthlyKwh({ ...NEW_PERFORMANCE, yieldPerKwp: perKwp }, 1) ?? []);
+  return yearlyKwh(systemMonthlyKwh({ ...NEW_PERFORMANCE, yieldPerKwp: perKwp }, 1, null) ?? []);
 }
 
 export interface TemplateFillInput {

@@ -23,6 +23,7 @@ import {
   taxBreakdown,
 } from '../tax/breakdown';
 import { placeOfArea } from '../tax/registration';
+import { claimedKwOf } from './design-parts';
 import type {
   DiscountFields,
   ProposalCompanyFacts,
@@ -45,7 +46,7 @@ import type { ProposalMoneyLineKey } from './money-lines';
 export interface ProposalMoneyInput {
   readonly scheme: MoneyScheme;
   readonly subsidy: SubsidyPack;
-  readonly fields: Pick<ProposalFieldSet, 'system' | 'payment'>;
+  readonly fields: Pick<ProposalFieldSet, 'system' | 'payment' | 'components'>;
   readonly deal: Pick<ProposalDealFacts, 'segment' | 'area'>;
   readonly company: Pick<ProposalCompanyFacts, 'taxRegistered' | 'supplierPlace'>;
   /** What each line of the equation is called — the caller's words, in the reader's language. */
@@ -166,16 +167,17 @@ function incentiveOf(input: ProposalMoneyInput): {
   readonly incentive: ProposalIncentive | null;
 } {
   const { subsidy, deal, fields } = input;
-  const { capacityKw, systemType, incentiveClaimed } = fields.system;
+  const { systemType, incentiveClaimed } = fields.system;
+  const capacityKwp = claimedKwOf(fields);
   const offered =
     subsidy.offered &&
     deal.segment !== null &&
     isIncentiveOffered(subsidy, { segment: deal.segment, systemType });
   if (!offered || !subsidy.offered || deal.segment === null) return { offered, incentive: null };
-  if (!incentiveClaimed || capacityKw === null) return { offered, incentive: null };
+  if (!incentiveClaimed || capacityKwp === null) return { offered, incentive: null };
   const amount = subsidyAmount(subsidy, {
     segment: deal.segment,
-    capacityKwp: capacityKw,
+    capacityKwp,
     region: deal.area?.area ?? null,
   });
   return { offered, incentive: { scheme: subsidy.scheme, amount, paidTo: subsidy.paidTo } };

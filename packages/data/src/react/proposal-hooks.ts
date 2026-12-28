@@ -7,6 +7,7 @@
 export * from './customer-page-hooks';
 export * from './proposal-builder-hooks';
 export type { MovedTo, ProposalActFailure } from './proposal-cache';
+export { useProposalFilled } from './proposal-cache';
 export * from './proposal-defaults-hooks';
 export type {
   DraftChange,

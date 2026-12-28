@@ -14,13 +14,11 @@ import { SignRefusedError } from '../studio/design-sign-repository';
 import { useAction } from './action';
 import type { SignSending, SignsUnread, SignTrouble } from './approval-view';
 import { useRepositories } from './context';
+import { UnsavedError } from './design-counted-now';
 import { missingOf, readFailureOf } from './read';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue, StudioSaveState } from './studio-save-queue';
 import { useTenantId } from './use-tenant-id';
-
-/** What is drawn could not be saved, and a sign is of a design that is. */
-export class UnsavedError extends Error {}
 
 const isRefusal = (text: string): text is DesignSignRefusal =>
   (DESIGN_SIGN_REFUSALS as readonly string[]).includes(text);

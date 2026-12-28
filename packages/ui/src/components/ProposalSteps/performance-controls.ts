@@ -44,22 +44,25 @@ export function performanceControls(
   const { words } = view;
   const limits = PROPOSAL_LIMITS.efficiencyPercent;
   return present([
-    savedNumber(
-      'efficiency',
-      {
-        steppers: false,
-        words: shared.number,
-        label: words.efficiency,
-        value: view.efficiencyPercent,
-        min: limits.min,
-        max: limits.max,
-        precision: 0,
-        unit: PERCENT,
-        hint: words.efficiencyHelper,
-        onCommit: view.onEfficiency,
-      },
-      view.saves?.efficiency,
-    ),
+    /* A design took its own losses: an efficiency over them would take them twice. */
+    view.fill === 'design'
+      ? null
+      : savedNumber(
+          'efficiency',
+          {
+            steppers: false,
+            words: shared.number,
+            label: words.efficiency,
+            value: view.efficiencyPercent,
+            min: limits.min,
+            max: limits.max,
+            precision: 0,
+            unit: PERCENT,
+            hint: words.efficiencyHelper,
+            onCommit: view.onEfficiency,
+          },
+          view.saves?.efficiency,
+        ),
     view.monthlyKwh === null
       ? null
       : {

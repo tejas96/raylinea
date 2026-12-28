@@ -24,6 +24,7 @@ import {
 } from './proposal-builder-sheets';
 import { stepModelOf } from './proposal-builder-steps';
 import type { MovedTo } from './proposal-cache';
+import { designCounts } from './proposal-design-card';
 import type { PartLabels } from './proposal-part-offers';
 import { useBuilderBank } from './use-builder-bank';
 import { type BuilderCheck, type BuilderReady, useBuilderCheck } from './use-builder-check';
@@ -45,6 +46,8 @@ export interface BuilderIntents {
   readonly toLead: (leadId: string) => void;
   /** *See it and share*: the proposal's own screen. */
   readonly toProposal: (proposalId: string) => void;
+  /** *Open the design*: the Result step of the design the proposal stands on. */
+  readonly toDesign: (designId: string) => void;
 }
 
 export interface BuilderScreenOptions {
@@ -177,6 +180,7 @@ export function useProposalBuilderScreen(
           batteryTaxPercent: market.batteryTaxPercent,
           flipped: flips.flipped,
           acts: {
+            openDesign: intents.toDesign,
             pickCategory: (category) => {
               intents.toStep('components');
               parts.open(category);
@@ -280,7 +284,8 @@ function pageFactsOf(
 
 /**
  * Step 4 fills itself the first time it opens with a place and a size — and Quick mode,
- * which never shows steps 4 and 5, fills them the moment both exist.
+ * which never shows steps 4 and 5, fills them the moment both exist. A design's months need no
+ * fill; at another size than its own the place's are asked for at once, on whichever step it was typed.
  */
 function fillsNow(
   frame: BuilderFrame | null,
@@ -288,7 +293,9 @@ function fillsNow(
   energyState: StepContext['acts']['energyState'],
 ): boolean {
   if (frame === null || ctx === null) return false;
-  const wanted = frame.current === 'performance' || frame.quick;
+  if (designCounts(ctx.detail, ctx.fields)) return false;
+  const wanted =
+    frame.current === 'performance' || frame.quick || (ctx.detail.design ?? null) !== null;
   return (
     wanted &&
     ctx.fields.performance.source === null &&

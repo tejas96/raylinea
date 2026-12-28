@@ -7,7 +7,7 @@ import type { InputProps } from '../Input/Input.types';
 import type { NumberFieldProps } from '../NumberField/NumberField.types';
 import type { SegmentedControlProps } from '../SegmentedControl/SegmentedControl.types';
 import type { SwitchProps } from '../Switch/Switch.types';
-import type { FieldSave, StepNotice } from './ProposalSteps.shared.types';
+import type { DesignCardView, FieldSave, StepNotice, StepSaid } from './ProposalSteps.shared.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
 
 /** A worded act set in a step's own flow — *Add a step*, *Reset*. */
@@ -101,6 +101,12 @@ export type StepControl =
     }
   | { readonly kind: 'acts'; readonly key: string; readonly acts: readonly LinkActProps[] }
   | {
+      readonly kind: 'design';
+      readonly key: string;
+      readonly card: Pick<DesignCardView, 'title' | 'changed' | 'open' | 'rows'>;
+    }
+  | { readonly kind: 'said'; readonly key: string; readonly said: StepSaid }
+  | {
       /** One field with what belongs to it: its label and tag above, its chips and save line under. */
       readonly kind: 'group';
       readonly key: string;
@@ -141,6 +147,10 @@ export const savedNumber = (
     { kind: 'save', key: 'save', save },
   ],
 });
+
+/** A line of a design under one of its fields, where it has one to say. */
+export const saidUnder = (key: string, said: StepSaid | null | undefined): StepControl | null =>
+  said === null || said === undefined ? null : { kind: 'said', key, said };
 
 /** The controls that are there: a step leaves out what its view does not carry. */
 export const present = (controls: readonly (StepControl | null)[]): StepControl[] =>

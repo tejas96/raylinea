@@ -1,5 +1,6 @@
 import type { ComposedMessage, TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
+import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { AfterSummaryRow } from '../ProposalAfterParts/ProposalAfterParts.types';
 
 /** The sheet's words — the share sheet's, the thank-you's or the crew message's, by shape. */
@@ -25,11 +26,12 @@ export interface MessageSheetWords {
   readonly retry: TranslatedText;
 }
 
-/** A warning above the message — the first send with no tax number. */
+/** A warning above the message — the first send with no tax number, a design that changed since. */
 export interface MessageSheetNotice {
+  readonly glyph: ShellGlyphName;
   readonly title: TranslatedText;
   readonly line: TranslatedText;
-  /** *Add it*: only for who may write the company's facts. */
+  /** The way to put it right, for who may. */
   readonly act?: { readonly label: TranslatedText; readonly onPress: () => void };
 }
 
@@ -48,7 +50,7 @@ export interface MessageSheetProps {
   readonly onClose: () => void;
   readonly words: MessageSheetWords;
   readonly message: Exclude<Read<ComposedMessage>, { readonly kind: 'empty' }>;
-  readonly notice?: MessageSheetNotice | null;
+  readonly notices?: readonly MessageSheetNotice[];
   /** Facts drawn above the message — the installation day's four. */
   readonly facts?: readonly AfterSummaryRow[];
   readonly pending: MessageSheetAct | null;

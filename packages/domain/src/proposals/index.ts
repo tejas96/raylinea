@@ -24,7 +24,25 @@ export {
   SAVED_PART_KINDS,
   type SavedPartKind,
 } from './component-category';
-export { PROPOSAL_BASIS_WITHOUT_DESIGN, PROPOSAL_ENGINES } from './computation';
+export { PROPOSAL_ENGINES } from './computation';
+export type { DesignCardShown, DesignPartShown, DesignPriceShown } from './design-card';
+export {
+  DESIGN_PRICE_WAITS,
+  type DesignBattery,
+  type DesignBehind,
+  type DesignMonths,
+  type DesignPrice,
+  designMonthsAt,
+  hasBatteryApart,
+  isDesignPart,
+  type PrintedDesign,
+  type ProposalDesign,
+  type ProposalExtra,
+  partsWithoutDesign,
+  proposalBasisOf,
+  statedBattery,
+  type WaitingDesignPrice,
+} from './design-facts';
 export {
   type ProposalSheet,
   proposalSheetsOf,
@@ -81,11 +99,17 @@ export type {
 } from './money';
 export { PROPOSAL_MONEY_LINES, type ProposalMoneyLineKey } from './money-lines';
 export {
+  brandsPicked,
   type CoverLineFacts,
   coverLineFacts,
   type IncludedLine,
   includedInPrice,
   namesAlternatives,
+  namesSeveralTogether,
+  panelCountOf,
+  readsAsAlternatives,
+  sectionCountOf,
+  takesOneMoreBrand,
   timelineDays,
 } from './narrative';
 export type { ProposalEmi, ProposalSavings, SavingsInput } from './projections';
@@ -137,8 +161,12 @@ export {
   sectionOfPage,
   stepNumberOf,
 } from './steps';
-export type { FieldSetEnvelope, VersionSnapshotEnvelope } from './stored-envelope';
-export { needsBattery, SYSTEM_TYPES, type SystemType } from './system-type';
+export type {
+  FieldSetEnvelope,
+  ProposalDesignEnvelope,
+  VersionSnapshotEnvelope,
+} from './stored-envelope';
+export { lacksBattery, needsBattery, SYSTEM_TYPES, type SystemType } from './system-type';
 export type { TemplateFillInput } from './template-fill';
 export { termsChars, termsEstimate, termsFitTheirPages, termsPagesOf } from './terms-pages';
 export {

@@ -21,9 +21,8 @@ import {
   unauthenticatedEnvelope,
 } from '../error';
 import { designParamsSchema } from './design';
-import { designCountSchema } from './design-version';
+import { designLookedAt } from './design-version';
 import { studioDocumentSchema } from './document';
-import { siteSeenSchema } from './site';
 
 const c = initContract();
 
@@ -76,12 +75,9 @@ export const designSignSaidSchema = z.object({
 });
 export type DesignSignSaid = z.infer<typeof designSignSaidSchema>;
 
-/** The design that the person looked at, its save and its site, and what it counts: a sign keeps that version of it. */
+/** A sign keeps the version of the design that the person looked at. */
 const lookedAt = {
-  version: z.number().int().positive(),
-  /** A supply or a place changed meanwhile makes no new save: it is told apart by itself. */
-  site: siteSeenSchema,
-  counted: designCountSchema,
+  ...designLookedAt,
   /** The newest line of this sign on the person's screen: a design sent back meanwhile is not signed unseen. */
   seen: uuidSchema.nullable(),
 };

@@ -86,6 +86,10 @@ export interface ProposalPagesWords {
   };
   /** The system page's lead — its size, type and panel count, and how two brands read. */
   readonly systemLead?: TranslatedText;
+  /** Under the system of a design: who looks at it before it is built. */
+  readonly engineerChecks?: TranslatedText;
+  /** The foot's `Made with`, the logo's place in it as a `FIGURE_SLOT`. */
+  readonly madeWith: TranslatedText;
   /** The timeline page's lead — how long the work takes. */
   readonly timelineLead?: TranslatedText;
   /** `Included in this price`, and its lines — each a fact of this version. */

@@ -3,6 +3,7 @@ import {
   type InputPins,
   PROPOSAL_ANSWERS,
   PROPOSAL_STATUSES,
+  type ProposalDesignEnvelope,
   SAVED_PART_KINDS,
   SHARE_CHANNELS,
   VERSION_TRIGGERS,
@@ -26,6 +27,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
+import { designVersion } from './design-version';
 import { userAccount } from './identity';
 import { lead } from './lead';
 import { tenant } from './tenant';
@@ -61,7 +63,8 @@ const person = (name: string) => uuid(name).references(() => userAccount.id);
  * job (`lead.last_activity_at`'s rule). `counted_at` is when it used one of the plan's proposals: at
  * its first Generate, never at draft creation.
  *
- * A lead holds one draft that was never generated. Starting carries its retry key.
+ * A lead holds one draft that was never generated. Starting carries its retry key; a design's *Make proposal*
+ * finds that one draft instead.
  * Tenant-scoped, all four always: SELECT, INSERT, UPDATE for `app_user`, and DELETE for
  * a draft nobody was ever shown — discarded before its first Generate.
  */
@@ -87,6 +90,10 @@ export const proposal = pgTable(
     openedAt: instant('opened_at'),
     answer: proposalAnswer('answer'),
     answeredAt: instant('answered_at'),
+    /** The version of the design it stands on, and what it took from it; both `null` for none. */
+    designVersionId: uuid('design_version_id').references(() => designVersion.id),
+    /** Read through `proposalDesignOf`, written through `proposalDesignEnvelopeOf`. */
+    design: jsonb('design').$type<ProposalDesignEnvelope>(),
     duplicatedFrom: uuid('duplicated_from').references((): AnyPgColumn => proposal.id),
     countedAt: instant('counted_at'),
     createdAt: instant('created_at').notNull(),
@@ -97,6 +104,10 @@ export const proposal = pgTable(
   },
   (table) => [
     index('proposal_tenant_lead_idx').on(table.tenantId, table.leadId),
+    /** The proposal of a design, and the designs that have none yet. */
+    index('proposal_tenant_design_version_idx')
+      .on(table.tenantId, table.designVersionId)
+      .where(sql`${table.designVersionId} is not null`),
     /** The list, newest change first, and each filter chip's count. */
     index('proposal_tenant_status_idx').on(table.tenantId, table.status, table.updatedAt.desc()),
     /** *Same as {customer}*: the person's own recent proposals. */
@@ -114,6 +125,10 @@ export const proposal = pgTable(
     uniqueIndex('proposal_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
+    check(
+      'proposal_design_is_whole',
+      sql`(${table.designVersionId} is null) = (${table.design} is null) and (${table.design} is null or jsonb_typeof(${table.design}) = 'object')`,
+    ),
     check('proposal_revision_counts', sql`${table.revision} >= 0`),
     check('proposal_number_counts', sql`${table.number} >= 1`),
     // A number and a version arrive together, at the first Generate.

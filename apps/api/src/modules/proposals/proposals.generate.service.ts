@@ -15,7 +15,8 @@ import { EntitlementBlockedException } from '../../common/errors/entitlement-blo
 import { BillingUsageService } from '../billing/billing.public';
 import type { LeadReader } from '../crm/crm.public';
 import { verdictWire } from './internal/document-wire';
-import { ProposalsAssembler, rightsOf } from './proposals.assembler.service';
+import { rightsOf } from './internal/proposal-rights';
+import { ProposalsAssembler } from './proposals.assembler.service';
 import { ProposalsGenerateRepository } from './proposals.generate.repository';
 import { ProposalsReadRepository } from './proposals.read.repository';
 import { conflictOf, ProposalsService, refusedAct } from './proposals.service';
@@ -85,10 +86,11 @@ export class ProposalsGenerateService {
         formats,
         allowance: await this.usage.proposalAllowance(tenantId, act.now),
         pins: pinsOf(context.pack),
-        freeze: (fields, deal, by) => {
+        freeze: (stands, deal, by) => {
           // `null` freshness: a version's figures are a record, never recomputed.
-          const document = this.assembler.document(context, fields, deal.deal, by, null);
-          return { document, verdict: this.assembler.verdict(context, document, seesCost) };
+          const document = this.assembler.document(context, stands, deal.deal, by, null);
+          const verdict = this.assembler.verdict(context, document, stands.design, seesCost);
+          return { document, verdict };
         },
       },
     );

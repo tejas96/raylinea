@@ -24,6 +24,7 @@ import type { RichTextValue } from '../RichText/RichText.types';
 import type {
   BankField,
   CoverChoice,
+  DesignCardView,
   FieldSaves,
   StepFact,
   StepNotice,
@@ -94,6 +95,8 @@ export type SystemField =
 export interface SystemStepView {
   readonly step: 'system';
   readonly words: SystemStepWords;
+  /** Absent for a proposal of a size and a place alone. */
+  readonly design?: DesignCardView;
   /** The price block the customer reads; the phone opens the step with it, in the hero. */
   readonly price: Omit<ProposalPriceBlockProps, 'mode'> | null;
   readonly capacityKw: number | null;
@@ -141,9 +144,11 @@ export interface PerformanceStepView {
   readonly words: PerformanceStepWords;
   /** The generation block; `null` until the step holds figures. */
   readonly generation: Omit<ProposalGenerationBlockProps, 'mode'> | null;
-  /** How the figures came: the source of record, the built-in estimate, or not filled yet. */
-  readonly fill: 'source' | 'built_in' | 'none' | 'filling';
-  /** Restores the source's figures after an edit, or asks the source again when it was down. */
+  /** How the figures came: the source of record, the built-in estimate, the design, or not filled yet. */
+  readonly fill: 'source' | 'built_in' | 'none' | 'filling' | 'design';
+  /** A person typed a month of their own. */
+  readonly edited: boolean;
+  /** Puts back the design's or the source's figures after an edit, or asks the source again when it was down. */
   readonly onRefill: () => void;
   /** The size changed since the person typed their own month figures. */
   readonly capacityChanged?: StepNotice;

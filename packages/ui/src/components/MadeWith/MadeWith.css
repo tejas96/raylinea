@@ -1,0 +1,9 @@
+/* MadeWith — the line at the foot of what the customer reads: small words, and the logo as they put it. */
+
+.hg-made-with {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: nowrap;
+}

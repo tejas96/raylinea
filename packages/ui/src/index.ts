@@ -124,6 +124,7 @@ export * from './components/ListRow';
 export * from './components/ListTop';
 export * from './components/LoadingBars';
 export * from './components/LottieMoment';
+export * from './components/MadeWith';
 export * from './components/MapSurface';
 export * from './components/MarketProvider';
 export { useFormat } from './components/MarketProvider';

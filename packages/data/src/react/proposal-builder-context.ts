@@ -35,6 +35,8 @@ export interface StepContext {
 
 /** What a step opens or asks for outside its own fields. */
 export interface StepActs {
+  /** The design the proposal stands on, on its own page. */
+  readonly openDesign: (designId: string) => void;
   readonly pickCategory: (category: ComponentCategory) => void;
   readonly editPhase: (index: number) => void;
   readonly addPhase: () => void;

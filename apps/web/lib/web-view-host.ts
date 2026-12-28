@@ -1,5 +1,6 @@
 'use client';
 import {
+  type ProposalPageOpen,
   readSiteMapMessage,
   WEB_VIEW_BRIDGE_VERSION,
   type WebViewAsk,
@@ -10,6 +11,7 @@ import {
   webViewInsetsSchema,
   webViewLeaveAskSchema,
   webViewLendSchema,
+  webViewProposalsSchema,
   webViewStepSchema,
 } from '@raylinea/contracts';
 import type { BorrowedToken } from '@raylinea/data';
@@ -123,6 +125,25 @@ export function filesFromPhone(onFiles: () => void): () => void {
   });
   ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'files-needed' });
   return stop;
+}
+
+/** Whether this phone app opens a proposal in its own screens: it says so once it is asked, an old one never. */
+let phoneOpensProposals = false;
+export const proposalsInPhone = (): boolean => phoneOpensProposals;
+
+/** Asks for it; `onProposals` as the answer comes. Returns the way to stop listening. */
+export function proposalsFromPhone(onProposals: () => void): () => void {
+  const stop = hear(webViewProposalsSchema, () => {
+    phoneOpensProposals = true;
+    onProposals();
+  });
+  ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'proposals-needed' });
+  return stop;
+}
+
+/** The person goes on with the design's proposal: the phone opens its own page of it. */
+export function proposalToPhone(proposalId: string, page: ProposalPageOpen): void {
+  ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'proposal', proposalId, page });
 }
 
 /**

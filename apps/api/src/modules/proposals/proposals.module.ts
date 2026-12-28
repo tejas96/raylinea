@@ -8,9 +8,12 @@ import { MemoryEnergySource } from './internal/energy-source.memory';
 import { PvgisEnergySource } from './internal/energy-source.pvgis';
 import { ProposalsAssembler } from './proposals.assembler.service';
 import { ProposalsController } from './proposals.controller';
+import { ProposalDesignsRegistry } from './proposals.designs.registry';
 import { EnergyEstimateAdminRepository } from './proposals.energy.admin.repository';
 import { EnergyEstimateReferenceRepository } from './proposals.energy.reference.repository';
 import { ProposalsEnergyService } from './proposals.energy.service';
+import { ProposalsFromDesignRepository } from './proposals.from-design.repository';
+import { ProposalsFromDesignService } from './proposals.from-design.service';
 import { ProposalsGenerateRepository } from './proposals.generate.repository';
 import { ProposalsGenerateService } from './proposals.generate.service';
 import { ProposalLinksRegistry } from './proposals.links.repository';
@@ -53,9 +56,12 @@ const energySourceProvider: Provider = {
     EnergyEstimateReferenceRepository,
     PlaneYieldAdminRepository,
     PlaneYieldReferenceRepository,
+    ProposalDesignsRegistry,
     ProposalLinksRegistry,
     ProposalsAssembler,
     ProposalsEnergyService,
+    ProposalsFromDesignRepository,
+    ProposalsFromDesignService,
     ProposalsGenerateRepository,
     ProposalsGenerateService,
     ProposalsListRepository,
@@ -72,8 +78,10 @@ const energySourceProvider: Provider = {
     ProposalsVersionsService,
   ],
   exports: [
+    ProposalDesignsRegistry,
     ProposalLinksRegistry,
     ProposalsEnergyService,
+    ProposalsFromDesignService,
     ProposalsPrintService,
     ProposalsVersionsService,
   ],

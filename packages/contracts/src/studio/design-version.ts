@@ -4,13 +4,13 @@ import { uuidSchema } from '../common';
 import { bomLineNameSchema } from './bom';
 import { bomQuantitySchema } from './bom-rates';
 import { storedName } from './roof';
-import { studioSiteSchema } from './site';
+import { siteSeenSchema, studioSiteSchema } from './site';
 import { designMountSchema } from './vocabulary';
 import { siteWeatherSchema } from './weather';
 
 /*
- * A design as it was when a paper of it was made, or when it was signed or sent back. The device sends what it counted, as its screen shows it; the
- * server takes the drawing and the site from its own rows, and keeps them together. It is never changed, so
+ * A design as it was when a paper or a proposal of it was made, or when it was signed or sent back. The device
+ * sends what it counted, as its screen shows it; the server takes the drawing and the site from its own rows, and keeps them together. It is never changed, so
  * every shape here is read for good: a field added later is optional, and no limit is lowered later.
  */
 
@@ -52,6 +52,14 @@ export const designCountSchema = z.object({
     .max(BOM_COST_LINES_MAX),
 });
 export type DesignCount = z.infer<typeof designCountSchema>;
+
+/** The design that a person looked at as they pressed: its save and its site, and what it counts. */
+export const designLookedAt = {
+  version: z.number().int().positive(),
+  /** A supply or a place changed meanwhile makes no new save: it is told apart by itself. */
+  site: siteSeenSchema,
+  counted: designCountSchema,
+};
 
 /** The number of the shape below: a version of an older one is not used again for a new paper. */
 export const DESIGN_VERSION_SHAPE = 1;

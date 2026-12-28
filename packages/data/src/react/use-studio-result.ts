@@ -26,6 +26,7 @@ import { useBomItems } from './use-bom-items';
 import { useBomMoney } from './use-bom-money';
 import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
+import { useDesignProposal } from './use-design-proposal';
 import type { PanelSuns } from './use-panel-suns';
 import type { ResultWindow } from './use-result-window';
 import { useSession } from './use-session';
@@ -83,6 +84,8 @@ const windowOver = (
   },
 });
 
+const leadOf = (opened: DesignDetail | null) => opened?.subject.leadId ?? null;
+
 /**
  * The Result step as the studio holds it: the size of the design, the BOM counted from what the steps
  * before worked out, what a person changes of it, the two signs, and what the customer sees.
@@ -117,6 +120,7 @@ export function useStudioResult(
       Approval,
       'queue' | 'saving' | 'facts' | 'scene' | 'rows' | 'objects' | 'drawn' | 'engineer' | 'toThing'
     > &
+    Pick<Parameters<typeof useDesignProposal>[0], 'queue'> &
     Pick<Parameters<typeof useBomChanges>[0], 'history' | 'latest' | 'editable'> &
     Parameters<typeof panelsCommitOf>[0] & { readonly formats: FormatPack },
 ): ResultScreen {
@@ -215,23 +219,30 @@ export function useStudioResult(
     window.to({ tab: 'bom' });
     bom.openIt();
   };
+  const countedOn = {
+    ...{ count: () => (coming ? null : countNow()), site: siteNow },
+    yearComing: () => yearComing,
+  };
   const approval = useApproval({
     ...input,
     ...{ window, has, here, looked: stands === 'open' },
     ...{ steel: structure, wiring: input.signs },
     write: input.system,
     timeZone: formats.timeZone,
-    now: {
-      ...{ count: () => (coming ? null : countNow()), site: siteNow },
-      yearComing: () => yearComing,
-    },
+    now: countedOn,
     toStep: (next) => void input.toStep(next),
     print: () => {
       openBom();
       bom.moves.startPrint();
     },
   });
-  const footOpen = stands !== null || list !== null || approval.screen.shown !== null;
+  const proposal = useDesignProposal({
+    ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
+    ...{ saving: input.saving, queue: input.queue, latest: input.latest, rates: rates.queue },
+    ...{ now: countedOn, readAgain: input.readAgain },
+  });
+  const footOpen =
+    stands !== null || list !== null || approval.screen.shown !== null || proposal.asks !== null;
   const saving = worstSaving([rates.saving, own.saving]);
   const moves = useStableMoves<ResultScreen['moves']>({
     ...{ openBom, closeBom: closeWindow, letGo: rates.letGo },
@@ -248,6 +259,7 @@ export function useStudioResult(
     leave: closeWindow,
     back: () => {
       if (stands !== null) customer.close();
+      else if (proposal.asks !== null) proposal.moves.close();
       else if (!approval.back() && !paper.back() && !bom.back()) closeWindow();
       return footOpen;
     },
@@ -255,6 +267,7 @@ export function useStudioResult(
   return useSameFields<ResultScreen>({
     ...{ here, size, noMeter: noMeterOf(wiring), note: firstNote, list },
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
+    proposal,
     unsent: rates.waits || saving !== 'saved',
   });
 }

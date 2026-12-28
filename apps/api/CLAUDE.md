@@ -49,9 +49,10 @@ curl localhost:8084/health                               # liveness · /health/r
   reaches structured fields only.
 - **A create route** takes `createHeadersSchema` (`@raylinea/contracts`) and resolves its retry
   through `creationKeyOf` (`common/creation-key.ts`), so the same idempotency key returns the first
-  answer. Two kinds of row take no key: one that is unique by its own content (`design_paper`), where
-  the same content returns the first row; and a line of a log whose newest line decides (`design_sign`,
-  `design_sign_ask`), where the body names the newest line the person saw.
+  answer. Three kinds of row take no key: one that is unique by its own content (`design_paper`), where
+  the same content returns the first row; a line of a log whose newest line decides (`design_sign`,
+  `design_sign_ask`), where the body names the newest line the person saw; and one that its parent holds
+  once (the open draft of a lead, made from a design), found again under the parent's lock.
 - **An audited `PUT` or `PATCH` sent again with what is stored** writes, records and moves nothing.
 - **Start workflows through `TemporalGateway`** with the contract from
   `@raylinea/contracts/workflows`. The durable handoff is an outbox row in the SAME transaction:

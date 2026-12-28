@@ -16,7 +16,11 @@ const LOOK: Readonly<
   signed: { glyph: 'shield-check', tone: 'success' },
 };
 
-function lineOf(said: Read, { line, unread }: StudioCanvasWords['approval']): string {
+function lineOf(
+  said: Read,
+  { line, unread }: StudioCanvasWords['approval'],
+  maySend: boolean,
+): string {
   switch (said.kind) {
     case 'unread':
       return unread;
@@ -25,7 +29,7 @@ function lineOf(said: Read, { line, unread }: StudioCanvasWords['approval']): st
     case 'outdated':
       return line.old(said.sign, said.version, said.changes);
     case 'unsigned':
-      return line.unsigned(said.signed, said.left);
+      return line.unsigned(said.signed, said.left, maySend);
     case 'signed':
       return line.signed(said.signs, said.version);
   }
@@ -35,10 +39,13 @@ function lineOf(said: Read, { line, unread }: StudioCanvasWords['approval']): st
 export function ResultSignsLine({
   said,
   words: { approval },
+  maySend,
   onOpen,
 }: {
   said: SignsSaid;
   words: StudioCanvasWords;
+  /** The person may send a proposal, which no sign holds up. */
+  maySend: boolean;
   onOpen: () => void;
 }) {
   if (said.kind === 'coming') {
@@ -54,7 +61,7 @@ export function ResultSignsLine({
     <span className="hg-result-note" data-tone={tone}>
       <Pressable className="hg-result-note-go" onPress={onOpen}>
         <ShellGlyph name={glyph} size="md" tone="current" />
-        <span className="hg-result-note-said">{lineOf(said, approval)}</span>
+        <span className="hg-result-note-said">{lineOf(said, approval, maySend)}</span>
         <ShellGlyph name="chevron-right" size="sm" tone="current" />
       </Pressable>
     </span>

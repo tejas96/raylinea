@@ -1,10 +1,11 @@
-/** The design studio's view models (block 9): one per screen pair, the web's and the phone's alike. */
+/** The design studio's view models: one per screen pair, the web's and the phone's alike. */
 
 export type * from './approval-view';
 export type * from './bom-money-view';
 export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
+export type * from './design-proposal-view';
 export type {
   LidarCut,
   LidarCuts,

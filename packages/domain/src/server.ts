@@ -59,6 +59,25 @@ export { builtInMonthlyYield } from './proposals/built-in-yield';
 export { IN_BUILT_IN_YIELD } from './proposals/built-in-yield-in';
 export { builtInYieldTableOf } from './proposals/built-in-yield-tables';
 export { generateVerdict } from './proposals/checklist';
+export { designCostOf } from './proposals/design-facts';
+export {
+  type DesignFill,
+  type DesignTaken,
+  designTaken,
+  filledFromDesign,
+  knownPriceFor,
+  type PartTaken,
+  replacesAnything,
+  type Stands,
+  type TypedStays,
+  typedStays,
+} from './proposals/design-fill';
+export {
+  type DesignLineCost,
+  type DesignPriceNow,
+  designMoneyOf,
+} from './proposals/design-money';
+export { designPartsOf, type PartItem } from './proposals/design-parts';
 export { pipelineForecast } from './proposals/forecast';
 export { unitsOfHomeBill } from './proposals/home-bill';
 export { proposalMoney, tranchesTotal } from './proposals/money';
@@ -67,6 +86,8 @@ export { proposalEmi, proposalSavings, unitsOfBill } from './proposals/projectio
 export {
   fieldSetEnvelopeOf,
   fieldSetOf,
+  proposalDesignEnvelopeOf,
+  proposalDesignOf,
   versionSnapshotEnvelopeOf,
   versionSnapshotOf,
 } from './proposals/stored-envelope';

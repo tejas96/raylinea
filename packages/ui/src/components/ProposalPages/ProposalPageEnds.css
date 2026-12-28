@@ -1,0 +1,67 @@
+/* What the price includes: each line a fact of this version, ticked. */
+.hg-pp-included ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  font-size: var(--doc-fs);
+}
+.hg-pp-included li {
+  position: relative;
+  padding-inline-start: 26px;
+}
+.hg-pp-included li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--rf-xl);
+  background: var(--success-bg);
+}
+.hg-pp-included li::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 7px;
+  width: 6px;
+  height: 3.5px;
+  border-inline-start: 1.8px solid var(--success-text);
+  border-bottom: 1.8px solid var(--success-text);
+  transform: rotate(-45deg);
+}
+
+/* What the page ends with: who looks at the design before it is built. */
+.hg-pp-checks {
+  margin: auto 0 12px;
+  font-size: var(--doc-fs-lead);
+  line-height: 1.55;
+}
+
+/* The closing card at the document's foot. */
+.hg-pp-close {
+  flex: none;
+  margin-top: auto;
+  height: 240px;
+  border-radius: var(--r-lg);
+}
+.hg-pp-close-words {
+  margin-top: auto;
+  padding: 70px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hg-pp-close-words b {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--doc-fs-stat);
+  line-height: 40px;
+  letter-spacing: -0.015em;
+}
+.hg-pp-close-words span {
+  font-size: var(--doc-fs);
+}

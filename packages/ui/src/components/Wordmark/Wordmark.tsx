@@ -11,10 +11,11 @@ function Sign({ lineWidth, sunRadius }: { lineWidth: number; sunRadius: number }
 }
 
 /** The Raylinea logo: the sign and the name. */
-export function Wordmark({ size = 22 }: WordmarkProps) {
+export function Wordmark({ size = 22, ground }: WordmarkProps) {
   return (
     <svg
       className="hg-wordmark"
+      data-ground={ground}
       {...logoBox(size)}
       viewBox={LOGO_VIEW_BOX}
       role="img"

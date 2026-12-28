@@ -1,12 +1,14 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import { useLanguageChoice } from '@raylinea/i18n/react';
+import { madeWithLine } from '@raylinea/i18n';
+import { useLanguageChoice, useTranslate } from '@raylinea/i18n/react';
 import { theme } from '@raylinea/theme';
 import {
   Card,
   CardHeader,
   CustomerSurface,
   DoorLanguage,
+  MadeWith,
   TenantHeader,
   TintedBlock,
 } from '@raylinea/ui';
@@ -29,6 +31,7 @@ export function CustomerFrame({
   main,
   side,
   bar,
+  barLine,
   after,
   centred = false,
   pageRef,
@@ -40,6 +43,8 @@ export function CustomerFrame({
   side?: ReactNode;
   /** The phone's floating bar. The desktop's acts sit in `side`. */
   bar?: ReactNode;
+  /** One line over the bar's acts. */
+  barLine?: ReactNode;
   /** What the sheets draw; they leave the page's flow. */
   after?: ReactNode;
   /** The link-off page: one centred column and no second one. */
@@ -54,8 +59,14 @@ export function CustomerFrame({
           <main className="hg-cust-main">{main}</main>
           {side === undefined ? null : <aside className="hg-cust-side">{side}</aside>}
         </div>
+        {company === null ? null : <MadeWithLine />}
       </div>
-      {bar === undefined ? null : <div className="hg-cust-bar">{bar}</div>}
+      {bar === undefined ? null : (
+        <div className="hg-cust-bar">
+          {barLine}
+          <div className="hg-cust-bar-acts">{bar}</div>
+        </div>
+      )}
       {after}
     </div>
   );
@@ -67,6 +78,15 @@ export function CustomerFrame({
     >
       {page}
     </CustomerSurface>
+  );
+}
+
+function MadeWithLine() {
+  const t = useTranslate();
+  return (
+    <p className="hg-cust-made">
+      <MadeWith line={madeWithLine(t)} />
+    </p>
   );
 }
 

@@ -4,7 +4,9 @@ import {
   type IncludedLine,
   includedInPrice,
   namesAlternatives,
+  namesSeveralTogether,
   type ProposalVersionSnapshot,
+  panelCountOf,
   type SystemType,
   shareTextOf,
   timelineDays,
@@ -12,6 +14,8 @@ import {
 import type { Translator } from '../runtime';
 import { BASIS_LINE_WORD } from './document-basis';
 import { energySourceLabel } from './energy-source';
+import { madeWithLine } from './made-with';
+import { ENGINEER_CHECKS } from './proposal-design-said';
 import { type ProposalBlockFacts, proposalBlockWords } from './proposal-document';
 import {
   type ProposalWordsFormat,
@@ -19,7 +23,7 @@ import {
   proposalCoverWords,
   TWO_SENTENCES,
 } from './proposal-document-cover';
-import type { ProposalPartsFacts } from './proposal-parts';
+import { BETWEEN_BRANDS, type ProposalPartsFacts } from './proposal-parts';
 
 /**
  * The words of the proposal document's pages (`packages/ui`'s `ProposalPages`): titles, the cover,
@@ -65,6 +69,7 @@ const LEAD = {
     id: '{size} kW · {type} · {count, plural, one {# panel} other {# panels}}.',
   },
   alternatives: /*i18n*/ { id: 'Where two brands are named, you get one of them.' },
+  alternativesByOr: /*i18n*/ { id: 'Where “{or}” stands between two brands, you get one of them.' },
   timeline: /*i18n*/ { id: 'About {days} working days, once the first part is paid.' },
   bank: /*i18n*/ { id: 'Pay only into this account. We never ask for cash without a receipt.' },
   bankAbsent: /*i18n*/ { id: 'Your sales contact will share payment details with you.' },
@@ -135,14 +140,16 @@ function systemLead(t: T, input: ProposalPageInput): TranslatedText | undefined 
   const { capacityKw, systemType } = fields.system;
   if (capacityKw === null) return undefined;
   const values = { size: input.format.number(capacityKw), type: t(SYSTEM_TYPE_NAME[systemType]) };
-  const panelCount = fields.components.find((line) => line.category === 'panel')?.count ?? null;
+  const panelCount = panelCountOf(fields.components);
   const lead =
     panelCount === null
       ? t(LEAD.system, values)
       : t(LEAD.systemPanels, { ...values, count: panelCount });
-  return namesAlternatives(fields)
-    ? t(TWO_SENTENCES, { first: lead, second: t(LEAD.alternatives) })
-    : lead;
+  if (!namesAlternatives(fields)) return lead;
+  const second = namesSeveralTogether(fields)
+    ? t(LEAD.alternativesByOr, { or: t(BETWEEN_BRANDS.or) })
+    : t(LEAD.alternatives);
+  return t(TWO_SENTENCES, { first: lead, second });
 }
 
 function includedLine(t: T, input: ProposalPageInput, line: IncludedLine): TranslatedText {
@@ -201,6 +208,8 @@ export function proposalPageWords(t: T, input: ProposalPageInput) {
       bank: t(TITLE.bank),
     },
     systemLead: systemLead(t, input),
+    ...(snapshot.design === null ? {} : { engineerChecks: t(ENGINEER_CHECKS) }),
+    madeWith: madeWithLine(t),
     timelineLead: days === null ? undefined : t(LEAD.timeline, { days }),
     included: t(INCLUDED.title),
     includedLines: includedInPrice(snapshot.fields).map((line) => includedLine(t, input, line)),

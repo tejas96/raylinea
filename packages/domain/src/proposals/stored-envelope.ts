@@ -1,9 +1,10 @@
+import type { ProposalDesign } from './design-facts';
 import type { ProposalFieldSet } from './field-set';
 import type { ProposalVersionSnapshot } from './snapshot';
 import { NO_COVER } from './template-fill';
 
 /**
- * The field set and the version snapshot as their jsonb rows hold them: an
+ * The field set, what a proposal took from a design, and the version snapshot as their jsonb rows hold them: an
  * envelope carrying its schema version, read back through ONE door each. A `proposal_version` row
  * lives forever, so a reader written today must read every row any earlier build wrote: a key a
  * later build added reads with its default, and a version newer than this build is refused loudly
@@ -11,6 +12,7 @@ import { NO_COVER } from './template-fill';
  */
 
 const FIELD_SET_VERSION = 1;
+const DESIGN_VERSION = 1;
 const SNAPSHOT_VERSION = 1;
 
 type StepKey = Exclude<keyof ProposalFieldSet, 'version'>;
@@ -18,6 +20,14 @@ type StepKey = Exclude<keyof ProposalFieldSet, 'version'>;
 /** A field set as its row holds it: the schema version and the steps by name, unread. */
 export interface FieldSetEnvelope extends Partial<Readonly<Record<StepKey, unknown>>> {
   readonly version: number;
+}
+
+/** What a proposal took from a design as its row holds it. */
+export interface ProposalDesignEnvelope
+  extends Partial<Readonly<Record<Exclude<keyof ProposalDesign, 'version'>, unknown>>> {
+  /** Of the schema: the design's own is `designVersion`. */
+  readonly version: number;
+  readonly designVersion: number;
 }
 
 /**
@@ -42,6 +52,7 @@ const SNAPSHOT_DEFAULTS: Partial<Readonly<Record<keyof ProposalVersionSnapshot, 
   generation: null,
   savings: null,
   emi: null,
+  design: null,
   basisLine: null,
   validityDays: null,
 };
@@ -66,6 +77,7 @@ const SNAPSHOT_KEYS: readonly Exclude<keyof ProposalVersionSnapshot, 'fields'>[]
   'generation',
   'savings',
   'emi',
+  'design',
   'pages',
   'basisLine',
   'validityDays',
@@ -120,6 +132,37 @@ export function fieldSetOf(stored: unknown): ProposalFieldSet {
 /** A field set as its row is written. */
 export function fieldSetEnvelopeOf(fields: ProposalFieldSet): FieldSetEnvelope {
   return { ...fields, version: FIELD_SET_VERSION };
+}
+
+const DESIGN_KEYS: readonly (Exclude<keyof ProposalDesign, 'version'> | 'designVersion')[] = [
+  'designId',
+  'designVersion',
+  'ordinal',
+  'capacityKw',
+  'panels',
+  'monthlyKwh',
+  'systemType',
+  'battery',
+  'extras',
+  'price',
+];
+
+/** What a proposal took from a design, read from its row; `null` for one with none. */
+export function proposalDesignOf(stored: unknown): ProposalDesign | null {
+  if (stored === null) return null;
+  const what = "proposal's design";
+  const row = objectOf(stored, what);
+  versionOf(row, what, DESIGN_VERSION);
+  const { designVersion: version, ...facts } = keysOf(row, DESIGN_KEYS, {}, what);
+  return { ...facts, version } as ProposalDesign;
+}
+
+/** What a proposal took from a design as its row is written. */
+export function proposalDesignEnvelopeOf({
+  version: designVersion,
+  ...facts
+}: ProposalDesign): ProposalDesignEnvelope {
+  return { ...facts, designVersion, version: DESIGN_VERSION };
 }
 
 /** A version's snapshot read from its row; a row with no mark is version 1. */

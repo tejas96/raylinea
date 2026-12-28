@@ -12,6 +12,7 @@ import { Input } from '../Input/Input.native';
 import { NumberField } from '../NumberField/NumberField.native';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.native';
 import { Switch } from '../Switch/Switch.native';
+import { DesignCard, SaidLine } from './DesignCard.native';
 import {
   FieldSaveLine,
   FoldRow,
@@ -231,6 +232,10 @@ function Control({ control, held }: { control: StepControl; held: Held }) {
       return <Rows rows={control.rows} focusAfter={held.focusAfter} />;
     case 'hint':
       return <StepHint>{control.text}</StepHint>;
+    case 'design':
+      return <DesignCard card={control.card} />;
+    case 'said':
+      return <SaidLine said={control.said} />;
     case 'folds':
       return <Folds rows={control.rows} held={held} />;
   }

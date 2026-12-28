@@ -79,7 +79,7 @@ const systemFieldsSchema = z.object({
   battery: batteryFieldsSchema.nullable(),
   maintenance: maintenanceSchema,
   commissioningIncluded: z.boolean(),
-  /** The price as typed, tax included — the authority the tax is derived from. */
+  /** The price that stands, tax included, typed or from the design's BOM — the authority the tax is derived from. */
   priceInclusive: nonNegativeAmountSchema.nullable(),
   taxPercent: percentSchema,
   discount: discountSchema.nullable(),
@@ -109,7 +109,7 @@ const performanceFieldsSchema = z.object({
   yieldPerKwp: monthlyFiguresSchema.nullable(),
   source: energySourceSchema.nullable(),
   grain: areaGrainSchema.nullable(),
-  /** The person's own month figures for the whole system; `null` follows the source. */
+  /** The person's own month figures for the whole system; `null` follows the design, else the source. */
   editedMonthlyKwh: monthlyFiguresSchema.nullable(),
   editedAtCapacityKw: z.number().positive().nullable(),
 });

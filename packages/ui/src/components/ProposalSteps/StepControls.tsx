@@ -7,6 +7,7 @@ import { Input } from '../Input/Input';
 import { NumberField } from '../NumberField/NumberField';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl';
 import { Switch } from '../Switch/Switch';
+import { DesignCard, SaidLine } from './DesignCard';
 import { FieldSaveLine, FoldRow, LinkAct, StepHint, StepNote } from './StepParts';
 import type {
   FoldControl,
@@ -186,6 +187,10 @@ function Control({ control, held }: { control: StepControl; held: Held }) {
       return <StepHint>{control.text}</StepHint>;
     case 'rows':
       return <Rows rows={control.rows} focusAfter={held.focusAfter} />;
+    case 'design':
+      return <DesignCard card={control.card} />;
+    case 'said':
+      return <SaidLine said={control.said} />;
     case 'folds':
       return <Folds rows={control.rows} held={held} />;
   }

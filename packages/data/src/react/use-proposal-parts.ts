@@ -5,8 +5,8 @@ import {
   type ComponentLine,
   isSavedPartKind,
   mapRead,
-  PROPOSAL_LIMITS,
   type Read,
+  takesOneMoreBrand,
 } from '@raylinea/domain';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
@@ -38,12 +38,11 @@ type Change = (stored: Wire['components'], all: Wire) => Wire['components'];
 
 /** How many catalog brands one page of the picker asks for. */
 const PICKER_PAGE = 50;
-const MAX = PROPOSAL_LIMITS.brandsPerCategory;
 
 /**
  * Step 8's picker: one kind's brands — the resolved catalog for
  * panels, inverters and batteries, the company's saved parts for cable, electrical and structure —
- * with the ones this proposal holds ticked, up to three a kind. Every change is one commit of the
+ * with the ones this proposal holds ticked, up to three a kind beside a design's own. Every change is one commit of the
  * whole components step.
  */
 export interface ProposalParts {
@@ -58,7 +57,7 @@ export interface ProposalParts {
   readonly hasMore: boolean;
   readonly loadingMore: boolean;
   loadMore(): void;
-  /** The kind holds three brands: a fourth is refused, in words. */
+  /** A person picked three brands of the kind: a fourth is refused, in words. */
   readonly full: boolean;
   toggle(key: string): void;
   /** The line the edit sheet shows; `null` while it is shut. */
@@ -160,7 +159,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
       if (mine.some((line) => keyOfLine(line) === key)) {
         return stored.filter((line) => line.category !== category || keyOfLine(line) !== key);
       }
-      if (offer === undefined || mine.length >= MAX) return stored;
+      if (offer === undefined || !takesOneMoreBrand(mine)) return stored;
       return [...stored, offer.asLine(all.system.capacityKw)];
     });
   };
@@ -173,7 +172,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     pickedAdd.current = added.id;
     const line = savedOffer(added, savedKind).asLine(null);
     commit((stored) =>
-      stored.filter((one) => one.category === savedKind).length >= MAX ? stored : [...stored, line],
+      takesOneMoreBrand(inKindOf(stored, savedKind)) ? [...stored, line] : stored,
     );
     setAdding(false);
   }, [added, savedKind, commit]);
@@ -185,7 +184,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     if (arrived === undefined) return;
     setWanted(null);
     commit((stored, all) =>
-      inKindOf(stored, category).length >= MAX ||
+      !takesOneMoreBrand(inKindOf(stored, category)) ||
       stored.some((line) => keyOfLine(line) === arrived.key)
         ? stored
         : [...stored, arrived.asLine(all.system.capacityKw)],
@@ -207,7 +206,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     }
     if (category !== 'panel' && category !== 'inverter' && category !== 'battery') return;
     const line = typedLine(category, part);
-    commit((stored) => (inKind(stored).length >= MAX ? stored : [...stored, line]));
+    commit((stored) => (takesOneMoreBrand(inKind(stored)) ? [...stored, line] : stored));
     setAdding(false);
   };
 
@@ -223,7 +222,7 @@ export function useProposalParts({ fields, commit, labels }: PartsDeps): Proposa
     search,
     setSearch,
     choices: settled ? { kind: 'ready', value: choicesOf(offered, held) } : offers,
-    full: held.length >= MAX,
+    full: !takesOneMoreBrand(held),
     toggle,
     editing: editKey === null ? null : (held.find((line) => keyOfLine(line) === editKey) ?? null),
     edit: setEditKey,

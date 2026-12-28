@@ -20,8 +20,8 @@ export interface DesignVersionFactsEnvelope {
 }
 
 /**
- * One version of a design, as it was when a paper of it was made, or when it was signed or sent back: the drawing
- * (`body`), and in `facts` the site it was made for, its weather, and what was counted from it. A paper and a sign
+ * One version of a design, as it was when a paper or a proposal of it was made, or when it was signed or sent
+ * back: the drawing (`body`), and in `facts` the site it was made for, its weather, and what was counted from it. A paper, a proposal and a sign
  * name the version they are of, so what was printed or signed can always be read again though the design went on.
  * It holds no price: a new rate is no new design.
  *

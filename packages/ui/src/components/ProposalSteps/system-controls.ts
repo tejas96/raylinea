@@ -6,7 +6,7 @@ import {
 } from '@raylinea/domain';
 import type { SystemStepView } from './ProposalSteps.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
-import { memberOf, present, type StepControl } from './step-controls';
+import { type FoldControl, memberOf, present, type StepControl, saidUnder } from './step-controls';
 import { systemFolds } from './system-fold-controls';
 
 /** The sizes offered as chips: the common home sizes, kW. */
@@ -62,7 +62,7 @@ function priceControl(view: SystemStepView, shared: ProposalStepWords): StepCont
     kind: 'group',
     key: 'price',
     top: { label: words.price, tag: words.priceTag },
-    items: [
+    items: present([
       {
         kind: 'number',
         key: 'field',
@@ -82,21 +82,40 @@ function priceControl(view: SystemStepView, shared: ProposalStepWords): StepCont
           onClear: () => view.onPrice(null),
         },
       },
+      saidUnder('bom', view.design?.price),
       { kind: 'save', key: 'save', save: view.saves?.price },
-    ],
+    ]),
   };
 }
 
+/** With a design the size is the design's: a person who sets another one opens it. */
+function sizeFold(view: SystemStepView, shared: ProposalStepWords): readonly FoldControl[] {
+  if (view.design === undefined) return [];
+  const { title, value, why } = view.design.size;
+  return [
+    {
+      key: 'size',
+      glyph: 'solar-panel',
+      hue: 'ocean',
+      title,
+      value,
+      controls: [sizeControl(view, shared), { kind: 'hint', key: 'why', text: why }],
+    },
+  ];
+}
+
 /**
- * Step 3: the size, the system type, the price as one
+ * Step 3: the size, or the design that has it, the system type, the price as one
  * large field marked as including tax, then the rows that open in place. The price is typed — the
  * figure per kW the hero shows is a check on it, never its source — and every figure the customer
  * will read is the server's, in the block above.
  */
 export function systemControls(view: SystemStepView, shared: ProposalStepWords): StepControl[] {
-  const { words, batteryNotice, noTax } = view;
+  const { words, design, batteryNotice, noTax } = view;
   return present([
-    sizeControl(view, shared),
+    design === undefined
+      ? sizeControl(view, shared)
+      : { kind: 'design', key: 'design', card: design },
     {
       kind: 'segmented',
       key: 'segment',
@@ -139,6 +158,10 @@ export function systemControls(view: SystemStepView, shared: ProposalStepWords):
     noTax === undefined
       ? null
       : { kind: 'note', key: 'no-tax', notice: noTax, tone: 'info', glyph: 'info' },
-    { kind: 'folds', key: 'folds', rows: systemFolds(view, shared) },
+    {
+      kind: 'folds',
+      key: 'folds',
+      rows: [...sizeFold(view, shared), ...systemFolds(view, shared)],
+    },
   ]);
 }

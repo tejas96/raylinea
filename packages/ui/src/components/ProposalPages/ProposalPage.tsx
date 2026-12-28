@@ -94,7 +94,14 @@ function PageBody(props: ProposalPageProps) {
     case 'bank':
       return <BankBody {...props} />;
     case 'system':
-      return <ProposalPartsBlock {...paperBlock.parts(props)} />;
+      return (
+        <>
+          <ProposalPartsBlock {...paperBlock.parts(props)} />
+          {props.words.engineerChecks === undefined ? null : (
+            <p className="hg-pp-checks">{props.words.engineerChecks}</p>
+          )}
+        </>
+      );
     case 'generation':
       return generation && <ProposalGenerationBlock {...generation} />;
     case 'savings':

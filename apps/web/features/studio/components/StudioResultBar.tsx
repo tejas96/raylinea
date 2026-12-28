@@ -2,10 +2,12 @@
 import type { SteadyStudio } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
+import { useProposalDoor } from '../hooks/use-proposal-door';
 import { BarSaid } from './StudioBarPlace';
 import { footUndoOf, StudioFootUndo } from './StudioFootUndo';
 import { DesignFigures } from './StudioResultFigures';
 import { ResultFirstNote } from './StudioResultNote';
+import { ProposalButton, ProposalLine } from './StudioResultProposal';
 import { ResultSignsLine } from './StudioResultSigns';
 
 interface BarFacts {
@@ -70,11 +72,13 @@ function NoPanels({ studio, words, phone }: BarFacts) {
 
 /**
  * The Result step's first screen, over the finished house: how big it is, what it gives in a year, the BOM,
- * and what the customer sees. One line at most stands on top, with what a person must know first.
+ * the proposal and what the customer sees. One line of the design stands on top, with what a person must know
+ * first, and one of its proposal.
  */
 export function StudioResultBar(facts: BarFacts) {
   const { studio, words, phone } = facts;
-  const { size, note, moves, approval } = studio.result;
+  const { size, note, moves, approval, proposal } = studio.result;
+  const door = useProposalDoor();
   const { said, calls, moves: signs } = approval;
   // A design sent back, or changed since it was signed, is said before all else; what a step still wants, before
   // how its signs stand.
@@ -86,17 +90,26 @@ export function StudioResultBar(facts: BarFacts) {
       {phone ? <PhoneTools {...{ studio, words }} /> : null}
       <span className="hg-studio-glass hg-result-card">
         {first !== null ? (
-          <ResultSignsLine {...{ said: first, words }} onOpen={signs.openSaid} />
+          <ResultSignsLine
+            {...{ said: first, words, maySend: proposal.maySend }}
+            onOpen={signs.openSaid}
+          />
         ) : note === null ? null : (
           <ResultFirstNote {...{ note, words, moves }} units={studio.units} />
         )}
+        <ProposalLine {...{ proposal, words, door }} />
         <span className="hg-result-row">
           <DesignFigures size={size} words={words} />
           <span className="hg-result-acts">
             {phone ? null : <ShowCustomer {...{ studio, words }} />}
-            <Button variant={calls ? 'secondary' : 'primary'} size="md" onClick={moves.openBom}>
+            <Button
+              variant={calls || proposal.act !== null ? 'secondary' : 'primary'}
+              size="md"
+              onClick={moves.openBom}
+            >
               {words.bom.title}
             </Button>
+            <ProposalButton {...{ proposal, words, door }} quiet={calls} />
             {calls ? (
               <Button variant="primary" size="md" onClick={() => signs.open()}>
                 {words.approval.checkAndSign}

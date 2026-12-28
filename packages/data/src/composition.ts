@@ -73,6 +73,10 @@ import { createSettingsRepository, type SettingsRepository } from './settings/re
 import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
 import { type BomRepository, createBomRepository } from './studio/bom-repository';
 import {
+  createDesignProposalRepository,
+  type DesignProposalRepository,
+} from './studio/design-proposal-repository';
+import {
   createDesignSignRepository,
   type DesignSignRepository,
 } from './studio/design-sign-repository';
@@ -139,6 +143,7 @@ export interface Repositories {
   bomPaper: BomPaperRepository;
   /** The two signs of a design, and who is asked for them. */
   designSign: DesignSignRepository;
+  designProposal: DesignProposalRepository;
   places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
   /** The customer's own side of a link: signed-out, the token its whole authority. */
@@ -247,6 +252,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     bom: createBomRepository(api),
     bomPaper: createBomPaperRepository(api),
     designSign: createDesignSignRepository(api),
+    designProposal: createDesignProposalRepository(api),
     places: createPlacesRepository(api),
     customerLinks: createCustomerLinksRepository(api),
     customerLinkPublic: createCustomerLinkPublicRepository(api),
