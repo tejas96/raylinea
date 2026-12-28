@@ -79,9 +79,15 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 - **An icon is Lucide's, drawn only by name with `ShellGlyph`**: `SHELL_GLYPHS`
   (`AppShell/ShellGlyph.icons.ts`) maps each name to a Lucide icon, one name per meaning, reused
   before a new one joins; the two Lucide lacks (`alert`'s bare mark, `inverter`) are drawn there in
-  its style. Size is a `ShellGlyphSize` step (12 · 14 · 16 · 18 · 20 · 24 · 32; 18, `nav`,
-  is the side menu row's), the stroke Lucide's 2 at every size; colour is `tone`,
-  `current` (the holder's) or a chosen `ink`.
+  its style, and so is `check`, whose line must start at the short arm. Size is a `ShellGlyphSize`
+  step (12 · 14 · 16 · 18 · 20 · 24 · 32; 18, `nav`, is the side menu row's), the stroke Lucide's 2
+  at every size; colour is `tone`, `current` (the holder's) or a chosen `ink`.
+- **An icon moves by itself**: once, as the pointer, a finger or the keyboard comes to the button, row
+  or tab that holds it, and a tick as it appears (`AppShell/use-glyph-motion.ts`). A holder adds
+  nothing; a press laid empty over a row stands for the row. A new icon gets its line in
+  `GLYPH_MOVES` (`ShellGlyph.motion.ts`), made of the moves in `ShellGlyph.moves.ts`: what the thing
+  drawn does, from rest to rest (a line that is drawn starts unseen). `still` is only for one its
+  holder moves already.
 - **No English lives here**: every copy prop takes `TranslatedText` with no default,
   and words a component says itself — a counter, an announcement, an error line — arrive as a
   `<Name>Words` prop built in `packages/i18n/src/copy/`. A fact keeps `string` with a
@@ -93,6 +99,7 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 
 ## Traps
 
+- `GLYPH_MOVES` names a line by its place in Lucide's drawing, so a Lucide upgrade that redraws an icon moves the wrong line, and nothing fails → after an upgrade, look at each icon whose `node` changed.
 - `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate` (`.hg-roof-at > *`), or on a holder.
 - Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by → press through `Press`, which rests at none.
 - A float is drawn on the page's root, so a rule scoped to a screen never reaches it, and a press or the focus in it is outside the part that opened it → style it by its own classes, and let an "outside" check pass `.hg-float` by (`usePressAway`).

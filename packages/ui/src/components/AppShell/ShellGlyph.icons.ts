@@ -10,6 +10,12 @@ const AlertMarkIcon = Lucide.createLucideIcon({
   ],
 });
 
+/** Lucide's tick, its line starting at the short arm: whatever draws it, draws it as a hand does. */
+const TickIcon = Lucide.createLucideIcon({
+  name: 'check',
+  node: [['path', { d: 'm4 12 5 5L20 6', key: 'tick' }]],
+});
+
 /** An inverter — DC in, AC out across a box, the symbol on its nameplate: Lucide draws none. */
 const InverterIcon = Lucide.createLucideIcon({
   name: 'inverter',
@@ -61,7 +67,7 @@ export const SHELL_GLYPHS = {
   camera: Lucide.CameraIcon,
   cart: Lucide.ShoppingCartIcon,
   chat: Lucide.MessageCircleIcon,
-  check: Lucide.CheckIcon,
+  check: TickIcon,
   'check-check': Lucide.CheckCheckIcon,
   chevron: Lucide.ChevronDownIcon,
   'chevron-left': Lucide.ChevronLeftIcon,

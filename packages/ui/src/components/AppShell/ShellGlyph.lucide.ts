@@ -24,7 +24,6 @@ export {
   CameraIcon,
   ChartColumnIcon,
   CheckCheckIcon,
-  CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
