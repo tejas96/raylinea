@@ -29,5 +29,7 @@ export const FILE_CONTENT_TYPES = [
   /** A CAD plan read on the server alone (`CAD_PLAN_CONTENT_TYPES`): a DWG, or a DXF saved in binary. */
   'image/vnd.dwg',
   'image/vnd.dxf',
+  /** A house in 3D for its customer: a glTF model, zipped. */
+  'application/gzip',
 ] as const;
 export type FileContentType = (typeof FILE_CONTENT_TYPES)[number];

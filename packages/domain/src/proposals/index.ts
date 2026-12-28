@@ -83,23 +83,45 @@ export type {
 } from './forecast';
 export { FORECAST_STAGES, type ForecastStage } from './forecast-stage';
 export {
+  HOUSE_3D_LOOK_NAMES,
+  HOUSE_3D_SURFACES,
+  type House3dCast,
+  type House3dFacts,
+  type House3dPlace,
+  type House3dSurface,
+  house3dPlaceOf,
+} from './house-3d';
+export {
+  HOUSE_3D_SUN_STEP_MINUTES,
+  type House3dSunLine,
+  house3dStillSunOf,
+  house3dSunAt,
+  house3dSunLineOf,
+} from './house-3d-sun';
+export {
+  HOUSE_3D_FILES,
   HOUSE_PICTURE_KINDS,
   HOUSE_PICTURES,
+  type House3d,
+  type House3dFile,
   type HousePicture,
   type HousePictureKind,
   type HousePictures,
   type HouseSeen,
   type HouseWanted,
+  houseFileTypeOf,
   type KeptPicture,
   NOTHING_WANTED,
   type PicturedHouse,
   type PrintedHouse,
+  type PrintedHouse3d,
   type PrintedSun,
   picturedHouseOf,
   SUN_DAYS_READ,
   SUN_PICTURES,
   type SunPicture,
   sunPictureOf,
+  wantsAny,
 } from './house-pictures';
 export {
   type HouseSunRead,

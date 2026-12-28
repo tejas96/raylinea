@@ -33,8 +33,8 @@ export async function issueToken(
   tenantId: string,
   linkId: string,
   by: LinkActor,
+  tokenId: string = uuidv7(),
 ): Promise<string> {
-  const tokenId = uuidv7();
   await tx.insert(linkToken).values({
     id: tokenId,
     tenantId,
@@ -108,6 +108,8 @@ export async function mintLink(
     readonly contactId: string | null;
     /** A share's mint: the one live link a later share reuses. */
     readonly forCustomer?: boolean;
+    /** The token of its first address, where paper already carries that address; else a new one. */
+    readonly tokenId?: string;
     readonly key?: CreationKey | null;
   },
   by: LinkActor,
@@ -129,10 +131,27 @@ export async function mintLink(
     })
     .returning({ id: customerLink.id });
   if (link === undefined) throw new Error('the link insert returned no row');
-  const tokenId = await issueToken(tx, lead.tenantId, link.id, by);
+  const tokenId = await issueToken(tx, lead.tenantId, link.id, by, named.tokenId);
   await recordLinkChange(tx, lead, { id: link.id, label: named.label }, 'minted', by);
   return { linkId: link.id, tokenId };
 }
+
+/** Every link that a share minted for the customer on a lead: one live at most, the others turned off. */
+function customersLinks(tx: DbTransaction, tenantId: string, leadId: string) {
+  return tx
+    .select({ id: customerLink.id, status: customerLink.status })
+    .from(customerLink)
+    .where(
+      and(
+        eq(customerLink.tenantId, tenantId),
+        eq(customerLink.leadId, leadId),
+        eq(customerLink.forCustomer, true),
+      ),
+    );
+}
+
+const liveOf = (links: Awaited<ReturnType<typeof customersLinks>>) =>
+  links.find((link) => link.status === 'active') ?? null;
 
 /** The customer's own live link on a lead — the one a share minted — or `null`. */
 export async function customersLinkOf(
@@ -140,31 +159,38 @@ export async function customersLinkOf(
   tenantId: string,
   leadId: string,
 ): Promise<{ readonly id: string } | null> {
-  const [own] = await tx
-    .select({ id: customerLink.id })
-    .from(customerLink)
-    .where(
-      and(
-        eq(customerLink.tenantId, tenantId),
-        eq(customerLink.leadId, leadId),
-        eq(customerLink.forCustomer, true),
-        eq(customerLink.status, 'active'),
-      ),
-    )
-    .limit(1);
-  return own ?? null;
+  return liveOf(await customersLinks(tx, tenantId, leadId));
+}
+
+/**
+ * The token of the address that a lead's paper carries, or `null` where the customer's own link was
+ * turned off. Paper may be printed before any share, when no link exists: it carries the address that
+ * the first share will give the link, whose first token has the lead's own id. Until that share the
+ * address is of no link.
+ */
+export async function tokenOnPaper(
+  tx: DbTransaction,
+  tenantId: string,
+  leadId: string,
+): Promise<string | null> {
+  const links = await customersLinks(tx, tenantId, leadId);
+  if (links.length === 0) return leadId;
+  const own = liveOf(links);
+  return own === null ? null : liveTokenOf(tx, tenantId, own.id);
 }
 
 /**
  * A share's mint: the customer's own link, named for them — a lead that holds a live one
- * keeps it, so a later share mints nothing until that one is revoked.
+ * keeps it, so a later share mints nothing until that one is revoked. The lead's first takes the
+ * address that its paper already carries (`tokenOnPaper`).
  */
 export async function mintForCustomer(
   tx: DbTransaction,
   lead: LinkedLead,
   by: LinkActor,
 ): Promise<void> {
-  if ((await customersLinkOf(tx, lead.tenantId, lead.leadId)) !== null) return;
+  const links = await customersLinks(tx, lead.tenantId, lead.leadId);
+  if (liveOf(links) !== null) return;
   const [who] = await tx
     .select({ name: customer.name, phoneE164: customer.phoneE164 })
     .from(customer)
@@ -173,7 +199,12 @@ export async function mintForCustomer(
   await mintLink(
     tx,
     lead,
-    { label: who.name ?? who.phoneE164, contactId: null, forCustomer: true },
+    {
+      label: who.name ?? who.phoneE164,
+      contactId: null,
+      forCustomer: true,
+      ...(links.length === 0 && { tokenId: lead.leadId }),
+    },
     by,
   );
 }

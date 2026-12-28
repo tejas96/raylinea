@@ -15,7 +15,7 @@ import {
   Vector2,
   Vector3,
 } from 'three';
-import { thinCastDepthOf } from './sun-shadow-filter';
+import { thinCastDepthOf } from '../../../lib/scene/sun-shadow-filter';
 
 /**
  * Safety on the roofs: rails with their posts, lifelines, lightning rods, and the

@@ -27,9 +27,16 @@ export const SUN_PICTURES = [
 ] as const;
 export type SunPicture = (typeof SUN_PICTURES)[number];
 
-/** All that a version of a design is pictured in. */
-export const HOUSE_PICTURE_KINDS = [...HOUSE_PICTURES, ...SUN_PICTURES] as const;
+/** The house in 3D as its customer turns it: the model, and the picture of the ground it stands on. */
+export const HOUSE_3D_FILES = ['model', 'ground'] as const;
+export type House3dFile = (typeof HOUSE_3D_FILES)[number];
+
+/** All the files that a version of a design has of its house. */
+export const HOUSE_PICTURE_KINDS = [...HOUSE_PICTURES, ...SUN_PICTURES, ...HOUSE_3D_FILES] as const;
 export type HousePictureKind = (typeof HOUSE_PICTURE_KINDS)[number];
+/** What each is stored as: the model is a zip, and every other one a picture. */
+export const houseFileTypeOf = (kind: HousePictureKind) =>
+  kind === 'model' ? 'application/gzip' : 'image/jpeg';
 
 export const sunPictureOf = (end: SunDayEnd, hour: SunHour): SunPicture => `sun_${end}_${hour}`;
 
@@ -50,6 +57,7 @@ interface PictureSet<Kind extends HousePictureKind> {
   readonly googleMap: boolean;
 }
 export type HousePictures = PictureSet<HousePicture>;
+export type House3d = PictureSet<House3dFile>;
 
 /** One picture of the house as a card shows it, by its address. */
 export interface HouseSeen {
@@ -68,17 +76,32 @@ export interface PrintedSun extends PictureSet<SunPicture> {
   readonly facts: HouseSunFacts;
 }
 
+/** The house in 3D as a document has it. */
+export interface PrintedHouse3d extends House3d {
+  /** The customer may turn it: `false` once a person switched it off. */
+  readonly shown: boolean;
+}
+
 /** What of a version of a design is still to be pictured, each by the version's id; `null`: nothing is to be taken. */
 export interface HouseWanted {
   readonly houseWantedFor: string | null;
   readonly sunWantedFor: string | null;
+  readonly house3dWantedFor: string | null;
 }
-export const NOTHING_WANTED: HouseWanted = { houseWantedFor: null, sunWantedFor: null };
+export const NOTHING_WANTED: HouseWanted = {
+  houseWantedFor: null,
+  sunWantedFor: null,
+  house3dWantedFor: null,
+};
+
+export const wantsAny = (wanted: HouseWanted): boolean =>
+  Object.values(wanted).some((versionId) => versionId !== null);
 
 /** What a version of a design keeps of its house. */
 export interface PicturedHouse {
   readonly house: HousePictures | null;
   readonly sun: PrintedSun | null;
+  readonly house3d: House3d | null;
 }
 
 export interface KeptPicture {
@@ -109,5 +132,6 @@ export function picturedHouseOf(
   return {
     house: setOf(HOUSE_PICTURES, kept),
     sun: sun === null || facts === null ? null : { ...sun, facts },
+    house3d: setOf(HOUSE_3D_FILES, kept),
   };
 }

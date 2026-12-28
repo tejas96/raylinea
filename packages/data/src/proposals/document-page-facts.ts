@@ -1,4 +1,4 @@
-import type { DrawnSun, ProposalDocument, ShownHouse } from '@raylinea/contracts';
+import type { DrawnSun, ProposalDocument, ShownHouse, ShownHouse3d } from '@raylinea/contracts';
 import type { ProvenanceTier } from '@raylinea/domain';
 
 /** What a page prints that is not in the snapshot: the number, the date as text, the pictures. */
@@ -11,6 +11,8 @@ export interface ProposalPageFactsRead {
   readonly house?: ShownHouse;
   /** The sun on its panels. */
   readonly sun?: DrawnSun;
+  /** It in 3D. */
+  readonly house3d?: ShownHouse3d;
   readonly generationTier: ProvenanceTier;
 }
 
@@ -29,6 +31,7 @@ export function proposalPageFactsOf(
     // An api of before has no pictures of a house.
     ...(document.fromDesign?.house ? { house: document.fromDesign.house } : {}),
     ...(document.fromDesign?.sun ? { sun: document.fromDesign.sun } : {}),
+    ...(document.fromDesign?.house3d ? { house3d: document.fromDesign.house3d } : {}),
     generationTier: document.generation?.tier ?? 'estimated',
   };
 }

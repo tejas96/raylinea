@@ -10,7 +10,7 @@ import {
 import { PAPER_LANGUAGE } from '@raylinea/domain';
 import { bomPaperWords, createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
-import { printGrantHolds } from '../../common/auth/print-grant';
+import { copyOfPrintGrant } from '../../common/auth/print-grant';
 import { fileNames } from '../../common/file-names';
 import { stepCannotSucceed } from '../../common/temporal/temporal.activity-host';
 import { isFailedRun, TemporalGateway } from '../../common/temporal/temporal.gateway';
@@ -76,7 +76,8 @@ export class StudioBomPaperFilesService {
 
   /** The paper a print grant names, or `null`: no such paper, or a grant that does not hold. */
   async printable(paperId: string, grant: string, now: number): Promise<BomPaper | null> {
-    if (!printGrantHolds(ENV.AUTH_TOKEN_SECRET, 'paper', paperId, grant, now)) return null;
+    if (copyOfPrintGrant(ENV.AUTH_TOKEN_SECRET, 'paper', paperId, grant, now) === false)
+      return null;
     const tenantId = await this.owners.tenantOf(paperId);
     const paper = tenantId === null ? null : await this.rows.find(tenantId, paperId);
     return tenantId === null || paper === null ? null : this.papers.drawn(tenantId, paper);

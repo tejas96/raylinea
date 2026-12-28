@@ -2,12 +2,17 @@ import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { TenantPool } from '@raylinea/db';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { type ProposalLinks, ProposalLinksRegistry } from '../proposals/proposals.public';
-import { customersLinkOf, liveTokenOf, mintForCustomer } from './customer-link.mint.repository';
+import {
+  customersLinkOf,
+  liveTokenOf,
+  mintForCustomer,
+  tokenOnPaper,
+} from './customer-link.mint.repository';
 import { linkAddressOf } from './internal/link-secret';
 
 /**
  * What sharing asks of this module: a share mints the customer's own link,
- * where none is live, on the share's transaction, and a share's message carries that link's address. Registered
+ * where none is live, on the share's transaction; a share's message and the proposal's paper carry that link's address. Registered
  * with the proposals module when this one starts, so proposals never imports it.
  */
 @Injectable()
@@ -32,5 +37,13 @@ export class SharedProposalLinks implements ProposalLinks, OnModuleInit {
       const tokenId = own === null ? null : await liveTokenOf(tx, tenantId, own.id);
       return tokenId === null ? null : linkAddressOf(tokenId);
     });
+  }
+
+  tokenOnPaper(tenantId: string, leadId: string): Promise<string | null> {
+    return this.db.withTenantTransaction(tenantId, (tx) => tokenOnPaper(tx, tenantId, leadId));
+  }
+
+  addressOfToken(tokenId: string): string {
+    return linkAddressOf(tokenId);
   }
 }

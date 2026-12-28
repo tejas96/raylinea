@@ -29705,7 +29705,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -31113,7 +31114,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -32040,7 +32042,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -36297,7 +36300,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -42843,7 +42847,8 @@
                       "application/pdf",
                       "application/json",
                       "image/vnd.dwg",
-                      "image/vnd.dxf"
+                      "image/vnd.dxf",
+                      "application/gzip"
                     ]
                   },
                   "byteSize": {
@@ -42912,7 +42917,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -43538,7 +43544,8 @@
                         "application/pdf",
                         "application/json",
                         "image/vnd.dwg",
-                        "image/vnd.dxf"
+                        "image/vnd.dxf",
+                        "application/gzip"
                       ]
                     },
                     "byteSize": {
@@ -44226,7 +44233,8 @@
                         "application/pdf",
                         "application/json",
                         "image/vnd.dwg",
-                        "image/vnd.dxf"
+                        "image/vnd.dxf",
+                        "application/gzip"
                       ]
                     }
                   },
@@ -106722,7 +106730,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -107549,7 +107558,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -108306,7 +108316,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -109920,7 +109931,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         },
                         "byteSize": {
@@ -174967,6 +174979,47 @@
                                     "googleMap"
                                   ],
                                   "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -179834,6 +179887,47 @@
                                     "googleMap"
                                   ],
                                   "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -183802,6 +183896,47 @@
                                     "facts",
                                     "pictures",
                                     "googleMap"
+                                  ],
+                                  "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
                                   ],
                                   "nullable": true
                                 }
@@ -187775,6 +187910,47 @@
                                     "googleMap"
                                   ],
                                   "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -191740,6 +191916,47 @@
                                     "googleMap"
                                   ],
                                   "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -195703,6 +195920,47 @@
                                     "facts",
                                     "pictures",
                                     "googleMap"
+                                  ],
+                                  "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
                                   ],
                                   "nullable": true
                                 }
@@ -200541,6 +200799,47 @@
                                 "facts",
                                 "pictures",
                                 "googleMap"
+                              ],
+                              "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
                               ],
                               "nullable": true
                             }
@@ -209307,6 +209606,47 @@
                                 "googleMap"
                               ],
                               "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -213202,6 +213542,47 @@
                                 "facts",
                                 "pictures",
                                 "googleMap"
+                              ],
+                              "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
                               ],
                               "nullable": true
                             }
@@ -217692,6 +218073,47 @@
                                 "googleMap"
                               ],
                               "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -220676,6 +221098,9 @@
                   "houseCover": {
                     "type": "boolean"
                   },
+                  "house3d": {
+                    "type": "boolean"
+                  },
                   "capturedAt": {
                     "type": "string",
                     "format": "date-time"
@@ -223510,6 +223935,47 @@
                                 "facts",
                                 "pictures",
                                 "googleMap"
+                              ],
+                              "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
                               ],
                               "nullable": true
                             }
@@ -228120,6 +228586,47 @@
                                 "googleMap"
                               ],
                               "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -232726,6 +233233,47 @@
                                 "facts",
                                 "pictures",
                                 "googleMap"
+                              ],
+                              "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
                               ],
                               "nullable": true
                             }
@@ -237910,6 +238458,47 @@
                                     "facts",
                                     "pictures",
                                     "googleMap"
+                                  ],
+                                  "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
                                   ],
                                   "nullable": true
                                 }
@@ -243371,6 +243960,47 @@
                                 "googleMap"
                               ],
                               "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
+                              ],
+                              "nullable": true
                             }
                           },
                           "required": [
@@ -247916,6 +248546,47 @@
                                     "googleMap"
                                   ],
                                   "nullable": true
+                                },
+                                "house3d": {
+                                  "type": "object",
+                                  "properties": {
+                                    "shown": {
+                                      "type": "boolean"
+                                    },
+                                    "files": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        },
+                                        "ground": {
+                                          "type": "string",
+                                          "format": "uri"
+                                        }
+                                      },
+                                      "required": [
+                                        "model",
+                                        "ground"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "googleMap": {
+                                      "type": "boolean"
+                                    },
+                                    "link": {
+                                      "type": "string",
+                                      "format": "uri",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "shown",
+                                    "files",
+                                    "googleMap",
+                                    "link"
+                                  ],
+                                  "nullable": true
                                 }
                               },
                               "required": [
@@ -252408,6 +253079,47 @@
                                 "facts",
                                 "pictures",
                                 "googleMap"
+                              ],
+                              "nullable": true
+                            },
+                            "house3d": {
+                              "type": "object",
+                              "properties": {
+                                "shown": {
+                                  "type": "boolean"
+                                },
+                                "files": {
+                                  "type": "object",
+                                  "properties": {
+                                    "model": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    },
+                                    "ground": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "model",
+                                    "ground"
+                                  ],
+                                  "nullable": true
+                                },
+                                "googleMap": {
+                                  "type": "boolean"
+                                },
+                                "link": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "shown",
+                                "files",
+                                "googleMap",
+                                "link"
                               ],
                               "nullable": true
                             }
@@ -259095,7 +259807,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         }
                       },
@@ -259619,7 +260332,8 @@
                             "application/pdf",
                             "application/json",
                             "image/vnd.dwg",
-                            "image/vnd.dxf"
+                            "image/vnd.dxf",
+                            "application/gzip"
                           ]
                         }
                       },
@@ -261116,6 +261830,11 @@
                           "type": "string",
                           "format": "uuid",
                           "nullable": true
+                        },
+                        "house3dWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -261990,6 +262709,11 @@
                           "type": "string",
                           "format": "uuid",
                           "nullable": true
+                        },
+                        "house3dWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -262016,6 +262740,11 @@
                           "nullable": true
                         },
                         "sunWantedFor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        },
+                        "house3dWantedFor": {
                           "type": "string",
                           "format": "uuid",
                           "nullable": true
@@ -263813,6 +264542,586 @@
                 },
                 "required": [
                   "facts",
+                  "files",
+                  "googleMap"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "kept": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kept"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "DESIGN_PICTURE_FILE_REFUSED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/designs/{id}/versions/{versionId}/house-3d": {
+      "put": {
+        "summary": "Keep a design version's house in 3D; one that has it already keeps its own",
+        "tags": [
+          "designProposal"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "ground": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    },
+                    "required": [
+                      "model",
+                      "ground"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "googleMap": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
                   "files",
                   "googleMap"
                 ],

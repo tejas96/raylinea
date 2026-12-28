@@ -11,10 +11,10 @@ import {
   sunPathOf,
   sunSpanOf,
 } from './site-sun';
-import type { SunClock } from './site-sun-bar';
 import type { SunBlockers } from './site-sun-blockers';
 import { SUN_CHART_DAYS, type SunChart, type SunChartDay, type SunShade } from './site-sun-shown';
 import { seenFrom } from './site-sunlight';
+import { sunClockOf } from './sun-clock';
 
 /**
  * The sun chart: the skyline a roof sees from its eye on the one
@@ -31,12 +31,6 @@ const MARCH = 3;
 const DECEMBER = 12;
 const SOLSTICE_DAY = 21;
 const EQUINOX_DAY = 20;
-
-const pad = (value: number) => String(value).padStart(2, '0');
-function clockOf(timeZone: string, atMs: number): SunClock {
-  const { hour, minute } = siteClockOf(timeZone, atMs);
-  return { hour, minute, hhmm: `${pad(hour)}:${pad(minute)}` };
-}
 
 function dayOf(key: SunChartDay, year: number): CalendarDay {
   if (key === 'june') return { year, month: JUNE, day: SOLSTICE_DAY };
@@ -81,8 +75,8 @@ export function sunDayShadeBy(input: {
       // Shade at the day's last moment alone has no length: it is no stretch to say.
       .filter((stretch) => stretch.toMs > stretch.fromMs)
       .map((stretch) => ({
-        from: clockOf(timeZone, stretch.fromMs),
-        to: clockOf(timeZone, stretch.toMs),
+        from: sunClockOf(timeZone, stretch.fromMs),
+        to: sunClockOf(timeZone, stretch.toMs),
         // A stretch from sunrise or to sunset reaches the sun's own crossing on the line.
         fromShare: share(stretch.fromMs === sunrise.atMs ? sunDay.fromMs : stretch.fromMs),
         toShare: share(setsInShade && stretch.toMs === sunset.atMs ? sunDay.toMs : stretch.toMs),

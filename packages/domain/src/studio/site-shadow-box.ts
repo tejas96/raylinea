@@ -107,7 +107,7 @@ export function shadowDepthOf(halfM: number): {
 const QUARTER = Math.PI / 2;
 
 /** The way the longest side of the outlines runs, in radians from east toward north. */
-function longestWayOf(outlines: readonly (readonly GroundPoint[])[]): number {
+export function longestWayOf(outlines: readonly (readonly GroundPoint[])[]): number {
   let longest = { lengthM: 0, way: 0 };
   for (const outline of outlines) {
     for (const [i, from] of outline.entries()) {
@@ -125,20 +125,16 @@ function longestWayOf(outlines: readonly (readonly GroundPoint[])[]): number {
  * the map's rows steps from one row to the next only now and then, and a low sun draws each step out:
  * the shadow's edge waves. So the map is turned until none of a house's three ways — its longest
  * side, square to it, and straight up — lies near its rows or columns: to the middle of the widest
- * room between them. `toward` is the way to the sun: east, up, south.
+ * room between them. `way` is that longest side's (`longestWayOf`), `toward` the way to the sun: east, up, south.
  */
-export function shadowMapTurnOf(
-  outlines: readonly (readonly GroundPoint[])[],
-  toward: readonly [number, number, number],
-): number {
+export function shadowMapTurnOf(way: number, toward: readonly [number, number, number]): number {
   const [east, up, south] = toward;
   // Where a way over the ground points on a map that is level: across it, and up it.
-  const onMap = (way: number) =>
+  const onMap = (over: number) =>
     Math.atan2(
-      -up * (east * Math.cos(way) - south * Math.sin(way)),
-      south * Math.cos(way) + east * Math.sin(way),
+      -up * (east * Math.cos(over) - south * Math.sin(over)),
+      south * Math.cos(over) + east * Math.sin(over),
     );
-  const way = longestWayOf(outlines);
   // Rows and columns are alike: a way counts within a quarter turn.
   const ways = [onMap(way), onMap(way + QUARTER), 0]
     .map((angle) => ((angle % QUARTER) + QUARTER) % QUARTER)

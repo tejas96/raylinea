@@ -4,6 +4,7 @@ import type { ThemePalette } from '@raylinea/theme';
 import { useThree } from '@react-three/fiber';
 import { memo, useLayoutEffect, useMemo } from 'react';
 import { BackSide, Color, Vector3 } from 'three';
+import { calmSkyOf } from '../../../lib/scene/calm-sky';
 import type { SunSkyShown } from '../hooks/use-sun-sky';
 
 /**
@@ -17,26 +18,6 @@ export function skyDistance(): number {
   return SKY_DISTANCE;
 }
 const SKY_ORDER = -10;
-
-/**
- * The calm sky over every view but the top: the scene's sky at the horizon, deeper
- * toward the zenith, both leaning to the page's colour so it sits in light and in dark. The far
- * ground fades into its horizon colour (the haze's), so ground and sky meet with no edge.
- */
-const ZENITH_TO_LINE = 0.45;
-/** The calm sky leans this far to the page's colour: enough to sit beside it, still a sky. */
-const SKY_TO_PAGE = 0.15;
-export function calmSkyOf(palette: ThemePalette): {
-  readonly horizon: Color;
-  readonly zenith: Color;
-} {
-  const page = new Color(palette.canvas);
-  const horizon = new Color(palette['scene-sky']).lerp(page, SKY_TO_PAGE);
-  const zenith = new Color(palette['scene-sky'])
-    .lerp(new Color(palette['scene-line']), ZENITH_TO_LINE)
-    .lerp(page, SKY_TO_PAGE);
-  return { horizon, zenith };
-}
 
 /** The sky's dome: a gradient up from the horizon, drawn first and under everything. */
 const CALM_SKY_SEGMENTS = 32;

@@ -18,6 +18,7 @@ import {
   type LinkActKind,
   useCustomerLinkPage,
 } from './use-customer-link-page';
+import { type House3dFiles, useHouse3dFiles } from './use-house-3d';
 
 /** The sheets the customer answers on: Accept, the four ways to ask, and each of them. */
 export type CustomerSheet = 'accept' | 'more' | 'ask' | 'call' | 'change' | 'decline';
@@ -89,6 +90,8 @@ export interface CustomerPageScreen extends CustomerLinkPage {
    * the page's read carries the company's own market.
    */
   readonly market: { readonly taxName: string };
+  /** The files of the house in 3D: nothing is read until its `ask`. */
+  readonly house3d: House3dFiles;
   readonly sheet: CustomerSheet | null;
   open(sheet: CustomerSheet): void;
   close(): void;
@@ -140,6 +143,11 @@ function actOf(
   }
 }
 
+const panelsIn = (snapshot: ProposalVersionSnapshot | null): number =>
+  (snapshot?.fields.components ?? [])
+    .filter((line) => line.category === 'panel')
+    .reduce((sum, { count }) => sum + (count ?? 0), 0);
+
 export function useCustomerPageScreen(
   token: string,
   { deviceClass, initial, formats }: CustomerPageScreenOptions,
@@ -167,6 +175,7 @@ export function useCustomerPageScreen(
   }, [done]);
 
   const versionId = page.read.kind === 'ready' ? page.read.value.proposal?.versionId : undefined;
+  const files = useHouse3dFiles(token, versionId ?? null);
   const act = actOf(sheet, versionId ?? null, text, slot);
   return {
     ...page,
@@ -174,6 +183,7 @@ export function useCustomerPageScreen(
     categories: snapshot === null ? [] : requiredCategories(snapshot.fields),
     language: page.read.kind === 'ready' ? uiLanguageOfTag(page.read.value.language) : null,
     market: LAUNCH_MARKET,
+    house3d: { ...files, panels: panelsIn(snapshot) },
     sheet,
     open: (next) => {
       page.clear();

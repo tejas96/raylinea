@@ -169,12 +169,12 @@ function costControls(view: SystemStepView, shared: ProposalStepWords): StepCont
 }
 
 /**
- * Step 3's rows that open in place: discount, the incentive switch, site supply,
+ * Step 3's rows that open in place: discount, the incentive switch, the switch of the 3D, site supply,
  * yearly maintenance, the EMI example, the battery where the system carries one, and — only for a
  * viewer handed it — our cost. One row is open at a time.
  */
 export function systemFolds(view: SystemStepView, shared: ProposalStepWords): FoldControl[] {
-  const { words, incentive, ourCost } = view;
+  const { words, incentive, house3d, ourCost } = view;
   const rows: (FoldControl | null)[] = [
     {
       key: 'discount',
@@ -196,6 +196,21 @@ export function systemFolds(view: SystemStepView, shared: ProposalStepWords): Fo
             checked: incentive.claimed,
             onChange: incentive.onClaimed,
             ariaLabel: words.incentiveSwitch,
+          },
+          controls: [],
+        },
+    house3d === undefined
+      ? null
+      : {
+          key: 'house-3d',
+          glyph: 'box',
+          hue: 'ocean',
+          title: words.house3d,
+          value: words.house3dLine,
+          aside: {
+            checked: house3d.shown,
+            onChange: house3d.onShown,
+            ariaLabel: words.house3d,
           },
           controls: [],
         },

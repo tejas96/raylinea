@@ -12,10 +12,11 @@ features/<capability>/ <Name>Screen.tsx composes · components/ one per componen
                        hooks/use-<thing>.ts the platform adapter only (DOM, router, clipboard) ·
                        <screen>.css token var() only · constants.ts · types.ts ·
                        shared/ when two SCREENS here share · index.ts the barrel
-lib/                   app infrastructure and the web-only platform pieces two features share
-public/<feature>/      static files a feature loads at run time (the studio's roof look maps and its
-                       PDF decoders), served from the site's root and fetched only when a screen
-                       needs them
+lib/                   app infrastructure and the web-only platform pieces two features share ·
+                       scene/ the three.js pieces that the studio's 3D and the customer's share
+public/<feature>/      static files a feature loads at run time (the studio's PDF decoders, and its roof
+                       look maps, which the customer's 3D reads too), served from the site's root and
+                       fetched only when a screen needs them
 ```
 
 A feature is named for the CAPABILITY it owns.

@@ -2,16 +2,14 @@
 import {
   type SceneLightView,
   type SceneShadowMap,
-  sceneShadowBoxOf,
   sceneShadowMapOf,
   sceneShadowTurnOf,
 } from '@raylinea/data/react';
-import type { GroundBox, GroundSeen, RoofScene, ShadowBox } from '@raylinea/domain';
+import type { GroundSeen, ShadowBox } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { useFrame } from '@react-three/fiber';
 import { memo, useMemo, useState } from 'react';
 import { type Camera, Color, type DirectionalLight, Object3D, Vector3 } from 'three';
-import { groundShownPerMetre } from './camera-limits';
 
 /** One of the shadow map's pixels on the ground, in metres. */
 const texelOf = (halfM: number, shadowMapPx: number) => (2 * halfM) / shadowMapPx;
@@ -28,56 +26,14 @@ const SHADOW_DEPTH_BIAS_M = 0.02;
  * this it stays as wide as the whole site however close the view comes, and its shadows as coarse.
  */
 const fitShadowCamera = (light: DirectionalLight) => light.shadow.camera.updateProjectionMatrix();
-/** The scene's own up: the shadow map's, before its turn. */
-const UP = new Vector3(0, 1, 0);
-/**
- * Where the shadows fall (S2.5, H14): over the scan's ground while the scan shows, in LiDAR, with
- * the time strip open or not; else round the roofs as the picture scales them.
- */
-function useShadowBox(scene: RoofScene, scale: number, scanGround: GroundBox | null): ShadowBox {
-  return useMemo(() => sceneShadowBoxOf(scene, scale, scanGround), [scene, scale, scanGround]);
-}
-
-/** What a sun over these roofs is drawn with, wherever it stands: the scene's own, and that of a proposal's pictures. */
-export function useSunLamp(
-  roofs: RoofScene,
-  scale: number,
-  scanGround: GroundBox | null,
-  {
-    look,
-    sky,
-    palette,
-  }: {
-    readonly look: { readonly shadowMapPx: number };
-    readonly sky: { readonly skyLight: Color };
-    readonly palette: ThemePalette;
-  },
-) {
-  const room = useShadowBox(roofs, scale, scanGround);
-  const { shadowMapPx } = look;
-  return { ...{ shadowMapPx, room, roofs, palette }, skyColour: sky.skyLight };
-}
-
-/**
- * The ground the camera looks at (C7): where its middle line meets the ground, and how far round
- * that the view shows, by the camera's own rule for the ground a tilted view shows
- * (`groundShownPerMetre`). `null` for a view that looks along the ground or up.
- */
-function groundSeenOf(
+/** The ground a camera sees; `null` with none in view. */
+type SeesGround = (
   camera: Camera,
   size: { readonly width: number; readonly height: number },
-  way: Vector3,
-): GroundSeen | null {
-  camera.getWorldDirection(way);
-  if (way.y >= 0 || camera.position.y <= 0) return null;
-  const far = -camera.position.y / way.y;
-  return {
-    east: camera.position.x + way.x * far,
-    north: -(camera.position.z + way.z * far),
-    radiusM: far * groundShownPerMetre(size, Math.acos(Math.min(1, -way.y))),
-  };
-}
+) => GroundSeen | null;
 
+/** The scene's own up: the shadow map's, before its turn. */
+const UP = new Vector3(0, 1, 0);
 /**
  * The light at full: the sky's fill and the sun's strength. The fill is low enough that a pale wall
  * in the sun and one in shade read as two faces, never both clipped to white; domain's
@@ -91,15 +47,14 @@ const SUN_LIGHT = 2.4;
  * shadow map is as sharp as the view's detail allows; a new size is a new light, as three.js keeps
  * a map once made.
  */
-export const StudioSunLight = memo(function StudioSunLight({
+export const SceneSunLight = memo(function SceneSunLight({
   light,
   palette,
   shadowMapPx,
   room,
-  roofs,
-  sunOpen,
-  lidar,
-  whole = false,
+  way,
+  shows,
+  seen,
   skyColour,
 }: {
   light: SceneLightView;
@@ -109,29 +64,27 @@ export const StudioSunLight = memo(function StudioSunLight({
   shadowMapPx: number;
   /** Where the roofs stand and how far round them their shadows fall. */
   room: ShadowBox;
-  /** The roofs as drawn: the shadow map is turned off their edges. */
-  roofs: RoofScene;
+  /** The way the longest side of the roofs runs: the shadow map is turned off their edges. */
+  way: number;
   /**
-   * Shadows are cast only where they are what is shown — the sun's view, LiDAR and a proposal's
-   * pictures. The picture under the roofs holds its own; elsewhere a cast shade over it is only ever a false one on some chips.
+   * Shadows are cast only where they are what is shown — the sun's view, LiDAR, a proposal's
+   * pictures and its house in 3D. The picture under the roofs holds its own; elsewhere a cast shade over it is only ever a false one on some chips.
    */
-  sunOpen: boolean;
-  lidar: boolean;
-  /** The shadows of the whole room, wherever the person looks: another camera draws them. */
-  whole?: boolean;
+  shows: boolean;
+  /** What ground the person's camera sees, for shadows as sharp as they are close; `null`: always the whole room's. */
+  seen: SeesGround | null;
 }) {
   // The sun casts while it is up; how deep its shadows are is the light's own share (`shade`),
   // which fades to none toward the horizon — on the picture, the roofs and the scan alike — so
   // nothing snaps off at the end of the day line and a play never switches the casting.
-  const casts = (sunOpen || lidar) && light.up;
+  const casts = shows && light.up;
   // The shadow map is spent on the part of its box the view shows (C7): sharp on the roof the
   // person is close on, the whole box from far. The box moves in steps, so this sets state only
   // now and then, never each frame.
   const [fitted, setFitted] = useState<SceneShadowMap>(() => sceneShadowMapOf(room, null, null));
-  const way = useMemo(() => new Vector3(), []);
   useFrame(({ camera, size }) => {
     setFitted((now) =>
-      sceneShadowMapOf(room, casts && !whole ? groundSeenOf(camera, size, way) : null, now),
+      sceneShadowMapOf(room, casts && seen !== null ? seen(camera, size) : null, now),
     );
   });
   // A new box of the scene's own (the scan shown, a roof moved) is the box at once.
@@ -144,9 +97,9 @@ export const StudioSunLight = memo(function StudioSunLight({
     () =>
       UP.clone().applyAxisAngle(
         new Vector3(...light.toward).normalize(),
-        sceneShadowTurnOf(roofs, light.toward),
+        sceneShadowTurnOf(way, light.toward),
       ),
-    [roofs, light.toward],
+    [way, light.toward],
   );
   // The shadow camera faces the sun: at a slant bearing the ground's square needs √2 its half each
   // way, or its corners fall outside the shadow map. How far off the light stands and how deep its

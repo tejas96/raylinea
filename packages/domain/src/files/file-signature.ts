@@ -25,6 +25,8 @@ const SIGNATURES: Readonly<
   /** `AC10` and the release's two digits: `AC1015` is AutoCAD 2000, `AC1032` is 2018. */
   'image/vnd.dwg': ascii('AC10'),
   'image/vnd.dxf': BINARY_DXF_SIGNATURE,
+  /** Its two marks, and the one way of zipping there is. */
+  'application/gzip': [0x1f, 0x8b, 0x08],
 };
 
 /** How many leading bytes to read from the store: enough to see a CSV is text. */

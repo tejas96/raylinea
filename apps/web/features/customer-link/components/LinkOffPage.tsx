@@ -3,6 +3,7 @@ import type { CustomerPage } from '@raylinea/contracts';
 import { customerBusyWords, customerOffWords, customerProposalWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
 import { Button, EmptyScene, ShellGlyph, Text, useFormat } from '@raylinea/ui';
+import type { ReactNode } from 'react';
 import { CustomerFrame } from './CustomerFrame';
 import { PersonCard } from './PersonCard';
 
@@ -51,23 +52,42 @@ export function LinkOffPage({ page, onRetry }: { page: CustomerPage; onRetry: ()
   );
 }
 
-/** Too many visits across every link: the page never learned whose address this is. */
-export function LinkBusyPage({ onRetry }: { onRetry: () => void }) {
-  const words = customerBusyWords(useTranslate());
+/** A calm page that names no company: this address told the page of none. */
+export function NamelessPage({
+  scene,
+  title,
+  line,
+  children,
+}: {
+  scene: 'filter' | 'search';
+  title: string;
+  line: string;
+  children?: ReactNode;
+}) {
   return (
     <CustomerFrame
       company={null}
       centred
       main={
         <div className="hg-cust-off">
-          <EmptyScene name="filter" />
-          <Text variant="h1">{words.title}</Text>
-          <Text color="secondary">{words.line}</Text>
-          <Button variant="secondary" icon={<ShellGlyph name="retry" />} onClick={onRetry}>
-            {words.retry}
-          </Button>
+          <EmptyScene name={scene} />
+          <Text variant="h1">{title}</Text>
+          <Text color="secondary">{line}</Text>
+          {children}
         </div>
       }
     />
+  );
+}
+
+/** Too many visits across every link: the page never learned whose address this is. */
+export function LinkBusyPage({ onRetry }: { onRetry: () => void }) {
+  const words = customerBusyWords(useTranslate());
+  return (
+    <NamelessPage scene="filter" title={words.title} line={words.line}>
+      <Button variant="secondary" icon={<ShellGlyph name="retry" />} onClick={onRetry}>
+        {words.retry}
+      </Button>
+    </NamelessPage>
   );
 }

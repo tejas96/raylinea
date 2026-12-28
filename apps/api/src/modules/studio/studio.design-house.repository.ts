@@ -8,7 +8,13 @@ import {
   designVersionSun,
   type TenantPool,
 } from '@raylinea/db';
-import type { HousePictureKind, HousePictures, PicturedHouse, PrintedSun } from '@raylinea/domain';
+import type {
+  House3d,
+  HousePictureKind,
+  HousePictures,
+  PicturedHouse,
+  PrintedSun,
+} from '@raylinea/domain';
 import { designSizeOf } from '@raylinea/domain/studio-kernel';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
@@ -69,6 +75,11 @@ export class StudioDesignHouseRepository {
     });
   }
 
+  /** The same for its 3D: the model and the ground under it. */
+  keep3d(reader: LeadReader, on: DesignVersionAt, house: House3d, act: Act): Promise<KeptOutcome> {
+    return this.give(reader, on, 'house3d', (tx) => picturesGiven(tx, reader, on, house, act));
+  }
+
   private give(
     reader: LeadReader,
     on: DesignVersionAt,
@@ -116,7 +127,7 @@ async function picturesGiven(
   tx: DbTransaction,
   { tenantId }: LeadReader,
   { versionId: designVersionId }: DesignVersionAt,
-  { files, googleMap }: HousePictures | PrintedSun,
+  { files, googleMap }: HousePictures | PrintedSun | House3d,
   act: Act,
 ): Promise<void> {
   const each = Object.entries<string>(files) as [HousePictureKind, string][];

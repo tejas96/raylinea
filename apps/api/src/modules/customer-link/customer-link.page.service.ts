@@ -75,7 +75,7 @@ export class CustomerLinkPageService {
     switch (visit.serving.phase) {
       case 'proposal': {
         if (visit.served === null) return off(head, 'none');
-        const document = await this.prints.documentOf(tenantId, visit.served);
+        const document = await this.prints.documentOf(tenantId, visit.served, null);
         return {
           ...shared,
           kind: 'proposal',
@@ -98,7 +98,8 @@ export class CustomerLinkPageService {
     const visit = await this.servingVisit(token, now);
     if (visit === null || visit.serving.kind !== 'serves') return undefined;
     if (visit.serving.phase !== 'proposal' || visit.served === null) return undefined;
-    return { download: await this.versions.pdfOf(visit.tenantId, visit.served.versionId) };
+    const { tenantId, served, tokenId } = visit;
+    return { download: await this.versions.pdfOf(tenantId, served, tokenId) };
   }
 
   /** A file the page lists, checked against the link's phase: only a won deal's page lists any. */

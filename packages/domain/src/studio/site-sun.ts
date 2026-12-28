@@ -1,4 +1,5 @@
 import type { Coordinate } from '../format/areas';
+import { isResolvable } from '../format/tenant-pack';
 import { localDate, localOffsetMinutes } from '../format/zone';
 import { type SunPosition, sunAt } from './sun';
 
@@ -88,11 +89,12 @@ const ZONE_EAST_MAX = 14;
 const ZONE_WEST_MAX = 12;
 
 /**
- * The site's time zone: the one the data names, else the hour zone its longitude lies in (at sea,
- * where no country's clock runs). `Etc/GMT` counts the other way: GMT-5 is five hours east.
+ * The site's time zone: the one the data names, else the hour zone its longitude lies in: at sea,
+ * where no country's clock runs, and on a device too old to know a zone that a country made since.
+ * `Etc/GMT` counts the other way: GMT-5 is five hours east.
  */
 export function siteTimeZoneOf(timeZone: string | null, longitude: number): string {
-  if (timeZone !== null) return timeZone;
+  if (timeZone !== null && isResolvable(timeZone)) return timeZone;
   const hours = Math.max(
     -ZONE_WEST_MAX,
     Math.min(ZONE_EAST_MAX, Math.round(longitude / HOURS_PER_ZONE)),

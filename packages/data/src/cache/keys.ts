@@ -106,6 +106,9 @@ export const queryKeys = {
     /** By the version the page shows: a page read onto a newer version never keeps the earlier PDF. */
     pdf: (token: string, versionId: string | null) =>
       ['customer-link', token, 'pdf', versionId] as const,
+    /** By the version too: a page read onto a newer version never shows the earlier house. */
+    house3d: (token: string, versionId: string | null) =>
+      ['customer-link', token, 'house-3d', versionId] as const,
     /** A frozen version for the renderer, by the version and its grant. */
     print: (versionId: string, grant: string) => ['proposal-print', versionId, grant] as const,
   },

@@ -5,25 +5,17 @@ import type { ThemePalette } from '@raylinea/theme';
 import { useFrame, useThree } from '@react-three/fiber';
 import { type RefObject, useEffect, useMemo, useState } from 'react';
 import {
-  BackSide,
-  BufferAttribute,
-  Color,
   Frustum,
   type InstancedMesh,
   Matrix4,
   Mesh,
-  MeshBasicMaterial,
-  PMREMGenerator,
-  Scene,
   Sphere,
-  SphereGeometry,
   type Texture,
-  type WebGLRenderer,
   type WebGLRenderTarget,
 } from 'three';
+import { skyMapOf } from '../../../lib/scene/calm-sky';
 import type { ModelPart } from './object-models';
 import { type ModelMotion, phaseOf } from './object-motion';
-import { calmSkyOf } from './StudioSkyDome';
 
 /**
  * Plays a part's motion while it can be seen: each
@@ -84,17 +76,8 @@ export function weighEach(
   if (node.morphTexture !== null) node.morphTexture.needsUpdate = true;
 }
 
-const SKY_SEGMENTS = 32;
-/** A colour's red, green and blue. */
-const RGB = 3;
-const SKY_RINGS = 16;
-/** The sky's reflection is soft: a small map is enough, and cheap to make again. */
-const SKY_NEAR = 0.1;
-const SKY_FAR = 10;
-
 /**
- * The sky the models reflect: the calm sky over the horizon (`calmSkyOf`) and the scene's ground
- * below it, made once per theme into a soft reflection map. It lights only the models' own look;
+ * The sky the models reflect (`skyMapOf`), made once per theme. It lights only the models' own look;
  * the roofs and the scan keep theirs.
  */
 export function useObjectSky(palette: ThemePalette): Texture | null {
@@ -111,28 +94,4 @@ export function useObjectSky(palette: ThemePalette): Texture | null {
     };
   }, [gl, palette]);
   return sky?.texture ?? null;
-}
-
-function skyMapOf(gl: WebGLRenderer, palette: ThemePalette): WebGLRenderTarget {
-  const { horizon, zenith } = calmSkyOf(palette);
-  const ground = new Color(palette['scene-ground']);
-  const shape = new SphereGeometry(1, SKY_SEGMENTS, SKY_RINGS);
-  const points = shape.getAttribute('position');
-  const colours = new Float32Array(points.count * RGB);
-  const colour = new Color();
-  for (let i = 0; i < points.count; i++) {
-    const up = points.getY(i);
-    if (up < 0) colour.copy(ground);
-    else colour.copy(horizon).lerp(zenith, up);
-    colour.toArray(colours, i * RGB);
-  }
-  shape.setAttribute('color', new BufferAttribute(colours, RGB));
-  const paint = new MeshBasicMaterial({ vertexColors: true, side: BackSide });
-  const scene = new Scene().add(new Mesh(shape, paint));
-  const maker = new PMREMGenerator(gl);
-  const made = maker.fromScene(scene, 0, SKY_NEAR, SKY_FAR);
-  maker.dispose();
-  shape.dispose();
-  paint.dispose();
-  return made;
 }

@@ -10,6 +10,7 @@ import {
   type HouseWanted,
   NOTHING_WANTED,
   type StudioDocument,
+  wantsAny,
 } from '@raylinea/domain';
 import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -29,7 +30,7 @@ import {
   rowsAsked,
   type ToProposal,
 } from './design-proposal-view';
-import { houseKept, wantedOf, wantsAny } from './house-kept';
+import { houseKept, wantedOf } from './house-kept';
 import { useProposalCache } from './proposal-cache';
 import { missingOf, readFailureOf } from './read';
 import { useSameData, useSameFields } from './same-data';

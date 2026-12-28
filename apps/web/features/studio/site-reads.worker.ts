@@ -240,7 +240,7 @@ async function answerOf(
       };
     case 'house_sun':
       return {
-        answer: houseSunOf(ask.input.design, panelWorkFor(ask.input), ask.input),
+        answer: { sun: houseSunOf(ask.input.design, panelWorkFor(ask.input), ask.input) },
         moved: [],
       };
     case 'ways':

@@ -96,6 +96,8 @@ export const proposal = pgTable(
     design: jsonb('design').$type<ProposalDesignEnvelope>(),
     /** The house itself is the cover, where its design has pictures of it; `false`: a person picked another one, or it is of before. */
     houseCover: boolean('house_cover').notNull().default(true),
+    /** The customer may turn the house in 3D, where its design has one; `false`: a person switched it off. */
+    house3d: boolean('house_3d').notNull().default(true),
     duplicatedFrom: uuid('duplicated_from').references((): AnyPgColumn => proposal.id),
     countedAt: instant('counted_at'),
     createdAt: instant('created_at').notNull(),

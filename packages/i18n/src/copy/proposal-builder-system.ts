@@ -9,6 +9,7 @@ import type {
 import type { Translator } from '../runtime';
 import { NO_WORDS, shownAsSent } from './assembled';
 import { DEAL_SEGMENT_WORD as SEGMENT } from './crm-vocabulary';
+import { house3dChoiceWords } from './house-3d';
 import { QUICK_ADD } from './quick-add';
 
 /**
@@ -255,6 +256,7 @@ export function proposalSystemStepWords(t: T, facts: SystemStepFacts) {
     incentive: shownAsSent(facts.incentive?.name ?? ''),
     incentiveValue: incentiveValue(t, facts),
     incentiveSwitch: t(SYSTEM.incentiveSwitch, { incentive: facts.incentive?.name ?? '' }),
+    ...house3dChoiceWords(t),
     supply: t(SYSTEM.supply),
     supplyValue: supplyValue(t, facts),
     sanctionedLoad: t(SYSTEM.sanctionedLoad),

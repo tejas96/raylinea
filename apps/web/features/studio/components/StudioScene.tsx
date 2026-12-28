@@ -12,6 +12,8 @@ import type { RoofScene, SceneMotion, StudioView, ZoomEnds } from '@raylinea/dom
 import type { ThemePalette } from '@raylinea/theme';
 import { Canvas } from '@react-three/fiber';
 import { type ReactNode, type RefObject, useRef, useState } from 'react';
+import { SceneSunLight } from '../../../lib/scene/SceneSunLight';
+import { softenSunShadows } from '../../../lib/scene/sun-shadow-filter';
 import type { ChromeRoom } from '../hooks/use-chrome-room';
 import { deviceHintsNow } from '../hooks/use-device-hints';
 import type { LineUpInScene } from '../hooks/use-line-up-scene';
@@ -38,7 +40,6 @@ import { type RoadMarkShown, StudioRoadMark } from './StudioRoadMark';
 import { type RoofMarksHandle, type RoofRise, StudioRoofs } from './StudioRoofs';
 import { StudioScaleTween } from './StudioScaleTween';
 import { type GroundTold, StudioGround } from './StudioSceneGround';
-import { StudioSunLight, useSunLamp } from './StudioSceneLight';
 import { SceneSun } from './StudioSceneSun';
 import { StageColour, StudioSceneSky } from './StudioSkyDome';
 import { useSunPath } from './StudioSunSky';
@@ -50,7 +51,7 @@ import { groundScaleOf } from './scene-pictures';
 import { useRoofTops } from './scene-roof-tops';
 import type { SceneScreen } from './scene-screen';
 import { useSceneSky } from './scene-sky-hour';
-import { softenSunShadows } from './sun-shadow-filter';
+import { groundSeenOf, useSunLamp } from './sun-lamp';
 
 /** The camera before its first view is set: the rig flies it from here. */
 const CAMERA_START = { near: 0.5, far: 3_000, position: [0, 60, 60] as [number, number, number] };
@@ -208,12 +209,12 @@ export function StudioScene({
         {/* The far ground fades into the page; the camera rig sets how far, from its own distance. */}
         <fog attach="fog" args={[stageStart, CAMERA_START.far, CAMERA_START.far]} />
         <StageColour colour={stage} />
-        <StudioSunLight
+        <SceneSunLight
           key={look.shadowMapPx}
           {...lamp}
           light={light}
-          sunOpen={sunSky !== null}
-          lidar={lidar.on}
+          shows={sky.shines}
+          seen={groundSeenOf}
         />
         <StudioSceneSky
           {...{ shown: sky.shown, sky: sky.day, side: sky.side, palette, radius: room.skyRadius }}

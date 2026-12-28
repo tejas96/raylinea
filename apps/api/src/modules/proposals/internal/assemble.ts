@@ -10,6 +10,7 @@ import {
   PROPOSAL_ENGINES,
   type PrintedDesign,
   type PrintedHouse,
+  type PrintedHouse3d,
   type PrintedSun,
   type ProposalCompanyFacts,
   type ProposalDealFacts,
@@ -59,6 +60,8 @@ export interface DocumentStands extends Stands {
   readonly house: PrintedHouse | null;
   /** `null`: the sun on its panels was not worked out. */
   readonly sun: PrintedSun | null;
+  /** `null`: none was made. */
+  readonly house3d: PrintedHouse3d | null;
 }
 
 export interface AssemblyInput extends DocumentStands {
@@ -98,7 +101,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
   const printed: PrintedDesign | null = design && {
     version: design.version,
     extras: input.extras,
-    ...{ house: input.house, sun: input.sun },
+    ...{ house: input.house, sun: input.sun, house3d: input.house3d },
   };
   const money = proposalMoney({
     scheme: pack,

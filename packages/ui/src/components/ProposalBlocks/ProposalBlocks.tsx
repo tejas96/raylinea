@@ -6,6 +6,7 @@ export { ProposalHouseBlock } from './HouseBlock';
 export { ProposalPartsBlock } from './PartsBlock';
 export { ProposalPriceBlock } from './PriceBlock';
 export { ProposalSavingsBlock } from './SavingsBlock';
+export { ProposalScanBlock } from './ScanBlock';
 export {
   ProposalBankBlock,
   ProposalCompanyBlock,

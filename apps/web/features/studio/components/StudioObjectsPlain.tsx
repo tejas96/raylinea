@@ -60,7 +60,7 @@ export function PlainShapes({
     })),
   );
   return (
-    <>
+    <group name="plain-things">
       {sets.map((set) =>
         set.things.length === 0 ? null : (
           <PartInstances
@@ -85,7 +85,7 @@ export function PlainShapes({
           plain={plain}
         />
       ))}
-    </>
+    </group>
   );
 }
 

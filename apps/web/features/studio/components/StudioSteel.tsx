@@ -12,10 +12,10 @@ import {
   MeshStandardMaterial,
   type PerspectiveCamera,
 } from 'three';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import { framePaceOf, type RowLooks, rowLooksOf, sameLooks } from './steel-detail';
-import { FAMILIES, fill, roomsOf, type SteelMeshes, shapesOf } from './steel-fill';
+import { FAMILIES, FAR_FAMILIES, fill, roomsOf, type SteelMeshes, shapesOf } from './steel-fill';
 import { rowBoxesOf, rowMiddlesOf } from './steel-meshes';
-import { castDepthOf } from './sun-shadow-filter';
 
 /**
  * The steel under the panels in the scene: one instanced mesh for each section, its
@@ -35,6 +35,7 @@ const OFFER_OPACITY = 0.6;
 /** The zinc's shine: a little, so the light zinc stays light where nothing mirrors in it. */
 const ZINC_METALNESS = 0.15;
 const untouched = () => null;
+const SMALL = { small: true };
 /** The rise slows to a stop: fast at first, as a thing set down. */
 const EASE_POWER = 3;
 const easedOut = (t: number): number => 1 - (1 - t) ** EASE_POWER;
@@ -77,6 +78,7 @@ function Holder({
   room,
   shadows,
   depth,
+  small = false,
   holder,
 }: {
   geometry: BufferGeometry;
@@ -84,6 +86,8 @@ function Holder({
   room: number;
   shadows: boolean;
   depth: Material;
+  /** Parts that only a near view shows: a house in 3D for its customer has none of them. */
+  small?: boolean;
   holder: (mesh: InstancedMesh | null) => void;
 }) {
   if (room === 0) return null;
@@ -97,6 +101,7 @@ function Holder({
       castShadow={shadows}
       receiveShadow={shadows}
       customDepthMaterial={depth}
+      userData={small ? SMALL : undefined}
       raycast={untouched}
       frustumCulled={false}
     />
@@ -249,6 +254,7 @@ export const StudioSteel = memo(function StudioSteel({
           room={rooms.spots[family]}
           shadows={solid}
           depth={materials.depth}
+          small={!FAR_FAMILIES.has(family)}
           holder={(mesh) => {
             meshes.current.spots[family] = mesh;
           }}

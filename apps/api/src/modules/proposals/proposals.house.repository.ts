@@ -9,7 +9,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm';
 
 /* The pictures of a design's house, as a proposal and a design's card read them, on the CALLER's transaction. */
 
-/** What one version of a design keeps of its house: its pictures, and the sun on its panels. */
+/** What one version of a design keeps of its house: its pictures, the sun on its panels, and its 3D. */
 export async function housePicturedOf(
   tx: DbTransaction,
   tenantId: string,
@@ -42,10 +42,11 @@ export async function houseWantedOf(
   tenantId: string,
   designVersionId: string,
 ): Promise<HouseWanted> {
-  const { house, sun } = await housePicturedOf(tx, tenantId, designVersionId);
+  const { house, sun, house3d } = await housePicturedOf(tx, tenantId, designVersionId);
   return {
     houseWantedFor: house === null ? designVersionId : null,
     sunWantedFor: sun === null ? designVersionId : null,
+    house3dWantedFor: house3d === null ? designVersionId : null,
   };
 }
 

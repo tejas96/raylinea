@@ -2,6 +2,7 @@
 import type { CustomerPageScreen, ProposalPageFactsRead } from '@raylinea/data/react';
 import type { CustomerProposalWords, proposalDocumentReadWords } from '@raylinea/i18n';
 import {
+  Button,
   coverPictureOf,
   ProposalEmiBlock,
   ProposalGenerationBlock,
@@ -15,6 +16,7 @@ import {
   ProposalTermsBlock,
   ProposalTimelineBlock,
   ProvenanceTier,
+  ShellGlyph,
   useFormat,
 } from '@raylinea/ui';
 import { PageCard } from './CustomerFrame';
@@ -28,11 +30,14 @@ export function ProposalHero({
   facts,
   taxName,
   words,
+  onHouse3d,
 }: {
   snapshot: Snapshot;
   facts: ProposalPageFactsRead;
   taxName: string;
   words: CustomerProposalWords;
+  /** Opens the house in 3D; `null` where there is none, or the device cannot draw it. */
+  onHouse3d: (() => void) | null;
 }) {
   const format = useFormat();
   const { money, savings, fields } = snapshot;
@@ -47,8 +52,20 @@ export function ProposalHero({
       {...(house && { wideSrc: house.whole })}
     >
       {house?.googleMap ? (
-        <small className="hg-cust-hero-credit">{words.house.imagery}</small>
+        <small className="hg-cust-hero-credit" data-start={onHouse3d ? '' : undefined}>
+          {words.house.imagery}
+        </small>
       ) : null}
+      {onHouse3d && (
+        <Button
+          variant="secondary"
+          className="hg-cust-hero-3d"
+          icon={<ShellGlyph name="turn" />}
+          onClick={onHouse3d}
+        >
+          {words.house3d.see}
+        </Button>
+      )}
       <div className="hg-cust-hero-words">
         <span>{words.hello}</span>
         <h1>{words.title(size === null ? null : format.number(size))}</h1>
@@ -102,6 +119,7 @@ export function ProposalCards({
   blocks,
   facts,
   words,
+  onSunHours,
 }: {
   snapshot: Snapshot;
   categories: CustomerPageScreen['categories'];
@@ -109,6 +127,8 @@ export function ProposalCards({
   blocks: BlockWords;
   facts: ProposalPageFactsRead;
   words: CustomerProposalWords;
+  /** Where the sun is moved over the house; `null`: the card opens its own pictures of the hours. */
+  onSunHours: (() => void) | null;
 }) {
   const { money, savings, generation, emi, fields, deal } = snapshot;
   /* A page the company switched off is left out here as in the document; the price
@@ -164,6 +184,7 @@ export function ProposalCards({
             sun={facts.sun}
             words={words.sun}
             imagery={words.house.imagery}
+            onHours={onSunHours}
           />
         </PageCard>
       )}

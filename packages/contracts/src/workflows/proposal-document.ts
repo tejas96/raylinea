@@ -5,7 +5,8 @@ import { defineWorkflow, type WorkflowResult } from './registry';
 /**
  * A proposal version's PDF: made the first time someone asks for it —
  * the rep after Generate, the customer on the link — then kept on the version and handed out again.
- * Its id is the VERSION's, so however often it is asked for, a version gets one run and one PDF.
+ * The code on the paper opens one link, so each link has a copy of its own. The run's id is the
+ * version's and that link's token's: however often a copy is asked for, it gets one run and one PDF.
  *
  * Three steps, as a receipt's, with two differences. The page is not HTML the api writes but the
  * web's own print page, drawn from the same parts as the preview and the customer's link, so the
@@ -23,19 +24,23 @@ export const proposalDocumentWorkflow = defineWorkflow({
   input: z.object({
     tenantId: z.string().uuid(),
     versionId: z.string().uuid(),
+    /** The token of the link that the paper's code opens; a copy without a code has none. */
+    tokenId: z.string().uuid().optional(),
   }),
   /** The kept PDF; null when the version is gone. */
   result: z.object({ fileId: z.string().uuid().nullable() }),
   signals: {},
   queries: {},
-  workflowId: (input) => `proposal-document-${input.versionId}`,
+  workflowId: ({ versionId, tokenId }) =>
+    ['proposal-document', versionId, ...(tokenId === undefined ? [] : [tokenId])].join('-'),
   startsAgainAfterFailure: true,
 });
 
-/** Whose version, by id. */
+/** Whose version, by id, and the token of the link that this copy's code opens. */
 export interface ProposalDocumentStepInput {
   readonly tenantId: string;
   readonly versionId: string;
+  readonly tokenId?: string;
 }
 
 export type ProposalDocumentStepResult = WorkflowResult<typeof proposalDocumentWorkflow>;

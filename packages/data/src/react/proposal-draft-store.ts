@@ -27,6 +27,7 @@ function sendOf(repositories: Repositories, proposalId: string) {
           deal: act.change.deal,
           quickMode: act.change.quickMode,
           houseCover: act.change.houseCover,
+          house3d: act.change.house3d,
         });
       case 'energy':
         return repositories.proposals.fillEnergy(proposalId, { ...stamp, mode: act.mode });

@@ -7,6 +7,7 @@ export { ProposalHouseBlock } from './HouseBlock.native';
 export { ProposalPartsBlock } from './PartsBlock.native';
 export { ProposalPriceBlock } from './PriceBlock.native';
 export { ProposalSavingsBlock } from './SavingsBlock.native';
+export { ProposalScanBlock } from './ScanBlock.native';
 export {
   ProposalBankBlock,
   ProposalCompanyBlock,

@@ -19,7 +19,7 @@ import type { FormatPack } from './pack';
  * is wrong by a few hours at worst — never blank, and never the DEVICE's zone, which is the one
  * answer the rule forbids outright.
  */
-function isResolvable(timeZone: string): boolean {
+export function isResolvable(timeZone: string): boolean {
   if (timeZone === '') return false;
   try {
     new Intl.DateTimeFormat('en', { timeZone });

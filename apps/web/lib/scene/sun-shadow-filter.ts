@@ -1,4 +1,4 @@
-import { SCENE_DETAIL_LOOK } from '@raylinea/domain';
+import { type House3dCast, SCENE_DETAIL_LOOK } from '@raylinea/domain';
 import { MeshDepthMaterial, type MeshDepthMaterialParameters, ShaderChunk } from 'three';
 
 /**
@@ -48,6 +48,7 @@ export function thinCastDepthOf(): MeshDepthMaterial {
     );
   };
   material.customProgramCacheKey = () => 'thin-cast-depth';
+  material.userData = { thin: true } satisfies House3dCast;
   return material;
 }
 

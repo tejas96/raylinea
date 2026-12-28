@@ -22,6 +22,7 @@ const OFF = {
   noneTitle: /*i18n*/ { id: 'No proposal here yet' },
   noneLine: /*i18n*/ { id: '{person} will send you one.' },
   noneLinePlain: /*i18n*/ { id: '{company} will send you one.' },
+  unknownLine: /*i18n*/ { id: 'Ask the company that gave you this link.' },
   retry: /*i18n*/ { id: 'Try again' },
 } satisfies Record<string, MessageRef>;
 
@@ -128,6 +129,11 @@ export function customerOffWords(t: T, facts: PhaseFacts, reason: string) {
 /** The busy page of an address whose company the page never learned. */
 export function customerBusyWords(t: T) {
   return { title: t(OFF.busyTitle), line: t(OFF.busyLine), retry: t(OFF.retry) };
+}
+
+/** The page of an address that no link has, such as paper given out before its proposal was shared: it names no company. */
+export function customerUnknownWords(t: T) {
+  return { title: t(OFF.noneTitle), line: t(OFF.unknownLine) };
 }
 
 /** The progress page's own words. Stage, party and reason names are the market pack's. */

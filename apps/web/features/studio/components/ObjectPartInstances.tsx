@@ -14,21 +14,17 @@ import {
   type Texture,
   Vector3,
 } from 'three';
+import { skyOnModels } from '../../../lib/scene/calm-sky';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import type { ModelPart } from './object-models';
 import { partMaterialOf, phaseOf, turnedDepthOf } from './object-motion';
 import { useMotionDrive, weighEach } from './object-motion-drive';
-import { castDepthOf } from './sun-shadow-filter';
 
 /** Scene space: x east, y up, z south. */
 const UP = new Vector3(0, 1, 0);
 const DEGREES = 180;
 /** A thing's turn, in degrees clockwise from north, as the scene's turn about up. */
 export const turnRadiansOf = (turnDeg: number) => (-turnDeg * Math.PI) / DEGREES;
-/**
- * How strongly the sky shows on a model's own look: a soft fill and the sheen on its paint, under
- * the sky's light the whole scene already takes, so a model reads lit, never glowing.
- */
-const SKY_ON_MODELS = 0.55;
 
 /** How a model's own look is lit and whether its parts move. */
 export interface ObjectsLook {
@@ -41,7 +37,7 @@ export interface ObjectsLook {
 }
 
 /** Where an instance stands: its place, its turn and its size against the model's own. */
-function matrixOf(thing: ObjectShown): Matrix4 {
+export function thingMatrixOf(thing: ObjectShown): Matrix4 {
   const turn = new Quaternion().setFromAxisAngle(UP, turnRadiansOf(thing.turnDeg));
   const scale = new Vector3(
     thing.width / thing.modelSize.width,
@@ -88,7 +84,7 @@ function useOwnLook(part: ModelPart, own: boolean, look: ObjectsLook | null) {
     // A new map, or none, builds the shader again; a new strength does not.
     if (lit.envMap !== sky) lit.needsUpdate = true;
     lit.envMap = sky;
-    lit.envMapIntensity = SKY_ON_MODELS * share;
+    lit.envMapIntensity = skyOnModels * share;
   }, [material, sky, share]);
   return { material, depth };
 }
@@ -126,7 +122,7 @@ export const PartInstances = memo(function PartInstances({
   useLayoutEffect(() => {
     const node = mesh.current;
     if (node === null) return;
-    for (const [i, thing] of things.entries()) node.setMatrixAt(i, matrixOf(thing));
+    for (const [i, thing] of things.entries()) node.setMatrixAt(i, thingMatrixOf(thing));
     node.count = things.length;
     node.instanceMatrix.needsUpdate = true;
     if (moves) {

@@ -126,12 +126,7 @@ export type {
 } from './row-hand-view';
 export { type RowNumbersView, rowNumberTyped } from './row-numbers-view';
 export type { RowsHeldView } from './rows-held-view';
-export {
-  type SceneShadowMap,
-  sceneShadowBoxOf,
-  sceneShadowMapOf,
-  sceneShadowTurnOf,
-} from './scene-shadow-box';
+export * from './scene-shadow-box';
 export type { GroundSpan, HeightLayer } from './site-layer';
 export { useStableMoves } from './stable-moves';
 export type { SteadyStudio, SunlessStudio } from './steady-studio';

@@ -82,6 +82,9 @@ export interface SystemStepWords {
   /** What the switch came to: the amount and who is paid, or that it is not claimed. */
   readonly incentiveValue: TranslatedText;
   readonly incentiveSwitch: TranslatedText;
+  /** The customer turning the house in 3D, and what they see of it. */
+  readonly house3d: TranslatedText;
+  readonly house3dLine: TranslatedText;
   readonly supply: TranslatedText;
   readonly supplyValue: TranslatedText;
   readonly sanctionedLoad: TranslatedText;

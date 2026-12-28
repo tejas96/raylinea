@@ -147,6 +147,11 @@ const linesOf = ({ brands, details, description }: PartKindView): number =>
   details.length +
   (description === null ? 0 : 1);
 
+/** The side of the code on the page: 26 mm on A4, which a phone reads at arm's length. */
+export const SCAN_SIDE = 100;
+/** What it takes of a page that holds pictures too: itself, and the gap to the parts over it. */
+export const SCAN_ROOM = 122;
+
 /** The height the kinds take on a page that holds pictures too, `more` rows of one line under them. */
 export function tightPartsHeight(kinds: readonly PartKindView[], more: number): number {
   const rows = partRows(kinds, true).map((row) => Math.max(...row.map(linesOf)));

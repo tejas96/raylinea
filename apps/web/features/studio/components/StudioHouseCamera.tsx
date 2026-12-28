@@ -1,17 +1,27 @@
 'use client';
-import type { HouseCamera, HouseShots, PanelRowShown, StudioPicture } from '@raylinea/data/react';
+import type {
+  House3dMade,
+  House3dOf,
+  HouseCamera,
+  HouseShots,
+  PanelRowShown,
+  StudioPicture,
+} from '@raylinea/data/react';
 import { type SunShot, sunShotsOf } from '@raylinea/data/react/studio';
 import type { HouseSun, SunPicture } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Group } from 'three';
+import { SceneSunLight } from '../../../lib/scene/SceneSunLight';
 import type { ClearGround } from './camera-limits';
+import { house3dFilesOf } from './house-3d-file';
 import { shoot } from './house-shoot';
 import {
   type Aim,
   type HouseStood,
   houseAimsOf,
+  houseFactsOf,
   houseShadeOf,
   houseSunOf,
   sunAimOf,
@@ -19,8 +29,8 @@ import {
 import { modelsRead } from './object-models';
 import { StudioHouseSunShot } from './StudioHouseSunShot';
 import type { RoofRise } from './StudioRoofs';
-import { StudioSunLight, type useSunLamp } from './StudioSceneLight';
 import type { SceneRoom } from './scene-room';
+import type { useSunLamp } from './sun-lamp';
 
 interface Stood extends HouseStood {
   readonly rows: readonly PanelRowShown[];
@@ -86,7 +96,7 @@ export function StudioHouseCamera({
   ...stood
 }: Stood & { readonly house: HouseCamera; readonly lamp: ReturnType<typeof useSunLamp> }) {
   const { tops, rows, things } = stood;
-  const { room } = lamp;
+  const { room, way } = lamp;
   const own = useRef<Group>(null);
   const { shot, lay } = useShotLaid();
   const day = useMemo(() => {
@@ -95,9 +105,9 @@ export function StudioHouseCamera({
     return { light: houseSunOf(house), room: houseShadeOf(house, room) };
   }, [on, tops, rows, things, room]);
   const get = useThree((three) => three.get);
-  const now = useRef(stood);
+  const now = useRef({ ...stood, way });
   useLayoutEffect(() => {
-    now.current = stood;
+    now.current = { ...stood, way };
   });
   useEffect(() => {
     let gone = false;
@@ -139,7 +149,16 @@ export function StudioHouseCamera({
       );
       return { shots, googleMap: onMap() };
     };
-    shutter.current = { house, sun };
+    const house3d = async ({ scan, place, timeZone }: House3dOf): Promise<House3dMade> => {
+      await ready();
+      const { things: standing, way: longest } = now.current;
+      const facts = houseFactsOf(now.current);
+      if (facts === null) throw new Error('No house stands in the scene.');
+      const of = { things: standing, scan };
+      const shots = await house3dFilesOf(get(), { ...facts, way: longest, place, timeZone }, of);
+      return { shots, googleMap: onMap() };
+    };
+    shutter.current = { house, sun, house3d };
     return () => {
       gone = true;
       shutter.current = null;
@@ -148,14 +167,7 @@ export function StudioHouseCamera({
   if (day === null) return null;
   return (
     <group ref={own} visible={false}>
-      <StudioSunLight
-        {...lamp}
-        room={day.room}
-        light={shot?.light ?? day.light}
-        sunOpen
-        lidar={false}
-        whole
-      />
+      <SceneSunLight {...lamp} room={day.room} light={shot?.light ?? day.light} shows seen={null} />
       {shot === null ? null : (
         <StudioHouseSunShot shot={shot} rows={rows} palette={theme.palettes.light} />
       )}

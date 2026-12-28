@@ -21,6 +21,7 @@ import { useSectionViews } from './hooks/use-section-views';
 import './customer-link.css';
 import './customer-cards.css';
 import './customer-phases.css';
+import './customer-house-3d.css';
 
 /**
  * The customer's one page: the proposal, then the progress, then the solar file, at one

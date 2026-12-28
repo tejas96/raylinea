@@ -6,7 +6,6 @@ import {
   type SunDayLight,
   type SunPathPoint,
   sameCalendarDay,
-  siteClockOf,
   siteDayOf,
   sunChipDay,
   sunDayChips,
@@ -19,6 +18,9 @@ import {
 } from './site-sun';
 import { type SunPick, type SunPicked, sunPickedOf } from './site-sun-pick';
 import { type SunPosition, sunAt } from './sun';
+import { type SunClock, sunClockOf } from './sun-clock';
+
+export type { SunClock } from './sun-clock';
 
 /**
  * The time strip: the day picked from its chips and the moment
@@ -29,13 +31,6 @@ import { type SunPosition, sunAt } from './sun';
 /** The eight compass points a bearing is named by. */
 export const COMPASS_POINTS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'] as const;
 export type CompassPoint = (typeof COMPASS_POINTS)[number];
-
-export interface SunClock {
-  readonly hour: number;
-  readonly minute: number;
-  /** `09:05`: the clock as the market's time format reads it. */
-  readonly hhmm: string;
-}
 
 /**
  * Where the sun stands, in whole degrees: its bearing with the compass point it is nearest, and
@@ -101,11 +96,6 @@ export function compassPointOf(azimuthDegrees: number): CompassPoint {
   return COMPASS_POINTS[index % COMPASS_POINTS.length] as CompassPoint;
 }
 
-const pad = (value: number) => String(value).padStart(2, '0');
-function clockOf(timeZone: string, atMs: number): SunClock {
-  const { hour, minute } = siteClockOf(timeZone, atMs);
-  return { hour, minute, hhmm: `${pad(hour)}:${pad(minute)}` };
-}
 const minutesBetween = (fromMs: number, toMs: number) => (toMs - fromMs) / MS_PER_MINUTE;
 
 /** A day of the bar, worked once for the day: everything but the moment on it. */
@@ -182,7 +172,7 @@ export function sunBarDayOf(
     return { chips, day, date, light: light.kind, span: null, path: [], hours: [], ghosts };
   const ticks = sunDayTicks(timeZone, range.fromMs, range.toMs, 1).map((tick) => ({
     minutes: minutesBetween(range.fromMs, tick),
-    at: clockOf(timeZone, tick),
+    at: sunClockOf(timeZone, tick),
   }));
   // The path and its hours are the sun's over the horizon: none under it, in the dawn or the dusk.
   const hours = ticks
@@ -196,12 +186,12 @@ export function sunBarDayOf(
   const mark = (atMs: number | null) =>
     atMs === null || atMs <= range.fromMs || atMs >= range.toMs
       ? null
-      : { minutes: minutesBetween(range.fromMs, atMs), at: clockOf(timeZone, atMs) };
+      : { minutes: minutesBetween(range.fromMs, atMs), at: sunClockOf(timeZone, atMs) };
   const span = {
     ...range,
     spanMinutes: minutesBetween(range.fromMs, range.toMs),
-    first: clockOf(timeZone, range.fromMs),
-    last: clockOf(timeZone, range.toMs),
+    first: sunClockOf(timeZone, range.fromMs),
+    last: sunClockOf(timeZone, range.toMs),
     rise: mark(sunUp?.fromMs ?? null),
     set: mark(sunUp?.toMs ?? null),
     ticks,
@@ -224,7 +214,7 @@ export function sunBarAt(
   const line =
     span === null
       ? null
-      : { ...span, minutes: minutesBetween(span.fromMs, atMs), at: clockOf(timeZone, atMs) };
+      : { ...span, minutes: minutesBetween(span.fromMs, atMs), at: sunClockOf(timeZone, atMs) };
   return {
     ...rest,
     line,

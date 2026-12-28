@@ -75,9 +75,10 @@ function SunHow({ how, children }: Pick<SunView, 'how'> & { children?: ReactNode
   );
 }
 
-/** The sun and the shade on the customer's panels. In the link the hours open under it. */
-export function ProposalSunBlock({ mode, sun, words, imagery }: ProposalSunBlockProps) {
+/** The sun and the shade on the customer's panels. In the link the hours open under it, or where `onHours` says. */
+export function ProposalSunBlock({ mode, sun, words, imagery, onHours }: ProposalSunBlockProps) {
   const [open, setOpen] = useState(false);
+  const hours = open && !onHours;
   const view = sunView(sun, words);
   const credit = sun.googleMap ? <span> {imagery}</span> : null;
   const roof = <SunRoof roof={view.roof} north={words.north} />;
@@ -106,14 +107,15 @@ export function ProposalSunBlock({ mode, sun, words, imagery }: ProposalSunBlock
           <Button
             variant="secondary"
             icon={<ShellGlyph name="sun" />}
-            expanded={open}
-            onClick={() => setOpen(!open)}
+            {...(onHours
+              ? { onClick: onHours }
+              : { expanded: hours, onClick: () => setOpen(!open) })}
           >
-            {open ? words.hide : words.see}
+            {hours ? words.hide : words.see}
           </Button>
         </div>
       </div>
-      {open ? (
+      {hours ? (
         <>
           <SunRows rows={view.rows} />
           <SunDays days={view.days} />

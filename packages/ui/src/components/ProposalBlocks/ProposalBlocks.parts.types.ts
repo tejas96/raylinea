@@ -8,6 +8,7 @@ import type {
   SunDayEnd,
   SunDayMonth,
 } from '@raylinea/domain';
+import type { QRCodeProps } from '../QRCode/QRCode.types';
 
 /**
  * The blocks' own words, built in `packages/i18n` (`proposalBlockWords`) for one voice: the person
@@ -99,6 +100,17 @@ export interface ProposalSplitWords {
 export interface ProposalHouseWords {
   readonly top: TranslatedText;
   readonly close: TranslatedText;
+}
+
+/** Beside the code on paper that opens the house in 3D (`house3dScanWords`). */
+export interface ProposalScanWords {
+  readonly title: TranslatedText;
+  /** What to do with it. */
+  readonly line: TranslatedText;
+  /** In the place of `line` on a draft, whose code comes with the version it becomes; absent on a version. */
+  readonly draft?: TranslatedText;
+  /** What the code itself says (`qrCodeWords`). */
+  readonly code: Pick<QRCodeProps, 'label' | 'errorTitle' | 'errorMessage'>;
 }
 
 /** The page and the card of the sun on the customer's roof (`houseSunWords`). */

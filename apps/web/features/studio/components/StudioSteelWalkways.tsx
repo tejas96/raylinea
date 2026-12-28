@@ -11,8 +11,8 @@ import {
   MeshStandardMaterial,
   type WebGLProgramParametersWithUniforms,
 } from 'three';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import { type SceneScreen, screenOfFrame } from './scene-screen';
-import { castDepthOf } from './sun-shadow-filter';
 import { walkBoxesOf } from './walk-boxes';
 
 /**

@@ -1,7 +1,7 @@
 import type { SiteFarLine } from './site-say';
 import type { CalendarDay } from './site-sun';
-import type { SunClock } from './site-sun-bar';
 import type { SunPosition } from './sun';
+import type { SunClock } from './sun-clock';
 
 /**
  * What the sun chart and sunlight show, as the screens
