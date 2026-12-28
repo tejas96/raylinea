@@ -51,18 +51,5 @@
       "Bash(rm -rf $HOME*)"
     ],
     "ask": []
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/long-output.py\""
-          }
-        ]
-      }
-    ]
   }
 }

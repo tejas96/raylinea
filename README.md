@@ -1,10 +1,6 @@
 # Raylinea
 
-Multi-tenant SaaS for Indian solar EPC companies — CRM → survey (remote + physical) →
-3D Design Studio → proposal → tokenised customer link → AI voice-agent follow-up →
-project tracking → payments. India-first (GST, DISCOM, PM Surya Ghar, TRAI/DND, ₹
-lakh/crore, EN/HI/MR), architected for global expansion. **The 3D Design Studio is the
-flagship feature.** Light-only in v1.
+Software for solar companies in any country, many on one system.
 
 This README is the map: how to get the repo running, how the pieces fit together, and —
 critically — what you must do **by hand** after common changes (bump a dependency, add a
@@ -13,7 +9,7 @@ deliberately does not repeat what's already documented elsewhere; it tells you w
 
 For the rules AI agents (and humans) follow when changing this codebase, see
 [`CLAUDE.md`](CLAUDE.md) — read
-those before your first non-trivial change, not after.
+it before your first non-trivial change, not after.
 
 ## Which folder answers which question
 
@@ -57,12 +53,12 @@ authoritative doc for that layer; this table is only the index.
 | `packages/env` | The **only** package allowed to read a raw environment source | [packages/env/CLAUDE.md](packages/env/CLAUDE.md) |
 | `packages/i18n` | One Lingui catalog (EN/HI/MR) for the frontends | [packages/i18n/CLAUDE.md](packages/i18n/CLAUDE.md) |
 | `packages/studio` | The 3D design studio as a React package any app can mount | [packages/studio/CLAUDE.md](packages/studio/CLAUDE.md) |
-| `packages/theme` | Tokens, semantic layer and the theme object — GENERATED from the live design system, never hand-edited | — |
-| `packages/ui` | The web design system: one folder per component, `<Name>.tsx` over its `<Name>.types.ts` | — |
+| `packages/theme` | Every visual value, typed once in `src/tokens/`; the CSS is built from it | [packages/theme/CLAUDE.md](packages/theme/CLAUDE.md) |
+| `packages/ui` | The web design system: one folder per component, `<Name>.tsx` over its `<Name>.types.ts` |[packages/ui/CLAUDE.md](packages/ui/CLAUDE.md) |
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
 | `tests/qa-seed` | Makes the QA companies live QA signs in as; how to run the app for QA | [tests/qa-seed/CLAUDE.md](tests/qa-seed/CLAUDE.md) |
 | `<package>/tests` | Tests of the api, the worker, `domain` and `contracts`, frozen: kept, never run by a check, none added | [CLAUDE.md](CLAUDE.md) §3 |
-| `.claude/` | The output hook, the settings and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
+| `.claude/` | The settings and the dev-server launch file | [CLAUDE.md](CLAUDE.md) §6 |
 
 ## Prerequisites
 
@@ -267,8 +263,8 @@ change showing up" confusion. Read it once.
 pnpm add <pkg>@<exact-version> --filter @raylinea/<name>      # add or bump
 pnpm remove <pkg> --filter @raylinea/<name>                   # remove
 ```
-Or hand-edit the `package.json` version and run `pnpm install` (no `^`/`~` — this repo pins
-exact versions everywhere; `.npmrc`'s `save-prefix=` makes `pnpm add` do this automatically).
+Never hand-edit a version (`CLAUDE.md` §8). This repo pins exact versions, with no `^` or `~`;
+`.npmrc`'s `save-prefix=` makes `pnpm add` do it.
 
 **After any dependency or source change: `pnpm turbo build` is always the safe, correct thing
 to run from the repo root.** Turbo hashes file contents (including transitive workspace deps
@@ -332,9 +328,9 @@ every test) — CI's `quality` job runs it. See
 
 ## Git workflow
 
-Work starts on a branch off `main` and ends with a PR. The owner approves the plan and every commit;
-Claude then pushes and opens the PR; the owner merges. `main` is PR-only. A PR is one complete piece of work, never half of one. Full detail:
-[`CLAUDE.md`](CLAUDE.md) §3, §4.
+Work starts on a branch off its base and ends with a PR into it; while the new app is built, the base
+is `chore/frontend-cleanup`, never `main`. A PR is one complete module, never half of one. Who decides
+what is [`CLAUDE.md`](CLAUDE.md) §3 and §4.
 
 ## Where to find things
 

@@ -34,6 +34,7 @@ A feature is named for the CAPABILITY it owns.
 
 - A feature barrel that re-exports both a Server Component and a `'use client'` screen attaches the client chunk to EVERY page reaching the barrel, and tree-shaking cannot remove it; two routes reporting the same First Load JS is the sign → give the client screen its own barrel.
 - `turbo build`, `pnpm check:all` or `rm -rf */dist` while `next dev` runs makes every chunk 404: unstyled HTML and `undefined (reading 'call')`, which looks like a code bug → stop `next dev` first.
+- Stale build output keeps a check red on code that is gone after a delete or a branch switch → delete the git-ignored `dist/` or `apps/studio/.next`, then `pnpm turbo build --force`.
 - `"sideEffects": ["**/*.css"]` in `package.json` is load-bearing: without it webpack keeps every module a barrel names, and it holds only while every side-effect import here is CSS → keep it, and recheck it when a non-CSS side-effect import lands.
 - `lib/env.ts` must write each `process.env.NEXT_PUBLIC_*` out literally: Next substitutes text, so `process.env[key]` or a spread reads `undefined` in the browser and falls back to the schema default with nothing failing → literal reads only.
 - The stylesheet import order in `app/layout.tsx` is load-bearing → `@raylinea/theme/tokens.css`, then `base.css`, then `@raylinea/ui/styles.css`, then `globals.css`; keep it.

@@ -13,22 +13,19 @@
   list, a data card) is **solid** — the card colour, a hairline, no shadow and no lift; a summary
   tile (a figure, a meter, a dashboard block, a choice) is **glass**. Its class joins the kind's list
   in `Ground.css`; a `Card` says its kind by `tile`. A tile keeps only its radius,
-  padding and ring states, and nothing on it lifts under the pointer. The one
-  hero a screen has is `HeroPanel` (solar glass); a page's large title is `LargeTitle`; a moment
+  padding and ring states, and nothing on it lifts under the pointer. A page's large title is `LargeTitle`; a moment
   that matters is `LottieMoment`; a place with nothing in it is `EmptyScene`'s grey line drawing.
-- **One part per job, never a copy.** A read's five states inside a frame are `StateBody` (its
-  sentence `StateMessage`; a roomy surface's centred form `StateRegion`); a waiting box is the class
+- **One part per job, never a copy.** A read's five states inside a frame are `StateBody` (a roomy surface's
+  centred form `StateRegion`); a waiting box is the class
   `hg-skeleton` (`primitives/Skeleton`); a tone's tint and
   ink is the class `hg-tone` beside `data-tone` (`primitives/Tone`), never a map of a component's own; an overline is
   `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
   control's undrawn words on hover and focus are `hg-tip` with `data-tip` (`primitives/Tip`); a
   page's top glow is the web's `body`; a share of a whole round a centre
   is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
-  screen role (`TYPE_ROLES`), the nearest one that does the same job; a part drawn at a document's
-  scale takes a document role (`DOCUMENT_TYPE`). A dot, a line's end or a thumb is `r-pill`.
-- **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` and
-  `utils/color-contrast.ts` only bind a pack or this system's inks to domain's maths; they
-  implement nothing.
+  screen role (`TYPE_ROLES`), the nearest one that does the same job. A dot, a line's end or a thumb is `r-pill`.
+- **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` only binds a pack
+  to domain's maths; it implements nothing.
 - **Navigation chrome is drawn here; routing is not.** No router import: a component takes its
   items and an onNavigate from the app.
 - **An "ask" is always `Explainer`**: the one anchored popover behind an information
@@ -76,7 +73,7 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 - The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as `DatePicker`'s `datesChosen` does.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).
-- A page's `data-layout="narrow"` holds every width under its wide breakpoint (a 673 px editor at 1280), not only 375, so a squeeze written for 375 under it — 2 px segment sides — shows on a roomy editor once the part stops stretching → size a tight-room rule from the part's own room (`@container`), as `hg-segmented-control-hug` does.
+- A page's `data-layout="narrow"` holds every width under its wide breakpoint (a 673 px editor at 1280), not only 375, so a squeeze written for 375 under it — 2 px segment sides — shows on a roomy editor once the part stops stretching → size a tight-room rule from the part's own room (`@container`).
 - A category wash with its words (a hue tile, a kind badge, a face) mixed by hand is a pair `ui-colour-pairs` cannot measure and a colour dark mode cannot follow → take the token pair: `hg-hue` with `data-hue` (`Avatar.css`).
 - `Sheet` and `EditorSurface` take `inset` only for a part drawn inside a device frame; in an app it measures against the nearest positioned ancestor and, inside a scrolled page at 375, opens off-screen → an app sheet never takes `inset` (`Explainer`'s `inset` is a different prop, a hit-box margin).
 - A focus handle that returns what it calls (a timer id, `focus()`'s result) becomes an effect's cleanup when a caller writes `useEffect(() => ref.focus())`, and React crashes the page on unmount (the merge's done page) → a focus handle returns nothing.

@@ -12,7 +12,7 @@
 
 name: raylinea
 
-# Compose's own include, not a script (CLAUDE.md §1: no new script). It merges the Temporal
+# Compose's own include, not a script. It merges the Temporal
 # stack into THIS project, so one `up` / `down` / `down -v` covers everything.
 #
 # Relative paths inside the included file resolve against ITS directory, so `./config` and
