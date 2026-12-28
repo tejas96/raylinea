@@ -211,6 +211,14 @@
   color: var(--scene-mark);
 }
 
+/* White words over the picture: a page's grey under them would hide them. */
+.hg-studio
+  .hg-bom-paper-acts
+  > p
+  .hg-button:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--scene-mark) 16%, transparent);
+}
+
 .hg-bom-paper-acts > p:not(:empty) {
   flex-basis: 100%;
   justify-content: center;

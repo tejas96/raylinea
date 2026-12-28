@@ -1,14 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gitFiles, lineAt, newlinesOf } from './repo-files';
+import { classColourNames, readClassColours } from './ui-class-colours';
 
 /**
  * Every colour `packages/ui` sets on a background is a pair `packages/theme/src/contrast.ts`
  * declares. The theme build holds each declared pair over its floor; this holds
  * the drawn pairs to the declared set, so a pair is measured only once it is declared.
  *
- * A pair is a CSS rule, or a native style object, that sets a background and a colour together:
- * `color` sets words, `fill` and `stroke` set marks. A colour whose background another rule or a
+ * A pair is a CSS rule, a class list (`ui-class-colours`) or a native style object that sets a
+ * background and a colour together: `color` sets words, `fill` and `stroke` set marks. A colour whose background another rule or a
  * parent sets is NOT read — no static read knows where it lands — and neither are borders and
  * shadows. Ground's custom properties stand for every value `Ground.css` gives them. A value that
  * is not one colour token is a finding unless `NOT_ONE_COLOUR` names it with its reason. A native
@@ -188,6 +189,30 @@ function judgeGroup(
   return { findings, pairs };
 }
 
+/** One file's class lists, judged as its rules are. */
+function judgeClasses(
+  file: string,
+  text: string,
+  names: Map<string, string>,
+  palette: Palette,
+): { findings: string[]; pairs: number } {
+  const read = readClassColours(text, names);
+  const findings = read.unnamed.map(
+    ({ value, line }) => `${file}:${line}: \`${value}\` is not one colour name`,
+  );
+  let pairs = 0;
+  for (const { fg, bg, line } of read.pairs) {
+    for (const words of palette.expand(fg)) {
+      for (const ground of palette.expand(bg)) {
+        pairs += 1;
+        const finding = pairFinding(`${file}:${line}`, 'text', words, ground, palette);
+        if (finding) findings.push(finding);
+      }
+    }
+  }
+  return { findings, pairs };
+}
+
 export function findUndeclaredColourPairs(repo: string): {
   findings: string[];
   pairs: number;
@@ -205,9 +230,16 @@ export function findUndeclaredColourPairs(repo: string): {
   if (files.length === 0) throw new Error(`ui-colour-pairs: no style files under ${UI_SOURCE}`);
   const findings: string[] = [];
   const used = new Set<string>();
+  const names = classColourNames(repo);
   let pairs = 0;
+  let classPairs = 0;
   for (const file of files) {
     const text = readFileSync(join(repo, file), 'utf8');
+    if (!file.endsWith('.css')) {
+      const judged = judgeClasses(file, text, names, palette);
+      findings.push(...judged.findings);
+      classPairs += judged.pairs;
+    }
     const groups = file.endsWith('.css') ? cssRules(text, used) : nativeObjects(text, used);
     for (const settings of groups) {
       const judged = judgeGroup(file, settings, palette);
@@ -215,12 +247,13 @@ export function findUndeclaredColourPairs(repo: string): {
       pairs += judged.pairs;
     }
   }
-  if (pairs === 0) throw new Error('ui-colour-pairs: read no colour pair — the reader is broken');
+  if (pairs === 0 || classPairs === 0)
+    throw new Error('ui-colour-pairs: read no colour pair — the reader is broken');
   for (const name of NOT_ONE_COLOUR.keys()) {
     if (!used.has(name))
       findings.push(`NOT_ONE_COLOUR names --${name}, which no ui colour or background uses`);
   }
-  return { findings: [...new Set(findings)], pairs, files: files.length };
+  return { findings: [...new Set(findings)], pairs: pairs + classPairs, files: files.length };
 }
 
 export function runUiColourPairs(repo: string): void {

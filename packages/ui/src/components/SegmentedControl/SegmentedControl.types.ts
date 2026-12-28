@@ -18,9 +18,8 @@ export interface SegmentedOption {
    */
   glyph?: ShellGlyphName;
   /**
-   * A tabular numeral inside the segment — no pill: a pill inside the thumb is mush. It takes
-   * `--text-secondary`, because the track is `--canvas-sunken` — a third background, where
-   * `--text-tertiary` measures 4.48 — and a count is a value the reader must read.
+   * A tabular numeral inside the segment, in the segment's own ink. No pill: inside the thumb it
+   * is mush.
    */
   count?: number;
   /** Clamp the numeral: `countMax={99}` renders "99+". Unset by default, because a segment

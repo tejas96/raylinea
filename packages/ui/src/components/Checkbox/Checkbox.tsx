@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 import { useId } from 'react';
-import { classNames } from '../../primitives/class-names';
+import { Checkbox as BaseCheckbox } from '../../shadcn/checkbox';
+import { cn } from '../../shadcn/cn';
 import type { CheckboxProps } from './Checkbox.types';
-import { CheckboxTick } from './CheckboxTick';
 
 interface WebCheckboxProps extends CheckboxProps {
   className?: string;
@@ -10,15 +10,11 @@ interface WebCheckboxProps extends CheckboxProps {
 }
 
 /**
- * 20px checkbox. Unchecked = white + e1, checked = accent fill + white check.
+ * shadcn's checkbox, moved by Animate UI, under this package's contract.
  *
- * THE VISIBLE BOX IS SMALLER THAN ITS TARGET — two rectangles, the FilterBar rule. The <label> is
- * the hit box (the real input is visually hidden). A bare box centres itself in its press target; a
- * labelled one starts at the left edge. A tick with no visible label — the `DataTable`'s selection
- * column — is named by `ariaLabel`, so nothing prints beside it and nothing is unnamed.
- *
- * **A control, not an item.** A list of steps someone ticks off — number, title, detail, materials,
- * who ticked it, and a tick that is a server write — is `Checklist` (law 23), never rows of these.
+ * The box is drawn smaller than its target: the label is the hit box. A bare box sits in the middle
+ * of it; a labelled one starts at its edge. A tick with no visible label (a table's selection column)
+ * is named by `ariaLabel`.
  */
 export function Checkbox({
   checked = false,
@@ -32,30 +28,30 @@ export function Checkbox({
 }: WebCheckboxProps) {
   const autoId = useId();
   const cid = id ?? autoId;
+  const labelled = label !== undefined;
   return (
     <label
-      className={classNames('hg-checkbox', className)}
-      data-labelled={label === undefined ? undefined : 'true'}
-      data-checked={checked ? 'true' : undefined}
-      data-disabled={disabled ? 'true' : undefined}
-      style={style}
       htmlFor={cid}
+      className={cn(
+        'hg-checkbox inline-flex min-h-touch min-w-touch cursor-pointer items-center gap-2',
+        labelled ? 'justify-start' : 'justify-center',
+        disabled && 'cursor-not-allowed',
+        className,
+      )}
+      style={style}
     >
-      <span className="hg-checkbox-box">{checked ? <CheckboxTick /> : null}</span>
-      <input
-        className="hg-checkbox-input"
+      <BaseCheckbox
         id={cid}
-        type="checkbox"
         checked={checked}
         disabled={disabled}
-        /* The name-only route: the tick is the control, so the name goes on the control. A visible
-           `label` is already its name through the wrapping `<label>`, and never both. */
-        aria-label={label === undefined ? ariaLabel : undefined}
-        /* The box is controlled, so the next state is the negation of the current one,
-           which keeps this file free of DOM member access. */
-        onChange={() => onChange?.(!checked)}
+        aria-label={labelled ? undefined : ariaLabel}
+        onCheckedChange={(next) => onChange?.(next)}
       />
-      {label === undefined ? null : <span className="hg-checkbox-label">{label}</span>}
+      {labelled ? (
+        <span className={cn('text-sm', disabled ? 'text-muted-foreground' : 'text-foreground')}>
+          {label}
+        </span>
+      ) : null}
     </label>
   );
 }

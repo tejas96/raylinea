@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useId } from 'react';
-import { classNames } from '../../primitives/class-names';
+import { cn } from '../../shadcn/cn';
+import { Switch as BaseSwitch } from '../../shadcn/switch';
 import { hasErrorLine } from './Switch.logic';
 import type { SwitchProps } from './Switch.types';
 
@@ -10,16 +11,15 @@ interface WebSwitchProps extends SwitchProps {
 }
 
 /**
- * 48x28 switch, spring thumb. Track `--canvas-sunken` when off, `--accent` when on.
+ * shadcn's switch, moved by Animate UI, under this package's contract.
  *
  * A switch can be the reason a send refused, so it takes `error`. The sentence CANNOT live inside
  * the `<label>` — clicking it would toggle the switch — so with an error the whole thing renders
  * inside a column wrapper, the track takes a danger ring, and `style` lands on the wrapper.
- * Without one, the markup is exactly what it was.
  *
  * A `description` is the opposite case: it lives inside the `<label>` so a click on it throws the
- * switch. The `<label>` would then name the input with both lines, so the input takes its name
- * from the title alone (`aria-labelledby`) and the description as its description.
+ * switch. The `<label>` would then name the switch with both lines, so it takes its name from the
+ * title alone (`aria-labelledby`) and the description as its description.
  */
 export function Switch({
   checked = false,
@@ -45,37 +45,38 @@ export function Switch({
   const describedBy = [described ? descId : null, hasError ? errId : null]
     .filter((part) => part !== null)
     .join(' ');
-  /* The track is drawn smaller than its target — the <label> is the hit box, because the real
-     control is the visually hidden input. */
+  /* The track is drawn smaller than its target: the label is the hit box, and its words throw the
+     switch too. */
   const control = (
     <label
-      className={classNames('hg-switch', hasError ? undefined : className)}
-      data-checked={checked}
-      data-disabled={disabled}
-      data-error={hasError}
-      data-described={described}
-      data-toggle-at={toggleAt}
       htmlFor={sid}
+      className={cn(
+        'hg-switch inline-flex min-h-touch cursor-pointer items-center gap-3',
+        toggleAt === 'end' && 'flex min-w-0 flex-1 flex-row-reverse justify-between',
+        disabled && 'cursor-not-allowed',
+        !hasError && className,
+      )}
+      data-disabled={disabled}
       style={hasError ? undefined : style}
     >
-      <span className="hg-switch-track">
-        <span className="hg-switch-thumb" />
-      </span>
-      <input
-        className="hg-switch-input"
+      <BaseSwitch
         id={sid}
-        type="checkbox"
-        role="switch"
+        className="hg-switch-track"
         checked={checked}
-        aria-checked={checked}
+        onCheckedChange={(next) => onChange?.(next)}
+        disabled={disabled}
         aria-label={ariaLabel}
         aria-labelledby={namedByTitle ? titleId : undefined}
-        onChange={(event) => onChange?.(event.target.checked)}
-        disabled={disabled}
         aria-invalid={hasError ? true : undefined}
         aria-describedby={describedBy === '' ? undefined : describedBy}
       />
-      <SwitchWords label={label} description={description} titleId={titleId} descId={descId} />
+      <SwitchWords
+        label={label}
+        description={description}
+        fills={toggleAt === 'end'}
+        titleId={titleId}
+        descId={descId}
+      />
     </label>
   );
   if (!hasError) {
@@ -83,12 +84,15 @@ export function Switch({
   }
   return (
     <div
-      className={classNames('hg-switch-wrap', className)}
-      data-toggle-at={toggleAt}
+      className={cn(
+        'flex flex-col items-start gap-1',
+        toggleAt === 'end' && 'min-w-0 flex-1 items-stretch',
+        className,
+      )}
       style={style}
     >
       {control}
-      <span className="hg-switch-error" id={errId}>
+      <span className="text-xs text-pretty text-destructive" id={errId}>
         {error}
       </span>
     </div>
@@ -99,20 +103,30 @@ export function Switch({
 function SwitchWords({
   label,
   description,
+  fills,
   titleId,
   descId,
-}: Pick<SwitchProps, 'label' | 'description'> & { titleId: string; descId: string }) {
+}: Pick<SwitchProps, 'label' | 'description'> & {
+  fills: boolean;
+  titleId: string;
+  descId: string;
+}) {
+  const room = fills && 'min-w-0 flex-1';
+  /* An off switch keeps readable words: they say which setting is off. */
+  const ink = 'text-foreground in-data-[disabled=true]:text-muted-foreground';
   if (description === undefined) {
-    return label !== undefined ? <span className="hg-switch-label">{label}</span> : null;
+    return label !== undefined ? (
+      <span className={cn('hg-switch-label text-sm', ink, room)}>{label}</span>
+    ) : null;
   }
   return (
-    <span className="hg-switch-words">
+    <span className={cn('flex min-w-0 flex-col gap-0.5 text-start', room)}>
       {label !== undefined ? (
-        <span className="hg-switch-label" id={titleId}>
+        <span className={cn('hg-switch-label text-body-sm font-medium', ink)} id={titleId}>
           {label}
         </span>
       ) : null}
-      <span className="hg-switch-description" id={descId}>
+      <span className="text-xs text-pretty text-muted-foreground" id={descId}>
         {description}
       </span>
     </span>

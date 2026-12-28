@@ -8,6 +8,10 @@
   box-shadow: 0 0 0 1px var(--hairline);
 }
 
+.hg-door-language .hg-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--fill-hover) 82%, transparent);
+}
+
 [data-field-mode="on"] .hg-door-language .hg-button {
   /* biome-ignore lint/plugin/raw-white-css: glass — field mode draws the button solid, in the card colour */
   background: var(--surface);

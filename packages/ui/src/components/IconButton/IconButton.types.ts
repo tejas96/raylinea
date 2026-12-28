@@ -28,13 +28,8 @@ export interface IconButtonProps {
   pressed?: boolean;
   /**
    * This button's act is out — a row's *Done* saving. Stated as `true` or `false` while it can be
-   * out, never dropped (`aria-busy`); unset, it never is.
+   * out, never dropped (`aria-busy`); unset, it never is. A press then sends nothing.
    */
   busy?: boolean;
   onClick?: () => void;
-  /**
-   * A link the button opens in place of `onClick` — a `tel:` number to call. It is drawn as a
-   * link. Off (`disabled`), it opens nothing.
-   */
-  href?: string;
 }

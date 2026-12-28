@@ -94,6 +94,12 @@
   background: var(--hg-time-fill);
 }
 
+@media (hover: hover) {
+  :is(.hg-time-play, .hg-time-close) .hg-icon-button:hover:not(:disabled, [aria-disabled="true"]) {
+    box-shadow: 0 0 0 var(--sp-1) color-mix(in srgb, var(--scene-mark) 28%, transparent);
+  }
+}
+
 /* The day line: sunrise to sunset, the sun as its handle. */
 .hg-time-line {
   grid-column: 2;

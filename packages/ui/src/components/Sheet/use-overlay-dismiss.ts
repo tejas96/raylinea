@@ -1,8 +1,9 @@
 import type { RefObject } from 'react';
 import { useEffect, useInsertionEffect, useLayoutEffect, useRef } from 'react';
 
+/** A switch keeps a hidden input beside it that Tab never reaches. */
 const FOCUSABLE =
-  'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+  'a[href],button:not([disabled]),input:not([tabindex="-1"]),select,textarea,[tabindex]:not([tabindex="-1"])';
 
 export interface OverlayDismissOptions {
   open: boolean;

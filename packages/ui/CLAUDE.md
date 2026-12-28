@@ -2,6 +2,15 @@
 
 ## What lives here / what must never live here
 
+- **`src/shadcn/` — the base of every control**: shadcn's part on Base UI, moved by Animate UI's.
+  `src/components/<Name>` puts our contract, words and rules on it and is what the apps use;
+  nothing outside this package imports `src/shadcn/`. A part not yet built on it still has its own
+  CSS file, which goes when the part moves. A button sinks under a
+  press only through `Press` (`shadcn/press.tsx`), never by a rule of its own.
+- **A class is a name from `src/tailwind.css`**, which maps shadcn's names to our tokens and
+  switches Tailwind's own colours, text sizes, corners and shadows off; its 4 px spacing steps stay.
+  Never a raw value in a class; a `calc` of tokens is fine. A new text size or spacing name also joins
+  `shadcn/cn.ts`, or `cn` takes the text size for a colour and keeps two heights at once.
 - `src/primitives/` — the atoms every component is built from. **Every field draws its box through
   `FieldBox`** — the card colour inside a strong hairline, the accent edge and glow on focus,
   decided there once; a field that paints its own background, shadow or ring is drift. **Every
@@ -41,7 +50,7 @@
 src/components/<Name>/
   <Name>.types.ts     THE shared prop contract — the component implements it (Law 7)
   <Name>.tsx          the component
-  <Name>.css          web styles
+  <Name>.css          web styles, of a part not yet built on src/shadcn
   <Name>.logic.ts     anything that is not markup — kept beside it, or handed to the app
                       through the index
   <Part>.tsx          a sub-part of <Name>, kept beside it
@@ -51,6 +60,8 @@ src/components/<Name>/
   <Name>.parts.types.ts  the inner parts' contracts, only when <Name>.types.ts would pass 300 lines
   use-<thing>.ts      a hook only this component uses
   index.ts            the only thing outside imports
+src/shadcn/           the base parts and `cn`
+src/tailwind.css      the class names, each a token
 src/primitives/       the atoms every component is built from
 src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …)
 ```
@@ -74,6 +85,9 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 
 ## Traps
 
+- `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate` (`.hg-roof-at > *`), or on a holder.
+- Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by, so a name tip lands in the wrong place → press through `Press`, which rests at none.
+- Classes sit in Tailwind's layer, and the CSS files and the studio's CSS sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
 - The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as `DatePicker`'s `datesChosen` does.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).

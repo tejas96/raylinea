@@ -21,9 +21,8 @@ export type PendingActionAlign = 'left' | 'right';
 interface PendingActionOwnSpec {
   /**
    * **The act being awaited, named** — "Assigning to Priya Sharma", "Moving to Installation".
-   * Present tense, because it is happening. This is the prop `Button loading` has no equivalent
-   * of: it replaces its label with a spinner, deleting the name of the thing the reader is
-   * waiting on.
+   * Present tense, because it is happening. `Button`'s `loading` says no such line: its spinner
+   * covers the words, so the eye loses what is awaited.
    */
   label?: ReactNode;
   /**

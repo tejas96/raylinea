@@ -1,10 +1,19 @@
 import type { CSSProperties } from 'react';
 import { useId } from 'react';
-import { classNames } from '../../primitives/class-names';
+import { Button as BaseButton } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
 import { ReasonExplainer } from '../ActionReason';
 import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
 import { isStatedOff } from '../Button/Button.logic';
-import type { IconButtonProps } from './IconButton.types';
+import type { IconButtonProps, IconButtonVariant } from './IconButton.types';
+
+const VARIANT = {
+  surface: 'control',
+  dark: 'default',
+  ghost: 'ghost',
+} as const satisfies Record<IconButtonVariant, string>;
+
+const SQUARE = 'hg-icon-button size-(--hg-icon-button-size)';
 
 /** The side lands as a custom property, so a surface with its own scale (the studio) can size it. */
 type SizeVars = CSSProperties & Record<'--hg-icon-button-size', string>;
@@ -21,7 +30,7 @@ interface WebIconButtonProps extends IconButtonProps {
 }
 
 /**
- * A square icon button with a control's corner. White fill + e1 at rest.
+ * shadcn's icon button, moved by Animate UI, under this package's contract.
  *
  * A DISABLED ICON BUTTON CAN SAY WHY, on the same terms as Button: `disabledReason` opens in the
  * Explainer bubble above the button (`ReasonExplainer`), the control becomes aria-disabled and stays
@@ -39,25 +48,25 @@ export function IconButton({
   pressed,
   busy,
   onClick,
-  href,
   className,
   style,
 }: WebIconButtonProps) {
   const reasonId = useId();
   const stated = isStatedOff(disabled, disabledReason);
 
-  const circle = (reason?: ReasonTriggerProps) => (
-    <button
+  const square = (reason?: ReasonTriggerProps) => (
+    <BaseButton
       ref={reason?.ref}
-      type="button"
-      className={classNames('hg-icon-button', className)}
+      variant={VARIANT[variant]}
+      size="icon"
+      className={cn(SQUARE, className)}
       data-variant={variant}
       style={sizeVars(size, style)}
+      busy={busy}
       aria-label={label}
       disabled={disabled && !stated}
       aria-disabled={disabled ? true : undefined}
       aria-pressed={pressed}
-      aria-busy={busy}
       aria-describedby={reason?.describedBy}
       aria-expanded={reason?.expanded}
       onClick={() => {
@@ -65,35 +74,22 @@ export function IconButton({
           reason.onPress();
           return;
         }
-        if (disabled) {
+        if (disabled || busy === true) {
           return;
         }
         onClick?.();
       }}
     >
       {children}
-    </button>
+    </BaseButton>
   );
 
-  if (href !== undefined && !disabled) {
-    return (
-      <a
-        href={href}
-        className={classNames('hg-icon-button', className)}
-        data-variant={variant}
-        style={sizeVars(size, style)}
-        aria-label={label}
-      >
-        {children}
-      </a>
-    );
-  }
   if (!stated) {
-    return circle();
+    return square();
   }
   return (
     <ReasonExplainer spec={disabledReason} id={reasonId} open={reasonOpen}>
-      {circle}
+      {square}
     </ReasonExplainer>
   );
 }

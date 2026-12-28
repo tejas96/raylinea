@@ -1,4 +1,25 @@
-/* What a tool of the studio says of itself: that it is on, and its name. */
+/* What a tool of the studio says of itself: that it is under the pointer, that it is on, and its
+   name. */
+
+/* A tool that stands on the map sets its own ground, over the shared button's hover: it says it again. */
+@media (hover: hover) {
+  :is(
+      .hg-studio-tools,
+      .hg-studio-zoom-pill,
+      .hg-lidar-round,
+      .hg-lidar-cross,
+      .hg-result-tools,
+      .hg-weather-compass
+    )
+    .hg-icon-button:hover:not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-pressed="true"],
+      [data-variant="dark"]
+    ) {
+    background: var(--fill-hover);
+  }
+}
 
 /* On: the primary fill, in every bar and column, so on and off read at a glance. */
 .hg-studio .hg-icon-button[aria-pressed="true"] {
