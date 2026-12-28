@@ -6,7 +6,6 @@ import { renderMarks } from '../ChipGroup';
 import { renderGap } from '../NamedGap';
 import { renderPending } from '../PendingAction';
 import { renderProvenance } from '../Provenance';
-import { renderAttribution } from '../ValueSource';
 import { leadingTileSize } from './ListRow.logic';
 import { isPendingInFlight } from './ListRow.pending';
 import type { ListRowProps } from './ListRow.types';
@@ -38,7 +37,6 @@ export function ListRow({
   gap,
   marks,
   provenance,
-  attribution,
   pending,
   trailing,
   density = 'expressive',
@@ -48,7 +46,6 @@ export function ListRow({
 }: WebListRowProps) {
   const gapNode = renderGap(gap, { scale: 'field' });
   const prov = renderProvenance(provenance, { size: 12 });
-  const attr = renderAttribution(attribution, { size: 12 });
   const pend = renderPending(pending);
   /* A row with `onClick` is the target itself: a button with a tab stop, Enter and Space acting,
      as `Card` does. Its `trailing` then holds no control — a chevron, a mark — since a button
@@ -83,7 +80,6 @@ export function ListRow({
           </div>
         ) : null}
         {marks ? <div className="hg-list-row-marks">{renderMarks(marks)}</div> : null}
-        {attr ? <div className="hg-list-row-attribution">{attr}</div> : null}
         {prov ? <div className="hg-list-row-provenance">{prov}</div> : null}
         {pend ? <div className="hg-list-row-pending">{pend}</div> : null}
       </div>

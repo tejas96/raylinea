@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 import { useId, useState } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { fieldBox } from '../../primitives/FieldBox';
-import { renderAttribution } from '../ValueSource';
-import { countLevel, countText, ringTone } from './Textarea.logic';
+import { cn } from '../../shadcn/cn';
+import { FieldLabel, FieldMessage } from '../../shadcn/field';
+import { Textarea as BaseTextarea } from '../../shadcn/textarea';
+import { type CountLevel, countLevel, countText } from './Textarea.logic';
 import type { TextareaProps } from './Textarea.types';
 
 interface WebTextareaProps extends TextareaProps {
@@ -11,13 +11,13 @@ interface WebTextareaProps extends TextareaProps {
   style?: CSSProperties;
 }
 
-/**
- * Multi-line field: a well (`FieldBox`) that takes the system focus ring and an inset verdict ring.
- *
- * It hosts `attribution` for the same reason `Input` does — "this section's wording falls back to
- * Hindi" is which-layer-supplied-this, not free prose in `helper`. Slot: UNDER the field, in the
- * help-text position and ABOVE it, so it survives an error message appearing.
- */
+const COUNT_INK: Record<CountLevel, string> = {
+  ok: 'text-placeholder',
+  near: 'text-warning',
+  full: 'text-destructive',
+};
+
+/** A field of several lines, which grows with its words. With `maxLength` it counts them. */
 export function Textarea({
   value,
   onChange,
@@ -27,8 +27,6 @@ export function Textarea({
   placeholder,
   rows = 4,
   maxLength,
-  attribution,
-  density = 'expressive',
   disabled = false,
   helper,
   error,
@@ -36,39 +34,29 @@ export function Textarea({
   className,
   style,
 }: WebTextareaProps) {
-  const autoId = useId();
+  const id = useId();
   const [focused, setFocused] = useState(false);
   const length = (value ?? '').length;
-  const level = maxLength === undefined ? 'ok' : countLevel(length, maxLength);
-  /* A spec, a level string or a ready node — `ValueSource`'s own resolver decides. The field's
-     name rides along, so `inherited`'s override action says which field it would override. */
-  const attributionNode = renderAttribution(attribution, { fieldName: label });
 
   return (
-    <div className={classNames('hg-textarea', className)} style={style}>
-      {label !== undefined ? (
-        <label
-          className={classNames(
-            'hg-textarea-label',
-            labelSpokenOnly ? 'hg-spoken-only' : undefined,
-          )}
-          htmlFor={autoId}
-        >
+    <div className={cn('min-w-0', className)} style={style}>
+      {label === undefined ? null : (
+        <FieldLabel htmlFor={id} spokenOnly={labelSpokenOnly}>
           {label}
-        </label>
-      ) : null}
-      <textarea
-        className="hg-textarea-input"
-        data-density={density}
-        {...fieldBox({ focused, tone: ringTone(error), disabled, density })}
-        id={autoId}
+        </FieldLabel>
+      )}
+      <BaseTextarea
+        id={id}
         name={name}
         value={value}
         rows={rows}
         placeholder={placeholder}
+        focused={focused}
+        tone={error === undefined ? 'none' : 'error'}
         disabled={disabled}
         maxLength={maxLength}
-        aria-invalid={error !== undefined ? true : undefined}
+        aria-invalid={error === undefined ? undefined : true}
+        aria-describedby={(error ?? helper) === undefined ? undefined : `${id}-note`}
         onChange={(event) => onChange?.(event.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => {
@@ -76,21 +64,19 @@ export function Textarea({
           onLeave?.();
         }}
       />
-      {attributionNode === null ? null : (
-        <div className="hg-textarea-attribution">{attributionNode}</div>
-      )}
-      {helper !== undefined || error !== undefined || maxLength !== undefined ? (
-        <div className="hg-textarea-foot">
-          <span className="hg-textarea-message" data-error={error !== undefined}>
-            {error ?? helper}
+      <div className="flex items-baseline justify-between gap-3">
+        <FieldMessage id={`${id}-note`} error={error} helper={helper} />
+        {maxLength === undefined ? null : (
+          <span
+            className={cn(
+              'ms-auto mt-1.5 text-xs tabular-nums transition-colors',
+              COUNT_INK[countLevel(length, maxLength)],
+            )}
+          >
+            {countText(length, maxLength)}
           </span>
-          {maxLength !== undefined ? (
-            <span className="hg-textarea-count" data-level={level}>
-              {countText(length, maxLength)}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
+        )}
+      </div>
     </div>
   );
 }

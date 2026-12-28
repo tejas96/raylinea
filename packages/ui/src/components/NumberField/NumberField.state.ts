@@ -6,11 +6,9 @@ import { useFormat } from '../MarketProvider/market-context';
 import {
   commitDraft,
   displayNumber,
-  draftWithinWholeDigits,
   nudgeValue,
   restingMoney,
   typedFigureOf,
-  wholeDigitsOf,
 } from './NumberField.logic';
 import type {
   NumberFieldCommits,
@@ -33,12 +31,10 @@ export interface NumberDraftOptions {
   currency: boolean;
   unit?: string;
   outOfRange: OutOfRangeMode;
-  correctionMessage?: TranslatedText;
   onRefused?: () => void;
   readAs?: (typed: number) => number;
   commits: NumberFieldCommits;
   words: NumberFieldWords;
-  wholeDigits?: number;
   /** How a figure reads while the field is not being edited — a money field, in the market's
    *  money format. Editing always shows the plain figure, which is what is parsed back. */
   idle?: (value: number) => string;
@@ -47,7 +43,7 @@ export interface NumberDraftOptions {
 export interface NumberDraftState {
   draft: string;
   correction: TranslatedText | null;
-  /** The generated constraint — the field composes it with `refusalPath`. */
+  /** The constraint a refused figure broke. */
   refusal: TranslatedText | null;
   focus: boolean;
   /** It opened on what the person had already typed (`startDraft`): typing goes on after it. */
@@ -101,18 +97,12 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   /* The figure the field held as it was focused, or as last kept: a refused draft gives it back. */
   const heldAtFocus = useRef(value);
 
-  /* A figure past the whole digits has lost digits as a number: the draft keeps what was pasted. */
-  const pastLimit = (figure: number | undefined) =>
-    figure !== undefined &&
-    opts.wholeDigits !== undefined &&
-    wholeDigitsOf(String(Math.trunc(Math.abs(figure)))) > opts.wholeDigits;
   const restingText = resting(value);
-  const keepsDraft = pastLimit(value);
   useEffect(() => {
-    if (!focus && !focused.current && !keepsDraft && typedFirst.current === undefined) {
+    if (!focus && !focused.current && typedFirst.current === undefined) {
       setDraft(restingText);
     }
-  }, [restingText, focus, keepsDraft, setDraft]);
+  }, [restingText, focus, setDraft]);
 
   const clearNotes = useCallback(() => {
     setCorrection(null);
@@ -161,7 +151,7 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
     // A new figure is kept: the one the field was focused with, typed again, is a change too.
     shownAtFocus.current = null;
     heldAtFocus.current = outcome.value;
-    if (!pastLimit(outcome.value)) setDraft(plainText(outcome.value));
+    setDraft(plainText(outcome.value));
     setCorrection(outcome.correction);
     sentText.current = plainText(outcome.value);
     if (outcome.value !== value) onCommit?.(outcome.value);
@@ -190,13 +180,8 @@ export function useNumberFieldDraft(opts: NumberDraftOptions): NumberDraftState 
   };
 
   const type = (typed: string) => {
-    const previous = latestDraft.current;
-    const edited = typedFigureOf(typed);
-    const next =
-      opts.wholeDigits === undefined
-        ? edited
-        : draftWithinWholeDigits(previous, edited, opts.wholeDigits);
-    if (next === previous) return;
+    const next = typedFigureOf(typed);
+    if (next === latestDraft.current) return;
     setDraft(next);
     if (opts.commits === 'as-typed') hear(next);
   };
@@ -265,14 +250,12 @@ export function useNumberField(props: NumberFieldProps): {
     currency = false,
     unit,
     outOfRange = 'clamp',
-    correctionMessage,
     onRefused,
     readAs,
     commits,
     words,
     steppers,
     error,
-    wholeDigits,
   } = props;
   const format = useFormat();
   const formCommits = useFieldCommits();
@@ -289,12 +272,10 @@ export function useNumberField(props: NumberFieldProps): {
     ...(currency ? { idle: (figure: number) => restingMoney(format, figure) } : {}),
     unit,
     outOfRange,
-    correctionMessage,
     onRefused,
     readAs,
     commits: commits ?? formCommits,
     words,
-    wholeDigits,
   });
   return {
     draft,

@@ -89,7 +89,7 @@ function TypedFigure({
         focusRequest={focus}
         {...(precision === undefined ? {} : { precision })}
         {...(start === null ? {} : { startDraft: start })}
-        {...(why === null ? {} : { refusalPath: why })}
+        refusalWhy={why ?? undefined}
         onRefused={typedRefused}
         onCommit={(value) => {
           typing.current = false;

@@ -43,11 +43,10 @@
   grid-column: 1 / -1;
 }
 
-/* A field the form composes itself: its label, its control and its line, as far apart as `Input`,
-   `Select` and `SegmentedControl` hold theirs. */
+/* A field the form composes itself: its label, its control and its line. */
 .hg-site-field {
   display: grid;
-  gap: var(--sp-2);
+  gap: var(--sp-1-5);
   min-width: 0;
   align-content: start;
 }

@@ -1,33 +1,17 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
-/** The boxes' spoken names, in the reader's language. */
-export interface OtpInputWords {
-  /** The set's name when there is no `label` ("Verification code"). */
-  code: TranslatedText;
-  /** One box's name inside the named group ("Digit 1"). */
-  digit: (position: number) => TranslatedText;
-}
-
-/**
- * Verification-code field: digits in square boxes, auto-advance, paste fills the code.
- *
- * Field users log in on a roof with one hand, so the boxes are large and the paste path always
- * works — the code and the SMS are usually on the same phone.
- */
+/** A code a person was sent, typed or pasted: a box for each digit. */
 export interface OtpInputProps {
   /** Default 6. */
   length?: number;
   value?: string;
+  /** Told the digits alone, 0 to 9. */
   onChange?: (value: string) => void;
-  /** Fired once the full code is entered. */
-  onComplete?: (value: string) => void;
   /** Enter, or a phone keyboard's done key: the step's primary, as its button is. */
   onSubmit?: () => void;
-  label?: TranslatedText;
+  label: TranslatedText;
   helper?: TranslatedText;
   error?: TranslatedText;
-  /** The boxes' spoken names — `otpInputWords(t)`. */
-  words: OtpInputWords;
   disabled?: boolean;
   /**
    * Shows a code it will not take: not editable, on the normal ground, never greyed.

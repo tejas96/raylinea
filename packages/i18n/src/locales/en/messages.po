@@ -8255,11 +8255,6 @@ msgid "Diesel generator: a zero-export device holds the sun power back"
 msgstr "Diesel generator: a zero-export device holds the sun power back"
 
 #. js-lingui-explicit-id
-#: src/copy/otp-input.ts:9
-msgid "Digit {position}"
-msgstr "Digit {position}"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:85
 msgid "Discard"
 msgstr "Discard"
@@ -23888,11 +23883,6 @@ msgstr "Valid until"
 #: src/copy/studio-objects.ts:113
 msgid "Vent pipe"
 msgstr "Vent pipe"
-
-#. js-lingui-explicit-id
-#: src/copy/otp-input.ts:8
-msgid "Verification code"
-msgstr "Verification code"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:27

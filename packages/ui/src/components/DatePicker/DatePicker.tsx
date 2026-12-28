@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { useId, useRef, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
 import { cn } from '../../shadcn/cn';
-import { FIELD_LABEL, FieldNote } from '../../shadcn/field';
+import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import { Popover, PopoverContent, PopoverTrigger } from '../../shadcn/popover';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../MarketProvider/market-context';
@@ -41,7 +41,6 @@ export function DatePicker({
   const [open, setOpen] = useState(false);
   const calendar = useRef<HTMLDivElement>(null);
   const text = triggerText(mode, value, mkt, words);
-  const note = error ?? helper;
   return (
     <div className={cn('min-w-0', className)} style={style}>
       {label === undefined ? null : (
@@ -57,7 +56,7 @@ export function DatePicker({
           )}
           disabled={disabled}
           aria-labelledby={label === undefined ? undefined : `${id}-label ${id}-value`}
-          aria-describedby={note === undefined ? undefined : `${id}-note`}
+          aria-describedby={(error ?? helper) === undefined ? undefined : `${id}-note`}
           {...fieldBox({
             focused: open,
             tone: error === undefined ? 'none' : 'error',
@@ -92,11 +91,7 @@ export function DatePicker({
           </div>
         </PopoverContent>
       </Popover>
-      {note === undefined ? null : (
-        <FieldNote id={`${id}-note`} error={error !== undefined}>
-          {note}
-        </FieldNote>
-      )}
+      <FieldMessage id={`${id}-note`} error={error} helper={helper} />
     </div>
   );
 }

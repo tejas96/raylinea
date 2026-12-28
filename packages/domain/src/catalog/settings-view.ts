@@ -47,7 +47,7 @@ export function withKinds(filter: CatalogFilter, kinds: readonly ComponentKind[]
 /** The wattage filter's ends and step, as the boards draw it: the market's panels sit inside it. */
 export const PANEL_WATT_RANGE = { min: 0, max: 700, step: 5 } as const;
 
-/** How many filters are on — the count the filter button carries. */
+/** How many filters are on. */
 export function catalogFiltersOn(filter: CatalogFilter): number {
   const on = [
     filter.source !== null,

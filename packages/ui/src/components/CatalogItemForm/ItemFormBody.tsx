@@ -9,22 +9,28 @@ import { NumberField } from '../NumberField/NumberField';
 import { Select } from '../Select/Select';
 import {
   bodyHeadOf,
-  fieldFocusOf,
   itemFieldsOf,
   priceFieldOf,
   SPEC_LOADING_BARS,
   schemeRowsOf,
 } from './CatalogItemForm.logic';
+import type { FieldFocus } from './CatalogItemForm.parts.types';
 import type { CatalogItemFormProps } from './CatalogItemForm.types';
 import { ItemCard } from './ItemCard';
 import { SchemeSwitchRow } from './SchemeSwitchRow';
 import { SheetAccelerator } from './SheetAccelerator';
 import { SpecFields } from './SpecFields';
+import { useRefusedField } from './use-refused-field';
 
 interface BodyProps {
   props: CatalogItemFormProps;
   /** `useSidePanelWide`'s answer. */
   wide: boolean;
+}
+
+/** A card with fields a refused send may land focus on. */
+interface CardProps extends BodyProps {
+  focus: FieldFocus;
 }
 
 /**
@@ -35,6 +41,7 @@ interface BodyProps {
  */
 export function ItemFormBody({ props, wide }: BodyProps) {
   const head = bodyHeadOf(props);
+  const focus = useRefusedField(props);
   const { words } = props;
   return (
     <div className="hg-item-form" data-wide={wide}>
@@ -51,9 +58,9 @@ export function ItemFormBody({ props, wide }: BodyProps) {
         />
       )}
       {head.needs ? <FormNeeds words={words} /> : null}
-      <TheItemCard props={props} wide={wide} />
-      <SpecificationCard props={props} wide={wide} />
-      <CertificationAndPrice props={props} wide={wide} />
+      <TheItemCard props={props} wide={wide} focus={focus} />
+      <SpecificationCard props={props} wide={wide} focus={focus} />
+      <CertificationAndPrice props={props} wide={wide} focus={focus} />
     </div>
   );
 }
@@ -68,9 +75,9 @@ function FormNeeds({ words }: { words: CatalogItemFormProps['words'] }) {
   );
 }
 
-function TheItemCard({ props, wide }: BodyProps) {
+function TheItemCard({ props, wide, focus }: CardProps) {
   const leading = CATALOG_KIND_LEADING[props.draft.kind];
-  const fields = itemFieldsOf(props);
+  const fields = itemFieldsOf(props, focus);
   return (
     <ItemCard glyph={leading.glyph} hue={leading.hue} title={props.words.theItem} wide={wide}>
       {wide ? (
@@ -92,7 +99,7 @@ function TheItemCard({ props, wide }: BodyProps) {
   );
 }
 
-function SpecificationCard({ props, wide }: BodyProps) {
+function SpecificationCard({ props, wide, focus }: CardProps) {
   const { words } = props;
   const loading = props.read.kind === 'loading';
   return (
@@ -120,7 +127,7 @@ function SpecificationCard({ props, wide }: BodyProps) {
           draft={props.draft}
           words={words}
           failures={props.failures}
-          focus={fieldFocusOf(props)}
+          focus={focus}
           disabled={props.saving}
           wide={wide}
           onChange={props.onChange}
@@ -131,10 +138,12 @@ function SpecificationCard({ props, wide }: BodyProps) {
 }
 
 /** Certification and Price: side by side on a wide panel, else each full width. */
-function CertificationAndPrice({ props, wide }: BodyProps) {
+function CertificationAndPrice({ props, wide, focus }: CardProps) {
   const certification =
-    props.schemes.length === 0 ? null : <CertificationCard props={props} wide={wide} />;
-  const price = props.priced ? <PriceCard props={props} wide={wide} /> : null;
+    props.schemes.length === 0 ? null : (
+      <CertificationCard props={props} wide={wide} focus={focus} />
+    );
+  const price = props.priced ? <PriceCard props={props} wide={wide} focus={focus} /> : null;
   if (wide && certification !== null && price !== null) {
     return (
       <div className="hg-item-form-pair">
@@ -151,10 +160,10 @@ function CertificationAndPrice({ props, wide }: BodyProps) {
   );
 }
 
-function CertificationCard({ props, wide }: BodyProps) {
+function CertificationCard({ props, wide, focus }: CardProps) {
   return (
     <ItemCard glyph="shield-check" hue="plum" title={props.words.certification} wide={wide}>
-      {schemeRowsOf(props).map((row) => (
+      {schemeRowsOf(props, focus).map((row) => (
         <SchemeSwitchRow key={row.scheme} {...row} onChange={props.onChange} />
       ))}
       <p className="hg-item-card-note">{props.words.schemeNote}</p>
@@ -162,11 +171,11 @@ function CertificationCard({ props, wide }: BodyProps) {
   );
 }
 
-function PriceCard({ props, wide }: BodyProps) {
+function PriceCard({ props, wide, focus }: CardProps) {
   const { priceNote } = props.words;
   return (
     <ItemCard glyph="rupee" hue="ocean" title={props.words.price} wide={wide}>
-      <NumberField {...priceFieldOf(props)} />
+      <NumberField {...priceFieldOf(props, focus)} />
       {priceNote === null ? null : <p className="hg-item-card-note">{priceNote}</p>}
     </ItemCard>
   );
