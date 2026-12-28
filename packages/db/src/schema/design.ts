@@ -46,7 +46,9 @@ const person = (name: string) => uuid(name).references(() => userAccount.id);
  * two people starting a design at once never share a number; a number is never used twice.
  * `mount` is where the panels go — the design's own fact, because one site can carry a roof design
  * and a ground design. At most one design of a lead is `recommended`. `duplicated_from` keeps a
- * copy's lineage. Creating one carries its retry key.
+ * copy's lineage. `job_number` is the design's place in the company's own series, given with its first
+ * version (`design_version`) and never changed; a copy of a design gets one of its own. Creating one
+ * carries its retry key.
  *
  * The drawing itself is the design document (`design_document`). Tenant-scoped, all four always:
  * SELECT, INSERT and UPDATE for `app_user`. No DELETE: nothing removes a design yet.
@@ -68,6 +70,7 @@ export const design = pgTable(
     status: designStatus('status').notNull(),
     recommended: boolean('recommended').notNull(),
     duplicatedFrom: uuid('duplicated_from').references((): AnyPgColumn => design.id),
+    jobNumber: integer('job_number'),
     createdAt: instant('created_at').notNull(),
     createdBy: person('created_by').notNull(),
     updatedAt: instant('updated_at').notNull(),
@@ -84,7 +87,11 @@ export const design = pgTable(
     uniqueIndex('design_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
+    uniqueIndex('design_tenant_job_number_key')
+      .on(table.tenantId, table.jobNumber)
+      .where(sql`${table.jobNumber} is not null`),
     check('design_ordinal_counts', sql`${table.ordinal} >= 1`),
+    check('design_job_number_counts', sql`${table.jobNumber} is null or ${table.jobNumber} >= 1`),
   ],
 );
 

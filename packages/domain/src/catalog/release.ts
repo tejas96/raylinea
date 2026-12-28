@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Certification } from '../certification/pack';
 import { isCalendarDate } from '../format/holidays';
-import { canonicalJson } from '../market/payload';
+import { canonicalJson } from '../format/same-content';
 import { minorUnits } from '../money/minor-units';
 import type { CatalogRate } from './resolve';
 import type { CatalogSpec } from './spec-shapes';

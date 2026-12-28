@@ -1,0 +1,68 @@
+import { BOM_COST_LINES_MAX, BOM_KEY_MAX, BOM_MAKE_MAX, MONTHS_PER_YEAR } from '@raylinea/domain';
+import { z } from 'zod';
+import { uuidSchema } from '../common';
+import { bomLineNameSchema } from './bom';
+import { bomQuantitySchema } from './bom-rates';
+import { storedName } from './roof';
+import { studioSiteSchema } from './site';
+import { designMountSchema } from './vocabulary';
+import { siteWeatherSchema } from './weather';
+
+/*
+ * A design as it was when a paper of it was made. The device sends what it counted, as its screen shows it; the
+ * server takes the drawing and the site from its own rows, and keeps them together. It is never changed, so
+ * every shape here is read for good: a field added later is optional, and no limit is lowered later.
+ */
+
+/** A line as the design counts it (domain's `BomLine`), before any change of a person: those are in the drawing. */
+const countedLineSchema = z.object({
+  group: storedName,
+  key: z.string().min(1).max(BOM_KEY_MAX),
+  part: z.string().min(1).max(BOM_KEY_MAX),
+  name: bomLineNameSchema,
+  make: z.string().max(BOM_MAKE_MAX).nullable(),
+  item: uuidSchema.nullable(),
+  spec: z.object({ kind: storedName }).passthrough().nullable(),
+  qty: bomQuantitySchema,
+  wastage: bomQuantitySchema,
+  order: bomQuantitySchema,
+  unit: storedName,
+});
+
+const kwh = z.number().int().nonnegative();
+const yearSchema = z
+  .object({
+    kwh,
+    /** January first; `null` where only the year of the place is known. */
+    months: z.array(kwh).length(MONTHS_PER_YEAR).nullable(),
+  })
+  .refine(
+    ({ kwh: year, months }) => months === null || months.reduce((sum, m) => sum + m, 0) === year,
+    { message: 'The months add up to the year.', path: ['months'] },
+  );
+
+/** What a device counted from a design. */
+export const designCountSchema = z.object({
+  /** What it makes in a year; `null` where the sun of the place is not known. */
+  energy: yearSchema.nullable(),
+  lines: z.array(countedLineSchema).max(BOM_COST_LINES_MAX),
+  /** What the design has and no line counts. */
+  left: z
+    .array(z.object({ kind: storedName, count: z.number().int().nonnegative() }))
+    .max(BOM_COST_LINES_MAX),
+});
+export type DesignCount = z.infer<typeof designCountSchema>;
+
+/** The number of the shape below: a version of an older one is not used again for a new paper. */
+export const DESIGN_VERSION_SHAPE = 1;
+
+/** What a version keeps beside its drawing. */
+export const designVersionFactsSchema = z.object({
+  shape: z.number().int().positive(),
+  /** The market pack it was counted under. */
+  packVersion: z.string(),
+  site: studioSiteSchema.extend({ mount: designMountSchema }),
+  weather: siteWeatherSchema,
+  count: designCountSchema,
+});
+export type DesignVersionFacts = z.infer<typeof designVersionFactsSchema>;

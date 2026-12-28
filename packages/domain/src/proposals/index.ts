@@ -36,7 +36,6 @@ export {
   bestMonth,
   capacityChangedSinceEdit,
   isMonthlyFigures,
-  MONTHS_PER_YEAR,
   systemMonthlyKwh,
   yearlyKwh,
 } from './energy';

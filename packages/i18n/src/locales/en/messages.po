@@ -6175,7 +6175,7 @@ msgid "{sheet, select, other {Feet}}"
 msgstr "{sheet, select, other {Feet}}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:51
+#: src/copy/bom-paper.ts:54
 msgid "{sheet} of {count}"
 msgstr "{sheet} of {count}"
 
@@ -10051,7 +10051,7 @@ msgid "Ask a question or request a call"
 msgstr "Ask a question or request a call"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:45
+#: src/copy/bom-paper.ts:48
 msgid "Ask before you start"
 msgstr "Ask before you start"
 
@@ -12213,7 +12213,7 @@ msgstr "Change to one {kw}"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:88
-#: src/copy/bom-paper.ts:39
+#: src/copy/bom-paper.ts:42
 #: src/copy/catalog-editor.ts:85
 #: src/copy/price-book.ts:70
 #: src/copy/proposal-after-versions.ts:57
@@ -13881,7 +13881,7 @@ msgid "Count unavailable"
 msgstr "Count unavailable"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:26
+#: src/copy/bom-paper.ts:29
 msgid "Counted from the 3D design."
 msgstr "Counted from the 3D design."
 
@@ -14754,12 +14754,17 @@ msgid "Design {amount} + {wastage} wastage"
 msgstr "Design {amount} + {wastage} wastage"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:50
+#: src/copy/bom-paper.ts:53
 #: src/copy/file-names.ts:12
 #: src/copy/lead-designs.ts:22
 #: src/copy/site-details.ts:184
 msgid "Design {number}"
 msgstr "Design {number}"
+
+#. js-lingui-explicit-id
+#: src/copy/bom-paper.ts:55
+msgid "Design {number}, job {job}, version {version}"
+msgstr "Design {number}, job {job}, version {version}"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:55
@@ -18023,7 +18028,7 @@ msgid "Ground mount"
 msgstr "Ground mount"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:29
+#: src/copy/bom-paper.ts:32
 #: src/copy/studio-bom-card.ts:79
 msgid "Group"
 msgstr "Group"
@@ -20115,7 +20120,7 @@ msgid "Italic"
 msgstr "Italic"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:30
+#: src/copy/bom-paper.ts:33
 #: src/copy/catalog-settings.ts:37
 #: src/copy/studio-bom.ts:30
 msgid "Item"
@@ -20351,6 +20356,11 @@ msgstr "J-hook bolts, round the purlins"
 #: src/copy/studio-bom-items.ts:27
 msgid "job"
 msgstr "job"
+
+#. js-lingui-explicit-id
+#: src/copy/bom-paper.ts:27
+msgid "Job"
+msgstr "Job"
 
 #. js-lingui-explicit-id
 #: src/copy/invite-landing.ts:45
@@ -22324,7 +22334,7 @@ msgid "Made of"
 msgstr "Made of"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:28
+#: src/copy/bom-paper.ts:31
 msgid "Made with Raylinea"
 msgstr "Made with Raylinea"
 
@@ -22384,7 +22394,7 @@ msgid "Maintenance"
 msgstr "Maintenance"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:32
+#: src/copy/bom-paper.ts:35
 #: src/copy/studio-bom-card.ts:73
 #: src/copy/studio-bom.ts:37
 msgid "Make"
@@ -23072,7 +23082,7 @@ msgid "Miscellaneous and consumables"
 msgstr "Miscellaneous and consumables"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:43
+#: src/copy/bom-paper.ts:46
 #: src/copy/studio-panels.ts:66
 msgid "Missing"
 msgstr "Missing"
@@ -25559,7 +25569,7 @@ msgid "No rate matches."
 msgstr "No rate matches."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:27
+#: src/copy/bom-paper.ts:30
 msgid "No rates on this paper."
 msgstr "No rates on this paper."
 
@@ -26467,7 +26477,7 @@ msgid "Not now · keep the file"
 msgstr "Not now · keep the file"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:44
+#: src/copy/bom-paper.ts:47
 msgid "Not on the drawings"
 msgstr "Not on the drawings"
 
@@ -26760,7 +26770,7 @@ msgstr "Not you? Use a different Google account"
 
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:48
-#: src/copy/bom-paper.ts:37
+#: src/copy/bom-paper.ts:40
 #: src/copy/crm-vocabulary.ts:163
 #: src/copy/derivation.ts:13
 #: src/copy/lead-detail-sheets.ts:40
@@ -26783,7 +26793,7 @@ msgid "Note on the payment: {note}"
 msgstr "Note on the payment: {note}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:46
+#: src/copy/bom-paper.ts:49
 #: src/copy/studio-steel-engineer.ts:25
 msgid "Notes"
 msgstr "Notes"
@@ -28282,7 +28292,7 @@ msgid "Order {item}"
 msgstr "Order {item}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:35
+#: src/copy/bom-paper.ts:38
 #: src/copy/studio-bom-card.ts:44
 #: src/copy/studio-bom.ts:33
 msgid "Order qty"
@@ -30917,7 +30927,7 @@ msgid "QR code unavailable"
 msgstr "QR code unavailable"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:33
+#: src/copy/bom-paper.ts:36
 #: src/copy/studio-bom.ts:31
 msgid "Qty"
 msgstr "Qty"
@@ -31175,7 +31185,7 @@ msgid "Rate name"
 msgstr "Rate name"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:40
+#: src/copy/bom-paper.ts:43
 msgid "Rate per"
 msgstr "Rate per"
 
@@ -35140,7 +35150,7 @@ msgid "SPD, DC side: in the inverter"
 msgstr "SPD, DC side: in the inverter"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:31
+#: src/copy/bom-paper.ts:34
 #: src/copy/catalog-add-item.ts:28
 #: src/copy/proposal-builder-sheets.ts:115
 #: src/copy/proposal-builder-sheets.ts:191
@@ -36015,7 +36025,7 @@ msgid "Sunset {time}"
 msgstr "Sunset {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:41
+#: src/copy/bom-paper.ts:44
 #: src/copy/invoice-document.ts:22
 #: src/copy/studio-bom-money.ts:56
 #: src/copy/studio-bom-papers.ts:32
@@ -42213,7 +42223,7 @@ msgid "Undone. Redo puts it back."
 msgstr "Undone. Redo puts it back."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:36
+#: src/copy/bom-paper.ts:39
 #: src/copy/studio-bom-card.ts:74
 #: src/copy/studio-bom.ts:36
 msgid "Unit"
@@ -42924,6 +42934,11 @@ msgid "Verifying the code creates your account. Your company is created at the n
 msgstr "Verifying the code creates your account. Your company is created at the next step."
 
 #. js-lingui-explicit-id
+#: src/copy/bom-paper.ts:28
+msgid "Version"
+msgstr "Version"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-won.ts:56
 msgid "Version {accepted} accepted, version {newer} not answered"
 msgstr "Version {accepted} accepted, version {newer} not answered"
@@ -43395,7 +43410,7 @@ msgid "was {amount}"
 msgstr "was {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:34
+#: src/copy/bom-paper.ts:37
 #: src/copy/studio-bom-card.ts:71
 #: src/copy/studio-bom.ts:32
 msgid "Wastage"

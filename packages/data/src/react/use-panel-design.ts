@@ -8,7 +8,7 @@ import type {
   SiteLineUp,
   StudioDocument,
 } from '@raylinea/domain';
-import { roofKindOf, roofsOn, sameBesideWiring } from '@raylinea/domain';
+import { roofKindOf, roofsOn, SUN_YEAR, sameBesideWiring } from '@raylinea/domain';
 import type { PanelDesign, SiteGrids } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { useSameData } from './same-data';
@@ -95,7 +95,6 @@ export function usePanelDesign(input: {
   const waits = site.read.kind === 'loading' || sun.first;
   const data = site.read.kind === 'ready' ? site.read.value : null;
   const { grids } = site;
-  const [year] = useState(() => new Date().getFullYear());
   return useMemo(() => {
     if (bare === null || pin === null || waits || bare.roofs.length === 0) return null;
     const scanned = data !== null && grids !== null && data.areas.length > 0;
@@ -105,14 +104,14 @@ export function usePanelDesign(input: {
       facts,
       panel: formats.panels,
       place: pin,
-      year,
+      year: SUN_YEAR,
       sun: { best, planes },
       drawn: scanned ? sunRoofsAt(bare, straight, facts, pin.latitude, lineUp, grids) : null,
       far: data?.farHorizon ?? null,
       skyShare: data?.skyShare,
     };
     return { areas: data?.areas ?? NO_AREAS, buildings: data?.buildings ?? NO_BUILDINGS, design };
-  }, [bare, pin, waits, data, grids, facts, formats, year, best, planes, lineUp]);
+  }, [bare, pin, waits, data, grids, facts, formats, best, planes, lineUp]);
 }
 
 const NO_AREAS: SiteDataWire['areas'] = [];

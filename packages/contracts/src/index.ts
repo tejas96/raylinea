@@ -152,6 +152,7 @@ export * from './session';
 export * from './studio/bom-paper';
 export * from './studio/bom-rates';
 export * from './studio/design';
+export * from './studio/design-version';
 export * from './studio/document';
 export * from './studio/objects';
 export * from './studio/picture';

@@ -117,7 +117,7 @@ export {
   type MoneyOptions,
   moneySymbol,
 } from './money';
-export { firstDayOf, type Month, monthOf, monthShifted, monthSpan } from './month';
+export { firstDayOf, MONTHS_PER_YEAR, type Month, monthOf, monthShifted, monthSpan } from './month';
 export {
   formatCompact,
   formatNumber,
@@ -182,7 +182,7 @@ export {
   type SetbackByEdge,
   type SetbackMeasure,
 } from './roof-facts';
-export { sameContent } from './same-content';
+export { canonicalJson, sameContent } from './same-content';
 export {
   type FamilyCoverage,
   isBrandFaceRun,

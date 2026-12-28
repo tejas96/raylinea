@@ -1,4 +1,5 @@
 import type { Coordinate } from '../format/areas';
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { GroundPoint } from './ground';
 import { pointInside } from './roof-shape';
 import { percentile, ringBox } from './site-grid';
@@ -20,9 +21,10 @@ export interface SunSample {
   readonly elevationDeg: number;
   /** How much the sun at this height lights a level roof: the sine of its height. */
   readonly weight: number;
+  /** Its month, January 0. */
+  readonly month: number;
 }
 
-const MONTHS = 12;
 const SAMPLE_DAY = 21;
 const HALF_HOUR_MS = 1_800_000;
 const DAY_MS = 86_400_000;
@@ -31,7 +33,7 @@ const RADIANS = Math.PI / 180;
 /** The year's sun at a place: the 21st of each month, every half hour it is up. */
 export function yearSunSamples(place: Coordinate, year: number): SunSample[] {
   const samples: SunSample[] = [];
-  for (let month = 0; month < MONTHS; month += 1) {
+  for (let month = 0; month < MONTHS_PER_YEAR; month += 1) {
     const start = Date.UTC(year, month, SAMPLE_DAY);
     for (let at = start; at < start + DAY_MS; at += HALF_HOUR_MS) {
       const sun = sunAt(place, at);
@@ -40,6 +42,7 @@ export function yearSunSamples(place: Coordinate, year: number): SunSample[] {
         azimuthDeg: sun.azimuthDegrees,
         elevationDeg: sun.elevationDegrees,
         weight: Math.sin(sun.elevationDegrees * RADIANS),
+        month,
       });
     }
   }

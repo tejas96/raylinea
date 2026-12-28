@@ -11,6 +11,7 @@ import {
   type SteelStepState,
   type StructureFoot,
   type StudioDocument,
+  SUN_YEAR,
 } from '@raylinea/domain';
 import {
   type HandDesign,
@@ -171,11 +172,16 @@ export function useSteelLegs(input: LegsInput): SteelLegsScreen {
       : null,
   );
   // A place and a year for the Panels step's numbers: the year's winter sun reads the shade behind.
-  const [year] = useState(() => new Date().getFullYear());
   const designOf = (now: StudioDocument | null): HandDesign | null =>
     now === null || input.pin === null
       ? null
-      : { document: now, facts: input.facts, panel: formats.panels, place: input.pin, year };
+      : {
+          document: now,
+          facts: input.facts,
+          panel: formats.panels,
+          place: input.pin,
+          year: SUN_YEAR,
+        };
   // biome-ignore lint/correctness/useExhaustiveDependencies: the design is read anew as it changes
   const design = useMemo(() => designOf(document), [document, input.pin, input.facts]);
   const height = useHeightSheet({ foot, design, made, axis, pick, formats });

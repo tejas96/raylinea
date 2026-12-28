@@ -12,6 +12,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { design } from './design';
+import { designVersion } from './design-version';
 import { userAccount } from './identity';
 import { tenant } from './tenant';
 
@@ -43,6 +44,8 @@ export const designPaper = pgTable(
       .references(() => design.id),
     /** The save of the design that the paper was counted from (`design_document.version`). */
     version: integer('version').notNull(),
+    /** `null`: made by an app of before versions, which said no number. */
+    designVersionId: uuid('design_version_id').references(() => designVersion.id),
     /** It holds money: only a person with the right to it may open its files. */
     withRates: boolean('with_rates').notNull(),
     content: jsonb('content').$type<DesignPaperEnvelope>().notNull(),

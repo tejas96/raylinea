@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import {
   ConflictException,
   ForbiddenException,
@@ -6,8 +5,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import type { BomPaper, BomPaperWrite } from '@raylinea/contracts';
-import { can, localDate } from '@raylinea/domain';
+import type { BomPaper, BomPaperContent, BomPaperWrite } from '@raylinea/contracts';
+import { can, localDate, type MarketPack, roofFactsOf } from '@raylinea/domain';
 import type { Act } from '../../common/auth/session-context';
 import { companyAddress } from '../../common/company-address';
 import type { LeadReader } from '../crm/crm.public';
@@ -15,11 +14,18 @@ import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
 import { askOfPaper, type PaperFacts, paperContentOf } from './internal/bom-paper';
 import { StudioBomCostService } from './studio.bom-cost.service';
-import { type StoredPaper, StudioBomPaperRepository } from './studio.bom-paper.repository';
+import {
+  type PaperToKeep,
+  type StoredPaper,
+  StudioBomPaperRepository,
+} from './studio.bom-paper.repository';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { type DesignFacts, StudioRepository } from './studio.repository';
+import { StudioWeatherService } from './studio.weather.service';
 
 const MANAGE_CATALOG = 'onboarding.manage_catalog';
+
+const savedSince = () => new ConflictException('The design was saved after this list was counted.');
 
 /** The site as a person finds it: its name, then its address, or its area where no one typed an address. */
 function siteSaid({ name, address, area }: DesignFacts['site']): string | null {
@@ -29,7 +35,8 @@ function siteSaid({ name, address, area }: DesignFacts['site']): string | null {
 
 /**
  * The BOM on paper. The device says the words and the counts as its list shows them; the server says whose
- * paper it is and, for a person with the right to money, what it costs. A paper is kept as it was made.
+ * paper it is, of which version of the design, and, for a person with the right to money, what it costs. A paper
+ * is kept as it was made.
  */
 @Injectable()
 export class StudioBomPaperService {
@@ -39,6 +46,7 @@ export class StudioBomPaperService {
     @Inject(StudioDocumentRepository) private readonly drawings: StudioDocumentRepository,
     @Inject(StudioBomPaperRepository) private readonly papers: StudioBomPaperRepository,
     @Inject(StudioBomCostService) private readonly costs: StudioBomCostService,
+    @Inject(StudioWeatherService) private readonly weather: StudioWeatherService,
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
   ) {}
@@ -57,18 +65,26 @@ export class StudioBomPaperService {
     holdToRates(reader, withRates);
     const drawing = await this.drawings.documentOf(reader, designId);
     if ((drawing?.version ?? 0) !== version) {
-      throw new ConflictException('The design was saved after this list was counted.');
+      throw savedSince();
     }
     // Without rates no price, tax or supplier is even read.
     const money = withRates
       ? await this.costs.cost(reader, designId, askOfPaper(write), act.now)
       : null;
-    const facts = await this.factsOf(tenantId, design, madeBy, act.now);
-    const content = paperContentOf(write, facts, money);
-    const contentHash = createHash('sha256').update(JSON.stringify(content)).digest('hex');
-    const made = { designId, version, content, contentHash };
-    const id = await this.papers.keep(tenantId, made, act);
-    return this.drawn(tenantId, { id, content });
+    const pack = await this.settings.packOf(tenantId);
+    const facts = await this.factsOf(
+      tenantId,
+      design,
+      madeBy,
+      localDate(act.now, pack.formats.timeZone),
+    );
+    const paper = {
+      ...{ designId, saved: version, version: await this.versionOf(reader, designId, write, pack) },
+      contentOf: (issue: BomPaperContent['issue']) => paperContentOf(write, facts, money, issue),
+    };
+    const kept = await this.papers.keep(tenantId, paper, act);
+    if (kept === null) throw savedSince();
+    return this.drawn(tenantId, kept);
   }
 
   /** A paper for one of its files: the reader reaches its design and, where it holds money, may see that. */
@@ -100,18 +116,27 @@ export class StudioBomPaperService {
     return facts;
   }
 
+  /** What the version of the paper keeps beside the drawing. */
+  private async versionOf(
+    reader: LeadReader,
+    designId: string,
+    { counted }: BomPaperWrite,
+    { version, formats }: MarketPack,
+  ): Promise<PaperToKeep['version']> {
+    if (counted === undefined) return null;
+    const weather = await this.weather.weather(reader, designId);
+    return { count: counted, weather, packVersion: version, roofs: roofFactsOf(formats) };
+  }
+
   private async factsOf(
     tenantId: string,
     { design, customerName, site }: DesignFacts,
     madeBy: string,
-    now: number,
+    day: string,
   ): Promise<PaperFacts> {
-    const [profile, pack] = await Promise.all([
-      this.settings.businessProfile(tenantId),
-      this.settings.packOf(tenantId),
-    ]);
+    const profile = await this.settings.businessProfile(tenantId);
     return {
-      day: localDate(now, pack.formats.timeZone),
+      day,
       madeBy,
       company: {
         name: profile.companyName ?? '',

@@ -1,3 +1,4 @@
+import { MONTHS_PER_YEAR } from '../format/month';
 import type { GroundPoint } from './ground';
 import { type PlaneShare, planeOfNormal } from './panel-energy';
 import { NearIndex } from './panel-quads';
@@ -52,6 +53,8 @@ export interface PanelSun {
   readonly alone: number;
   /** By the other row's place in the list: the share that row takes. */
   readonly lossBy: ReadonlyMap<number, number>;
+  /** The share it keeps of each month's sun, January first, with every other row standing. */
+  readonly months: readonly number[];
 }
 
 export interface RowSun {
@@ -98,13 +101,20 @@ interface Sample extends SunSample {
   readonly steep: number;
 }
 
-/** What every other row takes of one panel's light, by the row's place in the list. */
+/** A panel's sun in each month, added up. */
+const monthly = () => new Array<number>(MONTHS_PER_YEAR).fill(0);
+function add(to: number[], month: number, sun: number): void {
+  to[month] = (to[month] ?? 0) + sun;
+}
+
+/** What every other row takes of one panel's light, by the row's place in the list; `months`: by month too. */
 function takenBy(
-  suns: readonly { readonly toward: Way; readonly steep: number; readonly left: number }[],
+  suns: readonly (Pick<Sample, 'toward' | 'steep' | 'month'> & { readonly left: number })[],
   near: readonly Caster[],
   at: Way,
   lay: RowLay,
   places: readonly Way[],
+  months: number[],
 ): Map<number, number> {
   const taken = new Map<number, number>();
   for (const side of sidesNear(near, places)) {
@@ -112,7 +122,9 @@ function takenBy(
     let loss = 0;
     for (const sun of suns) {
       if (sun.steep > highest) continue;
-      loss += (sun.left * placesShaded(side, sun.toward)) / GLASS_PLACES;
+      const taking = (sun.left * placesShaded(side, sun.toward)) / GLASS_PLACES;
+      loss += taking;
+      add(months, sun.month, taking);
     }
     const { at: row } = side.caster;
     if (loss > 0) taken.set(row, (taken.get(row) ?? 0) + loss);
@@ -133,12 +145,15 @@ function panelSun(
   const eye: Eye = { east: at.east, north: at.north, height: at.up };
   const skyline = input.blockers === null ? null : seenFrom(input.blockers, eye);
   const all = suns.reduce((sum, sun) => sum + sun.weight, 0);
+  const [allIn, keptIn, takenIn] = [monthly(), monthly(), monthly()];
+  for (const sun of suns) add(allIn, sun.month, sun.weight);
   const lit = suns.flatMap((sun) => {
     const pass = skyline === null ? 1 : sunPassOf(skyline, sun.elevationDeg, sun.azimuthDeg);
     return pass === 0 ? [] : [{ ...sun, left: sun.weight * pass }];
   });
   const kept = lit.reduce((sum, sun) => sum + sun.left, 0);
-  const taken = takenBy(lit, near, at, lay, glassPlaces(middle, lay, cell));
+  for (const sun of lit) add(keptIn, sun.month, sun.left);
+  const taken = takenBy(lit, near, at, lay, glassPlaces(middle, lay, cell), takenIn);
   const standing = taken.get(STANDS_ALREADY) ?? 0;
   taken.delete(STANDS_ALREADY);
   const direct = 1 - input.skyShare;
@@ -147,6 +162,12 @@ function panelSun(
     cell,
     alone: all === 0 ? 1 : direct * ((kept - standing) / all) + input.skyShare * sky,
     lossBy: new Map([...taken].map(([row, loss]) => [row, (direct * loss) / all])),
+    months: allIn.map((sun, month) =>
+      sun === 0
+        ? 1
+        : direct * Math.max(0, ((keptIn[month] ?? 0) - (takenIn[month] ?? 0)) / sun) +
+          input.skyShare * sky,
+    ),
   };
 }
 

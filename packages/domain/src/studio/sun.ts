@@ -6,6 +6,12 @@ export interface SunPosition {
   readonly elevationDegrees: number;
 }
 
+/**
+ * The year a whole year's sun is read in, for shade, gaps and kWh. One for all, and never today's: the sun of two
+ * years hardly differs, but enough to change a design's kWh on New Year's Day.
+ */
+export const SUN_YEAR = 2026;
+
 const RADIANS = Math.PI / 180;
 const HOURS_TO_NOON = 12;
 /** The earth turns 15 degrees of longitude an hour. */

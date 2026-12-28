@@ -12,6 +12,7 @@ import {
 } from '@raylinea/domain';
 import { bomOf } from '@raylinea/domain/studio-kernel';
 import { useDeferredValue, useMemo, useState } from 'react';
+import { designCountOf } from './design-count-of';
 import { designSizeOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
 import type { ResultNote } from './result-note-view';
@@ -203,6 +204,9 @@ export function useStudioResult(
     ...{ designId: input.designId, kw: size.kwp, open, choice: held.printing },
     ...{ bom: held.bom, counting: coming || held.counting, notes: listNotes },
     ...{ listNow: bom.listNow, latest: input.latest, rates: rates.queue },
+    count: () =>
+      counted.bom && document && designCountOf(counted.bom, document, size, { suns, sun }),
+    yearComing: size.year.kind === 'coming' || (size.year.kind === 'known' && size.year.coming),
     ...{ queue: input.queue, readAgain: input.documentQuery.refetch },
   });
   const list = useMemo(

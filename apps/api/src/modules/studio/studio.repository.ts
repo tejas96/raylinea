@@ -7,7 +7,7 @@ import {
   type TenantPool,
   userAccount,
 } from '@raylinea/db';
-import type { DesignMount, SiteSeen } from '@raylinea/domain';
+import type { DesignMount } from '@raylinea/domain';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { TENANT_DB } from '../../common/db/tenant.token';
@@ -70,7 +70,7 @@ export async function siteSeenNowOf(
   tx: DbTransaction,
   tenantId: string,
   designId: string,
-): Promise<SiteSeen | null> {
+): Promise<(DesignFacts['site'] & { readonly mount: DesignMount }) | null> {
   const [row] = await tx
     .select({ ...siteColumns, mount: design.mount })
     .from(design)

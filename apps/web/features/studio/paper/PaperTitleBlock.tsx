@@ -16,7 +16,7 @@ function Cell({ name, children, of }: { name: string; children: ReactNode; of?: 
   );
 }
 
-/** The foot of each sheet: whose paper it is, of what, who made it, and that no engineer signed it. */
+/** The foot of each sheet: whose paper it is, of what, which version, who made it, and that no engineer signed it. */
 export function PaperTitleBlock({
   paper,
   words,
@@ -29,11 +29,11 @@ export function PaperTitleBlock({
   sheets: number;
 }) {
   const { withUnit, date } = useFormat();
-  const { company, project, site, design, madeBy, day, kw, money } = paper;
+  const { company, project, site, design, issue, madeBy, day, kw, money } = paper;
   return (
     <div className="hg-paper-foot">
       <div className="hg-paper-frame" aria-hidden="true" />
-      <div className="hg-paper-block">
+      <div className="hg-paper-block" data-issued={issue !== undefined}>
         <div className="hg-paper-company">
           <span
             data-logo={company.logoUrl !== null}
@@ -65,7 +65,9 @@ export function PaperTitleBlock({
           <span>{words.basis(money !== null)}</span>
         </div>
         <dl data-of="sheet">
+          {issue && <Cell name={words.job}>{issue.job}</Cell>}
           <Cell name={words.date}>{date(day)}</Cell>
+          {issue && <Cell name={words.version}>{issue.version}</Cell>}
           <Cell name={words.sheet}>{words.sheetOf(sheet, sheets)}</Cell>
         </dl>
       </div>

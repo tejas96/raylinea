@@ -176,7 +176,7 @@ function putHeading(
   const title = sheet.addRow([words.title(paper), words.projectOf(paper.project, kw), paper.site]);
   title.font = { bold: true };
   const made = sheet.addRow([
-    words.design(paper.design),
+    words.issued(paper),
     words.madeOn(paper.madeBy, formatDate(formats, paper.day, PAPER_LANGUAGE)),
     words.notSigned,
   ]);

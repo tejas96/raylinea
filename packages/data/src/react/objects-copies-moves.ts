@@ -17,6 +17,7 @@ import {
   type SightAt,
   type SiteObject,
   type StudioDocument,
+  SUN_YEAR,
   sideSpotAt,
 } from '@raylinea/domain';
 import { objectShadeOf, sunTakenMostOf } from '@raylinea/domain/studio-kernel';
@@ -140,7 +141,7 @@ export function useSunTaken(
     return sunTakenMostOf({
       ...rest,
       ...{ roofs: drawn, levels, place },
-      year: new Date().getUTCFullYear(),
+      year: SUN_YEAR,
     });
   }, [later, drawn, levels, place]);
   // Only the thing picked now: a share still worked for the one before is never shown on it.

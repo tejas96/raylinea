@@ -21,6 +21,7 @@ import {
   lockLeadInScope,
 } from '../crm/crm.public';
 import { copyBomRates } from './studio.bom-rates.repository';
+import { leadIdOfDesign } from './studio.design-read.repository';
 import { copyDrawing } from './studio.drawing-copy.repository';
 import { siteSeenNowOf } from './studio.repository';
 import { drawingsFollowPin, storedPinOf } from './studio.site-drawings.repository';
@@ -51,19 +52,6 @@ async function stillSeen(
   if (seen === undefined) return true;
   const now = await siteSeenNowOf(tx, tenantId, designId);
   return now !== null && sameSiteSeen(seen, now);
-}
-
-/** The lead a design hangs on, in this company; `null` when there is no such design. */
-async function leadIdOfDesign(
-  tx: DbTransaction,
-  tenantId: string,
-  designId: string,
-): Promise<string | null> {
-  const [found] = await tx
-    .select({ leadId: design.leadId })
-    .from(design)
-    .where(and(eq(design.tenantId, tenantId), eq(design.id, designId)));
-  return found?.leadId ?? null;
 }
 
 /** The design an earlier send with this retry key made, or `null` when the key is new. */

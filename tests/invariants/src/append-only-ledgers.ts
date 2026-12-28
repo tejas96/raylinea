@@ -61,6 +61,8 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
     'the customer’s Accept with that one moment’s full attribution, written once per version',
   customer_question:
     'a question the customer asked on their link, their words untouched; the reply is a call',
+  design_version:
+    'a design as it was when a paper of it was made: papers and signs point at it, so it never changes',
   design_paper:
     'one paper of a design as it was made and sent, its files read from it; a changed list is a new ' +
     'paper, never an edit',

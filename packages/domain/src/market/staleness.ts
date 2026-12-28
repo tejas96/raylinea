@@ -1,6 +1,6 @@
+import { canonicalJson } from '../format/same-content';
 import type { PackEnvelope } from './envelope';
 import { PACK_KEYS, type PackKey } from './keys';
-import { canonicalJson } from './payload';
 import type { PackVersion } from './version';
 
 /**

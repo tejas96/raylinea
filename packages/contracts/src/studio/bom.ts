@@ -42,7 +42,8 @@ const wordsShape = {
 const amount = z.number().min(0).max(BOM_ORDER_MAX);
 const whole = z.number().int();
 
-const lineName = z.union([
+/** What a line is called, as it is stored: a kind of name a later release adds is kept (domain's `BomName`). */
+export const bomLineNameSchema = z.union([
   z.object({ of: z.literal('model'), name: word(BOM_KEY_MAX) }).passthrough(),
   z
     .object({
@@ -57,7 +58,7 @@ const lineName = z.union([
 const seenShape = {
   group: storedName,
   part: word(BOM_KEY_MAX),
-  name: lineName,
+  name: bomLineNameSchema,
   unit: storedName,
   order: amount.int(),
   only: z.literal(true).optional(),
@@ -96,7 +97,7 @@ const ownShape = {
   id: uuidSchema,
   group: storedName,
   option: storedName.optional(),
-  named: lineName.optional(),
+  named: bomLineNameSchema.optional(),
   part: word(BOM_KEY_MAX).optional(),
   order: amount,
   unit: word(BOM_UNIT_MAX),
