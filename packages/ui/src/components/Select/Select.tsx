@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { useId, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
 import { cn } from '../../shadcn/cn';
-import { FIELD_LABEL, FieldNote } from '../../shadcn/field';
+import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import {
   Select as BaseSelect,
   SelectContent,
@@ -45,7 +45,6 @@ export function Select({
   const items = options.map((option) =>
     typeof option === 'string' ? { value: option, label: option } : option,
   );
-  const note = error ?? helper;
   return (
     <div className={cn('min-w-0', className)} style={style}>
       <BaseSelect
@@ -65,7 +64,7 @@ export function Select({
         <SelectTrigger
           className={cn(density === 'functional' && 'h-control-sm')}
           aria-label={label === undefined ? ariaLabel : undefined}
-          aria-describedby={note === undefined ? undefined : noteId}
+          aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
           aria-invalid={error === undefined ? undefined : true}
           {...fieldBox({
             focused: open,
@@ -86,11 +85,7 @@ export function Select({
           ))}
         </SelectContent>
       </BaseSelect>
-      {note === undefined ? null : (
-        <FieldNote id={noteId} error={error !== undefined}>
-          {note}
-        </FieldNote>
-      )}
+      <FieldMessage id={noteId} error={error} helper={helper} />
     </div>
   );
 }

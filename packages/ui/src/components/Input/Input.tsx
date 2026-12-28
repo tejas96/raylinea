@@ -1,14 +1,10 @@
 import type { CSSProperties, KeyboardEvent } from 'react';
 import { useId, useRef } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { fieldBox } from '../../primitives/FieldBox';
 import { useFocusRequest } from '../../primitives/use-focus-request';
-import { renderOverride } from '../FieldOverride';
-import { StatusMark } from '../StatusMark';
-import { renderAttribution } from '../ValueSource';
+import { cn } from '../../shadcn/cn';
+import { FieldLabel, FieldMessage } from '../../shadcn/field';
+import { InputBox, InputControl } from '../../shadcn/input';
 import { useCommitDraft } from './commit-draft';
-import type { InputNote as Note } from './Input.logic';
-import { inputNote, ringTone } from './Input.logic';
 import { EXACT_INPUT, type InputProps, type InputType } from './Input.types';
 
 /** Kinds the browser has no `type` for: a text field, whose words reach the caller whole. */
@@ -16,19 +12,15 @@ const TYPED_AS_TEXT: ReadonlySet<InputType> = new Set(['handle', 'decimal', 'coo
 
 interface WebInputProps extends InputProps {
   className?: string;
-  /** Lands on the column wrapper, as the DS does. */
+  /** Lands on the column that holds the label, the box and the note. */
   style?: CSSProperties;
 }
 
 /**
- * Borderless input: a well (`FieldBox`) that takes the system focus ring and an inset verdict ring.
+ * A field of words on one line. A number belongs to `NumberField`, which clamps, refuses and rounds.
  *
- * Opt-in commit-once mode: with `commitOnBlur`, the field keeps a local draft and
- * calls `onCommit` ONCE on blur or Enter — never per keystroke. Empty never commits; the field
- * restores the last committed value. Escape cancels the edit. Default behaviour is unchanged.
- *
- * This is a TEXT field, so `onCommit` always hands back a string. Numeric entry — clamping, refusal,
- * precision, friendly correction — belongs to `NumberField`.
+ * With `commitOnBlur` it keeps its own draft and tells `onCommit` once, on blur or Enter; an empty one
+ * restores the last value, and Escape gives the edit up.
  */
 export function Input({
   label,
@@ -40,7 +32,6 @@ export function Input({
   type = 'text',
   density = 'expressive',
   error,
-  success,
   helper,
   disabled = false,
   leading = null,
@@ -50,14 +41,13 @@ export function Input({
   onClear,
   focusRequest,
   selectOnFocus = false,
-  override,
-  attribution,
   id,
   className,
   style,
 }: WebInputProps) {
   const autoId = useId();
   const fieldId = id ?? autoId;
+  const noteId = `${fieldId}-note`;
   const control = useRef<HTMLInputElement>(null);
   useFocusRequest(control, focusRequest);
   const { focus, setFocus, commit, cancel, shown, change, leave } = useCommitDraft(
@@ -67,13 +57,6 @@ export function Input({
     onChange,
     onClear,
   );
-
-  const note = inputNote({ error, success, helper });
-  const tone = ringTone(note);
-  /* FieldOverride owns the marker/superseded-value/reset line and ValueSource owns the layer line.
-     Resolving the override first is also the mutual-exclusion test: whatever it returns is what
-     occupies the slot, and attribution only speaks when the slot is empty. */
-  const overrideNode = renderOverride(override);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -86,24 +69,21 @@ export function Input({
   };
 
   return (
-    <div className={classNames('hg-input', className)} style={style}>
+    <div className={cn('min-w-0', className)} style={style}>
       {label === undefined ? null : (
-        <label
-          className={classNames('hg-input-label', labelSpokenOnly ? 'hg-spoken-only' : undefined)}
-          htmlFor={fieldId}
-        >
+        <FieldLabel htmlFor={fieldId} spokenOnly={labelSpokenOnly}>
           {label}
-        </label>
+        </FieldLabel>
       )}
-      <div
-        className="hg-input-shell"
-        data-density={density}
-        {...fieldBox({ focused: focus, tone, disabled, density })}
+      <InputBox
+        focused={focus}
+        tone={error === undefined ? 'none' : 'error'}
+        disabled={disabled}
+        density={density}
       >
         {leading}
-        <input
+        <InputControl
           ref={control}
-          className="hg-input-control"
           id={fieldId}
           type={TYPED_AS_TEXT.has(type) ? 'text' : type}
           // A number takes the decimal pad on a phone's browser:
@@ -115,6 +95,8 @@ export function Input({
           disabled={disabled}
           value={shown}
           maxLength={maxLength}
+          aria-invalid={error === undefined ? undefined : true}
+          aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
           onChange={(event) => change(event.target.value)}
           onFocus={(event) => {
             setFocus(true);
@@ -128,26 +110,8 @@ export function Input({
           onKeyDown={commitOnBlur ? handleKeyDown : undefined}
         />
         {trailing}
-      </div>
-      {/* One override treatment, three hosts. Directly under the value, above helper/error. */}
-      {overrideNode}
-      {/* Attribution is the un-overridden case and never renders beside the override line. */}
-      {overrideNode === null ? renderAttribution(attribution, { fieldName: label }) : null}
-      <InputNote note={note} />
+      </InputBox>
+      <FieldMessage id={noteId} error={error} helper={helper} />
     </div>
   );
-}
-
-/** The line under the field (`inputNote`). Success is words with the success mark, never a ring. */
-function InputNote({ note }: { note: Note | null }) {
-  if (note === null) {
-    return null;
-  }
-  if (note.kind === 'error') {
-    return <span className="hg-input-error">{note.text}</span>;
-  }
-  if (note.kind === 'success') {
-    return <StatusMark className="hg-input-success" tone="success" label={note.text} />;
-  }
-  return <span className="hg-input-helper">{note.text}</span>;
 }

@@ -13,9 +13,7 @@
 @import "./primitives/Tone/Tone.css";
 
 /* ── components ────────────────────────────────────────────────────────────────
-   BEGIN COMPONENT IMPORTS — the assemble step appends one @import per
-   src/components/<Name>/<Name>.css between these markers and regenerates the
-   block wholesale. Hand edits between the markers are overwritten. */
+   One @import for each component's own CSS file, added by hand. */
 @import "./components/AccessRemoved/AccessRemoved.css";
 @import "./components/AccountTile/AccountTile.css";
 @import "./components/AppShell/ShellGlyph.css";
@@ -42,9 +40,6 @@
 @import "./components/Dropzone/Dropzone.css";
 @import "./components/EmptyState/EmptyState.css";
 @import "./components/FactRow/FactRow.css";
-@import "./components/FieldOverride/FieldOverride.css";
-@import "./components/FilterBar/FilterBar.css";
-@import "./components/Input/Input.css";
 @import "./components/ListRow/ListRow.css";
 @import "./components/LargeTitle/LargeTitle.css";
 @import "./components/LoadingBars/LoadingBars.css";
@@ -55,12 +50,9 @@
 @import "./components/MapSurface/MapSurface.css";
 @import "./components/NamedGap/NamedGap.css";
 @import "./components/NoConnection/NoConnection.css";
-@import "./components/NumberField/NumberField.css";
 @import "./components/OperationProgress/OperationProgress.css";
-@import "./components/OtpInput/OtpInput.css";
 @import "./components/PagedDocument/PagedDocument.css";
 @import "./components/PagedDocument/TitleBlock.css";
-@import "./components/PhoneField/PhoneField.css";
 @import "./components/PendingAction/IndeterminateRail.css";
 @import "./components/PendingAction/PendingAction.css";
 @import "./components/ProgressBar/ProgressBar.css";
@@ -68,7 +60,6 @@
 @import "./components/Provenance/Provenance.css";
 @import "./components/RangeField/RangeField.css";
 @import "./components/RollingNumber/RollingNumber.css";
-@import "./components/SearchField/SearchField.css";
 @import "./components/SegmentBar/SegmentBar.css";
 @import "./components/Slider/Slider.css";
 @import "./components/StateBody/StateBody.css";
@@ -77,10 +68,7 @@
 @import "./components/Stepper/Stepper.css";
 @import "./components/SuccessDwell/SuccessDwell.css";
 @import "./components/TenantHeader/TenantHeader.css";
-@import "./components/Textarea/Textarea.css";
 @import "./components/TextDivider/TextDivider.css";
 @import "./components/TintedBlock/TintedBlock.css";
 @import "./components/UnavailableNote/UnavailableNote.css";
-@import "./components/ValueSource/ValueSource.css";
 @import "./components/Wordmark/Wordmark.css";
-/* END COMPONENT IMPORTS */

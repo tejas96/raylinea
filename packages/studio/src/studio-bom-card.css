@@ -55,7 +55,8 @@
   overscroll-behavior: contain;
 }
 
-.hg-bom-fields p {
+/* A field's own line keeps its ink: red for an error, amber for a warning. */
+.hg-bom-fields p:where(:not([data-slot="field-note"])) {
   margin: 0;
   font-size: var(--fs-body-sm);
   color: var(--text-secondary);

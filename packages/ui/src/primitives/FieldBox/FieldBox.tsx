@@ -1,6 +1,6 @@
 import type { FieldBoxDensity, FieldBoxState, FieldBoxTone } from './FieldBox.types';
 
-/** Spread on the element that IS the field's box — a shell `div`, or the `input` itself. */
+/** Spread on the element that IS the field's box — a `div`, a `textarea` or a trigger button. */
 export interface FieldBoxAttributes {
   'data-field-box': FieldBoxDensity;
   'data-fb-focused'?: 'true';

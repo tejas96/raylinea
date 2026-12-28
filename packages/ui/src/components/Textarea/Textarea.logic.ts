@@ -1,5 +1,3 @@
-import type { TextareaProps } from './Textarea.types';
-
 /** How close the text is to its limit. */
 export type CountLevel = 'full' | 'near' | 'ok';
 
@@ -14,9 +12,4 @@ export function countLevel(length: number, maxLength: number): CountLevel {
 /** The counter's figures: characters typed, out of the limit. */
 export function countText(length: number, maxLength: number): string {
   return `${length}/${maxLength}`;
-}
-
-/** The well's verdict ring: an error rings it. */
-export function ringTone(error: TextareaProps['error']): 'error' | 'none' {
-  return error === undefined ? 'none' : 'error';
 }

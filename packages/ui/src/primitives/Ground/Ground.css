@@ -26,11 +26,10 @@
 
 /* A dialog, a panel, a list or a bubble over the page: white, so a control takes the fill. */
 .hg-float,
-.hg-number-field-box[data-steppers="true"],
 .hg-item-card,
 .hg-item-accelerator,
 .hg-item-scheme[data-on="false"] {
-  /* biome-ignore lint/plugin/raw-white-css: ground — the ground itself, and Surface, which sets it */
+  /* biome-ignore lint/plugin/raw-white-css: ground — the ground itself */
   --hg-ground: var(--surface);
   --hg-control-fill: var(--fill);
   /* Not glass: a part pinned here paints the ground itself, never a tile's fill it sits inside. */
@@ -67,23 +66,13 @@
 }
 
 /* The tile grounds that are not tiles: each draws its own fill. */
-/* A grey `Surface` is a tile ground but draws its own fill. */
-/* Branding's stage (`BrandingSettings`): the sunken desk its preview and switch sit on. */
 .hg-banner,
 .hg-banner-pill,
 .hg-tinted-block,
 .hg-item-scheme[data-on="true"] {
   --hg-ground: var(--canvas-sunken);
-  /* biome-ignore lint/plugin/raw-white-css: ground — the ground itself, and Surface, which sets it */
+  /* biome-ignore lint/plugin/raw-white-css: ground — the ground itself */
   --hg-control-fill: var(--surface);
-  --hg-ground-fill: initial;
-}
-
-/* A field's well that holds controls of its own — `RichText`'s toolbar and link address, the search
-   field's clear button: the well is `FieldBox`'s, and a control in it turns white, as in a tile. */
-.hg-search-field {
-  --hg-ground: var(--surface-form);
-  --hg-control-fill: var(--fill);
   --hg-ground-fill: initial;
 }
 

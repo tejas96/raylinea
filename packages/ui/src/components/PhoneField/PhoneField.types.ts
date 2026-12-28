@@ -24,7 +24,7 @@ export interface PhoneFieldProps {
   density?: PhoneFieldDensity;
   /** Refusal text. The words carry it; the ring is the second channel. */
   error?: TranslatedText;
-  /** A sentence beside the field. `--text-secondary`, because a caller passing one expects it read. */
+  /** A sentence under the field; an error takes its place. */
   helper?: TranslatedText;
   disabled?: boolean;
   /**

@@ -1,10 +1,11 @@
-// biome-ignore-all lint/a11y/noAutofocus: `autoFocus` is the caller's contract (.d.ts) — the desktop door has one task, the number.
+// biome-ignore-all lint/a11y/noAutofocus: `autoFocus` is the caller's contract (`.types.ts`) — the desktop door has one task, the number.
 
 import { phoneFieldE164Of } from '@raylinea/domain';
 import type { CSSProperties } from 'react';
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { fieldBox } from '../../primitives/FieldBox';
+import { cn } from '../../shadcn/cn';
+import { FieldLabel, FieldMessage } from '../../shadcn/field';
+import { InputAddon, InputBox, InputControl } from '../../shadcn/input';
 import { useFormat } from '../MarketProvider';
 import type { PhoneFieldProps } from './PhoneField.types';
 
@@ -38,7 +39,7 @@ export function PhoneField({
   const mkt = useFormat();
   const autoId = useId();
   const fieldId = id ?? autoId;
-  const messageId = `${fieldId}-message`;
+  const noteId = `${fieldId}-note`;
   const { dialCode } = mkt.pack.phone;
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,28 +56,20 @@ export function PhoneField({
      in the caller is what stops two screens grouping one number two ways. */
   const shown = mkt.phone(value, { nsn: true });
 
-  const commit = (typed: string): void => onChange?.(phoneFieldE164Of(mkt.pack, typed));
-
-  const message = error ?? helper;
-
   return (
-    <div className={classNames('hg-phone-field', className)} style={style}>
-      <label className="hg-phone-field-label" htmlFor={fieldId}>
-        {label}
-      </label>
-      <div
-        className="hg-phone-field-shell"
-        data-density={density}
-        {...fieldBox({ focused, tone: error === undefined ? 'none' : 'error', disabled, density })}
+    <div className={cn('min-w-0', className)} style={style}>
+      <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
+      <InputBox
+        focused={focused}
+        tone={error === undefined ? 'none' : 'error'}
+        disabled={disabled}
+        density={density}
       >
-        {/* aria-hidden: the code is spoken as part of the field's value, not as a second thing. */}
-        <span className="hg-phone-field-dial" aria-hidden="true">
-          {dialCode}
-        </span>
-        <input
+        {/* Not said here: the whole number, code first, is said once under the field. */}
+        <InputAddon aria-hidden="true">{dialCode}</InputAddon>
+        <InputControl
           ref={inputRef}
           id={fieldId}
-          className="hg-phone-field-input"
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
@@ -85,24 +78,13 @@ export function PhoneField({
           readOnly={readOnly}
           autoFocus={autoFocus}
           aria-invalid={error === undefined ? undefined : true}
-          aria-describedby={message === undefined ? undefined : messageId}
-          onChange={(e) => commit(e.target.value)}
+          aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
+          onChange={(event) => onChange?.(phoneFieldE164Of(mkt.pack, event.target.value))}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
         />
-      </div>
-      {message === undefined ? null : (
-        <p
-          id={messageId}
-          className="hg-phone-field-message"
-          data-error={error === undefined ? undefined : 'true'}
-          role={error !== undefined && announceError ? 'alert' : undefined}
-        >
-          {message}
-        </p>
-      )}
-      {/* The grouping is the pack's, so a screen never restates it — this span exists only to keep
-          the digits' count reachable to a screen reader as one number rather than as groups. */}
+      </InputBox>
+      <FieldMessage id={noteId} error={error} helper={helper} announce={announceError} />
       <span className="hg-spoken-only">{mkt.phone(value)}</span>
     </div>
   );

@@ -8255,11 +8255,6 @@ msgid "Diesel generator: a zero-export device holds the sun power back"
 msgstr "डीज़ल जनरेटर: ज़ीरो-एक्सपोर्ट डिवाइस सोलर बिजली को रोकता है"
 
 #. js-lingui-explicit-id
-#: src/copy/otp-input.ts:9
-msgid "Digit {position}"
-msgstr "अंक {position}"
-
-#. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:85
 msgid "Discard"
 msgstr "छोड़ दें"
@@ -23888,11 +23883,6 @@ msgstr "तक मान्य"
 #: src/copy/studio-objects.ts:113
 msgid "Vent pipe"
 msgstr "वेंट पाइप"
-
-#. js-lingui-explicit-id
-#: src/copy/otp-input.ts:8
-msgid "Verification code"
-msgstr "सत्यापन कोड"
 
 #. js-lingui-explicit-id
 #: src/copy/sign-in.ts:27

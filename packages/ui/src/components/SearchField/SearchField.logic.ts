@@ -1,13 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
-/** The field's spoken name: its own `ariaLabel`, else the words in the empty field. */
-export function searchName(
-  ariaLabel: TranslatedText | undefined,
-  placeholder: TranslatedText,
-): TranslatedText {
-  return ariaLabel ?? placeholder;
-}
-
 /** The clear act, with its spoken name. */
 export interface ClearAct {
   clear: () => void;

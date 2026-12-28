@@ -42,7 +42,6 @@ export * from './copy/map-surface';
 export * from './copy/monthly-summary-notice';
 export * from './copy/number-field';
 export * from './copy/operation-progress';
-export * from './copy/otp-input';
 export { pagedDocumentWords } from './copy/paged-document';
 export * from './copy/payment-messages';
 export * from './copy/plan-selection';

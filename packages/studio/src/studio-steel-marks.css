@@ -170,7 +170,7 @@
   gap: var(--sp-1);
 }
 
-.hg-steel-number-typed > :is(.hg-input, .hg-number-field) {
+.hg-steel-number-typed > :first-child {
   flex: 1;
   min-inline-size: 0;
 }

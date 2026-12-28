@@ -1,7 +1,7 @@
 /* ChipGroup — several labels in one cell, and the one behaviour they all get.
 
    The "+N" is a REAL control: a press target around a chip-height pill (the two-rectangles rule
-   Chip and FilterBar use), never a tooltip. Expanded, the chips WRAP — there is no horizontal
+   Chip uses), never a tooltip. Expanded, the chips WRAP — there is no horizontal
    scroller anywhere in this system, so the row grows instead. */
 
 .hg-chip-group,

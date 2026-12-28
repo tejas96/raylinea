@@ -3,7 +3,6 @@ import type { ThemeColor } from '../../primitives/Color/colors';
 import type { NamedGapInput } from '../NamedGap';
 import type { PendingActionSpec } from '../PendingAction';
 import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance';
-import type { ValueSourceLevel, ValueSourceSpec } from '../ValueSource';
 
 export interface ListRowProps {
   /** icon node rendered on an `IconTile` — or on the pane `iconShape` names */
@@ -35,12 +34,6 @@ export interface ListRowProps {
   /** Marks this row carries — nodes, rendered through `MarkRow`, under the subtitle. */
   marks?: ReactNode | ReactNode[];
   /**
-   * Which layer supplied this row's value — `ValueSource`. Sits above the
-   * provenance line. Mutually exclusive with an override: an overridden value speaks through
-   * `FieldOverride`.
-   */
-  attribution?: ReactNode | ValueSourceLevel | ValueSourceSpec;
-  /**
    * The provenance tier for a figure in this row. **The slot is the third line
    * of the text column, under the subtitle** — the row's number usually sits in `trailing`, and a
    * tier wedged in there competes with the action. Never fold it into `subtitle`.
@@ -58,9 +51,7 @@ export interface ListRowProps {
   density?: 'expressive' | 'functional';
   /**
    * Makes the row the target: a button, with a tab stop, Enter and
-   * Space, so its `trailing` holds no control, only a mark such as a chevron. The DS declares
-   * `(e: React.MouseEvent) => void`; this contract carries no DOM event, so it is
-   * called with nothing.
+   * Space, so its `trailing` holds no control, only a mark such as a chevron. Called with nothing.
    */
   onClick?: () => void;
 }

@@ -63,9 +63,9 @@ const isTyped = (words: CatalogItemFormWords, path: string) =>
   !WINDOW_ENDS.has(path) && !words.choices[path.replace(/^spec\./, '')]?.length;
 
 /** Where a refused send lands focus: the first typed field `failures` names, in their order. */
-export function fieldFocusOf(props: CatalogItemFormProps): FieldFocus {
-  const path = Object.keys(props.failures).find((at) => isTyped(props.words, at)) ?? null;
-  return { path, request: props.refusal };
+export function fieldFocusOf({ failures, words, refusal }: CatalogItemFormProps): FieldFocus {
+  const path = Object.keys(failures).find((at) => isTyped(words, at)) ?? null;
+  return { path, request: refusal };
 }
 
 /** One field's `focusRequest`: the refusal's count when focus belongs to it, else none. */
@@ -167,9 +167,8 @@ export function kindNamed(value: string): ComponentKind | null {
 }
 
 /** The item card's three fields: what it is, its brand, its model, each with its words. */
-export function itemFieldsOf(props: CatalogItemFormProps) {
+export function itemFieldsOf(props: CatalogItemFormProps, focus: FieldFocus) {
   const { draft, words, failures, saving, onChange } = props;
-  const focus = fieldFocusOf(props);
   const kind: SelectProps = {
     label: words.whatItIs,
     value: draft.kind,
@@ -209,7 +208,7 @@ export function itemFieldsOf(props: CatalogItemFormProps) {
 }
 
 /** *Your price (optional)*: money, never below 0, unset as an empty box; the draft keeps it as typed. */
-export function priceFieldOf(props: CatalogItemFormProps) {
+export function priceFieldOf(props: CatalogItemFormProps, focus: FieldFocus) {
   const { draft, words, failures, onChange } = props;
   return {
     label: words.yourPrice,
@@ -223,7 +222,7 @@ export function priceFieldOf(props: CatalogItemFormProps) {
     commits: 'as-typed',
     density: 'functional',
     error: failures['rate.amount'],
-    focusRequest: focusFor(fieldFocusOf(props), 'rate.amount'),
+    focusRequest: focusFor(focus, 'rate.amount'),
     disabled: props.saving,
     onCommit: (value) => onChange({ type: 'price', value: String(value) }),
     onClear: () => onChange({ type: 'price', value: '' }),
@@ -233,9 +232,8 @@ export function priceFieldOf(props: CatalogItemFormProps) {
 const SCHEME_OFF: SchemeDraft = { on: false, reference: '' };
 
 /** One row per declared scheme the words name: its switch words, what the draft holds, its verdict. */
-export function schemeRowsOf(props: CatalogItemFormProps) {
+export function schemeRowsOf(props: CatalogItemFormProps, focus: FieldFocus) {
   const { schemes, words, draft, failures, saving } = props;
-  const focus = fieldFocusOf(props);
   return schemes.flatMap(({ scheme }) => {
     const rowWords = words.schemeRows[scheme];
     if (rowWords === undefined) return [];

@@ -1,8 +1,7 @@
-import { spring, transition, useTempoTransition } from '@animate-ui/react/utils/motion';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { AnimatePresence, motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { cn } from './cn';
+import { Pop } from './pop';
 import { Press, type PressProps } from './press';
 import { Spinner } from './spinner';
 
@@ -58,8 +57,6 @@ export function Button({ className, variant, size, busy, children, ...props }: B
 }
 
 function Working({ busy, children }: { busy: boolean; children: ReactNode }) {
-  const pop = useTempoTransition(spring.pop);
-  const leave = useTempoTransition(transition.popOut);
   return (
     <>
       <span
@@ -70,20 +67,9 @@ function Working({ busy, children }: { busy: boolean; children: ReactNode }) {
       >
         {children}
       </span>
-      <AnimatePresence initial={false}>
-        {busy ? (
-          <motion.span
-            key="spinner"
-            className="absolute inset-0 grid place-items-center"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.7, transition: leave }}
-            transition={pop}
-          >
-            <Spinner />
-          </motion.span>
-        ) : null}
-      </AnimatePresence>
+      <Pop show={busy} className="absolute inset-0 grid place-items-center">
+        <Spinner />
+      </Pop>
     </>
   );
 }

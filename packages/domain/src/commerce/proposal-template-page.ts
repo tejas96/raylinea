@@ -38,7 +38,7 @@ export interface PhaseRefusals {
   readonly description: TemplateRefusal | null;
 }
 
-/** Whether a part still reads Raylinea's (`ValueSource`, *Write our own*). */
+/** Whether a part still reads Raylinea's (*Write our own*). */
 export function templatePartOrigin(
   draft: TemplateDraft,
   part: TemplatePart,
