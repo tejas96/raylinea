@@ -7,6 +7,7 @@ import {
   ProposalEmiBlock,
   ProposalGenerationBlock,
   ProposalHouseBlock,
+  ProposalLossesBlock,
   ProposalPartsBlock,
   ProposalPicture,
   ProposalPriceBlock,
@@ -107,6 +108,37 @@ function HeroTier({ tier }: { tier: Snapshot['money']['figures']['payable']['tie
   );
 }
 
+/** The months, and under them where the sun's energy goes, for the year of a design that says it. */
+function YearBlocks({
+  generation,
+  tier,
+  blocks,
+}: {
+  generation: NonNullable<Snapshot['generation']>;
+  tier: ProposalPageFactsRead['generationTier'];
+  blocks: BlockWords;
+}) {
+  const { losses, yearlyKwh } = generation;
+  return (
+    <>
+      <ProposalGenerationBlock
+        mode="link"
+        generation={generation}
+        tier={tier}
+        words={blocks.generation}
+      />
+      {losses && (
+        <ProposalLossesBlock
+          mode="link"
+          losses={losses}
+          yearlyKwh={yearlyKwh}
+          words={blocks.losses}
+        />
+      )}
+    </>
+  );
+}
+
 /**
  * The proposal's cards, each drawn by the document's own part in its `link` voice — so a
  * figure, its tier, its source label and its disclosure line are the PDF's, to the word.
@@ -152,12 +184,7 @@ export function ProposalCards({
       )}
       {generation === null || !prints('generation') ? null : (
         <PageCard section="generation">
-          <ProposalGenerationBlock
-            mode="link"
-            generation={generation}
-            tier={facts.generationTier}
-            words={blocks.generation}
-          />
+          <YearBlocks generation={generation} tier={facts.generationTier} blocks={blocks} />
         </PageCard>
       )}
       {prints('system') ? (

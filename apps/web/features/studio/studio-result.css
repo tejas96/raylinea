@@ -139,6 +139,11 @@
   text-wrap: pretty;
 }
 
+/* Room above and under words of more than one line. */
+.hg-result-note > .hg-result-note-said {
+  padding-block: var(--sp-1);
+}
+
 /* Several parts left out, or several warnings: a line each. */
 .hg-result-note-said[data-lines="true"] > * {
   display: block;

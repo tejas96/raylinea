@@ -15,6 +15,7 @@ import type {
   ProposalEmiWords,
   ProposalGenerationWords,
   ProposalHouseWords,
+  ProposalLossesWords,
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
@@ -56,6 +57,7 @@ export interface ProposalPageFacts {
 export interface ProposalDocumentBlockWords {
   readonly price: ProposalPriceWords;
   readonly generation: ProposalGenerationWords;
+  readonly losses: ProposalLossesWords;
   readonly savings: ProposalSavingsWords;
   readonly emi: ProposalEmiWords;
   readonly split: ProposalSplitWords;

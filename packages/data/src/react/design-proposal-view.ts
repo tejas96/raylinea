@@ -1,5 +1,11 @@
-import type { DesignProposalAnswer, DesignTakenWire, ProposalPageOpen } from '@raylinea/contracts';
+import type {
+  DesignProposal,
+  DesignProposalAnswer,
+  DesignTakenWire,
+  ProposalPageOpen,
+} from '@raylinea/contracts';
 import { sameContent } from '@raylinea/domain';
+import type { CountedOnNow } from './design-counted-now';
 import type { HouseCamera } from './use-house-camera';
 
 export type {
@@ -12,7 +18,8 @@ export type {
 
 /**
  * The proposal of the design, as the Result step shows it: the one button that makes or opens it, the line that
- * says it stands on an older version, and what a person sees before anything of a proposal gives way.
+ * says it stands on an older version or states another year, and what a person sees before anything of a proposal
+ * gives way.
  */
 
 /** Why a press gave no proposal. */
@@ -30,15 +37,31 @@ export type ProposalTrouble =
   | 'no_panels'
   | 'failed';
 
-/** A proposal that stands on the design as it was. */
+/** A proposal that stands on the design as it was, or on its year as it was counted then. */
 export interface ProposalBehind {
   /** `null`: a draft that was never made into a document. */
   readonly number: string | null;
   readonly version: number;
   /** The version of the design that the customer has; `null`: nothing was shared. */
   readonly sentVersion: number | null;
+  /** The kWh of a year it states, where nothing but the design's own year is another now; else `null`. */
+  readonly statedKwh: number | null;
   /** The person may fill it again. */
   readonly mayUpdate: boolean;
+}
+
+/** `null`: it stands on the design as it is, or on a year that is still worked out. */
+export function behindOf(
+  { proposal, mayMake }: DesignProposal,
+  design: Pick<CountedOnNow, 'year' | 'yearComing'>,
+): ProposalBehind | null {
+  if (proposal === null) return null;
+  const { number, version, sentVersion, changed, yearlyKwh = null } = proposal;
+  const year = design.year();
+  const moved = year.kind === 'known' && !design.yearComing() && year.kwh !== yearlyKwh;
+  const statedKwh = !changed && moved ? yearlyKwh : null;
+  if (!changed && statedKwh === null) return null;
+  return { number, version, sentVersion, statedKwh, mayUpdate: mayMake };
 }
 
 /** To a proposal, and which page of it: one that was made for the customer opens as it was made. */

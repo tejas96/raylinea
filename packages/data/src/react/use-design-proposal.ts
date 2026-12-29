@@ -23,6 +23,7 @@ import type { BomRateQueue } from './bom-rate-queue';
 import { useRepositories } from './context';
 import { type CountedOnNow, designCountedNow, UnsavedError } from './design-counted-now';
 import {
+  behindOf,
   type DesignProposalScreen,
   type ProposalAsks,
   type ProposalDoor,
@@ -278,12 +279,7 @@ export function useDesignProposal(input: {
     close,
   });
   const behind = useSameData(
-    proposal?.changed && saved && !past
-      ? {
-          ...{ number: proposal.number, version: proposal.version },
-          ...{ sentVersion: proposal.sentVersion, mayUpdate: data?.mayMake === true },
-        }
-      : null,
+    data !== undefined && saved && !past ? behindOf(data, input.now) : null,
   );
   return useSameFields<DesignProposalScreen>({
     act: on ? actOf(query, can(roles, 'proposals.create_edit_proposals')) : null,

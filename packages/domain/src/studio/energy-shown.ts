@@ -73,15 +73,17 @@ export function energyShownOf({ losses, bare, kw, kwh }: EnergyAsk): EnergyShown
   // stands over or under the exact one.
   const step = kwhPartStep(kwh);
   const steps = Math.round(kwh / step);
-  const start = Math.max(steps, Math.round(losses.startKwh / step));
-  const shared = sharedOut(start - steps, weights) ?? weights.map(() => 0);
+  const counted = Math.max(steps, Math.round(losses.startKwh / step));
+  const shared = sharedOut(counted - steps, weights);
+  // Where nothing is lost, no line can hold what the rounding leaves: the start is the year itself.
+  const start = shared === null ? steps : counted;
   let after = start;
   const { parts } = bare;
   return {
     ...{ kwh, startKwh: start * step },
     lines: losses.lines
       .map((line, at): LossShown => {
-        const lost = shared[at] ?? 0;
+        const lost = shared?.[at] ?? 0;
         after -= lost;
         const set = isEnergySet(line.name) ? line.name : null;
         return { ...line, kwh: lost * step, leftKwh: after * step, set };

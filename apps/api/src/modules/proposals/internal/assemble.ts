@@ -2,8 +2,10 @@ import {
   type BankDetails,
   basisLineOf,
   type CompanyIdentity,
-  designMonthsAt,
+  designLossesPrinted,
+  designMonthsStated,
   type Freshness,
+  type FrozenGeneration,
   freshnessOf,
   type MarketPack,
   minorUnits,
@@ -96,6 +98,20 @@ function bankPrinted(fields: ProposalFieldSet, company: CompanyNow): BankDetails
   return fields.bank.includeInProposal ? company.identity.bankDetails : null;
 }
 
+/** The year the document states: with where the sun's energy goes only while the months are the design's own. */
+function generationOf({ fields, design }: Stands): FrozenGeneration | null {
+  const { source, grain } = fields.performance;
+  const monthlyKwh = systemMonthlyKwh(fields.performance, fields.system.capacityKw, design);
+  if (monthlyKwh === null) return null;
+  const designed = designMonthsStated(fields, design) !== null;
+  return {
+    ...{ monthlyKwh, yearlyKwh: yearlyKwh(monthlyKwh), grain },
+    // The place's source names the months it filled, not a design's.
+    source: designed ? null : source,
+    losses: designed ? designLossesPrinted(design) : null,
+  };
+}
+
 export function assemble(input: AssemblyInput): LiveDocument {
   const { fields, design, deal, company, pack, freshness } = input;
   const printed: PrintedDesign | null = design && {
@@ -112,19 +128,15 @@ export function assemble(input: AssemblyInput): LiveDocument {
     lineLabels: input.lineLabels,
     freshness,
   });
-  const monthlyKwh = systemMonthlyKwh(fields.performance, fields.system.capacityKw, design);
-  // The place's source names the months it filled, not a design's.
-  const designed =
-    fields.performance.editedMonthlyKwh === null &&
-    designMonthsAt(design, fields.system.capacityKw) !== null;
+  const generation = generationOf(input);
   const { tariffPerKwh } = fields.financials;
   const incentive = money?.incentive ?? null;
   const savings =
-    money === null || monthlyKwh === null || tariffPerKwh === null
+    money === null || generation === null || tariffPerKwh === null
       ? null
       : proposalSavings({
           formats: pack.formats,
-          monthlyKwh,
+          monthlyKwh: generation.monthlyKwh,
           // A design's panels give less each year also where a person typed the months.
           yearlyFall: design?.yearlyFall ?? null,
           source: fields.performance.source,
@@ -152,15 +164,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
       brandColour: company.brandColour,
     },
     money,
-    generation:
-      monthlyKwh === null
-        ? null
-        : {
-            monthlyKwh,
-            yearlyKwh: yearlyKwh(monthlyKwh),
-            source: designed ? null : fields.performance.source,
-            grain: fields.performance.grain,
-          },
+    generation,
     savings,
     emi:
       fields.system.emi === null || money === null

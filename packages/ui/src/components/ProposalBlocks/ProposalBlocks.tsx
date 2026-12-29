@@ -3,6 +3,7 @@
 export { ProposalEmiBlock } from './EmiBlock';
 export { ProposalGenerationBlock } from './GenerationBlock';
 export { ProposalHouseBlock } from './HouseBlock';
+export { ProposalLossesBlock } from './LossesBlock';
 export { ProposalPartsBlock } from './PartsBlock';
 export { ProposalPriceBlock } from './PriceBlock';
 export { ProposalSavingsBlock } from './SavingsBlock';

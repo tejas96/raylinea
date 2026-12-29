@@ -6,7 +6,8 @@ import type { MinorUnits } from '../money/minor-units';
 import type { BatteryChemistry } from '../studio/device-sheets';
 import type { BomOption, StoredBomName } from '../studio/hand-bom';
 import type { Stored } from '../studio/roof-parts';
-import type { ComponentLine, MonthlyFigures } from './field-set';
+import type { DesignLosses, PrintedLosses } from './design-losses';
+import type { ComponentLine, MonthlyFigures, ProposalFieldSet } from './field-set';
 import type { PrintedHouse, PrintedHouse3d, PrintedSun } from './house-pictures';
 import type { SystemType } from './system-type';
 
@@ -26,6 +27,8 @@ export interface ProposalDesign {
   readonly monthlyKwh: MonthlyFigures | null;
   /** How much less it makes each year than in the year before; `null` where its year is not known, or an app of before counted it. */
   readonly yearlyFall: BasisPoints | null;
+  /** How its year came to be; `null` where the year before its losses is not known, or an app of before counted it. */
+  readonly losses: DesignLosses | null;
   /** `null` until it is wired: nothing else says how it meets the grid. */
   readonly systemType: SystemType | null;
   /** `null`: it has none. */
@@ -135,4 +138,20 @@ export function designMonthsAt(
 ): MonthlyFigures | null {
   if (design === null || design.monthlyKwh?.length !== MONTHS_PER_YEAR) return null;
   return design.capacityKw === capacityKw ? design.monthlyKwh : null;
+}
+
+/** The months a document states, where they are its design's own: at its size, and nobody typed over them. */
+export const designMonthsStated = (
+  { performance, system }: Pick<ProposalFieldSet, 'performance' | 'system'>,
+  design: DesignMonths | null,
+): MonthlyFigures | null =>
+  performance.editedMonthlyKwh === null ? designMonthsAt(design, system.capacityKw) : null;
+
+/** Where the sun's energy goes, for a document that states its design's months (`designMonthsStated`). */
+export function designLossesPrinted(
+  design: Pick<ProposalDesign, 'losses' | 'panels'> | null,
+): PrintedLosses | null {
+  if (design === null || design.losses === null) return null;
+  const { fromSun, ...list } = design.losses;
+  return { ...list, sunOnPanels: fromSun ? design.panels : null };
 }

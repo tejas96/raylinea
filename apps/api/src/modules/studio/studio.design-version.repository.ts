@@ -78,9 +78,9 @@ export async function versionIn(
 /**
  * What makes a version another one: what is built, where, what it takes, its year in kWh and its yearly fall.
  * What a person said of the BOM and of the losses is part of what is built. Not the split of that year into
- * months, though a copy kept before they were known is not the whole one. Not the weather: outside sources
- * answer late and are asked again, while the code's wind and earthquake zone come from our own tables with the
- * first copy.
+ * months, nor how it came to be, though a copy kept before either was known is not the whole one. Not the
+ * weather: outside sources answer late and are asked again, while the code's wind and earthquake zone come from
+ * our own tables with the first copy.
  */
 function hashOf(
   drawn: DrawnDesign,
@@ -92,6 +92,7 @@ function hashOf(
   const year = energy && {
     ...{ kwh: energy.kwh, byMonth: energy.months !== null },
     ...(fall === null ? {} : { fall }),
+    ...(energy.losses === undefined ? {} : { byLoss: true }),
   };
   const built = drawnText({ drawn, count: { ...count, year } });
   return createHash('sha256')

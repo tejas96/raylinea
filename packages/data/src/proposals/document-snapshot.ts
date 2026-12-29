@@ -279,6 +279,7 @@ export function proposalValueSetOf(
             yearlyKwh: document.generation.yearlyKwh,
             source,
             grain: document.generation.grain,
+            losses: document.generation.losses ?? null,
           },
     savings: document.savings === null ? null : savingsOf(document.savings, read, source),
     emi: document.emi === null ? null : emiOf(document.emi, read),

@@ -29,6 +29,7 @@ export interface BlockInk {
   readonly accentText: ThemeColor;
   readonly chart1: ThemeColor;
   readonly chart2: ThemeColor;
+  readonly chart4: ThemeColor;
   readonly sun: ThemeColor;
   readonly successBg: ThemeColor;
   readonly successText: ThemeColor;
@@ -65,6 +66,7 @@ function inkFrom(palette: Palette): BlockInk {
     accentText: palette['accent-text'],
     chart1: palette['chart-1'],
     chart2: palette['chart-2'],
+    chart4: palette['chart-4'],
     sun: palette.sun,
     successBg: palette['success-bg'],
     successText: palette['success-text'],

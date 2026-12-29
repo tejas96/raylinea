@@ -4,6 +4,7 @@
 export { ProposalEmiBlock } from './EmiBlock.native';
 export { ProposalGenerationBlock } from './GenerationBlock.native';
 export { ProposalHouseBlock } from './HouseBlock.native';
+export { ProposalLossesBlock } from './LossesBlock.native';
 export { ProposalPartsBlock } from './PartsBlock.native';
 export { ProposalPriceBlock } from './PriceBlock.native';
 export { ProposalSavingsBlock } from './SavingsBlock.native';

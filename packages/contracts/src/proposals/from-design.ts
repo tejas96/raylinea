@@ -48,6 +48,11 @@ export const designProposalSchema = z.object({
       changed: z.boolean(),
       /** The save of the design that was compared with it: a page that saved since asks again. */
       saved: z.number().int().positive(),
+      /**
+       * The year it states, as its design gave it then: a design is counted again with no save, once its place's
+       * sun is known better. `null` where the months are not the design's; absent from an api of before.
+       */
+      yearlyKwh: z.number().nonnegative().nullable().optional(),
       /** The version of the design that the customer has; `null`: nothing was shared. */
       sentVersion: z.number().int().positive().nullable(),
       ...wanted,
