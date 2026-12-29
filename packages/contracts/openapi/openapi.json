@@ -279587,6 +279587,20 @@
                             }
                           },
                           "additionalProperties": true
+                        },
+                        "energy": {
+                          "type": "object",
+                          "properties": {
+                            "losses": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          },
+                          "additionalProperties": true
                         }
                       },
                       "required": [
@@ -310462,6 +310476,20 @@
                             }
                           },
                           "additionalProperties": true
+                        },
+                        "energy": {
+                          "type": "object",
+                          "properties": {
+                            "losses": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            }
+                          },
+                          "additionalProperties": true
                         }
                       },
                       "required": [
@@ -320852,6 +320880,20 @@
                               "additionalProperties": true
                             },
                             "maxItems": 200
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "energy": {
+                        "type": "object",
+                        "properties": {
+                          "losses": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
                           }
                         },
                         "additionalProperties": true

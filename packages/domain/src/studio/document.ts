@@ -1,5 +1,6 @@
 import type { GroundPoint } from './ground';
 import type { BomHand } from './hand-bom';
+import type { EnergyHand } from './hand-energy';
 import type { LaidPicture, LaidPlan } from './own-picture';
 import type { StudioPanels } from './panels';
 import type { PictureChoice, PicturePlace } from './pictures';
@@ -221,6 +222,8 @@ export interface StudioDocument {
   readonly wiring?: StudioWiring;
   /** What a person changed of its BOM. Absent: nothing. No step before the Result step reads it. */
   readonly bom?: BomHand;
+  /** What a person said of its losses in a year. Absent: every start value stands. */
+  readonly energy?: EnergyHand;
 }
 
 /** A design no one has changed yet. */

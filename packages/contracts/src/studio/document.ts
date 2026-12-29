@@ -22,6 +22,7 @@ import { z } from 'zod';
 import { extensibleEnum, memberRefSchema, uuidSchema } from '../common';
 import { errorEnvelopeWithFacts } from '../error';
 import { bomHandSchema } from './bom';
+import { energyHandSchema } from './energy-hand';
 import { objectsSettledSchema, siteObjectsSchema } from './objects';
 import { studioPanelsSchema } from './panels';
 import { cornersIn, groundPointSchema, roofLinkFaults, roofSchema } from './roof';
@@ -137,6 +138,9 @@ export const studioDocumentSchema = z
     // What a person changed of the BOM: read one release before a studio writes it
     // (`CLAUDE.md` §8). Absent: nothing.
     bom: bomHandSchema.optional(),
+    // What a person said of the losses in a year: read one release before a studio writes it
+    // (`CLAUDE.md` §8). Absent: every start value stands.
+    energy: energyHandSchema.optional(),
   })
   .strict()
   .refine((document) => cornersIn(document.roofs) <= CORNERS_READ_MAX, {

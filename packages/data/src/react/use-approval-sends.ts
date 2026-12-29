@@ -20,16 +20,20 @@ import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue, StudioSaveState } from './studio-save-queue';
 import { type SignSent, signTroubleOf, useDesignSigns } from './use-design-signs';
 
-/** The kept drawing as the studio opens it, with the BOM of today: what a person typed there was not signed. */
+/** The kept drawing as the studio opens it, with the BOM and the losses of today: what a person said of them was not signed. */
 function drawnAgain(
   history: History<StudioDocument>,
   drawing: StudioDocument,
   facts: RoofFacts,
 ): History<StudioDocument> {
   const aligned = withRiders(drawing, placesAligned(drawing));
-  const { bom: _then, ...drawn } = objectPlacesAfter(drawing, aligned, facts);
-  const { bom } = history.present;
-  const next: StudioDocument = bom === undefined ? drawn : { ...drawn, bom };
+  const { bom: _bom, energy: _energy, ...drawn } = objectPlacesAfter(drawing, aligned, facts);
+  const { bom, energy } = history.present;
+  const next: StudioDocument = {
+    ...drawn,
+    ...(bom === undefined ? {} : { bom }),
+    ...(energy === undefined ? {} : { energy }),
+  };
   return historyMadeIn(historyAfter(history, next), 'result');
 }
 
