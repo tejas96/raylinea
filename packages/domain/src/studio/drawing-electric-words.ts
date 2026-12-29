@@ -1,6 +1,7 @@
 import type { BomName } from './bom';
 import type { CompanyCase } from './cables';
 import type { CableMarked, LinePart, MadePart } from './drawing-electric';
+import type { SafetyWords } from './drawing-safety-words';
 import type { DesignLine } from './shown-bom';
 
 /** What the electrical drawings say. The words are `@raylinea/i18n`'s: the drawing only places them. */
@@ -235,4 +236,5 @@ export interface ElectricWords {
   readonly notes: LineNoteWords;
   readonly cable: CableWords;
   readonly strings: StringWords;
+  readonly safety: SafetyWords;
 }

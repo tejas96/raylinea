@@ -10,6 +10,7 @@ export type * from './drawing-electric-words';
 export * from './drawing-kinds';
 export { drawsWhole } from './drawing-known';
 export * from './drawing-marks';
+export type * from './drawing-safety-words';
 export type * from './drawing-words';
 export * from './hand-bom';
 export * from './hand-energy';

@@ -12,6 +12,6 @@ export type DrawingGroup = (typeof DRAWING_GROUPS)[number];
 export const drawingGroupOf = (code: Code): DrawingGroup =>
   code.startsWith('E-') ? 'electrical' : 'layout';
 
-/** The signs of a sheet: the wiring is the electrician's alone, and all else shows the steel too. */
+/** The signs of a sheet: the wiring is the electrician's alone; the customer's page and all else wait for both. */
 export const signsOnSheet = (code: Code): readonly DesignSignKind[] =>
-  drawingGroupOf(code) === 'electrical' ? ['electric'] : DESIGN_SIGN_KINDS;
+  drawingGroupOf(code) === 'electrical' && code !== 'E-01' ? ['electric'] : DESIGN_SIGN_KINDS;

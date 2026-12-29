@@ -1,6 +1,8 @@
+import type { MarketSigns } from '../format/drawing-facts';
 import type { PanelMarketFacts } from '../format/panel-facts';
 import { documentRead } from './design-drawn';
 import { cablesMarked } from './drawing-cables';
+import { clientDrawing } from './drawing-client';
 import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
 import { drawingFrame } from './drawing-frame';
 import { tableGapsOf } from './drawing-gaps';
@@ -12,12 +14,14 @@ import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
 import { readOn } from './drawing-read';
 import { scheduleDrawing } from './drawing-schedule';
+import { signsDrawing } from './drawing-signs';
 import { siteDrawing } from './drawing-site';
 import { stringsDrawing } from './drawing-strings';
 import type { DrawingHeadSaid, DrawingWords } from './drawing-words';
 import { wayOf } from './panel-cross-ways';
 import { roofSceneOf } from './roof-scene-build';
 import { roofsWorked } from './roof-worked';
+import { feedsNothing } from './wiring-lines';
 import { phasedParts, type WiredAsk, wiringPartsOf } from './wiring-parts';
 
 /**
@@ -31,6 +35,7 @@ export interface DrawingAsk extends Omit<CoverAsk, 'scene' | 'tables'> {
   readonly panels: Pick<PanelMarketFacts, 'wayM'>;
   /** How wide the market's way to the stairs is, in metres; `null`: it asks none. */
   readonly wayInM: number | null;
+  readonly signs: MarketSigns;
 }
 
 /** The sheets as the list of the cover has them: each drawing once, with how many sheets it is on. */
@@ -48,7 +53,7 @@ function electricOf(wired: WiredAsk) {
 
 /** The sheets of a design in their order, with no frame yet. */
 export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly DrawingPage[] {
-  const { facts, latitude, wired, panels, wayInM } = ask;
+  const { facts, latitude, wired, panels, wayInM, mount, standards, signs, yearKwh } = ask;
   const document = documentRead(ask.document, facts);
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
   const tables = tablesPlaced(document, scene);
@@ -60,6 +65,8 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
     places: readOn(wired.cables, { shown: ask.document, read: document }, facts),
   };
   const stands = electric?.places.stands ?? null;
+  // With no inverter there is nothing to switch off, and nothing to tell a customer.
+  const powered = wired !== null && !feedsNothing(wired);
   const drawings = [
     ...siteDrawing({ ...plan, upDeg, stands }, words),
     ...layoutDrawing(
@@ -72,9 +79,13 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
     ...(electric === null
       ? []
       : [
+          ...(powered ? clientDrawing({ ...electric, yearKwh }, words) : []),
           ...lineDrawing(electric, words),
           ...stringsDrawing({ ...electric, plan, upDeg }, words),
-          ...scheduleDrawing({ ...electric, standards: ask.standards }, words),
+          ...scheduleDrawing({ ...electric, standards }, words),
+          ...(powered
+            ? signsDrawing({ ...electric, plan, upDeg, mount, standards, signs }, words)
+            : []),
         ]),
   ];
   const cover = coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);

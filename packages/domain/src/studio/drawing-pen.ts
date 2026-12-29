@@ -66,6 +66,36 @@ export const cornersOf = ({ x, y, w, h }: Room): readonly Spot[] => [
 export const boxDrawn = (look: ShapeLook, room: Room): DrawnLine =>
   shapesDrawn(look, [cornersOf(room)]);
 
+/** So many short lines make the quarter of a circle at a corner. */
+const CORNER_STEPS = 5;
+
+/** The outline of a room with round corners; `foot`: at its foot they are square. */
+export function roundedCorners(
+  { x, y, w, h }: Room,
+  r: number,
+  foot: 'round' | 'square' = 'round',
+): readonly Spot[] {
+  const [right, low] = [x + w, y + h];
+  const quarter = ([cx, cy]: Spot, from: number): readonly Spot[] =>
+    Array.from({ length: CORNER_STEPS + 1 }, (_, i): Spot => {
+      const turn = ((from + i / CORNER_STEPS) * Math.PI) / 2;
+      return [cx + r * Math.cos(turn), cy + r * Math.sin(turn)];
+    });
+  return [
+    ...quarter([x + r, y + r], 2),
+    ...quarter([right - r, y + r], 3),
+    ...(foot === 'square'
+      ? ([
+          [right, low],
+          [x, low],
+        ] as const)
+      : [...quarter([right - r, low - r], 0), ...quarter([x + r, low - r], 1)]),
+  ];
+}
+
+export const roundedBox = (look: ShapeLook, room: Room, r: number): DrawnLine =>
+  shapesDrawn(look, [roundedCorners(room, r)]);
+
 export const roundDrawn = (look: ShapeLook, [right, down]: Spot, r: number): DrawnRound => ({
   is: 'round',
   ...look,

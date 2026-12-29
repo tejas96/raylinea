@@ -57,6 +57,7 @@ const LAYERS: Readonly<Record<DrawingPart, string>> = {
   board: 'PV-BOARD',
   earth: 'PV-EARTH',
   string: 'PV-STRING',
+  plate: 'PV-LABEL',
 };
 
 /** The colour of each ink, by the numbers that every CAD program knows; 7 is black on white and white on black. */
@@ -75,6 +76,10 @@ const COLOURS: Readonly<Record<DrawingInk, number>> = {
   warn: 1,
   paper: 7,
   earth: 3,
+  sun: 30,
+  act: 5,
+  safe: 3,
+  shock: 2,
   string_1: 5,
   string_2: 1,
   string_3: 3,

@@ -147,16 +147,23 @@ function approved(head: DrawingHead, room: Room): readonly DrawingMark[] {
   const { x, y, w, h } = room;
   const wide = w - PAD * 2;
   const lines = head.approved ?? [{ text: head.none, counts: true }];
-  const STEP = 4.1;
-  const alone = lines.length === 1;
+  // Three lines still leave the cell its name.
+  const many = lines.length > 2;
+  const step = many ? (h - 5.4) / lines.length : 4.1;
+  const most = many ? step * 0.9 : lines.length === 1 ? 5.4 : 3.3;
   return [
     boxDrawn({ ink: 'ink', wide: LINE }, room),
     wordsDrawn(head.names.approved, [x + PAD, y + 4], SMALL, SOFT),
     ...lines.map(({ text, counts }, i) => {
-      const size = sizeWithin(text, alone ? 5.4 : 3.3, wide, { serif: true });
-      return wordsDrawn(text, [x + PAD, y + h - 2.6 - (lines.length - 1 - i) * STEP], size, {
-        ...{ serif: true, ink: counts ? 'ink' : 'warn' },
-      });
+      const size = sizeWithin(text, most, wide, { serif: true });
+      return wordsDrawn(
+        text,
+        [x + PAD, y + h - (many ? 1.9 : 2.6) - (lines.length - 1 - i) * step],
+        size,
+        {
+          ...{ serif: true, ink: counts ? 'ink' : 'warn' },
+        },
+      );
     }),
   ];
 }

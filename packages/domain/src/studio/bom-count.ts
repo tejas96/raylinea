@@ -20,6 +20,7 @@ import { isSmall, linesOf, unitsOf, unitsUnder } from './wiring-lines';
 import { phasedParts, type WiredAsk, type WiringParts, wiringPartsOf } from './wiring-parts';
 import { SPARE_TIMES } from './wiring-protect-grid';
 import { panelsOfRuns } from './wiring-runs';
+import { dangerPlatesOf, platesIn } from './wiring-signs';
 
 /**
  * The BOM of a design, counted from what its steps worked out: nothing is worked out a second time here. A
@@ -116,22 +117,12 @@ const LUGS_A_WIRE = 2;
 export const GI_STRIP = '25 × 3 mm';
 
 /** The earthing, the strip of the lightning arrestors, and the plates that warn. */
-function guardsBought(
-  { cables, worked, facts, wiring }: WiredAsk,
-  { boxes }: WiringParts,
-): readonly Counted[] {
-  const { earth, combiners } = worked;
+function guardsBought(ask: WiredAsk, parts: WiringParts): readonly Counted[] {
+  const { worked, facts } = ask;
+  const { earth } = worked;
   const { conduit } = facts;
   const stripM = earth.metres.lightning / SPARE_TIMES;
-  const { boards, mains } = cables.stands;
-  // One more stands where a person goes up.
-  const plates =
-    boxes.filter(({ dcdb }) => dcdb !== null).length +
-    combiners.length +
-    wiring.boxes.length +
-    boards.length +
-    mains.length +
-    1;
+  const plates = dangerPlatesOf(ask, parts);
   const protection = 'protection' as const;
   return [
     {
@@ -152,7 +143,12 @@ function guardsBought(
     ...pipeOf(protection, 'strip_conduit', conduit.strapMm, stripM, conduit.heldEveryM),
     { group: protection, part: 'test_link', name: partNamed('test_link'), amount: earth.down },
     { group: protection, part: 'labels', name: partNamed('labels'), amount: 1, unit: 'sets' },
-    { group: protection, part: 'danger_plate', name: partNamed('danger_plate'), amount: plates },
+    {
+      group: protection,
+      part: 'danger_plate',
+      name: partNamed('danger_plate'),
+      amount: platesIn(plates.dc) + platesIn(plates.ac),
+    },
   ];
 }
 

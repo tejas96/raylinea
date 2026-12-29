@@ -263850,9 +263850,11 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "E-01",
                               "E-02",
                               "E-03",
-                              "E-07"
+                              "E-07",
+                              "E-08"
                             ]
                           },
                           "title": {
@@ -263907,7 +263909,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -263927,6 +263930,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -263955,6 +263962,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264031,7 +264042,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -264051,6 +264063,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264079,6 +264095,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264139,7 +264159,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -264159,6 +264180,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264246,7 +264271,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "letters": {
@@ -264346,7 +264372,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -264366,6 +264393,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -264394,6 +264425,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -264470,7 +264505,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -264490,6 +264526,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -264518,6 +264558,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -264578,7 +264622,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -264598,6 +264643,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -264685,7 +264734,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "letters": {
@@ -264766,7 +264816,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -264786,6 +264837,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264814,6 +264869,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264890,7 +264949,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -264910,6 +264970,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264938,6 +265002,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -264998,7 +265066,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -265018,6 +265087,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -265105,7 +265178,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "letters": {
@@ -267289,9 +267363,11 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "E-01",
                               "E-02",
                               "E-03",
-                              "E-07"
+                              "E-07",
+                              "E-08"
                             ]
                           },
                           "title": {
@@ -267346,7 +267422,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -267366,6 +267443,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -267394,6 +267475,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -267470,7 +267555,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -267490,6 +267576,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -267518,6 +267608,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -267578,7 +267672,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -267598,6 +267693,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -267685,7 +267784,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "letters": {
@@ -267785,7 +267885,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -267805,6 +267906,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -267833,6 +267938,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -267909,7 +268018,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -267929,6 +268039,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -267957,6 +268071,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -268017,7 +268135,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "ink": {
@@ -268037,6 +268156,10 @@
                                               "warn",
                                               "paper",
                                               "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
                                               "string_1",
                                               "string_2",
                                               "string_3",
@@ -268124,7 +268247,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
-                                              "string"
+                                              "string",
+                                              "plate"
                                             ]
                                           },
                                           "letters": {
@@ -268205,7 +268329,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -268225,6 +268350,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -268253,6 +268382,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -268329,7 +268462,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -268349,6 +268483,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -268377,6 +268515,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -268437,7 +268579,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "ink": {
@@ -268457,6 +268600,10 @@
                                         "warn",
                                         "paper",
                                         "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
                                         "string_1",
                                         "string_2",
                                         "string_3",
@@ -268544,7 +268691,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
-                                        "string"
+                                        "string",
+                                        "plate"
                                       ]
                                     },
                                     "letters": {

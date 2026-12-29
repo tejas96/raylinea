@@ -143,6 +143,12 @@ export const DAYLIGHT = {
   'scene-paper-string-4': '#9333EA',
   'scene-paper-string-5': '#B91C5C',
   'scene-paper-string-6': '#0E7490',
+  // The customer's page and the plates of a site: solar power, the grid's power and a switch to turn, what helps a fire
+  // crew, each dark enough for white words on it, and the yellow of the triangle that warns of a shock.
+  'scene-paper-sun': '#A86300',
+  'scene-paper-act': '#1B5FA8',
+  'scene-paper-safe': '#17803D',
+  'scene-paper-shock': '#FFD23C',
   // The grid's side of the wiring, the earth's wire, and what a person should look at.
   'scene-wire-grid': '#F0B429',
   'scene-wire-earth': '#37B24D',

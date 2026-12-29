@@ -7,7 +7,7 @@ import { feedChecks, sizesOf } from './wiring-checks-feeds';
 import { acSurgeCheck, dcGuardChecks, leakChecks } from './wiring-checks-guards';
 import { companyCasesOf } from './wiring-guards';
 import { cableNameOf } from './wiring-ids';
-import { linesOf, smallFirst, unitsUnder } from './wiring-lines';
+import { feedsNothing, smallFirst, unitsUnder } from './wiring-lines';
 import { fuseFrom, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
 import { inputAmpsOf } from './wiring-reads';
@@ -231,7 +231,7 @@ function partsCheck({ optimisers }: StudioWiring): WiringCheck | null {
 
 /** Every line of the list, in the order the power goes: from the panels to the street, and the earth last. */
 export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
-  const { wiring, read, made, saltKm, rules } = ask;
+  const { wiring, made, saltKm, rules } = ask;
   const worked = made?.worked ?? null;
   const offGrid = wiring.grid === 'none';
   const { earth } = rules.facts;
@@ -239,7 +239,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
     ({ place }) => place.on === 'inside' && place.insideM === undefined,
   );
   const [first] = untold;
-  const feedsNothing = read.boxes.length === 0 && linesOf(wiring).length === 0;
+  const nothing = feedsNothing(ask);
   const lines: readonly (WiringCheck | null)[] = [
     {
       ...{ kind: 'cold', air: wiring.air },
@@ -284,6 +284,6 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
         },
   ];
   return lines.flatMap((line) =>
-    line === null || (feedsNothing && line.kind !== 'cold') ? [] : [line],
+    line === null || (nothing && line.kind !== 'cold') ? [] : [line],
   );
 }

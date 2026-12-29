@@ -19,7 +19,7 @@ export function drawingAskOf(of: DrawnFor): DrawingAsk {
   const { drawings, panels, steel } = formats;
   return {
     ...design,
-    ...{ panels, standards: drawings.standards },
+    ...{ panels, standards: drawings.standards, signs: drawings.signs },
     latitude: design.site.pin?.latitude ?? 0,
     wayInM: steel.walkway.rule?.wayIn?.widthM ?? null,
     place: coverPlaceOf(weather, design.document.steel?.land, steel.fixingSizes.seaWasherKm),

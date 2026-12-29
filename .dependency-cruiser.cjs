@@ -341,7 +341,7 @@ module.exports = {
         path: '^packages/domain/src/index\\.ts$|^packages/data/src/(index|react/index)\\.ts$|^apps/mobile/',
       },
       to: {
-        path: 'polygon-clipping|^@raylinea/domain/studio-kernel|^packages/domain/(src|dist)/studio-kernel\\.|^packages/domain/src/studio/(wavefront-|roof-(faces|forms|profile|polygons|cuts|face-outline)\\.|site-(grid|plane|roof-fit|roof-reads|ground|outline|eaves|shift|utm|skyline|sunlight|groups|read)\\.|panel-(room|fill|lay|sides|tight|way|sun|offers|work|faults|pick|stays|stand|model|winter-gap|empty-site)(-|\\.)|steel-(maker|counted|cuts|feet|faults|legs|list|holes|corners|kernel|walks-(offers|reach))(-|\\.)|roof-zones\\.|wiring-(kernel|legs|maker|offers|stands|wall-spots|ground|lay|answer|wants|homes|box-place|board-stands|row-place|pose|parts)(-|\\.)|cable-|bom-|drawing-(?!(copied|electric|electric-words|kinds|known|marks|words)\\.)|dxf-write\\.|steps-worked\\.)',
+        path: 'polygon-clipping|^@raylinea/domain/studio-kernel|^packages/domain/(src|dist)/studio-kernel\\.|^packages/domain/src/studio/(wavefront-|roof-(faces|forms|profile|polygons|cuts|face-outline)\\.|site-(grid|plane|roof-fit|roof-reads|ground|outline|eaves|shift|utm|skyline|sunlight|groups|read)\\.|panel-(room|fill|lay|sides|tight|way|sun|offers|work|faults|pick|stays|stand|model|winter-gap|empty-site)(-|\\.)|steel-(maker|counted|cuts|feet|faults|legs|list|holes|corners|kernel|walks-(offers|reach))(-|\\.)|roof-zones\\.|wiring-(kernel|legs|maker|offers|stands|wall-spots|ground|lay|answer|wants|homes|box-place|board-stands|row-place|pose|parts)(-|\\.)|cable-|bom-|drawing-(?!(copied|electric|electric-words|kinds|known|marks|safety-words|words)\\.)|dxf-write\\.|steps-worked\\.)',
         reachable: true,
       },
     },
