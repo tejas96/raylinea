@@ -1,6 +1,6 @@
 import type { GroundPoint } from './ground';
 import { gridHolds, type HeightGrid, heightAt } from './site-grid';
-import { type SeeBand, type SeeThroughGround, seeAlong } from './site-see-through';
+import { eachSeenAlong, type SeeBand, type SeeThroughGround, seeAlong } from './site-see-through';
 import type { SunPathPoint } from './site-sun';
 
 /**
@@ -49,6 +49,8 @@ export const SUN_REACH_M = 150;
 const STRIDE_PER_M = 30;
 /** A spot's own roof cells are never its skyline: the march starts this far out. */
 const START_M = 1;
+/** Nearer than that a cell counts only where it stands this much over the line: it is read at its middle, and a steep deck rises within it. */
+const NEAR_OVER_M = 0.1;
 const RADIANS = Math.PI / 180;
 const DEGREES = 180 / Math.PI;
 const TURN = 360;
@@ -130,9 +132,52 @@ function steepestAlong(ground: SkylineGround, eye: Eye, way: GroundPoint): numbe
     // A cell with no data reads NaN, which is never steeper.
     const slope = (heightAt(layer, spot) - eye.height) / d;
     if (slope > steepest) steepest = slope;
-    d += Math.max(layer.stepM / 2, d / STRIDE_PER_M);
+    d += strideAt(layer, d);
   }
   return steepest;
+}
+
+/**
+ * The first spot that stands over a line of sight, `slope` its rise for each metre, read from `startM` out; `null` where
+ * the line is free.
+ */
+export function hitAlong(
+  ground: SkylineGround,
+  eye: Eye,
+  way: GroundPoint,
+  slope: number,
+  startM = START_M,
+): GroundPoint | null {
+  const rise = ground.topM - eye.height;
+  for (let d = startM; d <= SUN_REACH_M && rise > slope * d; ) {
+    const spot = { east: eye.east + way.east * d, north: eye.north + way.north * d };
+    const layer = layerAt(ground, spot);
+    if (layer === null) return null;
+    const over = d < START_M ? NEAR_OVER_M : 0;
+    if (heightAt(layer, spot) - eye.height > slope * d + over) return spot;
+    d += strideAt(layer, d);
+  }
+  return null;
+}
+
+/** How far on the next spot of a march is read: half a cell, or more far out. */
+const strideAt = (layer: HeightGrid, d: number) => Math.max(layer.stepM / 2, d / STRIDE_PER_M);
+
+/** What lets some of the sun through on a line of sight: the first spot of it, and the least share that passes. */
+export function crownAlong(
+  see: SeeThroughGround,
+  eye: Eye,
+  way: GroundPoint,
+  slope: number,
+  startM = START_M,
+): { readonly at: GroundPoint; readonly pass: number } | null {
+  let met: { at: GroundPoint; pass: number } | null = null;
+  const march = { startM, reachM: SUN_REACH_M, stridePerM: STRIDE_PER_M };
+  eachSeenAlong(see, eye, way, march, (band, at) => {
+    if (slope < band.low || slope >= band.high || band.pass >= (met?.pass ?? 1)) return;
+    met = { at: met?.at ?? at, pass: band.pass };
+  });
+  return met;
 }
 
 /** The skyline's angle at any bearing, between its two nearest. */

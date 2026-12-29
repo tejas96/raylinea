@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ProposalDetail } from '@raylinea/contracts';
-import type { HousePicture, PrintedHouse } from '@raylinea/domain';
+import type { HousePictureKind } from '@raylinea/domain';
 import { FileDocumentService } from '../file/file.public';
 import type { ProposalSettings } from '../settings/settings.public';
 import type { DocumentFacts, LiveDocument } from './internal/document-wire';
@@ -14,15 +14,16 @@ export class ProposalsPicturesService {
   async ofDocument(
     tenantId: string,
     { company, fields, design }: Pick<LiveDocument, 'company' | 'fields' | 'design'>,
-  ): Promise<Pick<DocumentFacts, 'logoUrl' | 'coverPhotoUrl' | 'houseUrls'>> {
+  ): Promise<Pick<DocumentFacts, 'logoUrl' | 'coverPhotoUrl' | 'houseUrls' | 'sunUrls'>> {
     const now = Date.now();
     const cover = fields.company.coverPicture;
-    const [logoUrl, coverPhotoUrl, houseUrls] = await Promise.all([
+    const [logoUrl, coverPhotoUrl, houseUrls, sunUrls] = await Promise.all([
       company.logoFileId === null ? null : this.urlOf(tenantId, company.logoFileId, now),
       cover.kind === 'own' ? this.urlOf(tenantId, cover.fileId, now) : null,
-      this.houseUrls(tenantId, design?.house ?? null, now),
+      this.urlsOf(tenantId, design?.house ?? null, now),
+      this.urlsOf(tenantId, design?.sun ?? null, now),
     ]);
-    return { logoUrl, coverPhotoUrl, houseUrls };
+    return { logoUrl, coverPhotoUrl, houseUrls, sunUrls };
   }
 
   /** The company's own cover photo, where Proposal defaults keep one. */
@@ -35,24 +36,19 @@ export class ProposalsPicturesService {
     return url === null ? null : { fileId: picture.fileId, url };
   }
 
-  private async houseUrls(
+  /** The address of each picture of a set; `null` for no set. */
+  private async urlsOf<Kind extends HousePictureKind>(
     tenantId: string,
-    house: PrintedHouse | null,
+    set: { readonly files: Readonly<Record<Kind, string>> } | null,
     now: number,
-  ): Promise<DocumentFacts['houseUrls']> {
-    if (house === null) return null;
-    const kept = async (picture: HousePicture) => {
-      const url = await this.urlOf(tenantId, house.files[picture], now);
+  ): Promise<Record<Kind, string> | null> {
+    if (set === null) return null;
+    const kept = Object.entries<string>(set.files).map(async ([picture, fileId]) => {
+      const url = await this.urlOf(tenantId, fileId, now);
       if (url === null) throw new Error(`the ${picture} picture of a house is a file we lack`);
-      return url;
-    };
-    const [cover, whole, top, close] = await Promise.all([
-      kept('cover'),
-      kept('whole'),
-      kept('top'),
-      kept('close'),
-    ]);
-    return { cover, whole, top, close };
+      return [picture, url] as const;
+    });
+    return Object.fromEntries(await Promise.all(kept)) as Record<Kind, string>;
   }
 
   private async urlOf(tenantId: string, fileId: string, now: number): Promise<string | null> {

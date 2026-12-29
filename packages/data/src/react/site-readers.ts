@@ -4,6 +4,7 @@ import type {
   DeviceHints,
   EmptyPlace,
   HeightGrid,
+  HouseSun,
   PanelFault,
   PanelKind,
   PanelLayout,
@@ -19,6 +20,8 @@ import {
   type BuildingScanFit,
   type EmptyAsk,
   emptyPlaceOf,
+  type HouseSunAsk,
+  houseSunOf,
   type OfferWork,
   type PanelCheck,
   type PanelDesign,
@@ -151,6 +154,8 @@ export interface SitePanelsReader {
     input: PanelAsk & { readonly kind: PanelKind; readonly roofs: readonly RoofAsk[] },
   ): Promise<PanelLayout | null>;
   suns(input: PanelRowsAsk): Promise<readonly PlacedRowSun[] | null>;
+  /** What a customer reads of the sun on these rows; `null` too at a place that has a day with next to no sun. */
+  houseSun(input: PanelRowsAsk & Pick<HouseSunAsk, 'timeZone'>): Promise<HouseSun | null>;
   /** The way a person walks on each flat roof with these rows on it. */
   ways(input: PanelRowsAsk): Promise<readonly RoofWay[] | null>;
   /** Why one place of a roof is empty, with these rows on it; `null` off the roofs. */
@@ -283,6 +288,7 @@ export const readSiteInPlace: SiteReaders = {
   panels: {
     layout: async (input) => panelLayoutOf(panelWorkFor(input), input.kind, input.roofs),
     suns: async (input) => placedSunsOf(panelWorkFor(input), input.rows, input.kinds),
+    houseSun: async (input) => houseSunOf(input.design, panelWorkFor(input), input),
     ways: async (input) => panelWaysOf(panelWorkFor(input), input.rows, input.kinds),
     why: async (input) => emptyPlaceOf(panelWorkFor(input), input),
     roofSuns: async (input) => roofSunMapsOf(panelWorkFor(input)),

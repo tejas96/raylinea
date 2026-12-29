@@ -69,6 +69,8 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
     'who asked whom to sign a design: it opens that one design for them, so it is never rewritten',
   design_version_house:
     'the pictures of the house, taken of one version of its design: a proposal that was sent names them',
+  design_version_sun:
+    'the sun on the panels of one version of a design, worked out with its pictures: a sent proposal prints it',
   design_paper:
     'one paper of a design as it was made and sent, its files read from it; a changed list is a new ' +
     'paper, never an edit',

@@ -14,3 +14,4 @@ export {
   ProposalTrackRecordBlock,
 } from './SmallBlocks';
 export { ProposalSplitBlock } from './SplitBlock';
+export { ProposalSunBlock } from './SunBlock';

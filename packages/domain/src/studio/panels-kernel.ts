@@ -3,6 +3,7 @@
  * to each panel, the sun of each, and the checker. The kernel's entry hands it on whole.
  */
 
+export { type HouseSunAsk, houseSunOf } from './house-sun';
 export { wayOf } from './panel-cross-ways';
 export { emptySiteBlockers } from './panel-empty-site';
 export { type FaultInput, gapBox, panelFaultsOf, rowsCheckOf } from './panel-faults';

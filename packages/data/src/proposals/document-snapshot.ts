@@ -280,8 +280,8 @@ export function proposalValueSetOf(
     savings: document.savings === null ? null : savingsOf(document.savings, read, source),
     emi: document.emi === null ? null : emiOf(document.emi, read),
     // An api of before says nothing of a design: then the document stands on none.
-    // The house travels as short-lived addresses (`proposalPageFactsOf`), never as file ids.
-    design: document.fromDesign ? { ...document.fromDesign, house: null } : null,
+    // The house and the sun on it travel as short-lived addresses (`proposalPageFactsOf`), never as file ids.
+    design: document.fromDesign ? { ...document.fromDesign, house: null, sun: null } : null,
     pages: document.pages.filter(isProposalPage),
     basisLine: document.basisLine,
     validityDays: document.validityDays,

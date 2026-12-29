@@ -6,7 +6,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { DesignProposal, DesignProposalAnswer } from '@raylinea/contracts';
-import { type ComponentLine, can, type ProposalDesign } from '@raylinea/domain';
+import {
+  type ComponentLine,
+  can,
+  type HouseWanted,
+  NOTHING_WANTED,
+  type ProposalDesign,
+} from '@raylinea/domain';
 import { proposalNumberOf } from '@raylinea/domain/server';
 import type { Act } from '../../common/auth/session-context';
 import { UsageService } from '../billing/billing.public';
@@ -46,7 +52,7 @@ export class ProposalsFromDesignService {
   async of(reader: LeadReader, leadId: string, designId: string): Promise<DesignProposal> {
     const stand = await this.rows.standOf(reader, leadId, designId);
     if (stand === null) return { mayMake: false, proposal: null };
-    const { closed, proposal: found, sentVersion, pictured } = stand;
+    const { closed, proposal: found, sentVersion, wanted } = stand;
     const mayMake = !closed && can(reader.roles, 'proposals.create_edit_proposals');
     if (found === null) return { mayMake, proposal: null };
     const stands = await this.designs.studio.compared(reader.tenantId, found.designVersionId);
@@ -60,10 +66,9 @@ export class ProposalsFromDesignService {
         ...stands,
         sentVersion,
         // A design that changed is not the one the version is of.
-        houseWantedFor:
-          mayMake && !pictured && !stands.changed
-            ? await this.pictureable(reader.tenantId, found.designVersionId, Date.now())
-            : null,
+        ...(mayMake && !stands.changed
+          ? await this.pictureable(reader.tenantId, wanted, Date.now())
+          : NOTHING_WANTED),
       },
     };
   }
@@ -119,15 +124,18 @@ export class ProposalsFromDesignService {
         };
       }
       default: {
-        const { outcome: answer, proposalId, houseWantedFor: wanted } = outcome;
-        const houseWantedFor = await this.pictureable(reader.tenantId, wanted, act.now);
-        return { answer, proposalId, houseWantedFor };
+        const { outcome: answer, proposalId, wanted } = outcome;
+        return {
+          ...{ answer, proposalId },
+          ...(await this.pictureable(reader.tenantId, wanted, act.now)),
+        };
       }
     }
   }
 
   /** The pictures are asked for only where the company may store them: the person pressed for a proposal alone. */
-  private async pictureable(tenantId: string, versionId: string | null, now: number) {
-    return versionId !== null && (await this.usage.takesUploads(tenantId, now)) ? versionId : null;
+  private async pictureable(tenantId: string, wanted: HouseWanted, now: number) {
+    const asks = wanted.houseWantedFor !== null || wanted.sunWantedFor !== null;
+    return asks && (await this.usage.takesUploads(tenantId, now)) ? wanted : NOTHING_WANTED;
   }
 }

@@ -40,7 +40,10 @@ export interface PanelLit {
   readonly tone: number;
 }
 
-export const litIn = (rows: readonly PanelRowShown[], drawn: PanelsSunDrawn): readonly PanelLit[] =>
+/** The sun of each panel: its share, and that as a place on the colours. */
+type PanelsInSun = Pick<PanelsSunDrawn, 'shares' | 'tones'>;
+
+export const litIn = (rows: readonly PanelRowShown[], drawn: PanelsInSun): readonly PanelLit[] =>
   rows.flatMap((row) => {
     const [shares, tones] = [drawn.shares?.get(row.id), drawn.tones?.get(row.id)];
     if (row.look !== 'real' || shares === undefined) return [];
@@ -50,7 +53,7 @@ export const litIn = (rows: readonly PanelRowShown[], drawn: PanelsSunDrawn): re
   });
 
 /** The panels' matrices in the order `litIn` gives them. */
-export const facesOf = (rows: readonly PanelRowShown[], drawn: PanelsSunDrawn, flat: boolean) =>
+export const facesOf = (rows: readonly PanelRowShown[], drawn: PanelsInSun, flat: boolean) =>
   panelMatricesOf(
     rows.filter((row) => row.look === 'real' && drawn.shares?.has(row.id) === true),
     -OVER_M,

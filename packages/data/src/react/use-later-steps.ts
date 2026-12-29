@@ -96,7 +96,7 @@ export function useLaterSteps(
       'ground' | 'suns' | 'legs' | 'rows' | 'leads' | 'leadsBack' | 'comeBack' | 'signing'
     > &
     Pick<Measure, 'view' | 'lidarOn' | 'scan'> &
-    Pick<Result, 'queue' | 'readAgain' | 'saving'> & {
+    Pick<Result, 'queue' | 'readAgain' | 'saving' | 'site'> & {
       readonly steps: StepsInHand;
       /** The design with its changes: only the BOM's window reads it, which says what an Undo took back. */
       readonly history: History<StudioDocument> | null;
@@ -187,7 +187,7 @@ export function useLaterSteps(
       else if (next === 'objects') objects.screen.moves.pick(thing);
       else openWired(thing, wiring);
     },
-    ...{ step: steps.step, suns: panels.suns, sun: panels.sun },
+    ...{ step: steps.step, suns: panels.suns, sun: panels.sun, ground: panels.ground },
     ...{ structure: steel.read, wiring: wiring.read, customer: look },
     ...{ unfit: panels.screen.cutCount, heldWrong: held.rows, steelToCheck: steel.screen.toCheck },
     toStep: (next) => toStep(next),

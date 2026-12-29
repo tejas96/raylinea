@@ -3,6 +3,7 @@ import type {
   DesignProposalAnswer,
   DesignProposalWrite,
   KeepHouse,
+  KeepSun,
 } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { bodyAt, bodyOrRefusalsAt } from '../errors/errors';
@@ -19,6 +20,8 @@ export interface DesignProposalRepository {
   make(designId: string, body: DesignProposalWrite): Promise<DesignProposalAnswer>;
   /** The pictures of the house as that version of the design has it; one that has its own keeps those. */
   keepHouse(designId: string, versionId: string, body: KeepHouse): Promise<void>;
+  /** The sun on its panels, in numbers and pictures; kept as the house's pictures are, and apart from them. */
+  keepSun(designId: string, versionId: string, body: KeepSun): Promise<void>;
 }
 
 export function createDesignProposalRepository(api: ApiClient): DesignProposalRepository {
@@ -42,6 +45,9 @@ export function createDesignProposalRepository(api: ApiClient): DesignProposalRe
     },
     keepHouse: async (id, versionId, body) => {
       await bodyAt(() => routes.keepHouse({ params: { id, versionId }, body }), 200);
+    },
+    keepSun: async (id, versionId, body) => {
+      await bodyAt(() => routes.keepSun({ params: { id, versionId }, body }), 200);
     },
   };
 }

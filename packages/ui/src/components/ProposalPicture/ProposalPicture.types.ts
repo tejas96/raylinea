@@ -1,10 +1,11 @@
+import type { SunPicture } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 
 /**
  * The proposal's own pictures, one platform set in one style: four a company may put on
  * its cover — `home`, `villa`, `factory`, `society` — and five the document dresses its pages with.
  * A picture is decoration and carries no fact, so it has no words of its own and a screen reader
- * passes it by.
+ * passes it by. The sun on an example roof is named by the picture it stands in for.
  */
 export const PROPOSAL_PICTURE_NAMES = [
   'home',
@@ -17,7 +18,7 @@ export const PROPOSAL_PICTURE_NAMES = [
   'panels',
   'evening',
 ] as const;
-export type ProposalPictureName = (typeof PROPOSAL_PICTURE_NAMES)[number];
+export type ProposalPictureName = (typeof PROPOSAL_PICTURE_NAMES)[number] | SunPicture;
 
 /**
  * The shade words on a picture sit on, so they keep WCAG AA whatever the picture holds: `cover`

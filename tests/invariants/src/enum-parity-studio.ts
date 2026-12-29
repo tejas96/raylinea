@@ -13,7 +13,7 @@ import {
 } from '@raylinea/contracts';
 
 /**
- * The design studio's pg enums (migrations 0071, 0073, 0074, 0083 and 0085) → the contract schema each must match,
+ * The design studio's pg enums (migrations 0071, 0073, 0074, 0083, 0085 and 0086) → the contract schema each must match,
  * exactly.
  */
 export const STUDIO_ENUMS: Record<string, { options: readonly string[]; contract: string }> = {

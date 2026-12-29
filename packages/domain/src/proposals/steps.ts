@@ -44,13 +44,14 @@ export const STEP_STANDINGS = ['done', 'default', 'to_do'] as const;
 export type StepStanding = (typeof STEP_STANDINGS)[number];
 
 /**
- * The document's nine pages in print order. A page number is its place among the
+ * The document's ten pages in print order. A page number is its place among the
  * pages that print, counted again when one is left out.
  */
 export const PROPOSAL_PAGES = [
   'cover',
   'about',
   'system',
+  'shade',
   'generation',
   'savings',
   'price',
@@ -78,6 +79,7 @@ const PAGE_SECTION: Readonly<
 > = {
   about: 'achievements',
   system: 'components',
+  shade: 'shade',
   generation: 'performance',
   savings: 'financials',
   timeline: 'timeline',
@@ -97,12 +99,14 @@ export function isPageOptional(page: ProposalPage): boolean {
 /**
  * The pages a document prints, in order: the three that always print, and each other
  * page whose section the company includes. A page left out is left out of the document and the
- * customer link alike; its builder step stays.
+ * customer link alike; its builder step stays. The page of the sun needs a design whose sun is known.
  */
 export function pagesPrinted(
   sectionsIncluded: readonly ProposalSection[],
+  has: { readonly sun: boolean },
 ): readonly ProposalPage[] {
   return PROPOSAL_PAGES.filter((page) => {
+    if (page === 'shade' && !has.sun) return false;
     const section = sectionOfPage(page);
     return section === null || sectionsIncluded.includes(section);
   });

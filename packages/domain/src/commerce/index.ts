@@ -222,7 +222,7 @@ export {
   DEFAULTS_PARTS,
 } from './proposal-template-parts';
 export type { TemplateSampleInput } from './proposal-template-sample';
-export { templateSampleSnapshot } from './proposal-template-sample';
+export { TEMPLATE_SAMPLE_SUN, templateSampleSnapshot } from './proposal-template-sample';
 export { appliesImmediately } from './repricing';
 export type { RichTextBlock, RichTextSpan, RichTextValue } from './rich-text';
 export { richTextParagraphs } from './rich-text';

@@ -5,18 +5,26 @@ import {
   designDocument,
   designVersion,
   designVersionHouse,
+  designVersionSun,
   type TenantPool,
 } from '@raylinea/db';
-import { HOUSE_PICTURES, type HousePictures } from '@raylinea/domain';
+import type { HousePictureKind, HousePictures, PicturedHouse, PrintedSun } from '@raylinea/domain';
 import { designSizeOf } from '@raylinea/domain/studio-kernel';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { type LeadReader, lockLeadInScope } from '../crm/crm.public';
-import { houseOfVersion, newestHouses } from '../proposals/proposals.public';
+import { housePicturedOf, newestHouses } from '../proposals/proposals.public';
 import { leadIdOfDesign } from './studio.design-read.repository';
 
 const log = new Logger('StudioDesignHouse');
+
+export interface DesignVersionAt {
+  readonly designId: string;
+  readonly versionId: string;
+}
+/** `kept: false`: the version has its own, and keeps it. `null`: there is no such version for this reader. */
+export type KeptOutcome = { readonly kept: boolean } | null;
 
 /** What the cards of some designs say of them, each by its design. */
 export interface DesignLooks {
@@ -33,20 +41,45 @@ export class StudioDesignHouseRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * Gives a version its pictures. One that has them keeps its own (`already`): a proposal may name them. The lead's
+   * Gives a version its pictures. One that has them keeps its own: a proposal may name them. The lead's
    * lock makes two devices at once one after the other, so a version never holds a part of each.
    */
   keep(
     reader: LeadReader,
-    on: { readonly designId: string; readonly versionId: string },
-    { files, googleMap }: HousePictures,
+    on: DesignVersionAt,
+    house: HousePictures,
     act: Act,
-  ): Promise<'kept' | 'already' | 'not-found'> {
+  ): Promise<KeptOutcome> {
+    return this.give(reader, on, 'house', (tx) => picturesGiven(tx, reader, on, house, act));
+  }
+
+  /** The same for the sun on its panels: the numbers and the pictures of them, together. */
+  keepSun(
+    reader: LeadReader,
+    on: DesignVersionAt,
+    sun: PrintedSun,
+    act: Act,
+  ): Promise<KeptOutcome> {
+    return this.give(reader, on, 'sun', async (tx) => {
+      await picturesGiven(tx, reader, on, sun, act);
+      await tx.insert(designVersionSun).values({
+        ...{ tenantId: reader.tenantId, designVersionId: on.versionId, facts: sun.facts },
+        ...{ createdAt: new Date(act.now), createdBy: act.actorUserId },
+      });
+    });
+  }
+
+  private give(
+    reader: LeadReader,
+    on: DesignVersionAt,
+    part: keyof PicturedHouse,
+    write: (tx: DbTransaction) => Promise<void>,
+  ): Promise<KeptOutcome> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const leadId = await leadIdOfDesign(tx, tenantId, on.designId);
       if (leadId === null || (await lockLeadInScope(tx, reader, leadId)) === null) {
-        return 'not-found';
+        return null;
       }
       const [version] = await tx
         .select({ id: designVersion.id })
@@ -58,15 +91,11 @@ export class StudioDesignHouseRepository {
             eq(designVersion.id, on.versionId),
           ),
         );
-      if (version === undefined) return 'not-found';
-      if ((await houseOfVersion(tx, tenantId, version.id)) !== null) return 'already';
-      await tx.insert(designVersionHouse).values(
-        HOUSE_PICTURES.map((picture) => ({
-          ...{ tenantId, designVersionId: version.id, picture, fileId: files[picture] },
-          ...{ googleMap, createdAt: new Date(act.now), createdBy: act.actorUserId },
-        })),
-      );
-      return 'kept';
+      if (version === undefined) return null;
+      const has = await housePicturedOf(tx, tenantId, version.id);
+      if (has[part] !== null) return { kept: false };
+      await write(tx);
+      return { kept: true };
     });
   }
 
@@ -80,6 +109,23 @@ export class StudioDesignHouseRepository {
   sizes(tenantId: string, designIds: readonly string[]): Promise<DesignLooks['sizes']> {
     return this.db.withTenantTransaction(tenantId, (tx) => sizesOf(tx, tenantId, designIds));
   }
+}
+
+/** Each picture of a set, as a row of the version it is of. */
+async function picturesGiven(
+  tx: DbTransaction,
+  { tenantId }: LeadReader,
+  { versionId: designVersionId }: DesignVersionAt,
+  { files, googleMap }: HousePictures | PrintedSun,
+  act: Act,
+): Promise<void> {
+  const each = Object.entries<string>(files) as [HousePictureKind, string][];
+  await tx.insert(designVersionHouse).values(
+    each.map(([picture, fileId]) => ({
+      ...{ tenantId, designVersionId, picture, fileId, googleMap },
+      ...{ createdAt: new Date(act.now), createdBy: act.actorUserId },
+    })),
+  );
 }
 
 /** The size of each design as it is saved now: its panels alone are read, never the whole drawing. */

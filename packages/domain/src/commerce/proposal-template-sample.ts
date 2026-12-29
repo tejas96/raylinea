@@ -9,6 +9,7 @@ import type { ProposalSavings } from '../proposals/projections';
 import type { FrozenCompanyFacts, ProposalVersionSnapshot } from '../proposals/snapshot';
 import { pagesPrinted } from '../proposals/steps';
 import type { CoverPicture } from '../proposals/vocabulary';
+import { type HouseSunFacts, SUN_HOUR_CLOCK } from '../studio/house-sun-facts';
 import type { TrancheLine } from './effective-settings';
 import type { ProposalCover, ProposalSection } from './proposal-template-defaults';
 import type { RichTextValue } from './rich-text';
@@ -79,6 +80,29 @@ const COMPONENTS: readonly ComponentLine[] = [
     warranty: null,
   },
 ];
+
+/** The sun on the sample's roof: worked out of the 3 kW design that its page's own pictures were taken of. */
+export const TEMPLATE_SAMPLE_SUN: HouseSunFacts = {
+  ...{ panels: 6, share: 0.9706, least: 0.9647, scanned: true, from: ['around', 'water_tank'] },
+  days: {
+    longest: {
+      month: 6,
+      hours: {
+        morning: { clock: SUN_HOUR_CLOCK.morning, shaded: 0 },
+        noon: { clock: SUN_HOUR_CLOCK.noon, shaded: 0 },
+        afternoon: { clock: SUN_HOUR_CLOCK.afternoon, shaded: 0 },
+      },
+    },
+    shortest: {
+      month: 12,
+      hours: {
+        morning: { clock: SUN_HOUR_CLOCK.morning, shaded: 4 },
+        noon: { clock: SUN_HOUR_CLOCK.noon, shaded: 2 },
+        afternoon: { clock: SUN_HOUR_CLOCK.afternoon, shaded: 2 },
+      },
+    },
+  },
+};
 
 export interface TemplateSampleInput {
   /** The tenant market's formats: the sample's amounts print as its money does. */
@@ -253,7 +277,8 @@ export function templateSampleSnapshot(input: TemplateSampleInput): ProposalVers
     savings: savingsOf(input.formats),
     emi: null,
     design: null,
-    pages: pagesPrinted(input.sectionsIncluded),
+    // The page of the sun is shown with the sample's own (`TEMPLATE_SAMPLE_SUN`).
+    pages: pagesPrinted(input.sectionsIncluded, { sun: true }),
     basisLine: 'indicative-basis',
     validityDays: input.validityDays,
     language: input.language,

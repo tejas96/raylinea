@@ -1533,7 +1533,7 @@ msgstr "{count, plural, one {# व्यक्ती} other {# व्यक्�
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:171
-#: src/copy/proposal-template.ts:118
+#: src/copy/proposal-template.ts:120
 msgid "{count, plural, one {# phase} other {# phases}}"
 msgstr "{count, plural, one {# फेज} other {# फेज}}"
 
@@ -1806,7 +1806,7 @@ msgid "{count, plural, one {# small inverter} other {# small inverters}}"
 msgstr "{count, plural, one {# छोटा इन्व्हर्टर} other {# छोटे इन्व्हर्टर}}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:80
+#: src/copy/proposal-document-pages.ts:81
 msgid "{count, plural, one {# solar panel} other {# solar panels}} and the inverter"
 msgstr "{count, plural, one {# सोलर पॅनेल} other {# सोलर पॅनेल}} आणि इन्व्हर्टर"
 
@@ -2518,6 +2518,11 @@ msgid "{count, plural, one {set} other {sets}}"
 msgstr "{count, plural, one {सेट} other {सेट}}"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:19
+msgid "{count, plural, one {Shade on # panel} other {Shade on # panels}}"
+msgstr "{count, plural, one {# पॅनेलवर सावली} other {# पॅनेलवर सावली}}"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-words.ts:60
 msgid "{count, plural, one {Show # item} other {Show # items}}"
 msgstr "{count, plural, one {# आयटम दाखवा} other {# आयटम दाखवा}}"
@@ -2990,12 +2995,12 @@ msgid "{current} of {total}, {name}, {errors} to fix"
 msgstr "{total} पैकी {current}, {name}, {errors} दुरुस्त करायचे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:45
+#: src/copy/proposal-document-pages.ts:46
 msgid "{customer} · {person}"
 msgstr "{customer} · {person}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:44
+#: src/copy/proposal-document-pages.ts:45
 msgid "{customer} · {person}, {phone}"
 msgstr "{customer} · {person}, {phone}"
 
@@ -3041,7 +3046,7 @@ msgstr "{date}, {marker}, मार्केट पॅकमधून आले�
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-phases.ts:43
-#: src/copy/customer-page-proposal.ts:60
+#: src/copy/customer-page-proposal.ts:61
 #: src/copy/team.ts:59
 #: src/copy/usage-page.ts:81
 msgid "{date}, {time}"
@@ -3250,13 +3255,13 @@ msgid "{edge} from the roof’s edge, no wall"
 msgstr "छताच्या कडेपासून {edge}, भिंत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:43
+#: src/copy/customer-page-proposal.ts:44
 #: src/copy/proposal-document-head.ts:7
 msgid "{energy} kWh a year"
 msgstr "वर्षाला {energy} kWh"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:42
+#: src/copy/customer-page-proposal.ts:43
 msgid "{energy} kWh a year · payback {years} years"
 msgstr "वर्षाला {energy} kWh · {years} वर्षांत परतफेड"
 
@@ -3750,6 +3755,16 @@ msgid "{home}, switch home"
 msgstr "{home}, होम बदला"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:21
+msgid "{hour} am"
+msgstr "सकाळी {hour} वाजता"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:23
+msgid "{hour} pm"
+msgstr "दुपारी {hour} वाजता"
+
+#. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:32
 msgid "{hours, plural, one {Oldest waiting # hour} other {Oldest waiting # hours}}"
 msgstr "{hours, plural, one {सर्वात जुनी # तासापासून} other {सर्वात जुनी # तासांपासून}}"
@@ -4228,7 +4243,7 @@ msgid "{length} W"
 msgstr "{length} प"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:46
+#: src/copy/customer-page-proposal.ts:47
 msgid "{line} · valid for {days, plural, one {# day} other {# days}}"
 msgstr "{line} · {days, plural, one {# दिवस} other {# दिवस}} वैध"
 
@@ -5369,7 +5384,7 @@ msgid "{number} · v{version}"
 msgstr "{number} · v{version}"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:44
+#: src/copy/customer-page-proposal.ts:45
 #: src/copy/project-detail.ts:77
 msgid "{number} · version {version}"
 msgstr "{number} · व्हर्जन {version}"
@@ -5696,6 +5711,11 @@ msgid "{percent} too much"
 msgstr "{percent} जास्त"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:10
+msgid "{percent}%"
+msgstr "{percent}%"
+
+#. js-lingui-explicit-id
 #: src/copy/charts.ts:26
 msgid "{percent}% carried forward"
 msgstr "{percent}% पुढे गेले"
@@ -5711,6 +5731,11 @@ msgid "{percent}% of the bundle used."
 msgstr "बंडलचा {percent}% वापरला."
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:12
+msgid "{percent}% or less"
+msgstr "{percent}% किंवा कमी"
+
+#. js-lingui-explicit-id
 #: src/copy/usage-page.ts:53
 msgid "{percent}% used"
 msgstr "{percent}% वापर झाला"
@@ -5721,7 +5746,7 @@ msgid "{percent}% warning threshold"
 msgstr "{percent}% इशारा मर्यादा"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:67
+#: src/copy/customer-page-proposal.ts:68
 msgid "{person} calls you to confirm the next steps."
 msgstr "पुढच्या पायऱ्या ठरवण्यासाठी {person} तुम्हाला कॉल करतील."
 
@@ -5731,17 +5756,17 @@ msgid "{person} calls you with the answer"
 msgstr "{person} उत्तर घेऊन तुम्हाला कॉल करतील"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:79
+#: src/copy/customer-page-proposal.ts:80
 msgid "{person} has your request"
 msgstr "तुमची विनंती {person} यांच्याकडे आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:33
+#: src/copy/customer-page-proposal.ts:34
 msgid "{person} will call you with the answer."
 msgstr "{person} उत्तर घेऊन तुम्हाला कॉल करतील."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:83
+#: src/copy/customer-page-proposal.ts:84
 msgid "{person} will call you: {when}."
 msgstr "{person} तुम्हाला कॉल करतील: {when}."
 
@@ -6344,12 +6369,12 @@ msgid "{size} kW · {amount}"
 msgstr "{size} kW · {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:68
+#: src/copy/proposal-document-pages.ts:69
 msgid "{size} kW · {type} · {count, plural, one {# panel} other {# panels}}."
 msgstr "{size} kW · {type} · {count, plural, one {# पॅनेल} other {# पॅनेल}}."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:67
+#: src/copy/proposal-document-pages.ts:68
 msgid "{size} kW · {type}."
 msgstr "{size} kW · {type}."
 
@@ -6369,7 +6394,7 @@ msgid "{size} kWh · {chemistry}"
 msgstr "{size} kWh · {chemistry}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:84
+#: src/copy/proposal-document-pages.ts:85
 msgid "{size} kWh battery"
 msgstr "{size} kWh बॅटरी"
 
@@ -6904,7 +6929,7 @@ msgid "{when} · the customer’s link shows this plan"
 msgstr "{when} · ग्राहकाची लिंक हीच योजना दाखवते"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:66
+#: src/copy/customer-page-proposal.ts:67
 msgid "{when} · version {version} · {amount}"
 msgstr "{when} · व्हर्जन {version} · {amount}"
 
@@ -6919,12 +6944,12 @@ msgid "{when}. Call them, then confirm the win."
 msgstr "{when}. त्यांना कॉल करा, मग जिंकल्याची खात्री करा."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:78
+#: src/copy/customer-page-proposal.ts:79
 msgid "{when}. Thank you for telling us."
 msgstr "{when}. आम्हाला कळवल्याबद्दल धन्यवाद."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:75
+#: src/copy/customer-page-proposal.ts:76
 msgid "{when}. Thank you for telling us. If you change your mind, call {person}."
 msgstr "{when}. आम्हाला कळवल्याबद्दल धन्यवाद. तुमचा विचार बदलल्यास {person} यांना कॉल करा."
 
@@ -7015,12 +7040,12 @@ msgid "{years} years"
 msgstr "{years} वर्षे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:24
+#: src/copy/customer-page-proposal.ts:25
 msgid "{years} yrs"
 msgstr "{years} वर्षे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:86
+#: src/copy/proposal-document-pages.ts:87
 msgid "{years}-year maintenance plan"
 msgstr "{years} वर्षांचा देखभाल प्लॅन"
 
@@ -7115,6 +7140,11 @@ msgid "12 months for the price of 10"
 msgstr "10 महिन्यांच्या किमतीत 12 महिने"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:22
+msgid "12 noon"
+msgstr "दुपारी 12 वाजता"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-defaults-words.ts:77
 msgid "12, Shivtirth Nagar, Kothrud, Pune 411038"
 msgstr "12, शिवतीर्थ नगर, कोथरूड, पुणे 411038"
@@ -7123,6 +7153,26 @@ msgstr "12, शिवतीर्थ नगर, कोथरूड, पुणे
 #: src/copy/studio-wiring-meter.ts:12
 msgid "2 wires come in"
 msgstr "2 तारा येतात"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:39
+msgid "21 December, the longest day"
+msgstr "21 डिसेंबर, सर्वात मोठा दिवस"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:43
+msgid "21 December, the shortest day"
+msgstr "21 डिसेंबर, सर्वात लहान दिवस"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:38
+msgid "21 June, the longest day"
+msgstr "21 जून, सर्वात मोठा दिवस"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:42
+msgid "21 June, the shortest day"
+msgstr "21 जून, सर्वात लहान दिवस"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-sheets.ts:76
@@ -7529,6 +7579,11 @@ msgid "A height is at most {height}."
 msgstr "उंची जास्तीत जास्त {height} असावी."
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:50
+msgid "A higher roof"
+msgstr "उंच छत"
+
+#. js-lingui-explicit-id
 #: src/copy/site-details.ts:15
 msgid "A house, a shed or a building."
 msgstr "घर, शेड किंवा इमारत."
@@ -7559,7 +7614,7 @@ msgid "A ladder up"
 msgstr "वर शिडी"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:135
+#: src/copy/proposal-defaults-words.ts:137
 msgid "A large shed roof from above"
 msgstr "वरून दिसणारे मोठे शेडचे छत"
 
@@ -7720,12 +7775,12 @@ msgid "A new customer"
 msgstr "नवीन ग्राहक"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:81
+#: src/copy/customer-page-proposal.ts:82
 msgid "A new version will show on this same link."
 msgstr "नवीन व्हर्जन याच लिंकवर दिसेल."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:89
+#: src/copy/customer-page-proposal.ts:90
 msgid "A newer version was shared. The page now shows it. Please read it and answer again."
 msgstr "नवीन व्हर्जन पाठवले आहे. पेज आता तेच दाखवत आहे. कृपया ते वाचून पुन्हा उत्तर द्या."
 
@@ -8066,7 +8121,7 @@ msgid "A separate box"
 msgstr "वेगळा बॉक्स"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:136
+#: src/copy/proposal-defaults-words.ts:138
 msgid "A shared roof for many homes"
 msgstr "अनेक घरांचे सामायिक छत"
 
@@ -8121,7 +8176,7 @@ msgid "A slate roofer must do this"
 msgstr "हे स्लेट छताचा कारागीरच करेल"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:134
+#: src/copy/proposal-defaults-words.ts:136
 msgid "A sloped roof at golden hour"
 msgstr "उतरते छत, संध्याकाळच्या सोनेरी प्रकाशात"
 
@@ -8166,7 +8221,7 @@ msgid "A team member"
 msgstr "टीमचा एक सदस्य"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:133
+#: src/copy/proposal-defaults-words.ts:135
 msgid "A terrace system on a city home"
 msgstr "शहरातील घराच्या गच्चीवर सिस्टम"
 
@@ -8281,7 +8336,7 @@ msgid "A/c {number}"
 msgstr "खाते {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:73
+#: src/copy/proposal-document-pages.ts:74
 msgid "About {days} working days, once the first part is paid."
 msgstr "पहिला हप्ता भरल्यानंतर साधारण {days} कामाचे दिवस."
 
@@ -8378,7 +8433,7 @@ msgid "About your company"
 msgstr "तुमच्या कंपनीबद्दल"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:108
+#: src/copy/proposal-template.ts:109
 msgid "About your company and your counts."
 msgstr "तुमची कंपनी आणि तुमचे आकडे."
 
@@ -8525,13 +8580,13 @@ msgid "AC voltage"
 msgstr "AC व्होल्टेज"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:35
+#: src/copy/customer-page-proposal.ts:36
 msgid "Accept"
 msgstr "स्वीकारा"
 
 #. js-lingui-explicit-id
 #: src/copy/branding.ts:84
-#: src/copy/customer-page-proposal.ts:36
+#: src/copy/customer-page-proposal.ts:37
 msgid "Accept proposal"
 msgstr "प्रस्ताव स्वीकारा"
 
@@ -8558,12 +8613,12 @@ msgid "Accepted {when} · kept exactly as sent"
 msgstr "{when} स्वीकारले · पाठवले तसेच ठेवले आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:64
+#: src/copy/customer-page-proposal.ts:65
 msgid "Accepted. Thank you, {name}."
 msgstr "स्वीकारला. धन्यवाद, {name}."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:65
+#: src/copy/customer-page-proposal.ts:66
 msgid "Accepted. Thank you."
 msgstr "स्वीकारला. धन्यवाद."
 
@@ -9275,7 +9330,7 @@ msgid "after {value} of incentive"
 msgstr "{value} प्रोत्साहन रकमेनंतर"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:41
+#: src/copy/customer-page-proposal.ts:42
 msgid "After the {subsidy} subsidy: {net}"
 msgstr "{subsidy} अनुदानानंतर: {net}"
 
@@ -10210,7 +10265,7 @@ msgid "Ask a question"
 msgstr "प्रश्न विचारा"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:39
+#: src/copy/customer-page-proposal.ts:40
 msgid "Ask a question or request a call"
 msgstr "प्रश्न विचारा किंवा कॉल मागा"
 
@@ -10271,7 +10326,7 @@ msgid "Ask one of them to bring the spreadsheet in. You can still add leads one 
 msgstr "त्यांच्यापैकी एकाला स्प्रेडशीट इम्पोर्ट करायला सांगा. तुम्ही लीड्स अजूनही एकेक करून जोडू शकता."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:37
+#: src/copy/customer-page-proposal.ts:38
 msgid "Ask or change"
 msgstr "विचारा किंवा बदला"
 
@@ -10321,7 +10376,7 @@ msgid "Ask your owner to add one"
 msgstr "मालकांना एक जोडायला सांगा"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:38
+#: src/copy/customer-page-proposal.ts:39
 msgid "Ask, change or decline"
 msgstr "विचारा, बदला किंवा नाकारा"
 
@@ -10750,7 +10805,7 @@ msgstr "बँक तपशील"
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:77
 #: src/copy/proposal-after-versions.ts:85
-#: src/copy/proposal-defaults-words.ts:110
+#: src/copy/proposal-defaults-words.ts:111
 #: src/copy/proposal-template.ts:55
 #: src/copy/proposal-template.ts:103
 msgid "Bank details"
@@ -11085,7 +11140,7 @@ msgid "Bill, largest first"
 msgstr "बिल, सर्वात मोठे आधी"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:118
+#: src/copy/proposal-defaults-words.ts:120
 msgid "Bill, payback and long-term savings"
 msgstr "बिल, परतफेड आणि दीर्घकालीन बचत"
 
@@ -11489,7 +11544,7 @@ msgid "Branding"
 msgstr "ब्रँडिंग"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:116
+#: src/copy/proposal-defaults-words.ts:117
 msgid "Brands, specifications and warranties"
 msgstr "ब्रँड, स्पेसिफिकेशन आणि वॉरंटी"
 
@@ -11597,7 +11652,7 @@ msgstr "बुलेट यादी"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:70
-#: src/copy/proposal-defaults-words.ts:127
+#: src/copy/proposal-defaults-words.ts:129
 msgid "Bungalow"
 msgstr "बंगला"
 
@@ -11839,7 +11894,7 @@ msgid "Call · {outcome}"
 msgstr "कॉल · {outcome}"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:53
+#: src/copy/customer-page-proposal.ts:54
 #: src/copy/my-day.ts:28
 #: src/copy/project-detail.ts:92
 #: src/copy/proposal-after-track-rows.ts:36
@@ -11878,7 +11933,7 @@ msgstr "कोडसह मला कॉल करा"
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:191
-#: src/copy/customer-page-proposal.ts:82
+#: src/copy/customer-page-proposal.ts:83
 msgid "Call requested"
 msgstr "कॉल मागितला"
 
@@ -13479,7 +13534,7 @@ msgid "Concrete"
 msgstr "काँक्रीट"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-objects.ts:157
+#: src/copy/studio-objects.ts:160
 msgid "Concrete base"
 msgstr "काँक्रीट बेस"
 
@@ -14161,7 +14216,7 @@ msgstr "फक्त संख्या"
 #: src/copy/proposal-defaults-words.ts:102
 #: src/copy/proposal-document-cover.ts:26
 #: src/copy/proposal-template.ts:30
-#: src/copy/proposal-template.ts:125
+#: src/copy/proposal-template.ts:127
 #: src/copy/studio-roof-list.ts:112
 msgid "Cover"
 msgstr "कव्हर"
@@ -16533,7 +16588,7 @@ msgid "Every panel stands over a line of legs"
 msgstr "प्रत्येक पॅनेल पायांच्या एका ओळीवर असते"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:113
+#: src/copy/proposal-template.ts:114
 msgid "Every panel, inverter and part, by make."
 msgstr "प्रत्येक पॅनल, इन्व्हर्टर आणि भाग, ब्रँडसह."
 
@@ -16593,7 +16648,7 @@ msgid "Every row could be read. None was turned away."
 msgstr "प्रत्येक ओळ वाचता आली. एकही परत केली नाही."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:129
+#: src/copy/proposal-template.ts:131
 msgid "every section prints"
 msgstr "प्रत्येक विभाग छापला जातो"
 
@@ -16679,7 +16734,7 @@ msgid "Expand the sidebar"
 msgstr "साइडबार मोठा करा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:110
+#: src/copy/proposal-template.ts:111
 msgid "Expected generation through the year."
 msgstr "वर्षभरातील अपेक्षित उत्पादन."
 
@@ -16826,7 +16881,7 @@ msgstr "कारखाने, गोदामे आणि कार्या�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:71
-#: src/copy/proposal-defaults-words.ts:128
+#: src/copy/proposal-defaults-words.ts:130
 msgid "Factory"
 msgstr "कारखाना"
 
@@ -16869,7 +16924,7 @@ msgstr "उतार कोणत्या दिशेने"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:69
-#: src/copy/proposal-defaults-words.ts:126
+#: src/copy/proposal-defaults-words.ts:128
 msgid "Family home"
 msgstr "कुटुंबाचे घर"
 
@@ -17448,7 +17503,7 @@ msgid "Free maintenance included"
 msgstr "मोफत देखभाल समाविष्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:87
+#: src/copy/proposal-document-pages.ts:88
 msgid "Free maintenance plan"
 msgstr "मोफत देखभाल प्लॅन"
 
@@ -17557,17 +17612,17 @@ msgid "From Branding"
 msgstr "ब्रँडिंगमधून"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:115
+#: src/copy/proposal-template.ts:116
 msgid "From Business profile"
 msgstr "व्यवसाय प्रोफाइलमधून"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:139
+#: src/copy/proposal-template.ts:141
 msgid "from order to handover"
 msgstr "ऑर्डरपासून हस्तांतरणापर्यंत"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:112
+#: src/copy/proposal-template.ts:113
 msgid "From Payment terms"
 msgstr "पेमेंटच्या अटींमधून"
 
@@ -17689,9 +17744,9 @@ msgid "From there a metal pipe marked “Solar DC”, the shortest way"
 msgstr "तिथून “Solar DC” लिहिलेला धातूचा पाइप, सर्वात जवळच्या वाटेने"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:28
-#: src/copy/proposal-defaults-words.ts:120
-#: src/copy/proposal-document-pages.ts:55
+#: src/copy/customer-page-proposal.ts:29
+#: src/copy/proposal-defaults-words.ts:122
+#: src/copy/proposal-document-pages.ts:56
 msgid "From today to switch-on"
 msgstr "आजपासून सिस्टम सुरू होईपर्यंत"
 
@@ -17764,6 +17819,11 @@ msgstr "पूर्ण पॉवर, इथून"
 #: src/copy/catalog-spec-words.ts:50
 msgid "Full power up to"
 msgstr "पूर्ण पॉवर, इथपर्यंत"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:13
+msgid "Full sun"
+msgstr "पूर्ण ऊन"
 
 #. js-lingui-explicit-id
 #: src/copy/allocation.ts:11
@@ -17901,7 +17961,7 @@ msgstr "तयार होत आहे"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:70
 #: src/copy/proposal-builder-frame.ts:17
-#: src/copy/proposal-defaults-words.ts:105
+#: src/copy/proposal-defaults-words.ts:106
 msgid "Generation"
 msgstr "वीजनिर्मिती"
 
@@ -18708,7 +18768,7 @@ msgstr ""
 "— {company}"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:17
+#: src/copy/customer-page-proposal.ts:18
 msgid "Hello {name},"
 msgstr "नमस्कार {name},"
 
@@ -18718,7 +18778,7 @@ msgid "Hello {name}!"
 msgstr "नमस्कार {name}!"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:18
+#: src/copy/customer-page-proposal.ts:19
 #: src/copy/payment-messages.ts:23
 msgid "Hello,"
 msgstr "नमस्कार,"
@@ -18811,6 +18871,11 @@ msgid "Hide the plan"
 msgstr "आराखडा लपवा"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:33
+msgid "Hide the shadows by the hour"
+msgstr "दर तासाची सावली लपवा"
+
+#. js-lingui-explicit-id
 #: src/copy/notifications.ts:37
 msgid "Hide these {count}"
 msgstr "या {count} लपवा"
@@ -18829,6 +18894,11 @@ msgstr "जोराच्या वाऱ्याचा जिल्हा: SE
 #: src/copy/catalog-spec-words.ts:70
 msgid "Highest voltage"
 msgstr "कमाल व्होल्टेज"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:53
+msgid "Hills"
+msgstr "डोंगर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:108
@@ -18915,8 +18985,13 @@ msgid "House"
 msgstr "घर"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:51
+msgid "Houses and trees nearby"
+msgstr "जवळची घरे आणि झाडे"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:72
-#: src/copy/proposal-defaults-words.ts:129
+#: src/copy/proposal-defaults-words.ts:131
 msgid "Housing society"
 msgstr "हाउसिंग सोसायटी"
 
@@ -19162,7 +19237,7 @@ msgstr "हायब्रिड"
 #: src/copy/catalog-choice-words.ts:48
 #: src/copy/proposal-builder-sheets.ts:137
 #: src/copy/proposal-builder-system.ts:101
-#: src/copy/proposal-document-pages.ts:62
+#: src/copy/proposal-document-pages.ts:63
 msgid "Hybrid"
 msgstr "हायब्रिड"
 
@@ -19238,7 +19313,7 @@ msgid "If this number already has an account, the Google login joins it. If it d
 msgstr "या नंबरचे आधीच खाते असेल, तर Google लॉगिन त्याला जोडले जाते. नसेल, तर कोड तुम्हाला नंबरसह कंपनी साइनअपमध्ये नेतो — मुख्य दारासारखाच नियम."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:27
+#: src/copy/customer-page-proposal.ts:28
 msgid "If you pay by EMI"
 msgstr "तुम्ही EMI ने पैसे भरल्यास"
 
@@ -19546,7 +19621,7 @@ msgid "Included each month"
 msgstr "दरमहा समाविष्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:79
+#: src/copy/proposal-document-pages.ts:80
 msgid "Included in this price"
 msgstr "या किमतीत समाविष्ट"
 
@@ -19725,7 +19800,7 @@ msgid "Installation Team Member"
 msgstr "इन्स्टॉलेशन टीम सदस्य"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:85
+#: src/copy/proposal-document-pages.ts:86
 msgid "Installation, testing and switch-on"
 msgstr "इन्स्टॉलेशन, टेस्टिंग आणि सुरू करणे"
 
@@ -21123,7 +21198,7 @@ msgid "Landlord"
 msgstr "घरमालक"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:59
+#: src/copy/customer-page-proposal.ts:60
 #: src/copy/lead-detail-parts.ts:73
 #: src/copy/lead-timeline.ts:69
 #: src/copy/profile-preferences.ts:31
@@ -21566,6 +21641,11 @@ msgstr "{label} साठी कमी"
 #: src/copy/studio-wiring-place.ts:75
 msgid "Less than {length} to walk"
 msgstr "चालायला {length} पेक्षा कमी जागा"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:15
+msgid "Less than 1%"
+msgstr "1% पेक्षा कमी"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-checked.ts:57
@@ -22278,7 +22358,7 @@ msgid "Loading your name"
 msgstr "तुमचे नाव लोड होत आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:54
+#: src/copy/customer-page-proposal.ts:55
 msgid "Loading your page"
 msgstr "तुमचे पेज लोड होत आहे"
 
@@ -22887,7 +22967,7 @@ msgid "Making the PDF"
 msgstr "PDF तयार होत आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:48
+#: src/copy/customer-page-proposal.ts:49
 msgid "Making the PDF…"
 msgstr "PDF तयार होत आहे…"
 
@@ -23731,7 +23811,7 @@ msgid "Mounting structure (MMS)"
 msgstr "माउंटिंग स्ट्रक्चर (MMS)"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:83
+#: src/copy/proposal-document-pages.ts:84
 msgid "Mounting structure, cables and safety gear"
 msgstr "माउंटिंग स्ट्रक्चर, केबल आणि सुरक्षा साहित्य"
 
@@ -24299,6 +24379,7 @@ msgid "My Visits Today"
 msgstr "आजच्या माझ्या भेटी"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:24
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:40
 #: src/copy/studio-weather.ts:67
@@ -24323,7 +24404,7 @@ msgid "Name"
 msgstr "नाव"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:124
+#: src/copy/proposal-template.ts:126
 msgid "name and logo only"
 msgstr "फक्त नाव आणि लोगो"
 
@@ -25262,7 +25343,7 @@ msgid "No connection. Not saved yet, you can go on."
 msgstr "कनेक्शन नाही. अजून सेव्ह झाले नाही, तुम्ही काम सुरू ठेवू शकता."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:104
+#: src/copy/customer-page-proposal.ts:105
 msgid "No connection. Nothing was sent. Try again."
 msgstr "कनेक्शन नाही. काहीही पाठवले गेले नाही. पुन्हा प्रयत्न करा."
 
@@ -26086,6 +26167,7 @@ msgid "No sequence here"
 msgstr "इथे कोणताही क्रम नाही"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:20
 #: src/copy/studio-sun.ts:53
 msgid "No shade"
 msgstr "सावली नाही"
@@ -27192,6 +27274,7 @@ msgid "Notes, calls, stage changes and payments all land here as they happen."
 msgstr "नोंदी, कॉल, टप्प्यातील बदल आणि पेमेंट — सर्व काही घडताच इथे येते."
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:16
 #: src/copy/plan-selection.ts:106
 msgid "Nothing"
 msgstr "काहीही नाही"
@@ -27369,7 +27452,7 @@ msgid "Nothing is in the way here. One panel fits."
 msgstr "इथे काहीही अडथळा नाही. एक पॅनेल बसते."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:57
+#: src/copy/customer-page-proposal.ts:58
 msgid "Nothing is lost. Try again in a moment."
 msgstr "काहीही हरवलेले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."
 
@@ -27713,6 +27796,11 @@ msgid "Of the deals closed, the share won. Open deals do not count."
 msgstr "बंद झालेल्या डीलपैकी जिंकलेल्यांचा वाटा. खुल्या डील मोजल्या जात नाहीत."
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:11
+msgid "of the year’s sun reaches your panels."
+msgstr "वर्षभराचे ऊन तुमच्या पॅनेलपर्यंत पोहोचते."
+
+#. js-lingui-explicit-id
 #: src/copy/lead-timeline.ts:54
 #: src/copy/proposal-after-links.ts:9
 msgid "Off"
@@ -27758,7 +27846,7 @@ msgstr "ऑफ-ग्रिड"
 #: src/copy/catalog-choice-words.ts:50
 #: src/copy/proposal-builder-sheets.ts:136
 #: src/copy/proposal-builder-system.ts:102
-#: src/copy/proposal-document-pages.ts:63
+#: src/copy/proposal-document-pages.ts:64
 msgid "Off-grid"
 msgstr "ऑफ-ग्रिड"
 
@@ -28010,7 +28098,7 @@ msgstr "ऑन-ग्रिड"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:135
 #: src/copy/proposal-builder-system.ts:100
-#: src/copy/proposal-document-pages.ts:61
+#: src/copy/proposal-document-pages.ts:62
 msgid "On-grid"
 msgstr "ऑन-ग्रिड"
 
@@ -28298,6 +28386,16 @@ msgstr "फक्त निष्क्रिय लीड्स"
 #: src/copy/team-acts.ts:21
 msgid "Only EPC Owner"
 msgstr "एकमेव EPC मालक"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-defaults-words.ts:118
+msgid "Only in a proposal made from a 3D design"
+msgstr "फक्त 3D डिझाइनवरून केलेल्या प्रस्तावात"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-template.ts:117
+msgid "Only in a proposal made from a 3D design."
+msgstr "फक्त 3D डिझाइनवरून केलेल्या प्रस्तावात."
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:42
@@ -28760,6 +28858,11 @@ msgid "other panel"
 msgstr "दुसरे पॅनेल"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:52
+msgid "Other panel rows"
+msgstr "पॅनेलच्या इतर रांगा"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-versions.ts:71
 #: src/copy/studio-approval.ts:178
 msgid "Other parts"
@@ -29192,6 +29295,11 @@ msgid "Panel type"
 msgstr "पॅनेलचा प्रकार"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:17
+msgid "Panel with the least sun"
+msgstr "सर्वात कमी ऊन मिळणारे पॅनेल"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:53
 msgid "Panel: we guess {volts} V at most"
 msgstr "पॅनेल: आमचा अंदाज जास्तीत जास्त {volts} V"
@@ -29312,6 +29420,11 @@ msgstr "पॅरापेटचे ग्राउटिंग"
 #: src/copy/studio-sheet.ts:96
 msgid "Parapet height"
 msgstr "कठड्याची उंची"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:49
+msgid "Parapet wall"
+msgstr "कठडा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:44
@@ -29593,7 +29706,7 @@ msgid "Pay now in Billing."
 msgstr "आता बिलिंगमध्ये पेमेंट करा."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:74
+#: src/copy/proposal-document-pages.ts:75
 msgid "Pay only into this account. We never ask for cash without a receipt."
 msgstr "पैसे फक्त याच खात्यात भरा. आम्ही कधीही पावतीशिवाय रोख रक्कम मागत नाही."
 
@@ -29618,7 +29731,7 @@ msgid "Payable"
 msgstr "देय रक्कम"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:25
+#: src/copy/customer-page-proposal.ts:26
 msgid "payback"
 msgstr "परतफेड"
 
@@ -29782,7 +29895,7 @@ msgstr "पेमेंट, पावत्या आणि प्रोजे�
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:130
-#: src/copy/customer-page-proposal.ts:47
+#: src/copy/customer-page-proposal.ts:48
 #: src/copy/proposal-after-won.ts:15
 msgid "PDF"
 msgstr "PDF"
@@ -30728,7 +30841,7 @@ msgid "Price"
 msgstr "किंमत"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:107
+#: src/copy/proposal-defaults-words.ts:108
 msgid "Price and payment"
 msgstr "किंमत आणि पेमेंट"
 
@@ -30980,7 +31093,7 @@ msgstr "प्रोजेक्ट {stage} पासून सुरू झा�
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-template.ts:99
-#: src/copy/proposal-template.ts:140
+#: src/copy/proposal-template.ts:142
 msgid "Project timeline"
 msgstr "प्रकल्पाची टाइमलाइन"
 
@@ -31038,12 +31151,12 @@ msgid "Proposal · {company}"
 msgstr "प्रस्ताव · {company}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:43
+#: src/copy/proposal-document-pages.ts:44
 msgid "Proposal · draft"
 msgstr "प्रस्ताव · ड्राफ्ट"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:42
+#: src/copy/proposal-document-pages.ts:43
 msgid "Proposal · v{version}"
 msgstr "प्रस्ताव · v{version}"
 
@@ -31411,7 +31524,7 @@ msgid "Qualify"
 msgstr "पात्रता तपासा"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:93
+#: src/copy/proposal-document-pages.ts:94
 msgid "Questions? Call {person} on {phone}."
 msgstr "काही प्रश्न? {person} यांना {phone} वर कॉल करा."
 
@@ -31750,7 +31863,7 @@ msgid "Raylinea's answer could not be read. If you were saving, check whether it
 msgstr "Raylinea चे उत्तर वाचता आले नाही. तुम्ही काही सेव्ह करत असाल, तर पुन्हा प्रयत्न करण्यापूर्वी ते सेव्ह झाले का ते तपासा."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:123
+#: src/copy/proposal-template.ts:125
 msgid "Raylinea's cover"
 msgstr "Raylinea चे कव्हर"
 
@@ -31775,7 +31888,7 @@ msgid "Raylinea’s own start sizes, not a code"
 msgstr "Raylinea चे स्वतःचे सुरुवातीचे साइज, कोड नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:128
+#: src/copy/proposal-template.ts:130
 msgid "Raylinea's standard"
 msgstr "Raylinea चे मानक"
 
@@ -31785,12 +31898,12 @@ msgid "Raylinea’s standard · used by every new proposal"
 msgstr "Raylinea चे मानक · प्रत्येक नवीन प्रस्ताव यानुसार"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:138
+#: src/copy/proposal-template.ts:140
 msgid "Raylinea's standard phases"
 msgstr "Raylinea चे मानक टप्पे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:133
+#: src/copy/proposal-template.ts:135
 msgid "Raylinea's standard terms"
 msgstr "Raylinea च्या मानक अटी"
 
@@ -32042,7 +32155,7 @@ msgid "Receipt photo"
 msgstr "पावतीचा फोटो"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:31
+#: src/copy/customer-page-proposal.ts:32
 #: src/copy/payments-screen.ts:43
 #: src/copy/payments-screen.ts:152
 msgid "Received"
@@ -32851,7 +32964,7 @@ msgstr "भूमिकांची माहिती"
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:64
 #: src/copy/site-details.ts:13
-#: src/copy/studio-objects.ts:155
+#: src/copy/studio-objects.ts:158
 #: src/copy/studio-step-names.ts:6
 #: src/copy/studio-wiring-place.ts:131
 msgid "Roof"
@@ -33471,7 +33584,7 @@ msgid "saved {when}"
 msgstr "{when} जतन केले"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:23
+#: src/copy/customer-page-proposal.ts:24
 #: src/copy/proposal-document.ts:78
 msgid "saved a month"
 msgstr "दरमहा बचत"
@@ -33600,7 +33713,7 @@ msgstr "जतन होत आहे…"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:18
-#: src/copy/proposal-defaults-words.ts:106
+#: src/copy/proposal-defaults-words.ts:107
 msgid "Savings"
 msgstr "बचत"
 
@@ -33824,7 +33937,7 @@ msgid "Sections"
 msgstr "विभाग"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:130
+#: src/copy/proposal-template.ts:132
 msgid "Sections that print"
 msgstr "छापले जाणारे विभाग"
 
@@ -33923,6 +34036,11 @@ msgstr "पान पाहा"
 #: src/copy/studio-bom-papers.ts:17
 msgid "See the paper"
 msgstr "कागद पहा"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:32
+msgid "See the shadows by the hour"
+msgstr "दर तासाची सावली पहा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:45
@@ -34174,7 +34292,7 @@ msgid "Sending the request…"
 msgstr "विनंती पाठवत आहे…"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:32
+#: src/copy/customer-page-proposal.ts:33
 msgid "Sent"
 msgstr "पाठवले"
 
@@ -34405,9 +34523,19 @@ msgid "Shade {times}"
 msgstr "सावली {times}"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:18
+msgid "Shade from"
+msgstr "सावली कशाची"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:82
 msgid "Shade pulls {count, number} strings down"
 msgstr "सावली {count, number} स्ट्रिंगची वीज कमी करते"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:14
+msgid "Shade takes"
+msgstr "सावलीमुळे कमी होते"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-sun.ts:63
@@ -35150,7 +35278,7 @@ msgid "Size, price, parts and client. The rest uses your company defaults. Best 
 msgstr "आकार, किंमत, पार्ट्स आणि ग्राहक. बाकी तुमच्या कंपनीच्या डीफॉल्टनुसार. घरासाठी सर्वोत्तम."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:109
+#: src/copy/proposal-template.ts:110
 msgid "Size, type and price of your system."
 msgstr "तुमच्या सिस्टमचा आकार, प्रकार आणि किंमत."
 
@@ -36068,7 +36196,7 @@ msgid "Steel rate typed in a BOM"
 msgstr "BOM मध्ये लिहिलेला स्टीलचा दर"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-objects.ts:156
+#: src/copy/studio-objects.ts:159
 msgid "Steel stand"
 msgstr "स्टील स्टँड"
 
@@ -36596,6 +36724,17 @@ msgstr "उन्हाळा"
 #: src/copy/studio-sun.ts:13
 msgid "Sun"
 msgstr "सूर्य"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-defaults-words.ts:105
+#: src/copy/proposal-template.ts:104
+msgid "Sun and shade"
+msgstr "ऊन आणि सावली"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:9
+msgid "Sun and shade on your roof"
+msgstr "तुमच्या छतावर ऊन आणि सावली"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:91
@@ -37527,13 +37666,13 @@ msgid "Term"
 msgstr "कालावधी"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:29
+#: src/copy/customer-page-proposal.ts:30
 #: src/copy/proposal-after-versions.ts:78
 #: src/copy/proposal-builder-findings.ts:75
 #: src/copy/proposal-builder-frame.ts:22
 #: src/copy/proposal-builder-steps-rest.ts:139
 #: src/copy/proposal-defaults-words.ts:87
-#: src/copy/proposal-defaults-words.ts:109
+#: src/copy/proposal-defaults-words.ts:110
 #: src/copy/proposal-template.ts:32
 msgid "Terms"
 msgstr "अटी"
@@ -37541,10 +37680,10 @@ msgstr "अटी"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:36
 #: src/copy/proposal-defaults-words.ts:97
-#: src/copy/proposal-document-pages.ts:56
+#: src/copy/proposal-document-pages.ts:57
 #: src/copy/proposal-template.ts:85
 #: src/copy/proposal-template.ts:102
-#: src/copy/proposal-template.ts:135
+#: src/copy/proposal-template.ts:137
 #: src/copy/rich-text.ts:26
 msgid "Terms and conditions"
 msgstr "नियम आणि अटी"
@@ -37617,12 +37756,12 @@ msgstr ""
 "— {sender}, {senderPhone}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:91
+#: src/copy/proposal-document-pages.ts:92
 msgid "Thank you, {name}."
 msgstr "धन्यवाद, {name}."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:92
+#: src/copy/proposal-document-pages.ts:93
 msgid "Thank you."
 msgstr "धन्यवाद."
 
@@ -38560,7 +38699,7 @@ msgid "the feet’s anchors reach {mm} into the slab, past {most}"
 msgstr "पायांचे अँकर स्लॅबमध्ये {mm} पर्यंत जातात, {most} पेक्षा पुढे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:92
+#: src/copy/customer-page-proposal.ts:93
 msgid "The figures on this page need updating before it can be accepted. Nothing was recorded. Please call us for a fresh version."
 msgstr "स्वीकारण्यापूर्वी या पानावरील आकडे अपडेट होणे गरजेचे आहे. काहीही नोंदवले गेले नाही. नव्या व्हर्जनसाठी कृपया आम्हाला कॉल करा."
 
@@ -39241,7 +39380,7 @@ msgid "The page before"
 msgstr "मागचे पान"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:55
+#: src/copy/customer-page-proposal.ts:56
 msgid "The page did not load fully"
 msgstr "पेज पूर्ण लोड झाले नाही"
 
@@ -39386,7 +39525,7 @@ msgid "The PDF did not open. The customer’s link still works."
 msgstr "PDF उघडली नाही. ग्राहकाची लिंक अजूनही चालू आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:50
+#: src/copy/customer-page-proposal.ts:51
 #: src/copy/proposal-ready-words.ts:15
 msgid "The PDF did not open. Try again."
 msgstr "PDF उघडली नाही. पुन्हा प्रयत्न करा."
@@ -39403,7 +39542,7 @@ msgid "The PDF is still being made. Try again in a moment."
 msgstr "PDF अजून तयार होत आहे. थोड्या वेळाने पुन्हा प्रयत्न करा."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:49
+#: src/copy/customer-page-proposal.ts:50
 msgid "The PDF is taking long. Try again in a minute."
 msgstr "PDF तयार व्हायला वेळ लागत आहे. एका मिनिटाने पुन्हा प्रयत्न करा."
 
@@ -39483,7 +39622,7 @@ msgid "the picture size"
 msgstr "चित्राचा आकार"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:114
+#: src/copy/proposal-defaults-words.ts:115
 msgid "The picture, the customer and three key figures"
 msgstr "फोटो, ग्राहक आणि तीन मुख्य आकडे"
 
@@ -39528,7 +39667,7 @@ msgid "The power company sets no limit here"
 msgstr "वीज कंपनी इथे मर्यादा घालत नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:52
+#: src/copy/proposal-document-pages.ts:53
 msgid "The power your roof will make"
 msgstr "तुमचे छत किती वीज तयार करेल"
 
@@ -39638,7 +39777,7 @@ msgid "The price reads {text} — finer than your currency allows. What does it 
 msgstr "किंमत {text} आहे — तुमच्या चलनात इतका लहान भाग नसतो. तुमच्यासाठी याची किंमत किती?"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:119
+#: src/copy/proposal-defaults-words.ts:121
 msgid "The price, the incentive and the payment plan"
 msgstr "किंमत, प्रोत्साहन रक्कम आणि पेमेंट योजना"
 
@@ -40293,7 +40432,7 @@ msgid "The terms always print, so write at least one line."
 msgstr "अटी नेहमी छापल्या जातात, म्हणून किमान एक ओळ लिहा."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:114
+#: src/copy/proposal-template.ts:115
 msgid "The terms you write."
 msgstr "तुम्ही लिहिलेल्या अटी."
 
@@ -40623,7 +40762,7 @@ msgid "Then tap the roof where the group goes."
 msgstr "मग छतावर जिथे गट ठेवायचा तिथे टॅप करा."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:69
+#: src/copy/customer-page-proposal.ts:70
 msgid "Then the advance of {amount} is requested. You pay nothing now."
 msgstr "त्यानंतर {amount} ची आगाऊ रक्कम मागितली जाईल. आता तुम्हाला काहीही भरायचे नाही."
 
@@ -40906,6 +41045,7 @@ msgid "Thin-film"
 msgstr "थिन-फिल्म"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:54
 #: src/copy/studio-approval.ts:167
 msgid "Things on the roof"
 msgstr "छतावरच्या गोष्टी"
@@ -41355,7 +41495,7 @@ msgid "This link was turned off"
 msgstr "ही लिंक बंद केली आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:97
+#: src/copy/customer-page-proposal.ts:98
 msgid "This link was turned off."
 msgstr "ही लिंक बंद केली आहे."
 
@@ -41602,7 +41742,7 @@ msgid "This proposal did not load"
 msgstr "हा प्रस्ताव लोड झाला नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:95
+#: src/copy/customer-page-proposal.ts:96
 msgid "This proposal is already confirmed. Nothing more is needed here."
 msgstr "हा प्रस्ताव आधीच निश्चित झाला आहे. इथे आणखी काही करायची गरज नाही."
 
@@ -41617,7 +41757,7 @@ msgid "This proposal is no longer active"
 msgstr "हा प्रस्ताव आता सक्रिय नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:96
+#: src/copy/customer-page-proposal.ts:97
 msgid "This proposal is no longer active."
 msgstr "हा प्रस्ताव आता सक्रिय नाही."
 
@@ -41702,7 +41842,7 @@ msgid "This row’s price is used — ready to import."
 msgstr "या ओळीची किंमत वापरली — इम्पोर्टसाठी तयार."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:73
+#: src/copy/customer-page-proposal.ts:74
 msgid "This same link will show your progress."
 msgstr "याच लिंकवर तुमच्या कामाची प्रगती दिसेल."
 
@@ -41777,7 +41917,7 @@ msgid "This value is too small."
 msgstr "हे मूल्य खूप लहान आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:88
+#: src/copy/customer-page-proposal.ts:89
 msgid "This version already has its answer. The page now shows it."
 msgstr "या व्हर्जनचे उत्तर आधीच दिले आहे. पेज आता तेच दाखवत आहे."
 
@@ -41787,12 +41927,12 @@ msgid "This walkway"
 msgstr "हा वॉकवे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:102
+#: src/copy/customer-page-proposal.ts:103
 msgid "This was not recorded. The page now shows what stands."
 msgstr "हे नोंदवले गेले नाही. पेज आता सध्याची स्थिती दाखवत आहे."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:105
+#: src/copy/customer-page-proposal.ts:106
 msgid "This was not sent. Try again."
 msgstr "हे पाठवले गेले नाही. पुन्हा प्रयत्न करा."
 
@@ -42062,7 +42202,7 @@ msgstr "दिवसाची वेळ"
 #: src/copy/proposal-builder-findings.ts:73
 #: src/copy/proposal-builder-frame.ts:19
 #: src/copy/proposal-defaults-words.ts:85
-#: src/copy/proposal-defaults-words.ts:108
+#: src/copy/proposal-defaults-words.ts:109
 #: src/copy/proposal-template.ts:33
 msgid "Timeline"
 msgstr "टाइमलाइन"
@@ -42289,7 +42429,7 @@ msgid "Too many strings on the input of string {string}"
 msgstr "स्ट्रिंग {string} च्या इनपुटवर जास्त स्ट्रिंग आहेत"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:98
+#: src/copy/customer-page-proposal.ts:99
 msgid "Too many tries in one hour. Please call instead."
 msgstr "एका तासात खूप जास्त प्रयत्न झाले. कृपया त्याऐवजी कॉल करा."
 
@@ -42299,7 +42439,7 @@ msgid "Too many visits right now"
 msgstr "सध्या पेजवर खूप गर्दी आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:103
+#: src/copy/customer-page-proposal.ts:104
 msgid "Too many visits right now. Please try again in a few minutes."
 msgstr "सध्या पेजवर खूप गर्दी आहे. कृपया काही मिनिटांनी पुन्हा प्रयत्न करा."
 
@@ -42517,7 +42657,7 @@ msgstr "इनव्हॉइस नंबरचा एखादा भाग �
 #: src/copy/catalog-import.ts:50
 #: src/copy/catalog-settings.ts:95
 #: src/copy/customer-page-phases.ts:25
-#: src/copy/customer-page-proposal.ts:58
+#: src/copy/customer-page-proposal.ts:59
 #: src/copy/lead-designs.ts:42
 #: src/copy/lead-import.ts:57
 #: src/copy/leads-list.ts:32
@@ -43037,7 +43177,7 @@ msgid "Units"
 msgstr "संख्या"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:117
+#: src/copy/proposal-defaults-words.ts:119
 msgid "Units by month, with the source"
 msgstr "महिन्यानुसार युनिट, स्रोतासह"
 
@@ -43706,7 +43846,7 @@ msgid "Valid until"
 msgstr "पर्यंत वैध"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:134
+#: src/copy/proposal-template.ts:136
 msgid "validity, payment, changes and warranties"
 msgstr "वैधता, पेमेंट, बदल आणि वॉरंटी"
 
@@ -43787,7 +43927,7 @@ msgid "Version {number} is in force"
 msgstr "व्हर्जन {number} लागू आहे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:45
+#: src/copy/customer-page-proposal.ts:46
 #: src/copy/proposal-after-versions.ts:19
 msgid "Version {version}"
 msgstr "व्हर्जन {version}"
@@ -44325,7 +44465,7 @@ msgid "We call and read the code out to"
 msgstr "आम्ही कॉल करून या नंबरवर कोड वाचून सांगतो"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:68
+#: src/copy/customer-page-proposal.ts:69
 msgid "We call you to confirm the next steps."
 msgstr "पुढच्या पायऱ्या ठरवण्यासाठी आम्ही तुम्हाला कॉल करू."
 
@@ -44577,7 +44717,7 @@ msgid "We have told {inviter} it was not for you. If it was meant for you after 
 msgstr "आम्ही {inviter} यांना कळवले आहे की हे तुमच्यासाठी नव्हते. हे खरंच तुमच्यासाठी असेल, तर {first} तुम्हाला पुन्हा आमंत्रित करू शकतात."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:80
+#: src/copy/customer-page-proposal.ts:81
 msgid "We have your request"
 msgstr "तुमची विनंती आम्हाला मिळाली आहे"
 
@@ -44632,12 +44772,12 @@ msgid "We used the built-in estimate. It can be {tolerance}% off. You can go on.
 msgstr "आम्ही अंगभूत अंदाज वापरला. त्यात {tolerance}% पर्यंत फरक असू शकतो. तुम्ही पुढे जाऊ शकता."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:34
+#: src/copy/customer-page-proposal.ts:35
 msgid "We will call you with the answer."
 msgstr "आम्ही उत्तर घेऊन तुम्हाला कॉल करू."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:84
+#: src/copy/customer-page-proposal.ts:85
 msgid "We will call you: {when}."
 msgstr "आम्ही तुम्हाला कॉल करू: {when}."
 
@@ -44889,8 +45029,8 @@ msgid "What goes on the roof"
 msgstr "छतावर काय बसेल"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:26
-#: src/copy/proposal-document-pages.ts:51
+#: src/copy/customer-page-proposal.ts:27
+#: src/copy/proposal-document-pages.ts:52
 msgid "What goes on your roof"
 msgstr "तुमच्या छतावर काय बसेल"
 
@@ -44974,7 +45114,7 @@ msgid "What it protects: your engineer says"
 msgstr "हा काय वाचवतो: तुमचे इंजिनिअर सांगतात"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:53
+#: src/copy/proposal-document-pages.ts:54
 msgid "What it saves you"
 msgstr "यामुळे तुमची किती बचत होईल"
 
@@ -45327,7 +45467,7 @@ msgid "When your customer signs and the order is confirmed"
 msgstr "जेव्हा तुमचा ग्राहक स्वाक्षरी करतो आणि ऑर्डर पक्की होते"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:72
+#: src/copy/proposal-document-pages.ts:73
 msgid "Where “{or}” stands between two brands, you get one of them."
 msgstr "जिथे दोन ब्रँडच्या मध्ये “{or}” लिहिले आहे, तिथे तुम्हाला त्यापैकी एक मिळेल."
 
@@ -45382,7 +45522,7 @@ msgid "Where the cable enters the house"
 msgstr "केबल घरात येते तिथे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:122
+#: src/copy/proposal-defaults-words.ts:124
 msgid "Where the customer pays"
 msgstr "ग्राहकाने पैसे कुठे भरायचे"
 
@@ -45409,12 +45549,12 @@ msgstr "दरी कुठे आहे"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:38
 #: src/copy/proposal-defaults-words.ts:98
-#: src/copy/proposal-document-pages.ts:57
+#: src/copy/proposal-document-pages.ts:58
 msgid "Where to pay"
 msgstr "पैसे कुठे भरायचे"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:71
+#: src/copy/proposal-document-pages.ts:72
 msgid "Where two brands are named, you get one of them."
 msgstr "जिथे दोन ब्रँड लिहिले आहेत, तिथे तुम्हाला त्यापैकी एक मिळेल."
 
@@ -45610,7 +45750,7 @@ msgid "Why Billing stays on"
 msgstr "बिलिंग चालू का राहते"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:50
+#: src/copy/proposal-document-pages.ts:51
 msgid "Why customers choose us"
 msgstr "ग्राहक आम्हाला का निवडतात"
 
@@ -45625,7 +45765,7 @@ msgid "Why disqualify?"
 msgstr "अपात्र का ठरवायची?"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:49
+#: src/copy/proposal-document-pages.ts:50
 msgid "Why families choose us"
 msgstr "कुटुंबे आम्हाला का निवडतात"
 
@@ -45760,7 +45900,7 @@ msgid "With {holder}"
 msgstr "{holder} यांच्याकडे"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:21
+#: src/copy/customer-page-proposal.ts:22
 #: src/copy/plan-selection.ts:61
 msgid "with {tax}"
 msgstr "{tax} सह"
@@ -45949,6 +46089,16 @@ msgid "Work the installation checklist"
 msgstr "इन्स्टॉलेशन चेकलिस्ट पूर्ण करा"
 
 #. js-lingui-explicit-id
+#: src/copy/house-sun.ts:26
+msgid "Worked out on the 3D model of your house and the houses near it."
+msgstr "तुमच्या घराच्या आणि जवळच्या घरांच्या 3D मॉडेलवर काढले."
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:29
+msgid "Worked out on the 3D model of your house. The houses near it are not in this check."
+msgstr "तुमच्या घराच्या 3D मॉडेलवर काढले. जवळची घरे या तपासणीत नाहीत."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:64
 msgid "Working out"
 msgstr "हिशोब चालू आहे"
@@ -46090,7 +46240,7 @@ msgid "Yearly"
 msgstr "वार्षिक"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-template.ts:111
+#: src/copy/proposal-template.ts:112
 msgid "Yearly and lifetime savings, payback."
 msgstr "वार्षिक आणि आयुष्यभराची बचत, परतफेड."
 
@@ -46130,6 +46280,11 @@ msgstr "वर्षे"
 #: src/copy/proposal-builder-findings.ts:72
 msgid "Years of savings"
 msgstr "बचतीची वर्षे"
+
+#. js-lingui-explicit-id
+#: src/copy/house-sun.ts:25
+msgid "Yellow: in the sun. Dark: in shade."
+msgstr "पिवळा: उन्हात. गडद: सावलीत."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer-place.ts:21
@@ -46343,7 +46498,7 @@ msgid "You changed the steel there by hand."
 msgstr "तुम्ही तिथे स्टील हाताने बदलले."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:74
+#: src/copy/customer-page-proposal.ts:75
 msgid "You declined this proposal"
 msgstr "तुम्ही हा प्रस्ताव नाकारला"
 
@@ -46413,7 +46568,7 @@ msgid "You pay nothing now. {person} calls you first."
 msgstr "आता तुम्हाला काहीही भरायचे नाही. आधी {person} तुम्हाला कॉल करतील."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:72
+#: src/copy/customer-page-proposal.ts:73
 msgid "You pay nothing now. The call tells you the next steps."
 msgstr "आता तुम्हाला काहीही भरायचे नाही. कॉलवर पुढच्या पायऱ्या सांगितल्या जातील."
 
@@ -46549,7 +46704,7 @@ msgid "Your {size} kW solar"
 msgstr "तुमचा {size} kW सोलर"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:19
+#: src/copy/customer-page-proposal.ts:20
 msgid "Your {size} kW solar proposal"
 msgstr "तुमचा {size} kW सोलर प्रस्ताव"
 
@@ -46748,7 +46903,7 @@ msgid "Your company’s terms"
 msgstr "तुमच्या कंपनीच्या अटी"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:51
+#: src/copy/customer-page-proposal.ts:52
 msgid "Your contact at {company}"
 msgstr "{company} मधील तुमचा संपर्क"
 
@@ -47297,14 +47452,14 @@ msgid "Your preferences didn't load"
 msgstr "तुमच्या पसंती लोड झाल्या नाहीत"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:22
+#: src/copy/customer-page-proposal.ts:23
 msgid "your price"
 msgstr "तुमची किंमत"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-editor.ts:18
 #: src/copy/catalog-import.ts:85
-#: src/copy/customer-page-proposal.ts:40
+#: src/copy/customer-page-proposal.ts:41
 msgid "Your price"
 msgstr "तुमची किंमत"
 
@@ -47314,7 +47469,7 @@ msgid "Your price (optional)"
 msgstr "तुमची किंमत (पर्यायी)"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:54
+#: src/copy/proposal-document-pages.ts:55
 msgid "Your price, and how you pay"
 msgstr "तुमची किंमत, आणि पैसे कसे भरायचे"
 
@@ -47324,7 +47479,7 @@ msgid "Your profile did not save"
 msgstr "तुमचे प्रोफाइल जतन झाले नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:52
+#: src/copy/customer-page-proposal.ts:53
 msgid "Your project manager at {company}"
 msgstr "{company} मधील तुमचे प्रोजेक्ट मॅनेजर"
 
@@ -47349,7 +47504,7 @@ msgid "Your proposal is safe. Check the connection and try again."
 msgstr "तुमचा प्रस्ताव सुरक्षित आहे. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:56
+#: src/copy/customer-page-proposal.ts:57
 msgid "Your proposal is safe. Try again, or call {person} on {phone}."
 msgstr "तुमचा प्रस्ताव सुरक्षित आहे. पुन्हा प्रयत्न करा, किंवा {person} यांना {phone} वर कॉल करा."
 
@@ -47369,7 +47524,7 @@ msgid "Your question"
 msgstr "तुमचा प्रश्न"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:30
+#: src/copy/customer-page-proposal.ts:31
 msgid "Your questions"
 msgstr "तुमचे प्रश्न"
 
@@ -47424,7 +47579,7 @@ msgid "Your roles at {company}"
 msgstr "{company} मधील तुमच्या भूमिका"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-pages.ts:75
+#: src/copy/proposal-document-pages.ts:76
 msgid "Your sales contact will share payment details with you."
 msgstr "तुमचे सेल्स संपर्क तुम्हाला पेमेंटचा तपशील देतील."
 
@@ -47481,7 +47636,7 @@ msgid "Your solar project is waiting on your decision. Please reply when you are
 msgstr "तुमचा सोलर प्रोजेक्ट तुमच्या निर्णयाची वाट पाहत आहे. तयार झाल्यावर कृपया उत्तर द्या."
 
 #. js-lingui-explicit-id
-#: src/copy/customer-page-proposal.ts:20
+#: src/copy/customer-page-proposal.ts:21
 msgid "Your solar proposal"
 msgstr "तुमचा सोलर प्रस्ताव"
 
@@ -47501,7 +47656,7 @@ msgid "Your steel stays as it was saved."
 msgstr "तुमचे स्टील जसे जतन केले होते तसेच राहते."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:115
+#: src/copy/proposal-defaults-words.ts:116
 msgid "Your story and your track record"
 msgstr "तुमची कथा आणि तुमचा अनुभव"
 
@@ -47527,7 +47682,7 @@ msgid "Your template didn't save"
 msgstr "तुमचा टेम्पलेट जतन झाला नाही"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-defaults-words.ts:121
+#: src/copy/proposal-defaults-words.ts:123
 msgid "Your terms and conditions"
 msgstr "तुमचे नियम व अटी"
 

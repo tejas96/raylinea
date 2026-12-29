@@ -14,6 +14,7 @@ import {
 import type { Translator } from '../runtime';
 import { BASIS_LINE_WORD } from './document-basis';
 import { energySourceLabel } from './energy-source';
+import { houseSunWords } from './house-sun';
 import { madeWithLine } from './made-with';
 import { ENGINEER_CHECKS } from './proposal-design-said';
 import { type ProposalBlockFacts, proposalBlockWords } from './proposal-document';
@@ -190,8 +191,10 @@ export function proposalPageWords(t: T, input: ProposalPageInput) {
   const days = timelineDays(snapshot.fields.timeline);
   const customer = snapshot.deal.clientName;
   const cover = proposalCoverWords(t, input);
+  const sun = houseSunWords(t);
   return {
     ...cover,
+    sun,
     blocks: proposalBlockWords(t, blockFacts(t, input)),
     head:
       input.version === undefined ? t(PAGE.headDraft) : t(PAGE.head, { version: input.version }),
@@ -200,6 +203,7 @@ export function proposalPageWords(t: T, input: ProposalPageInput) {
       ...cover.titles,
       about: t(snapshot.deal.segment === 'residential' ? TITLE.aboutHome : TITLE.aboutOther),
       system: t(TITLE.system),
+      shade: sun.title,
       generation: t(TITLE.generation),
       savings: t(TITLE.savings),
       price: t(TITLE.price),

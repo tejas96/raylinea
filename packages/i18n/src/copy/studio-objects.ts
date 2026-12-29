@@ -150,6 +150,9 @@ const KINDS = {
   terrain_slope: /*i18n*/ { id: 'Slope' },
 } as const satisfies Record<ObjectKind, unknown>;
 
+/** A thing's name by its kind. */
+export const objectKindName = (t: T, kind: ObjectKind): TranslatedText => t(KINDS[kind]);
+
 /** Where each type of a kind with types stands (`object-types.ts`): a water tank's three. */
 const TYPES = {
   water_tank: /*i18n*/ { id: 'Roof' },
@@ -168,7 +171,7 @@ export interface FoundCounts {
 /** The Objects step's words, part of the studio canvas's (`studioCanvasWords`). */
 export function studioObjectsWords(t: T) {
   const list = (items: readonly TranslatedText[]) => listOf(t, items);
-  const kindName = (kind: ObjectKind): TranslatedText => t(KINDS[kind]);
+  const kindName = (kind: ObjectKind): TranslatedText => objectKindName(t, kind);
   /** A kind's name inside a sentence: "water tank", "AC unit". */
   const kindInLine = (kind: ObjectKind): string => nameInLine(kindName(kind));
   return {

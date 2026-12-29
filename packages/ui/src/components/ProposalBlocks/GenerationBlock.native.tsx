@@ -138,7 +138,10 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius['rf-xs'],
   },
   quiet: { opacity: 0.42 },
+  // Wider than its bar, so that it stays one line: a column of twelve is too narrow for four digits.
   value: {
+    width: 96,
+    textAlign: 'center',
     marginBottom: 6,
     fontWeight: '500',
     fontSize: theme.type.roles.caption.fontSize,

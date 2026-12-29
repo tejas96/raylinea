@@ -54,7 +54,8 @@ src/components/<Name>/
   <Name>.<concern>.ts a pure helper split from .logic.ts (.words.ts, .shapes.ts …)
   <helper>.ts         a pure helper named for what it does (time-parse.ts, commit-draft.ts)
   moments/            LottieMoment's JSON files
-  pictures/           ProposalPicture's nine photographs, read only through its picture-files halves
+  pictures/           ProposalPicture's nine photographs and the sample's seven sun pictures, read only
+                      through its picture-files halves
   <Name>.parts.types.ts  the inner parts' contracts, only when <Name>.types.ts would pass 300 lines
   use-<thing>.ts      a hook only this component uses
   index.ts            the only thing outside imports

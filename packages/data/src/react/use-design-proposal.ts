@@ -4,7 +4,13 @@ import type {
   DesignProposalAnswer,
   DesignProposalWrite,
 } from '@raylinea/contracts';
-import { can, type History, type StudioDocument } from '@raylinea/domain';
+import {
+  can,
+  type History,
+  type HouseWanted,
+  NOTHING_WANTED,
+  type StudioDocument,
+} from '@raylinea/domain';
 import { type UseQueryResult, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
@@ -23,12 +29,14 @@ import {
   rowsAsked,
   type ToProposal,
 } from './design-proposal-view';
+import { houseKept, wantedOf, wantsAny } from './house-kept';
 import { useProposalCache } from './proposal-cache';
 import { missingOf, readFailureOf } from './read';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue, StudioSaveState } from './studio-save-queue';
-import { houseStored, type useHouseCamera } from './use-house-camera';
+import type { useHouseCamera } from './use-house-camera';
+import type { ReadHouseSun } from './use-house-sun';
 import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
@@ -49,9 +57,9 @@ type Act =
   | {
       readonly do: 'go';
       readonly proposalId: string;
-      /** The version whose house has no pictures yet; `null`: none to take. */
-      readonly houseWantedFor: string | null;
-      /** What stood drawn at the press: that version, where its pictures are wanted. */
+      /** What it still wants of the house. */
+      readonly wanted: HouseWanted;
+      /** What stood drawn at the press: that version, where something of it is wanted. */
       readonly drawn: StudioDocument | undefined;
     };
 
@@ -98,10 +106,11 @@ export function useDesignProposal(input: {
   readonly rates: Pick<BomRateQueue, 'held' | 'settled'>;
   readonly now: CountedOnNow;
   readonly house: ReturnType<typeof useHouseCamera>;
+  readonly sunOf: ReadHouseSun;
   /** The design is read again: it was saved elsewhere. */
   readonly readAgain: () => Promise<unknown>;
 }): DesignProposalScreen {
-  const { designId, on, queue, latest, rates, readAgain, house } = input;
+  const { designId, on, queue, latest, rates, readAgain, house, sunOf } = input;
   const { designProposal, file } = useRepositories();
   const tenantId = useTenantId();
   const client = useQueryClient();
@@ -137,18 +146,20 @@ export function useDesignProposal(input: {
   }, [on]);
   /** The house as this version of the design has it, for the proposal that opens next. */
   const pictured = async (
-    { proposalId, versionId }: { readonly proposalId: string; readonly versionId: string | null },
+    { proposalId, wanted }: { readonly proposalId: string; readonly wanted: HouseWanted },
     drawn: StudioDocument | undefined,
   ) => {
-    // Changed since, the 3D is of another version, and the pictures of a version are its own for good.
     const isOfIt = () => latest.current?.present === drawn;
-    if (versionId === null || !isOfIt()) return;
-    await house.take(async (taken) => {
-      if (!isOfIt()) return;
-      const files = await houseStored(file, designId, taken);
-      await designProposal.keepHouse(designId, versionId, { files, googleMap: taken.googleMap });
-      void client.invalidateQueries({ queryKey: key });
-      void proposals.reread(proposalId);
+    if (drawn === undefined || !wantsAny(wanted) || !isOfIt()) return;
+    await house.take(async (camera) => {
+      try {
+        const to = { designId, drawn, isOfIt, file, designProposal, sunOf };
+        await houseKept(camera, wanted, to);
+      } finally {
+        // What was kept shows, also where the rest of it was not.
+        void client.invalidateQueries({ queryKey: key });
+        void proposals.reread(proposalId);
+      }
     });
   };
   const send = useAction<Act, DesignProposalAnswer>(
@@ -159,16 +170,15 @@ export function useDesignProposal(input: {
       if (act.do === 'go') {
         await queue.lastTry();
         if (queue.unsaved) throw new UnsavedError();
-        const { proposalId, houseWantedFor, drawn } = act;
-        await pictured({ proposalId, versionId: houseWantedFor }, drawn);
+        const { proposalId, wanted, drawn } = act;
+        await pictured({ proposalId, wanted }, drawn);
         return { answer: 'opened', proposalId };
       }
       const counted = await designCountedNow({ now, queue, latest });
       const drawn = latest.current?.present;
       const answer = await designProposal.make(designId, { ...counted, act });
       if (answer.answer !== 'asks') {
-        const { proposalId, houseWantedFor: versionId = null } = answer;
-        await pictured({ proposalId, versionId }, drawn);
+        await pictured({ proposalId: answer.proposalId, wanted: wantedOf(answer) }, drawn);
       }
       return answer;
     },
@@ -226,9 +236,9 @@ export function useDesignProposal(input: {
       }
       // Of this very save alone: one before or after it, here or on another page, is of another house.
       const isIt = data.mayMake && saved && queue.madeVersion(proposal.saved);
-      const houseWantedFor = (isIt && proposal.houseWantedFor) || null;
+      const wanted = isIt ? wantedOf(proposal) : NOTHING_WANTED;
       const drawn = latest.current?.present;
-      void run({ do: 'go', proposalId: proposal.id, houseWantedFor, drawn }, go);
+      void run({ do: 'go', proposalId: proposal.id, wanted, drawn }, go);
     },
     update: (go) => {
       if (proposal !== null) void run({ do: 'look', proposalId: proposal.id }, go);

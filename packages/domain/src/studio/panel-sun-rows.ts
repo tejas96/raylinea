@@ -78,10 +78,11 @@ export function sidesNear(near: readonly Caster[], places: readonly Way[]): Near
   );
 }
 
-/** How many places of a panel's glass a side near it keeps the sun from. */
+/** How many places of a panel's glass a side near it keeps the sun from; `into`: each of them is set there. */
 export function placesShaded(
   { caster, side, face, off, along, up }: NearSide,
   toward: Way,
+  into?: Uint8Array,
 ): number {
   const { lay } = caster;
   const steep = dotOf(toward, face.normal);
@@ -103,6 +104,7 @@ export function placesShaded(
       if (caster.out.has((side * lay.tiers + tier) * lay.across + place)) continue;
     }
     hit += 1;
+    if (into !== undefined) into[i] = 1;
   }
   return hit;
 }

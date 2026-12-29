@@ -1,4 +1,4 @@
-import type { ProvenanceTier, ShownHouse } from '@raylinea/contracts';
+import type { DrawnSun, ProvenanceTier, ShownHouse, TranslatedText } from '@raylinea/contracts';
 import type {
   BankDetails,
   ComponentCategory,
@@ -24,6 +24,7 @@ import type {
   ProposalPriceWords,
   ProposalSavingsWords,
   ProposalSplitWords,
+  ProposalSunWords,
   ProposalTermsWords,
   ProposalTimelineWords,
   ProposalTrackRecordWords,
@@ -104,6 +105,15 @@ export interface ProposalHouseBlockProps {
   /** `false`: the page has no room under the whole house. */
   small?: boolean;
   words: ProposalHouseWords;
+}
+
+/** The sun and the shade on the customer's panels: the whole of the page on paper, a card that opens in the link. */
+export interface ProposalSunBlockProps {
+  mode: Extract<ProposalBlockMode, 'paper' | 'link'>;
+  sun: DrawnSun;
+  words: ProposalSunWords;
+  /** Said where Google's map lies under the house. */
+  imagery: TranslatedText;
 }
 
 export interface ProposalPartsBlockProps {
