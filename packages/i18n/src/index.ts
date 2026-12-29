@@ -108,6 +108,9 @@ export { BASIS_LINE_WORD } from './copy/document-basis';
 export { documentDefaults } from './copy/document-defaults';
 export { DOOR_GREETING, doorGreeting } from './copy/door-greeting';
 export { DOOR_STORY, type DoorStoryWords, doorStoryWords } from './copy/door-story';
+export { type DrawingFigures, drawingFiguresOf } from './copy/drawing-figures';
+export { drawingHead } from './copy/drawing-head';
+export { drawingWords } from './copy/drawing-words';
 export * from './copy/dropzone';
 export { energyPaperWords } from './copy/energy-paper';
 export { energySourceLabel } from './copy/energy-source';
@@ -131,21 +134,15 @@ export {
 export { homeTitle } from './copy/homes';
 export * from './copy/image';
 export * from './copy/installer-job';
-export type {
-  InviteRoleWords,
-  InviteWords,
-  SetupInviteWords,
-} from './copy/invite';
+export type { InviteRoleWords, InviteWords, SetupInviteWords } from './copy/invite';
 export { inviteFieldWords, inviteWords, setupInviteWords } from './copy/invite';
 export { inviteDeclinedNotice, reinviteRequestedNotice } from './copy/invite-answer';
-export type { InviteDeclineWords } from './copy/invite-decline';
-export { INVITE_DECLINE } from './copy/invite-decline';
+export { INVITE_DECLINE, type InviteDeclineWords } from './copy/invite-decline';
 export type { InviteLandingFacts, InviteLandingWords } from './copy/invite-landing';
 export { INVITE_LANDING, inviteLandingWords } from './copy/invite-landing';
 export * from './copy/invoice-document';
 export * from './copy/job-tray';
-export type { JoinRequestAsker } from './copy/join-request';
-export { joinRequestNotice } from './copy/join-request';
+export { type JoinRequestAsker, joinRequestNotice } from './copy/join-request';
 export * from './copy/kanban';
 export * from './copy/list-top';
 export { madeWithLine } from './copy/made-with';

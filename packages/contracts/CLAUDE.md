@@ -15,6 +15,8 @@
 src/<area>.ts or src/<area>/  one router per feature area (a folder when the area has
                               several), mounted in src/index.ts — or an area's shared schemas
                               when it has no routes (locale.ts, session.ts)
+src/studio/index.ts         everything the design studio gives the others, in one list; the
+                              index passes it on
 src/common.ts               shared sets and schemas
 src/error.ts                the canonical error envelope
 src/workflows/              Temporal workflow message schemas — the ./workflows subpath

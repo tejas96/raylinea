@@ -86,7 +86,7 @@
   background: var(--warning-bg);
 }
 
-.hg-approval-body > .hg-approval-statement {
+.hg-side-body > .hg-approval-statement {
   font-family: var(--font-display);
   font-size: var(--fs-body);
   color: var(--warning-text);

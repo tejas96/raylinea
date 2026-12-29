@@ -6,11 +6,10 @@ import {
   type PaymentReceiptStepResult,
   paymentReceiptWorkflow,
 } from '@raylinea/contracts/workflows';
-import { packLabel, type UiLanguage } from '@raylinea/domain';
+import { companyAddress, packLabel, type UiLanguage } from '@raylinea/domain';
 import { receiptNumberOf } from '@raylinea/domain/server';
 import { createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
-import { companyAddress } from '../../common/company-address';
 import { fileNames } from '../../common/file-names';
 import { TemporalGateway } from '../../common/temporal/temporal.gateway';
 import { FileDocumentService, pdfBytesOf } from '../file/file.public';

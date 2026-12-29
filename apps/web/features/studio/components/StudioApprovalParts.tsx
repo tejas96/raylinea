@@ -9,7 +9,7 @@ import { radioWalk } from '../hooks/radio-walk';
 import { useFilesLeave } from '../hooks/use-phone-files';
 import { useSignedPaperSave } from '../hooks/use-signed-paper-save';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
-import { StudioResultTabs } from './StudioResultTabs';
+import { ResultTabsHead } from './StudioResultTabs';
 
 export const SIGN_GLYPH: Readonly<Record<DesignSignKind, ShellGlyphName>> = {
   steel: 'hammer',
@@ -27,17 +27,17 @@ export function ApprovalHead({
   onBack?: (() => void) | null;
 }) {
   const { words } = said;
+  if (title === null) {
+    return <ResultTabsHead at="approval" title={words.approval.tab} {...{ words, result }} />;
+  }
   return (
-    <div className="hg-panels-head hg-approval-head">
+    <div className="hg-panels-head hg-side-head">
       {onBack === null ? null : (
         <IconButton label={words.approval.toList} variant="ghost" onClick={onBack}>
           <ShellGlyph name="chevron-left" size="md" />
         </IconButton>
       )}
-      <h2 tabIndex={-1} className={title === null ? 'hg-spoken-only' : undefined}>
-        {title ?? words.approval.tab}
-      </h2>
-      {title === null ? <StudioResultTabs at="approval" {...{ words, result }} /> : null}
+      <h2 tabIndex={-1}>{title}</h2>
       <IconButton label={words.closeCard} variant="ghost" onClick={result.moves.closeBom}>
         <ShellGlyph name="close" size="md" />
       </IconButton>

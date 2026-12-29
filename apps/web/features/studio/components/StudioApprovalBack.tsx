@@ -62,7 +62,7 @@ export function ApprovalBack({ facts }: { facts: KnownFacts }) {
   };
   return (
     <>
-      <div ref={written} className="hg-approval-body">
+      <div ref={written} className="hg-side-body">
         <Textarea
           label={back.must}
           value={note}

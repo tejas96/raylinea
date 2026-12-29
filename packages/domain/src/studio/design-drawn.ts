@@ -69,20 +69,22 @@ function drawnRoof(document: StudioDocument, stored: Roof, facts: RoofFacts) {
 }
 
 /** The one picture a design's places are read on, whichever is on the screen: the straight-down one, once opened. */
-function placeRead(document: StudioDocument): PicturePlace {
+export function placeRead(document: StudioDocument): PicturePlace {
   const shown = placesShownOf(document);
   const opened = (place: PicturePlace) =>
     place === shown || document.shiftBy?.[place] !== undefined;
   return READ_FIRST.find(opened) ?? shown;
 }
 
-/**
- * The design as it is built, each thing at its place on one picture: the same whichever is on the screen, and
- * the same again after an undo.
- */
-export function drawnOf(document: StudioDocument, facts: RoofFacts): DrawnDesign {
+/** The design with each thing at its place on that picture: the same whichever is on the screen. */
+export function documentRead(document: StudioDocument, facts: RoofFacts): StudioDocument {
   const place = placeRead(document);
-  const placed = objectsAtPlaces(document, documentOn(document, place), facts, place);
+  return objectsAtPlaces(document, documentOn(document, place), facts, place);
+}
+
+/** The design as it is built, each thing at its place on one picture: the same again after an undo. */
+export function drawnOf(document: StudioDocument, facts: RoofFacts): DrawnDesign {
+  const placed = documentRead(document, facts);
   const kept = Object.entries(placed).filter(
     ([part, value]) => PART_OF_DESIGN[part as keyof StudioDocument] && value !== undefined,
   );

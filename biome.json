@@ -617,6 +617,7 @@
         "!**/packages/ui/src/components/SolarSky/SolarSky.native.tsx",
         "!**/packages/ui/src/components/SolarSky/SkyMotion.native.tsx",
         "!**/packages/ui/src/components/SolarSky/SkyClouds.native.tsx",
+        "!**/packages/ui/src/components/DesignDrawing/DesignDrawing.tsx",
         "!**/packages/ui/src/components/ProgressRing/ProgressRing.native.tsx",
         "!**/packages/ui/src/components/ProposalBlocks/PaybackCurve.tsx",
         "!**/packages/ui/src/components/ProposalBlocks/PaybackCurve.native.tsx",

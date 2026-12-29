@@ -1,4 +1,4 @@
-import type { DesignSigns } from '@raylinea/contracts';
+import type { DesignSigns, PaperSign } from '@raylinea/contracts';
 import {
   DESIGN_SIGN_KINDS,
   type DesignSignKind,
@@ -7,7 +7,7 @@ import {
   SIGN_OFF_STATES,
   type StudioDocument,
 } from '@raylinea/domain';
-import type { SignShown, SignState, SignsKnown, SignsSaid } from './approval-view';
+import type { ApprovalScreen, SignShown, SignState, SignsKnown, SignsSaid } from './approval-view';
 
 /** What the server's answer about the two signs says of the design on the screen. */
 
@@ -49,8 +49,30 @@ const ofDesign = ({ signs }: Pick<SignsKnown, 'signs'>): readonly SignShown[] =>
   DESIGN_SIGN_KINDS.map((kind) => signs[kind]).filter(({ empty }) => !empty);
 
 /** Whether a paper of the design names somebody who signed, also for an older version. */
-export const namesSigner = ({ signs }: SignsKnown): boolean =>
+const namesSigner = ({ signs }: SignsKnown): boolean =>
   Object.values(signs).some(({ state }) => state === 'approved' || state === 'outdated');
+
+/** Who signed the design as it stands. */
+function signerOf({ state, line }: SignShown): PaperSign | null {
+  if (state !== 'approved' || !line?.signer) return null;
+  const { name, qualification, licence, day } = line.signer;
+  return { ...{ name, qualification, licence, day }, version: line.version, counts: true };
+}
+
+/** What the papers and the drawings say of the signs; `sure`: they are known for the design as it stands now. */
+export const signedNowOf = (
+  known: SignsKnown | null,
+  sure: boolean,
+): Pick<ApprovalScreen, 'names' | 'signed'> =>
+  known === null || !sure
+    ? { names: null, signed: null }
+    : {
+        names: namesSigner(known),
+        signed: {
+          steel: signerOf(known.signs.steel),
+          electric: signerOf(known.signs.electric),
+        },
+      };
 
 /** A person still has to sign it. */
 export const wantsSign = ({ state, empty }: SignShown): boolean =>

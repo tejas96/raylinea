@@ -1,5 +1,6 @@
 import {
   basisPointsToPercent,
+  companyAddress,
   type FormatPack,
   formatDate,
   formatMinorUnits,
@@ -15,7 +16,6 @@ import {
   TIER_LABEL,
   type Translator,
 } from '@raylinea/i18n';
-import { companyAddress } from '../../../common/company-address';
 import type {
   CreditNoteFacts,
   DocumentLine,

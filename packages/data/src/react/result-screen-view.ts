@@ -4,6 +4,7 @@ import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-vi
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import type { DesignProposalScreen } from './design-proposal-view';
+import type { DrawingsScreen } from './drawings-view';
 import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
 import type { ResultNote } from './result-note-view';
@@ -11,7 +12,7 @@ import type { SideSaving } from './studio-save-queue';
 
 /**
  * The Result step as the studio shows it: how big the design is, what it gives in a year, what the customer
- * sees of it, the BOM, the energy of a year, and the two signs. It counts what the steps before made; what a
+ * sees of it, the BOM, the energy of a year, the drawings, and the two signs. It counts what the steps before made; what a
  * person changes of the BOM and of the losses is saved with the design.
  */
 
@@ -75,6 +76,8 @@ export interface ResultScreen {
   readonly energyPaper: EnergyPaperScreen;
   /** One of the two covers the house: nothing on it is framed, and its room stays as it was. */
   readonly covers: boolean;
+  /** The drawings, and their window beside the house. */
+  readonly drawings: DrawingsScreen;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
   /** The proposal made from the design. */
@@ -82,7 +85,7 @@ export interface ResultScreen {
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
   readonly bomActs: BomActs;
-  /** What stands open holds the foot: the BOM, the year's energy, the signs, the customer's look, or a proposal's ask. */
+  /** What stands open holds the foot: the BOM, the year's energy, the drawings, the signs, the customer's look, or a proposal's ask. */
   readonly footOpen: boolean;
   /** A rate, or what new designs start with, is not saved yet; or it waits for its card to close. */
   readonly unsent: boolean;

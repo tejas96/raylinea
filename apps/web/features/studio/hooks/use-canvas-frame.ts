@@ -245,14 +245,20 @@ function cardAt(
 ): string | null {
   const { stands } = result.customer;
   if (stands !== null) return holder === 'panels' ? `customer:${stands}` : REST;
-  // A phone's window of the signs steps back for a line's place: its room is the one it takes now.
-  if (step === 'result') return result.approval.shown === null ? REST : null;
+  if (step === 'result') return resultCardAt(result);
   if (step === 'structure') return steelCardAt(steel, holder);
   if (step === 'wiring') return holder === 'panels' ? wiringCardAt(wiring.foot) : REST;
   if (step !== 'panels') return null;
   if (holder === 'bar') return road.view.open === 'closed' ? REST : null;
   return holder === 'panels' ? panelsCardAt(panels) : null;
 }
+
+/**
+ * A phone's window of the signs steps back for a line's place, and the one of the drawings grows as they come: the
+ * room of either is the one it takes now.
+ */
+const resultCardAt = ({ approval, drawings }: StudioScreen['result']): string | null =>
+  approval.shown === null && drawings.shown === null ? REST : null;
 
 /** The card of the Panels step, one with pages of its own, or one line about the roof. */
 function panelsCardAt(panels: StudioScreen['panels']): string | null {

@@ -63,7 +63,8 @@ export const shiftsAfterSteps = (
 ): GroundShifts =>
   shiftsBy(shiftBy, (place, shift) => (shift === undefined ? shift : minus(shift, stepOf(place))));
 
-function placeMoved(place: WirePlace, { roof, ground }: WiringMoves): WirePlace {
+/** Where one thing of the wiring stands once its roof, or the ground, has moved. */
+export function placeMoved(place: WirePlace, { roof, ground }: WiringMoves): WirePlace {
   if (place.on === 'ground') {
     if (ground === undefined) return place;
     const { shiftBy: _was, ...rest } = place;

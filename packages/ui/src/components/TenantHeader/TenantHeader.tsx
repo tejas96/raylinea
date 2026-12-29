@@ -1,8 +1,9 @@
+import { companyLetters } from '@raylinea/domain';
 import type { CSSProperties, JSX } from 'react';
 import { createElement, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
 import type { TenantHeaderProps, TenantMarkProps } from './TenantHeader.types';
-import { isLogoUrl, tenantInitials } from './tenant-initials';
+import { isLogoUrl } from './tenant-logo';
 
 /** Per-instance sizes ride into TenantHeader.css as custom properties. */
 type CssVars = CSSProperties & Record<`--${string}`, string>;
@@ -38,13 +39,13 @@ function Monogram({ name, showName }: { name: string; showName: boolean }) {
   if (showName) {
     return (
       <span className="hg-tenant-mark-monogram" aria-hidden="true">
-        {tenantInitials(name)}
+        {companyLetters(name)}
       </span>
     );
   }
   return (
     <span className="hg-tenant-mark-monogram" role="img" aria-label={name}>
-      {tenantInitials(name)}
+      {companyLetters(name)}
     </span>
   );
 }

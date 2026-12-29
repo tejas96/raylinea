@@ -1,3 +1,4 @@
+import { companyLetters } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { useState } from 'react';
 import type { ImageLoadEventData, NativeSyntheticEvent, StyleProp, ViewStyle } from 'react-native';
@@ -6,7 +7,7 @@ import { Text } from '../../primitives/Text/Text.native';
 import { TONE } from '../../primitives/Tone/tone.native';
 import { useTenantScope } from '../CustomerSurface/tenant-scope';
 import type { TenantHeaderProps, TenantMarkProps } from './TenantHeader.types';
-import { isLogoUrl, tenantInitials } from './tenant-initials';
+import { isLogoUrl } from './tenant-logo';
 
 interface NativeTenantMarkProps extends TenantMarkProps {
   style?: StyleProp<ViewStyle>;
@@ -91,7 +92,7 @@ function Monogram({ name, size, radius, showName }: MonogramProps) {
           color: scope?.['--tenant-mark-on'] ?? TONE.neutral.ink,
         }}
       >
-        {tenantInitials(name)}
+        {companyLetters(name)}
       </Text>
     </View>
   );

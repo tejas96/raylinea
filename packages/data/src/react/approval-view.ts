@@ -1,4 +1,4 @@
-import type { DesignSignLine, MemberRef, SignAsk, SignPoint } from '@raylinea/contracts';
+import type { DesignSignLine, MemberRef, PaperSign, SignAsk, SignPoint } from '@raylinea/contracts';
 import type {
   DesignSignKind,
   DesignSignRefusal,
@@ -249,6 +249,10 @@ export interface ApprovalScreen {
   readonly said: SignsSaid | null;
   /** A paper made now names somebody who signed; `null` while that is not known. */
   readonly names: boolean | null;
+  /** Who gave each sign to the design as it stands now; `null` while that is not known. */
+  readonly signed: Readonly<Record<DesignSignKind, PaperSign | null>> | null;
+  /** Why they are not: still read, or not to be read, with the way to try again. */
+  readonly unread: SignsUnread | null;
   /** The sign is this reader's to give: the first screen's main button leads there. */
   readonly calls: boolean;
   /** `null`: the window is closed. */

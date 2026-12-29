@@ -5,6 +5,7 @@ import type {
   BusinessProfileWrite,
   CollectionsSettings,
   CollectionsSettingsWrite,
+  EffectiveSettings,
   ProposalTemplateRead,
   ProposalTemplateSave,
   TaxRegistrations,
@@ -21,8 +22,16 @@ import type { ApiClient } from '../client/client';
 import { createCreationKeys } from '../client/creation-key';
 import { bodyAt, normalizeClientError, toApiError } from '../errors/errors';
 
-/** A company's settings. The api answers only a person who manages them. */
+/** Who the company is, as the head of its papers says it. */
+export type CompanyOnPaper = Pick<
+  EffectiveSettings['companyIdentity']['value'],
+  'companyName' | 'address' | 'city' | 'postalCode' | 'logoFileId'
+>;
+
+/** A company's settings. But for `onPaper`, the api answers only a person who manages them. */
 export interface SettingsRepository {
+  /** Every member reads it. */
+  onPaper(signal?: AbortSignal): Promise<CompanyOnPaper>;
   businessProfile(signal?: AbortSignal): Promise<BusinessProfileRead>;
   /** Replaces the profile whole: send what was read, changed where the person answered. */
   saveBusinessProfile(profile: BusinessProfileWrite): Promise<BusinessProfileRead>;
@@ -72,6 +81,17 @@ export function createSettingsRepository(api: ApiClient): SettingsRepository {
     'make-default': api.tenantSettings.makeDefaultTrancheTemplate,
   } satisfies Record<TrancheTemplateAct, unknown>;
   return {
+    async onPaper(signal) {
+      try {
+        const res = await api.tenantSettings.effective({ fetchOptions: { signal } });
+        if (res.status !== 200) throw toApiError(res);
+        const { companyName, address, city, postalCode, logoFileId } =
+          res.body.companyIdentity.value;
+        return { companyName, address, city, postalCode, logoFileId };
+      } catch (error) {
+        throw normalizeClientError(error);
+      }
+    },
     async businessProfile(signal) {
       try {
         const res = await api.tenantSettings.businessProfile({ fetchOptions: { signal } });

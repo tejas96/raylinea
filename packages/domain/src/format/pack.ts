@@ -2,6 +2,7 @@ import { IN_MARKET, type MarketCode } from '../market/code';
 import type { AdministrativeArea } from './areas';
 import { IN_AREAS } from './areas-in';
 import { type ChecklistRow, IN_DOCUMENT_CHECKLIST } from './checklist';
+import { type DrawingMarketFacts, IN_DRAWING_FACTS } from './drawing-facts';
 import { ENERGY_FACTS_DEFAULT, type EnergyMarketFacts } from './energy-facts';
 import type { CalendarDate } from './holidays';
 import { IN_INSTALL_STEPS, type InstallStepRow } from './install-steps';
@@ -160,6 +161,8 @@ export interface FormatPack {
   readonly wiring: WiringMarketFacts;
   /** What a design's year starts from where nothing drawn says more: dust, downtime, cables. */
   readonly energy: EnergyMarketFacts;
+  /** What the market writes on a design's drawings. */
+  readonly drawings: DrawingMarketFacts;
 }
 
 /**
@@ -223,4 +226,5 @@ export const IN_FORMATS: FormatPack = {
   steel: IN_STEEL_FACTS,
   wiring: IN_WIRING_FACTS,
   energy: ENERGY_FACTS_DEFAULT,
+  drawings: IN_DRAWING_FACTS,
 };

@@ -155,31 +155,7 @@ export * from './proposals/vocabulary';
 // Global search: leads, customers, people and catalog items in one read.
 export * from './search';
 export * from './session';
-export * from './studio/bom-paper';
-export * from './studio/bom-rates';
-export * from './studio/design';
-export * from './studio/design-sign';
-export * from './studio/design-version';
-export * from './studio/document';
-export * from './studio/energy-paper';
-export * from './studio/energy-start';
-export * from './studio/house-sun';
-export * from './studio/objects';
-export { studioPanelsSchema } from './studio/panels';
-export * from './studio/paper';
-export * from './studio/picture';
-export * from './studio/places';
-export * from './studio/site';
-export * from './studio/site-data';
-export * from './studio/site-map-bridge';
-export * from './studio/sky-ground';
-export * from './studio/steel-cost';
-export * from './studio/steel-frames';
-export * from './studio/studio';
-export * from './studio/sun-yield';
-export * from './studio/vocabulary';
-export * from './studio/weather';
-export * from './studio/web-view-bridge';
+export * from './studio';
 // The tenant: signup, the tenant facts, the roster, the request-to-join steer.
 export * from './tenant';
 // Tenant settings: every setting's one home, and the resolved read.

@@ -1,7 +1,12 @@
-/** The Result step on the index: the shape of a BOM, what a person changed of it, and its papers. */
+/**
+ * The Result step on the index: the shape of a BOM, what a person changed of it, its papers, and the shapes of the
+ * drawings with their words. What makes the drawings is the kernel's.
+ */
 
 export * from './bom';
 export * from './design-paper';
+export * from './drawing-marks';
+export type * from './drawing-words';
 export * from './hand-bom';
 export * from './hand-energy';
 export * from './shown-bom';

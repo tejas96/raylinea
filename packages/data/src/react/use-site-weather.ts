@@ -12,7 +12,7 @@ import { useTenantId } from './use-tenant-id';
 /**
  * The weather at the design's site, asked as the Panels or the Structure step is taken in
  * hand: neither step waits for it. While the server says it is still asking outside sources, the page asks
- * again after these many milliseconds, the last one again and again, and stops after `ASKING_FOR_MS`
+ * again after these many milliseconds while a step wants it, the last one again and again, and stops after `ASKING_FOR_MS`
  * with what it has: each fact still missing then reads as not known. An ask again that fails meanwhile
  * keeps every fact already read, and is said as failed, with *Try again*, never as not known. An ask
  * out again — *Try again*, or the next ask while the server is still asking — reads as asking at once.
@@ -74,13 +74,13 @@ export function useSiteWeather(
   const askFailed = value?.asking === true && lastAsk === 'failed';
   // Each ask arms the next, so the count keys the timer: past the third ask the wait stays the same.
   useEffect(() => {
-    if (!stillAsking) return;
+    if (!wanted || !stillAsking) return;
     const timer = setTimeout(() => {
       setAsks((done) => done + 1);
       void refetch();
     }, waitOf(asks));
     return () => clearTimeout(timer);
-  }, [stillAsking, asks, refetch, setAsks]);
+  }, [wanted, stillAsking, asks, refetch, setAsks]);
   const again = useCallback(() => {
     setAsks(() => 0);
     void refetch();

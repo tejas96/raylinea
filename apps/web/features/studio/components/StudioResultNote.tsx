@@ -1,4 +1,5 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import type { ResultNote, ResultScreen } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
@@ -50,6 +51,30 @@ export function ResultFirstNote({ note, words, units, moves }: NoteFacts) {
         {said}
         <ShellGlyph name="chevron-right" size="sm" tone="current" />
       </Pressable>
+    </span>
+  );
+}
+
+/** What of the design could not be read, in one line over what is made of it. */
+export function ResultUnreadNote({
+  said,
+  again,
+  onAgain,
+}: {
+  said: TranslatedText;
+  /** `null`: nothing to press. */
+  again: TranslatedText | null;
+  onAgain: () => void;
+}) {
+  return (
+    <span className="hg-result-note" data-tone="warning" role="status">
+      <ShellGlyph name="alert-triangle" size="md" tone="current" />
+      <span className="hg-result-note-said">{said}</span>
+      {again === null ? null : (
+        <Button variant="ghost" size="md" onClick={onAgain}>
+          {again}
+        </Button>
+      )}
     </span>
   );
 }

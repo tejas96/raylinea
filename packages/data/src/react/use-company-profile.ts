@@ -183,6 +183,8 @@ export function useCompanyProfile(
       queryClient.setQueryData(profileKey, saved);
       // Branding reads the same logo: its page asks again rather than show the old one.
       void queryClient.invalidateQueries({ queryKey: queryKeys.settings.branding(tenantId) });
+      // The drawings of a design stand open with the name, the address and the logo of before.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.settings.onPaper(tenantId) });
       // The shell's company, which the home and *You're ready* name, takes the saved name at once.
       queryClient.setQueryData<Tenant>(queryKeys.shell.tenant(tenantId), (held) =>
         held === undefined ? held : { ...held, companyName: saved.companyName },

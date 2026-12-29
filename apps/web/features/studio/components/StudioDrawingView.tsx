@@ -1,0 +1,77 @@
+'use client';
+import { type DrawnSheet, PAPER_LANGUAGE } from '@raylinea/domain';
+import type { StudioCanvasWords } from '@raylinea/i18n';
+import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
+import { DesignDrawing } from '@raylinea/ui/print';
+import { useSheetZoom } from '../hooks/use-sheet-zoom';
+import { StudioFullView } from './StudioFullView';
+import { StudioZoomPill } from './StudioZoomPill';
+
+/** One sheet of the drawings over the whole screen: brought near by hand, and the next one a press away. */
+export function StudioDrawingView({
+  sheet,
+  nth,
+  count,
+  logoUrl,
+  words,
+  toSheet,
+  onClose,
+}: {
+  sheet: DrawnSheet;
+  /** Its place in the set, from 0. */
+  nth: number;
+  count: number;
+  logoUrl: string | null;
+  words: StudioCanvasWords;
+  toSheet: (nth: number) => void;
+  onClose: () => void;
+}) {
+  const near = useSheetZoom();
+  const { drawings } = words;
+  const title = `${sheet.code} ${sheet.title}${sheet.part === null ? '' : `, ${sheet.part}`}`;
+  // The last sheet leads to the first: neither button is ever dead.
+  const turn = (by: 1 | -1) => toSheet((nth + by + count) % count);
+  const keys: Readonly<Record<string, () => void>> = {
+    '+': () => near.zoom('in'),
+    '=': () => near.zoom('in'),
+    '-': () => near.zoom('out'),
+    ArrowLeft: () => turn(-1),
+    ArrowRight: () => turn(1),
+  };
+  return (
+    <StudioFullView
+      className="hg-drawing-view"
+      title={drawings.tab}
+      onClose={onClose}
+      onKey={(key) => {
+        if (!near.move(key)) keys[key]?.();
+      }}
+    >
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: with a keyboard alone the sheet is moved from here */}
+      <section ref={near.room} className="hg-drawing-room" aria-label={title} tabIndex={0}>
+        <div ref={near.sheet} className="hg-drawing-near" lang={PAPER_LANGUAGE}>
+          <DesignDrawing key={nth} {...{ sheet, logoUrl }} label={null} />
+        </div>
+        {near.ends.farthest ? <p className="hg-drawing-hint">{drawings.howToZoom}</p> : null}
+        <StudioZoomPill
+          ends={near.ends}
+          words={words}
+          onZoomIn={() => near.zoom('in')}
+          onZoomOut={() => near.zoom('out')}
+        />
+      </section>
+      <div className="hg-drawing-acts">
+        <IconButton label={drawings.previous} onClick={() => turn(-1)}>
+          <ShellGlyph name="chevron-left" size="md" />
+        </IconButton>
+        <p role="status">{drawings.nth(nth + 1, count)}</p>
+        <IconButton label={drawings.next} onClick={() => turn(1)}>
+          <ShellGlyph name="chevron-right" size="md" />
+        </IconButton>
+        <Button variant="secondary" size="md" onClick={onClose}>
+          {words.closeCard}
+        </Button>
+      </div>
+    </StudioFullView>
+  );
+}

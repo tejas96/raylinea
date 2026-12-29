@@ -68,7 +68,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
   const sign = known.signs[shown.kind];
   if (sign.empty) {
     return (
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <Empty kind={shown.kind} facts={facts} />
       </div>
     );
@@ -76,7 +76,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
   if (sign.state !== 'outdated') {
     return (
       <>
-        <div className="hg-approval-body">
+        <div className="hg-side-body">
           <SignedCard {...{ sign, facts }} />
         </div>
         <PrintFoot count={1} facts={facts} />
@@ -85,7 +85,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
   }
   return (
     <>
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <OldSign {...{ sign, facts }} />
       </div>
       <ApprovalFoot facts={facts} hint={null}>
@@ -144,7 +144,7 @@ export function ApprovalStands({ facts }: { facts: KnownFacts }) {
   if (known.allGiven) {
     return (
       <>
-        <div className="hg-approval-body">
+        <div className="hg-side-body">
           <BothSigns facts={facts} />
         </div>
         <PrintFoot count={own.length} facts={facts} />
@@ -154,7 +154,7 @@ export function ApprovalStands({ facts }: { facts: KnownFacts }) {
   if (shown.maySign) return <Mine facts={facts} />;
   if (own.length === 0) {
     return (
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <BothSigns facts={facts} />
       </div>
     );

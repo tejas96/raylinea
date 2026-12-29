@@ -1,5 +1,5 @@
 'use client';
-import type { ApprovalShown, ResultScreen } from '@raylinea/data/react';
+import type { ApprovalShown } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button } from '@raylinea/ui';
@@ -127,7 +127,7 @@ export function StudioApproval({
   phone,
   footRef,
 }: {
-  result: Pick<ResultScreen, 'moves' | 'approval'>;
+  result: ApprovalFacts['result'];
   shown: ApprovalShown;
   words: StudioCanvasWords;
   units: MeasurementSystem;
@@ -142,17 +142,17 @@ export function StudioApproval({
   return (
     <section
       ref={footRef}
-      className="hg-studio-glass hg-panels-card hg-approval"
+      className="hg-studio-glass hg-panels-card hg-side hg-approval"
       data-part="approval"
       data-page={aside ? 'aside' : page}
       aria-label={words.approval.tab}
     >
       {aside ? <Aside facts={facts} /> : null}
-      <div ref={holder} className="hg-approval-page" hidden={aside}>
+      <div ref={holder} className="hg-side-page" hidden={aside}>
         {known === null ? (
           <>
             <ApprovalHead facts={facts} />
-            <div className="hg-approval-body">
+            <div className="hg-side-body">
               <NotRead facts={facts} />
             </div>
           </>

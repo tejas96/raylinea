@@ -1,0 +1,123 @@
+/* A window of the Result step beside the house on a laptop, so what it is about stays in sight; a sheet at a phone's
+   foot: the drawings, and the two signs. */
+.hg-studio-glass.hg-panels-card.hg-side {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  /* biome-ignore lint/plugin/raw-white-css: small words and fields are read on it: solid */
+  background: var(--surface);
+}
+
+.hg-side-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-block-size: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.hg-side-page[hidden] {
+  display: none;
+}
+
+.hg-side-head {
+  flex: none;
+  justify-content: space-between;
+}
+
+.hg-side-head > h2:not(.hg-spoken-only) {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.hg-studio .hg-side-head .hg-icon-button {
+  inline-size: var(--touch-min);
+  block-size: var(--touch-min);
+}
+
+/* The window's own parts, in place of its title. */
+.hg-result-tabs {
+  flex: 1;
+  min-inline-size: 0;
+  max-inline-size: calc(var(--sp-24) * 4);
+}
+
+/* Only what stands between the head and the foot scrolls. */
+.hg-side-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-block-size: 0;
+  /* The room of a focus ring at its edge. */
+  margin-inline: calc(-1 * var(--sp-1));
+  padding: var(--sp-1);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.hg-side-body > * {
+  flex: none;
+}
+
+.hg-side-body > :is(p, h3) {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-side-body > h3 {
+  font-weight: var(--fw-medium);
+}
+
+.hg-studio .hg-side .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: auto;
+  min-block-size: var(--touch-min);
+}
+
+/* ── the house beside it ──────────────────────────────────────────────────────────────────── */
+
+@media (width >= 968px) {
+  .hg-panels-card.hg-side {
+    --hg-room: end;
+
+    align-self: stretch;
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 27));
+    margin-inline-end: calc(var(--studio-tool) + var(--studio-gap));
+  }
+}
+
+@media (width < 968px) {
+  .hg-panels-card.hg-side {
+    inline-size: 100%;
+    max-block-size: min(100%, max(66dvh, min(40ch, 80dvh)));
+  }
+
+  .hg-result-tabs {
+    max-inline-size: none;
+  }
+}
+
+/* A phone on its side: beside the house. */
+@media (width < 968px) and (orientation: landscape) {
+  .hg-panels-card.hg-side {
+    --hg-room: end;
+
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 24));
+    max-block-size: 100%;
+  }
+}

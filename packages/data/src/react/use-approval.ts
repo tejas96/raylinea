@@ -27,7 +27,7 @@ import type {
   SignsUnread,
 } from './approval-view';
 import { useSameData, useSameFields } from './same-data';
-import { firstSignOf, namesSigner, signsKnownOf, signsSaidOf, wantsSign } from './signs-known';
+import { firstSignOf, signedNowOf, signsKnownOf, signsSaidOf, wantsSign } from './signs-known';
 import { useStableMoves } from './stable-moves';
 import type { EngineerScreen } from './steel-follow-view';
 import type { StepRead } from './step-read';
@@ -118,9 +118,6 @@ const isBare = ({ signs }: SignsKnown): boolean =>
 /** What is known of the signs is of the design as it stands now. */
 const isSure = (now: unknown, known: SignsKnown | null): boolean =>
   now !== null || (known !== null && isBare(known));
-
-const namesNow = (known: SignsKnown | null, sure: boolean): boolean | null =>
-  sure && known !== null ? namesSigner(known) : null;
 
 /**
  * The two signs of the design in the Result step: what an engineer checks, the sign, a design sent back, and the
@@ -266,6 +263,7 @@ export function useApproval(
     [engineer, document, moves],
   );
   const saidNow = useSameData(reads ? said : null);
+  const signedNow = useSameData(signedNowOf(known, sure));
   const { sending } = sends;
   const state = known?.signs[kind];
   const page = pageOf(open?.page ?? 'stands', maySign, state);
@@ -284,7 +282,7 @@ export function useApproval(
   });
   const screen = useSameFields<ApprovalScreen>({
     ...{ said: saidNow, calls, shown: open === null ? null : shown },
-    names: namesNow(known, sure),
+    ...{ ...signedNow, unread },
     ...{ place, pin, moves },
   });
   /** One step back inside the window; `false` where the window itself is what closes. */

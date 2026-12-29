@@ -166,7 +166,7 @@ export function StudioBomWindow({
   footRef,
 }: {
   list: BomShown;
-  result: Pick<ResultScreen, 'moves' | 'approval'>;
+  result: Pick<ResultScreen, 'moves' | 'drawings' | 'approval'>;
   acts: BomActs;
   tools: FootUndo | null;
   words: StudioCanvasWords;

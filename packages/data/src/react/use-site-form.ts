@@ -36,7 +36,7 @@ const formOf = (detail: DesignDetail): SiteForm =>
   siteFormOf(siteOf(detail.site), mountOf(detail.design.mount), detail.subject.customerName);
 
 /** The site as domain reads it: a supply phase this build does not know is no phase given. */
-function siteOf(site: DesignDetail['site']): StudioSite {
+export function siteOf(site: DesignDetail['site']): StudioSite {
   return {
     ...site,
     supplyPhase: SUPPLY_PHASES.find((phase) => phase === site.supplyPhase) ?? null,
@@ -44,7 +44,7 @@ function siteOf(site: DesignDetail['site']): StudioSite {
 }
 
 /** Where the panels go; a kind a newer server learned opens as a roof, the first of the two. */
-function mountOf(mount: string): DesignMount {
+export function mountOf(mount: string): DesignMount {
   return DESIGN_MOUNTS.find((known) => known === mount) ?? 'roof';
 }
 
