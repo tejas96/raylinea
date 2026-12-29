@@ -239,7 +239,7 @@ export function useStudioResult(
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
     ...{ saving: input.saving, queue: input.queue, latest: input.latest, rates: rates.queue },
-    ...{ now: countedOn, readAgain: input.readAgain },
+    ...{ now: countedOn, readAgain: input.readAgain, house: input.customer.house },
   });
   const footOpen =
     stands !== null || list !== null || approval.screen.shown !== null || proposal.asks !== null;

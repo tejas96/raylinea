@@ -194,7 +194,7 @@ export const studioContract = c.router({
     pathParams: designParamsSchema,
     query: skyPictureQuerySchema,
     summary:
-      'The sky picture of the design’s site, fetched now and never stored — or why there is none; `view=straight_down` asks for Google’s straight-down picture from the site’s height data',
+      'The sky picture of the design’s site, fetched now and never stored — or why there is none; `view=straight_down` asks for Google’s straight-down picture, from the site’s height data that is kept for 30 days',
     responses: { 200: skyPictureSchema, 401: unauthenticatedEnvelope, 404: notFound },
   },
   skyGround: {

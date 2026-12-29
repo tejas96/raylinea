@@ -13,6 +13,8 @@ import {
   usagePeriodKey,
 } from '@raylinea/domain';
 import { EntitlementBlockedException } from '../../common/errors/entitlement-blocked';
+import { billingRefusal } from './billing-state.guard';
+import { BillingStateRepository } from './billing-state.repository';
 import { EntitlementService } from './entitlement.service';
 import { UsageAdminRepository } from './usage.admin.repository';
 import {
@@ -37,6 +39,7 @@ export class UsageService {
     @Inject(UsageRepository) private readonly scoped: UsageRepository,
     @Inject(UsageAdminRepository) private readonly admin: UsageAdminRepository,
     @Inject(EntitlementService) private readonly entitlements: EntitlementService,
+    @Inject(BillingStateRepository) private readonly states: BillingStateRepository,
   ) {}
 
   /** The `usageRecord` step: writes the row once; a repeat of the same event writes nothing. */
@@ -133,16 +136,30 @@ export class UsageService {
    * refuses nothing — a gate never invents a block.
    */
   async refuseUploadOverStorage(tenantId: string): Promise<void> {
-    const gauge = await this.scoped.latestGauge(tenantId);
-    if (gauge === null) return;
-    const limit = (await this.entitlements.limitsOf(tenantId))?.get('storage_gb')?.limit;
-    if (limit === undefined || !storageRefuses(gauge.gaugeBytes, limit)) return;
+    if (!(await this.isOverStorage(tenantId))) return;
     throw new EntitlementBlockedException({
       reason: 'cap',
       capability: 'new_file_upload',
       key: 'storage_gb',
       resetsAt: null,
     });
+  }
+
+  /**
+   * Whether a new file would be taken now: both gates of an upload, asked by who would store one unasked. A
+   * person who asked for none must not meet the refusal of it.
+   */
+  async takesUploads(tenantId: string, now: number): Promise<boolean> {
+    const clock = await this.states.clockOf(tenantId);
+    if (billingRefusal('new_file_upload', clock, now) !== null) return false;
+    return !(await this.isOverStorage(tenantId));
+  }
+
+  private async isOverStorage(tenantId: string): Promise<boolean> {
+    const gauge = await this.scoped.latestGauge(tenantId);
+    if (gauge === null) return false;
+    const limit = (await this.entitlements.limitsOf(tenantId))?.get('storage_gb')?.limit;
+    return limit !== undefined && storageRefuses(gauge.gaugeBytes, limit);
   }
 
   private async sumsOf<M extends LedgerMeter>(

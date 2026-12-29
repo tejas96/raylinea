@@ -91,6 +91,10 @@
   width: calc(100% / var(--hg-pp-fit));
   transform: scale(var(--hg-pp-fit));
 }
+/* The pictures of the house and the parts, which stand closer. */
+.hg-pp[data-page="system"]:not([data-band]) .hg-pp-body-fit {
+  gap: 22px;
+}
 /* The price page holds the most: the price, the plan, the EMI example and what is included. */
 .hg-pp[data-page="price"] .hg-pp-body-fit {
   gap: 24px;

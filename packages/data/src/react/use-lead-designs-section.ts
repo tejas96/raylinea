@@ -1,5 +1,5 @@
 'use client';
-import type { DesignWire, LeadDetail } from '@raylinea/contracts';
+import type { LeadDetail, ListedDesignWire } from '@raylinea/contracts';
 import { can, isClosedState, type Read } from '@raylinea/domain';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useRef, useState } from 'react';
@@ -23,7 +23,7 @@ export type LeadDesignActFailure = DesignActFailure;
 
 export interface LeadDesignsSection {
   /** The lead's designs, newest change first; read once the section is in view. */
-  readonly read: Read<readonly DesignWire[]>;
+  readonly read: Read<readonly ListedDesignWire[]>;
   /** The reader holds the design grant (`studio.create_edit_designs`). */
   readonly canDesign: boolean;
   /** Who is reading, so their own designs say "You"; `null` while nobody is signed in. */
@@ -116,7 +116,7 @@ export function useLeadDesignsSection(
    * make a second one.
    */
   const listFor = (count: number | null) => {
-    const held = queryClient.getQueryData<readonly DesignWire[]>(key);
+    const held = queryClient.getQueryData<readonly ListedDesignWire[]>(key);
     return held !== undefined && (count === null || held.length === count)
       ? Promise.resolve(held)
       : queryClient.fetchQuery({ queryKey: key, queryFn: designsOf, staleTime: 0 });

@@ -9,7 +9,7 @@ import { PICTURE_INK, ProposalPicture } from '../ProposalPicture/ProposalPicture
 import { useProvenanceWords } from '../Provenance/Provenance.words';
 import { TenantMark } from '../TenantHeader/TenantHeader.native';
 import { usePaperScope } from './PageSheet.native';
-import { coverFiguresOf } from './ProposalPages.logic';
+import { coverFiguresOf, coverPictureOf } from './ProposalPages.logic';
 import { PROPOSAL_PAGE_SIZE, type ProposalCoverProps } from './ProposalPages.types';
 
 const display = theme.type.families.display;
@@ -71,18 +71,12 @@ export function CoverPage({ snapshot, facts, words }: Omit<ProposalCoverProps, '
   const format = useFormat();
   const { company } = snapshot;
   const figures = coverFiguresOf({ snapshot, facts, words }, format);
-  const picture = snapshot.fields.company.coverPicture;
   const cover = words.cover;
   const scope = usePaperScope(company.brandColour ?? undefined, 'plain');
   const number = `${facts.number ?? cover.draft} · ${facts.dateText}`;
   return (
     <TenantScopeContext.Provider value={scope.tenant}>
-      <ProposalPicture
-        name={picture.kind === 'platform' ? picture.key : undefined}
-        src={picture.kind === 'own' ? facts.coverSrc : undefined}
-        shade="cover"
-        style={styles.page}
-      >
+      <ProposalPicture {...coverPictureOf({ snapshot, facts })} shade="cover" style={styles.page}>
         <View style={styles.inside}>
           <View style={styles.top}>
             <View style={styles.brand}>
@@ -137,6 +131,11 @@ export function CoverPage({ snapshot, facts, words }: Omit<ProposalCoverProps, '
             <Text variant="caption" style={styles.footWords}>
               {cover.preparedBy}
             </Text>
+            {facts.house?.onCover && facts.house.googleMap ? (
+              <Text variant="caption" style={styles.footWords}>
+                {words.house.imagery}
+              </Text>
+            ) : null}
             <Text variant="caption" style={styles.footWords}>
               {cover.validity}
             </Text>

@@ -85,6 +85,22 @@
   min-height: calc(var(--sp-20) * 3);
 }
 
+.hg-cust-hero-credit {
+  position: absolute;
+  inset-block-start: var(--sp-4);
+  inset-inline-end: var(--sp-5);
+}
+
+.hg-cust-hero-credit,
+.hg-cust-credit {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hg-cust-credit {
+  color: var(--text-secondary);
+}
+
 .hg-cust-hero-words {
   margin-block-start: auto;
   padding: 0 var(--sp-5);

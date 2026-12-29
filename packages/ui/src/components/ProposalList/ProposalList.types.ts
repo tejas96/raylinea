@@ -49,10 +49,8 @@ export interface ProposalListWords {
   readonly design: {
     /** Its spoken name — "Open the design for Anil Sharma". */
     readonly open: (row: ProposalEntryDesign) => TranslatedText;
-    /** Its size while it holds no panel. */
-    readonly noPanels: TranslatedText;
-    /** The cover's placeholder until the studio draws a model — "3D preview coming soon". */
-    readonly preview: TranslatedText;
+    /** "10 panels, 5.9 kWp"; `null` where the server does not say. */
+    readonly size: (row: ProposalEntryDesign) => TranslatedText | null;
     /** Its number and price cells — a dash: a design has neither yet. */
     readonly noFigure: TranslatedText;
     readonly status: (status: string) => TranslatedText;

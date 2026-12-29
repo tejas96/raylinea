@@ -14,7 +14,7 @@ export function useLeadDesignsPanel(section: LeadDesignsSection): LeadDesignsPan
   const moments = proposalMoments(t, { pack: format.pack, language: locale, now: Date.now() });
   return leadDesignsPanelOf(
     section,
-    leadDesignsWords(t, { ago: moments.ago, readerId: section.readerId }),
+    leadDesignsWords(t, { ago: moments.ago, number: format.number, readerId: section.readerId }),
     (failure) => leadDesignActFailure(t, failure),
   );
 }

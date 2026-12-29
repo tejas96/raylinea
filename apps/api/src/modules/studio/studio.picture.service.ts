@@ -62,7 +62,7 @@ const PART_TYPES: Readonly<Record<DesignPictureFileRole, readonly FileContentTyp
   lines: ['application/json'],
 };
 
-function fileRefused(why: string): ContractException {
+export function fileRefused(why: string): ContractException {
   return new ContractException(DESIGN_PICTURE_FILE_REFUSED, why, HttpStatus.UNPROCESSABLE_ENTITY);
 }
 
@@ -231,7 +231,7 @@ export class StudioPictureService implements OnModuleInit {
   }
 
   /** A confirmed file stored against this design; any other is refused, never looked into. */
-  private async designFile(tenantId: string, designId: string, fileId: string) {
+  async designFile(tenantId: string, designId: string, fileId: string) {
     const stored = await this.files.confirmed(tenantId, fileId, 'design').catch(() => null);
     if (stored === null || stored.subjectRef !== designId) {
       throw fileRefused('A file is not stored against this design, or not yet confirmed.');

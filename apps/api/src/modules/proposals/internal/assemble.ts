@@ -9,6 +9,7 @@ import {
   minorUnits,
   PROPOSAL_ENGINES,
   type PrintedDesign,
+  type PrintedHouse,
   type ProposalCompanyFacts,
   type ProposalDealFacts,
   type ProposalFieldSet,
@@ -51,7 +52,13 @@ export interface CompanyNow {
   readonly phoneE164: string | null;
 }
 
-export interface AssemblyInput extends Stands {
+/** What a document is drawn from: what the proposal holds, and the house of its design as it shows it. */
+export interface DocumentStands extends Stands {
+  /** `null`: there are no pictures of it. */
+  readonly house: PrintedHouse | null;
+}
+
+export interface AssemblyInput extends DocumentStands {
   /** What a person ticked of the design's BOM for the customer, as the document says it. */
   readonly extras: readonly string[];
   readonly deal: ProposalDealFacts;
@@ -88,6 +95,7 @@ export function assemble(input: AssemblyInput): LiveDocument {
   const printed: PrintedDesign | null = design && {
     version: design.version,
     extras: input.extras,
+    house: input.house,
   };
   const money = proposalMoney({
     scheme: pack,

@@ -34,7 +34,8 @@ function Chosen({ on }: { on: boolean }) {
 
 /**
  * *Look*: the cover picture every new proposal starts with — one of the platform's
- * four, or the company's own photo — and the brand, which is Branding's and only linked here.
+ * four, or the company's own photo; a design's house takes its place — and the brand, which is
+ * Branding's and only linked here.
  */
 export function DefaultsLook({
   view,

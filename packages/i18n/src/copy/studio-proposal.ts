@@ -18,6 +18,7 @@ const PLAIN = {
   none: /*i18n*/ { id: 'none' },
   typed: /*i18n*/ { id: 'You typed it, so it stays' },
   becomes: /*i18n*/ { id: 'becomes' },
+  picturing: /*i18n*/ { id: 'Making the pictures of the house' },
   inTheApp: /*i18n*/ { id: 'The proposal is ready. Find it in Proposals.' },
 } as const;
 

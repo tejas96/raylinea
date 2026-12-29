@@ -9,6 +9,7 @@ import type { DesignProposal, DesignProposalAnswer } from '@raylinea/contracts';
 import { type ComponentLine, can, type ProposalDesign } from '@raylinea/domain';
 import { proposalNumberOf } from '@raylinea/domain/server';
 import type { Act } from '../../common/auth/session-context';
+import { UsageService } from '../billing/billing.public';
 import type { LeadReader } from '../crm/crm.public';
 import { priceWaitsOf, saleOf, takenWire } from './internal/design-taken-wire';
 import { seededFieldSet } from './internal/draft-seed';
@@ -38,22 +39,31 @@ export class ProposalsFromDesignService {
     @Inject(ProposalsFromDesignRepository) private readonly rows: ProposalsFromDesignRepository,
     @Inject(ProposalsAssembler) private readonly assembler: ProposalsAssembler,
     @Inject(ProposalDesignsRegistry) private readonly designs: ProposalDesignsRegistry,
+    @Inject(UsageService) private readonly usage: UsageService,
   ) {}
 
   /** The proposal a design has, as the design's own screen says it. */
   async of(reader: LeadReader, leadId: string, designId: string): Promise<DesignProposal> {
     const stand = await this.rows.standOf(reader, leadId, designId);
     if (stand === null) return { mayMake: false, proposal: null };
-    const { closed, proposal: found, sentVersion } = stand;
+    const { closed, proposal: found, sentVersion, pictured } = stand;
+    const mayMake = !closed && can(reader.roles, 'proposals.create_edit_proposals');
+    if (found === null) return { mayMake, proposal: null };
+    const stands = await this.designs.studio.compared(reader.tenantId, found.designVersionId);
     return {
-      mayMake: !closed && can(reader.roles, 'proposals.create_edit_proposals'),
-      proposal: found && {
+      mayMake,
+      proposal: {
         id: found.id,
         number: found.number === null ? null : proposalNumberOf(found.number),
         status: found.status,
         version: found.version,
-        ...(await this.designs.compared(reader.tenantId, found.designVersionId)),
+        ...stands,
         sentVersion,
+        // A design that changed is not the one the version is of.
+        houseWantedFor:
+          mayMake && !pictured && !stands.changed
+            ? await this.pictureable(reader.tenantId, found.designVersionId, Date.now())
+            : null,
       },
     };
   }
@@ -108,8 +118,16 @@ export class ProposalsFromDesignService {
           priceWaits: priceWaitsOf(outcome.design),
         };
       }
-      default:
-        return { answer: outcome.outcome, proposalId: outcome.proposalId };
+      default: {
+        const { outcome: answer, proposalId, houseWantedFor: wanted } = outcome;
+        const houseWantedFor = await this.pictureable(reader.tenantId, wanted, act.now);
+        return { answer, proposalId, houseWantedFor };
+      }
     }
+  }
+
+  /** The pictures are asked for only where the company may store them: the person pressed for a proposal alone. */
+  private async pictureable(tenantId: string, versionId: string | null, now: number) {
+    return versionId !== null && (await this.usage.takesUploads(tenantId, now)) ? versionId : null;
   }
 }

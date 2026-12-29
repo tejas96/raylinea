@@ -1,0 +1,45 @@
+/* The customer's house. The files hold more ground round the house than a box shows, so a box may be lower
+   than its picture and the house stays whole in it. */
+.hg-pb-house {
+  display: grid;
+  gap: var(--sp-3);
+}
+.hg-pb-house .hg-proposal-picture {
+  border-radius: var(--r-sm);
+}
+.hg-pb-house-whole {
+  aspect-ratio: 2;
+}
+.hg-pb-house-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+.hg-pb-house-pair figure {
+  margin: 0;
+}
+.hg-pb-house-pair .hg-proposal-picture {
+  aspect-ratio: 1.5;
+}
+.hg-pb-house-pair figcaption {
+  margin-top: 7px;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-secondary);
+}
+
+.hg-pb-house[data-mode="paper"],
+.hg-pb-house[data-mode="paper"] .hg-pb-house-pair {
+  gap: 16px;
+}
+.hg-pb-house[data-mode="paper"] .hg-pb-house-whole {
+  aspect-ratio: 3;
+}
+.hg-pb-house[data-mode="paper"] .hg-pb-house-pair .hg-proposal-picture {
+  aspect-ratio: auto;
+  height: 164px;
+}
+.hg-pb-house[data-mode="paper"] figcaption {
+  font-size: var(--doc-fs-small);
+  line-height: 18px;
+}

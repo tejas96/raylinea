@@ -1,4 +1,4 @@
-/* DesignCover — the model's picture across a card, a mark on its corner; a sunken field with one word until there is a model. */
+/* DesignCover — the house of a design across a card, a mark on its corner; a sunken field with one line until there is a picture. */
 
 .hg-design-cover {
   position: relative;
@@ -14,8 +14,19 @@
   overflow: hidden;
 }
 
+/* Lower than the file, which holds more ground round the house than a card has room for. */
+.hg-design-cover[data-picture] {
+  display: block;
+  aspect-ratio: 2.4;
+  padding: 0;
+}
+.hg-design-cover > .hg-proposal-picture {
+  width: 100%;
+  height: 100%;
+}
+
 /* The mark lies on the cover's corner, so the words under it start below it. */
-.hg-design-cover[data-marked] {
+.hg-design-cover[data-marked]:not([data-picture]) {
   padding-top: calc(var(--sp-2) + var(--badge-h) + var(--sp-1));
 }
 
@@ -34,4 +45,15 @@
   border-radius: var(--r-badge);
   background: var(--hg-ground);
   box-shadow: var(--e1);
+}
+
+.hg-design-cover-credit {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  padding: 0 var(--sp-2);
+  border-start-start-radius: var(--r-sm);
+  background: var(--hg-ground);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
 }

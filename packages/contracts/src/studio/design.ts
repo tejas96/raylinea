@@ -17,6 +17,13 @@ import {
   designStatusReadSchema,
 } from './vocabulary';
 
+/** The size of a design, as its own screens say it. */
+export const designSizeSchema = z.object({
+  capacityKw: z.number().positive(),
+  panels: z.number().int().positive(),
+});
+export type DesignSizeWire = z.infer<typeof designSizeSchema>;
+
 /** One design as a card and the studio's top bar show it. */
 export const designSchema = z.object({
   id: uuidSchema,
@@ -85,10 +92,19 @@ export type DesignDetail = z.infer<typeof designDetailSchema>;
 
 /** The designs hung on one record, newest first, and whether the reader may add one. */
 export const designSetSchema = z.object({
-  designs: z.array(designSchema),
+  designs: z.array(
+    designSchema.extend({
+      /** `null` with no panels. Absent from an api of before, and of a drawing it cannot read. */
+      size: designSizeSchema.nullable().optional(),
+      /** Its house as it was last pictured, by a short-lived address; `null` for none. Absent from an api of before. */
+      picture: z.object({ url: z.string().url(), googleMap: z.boolean() }).nullable().optional(),
+    }),
+  ),
   canDesign: z.boolean(),
 });
 export type DesignSet = z.infer<typeof designSetSchema>;
+/** One design as its record's list has it: with its size and its house. */
+export type ListedDesignWire = DesignSet['designs'][number];
 
 export const designParamsSchema = z.object({ id: uuidSchema });
 /** The record a design hangs on, by its id — in Raylinea, the lead. */

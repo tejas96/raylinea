@@ -1,6 +1,6 @@
 import { theme } from '@raylinea/theme';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { PictureShade } from './PictureShade.native';
 import type { ProposalPictureProps } from './ProposalPicture.types';
 import { pictureSource } from './picture-files.native';
@@ -17,12 +17,15 @@ interface NativeProposalPictureProps extends ProposalPictureProps {
 export function ProposalPicture({
   name,
   src,
+  wideSrc,
   shade = 'none',
   children,
   style,
 }: NativeProposalPictureProps) {
+  const { width } = useWindowDimensions();
+  const uri = width >= theme.layout['bp-desktop'] ? (wideSrc ?? src) : src;
   const source =
-    src === undefined ? (name === undefined ? undefined : pictureSource(name)) : { uri: src };
+    uri === undefined ? (name === undefined ? undefined : pictureSource(name)) : { uri };
   return (
     <View style={[styles.box, style]}>
       {source === undefined ? null : (

@@ -172,7 +172,9 @@ export function versionSnapshotOf(stored: unknown): ProposalVersionSnapshot {
   const facts = keysOf(row, SNAPSHOT_KEYS, SNAPSHOT_DEFAULTS, 'version snapshot');
   if (!Object.hasOwn(row, 'fields'))
     throw new RangeError('a stored version snapshot has no fields');
-  return { ...facts, fields: fieldSetOf(row.fields) } as ProposalVersionSnapshot;
+  // A design printed before its house was pictured names none.
+  const design = facts.design && { house: null, ...facts.design };
+  return { ...facts, design, fields: fieldSetOf(row.fields) } as ProposalVersionSnapshot;
 }
 
 /** A version's snapshot as its row is written, marked with the schema version it is. */

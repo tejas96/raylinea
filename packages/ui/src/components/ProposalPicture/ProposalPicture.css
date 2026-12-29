@@ -14,6 +14,21 @@
   );
 }
 
+/* On paper a picture is there or its page is refused, and a sky nobody sees weighs more in the PDF than the picture. */
+@media print {
+  .hg-proposal-picture:has(> picture) {
+    background: none;
+  }
+}
+
+/* The file alone is laid out: in a caller's grid its wrapper would take a row from the words. */
+.hg-proposal-picture > picture {
+  display: contents;
+}
+.hg-proposal-picture > picture > source {
+  display: none;
+}
+
 .hg-proposal-picture-file {
   position: absolute;
   inset: 0;

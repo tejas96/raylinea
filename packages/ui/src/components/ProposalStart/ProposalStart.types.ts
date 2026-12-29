@@ -26,8 +26,6 @@ export interface ProposalStartWords extends OverlayCloseWords {
   readonly modes: Readonly<
     Record<StartMode, { readonly title: TranslatedText; readonly line: TranslatedText }>
   >;
-  /** Where *With 3D design* will show a model: the placeholder until the studio draws one. */
-  readonly designPreview: TranslatedText;
   /** `or start from`. */
   readonly or: TranslatedText;
   /** A copy brings every step filled; the customer's details come from this lead. */

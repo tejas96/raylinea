@@ -37,6 +37,8 @@ export interface ProposalDraft {
   readonly deal: ProposalDealEdit;
   /** The Quick switch as the person left it. */
   readonly quickMode: boolean | null;
+  /** The house of its design is the cover, as the person said; `null`: nothing waits. */
+  readonly houseCover: boolean | null;
   /**
    * Commits one field. `key` names it — its state is read back under the same key — and a value
    * typed again while the last one waits replaces it; one typed while the last is out goes after.
@@ -96,11 +98,10 @@ export function useProposalDraft(proposalId: string): ProposalDraft {
 
   return useMemo(() => {
     const { entries } = snapshot;
-    const quick = entries.flatMap((entry) =>
-      entry.act.kind === 'edit' && entry.act.change.quickMode !== undefined
-        ? [entry.act.change.quickMode]
-        : [],
-    );
+    const lastSaid = (choice: 'quickMode' | 'houseCover') =>
+      entries
+        .flatMap((entry) => (entry.act.kind === 'edit' ? [entry.act.change[choice]] : []))
+        .findLast((said) => said !== undefined);
     return {
       read,
       fields: stored === null ? null : workingFieldsOf(stored.document.fields, entries),
@@ -112,7 +113,8 @@ export function useProposalDraft(proposalId: string): ProposalDraft {
               entries.filter((entry) => entry.status !== 'refused'),
             ),
       deal: workingDealOf(entries),
-      quickMode: quick.at(-1) ?? stored?.quickMode ?? null,
+      quickMode: lastSaid('quickMode') ?? stored?.quickMode ?? null,
+      houseCover: lastSaid('houseCover') ?? null,
       commit,
       hold,
       stateOf: (key) => fieldStateOf(snapshot, key),

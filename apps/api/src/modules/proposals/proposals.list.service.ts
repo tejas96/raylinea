@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type {
+  DesignSizeWire,
   ProposalEntries,
   ProposalEntry,
   ProposalList,
@@ -18,6 +19,7 @@ import {
 import { minorUnitsToDecimal, proposalNumberOf } from '@raylinea/domain/server';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
 import { SettingsService } from '../settings/settings.public';
+import { ProposalDesignsRegistry } from './proposals.designs.registry';
 import {
   type ProposalEntriesRead,
   type ProposalListRead,
@@ -70,6 +72,7 @@ export class ProposalsListService {
   constructor(
     @Inject(ProposalsListRepository) private readonly rows: ProposalsListRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(ProposalDesignsRegistry) private readonly designs: ProposalDesignsRegistry,
   ) {}
 
   async list(
@@ -109,6 +112,8 @@ export class ProposalsListService {
       limit: query.limit,
       offset: (query.page - 1) * query.limit,
     });
+    const ids = read.designs.map(({ id }) => id);
+    const sizes = await this.designs.studio.sizes(reader.tenantId, ids);
     const head = headOf(read.byStatus, reader, pack.formats.minorUnitDigits);
     const counts = {
       '3d': read.designCount,
@@ -117,7 +122,7 @@ export class ProposalsListService {
     };
     return {
       currencyCode: pack.formats.currency,
-      rows: { items: entriesInOrder(read, pack), totalCount: counts[query.filter] },
+      rows: { items: entriesInOrder(read, pack, sizes), totalCount: counts[query.filter] },
       counts,
       waitingValue: head.waitingValue,
       canStart: head.canStart,
@@ -153,7 +158,11 @@ function headOf(
 }
 
 /** The page's rows in the union's order; an id read whole by neither side was gone between the two reads. */
-function entriesInOrder(read: ProposalEntriesRead, pack: MarketPack): ProposalEntry[] {
+function entriesInOrder(
+  read: ProposalEntriesRead,
+  pack: MarketPack,
+  sizes: ReadonlyMap<string, DesignSizeWire | null>,
+): ProposalEntry[] {
   const proposals = new Map(read.proposals.map((row) => [row.id, row]));
   const designs = new Map(read.designs.map((row) => [row.id, row]));
   return read.page.flatMap((entry): ProposalEntry[] => {
@@ -172,6 +181,7 @@ function entriesInOrder(read: ProposalEntriesRead, pack: MarketPack): ProposalEn
         customerPhone: row.customerPhone,
         city: row.city,
         ordinal: row.ordinal,
+        size: sizes.get(row.id),
         mount: row.mount,
         status: row.status,
         changedAt: row.updatedAt.toISOString(),

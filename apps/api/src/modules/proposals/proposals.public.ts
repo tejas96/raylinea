@@ -12,6 +12,7 @@ export {
 export { ProposalsEnergyService } from './proposals.energy.service';
 export { companyOwner } from './proposals.facts.repository';
 export { type DesignSaid, ProposalsFromDesignService } from './proposals.from-design.service';
+export { houseOfVersion, newestHouses } from './proposals.house.repository';
 export {
   type AnsweredLead,
   leadWasShared,

@@ -11,7 +11,7 @@ export function useLeadDesignsPanel(section: LeadDesignsSection): LeadDesignsPan
   const { t, formats } = useProposalFormats();
   return leadDesignsPanelOf(
     section,
-    leadDesignsWords(t, { ago: formats.ago, readerId: section.readerId }),
+    leadDesignsWords(t, { ago: formats.ago, number: formats.number, readerId: section.readerId }),
     (failure) => leadDesignActFailure(t, failure),
   );
 }

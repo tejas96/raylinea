@@ -4,6 +4,7 @@ import {
   ProposalBankBlock,
   ProposalEmiBlock,
   ProposalGenerationBlock,
+  ProposalHouseBlock,
   ProposalPartsBlock,
   ProposalPriceBlock,
   ProposalSavingsBlock,
@@ -62,6 +63,23 @@ function PriceBody(props: ProposalPageProps) {
   );
 }
 
+function SystemBody(props: ProposalPageProps) {
+  const { facts, words } = props;
+  const house = paperBlock.house(props);
+  return (
+    <>
+      {house && <ProposalHouseBlock {...house} />}
+      <ProposalPartsBlock {...paperBlock.parts(props)} />
+      {words.engineerChecks === undefined ? null : (
+        <p className="hg-pp-checks">
+          {words.engineerChecks}
+          {facts.house?.googleMap ? <small>{words.house.imagery}</small> : null}
+        </p>
+      )}
+    </>
+  );
+}
+
 function BankBody(props: ProposalPageProps) {
   const { words } = props;
   const bank = paperBlock.bank(props);
@@ -94,14 +112,7 @@ function PageBody(props: ProposalPageProps) {
     case 'bank':
       return <BankBody {...props} />;
     case 'system':
-      return (
-        <>
-          <ProposalPartsBlock {...paperBlock.parts(props)} />
-          {props.words.engineerChecks === undefined ? null : (
-            <p className="hg-pp-checks">{props.words.engineerChecks}</p>
-          )}
-        </>
-      );
+      return <SystemBody {...props} />;
     case 'generation':
       return generation && <ProposalGenerationBlock {...generation} />;
     case 'savings':

@@ -51,7 +51,7 @@ export type InverterType = (typeof INVERTER_TYPES)[number];
 export const COVER_PICTURES = ['home', 'villa', 'factory', 'society'] as const;
 export type CoverPictureKey = (typeof COVER_PICTURES)[number];
 
-/** A proposal's cover picture: one of the platform's, or the company's own stored photo. */
+/** The picture a proposal holds for its cover, which stands unless its design's house does: the platform's or the company's own photo. */
 export type CoverPicture =
   | { readonly kind: 'platform'; readonly key: CoverPictureKey }
   | { readonly kind: 'own'; readonly fileId: string };

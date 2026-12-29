@@ -5,6 +5,7 @@ import {
   PRINT_READY_ATTRIBUTE,
   PRINT_REFUSED_ATTRIBUTE,
   type PrintedDocument,
+  type PrintRefusal,
 } from '@raylinea/contracts/workflows';
 import { type APIRequestContext, type Browser, type BrowserContext, chromium } from 'playwright';
 
@@ -100,10 +101,16 @@ async function printedPage(
     `[${PRINT_READY_ATTRIBUTE}], [${PRINT_REFUSED_ATTRIBUTE}]`,
     { state: 'attached', timeout: PAGE_LOAD_TIMEOUT_MS },
   );
-  if (
-    await settled.evaluate((root, refused) => root.hasAttribute(refused), PRINT_REFUSED_ATTRIBUTE)
-  ) {
-    throw new Error('the print page refused: its grant does not hold, or it does not know a page');
+  const refusal = await settled.evaluate(
+    (root, refused) => root.getAttribute(refused),
+    PRINT_REFUSED_ATTRIBUTE,
+  );
+  if (refusal !== null) {
+    throw new Error(
+      refusal === ('picture' satisfies PrintRefusal)
+        ? 'the print page refused: a picture did not load'
+        : 'the print page refused: its grant does not hold, or it does not know a page',
+    );
   }
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   return await stored(context.request, pdf, put);

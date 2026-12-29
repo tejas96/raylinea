@@ -1,4 +1,4 @@
-import type { ProposalDocument } from '@raylinea/contracts';
+import type { ProposalDocument, ShownHouse } from '@raylinea/contracts';
 import type { ProvenanceTier } from '@raylinea/domain';
 
 /** What a page prints that is not in the snapshot: the number, the date as text, the pictures. */
@@ -7,6 +7,8 @@ export interface ProposalPageFactsRead {
   readonly dateText: string;
   readonly logoSrc?: string;
   readonly coverSrc?: string;
+  /** The house of its design in pictures. */
+  readonly house?: ShownHouse;
   readonly generationTier: ProvenanceTier;
 }
 
@@ -22,6 +24,8 @@ export function proposalPageFactsOf(
     ...(document.company.coverPhotoUrl === null
       ? {}
       : { coverSrc: document.company.coverPhotoUrl }),
+    // An api of before has no pictures of a house.
+    ...(document.fromDesign?.house ? { house: document.fromDesign.house } : {}),
     generationTier: document.generation?.tier ?? 'estimated',
   };
 }

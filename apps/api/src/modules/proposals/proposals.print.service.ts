@@ -4,8 +4,8 @@ import { printGrantHolds } from '../../common/auth/print-grant';
 import { ENV } from '../../config/env';
 import { SettingsService } from '../settings/settings.public';
 import { documentWire } from './internal/document-wire';
-import { ProposalsAssembler } from './proposals.assembler.service';
 import type { ServedVersion } from './proposals.link.repository';
+import { ProposalsPicturesService } from './proposals.pictures.service';
 import { ProposalsPrintAdminRepository } from './proposals.print.admin.repository';
 import { ProposalsVersionsRepository } from './proposals.versions.repository';
 
@@ -20,7 +20,7 @@ export class ProposalsPrintService {
   constructor(
     @Inject(ProposalsPrintAdminRepository) private readonly owners: ProposalsPrintAdminRepository,
     @Inject(ProposalsVersionsRepository) private readonly versions: ProposalsVersionsRepository,
-    @Inject(ProposalsAssembler) private readonly assembler: ProposalsAssembler,
+    @Inject(ProposalsPicturesService) private readonly pictures: ProposalsPicturesService,
     @Inject(SettingsService) private readonly settings: SettingsService,
   ) {}
 
@@ -42,7 +42,7 @@ export class ProposalsPrintService {
         number: version.number,
         version: version.version,
         date: version.generatedAt,
-        ...(await this.assembler.pictures(tenantId, version.snapshot)),
+        ...(await this.pictures.ofDocument(tenantId, version.snapshot)),
         preparedByUserId: null,
       },
       { minorUnitDigits: pack.formats.minorUnitDigits, seesCost: false },

@@ -119,7 +119,7 @@ export function useLaterSteps(
   // Who may sign is told there how many things are to check, before the window stands open.
   const signer = holdsOutright(useSession().user?.tenant?.roles ?? [], SIGNS_DESIGNS);
   const signing = signer && steps.step === 'result';
-  const customer = look.stands === 'open';
+  const customer = look.stands === 'open' || look.house.on;
   // The step that opened another one, to change what is in its way there: *Back to* leads to it.
   const [sentBy, setSentBy] = useState<StepInHand | null>(null);
   const panels = useStudioPanels({

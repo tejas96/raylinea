@@ -20,6 +20,7 @@ import { ProposalLinksRegistry } from './proposals.links.repository';
 import { ProposalsListRepository } from './proposals.list.repository';
 import { ProposalsListService } from './proposals.list.service';
 import { ProposalsPdfActivityRegistration } from './proposals.pdf.activities';
+import { ProposalsPicturesService } from './proposals.pictures.service';
 import { PlaneYieldAdminRepository } from './proposals.plane-yield.admin.repository';
 import { PlaneYieldReferenceRepository } from './proposals.plane-yield.reference.repository';
 import { ProposalsPrintAdminRepository } from './proposals.print.admin.repository';
@@ -67,6 +68,7 @@ const energySourceProvider: Provider = {
     ProposalsListRepository,
     ProposalsListService,
     ProposalsPdfActivityRegistration,
+    ProposalsPicturesService,
     ProposalsPrintAdminRepository,
     ProposalsPrintService,
     ProposalsReadRepository,

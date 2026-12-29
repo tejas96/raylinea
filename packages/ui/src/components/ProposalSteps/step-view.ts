@@ -66,6 +66,7 @@ function designView(
   return {
     ...{ title, rows },
     ...(changed === undefined ? {} : { changed }),
+    cover: { picture: design.house, words: said.house },
     open: { label: said.open, onPress: onOpen },
     size: { title: said.size, value: said.sizeValue, why: said.sizeWhy },
     price: designPrice(design.price, said.price, onOpen),

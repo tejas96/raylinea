@@ -1,4 +1,5 @@
 import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { DesignCover } from '../DesignCover';
 import type { StepSaid } from './ProposalSteps.shared.types';
 import { LinkAct } from './StepParts';
 import type { HeldControl } from './step-controls';
@@ -7,6 +8,9 @@ import type { HeldControl } from './step-controls';
 export function DesignCard({ card }: Pick<HeldControl<'design'>, 'card'>) {
   return (
     <section className="hg-pst-design hg-pst-tile" aria-label={card.title}>
+      <div className="hg-pst-design-cover">
+        <DesignCover {...card.cover} />
+      </div>
       <div className="hg-pst-design-head">
         <span className="hg-pst-design-title">{card.title}</span>
         <LinkAct glyph="arrow-right" {...card.open} />

@@ -150,6 +150,7 @@ export class ProposalsService {
         : { fields: (stored: ProposalFieldSet) => fieldSetWithEdit(stored, fields, wire) }),
       ...(body.deal === undefined ? {} : { deal: body.deal }),
       ...(body.quickMode === undefined ? {} : { quickMode: body.quickMode }),
+      ...(body.houseCover === undefined ? {} : { houseCover: body.houseCover }),
     };
     return this.committed(reader, proposalId, body.revision, change, body.capturedAt, act, figures);
   }

@@ -121,6 +121,7 @@ function SheetFrame({
             }}
             style={[
               styles.bodyFit,
+              page === 'system' && band === undefined ? styles.bodyHouse : undefined,
               fit === 1
                 ? { minHeight: room }
                 : {
@@ -207,6 +208,8 @@ const styles = StyleSheet.create({
   },
   body: { flex: 1, marginTop: 36, overflow: 'hidden' },
   bodyFit: { gap: 36 },
+  /* The pictures of the house and the parts, which stand closer. */
+  bodyHouse: { gap: 22 },
   foot: {
     flexDirection: 'row',
     justifyContent: 'space-between',

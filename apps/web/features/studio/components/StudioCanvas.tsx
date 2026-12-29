@@ -1,5 +1,5 @@
 'use client';
-import { type StudioScreen, sceneLightViewOf } from '@raylinea/data/react';
+import type { StudioScreen } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { ShellGlyph, useDesktopShell, usePalette, useReducedMotion } from '@raylinea/ui';
 import { useMemo, useRef, useState } from 'react';
@@ -51,10 +51,8 @@ import { StudioSteelWalkHandles, walkTaps } from './StudioSteelWalkHandles';
 import { StudioToolName } from './StudioToolName';
 import { StudioToolRail } from './StudioToolRail';
 import { StudioWiringMarks } from './StudioWiringMarks';
+import { sceneLaid } from './scene-laid';
 import { StudioScene } from './studio-scene-loading';
-
-/** The sun the scene is lit by before the site's own is known: high, so nothing waits on it. */
-const NOON_OVERHEAD = sceneLightViewOf({ azimuthDegrees: 180, elevationDegrees: 60 });
 
 /**
  * The studio's canvas: the scene on the whole screen and the thin
@@ -130,6 +128,7 @@ export function StudioCanvas({
   const ownView = useOwnView();
   const framed = useCanvasFrame(studio, footHolder, room, frame, drive, ownView);
   const { fit, rigFit, asked, free, heldView } = framed;
+  const { house } = studio.result.proposal;
   const google = useGoogleCredit(studio, words, aim, drive);
   const footSlot = useFootSlot(phoneFoot);
 
@@ -160,10 +159,13 @@ export function StudioCanvas({
         >
           <StudioScene
             {...{ picture, view, palette, still }}
-            light={light ?? NOON_OVERHEAD}
+            house={house}
+            {...sceneLaid(house.on, {
+              ...{ light, measure: measureScene },
+              sunSky: parts.sceneSun === 'shown' ? sunSky : null,
+            })}
             objects={objectsScene}
             panels={panelsScene}
-            measure={measureScene}
             free={free}
             heldView={heldView}
             pinLabel={pin}
@@ -183,7 +185,6 @@ export function StudioCanvas({
             roofMarks={roofMarks}
             screen={studio.screenProjector}
             lidar={lidar.layer}
-            sunSky={parts.sceneSun === 'shown' ? sunSky : null}
             lineUp={lineUp.scene}
             plan={studio.own.plan}
             road={roadMark}

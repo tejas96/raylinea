@@ -1,6 +1,7 @@
 import type { ProvenanceTier, TranslatedText } from '@raylinea/contracts';
 import { proposalSheetsOf, sheetNumber } from '@raylinea/domain';
 import type { MarketFormat } from '../../utils/format';
+import type { ProposalPictureProps } from '../ProposalPicture/ProposalPicture.types';
 import {
   PROPOSAL_PAGE_SIZE,
   type ProposalCoverProps,
@@ -51,6 +52,17 @@ export function wholeNumber(format: MarketFormat, value: number): string {
 /** Years as the cover prints them: to one decimal. */
 export function oneDecimal(format: MarketFormat, value: number): string {
   return format.number(value, { maximumFractionDigits: 1 });
+}
+
+/** The cover's picture: the house itself, until a person picked another one. */
+export function coverPictureOf({
+  snapshot,
+  facts,
+}: Pick<ProposalCoverProps, 'snapshot' | 'facts'>): Pick<ProposalPictureProps, 'name' | 'src'> {
+  if (facts.house?.onCover === true) return { src: facts.house.cover };
+  const picture = snapshot.fields.company.coverPicture;
+  if (picture.kind === 'platform') return { name: picture.key };
+  return facts.coverSrc === undefined ? {} : { src: facts.coverSrc };
 }
 
 /** One figure on the cover's glass: its value, the words under it and its tier. */

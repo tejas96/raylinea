@@ -10,7 +10,6 @@ import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
 import { Button } from '../Button/Button.native';
 import { Badge, Chip } from '../Chip/Chip.native';
-import { DesignCover } from '../DesignCover/DesignCover.native';
 import { DesignStatus } from '../DesignStatus/DesignStatus.native';
 import { EmptyState } from '../EmptyState/EmptyState.native';
 import { FailedRead } from '../EmptyState/FailedRead.native';
@@ -25,8 +24,9 @@ import type { ProposalListProps } from './ProposalList.types';
 // web-only part: DataTable — the table is the web wide room; the phone draws the narrow cards.
 // web-only part: ProposalBlocks — the web takes only riseOrder for its CSS stagger; the phone uses Rising.
 
-/** A design with no proposal yet: its cover with the 3D mark, then its facts. */
+/** A design with no proposal yet: the 3D mark by its name, then its facts. */
 function DesignCard({ row, words, onOpen }: ProposalListProps & { row: ProposalEntryDesign }) {
+  const size = words.design.size(row);
   return (
     <View style={[styles.card, tileSurface]}>
       <GroundProvider ground="tile">
@@ -36,29 +36,26 @@ function DesignCard({ row, words, onOpen }: ProposalListProps & { row: ProposalE
           style={styles.open}
         >
           <View style={styles.face}>
-            <View style={styles.cover}>
-              <DesignCover
-                word={words.design.preview}
-                mark={
-                  <Badge tone="ocean" glyph={THREE_D_GLYPH}>
-                    {words.filter('3d')}
-                  </Badge>
-                }
-              />
-            </View>
             <View style={styles.top}>
-              <Text variant="body-lg" bold style={styles.name}>
-                {words.customer(row)}
-              </Text>
+              <View style={styles.named}>
+                <Text variant="body-lg" bold style={styles.name}>
+                  {words.customer(row)}
+                </Text>
+                <Badge tone="ocean" glyph={THREE_D_GLYPH}>
+                  {words.filter('3d')}
+                </Badge>
+              </View>
               <DesignStatus
                 status={row.status}
                 label={words.design.status(row.status)}
                 density="functional"
               />
             </View>
-            <Text variant="body-sm" color="secondary">
-              {words.design.noPanels}
-            </Text>
+            {size && (
+              <Text variant="body-sm" color="secondary">
+                {size}
+              </Text>
+            )}
             <Text variant="body-sm">{words.design.latest(row)}</Text>
           </View>
         </Pressable>
@@ -227,6 +224,13 @@ const styles = StyleSheet.create({
   /* The name keeps its whole width and wraps to its own line before it is cut; the status then
      wraps under it. */
   name: { flexGrow: 1, flexShrink: 1 },
+  named: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: theme.spacing['sp-2'],
+    rowGap: theme.spacing['sp-1'],
+  },
   filters: {
     alignItems: 'center',
     gap: theme.spacing['sp-2'],
@@ -239,8 +243,6 @@ const styles = StyleSheet.create({
     marginHorizontal: theme.spacing['sp-1'],
     backgroundColor: colors['line-strong'],
   },
-  /* The cover takes the card's width, then the facts sit under it. */
-  cover: { alignSelf: 'stretch', marginBottom: theme.spacing['sp-2'] },
   cards: { gap: theme.spacing['sp-3'] },
   card: {
     gap: theme.spacing['sp-3'],

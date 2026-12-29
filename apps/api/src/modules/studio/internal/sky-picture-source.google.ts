@@ -34,7 +34,8 @@ type ZoomAnswer = Buffer | null;
  * for the centre; where one picture is missing the other shows alone; where none is, coarser zooms
  * are tried in turn (`staticMapsAddressOf`: the key is in the address, which is never logged). It
  * is the studio's fallback where the ground plan (`GoogleSkyGroundSource`) cannot be drawn, and
- * its pictures are fetched for the one opening that asked and handed on, never kept.
+ * its pictures are fetched for the one opening that asked and handed on, never kept. The pictures of
+ * a design's house, taken over them for its proposal, are kept: a proposal that was sent shows them.
  */
 export class GoogleSkyPictureSource implements SkyPictureSource {
   readonly setUp = true;

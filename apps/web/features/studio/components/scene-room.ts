@@ -43,6 +43,13 @@ export function sceneRoomOf(reachAcross: number | null): SceneRoom {
   };
 }
 
+/**
+ * The camera's near plane, at most this share of its distance: depth stays fine enough at every zoom that
+ * the ground's layers, a centimetre apart, never show through each other.
+ */
+const NEAR_SHARE = 0.02;
+export const nearPlaneOf = (distance: number): number => distance * NEAR_SHARE;
+
 /** The camera's far plane, a share of how far it stands off. */
 const FAR_SHARE = 4;
 

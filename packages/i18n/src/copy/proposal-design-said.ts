@@ -7,6 +7,7 @@ import type {
 } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
+import { housePictureWords } from './house-pictures';
 
 type T = Translator['t'];
 
@@ -150,6 +151,7 @@ export function proposalDesignCardWords(t: T, design: DesignCardShown, format: C
   ];
   return {
     title: t(CARD.from, { version: design.version }),
+    house: housePictureWords(t),
     ...(design.changed ? { changed: t(CARD.changed) } : {}),
     open: t(CARD.open),
     rows,

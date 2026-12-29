@@ -20,6 +20,8 @@ export interface DraftChange {
   readonly fields?: (stored: ProposalFieldSetWire) => ProposalFieldsEdit;
   readonly deal?: ProposalDealEdit;
   readonly quickMode?: boolean;
+  /** The house of its design is the cover. Sent only where the draft has a house: an older api knows no such key. */
+  readonly houseCover?: boolean;
 }
 
 /** What a queued act does: an edit, the generation fill or its reset, or a step back to the template. */

@@ -103,7 +103,7 @@ export type StepControl =
   | {
       readonly kind: 'design';
       readonly key: string;
-      readonly card: Pick<DesignCardView, 'title' | 'changed' | 'open' | 'rows'>;
+      readonly card: Pick<DesignCardView, 'title' | 'changed' | 'cover' | 'open' | 'rows'>;
     }
   | { readonly kind: 'said'; readonly key: string; readonly said: StepSaid }
   | {

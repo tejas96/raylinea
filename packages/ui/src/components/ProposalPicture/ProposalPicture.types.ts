@@ -29,8 +29,10 @@ export type ProposalPictureShade = 'none' | 'cover' | 'foot';
 export interface ProposalPictureProps {
   /** One of the platform's pictures. */
   name?: ProposalPictureName;
-  /** A company's own photo, by address. It wins over `name`. */
+  /** A stored picture, by address: the company's photo, or the customer's house. It wins over `name`. */
   src?: string;
+  /** Another picture of the same house, for a box that lies wide where the room is a desktop's. */
+  wideSrc?: string;
   shade?: ProposalPictureShade;
   /** What is drawn over the picture — its words, in the picture's fixed white ink. */
   children?: ReactNode;

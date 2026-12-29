@@ -8,6 +8,7 @@ import {
   phoneE164Schema,
   uuidSchema,
 } from '../common';
+import { designSizeSchema } from '../studio/design';
 import { designMountReadSchema, designStatusReadSchema } from '../studio/vocabulary';
 import { proposalRowSchema } from './detail';
 import { proposalEntryFilterSchema } from './vocabulary';
@@ -36,6 +37,8 @@ export const proposalEntryDesignSchema = z.object({
   city: z.string().nullable(),
   /** The N of "Design N". */
   ordinal: z.number().int().positive(),
+  /** How big it is as it is saved; `null` with no panels. Absent from an api of before, and of a drawing it cannot read. */
+  size: designSizeSchema.nullable().optional(),
   mount: designMountReadSchema,
   status: designStatusReadSchema,
   changedAt: z.string().datetime(),

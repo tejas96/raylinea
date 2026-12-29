@@ -1,6 +1,7 @@
-import type { DesignWire, LeadProposals, TranslatedText } from '@raylinea/contracts';
+import type { LeadProposals, ListedDesignWire, TranslatedText } from '@raylinea/contracts';
 import type { LeadDetailSection, Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
+import type { DesignCoverProps } from '../DesignCover/DesignCover.types';
 
 /** One task as the Tasks section draws it. */
 export interface LeadTaskRow {
@@ -183,7 +184,7 @@ export interface LeadProposalsPanel {
 }
 
 /** One design on the lead, as the server sends it. */
-export type LeadDesign = DesignWire;
+export type LeadDesign = ListedDesignWire;
 
 /** The Designs section's words — `leadDesignsWords`, by shape. */
 export interface LeadDesignsWords {
@@ -196,10 +197,9 @@ export interface LeadDesignsWords {
   /** A status the app knows by its word, and one a newer server learned by a plain fallback. */
   readonly status: (status: string) => TranslatedText;
   readonly recommended: TranslatedText;
-  /** The card's facts until the design holds panels. */
-  readonly noPanels: TranslatedText;
-  /** The cover's placeholder until the studio draws a model — "3D preview coming soon". */
-  readonly preview: TranslatedText;
+  /** "10 panels, 5.9 kWp"; `null` where the server does not say. */
+  readonly size: (design: LeadDesign) => TranslatedText | null;
+  readonly house: DesignCoverProps['words'];
   /** "Asha Patil · 2 days ago" — "You" for the reader's own. */
   readonly line: (design: LeadDesign) => TranslatedText;
   readonly continue: TranslatedText;

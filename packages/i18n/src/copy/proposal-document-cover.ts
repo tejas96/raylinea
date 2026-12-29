@@ -8,6 +8,7 @@ import {
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { wordsAroundFigure } from './assembled';
+import { housePictureWords } from './house-pictures';
 
 /**
  * The cover's words, built over a draft's value set as it stands: the cover is drawn from
@@ -114,6 +115,7 @@ export function proposalCoverWords(t: T, input: ProposalCoverInput) {
     pageName: (title: TranslatedText, page: number, count: number) =>
       t(PAGE.pageName, { title, page, count }),
     titles: { cover: t(PAGE.cover) },
+    house: housePictureWords(t),
     cover: {
       over: t(COVER.over),
       draft: t(COVER.draft),

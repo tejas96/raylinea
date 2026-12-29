@@ -1,7 +1,8 @@
-import type { DesignWire, TranslatedText } from '@raylinea/contracts';
+import type { DesignSizeWire, ListedDesignWire, TranslatedText } from '@raylinea/contracts';
 import { DESIGN_STATUSES, type DesignStatus } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { housePictureWords } from './house-pictures';
 
 type T = Translator['t'];
 
@@ -9,6 +10,7 @@ type T = Translator['t'];
 export interface LeadDesignsFormats {
   /** "2 min ago", "3 days ago" — the caller's relative clock. */
   readonly ago: (instant: string) => string;
+  readonly number: (value: number) => string;
   /** The reader, so their own designs say "You"; `null` while nobody is known. */
   readonly readerId: string | null;
 }
@@ -21,7 +23,6 @@ const SECTION = {
   create: /*i18n*/ { id: 'Create design' },
   named: /*i18n*/ { id: 'Design {number}' },
   recommended: /*i18n*/ { id: 'Recommended' },
-  noPanels: /*i18n*/ { id: 'No panels yet' },
   byWhen: /*i18n*/ { id: '{name} · {when}' },
   you: /*i18n*/ { id: 'You' },
   continue: /*i18n*/ { id: 'Continue' },
@@ -43,12 +44,22 @@ const SECTION = {
   leadClosed: /*i18n*/ { id: 'This lead is closed. Reopen it to change its designs.' },
 } as const;
 
-/**
- * The placeholder where a design's 3D model picture will be: the studio draws no
- * model yet, so it says the preview is coming.
- */
-const PREVIEW = /*i18n*/ { id: '3D preview coming soon' };
-export const designPreviewWord = (t: T): TranslatedText => t(PREVIEW);
+const SIZE = {
+  none: /*i18n*/ { id: 'No panels yet' },
+  panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}, {kwp}\u00a0kWp' },
+} as const;
+
+/** What a design holds, on its card; `null`: its api does not say. */
+export function designSizeWord(
+  t: T,
+  size: DesignSizeWire | null | undefined,
+  number: (value: number) => string,
+): TranslatedText | null {
+  if (size === undefined) return null;
+  return size === null
+    ? t(SIZE.none)
+    : t(SIZE.panels, { count: size.panels, kwp: number(size.capacityKw) });
+}
 
 /** A design's status in words — a `Record`, so a status domain adds fails to compile here. */
 const STATUS_WORD: Readonly<Record<DesignStatus, MessageRef>> = {
@@ -63,17 +74,17 @@ export function designStatusWord(t: T, status: string): TranslatedText {
 
 /** The lead's Designs section in words. */
 export function leadDesignsWords(t: T, formats: LeadDesignsFormats) {
-  const number = (design: DesignWire) => ({ number: design.ordinal });
+  const number = (design: ListedDesignWire) => ({ number: design.ordinal });
   return {
     noneTitle: t(SECTION.noneTitle),
     noneLine: t(SECTION.noneLine),
     create: t(SECTION.create),
-    named: (design: DesignWire) => t(SECTION.named, number(design)),
+    named: (design: ListedDesignWire) => t(SECTION.named, number(design)),
     status: (status: string) => designStatusWord(t, status),
     recommended: t(SECTION.recommended),
-    noPanels: t(SECTION.noPanels),
-    preview: designPreviewWord(t),
-    line: (design: DesignWire) => {
+    size: (design: ListedDesignWire) => designSizeWord(t, design.size, formats.number),
+    house: housePictureWords(t),
+    line: (design: ListedDesignWire) => {
       const by = design.createdBy;
       const when = formats.ago(design.updatedAt);
       if (by === null) return shownAsSent(when);
@@ -82,8 +93,8 @@ export function leadDesignsWords(t: T, formats: LeadDesignsFormats) {
     },
     continue: t(SECTION.continue),
     view: t(SECTION.view),
-    openNamed: (design: DesignWire) => t(SECTION.openNamed, number(design)),
-    moreNamed: (design: DesignWire) => t(SECTION.moreNamed, number(design)),
+    openNamed: (design: ListedDesignWire) => t(SECTION.openNamed, number(design)),
+    moreNamed: (design: ListedDesignWire) => t(SECTION.moreNamed, number(design)),
     copy: t(SECTION.copy),
     recommend: t(SECTION.recommend),
     unrecommend: t(SECTION.unrecommend),

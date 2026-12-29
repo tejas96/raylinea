@@ -2,8 +2,10 @@
 import type { CustomerPageScreen, ProposalPageFactsRead } from '@raylinea/data/react';
 import type { CustomerProposalWords, proposalDocumentReadWords } from '@raylinea/i18n';
 import {
+  coverPictureOf,
   ProposalEmiBlock,
   ProposalGenerationBlock,
+  ProposalHouseBlock,
   ProposalPartsBlock,
   ProposalPicture,
   ProposalPriceBlock,
@@ -22,27 +24,30 @@ type BlockWords = ReturnType<typeof proposalDocumentReadWords>['blocks'];
 /** The hero: the cover picture, a greeting, and the three figures a homeowner decides on. */
 export function ProposalHero({
   snapshot,
-  coverSrc,
+  facts,
   taxName,
   words,
 }: {
   snapshot: Snapshot;
-  coverSrc: string | null;
+  facts: ProposalPageFactsRead;
   taxName: string;
   words: CustomerProposalWords;
 }) {
   const format = useFormat();
   const { money, savings, fields } = snapshot;
-  const cover = fields.company.coverPicture;
+  const house = facts.house?.onCover ? facts.house : null;
   const size = fields.system.capacityKw;
   const years = savings?.paybackYears ?? null;
   return (
     <ProposalPicture
       className="hg-cust-hero"
       shade="cover"
-      {...(cover.kind === 'platform' ? { name: cover.key } : {})}
-      {...(cover.kind === 'own' && coverSrc !== null ? { src: coverSrc } : {})}
+      {...coverPictureOf({ snapshot, facts })}
+      {...(house && { wideSrc: house.whole })}
     >
+      {house?.googleMap ? (
+        <small className="hg-cust-hero-credit">{words.house.imagery}</small>
+      ) : null}
       <div className="hg-cust-hero-words">
         <span>{words.hello}</span>
         <h1>{words.title(size === null ? null : format.number(size))}</h1>
@@ -94,14 +99,14 @@ export function ProposalCards({
   categories,
   logoSrc,
   blocks,
-  generationTier,
+  facts,
   words,
 }: {
   snapshot: Snapshot;
   categories: CustomerPageScreen['categories'];
   logoSrc: string | null;
   blocks: BlockWords;
-  generationTier: ProposalPageFactsRead['generationTier'];
+  facts: ProposalPageFactsRead;
   words: CustomerProposalWords;
 }) {
   const { money, savings, generation, emi, fields, deal } = snapshot;
@@ -129,13 +134,16 @@ export function ProposalCards({
           <ProposalGenerationBlock
             mode="link"
             generation={generation}
-            tier={generationTier}
+            tier={facts.generationTier}
             words={blocks.generation}
           />
         </PageCard>
       )}
       {prints('system') ? (
         <PageCard title={words.cards.parts} section="parts">
+          {facts.house && (
+            <ProposalHouseBlock mode="link" house={facts.house} words={words.house} />
+          )}
           <ProposalPartsBlock
             mode="link"
             categories={categories}
@@ -143,6 +151,9 @@ export function ProposalCards({
             extras={snapshot.design?.extras ?? []}
             words={blocks.parts}
           />
+          {facts.house?.googleMap ? (
+            <small className="hg-cust-credit">{words.house.imagery}</small>
+          ) : null}
         </PageCard>
       ) : null}
       <PageCard section="payment">

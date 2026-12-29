@@ -1,4 +1,4 @@
-import type { ProvenanceTier, TranslatedText } from '@raylinea/contracts';
+import type { ProvenanceTier, ShownHouse, TranslatedText } from '@raylinea/contracts';
 import type {
   ProposalDraftValueSet,
   ProposalPage,
@@ -8,6 +8,7 @@ import type {
   ProposalBankWords,
   ProposalEmiWords,
   ProposalGenerationWords,
+  ProposalHouseWords,
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
@@ -22,7 +23,7 @@ export const PROPOSAL_PAGE_SIZE = { width: 794, height: 1123 } as const;
 
 /**
  * What a page prints that the version's snapshot does not hold as it prints: the server's number,
- * the date in the reader's format, and the addresses of the two stored files.
+ * the date in the reader's format, and the addresses of its stored pictures.
  */
 export interface ProposalPageFacts {
   /** The server's number; absent on a draft, which reads `Draft`. */
@@ -33,6 +34,8 @@ export interface ProposalPageFacts {
   readonly logoSrc?: string;
   /** The company's own cover photo, where the version's cover is the company's own. */
   readonly coverSrc?: string;
+  /** The house of its design in pictures; absent where there are none. */
+  readonly house?: ShownHouse;
   /** How the generation figures were produced: the source's fill, or a person's own. */
   readonly generationTier: ProvenanceTier;
 }
@@ -84,6 +87,7 @@ export interface ProposalPagesWords {
     /** The validity the terms state — `Valid for 30 days`; absent where they state none. */
     readonly validity?: TranslatedText;
   };
+  readonly house: ProposalHouseWords & ProposalImageryWords;
   /** The system page's lead — its size, type and panel count, and how two brands read. */
   readonly systemLead?: TranslatedText;
   /** Under the system of a design: who looks at it before it is built. */
@@ -123,8 +127,14 @@ export interface ProposalPageProps {
   still?: boolean;
 }
 
+/** Whose map lies under the house in the pictures. */
+export interface ProposalImageryWords {
+  readonly imagery: TranslatedText;
+}
+
 /** The words the cover says — a draft's cover is drawn before the document's other words exist. */
 export interface ProposalCoverWords {
+  readonly house: ProposalImageryWords;
   readonly cover: ProposalPagesWords['cover'];
   readonly pageName: ProposalPagesWords['pageName'];
   readonly titles: Pick<ProposalPagesWords['titles'], 'cover'>;

@@ -6,10 +6,12 @@ import {
   termsPagesOf,
   timelineSheetsOf,
 } from '@raylinea/domain';
+import { partKindViews, tightPartsHeight } from '../ProposalBlocks/ProposalBlocks.facts';
 import type {
   ProposalBankBlockProps,
   ProposalEmiBlockProps,
   ProposalGenerationBlockProps,
+  ProposalHouseBlockProps,
   ProposalPartsBlockProps,
   ProposalPriceBlockProps,
   ProposalSavingsBlockProps,
@@ -38,12 +40,13 @@ export interface PageFrame {
   readonly tone?: 'deep';
 }
 
-export function pageFrame({ page, snapshot, words }: Page): PageFrame {
+export function pageFrame({ page, snapshot, facts, words }: Page): PageFrame {
   switch (page) {
     case 'about':
       return { lead: snapshot.fields.achievements.aboutCompany };
     case 'system':
-      return { band: 'panels', lead: words.systemLead };
+      // The house itself takes the place of the picture of any panels.
+      return { lead: words.systemLead, ...(facts.house === undefined && { band: 'panels' }) };
     case 'savings':
       return { tone: 'deep' };
     case 'timeline':
@@ -61,6 +64,14 @@ export function priceSheetOf(snapshot: Page['snapshot'], part: number): PriceShe
   return sheets[part] ?? sheets[0] ?? { price: true, split: null, emi: true, included: true };
 }
 
+/** The parts stand under the small pictures of the house up to this height; past it their words are too small to read. */
+const ROOM_UNDER_SMALL_PICTURES = 410;
+const partsLeaveRoom = ({ snapshot: { fields, design }, words }: Page): boolean =>
+  tightPartsHeight(
+    partKindViews(requiredCategories(fields), fields.components, words.blocks.parts),
+    (design?.extras.length ?? 0) > 0 ? 1 : 0,
+  ) <= ROOM_UNDER_SMALL_PICTURES;
+
 /** Each block as the paper draws it. A block whose fact the version does not hold is `null`. */
 export const paperBlock = {
   record: ({ snapshot, words }: Page): ProposalTrackRecordBlockProps => ({
@@ -68,8 +79,18 @@ export const paperBlock = {
     record: snapshot.fields.achievements,
     words: words.blocks.record,
   }),
-  parts: ({ snapshot, words }: Page): ProposalPartsBlockProps => ({
+  house: (page: Page): ProposalHouseBlockProps | null =>
+    page.facts.house === undefined
+      ? null
+      : {
+          mode: 'paper',
+          house: page.facts.house,
+          small: partsLeaveRoom(page),
+          words: page.words.house,
+        },
+  parts: ({ snapshot, facts, words }: Page): ProposalPartsBlockProps => ({
     mode: 'paper',
+    tight: facts.house !== undefined,
     categories: requiredCategories(snapshot.fields),
     components: snapshot.fields.components,
     extras: snapshot.design?.extras ?? [],
