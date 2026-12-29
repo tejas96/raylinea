@@ -49,6 +49,7 @@ export {
   type CustomerLossName,
   customerLosses,
   type DesignLosses,
+  lossesOneByOne,
   type PrintedLosses,
 } from './design-losses';
 export {

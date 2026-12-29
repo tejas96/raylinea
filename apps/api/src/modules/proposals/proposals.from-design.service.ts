@@ -81,6 +81,12 @@ export class ProposalsFromDesignService {
     }
   }
 
+  /** Whether this person may keep pictures of a design's house, and their company takes files now. */
+  mayPicture({ roles, tenantId }: LeadReader, now: number): Promise<boolean> {
+    if (!can(roles, 'proposals.create_edit_proposals')) return Promise.resolve(false);
+    return this.usage.takesUploads(tenantId, now);
+  }
+
   /** Opens it, makes it, or fills it again. */
   async make(
     reader: LeadReader,

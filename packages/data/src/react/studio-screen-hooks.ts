@@ -6,6 +6,7 @@ export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type * from './design-proposal-view';
+export type * from './energy-papers-view';
 export type * from './energy-view';
 export type {
   LidarCut,
@@ -230,7 +231,7 @@ export type { OwnPictureMoves, OwnPictureView } from './use-own-picture-screen';
 export type { PassingMessage, PassingMessageView } from './use-passing-message';
 export { usePassingMessage } from './use-passing-message';
 export { useRepeatPress } from './use-press-timing';
-export { usePrintablePaper } from './use-printable-paper';
+export { usePrintableEnergyPaper, usePrintablePaper } from './use-printable-paper';
 export type { RoofsOffSiteAsk, SiteSaveFailure } from './use-roofs-off-site';
 export { useSavedFlash } from './use-saved-flash';
 export type { SceneDetailView } from './use-scene-detail';

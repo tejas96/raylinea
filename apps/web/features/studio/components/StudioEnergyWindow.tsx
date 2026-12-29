@@ -6,6 +6,7 @@ import type { Ref } from 'react';
 import { useLossFocus } from '../hooks/use-loss-focus';
 import { StudioEnergyLosses } from './StudioEnergyLosses';
 import { StudioEnergyMonths } from './StudioEnergyMonths';
+import { StudioEnergyPaper } from './StudioEnergyPaper';
 import { type FootUndo, StudioFootUndo } from './StudioFootUndo';
 import type { NumberEntryPick } from './StudioNumberLine';
 import { YearFigure } from './StudioResultFigures';
@@ -51,37 +52,11 @@ function EnergyHead({
 /** What stands behind the number: each figure large, its name, and how it is meant. */
 function EnergyNumbers({ shown, words }: Pick<Facts, 'shown' | 'words'>) {
   const format = useFormat();
-  const { figures: said } = words.energy;
-  const percent = (value: number, digits: number) =>
-    words.panel.sunShare(format.number(value, { maximumFractionDigits: digits }));
-  const { sun, last } = shown;
-  const figures = [
-    ...(sun === null
-      ? []
-      : [
-          { value: format.number(sun.kwhM2), name: said.sun, why: said.sunWhy(sun.years) },
-          { value: percent(sun.performancePercent, 0), name: said.ratio, why: said.ratioWhy },
-        ]),
-    ...(sun === null || sun.ninetyKwh === null
-      ? []
-      : [
-          {
-            value: format.number(sun.ninetyKwh),
-            name: said.ninety,
-            why: said.ninetyWhy(format.number(shown.kwh)),
-          },
-        ]),
-    { value: percent(shown.loadPercent, 1), name: said.load, why: said.loadWhy },
-    ...(last === null
-      ? []
-      : [
-          {
-            value: format.number(last.kwh),
-            name: said.last(last.year),
-            why: said.lastWhy(percent(last.fallPercent, 2), last.from),
-          },
-        ]),
-  ];
+  const figures = words.energy.numbers(shown, {
+    number: (value) => format.number(value),
+    percent: (value, digits) =>
+      words.panel.sunShare(format.number(value, { maximumFractionDigits: digits })),
+  });
   return (
     <ul className="hg-energy-numbers">
       {figures.map(({ value, name, why }) => (
@@ -153,7 +128,7 @@ export function StudioEnergyWindow({
   footRef,
 }: {
   energy: EnergyWindow;
-  result: Pick<ResultScreen, 'moves' | 'size'>;
+  result: Pick<ResultScreen, 'moves' | 'size' | 'energyPaper'>;
   tools: FootUndo | null;
   words: StudioCanvasWords;
   phone: boolean;
@@ -161,7 +136,7 @@ export function StudioEnergyWindow({
   footRef: Ref<HTMLElement> | null;
 }) {
   const { energy: said } = words;
-  const { size } = result;
+  const { size, energyPaper } = result;
   const { shown, year } = energy;
   return (
     <section
@@ -194,7 +169,12 @@ export function StudioEnergyWindow({
           </>
         )}
       </div>
-      {year.kind === 'known' && !year.coming ? <p className="hg-energy-same">{said.same}</p> : null}
+      {shown === null || year.kind !== 'known' ? null : (
+        <div className="hg-energy-foot">
+          {year.coming ? null : <p className="hg-energy-same">{said.same}</p>}
+          <StudioEnergyPaper report={energyPaper} words={words} coming={year.coming} />
+        </div>
+      )}
     </section>
   );
 }

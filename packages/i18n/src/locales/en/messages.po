@@ -1451,6 +1451,7 @@ msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:172
+#: src/copy/energy-paper.ts:18
 #: src/copy/proposal-parts.ts:34
 #: src/copy/studio-panels-many.ts:12
 #: src/copy/studio-panels.ts:96
@@ -2570,7 +2571,7 @@ msgid "{count, plural, one {String {strings} must be equal} other {Strings {stri
 msgstr "{count, plural, one {String {strings} must be equal} other {Strings {strings} must be equal}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:9
+#: src/copy/studio-energy.ts:10
 msgid "{count, plural, one {Sun on # panel} other {Sun on # panels}}"
 msgstr "{count, plural, one {Sun on # panel} other {Sun on # panels}}"
 
@@ -3078,6 +3079,11 @@ msgid "{day}, {time} · {surveyor}"
 msgstr "{day}, {time} · {surveyor}"
 
 #. js-lingui-explicit-id
+#: src/copy/energy-paper.ts:17
+msgid "{day}, made by {name}"
+msgstr "{day}, made by {name}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:123
 msgid "{day}, the deepest measured near here."
 msgstr "{day}, the deepest measured near here."
@@ -3371,12 +3377,12 @@ msgid "{figure} kWh a year"
 msgstr "{figure} kWh a year"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:22
+#: src/copy/studio-energy.ts:23
 msgid "{figure} kWh for each kW"
 msgstr "{figure} kWh for each kW"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:20
+#: src/copy/studio-energy.ts:21
 msgid "{figure}. See where it comes from"
 msgstr "{figure}. See where it comes from"
 
@@ -5711,17 +5717,17 @@ msgid "{percent} % of the best sun"
 msgstr "{percent} % of the best sun"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:54
+#: src/copy/studio-energy.ts:60
 msgid "{percent} less each year after the first"
 msgstr "{percent} less each year after the first"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:58
+#: src/copy/studio-energy.ts:64
 msgid "{percent} less each year after the first. A usual value"
 msgstr "{percent} less each year after the first. A usual value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:55
+#: src/copy/studio-energy.ts:61
 msgid "{percent} less each year after the first. A usual value where the datasheet does not say it"
 msgstr "{percent} less each year after the first. A usual value where the datasheet does not say it"
 
@@ -6439,7 +6445,7 @@ msgid "{size} kWh battery"
 msgstr "{size} kWh battery"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:23
+#: src/copy/studio-energy.ts:24
 msgid "{size}, {panels}"
 msgstr "{size}, {panels}"
 
@@ -8326,17 +8332,17 @@ msgid "A UPI ID reads as name@bank."
 msgstr "A UPI ID reads as name@bank."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:83
+#: src/copy/studio-energy.ts:89
 msgid "A usual value for the AC cable: the design does not say it."
 msgstr "A usual value for the AC cable: the design does not say it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:82
+#: src/copy/studio-energy.ts:88
 msgid "A usual value for the DC cable: the design does not say it."
 msgstr "A usual value for the DC cable: the design does not say it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:84
+#: src/copy/studio-energy.ts:90
 msgid "A usual value for the inverter: a datasheet does not say it."
 msgstr "A usual value for the inverter: a datasheet does not say it."
 
@@ -8533,12 +8539,12 @@ msgid "Above {roof} · to check"
 msgstr "Above {roof} · to check"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:71
+#: src/copy/studio-energy.ts:77
 msgid "Above the inverter’s limit"
 msgstr "Above the inverter’s limit"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:72
+#: src/copy/studio-energy.ts:78
 msgid "AC cable"
 msgstr "AC cable"
 
@@ -9425,7 +9431,7 @@ msgid "Against"
 msgstr "Against"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:52
+#: src/copy/studio-energy.ts:58
 msgid "against full power of the panels all year"
 msgstr "against full power of the panels all year"
 
@@ -9906,7 +9912,7 @@ msgid "An hour"
 msgstr "An hour"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:32
+#: src/copy/studio-energy.ts:33
 msgid "An inverter does not say its kW, so the energy above its limit is not counted."
 msgstr "An inverter does not say its kW, so the energy above its limit is not counted."
 
@@ -9967,7 +9973,7 @@ msgid "Angle"
 msgstr "Angle"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:62
+#: src/copy/studio-energy.ts:68
 msgid "Angle and reflection"
 msgstr "Angle and reflection"
 
@@ -10741,7 +10747,7 @@ msgid "Back to {step}"
 msgstr "Back to {step}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:35
+#: src/copy/studio-energy.ts:36
 #: src/copy/studio-sheet.ts:84
 msgid "Back to {value}"
 msgstr "Back to {value}"
@@ -14828,7 +14834,7 @@ msgid "DC breaker inside"
 msgstr "DC breaker inside"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:69
+#: src/copy/studio-energy.ts:75
 msgid "DC cable"
 msgstr "DC cable"
 
@@ -15572,7 +15578,7 @@ msgid "Downpipes"
 msgstr "Downpipes"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:73
+#: src/copy/studio-energy.ts:79
 msgid "Downtime"
 msgstr "Downtime"
 
@@ -15875,7 +15881,7 @@ msgid "During the trial"
 msgstr "During the trial"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:66
+#: src/copy/studio-energy.ts:72
 msgid "Dust"
 msgstr "Dust"
 
@@ -15932,7 +15938,7 @@ msgid "Each leg’s height rests on the clamp of the bolts in its slots alone: a
 msgstr "Each leg’s height rests on the clamp of the bolts in its slots alone: a plate washer under each nut, each bolt tightened to the table’s value."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:25
+#: src/copy/studio-energy.ts:26
 msgid "Each month, in kWh"
 msgstr "Each month, in kWh"
 
@@ -16495,7 +16501,7 @@ msgstr "Ends"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-design-said.ts:24
-#: src/copy/studio-energy.ts:19
+#: src/copy/studio-energy.ts:20
 msgid "Energy in a year"
 msgstr "Energy in a year"
 
@@ -16503,6 +16509,11 @@ msgstr "Energy in a year"
 #: src/copy/studio-panels-card.ts:157
 msgid "Energy is not known here"
 msgstr "Energy is not known here"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-energy.ts:42
+msgid "Energy report"
+msgstr "Energy report"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:151
@@ -17348,7 +17359,7 @@ msgstr "First payment, after the call"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:24
-#: src/copy/studio-energy.ts:68
+#: src/copy/studio-energy.ts:74
 #: src/copy/studio-panels.ts:90
 msgid "First-year fall (LID)"
 msgstr "First-year fall (LID)"
@@ -17799,7 +17810,7 @@ msgid "From the company profile. Only {owner} can change it."
 msgstr "From the company profile. Only {owner} can change it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:97
+#: src/copy/studio-energy.ts:103
 msgid "From the datasheets that say it, a usual value for the others"
 msgstr "From the datasheets that say it, a usual value for the others"
 
@@ -17851,7 +17862,7 @@ msgid "From the panel’s corner, as its manual gives it."
 msgstr "From the panel’s corner, as its manual gives it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:96
+#: src/copy/studio-energy.ts:102
 msgid "From the panel’s datasheet"
 msgstr "From the panel’s datasheet"
 
@@ -18739,7 +18750,7 @@ msgid "Heat"
 msgstr "Heat"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:63
+#: src/copy/studio-energy.ts:69
 msgid "Heat and low light"
 msgstr "Heat and low light"
 
@@ -19259,7 +19270,7 @@ msgid "How many people use it, and how a hurt person is brought down: your engin
 msgstr "How many people use it, and how a hurt person is brought down: your engineer’s"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:26
+#: src/copy/studio-energy.ts:27
 msgid "How much sun falls on the panels is not known here. The list starts at what they give with no losses."
 msgstr "How much sun falls on the panels is not known here. The list starts at what they give with no losses."
 
@@ -19615,7 +19626,7 @@ msgid "In {unit} the plan is {long} × {short}."
 msgstr "In {unit} the plan is {long} × {short}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:49
+#: src/copy/studio-energy.ts:55
 msgid "in 9 of 10 years, or more"
 msgstr "in 9 of 10 years, or more"
 
@@ -19645,12 +19656,12 @@ msgid "In a small room. It needs fresh air"
 msgstr "In a small room. It needs fresh air"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:45
+#: src/copy/studio-energy.ts:51
 msgid "in a year, on the panels"
 msgstr "in a year, on the panels"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:46
+#: src/copy/studio-energy.ts:52
 msgid "in a year, on the panels. Weather of {from} to {to}"
 msgstr "in a year, on the panels. Weather of {from} to {to}"
 
@@ -20037,7 +20048,7 @@ msgstr "Into {name}"
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
-#: src/copy/studio-energy.ts:70
+#: src/copy/studio-energy.ts:76
 #: src/copy/studio-wiring-place.ts:172
 msgid "Inverter"
 msgstr "Inverter"
@@ -20069,7 +20080,7 @@ msgid "Inverter {nth}"
 msgstr "Inverter {nth}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:24
+#: src/copy/studio-energy.ts:25
 msgid "Inverter {size}"
 msgstr "Inverter {size}"
 
@@ -21322,17 +21333,17 @@ msgid "kWh a year"
 msgstr "kWh a year"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:21
+#: src/copy/studio-energy.ts:22
 msgid "kWh in the first year"
 msgstr "kWh in the first year"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:53
+#: src/copy/studio-energy.ts:59
 msgid "kWh in year {year}"
 msgstr "kWh in year {year}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:44
+#: src/copy/studio-energy.ts:50
 msgid "kWh of sun on each m²"
 msgstr "kWh of sun on each m²"
 
@@ -22273,7 +22284,7 @@ msgid "Load a saved template"
 msgstr "Load a saved template"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:51
+#: src/copy/studio-energy.ts:57
 msgid "load factor (CUF)"
 msgstr "load factor (CUF)"
 
@@ -23731,7 +23742,7 @@ msgid "Miscellaneous and consumables"
 msgstr "Miscellaneous and consumables"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:67
+#: src/copy/studio-energy.ts:73
 msgid "Mismatch"
 msgstr "Mismatch"
 
@@ -24964,7 +24975,7 @@ msgid "New designs have as many items as they can hold."
 msgstr "New designs have as many items as they can hold."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:39
+#: src/copy/studio-energy.ts:40
 msgid "New designs start with other losses now"
 msgstr "New designs start with other losses now"
 
@@ -29365,7 +29376,7 @@ msgid "Owner: {name}. Give the lead to someone"
 msgstr "Owner: {name}. Give the lead to someone"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:50
+#: src/copy/studio-energy.ts:56
 msgid "P90, by the weather only. The middle year, P50, is {figure}"
 msgstr "P90, by the weather only. The middle year, P50, is {figure}"
 
@@ -29385,6 +29396,7 @@ msgid "Page {page} of {count} · {title}"
 msgstr "Page {page} of {count} · {title}"
 
 #. js-lingui-explicit-id
+#: src/copy/energy-paper.ts:16
 #: src/copy/proposal-document-cover.ts:25
 msgid "Page {page} of {count}: {title}"
 msgstr "Page {page} of {count}: {title}"
@@ -30251,7 +30263,7 @@ msgid "Performance"
 msgstr "Performance"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:47
+#: src/copy/studio-energy.ts:53
 msgid "performance ratio"
 msgstr "performance ratio"
 
@@ -33307,6 +33319,11 @@ msgid "Roofs"
 msgstr "Roofs"
 
 #. js-lingui-explicit-id
+#: src/copy/energy-paper.ts:19
+msgid "Roofs with panels: {size}"
+msgstr "Roofs with panels: {size}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:30
 msgid "Roofs, {count}"
 msgstr "Roofs, {count}"
@@ -34636,7 +34653,7 @@ msgid "Set by Catalog settings."
 msgstr "Set by Catalog settings."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:98
+#: src/copy/studio-energy.ts:104
 msgid "Set by hand"
 msgstr "Set by hand"
 
@@ -34782,7 +34799,7 @@ msgid "Several products we carry matched this row. Nothing was created."
 msgstr "Several products we carry matched this row. Nothing was created."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:64
+#: src/copy/studio-energy.ts:70
 msgid "Shade"
 msgstr "Shade"
 
@@ -36851,7 +36868,7 @@ msgid "string fuses {amps}"
 msgstr "string fuses {amps}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:65
+#: src/copy/studio-energy.ts:71
 msgid "String held back by shade"
 msgstr "String held back by shade"
 
@@ -39674,6 +39691,11 @@ msgid "The pack is not ready yet. Try again."
 msgstr "The pack is not ready yet. Try again."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-energy.ts:43
+msgid "The page about sun and shade is not in this paper"
+msgstr "The page about sun and shade is not in this paper"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-picture.ts:48
 msgid "The page before"
 msgstr "The page before"
@@ -39966,6 +39988,7 @@ msgid "The power company sets no limit here"
 msgstr "The power company sets no limit here"
 
 #. js-lingui-explicit-id
+#: src/copy/energy-paper.ts:15
 #: src/copy/proposal-document-pages.ts:54
 msgid "The power your roof will make"
 msgstr "The power your roof will make"
@@ -40386,7 +40409,7 @@ msgid "The same hue, a shade darker."
 msgstr "The same hue, a shade darker."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:40
+#: src/copy/studio-energy.ts:41
 msgid "The same number stands in the Panels step and in the proposal"
 msgstr "The same number stands in the Panels step and in the proposal"
 
@@ -41642,7 +41665,7 @@ msgid "This is a payment receipt, not a tax invoice. {company} recorded it from 
 msgstr "This is a payment receipt, not a tax invoice. {company} recorded it from the customer’s payment; no bank confirmed it."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:29
+#: src/copy/studio-energy.ts:30
 msgid "This is an estimate for the district: the exact sun at this place is not known yet."
 msgstr "This is an estimate for the district: the exact sun at this place is not known yet."
 
@@ -43961,7 +43984,7 @@ msgid "Use its holes"
 msgstr "Use its holes"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:36
+#: src/copy/studio-energy.ts:37
 msgid "Use my losses for all new designs"
 msgstr "Use my losses for all new designs"
 
@@ -44142,17 +44165,17 @@ msgid "Users"
 msgstr "Users"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:99
+#: src/copy/studio-energy.ts:105
 msgid "Usual value"
 msgstr "Usual value"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:78
+#: src/copy/studio-energy.ts:84
 msgid "Usual values for the cables and the inverter: the design does not say them."
 msgstr "Usual values for the cables and the inverter: the design does not say them."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:81
+#: src/copy/studio-energy.ts:87
 msgid "Usual values for the cables: the design does not say them."
 msgstr "Usual values for the cables: the design does not say them."
 
@@ -44906,6 +44929,11 @@ msgid "We could not make the paper"
 msgstr "We could not make the paper"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-energy.ts:44
+msgid "We could not make the pictures of the shade. The page about sun and shade is not in this paper"
+msgstr "We could not make the pictures of the shade. The page about sun and shade is not in this paper"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:49
 msgid "We could not make the wiring"
 msgstr "We could not make the wiring"
@@ -44932,7 +44960,7 @@ msgid "We could not read the weather of this place"
 msgstr "We could not read the weather of this place"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:38
+#: src/copy/studio-energy.ts:39
 msgid "We could not read what new designs start with"
 msgstr "We could not read what new designs start with"
 
@@ -44952,7 +44980,7 @@ msgid "We could not save the PDF"
 msgstr "We could not save the PDF"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:37
+#: src/copy/studio-energy.ts:38
 msgid "We could not save this for new designs"
 msgstr "We could not save this for new designs"
 
@@ -45447,7 +45475,7 @@ msgid "What is it made of?"
 msgstr "What is it made of?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:48
+#: src/copy/studio-energy.ts:54
 msgid "what is left after all losses"
 msgstr "what is left after all losses"
 
@@ -45918,7 +45946,7 @@ msgid "Where the slope breaks"
 msgstr "Where the slope breaks"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:8
+#: src/copy/studio-energy.ts:9
 msgid "Where the sun’s energy goes, in kWh"
 msgstr "Where the sun’s energy goes, in kWh"
 
@@ -46312,7 +46340,7 @@ msgid "With lights, fans and a fridge (1 kW)"
 msgstr "With lights, fans and a fridge (1 kW)"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:10
+#: src/copy/studio-energy.ts:11
 msgid "With no losses"
 msgstr "With no losses"
 
@@ -46899,7 +46927,7 @@ msgid "You don't have access to do that."
 msgstr "You don't have access to do that."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-energy.ts:11
+#: src/copy/studio-energy.ts:12
 msgid "You get"
 msgstr "You get"
 

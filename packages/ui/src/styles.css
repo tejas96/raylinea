@@ -180,6 +180,7 @@
 @import "./components/ProposalPicture/ProposalPicture.css";
 @import "./components/ProposalBlocks/ProposalBlocks.css";
 @import "./components/ProposalPages/ProposalPages.css";
+@import "./components/EnergyReport/EnergyReport.css";
 @import "./components/ProposalTemplateSettings/ProposalTemplateSettings.css";
 @import "./components/Provenance/Provenance.css";
 @import "./components/QRCode/QRCode.css";

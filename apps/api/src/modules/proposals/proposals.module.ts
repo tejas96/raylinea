@@ -84,6 +84,7 @@ const energySourceProvider: Provider = {
     ProposalLinksRegistry,
     ProposalsEnergyService,
     ProposalsFromDesignService,
+    ProposalsPicturesService,
     ProposalsPrintService,
     ProposalsVersionsService,
   ],

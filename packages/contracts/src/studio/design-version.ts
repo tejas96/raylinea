@@ -59,7 +59,8 @@ export const designLossesSchema = z.object({
   lines: z.array(designLossSchema).max(LOSSES_MAX),
 }) satisfies z.ZodType<DesignLosses, z.ZodTypeDef, unknown>;
 
-const yearSchema = z
+/** What a design makes in a year. */
+export const designYearSchema = z
   .object({
     kwh,
     /** January first; `null` where only the year of the place is known. */
@@ -90,7 +91,7 @@ const yearSchema = z
 /** What a device counted from a design. */
 export const designCountSchema = z.object({
   /** What it makes in a year; `null` where the sun of the place is not known. */
-  energy: yearSchema.nullable(),
+  energy: designYearSchema.nullable(),
   lines: z.array(countedLineSchema).max(BOM_COST_LINES_MAX),
   /** What the design has and no line counts. */
   left: z

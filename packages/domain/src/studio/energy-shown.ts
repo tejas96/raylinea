@@ -59,7 +59,7 @@ const NINETY = 1.282;
 const PERCENT = 100;
 const HOURS = 8_760;
 
-const isWired = (name: string): name is WiredLoss =>
+export const isWiredLoss = (name: string): name is WiredLoss =>
   (WIRED_LOSSES as readonly string[]).includes(name);
 
 export function energyShownOf({ losses, bare, kw, kwh }: EnergyAsk): EnergyShown {
@@ -90,7 +90,7 @@ export function energyShownOf({ losses, bare, kw, kwh }: EnergyAsk): EnergyShown
       })
       .filter(({ kwh: lost, set }) => lost !== 0 || set !== null),
     usual: losses.lines.flatMap(({ name, from }) =>
-      isWired(name) && (from === 'start' || from === 'partly') ? [name] : [],
+      isWiredLoss(name) && (from === 'start' || from === 'partly') ? [name] : [],
     ),
     guessed: bare.basis === 'built_in',
     limitUnknown: losses.lines.some(({ from }) => from === 'unknown'),

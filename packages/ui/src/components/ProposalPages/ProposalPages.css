@@ -115,6 +115,7 @@
   min-width: 0;
 }
 .hg-pp-foot > :last-child {
+  flex-shrink: 0;
   text-align: end;
 }
 

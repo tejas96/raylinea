@@ -11,11 +11,12 @@ import { payToSchema } from '../collections-settings';
 import {
   currencyCodeSchema,
   extensibleEnum,
+  hexColourSchema,
   nonNegativeAmountSchema,
   phoneE164Schema,
   uuidSchema,
 } from '../common';
-import { compliantShadesSchema, hexColourSchema } from '../document-templates';
+import { compliantShadesSchema } from '../document-templates';
 import { uiLanguageResponseSchema } from '../locale';
 import { installationFactsSchema } from '../projects/proposal-handoff';
 import { projectStageReadSchema } from '../projects/schemas';

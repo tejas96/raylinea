@@ -1,13 +1,13 @@
-import type { BomCostAsk, BomMoneyWire, BomPaperContent, BomPaperWrite } from '@raylinea/contracts';
+import type {
+  BomCostAsk,
+  BomMoneyWire,
+  BomPaperContent,
+  BomPaperWrite,
+  PaperHead,
+} from '@raylinea/contracts';
 import { termsThatCount } from '@raylinea/domain';
 
 type StoredRow = BomPaperContent['groups'][number]['rows'][number];
-
-/** What a paper says that its device does not: whose it is, of what, and since when. */
-export type PaperFacts = Pick<
-  BomPaperContent,
-  'day' | 'madeBy' | 'company' | 'project' | 'site' | 'design'
->;
 
 /** Which version of the design a paper is of, and who signed it; neither for a page that sends no count. */
 export type PaperOf = Pick<BomPaperContent, 'issue' | 'signs'>;
@@ -40,7 +40,7 @@ function moneyOf(
 /** The paper as it is kept: the device's words and counts, the facts, and the money the server worked out. */
 export function paperContentOf(
   write: BomPaperWrite,
-  facts: PaperFacts,
+  head: PaperHead,
   money: BomMoneyWire | null,
   of: PaperOf,
 ): BomPaperContent {
@@ -48,7 +48,7 @@ export function paperContentOf(
   let next = 0;
   return {
     ...shared,
-    ...facts,
+    ...head,
     ...of,
     groups: groups.map(({ group, name, rows }) => ({
       name,

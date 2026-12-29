@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ProposalDetail } from '@raylinea/contracts';
-import type { HousePictureKind } from '@raylinea/domain';
+import type { HousePictureKind, PrintedSun, SunPicture } from '@raylinea/domain';
 import { FileDocumentService } from '../file/file.public';
 import type { ProposalSettings } from '../settings/settings.public';
 import type { DocumentFacts, LiveDocument } from './internal/document-wire';
 
-/** The short-lived addresses of the pictures a proposal draws. */
+/** The short-lived addresses of the pictures that a proposal and a design's energy report draw. */
 @Injectable()
 export class ProposalsPicturesService {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
@@ -38,6 +38,14 @@ export class ProposalsPicturesService {
     if (picture?.kind !== 'own') return null;
     const url = await this.urlOf(tenantId, picture.fileId, Date.now());
     return url === null ? null : { fileId: picture.fileId, url };
+  }
+
+  /** The sun on a version of a design, as a paper of the studio shows it too. */
+  ofSun(
+    tenantId: string,
+    sun: Pick<PrintedSun, 'files'> | null,
+  ): Promise<Record<SunPicture, string> | null> {
+    return this.urlsOf(tenantId, sun, Date.now());
   }
 
   /** The address of each picture of a set; `null` for no set. */

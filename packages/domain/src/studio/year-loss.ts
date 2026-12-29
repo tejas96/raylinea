@@ -23,7 +23,12 @@ export const YEAR_LOSSES = [
 export type YearLossName = (typeof YEAR_LOSSES)[number];
 
 /** Who says a figure of the panels or the inverters: every datasheet, some of them (the market's start for the rest), or none. */
-export type SheetFrom = 'datasheet' | 'partly' | 'start';
+export const SHEET_FROMS = ['datasheet', 'partly', 'start'] as const;
+export type SheetFrom = (typeof SHEET_FROMS)[number];
+
+/** One of a later release is read as the least sure of them. */
+export const sheetFromOf = (said: string): SheetFrom =>
+  SHEET_FROMS.find((from) => from === said) ?? 'start';
 
 /** One that a person may set. */
 export interface SetLoss {

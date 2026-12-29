@@ -8,8 +8,9 @@ import { useBomCardFocus } from '../hooks/use-bom-card-focus';
 import { usePaperHands } from '../hooks/use-paper-hands';
 import type { OverListFacts } from './StudioBomCard';
 import { StudioBomPaper } from './StudioBomPaper';
-import { PaperActs, type PaperFacts, PaperSaid, paperOffOf } from './StudioBomPapers';
+import { PaperActs, type PaperFacts, paperOffOf } from './StudioBomPapers';
 import { BomToolsAt } from './StudioBomTools';
+import { PaperSaid } from './StudioPaperFile';
 import { Working } from './StudioSteelTile';
 
 const READER_GLYPH: Readonly<Record<PaperReader, ShellGlyphName>> = {

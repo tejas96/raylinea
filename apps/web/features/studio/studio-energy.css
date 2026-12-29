@@ -217,10 +217,47 @@
   border-block-end: var(--hg-studio-line) solid var(--chart-gridline);
 }
 
-.hg-energy-same {
-  margin: 0;
+.hg-energy-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-5);
   padding-block-start: var(--sp-3);
   border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-energy-foot > p {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-energy-foot > .hg-button,
+.hg-energy-foot > :not(p, dialog) {
+  margin-inline-start: auto;
+}
+
+/* On a phone the sentence stands beside the button and not over it: the window keeps the row. */
+.hg-energy-foot > .hg-energy-same {
+  flex: 1 1 calc(var(--sp-20) * 1.6);
+  min-inline-size: 0;
+}
+
+@media (width < 968px) {
+  .hg-energy-foot > .hg-paper-said:not(:empty) {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
+.hg-studio .hg-energy-foot > :not(dialog) .hg-button,
+.hg-studio .hg-energy-foot > .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: var(--touch-min);
 }
 
 /* The window covers the tools, the metres or feet and the compass: none of them is under a finger or a key. */

@@ -1,5 +1,4 @@
 import {
-  HEX_COLOUR,
   isProposalSection,
   LETTERHEAD_LIMITS,
   PROJECT_STAGE_CHAIN,
@@ -9,7 +8,7 @@ import {
   TRANCHE_LINE_LIMIT,
 } from '@raylinea/domain';
 import { z } from 'zod';
-import { extensibleEnum, labelSchema, percentSchema, uuidSchema } from './common';
+import { extensibleEnum, hexColourSchema, labelSchema, percentSchema, uuidSchema } from './common';
 import { paragraphSchema, richTextValueSchema } from './document-content';
 import { coverPictureKeySchema } from './proposals/vocabulary';
 
@@ -19,9 +18,6 @@ import { coverPictureKeySchema } from './proposals/vocabulary';
  * tenant says otherwise. Each mirrors a domain view-model (`commerce/effective-settings.ts`). Every
  * word the tenant types here is one value, shown as written in every language.
  */
-
-/** `#RRGGBB` or `#RGB` — the same pattern the derivation accepts. */
-export const hexColourSchema = z.string().regex(HEX_COLOUR, 'a colour is #RRGGBB');
 
 /** The band's extra lines and the note along every page's foot — the design system's `DocumentLetterhead`. */
 export const letterheadSchema = z.object({

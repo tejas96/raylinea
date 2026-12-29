@@ -66,7 +66,7 @@ export interface StudioSceneProps {
   objects: ObjectsInScene;
   /** The design's panels, placed and offered, and the steel under them. */
   panels: PanelsInScene;
-  /** The camera that takes the house for its proposal. */
+  /** The camera that takes the house for its proposal and its energy report. */
   house: HouseCamera;
   /** Measure's marks, in every step and view; `null` while Measure is off, or a proposal's pictures are taken. */
   measure: MeasureInScene | null;

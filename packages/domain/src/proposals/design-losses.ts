@@ -80,6 +80,21 @@ export interface CustomerLoss {
 
 const PERCENT = 100;
 
+/** The list as the design has it: each loss by itself, with what is left after it. */
+export function lossesOneByOne<Loss extends { readonly kwh: number }>({
+  startKwh,
+  lines,
+}: {
+  readonly startKwh: number;
+  readonly lines: readonly Loss[];
+}): readonly (Loss & { readonly leftKwh: number })[] {
+  let leftKwh = startKwh;
+  return lines.map((line) => {
+    leftKwh -= line.kwh;
+    return { ...line, leftKwh };
+  });
+}
+
 /** The list as a customer reads it: the losses of one name are one line, and one that takes nothing is none. */
 export function customerLosses({
   startKwh,

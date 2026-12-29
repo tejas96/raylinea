@@ -1,0 +1,143 @@
+/* EnergyReport — two sheets of the proposal's paper (`ProposalPages.css`): print geometry against the 794 px page,
+   so its measures stay literal, and every colour is a token. */
+
+/* Its head has three lines: the room for them comes from what stands round the title. */
+.hg-er .hg-pp {
+  padding-top: 44px;
+}
+.hg-er .hg-pp-head {
+  align-items: flex-start;
+  gap: 24px;
+}
+.hg-er .hg-pp-head-company {
+  align-items: flex-start;
+}
+.hg-er .hg-pp-head-company > span:last-child {
+  max-width: 34ch;
+}
+.hg-pp-head-company > span > small {
+  display: block;
+  font-size: var(--doc-fs-small);
+  font-weight: var(--fw-regular);
+  line-height: 19px;
+  color: var(--text-secondary);
+}
+.hg-er-of {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  text-align: end;
+  color: var(--text-secondary);
+}
+.hg-er-of > b {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+.hg-er .hg-pp-title {
+  margin-top: 18px;
+}
+.hg-er .hg-pp-rule {
+  margin-top: 10px;
+}
+.hg-er .hg-pp-body {
+  margin-block: 20px 14px;
+}
+.hg-er [data-page="power"] .hg-pp-body-fit {
+  gap: 18px;
+}
+
+/* ── the year, and how big the design is ───────────────────────────────────── */
+.hg-er-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hg-er-year,
+.hg-er-size {
+  margin: 0;
+  line-height: 21px;
+}
+.hg-er-year {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.hg-er-year > b {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--doc-fs-hero);
+  line-height: 54px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hg-er-year > span > small {
+  display: block;
+  font-size: var(--doc-fs-small);
+  color: var(--text-secondary);
+}
+.hg-er-size {
+  display: flex;
+  flex-direction: column;
+  text-align: end;
+  font-size: var(--doc-fs-small);
+  color: var(--text-secondary);
+}
+.hg-er-size > b {
+  font-size: var(--doc-fs);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+/* ── the months, each with its number ──────────────────────────────────────── */
+.hg-er-months > h3 {
+  margin: 0;
+  font-size: var(--doc-fs);
+  line-height: 22px;
+  font-weight: var(--fw-semibold);
+}
+.hg-er .hg-er-months .hg-pb-bars {
+  height: 150px;
+  margin-top: 26px;
+  gap: 8px;
+}
+.hg-er .hg-er-months .hg-pb-bar-value {
+  font-size: var(--doc-fs-small);
+}
+
+/* ── what stands behind the number ─────────────────────────────────────────── */
+.hg-er-numbers {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 16px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-soft);
+  list-style: none;
+}
+.hg-er-numbers > li {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--doc-fs-small);
+  line-height: 18px;
+  text-wrap: pretty;
+}
+.hg-er-numbers > li > b {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--doc-fs-subtitle);
+  line-height: 30px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hg-er-numbers > li > small {
+  font-size: var(--doc-fs-small);
+  color: var(--text-secondary);
+}
+
+.hg-er-notes {
+  margin: 0;
+  font-size: var(--doc-fs-small);
+  line-height: 19px;
+  color: var(--text-secondary);
+}

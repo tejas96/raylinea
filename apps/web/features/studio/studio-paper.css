@@ -1,0 +1,128 @@
+/* A paper on the screen, over everything: its sheets, and what is done with them under it. */
+.hg-paper-view {
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--scene-shade) 94%, transparent);
+}
+
+.hg-paper-view[open] {
+  display: flex;
+}
+
+.hg-paper-view::backdrop {
+  background: none;
+}
+
+.hg-paper-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  padding: max(var(--sp-5), env(safe-area-inset-top), var(--hg-phone-inset-top, 0px)) var(--sp-5)
+    var(--sp-3);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* A bar that comes and goes would make the sheets smaller and larger without end. */
+  scrollbar-gutter: stable;
+}
+
+/* It takes the focus as the paper opens, so the arrow keys scroll at once. Its ring is for a keyboard that comes to
+   it with Tab: round the whole screen it would only be a frame to a person who tapped. */
+.hg-paper-scroll:focus {
+  outline: none;
+}
+
+.hg-paper-view[data-tabbed="true"] .hg-paper-scroll:focus-visible {
+  outline: var(--sp-0-5) solid var(--scene-mark);
+  outline-offset: calc(-1 * var(--sp-1));
+}
+
+/* A sheet lower than its room stands in the middle of it. */
+.hg-paper-room {
+  margin-block: auto;
+}
+
+.hg-paper-fit {
+  position: relative;
+  inline-size: var(--hg-paper-w, 100%);
+  block-size: var(--hg-paper-h, auto);
+  margin-inline: auto;
+}
+
+.hg-paper-fit > div {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  transform: scale(var(--hg-paper-scale, 1));
+  transform-origin: 0 0;
+}
+
+.hg-paper-fit[data-drawn="false"] {
+  visibility: hidden;
+}
+
+.hg-paper-room > .hg-steel-spin {
+  display: block;
+  margin-inline: auto;
+}
+
+.hg-studio .hg-paper-acts .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: var(--touch-min);
+}
+
+.hg-paper-acts {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-4)
+    max(var(--sp-4), env(safe-area-inset-bottom), var(--hg-phone-inset-bottom, 0px));
+}
+
+.hg-paper-acts > p,
+.hg-studio .hg-paper-acts > p .hg-button {
+  color: var(--scene-mark);
+}
+
+.hg-paper-acts > p:not(:empty) {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.hg-paper-acts > p {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+}
+
+/* Where a press stands: empty it takes no room, and a screen reader still knows its place. */
+.hg-paper-said:empty {
+  position: absolute;
+}
+
+@media (width < 968px) {
+  .hg-paper-scroll {
+    padding-inline: var(--sp-2);
+  }
+
+  /* On a phone it lies on the window's own foot, whose words would show through it. */
+  .hg-paper-acts {
+    background: var(--scene-shade);
+  }
+}
