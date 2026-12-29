@@ -27,7 +27,7 @@ import {
   stackHigh,
 } from './drawing-tables';
 import type { DrawingWords } from './drawing-words';
-import type { WiredAsk, WiringParts } from './wiring-parts';
+import type { WiredAsk } from './wiring-parts';
 import { stringVoltsOf } from './wiring-string-reads';
 
 /** The column beside the string drawing. */
@@ -35,7 +35,6 @@ import { stringVoltsOf } from './wiring-string-reads';
 export interface StringColumnAsk {
   readonly strings: readonly StringPlaced[];
   readonly wired: WiredAsk;
-  readonly parts: WiringParts;
   readonly cables: readonly CableMarked[];
   /** Its panels on no string. */
   readonly free: number;
@@ -174,15 +173,13 @@ function stringLegend(ask: StringColumnAsk, words: DrawingWords): readonly Legen
 }
 
 function stringNotes(ask: StringColumnAsk, words: DrawingWords): readonly string[] {
-  const { strings, wired, parts, free, unplaced, has } = ask;
-  const { strings: say, notes: more } = words.electric;
-  const { notes } = say;
+  const { strings, wired, free, unplaced, has } = ask;
+  const { notes } = words.electric.strings;
   const onBox = strings.filter(({ goes }) => goes.to !== 'board');
   const nths = new Set(onBox.map(({ read }) => read.nth));
   const picks = wired.worked.strings.flatMap(({ nth, pick }) => (nths.has(nth) ? [pick.mm2] : []));
   const [size, ...others] = new Set(picks);
   const oneSize = size !== undefined && others.length === 0 && picks.length === nths.size;
-  const boxed = parts.boxes.some(({ dcdb }) => dcdb !== null);
   const guessed = strings.flatMap(({ read, guessed: is }) => (is ? [read.nth] : []));
   return [
     ...(strings.length === 0 ? [] : [oneSize ? notes.cable(size) : notes.seeCables]),
@@ -190,7 +187,6 @@ function stringNotes(ask: StringColumnAsk, words: DrawingWords): readonly string
       ? []
       : [notes.marks([...nths].slice(0, 2)), notes.connectors, notes.together]),
     ...(strings.length > onBox.length ? [notes.marksLine] : []),
-    ...(boxed && onBox.length > 0 ? [more.dcBox] : []),
     ...(guessed.length > 0 ? [notes.guessed(numbersSaid(guessed))] : []),
     ...(unplaced.length > 0 ? [notes.unplaced(numbersSaid(unplaced))] : []),
     ...(free > 0 ? [notes.free(free)] : []),

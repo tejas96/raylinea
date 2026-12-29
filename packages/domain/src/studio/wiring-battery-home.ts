@@ -3,7 +3,7 @@ import { placeGone, placeReadOf } from './wiring-box-place';
 import { sunHoursOf, type WiringGround } from './wiring-ground';
 import { SUNNY_HOURS } from './wiring-place-read';
 import { plus } from './wiring-places';
-import type { PlacedThing, StandSize } from './wiring-stand-size';
+import { type PlacedThing, rowSizeOf, type StandSize } from './wiring-stand-size';
 import { type StandsAsk, standsOf } from './wiring-stands';
 import { FULL_TURN, wallOfPlace } from './wiring-wall-spots';
 
@@ -113,7 +113,7 @@ export function batteryHomeOf(
   if (near !== null) return near;
   // Any wall that has the room, then the roof or the ground.
   const { onFloor: _stands, ...hangs } = battery;
-  const place = standsOf(ask, [hangs], [[serves.place.at]])?.boxes[0];
+  const place = standsOf(ask, [rowSizeOf(hangs, false)], [[serves.place.at]])?.boxes[0];
   if (place === undefined) return null;
   return place.on === 'wall' ? { ...place, upM: battery.highM / 2 } : place;
 }

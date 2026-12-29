@@ -3,6 +3,7 @@ import type { GroundPoint } from './ground';
 import { buildingsOf } from './roof-buildings';
 import { endsOnBox, type StudioWiring, type WiredString, type WiringAir } from './wiring';
 import type { WiringGround } from './wiring-ground';
+import { rowSizesOn } from './wiring-guards';
 import type { StringId } from './wiring-ids';
 import { type PlacesAsk, placesOf } from './wiring-lay-places';
 import { linesBeside } from './wiring-lines';
@@ -12,7 +13,6 @@ import { type RoofPanels, roofPanelsOf } from './wiring-maker-groups';
 import { panelKey, panelsOfRuns } from './wiring-runs';
 import type { NotLaid } from './wiring-shapes';
 import { siteKw, type WiringSite, wiringSiteOf } from './wiring-site';
-import { standSizeOf } from './wiring-stand-size';
 import { BOXES_IN_ROW } from './wiring-stands';
 import { phasesOrGuess } from './wiring-supply';
 import { type LaidLine, type TakenBox, wiringTaken } from './wiring-taken';
@@ -88,9 +88,10 @@ function inWallOrder(
   };
   const near = panelsOf(strings);
   if (boxes.length <= BOXES_IN_ROW || strings.length === 0) return { strings, panelsOf: near };
+  const sizeOf = rowSizesOn(document);
   const sizes = boxes.flatMap(({ model }) => {
     const spec = models[model]?.spec;
-    return spec === undefined ? [] : [standSizeOf(spec)];
+    return spec === undefined ? [] : [sizeOf(spec)];
   });
   const { wiring } = document;
   const holds = new Set(stays.flatMap(({ to }) => (endsOnBox(to) ? [to.box] : [])));

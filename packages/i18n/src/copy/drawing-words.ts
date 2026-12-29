@@ -97,7 +97,7 @@ const NAMED_MAX = 4;
 
 /** The equipment on a site plan, by the numbers of those that stand together; `null`: the only one. */
 function placeWords(t: T, say: DrawingFigures): DrawingWords['place'] {
-  const { acdb, main } = drawingBoxNames(t, say.names);
+  const { dcdb, acdb, main } = drawingBoxNames(t, say.names);
   const { length, lengthUnit } = say;
   return {
     site: t(FRAME.site),
@@ -112,7 +112,7 @@ function placeWords(t: T, say: DrawingFigures): DrawingWords['place'] {
     },
     ...{ solar: t(SITE.solar), equipment: t(SITE.equipment), height: t(SITE.height) },
     inverters: (nth) => inverterWord(t, nth),
-    ...{ acdb, main, meter: t(SITE.meter) },
+    ...{ dcdb, acdb, main, meter: t(SITE.meter) },
     company: (kind) =>
       ({
         solar_meter: t(SITE.solarMeter),

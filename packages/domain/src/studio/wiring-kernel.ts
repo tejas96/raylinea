@@ -4,6 +4,7 @@
  */
 
 export { combinerStandsOf } from './cable-combiners';
+export { dcdbStandsOf } from './cable-dcdb';
 export { type CableSurfaces, cableSurfacesOf } from './cable-surfaces';
 export { wiringAnswerOf } from './wiring-answer';
 export { gridStandsOf } from './wiring-board-stands';

@@ -64,11 +64,10 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
     ...electricOf(wired),
     places: readOn(wired.cables, { shown: ask.document, read: document }, facts),
   };
-  const stands = electric?.places.stands ?? null;
   // With no inverter there is nothing to switch off, and nothing to tell a customer.
   const powered = wired !== null && !feedsNothing(wired);
   const drawings = [
-    ...siteDrawing({ ...plan, upDeg, stands }, words),
+    ...siteDrawing({ ...plan, upDeg, places: electric?.places ?? null }, words),
     ...layoutDrawing(
       {
         ...{ ...plan, upDeg, wayInM, legs: ask.legs, walkM: wayOf(document, panels) },

@@ -1,10 +1,10 @@
-import type { GridStands } from './cables';
 import type { StudioDocument } from './document';
 import { equipmentBox } from './drawing-equipment';
 import { DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
 import { boxDrawn } from './drawing-pen';
 import { guardRow, guardsOn, type PlanAsk, planLong } from './drawing-plan';
+import type { WiringPlaces } from './drawing-read';
 import { levelTag } from './drawing-site-marks';
 import { type Block, type Fact, type LegendRow, legendBlock, notesBlock } from './drawing-tables';
 import { roofsNamed, type Thing } from './drawing-things';
@@ -18,8 +18,8 @@ import { outlinesApart } from './roof-touch';
 
 export interface SiteAsk extends PlanAsk {
   readonly upDeg: number;
-  /** Where the boards and the meter stand; `null` where the wiring is not made. */
-  readonly stands: GridStands | null;
+  /** Where the DCDBs, the boards and the meter stand; `null` where the wiring is not made. */
+  readonly places: Pick<WiringPlaces, 'stands' | 'dcdbs'> | null;
 }
 
 const roofsOf = ({ roofs }: StudioDocument): readonly number[] => roofs.map((_, i) => i);
@@ -82,7 +82,7 @@ const farOff = ({ roofs }: StudioDocument, things: readonly Thing[]) =>
     .sort((a, b) => a.apartM - b.apartM);
 
 export function siteNotes(
-  { document, upDeg, stands }: SiteAsk,
+  { document, upDeg, places }: SiteAsk,
   /** Things that the plan has no room for, and names that it has none for and no list says. */
   { further, unnamed }: { readonly further: readonly Thing[]; readonly unnamed: readonly string[] },
   words: DrawingWords,
@@ -103,7 +103,7 @@ export function siteNotes(
     ...(off < 0.1 ? [] : [words.offNorth(off)]),
     ...(further.length === 0 ? [] : [place.further(farOff(document, further))]),
     ...(unnamed.length === 0 ? [] : [place.unnamed(unnamed)]),
-    ...(stands === null ? [place.noWiring] : []),
+    ...(places === null ? [place.noWiring] : []),
   ];
   return notesBlock(words.notes, notes, DRAWING_COLUMN.w);
 }

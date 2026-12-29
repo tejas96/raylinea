@@ -88,8 +88,8 @@ const thingMarks = ({ things, look, hand }: WiringDrawn): readonly Laid[] =>
     .map((stands) => {
       const { key, what, guess, holds, picked, size, tone } = stands;
       const thing = stands.fresh ? null : stands.thing;
-      const far =
-        picked || holds !== null || (what === 'meter' && (look === 'offer' || hand === 'carry'));
+      const told = holds !== null && !('before' in holds);
+      const far = picked || told || (what === 'meter' && (look === 'offer' || hand === 'carry'));
       return {
         ...{ ...BARE, key, at: overCase(stands), picked, tone, nearM: far ? null : size.highM },
         said: { of: 'thing', what, thing, holds, guess: guess && look === 'offer' },
@@ -152,8 +152,10 @@ function marksLaid(drawn: WiringDrawn, spots: Spots): readonly Laid[] {
       ...{ ...BARE, key: `dot:${nth}:${fresh ? 'new' : 'own'}:${at.east}:${at.up}`, at },
       said: { of: 'dot' as const, nth: nth + 1 },
     })),
+    // What is in hand is named before all that stands beside it.
+    ...things.filter(({ picked }) => picked),
     ...boxMarks(drawn),
-    ...things.filter(({ nearM }) => nearM === null),
+    ...things.filter(({ nearM, picked }) => nearM === null && !picked),
     ...pits.map((pit) => ({
       ...{ ...BARE, key: `pit:${pit.of}`, at: overPit(pit) },
       said: { of: 'pit' as const, earthed: pit.of },

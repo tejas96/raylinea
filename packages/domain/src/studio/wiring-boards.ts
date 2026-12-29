@@ -2,6 +2,7 @@ import type { SupplyRules } from '../format/wiring-facts';
 import type { InverterFacts, StudioWiring, WiredBoard, WiredBox } from './wiring';
 import { isCentral } from './wiring-combiners';
 import { type BoxId, wiringIdNumber } from './wiring-ids';
+import { COMBINER_CASE, type PlacedThing, SMALL_CASE, type StandSize } from './wiring-stand-size';
 
 /**
  * Which inverters share an AC board: one board for every 6, in the order of the list; and
@@ -132,6 +133,23 @@ export function boardNow(
  */
 export const boardName = ({ kind, boxes: [first], nth }: Omit<WiredBoard, 'place'>): string =>
   `${kind}|${first ?? ''}|${nth ?? ''}`;
+
+/** The DCDB of an inverter: of the kind `dc` as a combiner is, with no number, for an inverter has one. */
+export const isDcdb = ({ kind, nth }: Omit<WiredBoard, 'place'>): boolean =>
+  kind === 'dc' && nth === undefined;
+export const dcdbOf = (box: BoxId): Omit<WiredBoard, 'place'> => ({ kind: 'dc', boxes: [box] });
+/** What a board is called by: its kind, and a DCDB's own. */
+export const boardCalled = (board: Omit<WiredBoard, 'place'>): string =>
+  isDcdb(board) ? 'dcdb' : board.kind;
+export const isCombiner = (board: Omit<WiredBoard, 'place'>): boolean =>
+  board.kind === 'dc' && !isDcdb(board);
+
+/** What a board measures: a combiner is larger than all others. */
+export const sizeOfBoard = (board: Omit<WiredBoard, 'place'>): StandSize =>
+  isCombiner(board) ? COMBINER_CASE : SMALL_CASE;
+/** The boards that a person placed: the studio stands nothing on them. */
+export const boardsPlaced = (boards: StudioWiring['boards']): readonly PlacedThing[] =>
+  (boards ?? []).map((board) => ({ place: board.place, size: sizeOfBoard(board) }));
 
 /**
  * Whether a board that names no inverter has something to serve: the solar's own boards need a line of

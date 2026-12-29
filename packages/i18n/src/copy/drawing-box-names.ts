@@ -17,9 +17,10 @@ type Named = (numbers: string | null) => TranslatedText;
 /** Each by its numbers; `null`: the only one of its kind. */
 export function drawingBoxNames(
   t: Translator['t'],
-  { acBox: box }: DrawingFigures['names'],
-): Readonly<Record<'acdb' | 'main' | 'combiner', Named>> {
+  { acBox: box, dcBox }: DrawingFigures['names'],
+): Readonly<Record<'dcdb' | 'acdb' | 'main' | 'combiner', Named>> {
   return {
+    dcdb: (nth) => (nth === null ? assembled(dcBox) : t(NAME.nth, { box: dcBox, nth })),
     acdb: (nth) => (nth === null ? assembled(box) : t(NAME.nth, { box, nth })),
     main: (nth) => (nth === null ? t(NAME.main, { box }) : t(NAME.mainNth, { box, nth })),
     combiner: (nth) => (nth === null ? t(NAME.scb) : t(NAME.scbNth, { nth })),

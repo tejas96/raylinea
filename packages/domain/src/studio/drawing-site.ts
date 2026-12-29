@@ -66,7 +66,7 @@ export function siteDrawing(ask: SiteAsk, words: DrawingWords): readonly Drawing
   const { document, upDeg } = ask;
   if (document.roofs.length === 0) return [];
   const roofs = document.roofs.map((_, i) => i);
-  const equipment = equipmentOf(document, ask.stands, words);
+  const equipment = equipmentOf(document, ask.places, words);
   const extent = planExtent(document, roofs, upDeg);
   const across = acrossOf(upDeg);
   const all = extentOf([

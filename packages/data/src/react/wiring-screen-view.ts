@@ -34,13 +34,13 @@ import type { BoardView } from './wiring-boards-shown';
 import type { ChecksView } from './wiring-checks-shown';
 import type { PitDrawn } from './wiring-drawn';
 import type { InverterNamed } from './wiring-inverter-name';
+import type { MoveView } from './wiring-move-shown';
 import type { ModelRow, OfferView } from './wiring-offer-shown';
 import type {
   BoxCardView,
   BoxesView,
   CableCardView,
   FaultShown,
-  MoveView,
   NumberView,
   PlaceView,
   StringCardView,

@@ -6,7 +6,7 @@ import { meetsShape, NearIndex, type Quad, ringsMeet } from './panel-quads';
 import { thingRing } from './panel-room-blocks';
 import { between, pointInside } from './roof-shape';
 import type { WirePlace } from './wiring';
-import { lowPanels } from './wiring-box-place';
+import { lowPanels, type PanelsNear } from './wiring-box-place';
 import { plus } from './wiring-places';
 import type { StandSize } from './wiring-stand-size';
 import { keptGround, onWalkway } from './wiring-things';
@@ -39,10 +39,16 @@ const clearOf = (at: GroundPoint, size: StandSize, before: readonly Standing[]):
 export interface OnStand {
   readonly near: GroundPoint;
   readonly before: readonly Standing[];
+  /** No place farther than this from `near` is taken. */
+  readonly withinM?: number;
 }
 
 /** The places along the sides of the roofs, `outM` out of each, the nearest first. */
-function placesBeside(document: StudioDocument, near: GroundPoint, outM: number) {
+function placesBeside(
+  document: StudioDocument,
+  { near, withinM = Number.POSITIVE_INFINITY }: OnStand,
+  outM: number,
+) {
   return document.roofs
     .flatMap((_, roof) => sidesOf(document, roof))
     .flatMap((wall) =>
@@ -51,20 +57,21 @@ function placesBeside(document: StudioDocument, near: GroundPoint, outM: number)
         return { wall, at, far: between(at, near) };
       }),
     )
+    .filter(({ far }) => far <= withinM)
     .sort((a, b) => a.far - b.far);
 }
 const STEP_M = LOOK_M * 2;
 
 /** The low panels of each roof that a box of one size may not stand before, looked up once. */
-function lowPanelsOf(document: StudioDocument, size: StandSize) {
+export function lowPanelsOf(document: StudioDocument, size: StandSize): PanelsNear {
   const panels = new Map<string, NearIndex<Quad>>();
-  return (roof: string): NearIndex<Quad> => {
+  return (roof, kept) => {
     const held = panels.get(roof);
-    if (held !== undefined) return held;
+    if (held !== undefined) return held.near(kept);
     const index = new NearIndex<Quad>(FRONT_M * 2);
     for (const quad of lowPanels(document, roof, size)) index.add(quad, quad);
     panels.set(roof, index);
-    return index;
+    return index.near(kept);
   };
 }
 
@@ -72,8 +79,11 @@ function lowPanelsOf(document: StudioDocument, size: StandSize) {
  * Finds a place for boxes of one size on their own stand, one after the other: near the edge of a roof, and
  * where panels fill the roof, on the ground beside the building.
  */
-export function freeStands(ask: StandsOn, size: StandSize): (stand: OnStand) => WirePlace | null {
-  const panelsOf = lowPanelsOf(ask.document, size);
+export function freeStands(
+  ask: StandsOn,
+  size: StandSize,
+  panelsOf: PanelsNear = lowPanelsOf(ask.document, size),
+): (stand: OnStand) => WirePlace | null {
   return (stand) => onRoof(ask, size, panelsOf, stand) ?? onGround(ask, size, stand);
 }
 
@@ -81,11 +91,11 @@ export function freeStands(ask: StandsOn, size: StandSize): (stand: OnStand) => 
 function onRoof(
   { document, surfaces }: StandsOn,
   size: StandSize,
-  panelsOf: (roof: string) => NearIndex<Quad>,
-  { near, before }: OnStand,
+  panelsOf: PanelsNear,
+  stand: OnStand,
 ): WirePlace | null {
   const floors = new Map(surfaces.floors.map((floor) => [floor.roof, floor]));
-  for (const { wall, at } of placesBeside(document, near, -ROOF_IN_M)) {
+  for (const { wall, at } of placesBeside(document, stand, -ROOF_IN_M)) {
     const floor = floors.get(wall.roof);
     if (floor === undefined || floor.normalAt(wall.from).up < 1) continue;
     const faceDeg = (wallFaceDeg(wall) + HALF_TURN) % FULL_TURN;
@@ -94,8 +104,8 @@ function onRoof(
       pointInside(at, floor.corners) &&
       !floor.keeps.some((ring) => pointInside(at, ring)) &&
       floorUnder(surfaces, at)?.roof === floor.roof &&
-      clearOf(at, size, before) &&
-      ![...panelsOf(floor.id).near(kept)].some((quad) => ringsMeet(kept, quad)) &&
+      clearOf(at, size, stand.before) &&
+      ![...panelsOf(floor.id, kept)].some((quad) => ringsMeet(kept, quad)) &&
       !onWalkway(document, { at, faceDeg }, size);
     if (clear) return { on: 'roof', roof: floor.id, at, faceDeg, setBy: 'system' };
   }
@@ -106,15 +116,15 @@ function onRoof(
 function onGround(
   { document, surfaces }: StandsOn,
   size: StandSize,
-  { near, before }: OnStand,
+  stand: OnStand,
 ): WirePlace | null {
   const things = objectsOf(document).filter(({ on }) => on === undefined);
-  for (const { wall, at } of placesBeside(document, near, GROUND_OUT_M + size.deepM / 2)) {
+  for (const { wall, at } of placesBeside(document, stand, GROUND_OUT_M + size.deepM / 2)) {
     const faceDeg = wallFaceDeg(wall);
     const kept = keptGround({ at, faceDeg }, size);
     const clear =
       floorUnder(surfaces, at) === null &&
-      clearOf(at, size, before) &&
+      clearOf(at, size, stand.before) &&
       !surfaces.floors.some(({ corners }) => meetsShape(kept, corners)) &&
       !things.some((thing) => meetsShape(kept, thing.outline ?? thingRing(thing, 0)));
     if (clear) return { on: 'ground', at, faceDeg, setBy: 'system' };

@@ -123,7 +123,8 @@ export interface SignPlace {
 export type ThingPicked =
   | { readonly of: 'row'; readonly id: string; readonly nth: number }
   | { readonly of: 'inverter' | 'string'; readonly id: string; readonly nth: number }
-  | { readonly of: 'battery' | 'board' | 'meter'; readonly id: string }
+  | { readonly of: 'battery' | 'meter'; readonly id: string }
+  | { readonly of: 'board'; readonly id: string; readonly called: string }
   | { readonly of: 'object'; readonly id: string; readonly kind: ObjectKind }
   | { readonly of: 'roof'; readonly id: string; readonly name: RoofName };
 

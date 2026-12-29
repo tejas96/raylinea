@@ -26,7 +26,7 @@ const AC = {
 
 const GUARD = {
   box: /*i18n*/ {
-    id: '{count, plural, one {{box} beside the inverter} other {{box} beside # inverters}}',
+    id: '{count, plural, one {{box} for the inverter} other {{box} for # inverters}}',
   },
   boxWhy: /*i18n*/ { id: 'It holds the isolator and the SPD' },
   far: /*i18n*/ { id: 'The way is longer than {length}' },

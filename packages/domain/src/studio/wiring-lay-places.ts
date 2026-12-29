@@ -2,9 +2,10 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import type { InverterModel, WiredBox, WirePlace } from './wiring';
 import { batterySizeOf } from './wiring-battery';
-import { boardsOf, mainGroupsOf } from './wiring-boards';
+import { boardsOf, boardsPlaced, mainGroupsOf } from './wiring-boards';
 import { placeReadOf } from './wiring-box-place';
 import type { WiringGround } from './wiring-ground';
+import { rowSizesOn } from './wiring-guards';
 import type { BoxId } from './wiring-ids';
 import type { WiringRules } from './wiring-lengths';
 import { growsPast, type PlacedThing, standSizeOf } from './wiring-stand-size';
@@ -44,6 +45,16 @@ const batteriesOf = (
     return stays ? [{ place, size: batterySizeOf(battery) }] : [];
   });
 
+/** The boards a person moved that serve an inverter that keeps its place: one that is laid anew has its row first. */
+const boardsStaying = (
+  wiring: StudioDocument['wiring'],
+  boxes: readonly AskedBox[],
+  own: readonly unknown[],
+): readonly PlacedThing[] => {
+  const stay = new Set(boxes.flatMap(({ was }, i) => (own[i] === undefined ? [] : [was])));
+  return boardsPlaced(wiring?.boards?.filter(({ boxes: of }) => of.some((id) => stay.has(id))));
+};
+
 /**
  * The place each inverter keeps: the one a person gave it, or its own where all that stand stay. One of its
  * model stays there, whatever is wrong with it; a bigger one only where it has room too, or the studio
@@ -63,10 +74,10 @@ function ownPlaces(
     const size = standSizeOf(spec);
     return { place: box.place, size, grows: growsPast(size, standSizeOf(had)) };
   });
-  const batteries = batteriesOf(document.wiring, boxes);
   const kept: PlacedThing[] = [
     ...asked.flatMap((one) => (one === undefined || one.grows ? [] : [one])),
-    ...batteries,
+    ...batteriesOf(wiring, boxes),
+    ...boardsStaying(wiring, boxes, asked),
   ];
   return asked.map((one) => {
     if (one === undefined || !one.grows) return one;
@@ -76,13 +87,17 @@ function ownPlaces(
   });
 }
 
-/** What stands already and stays: the boxes a person moved, the batteries and the meter. */
+/** What stands already and stays: the boxes a person moved with the boards of those, the batteries and the meter. */
 function stoodOf(
   { document: { wiring }, boxes }: PlacesAsk,
   own: readonly (PlacedThing | undefined)[],
 ): readonly Stood[] {
   if (wiring === undefined) return [];
-  const stays = [...own.flatMap((one) => one ?? []), ...batteriesOf(wiring, boxes)];
+  const stays = [
+    ...own.flatMap((one) => one ?? []),
+    ...batteriesOf(wiring, boxes),
+    ...boardsStaying(wiring, boxes, own),
+  ];
   const meter = wiring.joins ?? wiring.meter;
   return [
     ...(meter === undefined ? [] : [{ place: meter, wideM: METER_ROOM_M }]),
@@ -110,9 +125,10 @@ export function placesOf(
   const own = ownPlaces(ground, ask);
   const lastOwn = own.findLast((one) => one !== undefined)?.place;
   const free = boxes.flatMap((box, i) => (own[i] === undefined ? [{ box, i }] : []));
+  const sizeOf = rowSizesOn(document);
   const sizes = free.map(({ box }) => {
     const spec = models[box.model]?.spec;
-    return spec === undefined ? null : standSizeOf(spec);
+    return spec === undefined ? null : sizeOf(spec);
   });
   if (sizes.some((size) => size === null)) return null;
   const meter = document.wiring?.joins ?? document.wiring?.meter;

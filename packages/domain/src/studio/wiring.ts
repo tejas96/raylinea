@@ -212,7 +212,10 @@ export interface WiredBoard {
   >;
   /** Empty where only small inverters feed it. */
   readonly boxes: readonly BoxId[];
-  /** Which one, from 0: of the combiners of one central box, or of the AC or main boards of small inverters. */
+  /**
+   * Which one, from 0: of the combiners of one central box, or of the AC or main boards of small inverters. The
+   * DCDB of an inverter is a `dc` with none.
+   */
   readonly nth?: number;
   readonly place: WirePlace;
 }

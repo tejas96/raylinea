@@ -48,7 +48,7 @@ import {
 } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
 import { optimisedPanels } from './wiring-optimisers';
-import type { WiredAsk, WiringParts } from './wiring-parts';
+import type { WiredAsk } from './wiring-parts';
 
 /** E-03, the string drawing: each string through its panels, its two ends, and where its cables run. */
 
@@ -57,7 +57,6 @@ export interface StringDrawingAsk {
   readonly upDeg: number;
   readonly places: WiringPlaces;
   readonly wired: WiredAsk;
-  readonly parts: WiringParts;
   readonly cables: readonly CableMarked[];
 }
 
@@ -173,7 +172,7 @@ function stringSheet(
   { sheet, group }: { readonly sheet: StringSheet; readonly group: readonly number[] },
   words: DrawingWords,
 ): readonly DrawingSheet[] {
-  const { plan, upDeg, places, wired, parts, cables } = ask;
+  const { plan, upDeg, places, wired, cables } = ask;
   const { strings, split } = sheet;
   const { place, extent } = placeOf(ask, sheet, words);
   const window = split ? WINDOW : WHOLE;
@@ -213,7 +212,7 @@ function stringSheet(
   ];
   const { blocks, more } = stringColumn(
     {
-      ...{ strings, wired, parts, cables, free: free.length, unplaced: drawn.unplaced },
+      ...{ strings, wired, cables, free: free.length, unplaced: drawn.unplaced },
       has: { ...over.has, split, guards: guardsOn(plan.document, roofs).many > 0 },
     },
     words,

@@ -80,7 +80,6 @@ const NOTE = {
   leak: /*i18n*/ {
     id: 'RCCB: only where the inverter has none inside. Its manual gives the size.',
   },
-  dcBox: /*i18n*/ { id: '{dcBox}: on the wall beside the inverter.' },
   earthPanels: /*i18n*/ { id: 'panels and MMS' },
   earthInverter: /*i18n*/ { id: 'inverter and boxes' },
   earthLightning: /*i18n*/ { id: 'LA' },
@@ -178,7 +177,7 @@ export function drawingLineListWords(
     notes: {
       noFuse: (count) => t(NOTE.noFuse, { count }),
       ...{ stops: t(NOTE.stops), lightning: t(NOTE.lightning), inside: t(NOTE.inside) },
-      ...{ leak: t(NOTE.leak), dcBox: t(NOTE.dcBox, { ...say.names }) },
+      leak: t(NOTE.leak),
       earth: (pits) =>
         pits.length === 1
           ? t(NOTE.earthOne)

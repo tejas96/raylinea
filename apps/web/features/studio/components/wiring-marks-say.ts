@@ -25,7 +25,7 @@ function boxText(
   return all > 1 || kw === null ? marks.one(first.nth, kw) : kw;
 }
 
-/** "Meter"; "5 kWh" of a battery; "Board 1: 20 inverters" of one of a big site's boards. */
+/** "Meter"; "5 kWh" of a battery; "DCDB 2"; "Board 1: 20 inverters" of one of a big site's boards. */
 function thingText(
   { what, guess, holds }: Extract<WiringMarkSaid, { readonly of: 'thing' }>,
   { marks, big }: Words,
@@ -34,6 +34,7 @@ function thingText(
   if (holds === null) return marks.thing(what, guess, say);
   if ('kwh' in holds)
     return holds.kwh === null ? marks.thing(what, false, say) : say.kwh(holds.kwh);
+  if ('before' in holds) return marks.nth(marks.thing(what, guess, say), holds.before);
   return big.tag(holds.nth, holds.boxes);
 }
 
@@ -123,8 +124,11 @@ export function wiringMarkAct(
       }
       const { thing } = said;
       if (thing === null) return null;
+      const numbered = holds !== null && 'before' in holds;
       return {
-        label: marks.move(marks.thing(said.what, false, say)),
+        label: marks.move(
+          numbered ? thingText(said, words, say) : marks.thing(said.what, false, say),
+        ),
         press: () => moves.openMove(thing),
       };
     }

@@ -1,4 +1,5 @@
-import type { InverterFacts, WirePlace } from './wiring';
+import type { InverterFacts, InverterModel, WirePlace } from './wiring';
+import { MOST_REACH_M } from './wiring-lanes';
 
 /** What the things of a wiring measure. */
 
@@ -71,8 +72,31 @@ export const COMBINER_CASE: StandSize = {
   ...{ sideM: 0.2, aboveM: 0.1, belowM: 0.3 },
 };
 
-/** A board, a switch or the meter: a small case. */
+/** A board, a switch, a DCDB or the meter: a small case. */
 export const SMALL_CASE: StandSize = {
   ...{ wideM: 0.3, highM: 0.36, deepM: 0.14 },
   ...{ sideM: 0.1, aboveM: 0.1, belowM: 0.1 },
 };
+
+/** The size of an inverter by its model; a small case where that is gone. */
+export function sizeOfModel(
+  models: readonly InverterModel[],
+  model: InverterModel['id'],
+): StandSize {
+  const spec = models.find(({ id }) => id === model)?.spec;
+  return spec === undefined ? SMALL_CASE : standSizeOf(spec);
+}
+
+/** The least between the side of an inverter and its DCDB, for the cables that come down there. */
+export const DCDB_GAP_M = 0.3;
+
+/** An inverter in a row, with the room it keeps on its right for its DCDB; 0 where it has none. */
+export interface RowSize extends StandSize {
+  readonly rightM: number;
+}
+
+/** How many strings it will have is not known yet, so the room is as wide as their cables ever need. */
+export const rowSizeOf = (size: StandSize, dcdb: boolean): RowSize => ({
+  ...size,
+  rightM: dcdb ? MOST_REACH_M + SMALL_CASE.wideM : 0,
+});

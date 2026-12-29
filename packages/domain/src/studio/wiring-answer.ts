@@ -24,7 +24,7 @@ function cablesOf(ground: WiringGround, ask: WiringAskOf<'cables'>): WiringRoute
   const document = documentOf(ground, ask);
   return {
     cables: wiringCablesOf({
-      ...{ document, wiring, scene: ground.scene, legs: steel, frames, facts: rules.facts },
+      ...{ document, wiring, scene: ground.scene, legs: steel, frames, rules },
     }),
     ...placesOf(ground, document, wiring),
   };
@@ -91,7 +91,7 @@ const ANSWERS: Answers = {
     linesLaidOf(ground, { ...ask, document: documentOf(ground, ask) }, model),
   cables: cablesOf,
   walls: wallsOf,
-  homes: (ground, ask) => homesOf(ground, documentOf(ground, ask), ask.wiring, ask.of),
+  homes: (ground, ask) => homesOf(ground, documentOf(ground, ask), ask),
 };
 
 /** The answer of one ask. */

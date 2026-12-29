@@ -758,8 +758,8 @@ msgstr "{count, plural, =0 {today} one {# day} other {# days}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-guards.ts:28
-msgid "{count, plural, one {{box} beside the inverter} other {{box} beside # inverters}}"
-msgstr "{count, plural, one {{box} beside the inverter} other {{box} beside # inverters}}"
+msgid "{count, plural, one {{box} for the inverter} other {{box} for # inverters}}"
+msgstr "{count, plural, one {{box} for the inverter} other {{box} for # inverters}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:140
@@ -3357,11 +3357,6 @@ msgstr "{days}-day trial"
 #: src/copy/usage-page.ts:52
 msgid "{days}-day trial · {range}"
 msgstr "{days}-day trial · {range}"
-
-#. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:83
-msgid "{dcBox}: on the wall beside the inverter."
-msgstr "{dcBox}: on the wall beside the inverter."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:29
@@ -9956,7 +9951,7 @@ msgid "All day"
 msgstr "All day"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:87
+#: src/copy/drawing-line-list-words.ts:86
 msgid "All earth wires go to one pit."
 msgstr "All earth wires go to one pit."
 
@@ -10260,7 +10255,7 @@ msgid "an edge"
 msgstr "an edge"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:90
+#: src/copy/drawing-line-list-words.ts:89
 msgid "An engineer checks each symbol and each rating."
 msgstr "An engineer checks each symbol and each rating."
 
@@ -16797,7 +16792,7 @@ msgid "Earth pit to earth pit"
 msgstr "Earth pit to earth pit"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:88
+#: src/copy/drawing-line-list-words.ts:87
 msgid "Earth pits, one each: {pits}."
 msgstr "Earth pits, one each: {pits}."
 
@@ -21071,7 +21066,7 @@ msgid "Inverter {size}"
 msgstr "Inverter {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:85
+#: src/copy/drawing-line-list-words.ts:84
 msgid "inverter and boxes"
 msgstr "inverter and boxes"
 
@@ -22396,7 +22391,7 @@ msgid "kWh of sun on each m²"
 msgstr "kWh of sun on each m²"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:86
+#: src/copy/drawing-line-list-words.ts:85
 msgid "LA"
 msgstr "LA"
 
@@ -30987,7 +30982,7 @@ msgid "Panels"
 msgstr "Panels"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:84
+#: src/copy/drawing-line-list-words.ts:83
 msgid "panels and MMS"
 msgstr "panels and MMS"
 
@@ -42324,7 +42319,7 @@ msgid "The same number stands in the Panels step and in the proposal"
 msgstr "The same number stands in the Panels step and in the proposal"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-line-list-words.ts:89
+#: src/copy/drawing-line-list-words.ts:88
 msgid "The sanctioned load must go up first: solar is more than it."
 msgstr "The sanctioned load must go up first: solar is more than it."
 

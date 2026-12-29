@@ -87,7 +87,7 @@ export function aboutSaid(what: string | SignAbout['what'], facts: SaidWith): st
     case 'meter':
       return thing.meter;
     case 'board':
-      return thing.board(what.id, say);
+      return thing.board(what.called, say);
     case 'object':
       return words.objectKind(what.kind);
     case 'roof':

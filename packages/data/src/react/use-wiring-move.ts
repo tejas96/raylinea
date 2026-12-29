@@ -5,6 +5,7 @@ import {
   othersPlaced,
   placeGiven,
   placeOfThing,
+  rowSizeOf,
   SMALL_CASE,
   type StudioWiring,
   sizeOfThing,
@@ -15,6 +16,7 @@ import {
 import {
   type CableSurfaces,
   combinerStandsOf,
+  dcdbStandsOf,
   gridStandsOf,
   placeReadOf,
   placeUnder,
@@ -29,7 +31,7 @@ import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import type { WiringWorks } from './use-wiring-works';
 import type { MoveOpened } from './wiring-move-back';
-import type { MoveView } from './wiring-parts-shown';
+import type { MoveView } from './wiring-move-shown';
 
 /** Where a thing of the wiring stands on the screen; the studio's own place for a board nobody moved. */
 export const standsAt = ({ wiring, cables }: WiringWorks, thing: InHand): WirePlace | null =>
@@ -56,7 +58,10 @@ function heldUnder(
   const was = standsAt(works, thing);
   const from: WirePlace = was ?? { on: 'ground', at: at.at, faceDeg: 0, setBy: 'person' };
   if (thing.of === 'all') {
-    const sizes = before.boxes.map(({ id }) => sizeOfThing(before, { of: 'box', box: id }));
+    const boxed = new Set(works.cables?.dcdbs.map(({ box }) => box));
+    const sizes = before.boxes.map(({ id }) => {
+      return rowSizeOf(sizeOfThing(before, { of: 'box', box: id }), boxed.has(id));
+    });
     const places = rowUnder(surfaces, at, sizes, from).map((place, i) =>
       stillInside(place, before.boxes[i]?.place ?? place),
     );
@@ -82,7 +87,8 @@ function heldUnder(
     placeUnder(surfaces, at, size, from),
     placeGiven(before, thing) ?? from,
   );
-  const read = placeReadOf(document, surfaces, { place, size }, othersPlaced(works.wiring, thing));
+  const others = othersPlaced(works.wiring, works.cables, thing);
+  const read = placeReadOf(document, surfaces, { place, size }, others);
   return { ...read, wiring: thingMoved(before, thing, place, stood) };
 }
 
@@ -172,7 +178,10 @@ export function useWiringMove(input: {
         return null;
       const stands = gridStandsOf(document, of, surfaces, on.rules.facts);
       const combinerStands = combinerStandsOf(document, of, surfaces);
-      return placeOfThing(of, { stands, combinerStands }, thing);
+      const dcdbs = dcdbStandsOf({ document, surfaces, rules: on.rules }, of, {
+        ...{ stands, combinerStands },
+      });
+      return placeOfThing(of, { stands, combinerStands, dcdbs }, thing);
     },
     [thing, document, surfaces, on],
   );

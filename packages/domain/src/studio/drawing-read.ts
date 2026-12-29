@@ -16,6 +16,7 @@ import { movesOnto } from './wiring-ride';
 export interface WiringPlaces {
   readonly stands: GridStands;
   readonly combiners: WiringCables['combinerStands'];
+  readonly dcdbs: WiringCables['dcdbs'];
   /** The places a cable goes through, from above. */
   readonly pathOf: (way: CableWay) => readonly GroundPoint[];
 }
@@ -55,13 +56,13 @@ function moveOf(
 
 /** Each thing where the design is read: it went there with its roof, and one on the ground as the ground did. */
 export function readOn(
-  { stands, combinerStands: combiners }: WiringCables,
+  { stands, combinerStands: combiners, dcdbs }: WiringCables,
   { shown, read }: { readonly shown: StudioDocument; readonly read: StudioDocument },
   facts: RoofFacts,
 ): WiringPlaces {
   const place = placeRead(shown);
   if (place === placesShownOf(shown))
-    return { stands, combiners, pathOf: (way) => pointsOf(way).map(onGround) };
+    return { stands, combiners, dcdbs, pathOf: (way) => pointsOf(way).map(onGround) };
   const steps = new Map<string, GroundPoint>();
   shown.roofs.forEach(({ id, corners: [from] }, i) => {
     const to = read.roofs[i]?.corners[0];
@@ -82,6 +83,7 @@ export function readOn(
       meter: stands.meter && placeMoved(stands.meter, moves),
     },
     combiners: combiners.map(moved),
+    dcdbs: dcdbs.map(moved),
     pathOf: (way) => pointsOf(way).map((at) => plus(onGround(at), moveBy(at))),
   };
 }

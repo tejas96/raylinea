@@ -1,6 +1,6 @@
 import type { GroundPoint } from './ground';
 import { type CableHand, endsOnBox, type StudioWiring, type WiredBoard } from './wiring';
-import { type BoardGroups, boardNow, boardsOf } from './wiring-boards';
+import { type BoardGroups, boardNow, boardsOf, isDcdb } from './wiring-boards';
 import { type BoxId, type CableNamed, cableNamed, cableNameOf, type StringId } from './wiring-ids';
 import { linesOf } from './wiring-lines';
 
@@ -103,10 +103,17 @@ function onBoard(
 /** Whether a cable begins or ends at a thing. */
 function leadsTo(wiring: StudioWiring, thing: MovedThing, cable: CableNamed): boolean {
   const { strings, boxes } = wiring;
+  const comesFromPanels = (box: BoxId | undefined): boolean => {
+    if (cable.of !== 'string') return cable.of === 'way' && cable.box === box;
+    const to = strings.find(({ id }) => id === cable.string)?.to;
+    return to !== undefined && endsOnBox(to) && to.box === box;
+  };
   switch (thing.of) {
     case 'joins':
       return cable.of === 'meter';
     case 'board':
+      // The strings of an inverter go through its DCDB.
+      if (isDcdb(thing.board)) return comesFromPanels(thing.board.boxes[0]);
       return onBoard(
         thing.board,
         cable,
@@ -116,9 +123,7 @@ function leadsTo(wiring: StudioWiring, thing: MovedThing, cable: CableNamed): bo
       return cable.of === 'battery' && cable.joins === thing.joins;
     default: {
       if (cable.of === 'battery') return cable.joins === thing.box;
-      if (cable.of !== 'string') return 'box' in cable && cable.box === thing.box;
-      const to = strings.find(({ id }) => id === cable.string)?.to;
-      return to !== undefined && endsOnBox(to) && to.box === thing.box;
+      return comesFromPanels(thing.box) || ('box' in cable && cable.box === thing.box);
     }
   }
 }

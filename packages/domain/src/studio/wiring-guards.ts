@@ -1,19 +1,25 @@
 import type { WiringMarketFacts } from '../format/wiring-facts';
 import { COMPANY_CASES, type CompanyCase, type WiringCables } from './cables';
 import type { LeakGuard, SurgeAsked, SurgeType } from './device-sheets';
+import type { StudioDocument } from './document';
+import { rodsOf } from './panels-safety';
 import type { Stored } from './roof-parts';
-import type { StudioWiring } from './wiring';
+import { endsOnBox, type InverterFacts, type StudioWiring } from './wiring';
 import { batteryAt } from './wiring-battery';
 import { breakerOf } from './wiring-cable-size';
-import type { SourceId } from './wiring-ids';
+import { isCentral } from './wiring-combiners';
+import type { BoxId, SourceId } from './wiring-ids';
+import type { WiringRules } from './wiring-lengths';
 import { sunFeedsOf } from './wiring-phases';
-import { type StringWork, surgeAskedOf, type WiringWorked } from './wiring-protect';
+import { needsFuseOf, surgeAskedOf, type WiringWorked } from './wiring-protect';
 import { SPARE_TIMES } from './wiring-protect-grid';
-import type { BoxLoad, WiringRead } from './wiring-reads';
+import type { WiringRead } from './wiring-reads';
 import { acBoardsOf, acSourcesOf, ampsTogether, boardsByMain } from './wiring-sources';
+import { type RowSize, rowSizeOf, standSizeOf } from './wiring-stand-size';
+import { inputKey } from './wiring-work';
 
 /**
- * What must stand beside the inverters and at the meter. *Checks* reads it here; the BOM and the electrical drawings
+ * What must stand with the inverters and at the meter. *Checks* reads it here; the BOM and the electrical drawings
  * read it through `wiring-parts.ts`, so all ask for the same things.
  */
 
@@ -33,31 +39,81 @@ export const surgeInside = (
 ): boolean => type === 'type_1_2' || (type === 'type_2' && asked === 'type_2');
 
 /**
- * Whether a DC box stands before an inverter: not where its datasheet has the isolator and the SPD
- * inside and no string needs a fuse (MNRE 6.1). A datasheet that says nothing keeps the box.
+ * Whether a datasheet asks for a DCDB before its inverter: not where it has the isolator and the SPD inside
+ * (MNRE 6.1). One that says nothing asks for it.
  */
-function boxStands({ spec }: BoxLoad, strings: readonly StringWork[], asked: SurgeAsked): boolean {
-  if (strings.some(({ needsFuse }) => needsFuse)) return true;
-  return spec?.dcSwitch !== 'yes' || !surgeInside(spec.surgeDc, asked);
+const asksForDcdb = (spec: InverterFacts, asked: SurgeAsked): boolean =>
+  spec.kind !== 'inverter' || spec.dcSwitch !== 'yes' || !surgeInside(spec.surgeDc, asked);
+
+const surgeOn = (document: StudioDocument): SurgeAsked =>
+  surgeAskedOf({ rod: rodsOf(document).length > 0 });
+
+/** What an inverter takes in a new row of a design, with the room of the DCDB its datasheet asks for. */
+export function rowSizesOn(document: StudioDocument): (spec: InverterFacts) => RowSize {
+  const asked = surgeOn(document);
+  return (spec) => rowSizeOf(standSizeOf(spec), asksForDcdb(spec, asked) && !isCentral(spec));
 }
 
-/** The DC box of each inverter that has one, and the strings that go through it. */
+/** The inverters with a string that needs a fuse. */
+function fusedBoxes(
+  { panels }: StudioDocument,
+  { strings }: StudioWiring,
+  rules: WiringRules,
+): ReadonlySet<BoxId> {
+  const kinds = new Map((panels?.kinds ?? []).map(({ id, spec }) => [id, spec]));
+  const rows = new Map((panels?.rows ?? []).map(({ id, kind }) => [id, kinds.get(kind)]));
+  const onInput = new Map<string, number>();
+  for (const { to } of strings) {
+    if (endsOnBox(to)) onInput.set(inputKey(to), (onInput.get(inputKey(to)) ?? 0) + 1);
+  }
+  return new Set(
+    strings.flatMap(({ to, runs: [first] }) => {
+      const panel = rows.get(first?.row ?? '');
+      if (!endsOnBox(to) || panel === undefined) return [];
+      return needsFuseOf(panel, onInput.get(inputKey(to)) ?? 0, rules) ? [to.box] : [];
+    }),
+  );
+}
+
+/**
+ * The inverters that have a DCDB: one that its datasheet or the fuse of a string asks for. The strings of a central
+ * one end at combiners.
+ */
+export function dcdbBoxesOf(
+  document: StudioDocument,
+  wiring: StudioWiring,
+  rules: WiringRules,
+): ReadonlySet<BoxId> {
+  const { boxes, models, strings } = wiring;
+  const asked = surgeOn(document);
+  const fused = fusedBoxes(document, wiring, rules);
+  const strung = new Set(strings.flatMap(({ to }) => (endsOnBox(to) ? [to.box] : [])));
+  const specs = new Map(models.map(({ id, spec }) => [id, spec]));
+  return new Set(
+    boxes.flatMap(({ id, model }) => {
+      const spec = specs.get(model);
+      if (spec === undefined || isCentral(spec) || !strung.has(id)) return [];
+      return fused.has(id) || asksForDcdb(spec, asked) ? [id] : [];
+    }),
+  );
+}
+
+/** The DCDB of each inverter that has one, and the strings that go through it. */
 export function dcBoxesOf({
   read,
   cables,
   worked,
 }: {
   readonly read: WiringRead;
-  readonly cables: WiringCables;
+  readonly cables: Pick<WiringCables, 'dcdbs'>;
   readonly worked: WiringWorked;
 }) {
-  const combined = new Set(cables.combinerStands.map(({ box }) => box));
-  const asked = surgeAskedOf(worked);
-  return read.boxes.flatMap((load) => {
-    if (combined.has(load.box.id) || load.strings.length === 0) return [];
-    const strings = worked.strings.filter(({ nth }) => load.strings.includes(nth));
-    return boxStands(load, strings, asked) ? [{ load, strings }] : [];
-  });
+  const boxed = new Set(cables.dcdbs.map(({ box }) => box));
+  return read.boxes.flatMap((load) =>
+    boxed.has(load.box.id)
+      ? [{ load, strings: worked.strings.filter(({ nth }) => load.strings.includes(nth)) }]
+      : [],
+  );
 }
 
 /**

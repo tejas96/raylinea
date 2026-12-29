@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
-import type { WiringFigures } from './studio-wiring-figures';
+import { boxNamed, type WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
 
@@ -42,6 +42,7 @@ const THING = {
   ...{ meter: MARK.meter, ac: MARK.board, main: MARK.main, joins: MARK.joins },
   ...{ solar_meter: MARK.solarMeter, lock_switch: MARK.lock, controller: MARK.controller },
   ...{ battery: MARK.battery, backup: MARK.backup, dc: MARK.combiner },
+  dcdb: MARK.board,
 } as const;
 
 export function studioWiringMarksWords(t: T) {
@@ -54,7 +55,11 @@ export function studioWiringMarksWords(t: T) {
     },
     openFree: (count: number) => t(MARK.free, { count }),
     thing: (what: keyof typeof THING, guess: boolean, say: WiringFigures) =>
-      t(guess ? MARK.guess : THING[what], { box: say.names.acBox }),
+      t(guess ? MARK.guess : THING[what], {
+        box: boxNamed(what, say),
+      }),
+    /** "DCDB 2": the one before inverter 2. */
+    nth: (thing: string, nth: number): TranslatedText => assembled(`${thing} ${nth}`),
     /** `count` of them go inside; `all`: how many the tag stands for. */
     inside: (inverter: string, all: number, count: number) =>
       t(count < all ? MARK.insideSome : MARK.inside, { inverter, count }),

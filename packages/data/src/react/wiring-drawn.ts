@@ -11,7 +11,7 @@ import type {
   WallHours,
   WiredPose,
 } from '@raylinea/domain';
-import type { MoveView } from './wiring-parts-shown';
+import type { MoveView } from './wiring-move-shown';
 
 /**
  * What the scene draws of the wiring: the panels in their string's colour, each cable's way,
@@ -57,16 +57,20 @@ export interface BoxDrawn {
 /** A battery, a board, the main panel, a case of the power company's or the meter. */
 export interface ThingDrawn {
   readonly key: string;
-  readonly what: 'battery' | 'dc' | 'ac' | 'main' | 'meter' | 'joins' | CompanyCase;
+  readonly what: 'battery' | 'dc' | 'dcdb' | 'ac' | 'main' | 'meter' | 'joins' | CompanyCase;
   readonly thing: InHand;
   readonly pose: WiredPose;
   readonly size: StandSize;
   /** The studio's guess of the meter. */
   readonly guess: boolean;
-  /** What its tag tells of it: what a battery holds, or how many inverters end at one of several boards. */
+  /**
+   * What its tag tells of it: what a battery holds, how many inverters end at one of several boards, or the number of
+   * the inverter that one of several DCDBs stands before.
+   */
   readonly holds:
     | { readonly kwh: number | null }
     | { readonly nth: number; readonly boxes: number }
+    | { readonly before: number }
     | null;
   readonly picked: boolean;
   /** Only looked at: a battery, and what comes with it, that the design does not have yet. */

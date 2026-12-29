@@ -127,7 +127,6 @@ export function lineNotes(
     ...(worked.rod ? [notes.lightning] : []),
     ...(inside ? [notes.inside] : []),
     ...(parts.some(({ part }) => part.is === 'leak' && part.guard === 'rccb') ? [notes.leak] : []),
-    ...(parts.some(({ part }) => part.is === 'dc_isolator') ? [notes.dcBox] : []),
     ...(cables.earth.pits.length === 0
       ? []
       : [notes.earth(cables.earth.pits.map((pit) => pit.of))]),
