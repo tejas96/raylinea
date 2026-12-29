@@ -6,7 +6,7 @@ import {
   termsPagesOf,
   timelineSheetsOf,
 } from '@raylinea/domain';
-import { partKindViews, tightPartsHeight } from '../ProposalBlocks/ProposalBlocks.facts';
+import { partKindViews, SCAN_ROOM, tightPartsHeight } from '../ProposalBlocks/ProposalBlocks.facts';
 import type {
   ProposalBankBlockProps,
   ProposalEmiBlockProps,
@@ -15,6 +15,7 @@ import type {
   ProposalPartsBlockProps,
   ProposalPriceBlockProps,
   ProposalSavingsBlockProps,
+  ProposalScanBlockProps,
   ProposalSplitBlockProps,
   ProposalSunBlockProps,
   ProposalTermsBlockProps,
@@ -67,11 +68,31 @@ export function priceSheetOf(snapshot: Page['snapshot'], part: number): PriceShe
 
 /** The parts stand under the small pictures of the house up to this height; past it their words are too small to read. */
 const ROOM_UNDER_SMALL_PICTURES = 410;
-const partsLeaveRoom = ({ snapshot: { fields, design }, words }: Page): boolean =>
-  tightPartsHeight(
+/** And under the whole house alone: past it they run over the foot of the page, however small. */
+const ROOM_UNDER_WHOLE_HOUSE = 600;
+/** The house over its parts; `null` too where a long list of them needs the whole page. */
+const houseOf = (page: Page): ProposalHouseBlockProps | null => {
+  const {
+    facts: { house },
+    snapshot: { fields, design },
+    words,
+  } = page;
+  if (house === undefined) return null;
+  const parts = tightPartsHeight(
     partKindViews(requiredCategories(fields), fields.components, words.blocks.parts),
     (design?.extras.length ?? 0) > 0 ? 1 : 0,
-  ) <= ROOM_UNDER_SMALL_PICTURES;
+  );
+  const under = parts + (scanOf(page) === null ? 0 : SCAN_ROOM);
+  if (under > ROOM_UNDER_WHOLE_HOUSE) return null;
+  return { mode: 'paper', house, small: under <= ROOM_UNDER_SMALL_PICTURES, words: words.house };
+};
+
+/** The code to the house in 3D: a draft has the place of it, and a version whose link was closed has none. */
+const scanOf = ({ facts: { house3d }, words: { scan } }: Page): ProposalScanBlockProps | null => {
+  if (!house3d?.shown) return null;
+  if (house3d.link !== null) return { link: house3d.link, words: scan };
+  return scan.draft === undefined ? null : { link: null, words: { ...scan, draft: scan.draft } };
+};
 
 /** Each block as the paper draws it. A block whose fact the version does not hold is `null`. */
 export const paperBlock = {
@@ -80,15 +101,8 @@ export const paperBlock = {
     record: snapshot.fields.achievements,
     words: words.blocks.record,
   }),
-  house: (page: Page): ProposalHouseBlockProps | null =>
-    page.facts.house === undefined
-      ? null
-      : {
-          mode: 'paper',
-          house: page.facts.house,
-          small: partsLeaveRoom(page),
-          words: page.words.house,
-        },
+  house: houseOf,
+  scan: scanOf,
   sun: ({ facts: { sun }, words }: Page): ProposalSunBlockProps | null =>
     sun === undefined
       ? null

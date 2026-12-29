@@ -39,5 +39,7 @@ export function useSceneSky(input: {
     [light, palette, hour],
   );
   const skyLight: Color = useMemo(() => hourSkyLightOf(hour, palette), [hour, palette]);
-  return { shown, day, side, stage, groundTint, skyLight };
+  // A sun is seen to shine while the time strip is open, and always in LiDAR.
+  const shines = sunSky !== null || lidar;
+  return { shown, day, side, stage, groundTint, skyLight, shines };
 }

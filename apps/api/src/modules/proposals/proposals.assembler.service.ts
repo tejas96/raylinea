@@ -115,7 +115,7 @@ export class ProposalsAssembler {
   /** The document as it stands now, or — with `freshness` null — as Generate freezes it. */
   document(
     context: AssemblyContext,
-    { fields, design, house, sun }: DocumentStands,
+    { fields, design, ...pictured }: DocumentStands,
     deal: ProposalDealFacts,
     preparedBy: Pick<NamedPerson, 'name' | 'phoneE164'>,
     freshness: Freshness | null = computedNow(),
@@ -123,7 +123,7 @@ export class ProposalsAssembler {
     return assemble({
       fields,
       design,
-      ...{ house, sun },
+      ...pictured,
       extras: design === null ? [] : extrasSaid(design.extras, context.words),
       deal,
       company: context.company,
@@ -140,7 +140,7 @@ export class ProposalsAssembler {
   /** The payable and the discount of a proposal: what a write stores beside it. They name no person. */
   figures(context: AssemblyContext, stands: Stands, deal: ProposalDealFacts) {
     // No picture is in a figure.
-    const drawn = { ...stands, house: null, sun: null };
+    const drawn = { ...stands, house: null, sun: null, house3d: null };
     const { money } = this.document(context, drawn, deal, { name: '', phoneE164: null });
     return { payable: money?.payable ?? null, discount: money?.discount ?? null };
   }
@@ -221,6 +221,8 @@ export class ProposalsAssembler {
           version: null,
           date: new Date(),
           ...(await this.pictures.ofDocument(reader.tenantId, live)),
+          // What a person still writes is on no paper of the customer's.
+          customerLink: null,
           preparedByUserId: facts.maker.userId,
         },
         wire,

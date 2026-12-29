@@ -4,8 +4,8 @@ import { ENV } from '../../../config/env';
 /*
  * A link's address: its token's secret is made from the token's own id and the
  * api's token key — 32 bytes, base64url, unguessable without the key — so the store holds only its
- * hash, and the one act that shows an address again (`customerLinks.address`) makes the same value
- * the hash was taken from. The address names no person and no company.
+ * hash, and what shows an address again — a copy of the link, a share's message, the code on paper —
+ * makes the same value the hash was taken from. The address names no person and no company.
  */
 
 /** The secret a token's address carries; never stored. */

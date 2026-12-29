@@ -4,7 +4,7 @@ import { dealSegmentSchema } from '../crm/vocabulary';
 import { compliantShadesSchema, hexColourSchema } from '../document-templates';
 import { uiLanguageResponseSchema } from '../locale';
 import { proposalFieldSetSchema } from './field-set';
-import { shownHouseSchema, shownSunSchema } from './house';
+import { shownHouse3dSchema, shownHouseSchema, shownSunSchema } from './house';
 import {
   proposalEmiSchema,
   proposalGenerationSchema,
@@ -97,6 +97,8 @@ const documentShape = {
       house: shownHouseSchema.nullable().optional(),
       /** The sun and the shade on its panels; `null` where it was not worked out. Absent from an api of before. */
       sun: shownSunSchema.nullable().optional(),
+      /** The house in 3D; `null` where none was made. Absent from an api of before. */
+      house3d: shownHouse3dSchema.nullable().optional(),
     })
     .nullable()
     .optional(),

@@ -9,25 +9,50 @@ import { keepPlanes, nearPlaneOf, type SceneRoom } from './scene-room';
 
 const QUALITY = 0.8;
 
-async function jpegOf(canvas: HTMLCanvasElement): Promise<Uint8Array<ArrayBuffer>> {
+export async function jpegOf(canvas: HTMLCanvasElement): Promise<Uint8Array<ArrayBuffer>> {
   const blob = await new Promise<Blob | null>((made) => canvas.toBlob(made, 'image/jpeg', QUALITY));
   if (blob === null) throw new Error('A picture of the house could not be made.');
   return new Uint8Array(await blob.arrayBuffer());
 }
 
 /**
- * Draws the scene once for each picture from a camera of its own, and then again as the person sees it: all in one go,
- * so no frame of it is ever on the screen. The pictures have a sun of their own in place of the scene's, and what is
- * laid over the house for them: both are in `own`.
+ * Draws what is asked, and then the scene again as the person sees it: all in one go, so no frame of it is ever on the
+ * screen. `undo` puts back what was changed for it, before that.
+ */
+export function drawnAside(
+  { gl, scene, camera }: RootState,
+  draw: () => void,
+  undo: () => void = () => undefined,
+): void {
+  const size = gl.getSize(new Vector2());
+  const ratio = gl.getPixelRatio();
+  try {
+    gl.setPixelRatio(1);
+    draw();
+  } finally {
+    undo();
+    gl.setPixelRatio(ratio);
+    gl.setSize(size.x, size.y, false);
+    gl.render(scene, camera);
+  }
+}
+
+/** A context that was lost on the way draws nothing, and says nothing: the pictures are empty. */
+export function heldGraphics({ gl }: RootState): void {
+  if (gl.getContext().isContextLost()) throw new Error('The graphics were lost.');
+}
+
+/**
+ * Draws the scene once for each picture from a camera of its own. The pictures have a sun of their own in place of
+ * the scene's, and what is laid over the house for them: both are in `own`.
  */
 export async function shoot<Picture extends string>(
-  { gl, scene, camera }: RootState,
+  state: RootState,
   aims: Readonly<Record<Picture, Aim>>,
   { clear, room }: { readonly clear: ClearGround | null; readonly room: SceneRoom },
   own: Group,
 ): Promise<HouseShots<Picture>['shots']> {
-  const size = gl.getSize(new Vector2());
-  const ratio = gl.getPixelRatio();
+  const { gl, scene } = state;
   const fog = scene.fog instanceof Fog ? scene.fog : null;
   const haze = fog && { near: fog.near, far: fog.far };
   const eye = new PerspectiveCamera();
@@ -40,10 +65,9 @@ export async function shoot<Picture extends string>(
     for (const one of lights) one.visible = !pictured;
   };
   const drawn: Promise<readonly [string, Uint8Array<ArrayBuffer>]>[] = [];
-  try {
+  const draw = () => {
     lit(true);
     for (const colour of air) colour.set(stageColourOf(theme.palettes.light, false, false, null));
-    gl.setPixelRatio(1);
     for (const [picture, aim] of Object.entries<Aim>(aims)) {
       const { distance, tilt, looked } = aimAt(eye, aim);
       keepPlanes(eye, room, distance, nearPlaneOf(distance));
@@ -52,16 +76,13 @@ export async function shoot<Picture extends string>(
       gl.render(scene, eye);
       drawn.push(jpegOf(gl.domElement).then((bytes) => [picture, bytes] as const));
     }
-  } finally {
+  };
+  drawnAside(state, draw, () => {
     lit(false);
     for (const [i, colour] of air.entries()) colour.copy(seen[i] ?? colour);
     if (fog !== null) Object.assign(fog, haze);
-    gl.setPixelRatio(ratio);
-    gl.setSize(size.x, size.y, false);
-    gl.render(scene, camera);
-  }
+  });
   const shots = Object.fromEntries(await Promise.all(drawn));
-  // A context that was lost on the way draws nothing, and says nothing: the pictures are empty.
-  if (gl.getContext().isContextLost()) throw new Error('The graphics were lost.');
+  heldGraphics(state);
   return shots as HouseShots<Picture>['shots'];
 }

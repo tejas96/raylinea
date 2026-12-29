@@ -117,15 +117,16 @@ function SunDays({ days, ink, paper }: Drawn & Pick<SunView, 'days'>) {
 }
 
 /**
- * The sun and the shade on the customer's panels. In the link the hours open under it.
+ * The sun and the shade on the customer's panels. In the link the hours open under it, or where `onHours` says.
  *
  * WEB → RN MAPPING: the web's card puts the picture beside its figure where it is wide; a phone's stays one column.
  */
-export function ProposalSunBlock({ mode, sun, words, imagery }: ProposalSunBlockProps) {
+export function ProposalSunBlock({ mode, sun, words, imagery, onHours }: ProposalSunBlockProps) {
   const [open, setOpen] = useState(false);
   const paper = mode === 'paper';
   const drawn = { ink: useBlockInk(mode), paper };
   const { ink } = drawn;
+  const hours = open && !onHours;
   const view = sunView(sun, words);
   const roof = <SunRoof roof={view.roof} north={words.north} paper={paper} />;
   const how = (lines: readonly string[]) => (
@@ -161,12 +162,11 @@ export function ProposalSunBlock({ mode, sun, words, imagery }: ProposalSunBlock
       <Button
         variant="secondary"
         icon={<ShellGlyph name="sun" />}
-        expanded={open}
-        onClick={() => setOpen(!open)}
+        {...(onHours ? { onClick: onHours } : { expanded: hours, onClick: () => setOpen(!open) })}
       >
-        {open ? words.hide : words.see}
+        {hours ? words.hide : words.see}
       </Button>
-      {open ? (
+      {hours ? (
         <>
           <SunRows rows={view.rows} {...drawn} />
           <SunDays days={view.days} {...drawn} />

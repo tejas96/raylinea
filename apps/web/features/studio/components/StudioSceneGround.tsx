@@ -181,7 +181,7 @@ export const StudioGround = memo(function StudioGround({
   const groundShown = grounds.shown;
   const light = dim ? WAITING_LIGHT : 1;
   return (
-    <group visible={!hidden}>
+    <group name="ground" visible={!hidden}>
       <GroundPlanBand
         ground={grounds.band}
         shown={groundShown}

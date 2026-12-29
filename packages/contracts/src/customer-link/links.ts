@@ -58,7 +58,7 @@ type CustomerLinksSchemaObject = typeof customerLinksObject;
 export const customerLinksSchema: CustomerLinksSchema = customerLinksObject;
 export type CustomerLinks = z.infer<typeof customerLinksSchema>;
 
-/** A link with its address — the one moment the address crosses the wire. */
+/** A link with its address: the answer of an act on that link, never of a list of links. */
 export const customerLinkAddressSchema = z.object({
   link: customerLinkSchema,
   url: z.string().url(),

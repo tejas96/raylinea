@@ -8,6 +8,7 @@ import {
   ProposalPartsBlock,
   ProposalPriceBlock,
   ProposalSavingsBlock,
+  ProposalScanBlock,
   ProposalSplitBlock,
   ProposalSunBlock,
   ProposalTermsBlock,
@@ -67,14 +68,16 @@ function PriceBody(props: ProposalPageProps) {
 function SystemBody(props: ProposalPageProps) {
   const { facts, words } = props;
   const house = paperBlock.house(props);
+  const scan = paperBlock.scan(props);
   return (
     <>
       {house && <ProposalHouseBlock {...house} />}
       <ProposalPartsBlock {...paperBlock.parts(props)} />
+      {scan && <ProposalScanBlock {...scan} />}
       {words.engineerChecks === undefined ? null : (
         <p className="hg-pp-checks">
           {words.engineerChecks}
-          {facts.house?.googleMap ? <small>{words.house.imagery}</small> : null}
+          {house && facts.house?.googleMap ? <small>{words.house.imagery}</small> : null}
         </p>
       )}
     </>

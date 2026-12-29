@@ -8,9 +8,16 @@ export function objectKeyOf(tenantId: string, fileId: string): string {
 }
 
 /**
- * Where a document the platform made sits: the company, then the record it belongs to. One key per
- * record, so a step that runs again stores over its own bytes and never leaves a second object.
+ * Where a document the platform made sits: the company, then the record it belongs to, then its copy
+ * where the record's copies differ. One key for each, so a step that runs again stores over its own
+ * bytes and never leaves a second object.
  */
-export function documentKeyOf(tenantId: string, subjectKind: string, subjectRef: string): string {
-  return `${tenantId}/${subjectKind}/${subjectRef}`;
+export function documentKeyOf(
+  tenantId: string,
+  subjectKind: string,
+  subjectRef: string,
+  copy: string | null,
+): string {
+  const record = `${tenantId}/${subjectKind}/${subjectRef}`;
+  return copy === null ? record : `${record}/${copy}`;
 }

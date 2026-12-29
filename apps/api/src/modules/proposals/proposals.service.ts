@@ -151,6 +151,7 @@ export class ProposalsService {
       ...(body.deal === undefined ? {} : { deal: body.deal }),
       ...(body.quickMode === undefined ? {} : { quickMode: body.quickMode }),
       ...(body.houseCover === undefined ? {} : { houseCover: body.houseCover }),
+      ...(body.house3d === undefined ? {} : { house3d: body.house3d }),
     };
     return this.committed(reader, proposalId, body.revision, change, body.capturedAt, act, figures);
   }

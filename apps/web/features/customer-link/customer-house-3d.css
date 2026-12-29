@@ -1,0 +1,150 @@
+/* The customer's house in 3D, over the whole screen: the picture of it until it comes, the sky behind it, and one glass
+   card at the foot. The scene is always a day's; the card takes the page's own scheme. Tokens only. */
+
+.hg-cust-hero-credit[data-start] {
+  inset-inline: var(--sp-5) auto;
+}
+
+.hg-cust-hero-3d {
+  position: absolute;
+  inset-block-start: var(--sp-3);
+  inset-inline-end: var(--sp-3);
+}
+
+html:has(.hg-house3d[open]) {
+  overflow: hidden;
+}
+
+.hg-house3d {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: linear-gradient(
+    180deg,
+    var(--scene-sky-day-zenith) 0%,
+    var(--scene-sky-day-horizon) 55%,
+    var(--scene-ground) 100%
+  );
+  outline: none;
+}
+
+.hg-house3d::backdrop {
+  background: none;
+}
+
+.hg-house3d-stage,
+.hg-house3d-picture {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.hg-house3d-stage {
+  /* A finger on the house turns it, and never scrolls or zooms the page. */
+  touch-action: none;
+  outline-offset: calc(-1 * var(--sp-1));
+  cursor: grab;
+}
+
+.hg-house3d-stage:active {
+  cursor: grabbing;
+}
+
+/* Over the stage until the house is drawn on it, and never in the way of a hand. */
+.hg-house3d-picture {
+  z-index: 1;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity var(--dur-emphasised) var(--ease-exit);
+}
+
+.hg-house3d-picture[data-gone] {
+  opacity: 0;
+}
+
+.hg-house3d-card {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--sp-3);
+  inset-block-end: max(var(--sp-3), env(safe-area-inset-bottom));
+  max-inline-size: calc(var(--sp-20) * 6.5);
+  margin-inline: auto;
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-lg);
+  /* Glass over the scene, where the rail of the sun stands in the grey of a tile. */
+  --hg-control-fill: var(--fill);
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--e3);
+}
+
+.hg-house3d-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.hg-house3d-head > h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.hg-house3d-sun {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--scene-sun-gold);
+}
+
+.hg-house3d-sun > .hg-slider {
+  flex: 1;
+}
+
+.hg-house3d-sun .hg-slider-fill {
+  background: var(--scene-sun-gold);
+}
+
+.hg-house3d-sun > b {
+  /* The widest hour fits: the line never moves as the sun does. */
+  min-inline-size: calc(var(--sp-20) * 0.9);
+  text-align: end;
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.hg-house3d-waits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-block-size: var(--sp-12);
+}
+
+.hg-house3d-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg-house3d-picture {
+    transition: none;
+  }
+}

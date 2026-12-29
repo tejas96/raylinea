@@ -20,6 +20,8 @@ export interface DocumentOf {
   readonly tenantId: string;
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
+  /** Which copy, where a record's copies differ by who holds them: each is made and kept apart. */
+  readonly copy?: string | null;
 }
 
 /** A document another process PUT through `putAddress`, and what it says it PUT. */
@@ -53,9 +55,14 @@ export class FileDocumentService {
     @Inject(OBJECT_STORE) private readonly store: ObjectStore,
   ) {}
 
-  /** The document the platform already made for this record, if it did. */
-  kept(tenantId: string, subjectKind: SubjectKind, subjectRef: string): Promise<string | null> {
-    return this.files.documentOf(tenantId, this.store.provider, subjectKind, subjectRef);
+  /** The document the platform already made for this record, or for this copy of it, if it did. */
+  kept(
+    tenantId: string,
+    subjectKind: SubjectKind,
+    subjectRef: string,
+    copy: string | null = null,
+  ): Promise<string | null> {
+    return this.files.documentOf(tenantId, this.store.provider, subjectKind, subjectRef, copy);
   }
 
   /**
@@ -66,16 +73,11 @@ export class FileDocumentService {
    * is retried.
    */
   async keep(made: DocumentMade): Promise<string> {
-    const kept = await this.files.documentOf(
-      made.tenantId,
-      this.store.provider,
-      made.subjectKind,
-      made.subjectRef,
-    );
+    const kept = await this.kept(made.tenantId, made.subjectKind, made.subjectRef);
     if (kept !== null) return kept;
     const checksumSha256 = createHash('sha256').update(made.bytes).digest('base64');
     await this.store.put({
-      key: documentKeyOf(made.tenantId, made.subjectKind, made.subjectRef),
+      key: documentKeyOf(made.tenantId, made.subjectKind, made.subjectRef, null),
       bytes: made.bytes,
       contentType: made.contentType,
       checksumSha256,
@@ -85,6 +87,7 @@ export class FileDocumentService {
       {
         subjectKind: made.subjectKind,
         subjectRef: made.subjectRef,
+        copy: null,
         provider: this.store.provider,
         contentType: made.contentType,
         byteSize: made.bytes.length,
@@ -96,12 +99,12 @@ export class FileDocumentService {
 
   /**
    * A signed address the renderer PUTs a record's document to, in its own process — for a document
-   * too large to pass between workflow steps (a proposal's PDF). It is the record's one key, so a
+   * too large to pass between workflow steps (a proposal's PDF). It is the copy's one key, so a
    * second print replaces the first's unrecorded bytes and never leaves a second object.
    */
   putAddress(of: DocumentOf, contentType: FileContentType): Promise<SignedUpload> {
     return this.store.signDocumentPut({
-      key: documentKeyOf(of.tenantId, of.subjectKind, of.subjectRef),
+      key: documentKeyOf(of.tenantId, of.subjectKind, of.subjectRef, of.copy ?? null),
       contentType,
       expiresInSeconds: DOCUMENT_PUT_SECONDS,
     });
@@ -114,10 +117,11 @@ export class FileDocumentService {
    * set up.
    */
   async pageToPrint(kind: PrintKind, of: DocumentOf): Promise<PageToPrint> {
-    const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, kind, of.subjectRef, Date.now());
+    const { subjectRef, copy = null } = of;
+    const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, kind, subjectRef, copy, Date.now());
     const put = await this.putAddress(of, 'application/pdf');
     return {
-      url: `${ENV.WEB_ORIGIN}/print/${kind}/${of.subjectRef}?grant=${encodeURIComponent(grant)}`,
+      url: `${ENV.WEB_ORIGIN}/print/${kind}/${subjectRef}?grant=${encodeURIComponent(grant)}`,
       origins: [ENV.WEB_ORIGIN, ENV.API_PUBLIC_ORIGIN, new URL(put.url).origin],
       put,
     };
@@ -130,14 +134,10 @@ export class FileDocumentService {
    * was printed — printing again is the only cure. An outage throws, and the step is retried.
    */
   async keepPut(put: DocumentPut): Promise<string | null> {
-    const kept = await this.files.documentOf(
-      put.tenantId,
-      this.store.provider,
-      put.subjectKind,
-      put.subjectRef,
-    );
+    const { tenantId, subjectKind, subjectRef, copy = null } = put;
+    const kept = await this.kept(tenantId, subjectKind, subjectRef, copy);
     if (kept !== null) return kept;
-    const key = documentKeyOf(put.tenantId, put.subjectKind, put.subjectRef);
+    const key = documentKeyOf(tenantId, subjectKind, subjectRef, copy);
     const stored = await this.store.head(key);
     if (
       stored === null ||
@@ -149,10 +149,11 @@ export class FileDocumentService {
     const bytes = await this.store.read(key);
     if (createHash('sha256').update(bytes).digest('base64') !== put.checksumSha256) return null;
     return this.files.keepDocument(
-      put.tenantId,
+      tenantId,
       {
-        subjectKind: put.subjectKind,
-        subjectRef: put.subjectRef,
+        subjectKind,
+        subjectRef,
+        copy,
         provider: this.store.provider,
         contentType: put.contentType,
         byteSize: put.byteSize,

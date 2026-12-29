@@ -15,6 +15,13 @@ export interface ProposalLinks {
   ): Promise<void>;
   /** The address of the customer's own link on a lead, or `null` where none was minted. */
   addressOf(tenantId: string, leadId: string): Promise<string | null>;
+  /**
+   * The token of the address that the lead's paper carries: of the customer's own link, or before any
+   * share the one that link will have. `null` where their link was turned off.
+   */
+  tokenOnPaper(tenantId: string, leadId: string): Promise<string | null>;
+  /** The address that a token of a link makes. */
+  addressOfToken(tokenId: string): string;
 }
 
 /**
@@ -37,5 +44,14 @@ export class ProposalLinksRegistry {
 
   async addressOf(tenantId: string, leadId: string): Promise<string | null> {
     return (await this.links?.addressOf(tenantId, leadId)) ?? null;
+  }
+
+  async tokenOnPaper(tenantId: string, leadId: string): Promise<string | null> {
+    return (await this.links?.tokenOnPaper(tenantId, leadId)) ?? null;
+  }
+
+  /** What the code on paper opens; `null` for paper without a code. */
+  addressOfToken(tokenId: string | null): string | null {
+    return tokenId === null ? null : (this.links?.addressOfToken(tokenId) ?? null);
   }
 }

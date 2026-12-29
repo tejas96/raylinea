@@ -5,14 +5,15 @@ import { SCAN_CELL_NUMBERS, type ScanCasters } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { useEffect, useMemo } from 'react';
 import { BoxGeometry, InstancedMesh, Matrix4, MeshBasicMaterial } from 'three';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import { PanelSunFaces } from './PanelSunFaces';
 import { facesOf, litIn } from './panel-sun-mesh';
-import { castDepthOf } from './sun-shadow-filter';
 
 /** A cell of the scan is solid from its top down to here, under the lowest of them and under the ground. */
 const UNDER_M = 1;
 
-function castersOf({ cells }: ScanCasters): InstancedMesh {
+/** A block for each cell of the scan that throws a shade; nothing of it is drawn. */
+export function castersOf({ cells }: ScanCasters): InstancedMesh {
   const count = cells.length / SCAN_CELL_NUMBERS;
   const at = (i: number) =>
     cells.subarray(i * SCAN_CELL_NUMBERS, (i + 1) * SCAN_CELL_NUMBERS) as unknown as [

@@ -22,6 +22,8 @@ export interface DraftChange {
   readonly quickMode?: boolean;
   /** The house of its design is the cover. Sent only where the draft has a house: an older api knows no such key. */
   readonly houseCover?: boolean;
+  /** The customer may turn it in 3D. Sent only where the draft has one, as above. */
+  readonly house3d?: boolean;
 }
 
 /** What a queued act does: an edit, the generation fill or its reset, or a step back to the template. */

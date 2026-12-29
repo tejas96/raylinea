@@ -2,7 +2,13 @@ import type { DesignProposalAnswer, DesignTakenWire, ProposalPageOpen } from '@r
 import { sameContent } from '@raylinea/domain';
 import type { HouseCamera } from './use-house-camera';
 
-export type { HouseCamera, HouseShots, HouseShutter } from './use-house-camera';
+export type {
+  House3dMade,
+  House3dOf,
+  HouseCamera,
+  HouseShots,
+  HouseShutter,
+} from './use-house-camera';
 
 /**
  * The proposal of the design, as the Result step shows it: the one button that makes or opens it, the line that

@@ -163,6 +163,8 @@ const PAGES_OF: Readonly<Record<VersionFact, readonly ProposalPage[]>> = {
   bank: ['bank'],
 };
 
+const turns = ({ design }: ProposalVersionSnapshot): boolean => design?.house3d?.shown === true;
+
 /** What moved from `from` to `to`, in `VERSION_FACTS` order, and how many of `to`'s pages stayed. */
 export function versionDiff(
   from: ProposalVersionSnapshot,
@@ -175,6 +177,8 @@ export function versionDiff(
   const touched = new Set(changes.flatMap((change) => PAGES_OF[change.fact]));
   // The system page prints the house whether or not it is the cover: no figure moves with it.
   if (!sameContent(from.design?.house?.files, to.design?.house?.files)) touched.add('system');
+  // The code that opens its 3D stands there too, where the customer may turn it.
+  if (turns(from) !== turns(to)) touched.add('system');
   if (!sameContent(from.design?.sun, to.design?.sun)) touched.add('shade');
   return {
     changes,

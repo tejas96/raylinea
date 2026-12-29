@@ -11,6 +11,7 @@ import {
   ProposalPartsBlock,
   ProposalPriceBlock,
   ProposalSavingsBlock,
+  ProposalScanBlock,
   ProposalSplitBlock,
   ProposalSunBlock,
   ProposalTermsBlock,
@@ -117,16 +118,18 @@ function SystemBody(props: ProposalPageProps) {
   const { facts, words } = props;
   const { engineerChecks } = words;
   const house = paperBlock.house(props);
+  const scan = paperBlock.scan(props);
   return (
     <>
       {house && <ProposalHouseBlock {...house} />}
       <ProposalPartsBlock {...paperBlock.parts(props)} />
+      {scan && <ProposalScanBlock {...scan} />}
       {engineerChecks === undefined ? null : (
         <View style={styles.checks}>
           <Text variant="body" style={[styles.checksWords, { color: ink.text }]}>
             {engineerChecks}
           </Text>
-          {facts.house?.googleMap ? (
+          {house && facts.house?.googleMap ? (
             <Text variant="caption" style={[styles.imagery, { color: ink.tertiary }]}>
               {words.house.imagery}
             </Text>

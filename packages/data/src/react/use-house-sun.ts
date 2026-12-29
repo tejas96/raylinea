@@ -21,12 +21,19 @@ export interface HouseSunGround {
   readonly site: { readonly read: Read<SiteDataWire>; readonly automaticRead: AutomaticLineUp };
 }
 
+export interface HouseSunNow {
+  /** `null` where the place has a day with next to no sun. */
+  readonly sun: HouseSun | null;
+  readonly place: Coordinate;
+  readonly timeZone: string;
+}
+
 /**
- * The sun on the panels of a design as it is drawn, for its customer; `null` where the place has a day with next to no
- * sun, or it could not be worked out. It throws where the site is not all there: a version keeps its sun for good, and
- * without its neighbours, or with them out of place, it would keep a wrong one.
+ * The sun on the panels of a design as it is drawn, for its customer, and where that is. It throws where the site is not
+ * all there, and where the sun could not be worked out: a version keeps its sun for good, and without its neighbours, or with them out of place, it would keep a
+ * wrong one.
  */
-export type ReadHouseSun = (drawn: StudioDocument) => Promise<HouseSun | null>;
+export type ReadHouseSun = (drawn: StudioDocument) => Promise<HouseSunNow>;
 
 /** What it is worked out from; `null` while some of it is on its way. */
 function settledOf({ ground, pin, site }: HouseSunGround, drawn: StudioDocument) {
@@ -52,7 +59,9 @@ export function useHouseSun({ ground, pin, site }: HouseSunGround): ReadHouseSun
       const at = await comeIn(() => settledOf(now.current, drawn), 'The site is not all read.');
       const { rows = [], kinds = [] } = drawn.panels ?? {};
       const timeZone = siteTimeZoneOf(at.data.timeZone, at.pin.longitude);
-      return reader.houseSun({ ...at.ground, wish: 0, rows, kinds, timeZone });
+      const read = await reader.houseSun({ ...at.ground, wish: 0, rows, kinds, timeZone });
+      if (read === null) throw new Error('The sun on the panels was not worked out.');
+      return { sun: read.sun, place: at.pin, timeZone };
     },
     [reader],
   );

@@ -1,8 +1,7 @@
 /* qr-encode — the version tables, the GF(256) arithmetic, the Reed-Solomon coder, the
    codeword/interleave stage and the UTF-8 payload encoder. Everything that turns a payload into
    codewords lives here; the module grid and its function patterns are in qr-encode-grid.ts and
-   the public entry point is `encodeQR` in qr-encode.ts.
-   Behaviour is the design system's, exactly. */
+   the public entry point is `encodeQR` in qr-encode.ts. */
 
 export interface EcConfig {
   total: number;
@@ -73,13 +72,14 @@ const exp = (i: number): number => EXP[i] ?? 0;
 const log = (i: number): number => LOG[i] ?? 0;
 const mul = (a: number, b: number): number => (a === 0 || b === 0 ? 0 : exp(log(a) + log(b)));
 
+/** The generator polynomial of `n` check bytes, its highest power first: `rsEncode` divides by it in that order. */
 function rsGenerator(n: number): number[] {
   let poly: number[] = [1];
   for (let i = 0; i < n; i++) {
     const next = new Array<number>(poly.length + 1).fill(0);
     for (let j = 0; j < poly.length; j++) {
-      next[j] = (next[j] ?? 0) ^ mul(poly[j] ?? 0, exp(i));
-      next[j + 1] = (next[j + 1] ?? 0) ^ (poly[j] ?? 0);
+      next[j] = (next[j] ?? 0) ^ (poly[j] ?? 0);
+      next[j + 1] = (next[j + 1] ?? 0) ^ mul(poly[j] ?? 0, exp(i));
     }
     poly = next;
   }

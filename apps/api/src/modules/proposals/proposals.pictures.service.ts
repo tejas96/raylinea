@@ -14,16 +14,20 @@ export class ProposalsPicturesService {
   async ofDocument(
     tenantId: string,
     { company, fields, design }: Pick<LiveDocument, 'company' | 'fields' | 'design'>,
-  ): Promise<Pick<DocumentFacts, 'logoUrl' | 'coverPhotoUrl' | 'houseUrls' | 'sunUrls'>> {
+  ): Promise<
+    Pick<DocumentFacts, 'logoUrl' | 'coverPhotoUrl' | 'houseUrls' | 'sunUrls' | 'house3dUrls'>
+  > {
     const now = Date.now();
     const cover = fields.company.coverPicture;
-    const [logoUrl, coverPhotoUrl, houseUrls, sunUrls] = await Promise.all([
+    const house3d = design?.house3d?.shown ? design.house3d : null;
+    const [logoUrl, coverPhotoUrl, houseUrls, sunUrls, house3dUrls] = await Promise.all([
       company.logoFileId === null ? null : this.urlOf(tenantId, company.logoFileId, now),
       cover.kind === 'own' ? this.urlOf(tenantId, cover.fileId, now) : null,
       this.urlsOf(tenantId, design?.house ?? null, now),
       this.urlsOf(tenantId, design?.sun ?? null, now),
+      this.urlsOf(tenantId, house3d, now),
     ]);
-    return { logoUrl, coverPhotoUrl, houseUrls, sunUrls };
+    return { logoUrl, coverPhotoUrl, houseUrls, sunUrls, house3dUrls };
   }
 
   /** The company's own cover photo, where Proposal defaults keep one. */
@@ -45,7 +49,7 @@ export class ProposalsPicturesService {
     if (set === null) return null;
     const kept = Object.entries<string>(set.files).map(async ([picture, fileId]) => {
       const url = await this.urlOf(tenantId, fileId, now);
-      if (url === null) throw new Error(`the ${picture} picture of a house is a file we lack`);
+      if (url === null) throw new Error(`the ${picture} file of a house is one we lack`);
       return [picture, url] as const;
     });
     return Object.fromEntries(await Promise.all(kept)) as Record<Kind, string>;

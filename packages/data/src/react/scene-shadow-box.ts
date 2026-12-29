@@ -1,6 +1,7 @@
 import {
   type GroundBox,
   type GroundSeen,
+  longestWayOf,
   type RoofScene,
   type ShadowBox,
   shadowBoxOf,
@@ -65,9 +66,10 @@ export function sceneShadowMapOf(
   return same ? before : { box, ...shadowDepthOf(box.halfM) };
 }
 
-/** How far the shadow map is turned for this house and this sun, so no edge of a shadow waves (C7). */
-export const sceneShadowTurnOf = (scene: RoofScene, toward: TowardSun): number =>
-  shadowMapTurnOf(
-    scene.prisms.map((prism) => prism.outer),
-    toward,
-  );
+/** The way the longest side of the roofs runs, in radians from east toward north. */
+export const sceneLongestWayOf = (scene: RoofScene): number =>
+  longestWayOf(scene.prisms.map((prism) => prism.outer));
+
+/** How far the shadow map is turned for a house of this longest way and this sun, so no edge of a shadow waves (C7). */
+export const sceneShadowTurnOf = (way: number, toward: TowardSun): number =>
+  shadowMapTurnOf(way, toward);

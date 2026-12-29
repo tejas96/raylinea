@@ -14,6 +14,7 @@ import {
 import type { Translator } from '../runtime';
 import { BASIS_LINE_WORD } from './document-basis';
 import { energySourceLabel } from './energy-source';
+import { house3dScanWords } from './house-3d';
 import { houseSunWords } from './house-sun';
 import { madeWithLine } from './made-with';
 import { ENGINEER_CHECKS } from './proposal-design-said';
@@ -195,6 +196,7 @@ export function proposalPageWords(t: T, input: ProposalPageInput) {
   return {
     ...cover,
     sun,
+    scan: house3dScanWords(t, input.version === undefined),
     blocks: proposalBlockWords(t, blockFacts(t, input)),
     head:
       input.version === undefined ? t(PAGE.headDraft) : t(PAGE.head, { version: input.version }),

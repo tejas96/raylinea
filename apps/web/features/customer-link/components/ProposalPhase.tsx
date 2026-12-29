@@ -22,9 +22,11 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { type Ref, useRef } from 'react';
+import { useHouse3dView } from '../hooks/use-house-3d-view';
 import { AnswerActs, type Answering } from './AnswerActs';
 import { AnswerSheets } from './AnswerSheets';
 import { CustomerFrame } from './CustomerFrame';
+import { House3d } from './House3d';
 import { PersonCard } from './PersonCard';
 import { AnswerNote, CallNote, QuestionsCard } from './ProposalAnswer';
 import { ProposalCards, ProposalHero } from './ProposalSections';
@@ -56,6 +58,7 @@ export function ProposalPhase({
   const pages = useProposalReaderDocument({ document }, format, taxName, (input) =>
     proposalDocumentReadWords(t, { ...input, format }),
   );
+  const house = useHouse3dView(pages?.facts.house3d, screen.house3d.ask);
   /* A version always holds its price; a page without one is not drawn half (`CustomerPageBody`). */
   if (pages === null) return null;
   const { snapshot, facts } = pages;
@@ -63,7 +66,7 @@ export function ProposalPhase({
   const version = document.version ?? 1;
   const words = customerProposalWords(t, {
     companyName: company.name,
-    customerName: snapshot.deal.clientName ?? null,
+    customerName: snapshot.deal.clientName,
     customerSegment: snapshot.deal.segment,
     personName: person?.name ?? null,
     personPhone: person === null ? null : format.phone(person.phoneE164),
@@ -97,7 +100,13 @@ export function ProposalPhase({
       pageRef={pageRef}
       main={
         <>
-          <ProposalHero snapshot={snapshot} facts={facts} taxName={taxName} words={words} />
+          <ProposalHero
+            snapshot={snapshot}
+            facts={facts}
+            taxName={taxName}
+            words={words}
+            onHouse3d={house.show}
+          />
           <AnswerNote proposal={proposal} payable={payable} words={words} noteRef={note} />
           <CallNote proposal={proposal} words={words} />
           <ProposalCards
@@ -107,6 +116,7 @@ export function ProposalPhase({
             blocks={blocks}
             facts={facts}
             words={words}
+            onSunHours={house.showHours}
           />
           <QuestionsCard questions={page.questions ?? []} words={words} />
           <div className="hg-cust-phone-only">{personCard}</div>
@@ -144,22 +154,38 @@ export function ProposalPhase({
         ) : undefined
       }
       after={
-        <AnswerSheets
-          screen={screen}
-          company={company}
-          personName={person?.name ?? null}
-          answering={answering}
-          focusAfter={note}
-          accept={
-            <AfterSummary
-              rows={[
-                { label: sheets.accept.system, value: sheets.accept.systemValue(size, version) },
-                { label: sheets.accept.price(taxed ? taxName : null), value: payable, mono: true },
-                ...firstPayment,
-              ]}
+        <>
+          <AnswerSheets
+            screen={screen}
+            company={company}
+            personName={person?.name ?? null}
+            answering={answering}
+            focusAfter={note}
+            accept={
+              <AfterSummary
+                rows={[
+                  { label: sheets.accept.system, value: sheets.accept.systemValue(size, version) },
+                  {
+                    label: sheets.accept.price(taxed ? taxName : null),
+                    value: payable,
+                    mono: true,
+                  },
+                  ...firstPayment,
+                ]}
+              />
+            }
+          />
+          {house.open ? (
+            <House3d
+              files={screen.house3d}
+              facts={facts}
+              size={size}
+              words={words}
+              onClose={house.hide}
+              onFailed={house.onFailed}
             />
-          }
-        />
+          ) : null}
+        </>
       }
     />
   );

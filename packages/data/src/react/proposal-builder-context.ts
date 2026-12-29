@@ -2,6 +2,7 @@ import type {
   ProposalDetail,
   ProposalFieldSetWire,
   ShownHouse,
+  ShownHouse3d,
   UiLanguage,
 } from '@raylinea/contracts';
 import {
@@ -16,6 +17,7 @@ import type { BuilderFieldSave } from './proposal-builder-model';
 import type { ProposalActFailure } from './proposal-cache';
 import type { DraftChange, DraftFieldState, ProposalDealEdit } from './proposal-draft-queue';
 import type { BuilderBank } from './use-builder-bank';
+import type { ProposalDraft } from './use-proposal-draft';
 import type { TermsDefault } from './use-terms-default';
 
 /** What every step's model is built over: the draft as it stands, and the ways a step changes it. */
@@ -28,6 +30,8 @@ export interface StepContext {
   readonly deal: ProposalDetail['document']['deal'];
   /** The house of its design in pictures, the cover as the person left it; `null` for none. */
   readonly house: ShownHouse | null;
+  /** Its 3D, whether the customer may turn it as the person left it; `null` for none. */
+  readonly house3d: ShownHouse3d | null;
   readonly formats: FormatPack;
   /** The battery's tax rate for a battery added here — the market pack's; `null` until it is read. */
   readonly batteryTaxPercent: string | null;
@@ -42,25 +46,36 @@ export interface StepContext {
   readonly acts: StepActs;
 }
 
-/** The house in pictures, with a choice of cover that waits laid over what is stored. */
-export function houseOf(detail: ProposalDetail, onCover: boolean | null): ShownHouse | null {
-  // An api of before has no pictures of a house.
+/** What a person said of the house and still waits to be stored: `null`, nothing. */
+export type HouseChoices = Pick<ProposalDraft, 'houseCover' | 'house3d'>;
+
+/** The house in pictures and in 3D, with the choices that wait laid over what is stored. */
+export function houseOf(
+  detail: ProposalDetail,
+  said: HouseChoices,
+): Pick<StepContext, 'house' | 'house3d'> {
+  // An api of before has no pictures of a house, and no 3D of one.
   const house = detail.document.fromDesign?.house ?? null;
-  return house && { ...house, onCover: onCover ?? house.onCover };
+  const house3d = detail.document.fromDesign?.house3d ?? null;
+  return {
+    house: house && { ...house, onCover: said.houseCover ?? house.onCover },
+    house3d: house3d && { ...house3d, shown: said.house3d ?? house3d.shown },
+  };
 }
 
 /** The document's own facts, its date in the reader's words — as every page prints it. */
 export function pageFactsOf(
   detail: ProposalDetail | null,
-  houseCover: boolean | null,
+  said: HouseChoices,
   formats: FormatPack,
   reader: UiLanguage,
 ): ProposalPageFactsRead | null {
   if (detail === null) return null;
-  const house = houseOf(detail, houseCover);
+  const { house, house3d } = houseOf(detail, said);
   return {
     ...proposalPageFactsOf(detail.document, (value) => formatDate(formats, value, reader)),
     ...(house && { house }),
+    ...(house3d && { house3d }),
   };
 }
 

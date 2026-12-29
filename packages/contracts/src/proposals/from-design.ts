@@ -1,3 +1,4 @@
+import type { HouseWanted } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { amountSchema, GROWING_BODY, uuidSchema } from '../common';
@@ -5,7 +6,7 @@ import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designActRefusedEnvelope, designParamsSchema } from '../studio/design';
 import { designLookedAt } from '../studio/design-version';
 import { designPictureFileRefusedEnvelope } from '../studio/picture';
-import { houseFilesSchema, houseSunFactsSchema, sunFilesSchema } from './house';
+import { house3dFilesSchema, houseFilesSchema, houseSunFactsSchema, sunFilesSchema } from './house';
 import { designPriceWaitSchema, proposalStatusReadSchema, systemTypeSchema } from './vocabulary';
 
 const c = initContract();
@@ -23,7 +24,12 @@ const c = initContract();
 const houseWantedFor = uuidSchema.nullable().optional();
 /** The version whose sun is to be worked out and pictured: as above, and apart from it, for one may be there without the other. */
 const sunWantedFor = uuidSchema.nullable().optional();
-const wanted = { houseWantedFor, sunWantedFor };
+/** The version whose house is to be made in 3D for the customer: as above, and apart from both. */
+const house3dWantedFor = uuidSchema.nullable().optional();
+const wanted = { houseWantedFor, sunWantedFor, house3dWantedFor } satisfies Record<
+  keyof HouseWanted,
+  z.ZodTypeAny
+>;
 
 /** The proposal a design has, as the design's own screen says it. */
 export const designProposalSchema = z.object({
@@ -124,6 +130,12 @@ export const keepSunSchema = z
   .strict();
 export type KeepSun = z.infer<typeof keepSunSchema>;
 
+/** The house in 3D: its model, a stored zip of this design, and the ground under it, a stored JPEG. */
+export const keepHouse3dSchema = z
+  .object({ files: house3dFilesSchema, googleMap: z.boolean() })
+  .strict();
+export type KeepHouse3d = z.infer<typeof keepHouse3dSchema>;
+
 const versionParams = designParamsSchema.extend({ versionId: uuidSchema });
 
 const notFound = errorEnvelope(baseError('NOT_FOUND'));
@@ -175,6 +187,20 @@ export const designProposalContract = c.router({
     metadata: GROWING_BODY,
     summary:
       "Keep the sun on a design version's panels, its numbers and its pictures; one that has it already keeps its own",
+    responses: {
+      200: z.object({ kept: z.boolean() }),
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      422: designPictureFileRefusedEnvelope,
+    },
+  },
+  keepHouse3d: {
+    method: 'PUT',
+    path: '/designs/:id/versions/:versionId/house-3d',
+    pathParams: versionParams,
+    body: keepHouse3dSchema,
+    metadata: GROWING_BODY,
+    summary: "Keep a design version's house in 3D; one that has it already keeps its own",
     responses: {
       200: z.object({ kept: z.boolean() }),
       401: unauthenticatedEnvelope,

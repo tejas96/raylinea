@@ -26,7 +26,7 @@ import {
 } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { type FieldSetReader, fieldSetWire } from './field-set-wire';
-import { fromDesignWire, type HouseAddresses } from './from-design-wire';
+import { type CustomersLink, fromDesignWire, type HouseAddresses } from './from-design-wire';
 
 /*
  * The proposal's one value set as the wire carries it: a draft's live assembly
@@ -36,7 +36,7 @@ import { fromDesignWire, type HouseAddresses } from './from-design-wire';
  */
 
 /** What the wire names of a document that its snapshot does not hold. */
-export interface DocumentFacts extends HouseAddresses {
+export interface DocumentFacts extends HouseAddresses, CustomersLink {
   readonly number: string | null;
   readonly version: number | null;
   readonly date: Date;

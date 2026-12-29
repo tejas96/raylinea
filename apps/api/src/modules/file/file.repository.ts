@@ -160,8 +160,9 @@ export class FileRepository {
     provider: StorageProvider,
     subjectKind: SubjectKind,
     subjectRef: string,
+    copy: string | null,
   ): Promise<string | null> {
-    const externalId = documentKeyOf(tenantId, subjectKind, subjectRef);
+    const externalId = documentKeyOf(tenantId, subjectKind, subjectRef, copy);
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [kept] = await tx
         .select({ id: file.id })
@@ -182,8 +183,12 @@ export class FileRepository {
    * The row of a document the platform made and already stored: no uploader, confirmed as it is
    * written. Its key is its record's, so a step run again finds the row the first run wrote.
    */
-  async keepDocument(tenantId: string, toKeep: DocumentToKeep, now: number): Promise<string> {
-    const externalId = documentKeyOf(tenantId, toKeep.subjectKind, toKeep.subjectRef);
+  async keepDocument(
+    tenantId: string,
+    { copy, ...toKeep }: DocumentToKeep,
+    now: number,
+  ): Promise<string> {
+    const externalId = documentKeyOf(tenantId, toKeep.subjectKind, toKeep.subjectRef, copy);
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [kept] = await tx
         .insert(file)
@@ -237,10 +242,11 @@ export class FileRepository {
   }
 }
 
-/** A document the platform made, kept under its record's one key. */
+/** A document the platform made, kept under its record's one key, or its copy's. */
 export interface DocumentToKeep {
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
+  readonly copy: string | null;
   readonly provider: StorageProvider;
   readonly contentType: FileContentType;
   readonly byteSize: number;

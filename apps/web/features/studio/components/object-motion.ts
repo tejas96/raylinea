@@ -15,7 +15,7 @@ import {
   type WebGLProgramParametersWithUniforms,
 } from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { castDepthOf } from './sun-shadow-filter';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 
 /**
  * The models' own motion (a rotor, a fan, leaves, a flag), played as Blender made it. The export

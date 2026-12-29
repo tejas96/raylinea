@@ -4,7 +4,7 @@ import { numberFieldWords, type StudioCanvasWords, sliderWords } from '@raylinea
 import { useTranslate } from '@raylinea/i18n/react';
 import { IconButton, NumberField, ShellGlyph, Slider } from '@raylinea/ui';
 import { useState } from 'react';
-import { useOwnSize } from '../hooks/use-own-size';
+import { useOwnSize } from '../../../lib/use-own-size';
 import { useSliderWords } from '../hooks/use-slider-words';
 import { boxOnDigit } from './slider-digit';
 

@@ -109,6 +109,8 @@ export interface SystemStepModel {
     readonly requiredScheme: string | null;
     readonly paidTo: 'customer' | 'company';
   };
+  /** The customer may turn the house in 3D; absent where its design has no 3D. */
+  readonly house3d?: { readonly shown: boolean; readonly onShown: () => void };
   readonly sanctionedLoadKw: number | null;
   readonly onSanctionedLoad: (kw: number | null) => void;
   readonly supplyPhase: SupplyPhase | null;

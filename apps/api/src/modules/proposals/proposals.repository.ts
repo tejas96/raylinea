@@ -49,6 +49,7 @@ export interface DraftChange {
   readonly deal?: LeadFieldEdit;
   readonly quickMode?: boolean;
   readonly houseCover?: boolean;
+  readonly house3d?: boolean;
 }
 
 /** What a commit needs worked out for the row it writes: the server's own figures. */
@@ -134,6 +135,7 @@ export class ProposalsRepository {
         sameContent(fields, stored.fieldSet) &&
         choices.quickMode === stored.quickMode &&
         choices.houseCover === stored.houseCover &&
+        choices.house3d === stored.house3d &&
         sameContent(dealAfter.deal, dealBefore.deal);
       if (same) return { outcome: 'unchanged' };
       const { payable, discount } = figures.figuresOf(
@@ -196,9 +198,9 @@ export class ProposalsRepository {
   }
 }
 
-/** What the person's change makes of the draft: its fields, and its two choices. */
+/** What the person's change makes of the draft: its fields, and its choices. */
 function changed(
-  stored: Pick<ProposalRecord, 'fieldSet' | 'quickMode' | 'houseCover'>,
+  stored: Pick<ProposalRecord, 'fieldSet' | 'quickMode' | 'houseCover' | 'house3d'>,
   change: DraftChange,
 ) {
   const fields = change.fields?.(stored.fieldSet) ?? stored.fieldSet;
@@ -208,5 +210,6 @@ function changed(
     fields,
     quickMode: change.quickMode ?? stored.quickMode,
     houseCover: change.houseCover ?? (stored.houseCover && !picked),
+    house3d: change.house3d ?? stored.house3d,
   };
 }

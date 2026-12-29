@@ -38,7 +38,7 @@ export const FAMILIES: readonly SpotFamily[] = [
   'small',
 ];
 /** The small parts a plain box's table still shows: the feet, which stand far larger than a bolt. */
-const FAR_FAMILIES: ReadonlySet<SpotFamily> = new Set(['block', 'plate']);
+export const FAR_FAMILIES: ReadonlySet<SpotFamily> = new Set(['block', 'plate']);
 
 /** The meshes the looks fill: one for each section, the plain boxes, one for each kind of small part. */
 export interface SteelMeshes {

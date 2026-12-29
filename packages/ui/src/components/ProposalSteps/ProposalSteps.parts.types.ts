@@ -117,6 +117,8 @@ export interface SystemStepView {
   readonly onDiscount: (discount: { mode: DiscountMode; value: number | null }) => void;
   /** Absent where the market offers this deal no incentive. */
   readonly incentive?: { readonly claimed: boolean; readonly onClaimed: (on: boolean) => void };
+  /** The customer may turn the house in 3D; absent where its design has no 3D. */
+  readonly house3d?: { readonly shown: boolean; readonly onShown: () => void };
   readonly sanctionedLoadKw: number | null;
   readonly onSanctionedLoad: (kw: number | null) => void;
   readonly supplyPhase: SupplyPhase | null;

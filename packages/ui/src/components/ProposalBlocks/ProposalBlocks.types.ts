@@ -23,6 +23,7 @@ import type {
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
+  ProposalScanWords,
   ProposalSplitWords,
   ProposalSunWords,
   ProposalTermsWords,
@@ -107,6 +108,13 @@ export interface ProposalHouseBlockProps {
   words: ProposalHouseWords;
 }
 
+/** The code that opens the customer's house in 3D: on paper alone, as their link is that house already. */
+export type ProposalScanBlockProps =
+  /** The customer's own link. */
+  | { link: string; words: ProposalScanWords }
+  /** A draft: its code comes with the version it becomes, and its words say so. */
+  | { link: null; words: ProposalScanWords & Required<Pick<ProposalScanWords, 'draft'>> };
+
 /** The sun and the shade on the customer's panels: the whole of the page on paper, a card that opens in the link. */
 export interface ProposalSunBlockProps {
   mode: Extract<ProposalBlockMode, 'paper' | 'link'>;
@@ -114,6 +122,8 @@ export interface ProposalSunBlockProps {
   words: ProposalSunWords;
   /** Said where Google's map lies under the house. */
   imagery: TranslatedText;
+  /** Shows the shadows by the hour in a better place, as the house's own 3D; with none they open in the card. */
+  onHours?: (() => void) | null;
 }
 
 export interface ProposalPartsBlockProps {

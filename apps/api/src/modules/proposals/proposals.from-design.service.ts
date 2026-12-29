@@ -12,6 +12,7 @@ import {
   type HouseWanted,
   NOTHING_WANTED,
   type ProposalDesign,
+  wantsAny,
 } from '@raylinea/domain';
 import { proposalNumberOf } from '@raylinea/domain/server';
 import type { Act } from '../../common/auth/session-context';
@@ -135,7 +136,7 @@ export class ProposalsFromDesignService {
 
   /** The pictures are asked for only where the company may store them: the person pressed for a proposal alone. */
   private async pictureable(tenantId: string, wanted: HouseWanted, now: number) {
-    const asks = wanted.houseWantedFor !== null || wanted.sunWantedFor !== null;
-    return asks && (await this.usage.takesUploads(tenantId, now)) ? wanted : NOTHING_WANTED;
+    const may = wantsAny(wanted) && (await this.usage.takesUploads(tenantId, now));
+    return may ? wanted : NOTHING_WANTED;
   }
 }

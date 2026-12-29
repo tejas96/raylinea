@@ -136,7 +136,8 @@ const { proposalDocumentPage, keepProposalDocument, proposalDocumentFailed } =
 export async function proposalDocument(
   input: WorkflowInput<typeof proposalDocumentWorkflow>,
 ): Promise<ProposalDocumentStepResult> {
-  const version = { tenantId: input.tenantId, versionId: input.versionId };
+  const { tenantId, versionId, tokenId } = input;
+  const version = { tenantId, versionId, tokenId };
   const page = await proposalDocumentPage(version);
   if (page === null) return { fileId: null };
   if (page.kind === 'kept') return { fileId: page.fileId };

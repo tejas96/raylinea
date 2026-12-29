@@ -12,8 +12,8 @@ import {
   Vector2,
   Vector4,
 } from 'three';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import { CUT_AT } from './lidar-scan-cut';
-import { castDepthOf } from './sun-shadow-filter';
 
 /**
  * LiDAR's look on the scan (the LiDAR board, frames 1–3; I2, I3): one lit standard

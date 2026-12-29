@@ -36,7 +36,7 @@ export function CustomerFrame({
   centred = false,
   pageRef,
 }: {
-  /** `null` for an address whose company the page never learned (the busy page). */
+  /** `null` where the page never learned the company: the busy page, and an address of no link. */
   company: FrameCompany | null;
   main: ReactNode;
   /** The desktop's second column; on a phone it follows `main`. */

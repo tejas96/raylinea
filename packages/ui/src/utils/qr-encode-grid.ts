@@ -92,8 +92,9 @@ function drawAlignment(set: SetModule, size: number, version: number): void {
 
 /* Format information, 15 bits. Both copies are written LSB-first in spec order:
    column 8 takes bits 0-5 (rows 0-5), 6-7 (rows 7-8) and 8-14 (rows size-7…size-1);
-   row 8 takes bits 0-7 (columns size-1…size-8), bit 8 (column 6) and 9-14 (columns 5…0).
-   The bottom vertical run deliberately skips row size-8 — that is the dark module. */
+   row 8 takes bits 0-7 (columns size-1…size-8), bit 8 (column 7) and 9-14 (columns 5…0):
+   row 6 and column 6 are the timing runs', and each copy steps over the one it crosses. The bottom
+   vertical run deliberately skips row size-8 — that is the dark module. */
 function drawFormatInfo(set: SetModule, size: number): void {
   for (let i = 0; i < 15; i++) {
     const b = ((FORMAT_M0 >> i) & 1) === 1;
@@ -107,7 +108,7 @@ function drawFormatInfo(set: SetModule, size: number): void {
     if (i < 8) {
       set(8, size - 1 - i, b);
     } else {
-      set(8, 14 - i, b);
+      set(8, i === 8 ? 7 : 14 - i, b);
     }
   }
 }

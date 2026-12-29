@@ -27,6 +27,8 @@ const KEYS = {
   batteryCost: 'system.battery',
 } as const;
 
+const HOUSE_3D = 'system.house3d';
+
 function discountOf(ctx: StepContext, system: System): SystemStepModel['discount'] {
   const { discount } = system;
   if (discount === null) return { mode: ctx.acts.discountMode ?? 'amount', value: null };
@@ -84,6 +86,7 @@ function emiTypical(ctx: StepContext): SystemStepModel['emiTypical'] {
 /** Step 3 — the system and its price. */
 export function systemStepOf(ctx: StepContext): SystemStepModel {
   const { system } = ctx.fields;
+  const { house3d } = ctx;
   const { money, company } = ctx.detail.document;
   const edit = (
     key: string,
@@ -146,6 +149,14 @@ export function systemStepOf(ctx: StepContext): SystemStepModel {
           },
         }
       : {}),
+    ...(house3d === null
+      ? {}
+      : {
+          house3d: {
+            shown: house3d.shown,
+            onShown: () => ctx.commit(HOUSE_3D, { house3d: ctx.flipped(HOUSE_3D, house3d.shown) }),
+          },
+        }),
     sanctionedLoadKw: ctx.deal.sanctionedLoadKw,
     onSanctionedLoad: (sanctionedLoadKw) =>
       editDeal(ctx, KEYS.sanctionedLoad, { sanctionedLoadKw }),

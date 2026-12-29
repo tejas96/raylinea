@@ -13,6 +13,7 @@ const ENDING: Readonly<Record<FileContentType, string>> = {
   'application/json': 'json',
   'image/vnd.dwg': 'dwg',
   'image/vnd.dxf': 'dxf',
+  'application/gzip': 'gz',
 };
 /** A name that a person typed, or took from their own file, may end in one already. */
 const TYPED_ENDING = new RegExp(`\\.(${[...Object.values(ENDING), 'jpeg'].join('|')})$`, 'i');

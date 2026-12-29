@@ -1,4 +1,10 @@
-import type { DrawnSun, ProvenanceTier, ShownHouse, TranslatedText } from '@raylinea/contracts';
+import type {
+  DrawnSun,
+  ProvenanceTier,
+  ShownHouse,
+  ShownHouse3d,
+  TranslatedText,
+} from '@raylinea/contracts';
 import type {
   ProposalDraftValueSet,
   ProposalPage,
@@ -12,6 +18,7 @@ import type {
   ProposalPartsWords,
   ProposalPriceWords,
   ProposalSavingsWords,
+  ProposalScanWords,
   ProposalSplitWords,
   ProposalSunWords,
   ProposalTermsWords,
@@ -39,6 +46,8 @@ export interface ProposalPageFacts {
   readonly house?: ShownHouse;
   /** The sun on its panels; absent where its design has none, and its page then does not print. */
   readonly sun?: DrawnSun;
+  /** It in 3D, which the customer turns in their link; absent where none was made. */
+  readonly house3d?: ShownHouse3d;
   /** How the generation figures were produced: the source's fill, or a person's own. */
   readonly generationTier: ProvenanceTier;
 }
@@ -92,6 +101,7 @@ export interface ProposalPagesWords {
   };
   readonly house: ProposalHouseWords & ProposalImageryWords;
   readonly sun: ProposalSunWords;
+  readonly scan: ProposalScanWords;
   /** The system page's lead — its size, type and panel count, and how two brands read. */
   readonly systemLead?: TranslatedText;
   /** Under the system of a design: who looks at it before it is built. */

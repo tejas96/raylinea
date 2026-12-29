@@ -108,7 +108,7 @@ function contextOf(
     detail,
     fields,
     deal: { ...detail.document.deal, ...draft.deal },
-    house: houseOf(detail, draft.houseCover),
+    ...houseOf(detail, draft),
     commit: draft.commit,
     hold: draft.hold,
     stateOf: draft.stateOf,
@@ -234,7 +234,7 @@ export function useProposalBuilderScreen(
           })
         : { kind: 'ready', value: { frame, step: stepModelOf(frame.current, ctx) } },
     detail,
-    pageFacts: pageFactsOf(detail, draft.houseCover, formats, options.reader),
+    pageFacts: pageFactsOf(detail, draft, formats, options.reader),
     moved:
       draft.conflict?.kind === 'lead_moved'
         ? { to: draft.conflict.to, reload: draft.reload }

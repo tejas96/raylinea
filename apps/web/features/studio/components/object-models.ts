@@ -83,7 +83,8 @@ export function modelGroupsOf(things: readonly ObjectShown[]): Map<string, Objec
 /** The file of a model at a detail level. */
 export const modelFileOf = (model: string, level: 0 | 1 | 2) => `${ROOT}/${model}_lod${level}.glb`;
 
-function partsAt(file: string): Promise<readonly ModelPart[]> {
+/** A file's drawn parts, read once for the page. */
+export function partsAt(file: string): Promise<readonly ModelPart[]> {
   const known = kept.get(file);
   if (known !== undefined) return known;
   const read = loader.loadAsync(file).then(partsOf);

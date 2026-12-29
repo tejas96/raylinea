@@ -13,3 +13,5 @@ export type {
   CustomerSheet,
 } from './use-customer-page-screen';
 export { CALL_SOON, callSlotsFrom, useCustomerPageScreen } from './use-customer-page-screen';
+export type { House3dBytes, House3dFiles, House3dSun } from './use-house-3d';
+export { house3dCastRead, house3dFactsRead, useHouse3dSun } from './use-house-3d';

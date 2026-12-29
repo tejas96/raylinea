@@ -4,7 +4,6 @@ import { STEEL_DRAW } from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { useEffect, useLayoutEffect, useMemo } from 'react';
 import {
-  Color,
   DoubleSide,
   type Material,
   MeshBasicMaterial,
@@ -13,6 +12,12 @@ import {
   type Texture,
 } from 'three';
 import {
+  backedGlassOf,
+  castPastDepthOf,
+  eachBoxOut,
+  type PushedOut,
+} from '../../../lib/scene/panel-glass';
+import {
   glassTextureOf,
   type PanelGlass,
   panelBoxOf,
@@ -20,7 +25,6 @@ import {
   plainBoxOf,
 } from './panel-meshes';
 import { SLAB_OUTWARD } from './panel-slabs';
-import { castDepthOf } from './sun-shadow-filter';
 
 /** What the panels are drawn with (plan §10): the glass of each look, the marks, and the one shape of each part. */
 
@@ -32,17 +36,18 @@ const CLOSED_GAP_M = 0.06;
 /** How far two panels' shadows run into each other, in metres, so no line of light stays between. */
 const CAST_OVERLAP_M = 0.005;
 
-/** A panel casts past its edges: each a unit box its own matrix sets to its size, or a whole slab. */
-const CAST_PAST = {
-  each: 'transformed.xz += sign( position.xz ) * hgPastM / vec2( length( instanceMatrix[ 0 ].xyz ), length( instanceMatrix[ 2 ].xyz ) );',
-  slab: `transformed += ${SLAB_OUTWARD} * hgPastM;`,
-} as const;
+/** A panel casts past its edges: each by itself, or a whole slab of them. */
+const CAST_PAST: Readonly<Record<'each' | 'slab', PushedOut>> = {
+  each: eachBoxOut,
+  slab: {
+    by: `transformed += ${SLAB_OUTWARD} * hgPastM;`,
+    head: `attribute vec3 ${SLAB_OUTWARD};\n`,
+  },
+};
 
 /**
- * The shadow pass of some rows of panels. A narrow gap between two panels is about a pixel of the
- * shadow map: left open, its line of light breaks into a row of dots. So each panel casts half the
- * rows' widest narrow gap past its edges, and a row's shadow is whole. A wide gap stays open: the map
- * draws its light.
+ * The shadow pass of some rows of panels (`castPastDepthOf`): each casts half the rows' widest narrow gap past its
+ * edges. A wide gap stays open: the map draws its light.
  */
 export function usePanelDepth(
   rows: readonly PanelRowShown[],
@@ -52,70 +57,9 @@ export function usePanelDepth(
     (past, { gapM }) => (gapM > CLOSED_GAP_M ? past : Math.max(past, gapM / 2 + CAST_OVERLAP_M)),
     0,
   );
-  // One material while the gap is slid: only its number moves, never its shader.
-  const { material, past } = useMemo(() => {
-    const made = { material: castDepthOf(), past: { value: 0 } };
-    made.material.onBeforeCompile = (shader) => {
-      shader.uniforms.hgPastM = made.past;
-      const outward = drawn === 'slab' ? `attribute vec3 ${SLAB_OUTWARD};\n` : '';
-      shader.vertexShader = `uniform float hgPastM;\n${outward}`.concat(
-        shader.vertexShader.replace(
-          '#include <begin_vertex>',
-          `#include <begin_vertex>\n\t${CAST_PAST[drawn]}`,
-        ),
-      );
-    };
-    made.material.customProgramCacheKey = () => `panel-depth:${drawn}`;
-    return made;
-  }, [drawn]);
-  useLayoutEffect(() => {
-    past.value = pastM;
-  }, [past, pastM]);
+  const { material, setPast } = useMemo(() => castPastDepthOf(CAST_PAST[drawn]), [drawn]);
+  useLayoutEffect(() => setPast(pastM), [setPast, pastM]);
   useEffect(() => () => material.dispose(), [material]);
-  return material;
-}
-
-/** How much of the sun's and the sky's light a roof throws back up on a panel's back. */
-const ROOF_GIVES_BACK = 0.25;
-
-/**
- * The light on a panel's back: the hour's own, off the roof under it, added to the ground's light the
- * scene gives whatever looks down, which alone leaves the back near black.
- */
-const BACK_LIGHT = `#if NUM_HEMI_LIGHTS > 0 && NUM_DIR_LIGHTS > 0
-		if ( ! gl_FrontFacing ) {
-			float sunUp = max( dot( directionalLights[ 0 ].direction, viewMatrix[ 1 ].xyz ), 0.0 );
-			vec3 onRoof = hemisphereLights[ 0 ].skyColor + directionalLights[ 0 ].color * sunUp;
-			totalEmissiveRadiance += hgBack * onRoof * ${ROOF_GIVES_BACK} * RECIPROCAL_PI;
-		}
-	#endif`;
-
-/**
- * A panel's glass, and its back: one face drawn from both sides, light like a real panel's back sheet
- * where it is seen from behind or below, so the back costs no triangle of its own.
- */
-function backedGlassOf(map: Texture, palette: ThemePalette): MeshStandardMaterial {
-  const material = new MeshStandardMaterial({
-    map,
-    roughness: 0.28,
-    metalness: 0.25,
-    side: DoubleSide,
-  });
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.hgBack = { value: new Color(palette['scene-panel-frame']) };
-    shader.fragmentShader = 'uniform vec3 hgBack;\n'.concat(
-      shader.fragmentShader
-        .replace(
-          '#include <map_fragment>',
-          '#include <map_fragment>\n\tif ( ! gl_FrontFacing ) diffuseColor.rgb = hgBack;',
-        )
-        .replace(
-          '#include <emissivemap_fragment>',
-          `#include <emissivemap_fragment>\n\t${BACK_LIGHT}`,
-        ),
-    );
-  };
-  material.customProgramCacheKey = () => 'panel-backed-glass';
   return material;
 }
 

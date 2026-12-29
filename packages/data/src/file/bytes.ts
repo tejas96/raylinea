@@ -6,12 +6,12 @@ import {
   RequestTimeoutError,
 } from '../errors/errors';
 
-/** A made document is small: past this the connection is as good as gone. */
+/** What we make is small: past this the connection is as good as gone. */
 const READ_MS = 60_000;
 
 /**
- * The bytes of a document we made, read at its short-lived address by a device that hands them on itself, as to
- * its share sheet. The store takes no session and answers no envelope.
+ * The bytes of what we made, read at its short-lived address by a device that uses them itself: a document for its
+ * share sheet, a house in 3D. The store takes no session and answers no envelope.
  */
 export async function documentBytesAt(url: string, signal?: AbortSignal): Promise<Blob> {
   const ends = new AbortController();

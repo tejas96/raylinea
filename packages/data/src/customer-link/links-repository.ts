@@ -11,7 +11,7 @@ import { ApiError, bodyAt, bodyOrRefusalAt } from '../errors/errors';
 
 type Routes = typeof customerLinksContract;
 export type RemintLink = ClientInferRequest<Routes['remint']>['body'];
-/** A link with its address — the one moment the address crosses the wire. */
+/** A link with its address: the answer of an act on that link, never of a list of links. */
 export type CustomerLinkAddress = ClientInferResponseBody<Routes['address'], 200>;
 
 /** No link can be named before the proposal is shared, or the link is already off. */
@@ -29,7 +29,7 @@ export class LinkActRefusedError extends ApiError {
 
 /**
  * A deal's named customer links as the company sees them. A
- * link's address is never a list field: only `mint`, `address` and `remint` answer it.
+ * link's address is never a list field: of these acts, only `mint`, `address` and `remint` answer it.
  */
 export interface CustomerLinksRepository {
   ofLead(leadId: string, signal?: AbortSignal): Promise<CustomerLinks>;

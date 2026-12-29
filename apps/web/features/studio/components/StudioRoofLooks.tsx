@@ -1,6 +1,12 @@
 'use client';
 import { useRoofDresses } from '@raylinea/data/react/studio';
-import { type LookFamily, ROOF_SWATCHES, type RoofScene, type RoofSwatch } from '@raylinea/domain';
+import {
+  HOUSE_3D_LOOK_NAMES,
+  type LookFamily,
+  ROOF_SWATCHES,
+  type RoofScene,
+  type RoofSwatch,
+} from '@raylinea/domain';
 import type { ThemePalette } from '@raylinea/theme';
 import { useThree } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -10,13 +16,12 @@ import {
   type Material,
   type MeshBasicMaterial,
   type MeshStandardMaterial,
-  RepeatWrapping,
-  SRGBColorSpace,
   type Texture,
-  TextureLoader,
 } from 'three';
+import { PictureShadeMaterial, shadedTurnedAway } from '../../../lib/scene/PictureShadeMaterial';
+import { type LookMaps, lookMapsOf } from '../../../lib/scene/roof-look-maps';
+import { castDepthOf } from '../../../lib/scene/sun-shadow-filter';
 import { useGroundTinted } from './ground-tint';
-import { PictureShadeMaterial, shadedTurnedAway } from './PictureShadeMaterial';
 import { photoReaderOf, type RoofTopPicture } from './photo-reader';
 import {
   disposeRoofGeometries,
@@ -25,7 +30,6 @@ import {
   roofGeometries,
 } from './roof-dressed-mesh';
 import { type SteelBoxes, useSteelSeen, wallsSeeThrough } from './steel-see-through';
-import { castDepthOf } from './sun-shadow-filter';
 
 /**
  * The roofs' meshes in what each wears (part e, roof looks): plaster walls and the
@@ -63,39 +67,6 @@ const METALNESS: Record<LookFamily, number> = {
 /** A cap is smooth where its look is: a sheet's fold shines, a tile's round is matt. */
 const CAP_ROUGHNESS = 0.6;
 
-/** Sharp at a glancing look, as a sheet's ribs are seen down a long roof. */
-const MAX_ANISOTROPY = 8;
-
-interface LookMaps {
-  readonly albedo: Texture;
-  readonly normal: Texture;
-  readonly rough: Texture;
-}
-
-/** Each look's maps, loaded once for the page: the same three for every roof that wears it. */
-const LOADED = new Map<LookFamily, Promise<LookMaps>>();
-const loader = new TextureLoader();
-
-function mapsOf(family: LookFamily): Promise<LookMaps> {
-  const known = LOADED.get(family);
-  if (known !== undefined) return known;
-  const load = async (kind: 'albedo' | 'normal' | 'rough') => {
-    const texture = await loader.loadAsync(`/studio/looks/${family}_${kind}.webp`);
-    texture.wrapS = RepeatWrapping;
-    texture.wrapT = RepeatWrapping;
-    texture.anisotropy = MAX_ANISOTROPY;
-    if (kind === 'albedo') texture.colorSpace = SRGBColorSpace;
-    return texture;
-  };
-  const maps = Promise.all([load('albedo'), load('normal'), load('rough')]).then(
-    ([albedo, normal, rough]) => ({ albedo, normal, rough }),
-  );
-  // A look that failed to load is tried again the next time it is drawn.
-  maps.catch(() => LOADED.delete(family));
-  LOADED.set(family, maps);
-  return maps;
-}
-
 /** The maps of the looks in use, as they arrive; a look not yet here draws in its plain colour. */
 function useLookMaps(families: readonly LookFamily[]): ReadonlyMap<LookFamily, LookMaps> {
   const invalidate = useThree((three) => three.invalidate);
@@ -106,7 +77,7 @@ function useLookMaps(families: readonly LookFamily[]): ReadonlyMap<LookFamily, L
     let live = true;
     for (const family of new Set(families)) {
       if (maps.has(family)) continue;
-      mapsOf(family)
+      lookMapsOf(family)
         .then((loaded) => {
           if (!live) return;
           setMaps((now) => new Map(now).set(family, loaded));
@@ -148,6 +119,8 @@ function LookMesh({
       <meshStandardMaterial
         key={maps === undefined || roughness !== undefined ? 'plain' : 'mapped'}
         ref={keep}
+        // A cap has no picture of its look: only what has is known by its name.
+        name={roughness === undefined ? HOUSE_3D_LOOK_NAMES[look.family] : ''}
         color={palette[`scene-roof-${look.swatch}`]}
         map={roughness === undefined ? (maps?.albedo ?? null) : null}
         normalMap={roughness === undefined ? (maps?.normal ?? null) : null}

@@ -45,6 +45,7 @@ const proposalColumns = {
   design: proposal.design,
   designVersionId: proposal.designVersionId,
   houseCover: proposal.houseCover,
+  house3d: proposal.house3d,
   payableMinor: proposal.payableMinor,
   latestVersion: proposal.latestVersion,
   sharedVersion: proposal.sharedVersion,
@@ -91,20 +92,28 @@ export async function proposalInScope(
     /** What the design's version keeps of its house. */
     pictured:
       found.designVersionId === null
-        ? { house: null, sun: null }
+        ? { house: null, sun: null, house3d: null }
         : await housePicturedOf(tx, reader.tenantId, found.designVersionId),
   };
 }
 
-/** What a document of this proposal is drawn from now: its house is on the cover until a person picked another picture. */
+/**
+ * What a document of this proposal is drawn from now: its house is on the cover until a person picked another picture,
+ * and the customer may turn it until a person says no.
+ */
 export const drawnFrom = ({
   fieldSet: fields,
   design,
-  pictured: { house, sun },
+  pictured: { house, sun, house3d },
   houseCover,
-}: Pick<ProposalRecord, 'fieldSet' | 'design' | 'pictured' | 'houseCover'>): DocumentStands => ({
+  house3d: shown,
+}: Pick<
+  ProposalRecord,
+  'fieldSet' | 'design' | 'pictured' | 'houseCover' | 'house3d'
+>): DocumentStands => ({
   ...{ fields, design, sun },
   house: house && { ...house, onCover: houseCover },
+  house3d: house3d && { ...house3d, shown },
 });
 
 /** The lead a proposal hangs on, by the proposal's id — what an act locks before it reads the proposal. */

@@ -186,6 +186,7 @@ export async function beginOf(
     fieldSet: copied(source.fieldSet, source.design),
     duplicatedFrom: source.id,
     houseCover: source.houseCover,
+    house3d: source.house3d,
   };
 }
 
@@ -196,6 +197,8 @@ export interface DraftStart {
   readonly duplicatedFrom: string | null;
   /** A copy keeps the pick of a cover with the picture that was picked; absent: nobody picked one yet. */
   readonly houseCover?: boolean;
+  /** A copy keeps it off where a person switched it off. */
+  readonly house3d?: boolean;
   /** What it comes to at the start; absent where no price is known yet. */
   readonly payable?: MinorUnits | null;
   /** The design it is made from, and the version of it; absent for one that is made with none. */

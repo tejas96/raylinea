@@ -18,7 +18,7 @@ import {
 } from './customer-link.repository';
 import { linkAddressOf } from './internal/link-secret';
 
-/** A link with its address — the one moment the address crosses the wire. */
+/** A link with its address: the answer of an act on that link, never of a list of links. */
 export interface LinkWithAddress {
   readonly link: CustomerLink;
   readonly url: string;

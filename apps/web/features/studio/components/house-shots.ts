@@ -4,8 +4,14 @@ import {
   type SceneLightView,
   sceneLightViewOf,
 } from '@raylinea/data/react';
-import { type HousePicture, type ShadowBox, type SunPicture, VIEW_TILT_3D } from '@raylinea/domain';
-import { MathUtils, Matrix4, type PerspectiveCamera, Vector3 } from 'three';
+import {
+  type House3dFacts,
+  type HousePicture,
+  type ShadowBox,
+  type SunPicture,
+  VIEW_TILT_3D,
+} from '@raylinea/domain';
+import { Box3, MathUtils, Matrix4, type PerspectiveCamera, Vector3 } from 'three';
 import { fieldOfView } from './camera-limits';
 import type { SceneFit } from './camera-poses';
 
@@ -219,6 +225,22 @@ export function sunAimOf<Picture extends SunPicture>(
   const frame = picture === 'sun_year' ? YEAR_FRAME : HOUR_FRAME;
   const aim: Aim = { frame, pose: ABOVE, points: cornersOf(stood) };
   return { [picture]: aim } as Record<Picture, Aim>;
+}
+
+/** The house itself, for the one who turns it: from the side its pictures are taken from; `null` with no house. */
+export function houseFactsOf(
+  stood: HouseStood,
+): Pick<House3dFacts, 'turn' | 'middle' | 'reachM'> | null {
+  if (stood.tops === undefined || stood.tops.length === 0) return null;
+  const tops = cornersOf(stood);
+  const corners = [...tops, ...tops.map(({ x, z }) => new Vector3(x, 0, z))];
+  const middle = new Box3().setFromPoints(corners).getCenter(new Vector3());
+  const { facing, side } = sideOf(stood);
+  return {
+    turn: facing + side * CORNER_TURN,
+    middle: { east: middle.x, north: -middle.z, up: middle.y },
+    reachM: Math.max(...corners.map((corner) => corner.distanceTo(middle))),
+  };
 }
 
 /** The room one way of a picture: how far each side of it reaches, per metre before the camera. */
