@@ -1,19 +1,13 @@
-import {
-  byEngineerStanding,
-  type FormatPack,
-  type LegsMade,
-  type StudioDocument,
-  tableByEngineer,
-} from '@raylinea/domain';
-import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
+import { byEngineerStanding, type FormatPack, type StudioDocument } from '@raylinea/domain';
 import {
   type BomAsk,
+  bareRowsOf,
   type PartsSaid,
   type SteelAnswered,
   steelFixingName,
+  tablesByEngineer,
 } from '@raylinea/domain/studio-kernel';
 import type { SteelOwnSaid } from './steel-own-said';
-import { bareRowsOf } from './steel-shown';
 import type { StepRead } from './step-read';
 import { steelChosen } from './use-steel-made';
 
@@ -25,25 +19,6 @@ export function partsSaidOf(
 ): PartsSaid {
   const nearSea = seaKm === null ? null : seaKm <= fixingSizes.seaWasherKm;
   return { concrete: foot.block.concrete, weld, nearSea };
-}
-
-/** The tables whose frame an engineer draws, by their place in the maker's answer, from 0. */
-export const tablesByEngineer = (
-  { made }: Pick<SteelAnswer, 'made'>,
-  marked: ReadonlySet<string>,
-): readonly number[] =>
-  made.rows.flatMap((table, at) => (tableByEngineer(table, marked) ? [at] : []));
-
-/** The legs of the steel as it is made: a table that an engineer draws, or one with no steel, has none yet. */
-export function legsMadeOf(
-  { steel, panels }: StudioDocument,
-  { answer: { made }, byEngineer, bareRows }: SteelCounted['steel'],
-): LegsMade {
-  const left = tablesByEngineer({ made }, byEngineerStanding(steel?.byEngineer, panels));
-  return {
-    legs: made.rows.reduce((sum, row, at) => sum + (left.includes(at) ? 0 : row.legs), 0),
-    tablesLeft: byEngineer + bareRows,
-  };
 }
 
 /** The steel as the BOM counts it. */
@@ -65,12 +40,12 @@ export function steelReadOf(
   if (answer === null || answer.scope !== 'all') return { kind: 'making' };
   const own: SteelAnswered = answer;
   const marked = byEngineerStanding(steel.byEngineer, document.panels);
-  const drawn = tablesByEngineer(own, marked);
+  const drawn = tablesByEngineer(own.made, marked);
   const value: SteelCounted = {
     steel: {
       ...{ answer: own, said: partsSaidOf(formats.steel, seaKm) },
       byEngineer: drawn.length,
-      bareRows: bareRowsOf(own, document, steel, drawn),
+      bareRows: bareRowsOf(own.made, document, steel, drawn),
     },
     walks: walks.map(({ count }) => count),
     screw: steelFixingName('screw', formats.steel.fixings.screw),

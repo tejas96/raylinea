@@ -7,6 +7,7 @@ import {
   type WiringFoot,
   type WiringStepState,
 } from '@raylinea/domain';
+import type { WiringLegs } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { InverterOffered } from './inverter-kind-of';
 import type { PanelGround } from './use-panel-design';
@@ -24,7 +25,6 @@ import {
   type WiringOfferRead,
 } from './use-wiring-offer';
 import { useWiringWorks, type WiringWorks } from './use-wiring-works';
-import type { WiringLegs } from './wiring-legs';
 
 /** Nobody said which meter it is: most of the sites that take an inverter of ours have 3 phases. */
 const PHASES_ELSE = 3;

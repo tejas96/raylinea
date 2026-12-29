@@ -5,6 +5,7 @@
 
 export * from './bom';
 export * from './design-paper';
+export { drawsWhole } from './drawing-known';
 export * from './drawing-marks';
 export type * from './drawing-words';
 export * from './hand-bom';

@@ -7,18 +7,25 @@ import { paperSignLines } from './paper-signs';
 /** In a cell of the frame that has nothing to say. */
 export const NOT_SAID = '–';
 
-/** The frame of the drawings of a design as it is worked on: made on `now`, and of no version. */
+/** What a set of drawings is of: made that day, of this version; `null`: of the design as it is worked on. */
+export interface DrawingsIssue {
+  readonly day: string | number;
+  readonly version: number | null;
+}
+
+/** The frame of the drawings of a design. */
 export function drawingHead(
   t: Translator['t'],
   { pack, kwp: sizeOf }: Pick<DrawingFigures, 'pack' | 'kwp'>,
-  now: number,
+  { day: made, version }: DrawingsIssue,
   { company, customer, kwp, site, madeBy, signs }: DrawingsAbout,
 ): DrawingHeadSaid {
   const dayOf = (day: string | number) => formatDate(pack, day, PAPER_LANGUAGE);
+  const issue = version === null ? NOT_SAID : `${version}`;
   return {
     ...{ company, site: site ?? NOT_SAID, drawn: madeBy ?? NOT_SAID },
     project: [customer, sizeOf(kwp)].filter(Boolean).join(', '),
-    approved: signs && paperSignLines(t, signs, { version: NOT_SAID, dayOf }),
-    ...{ date: dayOf(now), version: NOT_SAID },
+    approved: signs && paperSignLines(t, signs, { version: issue, dayOf }),
+    ...{ date: dayOf(made), version: issue },
   };
 }

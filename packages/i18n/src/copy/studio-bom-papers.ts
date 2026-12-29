@@ -5,7 +5,10 @@ import { assembled } from './assembled';
 
 type T = Translator['t'];
 
-/** The BOM leaves its window: as an Excel, or as a paper to print or send. The paper's own words are `bom-paper.ts`. */
+/**
+ * The BOM leaves its window: as an Excel, or as a paper to print or send. The drawings leave theirs with the same words:
+ * as a paper, a DXF or a PNG. The papers' own words are `bom-paper.ts` and `drawings-paper.ts`.
+ */
 
 const PLAIN = {
   excel: /*i18n*/ { id: 'Excel' },
@@ -39,7 +42,7 @@ const READER: Readonly<Record<PaperReader, { name: MessageRef; shows: MessageRef
   },
 };
 
-/** What a press asks for: the paper on the screen, its PDF, or the Excel. */
+/** What a press asks for: the paper on the screen, its PDF, the BOM's Excel, or the drawings' DXF and PNG. */
 const DOING = {
   look: {
     making: /*i18n*/ { id: 'Making the paper' },
@@ -57,6 +60,14 @@ const DOING = {
     making: /*i18n*/ { id: 'Making the Excel' },
     failed: /*i18n*/ { id: 'We could not save the Excel' },
   },
+  dxf: {
+    making: /*i18n*/ { id: 'Making the DXF' },
+    failed: /*i18n*/ { id: 'We could not save the DXF' },
+  },
+  png: {
+    making: /*i18n*/ { id: 'Making the PNG' },
+    failed: /*i18n*/ { id: 'We could not save the PNG' },
+  },
 } as const;
 
 const TROUBLE = {
@@ -70,7 +81,7 @@ const UNSAVED_RATE = /*i18n*/ {
   id: '{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}',
 };
 
-/** The words of the BOM's papers, a part of the BOM's own (`studio-bom.ts`). */
+/** The words of a paper that leaves its window, a part of the BOM's own (`studio-bom.ts`): the drawings read them too. */
 export function studioBomPapersWords(t: T) {
   const all = Object.fromEntries(
     Object.entries<MessageRef>(PLAIN).map(([key, message]) => [key, t(message)]),

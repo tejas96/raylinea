@@ -1,0 +1,5 @@
+/* DrawingsPrint — sheets of the paper's own size (`DRAWING_MM`), one to a page (`ProposalPages.css` has the cut). */
+.hg-drawings-print .hg-drawing {
+  inline-size: 420mm;
+  block-size: 297mm;
+}

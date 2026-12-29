@@ -1,5 +1,7 @@
 import type { SupplyRules } from '../format/wiring-facts';
+import type { StudioWiring } from './wiring';
 import type { BoxFacts } from './wiring-lengths';
+import { onMeter } from './wiring-phases';
 
 /**
  * Whether an inverter may join the site's supply: its phases, its volts, and how big a
@@ -49,3 +51,11 @@ export const phasesOrGuess = (
   kw: number,
   { onePhaseBoxesUnderKw }: SupplyRules,
 ): 1 | 3 => phases ?? (onePhaseBoxesUnderKw !== null && kw < onePhaseBoxesUnderKw ? 1 : 3);
+
+/** A wiring as the meter of a site of `kw` makes it, else as the likely one does. */
+export const onLikelyMeter = (
+  wiring: StudioWiring,
+  phases: 1 | 3 | null,
+  kw: number,
+  supply: SupplyRules,
+): StudioWiring => onMeter(wiring, phasesOrGuess(phases, kw, supply));

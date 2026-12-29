@@ -7,8 +7,7 @@ import {
   STEEL_CLASH_SAID,
   type StudioDocument,
 } from '@raylinea/domain';
-import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
-import { legsOf } from './steel-legs-of';
+import { legsOf, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { rowNameOf } from './steel-number-of';
 import type {
   FeetThingNamed,

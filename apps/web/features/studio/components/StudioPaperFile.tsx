@@ -1,8 +1,8 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { PaperAsk, PaperOut } from '@raylinea/data/react';
+import type { PaperOut, PaperUse } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, ShellGlyph } from '@raylinea/ui';
+import { Button, type ButtonProps, ShellGlyph } from '@raylinea/ui';
 import { useEffect, useRef, useState } from 'react';
 import { sharesFiles } from '../../../lib/share-file';
 import { inPhoneWebView } from '../../../lib/web-view-host';
@@ -10,7 +10,7 @@ import { useFilesLeave } from '../hooks/use-phone-files';
 import { Working } from './StudioSteelTile';
 
 /** Where the last press stands. Empty it still stands there: a screen reader says what comes into a place it knows. */
-export function PaperSaid<Ask extends Pick<PaperAsk, 'use'>>({
+export function PaperSaid<Ask extends { readonly use: PaperUse }>({
   out,
   rest = null,
   words,
@@ -64,6 +64,20 @@ export function PaperSaid<Ask extends Pick<PaperAsk, 'use'>>({
   );
 }
 
+/** How the buttons of a paper stand while a press for it is out: the pressed one works, and no other takes one. */
+export function paperActOf(
+  out: PaperOut<{ readonly use: PaperUse }>,
+  off: TranslatedText | null,
+): (use: PaperUse) => Pick<ButtonProps, 'size' | 'loading' | 'disabled' | 'disabledReason'> {
+  const going = out.kind === 'making' ? out.ask.use : null;
+  return (use) => ({
+    size: 'md',
+    loading: going === use,
+    disabled: off !== null || (going !== null && going !== use),
+    disabledReason: off ?? undefined,
+  });
+}
+
 /** *Save PDF* and *Send* of a paper. */
 export function PaperFileActs({
   out,
@@ -72,7 +86,7 @@ export function PaperFileActs({
   onTake,
 }: {
   /** Where the last press for this paper stands: a press while one is out does nothing. */
-  out: PaperOut<Pick<PaperAsk, 'use'>>;
+  out: PaperOut<{ readonly use: PaperUse }>;
   /** Why its file cannot be asked for now; `null`: it can. */
   off?: TranslatedText | null;
   words: StudioCanvasWords;
@@ -81,14 +95,8 @@ export function PaperFileActs({
   const leaves = useFilesLeave();
   const said = words.bom.papers;
   if (!leaves) return <p>{said.onComputer}</p>;
-  const going = out.kind === 'making' ? out.ask.use : null;
-  const actOf = (use: 'save' | 'send') => ({
-    size: 'md' as const,
-    loading: going === use,
-    disabled: off !== null || (going !== null && going !== use),
-    disabledReason: off ?? undefined,
-    onClick: () => onTake(use),
-  });
+  const stands = paperActOf(out, off);
+  const actOf = (use: 'save' | 'send') => ({ ...stands(use), onClick: () => onTake(use) });
   const sends = inPhoneWebView() || sharesFiles('application/pdf');
   return (
     <>

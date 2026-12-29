@@ -10,7 +10,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawnSheet } from '@raylinea/domain';
 
 export interface DesignDrawingProps {
-  /** As the domain's `drawingsOf` made it: its words are in the papers' one language. */
+  /** As the domain's `drawingsFramed` made it: its words are in the papers' one language. */
   readonly sheet: DrawnSheet;
   /** What a screen reader calls it; `null` where its name stands beside it. */
   readonly label: TranslatedText | null;

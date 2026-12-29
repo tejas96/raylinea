@@ -1,7 +1,15 @@
 import { type ScreenPoint, tentSideOf } from '@raylinea/domain';
-import { barCodeOf, dot3, flat3, minus3, pointOf, type V3 } from '@raylinea/domain/studio-kernel';
+import {
+  barCodeOf,
+  dot3,
+  flat3,
+  legsOf,
+  type MarkedLeg,
+  minus3,
+  pointOf,
+  type V3,
+} from '@raylinea/domain/studio-kernel';
 import type { SteelPartsDrawn } from './steel-drawn';
-import { legsOf, type MarkedLeg } from './steel-legs-of';
 import type { SteelBay } from './steel-rows-moves-view';
 import type { SteelScreenOf } from './studio-pointing';
 

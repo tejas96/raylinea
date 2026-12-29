@@ -1,17 +1,27 @@
 'use client';
 import type { DesignDetail, DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
-import { type FormatPack, type RoofFacts, type StudioDocument, siteLineOf } from '@raylinea/domain';
-import { type DrawingAsk, drawingsOf } from '@raylinea/domain/studio-kernel';
+import {
+  type FormatPack,
+  type RoofFacts,
+  type StudioDocument,
+  siteLineOf,
+  weatherTold,
+} from '@raylinea/domain';
+import {
+  type DrawingAsk,
+  drawingAskOf,
+  drawingPagesOf,
+  drawingsFramed,
+  legsMadeOf,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
 import { yearComingOf } from './design-size-of';
-import { drawingPlaceOf } from './drawing-place-of';
 import type { DrawingsScreen, DrawingsShown } from './drawings-view';
 import type { ResultReads } from './result-notes-of';
 import type { DesignSize } from './result-screen-view';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
-import { legsMadeOf } from './steel-read-of';
 import { useCompanyOnPaper } from './use-company-on-paper';
 import type { DesignYearRead } from './use-design-year';
 import type { ResultWindow, ResultWindowAt } from './use-result-window';
@@ -74,10 +84,12 @@ export function useDrawings(input: DrawingsInput): {
   const { company, logoUrl, ...companyRead } = useCompanyOnPaper(isOpen);
   const weather = useSiteWeather(input.designId, isOpen, opened?.site ?? null);
   const said = weather.read.kind === 'ready' ? weather.read.value : null;
-  const { steel, panels, drawings } = formats;
-  const place = useSameData(
-    drawingPlaceOf(said, document?.steel?.land, steel.fixingSizes.seaWasherKm),
-  );
+  const told = useSameData({
+    wind: weatherTold(said, 'code_wind'),
+    quake: weatherTold(said, 'quake_zone'),
+    heat: weatherTold(said, 'heat'),
+    sea: weatherTold(said, 'sea_km'),
+  });
   const yearKwh = yearTold(size);
   const { signed, unread: signsUnread } = input.approval;
   const installer = company?.name ?? null;
@@ -85,37 +97,22 @@ export function useDrawings(input: DrawingsInput): {
     const waits = structure.kind === 'making' || wiring.kind === 'making';
     if (!isOpen || document === null || opened === null || waits) return null;
     const { design, subject } = opened;
-    return {
-      ...{ document, facts, panels, yearKwh, place, standards: drawings.standards },
-      latitude: opened.site.pin?.latitude ?? 0,
-      wayInM: steel.walkway.rule?.wayIn?.widthM ?? null,
+    return drawingAskOf({
+      ...{ document, facts, formats, weather: told, yearKwh, installer },
       mount: mountOf(design.mount),
-      project: subject.customerName,
       site: siteOf(opened.site),
+      customer: subject.customerName,
+      designer: design.createdBy?.name ?? null,
       wired: wiring.kind === 'made' ? wiring.value.wired : null,
-      legs: structure.kind === 'made' ? legsMadeOf(document, structure.value.steel) : null,
-      people: {
-        customer: subject.customerName,
-        designer: design.createdBy?.name ?? null,
-        installer,
-      },
-    };
-  }, [
-    isOpen,
-    document,
-    facts,
-    panels,
-    yearKwh,
-    place,
-    drawings,
-    opened,
-    steel,
-    structure,
-    wiring,
-    installer,
-  ]);
+      legs:
+        structure.kind === 'made' && document.steel !== undefined
+          ? legsMadeOf(structure.value.steel.answer.made, document, document.steel)
+          : null,
+    });
+  }, [isOpen, document, facts, formats, yearKwh, told, opened, structure, wiring, installer]);
   const draw = useMemo(
-    (): DrawingsShown['draw'] => ask && ((head, words) => drawingsOf(ask, head, words)),
+    (): DrawingsShown['draw'] =>
+      ask && ((head, words) => drawingsFramed(drawingPagesOf(ask, words), head, words)),
     [ask],
   );
   const coming =

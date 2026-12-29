@@ -1,6 +1,6 @@
 import type { PaperFile } from '@raylinea/contracts';
 import { documentBytesAt } from '@raylinea/data';
-import type { PaperAsk, PaperTaker } from '@raylinea/data/react';
+import type { PaperTaker, PaperUse } from '@raylinea/data/react';
 import { saveFile } from '../../../lib/save-file';
 import { shareFile } from '../../../lib/share-file';
 import { fileToPhone, inPhoneWebView } from '../../../lib/web-view-host';
@@ -15,7 +15,7 @@ async function sendHere({ url, name, type }: PaperFile, signal: AbortSignal) {
 }
 
 /** The device's part of a paper's file: it is saved, or sent on. */
-export const paperTaker = (use: PaperAsk['use']): PaperTaker => ({
+export const paperTaker = (use: PaperUse): PaperTaker => ({
   take: async (file, signal, refused) => {
     if (inPhoneWebView()) {
       await fileToPhone(use === 'send' ? 'send-file' : 'save-file', file, signal);

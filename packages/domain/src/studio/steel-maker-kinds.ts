@@ -159,7 +159,7 @@ export const OPENING_BARS: ReadonlySet<number> = new Set(
 export const SPOT_HALF_M = 0.05;
 
 /** A part's lists as its place is read off them: the answer's own, or as a screen holds them. */
-interface PlaceLists {
+export interface PlaceLists {
   readonly row: ArrayLike<number>;
   readonly line: ArrayLike<number>;
   readonly end: ArrayLike<number>;

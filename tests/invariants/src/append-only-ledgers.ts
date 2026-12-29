@@ -71,8 +71,10 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
     'the pictures of the house, taken of one version of its design: a proposal that was sent names them',
   design_version_sun:
     'the sun on the panels of one version of a design, worked out with its pictures: a sent proposal prints it',
+  design_version_drawings:
+    'the sheets of one version of a design as they were drawn: a paper that was sent names them',
   design_paper:
-    'one paper of a design as it was made and sent, its files read from it; what changed is a new ' +
-    'paper, never an edit',
+    'one paper of a design as it was made and sent, its files read from it and from the sheets it names; what ' +
+    'changed is a new paper, never an edit',
   callback_request: 'a call the customer asked for — their timestamped consent to be called',
 };

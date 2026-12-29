@@ -4,9 +4,12 @@ import type {
   creditNoteDocumentWorkflow,
   DesignPaperActivities,
   DesignPaperStepResult,
+  DesignSheetActivities,
+  DesignSheetStepResult,
   DOCUMENT_RENDER_QUEUE,
   DocumentRenderActivities,
   designPaperWorkflow,
+  designSheetWorkflow,
   HandoverPackActivities,
   HandoverPackStepResult,
   handoverPackWorkflow,
@@ -53,7 +56,7 @@ const { renderPdf } = proxyActivities<DocumentRenderActivities>({
   retry: { initialInterval: '10 seconds', maximumInterval: '10 minutes' },
 });
 
-const { renderPagePdf } = proxyActivities<DocumentRenderActivities>({
+const { renderPagePdf, renderPagePng } = proxyActivities<DocumentRenderActivities>({
   taskQueue: RENDER_QUEUE,
   // The page waits up to 45 seconds to load and 45 more to draw, then prints and PUTs.
   startToCloseTimeout: '2 minutes',
@@ -152,10 +155,12 @@ export async function proposalDocument(
   }
 }
 
-const { designPaperPage, keepDesignPaper } = proxyActivities<DesignPaperActivities>({
+const { designPaperPage, keepDesignPaper, designSheetPage, keepDesignSheet } = proxyActivities<
+  DesignPaperActivities & DesignSheetActivities
+>({
   // One read or one store check; a step still running after this is stuck.
   startToCloseTimeout: '1 minute',
-  // As a proposal's: the paper is kept, so an outage only delays its PDF.
+  // As a proposal's: the paper is kept, so an outage only delays its file.
   retry: { initialInterval: '5 seconds', maximumInterval: '5 minutes' },
 });
 
@@ -172,4 +177,16 @@ export async function designPaper(
   if (page.kind === 'kept') return { fileId: page.fileId };
   const printed = await renderPagePdf({ url: page.url, origins: page.origins, put: page.put });
   return keepDesignPaper({ ...paper, ...printed });
+}
+
+/** The picture of one sheet of a design's drawings, from the same page and in the same way. */
+export async function designSheet(
+  input: WorkflowInput<typeof designSheetWorkflow>,
+): Promise<DesignSheetStepResult> {
+  const { tenantId, paperId, sheet } = input;
+  const page = await designSheetPage({ tenantId, paperId, sheet });
+  if (page === null) return { fileId: null };
+  if (page.kind === 'kept') return { fileId: page.fileId };
+  const printed = await renderPagePng({ url: page.url, origins: page.origins, put: page.put });
+  return keepDesignSheet({ tenantId, paperId, sheet, ...printed });
 }

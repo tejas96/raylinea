@@ -68,7 +68,8 @@ export const SUBJECT_KINDS = [
   'bom_item',
   /** The losses of a year that a company gives every new design. */
   'energy_start',
-  /** One paper of a design — what its PDF's file row is stored against, and its Excel's by the next kind. */
+  /** One paper of a design — what the rows of its files are stored against: its PDF, and of drawings the CAD file and each
+   *  sheet's picture. Its Excel's is by the next kind. */
   'design_paper',
   'design_paper_excel',
 ] as const;

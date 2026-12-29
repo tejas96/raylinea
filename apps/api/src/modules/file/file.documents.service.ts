@@ -20,7 +20,7 @@ export interface DocumentOf {
   readonly tenantId: string;
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
-  /** Which copy, where a record's copies differ by who holds them: each is made and kept apart. */
+  /** Which of the record's files, where it has more than one: by who holds it, or by what it is. Each is made and kept apart. */
   readonly copy?: string | null;
 }
 
@@ -33,19 +33,16 @@ export interface DocumentPut extends DocumentOf {
 }
 
 /** What the platform made, and the record it belongs to. */
-export interface DocumentMade {
-  readonly tenantId: string;
-  readonly subjectKind: SubjectKind;
-  readonly subjectRef: string;
+export interface DocumentMade extends DocumentOf {
   readonly contentType: FileContentType;
   readonly bytes: Uint8Array;
   readonly now: number;
 }
 
 /**
- * Documents the platform makes itself — an invoice's PDF — kept in the one files table
- * like any upload, with no uploader. For a workflow step only: the user file flow matches the
- * uploader, so it never serves one, and the storage meter counts none.
+ * Documents the platform makes itself — an invoice's PDF, a design's CAD file — kept in the one files table
+ * like any upload, with no uploader. The user file flow matches the uploader, so it never serves one, and the
+ * storage meter counts none.
  */
 @Injectable()
 export class FileDocumentService {
@@ -73,21 +70,20 @@ export class FileDocumentService {
    * is retried.
    */
   async keep(made: DocumentMade): Promise<string> {
-    const kept = await this.kept(made.tenantId, made.subjectKind, made.subjectRef);
+    const { tenantId, subjectKind, subjectRef, copy = null } = made;
+    const kept = await this.kept(tenantId, subjectKind, subjectRef, copy);
     if (kept !== null) return kept;
     const checksumSha256 = createHash('sha256').update(made.bytes).digest('base64');
     await this.store.put({
-      key: documentKeyOf(made.tenantId, made.subjectKind, made.subjectRef, null),
+      key: documentKeyOf(tenantId, subjectKind, subjectRef, copy),
       bytes: made.bytes,
       contentType: made.contentType,
       checksumSha256,
     });
     return this.files.keepDocument(
-      made.tenantId,
+      tenantId,
       {
-        subjectKind: made.subjectKind,
-        subjectRef: made.subjectRef,
-        copy: null,
+        ...{ subjectKind, subjectRef, copy },
         provider: this.store.provider,
         contentType: made.contentType,
         byteSize: made.bytes.length,
@@ -112,14 +108,18 @@ export class FileDocumentService {
 
   /**
    * What the renderer needs to print a record on the web app's own print page: the page behind a
-   * short-lived grant, the origins it may load from, and where its PDF is PUT. The store is one of those
+   * short-lived grant, the origins it may load from, and where its file is PUT. The store is one of those
    * origins, as the company's logo lies there; a signed address says where it stands, whichever way it is
    * set up.
    */
-  async pageToPrint(kind: PrintKind, of: DocumentOf): Promise<PageToPrint> {
+  async pageToPrint(
+    kind: PrintKind,
+    of: DocumentOf,
+    contentType: FileContentType,
+  ): Promise<PageToPrint> {
     const { subjectRef, copy = null } = of;
     const grant = mintPrintGrant(ENV.AUTH_TOKEN_SECRET, kind, subjectRef, copy, Date.now());
-    const put = await this.putAddress(of, 'application/pdf');
+    const put = await this.putAddress(of, contentType);
     return {
       url: `${ENV.WEB_ORIGIN}/print/${kind}/${subjectRef}?grant=${encodeURIComponent(grant)}`,
       origins: [ENV.WEB_ORIGIN, ENV.API_PUBLIC_ORIGIN, new URL(put.url).origin],

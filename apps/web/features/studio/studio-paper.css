@@ -93,17 +93,17 @@
     max(var(--sp-4), env(safe-area-inset-bottom), var(--hg-phone-inset-bottom, 0px));
 }
 
-.hg-paper-acts > p,
-.hg-studio .hg-paper-acts > p .hg-button {
+:is(.hg-paper-acts > p, .hg-drawing-acts > .hg-paper-said),
+.hg-studio :is(.hg-paper-acts > p, .hg-drawing-acts > .hg-paper-said) .hg-button {
   color: var(--scene-mark);
 }
 
-.hg-paper-acts > p:not(:empty) {
+:is(.hg-paper-acts > p, .hg-drawing-acts > .hg-paper-said):not(:empty) {
   flex-basis: 100%;
   justify-content: center;
 }
 
-.hg-paper-acts > p {
+:is(.hg-paper-acts > p, .hg-drawing-acts > .hg-paper-said) {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
@@ -111,9 +111,10 @@
   font-size: var(--fs-body-sm);
 }
 
-/* Where a press stands: empty it takes no room, and a screen reader still knows its place. */
+/* Where a press stands: empty it takes no room, shows no ring, and a screen reader still knows its place. */
 .hg-paper-said:empty {
   position: absolute;
+  outline: none;
 }
 
 @media (width < 968px) {

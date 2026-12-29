@@ -18,7 +18,6 @@ import {
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { bomLineCostSchema, bomQuantitySchema, bomSumSchema, boughtThingSchema } from './bom-rates';
 import { designParamsSchema } from './design';
-import { signerSchema } from './design-sign';
 import { designCountSchema } from './design-version';
 import {
   paperFileAnswers,
@@ -28,6 +27,7 @@ import {
   paperParamsSchema,
   paperPrintAsk,
   paperShownShape,
+  paperSignsSchema,
   paperText,
 } from './paper';
 import { siteSeenSchema } from './site';
@@ -119,13 +119,6 @@ const rowMoneySchema = z.object({
   cost: bomLineCostSchema,
 });
 
-/** A sign as a paper says it: whose, and of which version; `counts` `false`: what was signed is not what this paper is of. */
-const paperSignSchema = signerSchema.omit({ outside: true }).extend({
-  version: z.number().int().positive(),
-  counts: z.boolean(),
-});
-export type PaperSign = z.infer<typeof paperSignSchema>;
-
 /**
  * A paper as it is kept. Every read of one goes through this shape, so a field added later is optional, a new
  * reader is still read, and no limit is lowered later.
@@ -135,10 +128,8 @@ export const bomPaperContentSchema = sharedSchema.extend({
   ...paperHeadShape,
   /** A paper of before versions has none. */
   issue: paperIssueSchema.optional(),
-  /** The two signs as they stood that moment, `null`: not signed; a paper of before signs has neither. */
-  signs: z
-    .object({ steel: paperSignSchema.nullable(), electric: paperSignSchema.nullable() })
-    .optional(),
+  /** A paper of before signs has neither. */
+  signs: paperSignsSchema.optional(),
   groups: z.array(
     z.object({
       name: paperText,

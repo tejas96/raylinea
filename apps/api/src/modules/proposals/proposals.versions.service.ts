@@ -147,7 +147,11 @@ export class ProposalsVersionsService {
     const kept = await this.documents.kept(tenantId, 'proposal_version', versionId, tokenId);
     if (kept !== null) return { kind: 'kept', fileId: kept };
     if (!(await this.versionRows.exists(tenantId, versionId))) return null;
-    const page = await this.documents.pageToPrint('proposal', pdfOfVersion(copy));
+    const page = await this.documents.pageToPrint(
+      'proposal',
+      pdfOfVersion(copy),
+      'application/pdf',
+    );
     return { kind: 'page', ...page };
   }
 

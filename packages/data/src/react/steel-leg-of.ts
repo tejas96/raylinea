@@ -10,10 +10,13 @@ import {
   barCodeOf,
   dot3,
   flat3,
+  frontOf,
   KEEP_IN_M,
   legEndCode,
   legEndOf,
+  legsOf,
   length3,
+  type MarkedLeg,
   minus3,
   plus3,
   pointOf,
@@ -23,7 +26,6 @@ import {
   unit3,
   type V3,
 } from '@raylinea/domain/studio-kernel';
-import { frontOf, legsOf, type MarkedLeg } from './steel-legs-of';
 import type { SteelLegPull } from './steel-legs-view';
 import { steelPartAt } from './steel-pick';
 

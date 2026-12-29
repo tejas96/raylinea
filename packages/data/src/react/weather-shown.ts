@@ -6,6 +6,7 @@ import {
   rainLitresOf,
   steelInSunC,
   WIND_AGREE_LEAST,
+  weatherTold,
   windNearOf,
   windSecondOf,
   windTopOf,
@@ -27,28 +28,16 @@ import type {
  * A fact still being asked stands as coming, so its place waits in grey and fills as it arrives.
  */
 
-/** The code's facts come from the market's pack at once: their `null` is never one still coming. */
-const FROM_THE_PACK: ReadonlySet<WeatherFactKey> = new Set([
-  'code_wind',
-  'quake_zone',
-  'rain_hour',
-]);
-
 const COMING = { kind: 'coming', value: null, said: null } as const;
 
 function readOf<K extends WeatherFactKey>(wire: SiteWeatherWire | null, key: K): WeatherRead<K> {
-  if (wire === null) return COMING;
-  // A key this release does not know is never looked for: it is passed over.
-  const fact = wire.facts.find(
-    (each): each is Extract<WeatherFact, { readonly key: K }> => each.key === key,
-  );
-  if (fact === undefined)
-    return wire.asking ? COMING : { kind: 'unknown', value: null, said: null };
-  const said = { source: fact.source, at: fact.at, oneSource: fact.oneSource };
-  if (fact.value === null) {
-    return wire.asking && !FROM_THE_PACK.has(key) ? COMING : { kind: 'unknown', value: null, said };
-  }
-  return { kind: 'known', value: fact.value as WeatherValue<K>, said };
+  const value = weatherTold<WeatherFact, K>(wire, key);
+  if (wire === null || value === 'unread') return COMING;
+  const fact = wire.facts.find((each) => each.key === key);
+  const said = fact ? { source: fact.source, at: fact.at, oneSource: fact.oneSource } : null;
+  return value === null || said === null
+    ? { kind: 'unknown', value: null, said }
+    : { kind: 'known', value: value as WeatherValue<K>, said };
 }
 
 /** Every fact of the answer by its key; each coming while the answer is not in. */

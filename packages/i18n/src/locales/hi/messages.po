@@ -1640,7 +1640,7 @@ msgid "{count, plural, one {# rate needs the newer app to show. It stays as it i
 msgstr "{count, plural, one {# दर दिखाने के लिए नया ऐप चाहिए। यह जैसी है वैसी रहती है।} other {# दरें दिखाने के लिए नया ऐप चाहिए। ये जैसी हैं वैसी रहती हैं।}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:69
+#: src/copy/studio-bom-papers.ts:80
 msgid "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 msgstr "{count, plural, one {# दर सेव नहीं हुई। काग़ज़ पर सेव की हुई दर है} other {# दरें सेव नहीं हुईं। काग़ज़ पर सेव की हुई दरें हैं}}"
 
@@ -14501,7 +14501,7 @@ msgid "Counts nearby buildings and trees · see them in LiDAR"
 msgstr "आस-पास की इमारतें और पेड़ भी गिने गए · LiDAR में देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:15
+#: src/copy/studio-bom-papers.ts:18
 msgid "Counts only"
 msgstr "सिर्फ़ गिनती"
 
@@ -14677,7 +14677,7 @@ msgstr "क्रेडिट नोट नंबर"
 #. js-lingui-explicit-id
 #: src/copy/installer-job.ts:34
 #: src/copy/project-detail.ts:63
-#: src/copy/studio-bom-papers.ts:37
+#: src/copy/studio-bom-papers.ts:40
 msgid "Crew"
 msgstr "इंस्टॉलेशन टीम"
 
@@ -16117,6 +16117,11 @@ msgid "Dust"
 msgstr "धूल"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:20
+msgid "DXF"
+msgstr "DXF"
+
+#. js-lingui-explicit-id
 #: src/copy/pricing.ts:48
 msgid "DXF, SVG and PDF export"
 msgstr "DXF, SVG और PDF एक्सपोर्ट"
@@ -16204,12 +16209,12 @@ msgid "Each panel needs a shut-off part here"
 msgstr "यहाँ हर पैनल को बंद करने वाला पुर्ज़ा चाहिए"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:18
+#: src/copy/studio-bom-papers.ts:21
 msgid "Each paper says “Not signed”"
 msgstr "हर काग़ज़ पर “Not signed” लिखा है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:19
+#: src/copy/studio-bom-papers.ts:22
 msgid "Each paper says who signed, and for which version"
 msgstr "हर काग़ज़ पर लिखा है कि किसने और किस वर्शन के लिए साइन किया"
 
@@ -17094,7 +17099,7 @@ msgid "Everything, including team and roles, the agent, billing and company sett
 msgstr "सब कुछ, टीम और भूमिकाएँ, एजेंट, बिलिंग और कंपनी सेटिंग्स समेत"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:11
+#: src/copy/studio-bom-papers.ts:14
 msgid "Excel"
 msgstr "Excel"
 
@@ -20884,17 +20889,17 @@ msgid "It sets how panels are fixed, and the first shape, slope and parapet."
 msgstr "इससे तय होता है कि पैनल कैसे लगेंगे, और पहला आकार, ढलान और मुंडेर।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:38
+#: src/copy/studio-bom-papers.ts:41
 msgid "It shows “87 + 30 extra”, and what is not on the drawings"
 msgstr "इसमें “87 + 30 extra” और जो ड्रॉइंग में नहीं है, वह दिखता है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:30
+#: src/copy/studio-bom-papers.ts:33
 msgid "It shows all that the list has"
 msgstr "इसमें सूची का सब कुछ दिखता है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:34
+#: src/copy/studio-bom-papers.ts:37
 msgid "It shows what to order, without your notes"
 msgstr "इसमें ऑर्डर का सामान दिखता है, आपके नोट नहीं"
 
@@ -20929,7 +20934,7 @@ msgid "It takes less than {most}. You have {kw}"
 msgstr "यह {most} से कम लेता है। आपके पास {kw} है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:65
+#: src/copy/studio-bom-papers.ts:76
 msgid "It takes longer"
 msgstr "इसमें ज़्यादा समय लग रहा है"
 
@@ -23547,7 +23552,12 @@ msgid "Making the drawings"
 msgstr "ड्रॉइंग बन रही हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:57
+#: src/copy/studio-bom-papers.ts:64
+msgid "Making the DXF"
+msgstr "DXF बन रहा है"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:60
 msgid "Making the Excel"
 msgstr "Excel बन रहा है"
 
@@ -23557,13 +23567,13 @@ msgid "Making the pack…"
 msgstr "पैक बन रहा है…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:45
+#: src/copy/studio-bom-papers.ts:48
 msgid "Making the paper"
 msgstr "काग़ज़ बन रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:49
-#: src/copy/studio-bom-papers.ts:53
+#: src/copy/studio-bom-papers.ts:52
+#: src/copy/studio-bom-papers.ts:56
 msgid "Making the PDF"
 msgstr "PDF बन रहा है"
 
@@ -23576,6 +23586,11 @@ msgstr "PDF बन रहा है…"
 #: src/copy/studio-proposal.ts:21
 msgid "Making the pictures of the house"
 msgstr "घर की तस्वीरें बन रही हैं"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:68
+msgid "Making the PNG"
+msgstr "PNG बन रहा है"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:104
@@ -28543,7 +28558,7 @@ msgid "Offer them"
 msgstr "इन्हें सुझाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:29
+#: src/copy/studio-bom-papers.ts:32
 msgid "Office"
 msgstr "ऑफ़िस"
 
@@ -29007,6 +29022,11 @@ msgid "One under each panel. Your strings stay"
 msgstr "हर पैनल के नीचे एक। आपकी स्ट्रिंग रहती हैं"
 
 #. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:9
+msgid "One unit is one metre. North is up."
+msgstr "एक यूनिट एक मीटर है। उत्तर ऊपर है।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks.ts:119
 msgid "One walkway stays on one roof. Tap on the roof of the first point."
 msgstr "एक वॉकवे एक ही छत पर रहता है। पहले बिंदु वाली छत पर टैप करें।"
@@ -29244,7 +29264,7 @@ msgid "Open My Day"
 msgstr "‘मेरा दिन’ खोलें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:23
+#: src/copy/studio-bom-papers.ts:26
 msgid "Open on a computer to save it"
 msgstr "सेव करने के लिए कंप्यूटर पर खोलें"
 
@@ -30089,7 +30109,7 @@ msgid "Panels, inverter and structure are ordered for your site."
 msgstr "आपकी साइट के लिए पैनल, इन्वर्टर और स्ट्रक्चर ऑर्डर किए जाते हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:14
+#: src/copy/studio-bom-papers.ts:17
 msgid "Paper size"
 msgstr "काग़ज़ का आकार"
 
@@ -31386,6 +31406,11 @@ msgid "Pmax temp. coefficient"
 msgstr "Pmax तापमान गुणांक"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:21
+msgid "PNG"
+msgstr "PNG"
+
+#. js-lingui-explicit-id
 #: src/copy/company-logo.ts:23
 msgid "PNG or JPG, up to {maxMegabytes} MB, at least {minWidth} px wide"
 msgstr "PNG या JPG, अधिकतम {maxMegabytes} MB, कम से कम {minWidth} px चौड़ा"
@@ -31692,7 +31717,7 @@ msgid "Print bank details on this proposal"
 msgstr "इस प्रस्ताव पर बैंक विवरण छापें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:12
+#: src/copy/studio-bom-papers.ts:15
 msgid "Print or send"
 msgstr "प्रिंट करें या भेजें"
 
@@ -34286,7 +34311,7 @@ msgid "Save manager"
 msgstr "मैनेजर सहेजें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:20
+#: src/copy/studio-bom-papers.ts:23
 msgid "Save PDF"
 msgstr "PDF सेव करें"
 
@@ -34821,7 +34846,7 @@ msgid "See the page"
 msgstr "पेज देखें"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:17
+#: src/copy/studio-bom-papers.ts:20
 msgid "See the paper"
 msgstr "काग़ज़ देखें"
 
@@ -34969,7 +34994,7 @@ msgid "Selling and delivery are paused"
 msgstr "बिक्री और डिलीवरी रुकी है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:21
+#: src/copy/studio-bom-papers.ts:24
 msgid "Send"
 msgstr "भेजें"
 
@@ -37649,7 +37674,7 @@ msgstr "सूर्यास्त {time}"
 #: src/copy/bom-paper.ts:45
 #: src/copy/invoice-document.ts:22
 #: src/copy/studio-bom-money.ts:56
-#: src/copy/studio-bom-papers.ts:33
+#: src/copy/studio-bom-papers.ts:36
 msgid "Supplier"
 msgstr "आपूर्तिकर्ता"
 
@@ -39470,7 +39495,7 @@ msgid "The design has it again"
 msgstr "डिज़ाइन में यह फिर से है"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:63
+#: src/copy/studio-bom-papers.ts:74
 msgid "The design has just changed"
 msgstr "डिज़ाइन अभी-अभी बदला है"
 
@@ -39480,7 +39505,7 @@ msgid "The design is not on the roof yet. Line it up once for this house."
 msgstr "डिज़ाइन अभी छत पर नहीं बैठा है। इस घर के लिए इसे एक बार मिलाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:64
+#: src/copy/studio-bom-papers.ts:75
 msgid "The design is not saved yet"
 msgstr "डिज़ाइन अभी सेव नहीं हुआ"
 
@@ -40090,7 +40115,7 @@ msgid "The list for new designs is not saved."
 msgstr "नए डिज़ाइनों की सूची सेव नहीं हुई।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:24
+#: src/copy/studio-bom-papers.ts:27
 msgid "The list has nothing for this paper"
 msgstr "सूची में इस काग़ज़ के लिए कुछ नहीं है"
 
@@ -40462,7 +40487,7 @@ msgid "The PDF did not open. Try again."
 msgstr "PDF नहीं खुला। फिर से कोशिश करें।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:22
+#: src/copy/studio-bom-papers.ts:25
 msgid "The PDF is ready. Press Send."
 msgstr "PDF तैयार है। “भेजें” दबाएँ।"
 
@@ -42523,7 +42548,7 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "इसके लिए {needs} फ़्रेम चाहिए। एक डिज़ाइन में ज़्यादा से ज़्यादा {most} फ़्रेम रहते हैं: जो छत आपने बदली है, उसे वापस “जैसा अभी है” पर रखें।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:66
+#: src/copy/studio-bom-papers.ts:77
 msgid "This needs the internet"
 msgstr "इसके लिए इंटरनेट चाहिए"
 
@@ -45587,7 +45612,7 @@ msgid "We could not get the kWh of this design. Try that again first."
 msgstr "इस डिज़ाइन के kWh नहीं मिल पाए। पहले उसे फिर से आज़माएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:46
+#: src/copy/studio-bom-papers.ts:49
 msgid "We could not make the paper"
 msgstr "काग़ज़ नहीं बन पाया"
 
@@ -45633,14 +45658,24 @@ msgid "We could not read your catalog"
 msgstr "आपका कैटलॉग नहीं पढ़ पाए"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:58
+#: src/copy/studio-bom-papers.ts:65
+msgid "We could not save the DXF"
+msgstr "DXF सेव नहीं हो पाया"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:61
 msgid "We could not save the Excel"
 msgstr "Excel सेव नहीं हो पाया"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:50
+#: src/copy/studio-bom-papers.ts:53
 msgid "We could not save the PDF"
 msgstr "PDF सेव नहीं हो पाया"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:69
+msgid "We could not save the PNG"
+msgstr "PNG सेव नहीं हो पाया"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:38
@@ -45653,7 +45688,7 @@ msgid "We could not send the code"
 msgstr "हम कोड नहीं भेज सके"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:54
+#: src/copy/studio-bom-papers.ts:57
 msgid "We could not send the PDF"
 msgstr "PDF नहीं भेजा जा सका"
 
@@ -46755,7 +46790,7 @@ msgstr "यह किसके लिए है?"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:37
-#: src/copy/studio-bom-papers.ts:13
+#: src/copy/studio-bom-papers.ts:16
 msgid "Who it is for"
 msgstr "किसके लिए"
 
@@ -47024,7 +47059,7 @@ msgid "With no losses"
 msgstr "बिना नुकसान के"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:16
+#: src/copy/studio-bom-papers.ts:19
 msgid "With rates"
 msgstr "दरों के साथ"
 

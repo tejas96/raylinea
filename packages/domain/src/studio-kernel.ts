@@ -12,7 +12,8 @@
  * the studio's Web Worker alone.
  *
  * The Structure step's steel maker lives here too: from the rows to every bar, foot and
- * bolt, the cut plan, the weight on each foot and the checker — run by the studio's Web Worker. So do
+ * bolt, the cut plan, the weight on each foot and the checker — run by the studio's Web Worker, and by the server for
+ * the drawings. So do
  * the walkways it offers and the panels each brings in reach (`walkOffersOf`); the page counts those in
  * reach again as each is ticked (`walksReachOf`). The lanes a walkway keeps to are on the index, where
  * one drawn by hand snaps to them.
@@ -24,7 +25,8 @@
  * And the count of the BOM (`bomOf`), which reads what those makers worked out, with what a person changes of it
  * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`):
  * the shapes of all are on the index. And what a proposal takes of the design (`proposedOf`), with its shapes. And
- * the drawings (`drawingsOf`), whose marks and words are on the index too.
+ * the drawings (`drawingPagesOf`), their CAD file, and the steps a server works out for them (`stepsWorkedOf`); the
+ * marks and the words of a drawing are on the index too.
  *
  * Belongs here: the studio's pure maths that the index may not carry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.

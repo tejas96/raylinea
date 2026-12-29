@@ -80,6 +80,47 @@
   font-weight: var(--fw-medium);
 }
 
+.hg-side-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-block-start: var(--sp-3);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-side-foot > p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-side-foot > p:empty {
+  position: absolute;
+}
+
+.hg-side-foot > .hg-paper-said {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hg-side-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* One that says why it waits stands in a wrapper of its own: it is as wide as when it works. */
+.hg-side-acts > :is(.hg-button, .hg-explainer) {
+  flex: 1 1 auto;
+}
+
+.hg-side-acts > .hg-explainer > .hg-button {
+  inline-size: 100%;
+}
+
 .hg-studio .hg-side .hg-button {
   --hg-studio-act: var(--touch-min);
 

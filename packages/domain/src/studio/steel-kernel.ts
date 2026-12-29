@@ -11,6 +11,7 @@ export {
   type SteelCornerLeg,
   steelCornersOf,
 } from './steel-corners';
+export { bareRowsOf, legsMadeOf, rowsWithSteel, tablesByEngineer } from './steel-counted';
 export {
   cutMmOf,
   cutPlanOf,
@@ -41,6 +42,7 @@ export {
   steelTapLinesOf,
 } from './steel-kernel-tap-lines';
 export { type SteelTapped, steelTapped } from './steel-kernel-taps';
+export { blockOf, frontOf, legsOf, type MarkedLeg } from './steel-legs';
 export {
   barKg,
   type SteelList,

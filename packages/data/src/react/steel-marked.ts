@@ -1,7 +1,12 @@
 import type { ModelPoint, SteelFault } from '@raylinea/domain';
-import { barCodeOf, pointOf, type SteelAnswer, spotCodeOf } from '@raylinea/domain/studio-kernel';
+import {
+  barCodeOf,
+  legsOf,
+  pointOf,
+  type SteelAnswer,
+  spotCodeOf,
+} from '@raylinea/domain/studio-kernel';
 import type { SteelMarkedDrawn } from './steel-drawn';
-import { legsOf } from './steel-legs-of';
 
 /**
  * The parts drawn orange on the 3D: what the checker marked, while the

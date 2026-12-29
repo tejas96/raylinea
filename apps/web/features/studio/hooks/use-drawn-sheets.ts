@@ -25,7 +25,7 @@ export function useDrawnSheets({ draw, about }: Asked): {
   const made = useMemo(() => {
     if (now === null || now.draw === null) return { sheets: null, failed: false };
     const figures = drawingFiguresOf(pack, PAPER_LANGUAGE, pack.measurementSystem);
-    const head = drawingHead(t, figures, Date.now(), now.about);
+    const head = drawingHead(t, figures, { day: Date.now(), version: null }, now.about);
     try {
       return { sheets: now.draw(head, drawingWords(t, figures)), failed: false };
     } catch (error) {

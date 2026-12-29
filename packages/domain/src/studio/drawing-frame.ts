@@ -1,5 +1,5 @@
 import { linesWithin, sizeWithin, wordsWide } from './drawing-letters';
-import type { DrawingCode, DrawingMark, Spot } from './drawing-marks';
+import type { DrawingMark, DrawingPage, Spot } from './drawing-marks';
 import {
   boxDrawn,
   linesDrawn,
@@ -36,7 +36,7 @@ export interface DrawingHead extends DrawingHeadSaid {
   /** That nothing is measured on the paper. */
   readonly warns: string;
   readonly status: string;
-  readonly code: DrawingCode;
+  readonly code: DrawingPage['code'];
   readonly sheet: string;
   readonly madeWith: string;
   /** What a cell says that has nothing to say. */

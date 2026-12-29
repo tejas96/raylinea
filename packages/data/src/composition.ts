@@ -81,6 +81,10 @@ import {
   type DesignSignRepository,
 } from './studio/design-sign-repository';
 import {
+  createDrawingsPaperRepository,
+  type DrawingsPaperRepository,
+} from './studio/drawings-paper-repository';
+import {
   createEnergyPaperRepository,
   type EnergyPaperRepository,
 } from './studio/energy-paper-repository';
@@ -149,6 +153,7 @@ export interface Repositories {
   bomPaper: BomPaperRepository;
   /** A design's year on paper, and the paper's PDF. */
   energyPaper: EnergyPaperRepository;
+  drawingsPaper: DrawingsPaperRepository;
   /** The two signs of a design, and who is asked for them. */
   designSign: DesignSignRepository;
   designProposal: DesignProposalRepository;
@@ -261,6 +266,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     energy: createEnergyRepository(api),
     bomPaper: createBomPaperRepository(api),
     energyPaper: createEnergyPaperRepository(api),
+    drawingsPaper: createDrawingsPaperRepository(api),
     designSign: createDesignSignRepository(api),
     designProposal: createDesignProposalRepository(api),
     places: createPlacesRepository(api),

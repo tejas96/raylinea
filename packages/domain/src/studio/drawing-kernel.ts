@@ -1,3 +1,7 @@
-/** The drawings on the kernel's entry; their marks and their words are on the index. */
+/** The drawings on the kernel's entry, and the steps a server works out for them; their marks and their words are on the index. */
 
-export { type DrawingAsk, drawingsOf } from './drawing-set';
+export { type DrawnFor, drawingAskOf } from './drawing-ask';
+export { drawingsDxf } from './drawing-dxf';
+export type { PlaceTold } from './drawing-place';
+export { type DrawingAsk, drawingPagesOf, drawingsFramed } from './drawing-set';
+export { type StepsAsk, stepsWorkedOf } from './steps-worked';

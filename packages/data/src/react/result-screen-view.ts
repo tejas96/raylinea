@@ -4,7 +4,7 @@ import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-vi
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import type { DesignProposalScreen } from './design-proposal-view';
-import type { DrawingsScreen } from './drawings-view';
+import type { DrawingsPaperScreen, DrawingsScreen } from './drawings-view';
 import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
 import type { ResultNote } from './result-note-view';
@@ -78,6 +78,8 @@ export interface ResultScreen {
   readonly covers: boolean;
   /** The drawings, and their window beside the house. */
   readonly drawings: DrawingsScreen;
+  /** Those drawings on paper, asked for in their window. */
+  readonly drawingsPaper: DrawingsPaperScreen;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
   /** The proposal made from the design. */

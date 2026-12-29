@@ -53,6 +53,12 @@ export type {
 } from './design-plan-read';
 export { CAD_PLAN_READ_QUEUE, designPlanReadWorkflow } from './design-plan-read';
 export type {
+  DesignSheetActivities,
+  DesignSheetStepInput,
+  DesignSheetStepResult,
+} from './design-sheet';
+export { designSheetWorkflow } from './design-sheet';
+export type {
   HandoverPackActivities,
   HandoverPackStepInput,
   HandoverPackStepResult,
@@ -79,6 +85,7 @@ export type {
 export {
   DOCUMENT_RENDER_QUEUE,
   invoiceDocumentWorkflow,
+  PRINT_PICTURE_ATTRIBUTE,
   PRINT_READY_ATTRIBUTE,
   PRINT_REFUSED_ATTRIBUTE,
   type PrintRefusal,

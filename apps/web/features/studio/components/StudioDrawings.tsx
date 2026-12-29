@@ -1,4 +1,5 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawingsShown, ResultScreen } from '@raylinea/data/react';
 import { type DrawnSheet, type MeasurementSystem, PAPER_LANGUAGE } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
@@ -6,6 +7,7 @@ import { Pressable } from '@raylinea/ui';
 import { DesignDrawing } from '@raylinea/ui/print';
 import type { Ref } from 'react';
 import { useDrawnSheets } from '../hooks/use-drawn-sheets';
+import { DrawingsActs, DrawingsSaid, StudioDrawingsPaper } from './StudioDrawingsPaper';
 import { StudioDrawingView } from './StudioDrawingView';
 import { ResultFirstNote, ResultUnreadNote } from './StudioResultNote';
 import { ResultTabsHead } from './StudioResultTabs';
@@ -40,26 +42,72 @@ function Tiles({
   );
 }
 
-/** The drawings of the design as it stands now: beside the house on a laptop, a sheet on a phone. */
-export function StudioDrawings({
+/** What there is to say over the sheets: what the steps have still to do, what could not be read, and the wait. */
+function Notes({
   result,
-  shown,
+  shown: { notes, unread, canRetry },
   words,
   units,
-  footRef,
-}: {
-  result: Pick<ResultScreen, 'moves' | 'drawings' | 'approval'>;
-  shown: DrawingsShown;
-  words: StudioCanvasWords;
-  units: MeasurementSystem;
-  footRef: Ref<HTMLElement> | null;
+  failed,
+  wait,
+}: Pick<Facts, 'result' | 'shown' | 'words' | 'units'> & {
+  failed: boolean;
+  wait: TranslatedText | null;
 }) {
   const { drawings } = words;
+  const { readAgain } = result.drawings.moves;
+  return (
+    <>
+      {notes.map((note) => (
+        <ResultFirstNote
+          key={`${note.kind} ${note.step}`}
+          {...{ note, words, units, moves: result.moves }}
+        />
+      ))}
+      {unread.length === 0 ? null : (
+        <ResultUnreadNote
+          said={drawings.unread(unread)}
+          again={canRetry ? words.tryAgain : null}
+          onAgain={readAgain}
+        />
+      )}
+      {failed ? <ResultUnreadNote said={drawings.failed} again={null} onAgain={readAgain} /> : null}
+      <p className="hg-drawing-wait" role="status">
+        {wait === null ? null : (
+          <>
+            <Working now />
+            {wait}
+          </>
+        )}
+      </p>
+    </>
+  );
+}
+
+interface Facts {
+  readonly result: Pick<ResultScreen, 'moves' | 'drawings' | 'drawingsPaper' | 'approval'>;
+  readonly shown: DrawingsShown;
+  readonly words: StudioCanvasWords;
+  readonly units: MeasurementSystem;
+  readonly footRef: Ref<HTMLElement> | null;
+}
+
+/** The drawings of the design as it stands now: beside the house on a laptop, a sheet on a phone. */
+export function StudioDrawings({ result, shown, words, units, footRef }: Facts) {
+  const { drawings } = words;
   const { moves } = result.drawings;
-  const { logoUrl, notes, coming, unread } = shown;
+  const { logoUrl } = shown;
   const { sheets, failed, old } = useDrawnSheets(shown);
   const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = shown.sheet === null ? undefined : sheets?.[nth];
+  const waits = !failed && (shown.coming || old || sheets === null);
+  const wait = waits ? drawings[sheets === null ? 'making' : 'coming'] : null;
+  const facts = {
+    ...{ paper: result.drawingsPaper, words },
+    // A paper is of what stands here: none is asked for while that may still change.
+    off: failed ? drawings.failed : wait,
+  };
+  const paperOpen = result.drawingsPaper.shown !== null;
   return (
     <section
       ref={footRef}
@@ -70,31 +118,14 @@ export function StudioDrawings({
       <div className="hg-side-page">
         <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
         <div className="hg-side-body">
-          {notes.map((note) => (
-            <ResultFirstNote
-              key={`${note.kind} ${note.step}`}
-              {...{ note, words, units, moves: result.moves }}
-            />
-          ))}
-          {unread.length === 0 ? null : (
-            <ResultUnreadNote
-              said={drawings.unread(unread)}
-              again={shown.canRetry ? words.tryAgain : null}
-              onAgain={moves.readAgain}
-            />
-          )}
-          {failed ? (
-            <ResultUnreadNote said={drawings.failed} again={null} onAgain={moves.readAgain} />
-          ) : null}
-          <p className="hg-drawing-wait" role="status">
-            {(coming || old) && !failed ? (
-              <>
-                <Working now />
-                {sheets === null ? drawings.making : drawings.coming}
-              </>
-            ) : null}
-          </p>
+          <Notes {...{ result, shown, words, units, failed, wait }} />
           {sheets === null ? null : <Tiles {...{ sheets, logoUrl, toSheet: moves.toSheet }} />}
+        </div>
+        <div className="hg-side-foot">
+          <DrawingsSaid {...facts} over={paperOpen || open !== undefined} />
+          <div className="hg-side-acts">
+            <DrawingsActs {...facts} file={{ use: 'dxf' }} />
+          </div>
         </div>
       </div>
       {open === undefined || sheets === null ? null : (
@@ -102,8 +133,14 @@ export function StudioDrawings({
           {...{ sheet: open, nth, count: sheets.length, logoUrl, words }}
           toSheet={moves.toSheet}
           onClose={moves.closeSheet}
-        />
+        >
+          {{
+            said: <DrawingsSaid {...facts} over={paperOpen} sheet={open} />,
+            acts: <DrawingsActs {...facts} file={{ use: 'png', sheet: open }} />,
+          }}
+        </StudioDrawingView>
       )}
+      <StudioDrawingsPaper {...facts} />
     </section>
   );
 }

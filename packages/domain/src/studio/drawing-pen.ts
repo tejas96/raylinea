@@ -32,9 +32,16 @@ export const linesDrawn = (
   ...(dashed ? { dashed: true as const } : {}),
 });
 
+/** How a shape is drawn: a maker names only the inks there are. */
+interface ShapeLook {
+  readonly ink: DrawingInk;
+  readonly fill?: DrawingInk;
+  readonly wide: number;
+}
+
 /** Closed shapes, all of one look: a hundred panels are one mark. */
 export const shapesDrawn = (
-  { ink, fill, wide }: Pick<DrawnLine, 'ink' | 'fill' | 'wide'>,
+  { ink, fill, wide }: ShapeLook,
   rings: readonly (readonly Spot[])[],
 ): DrawnLine => ({
   ...{ is: 'line', ink, wide, closed: true, at: rings.map(flat) },
@@ -55,16 +62,20 @@ export const cornersOf = ({ x, y, w, h }: Room): readonly Spot[] => [
   [x, y + h],
 ];
 
-export const boxDrawn = (look: Parameters<typeof shapesDrawn>[0], room: Room): DrawnLine =>
+export const boxDrawn = (look: ShapeLook, room: Room): DrawnLine =>
   shapesDrawn(look, [cornersOf(room)]);
 
-export const roundDrawn = (
-  look: Pick<DrawnRound, 'ink' | 'fill' | 'wide'>,
-  [right, down]: Spot,
-  r: number,
-): DrawnRound => ({ is: 'round', ...look, at: [mm(right), mm(down)], r: mm(r) });
+export const roundDrawn = (look: ShapeLook, [right, down]: Spot, r: number): DrawnRound => ({
+  is: 'round',
+  ...look,
+  at: [mm(right), mm(down)],
+  r: mm(r),
+});
 
-export type WordsLook = Partial<Pick<DrawnWords, 'ink' | 'from' | 'bold' | 'serif' | 'turnDeg'>>;
+export interface WordsLook
+  extends Partial<Pick<DrawnWords, 'from' | 'bold' | 'serif' | 'turnDeg'>> {
+  readonly ink?: DrawingInk;
+}
 
 export const wordsDrawn = (
   text: string,

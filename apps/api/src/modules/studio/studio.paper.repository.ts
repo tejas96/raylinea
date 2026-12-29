@@ -3,6 +3,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   type BomPaperContent,
   bomPaperContentSchema,
+  type DrawingsPaperContent,
+  drawingsPaperContentSchema,
   type EnergyPaperContent,
   energyPaperContentSchema,
 } from '@raylinea/contracts';
@@ -20,6 +22,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 interface PaperContents {
   readonly bom: BomPaperContent;
   readonly energy: EnergyPaperContent;
+  readonly drawings: DrawingsPaperContent;
 }
 export type DesignPaperKind = keyof PaperContents;
 
@@ -87,11 +90,17 @@ export async function paperKeptIn<Content extends DesignPaperEnvelope>(
   return { id: same.id, content };
 }
 
-/** A kind of a later release fits neither shape: its read fails here, and one that is tried again meets a machine that knows it. */
-const readOf = (content: DesignPaperEnvelope) =>
-  content.kind === undefined
-    ? ({ kind: 'bom', content: bomPaperContentSchema.parse(content) } as const)
-    : ({ kind: 'energy', content: energyPaperContentSchema.parse(content) } as const);
+/** A kind of a later release fits no shape: its read fails here, and one that is tried again meets a machine that knows it. */
+function readOf(content: DesignPaperEnvelope) {
+  switch (content.kind) {
+    case undefined:
+      return { kind: 'bom', content: bomPaperContentSchema.parse(content) } as const;
+    case 'drawings':
+      return { kind: 'drawings', content: drawingsPaperContentSchema.parse(content) } as const;
+    default:
+      return { kind: 'energy', content: energyPaperContentSchema.parse(content) } as const;
+  }
+}
 
 /** The papers of a company's designs, on the runtime pool. A paper is written once and never changed. */
 @Injectable()

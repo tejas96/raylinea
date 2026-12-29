@@ -2,6 +2,7 @@ import {
   type creditNoteDocumentWorkflow,
   DOCUMENT_RENDER_QUEUE,
   type designPaperWorkflow,
+  type designSheetWorkflow,
   handoverPackWorkflow,
   invoiceDocumentWorkflow,
   type paymentReceiptWorkflow,
@@ -19,7 +20,8 @@ type DocumentWorkflowName =
   | typeof handoverPackWorkflow.name
   | typeof paymentReceiptWorkflow.name
   | typeof proposalDocumentWorkflow.name
-  | typeof designPaperWorkflow.name;
+  | typeof designPaperWorkflow.name
+  | typeof designSheetWorkflow.name;
 documentsWorkflows satisfies Record<DocumentWorkflowName, unknown>;
 // And the bundle's one entry re-exports it: an area left out there starts, then fails every task.
 bundledWorkflows satisfies Record<DocumentWorkflowName, unknown>;

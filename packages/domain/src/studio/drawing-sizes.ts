@@ -1,6 +1,6 @@
 import { wordsWide } from './drawing-letters';
 import type { DrawingMark, Spot } from './drawing-marks';
-import { CAPS, linesDrawn, wordsDrawn } from './drawing-pen';
+import { CAPS, linesDrawn, mm, wordsDrawn } from './drawing-pen';
 
 /** Lengths on a drawing: a thin line from one place to the other, a stroke across each end, the number over it. */
 
@@ -44,7 +44,8 @@ function alongOf({ from, to }: Pick<Length, 'from' | 'to'>): Along {
   const back = deg <= -DOWN_DEG || deg > 180 - DOWN_DEG;
   const way: Spot = back ? [-right / long, -down / long] : [right / long, down / long];
   const turnDeg = back ? deg + (deg > 0 ? -180 : 180) : deg;
-  return { long, way, over: [way[1], -way[0]], turnDeg };
+  // To the thousandth, as a place is: the last digits of an angle differ from one engine to the next.
+  return { long, way, over: [way[1], -way[0]], turnDeg: mm(turnDeg) };
 }
 
 const past = ([right, down]: Spot, [byRight, byDown]: Spot, by: number): Spot => [

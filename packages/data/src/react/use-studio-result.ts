@@ -28,6 +28,7 @@ import { type CustomerShown, customerLookOf } from './use-customer-look';
 import { useDesignProposal } from './use-design-proposal';
 import type { DesignYearRead } from './use-design-year';
 import { useDrawings } from './use-drawings';
+import { useDrawingsPaper } from './use-drawings-paper';
 import type { useEnergyHand } from './use-energy-hand';
 import { useEnergyPaper } from './use-energy-paper';
 import { useEnergyWindow } from './use-energy-window';
@@ -213,6 +214,10 @@ export function useStudioResult(
   const drawings = useDrawings({
     ...{ ...input, window, size, notes, approval: approval.screen },
   });
+  const onPaper = useDrawingsPaper({
+    ...{ designId: input.designId, open: over?.tab === 'drawings', now: countedOn },
+    ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
+  });
   const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
@@ -252,14 +257,15 @@ export function useStudioResult(
     back: () => {
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
-      else if (![approval, drawings, paper, bom, report, year].some((part) => part.back()))
+      else if (![approval, onPaper, drawings, paper, bom, report, year].some((part) => part.back()))
         closeWindow();
       return footOpen;
     },
   });
   return useSameFields<ResultScreen>({
     ...{ here, size, yearOpens: year.opens, noMeter: noMeterOf(wiring), note: firstNote },
-    ...{ list, energy, energyPaper: report.screen, drawings: drawings.screen },
+    ...{ list, energy, energyPaper: report.screen },
+    ...{ drawings: drawings.screen, drawingsPaper: onPaper.screen },
     covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     proposal,

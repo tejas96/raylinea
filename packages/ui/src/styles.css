@@ -181,6 +181,7 @@
 @import "./components/ProposalBlocks/ProposalBlocks.css";
 @import "./components/ProposalPages/ProposalPages.css";
 @import "./components/DesignDrawing/DesignDrawing.css";
+@import "./components/DrawingsPrint/DrawingsPrint.css";
 @import "./components/EnergyReport/EnergyReport.css";
 @import "./components/ProposalTemplateSettings/ProposalTemplateSettings.css";
 @import "./components/Provenance/Provenance.css";

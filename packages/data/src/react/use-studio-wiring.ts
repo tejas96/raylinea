@@ -13,6 +13,7 @@ import {
   type WiringStepState,
   wiringStepAfter,
 } from '@raylinea/domain';
+import type { WiringLegs } from '@raylinea/domain/studio-kernel';
 import { useMemo, useReducer, useState } from 'react';
 import type { WiringSaid } from './approval-lines';
 import type { PanelRowShown } from './panel-row-shown';
@@ -41,7 +42,6 @@ import { aloneViewOf } from './wiring-battery-view';
 import { type WiringCounted, wiringReadFor } from './wiring-counted';
 import type { WiringDrawn } from './wiring-drawn';
 import { wiringFootOf } from './wiring-foot-of';
-import type { WiringLegs } from './wiring-legs';
 import { savedOf, wiringMoveActs } from './wiring-move-acts';
 import type { WiringActs } from './wiring-now';
 import { offerFootOf } from './wiring-offer-foot';
