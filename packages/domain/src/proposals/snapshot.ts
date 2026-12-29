@@ -3,6 +3,7 @@ import type { AreaGrain } from '../format/areas';
 import type { BasisLine } from '../format/disclosure';
 import type { EnergySource } from '../format/energy-source';
 import type { UiLanguage } from '../format/languages';
+import type { PrintedDesign } from './design-facts';
 import type { MonthlyFigures, ProposalDealFacts, ProposalFieldSet } from './field-set';
 import type { ProposalMoney } from './money';
 import type { ProposalEmi, ProposalSavings } from './projections';
@@ -44,6 +45,8 @@ export interface ProposalVersionSnapshot {
   readonly generation: FrozenGeneration | null;
   readonly savings: ProposalSavings | null;
   readonly emi: ProposalEmi | null;
+  /** The design its figures are of; `null` for a size and a place alone. */
+  readonly design: PrintedDesign | null;
   /** The pages this version prints, in order (`pagesPrinted`). */
   readonly pages: readonly ProposalPage[];
   /** The line that names the document's basis (`basisLineOf`); `null` for a roof measured on site. */

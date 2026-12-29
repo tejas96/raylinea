@@ -8,6 +8,10 @@
   flex-shrink: 0;
 }
 
+.hg-wordmark[data-ground="dark"] {
+  --logo-ink: var(--on-logo-tile);
+}
+
 .hg-logo-line {
   fill: none;
   stroke: var(--logo-ink);

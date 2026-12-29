@@ -118,6 +118,7 @@ import './studio-bom-card.css';
 import './studio-bom-money.css';
 import './studio-bom-papers.css';
 import './studio-customer.css';
+import './studio-proposal.css';
 
 interface Props {
   readonly designId: string;

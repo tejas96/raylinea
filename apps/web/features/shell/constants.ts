@@ -1,4 +1,4 @@
-import { DOOR_SEGMENT, type ShellDoor } from '@raylinea/domain';
+import { DOOR_SEGMENT, type ShellDoor, type StepInHand } from '@raylinea/domain';
 
 /**
  * The URL of each door the shell opens, over the address domain gives it. Until its module lands,
@@ -83,6 +83,11 @@ const fromQuery = (fromProposals: boolean) =>
 /** A design's own page — where the studio opens; `fromProposals` when Proposals opened it. */
 export const designPath = (designId: string, fromProposals = false): string =>
   `/designs/${designId}${fromQuery(fromProposals)}`;
+
+const RESULT: StepInHand = 'result';
+/** A design opened on its *Result* — where its proposal, its BOM and its price come from. */
+export const designResultPath = (designId: string): string =>
+  `${designPath(designId)}?step=${RESULT}`;
 
 /**
  * The Site details a design starts with; `fromProposals` when *With 3D design* on

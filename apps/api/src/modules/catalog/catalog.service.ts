@@ -19,6 +19,7 @@ import {
   can,
   certificationVerdict,
   localDate,
+  type ResolvedCatalogItem,
 } from '@raylinea/domain';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
@@ -236,6 +237,17 @@ export class CatalogService {
     });
     const digits = scope.resolve.minorUnitDigits;
     return { items: entries.map((entry) => rateEntryWire(entry, digits)), totalCount };
+  }
+
+  /** What these items are, for another module of the server: with their rates, so never for a wire as they are. */
+  async itemsOf(
+    tenantId: string,
+    ids: readonly string[],
+    now: number,
+  ): Promise<readonly ResolvedCatalogItem[]> {
+    const { marketCode, resolve } = await this.scopeOf(tenantId, now);
+    const rows = await this.slice.items(tenantId, marketCode, ids, resolve.pricedOn);
+    return rows.map((row) => resolvedOf(row, resolve));
   }
 
   /** The tenant's market, currency and day, and its market's pack, as every act reads them. */

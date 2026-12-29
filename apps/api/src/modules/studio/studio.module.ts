@@ -47,6 +47,9 @@ import { StudioBomPaperService } from './studio.bom-paper.service';
 import { StudioBomPaperFilesService } from './studio.bom-paper-files.service';
 import { StudioBomRatesRepository } from './studio.bom-rates.repository';
 import { PlacesController, StudioController } from './studio.controller';
+import { StudioDesignProposalController } from './studio.design-proposal.controller';
+import { StudioDesignProposalRepository } from './studio.design-proposal.repository';
+import { StudioDesignProposalService } from './studio.design-proposal.service';
 import { StudioDesignSignController } from './studio.design-sign.controller';
 import { StudioDesignSignRepository } from './studio.design-sign.repository';
 import { StudioDesignSignService } from './studio.design-sign.service';
@@ -197,6 +200,7 @@ const buildingOutlineProvider: Provider = {
     StudioController,
     StudioBomController,
     StudioBomPaperController,
+    StudioDesignProposalController,
     StudioDesignSignController,
     PlacesController,
     StudioSteelFramesController,
@@ -216,6 +220,8 @@ const buildingOutlineProvider: Provider = {
     StudioBomPaperRepository,
     StudioBomPaperService,
     StudioBomRatesRepository,
+    StudioDesignProposalRepository,
+    StudioDesignProposalService,
     StudioDesignSignRepository,
     StudioDesignSignService,
     StudioDocumentRepository,

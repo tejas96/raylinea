@@ -22,6 +22,7 @@ export function trackMovesOf(moves: ProposalMoves): ProposalTrackMoves {
     copy: moves.copy,
     openFile: moves.openFile,
     toTaxNumber: moves.toTaxNumber,
+    toDesign: moves.toDesign,
   };
 }
 

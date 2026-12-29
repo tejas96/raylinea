@@ -89,6 +89,10 @@ const VALUE_OF: Readonly<
   panels: (snapshot) => brands(snapshot, ['panel']),
   inverters: (snapshot) => brands(snapshot, ['inverter']),
   other_parts: (snapshot) => brands(snapshot, ['cable', 'electrical', 'structure', 'battery']),
+  extras: ({ design }) =>
+    design === null || design.extras.length === 0
+      ? ABSENT
+      : { kind: 'text', text: design.extras.join(' · ') },
   incentive: (snapshot) => money(snapshot.money.incentive?.amount),
   yearly_generation: ({ generation }) =>
     generation === null ? ABSENT : { kind: 'energy', kwh: generation.yearlyKwh },
@@ -140,6 +144,7 @@ const PAGES_OF: Readonly<Record<VersionFact, readonly ProposalPage[]>> = {
   panels: ['system', 'price'],
   inverters: ['system', 'price'],
   other_parts: ['system', 'price'],
+  extras: ['system'],
   incentive: ['price', 'savings'],
   yearly_generation: ['cover', 'generation', 'savings'],
   yearly_saving: ['cover', 'savings'],

@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import {
   basisPointsToPercent,
+  type DesignCardShown,
   type MinorUnits,
   type ProjectChainStage,
   type ProposalVersionSnapshot,
@@ -29,6 +30,7 @@ export interface BuilderSaidFacts {
   readonly format: {
     readonly amount: (amount: MinorUnits) => string;
     readonly number: (value: number) => string;
+    readonly withUnit: (value: number, unit: string) => string;
     /** A number as the market groups it — `+91 99999 98801`. */
     readonly phone: (e164: string) => string;
   };
@@ -64,10 +66,12 @@ export type BuilderSaidStep =
         readonly requiredScheme: string | null;
         readonly paidTo: 'customer' | 'company';
       };
+      /** The design it stands on; absent for a proposal of a size and a place. */
+      readonly design?: DesignCardShown;
     }
   | {
       readonly step: 'performance';
-      readonly fill: 'source' | 'built_in' | 'none' | 'filling';
+      readonly fill: 'source' | 'built_in' | 'none' | 'filling' | 'design';
       /** What the fill still needs, and whether the server refused the last one (`FillWants`). */
       readonly fillWants: {
         readonly size: boolean;

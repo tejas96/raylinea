@@ -16,7 +16,7 @@ import {
   phoneDigitsMismatch,
   type UiLanguage,
 } from '@raylinea/domain';
-import { fieldSetOf } from '@raylinea/domain/server';
+import { fieldSetOf, proposalDesignOf } from '@raylinea/domain/server';
 import { and, asc, eq } from 'drizzle-orm';
 import {
   type LeadReader,
@@ -40,6 +40,8 @@ const proposalColumns = {
   quickMode: proposal.quickMode,
   revision: proposal.revision,
   fieldSet: proposal.fieldSet,
+  design: proposal.design,
+  designVersionId: proposal.designVersionId,
   payableMinor: proposal.payableMinor,
   latestVersion: proposal.latestVersion,
   sharedVersion: proposal.sharedVersion,
@@ -78,7 +80,12 @@ export async function proposalInScope(
       ),
     );
   const [found] = await (locked ? query.for('update', { of: proposal }) : query);
-  return found === undefined ? null : { ...found, fieldSet: fieldSetOf(found.fieldSet) };
+  if (found === undefined) return null;
+  return {
+    ...found,
+    fieldSet: fieldSetOf(found.fieldSet),
+    design: proposalDesignOf(found.design),
+  };
 }
 
 /** The lead a proposal hangs on, by the proposal's id — what an act locks before it reads the proposal. */

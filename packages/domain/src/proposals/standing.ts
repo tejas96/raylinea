@@ -1,9 +1,10 @@
 import { allocationVerdict } from '../commerce/tranche-allocation';
 import { sameContent } from '../format/same-content';
 import { type ComponentCategory, MANDATORY_COMPONENT_CATEGORIES } from './component-category';
+import { type DesignBehind, designMonthsAt, hasBatteryApart } from './design-facts';
 import type { ProposalDealFacts, ProposalFieldSet } from './field-set';
 import { PROPOSAL_STEPS, type ProposalStep, type StepStanding } from './steps';
-import { needsBattery } from './system-type';
+import { lacksBattery } from './system-type';
 import { PROPOSAL_LIMITS } from './vocabulary';
 
 /**
@@ -22,6 +23,8 @@ export interface StandingFacts {
   readonly fields: ProposalFieldSet;
   readonly deal: ProposalDealFacts;
   readonly templates: TemplateFilledSteps;
+  /** The design behind the draft; `null` for none. */
+  readonly design: DesignBehind | null;
 }
 
 /** The categories a proposal must fill: the five, and the battery once the system holds one. */
@@ -54,15 +57,19 @@ const STANDING_OF: Readonly<Record<ProposalStep, (facts: StandingFacts) => StepS
   company: () => 'done',
   achievements: ({ fields, templates }) =>
     fromTemplate(fields.achievements, templates.achievements),
-  system: ({ fields: { system } }) => {
+  system: ({ fields: { system }, design }) => {
     const priced = system.priceInclusive !== null && system.priceInclusive > 0;
-    const stored = !needsBattery(system.systemType) || system.battery !== null;
-    return within(system.capacityKw, PROPOSAL_LIMITS.capacityKw) && priced && stored
-      ? 'done'
-      : 'to_do';
+    const stored = !lacksBattery(system, hasBatteryApart(design));
+    const sized =
+      within(system.capacityKw, PROPOSAL_LIMITS.capacityKw) ||
+      (design !== null && design.capacityKw === system.capacityKw);
+    return sized && priced && stored ? 'done' : 'to_do';
   },
-  performance: ({ fields: { performance } }) => {
-    const filled = performance.yieldPerKwp !== null || performance.editedMonthlyKwh !== null;
+  performance: ({ fields: { performance, system }, design }) => {
+    const filled =
+      designMonthsAt(design, system.capacityKw) !== null ||
+      performance.yieldPerKwp !== null ||
+      performance.editedMonthlyKwh !== null;
     return filled && within(performance.efficiencyPercent, PROPOSAL_LIMITS.efficiencyPercent)
       ? 'done'
       : 'to_do';

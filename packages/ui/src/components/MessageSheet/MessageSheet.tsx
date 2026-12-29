@@ -10,14 +10,14 @@ import type { MessageSheetProps } from './MessageSheet.types';
 import './MessageSheet.css';
 
 function Body(props: MessageSheetProps & { readonly composed: ComposedMessage }) {
-  const { words, composed, notice, facts, failure } = props;
+  const { words, composed, notices = [], facts, failure } = props;
   const acts = messageActsOf(props, composed);
   const { out } = acts;
   return (
     <div className="hg-message-sheet" aria-busy={out ? true : undefined}>
-      {notice === undefined || notice === null ? null : (
-        <div className="hg-message-notice">
-          <HueTile glyph="shield-check" hue="warning" size={40} />
+      {notices.map((notice) => (
+        <div key={notice.title} className="hg-message-notice">
+          <HueTile glyph={notice.glyph} hue="warning" size={40} />
           <span className="hg-message-notice-words">
             <b>{notice.title}</b>
             <span>{notice.line}</span>
@@ -28,7 +28,7 @@ function Body(props: MessageSheetProps & { readonly composed: ComposedMessage })
             </Button>
           )}
         </div>
-      )}
+      ))}
       {facts === undefined || facts.length === 0 ? null : <AfterSummary rows={facts} />}
       <MessageBubble {...acts.bubble} />
       {failure === null ? null : (

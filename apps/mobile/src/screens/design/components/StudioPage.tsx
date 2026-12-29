@@ -1,3 +1,4 @@
+import type { ProposalPageOpen } from '@raylinea/contracts';
 import { useTurnGivenBack } from '@raylinea/data/react';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -17,6 +18,7 @@ export function StudioPage({
   asked,
   onLeave,
   onSite,
+  onProposal,
   onUnsent,
   leaveAsks,
 }: {
@@ -27,6 +29,7 @@ export function StudioPage({
   asked: { readonly step?: string };
   onLeave: () => void;
   onSite: () => void;
+  onProposal: (proposalId: string, page: ProposalPageOpen) => void;
   onUnsent: (unsent: boolean) => void;
   leaveAsks: number;
 }) {
@@ -48,6 +51,7 @@ export function StudioPage({
         asked={asked}
         onLeave={onLeave}
         onSite={onSite}
+        onProposal={onProposal}
         onUnderBars={setUnderBars}
         onUnsent={onUnsent}
         leaveAsks={leaveAsks}

@@ -8,6 +8,7 @@ export const VERSION_FACTS = [
   'panels',
   'inverters',
   'other_parts',
+  'extras',
   'incentive',
   'yearly_generation',
   'yearly_saving',

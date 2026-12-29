@@ -4,8 +4,14 @@
  * function on the CALLER's transaction, naming its tenant, so a customer's answer, the task it
  * raises and the proposal's status commit together.
  */
+export {
+  type DesignCompared,
+  type ProposalDesigns,
+  ProposalDesignsRegistry,
+} from './proposals.designs.registry';
 export { ProposalsEnergyService } from './proposals.energy.service';
 export { companyOwner } from './proposals.facts.repository';
+export { type DesignSaid, ProposalsFromDesignService } from './proposals.from-design.service';
 export {
   type AnsweredLead,
   leadWasShared,

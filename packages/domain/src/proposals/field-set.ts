@@ -92,7 +92,7 @@ export interface SystemFields {
   readonly battery: BatteryFields | null;
   readonly maintenance: MaintenancePlan;
   readonly commissioningIncluded: boolean;
-  /** The price the person typed, tax included: the authority the tax is derived from. */
+  /** The price that stands, tax included, typed or from the design's BOM: the authority the tax is derived from. */
   readonly priceInclusive: MinorUnits | null;
   /** The rate the system line is priced at; the pack's supply rate until the person changes it. */
   readonly taxRate: BasisPoints;
@@ -116,7 +116,7 @@ export interface PerformanceFields {
   readonly source: EnergySource | null;
   /** How exact the point asked for was: the district's own, or its region's alone. */
   readonly grain: AreaGrain | null;
-  /** The person's own month figures for the whole system, kWh; `null` follows the source. */
+  /** The person's own month figures for the whole system, kWh; `null` follows the design, else the source. */
   readonly editedMonthlyKwh: MonthlyFigures | null;
   /** The capacity those edits were typed at, so a later size change can say so. */
   readonly editedAtCapacityKw: number | null;
@@ -155,7 +155,7 @@ interface ComponentLineBase {
   readonly source: ComponentLineSource;
   readonly catalogItemId: string | null;
   readonly savedPartId: string | null;
-  /** `assumed` for a line picked without a design. */
+  /** `assumed` for a line a person picked; the design's own have the tier of a design. */
   readonly tier: ProvenanceTier;
   /** What the item is certified under — what the incentive path's check reads. */
   readonly certifications: readonly Certification[];
@@ -201,7 +201,7 @@ export type ComponentPrint =
       readonly warranty: string | null;
     };
 
-/** One brand in one section of step 8; a section's two or three read as alternatives. */
+/** One brand in one section of step 8: those a person picked read as alternatives, the design's as all of it. */
 export type ComponentLine = ComponentLineBase & ComponentPrint;
 
 export interface BankFields {

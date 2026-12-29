@@ -14,13 +14,13 @@ type TileVars = CSSProperties & Record<`--${string}`, number>;
 function Brands({ kind, words }: { kind: PartKindView; words: ProposalPartsWords }) {
   return (
     <span className="hg-pb-part-brands">
-      {kind.brands.map((brand, index) => (
-        <span key={brand} className="hg-pb-part-brand">
-          {index > 0 ? <em className="hg-pb-part-or">{words.or}</em> : null}
+      {kind.brands.map(({ brand, name, after }) => (
+        <span key={name} className="hg-pb-part-brand">
+          {after === null ? null : <em className="hg-pb-part-or">{words[after]}</em>}
           <span className="hg-pb-mark hg-hue" data-hue={categoryHueOf(brand)} aria-hidden="true">
             {brandLetter(brand)}
           </span>
-          {brand}
+          {name}
         </span>
       ))}
     </span>
@@ -46,7 +46,11 @@ function KindWords({
       {empty === undefined ? (
         <>
           <Brands kind={kind} words={words} />
-          {kind.detail === null ? null : <span className="hg-pb-part-spec">{kind.detail}</span>}
+          {kind.details.map((detail) => (
+            <span key={detail} className="hg-pb-part-spec">
+              {detail}
+            </span>
+          ))}
           {kind.description === null ? null : (
             <span className="hg-pb-part-spec">{kind.description}</span>
           )}
@@ -134,8 +138,9 @@ function AppTile({
 }
 
 /**
- * What goes on the roof: one row per kind — its brands, read as alternatives where two
- * or three are listed, the first brand's specification and warranty, and the certification mark.
+ * What goes on the roof: one row per kind — its brands, read as alternatives where a person picked two
+ * or three and as all of the system where the design holds them, the specification and warranty, and the
+ * certification mark — and last what comes along with it.
  * In the builder a kind is a tile that opens its picker, and an empty one is drawn in the danger
  * tint with its line; on paper an empty kind says it is left out; on the customer's page it is
  * simply absent — no placeholder is ever sent.
@@ -146,6 +151,7 @@ export function ProposalPartsBlock({
   components,
   words,
   onPick,
+  extras = [],
 }: ProposalPartsBlockProps) {
   const kinds = partKindViews(categories, components, words);
   return (
@@ -176,6 +182,15 @@ export function ProposalPartsBlock({
             </div>
           );
         })}
+        {extras.length === 0 ? null : (
+          <div className="hg-pb-part">
+            <HueTile glyph="plus" hue="ocean" size={40} />
+            <div className="hg-pb-part-words">
+              <span className="hg-pb-part-kind">{words.also}</span>
+              <span className="hg-pb-part-extras">{extras.join(', ')}</span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

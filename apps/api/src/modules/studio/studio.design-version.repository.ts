@@ -3,10 +3,11 @@ import {
   DESIGN_VERSION_SHAPE,
   type DesignCount,
   type DesignVersionFacts,
+  designVersionFactsSchema,
   type SiteWeatherWire,
   studioDocumentSchema,
 } from '@raylinea/contracts';
-import { type DbTransaction, design, designVersion } from '@raylinea/db';
+import { type DbTransaction, design, designDocument, designVersion } from '@raylinea/db';
 import { canonicalJson, type RoofFacts, type SiteSeen, sameSiteSeen } from '@raylinea/domain';
 import { type DrawnDesign, designJobOf, drawnOf, drawnText } from '@raylinea/domain/server';
 import { and, eq, max } from 'drizzle-orm';
@@ -78,18 +79,89 @@ export async function versionIn(
  * What makes a version another one: what is built, where, what it takes and its year in kWh. Not the split of
  * that year into months, though a copy kept before they were known is not the whole one. Not the weather:
  * outside sources answer late and are asked again, while the code's wind and earthquake zone come from our own
- * tables with the first copy. A name or an address put right builds nothing else.
+ * tables with the first copy.
  */
 function hashOf(
   drawn: DrawnDesign,
-  { name: _name, address: _address, ...builtAt }: DesignVersionFacts['site'],
+  site: DesignVersionFacts['site'],
   { energy, ...count }: DesignCount,
 ): string {
   const year = energy && { kwh: energy.kwh, byMonth: energy.months !== null };
   const built = drawnText({ drawn, count: { ...count, year } });
-  // The pin is told apart to the last digit it is kept with, where a drawing is told by the centimetre.
-  const place = canonicalJson(builtAt);
-  return createHash('sha256').update(`${DESIGN_VERSION_SHAPE}\n${place}\n${built}`).digest('hex');
+  return createHash('sha256')
+    .update(`${DESIGN_VERSION_SHAPE}\n${placeText(site)}\n${built}`)
+    .digest('hex');
+}
+
+/**
+ * Where a design is built, as text: a name or an address put right builds nothing else. The pin is told apart to
+ * the last digit it is kept with, where a drawing is told by the centimetre.
+ */
+export const placeText = ({
+  name: _name,
+  address: _address,
+  ...builtAt
+}: DesignVersionFacts['site']): string => canonicalJson(builtAt);
+
+/** The save and the site of a version, beside those of its design now. */
+export interface VersionAndNow {
+  readonly designId: string;
+  /** The save the version is of, and the last one. */
+  readonly saved: number;
+  readonly savedNow: number;
+  readonly site: DesignVersionFacts['site'];
+  readonly siteNow: DesignVersionFacts['site'];
+}
+
+/** `null`: the company has no such version. */
+export async function versionAndNow(
+  tx: DbTransaction,
+  tenantId: string,
+  versionId: string,
+): Promise<VersionAndNow | null> {
+  const [kept] = await tx
+    .select({
+      designId: designVersion.designId,
+      saved: designVersion.savedVersion,
+      facts: designVersion.facts,
+      savedNow: designDocument.version,
+    })
+    .from(designVersion)
+    .innerJoin(
+      designDocument,
+      and(
+        eq(designDocument.designId, designVersion.designId),
+        eq(designDocument.tenantId, designVersion.tenantId),
+      ),
+    )
+    .where(and(eq(designVersion.tenantId, tenantId), eq(designVersion.id, versionId)));
+  const siteNow = kept && (await siteSeenNowOf(tx, tenantId, kept.designId));
+  if (kept === undefined || siteNow == null) return null;
+  const { facts, ...saves } = kept;
+  return { ...saves, site: designVersionFactsSchema.parse(facts).site, siteNow };
+}
+
+/** Whether a version has the drawing that is saved now: put back by hand or by an undo, it is the same again. */
+export async function drawnSame(
+  tx: DbTransaction,
+  tenantId: string,
+  versionId: string,
+  roofs: RoofFacts,
+): Promise<boolean> {
+  const [both] = await tx
+    .select({ kept: designVersion.body, now: designDocument.body })
+    .from(designVersion)
+    .innerJoin(
+      designDocument,
+      and(
+        eq(designDocument.designId, designVersion.designId),
+        eq(designDocument.tenantId, designVersion.tenantId),
+      ),
+    )
+    .where(and(eq(designVersion.tenantId, tenantId), eq(designVersion.id, versionId)));
+  if (both === undefined) return false;
+  const textOf = (body: unknown) => drawnText(drawnOf(studioDocumentSchema.parse(body), roofs));
+  return textOf(both.kept) === textOf(both.now);
 }
 
 /** The version of a design that holds this very content. */

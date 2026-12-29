@@ -1,13 +1,14 @@
 import type { ProposalDetail } from '@raylinea/contracts';
 import { type ProposalTrackScreen, useProposalMarketNames } from '@raylinea/data/react';
 import {
+  designChangedNoticeWords,
   messageSheetWords,
   proposalActFailureWords,
   proposalScreenSaid,
   shareToastWords,
   taxNumberNoticeWords,
 } from '@raylinea/i18n';
-import { type FocusAfter, MessageSheet } from '@raylinea/ui';
+import { type FocusAfter, MessageSheet, type MessageSheetNotice } from '@raylinea/ui';
 import { OneToast, type ToastLine } from '../../shared/OneToast';
 import { languageNameOf, useProposalFormats } from '../../shared/use-proposal-formats';
 
@@ -30,7 +31,8 @@ function saidOf(screen: ProposalTrackScreen): Said | null {
 /**
  * The sheets a proposal's hand-offs open — share, the thank-you after an Accept, the evening-before
  * crew message — and the one toast an act leaves above the pill. The person picks the chat and
- * sends; the first share sent with no tax number says so, and who may add it is offered *Add it*.
+ * sends; a first share with no tax number and one whose design changed say so, each with its way to
+ * put it right.
  */
 export function TrackSheets({
   screen,
@@ -46,14 +48,19 @@ export function TrackSheets({
   const said = proposalScreenSaid(t);
   const customer = detail?.document.deal.clientName ?? null;
   const language = languageNameOf(detail?.document.language ?? locale);
-  const notice =
-    screen.withoutTaxNumber && detail !== null && taxName !== null
-      ? taxNumberNoticeWords(t, {
-          taxName,
-          mayAdd: detail.rights.writesCompanyFacts,
-          ownerName: detail.companyFactsBy?.name ?? null,
-        })
-      : null;
+  const notices: MessageSheetNotice[] = [];
+  if (screen.designBehind !== null) {
+    const { title, line, open } = designChangedNoticeWords(t, { version: screen.designBehind });
+    const act = { label: open, onPress: screen.openDesign };
+    notices.push({ glyph: 'alert-triangle', title, line, act });
+  }
+  if (screen.withoutTaxNumber && detail !== null && taxName !== null) {
+    const mayAdd = detail.rights.writesCompanyFacts;
+    const ownerName = detail.companyFactsBy?.name ?? null;
+    const { title, line, add } = taxNumberNoticeWords(t, { taxName, mayAdd, ownerName });
+    const act = { label: add, onPress: screen.addTaxNumber };
+    notices.push({ glyph: 'shield-check', title, line, ...(mayAdd ? { act } : {}) });
+  }
   const lineOf = (fact: Said): ToastLine => {
     if (fact.kind === 'withdrawn') return { tone: 'success', title: said.withdrawn };
     if (fact.kind === 'pdf') {
@@ -86,17 +93,7 @@ export function TrackSheets({
               withoutTaxNumber: forShare && screen.withoutTaxNumber,
             })}
             message={screen.message}
-            notice={
-              forShare && notice !== null
-                ? {
-                    title: notice.title,
-                    line: notice.line,
-                    ...(detail?.rights.writesCompanyFacts === true
-                      ? { act: { label: notice.add, onPress: screen.addTaxNumber } }
-                      : {}),
-                  }
-                : null
-            }
+            notices={forShare ? notices : []}
             pending={open ? screen.pending : null}
             failure={open ? proposalActFailureWords(t, screen.failure) : null}
             onShare={screen.share}

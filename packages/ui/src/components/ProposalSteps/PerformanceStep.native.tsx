@@ -13,7 +13,9 @@ import { LinkAct, StepNote, stepLayout } from './StepParts.native';
 
 function FilledCard({ view }: { view: PerformanceStepView }) {
   const { words, fill } = view;
-  const fallback = fill !== 'source';
+  const fallback = fill !== 'source' && fill !== 'design';
+  /* The design's months stand as they are: there is nothing to bring back until one is typed. */
+  const refills = fill !== 'filling' && (fill !== 'design' || view.edited);
   return (
     <View
       style={[styles.auto, fallback ? styles.autoFallback : undefined]}
@@ -32,9 +34,7 @@ function FilledCard({ view }: { view: PerformanceStepView }) {
           {words.fillLine}
         </Text>
       </View>
-      {fill === 'filling' ? null : (
-        <LinkAct glyph="retry" label={words.refill} onPress={view.onRefill} />
-      )}
+      {!refills ? null : <LinkAct glyph="retry" label={words.refill} onPress={view.onRefill} />}
     </View>
   );
 }

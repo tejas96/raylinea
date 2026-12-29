@@ -1,0 +1,71 @@
+'use client';
+import type { DesignProposalScreen, ToProposal } from '@raylinea/data/react';
+import type { StudioCanvasWords } from '@raylinea/i18n';
+import { Button, ShellGlyph } from '@raylinea/ui';
+
+interface ProposalFacts {
+  readonly proposal: DesignProposalScreen;
+  readonly words: StudioCanvasWords;
+  /** `null`: this app is too old to open one. */
+  readonly door: ToProposal | null;
+}
+
+/** Said to an app too old to open one: the proposal is there, and it is made all the same. */
+const NOWHERE: ToProposal = () => undefined;
+
+/** Why the last press gave none, or that the proposal stands on an older version, with *Update from design*. */
+export function ProposalLine({ proposal, words: { proposal: said }, door }: ProposalFacts) {
+  const { act, behind, trouble, sending, moves } = proposal;
+  const go = door ?? NOWHERE;
+  const update = behind?.mayUpdate ? (
+    <Button variant="ghost" size="md" disabled={sending} onClick={() => moves.update(go)}>
+      {said.update}
+    </Button>
+  ) : null;
+  if (trouble !== null) {
+    return (
+      <span className="hg-result-note" data-tone="warning" role="status">
+        <ShellGlyph name="alert-triangle" size="md" tone="current" />
+        <span className="hg-result-note-said">{said.trouble(trouble)}</span>
+        {update}
+      </span>
+    );
+  }
+  if (behind !== null) {
+    return (
+      <span className="hg-result-note" data-tone="quiet">
+        <ShellGlyph name="document" size="md" tone="current" />
+        <span className="hg-result-note-said">{said.behind(behind)}</span>
+        {update}
+      </span>
+    );
+  }
+  if (act !== 'open' || door !== null) return null;
+  return (
+    <span className="hg-result-note" data-tone="quiet" role="status">
+      <ShellGlyph name="document" size="md" tone="current" />
+      <span className="hg-result-note-said">{said.inTheApp}</span>
+    </span>
+  );
+}
+
+/** *Make proposal*, or *Open proposal* once the design has one. `quiet`: another act is the person's next one. */
+export function ProposalButton({
+  proposal,
+  words,
+  door,
+  quiet,
+}: ProposalFacts & { quiet: boolean }) {
+  const { act, sending, moves } = proposal;
+  if (act === null || (act === 'open' && door === null)) return null;
+  return (
+    <Button
+      variant={quiet ? 'secondary' : 'primary'}
+      size="md"
+      loading={act === 'coming' || sending}
+      onClick={() => moves.open(door ?? NOWHERE)}
+    >
+      {act === 'open' ? words.proposal.open : words.proposal.make}
+    </Button>
+  );
+}

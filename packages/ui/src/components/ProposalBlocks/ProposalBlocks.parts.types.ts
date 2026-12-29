@@ -98,8 +98,12 @@ export interface ProposalPartsWords {
   /** A certification scheme's name, as the market pack words it — `DCR`. */
   // biome-ignore lint/plugin/copy-prop-type: a scheme's name, as the market pack words it
   readonly scheme: (scheme: string) => string;
-  /** Between two brands of one kind — `or`. */
+  /** Between two brands of one kind the customer gets one of — `or`. */
   readonly or: TranslatedText;
+  /** Between two the customer gets both of: the design holds them. */
+  readonly and: TranslatedText;
+  /** Before what comes along with the system — `Also for you`. */
+  readonly also: TranslatedText;
   /** `app`: an empty kind's line — `Pick a brand`. */
   readonly pick: TranslatedText;
   /** `paper`: an empty kind's line while the draft is previewed. */

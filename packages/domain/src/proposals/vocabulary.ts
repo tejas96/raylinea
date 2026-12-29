@@ -80,14 +80,14 @@ export type FillOrigin = (typeof FILL_ORIGINS)[number];
 
 /**
  * The bounds the builder states where a value is typed and Generate checks again. Each is a fixed
- * figure; a stored value a later design derives is never bounded by these.
+ * figure; the size a design gives is never bounded by these.
  */
 export const PROPOSAL_LIMITS = {
   /** System capacity, kW. */
   capacityKw: { min: 0.5, max: 7000 },
   /** The size stepper's step, kW. */
   capacityStepKw: 0.5,
-  /** A section lists one to three brands, read as alternatives. */
+  /** A section lists one to three brands that a person picks, read as alternatives; a design's are as many as it has. */
   brandsPerCategory: 3,
   /** A component's one line for the customer, characters. */
   componentDescription: 110,

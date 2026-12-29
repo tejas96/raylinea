@@ -15,12 +15,13 @@ import type {
 } from './checklist-findings';
 import { sizeFindings } from './checklist-size';
 import { isCountedCategory } from './component-category';
+import { type DesignBehind, hasBatteryApart } from './design-facts';
 import { systemMonthlyKwh } from './energy';
 import type { ProposalDealFacts, ProposalFieldSet } from './field-set';
 import type { ProposalMoney } from './money';
 import { emptyCategories } from './standing';
 import type { ProposalStep } from './steps';
-import { needsBattery } from './system-type';
+import { lacksBattery } from './system-type';
 import { PROPOSAL_LIMITS } from './vocabulary';
 
 /**
@@ -38,8 +39,10 @@ export interface GenerateCheckInput {
   readonly certification: CertificationSchemesPack;
   /** `formats.proposal`; `null` on a pack that declares none, and the size checks then say so. */
   readonly market: ProposalMarketFacts | null;
-  /** What stands behind the document: no design in V1, so only the heuristic tiers fit. */
+  /** What stands behind the document: with no design, only the heuristic tiers fit. */
   readonly basis: DocumentBasis;
+  /** The design behind the document; `null` for none. */
+  readonly design: DesignBehind | null;
   /** The reader holds the cost grant (`F2.M01.manage-catalog`): the loss is stated, else withheld. */
   readonly viewerSeesCost: boolean;
   /** The company holds a tax registration. */
@@ -78,15 +81,19 @@ function blank(text: string | null): boolean {
 
 /** Every required field that is empty or out of its range, in step order. */
 function missingFields(input: GenerateCheckInput): readonly RequiredField[] {
-  const { fields, deal, formats } = input;
+  const { fields, deal, formats, design } = input;
   const { system, performance, financials } = fields;
+  // A design is as large as it is drawn: the limits are for a size that a person types.
+  const sized =
+    inRange(system.capacityKw, PROPOSAL_LIMITS.capacityKw) ||
+    (design !== null && design.capacityKw === system.capacityKw);
   const major = 10 ** formats.minorUnitDigits;
   const tariff = financials.tariffPerKwh === null ? null : financials.tariffPerKwh / major;
   const emiUnfit =
     system.emi !== null && !(Number.isFinite(system.emi.tenureYears) && system.emi.tenureYears > 0);
   const missing: readonly (readonly [RequiredField, boolean])[] = [
     ['deal.segment', deal.segment === null],
-    ['system.capacityKw', !inRange(system.capacityKw, PROPOSAL_LIMITS.capacityKw)],
+    ['system.capacityKw', !sized],
     ['system.priceInclusive', system.priceInclusive === null],
     [
       'system.battery.capacityKwh',
@@ -101,7 +108,7 @@ function missingFields(input: GenerateCheckInput): readonly RequiredField[] {
       'performance.efficiencyPercent',
       !inRange(performance.efficiencyPercent, PROPOSAL_LIMITS.efficiencyPercent),
     ],
-    ['performance.generation', systemMonthlyKwh(performance, system.capacityKw) === null],
+    ['performance.generation', systemMonthlyKwh(performance, system.capacityKw, design) === null],
     ['financials.tariffPerKwh', !inRange(tariff, PROPOSAL_LIMITS.tariffPerKwh)],
     [
       'financials.horizonYears',
@@ -184,7 +191,7 @@ function lineBlocks(input: GenerateCheckInput): readonly GenerateBlock[] {
 function moneyBlocks(input: GenerateCheckInput): readonly GenerateBlock[] {
   const { fields, money } = input;
   const blocks: GenerateBlock[] = [];
-  if (needsBattery(fields.system.systemType) && fields.system.battery === null) {
+  if (lacksBattery(fields.system, hasBatteryApart(input.design))) {
     blocks.push({
       check: 'battery_required',
       systemType: fields.system.systemType,

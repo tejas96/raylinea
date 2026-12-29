@@ -24,12 +24,12 @@ import type {
 } from './bom-papers-view';
 import type { BomRateQueue } from './bom-rate-queue';
 import { useRepositories } from './context';
+import { UnsavedError } from './design-counted-now';
 import { readFailureOf } from './read';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue } from './studio-save-queue';
 
-class UnsavedError extends Error {}
 /** The list is another by now, or is being counted again. */
 class ListMovedOnError extends Error {}
 

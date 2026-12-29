@@ -1,4 +1,4 @@
-/** The proposal builder's view models (block 8): this file re-exports its slice's hooks. */
+/** The proposal builder's view models: this file re-exports its slice's hooks. */
 export type {
   BuilderFrame,
   BuilderSaveState,
@@ -10,6 +10,7 @@ export type {
   PaymentPartEditing,
   PhaseEditing,
 } from './proposal-builder-sheets';
+export type * from './proposal-design-model';
 export type { NewPart, PartLabels } from './proposal-part-offers';
 export type { BuilderCheck, BuilderReady } from './use-builder-check';
 export type {

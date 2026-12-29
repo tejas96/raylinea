@@ -3,6 +3,7 @@ import type { ApprovalScreen } from './approval-view';
 import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-view';
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
+import type { DesignProposalScreen } from './design-proposal-view';
 import type { ResultNote } from './result-note-view';
 import type { SideSaving } from './studio-save-queue';
 
@@ -76,10 +77,12 @@ export interface ResultScreen {
   readonly list: BomShown | null;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
+  /** The proposal made from the design. */
+  readonly proposal: DesignProposalScreen;
   readonly customer: CustomerLook;
   /** What a person does to the BOM. */
   readonly bomActs: BomActs;
-  /** The BOM, the signs, or what the customer sees, holds the foot. */
+  /** The BOM, the signs, what the customer sees, or what a proposal would lose, holds the foot. */
   readonly footOpen: boolean;
   /** A rate, or an item for new designs, is not saved yet; or it waits for its card to close. */
   readonly unsent: boolean;

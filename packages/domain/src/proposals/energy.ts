@@ -1,18 +1,26 @@
 import { MONTHS_PER_YEAR } from '../format/month';
+import { type DesignMonths, designMonthsAt } from './design-facts';
 import type { MonthlyFigures, PerformanceFields } from './field-set';
 
 /**
  * A system's generation from what the energy source answered. The source
  * is asked once per point for 1 kWp at ZERO system loss; the size and step 4's efficiency are
- * applied here, once, so losses are never taken twice. Energy, never money — a screen may read it.
+ * applied here, once, so losses are never taken twice. A design's own months have theirs already.
+ * Energy, never money — a screen may read it.
  */
 
-/** The system's kWh for each month: the person's own figures where they typed them, else the source's. */
+/**
+ * The system's kWh for each month: the person's own figures where they typed them, else the
+ * design's while the size is its own, else the source's.
+ */
 export function systemMonthlyKwh(
   performance: PerformanceFields,
   capacityKw: number | null,
+  design: DesignMonths | null,
 ): MonthlyFigures | null {
   if (performance.editedMonthlyKwh !== null) return performance.editedMonthlyKwh;
+  const designed = designMonthsAt(design, capacityKw);
+  if (designed !== null) return designed;
   if (performance.yieldPerKwp === null || capacityKw === null) return null;
   const factor = (capacityKw * performance.efficiencyPercent) / 100;
   return performance.yieldPerKwp.map((kwh) => kwh * factor);

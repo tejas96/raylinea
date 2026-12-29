@@ -16,6 +16,15 @@ export const proposalBuildAddress = (proposalId: string): string =>
   `${DOOR_SEGMENT.proposals}/${proposalId}/build`;
 
 /**
+ * The design at its Result: back to the studio where the person came from it, else it opens over this screen.
+ */
+export function useToDesignResult(): (designId: string) => void {
+  const navigation = useNavigation();
+  const back = { pop: true, merge: true };
+  return (designId) => navigation.navigate('Design', { designId, step: 'result' }, back);
+}
+
+/**
  * The phone's own moves off a proposal screen — the platform adapter every proposal view model is
  * handed: the navigator, the customer's chat opened with the words typed, the phone's share sheet
  * (it holds Copy and the person's own apps — React Native's clipboard has left its core) and a
@@ -25,6 +34,7 @@ export const proposalBuildAddress = (proposalId: string): string =>
 export function useProposalMoves() {
   const navigation = useNavigation();
   const openTab = useOpenTab();
+  const toDesign = useToDesignResult();
   /**
    * Hands the text to the share sheet; `handedOn` runs once the person took it somewhere. Android
    * answers "shared" even when the person backs out of the chooser, so there nothing is claimed —
@@ -71,6 +81,7 @@ export function useProposalMoves() {
     },
     /** The lead, opened on its *Mark won* sheet — a proposal's *Confirm won*. */
     toLeadWon: (leadId: string) => navigation.navigate('LeadDetail', { leadId, won: '1' }),
+    toDesign,
     toProject: (projectId: string) => navigation.navigate('ProjectDetail', { projectId }),
     toTaxNumber: () =>
       navigation.navigate('SettingsRow', { segment: SETTINGS_SEGMENT.company_profile }),

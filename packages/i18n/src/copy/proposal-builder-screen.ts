@@ -24,6 +24,7 @@ import {
   proposalTimelineStepWords,
 } from './proposal-builder-steps-rest';
 import { proposalSystemStepWords } from './proposal-builder-system';
+import { proposalDesignCardWords } from './proposal-design-said';
 
 export type { BuilderSaidFacts, BuilderSaidStep } from './proposal-builder-facts';
 
@@ -60,6 +61,9 @@ function systemSaid(t: T, facts: BuilderSaidFacts, step: SystemStep) {
     ...(step.batteryNeeded === null
       ? {}
       : { battery: proposalBatteryNoticeWords(t, step.systemType) }),
+    ...(step.design === undefined
+      ? {}
+      : { design: proposalDesignCardWords(t, step.design, facts.format) }),
     ...(step.noTax ? { noTax: proposalNoTaxNoticeWords(t, taxFacts) } : {}),
   };
 }

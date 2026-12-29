@@ -1,13 +1,15 @@
 import type { ProposalMarketFacts } from '../format/proposal-facts';
 import { PHASE_COUNT } from '../format/supply-phase';
 import type { GenerateWarning, SkippedCheck } from './checklist-findings';
+import { isDesignPart } from './design-facts';
 import type { ComponentLine, ProposalDealFacts, ProposalFieldSet } from './field-set';
 
 /**
- * The size checks (owner ruling 2026-11-13): the panels against the system size, the
+ * The size checks: the panels against the system size, the
  * panels against the inverter, the system against the sanctioned load, the inverter's phases
- * against the supply. Each WARNS with both figures and never blocks; each runs per brand where a
- * section lists two or three; and one whose input is unknown says it was skipped and why.
+ * against the supply. Each WARNS with both figures and never blocks; each runs per brand a person
+ * picked, and once for all the parts of the design, which work together, save the phases, which each
+ * inverter has of its own; and one whose input is unknown says it was skipped and why.
  */
 
 type PanelLine = Extract<ComponentLine, { category: 'panel' }>;
@@ -41,6 +43,49 @@ function inverterKwOf(inverter: InverterLine): number | null {
   return inverter.count === null || inverter.capacityKw === null
     ? null
     : inverter.count * inverter.capacityKw;
+}
+
+interface Sized {
+  readonly count: number | null;
+  readonly each: number | null;
+}
+
+/** So many of some size each, as one: their count, and their mean size. */
+function summed(parts: readonly Sized[]): Sized {
+  let count = 0;
+  let whole = 0;
+  for (const part of parts) {
+    if (part.count === null || part.each === null) return { count: null, each: null };
+    count += part.count;
+    whole += part.count * part.each;
+  }
+  return { count, each: count === 0 ? null : whole / count };
+}
+
+/** A section as the checks read it: the design's parts as one line, and each picked brand as its own. */
+function asChecked<Line extends PanelLine | InverterLine>(
+  lines: readonly Line[],
+  merged: (first: Line, all: readonly Line[]) => Line,
+): readonly Line[] {
+  const [first, ...more] = lines.filter(isDesignPart);
+  if (first === undefined || more.length === 0) return lines;
+  const all = [first, ...more];
+  const brand = all.map((line) => line.brand).join(' + ');
+  return [{ ...merged(first, all), brand }, ...lines.filter((line) => !isDesignPart(line))];
+}
+
+function panelsChecked(lines: readonly PanelLine[]): readonly PanelLine[] {
+  return asChecked(lines, (first, all) => {
+    const { count, each } = summed(all.map((l) => ({ count: l.count, each: l.wattPeak })));
+    return { ...first, count, wattPeak: each };
+  });
+}
+
+function invertersChecked(lines: readonly InverterLine[]): readonly InverterLine[] {
+  return asChecked(lines, (first, all) => {
+    const { count, each } = summed(all.map((l) => ({ count: l.count, each: l.capacityKw })));
+    return { ...first, count, capacityKw: each };
+  });
 }
 
 function panelsAgainstSize(
@@ -194,8 +239,8 @@ export function sizeFindings(
           },
         ]
       : [
-          panelsAgainstSize(panels, systemKw, market),
-          panelsAgainstInverters(panels, inverters, market),
+          panelsAgainstSize(panelsChecked(panels), systemKw, market),
+          panelsAgainstInverters(panelsChecked(panels), invertersChecked(inverters), market),
         ];
   const all = [...sized, sizeAgainstLoad(systemKw, deal), phasesAgainstSupply(inverters, deal)];
   return {

@@ -279,6 +279,8 @@ export function proposalValueSetOf(
           },
     savings: document.savings === null ? null : savingsOf(document.savings, read, source),
     emi: document.emi === null ? null : emiOf(document.emi, read),
+    // An api of before says nothing of a design: then the document stands on none.
+    design: document.fromDesign ?? null,
     pages: document.pages.filter(isProposalPage),
     basisLine: document.basisLine,
     validityDays: document.validityDays,

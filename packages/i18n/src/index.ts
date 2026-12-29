@@ -148,6 +148,7 @@ export type { JoinRequestAsker } from './copy/join-request';
 export { joinRequestNotice } from './copy/join-request';
 export * from './copy/kanban';
 export * from './copy/list-top';
+export { madeWithLine } from './copy/made-with';
 export * from './copy/map-surface';
 export * from './copy/menu';
 export * from './copy/money-summary';
@@ -204,6 +205,7 @@ export { stageWords } from './copy/project-stages';
 export * from './copy/projects';
 export * from './copy/proposal-after';
 export * from './copy/proposal-builder';
+export { type ProposalDesignWords, proposalDesignWords } from './copy/proposal-design';
 export * from './copy/proposal-document-pages';
 export type { ProposalTemplateWords } from './copy/proposal-template';
 export {

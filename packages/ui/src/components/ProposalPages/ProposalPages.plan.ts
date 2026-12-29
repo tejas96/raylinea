@@ -72,6 +72,7 @@ export const paperBlock = {
     mode: 'paper',
     categories: requiredCategories(snapshot.fields),
     components: snapshot.fields.components,
+    extras: snapshot.design?.extras ?? [],
     words: words.blocks.parts,
   }),
   generation: ({ snapshot, facts, words }: Page): ProposalGenerationBlockProps | null =>

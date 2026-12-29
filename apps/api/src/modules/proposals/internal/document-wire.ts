@@ -213,6 +213,10 @@ export function documentWire(
     generation: generationWire(snapshot),
     savings: snapshot.savings === null ? null : savingsWire(snapshot.savings, digits),
     emi: snapshot.emi === null ? null : emiWire(snapshot.emi, digits),
+    fromDesign: snapshot.design && {
+      version: snapshot.design.version,
+      extras: [...snapshot.design.extras],
+    },
     pages: [...snapshot.pages],
     basisLine: snapshot.basisLine,
     validityDays: snapshot.validityDays,

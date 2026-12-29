@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useGuardedMove } from '../../../lib/leave-guard';
 import { saveFile } from '../../../lib/save-file';
 import { settingsRowPath } from '../../settings';
-import { leadPath, proposalBuilderPath, proposalPath } from '../../shell';
+import { designResultPath, leadPath, proposalBuilderPath, proposalPath } from '../../shell';
 
 /**
  * The builder's web moves — the platform adapter: the step rides the address (`?step=`), so the
@@ -27,6 +27,7 @@ export function useBuilderMoves(proposalId: string): {
     intents: {
       toStep: (step) => router.push(proposalBuilderPath(proposalId, step), { scroll: false }),
       toLead: (leadId) => guarded(() => router.push(leadPath(leadId))),
+      toDesign: (designId) => guarded(() => router.push(designResultPath(designId))),
       toProposal: (id) => router.push(proposalPath(id)),
     },
     openFile: saveFile,

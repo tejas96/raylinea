@@ -1,0 +1,41 @@
+import type {
+  DesignProposal,
+  DesignProposalAnswer,
+  DesignProposalWrite,
+} from '@raylinea/contracts';
+import type { ApiClient } from '../client/client';
+import { bodyAt, bodyOrRefusalsAt } from '../errors/errors';
+import { DesignMovedOnError } from './bom-paper-repository';
+import { DesignActRefusedError } from './studio-repository';
+
+/** The proposal a design has, and the one act that makes it, opens it, or fills it again. */
+export interface DesignProposalRepository {
+  read(designId: string, signal?: AbortSignal): Promise<DesignProposal>;
+  /**
+   * A design saved elsewhere since it was counted, or a proposal changed since it was looked at, leaves as
+   * `DesignMovedOnError`; a closed lead's, or a design with no panels, as `DesignActRefusedError`.
+   */
+  make(designId: string, body: DesignProposalWrite): Promise<DesignProposalAnswer>;
+}
+
+export function createDesignProposalRepository(api: ApiClient): DesignProposalRepository {
+  const routes = api.designProposal;
+  const at = (id: string) => ({ params: { id } });
+  return {
+    read: (id, signal) => bodyAt(() => routes.read({ ...at(id), fetchOptions: { signal } }), 200),
+    make: async (id, body) => {
+      const answer = await bodyOrRefusalsAt(
+        () => routes.make({ ...at(id), body }),
+        200,
+        [409, 422],
+      );
+      if (answer.answered) return answer.body;
+      const { refused } = answer;
+      if (refused.status === 422) {
+        const { facts, message, code } = refused.body.error;
+        throw new DesignActRefusedError(facts.refusal, message, code);
+      }
+      throw new DesignMovedOnError(refused.body.error.message, refused.body.error.code);
+    },
+  };
+}

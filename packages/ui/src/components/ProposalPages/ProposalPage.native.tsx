@@ -110,12 +110,27 @@ function BankBody(props: ProposalPageProps) {
   );
 }
 
+function SystemBody(props: ProposalPageProps) {
+  const ink = useBlockInk('paper');
+  const { engineerChecks } = props.words;
+  return (
+    <>
+      <ProposalPartsBlock {...paperBlock.parts(props)} />
+      {engineerChecks === undefined ? null : (
+        <Text variant="body" style={[styles.checks, { color: ink.text }]}>
+          {engineerChecks}
+        </Text>
+      )}
+    </>
+  );
+}
+
 /** A page's body by its name; a page with one block draws it over the plan's facts. */
 const BODY = {
   about: AboutBody,
   price: PriceBody,
   bank: BankBody,
-  system: (props: ProposalPageProps) => <ProposalPartsBlock {...paperBlock.parts(props)} />,
+  system: SystemBody,
   generation: (props: ProposalPageProps) => {
     const generation = paperBlock.generation(props);
     return generation && <ProposalGenerationBlock {...generation} />;
@@ -193,6 +208,12 @@ const styles = StyleSheet.create({
   includedLine: { width: '47%', flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   tick: { marginTop: 3, width: 16, height: 16, borderRadius: theme.radius['rf-xl'] },
   includedWords: { flex: 1, fontSize: theme.type.document['doc-fs'], lineHeight: 22 },
+  checks: {
+    marginTop: 'auto',
+    marginBottom: 12,
+    fontSize: theme.type.document['doc-fs-lead'],
+    lineHeight: 26,
+  },
   absent: { fontSize: theme.type.document['doc-fs-lead'], lineHeight: 26 },
   close: { marginTop: 'auto', height: 240, borderRadius: theme.radius['r-lg'] },
   closeWords: { marginTop: 'auto', paddingHorizontal: 28, paddingBottom: 24, gap: 4 },

@@ -1,16 +1,21 @@
-import { View } from 'react-native';
+import { theme } from '@raylinea/theme';
+import { type ColorValue, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import type { ThemeColor } from '../../primitives/Color/colors';
 import { colors } from '../../primitives/Color/colors';
 import { LOGO, LOGO_VIEW_BOX, logoBox, PRODUCT_NAME, TILE, TILE_VIEW_BOX } from './Wordmark.shapes';
 import type { LogoTileProps, WordmarkProps } from './Wordmark.types';
+
+const GROUND_INK = {
+  paper: theme.palettes.light['logo-ink'],
+  dark: theme.palettes.dark['logo-ink'],
+} as const;
 
 function Sign({
   ink,
   lineWidth,
   sunRadius,
 }: {
-  ink: ThemeColor;
+  ink: ColorValue;
   lineWidth: number;
   sunRadius: number;
 }) {
@@ -30,7 +35,8 @@ function Sign({
 }
 
 /** The Raylinea logo: the sign and the name. */
-export function Wordmark({ size = 22 }: WordmarkProps) {
+export function Wordmark({ size = 22, ground }: WordmarkProps) {
+  const ink = ground === undefined ? colors['logo-ink'] : GROUND_INK[ground];
   return (
     <View
       accessible
@@ -40,8 +46,8 @@ export function Wordmark({ size = 22 }: WordmarkProps) {
     >
       {/* The box holds the size: the Svg would cut its own width and height to whole points. */}
       <Svg width="100%" height="100%" viewBox={LOGO_VIEW_BOX}>
-        <Sign ink={colors['logo-ink']} lineWidth={LOGO.lineWidth} sunRadius={LOGO.sunRadius} />
-        <Path d={LOGO.name} fill={colors['logo-ink']} fillRule="evenodd" />
+        <Sign ink={ink} lineWidth={LOGO.lineWidth} sunRadius={LOGO.sunRadius} />
+        <Path d={LOGO.name} fill={ink} fillRule="evenodd" />
       </Svg>
     </View>
   );

@@ -11,7 +11,12 @@ import {
   proposalStandingOf,
   statusWhenLeadCloses,
 } from '@raylinea/domain';
-import { fieldSetOf, minorUnitsToDecimal, proposalNumberOf } from '@raylinea/domain/server';
+import {
+  fieldSetOf,
+  minorUnitsToDecimal,
+  proposalDesignOf,
+  proposalNumberOf,
+} from '@raylinea/domain/server';
 import { and, desc, eq, inArray, ne } from 'drizzle-orm';
 import { payableOnLink, versionOnLink } from '../../common/db/proposal-on-link.repository';
 import { memberNameOf } from './crm.lead-columns.repository';
@@ -52,6 +57,7 @@ export async function leadProposalsOf(
       openedAt: proposal.openedAt,
       answer: proposal.answer,
       fieldSet: proposal.fieldSet,
+      design: proposal.design,
       payableMinor: payableOnLink,
       createdBy: proposal.createdBy,
       creatorName: memberNameOf(userAccount),
@@ -74,7 +80,11 @@ export async function leadProposalsOf(
   };
   return {
     items: rows
-      .map((stored) => ({ ...stored, fieldSet: fieldSetOf(stored.fieldSet) }))
+      .map((stored) => ({
+        ...stored,
+        fieldSet: fieldSetOf(stored.fieldSet),
+        design: proposalDesignOf(stored.design),
+      }))
       .map((row) => ({
         id: row.id,
         number: row.number === null ? null : proposalNumberOf(row.number),
@@ -88,7 +98,10 @@ export async function leadProposalsOf(
           won,
         }),
         // Done and default both count: the templates only tell those two apart (`draftProgress`).
-        progress: draftProgress({ fields: row.fieldSet, deal, templates: row.fieldSet }),
+        progress: draftProgress({
+          ...{ fields: row.fieldSet, deal, templates: row.fieldSet },
+          design: row.design,
+        }),
         capacityKw: row.fieldSet.system.capacityKw,
         payable:
           row.payableMinor === null

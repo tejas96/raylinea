@@ -74,7 +74,8 @@ function decimalDigits(quantity: number): string {
 /**
  * An estimate to the whole major unit of its currency — the currency's own `minorUnitDigits`, never
  * a typed 100: a projected saving to the paisa claims a precision no estimate has. Half a major
- * unit rounds away from zero. Money owed — a price, a tax, a part, an instalment — never comes here.
+ * unit rounds away from zero. Money owed — a tax, a part, an instalment, a price a person set — never comes
+ * here; the price the app works out of a design does, for it is one it offers.
  */
 export function wholeMajorUnits(amount: number, minorUnitDigits: number): MinorUnits {
   const perMajorUnit = 10 ** minorUnitDigits;

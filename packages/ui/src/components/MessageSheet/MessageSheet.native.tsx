@@ -16,14 +16,14 @@ import { copyGlyphOf, messageActsOf, messageSheetOf } from './MessageSheet.logic
 import type { MessageSheetProps } from './MessageSheet.types';
 
 function Body(props: MessageSheetProps & { readonly composed: ComposedMessage }) {
-  const { words, composed, notice, facts, failure } = props;
+  const { words, composed, notices = [], facts, failure } = props;
   const acts = messageActsOf(props, composed);
   const { out } = acts;
   return (
     <View style={styles.body}>
-      {notice === undefined || notice === null ? null : (
-        <View style={styles.notice}>
-          <HueTile glyph="shield-check" hue="warning" size={40} />
+      {notices.map((notice) => (
+        <View key={notice.title} style={styles.notice}>
+          <HueTile glyph={notice.glyph} hue="warning" size={40} />
           <View style={styles.grow}>
             <Text variant="body" bold color="warning">
               {notice.title}
@@ -38,7 +38,7 @@ function Body(props: MessageSheetProps & { readonly composed: ComposedMessage })
             </Button>
           )}
         </View>
-      )}
+      ))}
       {facts === undefined || facts.length === 0 ? null : <AfterSummary rows={facts} />}
       <MessageBubble {...acts.bubble} />
       {failure === null ? null : (

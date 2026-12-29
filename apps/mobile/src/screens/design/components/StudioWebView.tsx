@@ -1,10 +1,12 @@
 import {
+  type ProposalPageOpen,
   readSiteMapMessage,
   WEB_VIEW_BRIDGE_VERSION,
   type WebViewBack,
   type WebViewInsets,
   type WebViewLeaveAsk,
   type WebViewLend,
+  type WebViewProposals,
   type WebViewStep,
   webViewAskSchema,
 } from '@raylinea/contracts';
@@ -47,6 +49,7 @@ export function StudioWebView({
   asked,
   onLeave,
   onSite,
+  onProposal,
   onUnderBars,
   onUnsent,
   leaveAsks,
@@ -59,6 +62,8 @@ export function StudioWebView({
   onLeave: () => void;
   /** The page asked to change the site details: the phone opens its own Site details. */
   onSite: () => void;
+  /** The person goes on with the design's proposal: its own page opens over the studio. */
+  onProposal: (proposalId: string, page: ProposalPageOpen) => void;
   /**
    * Whether the page keeps clear of the phone's bars itself (it asked `insets-needed`): only then
    * may it run under them. A page that failed to load does not: its state stays inside them.
@@ -200,6 +205,14 @@ export function StudioWebView({
               const lend: WebViewLend = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'token', token };
               view.current?.postMessage(JSON.stringify(lend));
             });
+            return;
+          case 'proposals-needed': {
+            const proposals: WebViewProposals = { v: WEB_VIEW_BRIDGE_VERSION, kind: 'proposals' };
+            view.current?.postMessage(JSON.stringify(proposals));
+            return;
+          }
+          case 'proposal':
+            onProposal(asked.proposalId, asked.page);
             return;
           default:
             // A file leaves the phone's app only for the web app's own page.

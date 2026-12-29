@@ -3,10 +3,12 @@ import {
   type BankDetails,
   type ComponentCategory,
   type ComponentLine,
+  isDesignPart,
   type ProposalCover,
   type ProposalPhase,
   type ProvenanceTier,
   STATED_FIGURE_TIER,
+  sectionCountOf,
 } from '@raylinea/domain';
 import type { MarketFormat } from '../../utils/format';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
@@ -33,20 +35,57 @@ const CATEGORY_GLYPH: Readonly<Record<ComponentCategory, ShellGlyphName>> = {
   battery: 'battery',
 };
 
+export interface BrandView {
+  /** Whose mark stands before the name. */
+  readonly brand: string;
+  /** What is read: the brand, with how many where the design has several. */
+  readonly name: string;
+  /** What stands before it: the customer gets it beside the one before, or in its place. */
+  readonly after: 'and' | 'or' | null;
+}
+
 export interface PartKindView {
   readonly category: ComponentCategory;
   readonly glyph: ShellGlyphName;
   readonly name: TranslatedText;
   /** How many, in words, for a category that carries a count. */
   readonly count: TranslatedText | null;
-  /** The brands listed, read as alternatives; empty while nothing is picked. */
-  readonly brands: readonly string[];
-  /** What prints for the first brand, and its one line for the customer. */
-  readonly detail: string | null;
+  /** The brands listed; empty while nothing is picked. */
+  readonly brands: readonly BrandView[];
+  /** What prints for the first brand; of the design's own, for each that prints another. */
+  readonly details: readonly string[];
   // biome-ignore lint/plugin/copy-prop-type: a line's one sentence for the customer, as the company typed it
   readonly description: string | null;
-  /** The certification scheme the first brand holds, as the market names it. */
+  /** The certification scheme the first brand holds, all of the design's where they are the design's. */
   readonly flag: string | null;
+}
+
+/** The brands of a section: the design's are all in the system, and one a person picks stands in their place. */
+function brandViews(lines: readonly ComponentLine[]): readonly BrandView[] {
+  const several = lines.filter(isDesignPart).length > 1;
+  return lines.map((line, at) => {
+    const designed = isDesignPart(line);
+    const beside = designed && lines.slice(0, at).some(isDesignPart);
+    return {
+      brand: line.brand,
+      name:
+        several && designed && line.count !== null ? `${line.count} × ${line.brand}` : line.brand,
+      after: at === 0 ? null : beside ? 'and' : 'or',
+    };
+  });
+}
+
+/** What prints under the brands: once where it is the same for all, else by its brand. */
+function detailsOf(said: readonly ComponentLine[], words: ProposalPartsWords): readonly string[] {
+  const each = said.flatMap((line) => {
+    const detail = words.detail(line);
+    return detail === null ? [] : [{ brand: line.brand, detail }];
+  });
+  const [first] = each;
+  if (first === undefined) return [];
+  return each.every(({ detail }) => detail === first.detail)
+    ? [first.detail]
+    : each.map(({ brand, detail }) => `${brand}: ${detail}`);
 }
 
 /** One kind per category the proposal must fill, in the order the step and the document draw them. */
@@ -58,17 +97,20 @@ export function partKindViews(
   return categories.map((category) => {
     const lines = components.filter((line) => line.category === category);
     const first = lines[0];
-    const scheme = first?.certifications[0]?.scheme;
+    const designed = lines.filter(isDesignPart);
+    const said = designed.length === 0 ? lines.slice(0, 1) : designed;
+    const scheme = said[0]?.certifications[0]?.scheme;
+    const held = said.every(({ certifications }) => certifications[0]?.scheme === scheme);
+    const count = sectionCountOf(lines);
     return {
       category,
       glyph: CATEGORY_GLYPH[category],
       name: words.kind(category),
-      count:
-        first === undefined || first.count === null ? null : words.count(category, first.count),
-      brands: lines.map((line) => line.brand),
-      detail: first === undefined ? null : words.detail(first),
+      count: count === null ? null : words.count(category, count),
+      brands: brandViews(lines),
+      details: detailsOf(said, words),
       description: first?.description ?? null,
-      flag: scheme === undefined ? null : words.scheme(scheme),
+      flag: scheme === undefined || !held ? null : words.scheme(scheme),
     };
   });
 }

@@ -77,6 +77,11 @@ export interface ProposalCache {
   landed(proposal: ProposalDetail): void;
   /** An act that moved what the customer sees or the forecast counts: a share, an answer, Won. */
   moved(proposal: ProposalDetail): void;
+  /**
+   * A proposal its design filled, on the design's own page: it is read again where it opens, and what was held
+   * of it stands for nothing meanwhile, also when that read fails.
+   */
+  filled(proposalId: string, leadId: string | null): void;
   /** A proposal that is gone — a discarded draft. */
   gone(proposalId: string, leadId: string): void;
   /** Reads the detail again from the server. */
@@ -95,13 +100,15 @@ export function newerOf(held: ProposalDetail | undefined, next: ProposalDetail):
 /** The cache writes of a proposal act, bound to one query client and one company. */
 export function proposalCacheOf(queryClient: QueryClient, tenantId: string): ProposalCache {
   const detailKey = (id: string) => queryKeys.proposals.detail(tenantId, id);
-  const around = (proposalId: string, leadId: string) => {
+  const around = (proposalId: string, leadId: string | null) => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.proposals.lists(tenantId) });
     void queryClient.invalidateQueries({
       queryKey: queryKeys.proposals.about(tenantId, proposalId),
     });
     // The lead's page shows the proposals section and the draft's "n/11".
-    void queryClient.invalidateQueries({ queryKey: queryKeys.crm.lead(tenantId, leadId) });
+    if (leadId !== null) {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.crm.lead(tenantId, leadId) });
+    }
   };
   const landed = (proposal: ProposalDetail) => {
     queryClient.setQueryData<ProposalDetail>(detailKey(proposal.id), (held) =>
@@ -123,6 +130,10 @@ export function proposalCacheOf(queryClient: QueryClient, tenantId: string): Pro
       void queryClient.invalidateQueries({ queryKey: queryKeys.crm.all(tenantId) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.dashboards.owner(tenantId) });
     },
+    filled: (proposalId, leadId) => {
+      void queryClient.resetQueries({ queryKey: detailKey(proposalId) });
+      around(proposalId, leadId);
+    },
     gone: (proposalId, leadId) => {
       queryClient.removeQueries({ queryKey: detailKey(proposalId) });
       around(proposalId, leadId);
@@ -136,3 +147,6 @@ export function useProposalCache(): ProposalCache {
   const tenantId = useTenantId();
   return useMemo(() => proposalCacheOf(queryClient, tenantId), [queryClient, tenantId]);
 }
+
+/** For a page whose own web view filled a proposal: what this app holds of it is of before. */
+export const useProposalFilled = (): ProposalCache['filled'] => useProposalCache().filled;

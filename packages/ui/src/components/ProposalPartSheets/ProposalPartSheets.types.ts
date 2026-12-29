@@ -57,7 +57,7 @@ export interface ProposalPartPickerProps {
   readonly options: readonly PartOption[] | null;
   readonly search: string;
   readonly onSearch: (search: string) => void;
-  /** The section holds its three brands: an unpicked option is inert, and the sheet says why. */
+  /** A person picked the section's three brands: an unpicked option is inert, and the sheet says why. */
   readonly full: boolean;
   readonly onToggle: (key: string) => void;
   /** Opens the edit sheet for a picked brand. */

@@ -5,6 +5,7 @@ import {
   useProposalTrackScreen,
 } from '@raylinea/data/react';
 import {
+  designChangedNoticeWords,
   destinationLabel,
   messageSheetWords,
   proposalActFailureWords,
@@ -16,6 +17,7 @@ import {
 } from '@raylinea/i18n';
 import {
   MessageSheet,
+  type MessageSheetNotice,
   ProposalTrack,
   ScaledProposalPage,
   TRACK_COVER_WIDTH,
@@ -139,11 +141,7 @@ export function ProposalTrackScreen({
           onClose={screen.close}
           words={sheetWords(kind)}
           message={screen.message}
-          notice={
-            kind === 'share' && screen.withoutTaxNumber && detail !== null && taxName !== null
-              ? taxNumberNoticeOf(t, taxName, detail, screen)
-              : null
-          }
+          notices={kind === 'share' ? shareNoticesOf(t, taxName, detail, screen) : []}
           pending={screen.sheet === kind ? screen.pending : null}
           failure={screen.sheet === kind ? proposalActFailureWords(t, screen.failure) : null}
           onShare={screen.share}
@@ -177,13 +175,36 @@ export function ProposalTrackScreen({
 
 type T = ReturnType<typeof useProposalFormats>['t'];
 
+type Detail = NonNullable<Extract<TrackView['read'], { kind: 'ready' }>['value']>;
+
+/** What a person should know before the share: neither stops it. */
+function shareNoticesOf(
+  t: T,
+  taxName: string | null,
+  detail: Detail | null,
+  screen: TrackView,
+): readonly MessageSheetNotice[] {
+  const notices: MessageSheetNotice[] = [];
+  if (screen.designBehind !== null) {
+    const said = designChangedNoticeWords(t, { version: screen.designBehind });
+    notices.push({
+      ...{ glyph: 'alert-triangle', title: said.title, line: said.line },
+      act: { label: said.open, onPress: screen.openDesign },
+    });
+  }
+  if (screen.withoutTaxNumber && detail !== null && taxName !== null) {
+    notices.push(taxNumberNoticeOf(t, taxName, detail, screen));
+  }
+  return notices;
+}
+
 /** The first send with no tax number: who may add it is offered *Add it*. */
 function taxNumberNoticeOf(
   t: T,
   taxName: string,
-  detail: NonNullable<Extract<TrackView['read'], { kind: 'ready' }>['value']>,
+  detail: Detail,
   screen: TrackView,
-) {
+): MessageSheetNotice {
   const mayAdd = detail.rights.writesCompanyFacts;
   const notice = taxNumberNoticeWords(t, {
     taxName,
@@ -191,6 +212,7 @@ function taxNumberNoticeOf(
     ownerName: detail.companyFactsBy?.name ?? null,
   });
   return {
+    glyph: 'shield-check',
     title: notice.title,
     line: notice.line,
     ...(mayAdd ? { act: { label: notice.add, onPress: screen.addTaxNumber } } : {}),
@@ -222,6 +244,7 @@ function trackMovesOf(moves: ProposalMoves) {
     copy: moves.copy,
     openFile: moves.openFile,
     toTaxNumber: moves.toTaxNumber,
+    toDesign: moves.toDesign,
   };
 }
 

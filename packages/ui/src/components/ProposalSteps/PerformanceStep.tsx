@@ -8,7 +8,9 @@ import { LinkAct, StepNote } from './StepParts';
 
 function FilledCard({ view }: { view: PerformanceStepView }) {
   const { words, fill } = view;
-  const fallback = fill !== 'source';
+  const fallback = fill !== 'source' && fill !== 'design';
+  /* The design's months stand as they are: there is nothing to bring back until one is typed. */
+  const refills = fill !== 'filling' && (fill !== 'design' || view.edited);
   return (
     <div className="hg-pst-auto" data-tone={fallback ? 'fallback' : undefined} role="status">
       <HueTile
@@ -20,9 +22,7 @@ function FilledCard({ view }: { view: PerformanceStepView }) {
         <span className="hg-pst-auto-title">{words.fillTitle}</span>
         <span className="hg-pst-auto-line">{words.fillLine}</span>
       </span>
-      {fill === 'filling' ? null : (
-        <LinkAct glyph="retry" label={words.refill} onPress={view.onRefill} />
-      )}
+      {!refills ? null : <LinkAct glyph="retry" label={words.refill} onPress={view.onRefill} />}
     </div>
   );
 }

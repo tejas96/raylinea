@@ -38,6 +38,7 @@ import { pricingContract } from './pricing';
 import { paymentsContract } from './projects/payments';
 import { projectActsContract } from './projects/project-acts';
 import { projectsContract } from './projects/projects';
+import { designProposalContract } from './proposals/from-design';
 import { proposalsContract } from './proposals/proposals';
 import { savedPartsContract } from './proposals/saved-parts';
 import { searchContract } from './search';
@@ -143,6 +144,7 @@ export * from './proposals/detail';
 export * from './proposals/document';
 export * from './proposals/entries';
 export * from './proposals/field-set';
+export * from './proposals/from-design';
 export * from './proposals/money';
 export * from './proposals/proposals';
 export * from './proposals/saved-parts';
@@ -269,6 +271,7 @@ const proposalRouters = c.router(
 const studioRouters = c.router(
   {
     bomPaper: bomPaperContract,
+    designProposal: designProposalContract,
     designSign: designSignContract,
     bomRates: bomRatesContract,
     places: placesContract,

@@ -224,6 +224,7 @@ function rowWire(row: ListRow, pack: MarketPack): ProposalRow {
       },
       // Done and default both count: the templates only tell those two apart.
       templates: row.fieldSet,
+      design: row.design,
     }),
     latest: latestOf(row, standing),
     stale: freshness !== null && freshness.kind !== 'current',

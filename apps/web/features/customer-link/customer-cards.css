@@ -10,6 +10,28 @@
   min-width: 0;
 }
 
+.hg-cust-checks {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+.hg-cust-bar > .hg-cust-checks {
+  padding: var(--sp-1) var(--sp-2) 0;
+}
+
+.hg-cust-made {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
 .hg-cust-said {
   margin: 0;
   color: var(--text-primary);
@@ -108,6 +130,7 @@
   inset-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom));
   z-index: 4;
   display: flex;
+  flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-2);
   border-radius: var(--r-xl);
@@ -130,12 +153,17 @@
 
 /* The main act keeps its own width and the door to everything else takes the rest, so neither
    label breaks at a phone's width. */
-.hg-cust-bar > * {
+.hg-cust-bar-acts {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.hg-cust-bar-acts > * {
   flex: 0 0 auto;
   min-width: 0;
 }
 
-.hg-cust-bar > :last-child {
+.hg-cust-bar-acts > :last-child {
   flex: 1 1 auto;
 }
 

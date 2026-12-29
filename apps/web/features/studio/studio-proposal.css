@@ -1,0 +1,156 @@
+/* What a proposal takes from the design, before it does: beside the house on a laptop, at a phone's foot. */
+.hg-studio-glass.hg-panels-card.hg-ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-block-size: 100%;
+  padding: var(--sp-4) var(--sp-5) var(--sp-4);
+  overflow: hidden;
+  /* biome-ignore lint/plugin/raw-white-css: two sides of a row are compared on it: solid */
+  background: var(--surface);
+}
+
+.hg-ask-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.hg-ask-head > h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.hg-studio .hg-ask-head .hg-icon-button {
+  inline-size: var(--touch-min);
+  block-size: var(--touch-min);
+  margin-inline-end: calc(-1 * var(--sp-2));
+}
+
+.hg-ask-why {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-ask-rows {
+  min-block-size: 0;
+  margin: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.hg-ask-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-block: var(--sp-3);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+}
+
+.hg-ask-row + .hg-ask-row {
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-ask-row > dt {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  color: var(--text-primary);
+}
+
+.hg-ask-row > dt > small {
+  display: block;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-ask-row > dd {
+  display: flex;
+  /* The two figures keep one line: the words beside them wrap first. */
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0 var(--sp-2);
+  min-inline-size: 0;
+  max-inline-size: 70%;
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.hg-ask-row > dd > span {
+  color: var(--text-secondary);
+}
+
+.hg-ask-row > dd > svg {
+  flex: none;
+  align-self: center;
+}
+
+.hg-ask-row > dd > b {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.hg-ask-acts {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+/* The ask stands alone: the step's own card comes back after it. */
+.hg-studio:has(> [data-part="proposal"]) > .hg-studio-bar {
+  display: none;
+}
+
+@media (width >= 968px) {
+  .hg-panels-card.hg-ask {
+    --hg-room: end;
+
+    align-self: center;
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 30));
+    margin-inline-end: calc(var(--studio-tool) + var(--studio-gap));
+  }
+}
+
+@media (width < 968px) {
+  .hg-panels-card.hg-ask {
+    inline-size: 100%;
+    max-block-size: min(100%, 80dvh);
+    padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  }
+
+  .hg-ask-acts > .hg-button {
+    flex: 1;
+  }
+}
+
+/* A phone on its side: beside the house. */
+@media (width < 968px) and (orientation: landscape) {
+  .hg-panels-card.hg-ask {
+    --hg-room: end;
+
+    justify-self: end;
+    inline-size: min(100%, calc(var(--sp-4) * 26));
+    max-block-size: 100%;
+  }
+}

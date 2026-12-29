@@ -9,7 +9,7 @@ import {
   type ProposalFieldSet,
   sameContent,
 } from '@raylinea/domain';
-import { fieldSetEnvelopeOf } from '@raylinea/domain/server';
+import { fieldSetEnvelopeOf, type Stands } from '@raylinea/domain/server';
 import { and, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import type { CreationKey } from '../../common/creation-key';
@@ -50,9 +50,9 @@ export interface DraftFigures {
   readonly money: LeadMoney;
   /** The company's market formats: how its customer's number is judged, how its money is scaled. */
   readonly formats: FormatPack;
-  /** The payable and the discount of a field set on its lead, as domain computes them. */
+  /** The payable and the discount of a proposal on its lead, as domain computes them. */
   figuresOf(
-    fields: ProposalFieldSet,
+    stands: Stands,
     deal: ProposalDealFacts,
   ): { readonly payable: MinorUnits | null; readonly discount: MinorUnits | null };
 }
@@ -130,7 +130,10 @@ export class ProposalsRepository {
         quickMode === stored.quickMode &&
         sameContent(dealAfter.deal, dealBefore.deal);
       if (same) return { outcome: 'unchanged' };
-      const { payable, discount } = figures.figuresOf(fields, dealAfter.deal);
+      const { payable, discount } = figures.figuresOf(
+        { fields, design: stored.design },
+        dealAfter.deal,
+      );
       await tx
         .update(proposal)
         .set({

@@ -108,6 +108,7 @@ const LAID: Laying = {
     return to.holds > 0 && to.name !== '' ? { unit: to } : {};
   },
   own_unit: () => ({}),
+  told: () => ({}),
   words: (_, { to }) => trimmed(to),
   group: (_, { to }) => ({ group: to }),
   off: (_, { to }) => ({ off: to ? true : undefined }),
@@ -168,6 +169,8 @@ function ownAfter(own: BomOwn, act: BomAct): BomOwn | null {
       return { ...own, group: act.to };
     case 'off':
       return kept<BomOwn>({ ...own, off: act.to ? true : undefined });
+    case 'told':
+      return kept<BomOwn>({ ...own, told: act.to ? true : undefined });
     case 'remove':
       return null;
     default:

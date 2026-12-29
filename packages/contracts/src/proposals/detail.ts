@@ -1,4 +1,4 @@
-import { DEVICE_CLASSES, LINK_SECTIONS } from '@raylinea/domain';
+import { DEVICE_CLASSES, LINK_SECTIONS, MONTHS_PER_YEAR } from '@raylinea/domain';
 import { z } from 'zod';
 import {
   amountSchema,
@@ -16,6 +16,7 @@ import { trancheTemplateSchema } from '../document-templates';
 import { generateVerdictSchema } from './checklist';
 import { proposalDocumentSchema } from './document';
 import {
+  designPriceWaitSchema,
   proposalAnswerReadSchema,
   proposalListFilterSchema,
   proposalStandingReadSchema,
@@ -110,6 +111,32 @@ export const MISSING_COMPANY_FACTS = [
 ] as const;
 export type MissingCompanyFact = (typeof MISSING_COMPANY_FACTS)[number];
 
+/** The design a proposal stands on, as the builder reads it: for the company's own people alone. */
+const standsOnDesignSchema = z.object({
+  id: uuidSchema,
+  /** The N of "Design N". */
+  ordinal: z.number().int().positive(),
+  version: z.number().int().positive(),
+  /** The design is not as it was in that version. */
+  changed: z.boolean(),
+  capacityKw: z.number().positive(),
+  panels: z.number().int().positive(),
+  /** January first; `null` where the design knew no months. */
+  monthlyKwh: z.array(z.number().nonnegative()).length(MONTHS_PER_YEAR).nullable(),
+  /** It has a battery that step 3 does not state: a system that needs one lacks none. */
+  batteryApart: z.boolean(),
+  /** The company's price for it, with the tax this proposal is sold at, or why it cannot be worked out. */
+  price: z.discriminatedUnion('state', [
+    z.object({
+      state: z.literal('known'),
+      system: amountSchema,
+      battery: amountSchema.nullable(),
+    }),
+    designPriceWaitSchema.extend({ state: z.literal('waits') }),
+  ]),
+});
+export type StandsOnDesign = z.infer<typeof standsOnDesignSchema>;
+
 const detailShape = {
   id: uuidSchema,
   status: proposalStatusReadSchema,
@@ -142,6 +169,8 @@ const detailShape = {
   }),
   /** The document as it stands now — the draft's live assembly, our cost included where allowed. */
   document: proposalDocumentSchema,
+  /** `null`: made with no design. Absent from an api of before. */
+  design: standsOnDesignSchema.nullable().optional(),
   steps: z.array(z.object({ step: proposalStepSchema, standing: stepStandingSchema })),
   /** "Proposal draft — n/11": hidden Quick steps count once their default is in place. */
   progress: z.object({ complete: z.number().int().nonnegative(), of: z.number().int().positive() }),

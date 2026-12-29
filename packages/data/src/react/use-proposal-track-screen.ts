@@ -1,11 +1,12 @@
 'use client';
-import type { ComposedMessage, ProposalDocument } from '@raylinea/contracts';
+import type { ComposedMessage, ProposalDetail, ProposalDocument } from '@raylinea/contracts';
 import { type Read, versionAwaitingShare, versionsOnLink } from '@raylinea/domain';
 import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { chatOrCopy } from './chat-or-copy';
 import type { ProposalActFailure } from './proposal-cache';
+import type { ProposalTrackMoves } from './proposal-track-moves';
 import { useCrewMessageDue } from './use-crew-message-due';
-import type { MadeFileRead, OpenMadeFile } from './use-made-file';
+import type { MadeFileRead } from './use-made-file';
 import { type ProposalRead, useProposal } from './use-proposal';
 import { useCrewMessage } from './use-proposal-hand-off';
 import { documentRead } from './use-proposal-reader-screen';
@@ -14,36 +15,6 @@ import { useProposalVersions } from './use-proposal-versions';
 
 /** The sheet standing over the track screen. */
 export type TrackSheet = 'share' | 'thank' | 'crew';
-
-/**
- * Where the track screen leads and what the device does for it — the app's adapter (the router,
- * the dialler, the chat picker, the clipboard, a file opened). The hook decides WHEN; the adapter
- * only performs.
- */
-export interface ProposalTrackMoves {
-  toBuilder(proposalId: string): void;
-  toDocument(proposalId: string): void;
-  toVersions(proposalId: string): void;
-  toLinks(proposalId: string): void;
-  /** The lead, where its open task is worked and *Mark won* stands. */
-  toLead(leadId: string): void;
-  toProject(projectId: string): void;
-  /** The lead's page, whose dialler answers a customer who may not be dialled here. */
-  callLead(leadId: string): void;
-  /** Hands the customer's number to the device's dialler — the shipped `tel:` move. */
-  dial(phoneE164: string): void;
-  /**
-   * Opens the customer's chat with the words typed — the person picks the chat and sends. Called
-   * only with a chat address; a market with no chat app copies the words (`chatOrCopy`).
-   */
-  openChat(message: ComposedMessage): void;
-  /** Copies the text; `copied` runs once it is on the clipboard, `notCopied` when the device refuses. */
-  copy(text: string, copied: () => void, notCopied: () => void): void;
-  /** Opens a stored file — the PDF — where the device opens one. */
-  readonly openFile: OpenMadeFile;
-  /** The company profile's tax part, for the first send's *Add it*. */
-  toTaxNumber(): void;
-}
 
 /** What the last hand-off left to say: a toast, said once. */
 export type TrackSaid =
@@ -70,6 +41,8 @@ export interface ProposalTrackScreen {
   readonly crewMessageDue: boolean;
   /** The first send goes out with no tax number: the share sheet says so. */
   readonly withoutTaxNumber: boolean;
+  /** The version of its design that it stands on, where the design changed since: the share sheet says so. */
+  readonly designBehind: number | null;
   /** The hero's acts, by name: each does the one thing its standing offers. */
   readonly acts: {
     readonly continue: () => void;
@@ -103,6 +76,7 @@ export interface ProposalTrackScreen {
   openLinks(): void;
   openFollowUp(): void;
   addTaxNumber(): void;
+  openDesign(): void;
   /** *Withdraw*: asked once in its sheet; its link then says it is no longer active. */
   readonly withdraw: {
     readonly asking: boolean;
@@ -117,6 +91,12 @@ export interface ProposalTrackScreen {
 }
 
 const NO_VERSION = null;
+
+/** The design it stands on, and the version it is of where that is no longer how the design is. */
+function designOf(detail: ProposalDetail | null) {
+  const design = detail?.design ?? null;
+  return { id: design?.id ?? null, behind: design?.changed ? design.version : null };
+}
 
 /**
  * A proposal after it is built: the one read, the share sheet with its
@@ -189,6 +169,7 @@ export function useProposalTrackScreen(
       ? crew
       : ((sheet === 'thank' ? share.acceptance : share.message) ?? { kind: 'loading' });
   const leadId = detail?.lead.id ?? '';
+  const design = designOf(detail);
   const openSheet = (next: TrackSheet) => {
     share.clear();
     setSheet(next);
@@ -199,6 +180,7 @@ export function useProposalTrackScreen(
     awaitingShare: onLink.awaitingShare,
     crewMessageDue: crewDue,
     withoutTaxNumber: detail?.missingCompanyFacts.includes('tax_registration') === true,
+    designBehind: design.behind,
     acts: {
       continue: () => moves.toBuilder(proposalId),
       share: () => openSheet('share'),
@@ -263,7 +245,15 @@ export function useProposalTrackScreen(
     openVersions: () => moves.toVersions(proposalId),
     openLinks: () => moves.toLinks(proposalId),
     openFollowUp: () => moves.toLead(leadId),
-    addTaxNumber: moves.toTaxNumber,
+    addTaxNumber: () => {
+      setSheet(null);
+      moves.toTaxNumber();
+    },
+    openDesign: () => {
+      if (design.id === null) return;
+      setSheet(null);
+      moves.toDesign(design.id);
+    },
     withdraw: {
       asking: asksWithdraw,
       ask: () => {

@@ -164,6 +164,7 @@ export function StudioBomAdd({
   const [unitAsked, setUnitAsked] = useState(0);
   const [group, setGroup] = useState(from);
   const [more, setMore] = useState({ spec: '', make: '', note: '' });
+  const [told, setTold] = useState(false);
   const [every, setEvery] = useState(false);
   const item = { name: name.trim(), unit: unit.trim(), order, group };
   const priced = useAddMoney(facts, item);
@@ -179,7 +180,7 @@ export function StudioBomAdd({
     else if (unit.trim() === '') setUnitAsked((times) => times + 1);
     else {
       acts.add(
-        { ...item, ...typedWords },
+        { ...item, ...typedWords, ...(told && { told }) },
         { priced: priced.said && { ...priced.said, book: said.book }, every },
       );
     }
@@ -194,7 +195,7 @@ export function StudioBomAdd({
     // The number the press kept may be one the design cannot take: the button goes, and nothing is added.
     if (there === undefined || !adds) return;
     // What did not go into the design is priced nowhere, and no new design has it.
-    if (!acts.addTo(there.key, order, typedWords)) return;
+    if (!acts.addTo(there.key, order, typedWords, told)) return;
     if (priced.said) {
       // The form shows what is known of an item of a person's own by that name, and nothing of the design's.
       const seen = there.own === null ? null : priced.said.seen;
@@ -281,6 +282,9 @@ export function StudioBomAdd({
         {field('make', BOM_MAKE_MAX)}
         {field('spec', BOM_TEXT_MAX)}
         {field('note', BOM_TEXT_MAX)}
+        {there === undefined || there.own !== null ? (
+          <Checkbox label={card.told} checked={told} onChange={setTold} />
+        ) : null}
         <Checkbox label={said.card.every} checked={every} onChange={setEvery} />
       </div>
       <Costs of={priced} words={words} />

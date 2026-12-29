@@ -76,6 +76,10 @@
   color: var(--text-tertiary);
   margin-inline-end: 3px;
 }
+.hg-pb-part-extras {
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
 .hg-pb-part-spec {
   font-size: var(--fs-body-sm);
   line-height: var(--lh-body-sm);

@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { customerShortNameOf, type DealSegment } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { ENGINEER_CHECKS } from './proposal-design-said';
 
 /**
  * The customer's page while it is a proposal, in the customer's voice and
@@ -169,6 +170,7 @@ export function customerProposalWords(t: T, facts: CustomerPageFacts) {
         : t(PAGE.hello, {
             name: customerShortNameOf(facts.customerName, facts.customerSegment),
           }),
+    engineerChecks: t(ENGINEER_CHECKS),
     title: (size: string | null) => (size === null ? t(PAGE.titlePlain) : t(PAGE.title, { size })),
     hero: {
       withTax: (tax: string) => t(PAGE.withTax, { tax }),

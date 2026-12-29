@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '../../primitives/Text/Text.native';
 import { CustomerSurface } from '../CustomerSurface/CustomerSurface.native';
 import { TenantScopeContext } from '../CustomerSurface/tenant-scope';
+import { MadeWith } from '../MadeWith/MadeWith.native';
 import {
   type PaperScope,
   PaperScopeContext,
@@ -54,8 +55,9 @@ function SheetFrame({
   words,
   lead,
   band,
+  tone,
   children,
-}: Omit<PageSheetProps, 'tone' | 'still'>) {
+}: Omit<PageSheetProps, 'still'>) {
   const ink = useBlockInk('paper');
   /* A body longer than its page is fitted to it whole. The fit only ever tightens while the page is
      mounted: once fitted, the body is laid out wider and so measures shorter, and a fit that
@@ -138,6 +140,7 @@ function SheetFrame({
           <Text variant="caption" style={[styles.footWords, { color: ink.tertiary }]}>
             {words.foot ?? snapshot.deal.clientName}
           </Text>
+          <MadeWith line={words.madeWith} ground={tone === 'deep' ? 'dark' : 'paper'} />
           <Text variant="mono" style={[styles.footNumber, { color: ink.tertiary }]}>
             {`${number} / ${count}`}
           </Text>
@@ -163,7 +166,7 @@ export function PageSheet({ tone, still: _still, ...sheet }: PageSheetProps) {
       <PaperScopeContext.Provider value={scope.paper}>
         <View style={styles.page}>
           {tone === 'deep' ? <DeepGround /> : null}
-          <SheetFrame {...sheet} />
+          <SheetFrame {...sheet} {...(tone === undefined ? {} : { tone })} />
         </View>
       </PaperScopeContext.Provider>
     </TenantScopeContext.Provider>
@@ -211,6 +214,18 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     borderTopWidth: 1,
   },
-  footWords: { fontSize: theme.type.document['doc-fs-small'], lineHeight: 16, flexShrink: 1 },
-  footNumber: { fontFamily: mono, fontSize: theme.type.document['doc-fs-small'], lineHeight: 16 },
+  /* The names keep one line where the row has room for them: the mark gives up the exact middle. */
+  footWords: {
+    flexGrow: 1,
+    flexShrink: 1,
+    fontSize: theme.type.document['doc-fs-small'],
+    lineHeight: 16,
+  },
+  footNumber: {
+    flexGrow: 1,
+    textAlign: 'right',
+    fontFamily: mono,
+    fontSize: theme.type.document['doc-fs-small'],
+    lineHeight: 16,
+  },
 });

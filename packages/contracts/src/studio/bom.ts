@@ -101,13 +101,17 @@ const ownShape = {
   part: word(BOM_KEY_MAX).optional(),
   order: amount,
   unit: word(BOM_UNIT_MAX),
+  told: z.literal(true).optional(),
   ...wordsShape,
 };
 
 /** An item of a person's own, or one the company gives every new design, whose id is the company's row. */
 export const bomOwnSchema = z.object(ownShape).passthrough();
-/** The same as it is given to every new design, before it has an id: only what this release names is kept. */
-export const bomOwnItemSchema = bomOwnSchema.omit({ id: true }).strip();
+/**
+ * The same as it is given to every new design, before it has an id: only what this release names is kept.
+ * Whether a customer reads of it is each design's own.
+ */
+export const bomOwnItemSchema = bomOwnSchema.omit({ id: true, told: true }).strip();
 
 const handShape = {
   changes: z

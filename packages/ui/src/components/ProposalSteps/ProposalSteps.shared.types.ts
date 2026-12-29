@@ -45,6 +45,38 @@ export interface StepNotice {
   readonly act?: { readonly label: TranslatedText; readonly onPress: () => void };
 }
 
+/** One fact of the design behind a proposal: what it is by name, and its figure. */
+export interface DesignRow {
+  readonly key: string;
+  readonly label: TranslatedText;
+  readonly line?: TranslatedText;
+  readonly value: TranslatedText;
+}
+
+/** A line under a field, with what can be done about it. */
+export interface StepSaid {
+  readonly line: TranslatedText;
+  readonly act?: { readonly label: TranslatedText; readonly onPress: () => void };
+}
+
+/** The design a proposal stands on, as step 3 shows it. */
+export interface DesignCardView {
+  readonly title: TranslatedText;
+  /** The design is another one since. */
+  readonly changed?: TranslatedText;
+  readonly open: { readonly label: TranslatedText; readonly onPress: () => void };
+  readonly rows: readonly DesignRow[];
+  /** The size a person may still set: its row, and what another one does. */
+  readonly size: {
+    readonly title: TranslatedText;
+    readonly value: TranslatedText;
+    readonly why: TranslatedText;
+  };
+  /** How each price stands beside the BOM's; `null` where the BOM has none to say. */
+  readonly price: StepSaid | null;
+  readonly batteryPrice: StepSaid | null;
+}
+
 /** One cover picture a proposal may open with: the platform's four, or the company's own photo. */
 export interface CoverChoice {
   readonly key: string;

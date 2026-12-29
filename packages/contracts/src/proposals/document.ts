@@ -82,6 +82,19 @@ const documentShape = {
   generation: proposalGenerationSchema.nullable(),
   savings: proposalSavingsSchema.nullable(),
   emi: proposalEmiSchema.nullable(),
+  /**
+   * The design its figures are of; `null` for a size and a place alone. Absent from an api of before.
+   * Nothing of its price, its cost or its BOM is here: the customer reads this too.
+   */
+  fromDesign: z
+    .object({
+      /** The version of the design. */
+      version: z.number().int().positive(),
+      /** *Also for you*: the names, in the document's language. */
+      extras: z.array(z.string()),
+    })
+    .nullable()
+    .optional(),
   /** The pages this document prints, in order (`pagesPrinted`). */
   pages: z.array(proposalPageReadSchema),
   /** The line that names the document's basis; the words are the catalog's. */

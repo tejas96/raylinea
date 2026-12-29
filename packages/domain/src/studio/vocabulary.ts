@@ -20,8 +20,14 @@ export type DesignStatus = (typeof DESIGN_STATUSES)[number];
  * new work — in Raylinea, a closed lead. `roofs_off_site`: the pin moved to another site, which
  * leaves the roofs drawn behind; the save waits until the person agrees they go (`site-moved.ts`).
  * `site_changed`: someone saved the site after the form that sends this save opened (`SiteSeen`).
+ * `no_panels`: a design with none makes no proposal.
  */
-export const DESIGN_ACT_REFUSALS = ['host_closed', 'roofs_off_site', 'site_changed'] as const;
+export const DESIGN_ACT_REFUSALS = [
+  'host_closed',
+  'roofs_off_site',
+  'site_changed',
+  'no_panels',
+] as const;
 export type DesignActRefusal = (typeof DESIGN_ACT_REFUSALS)[number];
 
 /** The two signs of a design: whoever checked its steel, and whoever checked its wiring. One person may give both. */

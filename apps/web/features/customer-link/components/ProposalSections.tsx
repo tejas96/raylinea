@@ -140,6 +140,7 @@ export function ProposalCards({
             mode="link"
             categories={categories}
             components={fields.components}
+            extras={snapshot.design?.extras ?? []}
             words={blocks.parts}
           />
         </PageCard>

@@ -142,6 +142,7 @@ export function ProposalPhase({
           {personCard}
         </>
       }
+      barLine={<EngineerChecks design={snapshot.design} answering={answering} words={words} />}
       bar={
         answering.mayRespond || answering.mayAsk ? (
           <AnswerActs screen={screen} answering={answering} wide={false} words={words} />
@@ -166,6 +167,25 @@ export function ProposalPhase({
         />
       }
     />
+  );
+}
+
+/** Over *Accept*: a design is looked at before it is built. Gone once the customer has answered. */
+function EngineerChecks({
+  design,
+  answering,
+  words,
+}: {
+  design: NonNullable<CustomerPageScreen['snapshot']>['design'];
+  answering: Answering;
+  words: ReturnType<typeof customerProposalWords>;
+}) {
+  if (design === null || !answering.mayRespond) return null;
+  return (
+    <p className="hg-cust-checks">
+      <ShellGlyph name="shield-check" size="sm" tone="success" />
+      {words.engineerChecks}
+    </p>
   );
 }
 
@@ -222,6 +242,7 @@ function SideCard({
         </span>
       )}
       <div className="hg-cust-acts">
+        <EngineerChecks design={snapshot.design} answering={answering} words={words} />
         <AnswerActs screen={screen} answering={answering} wide words={words} />
       </div>
     </Card>

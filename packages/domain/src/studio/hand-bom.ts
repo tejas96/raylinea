@@ -158,6 +158,8 @@ export interface BomOwn extends BomWords {
   readonly order: number;
   /** One of `BOM_OWN_UNITS`, or a typed word. */
   readonly unit: string;
+  /** The customer reads its name in the proposal, while it is in the order. */
+  readonly told?: true;
 }
 
 export interface BomHand {
@@ -181,6 +183,8 @@ export type BomAct =
   | { readonly do: 'words'; readonly to: Pick<BomWords, 'name' | 'spec' | 'make' | 'note'> }
   | { readonly do: 'group'; readonly to: BomGroupName }
   | { readonly do: 'off'; readonly to: boolean }
+  /** Whether the customer reads of an own item. */
+  | { readonly do: 'told'; readonly to: boolean }
   /** Back to what the design needs. */
   | { readonly do: 'use' }
   /** The design moved: the order stays what it was. A line the design dropped becomes an own item. */

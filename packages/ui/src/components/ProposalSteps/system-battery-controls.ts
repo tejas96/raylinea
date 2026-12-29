@@ -1,7 +1,7 @@
 import { AMOUNT_WHOLE_DIGITS_MAX, BATTERY_CHEMISTRIES, PROPOSAL_LIMITS } from '@raylinea/domain';
 import type { SystemStepView } from './ProposalSteps.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
-import { memberOf, present, type StepControl, savedNumber } from './step-controls';
+import { memberOf, present, type StepControl, saidUnder, savedNumber } from './step-controls';
 
 /**
  * The battery a hybrid or off-grid system carries: its capacity, its cost, its
@@ -49,6 +49,7 @@ export function batteryControls(view: SystemStepView, shared: ProposalStepWords)
         ),
       ],
     },
+    saidUnder('bom', view.design?.batteryPrice),
     {
       kind: 'segmented',
       key: 'chemistry',

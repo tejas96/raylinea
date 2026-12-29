@@ -6,6 +6,7 @@ import { openExternal } from '../../../lib/open-external';
 import { saveFile } from '../../../lib/save-file';
 import {
   DOOR_PATH,
+  designResultPath,
   leadPath,
   leadWonPath,
   projectPath,
@@ -41,6 +42,7 @@ export function useProposalMoves() {
     dial: (phoneE164: string) => window.location.assign(`tel:${phoneE164}`),
     toLeadWon: (leadId: string) => router.push(leadWonPath(leadId)),
     toProject: (projectId: string) => router.push(projectPath(projectId)),
+    toDesign: (designId: string) => router.push(designResultPath(designId)),
     toTaxNumber: () => router.push(settingsRowPath(SETTINGS_SEGMENT.company_profile)),
     /**
      * The chat opens with the words typed. The view model hands over only a message with a chat
