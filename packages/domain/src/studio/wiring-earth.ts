@@ -1,8 +1,7 @@
 import type { CableEnd } from './cable-ends';
 import { addOnGround } from './cable-ground';
 import { CABLE_OFF_M, type CableNet, nearestTop } from './cable-net';
-import type { CableRow } from './cable-panels';
-import { type CableSurfaces, floorUnder, outBy, raised, sidesOf, times } from './cable-surfaces';
+import { raised } from './cable-surfaces';
 import {
   type CableTree,
   cableTreeOf,
@@ -13,27 +12,19 @@ import {
 } from './cable-tree';
 import {
   type CableWay,
+  type EarthLost,
   type EarthPart,
   type EarthWire,
   type WiringEarth,
   wayLengthM,
 } from './cables';
-import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
-import { rodsOf } from './panels-safety';
-import { between, pointInside } from './roof-shape';
-import type { StudioWiring } from './wiring';
-import {
-  type EarthFrame,
-  type FrameJoints,
-  frameJoints,
-  frameWires,
-  nearestOf,
-  wiresTo,
-} from './wiring-earth-frames';
+import { type RodStands, rodsOf } from './panels-safety';
+import { pointInside } from './roof-shape';
+import { frameJoints, frameWires, type LedDown, nearestOf, wiresTo } from './wiring-earth-frames';
+import { type EarthAsk, type EarthedCase, nearWhat, pitsOf } from './wiring-earth-pits';
 import type { CableName } from './wiring-ids';
-import { plus } from './wiring-places';
-import { type CableWall, EARTHED, type Earthed, type EarthPitStands } from './wiring-shapes';
+import type { CableWall, Earthed } from './wiring-shapes';
 
 /**
  * The earthing of a design: a pit for the frames of the panels and the DC boxes, one for the inverters and
@@ -42,45 +33,6 @@ import { type CableWall, EARTHED, type Earthed, type EarthPitStands } from './wi
  * other place on the ground.
  */
 
-/** A pit is dug this far from the wall, and two never stand nearer than their rods are long. */
-const OUT_M = 1.2;
-const APART_M = 3;
-/** The places looked at along a side of a roof, and round a design with no roof. */
-const LOOK_M = 1;
-const ROUND = 8;
-
-/** A case of ours that stands, joined to the net. */
-export interface EarthedCase {
-  readonly at: GroundPoint;
-  readonly end: CableEnd;
-  /** Metres of its wire inside its room. */
-  readonly insideM: number;
-  /** The cable whose size its wire follows: the one that leaves it, or its inverter; `null` where none of ours does. */
-  readonly cable: CableName | null;
-}
-
-export interface EarthAsk {
-  readonly document: StudioDocument;
-  readonly wiring: StudioWiring;
-  readonly net: CableNet;
-  readonly surfaces: CableSurfaces;
-  readonly rowOf: (id: string) => CableRow | null;
-  /** The frames the Structure step made. */
-  readonly frames: readonly EarthFrame[];
-  /** The inverters with their DCDBs, the batteries, and the boards and cases of the AC side. */
-  readonly cases: readonly EarthedCase[];
-  /** The DCDBs that no place was found for: their wires are laid nowhere. */
-  readonly unplaced: number;
-  /** The combiners out at the panels. */
-  readonly combiners: readonly { readonly end: CableEnd; readonly cable: CableName }[];
-  /** Where the first string begins: the frames' pit is dug near there. */
-  readonly begins: GroundPoint | null;
-  /** The points of the net on the ground: a new one sees them. */
-  readonly onGround: number[];
-  /** How many pits the market asks for. */
-  readonly count: number;
-}
-
 /** The foot of a rod, joined to the net. */
 type RodFoot = Pick<CableEnd, 'node'> & {
   readonly at: GroundPoint;
@@ -88,63 +40,22 @@ type RodFoot = Pick<CableEnd, 'node'> & {
 };
 
 /** From the foot of a rod: other cables keep clear of it, and its own wire first goes straight over the roof. */
-function rodFoot({ net, surfaces, onGround }: EarthAsk, at: GroundPoint): RodFoot | null {
-  const floor = floorUnder(surfaces, at);
-  if (floor === null) {
+function rodFoot({ net, surfaces, onGround }: EarthAsk, { on, at }: RodStands): RodFoot | null {
+  const floor = surfaces.floors.find(({ id }) => id === on);
+  if (floor === undefined) {
     const node = addOnGround(net, surfaces, raised(at, CABLE_OFF_M), onGround);
+    // Its pit is dug after it, and has to see it.
+    onGround.push(node);
     return { node, at, into: null };
   }
+  // Its roof was drawn again, and it stands beside it now: no strip begins in the air.
+  if (!pointInside(at, floor.corners)) return null;
   const keeps = floor.keeps.filter((ring) => !pointInside(at, ring));
   const node = nearestTop(net, floor.roof, at, { ...floor, keeps });
   const from = net.spots[node ?? -1];
   if (node === null || from === undefined) return null;
   const to = raised(at, floor.upAt(at) + CABLE_OFF_M);
   return { node, at, into: { from, pieces: [{ to, flat: floor.normalAt(at) }] } };
-}
-
-/** The free places in the ground beside the roofs, the nearest first; round it where there is no roof. */
-function placesBy(
-  { document, surfaces }: Pick<EarthAsk, 'document' | 'surfaces'>,
-  near: GroundPoint,
-): readonly GroundPoint[] {
-  // Its sides, and not its walls: a shed on posts has none.
-  const sides = surfaces.floors.flatMap(({ roof }) => sidesOf(document, roof));
-  const beside = sides.flatMap(({ from, along, out, lengthM }) =>
-    Array.from({ length: Math.floor(lengthM / LOOK_M) }, (_, i) =>
-      outBy(plus(from, times(along, (i + 0.5) * LOOK_M)), out, OUT_M),
-    ),
-  );
-  const round = Array.from({ length: ROUND }, (_, i) => {
-    const turn = (i / ROUND) * 2 * Math.PI;
-    return plus(near, times({ east: Math.sin(turn), north: Math.cos(turn) }, APART_M));
-  });
-  return [...beside, ...round]
-    .filter((at) => !surfaces.floors.some(({ corners }) => pointInside(at, corners)))
-    .sort((a, b) => between(a, near) - between(b, near));
-}
-
-type Pit = EarthPitStands & { readonly node: number };
-
-/** The pits that stand, where a person put them or near what each earths; none for what is not there. */
-function pitsOf(
-  { document, net, surfaces, wiring, onGround, count }: EarthAsk,
-  near: Readonly<Record<Earthed, GroundPoint | null>>,
-): readonly Pit[] {
-  const taken: GroundPoint[] = (wiring.pits ?? []).map(({ at }) => at);
-  return EARTHED.filter((of) => near[of] !== null)
-    .slice(0, count)
-    .flatMap((of): Pit[] => {
-      const by = near[of];
-      const mine = wiring.pits?.find((pit) => pit.of === of && pit.box === undefined)?.at;
-      const free = mine !== undefined || by === null ? [] : placesBy({ document, surfaces }, by);
-      const apart = free.find((at) => taken.every((other) => between(at, other) >= APART_M));
-      const at = mine ?? apart ?? free[0];
-      if (at === undefined) return [];
-      if (mine === undefined) taken.push(at);
-      const node = addOnGround(net, surfaces, raised(at, CABLE_OFF_M), onGround);
-      onGround.push(node);
-      return [{ of, at, node }];
-    });
 }
 
 /** A step no wire should take counts so much more: it goes there only where there is no other way. */
@@ -191,89 +102,103 @@ function rodWays(
   });
 }
 
-/** The two wires of a combiner: to the two nearest frames, else to a pit. */
+/** The two wires of a combiner, each with the point it ends at: to the two nearest frames, else to a pit. */
 function combinerWays(
   net: CableNet,
   { node, into }: CableEnd,
   groupOf: ReadonlyMap<number, number | 'pit'>,
-): readonly CableWay[] {
+): readonly LedDown[] {
   const first = nearestOf(net, node, (each) => groupOf.has(each));
   if (first === null) return [];
   const taken = groupOf.get(first.node);
   const second = nearestOf(net, node, (each) => groupOf.has(each) && groupOf.get(each) !== taken);
-  return [first, second ?? first].map(({ way }) => wayThen(wayTurned(into), way));
+  return [first, second ?? first].map(({ way, node: ends }) => ({
+    ...{ way: wayThen(wayTurned(into), way), ends },
+  }));
 }
 
 /** The wires of one thing; none: it finds no way to a pit. */
 interface Laid {
+  readonly is: EarthLost;
   readonly part: EarthPart;
   readonly cable?: CableName | null;
-  readonly ways: readonly CableWay[];
+  readonly ways: readonly LedDown[];
   readonly insideM?: number;
 }
+
+/** Ways that all end at one point of the net. */
+const allTo = (ends: number, ways: readonly CableWay[]): readonly LedDown[] =>
+  ways.map((way) => ({ way, ends }));
 
 /** The two wires of each case, side by side to its pit. */
 function caseWires(net: CableNet, pit: number, cases: readonly EarthedCase[]): readonly Laid[] {
   const tree = cableTreeOf(net, pit);
-  return cases.map(({ end, insideM, cable }) => {
+  return cases.map(({ key, end, insideM, cable }) => {
     const on = wayBack(net, tree, end.node);
     const way = on === null ? null : wayThen(wayTurned(end.into), on);
-    return { part: 'boxes', cable, ways: way === null ? [] : [way, way], insideM };
+    const ways = allTo(pit, way === null ? [] : [way, way]);
+    return { is: { of: 'case', key }, part: 'boxes', cable, ways, insideM };
   });
 }
 
 /** Shorter than this it is no wire: two frames that stand on one leg. */
 const TOUCH_M = 0.05;
 
-function wiresOf({ part, cable = null, ways, insideM = 0 }: Laid): readonly EarthWire[] {
-  return ways.flatMap((each) => {
-    const way = wayStraight(each);
-    const metres = wayLengthM(way) + insideM;
-    return metres < TOUCH_M ? [] : [{ part, cable, way, metres }];
-  });
-}
+/** The wires of one thing; `pitAt`: the pit that a point of the net is. */
+const wiresOf =
+  (pitAt: ReadonlyMap<number, Earthed>) =>
+  ({ part, cable = null, ways, insideM = 0 }: Omit<Laid, 'is'>): readonly EarthWire[] =>
+    ways.flatMap(({ way: each, ends }) => {
+      const way = wayStraight(each);
+      const metres = wayLengthM(way) + insideM;
+      const to = ends === null ? null : (pitAt.get(ends) ?? null);
+      return metres < TOUCH_M ? [] : [{ part, cable, way, metres, to }];
+    });
 
-/** Near what each pit is dug; `null` where the design has nothing for it to earth. */
-function nearWhat(
-  { document, net, cases, combiners, begins }: EarthAsk,
-  frames: readonly FrameJoints[],
-): Readonly<Record<Earthed, GroundPoint | null>> {
-  const joint = net.spots[frames.find((nodes) => nodes.length > 0)?.[0] ?? -1];
-  const none = frames.length + combiners.length === 0;
-  return {
-    inverter: cases[0]?.at ?? null,
-    panels: none ? null : (begins ?? joint ?? combiners[0]?.end.into.from ?? null),
-    lightning: rodsOf(document)[0] ?? null,
-  };
-}
-
-/** The pits of a design, every wire to them, and how many things find no way to one. */
+/** The pits of a design, every wire to them, and what finds no way to one. */
 export function earthOf(ask: EarthAsk): WiringEarth {
   const { document, net, surfaces, rowOf, cases, combiners, unplaced } = ask;
   const frames = frameJoints(document, { net, surfaces, rowOf }, ask.frames);
-  const rods = rodsOf(document).map((at) => rodFoot(ask, at));
+  const rods = rodsOf(document);
+  const feet = rods.map((rod) => rodFoot(ask, rod));
+  const gone = unplaced.map((key): EarthLost => ({ of: 'case', key }));
   const pits = pitsOf(ask, nearWhat(ask, frames));
   const [one, ...others] = pits;
   if (one === undefined) {
     // A market that asks for no pit asks for no wire; else all of it stands without earth.
-    const all = frames.length + combiners.length + cases.length + rods.length + unplaced;
-    return { pits: [], wires: [], lost: ask.count === 0 ? 0 : all };
+    if (ask.rule.pits === 0) return { pits: [], wires: [], frames: [], lost: [] };
+    const lost: readonly EarthLost[] = [
+      ...frames.map((_, nth) => ({ of: 'frame', nth }) as const),
+      ...[...combiners, ...cases].map(({ key }) => ({ of: 'case', key }) as const),
+      ...gone,
+      ...rods.map(({ id }) => ({ of: 'rod', id }) as const),
+    ];
+    const steel = frames.map(({ ends }) => ({ ends, lost: true }));
+    return { pits: [], wires: [], frames: steel, lost };
   }
   // Where the market asks for fewer pits, one takes what has none of its own.
   const pitOf = (of: Earthed): number => (pits.find((pit) => pit.of === of) ?? one).node;
-  const down = { first: pitOf('panels'), second: pitOf('inverter') };
+  const [first, second] = [pitOf('panels'), pitOf('inverter')];
+  const down = { first, second, rods: pitOf('lightning') };
   const ground = new Map<number, number | 'pit'>([
-    ...frames.flatMap((nodes, i) => nodes.map((node) => [node, i] as const)),
+    ...frames.flatMap(({ nodes }, i) => nodes.map((node) => [node, i] as const)),
     [down.first, 'pit'],
     [down.second, 'pit'],
   ]);
-  const joined = frameWires(net, frames, down);
+  const { ways: joined, steel } = frameWires(net, frames, down);
   const laid: readonly Laid[] = [
     ...combiners.map(
-      ({ end, cable }): Laid => ({ part: 'boxes', cable, ways: combinerWays(net, end, ground) }),
+      ({ key, end, cable }): Laid => ({
+        ...{ is: { of: 'case', key }, part: 'boxes', cable },
+        ways: combinerWays(net, end, ground),
+      }),
     ),
     ...caseWires(net, down.second, cases),
-    ...rodWays(net, pitOf('lightning'), rods).map((ways): Laid => ({ part: 'lightning', ways })),
+    ...rodWays(net, down.rods, feet).flatMap((ways, i): Laid[] => {
+      const id = rods[i]?.id;
+      if (id === undefined) return [];
+      return [{ is: { of: 'rod', id }, part: 'lightning', ways: allTo(down.rods, ways) }];
+    }),
   ];
   // From pit to pit a wire goes round the house, not over it.
   const onRoof = onRoofOf(net);
@@ -282,14 +207,19 @@ export function earthOf(ask: EarthAsk): WiringEarth {
     one.node,
     others.map(({ node }) => [node]),
     (a, b) => (onRoof(b) && !onRoof(a) ? UNWELCOME_M : 0),
-  ).map(({ way }) => way);
+  ).map(({ way, group }): LedDown => ({ way, ends: others[group]?.node ?? null }));
   return {
     pits: pits.map(({ of, at }) => ({ of, at })),
     wires: [
-      { part: 'frames', ways: joined.ways } as const,
+      { part: 'frames', ways: joined } as const,
       ...laid,
       { part: 'joint', ways: joint } as const,
-    ].flatMap(wiresOf),
-    lost: joined.lost + laid.filter(({ ways }) => ways.length === 0).length + unplaced,
+    ].flatMap(wiresOf(new Map(pits.map(({ node, of }) => [node, of])))),
+    frames: steel,
+    lost: [
+      ...steel.flatMap(({ lost }, nth): EarthLost[] => (lost ? [{ of: 'frame', nth }] : [])),
+      ...laid.flatMap(({ is, ways }) => (ways.length === 0 ? [is] : [])),
+      ...gone,
+    ],
   };
 }

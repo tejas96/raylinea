@@ -7,6 +7,7 @@ import {
   type FormatPack,
   type RoofFacts,
   type RoofScene,
+  rodNumbersOf,
   rodOverOf,
   type SteelCardNote,
   type StudioDocument,
@@ -200,7 +201,11 @@ export function useSteelEngineer(input: {
     const own = open && document !== null ? (document.panels?.safety.rods ?? []) : [];
     if (document === null || own.length === 0) return [];
     const over = rodsOverPanels(document, input.scene, own);
-    return own.map(({ height }, i) => ({ heightM: height.metres, over: rodOverOf(over[i]) }));
+    const numbers = rodNumbersOf(document);
+    return own.map(({ id, height }, i) => ({
+      ...{ n: numbers.get(id) ?? 1, heightM: height.metres },
+      over: rodOverOf(over[i]),
+    }));
   }, [open, document, input.scene]);
   const tables = useMemo(
     () => (open ? (answer?.made.rows.map(({ rows }) => rows) ?? []) : []),

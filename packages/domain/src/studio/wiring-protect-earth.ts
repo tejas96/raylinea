@@ -82,7 +82,7 @@ export function earthWorked(
   const [frames, boxes] = [metresOf('frames'), metresOf('boxes')];
   const [lightning, joint] = [metresOf('lightning'), metresOf('joint')];
   return {
-    ...{ pits: pits.length, lost, metres: { frames, boxes, lightning, joint } },
+    ...{ pits: pits.length, lost: lost.length, metres: { frames, boxes, lightning, joint } },
     cables: earthCables(wires, earthSizesOf(wires, framesMm2, picks, rule)),
     down: wires.filter(({ part }) => part === 'lightning').length,
     allM: frames + boxes + lightning + joint,

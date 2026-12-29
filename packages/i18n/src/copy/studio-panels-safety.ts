@@ -43,8 +43,8 @@ const ASK: Readonly<Record<SafetyKind, readonly [{ id: string }, { id: string }]
     /*i18n*/ { id: 'Drag from end to end' },
   ],
   rod: [
-    /*i18n*/ { id: 'Tap the place where the rod stands.' },
-    /*i18n*/ { id: 'Tap where the rod stands' },
+    /*i18n*/ { id: 'Tap the place where the LA stands.' },
+    /*i18n*/ { id: 'Tap where the LA stands' },
   ],
   area: [
     /*i18n*/ { id: 'Drag over the place to keep free of panels.' },

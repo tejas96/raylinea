@@ -137,6 +137,11 @@ export interface EarthRule extends Sourced {
   readonly wireWithRodMm2: number;
   /** A box's own earth wire is as thick as its AC wire, up to this. */
   readonly boxWireMostMm2: number;
+  /** The electrode in a pit: how wide, and how long it goes down. Two pits keep that length apart. */
+  readonly electrodeMm: number;
+  readonly electrodeLongM: number;
+  /** The test link of a lightning rod's strip, this high over the ground. */
+  readonly testLinkM: number;
 }
 
 /** A supply a site may meet: how many phases, and the volts an inverter gives into it. */

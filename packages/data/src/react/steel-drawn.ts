@@ -143,12 +143,14 @@ export interface RodFoot {
 }
 
 /**
- * A lightning rod as the Structure step draws it (`E24`): on its own foot on the roof's floor, never
- * on the frame, with its earth strip across the roof to the nearest edge and down the wall.
+ * A lightning rod as the Structure step draws it: on its own foot on the roof's floor, never
+ * on the frame, with its earth strips across the roof to the edges of two sides and down the walls.
  */
 export interface SteelRodDrawn extends RodFoot {
-  /** The earth strip: the foot, the roof's nearest edge on its floor, the ground under that edge. */
-  readonly strip: readonly (readonly [number, number, number])[];
+  /** Its number among all of the design; `null` for the only one. */
+  readonly n: number | null;
+  /** Its earth strips, the nearest first: the foot, an edge of the roof on its floor, the ground under it. */
+  readonly strips: readonly (readonly (readonly [number, number, number])[])[];
   readonly picked: boolean;
 }
 

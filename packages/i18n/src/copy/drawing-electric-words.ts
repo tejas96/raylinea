@@ -2,6 +2,8 @@ import type { CableMarked, DrawingWords, ElectricWords } from '@raylinea/domain'
 import type { Translator } from '../runtime';
 import { drawingBoxNames } from './drawing-box-names';
 import { drawingClientWords } from './drawing-client-words';
+import { drawingEarthWords, drawingLightningWords } from './drawing-earth-words';
+import { drawingEquipmentWords } from './drawing-equipment-words';
 import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLineListWords } from './drawing-line-list-words';
@@ -207,6 +209,10 @@ export function drawingElectricWords(
       switchOff,
       client: drawingClientWords(t, say),
       signs: drawingSignWords(t, say, switchOff),
+    },
+    build: {
+      equipment: drawingEquipmentWords(t, say),
+      ...{ earth: drawingEarthWords(t), lightning: drawingLightningWords(t) },
     },
   };
 }

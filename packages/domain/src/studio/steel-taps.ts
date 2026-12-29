@@ -94,14 +94,38 @@ export function steelTapSnapped(
   return far(edge, at) <= EDGE_REACH_M ? edge : at;
 }
 
+/** The point of each edge of an outline nearest a point, the nearest edge first. */
+const edgesNear = (corners: readonly GroundPoint[], at: GroundPoint) =>
+  corners
+    .map((from, i) => {
+      const to = corners[(i + 1) % corners.length] as GroundPoint;
+      const on = nearestOnSegment(at, from, to);
+      const long = far(from, to) || 1;
+      const way = { east: (to.east - from.east) / long, north: (to.north - from.north) / long };
+      return { on, way, off: far(on, at) };
+    })
+    .sort((a, b) => a.off - b.off);
+
 /** The point of a roof's outline nearest a point: on the edge nearest it. */
-export function outlineNearest(corners: readonly GroundPoint[], at: GroundPoint): GroundPoint {
-  let best = corners[0] ?? at;
-  let bestM = Number.POSITIVE_INFINITY;
-  corners.forEach((from, i) => {
-    const on = nearestOnSegment(at, from, corners[(i + 1) % corners.length] as GroundPoint);
-    const off = far(on, at);
-    if (off < bestM) [best, bestM] = [on, off];
-  });
-  return best;
+export const outlineNearest = (corners: readonly GroundPoint[], at: GroundPoint): GroundPoint =>
+  edgesNear(corners, at)[0]?.on ?? at;
+
+/** Two edges that turn less than this from each other are of one side. */
+const ONE_SIDE = Math.cos(Math.PI / 9);
+const SAME_PLACE_M = 0.01;
+
+/** Where the two strips of an LA go over the edge: the nearest place, and the nearest one on another side. */
+export function outlineTwoWays(
+  corners: readonly GroundPoint[],
+  at: GroundPoint,
+): readonly GroundPoint[] {
+  const [first, ...others] = edgesNear(corners, at);
+  if (first === undefined) return [];
+  // The nearest place of two edges that turn inward is the corner between them.
+  const second = others.find(
+    ({ on, way }) =>
+      far(on, first.on) > SAME_PLACE_M &&
+      way.east * first.way.east + way.north * first.way.north < ONE_SIDE,
+  );
+  return second === undefined ? [first.on] : [first.on, second.on];
 }

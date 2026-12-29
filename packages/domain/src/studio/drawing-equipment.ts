@@ -99,6 +99,7 @@ const NAMES_APART = 5.6;
 /** From the plan to the first name over it or under it, and at its sides. */
 const OUT = 13;
 const ASIDE = 14;
+const BODY_RIGHT = DRAWING_BODY.x + DRAWING_BODY.w;
 
 /** The room of one box of the equipment, the same size at every scale. */
 export const equipmentRoom = ([x, y]: Spot): Room => ({
@@ -162,10 +163,15 @@ function heightsApart(asked: readonly number[]): readonly number[] {
 }
 
 /** Names at a side of the plan, one under the other, each at its box's height or as near as it has room. */
-function namesBeside(side: 'left' | 'right', names: readonly Aside[], { x, w }: Room) {
+function namesBeside(
+  side: 'left' | 'right',
+  names: readonly Aside[],
+  { x, w }: Room,
+  rightX: number,
+) {
   const left = side === 'left';
   const at = left ? x - ASIDE : x + w + ASIDE;
-  const room = left ? at - DRAWING_BODY.x - 3 : DRAWING_BODY.x + DRAWING_BODY.w - 3 - at;
+  const room = left ? at - DRAWING_BODY.x - 3 : rightX - 3 - at;
   const sorted = [...names].sort((a, b) => a.at[1] - b.at[1]);
   const heights = heightsApart(sorted.map(({ at: [, boxY] }) => boxY));
   return sorted.flatMap(({ says, at: [boxX, boxY] }, i): DrawingMark[] => {
@@ -188,10 +194,15 @@ function namesBeside(side: 'left' | 'right', names: readonly Aside[], { x, w }: 
  * Names over a plan or under it: a line straight out of each box, its name at the line's end. The box furthest
  * right has the nearest name, so no line runs through another's name.
  */
-function namesAcross(side: 'over' | 'under', names: readonly Aside[], { y, h }: Room) {
+function namesAcross(
+  side: 'over' | 'under',
+  names: readonly Aside[],
+  { y, h }: Room,
+  rightX: number,
+) {
   const out = side === 'over' ? -1 : 1;
   const edge = side === 'over' ? y : y + h;
-  const right = DRAWING_BODY.x + DRAWING_BODY.w - (side === 'over' ? 34 : 3);
+  const right = Math.min(rightX - 3, side === 'over' ? BODY_RIGHT - 34 : BODY_RIGHT);
   let last = Number.POSITIVE_INFINITY;
   return [...names]
     .sort((a, b) => b.at[0] - a.at[0])
@@ -216,15 +227,16 @@ function namesAcross(side: 'over' | 'under', names: readonly Aside[], { y, h }: 
     });
 }
 
-/** The boxes with their names round the plan. */
+/** The boxes with their names round the plan, none further right than `rightX`. */
 export const equipmentDrawn = (
   sides: ReturnType<typeof asidesOf>,
   plan: Room,
+  rightX = BODY_RIGHT,
 ): readonly DrawingMark[] => [
-  ...namesBeside('left', sides.left, plan),
-  ...namesBeside('right', sides.right, plan),
-  ...namesAcross('over', sides.over, plan),
-  ...namesAcross('under', sides.under, plan),
+  ...namesBeside('left', sides.left, plan, rightX),
+  ...namesBeside('right', sides.right, plan, rightX),
+  ...namesAcross('over', sides.over, plan, rightX),
+  ...namesAcross('under', sides.under, plan, rightX),
   ...Object.values(sides)
     .flat()
     .flatMap(({ at, others }) => [...others, at].map(equipmentBox)),

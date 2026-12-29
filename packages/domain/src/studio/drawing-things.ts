@@ -7,6 +7,7 @@ import { type Stood, stoodOf } from './drawing-standing';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
 import { objectGroupsOf } from './objects-list';
+import { rodNumbersOf } from './panels-safety';
 import { belongsTo, roofKindOf } from './roof-kind';
 import type { RoofFacts } from './roof-levels';
 import { type RoofName, roofNameOf } from './roof-names';
@@ -15,16 +16,17 @@ import type { RoofScene } from './roof-scene';
 
 /** What stands on the roofs and beside them, each with the name the studio gives it. */
 
-export interface Thing extends Pick<Stood, 'on' | 'highM' | 'ring'> {
+export interface Thing extends Pick<Stood, 'id' | 'on' | 'highM' | 'ring'> {
   readonly says: string;
 }
 
 export function thingsOf(document: StudioDocument, words: DrawingWords): readonly Thing[] {
+  const rods = rodNumbersOf(document);
   const objects = new Map(
     objectGroupsOf(document).flatMap(({ things }) =>
       things.map(({ id, kind, number }) => [
         id,
-        words.thing(kind, things.length === 1 ? null : number),
+        words.thing(kind, rods.get(id) ?? (rods.has(id) || things.length === 1 ? null : number)),
       ]),
     ),
   );

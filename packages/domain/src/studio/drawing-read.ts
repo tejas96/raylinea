@@ -17,16 +17,16 @@ export interface WiringPlaces {
   readonly stands: GridStands;
   readonly combiners: WiringCables['combinerStands'];
   readonly dcdbs: WiringCables['dcdbs'];
-  /** The places a cable goes through, from above. */
-  readonly pathOf: (way: CableWay) => readonly GroundPoint[];
+  /** The places a cable goes through. */
+  readonly pathOf: (way: CableWay) => readonly ModelPoint[];
+  /** Any place of the wiring: an end of a frame, a pit in the ground. */
+  readonly placeOf: (at: ModelPoint) => ModelPoint;
 }
 
 const pointsOf = ({ from, pieces }: CableWay): readonly ModelPoint[] => [
   from,
   ...pieces.map(({ to }) => to),
 ];
-const onGround = ({ east, north }: GroundPoint): GroundPoint => ({ east, north });
-
 type Move = (at: ModelPoint) => GroundPoint;
 
 /** A cable down a wall, or along its foot, is nearer to it than this. */
@@ -62,7 +62,7 @@ export function readOn(
 ): WiringPlaces {
   const place = placeRead(shown);
   if (place === placesShownOf(shown))
-    return { stands, combiners, dcdbs, pathOf: (way) => pointsOf(way).map(onGround) };
+    return { stands, combiners, dcdbs, pathOf: pointsOf, placeOf: (at) => at };
   const steps = new Map<string, GroundPoint>();
   shown.roofs.forEach(({ id, corners: [from] }, i) => {
     const to = read.roofs[i]?.corners[0];
@@ -75,6 +75,7 @@ export function readOn(
     place: board.place && placeMoved(board.place, moves),
   });
   const moveBy = moveOf(shown, steps, guess);
+  const placeOf = (at: ModelPoint): ModelPoint => ({ ...plus(at, moveBy(at)), up: at.up });
   return {
     stands: {
       boards: stands.boards.map(moved),
@@ -84,6 +85,7 @@ export function readOn(
     },
     combiners: combiners.map(moved),
     dcdbs: dcdbs.map(moved),
-    pathOf: (way) => pointsOf(way).map((at) => plus(onGround(at), moveBy(at))),
+    placeOf,
+    pathOf: (way) => pointsOf(way).map(placeOf),
   };
 }

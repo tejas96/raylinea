@@ -46,8 +46,8 @@ const ACT = {
   /** One of the design's rods, by its number, where it has two or more. */
   rodOf: /*i18n*/ { id: 'LA {n}' },
   /** On the 3D, at the picked rod's top: its height. */
-  rodMark: /*i18n*/ { id: 'Rod, {length}' },
-  rodMarkOf: /*i18n*/ { id: 'Rod {n}, {length}' },
+  rodMark: /*i18n*/ { id: 'LA, {length}' },
+  rodMarkOf: /*i18n*/ { id: 'LA {n}, {length}' },
   /** On the 3D, along the rod's own earth strip. */
   rodWire: /*i18n*/ { id: 'GI strip of the LA' },
   rodFar: /*i18n*/ { id: 'on its own foot, {length} from the row, with its own pit' },
@@ -60,7 +60,7 @@ const ACT = {
   rodWalk: /*i18n*/ { id: 'It stands in walkway {n}. Move one of them.' },
   /** More's line under *Lightning arrestor (LA)* (`M21`). */
   rodWhat: /*i18n*/ { id: 'its own foot and earth' },
-  rodHeight: /*i18n*/ { id: 'Height of the rod' },
+  rodHeight: /*i18n*/ { id: 'Height of the LA' },
   joint: /*i18n*/ { id: 'Joint' },
   heatGap: /*i18n*/ { id: 'Heat gap here' },
 } as const;

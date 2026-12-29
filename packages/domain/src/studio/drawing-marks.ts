@@ -9,7 +9,7 @@ import type { Stored } from './roof-parts';
 /** The drawings of a set, in the order they are bound. G: general; E: electrical. */
 export const DRAWING_CODES = [
   ...(['G-01', 'G-02', 'G-03'] as const),
-  ...(['E-01', 'E-02', 'E-03', 'E-07', 'E-08'] as const),
+  ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
 ] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 
@@ -73,7 +73,7 @@ export const DRAWING_PARTS = [
   'north',
   'scale',
   'roof',
-  /** The inside of a wall round a roof. */
+  /** The inside of a wall round a roof, from above; a wall with its floor from before it; the ground from the side. */
   'wall',
   /** Where two sides of a roof meet. */
   'fold',
@@ -170,8 +170,9 @@ export type DrawingMark = DrawnLine | DrawnRound | DrawnWords | DrawnLogo;
 export type SheetMark = DrawingMark & { readonly of: Stored<DrawingPart> };
 
 /**
- * A part of a sheet drawn to scale. Its marks are millimetres of the sheet as all are; the rest says how to
- * go back from them to metres on the ground, north up.
+ * A part of a sheet drawn to scale, one scale for all of a sheet. Its marks are millimetres of the sheet as all
+ * are; the rest says how to go back from them to metres on the ground, north up. What is seen from before or from
+ * the side lies on no ground: there only the scale holds.
  */
 export interface DrawingView {
   /** One to so many. */

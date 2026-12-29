@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 import { ringUnder } from './panel-quads';
 import { LEVEL_GROUND, type RowGround } from './panel-rows';
-import { type Plane, planeOf } from './roof-cuts';
+import { type Plane, planeOf, upOn } from './roof-cuts';
 import type { RoofFacts } from './roof-levels';
 import type { RoofScene, SceneFace } from './roof-scene';
 
@@ -35,6 +35,13 @@ export const seenAlong = (
   { setbackMeasure }: Pick<RoofFacts, 'setbackMeasure'>,
   slopeDeg: number,
 ): number => (setbackMeasure === 'along_face' ? Math.cos(slopeDeg / DEGREES) : 1);
+
+/** The height of a roof's floor at a place: on its sloped side there, else its level top. */
+export const floorUpAt = (
+  scene: Pick<RoofScene, 'faces' | 'levels'>,
+  roof: number,
+  at: GroundPoint,
+): number => upOn(rowSurfaceOf(scene, roof, at).deck, at);
 
 /** The surface of roof `roof` at a place, in the model as it is drawn. */
 export function rowSurfaceOf(

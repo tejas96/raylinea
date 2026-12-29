@@ -16,7 +16,12 @@ import {
   steelSplitAtJoint,
   type WiringRules,
 } from '@raylinea/domain';
-import { type FaultInput, roofOnSlab, splitRoomed } from '@raylinea/domain/studio-kernel';
+import {
+  type FaultInput,
+  floorUpAt,
+  roofOnSlab,
+  splitRoomed,
+} from '@raylinea/domain/studio-kernel';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
 import type { SteelTapsDrawn } from './steel-drawn';
@@ -24,7 +29,6 @@ import { rowNameOf } from './steel-number-of';
 import type { SteelRowsMoves } from './steel-rows-moves-view';
 import type { RowsSource } from './steel-rows-of';
 import type { SteelSplitView } from './steel-rows-view';
-import { floorUpAt } from './steel-walks-site-of';
 
 /**
  * A row a marked slab joint crosses, offered as two: named by its number, with the

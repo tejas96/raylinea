@@ -86,8 +86,9 @@ export const engineerNoteIsCard = (note: EngineerNote): note is SteelCardNote =>
 export const engineerNoteKeyOf = (note: EngineerNote): string =>
   engineerNoteIsCard(note) ? steelNoteKeyOf(note) : note.kind;
 
-/** A lightning rod as the list names it, in the design's order: its height, and its top against the panels. */
+/** A lightning rod as the list names it: by its number, its height, and its top against the panels. */
 export interface EngineerRod {
+  readonly n: number;
   readonly heightM: number;
   readonly over: RodOver | null;
 }

@@ -4,9 +4,12 @@ import { documentRead } from './design-drawn';
 import { cablesMarked } from './drawing-cables';
 import { clientDrawing } from './drawing-client';
 import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
+import { earthDrawing } from './drawing-earth';
+import { equipmentLayout } from './drawing-equipment-layout';
 import { drawingFrame } from './drawing-frame';
 import { tableGapsOf } from './drawing-gaps';
 import { layoutDrawing } from './drawing-layout';
+import { lightningDrawing } from './drawing-lightning';
 import { lineDrawing } from './drawing-line';
 import type { DrawingCode, DrawingPage, DrawingSheet, DrawnSheet } from './drawing-marks';
 import { marksOf } from './drawing-pen';
@@ -81,6 +84,9 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
           ...(powered ? clientDrawing({ ...electric, yearKwh }, words) : []),
           ...lineDrawing(electric, words),
           ...stringsDrawing({ ...electric, plan, upDeg }, words),
+          ...equipmentLayout({ ...electric, plan, upDeg }, words),
+          ...earthDrawing({ ...electric, plan, upDeg }, words),
+          ...lightningDrawing({ ...electric, plan, upDeg }, words),
           ...scheduleDrawing({ ...electric, standards }, words),
           ...(powered
             ? signsDrawing({ ...electric, plan, upDeg, mount, standards, signs }, words)

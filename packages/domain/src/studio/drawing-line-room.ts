@@ -56,9 +56,9 @@ export function numbersBrief(numbers: readonly number[], runs = 3): string {
   return all.split(', ').length > runs ? `${Math.min(...numbers)} … ${Math.max(...numbers)}` : all;
 }
 
-/** Cables by their marks: `W1`, `W1–W15`, and `W1 … W40` where others are between them. */
-export const marksBrief = (marks: readonly number[]): string =>
-  numbersBrief(marks, 1).replace(/\d+/g, 'W$&');
+/** Cables by their marks: `W1`, `W1–W15`, and `W1 … W40` where they are more runs than `runs`. */
+export const marksBrief = (marks: readonly number[], runs = 1): string =>
+  numbersBrief(marks, runs).replace(/\d+/g, 'W$&');
 
 /** What is written over some strings. */
 export function stringsHead(

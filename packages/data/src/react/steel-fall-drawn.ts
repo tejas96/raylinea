@@ -7,10 +7,9 @@ import {
   type RoofScene,
   type StudioDocument,
 } from '@raylinea/domain';
-import { distanceToSegment, sidesIn } from '@raylinea/domain/studio-kernel';
+import { distanceToSegment, floorUpAt, sidesIn } from '@raylinea/domain/studio-kernel';
 import { STEEL_FALL_ARROW_M, type SteelFallDrawn } from './steel-drawn';
 import { inRowOf } from './steel-rod-of';
-import { floorUpAt } from './steel-walks-site-of';
 
 /**
  * The floor's fall on the 3D: where a person said a roof's floor falls, arrows

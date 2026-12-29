@@ -1,6 +1,14 @@
 import { MM_PER_M } from '../format/measurement';
 import type { DrawingMark, DrawingView, SheetMark, Spot } from './drawing-marks';
-import { boxDrawn, type Room, shapesDrawn, wordsAmid, wordsDrawn } from './drawing-pen';
+import {
+  boxDrawn,
+  linesDrawn,
+  type Room,
+  roundDrawn,
+  shapesDrawn,
+  wordsAmid,
+  wordsDrawn,
+} from './drawing-pen';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
 
@@ -140,6 +148,21 @@ export function northDrawn(upDeg: number, [right, down]: Spot, says: string): Dr
     wordsAmid(says, at(R + 5, 0), 4.4, { bold: true }),
   ];
 }
+
+/** The place that a list of places measures from. */
+export const startMark = ([x, y]: Spot): readonly DrawingMark[] => [
+  roundDrawn({ ink: 'size', fill: 'paper', wide: 0.3 }, [x, y], 1.6),
+  linesDrawn('size', 0.3, [
+    [
+      [x - 2.8, y],
+      [x + 2.8, y],
+    ],
+    [
+      [x, y - 2.8],
+      [x, y + 2.8],
+    ],
+  ]),
+];
 
 const BAR_MM = 42;
 const BAR_STEPS = [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1_000, 2_000] as const;

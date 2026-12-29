@@ -20,6 +20,7 @@ import {
 } from './drawing-switch-list';
 import { notesBlock, stackOf } from './drawing-tables';
 import { acrossOf, extentOf, northDrawn, scaleFor, type ViewPlace, viewIn } from './drawing-view';
+import { stretchesOnce } from './drawing-ways';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
 import { insideRings } from './panel-quads';
@@ -80,19 +81,7 @@ function dcWays({ wired: { cables }, places }: SwitchPlanAsk): readonly (readonl
     ...cables.strings.flatMap(({ box, ends, jumps }) => (box === null ? [] : [...ends, ...jumps])),
     ...cables.combiners.map(({ way }) => way),
   ];
-  const seen = new Set<string>();
-  const key = ({ east, north }: GroundPoint) => `${east.toFixed(2)},${north.toFixed(2)}`;
-  return ways.flatMap((way) => {
-    const points = places.pathOf(way);
-    return points.slice(1).flatMap((to, i) => {
-      const from = points[i] as GroundPoint;
-      const ends = [key(from), key(to)].sort();
-      const stretch = ends.join(' ');
-      if (ends[0] === ends[1] || seen.has(stretch)) return [];
-      seen.add(stretch);
-      return [[from, to]];
-    });
-  });
+  return stretchesOnce(ways.map(places.pathOf));
 }
 
 /** Steps nearer to each other than this on the paper have their numbers side by side. */

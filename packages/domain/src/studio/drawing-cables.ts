@@ -1,13 +1,14 @@
 import type { ConduitSize, WiringMarketFacts } from '../format/wiring-facts';
 import { GI_STRIP } from './bom-count';
 import { conduitFor } from './bom-lines';
-import type { EarthPart } from './cables';
+import type { EarthPart, EarthWire } from './cables';
 import type { CableGoes, CableMarked } from './drawing-electric';
 import { batteryAt } from './wiring-battery';
 import { type CableName, cableNameOf, type StringId } from './wiring-ids';
 import { CORES, type Phased, type WiredAsk } from './wiring-parts';
 import { earthSizesOf } from './wiring-protect-earth';
 import { SPARE_TIMES } from './wiring-protect-grid';
+import type { Earthed } from './wiring-shapes';
 
 /** Every cable of a wiring with its mark, W1, W2 and so on: the diagram and the cable schedule say the same one. */
 
@@ -21,15 +22,19 @@ const nthOf = <Item>(items: readonly Item[], is: (item: Item) => boolean): numbe
 type Row = Omit<CableMarked, 'mark'>;
 const NOT_MADE = {
   ...{ made: null, metres: null, lossPercent: null, state: null, pipe: null },
-} as const satisfies Omit<Row, 'goes'>;
+} as const satisfies Omit<Row, 'goes' | 'cable'>;
 
 /** One cable of the grid's side, as it is worked out. */
-function gridRow(goes: CableGoes, phased: Phased | undefined, facts: WiringMarketFacts): Row {
-  if (phased === undefined) return { goes, ...NOT_MADE };
+function gridRow(
+  { cable, goes }: Pick<Row, 'cable' | 'goes'>,
+  phased: Phased | undefined,
+  facts: WiringMarketFacts,
+): Row {
+  if (phased === undefined) return { cable, goes, ...NOT_MADE };
   const { part, phases } = phased;
   const { pick, hotKind: hot, metres, lossPercent } = part;
   return {
-    ...{ goes, lossPercent, metres: metres / SPARE_TIMES },
+    ...{ cable, goes, lossPercent, metres: metres / SPARE_TIMES },
     // With no breaker of the list an engineer groups what feeds it: no cable is at fault.
     state: part.breakerA === null ? null : part.state,
     made: { is: 'ac', pick, hot, cores: CORES[phases] },
@@ -47,10 +52,11 @@ function stringRows(
   const combiners = cables.combinerStands;
   const at = (id: StringId) => combiners.findIndex(({ strings }) => strings.includes(id));
   return read.strings.map(({ string: { id }, nth, box }): Row => {
+    const name = cableNameOf({ of: 'string', string: id });
     if (box === null) {
       const board = nthOf(cables.stands.boards, ({ from }) => from.includes(id));
       const goes = { from: 'string', nth, to: 'board', at: board } as const;
-      return gridRow(goes, gridBy.get(cableNameOf({ of: 'string', string: id })), facts);
+      return gridRow({ cable: name, goes }, gridBy.get(name), facts);
     }
     const combiner = at(id);
     const goes: CableGoes = {
@@ -60,12 +66,12 @@ function stringRows(
         : { to: 'combiner', at: combiners.length < 2 ? null : combiner + 1 }),
     };
     const [cable, work] = [laid.get(id), works.get(id)];
-    if (cable === undefined) return { goes, ...NOT_MADE };
+    if (cable === undefined) return { cable: name, goes, ...NOT_MADE };
     const metres = cable.metres / 2;
-    if (work === undefined) return { goes, ...NOT_MADE, metres };
+    if (work === undefined) return { cable: name, goes, ...NOT_MADE, metres };
     const { pick, lossPercent, state } = work;
     return {
-      ...{ goes, metres, lossPercent, state, made: { is: 'solar', pick } },
+      ...{ cable: name, goes, metres, lossPercent, state, made: { is: 'solar', pick } },
       pipe: pipeOf(facts.conduit.dc, pick.mm2),
     };
   });
@@ -75,14 +81,14 @@ function stringRows(
 function pairRows({ wiring, cables, worked, facts }: WiredAsk): readonly Row[] {
   const boxNth = (id: string) => nthOf(wiring.boxes, (box) => box.id === id);
   const pair = (
-    goes: CableGoes,
+    { cable, goes }: Pick<Row, 'cable' | 'goes'>,
     work: (typeof worked.combiners | typeof worked.batteries)[number] | undefined,
     laidM: number | undefined,
   ): Row => {
-    if (work === undefined) return { goes, ...NOT_MADE, metres: laidM ?? null };
+    if (work === undefined) return { cable, goes, ...NOT_MADE, metres: laidM ?? null };
     const { pick, hotKind: hot, metres, lossPercent, state } = work;
     return {
-      ...{ goes, lossPercent, state, metres: metres / SPARE_TIMES / 2 },
+      ...{ cable, goes, lossPercent, state, metres: metres / SPARE_TIMES / 2 },
       ...{ made: { is: 'pair', pick, hot }, pipe: pipeOf(facts.conduit.dc, pick.mm2) },
     };
   };
@@ -93,13 +99,17 @@ function pairRows({ wiring, cables, worked, facts }: WiredAsk): readonly Row[] {
         one.box === stand.box && one.nth === stand.nth;
       const nth = nthOf(combinerStands, same);
       const goes = { from: 'combiner', nth, at: boxNth(stand.box) } as const;
-      return pair(goes, worked.combiners.find(same), cables.combiners.find(same)?.metres);
+      const cable = cableNameOf({ of: 'combiner', box: stand.box, nth: stand.nth });
+      const laidM = cables.combiners.find(same)?.metres;
+      return pair({ cable, goes }, worked.combiners.find(same), laidM);
     }),
     ...(wiring.batteries ?? []).flatMap(({ joins }) => {
       if (joins === 'ac') return [];
       const goes = { from: 'battery', nth: null, at: boxNth(joins.box) } as const;
       const mine = ({ box }: { readonly box: string }) => box === joins.box;
-      return [pair(goes, worked.batteries.find(mine), cables.batteries.find(mine)?.metres)];
+      const cable = cableNameOf({ of: 'battery', joins: joins.box });
+      const laidM = cables.batteries.find(mine)?.metres;
+      return [pair({ cable, goes }, worked.batteries.find(mine), laidM)];
     }),
   ];
 }
@@ -113,7 +123,9 @@ function gridRows(
   const lost = new Set(cables.gridLost.map(({ cable }) => cable));
   const boardOf = (id: string) => nthOf(boards, ({ from }) => from.some((each) => each === id));
   const row = (cable: CableName, goes: CableGoes): readonly Row[] =>
-    gridBy.has(cable) || lost.has(cable) ? [gridRow(goes, gridBy.get(cable), facts)] : [];
+    gridBy.has(cable) || lost.has(cable)
+      ? [gridRow({ cable, goes }, gridBy.get(cable), facts)]
+      : [];
   const onAc = batteryAt(wiring, 'ac') !== null;
   return [
     ...wiring.boxes.flatMap(({ id }, i) =>
@@ -141,6 +153,10 @@ const EARTH_ORDER = [
   'joint',
 ] as const satisfies readonly EarthPart[];
 
+const pitsAt = (wires: readonly EarthWire[]): readonly Earthed[] => [
+  ...new Set(wires.flatMap(({ to }) => to ?? [])),
+];
+
 /** The earth: the wires of one kind and one size together. */
 function earthRows({ cables, worked, facts }: WiredAsk): readonly Row[] {
   const { wires } = cables.earth;
@@ -153,7 +169,8 @@ function earthRows({ cables, worked, facts }: WiredAsk): readonly Row[] {
       const same = mine.filter((wire) => mm2Of(wire) === mm2);
       const strip = part === 'lightning';
       return {
-        ...{ goes: { from: 'earth', part, wires: same.length }, lossPercent: null, state: null },
+        ...{ cable: null, goes: { from: 'earth', part, wires: same.length, to: pitsAt(same) } },
+        ...{ lossPercent: null, state: null },
         made: strip ? { is: 'strip', size: GI_STRIP } : { is: 'earth', mm2 },
         metres: same.reduce((sum, { metres }) => sum + metres, 0),
         pipe: strip ? facts.conduit.strapMm : null,

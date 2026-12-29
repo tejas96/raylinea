@@ -2,6 +2,7 @@ import type { StudioDocument } from './document';
 import type { GroundPoint } from './ground';
 import { objectsOf } from './objects-edit';
 import { thingGround } from './panel-room-blocks';
+import { rodsOf } from './panels-safety';
 import { rodFootOf } from './rod-stand';
 import { type BoxThing, boxThingsOf } from './wiring-things';
 
@@ -20,20 +21,23 @@ export interface Stood {
 }
 
 export function stoodOf(document: StudioDocument): readonly Stood[] {
-  const rods = document.panels?.safety.rods ?? [];
+  const objects = objectsOf(document);
+  const placed = new Set(objects.map(({ id }) => id));
   const all: readonly Stood[] = [
-    ...objectsOf(document).map(
+    ...objects.map(
       (object): Stood => ({
         ...{ id: object.id, as: { is: 'object' }, on: object.on ?? null },
         ...{ highM: object.height.metres, ring: thingGround(object, 0) },
       }),
     ),
-    ...rods.map(
-      ({ id, on, at, height }, i): Stood => ({
-        ...{ id, as: { is: 'rod', nth: rods.length === 1 ? null : i + 1 }, on },
-        ...{ highM: height.metres, ring: rodFootOf(at) },
-      }),
-    ),
+    ...rodsOf(document)
+      .filter(({ id }) => !placed.has(id))
+      .map(
+        ({ id, nth, on, at, highM }): Stood => ({
+          ...{ id, as: { is: 'rod', nth }, on },
+          ...{ highM, ring: rodFootOf(at) },
+        }),
+      ),
     ...boxThingsOf(document).map(
       ({ id, thing, on, body }): Stood => ({
         ...{ id, as: { is: 'box', thing }, on },

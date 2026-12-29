@@ -1,7 +1,7 @@
 import type { ModelPoint } from './roof-scene';
 import type { WiredBoard, WirePlace } from './wiring';
 import type { BoxId, CableName, SourceId, StringId } from './wiring-ids';
-import type { EarthPitStands } from './wiring-shapes';
+import type { Earthed, EarthPitStands } from './wiring-shapes';
 import type { AcBoard } from './wiring-sources';
 
 /**
@@ -135,14 +135,40 @@ export interface EarthWire {
   readonly cable: CableName | null;
   readonly way: CableWay;
   readonly metres: number;
+  /** The pit it ends at; `null`: at a frame. */
+  readonly to: Earthed | null;
+}
+
+/** A case of a wiring by what it is, so a list can name it. */
+export type CaseKey =
+  | `box:${BoxId}`
+  | `dcdb:${BoxId}`
+  | `battery:${BoxId | 'ac'}`
+  | `combiner:${number}`
+  | `board:${number}`
+  | `main:${number}`
+  | `company:${CompanyCase}`;
+
+/** Something with no way to a pit: a frame of the steel, a case, or a lightning rod. */
+export type EarthLost =
+  | { readonly of: 'frame'; readonly nth: number }
+  | { readonly of: 'case'; readonly key: CaseKey }
+  | { readonly of: 'rod'; readonly id: string };
+
+/** A stretch of steel that carries the earth from one of its ends to the other. */
+export interface EarthedFrame {
+  readonly ends: readonly [ModelPoint, ModelPoint];
+  /** No wire leads from it to a pit. */
+  readonly lost: boolean;
 }
 
 export interface WiringEarth {
   /** The pits that stand: none for what the design does not have. */
   readonly pits: readonly EarthPitStands[];
   readonly wires: readonly EarthWire[];
-  /** Frames, cases and LAs with no way to a pit. */
-  readonly lost: number;
+  readonly frames: readonly EarthedFrame[];
+  /** Frames, cases and LAs with no way to a pit, also the cases that have no place. */
+  readonly lost: readonly EarthLost[];
 }
 
 export interface WiringCables {

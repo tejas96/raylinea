@@ -35,6 +35,9 @@ const TITLE = {
   'E-01': /*i18n*/ { id: 'Client SLD' },
   'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
   'E-03': /*i18n*/ { id: 'String drawing' },
+  'E-04': /*i18n*/ { id: 'Equipment layout' },
+  'E-05': /*i18n*/ { id: 'Earthing drawing' },
+  'E-06': /*i18n*/ { id: 'Lightning arrestor (LA) drawing' },
   'E-07': /*i18n*/ { id: 'Cable schedule' },
   'E-08': /*i18n*/ { id: 'Warning labels' },
 } as const;

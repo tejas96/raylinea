@@ -10,7 +10,7 @@ import {
   wayBack,
   wayTurned,
 } from './cable-tree';
-import type { CableWay } from './cables';
+import type { CableWay, EarthedFrame } from './cables';
 import type { StudioDocument } from './document';
 import { roofPlaceOf } from './roof-kind';
 import type { ModelPoint } from './roof-scene';
@@ -30,7 +30,9 @@ export interface EarthFrame {
 }
 
 /** The two ends of a frame as points of the net; one that reaches no roof has none. */
-export type FrameJoints = readonly number[];
+export interface FrameJoints extends Pick<EarthFrame, 'ends'> {
+  readonly nodes: readonly number[];
+}
 
 /** Two ends this near each other are joined straight over the roof. */
 const NEAR_M = 4;
@@ -152,10 +154,10 @@ export function frameJoints(
     if (row === undefined) return [];
     const roof = roofPlaceOf(document, row.on);
     const floor = surfaces.floors.find((each) => each.roof === roof);
-    if (floor === undefined) return [[]];
+    if (floor === undefined) return [{ ends, nodes: [] }];
     const joints = ends.map((end) => jointOn(net, floor, end));
     all.push(...joints);
-    return [joints.map(({ node }) => node)];
+    return [{ ends, nodes: joints.map(({ node }) => node) }];
   });
   joinNear(net, all);
   return frames;
@@ -227,18 +229,32 @@ function placesInTree(wires: readonly Reached[]): ReadonlyMap<number, { at: numb
   );
 }
 
-/** The wires of the frames, and how many frames no way leads to. */
+/** A wire with the point of the net it goes down to; `null`: it ends at another frame. */
+export interface LedDown {
+  readonly way: CableWay;
+  readonly ends: number | null;
+}
+
+/** The wires of the frames, and the steel of each with what it is worth to the earth. */
 export function frameWires(
   net: CableNet,
   frames: readonly FrameJoints[],
   /** The pit the first way goes down to, and the one of the second: the same where one pit is all. */
   pits: { readonly first: number; readonly second: number },
-): { readonly ways: readonly CableWay[]; readonly lost: number } {
-  const wires = wiresTo(net, pits.first, frames);
+): { readonly ways: readonly LedDown[]; readonly steel: readonly EarthedFrame[] } {
+  const wires = wiresTo(
+    net,
+    pits.first,
+    frames.map(({ nodes }) => nodes),
+  );
   const places = placesInTree(wires);
-  const frameOf = new Map(frames.flatMap((nodes, i) => nodes.map((node) => [node, i] as const)));
+  const frameOf = new Map(
+    frames.flatMap(({ nodes }, i) => nodes.map((node) => [node, i] as const)),
+  );
   const placeOf = (node: number) => places.get(frameOf.get(node) ?? -1);
-  const ways = wires.map(({ way }) => way);
+  const ways = wires.map(
+    ({ way, from }): LedDown => ({ way, ends: from === null ? pits.first : null }),
+  );
   /** The second wires, by the places they join; a pit has none. */
   const more: (readonly [number, number])[] = [];
   // From the last frame back: a wire of one that hangs on another is the other's second way too.
@@ -247,14 +263,14 @@ export function frameWires(
     if (mine === undefined) continue;
     const hangsOn = (at: number) => at >= mine.at && at < mine.end;
     if (more.some(([a, b]) => hangsOn(a) !== hangsOn(b))) continue;
-    const other = frames[group]?.find((each) => each !== node) ?? node;
+    const other = frames[group]?.nodes.find((each) => each !== node) ?? node;
     const found = nearestOf(net, other, (each) => {
       const there = placeOf(each);
       return each === pits.second || (there !== undefined && !hangsOn(there.at));
     });
     if (found === null) continue;
-    ways.push(found.way);
+    ways.push({ way: found.way, ends: found.node === pits.second ? pits.second : null });
     more.push([mine.at, placeOf(found.node)?.at ?? -1]);
   }
-  return { ways, lost: frames.length - wires.length };
+  return { ways, steel: frames.map(({ ends }, i) => ({ ends, lost: !places.has(i) })) };
 }

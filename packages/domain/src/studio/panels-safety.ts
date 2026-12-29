@@ -227,11 +227,34 @@ export interface RodOver {
 export const rodOverOf = (m: number | null | undefined): RodOver | null =>
   m == null ? null : { m, low: toCm(m) < 0 };
 
-/** Where every lightning rod of a design stands: a thing of its own, or put up with the panels' safety. */
+/** A lightning rod that stands. */
+export interface RodStands {
+  readonly id: string;
+  /** Its number among all of the design, from 1; `null` for the only one. */
+  readonly nth: number | null;
+  /** Its roof, by id; `null` on the ground. */
+  readonly on: string | null;
+  readonly at: GroundPoint;
+  /** Over the floor it stands on. */
+  readonly highM: number;
+}
+
+/** Every lightning rod of a design: a thing of its own first, then those put up with the panels' safety. */
 export const rodsOf = ({
   objects = [],
   panels,
-}: Pick<StudioDocument, 'objects' | 'panels'>): readonly GroundPoint[] => [
-  ...objects.flatMap(({ kind, at }) => (kind === 'lightning_arrester' ? [at] : [])),
-  ...(panels?.safety?.rods ?? []).map(({ at }) => at),
-];
+}: Pick<StudioDocument, 'objects' | 'panels'>): readonly RodStands[] => {
+  const all = [
+    ...objects.filter(({ kind }) => kind === 'lightning_arrester'),
+    ...(panels?.safety?.rods ?? []),
+  ];
+  return all.map(({ id, on = null, at, height }, i) => ({
+    ...{ id, on, at, highM: height.metres },
+    nth: all.length === 1 ? null : i + 1,
+  }));
+};
+
+/** The number of each lightning rod by its id, the same one in the 3D and on every paper; `null` for the only one. */
+export const rodNumbersOf = (
+  document: Pick<StudioDocument, 'objects' | 'panels'>,
+): ReadonlyMap<string, number | null> => new Map(rodsOf(document).map(({ id, nth }) => [id, nth]));
