@@ -205,6 +205,16 @@ const lastPanelKw = ({ panels }: StudioDocument): number =>
   Math.max(0, ...(panels?.kinds ?? []).map(({ spec }) => spec.watt ?? 0)) / W_PER_KW;
 const W_PER_KW = 1000;
 
+/** Where solar is more than the load the site is allowed; `null`: it is not, or nobody knows that load. */
+export function overLoadOf(
+  { read, document, rules }: Pick<FaultsAsk, 'read' | 'document' | 'rules'>,
+  loadKw: number | null,
+): { readonly kw: number; readonly loadKw: number } | null {
+  const kw = countedKw(read, rules);
+  const last = rules.facts.powerCompany.lastPanelMayPass ? lastPanelKw(document) : 0;
+  return loadKw !== null && kw - last > loadKw ? { kw, loadKw } : null;
+}
+
 const guessedAir = ({ from }: WiringAir): boolean => from === 'far_station' || from === 'guess';
 
 /** What is wrong with where the solar power joins the house. */
@@ -220,12 +230,12 @@ function meterFaults({ wiring, lost, meterGone }: FaultsAsk): readonly WiringFau
 
 /** What is wrong with the site as a whole. */
 function siteFaults(ask: FaultsAsk): readonly WiringFault[] {
-  const { read, wiring, supply, rules, document } = ask;
+  const { read, wiring, supply, rules } = ask;
   const { free } = read;
-  const { supply: rule, shutOff, powerCompany } = rules.facts;
+  const { supply: rule, shutOff } = rules.facts;
   const { loadKw, phases } = supply;
   const kw = countedKw(read, rules);
-  const last = powerCompany.lastPanelMayPass ? lastPanelKw(document) : 0;
+  const over = overLoadOf(ask, loadKw);
   const gap = phaseGapKw(wiring);
   const out: WiringFault[] = [];
   if (free.length > 0) out.push({ kind: 'free', panels: free.length });
@@ -241,7 +251,7 @@ function siteFaults(ask: FaultsAsk): readonly WiringFault[] {
   if (wiring.grid === 'none') return out;
   const under = phases === 1 ? rule.onePhaseUnderKw : null;
   if (under !== null && kw >= under) out.push({ kind: 'one_phase_meter', kw, underKw: under });
-  if (loadKw !== null && kw - last > loadKw) out.push({ kind: 'over_load', kw, loadKw });
+  if (over !== null) out.push({ kind: 'over_load', ...over });
   if (gap > rule.phaseGapMostKw) out.push({ kind: 'phase_gap', kw: gap });
   if (rule.lowVoltageMostKw !== null && read.acKw > rule.lowVoltageMostKw) {
     out.push({ kind: 'transformer', mostKw: rule.lowVoltageMostKw });

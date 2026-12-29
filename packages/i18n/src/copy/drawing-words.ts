@@ -1,7 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawingWords } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { drawingBoxNames } from './drawing-box-names';
 import { drawingCoverWords } from './drawing-cover-words';
+import { drawingElectricWords } from './drawing-electric-words';
 import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLayoutWords } from './drawing-layout-words';
@@ -30,6 +32,9 @@ const TITLE = {
   'G-01': /*i18n*/ { id: 'Cover and drawing list' },
   'G-02': /*i18n*/ { id: 'Site plan' },
   'G-03': /*i18n*/ { id: 'Array layout' },
+  'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
+  'E-03': /*i18n*/ { id: 'String drawing' },
+  'E-07': /*i18n*/ { id: 'Cable schedule' },
 } as const;
 
 const SHEET = {
@@ -60,9 +65,6 @@ const SITE = {
   solar: /*i18n*/ { id: 'Solar panels' },
   equipment: /*i18n*/ { id: 'Equipment' },
   height: /*i18n*/ { id: 'Height over the ground' },
-  acdbNth: /*i18n*/ { id: '{box} {nth}' },
-  main: /*i18n*/ { id: 'Main {box}' },
-  mainNth: /*i18n*/ { id: 'Main {box} {nth}' },
   meter: /*i18n*/ { id: 'Meter, solar joins here' },
   solarMeter: /*i18n*/ { id: 'Generation meter' },
   lock: /*i18n*/ { id: 'AC isolator (lockable)' },
@@ -92,7 +94,7 @@ const NAMED_MAX = 4;
 
 /** The equipment on a site plan, by the numbers of those that stand together; `null`: the only one. */
 function placeWords(t: T, say: DrawingFigures): DrawingWords['place'] {
-  const box = say.names.acBox;
+  const { acdb, main } = drawingBoxNames(t, say.names);
   const { length, lengthUnit } = say;
   return {
     site: t(FRAME.site),
@@ -107,9 +109,7 @@ function placeWords(t: T, say: DrawingFigures): DrawingWords['place'] {
     },
     ...{ solar: t(SITE.solar), equipment: t(SITE.equipment), height: t(SITE.height) },
     inverters: (nth) => inverterWord(t, nth),
-    acdb: (nth) => (nth === null ? box : t(SITE.acdbNth, { box, nth })),
-    main: (nth) => (nth === null ? t(SITE.main, { box }) : t(SITE.mainNth, { box, nth })),
-    meter: t(SITE.meter),
+    ...{ acdb, main, meter: t(SITE.meter) },
     company: (kind) =>
       ({
         solar_meter: t(SITE.solarMeter),
@@ -141,6 +141,7 @@ const inverterWord = (t: T, nth: string | null): TranslatedText =>
 
 export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
   const { length, lengthUnit, oneM, area, kw, kwp, number, degrees } = say;
+  const place = placeWords(t, say);
   return {
     names: {
       ...{ project: t(FRAME.project), site: t(FRAME.site), scale: t(FRAME.scale) },
@@ -165,7 +166,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     unit: t(say.units === 'imperial' ? SHEET.feet : SHEET.metres),
     offNorth: (off) => t(SHEET.offNorth, { degrees: degrees(off) }),
     layout: drawingLayoutWords(t, say),
-    place: placeWords(t, say),
+    ...{ place, electric: drawingElectricWords(t, say, place.company) },
     cover: drawingCoverWords(t, say),
   };
 }

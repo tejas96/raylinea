@@ -11,6 +11,8 @@ export interface DrawingsAbout {
   readonly madeBy: string | null;
   /** Who gave each sign; `null`: not read. */
   readonly signs: PaperSigns | null;
+  /** The red faults of Wiring, without its warnings; `null`: nobody has counted them. */
+  readonly wiringFaults: number | null;
 }
 
 /** What the drawings read of outside the design. */

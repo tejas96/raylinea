@@ -1,7 +1,12 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { DrawingsShown, ResultScreen } from '@raylinea/data/react';
-import { type DrawnSheet, type MeasurementSystem, PAPER_LANGUAGE } from '@raylinea/domain';
+import {
+  type DrawingsShown,
+  type ResultScreen,
+  type SheetGroup,
+  sheetGroupsOf,
+} from '@raylinea/data/react';
+import { type MeasurementSystem, PAPER_LANGUAGE } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable } from '@raylinea/ui';
 import { DesignDrawing } from '@raylinea/ui/print';
@@ -13,32 +18,41 @@ import { ResultFirstNote, ResultUnreadNote } from './StudioResultNote';
 import { ResultTabsHead } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
 
-/** Each sheet as it is, small, over its number and its name; a press opens it. */
-function Tiles({
-  sheets,
+/** The sheets of one kind, each as it is, small, over its number and its name; a press opens it. */
+function Group({
+  group: { group, sheets },
+  words: { group: names, noWiring },
   logoUrl,
   toSheet,
 }: {
-  sheets: readonly DrawnSheet[];
+  group: SheetGroup;
+  words: Pick<StudioCanvasWords['drawings'], 'group' | 'noWiring'>;
   logoUrl: string | null;
   toSheet: (nth: number) => void;
 }) {
   return (
-    <ul className="hg-drawing-tiles">
-      {sheets.map((sheet, nth) => (
-        <li key={`${sheet.code} ${sheet.part}`}>
-          <Pressable className="hg-drawing-tile" onPress={() => toSheet(nth)}>
-            <span className="hg-drawing-small">
-              <DesignDrawing {...{ sheet, logoUrl }} label={null} />
-            </span>
-            <span lang={PAPER_LANGUAGE}>
-              <b>{sheet.code}</b> {sheet.title}
-              {sheet.part === null ? null : `, ${sheet.part}`}
-            </span>
-          </Pressable>
-        </li>
-      ))}
-    </ul>
+    <section className="hg-drawing-group" aria-label={names[group]}>
+      <h3>{names[group]}</h3>
+      {sheets.length === 0 ? (
+        <p>{noWiring}</p>
+      ) : (
+        <ul className="hg-drawing-tiles">
+          {sheets.map(({ sheet, nth }) => (
+            <li key={`${sheet.code} ${sheet.part}`}>
+              <Pressable className="hg-drawing-tile" onPress={() => toSheet(nth)}>
+                <span className="hg-drawing-small">
+                  <DesignDrawing {...{ sheet, logoUrl }} label={null} />
+                </span>
+                <span lang={PAPER_LANGUAGE}>
+                  <b>{sheet.code}</b> {sheet.title}
+                  {sheet.part === null ? null : `, ${sheet.part}`}
+                </span>
+              </Pressable>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 
@@ -100,6 +114,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const { sheets, failed, old } = useDrawnSheets(shown);
   const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = shown.sheet === null ? undefined : sheets?.[nth];
+  const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown.noWiring);
   const waits = !failed && (shown.coming || old || sheets === null);
   const wait = waits ? drawings[sheets === null ? 'making' : 'coming'] : null;
   const facts = {
@@ -119,7 +134,12 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
         <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
         <div className="hg-side-body">
           <Notes {...{ result, shown, words, units, failed, wait }} />
-          {sheets === null ? null : <Tiles {...{ sheets, logoUrl, toSheet: moves.toSheet }} />}
+          {groups.map((group) => (
+            <Group
+              key={group.group}
+              {...{ group, logoUrl, toSheet: moves.toSheet, words: drawings }}
+            />
+          ))}
         </div>
         <div className="hg-side-foot">
           <DrawingsSaid {...facts} over={paperOpen || open !== undefined} />

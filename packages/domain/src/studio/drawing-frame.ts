@@ -8,7 +8,7 @@ import {
   wordsAmid,
   wordsDrawn,
 } from './drawing-pen';
-import type { DrawingHeadSaid, FrameName } from './drawing-words';
+import type { DrawingHeadSaid, FrameName, SignLine } from './drawing-words';
 
 /** The frame that each sheet has: its zones, its title block, and the rooms it leaves for the drawing. */
 
@@ -30,7 +30,9 @@ export const DRAWING_WHOLE: Room = { ...EDGE, h: DRAWING_BODY.h };
 /** Where the company's logo stands. */
 const LOGO: Room = { x: EDGE.x + 3, y: BLOCK_Y + 6, w: 18, h: 18 };
 
-export interface DrawingHead extends DrawingHeadSaid {
+export interface DrawingHead extends Omit<DrawingHeadSaid, 'approved'> {
+  /** Of this sheet; `null`: not read yet. */
+  readonly approved: readonly SignLine[] | null;
   readonly scale: string;
   readonly title: string;
   /** That nothing is measured on the paper. */

@@ -14,6 +14,13 @@
   --hg-drawing-head: var(--fill);
   --hg-drawing-guard: var(--success);
   --hg-drawing-warn: var(--danger-text);
+  --hg-drawing-earth: var(--success);
+  --hg-drawing-string_1: var(--scene-paper-string-1);
+  --hg-drawing-string_2: var(--scene-paper-string-2);
+  --hg-drawing-string_3: var(--scene-paper-string-3);
+  --hg-drawing-string_4: var(--scene-paper-string-4);
+  --hg-drawing-string_5: var(--scene-paper-string-5);
+  --hg-drawing-string_6: var(--scene-paper-string-6);
 
   /* A3, lying: its room stands before it is drawn. */
   aspect-ratio: 420 / 297;

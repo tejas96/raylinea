@@ -1,8 +1,6 @@
 import type { BomLine } from './bom';
-import { CORES, phasedParts } from './bom-ac';
 import { asExtra, inRange, withBomHand } from './bom-acts';
 import { boughtAs, inSize } from './bom-bought';
-import type { WiredAsk } from './bom-dc';
 import { keyOf, wholeOf } from './bom-lines';
 import { twinOf } from './bom-twins';
 import { wastageOf } from './bom-with';
@@ -14,6 +12,7 @@ import type { SteelPartName } from './steel-parts';
 import { type CableList, type CablePick, copperOf, thickList } from './wiring-cable-size';
 import { cablesSized } from './wiring-hand-things';
 import { type CableName, cableNameOf } from './wiring-ids';
+import { CORES, phasedParts, type WiredAsk } from './wiring-parts';
 import { partList } from './wiring-protect-grid';
 
 /**

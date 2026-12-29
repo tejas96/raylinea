@@ -6,8 +6,8 @@ import type { Stored } from './roof-parts';
  * sheet's top left corner. Whatever shows a sheet reads this list, so no two ever differ.
  */
 
-/** The drawings of a set, in the order they are bound. G: general. */
-export const DRAWING_CODES = ['G-01', 'G-02', 'G-03'] as const;
+/** The drawings of a set, in the order they are bound. G: general; E: electrical. */
+export const DRAWING_CODES = ['G-01', 'G-02', 'G-03', 'E-02', 'E-03', 'E-07'] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 
 /** A3, lying. */
@@ -37,9 +37,18 @@ export const DRAWING_INKS = [
   'head',
   /** A rail, a lifeline, a walkway. */
   'guard',
-  /** What a person has to see: nobody signed. */
+  /** What a person has to see: no sign, a fault, a cable with no way. */
   'warn',
   'paper',
+  /** An earth wire and its sign. */
+  'earth',
+  /** Strings that lie beside each other. */
+  'string_1',
+  'string_2',
+  'string_3',
+  'string_4',
+  'string_5',
+  'string_6',
 ] as const;
 export type DrawingInk = (typeof DRAWING_INKS)[number];
 
@@ -70,11 +79,20 @@ export const DRAWING_PARTS = [
   'start',
   'equipment',
   'size',
-  /** The number of a table, or of a line of them. */
+  /** The number of a table, a line of them, a panel, a string or a part. */
   'number',
   'name',
   /** How high a roof stands. */
   'level',
+  /** Where power flows. */
+  'cable',
+  /** The sign of a device, on a diagram. */
+  'symbol',
+  /** The line round what stands in one box. */
+  'board',
+  'earth',
+  /** A string from panel to panel. */
+  'string',
 ] as const;
 export type DrawingPart = (typeof DRAWING_PARTS)[number];
 

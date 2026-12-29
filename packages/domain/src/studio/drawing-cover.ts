@@ -1,5 +1,4 @@
 import type { MarketStandard } from '../format/drawing-facts';
-import type { WiredAsk } from './bom-dc';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
 import { numbersIn } from './drawing-layout-lists';
@@ -17,6 +16,7 @@ import type { StudioSite } from './site';
 import type { DesignMount } from './vocabulary';
 import type { FactTold } from './weather-shown';
 import { isSmall, linesOf, unitsOf } from './wiring-lines';
+import type { WiredAsk } from './wiring-parts';
 
 /** G-01: what the plant is, where it stands, whose it is, its drawings and the standards behind them. */
 

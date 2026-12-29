@@ -21,19 +21,19 @@ export interface Standing {
 }
 
 /** Two of one kind nearer than this stand together: one name says both. */
-const TOGETHER_M = 2.5;
+export const TOGETHER_M = 2.5;
 /** More names than these take the plan's room: those that share one then stand further and further apart. */
 const NAMES_MAX = 12;
 /** No site is wider. */
 const SITE_M = 10_000;
 
-interface Kind {
+export interface StandingKind {
   readonly places: readonly ({ readonly at: GroundPoint } | null)[];
   readonly say: (numbers: string | null) => string;
 }
 
 /** Some of one kind, numbered in their order: those that stand together have one name. */
-function together({ places, say }: Kind, nearM: number): readonly Standing[] {
+export function together({ places, say }: StandingKind, nearM: number): readonly Standing[] {
   const groups: { readonly numbers: number[]; readonly at: GroundPoint[] }[] = [];
   places.forEach((place, i) => {
     if (place === null) return;
@@ -62,7 +62,7 @@ export function equipmentOf(
 ): readonly Standing[] {
   const { boards = [], mains = [], company = [], meter = null }: Partial<GridStands> = stands ?? {};
   const cases = [...new Set(company.map(({ kind }) => kind))];
-  const kinds: readonly Kind[] = [
+  const kinds: readonly StandingKind[] = [
     { places: (wiring?.boxes ?? []).map((box) => box.place), say: place.inverters },
     { places: (wiring?.batteries ?? []).map((each) => each.place), say: () => battery },
     { places: boards.map((board) => board.place), say: place.acdb },

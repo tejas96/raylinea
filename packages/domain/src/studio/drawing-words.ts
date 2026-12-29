@@ -1,7 +1,8 @@
 import type { StandardAbout } from '../format/drawing-facts';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
-import type { DrawingCode } from './drawing-marks';
+import type { ElectricWords } from './drawing-electric-words';
+import type { DrawingCode, DrawingPage } from './drawing-marks';
 import type { RoofName } from './roof-names';
 import type { ParapetBuild } from './roof-parts';
 import type { ObjectKind } from './site-objects';
@@ -21,6 +22,12 @@ export type FrameName =
   | 'version'
   | 'sheet';
 
+/** Who signed what a paper shows. `counts`: the sign is of what it shows, also from another version; `false`: nobody has signed, it changed since, or it is not right. */
+export interface SignLine {
+  readonly text: string;
+  readonly counts: boolean;
+}
+
 /** What the frame of each sheet of a set says alike. */
 export interface DrawingHeadSaid {
   /** `null`: not read yet. */
@@ -34,11 +41,8 @@ export interface DrawingHeadSaid {
   readonly site: string;
   /** Who made it. */
   readonly drawn: string;
-  /**
-   * Who signed what the sheet shows, a line each; `counts`: false: nobody has, or not of this version. `null`: the
-   * signs are not read yet.
-   */
-  readonly approved: readonly { readonly text: string; readonly counts: boolean }[] | null;
+  /** What the cell of the signs says on this sheet; `null`: the signs are not read yet. */
+  readonly approved: (code: DrawingPage['code']) => readonly SignLine[] | null;
   readonly date: string;
   readonly version: string;
 }
@@ -95,6 +99,7 @@ export interface DrawingWords {
   readonly layout: LayoutWords;
   readonly place: SiteWords;
   readonly cover: CoverWords;
+  readonly electric: ElectricWords;
 }
 
 /** The array layout. */

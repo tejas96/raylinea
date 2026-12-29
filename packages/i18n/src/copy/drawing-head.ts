@@ -1,5 +1,11 @@
 import type { DrawingsAbout } from '@raylinea/contracts';
-import { type DrawingHeadSaid, formatDate, PAPER_LANGUAGE } from '@raylinea/domain';
+import {
+  type DrawingHeadSaid,
+  drawingGroupOf,
+  formatDate,
+  PAPER_LANGUAGE,
+  signsOnSheet,
+} from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import type { DrawingFigures } from './drawing-figures';
 import { paperSignLines } from './paper-signs';
@@ -18,14 +24,19 @@ export function drawingHead(
   t: Translator['t'],
   { pack, kwp: sizeOf }: Pick<DrawingFigures, 'pack' | 'kwp'>,
   { day: made, version }: DrawingsIssue,
-  { company, customer, kwp, site, madeBy, signs }: DrawingsAbout,
+  { company, customer, kwp, site, madeBy, signs, wiringFaults }: DrawingsAbout,
 ): DrawingHeadSaid {
   const dayOf = (day: string | number) => formatDate(pack, day, PAPER_LANGUAGE);
   const issue = version === null ? NOT_SAID : `${version}`;
   return {
     ...{ company, site: site ?? NOT_SAID, drawn: madeBy ?? NOT_SAID },
     project: [customer, sizeOf(kwp)].filter(Boolean).join(', '),
-    approved: signs && paperSignLines(t, signs, { version: issue, dayOf }),
+    approved: (code) =>
+      signs &&
+      paperSignLines(t, signs, {
+        ...{ version: issue, dayOf, kinds: signsOnSheet(code) },
+        faults: drawingGroupOf(code) === 'electrical' ? wiringFaults : 0,
+      }),
     ...{ date: dayOf(made), version: issue },
   };
 }

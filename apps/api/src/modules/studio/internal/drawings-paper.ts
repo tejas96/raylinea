@@ -73,13 +73,14 @@ export function drawingsShownOf(
   t: Translator['t'],
   formats: FormatPack,
   pages: readonly DrawingPage[],
-  { company, project, site, kw, drawnBy, signs, day, issue }: DrawingsPaperContent,
+  { company, project, site, kw, drawnBy, signs, wiringFaults, day, issue }: DrawingsPaperContent,
 ): readonly DrawnSheet[] {
   const figures = figuresOf(formats);
   const { name, address } = company;
   const about = {
     company: { name, address, letters: companyLetters(name) },
     ...{ customer: project, kwp: kw, site, madeBy: drawnBy, signs },
+    wiringFaults: wiringFaults ?? null,
   };
   const head = drawingHead(t, figures, { day, version: issue.version }, about);
   return drawingsFramed(pages, head, drawingWords(t, figures));

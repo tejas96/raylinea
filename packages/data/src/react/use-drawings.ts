@@ -18,7 +18,7 @@ import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
 import { yearComingOf } from './design-size-of';
 import type { DrawingsScreen, DrawingsShown } from './drawings-view';
-import type { ResultReads } from './result-notes-of';
+import { type ResultReads, wiringFaultsOf } from './result-notes-of';
 import type { DesignSize } from './result-screen-view';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
@@ -136,10 +136,11 @@ export function useDrawings(input: DrawingsInput): {
     customer: opened?.subject.customerName ?? null,
     site: opened && siteLineOf(opened.site),
     madeBy: opened?.design.createdBy?.name ?? null,
+    wiringFaults: wiringFaultsOf(wiring),
   });
   const shown = useSameFields<DrawingsShown>({
     ...{ sheet: open?.sheet ?? null, about, logoUrl, notes, coming, draw },
-    ...{ unread: what, canRetry: unread.canRetry },
+    ...{ unread: what, canRetry: unread.canRetry, noWiring: wiring.kind === 'none' },
   });
   const to = (sheet: number | null) => window.to({ tab: 'drawings', sheet });
   const moves = useStableMoves<DrawingsScreen['moves']>({

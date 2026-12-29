@@ -52,6 +52,11 @@ const LAYERS: Readonly<Record<DrawingPart, string>> = {
   number: 'PV-NUMBER',
   name: 'PV-NAME',
   level: 'PV-LEVEL',
+  cable: 'PV-CABLE',
+  symbol: 'PV-SYMBOL',
+  board: 'PV-BOARD',
+  earth: 'PV-EARTH',
+  string: 'PV-STRING',
 };
 
 /** The colour of each ink, by the numbers that every CAD program knows; 7 is black on white and white on black. */
@@ -69,6 +74,13 @@ const COLOURS: Readonly<Record<DrawingInk, number>> = {
   guard: 3,
   warn: 1,
   paper: 7,
+  earth: 3,
+  string_1: 5,
+  string_2: 1,
+  string_3: 3,
+  string_4: 30,
+  string_5: 6,
+  string_6: 4,
 };
 
 /** What the file has for a word of a sheet. One that a later release put there stops the file: it is kept for good. */

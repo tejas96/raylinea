@@ -4,7 +4,7 @@ import { equipmentBox } from './drawing-equipment';
 import { DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
 import { boxDrawn } from './drawing-pen';
-import { guardsOn, type PlanAsk, planLong } from './drawing-plan';
+import { guardRow, guardsOn, type PlanAsk, planLong } from './drawing-plan';
 import { levelTag } from './drawing-site-marks';
 import { type Block, type Fact, type LegendRow, legendBlock, notesBlock } from './drawing-tables';
 import { roofsNamed, type Thing } from './drawing-things';
@@ -65,12 +65,7 @@ export function siteLegend(
       says: place.height,
       drawn: ({ x, y, w, h }) => levelTag(place.level(3 * oneM), [x + w / 2, y + h / 2]),
     },
-    guards === 0
-      ? null
-      : {
-          says: layout.guard,
-          drawn: (room) => [boxDrawn({ ink: 'guard', wide: 0.3 }, room)],
-        },
+    guards === 0 ? null : guardRow(layout.guard),
   ];
   return legendBlock(
     legend,

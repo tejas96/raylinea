@@ -135,6 +135,14 @@ export const DAYLIGHT = {
   'scene-string-8': '#A9AD4C',
   'scene-string-9': '#CDC2FF',
   'scene-string-ink': '#10182A',
+  // The strings on a sheet of paper: dark enough for a thin cable and for the string's number. The third is a green
+  // near the earth's.
+  'scene-paper-string-1': '#1D5FB8',
+  'scene-paper-string-2': '#C2410C',
+  'scene-paper-string-3': '#15803D',
+  'scene-paper-string-4': '#9333EA',
+  'scene-paper-string-5': '#B91C5C',
+  'scene-paper-string-6': '#0E7490',
   // The grid's side of the wiring, the earth's wire, and what a person should look at.
   'scene-wire-grid': '#F0B429',
   'scene-wire-earth': '#37B24D',
@@ -179,6 +187,16 @@ export const STRING_COLOURS = [
   'scene-string-7',
   'scene-string-8',
   'scene-string-9',
+] as const satisfies readonly (keyof typeof DAYLIGHT)[];
+
+/** The strings' colours on a drawing, in the order its strings take them. */
+export const PAPER_STRING_COLOURS = [
+  'scene-paper-string-1',
+  'scene-paper-string-2',
+  'scene-paper-string-3',
+  'scene-paper-string-4',
+  'scene-paper-string-5',
+  'scene-paper-string-6',
 ] as const satisfies readonly (keyof typeof DAYLIGHT)[];
 
 /**

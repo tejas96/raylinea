@@ -45,10 +45,11 @@ export class StudioDrawingsPaperService {
   async make(
     reader: LeadReader,
     designId: string,
-    { version: saved, site: seenSite, counted: count, yearUnknown }: DrawingsPaperWrite,
+    asked: DrawingsPaperWrite,
     madeBy: string,
     act: Act,
   ): Promise<DrawingsPaper> {
+    const { version: saved, site: seenSite, counted: count, yearUnknown, wiringFaults } = asked;
     const { tenantId } = reader;
     const design = await this.papers.reached(reader, designId);
     await this.papers.holdToSave(reader, designId, saved);
@@ -77,6 +78,7 @@ export class StudioDrawingsPaperService {
           ...head,
           issue: { job: of.job, version: of.number },
           ...{ kw: drawnKwOf(document), drawnBy: design.design.createdByName, signs, sheetsId },
+          wiringFaults,
         }),
       },
       act,

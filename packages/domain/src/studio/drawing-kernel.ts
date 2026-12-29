@@ -1,4 +1,4 @@
-/** The drawings on the kernel's entry, and the steps a server works out for them; their marks and their words are on the index. */
+/** The drawings on the kernel's entry, and the steps a server works out for them; their kinds, their marks and their words are on the index. */
 
 export { type DrawnFor, drawingAskOf } from './drawing-ask';
 export { drawingsDxf } from './drawing-dxf';

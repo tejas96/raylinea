@@ -70,17 +70,25 @@ export function cutTo(ring: readonly Spot[], { x, y, w, h }: Room): readonly Spo
 }
 
 /** The places of a line of a mark: right, down, right, down. */
-const spotsOf = (line: readonly number[]): readonly Spot[] =>
+export const spotsOf = (line: readonly number[]): readonly Spot[] =>
   line.flatMap((right, i): Spot[] => (i % 2 === 0 ? [[right, line[i + 1] ?? 0]] : []));
 
-/** The room of a mark that nothing else may stand on: words, and the ring or the square round them. */
-function roomOfMark(mark: DrawingMark): readonly Room[] {
+/** The boxes round a mark: one round each of its lines. */
+function roomsOfMark(mark: DrawingMark): readonly Room[] {
   if (mark.is === 'words') return [wordsRoom(mark)];
   if (mark.is === 'round')
     return [{ x: mark.at[0] - mark.r, y: mark.at[1] - mark.r, w: mark.r * 2, h: mark.r * 2 }];
   if (mark.is === 'logo') return [{ x: mark.at[0], y: mark.at[1], w: mark.wide, h: mark.high }];
-  return mark.closed === true ? mark.at.map((line) => roomOf(spotsOf(line))) : [];
+  return mark.at.map((line) => roomOf(spotsOf(line)));
 }
+
+/** Whether no mark reaches into a room. */
+export const isClear = (marks: readonly DrawingMark[], room: Room): boolean =>
+  marks.flatMap(roomsOfMark).every((other) => !roomsMeet(room, other));
+
+/** The room of a mark that nothing else may stand on: words, and the ring or the square round them. */
+const roomOfMark = (mark: DrawingMark): readonly Room[] =>
+  mark.is === 'line' && mark.closed !== true ? [] : roomsOfMark(mark);
 
 /** Whether some marks stand on none of these rooms. */
 export const clearOf = (rooms: readonly Room[], marks: readonly DrawingMark[]): boolean =>
@@ -94,8 +102,12 @@ export const lieIn = ({ x, y, w, h }: Room, marks: readonly DrawingMark[]): bool
       (room) => room.x >= x && room.y >= y && room.x + room.w <= x + w && room.y + room.h <= y + h,
     );
 
-/** Whether the line from one place to another runs through a room. */
-function runsThrough({ x, y, w, h }: Room, [ax, ay]: Spot, [bx, by]: Spot): boolean {
+/** From which share of the line from one place to another to which it lies in a room; `null`: nowhere. */
+export function partInside(
+  { x, y, w, h }: Room,
+  [ax, ay]: Spot,
+  [bx, by]: Spot,
+): readonly [from: number, to: number] | null {
   let [enters, leaves] = [0, 1];
   // How far the line goes towards each of the four sides, and how far off that side it begins.
   for (const [goes, off] of [
@@ -104,11 +116,11 @@ function runsThrough({ x, y, w, h }: Room, [ax, ay]: Spot, [bx, by]: Spot): bool
     [ay - by, ay - y],
     [by - ay, y + h - ay],
   ] as const) {
-    if (goes === 0 && off <= 0) return false;
+    if (goes === 0 && off <= 0) return null;
     if (goes < 0) enters = Math.max(enters, off / goes);
     if (goes > 0) leaves = Math.min(leaves, off / goes);
   }
-  return enters < leaves;
+  return enters < leaves ? [enters, leaves] : null;
 }
 
 /** Whether the edge of one of these outlines runs through words of some marks. */
@@ -122,7 +134,7 @@ const acrossEdge = (rings: readonly (readonly Spot[])[], marks: readonly Drawing
     return rings.some((ring) => {
       const corners = ring.map(seen);
       return corners.some((from, i) =>
-        runsThrough(room, from, corners[(i + 1) % corners.length] as Spot),
+        partInside(room, from, corners[(i + 1) % corners.length] as Spot),
       );
     });
   });

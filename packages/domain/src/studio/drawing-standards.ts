@@ -1,8 +1,8 @@
 import type { MarketStandard, StandardAbout } from '../format/drawing-facts';
-import type { WiredAsk } from './bom-dc';
 import type { StudioDocument } from './document';
 import { rodsOf } from './panels-safety';
 import { endsOnBox } from './wiring';
+import type { WiredAsk } from './wiring-parts';
 
 /** Which of a market's standards a design's papers name: those of what it has, and no other. */
 

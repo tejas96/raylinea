@@ -1,27 +1,36 @@
 import { DRAWING_WHOLE } from './drawing-frame';
 import type { DrawingCode, DrawingSheet } from './drawing-marks';
-import { type Grid, gridBlock, gridRowsIn } from './drawing-tables';
+import { type Block, type Grid, gridBlock, gridRowsIn, stackHigh, stackOf } from './drawing-tables';
 
-/** Lists that a sheet has no room for, on sheets of their own: some columns side by side. */
-export function furtherSheets(code: DrawingCode, grids: readonly Grid[]): readonly DrawingSheet[] {
-  const COLUMNS = 4;
-  const w = DRAWING_WHOLE.w / COLUMNS;
+/** The columns some lists take: a list that has no room under the last one starts a new column. */
+function columnsOf(grids: readonly Grid[]): readonly (readonly Block[])[] {
   const rows = gridRowsIn(DRAWING_WHOLE.h);
-  const parts = grids.flatMap((grid) =>
-    Array.from(
-      { length: Math.ceil(grid.rows.length / rows) },
-      (_, i): Grid => ({
-        ...grid,
-        rows: grid.rows.slice(i * rows, (i + 1) * rows),
-      }),
-    ),
-  );
-  return Array.from({ length: Math.ceil(parts.length / COLUMNS) }, (_, sheet) => ({
+  const columns: Block[][] = [];
+  for (const grid of grids) {
+    for (let from = 0; from < grid.rows.length; from += rows) {
+      const block = gridBlock({ ...grid, rows: grid.rows.slice(from, from + rows) });
+      const last = columns.at(-1);
+      if (last !== undefined && stackHigh([...last, block]) <= DRAWING_WHOLE.h) last.push(block);
+      else columns.push([block]);
+    }
+  }
+  return columns;
+}
+
+/** Lists that a sheet has no room for, on sheets of their own: so many columns side by side. */
+export function furtherSheets(
+  code: DrawingCode,
+  grids: readonly Grid[],
+  beside = 4,
+): readonly DrawingSheet[] {
+  const w = DRAWING_WHOLE.w / beside;
+  const columns = columnsOf(grids);
+  return Array.from({ length: Math.ceil(columns.length / beside) }, (_, sheet) => ({
     ...{ code, views: [] },
-    page: parts
-      .slice(sheet * COLUMNS, (sheet + 1) * COLUMNS)
-      .flatMap((grid, i) =>
-        gridBlock(grid).at({ x: DRAWING_WHOLE.x + i * w, y: DRAWING_WHOLE.y, w }),
+    page: columns
+      .slice(sheet * beside, (sheet + 1) * beside)
+      .flatMap((blocks, i) =>
+        stackOf(blocks, { x: DRAWING_WHOLE.x + i * w, y: DRAWING_WHOLE.y, w }),
       ),
   }));
 }

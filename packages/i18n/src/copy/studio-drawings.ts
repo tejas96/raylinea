@@ -1,4 +1,5 @@
-import type { DrawingsPart } from '@raylinea/contracts';
+import type { DrawingsPart, TranslatedText } from '@raylinea/contracts';
+import type { DrawingGroup } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 /** The Drawings window of the Result step, and a sheet over the whole screen. A sheet has words of its own. */
@@ -16,6 +17,10 @@ const DRAWINGS = {
   next: /*i18n*/ { id: 'Next drawing' },
   previous: /*i18n*/ { id: 'Previous drawing' },
   howToZoom: /*i18n*/ { id: 'Pinch or double tap to zoom' },
+  layout: /*i18n*/ { id: 'Layout' },
+  electrical: /*i18n*/ { id: 'Electrical' },
+  /** Under that name, where the design has no wiring. */
+  noWiring: /*i18n*/ { id: 'They come once the panels are wired.' },
   nth: /*i18n*/ { id: '{nth, number} of {count, number}' },
   dxf: /*i18n*/ { id: 'DXF' },
   png: /*i18n*/ { id: 'PNG' },
@@ -33,6 +38,10 @@ export function studioDrawingsWords(t: Translator['t']) {
     previous: t(DRAWINGS.previous),
     howToZoom: t(DRAWINGS.howToZoom),
     nth: (nth: number, count: number) => t(DRAWINGS.nth, { nth, count }),
+    group: { layout: t(DRAWINGS.layout), electrical: t(DRAWINGS.electrical) } satisfies Readonly<
+      Record<DrawingGroup, TranslatedText>
+    >,
+    noWiring: t(DRAWINGS.noWiring),
     /** The CAD file of all sheets, and the picture of one. */
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),

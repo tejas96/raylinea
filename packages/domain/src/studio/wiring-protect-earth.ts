@@ -36,13 +36,13 @@ export const caseEarthMm2 = (
   { boxWireMostMm2 }: Pick<WiringMarketFacts['earth'], 'boxWireMostMm2'>,
 ): number => Math.min(mm2 ?? boxWireMostMm2, boxWireMostMm2);
 
-/** The green cables by their size: each case's as thick as the cable that leaves it, up to the rule's most. */
-function earthCables(
+/** How thick each green cable is: a case's as the cable that leaves it, up to the rule's most. */
+export function earthSizesOf(
   wires: WiringEarth['wires'],
   framesMm2: number,
   picks: readonly EarthedCable[],
   rule: WiringMarketFacts['earth'],
-): EarthWork['cables'] {
+): (wire: EarthWire) => number {
   const by = new Map(picks.map(({ cable, pick }) => [cable, pick.mm2]));
   const ofCase = ({ cable }: EarthWire) =>
     caseEarthMm2(cable === null ? undefined : by.get(cable), rule);
@@ -51,8 +51,15 @@ function earthCables(
     framesMm2,
   );
   // What joins the pits carries what any of them may.
-  const mm2Of = (wire: EarthWire): number =>
+  return (wire) =>
     ({ boxes: ofCase(wire), joint: thickest, frames: framesMm2, lightning: framesMm2 })[wire.part];
+}
+
+/** The green cables by their size. */
+function earthCables(
+  wires: WiringEarth['wires'],
+  mm2Of: ReturnType<typeof earthSizesOf>,
+): EarthWork['cables'] {
   const out = new Map<number, { metres: number; count: number }>();
   for (const wire of wires) {
     if (wire.part === 'lightning') continue;
@@ -76,7 +83,7 @@ export function earthWorked(
   const [lightning, joint] = [metresOf('lightning'), metresOf('joint')];
   return {
     ...{ pits: pits.length, lost, metres: { frames, boxes, lightning, joint } },
-    cables: earthCables(wires, framesMm2, picks, rule),
+    cables: earthCables(wires, earthSizesOf(wires, framesMm2, picks, rule)),
     down: wires.filter(({ part }) => part === 'lightning').length,
     allM: frames + boxes + lightning + joint,
   };

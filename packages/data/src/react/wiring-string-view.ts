@@ -2,6 +2,7 @@ import {
   endsOnBox,
   optimisedPanels,
   panelKey,
+  plusIsFirst,
   type StringRead,
   type StudioWiring,
   stringFixed,
@@ -55,9 +56,11 @@ function allAfter(
   };
 }
 
-/** The current walks a string from its first panel to its last, and leaves at the plus end. */
-const endsOf = ({ string, panels }: StringRead) =>
-  string.flip === true ? { plus: 1, minus: panels.length } : { plus: panels.length, minus: 1 };
+/** Its two ends, each by the number of its panel. */
+const endsOf = (read: StringRead) => {
+  const last = read.panels.length;
+  return plusIsFirst(read) ? { plus: 1, minus: last } : { plus: last, minus: 1 };
+};
 
 /** The card of the string in hand; `null` where it is not there. */
 export function stringCardOf(

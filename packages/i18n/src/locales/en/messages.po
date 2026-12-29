@@ -160,9 +160,15 @@ msgid "{amps} flow here. The engineer splits it"
 msgstr "{amps} flow here. The engineer splits it"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:55
 #: src/copy/studio-bom-spec.ts:33
 msgid "{amps} isolator"
 msgstr "{amps} isolator"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:66
+msgid "{amps}, short circuit {short}"
+msgstr "{amps}, short circuit {short}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:60
@@ -287,9 +293,19 @@ msgid "{box}"
 msgstr "{box}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:63
+#: src/copy/drawing-box-names.ts:8
 msgid "{box} {nth}"
 msgstr "{box} {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:67
+msgid "{box} to {end}"
+msgstr "{box} to {end}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:68
+msgid "{box} to net meter"
+msgstr "{box} to net meter"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:143
@@ -345,6 +361,26 @@ msgstr "{brand} on this proposal"
 #: src/copy/proposal-builder-findings.ts:85
 msgid "{brand} panels add up to {panels} kW"
 msgstr "{brand} panels add up to {panels} kW"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:33
+msgid "{cable}, by hand. The drawings have {size}."
+msgstr "{cable}, by hand. The drawings have {size}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:35
+msgid "{cable}: {amount} fewer, by hand."
+msgstr "{cable}: {amount} fewer, by hand."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:34
+msgid "{cable}: {amount} more, by hand."
+msgstr "{cable}: {amount} more, by hand."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:36
+msgid "{cable}: not in the order."
+msgstr "{cable}: not in the order."
 
 #. js-lingui-explicit-id
 #: src/copy/invite.ts:70
@@ -931,6 +967,11 @@ msgid "{count, plural, one {# fault in {step}} other {# faults in {step}}}"
 msgstr "{count, plural, one {# fault in {step}} other {# faults in {step}}}"
 
 #. js-lingui-explicit-id
+#: src/copy/paper-signs.ts:17
+msgid "{count, plural, one {# fault in Wiring} other {# faults in Wiring}}"
+msgstr "{count, plural, one {# fault in Wiring} other {# faults in Wiring}}"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:63
 msgid "{count, plural, one {# field not saved} other {# fields not saved}}"
 msgstr "{count, plural, one {# field not saved} other {# fields not saved}}"
@@ -1004,6 +1045,11 @@ msgstr "{count, plural, one {# hour a day} other {# hours a day}}"
 #: src/copy/studio-wiring-place.ts:39
 msgid "{count, plural, one {# hour of sun a day} other {# hours of sun a day}}"
 msgstr "{count, plural, one {# hour of sun a day} other {# hours of sun a day}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:59
+msgid "{count, plural, one {# input} other {# inputs}}"
+msgstr "{count, plural, one {# input} other {# inputs}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:46
@@ -1400,6 +1446,11 @@ msgid "{count, plural, one {# panel is too few for your inverters} other {# pane
 msgstr "{count, plural, one {# panel is too few for your inverters} other {# panels are too few for your inverters}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:43
+msgid "{count, plural, one {# panel is} other {# panels are}} in no string."
+msgstr "{count, plural, one {# panel is} other {# panels are}} in no string."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-holds.ts:43
 msgid "{count, plural, one {# panel lies on rails. Its roof cannot take rails.} other {# panels lie on rails. Their roof cannot take rails.}}"
 msgstr "{count, plural, one {# panel lies on rails. Its roof cannot take rails.} other {# panels lie on rails. Their roof cannot take rails.}}"
@@ -1476,6 +1527,7 @@ msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:172
+#: src/copy/drawing-line-words.ts:17
 #: src/copy/energy-paper.ts:18
 #: src/copy/proposal-parts.ts:34
 #: src/copy/studio-panels-many.ts:12
@@ -1511,6 +1563,11 @@ msgstr "{count, plural, one {# panel} other {# panels}}, {kwp} kWp"
 #: src/copy/studio-panels-many.ts:11
 msgid "{count, plural, one {# panel} other {# panels}}, {sun} of their sun"
 msgstr "{count, plural, one {# panel} other {# panels}}, {sun} of their sun"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:19
+msgid "{count, plural, one {# panel} other {# panels}}: hottest, coldest"
+msgstr "{count, plural, one {# panel} other {# panels}}: hottest, coldest"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:168
@@ -1882,6 +1939,7 @@ msgid "{count, plural, one {# string on an input. A fuse starts at {from, number
 msgstr "{count, plural, one {# string on an input. A fuse starts at {from, number}} other {# strings on an input. A fuse starts at {from, number}}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:54
 #: src/copy/studio-bom-spec.ts:32
 #: src/copy/studio-wiring-big.ts:14
 #: src/copy/studio-wiring.ts:41
@@ -1904,7 +1962,7 @@ msgid "{count, plural, one {# thing cannot be reached} other {# things cannot be
 msgstr "{count, plural, one {# thing cannot be reached} other {# things cannot be reached}}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:78
+#: src/copy/drawing-words.ts:80
 msgid "{count, plural, one {# thing is} other {# things are}} not drawn, too far from the house. The nearest: {thing}."
 msgstr "{count, plural, one {# thing is} other {# things are}} not drawn, too far from the house. The nearest: {thing}."
 
@@ -2181,6 +2239,11 @@ msgid "{count, plural, one {Inbox, # waiting} other {Inbox, # waiting}}"
 msgstr "{count, plural, one {Inbox, # waiting} other {Inbox, # waiting}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:20
+msgid "{count, plural, one {Inverter {numbers}} other {Inverters {numbers}}}"
+msgstr "{count, plural, one {Inverter {numbers}} other {Inverters {numbers}}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:93
 msgid "{count, plural, one {It is empty. # panel goes on it} other {It is empty. # panels go on it}}"
 msgstr "{count, plural, one {It is empty. # panel goes on it} other {It is empty. # panels go on it}}"
@@ -2282,6 +2345,11 @@ msgid "{count, plural, one {Lights, fans, fridge (1 kW): about # hour} other {Li
 msgstr "{count, plural, one {Lights, fans, fridge (1 kW): about # hour} other {Lights, fans, fridge (1 kW): about # hours}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:16
+msgid "{count, plural, one {Line {numbers}} other {Lines {numbers}}}"
+msgstr "{count, plural, one {Line {numbers}} other {Lines {numbers}}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:23
 msgid "{count, plural, one {litre} other {litres}}"
 msgstr "{count, plural, one {litre} other {litres}}"
@@ -2340,6 +2408,11 @@ msgstr "{count, plural, one {No rail. A fall of {fall} to the roof.} other {No r
 #: src/copy/studio-steel.ts:113
 msgid "{count, plural, one {No steel under this panel yet} other {No steel under these # panels yet}}"
 msgstr "{count, plural, one {No steel under this panel yet} other {No steel under these # panels yet}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:74
+msgid "{count, plural, one {No string fuse: an input has 1 string.} other {No string fuse: an input has # strings at most.}}"
+msgstr "{count, plural, one {No string fuse: an input has 1 string.} other {No string fuse: an input has # strings at most.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:107
@@ -2599,6 +2672,11 @@ msgstr "{count, plural, one {Stand # leg over its J-bolts. Level it to the start
 #: src/copy/studio-steel.ts:56
 msgid "{count, plural, one {Steel for # panel} other {Steel for # panels}}"
 msgstr "{count, plural, one {Steel for # panel} other {Steel for # panels}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:15
+msgid "{count, plural, one {String {numbers}} other {Strings {numbers}}}"
+msgstr "{count, plural, one {String {numbers}} other {Strings {numbers}}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:38
@@ -3200,6 +3278,11 @@ msgid "{days}-day trial · {range}"
 msgstr "{days}-day trial · {range}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:83
+msgid "{dcBox}: on the wall beside the inverter."
+msgstr "{dcBox}: on the wall beside the inverter."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:29
 msgid "{degrees}°"
 msgstr "{degrees}°"
@@ -3759,6 +3842,11 @@ msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} of {total}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:65
+msgid "{fromV, number} to {toV, number}, limit {mostV, number}"
+msgstr "{fromV, number} to {toV, number}, limit {mostV, number}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:92
 msgid "{front}, {back}"
 msgstr "{front}, {back}"
@@ -3801,7 +3889,7 @@ msgid "{height} above {roof}, the lowest a roof can stand"
 msgstr "{height} above {roof}, the lowest a roof can stand"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:59
+#: src/copy/drawing-words.ts:64
 msgid "{heights}, not measured"
 msgstr "{heights}, not measured"
 
@@ -4456,6 +4544,11 @@ msgid "{many, plural, one {# row} other {# rows}}"
 msgstr "{many, plural, one {# row} other {# rows}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:39
+msgid "{mark} black"
+msgstr "{mark} black"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:25
 msgid "{mark} first, for the subsidy"
 msgstr "{mark} first, for the subsidy"
@@ -4464,6 +4557,11 @@ msgstr "{mark} first, for the subsidy"
 #: src/copy/studio-panels.ts:34
 msgid "{mark} only"
 msgstr "{mark} only"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:38
+msgid "{mark} red"
+msgstr "{mark} red"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:121
@@ -5166,6 +5264,11 @@ msgid "{name} would hold no presets."
 msgstr "{name} would hold no presets."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:49
+msgid "{name}, {count, number} nos"
+msgstr "{name}, {count, number} nos"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:59
 msgid "{name}, {price}"
 msgstr "{name}, {price}"
@@ -5306,8 +5409,8 @@ msgid "{note} · saved, not printed"
 msgstr "{note} · saved, not printed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:39
-#: src/copy/studio-drawings.ts:19
+#: src/copy/drawing-words.ts:44
+#: src/copy/studio-drawings.ts:24
 msgid "{nth, number} of {count, number}"
 msgstr "{nth, number} of {count, number}"
 
@@ -5437,6 +5540,11 @@ msgid "{nth, plural, =0 {Too many panels for this inverter} other {Inverter # ha
 msgstr "{nth, plural, =0 {Too many panels for this inverter} other {Inverter # has too many panels}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:15
+msgid "{nth}: {count, plural, one {# panel} other {# panels}}, {to}"
+msgstr "{nth}: {count, plural, one {# panel} other {# panels}}, {to}"
+
+#. js-lingui-explicit-id
 #: src/copy/payments-sheet.ts:38
 msgid "{number} · {count, plural, one {# part} other {# parts}}"
 msgstr "{number} · {count, plural, one {# part} other {# parts}}"
@@ -5486,6 +5594,11 @@ msgstr "{number} / {count} · {title}"
 #: src/copy/studio-proposal.ts:29
 msgid "{number} still says {kwh} kWh a year."
 msgstr "{number} still says {kwh} kWh a year."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:18
+msgid "{numbers}: hottest, coldest"
+msgstr "{numbers}: hottest, coldest"
 
 #. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:105
@@ -5779,6 +5892,11 @@ msgid "{percent} % of the best sun"
 msgstr "{percent} % of the best sun"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:47
+msgid "{percent} at most"
+msgstr "{percent} at most"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:60
 msgid "{percent} less each year after the first"
 msgstr "{percent} less each year after the first"
@@ -5894,6 +6012,11 @@ msgid "{phases}-phase"
 msgstr "{phases}-phase"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:67
+msgid "{phases}-phase, {volts}"
+msgstr "{phases}-phase, {volts}"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-detail.ts:32
 msgid "{phone} · {city}"
 msgstr "{phone} · {city}"
@@ -5994,6 +6117,7 @@ msgid "{points, plural, one {# clamp point has no rib in the panel’s range: no
 msgstr "{points, plural, one {# clamp point has no rib in the panel’s range: no steel here yet} other {# clamp points have no rib in the panel’s range: no steel here yet}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:56
 #: src/copy/studio-bom-spec.ts:35
 msgid "{poles}-pole"
 msgstr "{poles}-pole"
@@ -6002,6 +6126,11 @@ msgstr "{poles}-pole"
 #: src/copy/studio-bom-items.ts:50
 msgid "{powerCompany} charges"
 msgstr "{powerCompany} charges"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:62
+msgid "{powerCompany}, load"
+msgstr "{powerCompany}, load"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:40
@@ -6639,6 +6768,11 @@ msgid "{string}. It needs a look"
 msgstr "{string}. It needs a look"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:18
+msgid "{strings, number} × {each} panels"
+msgstr "{strings, number} × {each} panels"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-big.ts:15
 msgid "{strings}, {from, number} to {to, number}"
 msgstr "{strings}, {from, number} to {to, number}"
@@ -6724,12 +6858,12 @@ msgid "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly 
 msgstr "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly all hours} one {About 1 hour in 10} other {About # hours in 10}}, from {way} or close beside it, at {speed}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:47
+#: src/copy/drawing-words.ts:52
 msgid "{thing} {number}"
 msgstr "{thing} {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:76
+#: src/copy/drawing-words.ts:78
 msgid "{thing}, {length} off"
 msgstr "{thing}, {length} off"
 
@@ -6862,6 +6996,11 @@ msgstr "{tranche} · {share}%"
 #: src/copy/sign-in.ts:49
 msgid "{tries} wrong tries use a code up"
 msgstr "{tries} wrong tries use a code up"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:53
+msgid "{type}, {volts} DC or more"
+msgstr "{type}, {volts} DC or more"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:35
@@ -7002,6 +7141,11 @@ msgid "{volts, number} V × {amps, number} A is {makes, number} W, not {given, n
 msgstr "{volts, number} V × {amps, number} A is {makes, number} W, not {given, number} W. Check the datasheet."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:58
+msgid "{volts} DC, {amps} or more"
+msgstr "{volts} DC, {amps} or more"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-inbox.ts:19
 msgid "{waiting, plural, one {# waiting} other {# waiting}} · {pastDay, plural, one {# past 24 h} other {# past 24 h}}"
 msgstr "{waiting, plural, one {# waiting} other {# waiting}} · {pastDay, plural, one {# past 24 h} other {# past 24 h}}"
@@ -7025,6 +7169,11 @@ msgstr "{watt} bifacial"
 #: src/copy/drawing-layout-words.ts:14
 msgid "{watt}, {size}"
 msgstr "{watt}, {size}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:57
+msgid "{watt}, bifacial"
+msgstr "{watt}, bifacial"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-parts.ts:36
@@ -7055,6 +7204,11 @@ msgstr "{way} · the top is {height} above the low edge"
 #: src/copy/studio-sheet.ts:60
 msgid "{way} ({degrees}°)"
 msgstr "{way} ({degrees}°)"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:73
+msgid "{way}, {count, plural, one {# wire} other {# wires}}"
+msgstr "{way}, {count, plural, one {# wire} other {# wires}}"
 
 #. js-lingui-explicit-id
 #: src/copy/notifications.ts:33
@@ -7147,7 +7301,7 @@ msgid "{who} declined — call, then mark lost or share again"
 msgstr "{who} declined — call, then mark lost or share again"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:54
+#: src/copy/drawing-words.ts:59
 msgid "{wide} × {deep}"
 msgstr "{wide} × {deep}"
 
@@ -7239,7 +7393,7 @@ msgid "+ {amount} extra"
 msgstr "+ {amount} extra"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:57
+#: src/copy/drawing-words.ts:62
 msgid "+{height}"
 msgstr "+{height}"
 
@@ -7249,7 +7403,7 @@ msgid "+{kg} of steel"
 msgstr "+{kg} of steel"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:58
+#: src/copy/drawing-words.ts:63
 msgid "+{low} to +{height}"
 msgstr "+{low} to +{height}"
 
@@ -7326,6 +7480,11 @@ msgstr "12 noon"
 #: src/copy/proposal-defaults-words.ts:77
 msgid "12, Shivtirth Nagar, Kothrud, Pune 411038"
 msgstr "12, Shivtirth Nagar, Kothrud, Pune 411038"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:57
+msgid "2 poles a string"
+msgstr "2 poles a string"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-meter.ts:12
@@ -7571,6 +7730,11 @@ msgid "A city is needed — it is where your company is based."
 msgstr "A city is needed — it is where your company is based."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:50
+msgid "A clip each {metres}."
+msgstr "A clip each {metres}."
+
+#. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:36
 msgid "A closed lead cannot be won. Reopen it first."
 msgstr "A closed lead cannot be won. Reopen it first."
@@ -7757,7 +7921,7 @@ msgid "A height is at most {height}."
 msgstr "A height is at most {height}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:72
+#: src/copy/drawing-words.ts:74
 msgid "A height that says “not measured” is a start value. Measure it on site."
 msgstr "A height that says “not measured” is a start value. Measure it on site."
 
@@ -8399,6 +8563,11 @@ msgid "A straight side again. Undo makes it round."
 msgstr "A straight side again. Undo makes it round."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:27
+msgid "A string, by its number"
+msgstr "A string, by its number"
+
+#. js-lingui-explicit-id
 #: src/copy/actor-class.ts:33
 msgid "a team member"
 msgstr "a team member"
@@ -8676,7 +8845,13 @@ msgid "Above the inverter’s limit"
 msgstr "Above the inverter’s limit"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:58
+msgid "AC"
+msgstr "AC"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:71
+#: src/copy/drawing-electric-words.ts:45
 #: src/copy/studio-energy.ts:78
 msgid "AC cable"
 msgstr "AC cable"
@@ -8692,6 +8867,11 @@ msgid "AC cable gland"
 msgstr "AC cable gland"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:30
+msgid "AC cable of a line"
+msgstr "AC cable of a line"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:65
 msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "AC cable on the roof: with XLPE cover, made for 90 °C"
@@ -8702,12 +8882,13 @@ msgid "AC cable, {cores}-core {size}"
 msgstr "AC cable, {cores}-core {size}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:43
 #: src/copy/studio-bom.ts:82
 msgid "AC isolator"
 msgstr "AC isolator"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:68
+#: src/copy/drawing-words.ts:70
 #: src/copy/studio-bom.ts:83
 #: src/copy/studio-wiring-checks.ts:80
 #: src/copy/studio-wiring-marks.ts:23
@@ -8718,6 +8899,11 @@ msgstr "AC isolator (lockable)"
 #: src/copy/studio-wiring-checks.ts:67
 msgid "AC isolator beside the inverter"
 msgstr "AC isolator beside the inverter"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:14
+msgid "AC lines"
+msgstr "AC lines"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:89
@@ -8740,6 +8926,7 @@ msgid "AC side"
 msgstr "AC side"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:44
 #: src/copy/studio-bom.ts:81
 msgid "AC SPD"
 msgstr "AC SPD"
@@ -9658,6 +9845,11 @@ msgid "All day"
 msgstr "All day"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:87
+msgid "All earth wires go to one pit."
+msgstr "All earth wires go to one pit."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-money.ts:24
 msgid "All except panels, inverters and services"
 msgstr "All except panels, inverters and services"
@@ -9683,12 +9875,12 @@ msgid "All languages"
 msgstr "All languages"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:45
+#: src/copy/drawing-words.ts:50
 msgid "All lengths are in feet and inches."
 msgstr "All lengths are in feet and inches."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:44
+#: src/copy/drawing-words.ts:49
 msgid "All lengths are in metres."
 msgstr "All lengths are in metres."
 
@@ -9859,6 +10051,7 @@ msgid "Also for you"
 msgstr "Also for you"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:79
 #: src/copy/studio-bom-card.ts:67
 #: src/copy/studio-bom-spec.ts:41
 #: src/copy/studio-steel-walks-one.ts:57
@@ -9954,6 +10147,11 @@ msgstr "An easier payment plan"
 #: src/copy/studio-steel-kits.ts:91
 msgid "an edge"
 msgstr "an edge"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:90
+msgid "An engineer checks each symbol and each rating."
+msgstr "An engineer checks each symbol and each rating."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:77
@@ -10308,7 +10506,7 @@ msgid "Approved"
 msgstr "Approved"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:19
+#: src/copy/drawing-words.ts:21
 msgid "Approved: name, licence no., date"
 msgstr "Approved: name, licence no., date"
 
@@ -10388,7 +10586,7 @@ msgid "around {perimeter}"
 msgstr "around {perimeter}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:32
+#: src/copy/drawing-words.ts:34
 msgid "Array layout"
 msgstr "Array layout"
 
@@ -10637,6 +10835,11 @@ msgid "Ask, change or decline"
 msgstr "Ask, change or decline"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:70
+msgid "Ask, not known"
+msgstr "Ask, not known"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:55
 msgid "Asked {when}. Make a new version and share it."
 msgstr "Asked {when}. Make a new version and share it."
@@ -10759,6 +10962,11 @@ msgstr "Assumed"
 #: src/copy/proposal-builder-steps-rest.ts:19
 msgid "Assumptions"
 msgstr "Assumptions"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:20
+msgid "At {celsius}"
+msgstr "At {celsius}"
 
 #. js-lingui-explicit-id
 #: src/copy/provenance.ts:52
@@ -11119,7 +11327,9 @@ msgstr "Batteries"
 #: src/copy/catalog-spec-words.ts:190
 #: src/copy/customer-messages.ts:104
 #: src/copy/drawing-cover-words.ts:48
-#: src/copy/drawing-words.ts:50
+#: src/copy/drawing-line-list-words.ts:46
+#: src/copy/drawing-line-words.ts:40
+#: src/copy/drawing-words.ts:55
 #: src/copy/proposal-after-versions.ts:68
 #: src/copy/proposal-builder-sheets.ts:19
 #: src/copy/proposal-builder-system.ts:84
@@ -11144,6 +11354,11 @@ msgstr "Battery cable {size}, black"
 #: src/copy/studio-bom.ts:76
 msgid "Battery cable {size}, red"
 msgstr "Battery cable {size}, red"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:41
+msgid "Battery fuse"
+msgstr "Battery fuse"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:78
@@ -11196,6 +11411,11 @@ msgstr "Battery size"
 #: src/copy/proposal-builder-system.ts:86
 msgid "Battery size, kWh"
 msgstr "Battery size, kWh"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:62
+msgid "Battery to {end}"
+msgstr "Battery to {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:136
@@ -11825,6 +12045,12 @@ msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:40
+#: src/copy/drawing-line-words.ts:45
+msgid "Breaker"
+msgstr "Breaker"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:72
 msgid "Brick or jack-arch terrace"
 msgstr "Brick or jack-arch terrace"
@@ -11880,13 +12106,13 @@ msgid "Build one in about a minute."
 msgstr "Build one in about a minute."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:55
+#: src/copy/drawing-words.ts:60
 #: src/copy/studio-roof-kinds.ts:24
 msgid "Building"
 msgstr "Building"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:56
+#: src/copy/drawing-words.ts:61
 msgid "Building {nth}"
 msgstr "Building {nth}"
 
@@ -12017,9 +12243,15 @@ msgid "C section"
 msgstr "C section"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:18
 #: src/copy/studio-wiring.ts:49
 msgid "Cable"
 msgstr "Cable"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:37
+msgid "Cable {size}, copper, solar kind."
+msgstr "Cable {size}, copper, solar kind."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:78
@@ -12050,6 +12282,16 @@ msgstr "Cable inside the room"
 #: src/copy/studio-steel-views.ts:41
 msgid "Cable lines"
 msgstr "Cable lines"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:37
+msgid "Cable schedule"
+msgstr "Cable schedule"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:38
+msgid "Cable sizes: see the cable schedule."
+msgstr "Cable sizes: see the cable schedule."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:103
@@ -12113,10 +12355,16 @@ msgid "Cable type"
 msgstr "Cable type"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:17
 #: src/copy/proposal-builder-sheets.ts:16
 #: src/copy/proposal-parts.ts:17
 msgid "Cables"
 msgstr "Cables"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:49
+msgid "Cables go in conduit or tray."
+msgstr "Cables go in conduit or tray."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:90
@@ -12137,6 +12385,11 @@ msgstr "Cables or hollows in the slab"
 #: src/copy/studio-steel-roofs.ts:74
 msgid "Cables or hollows in the slab: no bolts"
 msgstr "Cables or hollows in the slab: no bolts"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:27
+msgid "Cables W1 and on: see the cable schedule, E-07"
+msgstr "Cables W1 and on: see the cable schedule, E-07"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:176
@@ -12778,7 +13031,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "Changed your mind, or it is not the same company?"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:69
+#: src/copy/drawing-words.ts:71
 #: src/copy/studio-bom.ts:85
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
@@ -13691,6 +13944,7 @@ msgid "Columns left out are named here, never dropped quietly."
 msgstr "Columns left out are named here, never dropped quietly."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:34
 #: src/copy/studio-bom.ts:73
 #: src/copy/studio-wiring-marks.ts:27
 msgid "Combiner box (SCB)"
@@ -13836,6 +14090,11 @@ msgstr "Concrete tank"
 #: src/copy/studio-roof-list.ts:81
 msgid "Concrete tile"
 msgstr "Concrete tile"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:24
+msgid "Conduit"
+msgstr "Conduit"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:70
@@ -14037,6 +14296,7 @@ msgid "Copied. Paste it in your own app."
 msgstr "Copied. Paste it in your own app."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:78
 #: src/copy/studio-bom-spec.ts:40
 msgid "Copper"
 msgstr "Copper"
@@ -14491,6 +14751,11 @@ msgid "counts as passed"
 msgstr "counts as passed"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:64
+msgid "Counts in and out, by the {powerCompany}"
+msgstr "Counts in and out, by the {powerCompany}"
+
+#. js-lingui-explicit-id
 #: src/copy/roles-reference.ts:26
 msgid "Counts include active members only. Someone whose invite is still open, or who was deactivated, is named under the role but not counted."
 msgstr "Counts include active members only. Someone whose invite is still open, or who was deactivated, is named under the role but not counted."
@@ -14516,7 +14781,7 @@ msgid "Cover"
 msgstr "Cover"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:30
+#: src/copy/drawing-words.ts:32
 msgid "Cover and drawing list"
 msgstr "Cover and drawing list"
 
@@ -14762,6 +15027,7 @@ msgstr "Custom"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:61
+#: src/copy/drawing-line-list-words.ts:31
 #: src/copy/project-detail.ts:73
 #: src/copy/proposal-after-list.ts:26
 msgid "Customer"
@@ -14955,7 +15221,8 @@ msgstr "data rights"
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:127
 #: src/copy/bom-paper.ts:23
-#: src/copy/drawing-words.ts:23
+#: src/copy/drawing-line-list-words.ts:34
+#: src/copy/drawing-words.ts:25
 #: src/copy/lead-detail-sheets.ts:53
 msgid "Date"
 msgstr "Date"
@@ -15058,9 +15325,15 @@ msgid "DC cable gland"
 msgstr "DC cable gland"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:36
 #: src/copy/studio-bom.ts:67
 msgid "DC isolator"
 msgstr "DC isolator"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:37
+msgid "DC isolator at the house"
+msgstr "DC isolator at the house"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-guards.ts:40
@@ -15083,6 +15356,7 @@ msgid "DC side"
 msgstr "DC side"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:33
 #: src/copy/studio-bom.ts:66
 msgid "DC SPD"
 msgstr "DC SPD"
@@ -15096,6 +15370,16 @@ msgstr "DC surge protection"
 #: src/copy/catalog-spec-words.ts:56
 msgid "DC switch inside"
 msgstr "DC switch inside"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:25
+msgid "DC volts"
+msgstr "DC volts"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:60
+msgid "DC, AC, DC to AC"
+msgstr "DC, AC, DC to AC"
 
 #. js-lingui-explicit-id
 #: src/copy/team-acts.ts:14
@@ -15968,7 +16252,7 @@ msgstr "Draw your own"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:15
-#: src/copy/drawing-words.ts:20
+#: src/copy/drawing-words.ts:22
 msgid "Drawing"
 msgstr "Drawing"
 
@@ -15983,7 +16267,7 @@ msgid "Drawing stopped · Undo brings it back"
 msgstr "Drawing stopped · Undo brings it back"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:6
+#: src/copy/studio-drawings.ts:7
 msgid "Drawings"
 msgstr "Drawings"
 
@@ -15998,7 +16282,7 @@ msgid "Drawings show steel"
 msgstr "Drawings show steel"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:18
+#: src/copy/drawing-words.ts:20
 #: src/copy/studio-lidar.ts:29
 msgid "Drawn"
 msgstr "Drawn"
@@ -16009,7 +16293,7 @@ msgid "Drawn by the app, sized by the engineer"
 msgstr "Drawn by the app, sized by the engineer"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:36
+#: src/copy/drawing-words.ts:41
 msgid "Drawn from the 3D design. Do not measure on the paper."
 msgstr "Drawn from the 3D design. Do not measure on the paper."
 
@@ -16117,7 +16401,7 @@ msgid "Dust"
 msgstr "Dust"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:20
+#: src/copy/studio-drawings.ts:25
 msgid "DXF"
 msgstr "DXF"
 
@@ -16142,6 +16426,11 @@ msgstr "Each amount"
 #: src/copy/usage-page.ts:46
 msgid "Each call the voice agent makes is listed here."
 msgstr "Each call the voice agent makes is listed here."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:26
+msgid "Each DC input"
+msgstr "Each DC input"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:22
@@ -16269,6 +16558,17 @@ msgid "Earlier versions are kept as they were sent"
 msgstr "Earlier versions are kept as they were sent"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:80
+#: src/copy/drawing-line-list-words.ts:44
+msgid "Earth"
+msgstr "Earth"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:48
+msgid "Earth leakage relay"
+msgstr "Earth leakage relay"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-spec.ts:37
 msgid "earth leakage relay (an engineer sets it)"
 msgstr "earth leakage relay (an engineer sets it)"
@@ -16277,6 +16577,16 @@ msgstr "earth leakage relay (an engineer sets it)"
 #: src/copy/studio-wiring-checks.ts:71
 msgid "Earth leakage relay: an RCCB is too small here"
 msgstr "Earth leakage relay: an RCCB is too small here"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:72
+msgid "Earth pit to earth pit"
+msgstr "Earth pit to earth pit"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:88
+msgid "Earth pits, one each: {pits}."
+msgstr "Earth pits, one each: {pits}."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:89
@@ -16540,23 +16850,24 @@ msgid "Electric pole"
 msgstr "Electric pole"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:11
+#: src/copy/paper-signs.ts:12
 msgid "Electric: {who}"
 msgstr "Electric: {who}"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:13
+#: src/copy/paper-signs.ts:14
 msgid "Electric: not signed"
 msgstr "Electric: not signed"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:15
+#: src/copy/paper-signs.ts:16
 msgid "Electric: signed for version {signed}. This is version {version}"
 msgstr "Electric: signed for version {signed}. This is version {version}"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:17
 #: src/copy/proposal-parts.ts:18
+#: src/copy/studio-drawings.ts:21
 msgid "Electrical"
 msgstr "Electrical"
 
@@ -16747,7 +17058,7 @@ msgid "Ends"
 msgstr "Ends"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:12
+#: src/copy/studio-drawings.ts:13
 msgid "energy a year"
 msgstr "energy a year"
 
@@ -16771,6 +17082,11 @@ msgstr "Energy is not known here"
 #: src/copy/studio-energy.ts:42
 msgid "Energy report"
 msgstr "Energy report"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:30
+msgid "Engineer"
+msgstr "Engineer"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:151
@@ -16858,7 +17174,7 @@ msgid "Equinox"
 msgstr "Equinox"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:61
+#: src/copy/drawing-words.ts:66
 msgid "Equipment"
 msgstr "Equipment"
 
@@ -17343,6 +17659,16 @@ msgid "Farm shed"
 msgstr "Farm shed"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:64
+msgid "Fault level at meter"
+msgstr "Fault level at meter"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-signs.ts:18
+msgid "Faults in Wiring: not counted"
+msgstr "Faults in Wiring: not counted"
+
+#. js-lingui-explicit-id
 #: src/copy/profile-preferences.ts:34
 #: src/copy/studio-length.ts:14
 msgid "Feet"
@@ -17802,7 +18128,7 @@ msgid "For an account you already have with another company."
 msgstr "For an account you already have with another company."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:38
+#: src/copy/drawing-words.ts:43
 msgid "For approval"
 msgstr "For approval"
 
@@ -18212,6 +18538,11 @@ msgid "From your signup"
 msgstr "From your signup"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:19
+msgid "From, to"
+msgstr "From, to"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:55
 msgid "Front leg"
 msgstr "Front leg"
@@ -18255,6 +18586,11 @@ msgstr "Full sun"
 #: src/copy/allocation.ts:11
 msgid "Fully allocated."
 msgstr "Fully allocated."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:41
+msgid "Fuse"
+msgstr "Fuse"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:63
@@ -18407,12 +18743,17 @@ msgid "Generation by month, highest in {month}"
 msgstr "Generation by month, highest in {month}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:67
+#: src/copy/drawing-words.ts:69
 #: src/copy/studio-bom.ts:84
 #: src/copy/studio-wiring-checks.ts:79
 #: src/copy/studio-wiring-marks.ts:22
 msgid "Generation meter"
 msgstr "Generation meter"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:27
+msgid "Generator"
+msgstr "Generator"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-messages.ts:26
@@ -18443,6 +18784,11 @@ msgstr "Getting the weather for this place…"
 #: src/copy/studio-steel-walks-one.ts:58
 msgid "GI steel"
 msgstr "GI steel"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:81
+msgid "GI strip"
+msgstr "GI strip"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:95
@@ -18771,9 +19117,19 @@ msgid "Green is where people can walk."
 msgstr "Green is where people can walk."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:24
+msgid "Grid"
+msgstr "Grid"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:189
 msgid "Grid side"
 msgstr "Grid side"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:25
+msgid "Grid, {volts}"
+msgstr "Grid, {volts}"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:30
@@ -19122,7 +19478,7 @@ msgid "Height of the rod"
 msgstr "Height of the rod"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:62
+#: src/copy/drawing-words.ts:67
 msgid "Height over the ground"
 msgstr "Height over the ground"
 
@@ -19345,6 +19701,11 @@ msgid "High wind district: SELCO’s guide asks for low frames"
 msgstr "High wind district: SELCO’s guide asks for low frames"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:29
+msgid "High-voltage side: your engineer draws it"
+msgstr "High-voltage side: your engineer draws it"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:60
 msgid "Highest roof"
 msgstr "Highest roof"
@@ -19434,6 +19795,11 @@ msgid "Hooks under the tiles"
 msgstr "Hooks under the tiles"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:43
+msgid "Hot roof"
+msgstr "Hot roof"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:75
 msgid "hot-dip zinc, grade 8.8"
 msgstr "hot-dip zinc, grade 8.8"
@@ -19442,6 +19808,11 @@ msgstr "hot-dip zinc, grade 8.8"
 #: src/copy/studio-steel-frames.ts:118
 msgid "House"
 msgstr "House"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:26
+msgid "House board"
+msgstr "House board"
 
 #. js-lingui-explicit-id
 #: src/copy/house-sun.ts:51
@@ -19987,6 +20358,11 @@ msgid "In front of row {row}, {length}"
 msgstr "In front of row {row}, {length}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:31
+msgid "In no string"
+msgstr "In no string"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:138
 msgid "In our scope"
 msgstr "In our scope"
@@ -20157,6 +20533,16 @@ msgid "Inner sleeves, tube to tube"
 msgstr "Inner sleeves, tube to tube"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:18
+msgid "Input"
+msgstr "Input"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:16
+msgid "input {input}"
+msgstr "input {input}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:13
 msgid "Input {input}"
 msgstr "Input {input}"
@@ -20170,6 +20556,11 @@ msgstr "Input {input} has room"
 #: src/copy/studio-wiring-checks.ts:36
 msgid "Input {input}: {work} of {most}, short circuit {short} of {mostShort}"
 msgstr "Input {input}: {work} of {most}, short circuit {short} of {mostShort}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:19
+msgid "Input {number}"
+msgstr "Input {number}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:63
@@ -20295,6 +20686,7 @@ msgstr "Installed {date}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:63
+#: src/copy/drawing-line-list-words.ts:29
 msgid "Installer"
 msgstr "Installer"
 
@@ -20339,15 +20731,27 @@ msgid "Internal note"
 msgstr "Internal note"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:28
+msgid "Internet, for the app"
+msgstr "Internet, for the app"
+
+#. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:55
 msgid "Into {name}"
 msgstr "Into {name}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:63
+msgid "inverter"
+msgstr "inverter"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:133
 #: src/copy/drawing-cover-words.ts:45
 #: src/copy/drawing-cover-words.ts:69
-#: src/copy/drawing-words.ts:48
+#: src/copy/drawing-line-list-words.ts:54
+#: src/copy/drawing-line-words.ts:42
+#: src/copy/drawing-words.ts:53
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
@@ -20377,11 +20781,21 @@ msgid "Inverter {inverterKw} kW, panels {panelKw} kW"
 msgstr "Inverter {inverterKw} kW, panels {panelKw} kW"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:49
+#: src/copy/drawing-electric-words.ts:64
+msgid "inverter {nth}"
+msgstr "inverter {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:54
 #: src/copy/studio-wiring-boxes.ts:9
 #: src/copy/studio-wiring-place.ts:12
 msgid "Inverter {nth}"
 msgstr "Inverter {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:66
+msgid "Inverter {nth} to {end}"
+msgstr "Inverter {nth} to {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:25
@@ -20389,10 +20803,25 @@ msgid "Inverter {size}"
 msgstr "Inverter {size}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:85
+msgid "inverter and boxes"
+msgstr "inverter and boxes"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:70
+msgid "Inverter and boxes to earth pit"
+msgstr "Inverter and boxes to earth pit"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-guards.ts:49
 #: src/copy/studio-wiring-checks.ts:25
 msgid "Inverter datasheet"
 msgstr "Inverter datasheet"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:24
+msgid "Inverter models"
+msgstr "Inverter models"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:33
@@ -20415,6 +20844,11 @@ msgid "Inverter size check skipped"
 msgstr "Inverter size check skipped"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:65
+msgid "Inverter to {end}"
+msgstr "Inverter to {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:49
 #: src/copy/proposal-builder-sheets.ts:112
 msgid "Inverter type"
@@ -20422,6 +20856,7 @@ msgstr "Inverter type"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:141
+#: src/copy/drawing-line-list-words.ts:21
 #: src/copy/proposal-design-said.ts:22
 #: src/copy/studio-approval.ts:173
 #: src/copy/studio-bom.ts:46
@@ -20569,6 +21004,11 @@ msgstr "Isc"
 #: src/copy/studio-bom-spec.ts:22
 msgid "Isc {amps}"
 msgstr "Isc {amps}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:39
+msgid "Isolator"
+msgstr "Isolator"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:35
@@ -21530,7 +21970,7 @@ msgid "Keep the rows I changed"
 msgstr "Keep the rows I changed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:75
+#: src/copy/drawing-words.ts:77
 msgid "Keep the stairs free."
 msgstr "Keep the stairs free."
 
@@ -21630,6 +22070,7 @@ msgstr "Kilos a square metre"
 #: src/copy/activity-stream.ts:29
 #: src/copy/catalog-import-fields.ts:14
 #: src/copy/catalog-import.ts:93
+#: src/copy/drawing-electric-words.ts:21
 #: src/copy/studio-steel-walks-one.ts:101
 msgid "Kind"
 msgstr "Kind"
@@ -21682,6 +22123,11 @@ msgid "kWh of sun on each m²"
 msgstr "kWh of sun on each m²"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:86
+msgid "LA"
+msgstr "LA"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:47
 msgid "LA {n}"
 msgstr "LA {n}"
@@ -21700,6 +22146,16 @@ msgstr "LA {n}: {height}, {length} lower than the highest panel"
 #: src/copy/studio-steel-engineer.ts:86
 msgid "LA {n}: {height}, {length} over the highest panel"
 msgstr "LA {n}: {height}, {length} over the highest panel"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:78
+msgid "LA on the roof, so the SPDs are type 1+2."
+msgstr "LA on the roof, so the SPDs are type 1+2."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:71
+msgid "LA to its earth pit"
+msgstr "LA to its earth pit"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:108
@@ -21903,9 +22359,19 @@ msgid "Layer, spec data and compliance"
 msgstr "Layer, spec data and compliance"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:46
+msgid "Laying"
+msgstr "Laying"
+
+#. js-lingui-explicit-id
 #: src/copy/paged-document.ts:19
 msgid "Laying out the document"
 msgstr "Laying out the document"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:20
+msgid "Layout"
+msgstr "Layout"
 
 #. js-lingui-explicit-id
 #: src/copy/leads-list.ts:56
@@ -21992,6 +22458,11 @@ msgstr "Leads without an owner, late payments and blocked work show here first."
 #: src/copy/door-story.ts:7
 msgid "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
 msgstr "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:42
+msgid "Leakage relay"
+msgstr "Leakage relay"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:89
@@ -22136,7 +22607,7 @@ msgid "Leg plan of row {row}"
 msgstr "Leg plan of row {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:41
+#: src/copy/drawing-words.ts:46
 msgid "Legend"
 msgstr "Legend"
 
@@ -22178,6 +22649,7 @@ msgstr "Legs under the walkway: size not from {code}. An engineer sizes them."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:11
+#: src/copy/drawing-electric-words.ts:22
 #: src/copy/studio-panels.ts:80
 #: src/copy/studio-size.ts:14
 #: src/copy/studio-steel-parts.ts:106
@@ -22194,6 +22666,11 @@ msgstr "Length {length}"
 #: src/copy/studio-size.ts:16
 msgid "Length × width"
 msgstr "Length × width"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:28
+msgid "Length of one way, with no wastage"
+msgstr "Length of one way, with no wastage"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-canvas.ts:115
@@ -22365,6 +22842,11 @@ msgid "Lightning arrestor (LA)"
 msgstr "Lightning arrestor (LA)"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:63
+msgid "Limit on a house, DC"
+msgstr "Limit on a house, DC"
+
+#. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:66
 msgid "limit reached"
 msgstr "limit reached"
@@ -22401,9 +22883,19 @@ msgid "Line {nth}"
 msgstr "Line {nth}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:59
+msgid "Line {nth} to {end}"
+msgstr "Line {nth} to {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-small.ts:31
 msgid "Line {nth}, on phase {phase, number}"
 msgstr "Line {nth}, on phase {phase, number}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:33
+msgid "Line {nth}, small inverter {panel}"
+msgstr "Line {nth}, small inverter {panel}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:31
@@ -22484,6 +22976,11 @@ msgstr "Lined up to your roofs"
 #: src/copy/studio-wiring-small.ts:15
 msgid "Lines"
 msgstr "Lines"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:16
+msgid "Lines of small inverters"
+msgstr "Lines of small inverters"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:21
@@ -23191,9 +23688,25 @@ msgid "Loose rubber tiles only where they are held down, never in the windy edge
 msgstr "Loose rubber tiles only where they are held down, never in the windy edge strips. Nothing is drilled."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:23
+#: src/copy/drawing-line-list-words.ts:19
+msgid "Loss"
+msgstr "Loss"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-document.ts:37
 msgid "Loss {amount} · {percent}"
 msgstr "Loss {amount} · {percent}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:42
+msgid "Loss, AC"
+msgstr "Loss, AC"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:41
+msgid "Loss, DC"
+msgstr "Loss, DC"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-performance.ts:42
@@ -23344,7 +23857,7 @@ msgstr "Made with {mark}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:32
-#: src/copy/drawing-words.ts:37
+#: src/copy/drawing-words.ts:42
 msgid "Made with Raylinea"
 msgstr "Made with Raylinea"
 
@@ -23374,13 +23887,13 @@ msgid "Main {acBox}"
 msgstr "Main {acBox}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:64
+#: src/copy/drawing-box-names.ts:9
 #: src/copy/studio-wiring-marks.ts:20
 msgid "Main {box}"
 msgstr "Main {box}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:65
+#: src/copy/drawing-box-names.ts:10
 msgid "Main {box} {nth}"
 msgstr "Main {box} {nth}"
 
@@ -23390,9 +23903,19 @@ msgid "main {breaker}"
 msgstr "main {breaker}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:46
+msgid "Main {breaker}"
+msgstr "Main {breaker}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:145
 msgid "Main AC cable {size}, {percent} lost"
 msgstr "Main AC cable {size}, {percent} lost"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:47
+msgid "Main breaker"
+msgstr "Main breaker"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-marks.ts:21
@@ -23411,6 +23934,7 @@ msgstr "Maintenance"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:36
+#: src/copy/drawing-line-list-words.ts:23
 #: src/copy/studio-bom-card.ts:73
 #: src/copy/studio-bom.ts:37
 msgid "Make"
@@ -23547,7 +24071,7 @@ msgid "Making primary…"
 msgstr "Making primary…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:7
+#: src/copy/studio-drawings.ts:8
 msgid "Making the drawings"
 msgstr "Making the drawings"
 
@@ -23701,6 +24225,16 @@ msgid "Mark as Recommended"
 msgstr "Mark as Recommended"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:40
+msgid "Mark both ends of an AC line with its number."
+msgstr "Mark both ends of an AC line with its number."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:39
+msgid "Mark both ends: {marks}."
+msgstr "Mark both ends: {marks}."
+
+#. js-lingui-explicit-id
 #: src/copy/my-day.ts:33
 msgid "Mark done: {name}"
 msgstr "Mark done: {name}"
@@ -23805,6 +24339,11 @@ msgstr "Marketing"
 #: src/copy/invoice-document.ts:50
 msgid "Marketing sends"
 msgstr "Marketing sends"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:37
+msgid "Marks on site"
+msgstr "Marks on site"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-line-up.ts:28
@@ -24067,6 +24606,7 @@ msgid "Metal shed"
 msgstr "Metal shed"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:45
 #: src/copy/studio-wiring-marks.ts:17
 msgid "Meter"
 msgstr "Meter"
@@ -24077,7 +24617,7 @@ msgid "Meter fitted"
 msgstr "Meter fitted"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:66
+#: src/copy/drawing-words.ts:68
 msgid "Meter, solar joins here"
 msgstr "Meter, solar joins here"
 
@@ -24131,6 +24671,11 @@ msgstr "Mine"
 #: src/copy/role-matrix.ts:88
 msgid "Mint, label and re-mint a customer link for a named contact"
 msgstr "Mint, label and re-mint a customer link for a named contact"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:29
+msgid "Minus end, black cable"
+msgstr "Minus end, black cable"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:78
@@ -25015,7 +25560,7 @@ msgid "My Visits Today"
 msgstr "My Visits Today"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:40
+#: src/copy/drawing-words.ts:45
 #: src/copy/house-sun.ts:24
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:40
@@ -25026,6 +25571,7 @@ msgstr "N"
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:156
 #: src/copy/customer-merge.ts:106
+#: src/copy/drawing-line-list-words.ts:32
 #: src/copy/lead-detail-sheets.ts:106
 #: src/copy/lead-import.ts:120
 #: src/copy/lead-timeline.ts:66
@@ -25116,6 +25662,11 @@ msgstr "Named"
 #: src/copy/lead-import.ts:71
 msgid "Named in the report, never dropped quietly."
 msgstr "Named in the report, never dropped quietly."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:28
+msgid "Names and signs"
+msgstr "Names and signs"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-money.ts:57
@@ -25310,6 +25861,7 @@ msgid "Net cost {amount}"
 msgstr "Net cost {amount}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:23
 #: src/copy/studio-bom.ts:87
 msgid "Net meter"
 msgstr "Net meter"
@@ -25682,7 +26234,7 @@ msgid "Next cable"
 msgstr "Next cable"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:16
+#: src/copy/studio-drawings.ts:17
 msgid "Next drawing"
 msgstr "Next drawing"
 
@@ -26177,6 +26729,11 @@ msgid "No Google heights here. How many floors?"
 msgstr "No Google heights here. How many floors?"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:69
+msgid "No grid"
+msgstr "No grid"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:73
 msgid "No height data here"
 msgstr "No height data here"
@@ -26235,6 +26792,11 @@ msgstr "No job today"
 #: src/copy/kanban.ts:17
 msgid "No jobs in this pipeline"
 msgstr "No jobs in this pipeline"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:51
+msgid "No joint inside a conduit."
+msgstr "No joint inside a conduit."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:206
@@ -27021,6 +27583,11 @@ msgid "No wall stops a fall from here."
 msgstr "No wall stops a fall from here."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:82
+msgid "No way found"
+msgstr "No way found"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walk-shape.ts:41
 msgid "No way up reaches it."
 msgstr "No way up reaches it."
@@ -27044,6 +27611,12 @@ msgstr "No weights yet: this frame does not hold without them"
 #: src/copy/studio-wiring.ts:60
 msgid "No wiring yet"
 msgstr "No wiring yet"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:11
+#: src/copy/drawing-line-list-words.ts:22
+msgid "No."
+msgstr "No."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:146
@@ -27415,7 +27988,7 @@ msgid "Not drawn yet"
 msgstr "Not drawn yet"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:77
+#: src/copy/drawing-words.ts:79
 msgid "Not drawn, too far from the house: {things}."
 msgstr "Not drawn, too far from the house: {things}."
 
@@ -27515,7 +28088,7 @@ msgstr "not known"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:41
-#: src/copy/drawing-words.ts:43
+#: src/copy/drawing-words.ts:48
 #: src/copy/studio-steel-engineer.ts:33
 #: src/copy/studio-steel-sheets.ts:35
 #: src/copy/studio-steel-sheets.ts:41
@@ -27680,7 +28253,7 @@ msgid "Not read yet"
 msgstr "Not read yet"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:10
+#: src/copy/studio-drawings.ts:11
 msgid "Not read: {what}. The drawings say “–” there."
 msgstr "Not read: {what}. The drawings say “–” there."
 
@@ -27836,7 +28409,7 @@ msgstr "not signed"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:25
-#: src/copy/paper-signs.ts:9
+#: src/copy/paper-signs.ts:10
 #: src/copy/studio-approval.ts:26
 msgid "Not signed"
 msgstr "Not signed"
@@ -27958,7 +28531,7 @@ msgstr "Note on the payment: {note}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:50
-#: src/copy/drawing-words.ts:42
+#: src/copy/drawing-words.ts:47
 #: src/copy/studio-steel-engineer.ts:25
 msgid "Notes"
 msgstr "Notes"
@@ -28404,7 +28977,7 @@ msgstr "Nudge 10 cm"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:14
-#: src/copy/drawing-words.ts:22
+#: src/copy/drawing-words.ts:24
 #: src/copy/proposal-after-list.ts:27
 msgid "Number"
 msgstr "Number"
@@ -28620,6 +29193,16 @@ msgid "On a line of their own to the meter"
 msgstr "On a line of their own to the meter"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:11
+msgid "On a panel: the line, then its small inverter"
+msgstr "On a panel: the line, then its small inverter"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:10
+msgid "On a panel: the string, then the panel"
+msgstr "On a panel: the string, then the panel"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:49
 msgid "on a phone"
 msgstr "on a phone"
@@ -28722,12 +29305,12 @@ msgid "On the ground: 50 cm above the highest water"
 msgstr "On the ground: 50 cm above the highest water"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:82
+#: src/copy/drawing-words.ts:84
 msgid "On the plan with no room for the name: {things} and {count, number} more."
 msgstr "On the plan with no room for the name: {things} and {count, number} more."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:81
+#: src/copy/drawing-words.ts:83
 msgid "On the plan with no room for the name: {things}."
 msgstr "On the plan with no room for the name: {things}."
 
@@ -29142,6 +29725,11 @@ msgid "Only shuts off"
 msgstr "Only shuts off"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:48
+msgid "Only the first and the last panel of a string have a number."
+msgstr "Only the first and the last panel of a string have a number."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:97
 msgid "Only the other panels get new strings"
 msgstr "Only the other panels get new strings"
@@ -29470,6 +30058,8 @@ msgstr "Operations Home"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:136
+#: src/copy/drawing-line-list-words.ts:47
+#: src/copy/drawing-line-words.ts:38
 msgid "Optimiser"
 msgstr "Optimiser"
 
@@ -29524,10 +30114,16 @@ msgstr "Order {item}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:39
+#: src/copy/drawing-electric-words.ts:32
 #: src/copy/studio-bom-card.ts:44
 #: src/copy/studio-bom.ts:33
 msgid "Order qty"
 msgstr "Order qty"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:29
+msgid "Order qty, as in the BOM"
+msgstr "Order qty, as in the BOM"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:60
@@ -29972,6 +30568,8 @@ msgstr "Palm"
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:132
 #: src/copy/drawing-cover-words.ts:67
+#: src/copy/drawing-line-list-words.ts:38
+#: src/copy/drawing-line-list-words.ts:53
 msgid "Panel"
 msgstr "Panel"
 
@@ -30044,6 +30642,7 @@ msgstr "panels"
 #: src/copy/catalog-settings.ts:140
 #: src/copy/drawing-cover-words.ts:43
 #: src/copy/drawing-layout-words.ts:11
+#: src/copy/drawing-line-list-words.ts:17
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
 #: src/copy/proposal-design-said.ts:21
@@ -30052,6 +30651,16 @@ msgstr "panels"
 #: src/copy/studio-wiring-place.ts:171
 msgid "Panels"
 msgstr "Panels"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:84
+msgid "panels and MMS"
+msgstr "panels and MMS"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:69
+msgid "Panels and MMS to earth pit"
+msgstr "Panels and MMS to earth pit"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:143
@@ -30067,6 +30676,11 @@ msgstr "Panels are here"
 #: src/copy/studio-panels-place.ts:80
 msgid "Panels go on the roof over it: {roof}."
 msgstr "Panels go on the roof over it: {roof}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:12
+msgid "Panels in no string"
+msgstr "Panels in no string"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:50
@@ -30104,9 +30718,19 @@ msgid "Panels per unit"
 msgstr "Panels per unit"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:49
+msgid "Panels with no string here: see the other sheets."
+msgstr "Panels with no string here: see the other sheets."
+
+#. js-lingui-explicit-id
 #: src/copy/document-defaults.ts:38
 msgid "Panels, inverter and structure are ordered for your site."
 msgstr "Panels, inverter and structure are ordered for your site."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:59
+msgid "Panels, strings"
+msgstr "Panels, strings"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:17
@@ -30161,6 +30785,7 @@ msgid "Parapet wall"
 msgstr "Parapet wall"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:12
 #: src/copy/studio-steel-kits.ts:44
 #: src/copy/studio-steel-sizes.ts:73
 msgid "Part"
@@ -30240,6 +30865,7 @@ msgid "Partly over {roof}"
 msgstr "Partly over {roof}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:10
 #: src/copy/payments-screen.ts:34
 #: src/copy/proposal-defaults-words.ts:30
 #: src/copy/studio-steel-parts.ts:129
@@ -30773,6 +31399,11 @@ msgid "Phases"
 msgstr "Phases"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:68
+msgid "Phases not known"
+msgstr "Phases not known"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:78
 msgid "phone"
 msgstr "phone"
@@ -31174,7 +31805,7 @@ msgid "Pin: {pin}"
 msgstr "Pin: {pin}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:18
+#: src/copy/studio-drawings.ts:19
 msgid "Pinch or double tap to zoom"
 msgstr "Pinch or double tap to zoom"
 
@@ -31349,6 +31980,11 @@ msgid "Plans and prices"
 msgstr "Plans and prices"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:55
+msgid "Plant"
+msgstr "Plant"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:113
 #: src/copy/catalog-settings.ts:120
 #: src/copy/catalog-words.ts:45
@@ -31396,6 +32032,11 @@ msgid "Plus at panel {plus}, minus at panel {minus}"
 msgstr "Plus at panel {plus}, minus at panel {minus}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:28
+msgid "Plus end, red cable"
+msgstr "Plus end, red cable"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:87
 msgid "Pmax per °C"
 msgstr "Pmax per °C"
@@ -31406,7 +32047,7 @@ msgid "Pmax temp. coefficient"
 msgstr "Pmax temp. coefficient"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:21
+#: src/copy/studio-drawings.ts:26
 msgid "PNG"
 msgstr "PNG"
 
@@ -31487,9 +32128,19 @@ msgid "posts, rain and head room"
 msgstr "posts, rain and head room"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:56
+msgid "Power"
+msgstr "Power"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:53
 msgid "Power company"
 msgstr "Power company"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:14
+msgid "Power goes down the page"
+msgstr "Power goes down the page"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:140
@@ -31557,7 +32208,7 @@ msgid "Preview"
 msgstr "Preview"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:17
+#: src/copy/studio-drawings.ts:18
 msgid "Previous drawing"
 msgstr "Previous drawing"
 
@@ -31763,7 +32414,7 @@ msgstr "Progress"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:20
-#: src/copy/drawing-words.ts:15
+#: src/copy/drawing-words.ts:17
 #: src/copy/lead-detail.ts:44
 #: src/copy/projects.ts:57
 msgid "Project"
@@ -32239,6 +32890,11 @@ msgid "Put the legs back"
 msgstr "Put the legs back"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:48
+msgid "Put the mark of a cable at both ends."
+msgstr "Put the mark of a cable at both ends."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:96
 msgid "Put the red field right."
 msgstr "Put the red field right."
@@ -32265,6 +32921,7 @@ msgstr "QR code unavailable"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:37
+#: src/copy/drawing-electric-words.ts:30
 #: src/copy/studio-bom.ts:31
 msgid "Qty"
 msgstr "Qty"
@@ -32570,6 +33227,11 @@ msgid "Rates in force"
 msgstr "Rates in force"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:13
+msgid "Rating"
+msgstr "Rating"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:93
 msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
 msgstr "Raylinea accounts are mobile numbers. Google never makes a second account."
@@ -32695,6 +33357,11 @@ msgid "RCCB, if the inverter has no leak protection inside"
 msgstr "RCCB, if the inverter has no leak protection inside"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:80
+msgid "RCCB: only where the inverter has none inside. Its manual gives the size."
+msgstr "RCCB: only where the inverter has none inside. Its manual gives the size."
+
+#. js-lingui-explicit-id
 #: src/copy/on-its-way.ts:59
 msgid "Reach people on the channels they already use"
 msgstr "Reach people on the channels they already use"
@@ -32818,6 +33485,11 @@ msgstr "Reading your makers…"
 #: src/copy/project-stages.ts:48
 msgid "Readings and papers handed over"
 msgstr "Readings and papers handed over"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:63
+msgid "Reads the power at the meter"
+msgstr "Reads the power at the meter"
 
 #. js-lingui-explicit-id
 #: src/copy/brand-colour-field.ts:47
@@ -34063,6 +34735,11 @@ msgid "Rule: {source}"
 msgstr "Rule: {source}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:40
+msgid "Rules used"
+msgstr "Rules used"
+
+#. js-lingui-explicit-id
 #: src/copy/role-matrix.ts:41
 msgid "Run a remote survey"
 msgstr "Run a remote survey"
@@ -34081,6 +34758,11 @@ msgstr "run marketing"
 #: src/copy/assign-roles.ts:57
 msgid "run operations"
 msgstr "run operations"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:42
+msgid "Run plus and minus together."
+msgstr "Run plus and minus together."
 
 #. js-lingui-explicit-id
 #: src/copy/assign-roles.ts:52
@@ -34185,6 +34867,11 @@ msgstr "Same hue, darkened to {ratio}:1."
 #: src/copy/studio-bom.ts:110
 msgid "Same make as on the panel"
 msgstr "Same make as on the panel"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:41
+msgid "Same make of MC4 on both sides."
+msgstr "Same make of MC4 on both sides."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:32
@@ -34576,7 +35263,7 @@ msgid "Scaffolding"
 msgstr "Scaffolding"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:17
+#: src/copy/drawing-words.ts:19
 msgid "Scale at A3"
 msgstr "Scale at A3"
 
@@ -34609,6 +35296,26 @@ msgstr "Scan this with your phone, or open your link. You can move the sun, too.
 #: src/copy/payments-screen.ts:82
 msgid "Scan with any UPI app · the amount is filled in"
 msgstr "Scan with any UPI app · the amount is filled in"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-box-names.ts:11
+msgid "SCB"
+msgstr "SCB"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-box-names.ts:12
+msgid "SCB {nth}"
+msgstr "SCB {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:60
+msgid "SCB {nth} to {end}"
+msgstr "SCB {nth} to {end}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:61
+msgid "SCB to {end}"
+msgstr "SCB to {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/plan-selection.ts:122
@@ -35326,6 +36033,11 @@ msgid "Setup steps"
 msgstr "Setup steps"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:49
+msgid "Several alike"
+msgstr "Several alike"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:74
 msgid "Several products we carry match this row — which one is it?"
 msgstr "Several products we carry match this row — which one is it?"
@@ -35547,7 +36259,7 @@ msgstr "Shed"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:26
-#: src/copy/drawing-words.ts:25
+#: src/copy/drawing-words.ts:27
 #: src/copy/studio-steel-sheets.ts:53
 msgid "Sheet"
 msgstr "Sheet"
@@ -35839,6 +36551,11 @@ msgid "Sideways"
 msgstr "Sideways"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:33
+msgid "Sign"
+msgstr "Sign"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:85
 msgid "Sign electric"
 msgstr "Sign electric"
@@ -36001,7 +36718,7 @@ msgid "Signing up again would not make a second company"
 msgstr "Signing up again would not make a second company"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:14
+#: src/copy/studio-drawings.ts:15
 msgid "signs"
 msgstr "signs"
 
@@ -36027,6 +36744,11 @@ msgid "Since today, {date}"
 msgstr "Since today, {date}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:35
+msgid "Single line diagram (SLD)"
+msgstr "Single line diagram (SLD)"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-site.ts:22
 #: src/copy/proposal-builder-system.ts:57
 #: src/copy/proposal-parts.ts:39
@@ -36041,7 +36763,7 @@ msgstr "Single phase"
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:21
 #: src/copy/drawing-cover-words.ts:22
-#: src/copy/drawing-words.ts:16
+#: src/copy/drawing-words.ts:18
 #: src/copy/lead-detail-parts.ts:76
 #: src/copy/studio-step-names.ts:5
 msgid "Site"
@@ -36072,7 +36794,7 @@ msgid "Site not suitable"
 msgstr "Site not suitable"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:31
+#: src/copy/drawing-words.ts:33
 msgid "Site plan"
 msgstr "Site plan"
 
@@ -36097,6 +36819,7 @@ msgid "Site: change the place and details"
 msgstr "Site: change the place and details"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:20
 #: src/copy/proposal-design-said.ts:19
 #: src/copy/studio-bom-card.ts:59
 #: src/copy/studio-objects.ts:62
@@ -36287,6 +37010,12 @@ msgid "Slotted strut"
 msgstr "Slotted strut"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:48
+#: src/copy/drawing-line-words.ts:39
+msgid "Small inverter"
+msgstr "Small inverter"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-small.ts:16
 msgid "Small inverter: does it take this panel?"
 msgstr "Small inverter: does it take this panel?"
@@ -36409,6 +37138,16 @@ msgid "Soil depth"
 msgstr "Soil depth"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:77
+msgid "Solar"
+msgstr "Solar"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:44
+msgid "Solar cable"
+msgstr "Solar cable"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:97
 msgid "Solar joins at the main electrical panel"
 msgstr "Solar joins at the main electrical panel"
@@ -36419,7 +37158,7 @@ msgid "Solar joins at the meter"
 msgstr "Solar joins at the meter"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:60
+#: src/copy/drawing-words.ts:65
 #: src/copy/proposal-builder-sheets.ts:14
 #: src/copy/proposal-parts.ts:15
 #: src/copy/studio-bom.ts:45
@@ -36716,6 +37455,11 @@ msgid "SPD, DC side: in the inverter"
 msgstr "SPD, DC side: in the inverter"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:43
+msgid "SPD, to earth"
+msgstr "SPD, to earth"
+
+#. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:35
 #: src/copy/catalog-add-item.ts:28
 #: src/copy/proposal-builder-sheets.ts:115
@@ -37003,7 +37747,7 @@ msgstr "State first"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:129
-#: src/copy/drawing-words.ts:21
+#: src/copy/drawing-words.ts:23
 #: src/copy/projects.ts:61
 #: src/copy/proposal-after-list.ts:30
 #: src/copy/team.ts:12
@@ -37084,17 +37828,17 @@ msgid "Steel, zinc"
 msgstr "Steel, zinc"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:10
+#: src/copy/paper-signs.ts:11
 msgid "Steel: {who}"
 msgstr "Steel: {who}"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:12
+#: src/copy/paper-signs.ts:13
 msgid "Steel: not signed"
 msgstr "Steel: not signed"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:14
+#: src/copy/paper-signs.ts:15
 msgid "Steel: signed for version {signed}. This is version {version}"
 msgstr "Steel: signed for version {signed}. This is version {version}"
 
@@ -37261,7 +38005,7 @@ msgid "Still working it out. More lines may come."
 msgstr "Still working it out. More lines may come."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:8
+#: src/copy/studio-drawings.ts:9
 msgid "Still working it out. The drawings may change."
 msgstr "Still working it out. The drawings may change."
 
@@ -37365,6 +38109,7 @@ msgstr "string"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:47
+#: src/copy/drawing-line-list-words.ts:15
 msgid "String"
 msgstr "String"
 
@@ -37372,6 +38117,11 @@ msgstr "String"
 #: src/copy/studio-wiring-strings.ts:12
 msgid "String {nth}"
 msgstr "String {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:58
+msgid "String {nth} to {end}"
+msgstr "String {nth} to {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:126
@@ -37382,6 +38132,26 @@ msgstr "String {nth}, made by hand"
 #: src/copy/studio-wiring-offer.ts:24
 msgid "String {nth}, made by hand, goes"
 msgstr "String {nth}, made by hand, goes"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:32
+msgid "String {nth}, panel {panel}"
+msgstr "String {nth}, panel {panel}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:44
+msgid "String {numbers}: no way found between two rows. A straight line shows it."
+msgstr "String {numbers}: no way found between two rows. A straight line shows it."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:52
+msgid "String {numbers}: no way found between two rows. The length is without that cable."
+msgstr "String {numbers}: no way found between two rows. The length is without that cable."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:47
+msgid "String {numbers}: not drawn. Its panels have no place on the plan."
+msgstr "String {numbers}: not drawn. Its panels have no place on the plan."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:30
@@ -37435,7 +38205,13 @@ msgid "String {string}: {cold} V cold, {hot} V hot"
 msgstr "String {string}: {cold} V cold, {hot} V hot"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:36
+msgid "String drawing"
+msgstr "String drawing"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:73
+#: src/copy/drawing-line-words.ts:35
 msgid "String fuse"
 msgstr "String fuse"
 
@@ -37461,6 +38237,8 @@ msgstr "Stringer bars"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:47
+#: src/copy/drawing-line-list-words.ts:14
+#: src/copy/drawing-string-words.ts:13
 #: src/copy/studio-approval.ts:175
 #: src/copy/studio-wiring.ts:48
 msgid "Strings"
@@ -37684,6 +38462,7 @@ msgid "Supplier, stock, transport"
 msgstr "Supplier, stock, transport"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:61
 #: src/copy/lead-site.ts:20
 #: src/copy/proposal-builder-system.ts:54
 msgid "Supply"
@@ -39575,7 +40354,7 @@ msgid "The drains"
 msgstr "The drains"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:15
+#: src/copy/studio-drawings.ts:16
 msgid "The drawings could not be made for this design."
 msgstr "The drawings could not be made for this design."
 
@@ -39922,6 +40701,11 @@ msgid "The inverter (DC)"
 msgstr "The inverter (DC)"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:79
+msgid "The inverter also has SPDs inside. Read its datasheet."
+msgstr "The inverter also has SPDs inside. Read its datasheet."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:33
 msgid "The inverter breaks above {volts}"
 msgstr "The inverter breaks above {volts}"
@@ -39955,6 +40739,11 @@ msgstr "The inverter stands in their place."
 #: src/copy/studio-wiring-fault-strings.ts:19
 msgid "The inverter stops on a hot day"
 msgstr "The inverter stops on a hot day"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:77
+msgid "The inverter stops when the grid is off."
+msgstr "The inverter stops when the grid is off."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:43
@@ -40613,7 +41402,7 @@ msgid "The plan’s unit"
 msgstr "The plan’s unit"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:71
+#: src/copy/drawing-words.ts:73
 msgid "The plot line is not in this design. Check it on site."
 msgstr "The plot line is not in this design. Check it on site."
 
@@ -41059,6 +41848,11 @@ msgid "The same number stands in the Panels step and in the proposal"
 msgstr "The same number stands in the Panels step and in the proposal"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:89
+msgid "The sanctioned load must go up first: solar is more than it."
+msgstr "The sanctioned load must go up first: solar is more than it."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:85
 msgid "the savings"
 msgstr "the savings"
@@ -41424,7 +42218,7 @@ msgid "The top"
 msgstr "The top"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:46
+#: src/copy/drawing-words.ts:51
 msgid "The top of the sheet is {degrees} away from north."
 msgstr "The top of the sheet is {degrees} away from north."
 
@@ -41624,7 +42418,7 @@ msgid "The window has to end after it starts — {from} to {to} is not a window.
 msgstr "The window has to end after it starts — {from} to {to} is not a window."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:85
+#: src/copy/drawing-words.ts:87
 msgid "The wiring is not made. The meter and the boards have no place yet."
 msgstr "The wiring is not made. The meter and the boards have no place yet."
 
@@ -41897,6 +42691,11 @@ msgstr "They are on your My Day"
 #: src/copy/studio-wiring-battery.ts:33
 msgid "They are too big for this battery: they stay off."
 msgstr "They are too big for this battery: they stay off."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:23
+msgid "They come once the panels are wired."
+msgstr "They come once the panels are wired."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:96
@@ -42855,6 +43654,11 @@ msgid "This screen arrives in a later update."
 msgstr "This screen arrives in a later update."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:23
+msgid "This sheet"
+msgstr "This sheet"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:92
 msgid "This side"
 msgstr "This side"
@@ -43302,6 +44106,11 @@ msgid "To the sea"
 msgstr "To the sea"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:22
+msgid "To: {end}"
+msgstr "To: {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:15
 #: src/copy/billing-records.ts:54
 #: src/copy/my-day.ts:24
@@ -43589,6 +44398,11 @@ msgstr "Transport and unloading"
 #: src/copy/studio-roof-list.ts:74
 msgid "Trapezoidal sheet"
 msgstr "Trapezoidal sheet"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:83
+msgid "Tray"
+msgstr "Tray"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:93
@@ -44964,7 +45778,7 @@ msgstr "Verifying the code creates your account. Your company is created at the 
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:29
-#: src/copy/drawing-words.ts:24
+#: src/copy/drawing-words.ts:26
 msgid "Version"
 msgstr "Version"
 
@@ -45197,6 +46011,11 @@ msgstr "Voice minutes"
 #: src/copy/pricing.ts:76
 msgid "Voice minutes a month"
 msgstr "Voice minutes a month"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:17
+msgid "Volts"
+msgstr "Volts"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:103
@@ -45446,6 +46265,7 @@ msgstr "was {amount}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:38
+#: src/copy/drawing-electric-words.ts:31
 #: src/copy/studio-bom-card.ts:71
 #: src/copy/studio-bom.ts:32
 msgid "Wastage"
@@ -45899,7 +46719,7 @@ msgid "Weather"
 msgstr "Weather"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:11
+#: src/copy/studio-drawings.ts:12
 msgid "weather and codes of the place"
 msgstr "weather and codes of the place"
 
@@ -46637,6 +47457,11 @@ msgstr "Where the customer pays"
 #: src/copy/studio-steel-rails.ts:34
 msgid "Where the edge strip lies: {source}"
 msgstr "Where the edge strip lies: {source}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:61
+msgid "Where the inverter has none inside"
+msgstr "Where the inverter has none inside"
 
 #. js-lingui-explicit-id
 #: src/copy/derivation.ts:11
@@ -47973,7 +48798,7 @@ msgid "Your choices"
 msgstr "Your choices"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:13
+#: src/copy/studio-drawings.ts:14
 msgid "your company"
 msgstr "your company"
 
@@ -48158,9 +48983,19 @@ msgid "Your engineer checks it."
 msgstr "Your engineer checks it."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:60
+msgid "Your engineer chooses it"
+msgstr "Your engineer chooses it"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:86
 msgid "Your engineer says this roof carries no weights"
 msgstr "Your engineer says this roof carries no weights"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:62
+msgid "Your engineer sets it"
+msgstr "Your engineer sets it"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:109
@@ -48917,7 +49752,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z or C, angle, channel or wood: each takes its own screw or bolt."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:70
+#: src/copy/drawing-words.ts:72
 #: src/copy/studio-bom.ts:86
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"

@@ -1,6 +1,7 @@
 import type { PaperSign, TranslatedText } from '@raylinea/contracts';
-import { DESIGN_SIGN_KINDS, type DesignSignKind } from '@raylinea/domain';
+import { DESIGN_SIGN_KINDS, type DesignSignKind, type SignLine } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { assembled } from './assembled';
 
 type T = Translator['t'];
 
@@ -13,23 +14,38 @@ const SIGNS = {
   electricNot: /*i18n*/ { id: 'Electric: not signed' },
   steelOld: /*i18n*/ { id: 'Steel: signed for version {signed}. This is version {version}' },
   electricOld: /*i18n*/ { id: 'Electric: signed for version {signed}. This is version {version}' },
+  faults: /*i18n*/ { id: '{count, plural, one {# fault in Wiring} other {# faults in Wiring}}' },
+  notCounted: /*i18n*/ { id: 'Faults in Wiring: not counted' },
 } as const;
 
-/** One line of who signed; `counts`: what was signed is what this paper is of, also where its version is another. */
-export interface PaperSignLine {
+export interface PaperSignLine extends SignLine {
   readonly text: TranslatedText;
-  readonly counts: boolean;
 }
 
-/** One line for each sign, or that there is none. `dayOf`: as the day of a sign is printed. */
+interface SignsAsk {
+  readonly version: string;
+  /** As the day of a sign is printed. */
+  readonly dayOf: (day: string) => string;
+  /** The signs that the paper waits for: both where none is said. */
+  readonly kinds?: readonly DesignSignKind[];
+  /** The red faults of Wiring, where the paper shows the wiring; `null`: nobody has counted them. */
+  readonly faults?: number | null;
+}
+
+/** One line for each sign, or that there is none; then what is still wrong. */
 export function paperSignLines(
   t: T,
   signs: Readonly<Record<DesignSignKind, PaperSign | null>> | undefined,
-  { version, dayOf }: { readonly version: string; readonly dayOf: (day: string) => string },
+  { version, dayOf, kinds = DESIGN_SIGN_KINDS, faults = 0 }: SignsAsk,
 ): readonly PaperSignLine[] {
-  if (!signs?.steel && !signs?.electric) return [{ text: t(SIGNS.none), counts: false }];
-  return DESIGN_SIGN_KINDS.map((kind): PaperSignLine => {
-    const sign = signs[kind];
+  const said = faults === null ? t(SIGNS.notCounted) : t(SIGNS.faults, { count: faults });
+  const wrong = faults === 0 ? [] : [{ text: said, counts: false }];
+  if (kinds.every((kind) => !signs?.[kind])) {
+    const none = [{ text: t(SIGNS.none), counts: false }, ...wrong].map(({ text }) => text);
+    return [{ text: assembled(none.join('. ')), counts: false }];
+  }
+  const lines = kinds.map((kind): PaperSignLine => {
+    const sign = signs?.[kind] ?? null;
     if (sign === null) return { text: t(SIGNS[`${kind}Not`]), counts: false };
     if (!sign.counts) {
       return { text: t(SIGNS[`${kind}Old`], { signed: sign.version, version }), counts: false };
@@ -37,4 +53,5 @@ export function paperSignLines(
     const who = [sign.name, sign.qualification, sign.licence, dayOf(sign.day)];
     return { text: t(SIGNS[kind], { who: who.filter(Boolean).join(', ') }), counts: true };
   });
+  return [...lines, ...wrong];
 }
