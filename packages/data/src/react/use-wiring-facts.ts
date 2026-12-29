@@ -109,19 +109,19 @@ export function useWiringFacts(input: {
   readonly document: StudioDocument | null;
   readonly scene: RoofScene;
   readonly here: boolean;
-  /** The Result step reads the wiring that stands: it is worked out as in this step, and nothing is asked of the server. */
-  readonly shown: boolean;
+  /** Another step reads the wiring that stands: it is worked out as in this step, and nothing is asked of the server. */
+  readonly counts: boolean;
   /** An offer stands. */
   readonly offering: boolean;
   /** The sun of the rows as they stand, asked once for the whole studio. */
   readonly suns: PanelSuns;
   readonly state: WiringStepState;
-  /** Another step shows the inverters and batteries that stand; the Result step the other cases too (`shown`). */
+  /** Another step shows the inverters and batteries that stand; the Result step the other cases too. */
   readonly plain: boolean;
 }): WiringFacts {
   const { designId, formats, opened, document, scene, here, offering, suns, state } = input;
   const seen = here || input.plain;
-  const reads = here || input.shown;
+  const reads = here || input.counts;
   const rules = useMemo(() => wiringRulesOf(formats), [formats]);
   const site = useSiteWeather(designId, here, opened?.site ?? null);
   const wire = site.read.kind === 'ready' ? site.read.value : null;

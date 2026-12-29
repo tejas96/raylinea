@@ -1,6 +1,7 @@
 import type { DocumentBasis } from '../format/disclosure';
 import { MONTHS_PER_YEAR } from '../format/month';
 import { STATED_FIGURE_TIER } from '../format/qualified';
+import type { BasisPoints } from '../money/basis-points';
 import type { MinorUnits } from '../money/minor-units';
 import type { BatteryChemistry } from '../studio/device-sheets';
 import type { BomOption, StoredBomName } from '../studio/hand-bom';
@@ -23,6 +24,8 @@ export interface ProposalDesign {
   readonly panels: number;
   /** What the whole of it makes, January first, its losses and its shade taken; `null` where the design knew no months. */
   readonly monthlyKwh: MonthlyFigures | null;
+  /** How much less it makes each year than in the year before; `null` where its year is not known, or an app of before counted it. */
+  readonly yearlyFall: BasisPoints | null;
   /** `null` until it is wired: nothing else says how it meets the grid. */
   readonly systemType: SystemType | null;
   /** `null`: it has none. */

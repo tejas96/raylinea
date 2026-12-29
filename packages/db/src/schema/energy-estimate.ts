@@ -49,7 +49,8 @@ export const energyEstimate = pgTable(
  * What the energy source of record answered for one plane at one point: the kWh a year
  * 1 kWp makes at that tilt and direction, at zero loss and with no far hills. `best` marks the point's
  * best plane: it faces the equator, at the tilt the source picked.
- * The studio reads a design's panels against them, so each plane is asked once per point.
+ * The studio reads a design's panels against them. Each plane is asked once per point; a best plane kept
+ * before the source's parts were is asked once more.
  *
  * GLOBAL reference data, as `energy_estimate`: every company reads it; only the server's own fill
  * writes it, on the admin path.
@@ -65,6 +66,17 @@ export const energyPlaneYield = pgTable(
     /** The compass direction the plane looks to, clockwise from north; a level plane is kept at 0. */
     facingDeg: smallint('facing_deg').notNull(),
     kwhPerKwp: numeric('kwh_per_kwp', { precision: 7, scale: 2, mode: 'number' }).notNull(),
+    /**
+     * What the source says of how it came to that year, each empty where it did not say, and in a row of
+     * before them: the twelve months, the sun on a square metre of the plane, what its angle loses of that in
+     * percent, how far one year stands from the next, and the years of weather it read.
+     */
+    monthsPerKwp: jsonb('months_per_kwp').$type<MonthlyFigures>(),
+    sunKwhM2: numeric('sun_kwh_m2', { precision: 7, scale: 2, mode: 'number' }),
+    anglePercent: numeric('angle_percent', { precision: 5, scale: 2, mode: 'number' }),
+    spreadKwh: numeric('spread_kwh', { precision: 7, scale: 2, mode: 'number' }),
+    yearFrom: smallint('year_from'),
+    yearTo: smallint('year_to'),
     askedAt: timestamp('asked_at', { withTimezone: true, mode: 'date' }).notNull(),
   },
   (table) => [
@@ -88,5 +100,6 @@ export const energyPlaneYield = pgTable(
       sql`${table.tiltDeg} between 0 and 90 and ${table.facingDeg} between 0 and 359`,
     ),
     check('energy_plane_yield_not_negative', sql`${table.kwhPerKwp} >= 0`),
+    check('energy_plane_yield_twelve_months', sql`jsonb_array_length(${table.monthsPerKwp}) = 12`),
   ],
 );

@@ -2,6 +2,7 @@ import type { DesignCount } from '@raylinea/contracts';
 import type { History, SiteSeen, StudioDocument } from '@raylinea/domain';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
 import { yearWorkedOut } from './bom-paper-waits';
+import type { YearSaid } from './energy-view';
 import type { StudioSaveQueue } from './studio-save-queue';
 
 /** What is drawn could not be saved, and what is sent is of a design that is. */
@@ -15,6 +16,8 @@ export interface CountedOnNow {
   readonly site: () => SiteSeen | null;
   /** What the design makes in a year is still worked out. */
   readonly yearComing: () => boolean;
+  /** What it makes, as the Result step says it. */
+  readonly year: () => YearSaid;
 }
 
 const NEVER_LEFT = new AbortController().signal;

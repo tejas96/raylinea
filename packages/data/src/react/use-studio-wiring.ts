@@ -20,9 +20,9 @@ import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StepRead } from './step-read';
+import { useYearWired, type YearWired } from './use-design-year';
 import type { PanelGround } from './use-panel-design';
 import type { PanelSuns } from './use-panel-suns';
-import type { StepsInHand } from './use-step-in-hand';
 import { useSupplySave } from './use-supply-save';
 import { useWiringChanged } from './use-wiring-changed';
 import { useWiringDrawn } from './use-wiring-drawn';
@@ -50,26 +50,23 @@ import { wiringOpenActs } from './wiring-open-acts';
 import { AIR_START } from './wiring-parts';
 import { backOf, inHandOf, panelsIn, restOf } from './wiring-rest-of';
 import type { WiringMoves, WiringScreen } from './wiring-screen-view';
+import { shownIn, type WiringPlace } from './wiring-shown-in';
 import { wiringStepActs } from './wiring-step-acts';
 import { freeActs, wiringStringActs } from './wiring-string-acts';
 import { wiringThingActs } from './wiring-thing-acts';
 
-export interface WiringInput {
+export interface WiringInput extends WiringPlace {
   readonly designId: string;
   readonly formats: FormatPack;
   /** The reader's system, for a length that is typed. */
   readonly units: MeasurementSystem;
   readonly opened: DesignDetail | null;
-  readonly document: StudioDocument | null;
   /** A change is held for a question: what it shows may still be taken back. */
   readonly asking: boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly change: DesignChange;
   readonly setFull: (full: boolean) => void;
-  readonly editable: boolean;
-  readonly lidarOn: boolean;
   readonly scene: RoofScene;
-  readonly steps: StepsInHand;
   readonly view: StudioView;
   readonly see: (view: StudioView) => void;
   /** What the panels stand on. */
@@ -83,18 +80,8 @@ export interface WiringInput {
   readonly leads: Pick<WiringMoves, 'toRoof' | 'toPanels'>;
   /** Another step sent a person here to move an inverter: *Done* leads back to it. */
   readonly leadsBack: boolean;
-  /** The Result step asks what there is to check: a person there may sign. */
-  readonly signing: boolean;
   readonly comeBack: () => void;
 }
-
-/** The steps that show the inverters and batteries where they stand: they cast their shade, and a row or a thing may meet one. */
-const BOXES_SHOW: ReadonlySet<StepsInHand['step']> = new Set([
-  'objects',
-  'panels',
-  'structure',
-  'result',
-]);
 
 /** The part in hand: over an offer, over the wiring that stands, or none where there is neither. */
 function footOf(
@@ -117,29 +104,6 @@ const notSharedOf = ({ last }: WiringShare): WiringScreen['notShared'] => {
   return last.answer.ok ? null : 'refused';
 };
 
-/** What of the wiring the step in hand shows. */
-function shownIn(
-  { steps, document, editable: may, lidarOn, signing }: WiringInput,
-  state: WiringStepState,
-  /** Panels laid anew left no string of the one that stands: it is offered as the first one was. */
-  bare: boolean,
-) {
-  const here = steps.step === 'wiring';
-  const editable = may && !lidarOn;
-  const wired = document?.wiring !== undefined;
-  const panelled = (document?.panels?.rows.length ?? 0) > 0;
-  /** The step is in hand, and there are panels to wire: with none its parts open nothing. */
-  const wires = here && panelled;
-  const inHere = wires && !lidarOn;
-  const offering = inHere && editable && (state.renewing || ((!wired || bare) && !state.declined));
-  const plain = wired && BOXES_SHOW.has(steps.step);
-  const shown = wired && steps.step === 'result';
-  /** With no panels Wiring and Result show the bare house: a case on its wall wires nothing. */
-  const bareHouse = !panelled && (here || steps.step === 'result');
-  const signed = shown && signing;
-  return { here, editable, wired, plain, shown, signed, wires, inHere, offering, bareHouse };
-}
-
 /**
  * The Wiring step as the studio holds it: a whole wiring offered and taken with one yes, its
  * bar at rest, one part at a time over it, and what the 3D draws. The cables are worked out off the page's
@@ -152,6 +116,8 @@ export function useStudioWiring(input: WiringInput): {
   readonly read: StepRead<WiringCounted>;
   /** What an engineer checks of it before a sign; `null` while nobody there may sign, or it is worked out. */
   readonly signs: WiringSaid | null;
+  /** What it says of the design's year; `null` while the wiring on the screen is not the design's own. */
+  readonly year: YearWired | null;
 } {
   const { designId, opened, document, latest, scene, ground, legs, formats } = input;
   const [state, dispatch] = useReducer(wiringStepAfter, WIRING_STEP_START);
@@ -164,8 +130,8 @@ export function useStudioWiring(input: WiringInput): {
   const at = shownIn(input, state, bare);
   const { here, editable, wired, shown, wires, inHere, offering } = at;
   const facts = useWiringFacts({
-    ...{ designId, formats, opened, document, scene, here, offering, state, shown },
-    ...{ suns: input.suns, plain: at.plain },
+    ...{ designId, formats, opened, document, scene, here, offering, state },
+    ...{ suns: input.suns, plain: at.plain, counts: at.counts },
   });
   const { rules } = facts;
   const foot = inHere ? footOf(state, offering, document?.wiring ?? null, editable) : null;
@@ -295,5 +261,6 @@ export function useStudioWiring(input: WiringInput): {
     [shown, works, wired, market, retry],
   );
   const signs = useWiringSaid(at.signed ? works : null, facts, retry);
-  return useMemo(() => ({ screen, drawn, read, signs }), [screen, drawn, read, signs]);
+  const year = useYearWired(works, { wired, offering, held });
+  return useMemo(() => ({ screen, drawn, read, signs, year }), [screen, drawn, read, signs, year]);
 }

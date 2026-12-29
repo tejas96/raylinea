@@ -2,7 +2,9 @@ import type { DesignSubjectWire } from '@raylinea/contracts';
 import {
   type CountedLayout,
   kwBeside,
+  kwOfPanels,
   materialFragile,
+  type PanelFacts,
   type PanelKind,
   type PanelLayout,
   type PanelLineFacts,
@@ -32,6 +34,7 @@ import type { CardKept } from './card-kept';
 import type { PanelsCover, PanelsMade, RoofWithNone } from './panel-card-view';
 import type { PanelOffered } from './panel-kind-of';
 import type { RoofToLay } from './panels-asks';
+import type { DesignYearRead } from './use-design-year';
 import type { PanelCatalog } from './use-panel-catalog';
 
 /** What the card says of the layout it offers: its need, its lines, its one line of what the roof is made of. */
@@ -44,11 +47,14 @@ export const needOf = (subject: DesignSubjectWire | null, loadKw: number | null)
   incentiveCapKw: subject?.incentiveCapKw ?? null,
 });
 
-const WATTS_PER_KW = 1_000;
-
 /** What one panel in full sun on the best plane makes in a year; `null` where the place's energy is not known. */
-export const kwhPerPanelOf = (watt: number, kwhPerKwp: number | null): number | null =>
-  kwhPerKwp === null ? null : (watt / WATTS_PER_KW) * kwhPerKwp;
+export function kwhPerPanelOf(
+  panel: PanelFacts | undefined,
+  { perKwpOf }: Pick<DesignYearRead, 'perKwpOf'>,
+): number | null {
+  const perKwp = panel === undefined ? null : perKwpOf(panel);
+  return perKwp === null ? null : kwOfPanels(1, panel?.watt ?? 0) * perKwp;
+}
 
 /** A layout as the count reads it. */
 export const countedOf = (

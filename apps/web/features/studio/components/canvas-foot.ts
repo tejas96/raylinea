@@ -65,10 +65,11 @@ export function footHolderNow(studio: StudioScreen, phone: boolean): FootHolder 
 /**
  * What the camera's room is measured again for: the part that holds the foot, the height map's line
  * standing over a roof's sheet, which is foot too, and a list of the Objects or the Panels step beside its tool. `null`
- * under the BOM, which covers the house: the room stays as it was, so the view does not move there and back.
+ * under the BOM or the energy of a year, which cover the house: the room stays as it was, so the view does
+ * not move there and back.
  */
 export function footRoomKey(studio: StudioScreen, holder: FootHolder): string | null {
-  if (studio.result.list !== null) return null;
+  if (studio.result.covers) return null;
   const sheet = studio.roofSheet;
   const card = sheet === null ? null : sheetCardOf(studio, sheet);
   // The + list keeps the map still: its copy waits at the middle the person saw. Change kind shows the thing asked about.

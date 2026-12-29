@@ -77,7 +77,7 @@ function NoPanels({ studio, words, phone }: BarFacts) {
  */
 export function StudioResultBar(facts: BarFacts) {
   const { studio, words, phone } = facts;
-  const { size, note, moves, approval, proposal } = studio.result;
+  const { size, yearOpens, note, moves, approval, proposal } = studio.result;
   const door = useProposalDoor();
   const { said, calls, moves: signs } = approval;
   // A design sent back, or changed since it was signed, is said before all else; what a step still wants, before
@@ -99,7 +99,11 @@ export function StudioResultBar(facts: BarFacts) {
         )}
         <ProposalLine {...{ proposal, words, door }} />
         <span className="hg-result-row">
-          <DesignFigures size={size} words={words} />
+          <DesignFigures
+            size={size}
+            words={words}
+            onYear={yearOpens ? moves.openEnergy : undefined}
+          />
           <span className="hg-result-acts">
             {phone ? null : <ShowCustomer {...{ studio, words }} />}
             <Button

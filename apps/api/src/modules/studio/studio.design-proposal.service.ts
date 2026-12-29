@@ -117,7 +117,8 @@ export class StudioDesignProposalService implements ProposalDesigns, OnModuleIni
       this.settings.packOf(tenantId),
       this.weather.weather(reader, designId),
     ]);
-    const { capacityKw, panels, monthlyKwh, systemType, battery, extras, bom } = proposed;
+    const { capacityKw, panels, monthlyKwh, yearlyFall, systemType, battery, extras, bom } =
+      proposed;
     const answer = await this.proposals.make(
       reader,
       {
@@ -136,6 +137,7 @@ export class StudioDesignProposalService implements ProposalDesigns, OnModuleIni
       {
         design: {
           ...{ designId, ordinal: design.ordinal, capacityKw, panels, monthlyKwh },
+          yearlyFall,
           ...{ systemType, battery, extras, price },
         },
         partsIn: ({ warrantyOf }) =>

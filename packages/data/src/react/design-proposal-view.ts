@@ -22,6 +22,10 @@ export type ProposalTrouble =
   | 'offline'
   /** The design, or the proposal, was changed since: the next press is for how it stands now. */
   | 'moved_on'
+  /** What the design gives in a year is still worked out: a proposal without it would say another number. */
+  | 'counting'
+  /** It could not be worked out: the Result step says so, and asks for it again. */
+  | 'no_year'
   | 'closed'
   | 'no_panels'
   | 'failed';
@@ -59,9 +63,10 @@ const TAKEN: Readonly<Record<keyof DesignTakenWire, number>> = {
   inverters: 3,
   batteryKwh: 4,
   yearlyKwh: 5,
-  extras: 6,
-  price: 7,
-  batteryPrice: 8,
+  yearlyFallPercent: 6,
+  extras: 7,
+  price: 8,
+  batteryPrice: 9,
 };
 const IN_ORDER = (Object.keys(TAKEN) as (keyof DesignTakenWire)[]).sort(
   (one, other) => TAKEN[one] - TAKEN[other],

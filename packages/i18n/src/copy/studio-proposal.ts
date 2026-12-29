@@ -56,6 +56,10 @@ const TROUBLE = {
   unsaved: /*i18n*/ { id: 'Your last change is not saved yet. Try again when it is.' },
   offline: /*i18n*/ { id: 'No connection. Try again.' },
   moved_on: /*i18n*/ { id: 'It was just changed. Look at it, then try again.' },
+  counting: /*i18n*/ {
+    id: 'The energy of a year is still worked out. Try again in a moment.',
+  },
+  no_year: /*i18n*/ { id: 'We could not get the kWh of this design. Try that again first.' },
   closed: /*i18n*/ { id: 'This lead is closed, so it takes no proposal.' },
   no_panels: /*i18n*/ { id: 'This design has no panels yet.' },
   failed: /*i18n*/ { id: 'That did not work. Try again.' },

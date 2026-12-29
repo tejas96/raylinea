@@ -76,17 +76,23 @@ export async function versionIn(
 }
 
 /**
- * What makes a version another one: what is built, where, what it takes and its year in kWh. Not the split of
- * that year into months, though a copy kept before they were known is not the whole one. Not the weather:
- * outside sources answer late and are asked again, while the code's wind and earthquake zone come from our own
- * tables with the first copy.
+ * What makes a version another one: what is built, where, what it takes, its year in kWh and its yearly fall.
+ * What a person said of the BOM and of the losses is part of what is built. Not the split of that year into
+ * months, though a copy kept before they were known is not the whole one. Not the weather: outside sources
+ * answer late and are asked again, while the code's wind and earthquake zone come from our own tables with the
+ * first copy.
  */
 function hashOf(
   drawn: DrawnDesign,
   site: DesignVersionFacts['site'],
   { energy, ...count }: DesignCount,
 ): string {
-  const year = energy && { kwh: energy.kwh, byMonth: energy.months !== null };
+  // Said only where it is known: the versions of before it keep what they are told apart by.
+  const fall = energy?.yearlyFallPercent ?? null;
+  const year = energy && {
+    ...{ kwh: energy.kwh, byMonth: energy.months !== null },
+    ...(fall === null ? {} : { fall }),
+  };
   const built = drawnText({ drawn, count: { ...count, year } });
   return createHash('sha256')
     .update(`${DESIGN_VERSION_SHAPE}\n${placeText(site)}\n${built}`)

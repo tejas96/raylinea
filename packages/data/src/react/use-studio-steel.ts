@@ -82,6 +82,7 @@ export function useStudioSteel(input: {
   // The Wiring step draws the steel that stands, and its cables go down a leg; the Result step counts it.
   const shown = !here && showsSteel(input.steps.step);
   const site = useSiteWeather(input.designId, here || ahead || shown, input.opened?.site ?? null);
+  const counts = ahead && input.document?.wiring !== undefined;
   const editable = input.editable && !input.lidarOn;
   const weatherNow = site.read.kind === 'ready' ? site.read.value : null;
   const tieFrom = input.formats.steel.tieFromWindMs;
@@ -103,6 +104,7 @@ export function useStudioSteel(input: {
     here,
     ahead,
     shown,
+    counts,
     editable,
     latitude: input.pin?.latitude ?? 0,
     codeWind: site.codeWind,

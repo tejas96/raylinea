@@ -11,6 +11,8 @@ import type { SetDegrees, SetMetres, Stored, ValueSetter } from './roof-parts';
  * go past them, because the save would be refused.
  */
 
+/** The largest fall of a panel's power that a datasheet may say, in percent: past it a digit slipped. */
+export const PANEL_FALL_MAX_PCT = { firstYearFallPct: 10, yearlyFallPct: 5 } as const;
 /** Panel models a stored design may hold. */
 export const PANEL_KINDS_READ_MAX = 20;
 /** Scheme marks one panel model may carry. */
@@ -94,6 +96,12 @@ export interface PanelFacts {
    */
   readonly maxSystemV?: number | null;
   readonly maxFuseA?: number | null;
+  /**
+   * How much less it gives after its first year, and in each year after that one, in percent: its warranty's
+   * own words. A design from before the energy facts has neither: the market's start value stands in.
+   */
+  readonly firstYearFallPct?: number | null;
+  readonly yearlyFallPct?: number | null;
 }
 
 /**

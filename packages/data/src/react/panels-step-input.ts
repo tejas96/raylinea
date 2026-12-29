@@ -11,9 +11,9 @@ import type {
 } from '@raylinea/domain';
 import type { PanelRowShown } from './panel-row-shown';
 import type { ChangeAt } from './panels-screen-view';
+import type { DesignYearRead } from './use-design-year';
 import type { PanelGround } from './use-panel-design';
 import type { PanelSuns } from './use-panel-suns';
-import type { SunYieldRead } from './use-sun-yield';
 
 /** What the Panels step reads of the studio it stands in. */
 export interface PanelsInput {
@@ -43,7 +43,7 @@ export interface PanelsInput {
   readonly pin: Coordinate | null;
   /** The design as the panel maths reads it; `null` while what it stands on is still read. */
   readonly ground: PanelGround | null;
-  readonly sun: SunYieldRead;
+  readonly sun: DesignYearRead;
   /** The sun of the rows as they stand. */
   readonly suns: PanelSuns;
   /** The roofs whose height is in doubt, each with the one to put right (`heightsInDoubtOf`); `null` until the map has read them. */

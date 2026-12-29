@@ -1,6 +1,7 @@
 import type { DesignPriceWaitWire, DesignTakenWire, StandsOnDesign } from '@raylinea/contracts';
 import {
   basisPoints,
+  basisPointsToPercent,
   hasBatteryApart,
   type MarketPack,
   type MinorUnits,
@@ -52,7 +53,7 @@ export const extrasSaid = (
 
 /** What a proposal says of a design, on the wire: amounts as decimals, extras by the names the customer reads. */
 export function takenWire(
-  taken: DesignTaken,
+  { yearlyFall, ...taken }: DesignTaken,
   words: ProposalDesignWords,
   digits: number,
 ): DesignTakenWire {
@@ -61,6 +62,7 @@ export function takenWire(
     ...taken,
     panels: taken.panels.map((part) => ({ ...part })),
     inverters: taken.inverters.map((part) => ({ ...part })),
+    yearlyFallPercent: yearlyFall === null ? null : Number(basisPointsToPercent(yearlyFall)),
     extras: extrasSaid(taken.extras, words),
     price: text(taken.price),
     batteryPrice: text(taken.batteryPrice),

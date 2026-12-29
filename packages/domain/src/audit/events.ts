@@ -46,6 +46,8 @@ export const AUDIT_EVENT_TYPES = [
   'bom.rate_saved',
   'bom.item_saved',
   'bom.item_removed',
+  /** The losses of a year that every new design starts with. */
+  'energy.start_saved',
   'price_book.version_published',
   'billing.goodwill_credit_issued',
   'billing.trial_extended',

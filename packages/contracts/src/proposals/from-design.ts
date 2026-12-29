@@ -85,6 +85,8 @@ const takenSchema = z.object({
   inverters: z.array(partSchema),
   batteryKwh: z.number().nullable(),
   yearlyKwh: z.number().nullable(),
+  /** How much less the panels make each year; `null`: the savings count none. An api before it says nothing. */
+  yearlyFallPercent: z.number().nullable().optional(),
   /** By the names the customer reads. */
   extras: z.array(z.string()),
   /** With the tax of the sale. */

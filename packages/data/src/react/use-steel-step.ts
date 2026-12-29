@@ -75,6 +75,8 @@ export interface SteelInput {
   readonly ahead: boolean;
   /** A step after it is in hand, which draws the design's own steel: Wiring leads its cables down a leg, Result counts it. */
   readonly shown: boolean;
+  /** The Panels step says what the design gives in a year, less what its cables lose: they go down a leg. */
+  readonly counts: boolean;
   /** What the customer sees is open over the step. */
   readonly customer: boolean;
   readonly editable: boolean;

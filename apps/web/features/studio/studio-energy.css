@@ -1,0 +1,258 @@
+/* The energy of a year: a window over the house, as the BOM is. */
+.hg-studio-glass.hg-panels-card.hg-energy {
+  align-self: stretch;
+  inline-size: auto;
+  justify-self: stretch;
+  gap: var(--sp-3);
+  margin-inline: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5) var(--sp-3);
+  overflow: hidden;
+  /* biome-ignore lint/plugin/raw-white-css: small figures and thin bars are read on it: solid */
+  background: var(--surface);
+}
+
+.hg-energy-head > h2 {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-regular);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.hg-studio .hg-energy-head .hg-icon-button {
+  inline-size: var(--touch-min);
+  block-size: var(--touch-min);
+}
+
+/* Only this scrolls: the title over it and the line under it stay in sight. Its sides hold the touch room of a
+   slider's − and +, or it would scroll sideways. */
+.hg-energy-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--sp-6);
+  min-block-size: 0;
+  margin-inline: calc(-1 * var(--sp-3));
+  padding-inline: var(--sp-3);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.hg-energy-body h3 {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+}
+
+.hg-energy small,
+.hg-energy-why,
+.hg-energy-same {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-energy-first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-12);
+}
+
+.hg-energy-first > p {
+  display: flex;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.hg-energy-year {
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.hg-energy-year > b {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+.hg-energy-year > span,
+.hg-energy-size {
+  flex-direction: column;
+}
+
+.hg-energy-year > span {
+  display: flex;
+}
+
+.hg-energy-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-8) var(--sp-12);
+}
+
+/* With no months to show the losses have the whole width, never a hole beside them. */
+.hg-energy-two > .hg-energy-goes:only-child {
+  grid-column: 1 / -1;
+}
+
+/* What stands behind the number: large, its name, and how it is meant. */
+.hg-energy-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--sp-20) * 2.4), 1fr));
+  gap: var(--sp-6) var(--sp-8);
+  margin: 0;
+  padding: var(--sp-5) 0 var(--sp-2);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+  list-style: none;
+}
+
+.hg-energy-numbers > li {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  color: var(--text-primary);
+}
+
+.hg-energy-numbers > li > b {
+  font-family: var(--font-display);
+  font-size: var(--fs-figure);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.2;
+}
+
+.hg-energy-numbers > li > span {
+  font-weight: var(--fw-medium);
+}
+
+/* The months: a bar for each, its height a share of the best one's (--at). */
+.hg-energy-chart {
+  --hg-chart-high: calc(var(--sp-24) * 2);
+
+  position: relative;
+  padding-block-start: var(--sp-6);
+}
+
+.hg-energy-chart > ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0 0 0 var(--sp-12);
+  list-style: none;
+}
+
+.hg-energy-chart > ol > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: center;
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+}
+
+.hg-energy-bar {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--hg-chart-high);
+}
+
+.hg-energy-bar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: 0;
+  block-size: calc(var(--at) * 100%);
+  border-start-start-radius: calc(var(--r-xs) / 2);
+  border-start-end-radius: calc(var(--r-xs) / 2);
+  background: var(--chart-1);
+}
+
+.hg-energy-bar > b {
+  position: absolute;
+  inset-block-end: calc(var(--at) * 100% + var(--sp-1));
+  inset-inline-start: 50%;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Said aloud, and not drawn: twelve numbers have no room on a phone. */
+.hg-energy-bar > b[data-said="false"] {
+  opacity: 0;
+}
+
+.hg-energy-lines {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--sp-6);
+  block-size: var(--hg-chart-high);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.hg-energy-lines > span {
+  position: absolute;
+  inset-block-end: calc(var(--at) * 100%);
+  inset-inline: 0;
+  border-block-end: var(--hg-studio-line) solid var(--chart-gridline);
+}
+
+.hg-energy-same {
+  margin: 0;
+  padding-block-start: var(--sp-3);
+  border-block-start: var(--hg-studio-line) solid var(--line-soft);
+}
+
+/* The window covers the tools, the metres or feet and the compass: none of them is under a finger or a key. */
+.hg-studio:has(> [data-part="energy"]) > .hg-studio-tools {
+  display: none;
+}
+
+.hg-studio:has(> [data-part="energy"]) :is(.hg-studio-units, .hg-studio-compass) {
+  visibility: hidden;
+}
+
+/* The year on the first screen is a door to it. */
+.hg-pressable.hg-result-open {
+  border-radius: var(--r-md);
+  text-align: start;
+}
+
+@media (width < 968px) {
+  .hg-energy-year > b {
+    font-size: var(--fs-h1);
+  }
+
+  .hg-studio-glass.hg-panels-card.hg-energy {
+    margin-inline: 0;
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .hg-energy-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hg-energy-chart > ol {
+    gap: var(--sp-1);
+  }
+}

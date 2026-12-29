@@ -1,0 +1,152 @@
+/* The losses: name, bar, kWh and share, each in its own column down the whole list. */
+.hg-energy-goes {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.hg-energy-why {
+  margin: 0 0 var(--sp-3);
+}
+
+.hg-energy-losses {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.hg-energy-loss {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr) minmax(max-content, 4fr) calc(var(--sp-12));
+  align-items: center;
+  gap: var(--sp-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-min);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.hg-pressable.hg-energy-loss {
+  border-radius: var(--r-md);
+}
+
+.hg-energy-loss[data-end="true"] {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-energy-loss[data-end="true"] > b {
+  grid-column: 3 / -1;
+  font-weight: inherit;
+  text-align: end;
+}
+
+.hg-energy-loss-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  text-wrap: pretty;
+}
+
+.hg-energy-loss-name > svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+[data-open="true"] > .hg-energy-loss .hg-energy-loss-name > svg {
+  transform: rotate(180deg);
+}
+
+.hg-energy-loss-kwh,
+.hg-energy-loss > small {
+  text-align: end;
+}
+
+/* What is left, and beside it the piece that this loss takes. */
+.hg-energy-loss-bar {
+  position: relative;
+  block-size: var(--sp-4);
+}
+
+.hg-energy-loss-bar::before,
+.hg-energy-loss-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  border-radius: calc(var(--r-xs) / 2);
+}
+
+.hg-energy-loss-bar::before {
+  inset-inline-start: 0;
+  inline-size: calc(var(--kept) * 100%);
+  background: color-mix(in srgb, var(--chart-1) 24%, transparent);
+}
+
+.hg-energy-loss-bar::after {
+  inset-inline-start: calc(var(--kept) * 100% + var(--hg-studio-line));
+  inline-size: max(var(--sp-0-5), calc(var(--lost) * 100% - var(--hg-studio-line)));
+  background: var(--chart-4);
+}
+
+.hg-energy-loss-bar[data-tone="start"]::before {
+  background: color-mix(in srgb, var(--chart-1) 48%, transparent);
+}
+
+.hg-energy-loss-bar[data-tone="get"]::before {
+  background: var(--chart-1);
+}
+
+.hg-energy-loss-bar:is([data-tone="start"], [data-tone="get"])::after {
+  content: none;
+}
+
+.hg-energy-edit {
+  padding: 0 0 var(--sp-3);
+}
+
+.hg-energy-edit .hg-sheet-row {
+  padding-block-end: 0;
+  box-shadow: none;
+}
+
+/* The line over it says the name; the slider and its box are named by themselves. */
+.hg-energy-edit .hg-sheet-row-label {
+  display: none;
+}
+
+.hg-energy-edit > p,
+.hg-energy-every {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-3);
+  min-block-size: var(--touch-min);
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+/* On a wide screen the lines stand closer: one that opens keeps its 44 pixels, and shares four with each neighbour. */
+@media (width >= 968px) {
+  .hg-energy-loss:not(.hg-pressable) {
+    min-block-size: calc(var(--touch-min) - var(--sp-2));
+  }
+
+  .hg-pressable.hg-energy-loss {
+    margin-block: calc(-1 * var(--sp-1));
+  }
+}
+
+@media (width < 968px) {
+  .hg-energy-loss {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 8fr) minmax(max-content, 4fr) calc(
+        var(--sp-10)
+      );
+    gap: var(--sp-2);
+  }
+}

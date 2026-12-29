@@ -62,6 +62,8 @@ export const queryKeys = {
       ['studio', tenantId, 'design', designId, 'proposal'] as const,
     /** The company's own items of the BOM. */
     bomItems: (tenantId: string) => ['studio', tenantId, 'bom-items'] as const,
+    /** The losses of a year that the company gives every new design. */
+    energyStart: (tenantId: string) => ['studio', tenantId, 'energy-start'] as const,
     placeSuggestions: (tenantId: string, query: string) =>
       ['studio', tenantId, 'places', query] as const,
   },

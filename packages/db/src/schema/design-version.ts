@@ -47,7 +47,7 @@ export const designVersion = pgTable(
     savedVersion: integer('saved_version').notNull(),
     body: jsonb('body').$type<DesignDocumentEnvelope>().notNull(),
     facts: jsonb('facts').$type<DesignVersionFactsEnvelope>().notNull(),
-    /** Of what is built, where, what it takes and its year in kWh: the same content is the same version. */
+    /** Of what is built, where, what it takes, its year in kWh and, where it is known, its yearly fall: the same content is the same version. */
     contentHash: text('content_hash').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
     createdBy: uuid('created_by')

@@ -11,8 +11,8 @@ import {
 } from '@raylinea/domain';
 import type { PanelOffered } from './panel-kind-of';
 import type { PanelsTotal, WayUpShown } from './panels-screen-view';
+import type { DesignYearRead } from './use-design-year';
 import type { PanelSuns } from './use-panel-suns';
-import type { SunYieldRead } from './use-sun-yield';
 
 /** The design's panels in one line, and what the place people come up opens. */
 
@@ -20,7 +20,7 @@ interface Rows {
   readonly rows: readonly PanelRow[];
   readonly kinds: readonly PanelKind[];
   readonly suns: PanelSuns;
-  readonly sun: SunYieldRead;
+  readonly sun: DesignYearRead;
 }
 
 export const standingOf = ({ rows, kinds, suns, sun }: Rows): PanelsYear =>
@@ -38,7 +38,8 @@ export function totalOf(
   return {
     ...{ count, empty, panel: own, kwp: kwpShown(kw) },
     kwh: kwh === null ? null : kwhShown(kwh),
-    energyComing: kwh !== null ? suns.coming : sun.value === null ? sun.coming : !suns.failed,
+    energyComing:
+      kwh !== null ? suns.coming || sun.losing : sun.value === null ? sun.coming : !suns.failed,
   };
 }
 

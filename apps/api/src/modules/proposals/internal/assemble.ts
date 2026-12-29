@@ -125,6 +125,8 @@ export function assemble(input: AssemblyInput): LiveDocument {
       : proposalSavings({
           formats: pack.formats,
           monthlyKwh,
+          // A design's panels give less each year also where a person typed the months.
+          yearlyFall: design?.yearlyFall ?? null,
           source: fields.performance.source,
           financials: { ...fields.financials, tariffPerKwh },
           monthlyBill: deal.monthlyBill,

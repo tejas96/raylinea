@@ -7,7 +7,7 @@ const CONTROLS = 'button, [href], input, select, textarea, [tabindex]';
 /** A box a person types in: never given the focus, so a phone's keyboard never opens by itself. */
 const TYPED = 'input:not([type="range"], [type="checkbox"], [type="radio"]), textarea';
 
-/** A control as found again once its part is drawn anew: its name, and which of that name. */
+/** A control as found again once its part is drawn anew: its name (`nameOf`), and which of that name. */
 interface Spot {
   readonly name: string;
   readonly nth: number;
@@ -19,8 +19,12 @@ interface Opened {
   readonly from: Spot | null;
 }
 
+/** `data-opener` around a control names it where its own name holds a figure, which the part it opens may change. */
 const nameOf = (control: Element): string =>
-  control.getAttribute('aria-label') ?? control.textContent?.trim() ?? '';
+  control.closest<HTMLElement>('[data-opener]')?.dataset.opener ??
+  control.getAttribute('aria-label') ??
+  control.textContent?.trim() ??
+  '';
 
 /** The controls the Tab key stops on, in their order, inside `within`. */
 function tabStops(within: ParentNode): HTMLElement[] {

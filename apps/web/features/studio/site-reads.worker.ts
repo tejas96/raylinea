@@ -233,11 +233,10 @@ async function answerOf(
         answer: panelLayoutOf(panelWorkFor(ask.input), ask.input.kind, ask.input.roofs),
         moved: [],
       };
-    case 'suns':
-      return {
-        answer: placedSunsOf(panelWorkFor(ask.input), ask.input.rows, ask.input.kinds),
-        moved: [],
-      };
+    case 'suns': {
+      const { rows, kinds, strings } = ask.input;
+      return { answer: placedSunsOf(panelWorkFor(ask.input), rows, kinds, strings), moved: [] };
+    }
     case 'house_sun':
       return {
         answer: { sun: houseSunOf(ask.input.design, panelWorkFor(ask.input), ask.input) },

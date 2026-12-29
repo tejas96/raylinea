@@ -14,10 +14,33 @@ export interface PlaneYields {
   readonly kwhPerKwp: readonly (readonly number[])[];
 }
 
+/** The year of 1 kWp on the best plane of a place, before every loss of the system. */
+export interface BareYear {
+  readonly kwhPerKwp: number;
+  /** `source`: the energy source of record. `built_in`: the market's own table, a guess for the whole district. */
+  readonly basis: string;
+  /** What the source says of how it came to it; `null` where it gave the year alone. */
+  readonly parts: {
+    /** The sun on each square metre of the plane, in kWh a year: 1 kWp would give as many with no loss at all. */
+    readonly sunKwhM2: number;
+    /** Lost where the light comes in at an angle. */
+    readonly anglePercent: number;
+    /** How far one year stands from the next, in kWh (one standard deviation); `null` where it does not say. */
+    readonly spreadKwh: number | null;
+    /** The years of weather it read. */
+    readonly years: { readonly from: number; readonly to: number } | null;
+  } | null;
+}
+
 /** What 1 kWp makes in a year at a design's site, as its route gives it. */
 export interface SunYield {
-  /** After the proposal's losses, at the best tilt and direction; `null` where nothing is known. */
+  /**
+   * After losses, at the best tilt and direction: the proposal's flat ones as the route gives it, the design's
+   * own once they are counted (`YearLosses.kwhPerKwp`). `null` where nothing is known.
+   */
   readonly kwhPerKwp: number | null;
+  /** Before them; `null` where nothing is known, and not there from a server of before it. */
+  readonly bare?: BareYear | null;
   readonly best: {
     readonly tiltDeg: number;
     readonly facingDeg: number;

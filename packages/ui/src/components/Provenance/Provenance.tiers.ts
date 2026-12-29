@@ -136,6 +136,7 @@ function assumptionValue(stated: StatedAssumption, format: MarketFormat): string
     case 'incentive':
       return format.amountPlain(stated.value);
     case 'escalationRate':
+    case 'yearlyFall':
     case 'interestRate':
     case 'margin':
       return shareTextOf(stated.value);

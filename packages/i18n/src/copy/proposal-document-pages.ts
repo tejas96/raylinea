@@ -114,6 +114,7 @@ export interface ProposalPageInput extends Pick<ProposalPartsFacts, 'schemeName'
 export function blockFacts(t: T, input: ProposalPageInput): ProposalBlockFacts {
   const { snapshot, format } = input;
   const { fields, generation, emi } = snapshot;
+  const fall = snapshot.savings?.assumptions.yearlyFall;
   const tariff = fields.financials.tariffPerKwh;
   const source = generation?.source ?? null;
   return {
@@ -129,6 +130,7 @@ export function blockFacts(t: T, input: ProposalPageInput): ProposalBlockFacts {
     seasonName: input.seasonName,
     tariffText: tariff === null ? '' : format.amount(tariff),
     tariffRiseText: `${shareTextOf(fields.financials.tariffRise)}%`,
+    ...(fall === undefined ? {} : { yearlyFallText: `${shareTextOf(fall)}%` }),
     emiRateText: fields.system.emi === null ? '' : `${shareTextOf(fields.system.emi.rate)}%`,
     emiMonths: emi?.months ?? 0,
     splitParts: fields.payment.tranches.length,

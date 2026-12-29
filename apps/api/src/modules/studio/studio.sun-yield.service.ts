@@ -1,9 +1,13 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { EnergyPlane, SunYieldWire } from '@raylinea/contracts';
-import type { AreaRef, Coordinate } from '@raylinea/domain';
+import type { Coordinate } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import type { LeadReader } from '../crm/crm.public';
-import { ProposalsEnergyService } from '../proposals/proposals.public';
+import {
+  type FilledYield,
+  type KeptPlane,
+  ProposalsEnergyService,
+} from '../proposals/proposals.public';
 import { SettingsService } from '../settings/settings.public';
 import { AtMost } from './internal/at-most';
 import { toHundredth } from './internal/hundredth';
@@ -23,10 +27,15 @@ const ASKS_A_PLANE = 3;
 /** The places one person may have asked for in a minute. */
 const RUNS_PER_MINUTE = 12;
 
+const keyOf = ({ latitude, longitude }: Coordinate) => `${latitude},${longitude}`;
+
+const wireMonths = (perKwp: readonly number[] | null) => perKwp?.map(toHundredth) ?? null;
+
 /**
  * What 1 kWp makes in a year at a design's site, and how that changes with the tilt and the direction
- * of the panels. The year's figure is the proposal's own for the lead's district. The
- * planes are asked once for each place, shared by every company there, and the answer never waits for
+ * of the panels. It answers the year twice: before every loss, from the best plane at the pin, else for the
+ * lead's district (a design takes its own losses off that one); and after the proposal's flat losses, for a
+ * studio of before. The planes are asked once for each place, shared by every company there, and the answer never waits for
  * them: the asks go on after it, and the studio asks again for what they brought. A run lost with its
  * process costs a later ask and nothing else, so it is no durable job.
  */
@@ -46,6 +55,8 @@ export class StudioSunYieldService {
   private readonly running = new Set<string>();
   /** The places the source holds nothing for, so they are not asked for again and again. */
   private readonly nowhere = new Set<string>();
+  /** The places whose best plane was asked once more, for what the source says of its year. */
+  private readonly askedAgain = new Set<string>();
   private readonly turns = new AtMost(ASKS_AT_ONCE);
   private readonly started = new PerMinuteCap(RUNS_PER_MINUTE);
 
@@ -56,10 +67,14 @@ export class StudioSunYieldService {
     const place = pin === null ? null : planePlaceOf(pin);
     const read = planesRead(place === null ? [] : await this.energy.keptPlanes(place));
     const asking = place !== null && this.asks(reader.actorId, place, read.missing);
-    const year = await this.yearOf(reader.tenantId, area, read.best?.kwhPerKwp ?? null);
     const { best } = read;
+    if (place !== null && !asking && best?.parts === null) this.asksAgain(reader.actorId, place);
+    const filled =
+      area === null
+        ? null
+        : await this.energy.yieldFor(await this.settings.packOf(reader.tenantId), area);
     return {
-      ...year,
+      ...this.yearOf(filled, best),
       best:
         best === null || read.planes === null
           ? null
@@ -70,34 +85,54 @@ export class StudioSunYieldService {
   }
 
   /**
-   * The year of 1 kWp after the proposal's losses: the proposal's own fill for the lead's district,
-   * else the best plane at the pin; `null` where neither is known.
+   * The year of 1 kWp. After the proposal's losses it is the proposal's own fill for the lead's district,
+   * else the best plane's at the pin. Before them, and by month, it is the plane's own first: that one is
+   * read with no far hills, which the studio counts in its shade.
    */
-  private async yearOf(
-    tenantId: string,
-    area: AreaRef | null,
-    bestKwhPerKwp: number | null,
-  ): Promise<Pick<SunYieldWire, 'kwhPerKwp' | 'basis' | 'months'>> {
-    const filled =
-      area === null ? null : await this.energy.yieldFor(await this.settings.packOf(tenantId), area);
-    if (filled?.yieldPerKwp != null) {
+  private yearOf(
+    filled: FilledYield | null,
+    best: KeptPlane | null,
+  ): Pick<SunYieldWire, 'kwhPerKwp' | 'basis' | 'bare' | 'months'> {
+    const plane: SunYieldWire['bare'] =
+      best === null ? null : { kwhPerKwp: best.kwhPerKwp, basis: 'source', parts: best.parts };
+    const perKwp = filled?.yieldPerKwp ?? null;
+    if (filled === null || perKwp === null) {
       return {
-        kwhPerKwp: toHundredth(this.energy.yearAfterLosses(filled.yieldPerKwp)),
-        basis: filled.source?.kind === 'record' ? 'source' : 'built_in',
-        months: filled.yieldPerKwp.map(toHundredth),
+        kwhPerKwp: best && toHundredth(this.energy.yearAfterLosses([best.kwhPerKwp])),
+        basis: best && 'source',
+        bare: plane,
+        months: wireMonths(best?.monthsPerKwp ?? null),
       };
     }
-    if (bestKwhPerKwp === null) return { kwhPerKwp: null, basis: null, months: null };
+    const basis = filled.source?.kind === 'record' ? 'source' : 'built_in';
+    const year = toHundredth(perKwp.reduce((sum, month) => sum + month, 0));
     return {
-      kwhPerKwp: toHundredth(this.energy.yearAfterLosses([bestKwhPerKwp])),
-      basis: 'source',
-      months: null,
+      kwhPerKwp: toHundredth(this.energy.yearAfterLosses(perKwp)),
+      basis,
+      bare: plane ?? { kwhPerKwp: year, basis, parts: null },
+      months: wireMonths(best?.monthsPerKwp ?? perKwp),
     };
+  }
+
+  /**
+   * A place kept before the source's own parts were: its best plane is asked once more, and nobody waits
+   * for it. No answer: the next reader asks. An answer with no parts in it is not asked for again.
+   */
+  private asksAgain(userId: string, place: Coordinate): void {
+    const key = keyOf(place);
+    if (this.askedAgain.has(key) || !this.started.take(userId, Date.now())) return;
+    this.askedAgain.add(key);
+    void this.turns
+      .run(() => this.energy.planeFor(place, 'best'), false)
+      .catch((error: unknown) => {
+        this.askedAgain.delete(key);
+        this.logger.warn({ err: error }, 'a kept plane was not asked again');
+      });
   }
 
   /** Whether the missing planes are being asked: by this call, or by one before it for the place. */
   private asks(userId: string, place: Coordinate, missing: readonly EnergyPlane[]): boolean {
-    const key = `${place.latitude},${place.longitude}`;
+    const key = keyOf(place);
     if (missing.length === 0 || this.nowhere.has(key)) return false;
     if (this.running.has(key)) return true;
     if (!this.started.take(userId, Date.now())) return false;
@@ -108,8 +143,8 @@ export class StudioSunYieldService {
   }
 
   /**
-   * Every plane of a place asked. Its best one goes ahead of every other place's, because a lead with no
-   * district gets its year from it; so does one that got no answer, or a single lost connection would
+   * Every plane of a place asked. Its best one goes ahead of every other place's, because a design's year
+   * starts from it; so does one that got no answer, or a single lost connection would
    * hold the place's planes back until every other place is done. The run is over when the source is
    * down, or holds nothing for the place.
    */

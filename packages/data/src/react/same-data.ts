@@ -41,7 +41,10 @@ export function useSameFields<T extends object>(value: T): T {
   return useMemo(() => value, Object.values(value));
 }
 
-/** The design, the same object while only what a person changed of its BOM changes: no step before reads it. */
+/**
+ * The design, the same object while only what a person changed of its BOM or said of its losses changes: what
+ * is drawn reads neither.
+ */
 export function useBesideBom(document: StudioDocument | null): StudioDocument | null {
   const [steady, setSteady] = useState(document);
   const same =
@@ -50,6 +53,7 @@ export function useBesideBom(document: StudioDocument | null): StudioDocument | 
     [...new Set([...Object.keys(document), ...Object.keys(steady)])].every(
       (key) =>
         key === 'bom' ||
+        key === 'energy' ||
         document[key as keyof StudioDocument] === steady[key as keyof StudioDocument],
     );
   if (!same && steady !== document) setSteady(document);

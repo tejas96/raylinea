@@ -64,6 +64,9 @@ function assumptionsWire(assumed: ProjectionAssumptions, digits: number) {
     ...(assumed.escalationRate === undefined
       ? {}
       : { escalationPercent: basisPointsToPercent(assumed.escalationRate) }),
+    ...(assumed.yearlyFall === undefined
+      ? {}
+      : { yearlyFallPercent: basisPointsToPercent(assumed.yearlyFall) }),
     ...(assumed.interestRate === undefined
       ? {}
       : { interestPercent: basisPointsToPercent(assumed.interestRate) }),

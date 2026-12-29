@@ -4,6 +4,7 @@ import {
   PANEL_AREAS_READ_MAX,
   PANEL_FACT_MAX,
   PANEL_FACT_MIN,
+  PANEL_FALL_MAX_PCT,
   PANEL_GAP_MAX_M,
   PANEL_KINDS_READ_MAX,
   PANEL_LINE_MAX_M,
@@ -106,6 +107,15 @@ const panelFactsSchema = z
     // design has them, is not known, as `null` is; an older reader keeps them (`passthrough`).
     maxSystemV: panelFact.optional(),
     maxFuseA: panelFact.optional(),
+    // What its power falls in the first year, and in each year after it, %: as the two above. Bounded as in
+    // the catalog, or a year counted with it is no number.
+    firstYearFallPct: z
+      .number()
+      .min(0)
+      .max(PANEL_FALL_MAX_PCT.firstYearFallPct)
+      .nullable()
+      .optional(),
+    yearlyFallPct: z.number().min(0).max(PANEL_FALL_MAX_PCT.yearlyFallPct).nullable().optional(),
   })
   .passthrough()
   .refine(

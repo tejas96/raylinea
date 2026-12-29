@@ -7,14 +7,13 @@
 export { type SunShot, sunShotsOf } from './house-sun-shots';
 export type { KeptFor } from './kept-change';
 export type { GroundOutline } from './site-layer';
+export type { PanelAsk, SitePanelsReader } from './site-panels-reader';
 export {
   type DrawnOnPiece,
   MAKER_FAILED,
   type MakerFailed,
-  type PanelAsk,
   type SiteFitReader,
   type SiteLineUpReader,
-  type SitePanelsReader,
   SiteReaderProvider,
   type SiteReaders,
   type SiteRoofReader,

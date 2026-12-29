@@ -1,7 +1,7 @@
 'use client';
 import type { DesignSize, YearSaid } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, useFormat } from '@raylinea/ui';
+import { Button, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode } from 'react';
 import { Working } from './StudioSteelTile';
 
@@ -34,17 +34,40 @@ function Figure({
 const whyOf = (kind: 'unknown' | 'offline', words: ResultWords) =>
   kind === 'offline' ? words.offline : words.unknown;
 
-/** What the design gives in a year, or why that is not said: never a zero. */
-function YearFigure({ year, words }: { year: YearSaid; words: StudioCanvasWords }) {
+/**
+ * What the design gives in a year, or why that is not said: never a zero. A known one leads to where it comes
+ * from (`onOpen`).
+ */
+export function YearFigure({
+  year,
+  words,
+  onOpen,
+}: {
+  year: YearSaid;
+  words: StudioCanvasWords;
+  onOpen?: (() => void) | undefined;
+}) {
   const format = useFormat();
   const { result } = words;
   switch (year.kind) {
-    case 'known':
-      return (
+    case 'known': {
+      const figure = (
         <Figure value={format.number(year.kwh)} coming={year.coming}>
           {result.year}
+          {onOpen === undefined ? null : <ShellGlyph name="chevron-right" size="sm" />}
         </Figure>
       );
+      if (onOpen === undefined) return figure;
+      return (
+        <Pressable
+          className="hg-result-open"
+          accessibilityLabel={words.energy.open(result.yearOf(format.number(year.kwh)))}
+          onPress={onOpen}
+        >
+          {figure}
+        </Pressable>
+      );
+    }
     case 'coming':
       return (
         <Figure value={<span className="hg-panel-bone" />} coming>
@@ -75,12 +98,20 @@ function SizeFigure({ size, words }: { size: DesignSize; words: ResultWords }) {
   return <Figure value={format.withUnit(size.kwp, 'kWp')}>{words.panels(size.panels)}</Figure>;
 }
 
-/** The two figures of the first screen. */
-export function DesignFigures({ size, words }: { size: DesignSize; words: StudioCanvasWords }) {
+/** The two figures of the first screen; the year opens where it comes from. */
+export function DesignFigures({
+  size,
+  words,
+  onYear,
+}: {
+  size: DesignSize;
+  words: StudioCanvasWords;
+  onYear?: (() => void) | undefined;
+}) {
   return (
-    <span className="hg-result-figures">
+    <span className="hg-result-figures" data-opener="year">
       <SizeFigure size={size} words={words.result} />
-      <YearFigure year={size.year} words={words} />
+      <YearFigure year={size.year} words={words} onOpen={onYear} />
     </span>
   );
 }

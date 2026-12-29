@@ -138,6 +138,8 @@ export interface DesignTaken {
   readonly inverters: readonly PartTaken[];
   readonly batteryKwh: number | null;
   readonly yearlyKwh: number | null;
+  /** How much less the panels make each year; `null` where the savings count none. */
+  readonly yearlyFall: BasisPoints | null;
   readonly extras: readonly ProposalExtra[];
   /** With the tax of the sale, as step 3 has them. */
   readonly price: MinorUnits | null;
@@ -163,6 +165,7 @@ export function designTaken({ fields, design }: Stands): DesignTaken {
     inverters: partsTaken(fields, 'inverter'),
     batteryKwh: system.battery?.capacityKwh ?? null,
     yearlyKwh: months && Math.round(yearlyKwh(months)),
+    yearlyFall: design?.yearlyFall ?? null,
     extras: design?.extras ?? [],
     price: system.priceInclusive,
     batteryPrice: system.battery?.costInclusive ?? null,
@@ -170,8 +173,9 @@ export function designTaken({ fields, design }: Stands): DesignTaken {
 }
 
 /**
- * Whether anything that stands gives way: what was empty is filled, and nobody is asked. A battery that comes
- * is asked for all the same, where a person may have taken it off or its price adds to one that stands.
+ * Whether anything that stands gives way: what was empty is filled, and nobody is asked. Two that come are asked
+ * for all the same: a battery, where a person may have taken it off or its price adds to one that stands, and a
+ * yearly fall, where the savings stand on a year that had none.
  */
 export function replacesAnything(
   was: ProposalDesign | null,
@@ -180,6 +184,8 @@ export function replacesAnything(
 ): boolean {
   const comes = before.batteryKwh === null && after.batteryKwh !== null;
   if (comes && (was !== null || before.price !== null)) return true;
+  if (before.yearlyFall === null && after.yearlyFall !== null && before.yearlyKwh !== null)
+    return true;
   return (Object.keys(after) as (keyof DesignTaken)[]).some((key) => {
     const held = before[key];
     const stood = held !== null && !(Array.isArray(held) && held.length === 0);

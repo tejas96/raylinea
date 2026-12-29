@@ -2,37 +2,24 @@
 import type { SiteDataWire } from '@raylinea/contracts';
 import type {
   DeviceHints,
-  EmptyPlace,
   HeightGrid,
-  HouseSun,
-  PanelFault,
-  PanelKind,
-  PanelLayout,
-  PanelRow,
   Roof,
   RoofDataRead,
-  RoofWay,
   SiteLineUp,
   WalkAsk,
   WalkOffers,
 } from '@raylinea/domain';
 import {
   type BuildingScanFit,
-  type EmptyAsk,
   emptyPlaceOf,
-  type HouseSunAsk,
   houseSunOf,
   type OfferWork,
-  type PanelCheck,
   type PanelDesign,
-  type PlacedRowSun,
   panelLayoutOf,
   panelsCheckedOf,
   panelWaysOf,
   panelWorkOf,
   placedSunsOf,
-  type RoofAsk,
-  type RoofSunMap,
   roofDataReadsOf,
   roofSunMapsOf,
   roofsSunlightOf,
@@ -59,6 +46,7 @@ import {
 import { createContext } from 'react';
 import type { LidarMesh } from './lidar-view';
 import type { GroundSpan } from './site-layer';
+import type { PanelAsk, SitePanelsReader } from './site-panels-reader';
 import type { SiteSunlightReader } from './use-site-sunlight';
 
 /** What reads each roof on the site data: the web's Web Worker, or the kernel in place. */
@@ -128,45 +116,6 @@ export type SiteStreetReader = (
     readonly drawn: number;
   },
 ) => Promise<StreetSunlightBand | null>;
-
-/** What an ask of the panel maths reads of the site and the design. */
-export interface PanelAsk {
-  readonly areas: SiteDataWire['areas'];
-  readonly buildings: SiteDataWire['buildings'];
-  readonly design: PanelDesign;
-  /** The asks of one wish share a number: a newer wish passes by what still waits of an older one. */
-  readonly wish: number;
-}
-
-/** An ask about rows as they stand. */
-export type PanelRowsAsk = PanelAsk & {
-  readonly rows: readonly PanelRow[];
-  readonly kinds: readonly PanelKind[];
-};
-
-/**
- * The panel maths, off the page's thread: one layout of the roofs asked for, or the sun of rows
- * as they stand, the way between them, and which of them no longer fit. A design is made ready once
- * and kept for the asks after it. `null` where the ask was passed by a newer one, or its maths failed.
- */
-export interface SitePanelsReader {
-  layout(
-    input: PanelAsk & { readonly kind: PanelKind; readonly roofs: readonly RoofAsk[] },
-  ): Promise<PanelLayout | null>;
-  suns(input: PanelRowsAsk): Promise<readonly PlacedRowSun[] | null>;
-  /** What a customer reads of the sun on these rows; its `sun` is `null` at a place that has a day with next to no sun. */
-  houseSun(
-    input: PanelRowsAsk & Pick<HouseSunAsk, 'timeZone'>,
-  ): Promise<{ readonly sun: HouseSun | null } | null>;
-  /** The way a person walks on each flat roof with these rows on it. */
-  ways(input: PanelRowsAsk): Promise<readonly RoofWay[] | null>;
-  /** Why one place of a roof is empty, with these rows on it; `null` off the roofs. */
-  why(input: PanelAsk & EmptyAsk): Promise<EmptyPlace | null>;
-  /** The sun every place of each roof keeps, before any panel stands on it. */
-  roofSuns(input: PanelAsk): Promise<readonly RoofSunMap[] | null>;
-  /** The placed panels that no longer fit: asked in every step, so it waits behind no layout. */
-  check(input: PanelCheck): Promise<readonly PanelFault[] | null>;
-}
 
 /** The steel, its walkways or the wiring could not be worked out: the screen says so, and a new ask tries again. */
 export interface MakerFailed {
@@ -289,7 +238,8 @@ export const readSiteInPlace: SiteReaders = {
   },
   panels: {
     layout: async (input) => panelLayoutOf(panelWorkFor(input), input.kind, input.roofs),
-    suns: async (input) => placedSunsOf(panelWorkFor(input), input.rows, input.kinds),
+    suns: async (input) =>
+      placedSunsOf(panelWorkFor(input), input.rows, input.kinds, input.strings),
     houseSun: async (input) => ({ sun: houseSunOf(input.design, panelWorkFor(input), input) }),
     ways: async (input) => panelWaysOf(panelWorkFor(input), input.rows, input.kinds),
     why: async (input) => emptyPlaceOf(panelWorkFor(input), input),

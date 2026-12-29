@@ -6,7 +6,7 @@ import { type CableList, copperOf, thickList } from './wiring-cable-size';
 import { FAULT_KINDS, faultTone, type WiringFault } from './wiring-fault-kinds';
 import { type BoxId, type CableName, cableNameOf } from './wiring-ids';
 import { BIT_BIG_PERCENT, mostOnBox, type WiringRules } from './wiring-lengths';
-import { allShutOff, optimisedPanels } from './wiring-optimisers';
+import { allShutOff, panelsAlone } from './wiring-optimisers';
 import { phaseGapKw } from './wiring-phases';
 import { type BoxPlaceRead, type NoPlace, SUNNY_HOURS } from './wiring-place-read';
 import type { StringWork, WiringWorked } from './wiring-protect';
@@ -61,7 +61,7 @@ function stringFaults({ read, lost }: FaultsAsk): readonly WiringFault[] {
 /** The strings that some of their panels pull down: one all in shade has no better panel to lose. */
 function shadeFaults({ read, wiring, dark }: FaultsAsk): readonly WiringFault[] {
   if (dark.size === 0) return [];
-  const alone = optimisedPanels(wiring);
+  const alone = panelsAlone(wiring);
   return read.strings.flatMap(({ string, nth, panels, line }): readonly WiringFault[] => {
     // Under a small inverter each panel works by itself: none pulls another down.
     if (string.shadeLeft === true || line !== null) return [];

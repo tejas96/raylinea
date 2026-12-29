@@ -69,6 +69,8 @@ export function studioResultWords(t: T) {
     panels: (count: number) => t(RESULT.panels, { count }),
     /** "kWh a year": the words of the year's figure, which stands large over them. */
     year: wordsAroundFigure(t(RESULT.year, { figure: FIGURE_SLOT })),
+    /** "32,100 kWh a year", said in one breath. */
+    yearOf: (figure: string): TranslatedText => t(RESULT.year, { figure }),
     coming: t(RESULT.coming),
     unknown: t(RESULT.unknown),
     offline: t(RESULT.offline),

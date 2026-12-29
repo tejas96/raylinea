@@ -88,8 +88,8 @@ export function useCanvasFrame(
   const approval = useApprovalFrame(studio, free.bottom);
   const approvalRoom = useApprovalRoom(studio, free.end);
   const { inPanels, whole, inRows } = rowsStepOf(studio.step);
-  // The BOM covers the house, so nothing is framed for it.
-  const panelsOpen = footHolder === 'panels' && studio.result.list === null;
+  // What covers the house has nothing framed for it.
+  const panelsOpen = footHolder === 'panels' && !studio.result.covers;
   const onOne = keepsOne(studio);
   const aimM = aimHeightOf(studio, later, inRows);
   const wayUp = useWayUpReveal(studio.panels, aimM, free.bottom);

@@ -43,6 +43,8 @@ export type MoneyFigure = z.infer<typeof moneyFigureSchema>;
 export const projectionAssumptionsSchema = z.object({
   horizonYears: z.number().positive(),
   escalationPercent: percentSchema.optional(),
+  /** How much less the panels make each year; absent where no design says it, and from an api of before. */
+  yearlyFallPercent: percentSchema.optional(),
   interestPercent: percentSchema.optional(),
   marginPercent: percentSchema.optional(),
   incentive: nonNegativeAmountSchema.optional(),

@@ -261,11 +261,17 @@
   }
 }
 
-/* The iPhone's swipe-back starts at this edge, and closes the BOM, the signs, the proposal's ask or what the customer sees: the strip
-   lies over the map and under the cards, so the same finger never turns the map. */
+/* The iPhone's swipe-back starts at this edge, and closes what stands open in the Result step: the strip lies
+   over the map and under the cards, so the same finger never turns the map. */
 :root[data-phone-insets]
 .hg-studio:has(
-  > :is([data-part="bom"], [data-part="approval"], [data-part="customer"], [data-part="proposal"])
+  > :is(
+      [data-part="bom"],
+      [data-part="approval"],
+      [data-part="customer"],
+      [data-part="proposal"],
+      [data-part="energy"]
+    )
 )::after {
   content: "";
   position: absolute;

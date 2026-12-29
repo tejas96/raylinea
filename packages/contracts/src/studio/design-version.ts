@@ -35,6 +35,11 @@ const yearSchema = z
     kwh,
     /** January first; `null` where only the year of the place is known. */
     months: z.array(kwh).length(MONTHS_PER_YEAR).nullable(),
+    /**
+     * How much less it makes each year than in the year before, in percent; an app of before does not say it.
+     * Its limit is no catalog's: a version is read for good.
+     */
+    yearlyFallPercent: z.number().min(0).max(100).optional(),
   })
   .refine(
     ({ kwh: year, months }) => months === null || months.reduce((sum, m) => sum + m, 0) === year,

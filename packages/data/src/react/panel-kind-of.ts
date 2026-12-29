@@ -66,6 +66,8 @@ export function panelOfferedOf(item: ResolvedCatalogItemWire): PanelOffered | nu
       warrantyYears: fact(spec.warrantyYears),
       maxSystemV: fact(spec.maxSystemV),
       maxFuseA: fact(spec.maxFuseA),
+      firstYearFallPct: fact(spec.firstYearFallPct),
+      yearlyFallPct: fact(spec.yearlyFallPct),
     },
     filledIn: [],
     price: rate == null ? null : { amount: rate.amount, currencyCode: rate.currencyCode },

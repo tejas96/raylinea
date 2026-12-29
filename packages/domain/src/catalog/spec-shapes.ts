@@ -39,6 +39,10 @@ export interface PanelSpec {
   readonly maxSystemV?: number;
   /** The largest fuse its string may have. */
   readonly maxFuseA?: number;
+  /** The power it loses in its first year, as its warranty says, in percent. */
+  readonly firstYearFallPct?: number;
+  /** What it loses in each year after the first, in percent. */
+  readonly yearlyFallPct?: number;
 }
 
 /** One envelope per kind: a kind added to `COMPONENT_KINDS` fails to compile here until it has one. */

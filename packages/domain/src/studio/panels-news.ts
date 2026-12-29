@@ -33,7 +33,15 @@ const FACTS = [
   'holeSpacingMm',
   'maxSystemV',
   'maxFuseA',
+  'firstYearFallPct',
+  'yearlyFallPct',
 ] as const satisfies readonly (keyof PanelFacts)[];
+
+/** The two that change what the design makes in a year: a copy without them counts with a usual value. */
+const COUNTED: ReadonlySet<string> = new Set<keyof PanelFacts>([
+  'firstYearFallPct',
+  'yearlyFallPct',
+]);
 
 /** The design's copy with the catalog's numbers, what a person filled in here kept. */
 function kindNow(kind: PanelKind, now: PanelNow): PanelKind {
@@ -46,8 +54,8 @@ function kindNow(kind: PanelKind, now: PanelNow): PanelKind {
 
 /**
  * The catalog has other numbers for this panel than the design's copy. A fact missing from the copy (not
- * there at all, not `null`) is no news:
- * it was added after the design was saved, and nothing the person sees of the panel changes by it.
+ * there at all, not `null`) is no news: it was added after the design was saved, and nothing the person sees
+ * changes by it. One that the year is counted with is.
  */
 export function kindIsOld(kind: PanelKind, now: PanelNow): boolean {
   const next = kindNow(kind, now);
@@ -56,7 +64,8 @@ export function kindIsOld(kind: PanelKind, now: PanelNow): boolean {
     marks(next.marks) !== marks(kind.marks) ||
     FACTS.some(
       (fact) =>
-        kind.spec[fact] !== undefined && (next.spec[fact] ?? null) !== (kind.spec[fact] ?? null),
+        (kind.spec[fact] !== undefined || COUNTED.has(fact)) &&
+        (next.spec[fact] ?? null) !== (kind.spec[fact] ?? null),
     )
   );
 }
