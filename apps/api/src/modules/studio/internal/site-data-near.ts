@@ -1,15 +1,24 @@
-import type { BuildingAnswer, CoordinateBox } from '@raylinea/contracts';
+import type { CoordinateBox } from '@raylinea/contracts';
 import { type Coordinate, coordinateOf, groundOf } from '@raylinea/domain';
 import type { PinoLogger } from 'nestjs-pino';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { FileCacheService } from '../../file/file.public';
 import {
+  answersWithin,
+  buildingAtPoint,
+  type KeptAnswer,
+  metresApart,
+  pointBox,
+} from './site-data-buildings';
+import {
   fresh,
-  type KeptBuilding,
+  heightMapReadAgain,
   type KeptHeightMap,
+  type KeptNoMap,
   keptBuildingSchema,
   keptHeightMapSchema,
   keptNearSchema,
+  keptNoMapSchema,
   keptVersion,
   keys,
   type NearLine,
@@ -23,10 +32,6 @@ import {
  * fetched, is served what is kept, so Google is asked once a building and once an area.
  */
 
-/** Google answers the building whose middle is nearest a point, and none past about 50 m. */
-const BUILDING_REACH_M = 50;
-/** Two answers whose middles lie this close are one building: Google gives a building one middle. */
-const SAME_BUILDING_M = 0.5;
 /** A kept map serves a call made elsewhere when it holds the call's whole area, to this inside. */
 const EDGE_M = 1;
 /** Two calls' middles this close are one place: the same snapped point, asked at two sizes. */
@@ -44,25 +49,13 @@ export interface MapCall {
   readonly ownMiddle: boolean;
 }
 
-type KeptAnswer = NonNullable<KeptBuilding['answer']>;
 /** One opening of a design: what it reads is read once, and every age is told at its moment. */
 interface Opening {
   readonly now: number;
 }
 type MapLine = Extract<NearLine, { kind: 'map' }>;
 
-const pointBox = (at: Coordinate): CoordinateBox => ({ southWest: at, northEast: at });
-
-const metresApart = (a: Coordinate, b: Coordinate) => {
-  const by = groundOf(a, b);
-  return Math.hypot(by.east, by.north);
-};
-
-export const boxHolds = (box: CoordinateBox, at: Coordinate) =>
-  at.latitude >= box.southWest.latitude &&
-  at.latitude <= box.northEast.latitude &&
-  at.longitude >= box.southWest.longitude &&
-  at.longitude <= box.northEast.longitude;
+const keptMapSchema = z.union([keptNoMapSchema, keptHeightMapSchema]);
 
 /** Every square a box, `marginM` wider on each side, touches. */
 function squaresOf(box: CoordinateBox, marginM: number): Square[] {
@@ -75,54 +68,10 @@ function squaresOf(box: CoordinateBox, marginM: number): Square[] {
   return found;
 }
 
-/** A kept answer as the port's: an answer kept before boxes were kept holds only its middles. */
-export const answerOf = (kept: KeptAnswer): BuildingAnswer => ({
-  ...kept,
-  box: kept.box ?? pointBox(kept.middle),
-  faces: kept.faces.map((face) => ({ ...face, box: face.box ?? pointBox(face.middle) })),
-  reply: kept.reply ?? null,
-});
-
-/**
- * Google's answer for a point, from the buildings kept near it: the one whose middle is nearest,
- * within 50 m, and only when the point lies on one of its faces. Google answers the building whose
- * middle is nearest, so a point on that building's faces is answered the same building again.
- */
-function buildingAtPoint<T extends { readonly answer: KeptAnswer }>(
-  at: Coordinate,
-  kept: readonly T[],
-): T | null {
-  let nearest: T | null = null;
-  let nearestM = BUILDING_REACH_M;
-  for (const one of kept) {
-    const away = metresApart(at, one.answer.middle);
-    if (away <= nearestM) {
-      nearest = one;
-      nearestM = away;
-    }
-  }
-  if (nearest === null) return null;
-  // A building kept for several points is kept several times, some before boxes were kept.
-  const middle = nearest.answer.middle;
-  return (
-    kept.find(
-      (one) =>
-        metresApart(middle, one.answer.middle) < SAME_BUILDING_M &&
-        one.answer.faces.some((face) => face.box !== undefined && boxHolds(face.box, at)),
-    ) ?? null
-  );
-}
-
 /** Whether a map asked `radiusM` round its middle can hold `reachM` round `at`, before it is read. */
 function lineMayHold(line: MapLine, at: Coordinate, reachM: number): boolean {
   const by = groundOf(line.middle, at);
   return Math.abs(by.east) + reachM <= line.radiusM && Math.abs(by.north) + reachM <= line.radiusM;
-}
-
-/** Whether two calls' middles are one place. */
-function samePlace(a: Coordinate, b: Coordinate): boolean {
-  const by = groundOf(a, b);
-  return Math.hypot(by.east, by.north) <= SAME_PLACE_M;
 }
 
 /** Whether a kept map's own grid holds `reachM` round `at`, on every side. */
@@ -142,6 +91,7 @@ export class SiteDataStore {
   private readonly reads = new WeakMap<object, Map<string, Promise<unknown>>>();
   /** One write at a time to each place list, so two lines added at once are both kept. */
   private readonly writing = new Map<string, Promise<void>>();
+  /** The maps being read again: a design's scan and its picture ask for one map at once. */
 
   constructor(
     private readonly kept: FileCacheService,
@@ -170,6 +120,34 @@ export class SiteDataStore {
       await this.kept.keep(key, value);
     } catch (error) {
       this.logger.warn({ reason: (error as Error).message }, 'the site data could not be kept');
+    }
+  }
+
+  /**
+   * A kept height map in true metres, or the word that Google holds none; `null` as `read` gives it.
+   * One a release before kept is read again from its own files, once an opening: Google is not asked.
+   * It is not kept again: the store counts an object's 30 days from its last write, and Google's end at
+   * the first. One past them comes as it was kept, for its reader to refuse.
+   */
+  async mapAt(key: string, opening: Opening): Promise<KeptHeightMap | KeptNoMap | null> {
+    const kept = await this.read(key, keptMapSchema);
+    if (kept === null || 'none' in kept || kept.trueMetres === true) return kept;
+    if (!fresh(kept, opening.now)) return kept;
+    return this.once(opening, `again:${key}`, () => this.readAgain(kept));
+  }
+
+  /** The map read again; as it was kept where its files cannot be, 6 cm off at 10 m from its middle. */
+  private async readAgain(kept: KeptHeightMap): Promise<KeptHeightMap> {
+    try {
+      const read = await heightMapReadAgain(kept);
+      if (read === null) throw new Error('its files hold no ground');
+      return read;
+    } catch (error) {
+      this.logger.warn(
+        { reason: (error as Error).message },
+        'a kept height map could not be read again',
+      );
+      return kept;
     }
   }
 
@@ -229,11 +207,16 @@ export class SiteDataStore {
         line.kind === 'map' &&
         line.sharpest === call.sharpest &&
         lineMayHold(line, call.at, reachM) &&
-        (!call.ownMiddle || samePlace(line.middle, call.at)),
+        (!call.ownMiddle || metresApart(line.middle, call.at) <= SAME_PLACE_M),
     );
     for (const { key } of lines) {
-      const map = await this.once(opening, key, () => this.read(key, keptHeightMapSchema));
-      if (map !== null && fresh(map, opening.now) && mapHolds(map, call.at, reachM)) {
+      const map = await this.once(opening, key, () => this.mapAt(key, opening));
+      if (
+        map !== null &&
+        !('none' in map) &&
+        fresh(map, opening.now) &&
+        mapHolds(map, call.at, reachM)
+      ) {
         return { key, map };
       }
     }
@@ -242,19 +225,9 @@ export class SiteDataStore {
 
   /** Lists a kept building in every square a point it could answer lies in. */
   listBuilding(key: string, answer: KeptAnswer, keptAt: number, opening: Opening): Promise<void> {
-    const box = answer.box ?? pointBox(answer.middle);
-    const round: CoordinateBox = {
-      southWest: {
-        latitude: Math.min(box.southWest.latitude, answer.middle.latitude),
-        longitude: Math.min(box.southWest.longitude, answer.middle.longitude),
-      },
-      northEast: {
-        latitude: Math.max(box.northEast.latitude, answer.middle.latitude),
-        longitude: Math.max(box.northEast.longitude, answer.middle.longitude),
-      },
-    };
+    const { box, reachM } = answersWithin(answer);
     const line: NearLine = { kind: 'building', key, keptAt };
-    return this.list(squaresOf(round, BUILDING_REACH_M), line, opening);
+    return this.list(squaresOf(box, reachM), line, opening);
   }
 
   /** Lists a kept map, asked `radiusM` round its middle, in every square it covers. */

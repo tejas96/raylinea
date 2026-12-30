@@ -3,6 +3,7 @@ import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
 import type { ElectricWords } from './drawing-electric-words';
 import type { DrawingCode, DrawingPage } from './drawing-marks';
+import type { SteelWords } from './drawing-steel-words';
 import type { RoofName } from './roof-names';
 import type { ParapetBuild } from './roof-parts';
 import type { ObjectKind } from './site-objects';
@@ -72,6 +73,8 @@ export interface DrawingWords {
   readonly legend: string;
   readonly notes: string;
   readonly unknown: string;
+  /** The first names or numbers of a list that has no room for all. */
+  readonly andMore: (names: string, more: number) => string;
   /** Where the datasheet of a thing does not say its power. */
   readonly noPower: string;
   /** In a cell of the frame that has nothing to say. */
@@ -102,6 +105,7 @@ export interface DrawingWords {
   readonly place: SiteWords;
   readonly cover: CoverWords;
   readonly electric: ElectricWords;
+  readonly steel: SteelWords;
 }
 
 /** The array layout. */

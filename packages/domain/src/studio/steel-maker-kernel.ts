@@ -34,5 +34,12 @@ export { type PergolaPlan, pergolasOf } from './steel-maker-pergola';
 export { type ClampPoint, raillessSlideOf } from './steel-maker-railless';
 export { type RoofZonesShown, steelZonesOf } from './steel-maker-zones';
 export type { RoofAsked, RoofNone, SteelRoofNote } from './steel-said';
+export {
+  steelLegsOn,
+  walkCountsOf,
+  walkGuardsOf,
+  walkKgAt,
+  walkLoadsOf,
+} from './steel-walks-loads';
 export { walkOffersOf, walksReachOf } from './steel-walks-offers';
 export { walkFloorsOf } from './steel-walks-reach';

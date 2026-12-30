@@ -1,3 +1,4 @@
+import { MM_PER_M } from '../format/measurement';
 import { DRAWING_BODY } from './drawing-frame';
 import { HEADING_H } from './drawing-heading';
 import type { SheetMark, Spot } from './drawing-marks';
@@ -25,6 +26,31 @@ const KEY: Room = {
   ...{ x: DRAWING_BODY.x + DRAWING_BODY.w - SIDE_W + 3, y: DRAWING_BODY.y + 44 },
   ...{ w: SIDE_W - 9, h: 34 },
 };
+
+/** Smaller than this no joint and no post can be read: the first sheet shows the whole, and each part has a sheet. */
+export const PART_SCALE = 400;
+
+/** The parts of a reach that a sheet each can show large enough to read. */
+export function partsOf({ right, up }: Extent): readonly Extent[] {
+  const pieces = ([from, to]: Extent['up'], mm: number) => {
+    const many = Math.ceil((to - from) / ((mm * PART_SCALE) / MM_PER_M));
+    const long = (to - from) / many;
+    return Array.from(
+      { length: many },
+      (_, i) => [from + long * i, from + long * (i + 1)] as const,
+    );
+  };
+  const across = pieces(right, PART_ROOM.w);
+  return pieces(up, PART_ROOM.h)
+    .reverse()
+    .flatMap((high) => across.map((wide): Extent => ({ right: wide, up: high })));
+}
+
+const meet = (a: Extent['up'], b: Extent['up']): boolean => a[0] < b[1] && b[0] < a[1];
+
+/** Whether two reaches have ground of their own together. */
+export const extentsMeet = (a: Extent, b: Extent): boolean =>
+  meet(a.right, b.right) && meet(a.up, b.up);
 
 /** Where a sheet of a part lies: the roofs, small, with a frame round what it shows. */
 export function keyDrawn(

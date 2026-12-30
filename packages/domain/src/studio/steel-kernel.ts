@@ -34,6 +34,7 @@ export {
 } from './steel-faults';
 export { SMALL_FEET } from './steel-faults-feet';
 export { type SteelFootLoad, type SteelTableLoad, steelFeetOf } from './steel-feet';
+export { blockM3, castM3At } from './steel-feet-blocks';
 export { type HoleSide, type SteelHole, type SteelHoles, steelHolesOf } from './steel-holes';
 export {
   type SteelTapGrid,

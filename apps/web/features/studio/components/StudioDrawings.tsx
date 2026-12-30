@@ -113,7 +113,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const { sheets, failed, old } = useDrawnSheets(shown);
   const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = shown.sheet === null ? undefined : sheets?.[nth];
-  const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown.noWiring);
+  const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown);
   const waits = !failed && (shown.coming || old || sheets === null);
   const wait = waits ? drawings[sheets === null ? 'making' : 'coming'] : null;
   const facts = {

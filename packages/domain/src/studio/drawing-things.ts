@@ -67,11 +67,12 @@ export interface ThingNamed {
 }
 
 /** The parapets and the railings at the edges of some roofs: what each is and how high, alike ones once. */
-function wallsRound(
+export function wallsRound(
   document: StudioDocument,
   roofs: readonly number[],
   facts: RoofFacts,
   words: DrawingWords,
+  highOf = words.length,
 ): readonly (readonly [string, string])[] {
   const found = roofsNamed(document, roofs).flatMap(({ index, name }) => {
     const roof = document.roofs[index];
@@ -80,7 +81,7 @@ function wallsRound(
     return edgesOf(document, index, facts)
       .flat()
       .filter(({ wall, metres }) => wall && metres > 0)
-      .map(({ metres }) => ({ name, build, high: words.length(metres) }));
+      .map(({ metres }) => ({ name, build, high: highOf(metres) }));
   });
   const once = (named: boolean) => [
     ...new Map(

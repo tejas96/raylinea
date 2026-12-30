@@ -123,6 +123,8 @@ export interface EngineerScreen {
     readonly kgM2: number;
     /** Every panel's weight is on its sheet. */
     readonly panelKg: boolean;
+    /** The blocks and caps under the feet, all together, and the most under one foot; `null` with none. */
+    readonly blocks: { readonly kg: number; readonly mostKg: number } | null;
   } | null;
   /** The maker answered for every row: without it the weight and the caps wait ("steel not made"). */
   readonly made: boolean;

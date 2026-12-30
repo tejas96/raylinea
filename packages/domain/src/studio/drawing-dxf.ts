@@ -56,6 +56,8 @@ const LAYERS: Readonly<Record<DrawingPart, string>> = {
   symbol: 'PV-SYMBOL',
   board: 'PV-BOARD',
   earth: 'PV-EARTH',
+  leg: 'PV-LEG',
+  point: 'PV-POINT',
   string: 'PV-STRING',
   plate: 'PV-LABEL',
 };

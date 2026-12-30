@@ -1,9 +1,10 @@
 import type { Coordinate } from '../format/areas';
+import { EARTH_RADIUS_M, RADIANS } from './earth';
 import { coordinateOf, type GroundBox, type GroundPoint, groundOf } from './ground';
 import type { DesignMount } from './vocabulary';
 
 /**
- * The studio's ground (the owner's plan of 11 Dec 2026): one wide Google picture sized
+ * The studio's ground: one wide Google picture sized
  * by the design's mount, a wider one for zooming out, and Google's sharp tiles only where a person
  * zooms in. Every zoom here is Google's, drawn at twice the density: a zoom-z picture or
  * tile holds 512 pixels where Google's zoom-z world holds 256 points, so zoom 20 is about 7 cm a
@@ -21,11 +22,8 @@ export const STATIC_SIDE_POINTS = 640;
 /** The sharpest zoom ever asked: Google's 7 cm, where it has it. */
 export const TILE_ZOOM_MAX = 20;
 
-/** WGS 84's equator radius, the one Web Mercator tiles are cut by. */
-const EARTH_RADIUS_M = 6_378_137;
 const HALF_TURN = 180;
 const TURN = 360;
-const RADIANS = Math.PI / HALF_TURN;
 
 /**
  * The wide picture's zoom by the design's mount: a house and its street (zoom 18, about 366 m a
@@ -39,7 +37,7 @@ const WIDE_ZOOM: Record<DesignMount, number> = { roof: 18, ground: 16 };
  */
 const WIDER_STEP: Record<DesignMount, number> = { roof: 1, ground: 2 };
 /**
- * The farthest a person zooms out, as the ground's width across (the owner's rulings): a square
+ * The farthest a person zooms out, as the ground's width across: a square
  * 730 m across for a roof design — 365 m each way from the pin — and 3 km for a ground design. The
  * ground beyond is never shown, so nothing is asked of it.
  */
@@ -93,7 +91,7 @@ export function worldBoxOf(
 /**
  * Google lays a Static picture's centre in the middle of its middle pixel, not on a pixel's corner:
  * the picture lies half a pixel — a quarter point at twice the density — west and north of the
- * exact centre's square. Measured 11 Dec 2026 against Google's own tiles at 4 places (Kupwad, a
+ * exact centre's square. Measured against Google's own tiles at 4 places (Kupwad, a
  * Sangli house, a Pune roof, open land) at zoom 20 and 18: −0.46 px across and −0.54 px down on
  * average, the rest within a pixel.
  */

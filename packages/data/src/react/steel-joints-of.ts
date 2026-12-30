@@ -16,6 +16,7 @@ import {
 } from '@raylinea/domain';
 import {
   barCodeOf,
+  blockM3,
   FOOT_SPOT_KINDS,
   placeKeyOf,
   ROOF_RAIL_BARS,
@@ -27,7 +28,7 @@ import {
   spotCodeOf,
   spotKindOf,
 } from '@raylinea/domain/studio-kernel';
-import { blockM3, feetCountOf } from './steel-feet-count';
+import { feetCountOf } from './steel-feet-count';
 import { SPOT_JOINT } from './steel-joint-bolts';
 import { steelRowAt } from './steel-number-of';
 import { steelPartAt, steelPickOfSpot } from './steel-pick';

@@ -263850,6 +263850,7 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "G-06",
                               "E-01",
                               "E-02",
                               "E-03",
@@ -263857,7 +263858,8 @@
                               "E-05",
                               "E-06",
                               "E-07",
-                              "E-08"
+                              "E-08",
+                              "S-06"
                             ]
                           },
                           "title": {
@@ -263912,6 +263914,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -264045,6 +264049,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -264162,6 +264168,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -264274,6 +264282,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -264375,6 +264385,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -264508,6 +264520,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -264625,6 +264639,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -264737,6 +264753,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -264819,6 +264837,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -264952,6 +264972,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -265069,6 +265091,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -265181,6 +265205,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -267366,6 +267392,7 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "G-06",
                               "E-01",
                               "E-02",
                               "E-03",
@@ -267373,7 +267400,8 @@
                               "E-05",
                               "E-06",
                               "E-07",
-                              "E-08"
+                              "E-08",
+                              "S-06"
                             ]
                           },
                           "title": {
@@ -267428,6 +267456,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -267561,6 +267591,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -267678,6 +267710,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -267790,6 +267824,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -267891,6 +267927,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -268024,6 +268062,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -268141,6 +268181,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -268253,6 +268295,8 @@
                                               "symbol",
                                               "board",
                                               "earth",
+                                              "leg",
+                                              "point",
                                               "string",
                                               "plate"
                                             ]
@@ -268335,6 +268379,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -268468,6 +268514,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -268585,6 +268633,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]
@@ -268697,6 +268747,8 @@
                                         "symbol",
                                         "board",
                                         "earth",
+                                        "leg",
+                                        "point",
                                         "string",
                                         "plate"
                                       ]

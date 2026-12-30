@@ -2,11 +2,10 @@ import type { SteelMarketFacts } from '../format/steel-facts';
 import { PHASE_COUNT, type SupplyPhase } from '../format/supply-phase';
 import { wiringCablesOf } from './cable-router';
 import type { StudioDocument } from './document';
-import type { LegsMade } from './drawing-words';
 import type { RoofFacts } from './roof-levels';
 import { roofSceneOf } from './roof-scene-build';
 import { roofsWorked } from './roof-worked';
-import { legsMadeOf } from './steel-counted';
+import type { SteelAnswered } from './steel-list-lines';
 import type { SteelMade } from './steel-maker';
 import { steelAnswerOf } from './steel-maker-answer';
 import { wiringLegsOf } from './wiring-legs';
@@ -35,17 +34,17 @@ export interface StepsAsk {
 
 export interface StepsWorked {
   /** `null`: the design has no steel. */
-  readonly legs: LegsMade | null;
+  readonly steel: SteelAnswered | null;
   /** `null`: it has no wiring. */
   readonly wired: WiredAsk | null;
 }
 
 /** The steel of every row; `null`: no row has a frame. */
-function steelMade({ document, facts, latitude, steel: pack }: StepsAsk): SteelMade | null {
+function steelMade({ document, facts, latitude, steel: pack }: StepsAsk): SteelAnswered | null {
   const { steel, ...bare } = document;
   if (steel === undefined || steel.rows.length === 0) return null;
   const ask = { document: bare, facts, latitude, steel, walkUnderFreeM: null, pack };
-  return steelAnswerOf(ask).made;
+  return steelAnswerOf(ask);
 }
 
 /** The wiring as its meter makes it; its cables go down the legs of the steel. */
@@ -74,11 +73,6 @@ function wiredOf(ask: StepsAsk, made: SteelMade | null): WiredAsk | null {
 }
 
 export function stepsWorkedOf(ask: StepsAsk): StepsWorked {
-  const { document } = ask;
-  const made = steelMade(ask);
-  const { steel } = document;
-  return {
-    legs: made === null || steel === undefined ? null : legsMadeOf(made, document, steel),
-    wired: wiredOf(ask, made),
-  };
+  const steel = steelMade(ask);
+  return { steel, wired: wiredOf(ask, steel?.made ?? null) };
 }

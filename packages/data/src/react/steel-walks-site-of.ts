@@ -13,13 +13,8 @@ import {
   rodNumbersOf,
   rowCorners,
   rowLayOf,
-  type SteelWalk,
   type StudioDocument,
   tableNumbersOf,
-  type WalkCount,
-  type WalkGuard,
-  type WalkId,
-  type WalkLeg,
   type WalkLookSite,
   type WalkRoof,
   type WalkRow,
@@ -27,19 +22,19 @@ import {
   type WalkThing,
   type WalkUp,
   type WalkwayBuild,
-  walkCarriersOf,
   walkedUnder,
 } from '@raylinea/domain';
 import {
   edgeStripWidthOf,
-  legsOf,
   objectSolidGround,
   type RoofsWorked,
   rodFootOf,
   type SteelMade,
   type SteelRoofSite,
   skyEdgesOn,
+  steelLegsOn,
   steelSiteOf,
+  walkGuardsOf,
   waysOnto,
 } from '@raylinea/domain/studio-kernel';
 
@@ -176,50 +171,6 @@ function upsOf({ document, facts, worked }: SiteInput): WalkUp[] {
   );
 }
 
-/**
- * Each leg of the design's steel, on the roof its row stands on, with its bar in the maker's answer: a
- * walkway's count reads the legs, and the weight on a foot the bar, in the one order.
- */
-export function steelLegsOn(
-  document: StudioDocument,
-  made: SteelMade | null,
-): readonly { readonly leg: WalkLeg; readonly bar: number }[] {
-  if (made === null) return [];
-  const onOf = new Map((document.panels?.rows ?? []).map((row) => [row.id, row.on]));
-  return made.rows.flatMap((row) => {
-    const on = row.rows.map((id) => onOf.get(id)).find((one) => one !== undefined);
-    if (on === undefined) return [];
-    return legsOf(made, row).map((leg) => ({
-      leg: { on, at: { east: leg.base[0], north: leg.base[1] }, topM: leg.top[2] - leg.floor[2] },
-      bar: leg.bar,
-    }));
-  });
-}
-
-/**
- * The kilos each raised walkway puts on the legs that carry it, by the leg's bar: its own weight shared
- * by its carriers, as its count says, added on those legs' feet.
- */
-export function walkLoadsOf(
-  walks: readonly SteelWalk[],
-  counts: ReadonlyMap<WalkId, WalkCount>,
-  document: StudioDocument,
-  made: SteelMade | null,
-): ReadonlyMap<number, number> {
-  const loads = new Map<number, number>();
-  const legs = steelLegsOn(document, made);
-  const all = legs.map((one) => one.leg);
-  for (const walk of walks) {
-    const kg = counts.get(walk.id)?.legKg ?? null;
-    if (kg === null) continue;
-    for (const i of walkCarriersOf(walk, all)) {
-      const bar = legs[i]?.bar;
-      if (bar !== undefined) loads.set(bar, (loads.get(bar) ?? 0) + kg);
-    }
-  }
-  return loads;
-}
-
 /** What says how the walkways are offered: the roofs as the steel reads them, and the rows. */
 interface LookInput {
   readonly document: StudioDocument;
@@ -250,19 +201,12 @@ export function walkLookSiteOf(input: LookInput): WalkLookSite {
 export function walkSiteOf(input: SiteInput): WalkSite {
   const { document } = input;
   const sites = steelSiteOf(document, input.facts, document.steel).roofs;
-  const guards: WalkGuard[] = (document.panels?.safety.lines ?? []).map((line) => ({
-    id: line.id,
-    on: line.on,
-    kind: line.kind === 'lifeline' ? 'lifeline' : 'rail',
-    from: line.from,
-    to: line.to,
-  }));
   return {
     roofs: roofsOf(input, sites),
     rows: rowsOf(input),
     things: thingsOf(document, sites),
     ups: upsOf(input),
     legs: steelLegsOn(document, input.made).map((one) => one.leg),
-    guards,
+    guards: walkGuardsOf(document),
   };
 }

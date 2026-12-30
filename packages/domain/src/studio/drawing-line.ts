@@ -46,12 +46,17 @@ const PLACES: readonly [Place, Place] = [
   { x: LEFT, y: TOP, w: DRAWING_BODY.x + DRAWING_BODY.w - 6 - LEFT, h: FOOT - TOP, beside: false },
 ];
 
+/** Whether the plant is too large for the low voltage: more than one main board, or an inverter on none. */
+export const needsTransformer = ({
+  wired,
+  parts,
+}: Pick<LineSheetAsk, 'wired' | 'parts'>): boolean =>
+  parts.mains.length > 1 ||
+  wired.read.boxes.some(({ box }) => !parts.boards.some(({ from }) => from.includes(box.id)));
+
 /** What the last way ends at. */
 function tailOf({ wired, parts, site }: LineSheetAsk): LineTail {
   const { wiring } = wired;
-  const alone = wired.read.boxes.some(
-    ({ box }) => !parts.boards.some(({ from }) => from.includes(box.id)),
-  );
   return {
     grid: parts.netMeter
       ? { volts: supplyOf({ wired, site })?.volts ?? null, meter: { is: 'net_meter' } }
@@ -59,7 +64,7 @@ function tailOf({ wired, parts, site }: LineSheetAsk): LineTail {
     surge: parts.atMeter ? { is: 'ac_surge', surge: parts.surge } : null,
     cases: parts.cases.map((each): CasePart => ({ is: 'case', ...each })),
     diesel: wiring.diesel === true,
-    transformer: parts.mains.length > 1 || alone,
+    transformer: needsTransformer({ wired, parts }),
   };
 }
 

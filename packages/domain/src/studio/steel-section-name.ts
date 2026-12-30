@@ -30,6 +30,9 @@ const thickness = (t: number): string =>
 /** A bolt's finish as the trade marks it: stainless A2, or hot-dip zinc grade 8.8. */
 const FINISH: Readonly<Record<BoltFinish, string>> = { ss304: 'SS 304', hdg88: 'HDG 8.8' };
 
+/** A bolt's grade alone, as the trade marks it. */
+export const steelFinishName = (finish: BoltFinish): string => FINISH[finish];
+
 /** A bolt as it is bought: `M12 × 30, SS 304`; without its finish, `M12 × 30`. */
 export function steelBoltName(
   bolt: Pick<SteelBoltStart, 'd' | 'long'> & { readonly finish?: BoltFinish },

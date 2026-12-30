@@ -1,9 +1,11 @@
 import type { Coordinate } from '../format/areas';
+import { degreesPerMetre } from './earth';
 
 /**
  * The site's ground: metres east and north of the pin. A roof, a picture and every part of a design
  * are stored in it, so a picture fetched again lands where the last one lay and the roof keeps its
- * place. Flat over a site: across 500 m the earth's curve moves a point by under a millimetre.
+ * place. Flat over a site: 500 m east and 500 m north of the pin, the Earth's curve moves a point by a
+ * few centimetres at most.
  */
 export interface GroundPoint {
   readonly east: number;
@@ -62,19 +64,12 @@ export function boxShared(a: GroundBox, b: GroundBox): GroundBox | null {
   return box.west < box.east && box.south < box.north ? box : null;
 }
 
-/** WGS 84's equator radius, the one Web Mercator tiles are cut by. */
-const EARTH_RADIUS_M = 6_378_137;
-const RADIANS = Math.PI / 180;
-
-/** Where a point on the globe lies on the ground of a site pinned at `origin`. */
+/** Where a point on the globe lies on the ground of a site pinned at `origin`, in true metres. */
 export function groundOf(origin: Coordinate, point: Coordinate): GroundPoint {
+  const metre = degreesPerMetre(origin.latitude);
   return {
-    east:
-      (point.longitude - origin.longitude) *
-      RADIANS *
-      EARTH_RADIUS_M *
-      Math.cos(origin.latitude * RADIANS),
-    north: (point.latitude - origin.latitude) * RADIANS * EARTH_RADIUS_M,
+    east: (point.longitude - origin.longitude) / metre.east,
+    north: (point.latitude - origin.latitude) / metre.north,
   };
 }
 
@@ -122,11 +117,10 @@ export const distanceKm = (origin: Coordinate, point: Coordinate): number =>
 
 /** The point on the globe a spot of the ground of a site pinned at `origin` stands on. */
 export function coordinateOf(origin: Coordinate, ground: GroundPoint): Coordinate {
+  const metre = degreesPerMetre(origin.latitude);
   return {
-    latitude: origin.latitude + ground.north / EARTH_RADIUS_M / RADIANS,
-    longitude:
-      origin.longitude +
-      ground.east / (EARTH_RADIUS_M * Math.cos(origin.latitude * RADIANS)) / RADIANS,
+    latitude: origin.latitude + ground.north * metre.north,
+    longitude: origin.longitude + ground.east * metre.east,
   };
 }
 

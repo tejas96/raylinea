@@ -14,7 +14,7 @@ import {
   steelFaultListed,
   steelMarksGrouped,
 } from '@raylinea/domain';
-import { rodsOverPanels, type SteelAnswer } from '@raylinea/domain/studio-kernel';
+import { rodsOverPanels, type SteelAnswer, walkKgAt } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import { useSameData } from './same-data';
 import { capLegsOf, cleatsOf } from './steel-engineer-made';
@@ -116,12 +116,16 @@ function weightOf(
   loads: ReadonlyMap<number, number>,
 ): EngineerScreen['weight'] {
   if (answer === null || answer.feet.length === 0) return null;
-  const walked = (bar: number | null) => (bar === null ? 0 : (loads.get(bar) ?? 0));
+  const mostKg = Math.max(...answer.feet.map((foot) => foot.blockKg));
   return {
-    footKg: Math.max(...answer.feet.map((foot) => foot.kg + walked(foot.bar))),
+    footKg: Math.max(...answer.feet.map((foot) => foot.kg + walkKgAt(loads, foot.bar))),
     feet: answer.feet.length,
     kgM2: Math.max(0, ...answer.tables.map((table) => table.kgM2)),
     panelKg: answer.tables.every((table) => table.panelKgKnown),
+    blocks:
+      mostKg === 0
+        ? null
+        : { kg: answer.tables.reduce((sum, table) => sum + table.blockKg, 0), mostKg },
   };
 }
 

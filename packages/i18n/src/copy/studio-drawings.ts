@@ -19,8 +19,11 @@ const DRAWINGS = {
   howToZoom: /*i18n*/ { id: 'Pinch or double tap to zoom' },
   layout: /*i18n*/ { id: 'Layout' },
   electrical: /*i18n*/ { id: 'Electrical' },
+  structure: /*i18n*/ { id: 'Structure' },
   /** Under that name, where the design has no wiring. */
   noWiring: /*i18n*/ { id: 'They come once the panels are wired.' },
+  /** Under the name of the structure, where the app has made the steel of no table. */
+  noSteel: /*i18n*/ { id: 'They come once the app makes the steel of a table.' },
   /** Under the electrical sheets. */
   noLa: /*i18n*/ { id: 'No LA in this design, so no LA drawing.' },
   nth: /*i18n*/ { id: '{nth, number} of {count, number}' },
@@ -40,10 +43,12 @@ export function studioDrawingsWords(t: Translator['t']) {
     previous: t(DRAWINGS.previous),
     howToZoom: t(DRAWINGS.howToZoom),
     nth: (nth: number, count: number) => t(DRAWINGS.nth, { nth, count }),
-    group: { layout: t(DRAWINGS.layout), electrical: t(DRAWINGS.electrical) } satisfies Readonly<
-      Record<DrawingGroup, TranslatedText>
-    >,
-    missing: { wiring: t(DRAWINGS.noWiring), la: t(DRAWINGS.noLa) },
+    group: {
+      layout: t(DRAWINGS.layout),
+      electrical: t(DRAWINGS.electrical),
+      structure: t(DRAWINGS.structure),
+    } satisfies Readonly<Record<DrawingGroup, TranslatedText>>,
+    missing: { wiring: t(DRAWINGS.noWiring), steel: t(DRAWINGS.noSteel), la: t(DRAWINGS.noLa) },
     /** The CAD file of all sheets, and the picture of one. */
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),

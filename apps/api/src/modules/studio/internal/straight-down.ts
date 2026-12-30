@@ -10,14 +10,7 @@ import {
 import { bandsOf } from './geotiff-read';
 import { pngOf } from './png-encode';
 import { siteShownOf } from './site-data-answer';
-import {
-  fresh,
-  type KeptHeightMap,
-  keptHeightMapSchema,
-  keptPinMapSchema,
-  keys,
-  snapped,
-} from './site-data-kept';
+import { fresh, type KeptHeightMap, keptPinMapSchema, keys, snapped } from './site-data-kept';
 import type { SiteDataStore } from './site-data-near';
 
 /**
@@ -110,11 +103,12 @@ const PIN_CALL_RADII = Array.from(
  * none where no map with a picture is kept — it is never asked for on its own.
  */
 export async function keptStraightDownAt(
-  store: Pick<SiteDataStore, 'read'>,
+  store: Pick<SiteDataStore, 'read' | 'mapAt'>,
   pin: Coordinate,
   now: number,
   roofs: readonly (readonly GroundPoint[])[],
 ): Promise<SkyPictureWire> {
+  const opening = { now };
   // The map the site data kept for the pin — the sharpest one, or one called where the roofs
   // are — then the pin's own snapped calls.
   const noted = await store.read(keys.pinMap(pin), keptPinMapSchema);
@@ -124,8 +118,8 @@ export async function keptStraightDownAt(
     ...PIN_CALL_RADII.map((radiusM) => keys.heightMap(at, radiusM, false)),
   ];
   for (const key of tried) {
-    const kept = await store.read(key, keptHeightMapSchema);
-    if (kept === null || !fresh(kept, now)) continue;
+    const kept = await store.mapAt(key, opening);
+    if (kept === null || 'none' in kept || !fresh(kept, now)) continue;
     const picture = await straightDownOf(kept, pin, roofs);
     if (picture !== null) return picture;
   }

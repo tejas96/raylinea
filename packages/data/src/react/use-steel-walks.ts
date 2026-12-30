@@ -10,11 +10,15 @@ import {
   type WalkId,
   type WalkLookSite,
   type WalkSite,
-  walkCountOf,
   walkEdgesOf,
   walkFaultsOf,
 } from '@raylinea/domain';
-import { roofsWorked, type SteelMade } from '@raylinea/domain/studio-kernel';
+import {
+  roofsWorked,
+  type SteelMade,
+  walkCountsOf,
+  walkLoadsOf,
+} from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useSameData, useSameFields } from './same-data';
@@ -31,7 +35,7 @@ import { type WalksLine, walksLineOf } from './steel-walks-line';
 import { WALKS_PAGE_START, type WalksPage, walksMovesOf } from './steel-walks-moves';
 import { pageStanding, type WalksMovesContext } from './steel-walks-page';
 import { walkNumberOf } from './steel-walks-shown';
-import { walkLoadsOf, walkLookSiteOf, walkSiteOf } from './steel-walks-site-of';
+import { walkLookSiteOf, walkSiteOf } from './steel-walks-site-of';
 import { drawnDraftOf, snapOf } from './steel-walks-snap';
 import type { WalkCounted, WalksDrawn, WalksScreen, WalksSheet } from './steel-walks-view';
 import { useWalksViews, walksToLook } from './use-steel-walks-views';
@@ -62,20 +66,10 @@ function useWalkChecks(
   facts: FormatPack['steel'],
 ) {
   const walks = document?.steel?.walks;
-  const counts = useMemo(() => {
-    const out = new Map<WalkId, WalkCount>();
-    if (site === null) return out;
-    const { build } = facts.walkway;
-    const each = {
-      build,
-      sections: facts.sections,
-      barM: facts.bar.m,
-      screwsEach: facts.sheetRail.screws,
-    };
-    for (const walk of walks ?? [])
-      out.set(walk.id, walkCountOf(walk, { ...each, legs: site.legs, guards: site.guards }));
-    return out;
-  }, [site, walks, facts]);
+  const counts = useMemo(
+    () => (site === null ? NO_COUNTS : walkCountsOf(walks ?? [], site, facts)),
+    [site, walks, facts],
+  );
   const faults = useMemo(() => {
     if (site === null) return [];
     const { rule, build } = facts.walkway;
@@ -290,5 +284,6 @@ export function useSteelWalks(input: WalksInput): {
 }
 
 const NO_WALKS: readonly SteelWalk[] = [];
+const NO_COUNTS: ReadonlyMap<WalkId, WalkCount> = new Map();
 const NO_LOADS: ReadonlyMap<number, number> = new Map();
 const NO_OFFERS: WalksMovesContext['offered'] = [];

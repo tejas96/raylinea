@@ -1,3 +1,4 @@
+import { blockKgUnder } from './steel-feet-blocks';
 import {
   type Line,
   type Place,
@@ -24,8 +25,10 @@ import {
  * whose leg at one end a hand's beam carries sends that end's share to the legs at the beam's ends.
  * A table lying on its roof stands on its roof's own feet — hooks, roof feet, hangers, flashed feet,
  * seam clamps, brackets — or, with none, on its short rails: they make the lines the same way, along
- * the rails they hold. The feet of a table add up to its panels and its steel. Words on the screen say
- * "no wind counted": this is a weight, never a check.
+ * the rails they hold. The feet of a table add up to its panels and its steel, and to those of the rows
+ * that stand on its posts (a pergola's); the block under a foot is a number of its own beside them, since
+ * it rests on the roof and not on the foot. Words on the screen say "no wind counted": this is a weight,
+ * never a check.
  */
 
 export type { SteelFootAt } from './steel-feet-stand';
@@ -33,16 +36,22 @@ export type { SteelFootAt } from './steel-feet-stand';
 export type SteelFootLoad = SteelFootAt & {
   readonly row: number;
   readonly kg: number;
+  /** Its block or its cap, a joined one shared by the legs on it; 0 with none under it. */
+  readonly blockKg: number;
 };
 
+/** The kilos of a table that stands on feet, its own or another row's; one on none has no load here. */
 export interface SteelTableLoad {
+  /** Its place in the maker's rows: the loads are fewer than the rows where a table stands on nothing. */
   readonly row: number;
   readonly panelsKg: number;
   /** Every bar and small part of the table, each at its own kilos. */
   readonly steelKg: number;
-  /** What the feet carry together: the panels and the steel. */
-  readonly feetKg: number;
-  /** The whole load on each square metre the table covers, seen from above. */
+  /** The blocks and the caps under its feet. */
+  readonly blockKg: number;
+  /** What its panels cover, seen from above. */
+  readonly planM2: number;
+  /** Its panels and its steel on each square metre of that. */
   readonly kgM2: number;
   /** A panel with no weight in its datasheet: its kilos are left out, and the screen says so. */
   readonly panelKgKnown: boolean;
@@ -211,26 +220,35 @@ const planOf = (ask: SteelRowAsk) =>
     return sum + area * flatShare;
   }, 0);
 
-/** The weight on each foot of one table; `null` for a table that stands on no foot. */
-function tableFeet(made: SteelMade, ask: SteelRowAsk, row: SteelRowMade) {
-  const ways = waysOf(ask);
-  const stand = ways === null ? null : standOf(made, ask, row, ways);
+/** A row made, with what it was asked as. */
+interface RowAsked {
+  readonly row: SteelRowMade;
+  readonly ask: SteelRowAsk;
+}
+
+/**
+ * The weight on each foot of one table, its blocks apart, with the rows that stand on its posts;
+ * `null` for a table that stands on no foot.
+ */
+function tableFeet(made: SteelMade, own: RowAsked, guests: readonly RowAsked[]) {
+  const ways = waysOf(own.ask);
+  const stand = ways === null ? null : standOf(made, own.ask, own.row, ways);
   if (stand === null) return null;
   const { place, lines, feet } = stand;
   const load = loadOf(lines);
-  const panels = panelLoads(ask, place, load);
-  const steelKg = steelLoads(made, row, { place, lines }, load);
+  const tables = [own, ...guests].map(({ row, ask }) => {
+    const panels = panelLoads(ask, place, load);
+    const steelKg = steelLoads(made, row, { place, lines }, load);
+    const planM2 = planOf(ask);
+    return {
+      ...{ row: row.index, panelsKg: panels.kg, steelKg, planM2 },
+      kgM2: (panels.kg + steelKg) / Math.max(planM2, 1e-6),
+      panelKgKnown: panels.known,
+    };
+  });
   handedOn(lines);
-  const feetKg = feet.reduce((sum, one) => sum + one.leg.kg, 0);
-  const table: SteelTableLoad = {
-    row: row.index,
-    panelsKg: panels.kg,
-    steelKg,
-    feetKg,
-    kgM2: feetKg / Math.max(planOf(ask), 1e-6),
-    panelKgKnown: panels.known,
-  };
-  return { feet: feet.map((one) => ({ ...one.at, kg: one.leg.kg })), table };
+  const { index } = own.row;
+  return { tables, feet: feet.map((one) => ({ ...one.at, kg: one.leg.kg, row: index })) };
 }
 
 /** The weight on each foot of each table, and each table's sum both ways. */
@@ -238,14 +256,31 @@ export function steelFeetOf(
   made: SteelMade,
   asks: readonly SteelRowAsk[],
 ): { readonly feet: readonly SteelFootLoad[]; readonly tables: readonly SteelTableLoad[] } {
-  const feet: SteelFootLoad[] = [];
-  const tables: SteelTableLoad[] = [];
-  for (const row of made.rows) {
+  const asked = made.rows.flatMap((row): readonly RowAsked[] => {
     const ask = askFor(asks, row);
-    const got = ask === undefined ? null : tableFeet(made, ask, row);
-    if (got === null) continue;
-    for (const foot of got.feet) feet.push({ ...foot, row: row.index });
-    tables.push(got.table);
-  }
-  return { feet, tables };
+    return ask ? [{ row, ask }] : [];
+  });
+  const guests = asked.filter(({ row }) => row.postsOf !== undefined);
+  const stood = asked.flatMap((own) => {
+    if (own.row.postsOf !== undefined) return [];
+    const { rows } = own.row;
+    const on = guests.filter(({ row: { postsOf = '' } }) => rows.includes(postsOf));
+    return tableFeet(made, own, on) ?? [];
+  });
+  // A joined block lies under legs of more than one table: its kilos are shared once every table stands.
+  const legs = stood.flatMap(({ feet }) => feet.flatMap(({ bar }) => bar ?? []));
+  const under = blockKgUnder(made, legs);
+  const blockKgAt = ({ bar }: SteelFootAt) => (bar === null ? 0 : (under.get(bar) ?? 0));
+  const feet = stood.flatMap((one) =>
+    one.feet.map((foot) => ({ ...foot, blockKg: blockKgAt(foot) })),
+  );
+  const blocks = new Map<number, number>();
+  for (const { row, blockKg } of feet) blocks.set(row, (blocks.get(row) ?? 0) + blockKg);
+  return {
+    feet,
+    tables: stood
+      .flatMap(({ tables }) => tables)
+      .map((table) => ({ ...table, blockKg: blocks.get(table.row) ?? 0 }))
+      .sort((a, b) => a.row - b.row),
+  };
 }

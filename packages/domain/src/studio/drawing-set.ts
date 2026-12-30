@@ -10,13 +10,16 @@ import { drawingFrame } from './drawing-frame';
 import { tableGapsOf } from './drawing-gaps';
 import { layoutDrawing } from './drawing-layout';
 import { lightningDrawing } from './drawing-lightning';
-import { lineDrawing } from './drawing-line';
+import { lineDrawing, needsTransformer } from './drawing-line';
+import { loadsDrawing } from './drawing-loads';
+import type { SteelAsked } from './drawing-loads-seen';
 import type { DrawingCode, DrawingPage, DrawingSheet, DrawnSheet } from './drawing-marks';
 import { marksOf } from './drawing-pen';
 import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
 import { readOn } from './drawing-read';
 import { scheduleDrawing } from './drawing-schedule';
+import { settingDrawing } from './drawing-setting';
 import { signsDrawing } from './drawing-signs';
 import { siteDrawing } from './drawing-site';
 import { stringsDrawing } from './drawing-strings';
@@ -39,6 +42,10 @@ export interface DrawingAsk extends Omit<CoverAsk, 'scene' | 'tables'> {
   /** How wide the market's way to the stairs is, in metres; `null`: it asks none. */
   readonly wayInM: number | null;
   readonly signs: MarketSigns;
+  /** `null`: the steel is not made. */
+  readonly steel: SteelAsked | null;
+  /** The concrete of a block, by its grade. */
+  readonly concrete: string;
 }
 
 /** The sheets as the list of the cover has them: each drawing once, with how many sheets it is on. */
@@ -56,7 +63,7 @@ function electricOf(wired: WiredAsk) {
 
 /** The sheets of a design in their order, with no frame yet. */
 export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly DrawingPage[] {
-  const { facts, latitude, wired, panels, wayInM, mount, standards, signs, yearKwh } = ask;
+  const { facts, latitude, wired, panels, wayInM, mount, standards, signs, yearKwh, steel } = ask;
   const document = documentRead(ask.document, facts);
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
   const tables = tablesPlaced(document, scene);
@@ -78,6 +85,15 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
       },
       words,
     ),
+    ...(mount === 'ground'
+      ? settingDrawing(
+          {
+            ...{ ...plan, upDeg, steel, pin: ask.site.pin },
+            transformer: electric !== null && needsTransformer(electric),
+          },
+          words,
+        )
+      : []),
     ...(electric === null
       ? []
       : [
@@ -92,6 +108,7 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
             ? signsDrawing({ ...electric, plan, upDeg, mount, standards, signs }, words)
             : []),
         ]),
+    ...(steel === null ? [] : loadsDrawing({ ...ask, ...plan, steel, upDeg }, words)),
   ];
   const cover = coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
   const sheets = [cover, ...drawings];

@@ -78,10 +78,24 @@ function systemFacts(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
   ];
 }
 
+/** The wind, the land and the earthquakes of the place, by the market's codes. */
+export function placeRows(
+  { place }: Pick<CoverAsk, 'place'>,
+  words: DrawingWords,
+): readonly Fact[] {
+  const { cover, unknown } = words;
+  const { facts } = cover;
+  return [
+    [facts.wind, toldOr(place.wind, words, ({ low, high }) => cover.wind(low, high))],
+    [facts.land, place.land ?? unknown],
+    [facts.quake, toldOr(place.quake, words, (zones) => zones.join(', '))],
+  ];
+}
+
 /** What the engineer needs of the place says when it is not known; the rest is then left out. */
 function siteRows(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
   const { document, site, place, scene } = ask;
-  const { cover, unknown, kw } = words;
+  const { cover, kw } = words;
   const { facts } = cover;
   const tops = document.roofs.map((roof, i) =>
     roofKindOf(roof) === 'hole' ? 0 : (roofHeights(scene, i)?.topM ?? 0),
@@ -94,9 +108,7 @@ function siteRows(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
     ...known(facts.pin, site.pin && cover.pin(site.pin.latitude, site.pin.longitude)),
     ...known(facts.discom, site.utilityOperator),
     ...known(facts.load, site.sanctionedLoadKw === null ? null : kw(site.sanctionedLoadKw)),
-    [facts.wind, toldOr(place.wind, words, ({ low, high }) => cover.wind(low, high))],
-    [facts.land, place.land ?? unknown],
-    [facts.quake, toldOr(place.quake, words, (zones) => zones.join(', '))],
+    ...placeRows(ask, words),
     // Near the sea the list of the codes says it; where nobody knows, that list may lack one.
     ...(typeof place.bySea === 'boolean'
       ? []

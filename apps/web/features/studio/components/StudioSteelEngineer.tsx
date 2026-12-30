@@ -62,6 +62,7 @@ export function EngineerWeight({
   const format = useFormat();
   const said = words.steel.follow.engineer;
   const { weight } = engineer;
+  const kilos = (kg: number) => format.withUnit(Math.round(kg), 'kg');
   if (weight === null) {
     return engineer.made ? null : (
       <EngineerGroup head={said.group.weight}>
@@ -73,17 +74,25 @@ export function EngineerWeight({
     <EngineerGroup head={said.group.weight}>
       <EngineerLine
         glyph="scales"
-        fact={said.foot(format.withUnit(Math.round(weight.footKg), 'kg'))}
+        fact={said.foot(kilos(weight.footKg))}
         from={said.footFrom(weight.feet)}
         onLook={lookOf(engineer)}
       />
       <EngineerLine
         glyph="scales"
-        fact={said.load(format.withUnit(Math.round(weight.kgM2), 'kg'))}
+        fact={said.load(kilos(weight.kgM2))}
         from={said.loadFrom}
         more={weight.panelKg ? null : said.panelKg}
         onLook={lookOf(engineer)}
       />
+      {weight.blocks === null ? null : (
+        <EngineerLine
+          glyph="scales"
+          fact={said.blocks(kilos(weight.blocks.kg), kilos(weight.blocks.mostKg))}
+          from={said.blocksFrom}
+          onLook={lookOf(engineer)}
+        />
+      )}
     </EngineerGroup>
   );
 }
