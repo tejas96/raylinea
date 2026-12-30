@@ -36,6 +36,9 @@ import { NasaPowerWeather } from './internal/weather-source.nasa-power';
 import { NoaaWeather } from './internal/weather-source.noaa';
 import { NoaaFarWeather } from './internal/weather-source.noaa-far';
 import { UsgsWeather } from './internal/weather-source.usgs';
+import { StudioBasisPaperController } from './studio.basis-paper.controller';
+import { StudioBasisPaperRepository } from './studio.basis-paper.repository';
+import { StudioBasisPaperService } from './studio.basis-paper.service';
 import { StudioBomController } from './studio.bom.controller';
 import { StudioBomCostService } from './studio.bom-cost.service';
 import { StudioBomItemsRepository } from './studio.bom-items.repository';
@@ -132,11 +135,10 @@ const skyPictureSourceProvider: Provider = {
 };
 
 /**
- * Where the studio's ground plan comes from (the owner's plan of 11 Dec 2026). Under
- * TEST the memory source stands in. Elsewhere it is Google, which needs both keys: the server key
- * makes the tile session, and the browser key — locked to our sites in Google's console — goes
- * into every address the browser loads. Without either it is absent and the studio falls back to
- * the sky picture route.
+ * Where the studio's ground plan comes from. Under TEST the memory source stands in. Elsewhere it
+ * is Google, which needs both keys: the server key makes the tile session, and the browser key —
+ * locked to our sites in Google's console — goes into every address the browser loads. Without
+ * either it is absent and the studio falls back to the sky picture route.
  */
 const skyGroundSourceProvider: Provider = {
   provide: SKY_GROUND_SOURCE,
@@ -228,6 +230,7 @@ const buildingOutlineProvider: Provider = {
     StudioDesignSignController,
     StudioDrawingsPaperController,
     StudioEnergyPaperController,
+    StudioBasisPaperController,
     StudioRoofPaperController,
     StudioPaperSetController,
     StudioEnergyStartController,
@@ -263,6 +266,8 @@ const buildingOutlineProvider: Provider = {
     StudioSignPapersService,
     StudioEnergyPaperRepository,
     StudioEnergyPaperService,
+    StudioBasisPaperRepository,
+    StudioBasisPaperService,
     StudioRoofPaperRepository,
     StudioRoofPaperService,
     StudioSignedFileService,

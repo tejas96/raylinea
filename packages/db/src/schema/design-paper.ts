@@ -18,7 +18,8 @@ import { tenant } from './tenant';
 
 /**
  * A paper's envelope: the whole is parsed by the studio's contracts (`bomPaperContentSchema`,
- * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `roofPaperContentSchema`, `paperSetContentSchema`), never here.
+ * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `basisPaperContentSchema`, `roofPaperContentSchema`,
+ * `paperSetContentSchema`), never here.
  */
 export interface DesignPaperEnvelope {
   /** Which paper it is; a BOM says none. */

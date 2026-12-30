@@ -3,7 +3,7 @@ import type { EnergySet } from './hand-energy';
 import type { BareYear } from './panel-energy';
 import { kwhPartStep, kwhShown } from './panel-size';
 import { sharedOut } from './panels-year';
-import type { YearLoss, YearLosses } from './year-loss';
+import { leftOf, type YearLoss, type YearLosses } from './year-loss';
 import { isEnergySet } from './year-losses';
 
 /**
@@ -99,10 +99,7 @@ export function energyShownOf({ losses, bare, kw, kwh }: EnergyAsk): EnergyShown
     loadPercent: (PERCENT * left) / (kw * HOURS),
     sun: parts && {
       kwhM2: Math.round(losses.startKwh / kw),
-      performancePercent: losses.lines.reduce(
-        (rest, { percent }) => rest * (1 - percent / PERCENT),
-        PERCENT,
-      ),
+      performancePercent: PERCENT * leftOf(losses.lines),
       ninetyKwh:
         parts.spreadKwh === null
           ? null

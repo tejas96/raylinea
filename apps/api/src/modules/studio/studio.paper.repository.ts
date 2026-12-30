@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import {
+  type BasisPaperContent,
   type BomPaperContent,
+  basisPaperContentSchema,
   bomPaperContentSchema,
   type DrawingsPaperContent,
   drawingsPaperContentSchema,
@@ -27,6 +29,7 @@ interface PaperContents {
   readonly bom: BomPaperContent;
   readonly energy: EnergyPaperContent;
   readonly drawings: DrawingsPaperContent;
+  readonly basis: BasisPaperContent;
   readonly roof: RoofPaperContent;
   /** Other papers of the same design, by their ids. */
   readonly set: PaperSetContent;
@@ -111,6 +114,8 @@ function readOf(content: DesignPaperEnvelope) {
       return { kind: 'bom', content: bomPaperContentSchema.parse(content) } as const;
     case 'drawings':
       return { kind: 'drawings', content: drawingsPaperContentSchema.parse(content) } as const;
+    case 'basis':
+      return { kind: 'basis', content: basisPaperContentSchema.parse(content) } as const;
     case 'roof':
       return { kind: 'roof', content: roofPaperContentSchema.parse(content) } as const;
     case 'set':

@@ -4,6 +4,7 @@ import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import type { ReactNode } from 'react';
 import { usePaperHands } from '../hooks/use-paper-hands';
+import { BasisPaperSheets } from '../paper/BasisPaperSheets';
 import { BomPaperSheets } from '../paper/BomPaperSheets';
 import { DrawingsPaperSheets } from '../paper/DrawingsPaperSheets';
 import { EnergyPaperSheets } from '../paper/EnergyPaperSheets';
@@ -43,6 +44,8 @@ function sheetsOf(one: PaperInSet, onDrawn: () => void): ReactNode {
       return <BomPaperSheets paper={one.paper} onDrawn={onDrawn} />;
     case 'energy':
       return <EnergyPaperSheets paper={one.paper} onDrawn={onDrawn} />;
+    case 'basis':
+      return <BasisPaperSheets paper={one.paper} onDrawn={onDrawn} />;
     case 'roof':
       return <RoofPaperSheets paper={one.paper} onDrawn={onDrawn} />;
   }

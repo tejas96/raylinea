@@ -90,14 +90,25 @@ export const pickOf = (list: CableList, mm2: number): CablePick => ({
   sideBySide: 1,
 });
 
+/** What a cable carries in this heat, those that lie side by side together; `null`: the market does not list its size. */
+export function carriedA(
+  table: CableList,
+  { mm2, sideBySide }: CablePick,
+  heatC: number,
+): number | null {
+  const size = sizeOf(table, mm2);
+  return size === undefined
+    ? null
+    : size.amps * besideShare(table, sideBySide) * sideBySide * heatShare(table, heatC);
+}
+
 /** Whether a cable carries its work; one of a size the market does not list never does. */
 export function carriesIt(
   table: CableList,
-  { mm2, sideBySide }: CablePick,
-  work: CableWork,
+  pick: CablePick,
+  { heatC, carryA }: Pick<CableWork, 'heatC' | 'carryA'>,
 ): boolean {
-  const amps = (sizeOf(table, mm2)?.amps ?? 0) * besideShare(table, sideBySide);
-  return amps * sideBySide * heatShare(table, work.heatC) + HAIR >= work.carryA;
+  return (carriedA(table, pick, heatC) ?? 0) + HAIR >= carryA;
 }
 
 /** What a cable loses of its power, in percent. */

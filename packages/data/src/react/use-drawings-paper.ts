@@ -14,7 +14,7 @@ import { DesignMovedOnError } from '../studio/bom-paper-repository';
 import { fileOnceMade, stillAsked } from './bom-paper-waits';
 import type { PaperTaker } from './bom-papers-view';
 import { useRepositories } from './context';
-import { type CountedOnNow, designCountedNow } from './design-counted-now';
+import { designCountedNow, type PaperToldNow, toldBeside } from './design-counted-now';
 import {
   type DrawingsPaperMade,
   drawingsPaperOf,
@@ -63,8 +63,7 @@ export function useDrawingsPaper(input: {
   readonly designId: string;
   /** The window they are asked in stands open. */
   readonly open: boolean;
-  /** With it, the red faults of Wiring, without its warnings; `null`: nobody has counted them. */
-  readonly now: CountedOnNow & { readonly wiringFaults: () => number | null };
+  readonly now: PaperToldNow;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly queue: Pick<StudioSaveQueue, 'savedVersion'>;
   /** The design is read again: it was saved elsewhere. */
@@ -97,15 +96,12 @@ export function useDrawingsPaper(input: {
   ): Promise<DrawingsPaperMade> => {
     const counted = await designCountedNow({ now, queue, latest });
     stillAsked(signal);
-    // What it counts has no year for two reasons, and a cover says which.
-    const yearUnknown = now.year().kind === 'unknown' || undefined;
-    const wiringFaults = now.wiringFaults() ?? undefined;
     const drawn = latest.current?.present ?? null;
     const made = await drawingsPaperOf(
       { drawingsPaper, file, designId, onTheirWay },
       {
         asked: {
-          ...{ ...counted, yearUnknown, wiringFaults, reader, drawings: [...drawings] },
+          ...{ ...counted, ...toldBeside(now), reader, drawings: [...drawings] },
           connection: connection ?? undefined,
         },
         panelled: (drawn?.panels?.rows.length ?? 0) > 0,

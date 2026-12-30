@@ -2,6 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { bomReaderFor, type ConnectionNumbers, type DrawingReader } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
+import { basisPaperWords } from './basis-paper';
 import { bomPaperWords } from './bom-paper';
 import { paperSetWords } from './paper-set';
 import { siteConnectionWords } from './site-details';
@@ -58,6 +59,7 @@ export function studioPaperSetWords(t: T) {
     /** The BOM by the name that stands on this reader's paper. */
     bomFor: (reader: DrawingReader) =>
       bomPaperWords(t).title({ reader: bomReaderFor(reader), money: null }),
+    basis: basisPaperWords(t).title,
     count: (count: number) => t(SET.count, { count }),
     more: (count: number) => t(SET.more, { count }),
     none: t(SET.none),

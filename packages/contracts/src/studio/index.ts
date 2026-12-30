@@ -1,4 +1,5 @@
 /** What the studio says to the rest: its shapes on the wire and between its own parts. */
+export * from './basis-paper';
 export * from './bom-paper';
 export * from './bom-rates';
 export * from './design';

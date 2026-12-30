@@ -134,6 +134,8 @@ export type WiringCheck =
       readonly picks: readonly CablePick[];
       /** One of them carries less than its breaker lets through: a size that a person picked. */
       readonly thin: boolean;
+      /** What the rule allows on a whole way, where the way of one of them loses more; `null`: none does. */
+      readonly overPercent: number | null;
       readonly breakerA: number | null;
       readonly lossPercent: number;
     }

@@ -15,7 +15,7 @@ export const DRAWING_READERS = ['customer', 'discom', 'crew', 'engineer', 'all']
 export type DrawingReader = (typeof DRAWING_READERS)[number];
 
 /** The papers of a set beside its drawings, in the order that they stand behind them. */
-export const PAPERS_BESIDE = ['bom', 'energy', 'roof'] as const;
+export const PAPERS_BESIDE = ['bom', 'energy', 'basis', 'roof'] as const;
 export type PaperBeside = (typeof PAPERS_BESIDE)[number];
 
 interface ReaderSet {
@@ -47,7 +47,7 @@ const SETS: Readonly<Record<DrawingReader, ReaderSet>> = {
     ],
     ...{ beside: ['bom'], waits: false, bom: 'crew' },
   },
-  engineer: { drawings: DRAWING_CODES, beside: ['roof'], waits: false, bom: 'office' },
+  engineer: { drawings: DRAWING_CODES, beside: ['basis', 'roof'], waits: false, bom: 'office' },
   all: { drawings: DRAWING_CODES, beside: PAPERS_BESIDE, waits: false, bom: 'office' },
 };
 

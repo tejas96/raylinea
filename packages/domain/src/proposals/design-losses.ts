@@ -1,32 +1,9 @@
-import type { Stored } from '../studio/roof-parts';
-import type { YearLossName } from '../studio/year-loss';
+import type { DesignLoss, LossList, YearLossName } from '../studio/year-loss';
 
 /**
  * Where the sun's energy goes, from what a design's year starts at to what it gives: as the design was counted,
  * as a document holds it, and in the fewer lines a customer reads.
  */
-
-export interface DesignLoss {
-  readonly name: Stored<YearLossName>;
-  /** Below 0 where a cold place adds to the year. */
-  readonly kwh: number;
-  /** Of what was left before it. */
-  readonly percent: number;
-}
-
-interface LossList {
-  /** Less each line, it is the year. */
-  readonly startKwh: number;
-  /** The years of weather behind it; `null` where the source does not say them. */
-  readonly years: { readonly from: number; readonly to: number } | null;
-  /** In the order they are taken off. */
-  readonly lines: readonly DesignLoss[];
-}
-
-export interface DesignLosses extends LossList {
-  /** It starts at the sun on the panels; else at what they give with no losses, where the source says only that. */
-  readonly fromSun: boolean;
-}
 
 /** As a document holds them. */
 export interface PrintedLosses extends LossList {

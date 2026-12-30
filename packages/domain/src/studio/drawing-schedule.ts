@@ -3,6 +3,7 @@ import type { BomGroupName, BomPartName } from './bom';
 import { bomOf } from './bom-count';
 import type { StudioDocument } from './document';
 import { cableGrid } from './drawing-cable-list';
+import { cutStringsOf } from './drawing-cables';
 import type { CableMarked } from './drawing-electric';
 import type { CableWords, NeededCable } from './drawing-electric-words';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
@@ -137,12 +138,9 @@ function rulesBlock({ wired, standards }: ScheduleAsk, { rules }: CableWords): B
 }
 
 /** What stands in none of the metres. */
-function lostSaid({ read, cables }: WiredAsk, words: CableWords): readonly string[] {
-  const cut = new Set(
-    cables.strings.flatMap(({ string, jumpsLost }) => (jumpsLost > 0 ? [string] : [])),
-  );
-  const nths = read.strings.flatMap(({ string, nth }) => (cut.has(string.id) ? [nth] : []));
-  const { lost } = cables.earth;
+function lostSaid(wired: WiredAsk, words: CableWords): readonly string[] {
+  const nths = cutStringsOf(wired);
+  const { lost } = wired.cables.earth;
   return [
     ...(nths.length === 0 ? [] : [words.short(numbersSaid(nths))]),
     ...(lost.length === 0 ? [] : [words.noEarth(lost.length)]),

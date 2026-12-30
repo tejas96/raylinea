@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawingWords } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { drawingBasisWords } from './drawing-basis-words';
 import { drawingBoxNames } from './drawing-box-names';
 import { drawingCoverWords } from './drawing-cover-words';
 import { drawingElectricWords } from './drawing-electric-words';
@@ -186,7 +187,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     degrees,
     layout: drawingLayoutWords(t, say),
     ...{ place, electric: drawingElectricWords(t, say, place.company) },
-    cover: drawingCoverWords(t, say),
+    ...{ cover: drawingCoverWords(t, say), basis: drawingBasisWords(t, say) },
     views: drawingViewsWords(t),
     steel: drawingSteelWords(t, say),
   };

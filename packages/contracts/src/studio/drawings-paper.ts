@@ -19,6 +19,7 @@ import { designParamsSchema } from './design';
 import { designLookedAt } from './design-version';
 import { drawingPageSchema, drawnSheetSchema } from './drawing-sheets';
 import {
+  designToldShape,
   paperFileAnswers,
   paperHeadShape,
   paperIssueSchema,
@@ -26,6 +27,7 @@ import {
   paperParamsSchema,
   paperPrintAsk,
   paperSignsSchema,
+  wiringFaultsSchema,
 } from './paper';
 import { designPictureFileRefusedEnvelope } from './picture';
 
@@ -41,19 +43,12 @@ const c = initContract();
 export const signedSheetsSchema = z.object({ sheets: z.array(drawingPageSchema) });
 export type SignedSheets = z.infer<typeof signedSheetsSchema>;
 
-const wiringFaultsSchema = z.number().int().nonnegative();
 const connectionNumberSchema = z.string().trim().min(1).max(CONNECTION_NUMBER_MAX).nullable();
 
 export const drawingsPaperWriteSchema = z
   .object({
     ...designLookedAt,
-    /** No source knows what the place makes in a year. Absent: a year that `counted` does not say could not be read. */
-    yearUnknown: z.literal(true).optional(),
-    /**
-     * The red faults of the Wiring step; its warnings are not in it. Absent: the design has no wiring, the device could
-     * not work it out, or the app is older than this.
-     */
-    wiringFaults: wiringFaultsSchema.optional(),
+    ...designToldShape,
     /** Who it is for: the set has the sheets of that reader, or those in `drawings`. Absent: every sheet. */
     reader: z.enum(DRAWING_READERS).optional(),
     /** The drawings that a person picked for that reader, by their numbers. Absent: those that this reader gets. */

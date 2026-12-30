@@ -71,6 +71,8 @@ function offeredOf({
     }),
     ...(isThere(set.bom) ? [['bom', { kind: 'bom' }] as const] : []),
     ...(isThere(set.energy) ? [['energy', { kind: 'energy' }] as const] : []),
+    // It says of each value that is not known that it is not: a design always has one.
+    ['basis', { kind: 'basis' }],
     ...(houses ?? []).flatMap((house) => {
       const paper = standsFor(house);
       return paper === null ? [] : [[`roof ${house.roof}`, { kind: 'roof', paper }] as const];
@@ -154,7 +156,7 @@ export function paperAskOf(
   return {
     reader,
     drawings: DRAWING_CODES.filter((code) => has.has(code)),
-    ...{ bom: has.has('bom'), energy: has.has('energy') },
+    ...{ bom: has.has('bom'), energy: has.has('energy'), basis: has.has('basis') },
     roofs: ticked.flatMap(({ offered }) => (offered.kind === 'roof' ? [offered.paper] : [])),
     withRates: withRates && has.has('bom'),
     connection:
@@ -163,10 +165,6 @@ export function paperAskOf(
         : null,
   };
 }
-
-/** How many papers a press asks for. */
-export const papersAsked = ({ drawings, bom, energy, roofs }: Omit<PaperSetAsk, 'use'>): number =>
-  drawings.length + roofs.length + Number(bom) + Number(energy);
 
 /** The same papers, whatever is done with them. */
 export const isSamePapers = (one: PaperSetAsk, other: PaperSetAsk): boolean =>

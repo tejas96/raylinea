@@ -13,6 +13,7 @@ function fits(paper: StoredPaper, reader: DrawingReader): boolean {
         paper.content.reader === bomReaderFor(reader) && (!paper.withRates || mayHaveRates(reader))
       );
     case 'energy':
+    case 'basis':
     case 'roof':
       return true;
   }

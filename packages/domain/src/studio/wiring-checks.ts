@@ -10,9 +10,8 @@ import { cableNameOf } from './wiring-ids';
 import { feedsNothing, smallFirst, unitsUnder } from './wiring-lines';
 import { fuseFrom, type WiringWorked } from './wiring-protect';
 import type { BatteryWork } from './wiring-protect-battery';
-import { inputAmpsOf } from './wiring-reads';
+import { inputAmpsOf, stringLimitsOf } from './wiring-reads';
 import { panelsOfRuns } from './wiring-runs';
-import { stringVoltsOf } from './wiring-string-reads';
 import { cablesOverWalks } from './wiring-walks';
 
 /**
@@ -60,15 +59,7 @@ const supplyChecks = ({ supply, wiring }: ChecksAsk): readonly WiringCheck[] =>
 /** The volts of the string that stands nearest the inverter's limit. */
 function voltsCheck({ read }: ChecksAsk): WiringCheck | null {
   const [top] = read.strings
-    .flatMap((each) => {
-      const volts = stringVoltsOf(each);
-      const spec = each.box === null ? null : (read.boxes[each.box - 1]?.spec ?? null);
-      if (volts === null || spec?.mppt == null || spec.maxDcV == null) return [];
-      const toV = Math.min(spec.maxDcV, each.span?.stopV ?? spec.maxDcV);
-      return [
-        { nth: each.nth, volts, fromV: spec.mppt.minV, toV, worksV: each.span?.worksV ?? toV },
-      ];
-    })
+    .flatMap((each) => stringLimitsOf(read, each) ?? [])
     .sort((a, b) => b.volts.coldV / b.toV - a.volts.coldV / a.toV);
   if (top === undefined) return null;
   const { nth, volts, fromV, toV, worksV } = top;

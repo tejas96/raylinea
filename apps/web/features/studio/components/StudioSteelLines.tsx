@@ -6,12 +6,11 @@ import type {
   SteelRoofMoves,
 } from '@raylinea/data/react';
 import { type CardFrame, FALL_THROUGH_CLEAR_M, type MeasurementSystem } from '@raylinea/domain';
-import type { StudioCanvasWords } from '@raylinea/i18n';
+import { frameKindNamed, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
 import { SteelFrameArt } from './StudioSteelArt';
 import { Working } from './StudioSteelTile';
-import { frameKindNamed } from './steel-frame-name';
 import { holdsWord } from './steel-holds-word';
 
 /**

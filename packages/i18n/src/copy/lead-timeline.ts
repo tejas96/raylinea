@@ -22,6 +22,7 @@ import {
   LOST_REASON_WORD,
   QUALIFY_QUESTION_LABEL,
 } from './crm-vocabulary';
+import { capitalised } from './in-line';
 import { leadTaskTitle, qualifyCardWords } from './lead-detail-parts';
 import { leadSourceWord } from './lead-marks';
 import { siteFieldNameOf, siteFieldValue } from './lead-site';
@@ -112,7 +113,7 @@ export interface LeadTimelineEntryWords {
 
 function asSent(code: string): TranslatedText {
   const words = code.replace(/_/g, ' ');
-  return shownAsSent(words.charAt(0).toUpperCase() + words.slice(1));
+  return shownAsSent(capitalised(words));
 }
 
 /** A stored value of a field, in words: a vocabulary key worded, an amount in the currency. */

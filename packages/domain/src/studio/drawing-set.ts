@@ -1,6 +1,5 @@
 import type { MarketSigns } from '../format/drawing-facts';
 import type { PanelMarketFacts } from '../format/panel-facts';
-import { documentRead } from './design-drawn';
 import { cablesMarked } from './drawing-cables';
 import { clientDrawing } from './drawing-client';
 import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
@@ -23,8 +22,8 @@ import {
   VIEWS_SHEET,
 } from './drawing-marks';
 import { marksOf } from './drawing-pen';
-import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
+import { planOf } from './drawing-planned';
 import { readOn } from './drawing-read';
 import type { ConnectionNumbers } from './drawing-readers';
 import { scheduleDrawing } from './drawing-schedule';
@@ -36,8 +35,6 @@ import { stringsDrawing } from './drawing-strings';
 import { COVER_VIEW, houseViewsOf, viewsDrawing } from './drawing-views';
 import type { DrawingHeadSaid, DrawingWords } from './drawing-words';
 import { wayOf } from './panel-cross-ways';
-import { roofSceneOf } from './roof-scene-build';
-import { roofsWorked } from './roof-worked';
 import { DRAWING_CODES, type DrawingCode } from './vocabulary';
 import { feedsNothing } from './wiring-lines';
 import { phasedParts, type WiredAsk, wiringPartsOf } from './wiring-parts';
@@ -174,17 +171,6 @@ function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
     'S-06':
       steel === null ? NO_SHEETS : () => loadsDrawing({ ...ask, ...plan, steel, upDeg }, words),
   };
-}
-
-/** The design as its drawings read it: all of it on one picture, in 3D, with its tables. */
-function planOf({
-  document: saved,
-  facts,
-  latitude,
-}: Pick<DrawingAsk, 'document' | 'facts' | 'latitude'>): PlanAsk {
-  const document = documentRead(saved, facts);
-  const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
-  return { document, facts, scene, tables: tablesPlaced(document, scene) };
 }
 
 /**

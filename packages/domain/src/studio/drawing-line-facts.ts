@@ -29,7 +29,8 @@ const DIGITS = 1;
 const said = <Value>(value: Value | null | undefined, say: (value: Value) => string) =>
   value == null ? null : say(value);
 
-const valuesOf = ({ spec }: Kind, words: LineFactWords) => ({
+/** What a panel gives, by its datasheet; `null`: it does not say it. */
+export const panelValues = ({ spec }: Kind, words: LineFactWords) => ({
   power: said(spec.watt, (watt) => words.watts(watt, (spec.bifacialityPct ?? 0) > 0)),
   openV: said(spec.vocV, (volts) => words.volts(volts, DIGITS)),
   shortA: said(spec.iscA, (amps) => words.amps(amps, DIGITS)),
@@ -43,7 +44,7 @@ export const kindsOn = ({ panels }: StudioDocument): readonly Kind[] =>
 
 function panelFacts(kind: Kind, words: LineFactWords): Block {
   const { names } = words;
-  const { power, openV, shortA, worksV, worksA } = valuesOf(kind, words);
+  const { power, openV, shortA, worksV, worksA } = panelValues(kind, words);
   return factsBlock(
     words.panel,
     known([
@@ -56,12 +57,25 @@ function panelFacts(kind: Kind, words: LineFactWords): Block {
 }
 
 export const panelRow = (kind: Kind, words: LineFactWords, none: string): readonly string[] => {
-  const { power, openV, shortA, worksV, worksA } = valuesOf(kind, words);
+  const { power, openV, shortA, worksV, worksA } = panelValues(kind, words);
   return [nameOf(kind), ...[power, openV, shortA, worksV, worksA].map((each) => each ?? none)];
 };
 
-/** What an inverter takes and gives, by its datasheet. */
-const boxValues = ({ spec }: Pick<BoxLoad, 'spec'>, words: LineFactWords) => {
+type Maybe = number | null | undefined;
+/** What the datasheet of an inverter says of its two sides. */
+export interface SidesRead {
+  readonly mppt?:
+    | {
+        readonly [Value in 'minV' | 'maxV' | 'maxCurrentA' | 'maxShortCircuitA']?: Maybe;
+      }
+    | null;
+  readonly maxDcV?: Maybe;
+  readonly acKw?: Maybe;
+  readonly maxAcA?: Maybe;
+}
+
+/** What an inverter takes and gives, by its datasheet; a small one too. */
+export const boxValues = ({ spec }: { readonly spec: SidesRead | null }, words: LineFactWords) => {
   const { minV, maxV, maxCurrentA, maxShortCircuitA } = spec?.mppt ?? {};
   const mostV = spec?.maxDcV;
   return {
@@ -102,7 +116,10 @@ function inverterFacts(load: BoxLoad, words: LineFactWords): Block {
 }
 
 /** The phases and the volts of the grid; `null`: nobody said them of this site. */
-export function supplyOf({ wired, site }: Pick<LineFactsAsk, 'wired' | 'site'>) {
+export function supplyOf({
+  wired,
+  site,
+}: Pick<LineFactsAsk, 'site'> & { readonly wired: Pick<WiredAsk, 'facts'> }) {
   if (site.supplyPhase === null) return null;
   const phases = PHASE_COUNT[site.supplyPhase];
   return { phases, volts: supplyVolts(phases, wired.facts.supply) };

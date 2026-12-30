@@ -2,15 +2,25 @@ import type { CoverPlace } from './drawing-cover';
 import type { SteelLand } from './steel-ground';
 import type { FactTold } from './weather-shown';
 
-/** The facts of the weather that the cover of the drawings reads. */
+/** The coldest and the hottest air that a station near the site measured. */
+interface AirTold {
+  readonly lowC: number;
+  readonly highC: number;
+  readonly station: string;
+  readonly km: number;
+}
+
+/** The facts of the weather that the papers of a design read, by the market's codes and by who measured them. */
 export interface PlaceTold {
   readonly wind: FactTold<
-    { readonly bands: readonly { readonly ms: readonly number[] }[] } | NoneOf<'needsDistrict'>
+    | { readonly bands: readonly { readonly ms: readonly number[] }[]; readonly code: string }
+    | NoneOf<'needsDistrict'>
   >;
   readonly quake: FactTold<
-    { readonly zones: readonly { readonly zone: string }[] } | NoneOf<'needsDistrict'>
+    | { readonly zones: readonly { readonly zone: string }[]; readonly code: string }
+    | NoneOf<'needsDistrict'>
   >;
-  readonly heat: FactTold<{ readonly lowC: number; readonly highC: number } | NoneOf<'none'>>;
+  readonly heat: FactTold<AirTold | NoneOf<'none'>>;
   readonly sea: FactTold<{ readonly km: number } | { readonly moreThanKm: number }>;
 }
 type NoneOf<Why extends string> = { readonly [Of in Why]: true };

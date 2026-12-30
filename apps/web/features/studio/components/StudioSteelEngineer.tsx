@@ -6,7 +6,7 @@ import {
   OWN_LIMIT_KEYS,
   type OwnLimitKey,
 } from '@raylinea/domain';
-import type { StudioCanvasWords } from '@raylinea/i18n';
+import { frameNameOf, type StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, type MarketFormat, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { Ref } from 'react';
 import { StudioSteelEngineerFaults } from './StudioSteelEngineerFaults';
@@ -14,7 +14,6 @@ import { EngineerGroup, EngineerLine, EngineerNotes, lookOf } from './StudioStee
 import { EngineerPlace } from './StudioSteelEngineerPlace';
 import { EngineerWalks } from './StudioSteelEngineerWalks';
 import { engineerStartsSaid } from './steel-engineer-said';
-import { frameNameOf } from './steel-frame-name';
 import { speed } from './weather-units';
 
 /**
@@ -119,7 +118,7 @@ export function EngineerFrames({ engineer, words, units }: EngineerFacts) {
         <EngineerLine
           key={frame.id}
           glyph="frame-side"
-          fact={said.frame(frameNameOf(frame, words), frame.rows)}
+          fact={said.frame(frameNameOf(frame, words.steel), frame.rows)}
           more={said.limits(limitsOf(frame))}
           from={said.frameFrom(frame, list.code)}
           tag={frame.own === null ? null : said.company}

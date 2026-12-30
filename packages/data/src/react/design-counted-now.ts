@@ -20,6 +20,18 @@ export interface CountedOnNow {
   readonly year: () => YearSaid;
 }
 
+/** The same for a paper that also says what is still wrong in Wiring. */
+export interface PaperToldNow extends CountedOnNow {
+  /** The red faults, without the warnings; `null`: nobody has counted them. */
+  readonly wiringFaults: () => number | null;
+}
+
+/** What such a paper is told beside what the design counts: that has no year for two reasons, and this says which. */
+export const toldBeside = ({ year, wiringFaults }: PaperToldNow) => ({
+  yearUnknown: year().kind === 'unknown' || undefined,
+  wiringFaults: wiringFaults() ?? undefined,
+});
+
 const NEVER_LEFT = new AbortController().signal;
 
 /** The design that stood as a person pressed, once all of it is saved, with all it counts. */

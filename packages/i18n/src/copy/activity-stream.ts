@@ -7,6 +7,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
+import { capitalised } from './in-line';
 import { TEMPLATE } from './proposal-template';
 import { SHELL } from './shell';
 
@@ -69,7 +70,7 @@ const KIND: Readonly<Record<string, { id: string }>> = {
  */
 function unnamedKind(kind: string): TranslatedText {
   const words = kind.replace(/[-_]/g, ' ');
-  return shownAsSent(words.charAt(0).toUpperCase() + words.slice(1));
+  return shownAsSent(capitalised(words));
 }
 
 /**

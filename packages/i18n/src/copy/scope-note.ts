@@ -6,6 +6,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { assembled, NO_WORDS } from './assembled';
 import { CATALOG_SETTINGS } from './catalog-settings';
+import { capitalised } from './in-line';
 
 export const SCOPE_NOTE = {
   onlyHolder: /*i18n*/ { id: 'Only {holder} can act on this.' },
@@ -24,11 +25,6 @@ function joinOr(t: Translator['t'], acts: readonly TranslatedText[]): Translated
   return t(SCOPE_NOTE.listOr, { list: acts.slice(0, -1).join(', '), last: acts[acts.length - 1] });
 }
 
-/** A sentence that opens on an act starts with a capital where the language has one. */
-function capitalised(sentence: TranslatedText): TranslatedText {
-  return assembled(`${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}`);
-}
-
 /** The sentences `ScopeNote` composes, named as its `words` takes them. */
 export function scopeNoteWords(t: Translator['t']) {
   return {
@@ -37,6 +33,7 @@ export function scopeNoteWords(t: Translator['t']) {
         ? t(SCOPE_NOTE.onlyHolder, { holder })
         : t(SCOPE_NOTE.onlyHolderCan, { holder, acts: joinOr(t, acts) }),
     notYours: (acts: readonly TranslatedText[]): TranslatedText =>
-      capitalised(t(SCOPE_NOTE.notYours, { acts: joinOr(t, acts) })),
+      // The sentence opens on an act.
+      assembled(capitalised(t(SCOPE_NOTE.notYours, { acts: joinOr(t, acts) }))),
   };
 }

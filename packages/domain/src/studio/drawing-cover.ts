@@ -118,19 +118,25 @@ function companyFacts(
   return rows.map(([name, value]) => [name, value ?? words.unknown]);
 }
 
+/** The highest roof over the ground; `null`: the design has none. */
+export function highestRoof({ document, scene }: Pick<PlanAsk, 'document' | 'scene'>) {
+  const tops = document.roofs.map((roof, i) =>
+    roofKindOf(roof) === 'hole' ? 0 : (roofHeights(scene, i)?.topM ?? 0),
+  );
+  const topM = Math.max(0, ...tops);
+  return topM === 0 ? null : { topM, known: heightKnown(document, tops.indexOf(topM)) };
+}
+
 /**
  * What the engineer needs of the place says when it is not known; the rest is then left out. `apart`: who joins it to
  * the grid has a table of its own.
  */
 function siteRows(ask: CoverAsk, apart: boolean, words: DrawingWords): readonly Fact[] {
-  const { document, site, place, scene } = ask;
+  const { site, place } = ask;
   const { cover } = words;
   const { facts } = cover;
   const joined = joinedRows(ask, words);
-  const tops = document.roofs.map((roof, i) =>
-    roofKindOf(roof) === 'hole' ? 0 : (roofHeights(scene, i)?.topM ?? 0),
-  );
-  const topM = Math.max(0, ...tops);
+  const highest = highestRoof(ask);
   const known = (name: string, value: string | null): readonly Fact[] =>
     value === null || value === '' ? [] : [[name, value]];
   return [
@@ -152,9 +158,7 @@ function siteRows(ask: CoverAsk, apart: boolean, words: DrawingWords): readonly 
         ]),
     ...known(
       facts.height,
-      topM === 0
-        ? null
-        : words.place.over({ lowM: topM, topM }, heightKnown(document, tops.indexOf(topM))),
+      highest && words.place.over({ lowM: highest.topM, topM: highest.topM }, highest.known),
     ),
   ];
 }

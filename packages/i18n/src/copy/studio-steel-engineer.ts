@@ -45,6 +45,7 @@ const START: Readonly<Record<EngineerStart, { id: string }>> = {
   zinc: /*i18n*/ { id: 'zinc' },
   level: /*i18n*/ { id: 'level floor' },
   coat: /*i18n*/ { id: 'bare concrete' },
+  soil: /*i18n*/ { id: 'soil depth' },
 };
 
 const NOTE = {

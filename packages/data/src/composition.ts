@@ -70,6 +70,10 @@ import {
 } from './proposals/saved-parts-repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
+import {
+  type BasisPaperRepository,
+  createBasisPaperRepository,
+} from './studio/basis-paper-repository';
 import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
 import { type BomRepository, createBomRepository } from './studio/bom-repository';
 import {
@@ -159,6 +163,8 @@ export interface Repositories {
   /** A design's year on paper, and the paper's PDF. */
   energyPaper: EnergyPaperRepository;
   drawingsPaper: DrawingsPaperRepository;
+  /** What a design was worked out from, on paper. */
+  basisPaper: BasisPaperRepository;
   /** The roof certificates of a design, and their files. */
   roofPaper: RoofPaperRepository;
   /** Papers of a design that go to one reader in one PDF. */
@@ -276,6 +282,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     bomPaper: createBomPaperRepository(api),
     energyPaper: createEnergyPaperRepository(api),
     drawingsPaper: createDrawingsPaperRepository(api),
+    basisPaper: createBasisPaperRepository(api),
     roofPaper: createRoofPaperRepository(api),
     paperSet: createPaperSetRepository(api),
     designSign: createDesignSignRepository(api),
