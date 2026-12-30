@@ -1,6 +1,7 @@
 import type { BuildAsk } from './drawing-boxes';
 import { DRAWING_COLUMN } from './drawing-frame';
-import { type LightningSeen, type RodSeen, rodsSaid } from './drawing-lightning-seen';
+import { rodsSaid } from './drawing-house-heights';
+import type { LightningSeen, RodSeen } from './drawing-lightning-seen';
 import type { DrawingMark } from './drawing-marks';
 import { linesDrawn, type Room } from './drawing-pen';
 import { laSign, pitSign } from './drawing-pit';
@@ -107,10 +108,10 @@ export function lightningLegend(
 
 export function lightningNotes(
   { plan }: BuildAsk,
-  { rods, ways, over }: LightningSeen,
+  { rods, ways, over, left }: LightningSeen,
   words: DrawingWords,
 ): Block {
-  const { notes } = words.electric.build.lightning;
+  const { notes, moreHeights } = words.electric.build.lightning;
   const [cut, one] = [0, 1].map((many) => rods.filter((rod) => rod.ways === many));
   const said = (mine: readonly RodSeen[] = [], says: (names: string) => string) =>
     mine.length === 0 ? [] : [says(rodsSaid(mine, words))];
@@ -129,6 +130,7 @@ export function lightningNotes(
       ...(atTable ? [notes.mms] : []),
       ...(rods.every((rod) => rod.ways > 1) ? [notes.ways] : []),
       ...(ways.length === 0 ? [] : [notes.apart(words.lengthUnit(ROD_KEEPS_M))]),
+      ...(left > 0 ? [moreHeights(left)] : []),
     ],
     DRAWING_COLUMN.w,
   );

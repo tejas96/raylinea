@@ -52,7 +52,7 @@ export type { PergolaPlan } from './steel-maker-pergola-under';
 const SAME_M = 0.02;
 const SAME_SIN = 0.02;
 /** A beam with no size is drawn as deep as this, for its place only. */
-const BEAM_DRAWN_M = 0.1;
+export const BEAM_DRAWN_M = 0.1;
 
 /** How far a row's panels reach along it, from its first panel edge, over every band of its front side. */
 const wideOf = (ask: SteelRowAsk) => sideWideOf(ask.sides[0]?.bands ?? []);

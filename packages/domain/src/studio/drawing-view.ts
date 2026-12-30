@@ -11,6 +11,7 @@ import {
 } from './drawing-pen';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
+import { hullOf } from './roof-zones';
 
 /** A part of a sheet drawn to scale: how the ground lies on the paper. */
 
@@ -43,6 +44,10 @@ export function offSquare(deg: number): number {
   const turned = ((deg % QUARTER) + QUARTER) % QUARTER;
   return turned > QUARTER / 2 ? turned - QUARTER : turned;
 }
+
+/** The outline round some points of a view. */
+export const outlineOf = (points: readonly Across[]): readonly Across[] =>
+  hullOf(points.map(({ right, up }) => [right, up])).map(([right, up]) => ({ right, up }));
 
 export interface Extent {
   readonly right: readonly [number, number];

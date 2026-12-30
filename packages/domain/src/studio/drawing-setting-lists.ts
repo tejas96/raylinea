@@ -94,8 +94,12 @@ export function fieldFacts(
   const wide = field.right[1] - field.right[0];
   const deep = field.up[1] - field.up[0];
   const panels = (document.panels?.rows ?? []).reduce((sum, row) => sum + panelsIn(row), 0);
-  const span = (name: string, of: Span): readonly Fact[] =>
-    of === null ? [] : [[name, site.span(...of)]];
+  const span = (name: string, of: Span): readonly Fact[] => {
+    if (of === null) return [];
+    const [least, most] = of.map(words.length) as [string, string];
+    const unit = words.lengthUnit(of[1]);
+    return [[name, least === most ? unit : words.steel.span(least, unit)]];
+  };
   return factsBlock(site.title, [
     [site.system, pin === null ? site.fromA : site.utm(utmZoneAt(pin))],
     [site.field, words.steel.loads.under.size(wide, deep)],

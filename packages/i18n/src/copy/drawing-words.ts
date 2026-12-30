@@ -7,8 +7,7 @@ import { drawingElectricWords } from './drawing-electric-words';
 import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLayoutWords } from './drawing-layout-words';
-import { drawingLoadsWords } from './drawing-loads-words';
-import { drawingSettingWords } from './drawing-setting-words';
+import { drawingSteelWords } from './drawing-steel-words';
 import { objectKindName } from './studio-objects';
 import { roofNameWord } from './studio-roof-kinds';
 
@@ -34,6 +33,7 @@ const TITLE = {
   'G-01': /*i18n*/ { id: 'Cover and drawing list' },
   'G-02': /*i18n*/ { id: 'Site plan' },
   'G-03': /*i18n*/ { id: 'Array layout' },
+  'G-04': /*i18n*/ { id: 'Sections' },
   'G-06': /*i18n*/ { id: 'Setting-out plan' },
   'E-01': /*i18n*/ { id: 'Client SLD' },
   'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
@@ -43,6 +43,7 @@ const TITLE = {
   'E-06': /*i18n*/ { id: 'Lightning arrestor (LA) drawing' },
   'E-07': /*i18n*/ { id: 'Cable schedule' },
   'E-08': /*i18n*/ { id: 'Warning labels' },
+  'S-01': /*i18n*/ { id: 'MMS GA drawing' },
   'S-06': /*i18n*/ { id: 'Loads' },
 } as const;
 
@@ -61,6 +62,7 @@ const SHEET = {
   feet: /*i18n*/ { id: 'All lengths are in feet and inches.' },
   offNorth: /*i18n*/ { id: 'The top of the sheet is {degrees} away from north.' },
   numbered: /*i18n*/ { id: '{thing} {number}' },
+  asShown: /*i18n*/ { id: 'As shown' },
   inverter: /*i18n*/ { id: 'Inverter' },
   inverterNth: /*i18n*/ { id: 'Inverter {nth}' },
   battery: /*i18n*/ { id: 'Battery' },
@@ -168,6 +170,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     ...{ none: NOT_SAID, status: t(SHEET.forApproval) },
     sheetOf: (nth, count) => t(SHEET.of, { nth, count }),
     ratio: (scale) => `1:${scale}`,
+    asShown: t(SHEET.asShown),
     ...{ length, lengthUnit, oneM, area, kw, kwp, count: number },
     roof: (name) => roofNameWord(t, name),
     thing: (kind, nth) => {
@@ -178,9 +181,10 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     battery: t(SHEET.battery),
     unit: t(say.units === 'imperial' ? SHEET.feet : SHEET.metres),
     offNorth: (off) => t(SHEET.offNorth, { degrees: degrees(off) }),
+    degrees,
     layout: drawingLayoutWords(t, say),
     ...{ place, electric: drawingElectricWords(t, say, place.company) },
     cover: drawingCoverWords(t, say),
-    steel: { loads: drawingLoadsWords(t, say), setting: drawingSettingWords(t, say) },
+    steel: drawingSteelWords(t, say),
   };
 }

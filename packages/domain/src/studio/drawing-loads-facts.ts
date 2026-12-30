@@ -17,8 +17,9 @@ import type { DrawingWords } from './drawing-words';
 import { roofOnSlab } from './panel-holds';
 import { roofMaterialNow, roofShapeNow } from './roof-levels';
 import { roofNameOf } from './roof-names';
+import { floorOn } from './steel-card';
 import { castM3At } from './steel-feet-blocks';
-import { barSizeKey, sizeAt } from './steel-maker';
+import { barSizeKey, boltAt, type SteelRowMade, sizeAt, spotBoltKey } from './steel-maker';
 import { CONCRETE_KG_M3 } from './steel-notes';
 import { steelFinishName, steelSectionName } from './steel-section-name';
 
@@ -103,7 +104,7 @@ export function roofFacts(ask: LoadsAsk, roofs: readonly number[], words: Drawin
   const thick = (at: number) => {
     const roof = document.roofs[at];
     if (roof === undefined || !roofOnSlab(roof, floors)) return null;
-    const mm = floors.find(({ on, side }) => on === roof.id && side === undefined)?.slabMm;
+    const mm = floorOn(document, roof.id)?.slabMm;
     return mm?.setBy === 'person' ? says.unchecked(says.slab(mm.value)) : says.ask;
   };
   return factsBlock(says.title, [
@@ -118,14 +119,31 @@ const once = <T>(all: readonly T[]): readonly T[] => [...new Set(all)];
 /** So many sections or kinds of panel have their names on the sheet. */
 const NAMES_MAX = 4;
 
-/** What the steel, its blocks and its bolts are, and what one panel weighs. */
-export function materialFacts({ document, steel, concrete }: LoadsAsk, words: DrawingWords): Block {
+/** The keys of a list, over the parts of some tables. */
+const keysIn = <Key extends number>(
+  ranges: readonly (readonly [number, number])[],
+  of: (i: number) => Key,
+): readonly Key[] => {
+  const keys = new Set<Key>();
+  for (const [from, to] of ranges) for (let i = from; i < to; i++) keys.add(of(i));
+  return [...keys];
+};
+
+export type Material = 'metals' | 'sections' | 'zinc' | 'block' | 'bolts' | 'panel';
+
+/** What the steel, its blocks and its bolts are, and what one panel weighs, over some tables of the design. */
+export function materialsOf(
+  { document, steel, concrete }: Pick<LoadsAsk, 'document' | 'steel' | 'concrete'>,
+  words: DrawingWords,
+  tables: readonly SteelRowMade[] = steel.made.rows,
+): Readonly<Record<Material, readonly Fact[]>> {
   const { made } = steel;
   const { loads } = words.steel;
   const says = loads.materials;
-  const sizes = once(
-    Array.from({ length: made.bars.count }, (_, i) => barSizeKey(made.bars, i)),
-  ).flatMap((key) => sizeAt(made, key) ?? []);
+  const [bars, spots] = [tables.map((table) => table.bars), tables.map((table) => table.spots)];
+  const sizes = keysIn(bars, (i) => barSizeKey(made.bars, i)).flatMap(
+    (key) => sizeAt(made, key) ?? [],
+  );
   const grades = (metal: boolean) =>
     once(sizes.filter(({ mat }) => (mat === 'steel') === metal).map(({ grade }) => grade));
   const listed = (names: readonly string[]) => {
@@ -135,31 +153,38 @@ export function materialFacts({ document, steel, concrete }: LoadsAsk, words: Dr
   };
   const row = (name: string, values: readonly string[]): readonly Fact[] =>
     values.length === 0 ? [] : [[name, listed(values)]];
-  const used = new Set(made.rows.map(({ frame }) => frame));
+  const used = new Set(tables.map(({ frame }) => frame));
   const frames = (document.steel?.frames ?? []).filter(({ id }) => used.has(id));
   // Whole blocks, where the number of a leg on a joined one has its share.
-  const blocks = Array.from({ length: made.spots.count }, (_, i) => castM3At(made, i)).flatMap(
-    (m3) => (m3 === null ? [] : [Math.round(m3 * CONCRETE_KG_M3)]),
+  const blocks = spots.flatMap(([from, to]) =>
+    Array.from({ length: to - from }, (_, i) => castM3At(made, from + i)).flatMap((m3) =>
+      m3 === null ? [] : [Math.round(m3 * CONCRETE_KG_M3)],
+    ),
   );
-  const kinds = new Set((document.panels?.rows ?? []).map(({ kind }) => kind));
+  const bolts = keysIn(spots, (i) => spotBoltKey(made.spots, i)).flatMap(
+    (key) => boltAt(made, key) ?? [],
+  );
+  const rows = new Set(tables.flatMap((table) => table.rows));
+  const kinds = new Set(
+    (document.panels?.rows ?? []).flatMap(({ id, kind }) => (rows.has(id) ? [kind] : [])),
+  );
   const panels = (document.panels?.kinds ?? []).filter(({ id }) => kinds.has(id));
-  return factsBlock(says.title, [
-    ...row(says.steel, grades(true)),
-    ...row(says.aluminium, grades(false)),
-    ...row(says.sections, once(sizes.map(steelSectionName))),
-    ...row(
+  return {
+    metals: [...row(says.steel, grades(true)), ...row(says.aluminium, grades(false))],
+    sections: row(says.sections, once(sizes.map(steelSectionName))),
+    zinc: row(
       says.zinc,
       // An aluminium frame has no zinc on it, whatever its frame says.
       grades(true).length === 0
         ? []
         : once(frames.flatMap(({ zincUm }) => (zincUm === null ? [] : [zincUm]))).map(says.um),
     ),
-    ...row(
+    block: row(
       says.block,
       blocks.length === 0 ? [] : [says.concrete(concrete, kilosRange(blocks, loads.kg))],
     ),
-    ...row(says.bolts, once(made.bolts.map(({ finish }) => steelFinishName(finish)))),
-    ...row(
+    bolts: row(says.bolts, once(bolts.map(({ finish }) => steelFinishName(finish)))),
+    panel: row(
       says.panel,
       once(
         panels.map(({ spec }) =>
@@ -167,7 +192,13 @@ export function materialFacts({ document, steel, concrete }: LoadsAsk, words: Dr
         ),
       ),
     ),
-  ]);
+  };
+}
+
+export function materialFacts(ask: LoadsAsk, words: DrawingWords): Block {
+  const { metals, sections, zinc, block, bolts, panel } = materialsOf(ask, words);
+  const facts = [...metals, ...sections, ...zinc, ...block, ...bolts, ...panel];
+  return factsBlock(words.steel.loads.materials.title, facts);
 }
 
 const kilosRange = (all: readonly number[], kg: (kg: number) => string): string => {

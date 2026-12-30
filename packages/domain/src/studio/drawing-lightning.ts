@@ -2,6 +2,7 @@ import { MM_PER_M } from '../format/measurement';
 import type { BuildAsk } from './drawing-boxes';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { HEADING_H, headingDrawn } from './drawing-heading';
+import { heightsDrawn } from './drawing-house-heights';
 import {
   lightningFacts,
   lightningGrid,
@@ -106,45 +107,6 @@ function planMarks(
   ];
 }
 
-const SAY = 3.2;
-const LINE = 4.6;
-
-/** The heights at the right of the side view, none on another. */
-function heightsDrawn(
-  heights: LightningSeen['heights'],
-  { x, y }: { readonly x: number; readonly y: (upM: number) => number },
-  { length }: DrawingWords,
-): readonly SheetMark[] {
-  // From the ground up: each keeps its own height, or stands over the one under it.
-  let last = Number.POSITIVE_INFINITY;
-  const spots = [...heights].reverse().map((height) => {
-    const at = Math.min(y(height.upM), last - LINE);
-    last = at;
-    return { ...height, at };
-  });
-  return [
-    ...marksOf('size', [
-      linesDrawn(
-        'size',
-        0.15,
-        spots.map(({ upM, at }) => [
-          [x, y(upM)],
-          [x + 3, y(upM)],
-          [x + 7, at],
-          [x + 9, at],
-        ]),
-      ),
-      ...spots.map(({ upM, says, la, at }) =>
-        wordsAmid(`${length(upM)} ${says}`, [x + 10, at], SAY, {
-          from: 'start',
-          ...(la ? { bold: true } : {}),
-          ink: 'size',
-        }),
-      ),
-    ]),
-  ];
-}
-
 /** All that the side view draws, and how far it reaches: to the ends of the strips, wherever the pit is. */
 interface SideSeen {
   readonly parts: readonly SidePart[];
@@ -192,7 +154,11 @@ function sideView(
     ]),
     ...marksOf('earth', sideLines(strips, 0.9)),
     ...marksOf('equipment', sideLines(rods, 1.3)),
-    ...heightsDrawn(seen.heights, { x: end + 7, y: (upM) => floor - upM * k }, words),
+    ...heightsDrawn(
+      seen.heights,
+      { x: end + 7, y: (upM) => floor - upM * k, wide: HEIGHTS_W - 7 },
+      words,
+    ),
   ];
   return { marks, behind: strips.behind.length + rods.behind.length > 0 };
 }
@@ -219,7 +185,7 @@ export function lightningDrawing(ask: BuildAsk, words: DrawingWords): readonly D
     ...{ w: SIDE_W - HEIGHTS_W, h: FOOT - TOP - listH - 40 },
   };
   const sideAll = sideSeen(ask, seen);
-  // One scale for both: a CAD file goes back from a sheet to the ground by one.
+  // One scale for both: a height and a length are read with one ruler.
   const scale = Math.max(
     scaleFor(all, PLAN),
     scaleFor(sideAll.extent, { w: side.w - 12, h: side.h - 14 }),

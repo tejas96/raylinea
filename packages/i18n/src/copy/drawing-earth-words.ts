@@ -130,6 +130,9 @@ const LA = {
   side: /*i18n*/ { id: 'From the {way}' },
   sideUnder: /*i18n*/ { id: 'Heights from the ground' },
   ground: /*i18n*/ { id: 'Ground' },
+  moreHeights: /*i18n*/ {
+    id: '{count, plural, one {# more roof height has} other {# more roof heights have}} no room here. G-02 has the height of each roof.',
+  },
   panels: /*i18n*/ { id: 'Panels' },
   list: /*i18n*/ { id: 'Place and height' },
   on: /*i18n*/ { id: 'Stands on' },
@@ -174,6 +177,7 @@ export function drawingLightningWords(t: T): LightningWords {
     ...{ las: (many) => t(LA.las, { many }), listed: t(LA.listed) },
     side: (deg) => t(LA.side, { way: compassWord(t, compassOf(deg)) }),
     ...{ sideUnder: t(LA.sideUnder), ground: t(LA.ground), panels: t(LA.panels) },
+    moreHeights: (count) => t(LA.moreHeights, { count }),
     list: {
       title: t(LA.list),
       heads: {

@@ -3,6 +3,7 @@ import {
   DRAWING_MM,
   type DrawingInk,
   type DrawingPart,
+  type DrawingView,
   type DrawnLine,
   type DrawnLogo,
   type DrawnRound,
@@ -57,6 +58,8 @@ const LAYERS: Readonly<Record<DrawingPart, string>> = {
   board: 'PV-BOARD',
   earth: 'PV-EARTH',
   leg: 'PV-LEG',
+  steel: 'PV-STEEL',
+  block: 'PV-FOUNDATION',
   point: 'PV-POINT',
   string: 'PV-STRING',
   plate: 'PV-LABEL',
@@ -146,6 +149,17 @@ function boxOf(laid: Laid): DxfBox {
   };
 }
 
+/** The metres of a sheet's millimetre: of its view with the most of them, so that no other grows over what stands beside it. */
+const metresOf = (views: readonly DrawingView[], elseScale: number): number =>
+  Math.max(...(views.length === 0 ? [elseScale] : views.map(({ scale }) => scale))) / MM_A_METRE;
+
+/** A view of a scale of its own as it lies on its sheet: about its place there, each length of it as on the ground. */
+function viewOn(laid: Laid, { scale, at }: DrawingView): Laid {
+  const own = { ...laid, metres: scale / MM_A_METRE };
+  const [east, north] = stepOf(own, at);
+  return { ...own, corner: plus(placed(laid, at), [-east, -north]) };
+}
+
 /** Each sheet in its place: the first plan where it is on the ground, the others beside it with their tops level. */
 function laidOut(sheets: readonly DrawnSheet[]): readonly Laid[] {
   const first = Math.max(
@@ -155,7 +169,7 @@ function laidOut(sheets: readonly DrawnSheet[]): readonly Laid[] {
   const elseScale = sheets[first]?.views[0]?.scale ?? PLAIN_SCALE;
   const own = sheets.map((sheet): Laid => {
     const [view] = sheet.views;
-    const lies = { metres: (view?.scale ?? elseScale) / MM_A_METRE, turnDeg: -(view?.upDeg ?? 0) };
+    const lies = { metres: metresOf(sheet.views, elseScale), turnDeg: -(view?.upDeg ?? 0) };
     if (view === undefined) return { sheet, ...lies, corner: [0, 0] };
     const [east, north] = stepOf(lies, view.at);
     return { sheet, ...lies, corner: [view.ground.east - east, view.ground.north - north] };
@@ -209,7 +223,7 @@ function linesOn(laid: Laid, { at }: DrawnLine): readonly (readonly DxfAt[])[] {
   );
 }
 
-/** One mark of a sheet; `dash`: the file's dashed line for this sheet's scale. */
+/** One mark of a sheet or of a view on it; `dash`: the file's dashed line for its scale. */
 function drawnIn(file: DxfFile, laid: Laid, mark: SheetMark, dash: number): void {
   const look = (ink: Stored<DrawingInk>): DxfLook => ({
     layer: knownIn(LAYERS, mark.of),
@@ -237,19 +251,21 @@ function drawnIn(file: DxfFile, laid: Laid, mark: SheetMark, dash: number): void
 export function drawingsDxf(sheets: readonly DrawnSheet[], note: string): string {
   const laid = laidOut(sheets);
   const boxes = laid.map(boxOf);
-  const scales = [...new Set(laid.map(({ metres }) => metres))];
+  const drawn = laid.map((each) => {
+    const { frame, page, views } = each.sheet;
+    return [
+      ...views.map((view) => [viewOn(each, view), view.marks] as const),
+      [each, [...page, ...frame]] as const,
+    ];
+  });
+  const scales = [...new Set(drawn.flat().map(([{ metres }]) => metres))];
   const file = dxfFile({
     layers: Object.values(LAYERS),
     dashes: scales.map((metres) => DRAWING_DASH_MM.map((long) => long * metres)),
     boxes,
   });
-  for (const each of laid) {
-    const { frame, page, views } = each.sheet;
-    const dash = scales.indexOf(each.metres);
-    for (const mark of [...views.flatMap(({ marks }) => marks), ...page, ...frame]) {
-      drawnIn(file, each, mark, dash);
-    }
-  }
+  for (const [on, marks] of drawn.flat())
+    for (const mark of marks) drawnIn(file, on, mark, scales.indexOf(on.metres));
   const [first] = laid;
   const [box] = boxes;
   if (first !== undefined && box !== undefined) {

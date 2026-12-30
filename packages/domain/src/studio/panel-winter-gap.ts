@@ -2,11 +2,11 @@ import type { Coordinate } from '../format/areas';
 import type { PanelMarketFacts } from '../format/panel-facts';
 import type { GroundPoint } from './ground';
 import { fillFrame, groundAt } from './panel-fill-ground';
-import { sunAt } from './sun';
+import { type SunPosition, sunAt } from './sun';
 
 /**
  * How far one row's shade reaches behind it at its longest: the winter solstice of the
- * site's half of the world, through the hours the market counts, in the sun's own time.
+ * site's half of the world, through the hours the market counts, in the sun's own time; and the noon sun of that day.
  */
 
 const RADIANS = Math.PI / 180;
@@ -16,6 +16,7 @@ const DEGREES_PER_HOUR = 15;
 const JUNE = 5;
 const DECEMBER = 11;
 const SOLSTICE_DAY = 21;
+const HOURS_TO_NOON = 12;
 /** The shade is read this often, in hours. */
 const STEP_H = 0.5;
 /** A sun this low casts no shade worth a gap. */
@@ -33,18 +34,32 @@ interface WinterSun {
   readonly azimuth: number;
 }
 
+/** The sun on the winter solstice of a place, at an hour of the sun's own time. */
+const winterSunAt = (place: Coordinate, year: number, hour: number): SunPosition =>
+  sunAt(
+    place,
+    Date.UTC(year, place.latitude >= 0 ? DECEMBER : JUNE, SOLSTICE_DAY) +
+      (hour - place.longitude / DEGREES_PER_HOUR) * HOUR_MS,
+  );
+
+/** The lowest noon sun of the year, and whether it is June's: south of the equator winter is then. */
+export const winterNoonOf = (
+  place: Coordinate,
+  year: number,
+): SunPosition & { readonly june: boolean } => ({
+  ...winterSunAt(place, year, HOURS_TO_NOON),
+  june: place.latitude < 0,
+});
+
 function winterSunsOf(
   place: Coordinate,
   facts: PanelMarketFacts,
   year: number,
 ): readonly WinterSun[] {
-  const month = place.latitude >= 0 ? DECEMBER : JUNE;
   const suns: WinterSun[] = [];
   const { from, to } = facts.winterHours;
   for (let hour = from; hour <= to + 1e-9; hour += STEP_H) {
-    const at =
-      Date.UTC(year, month, SOLSTICE_DAY) + (hour - place.longitude / DEGREES_PER_HOUR) * HOUR_MS;
-    const sun = sunAt(place, at);
+    const sun = winterSunAt(place, year, hour);
     if (sun.elevationDegrees < LEAST_SUN_DEG) continue;
     suns.push({
       run: 1 / Math.tan(sun.elevationDegrees * RADIANS),

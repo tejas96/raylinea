@@ -101,7 +101,7 @@ export function drawingLayoutWords(t: T, say: DrawingFigures): DrawingWords['lay
       ...([t(LAYOUT.wide), t(LAYOUT.deep), t(LAYOUT.high)] as const),
     ],
     eachWay: [t(LAYOUT.tilt), t(LAYOUT.faces)],
-    degrees: bearing,
+    bearing,
     ...{ bothWays: t(LAYOUT.both), inList: t(LAYOUT.inList), things: t(LAYOUT.things) },
     ...{ thing: t(LAYOUT.thing), high: t(LAYOUT.high) },
     over: (metres) => (metres < 0 ? `−${say.length(-metres)}` : say.length(metres)),

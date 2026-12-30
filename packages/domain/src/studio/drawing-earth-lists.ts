@@ -3,7 +3,7 @@ import { type BoxStands, type BuildAsk, boxesSaid } from './drawing-boxes';
 import type { PitFor } from './drawing-build-words';
 import type { CableMarked } from './drawing-electric';
 import { DRAWING_COLUMN } from './drawing-frame';
-import { rodsSaid } from './drawing-lightning-seen';
+import { rodsSaid } from './drawing-house-heights';
 import type { DrawingMark } from './drawing-marks';
 import { boxDrawn, linesDrawn, type Room, roundDrawn } from './drawing-pen';
 import { laSign, pitSign } from './drawing-pit';

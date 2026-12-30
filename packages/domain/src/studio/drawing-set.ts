@@ -7,6 +7,7 @@ import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
 import { earthDrawing } from './drawing-earth';
 import { equipmentLayout } from './drawing-equipment-layout';
 import { drawingFrame } from './drawing-frame';
+import { gaDrawing } from './drawing-ga';
 import { tableGapsOf } from './drawing-gaps';
 import { layoutDrawing } from './drawing-layout';
 import { lightningDrawing } from './drawing-lightning';
@@ -19,6 +20,7 @@ import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
 import { readOn } from './drawing-read';
 import { scheduleDrawing } from './drawing-schedule';
+import { sectionDrawing } from './drawing-section';
 import { settingDrawing } from './drawing-setting';
 import { signsDrawing } from './drawing-signs';
 import { siteDrawing } from './drawing-site';
@@ -85,6 +87,7 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
       },
       words,
     ),
+    ...sectionDrawing({ plan, upDeg, steel, place: ask.site.pin }, words),
     ...(mount === 'ground'
       ? settingDrawing(
           {
@@ -108,7 +111,12 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
             ? signsDrawing({ ...electric, plan, upDeg, mount, standards, signs }, words)
             : []),
         ]),
-    ...(steel === null ? [] : loadsDrawing({ ...ask, ...plan, steel, upDeg }, words)),
+    ...(steel === null
+      ? []
+      : [
+          ...gaDrawing({ ...ask, ...plan, steel }, words),
+          ...loadsDrawing({ ...ask, ...plan, steel, upDeg }, words),
+        ]),
   ];
   const cover = coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
   const sheets = [cover, ...drawings];
@@ -119,6 +127,13 @@ export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly D
   });
 }
 
+/** The scale of a sheet; where its views have different ones, each says its own. */
+function scaleSaid({ views }: Pick<DrawingPage, 'views'>, words: DrawingWords): string {
+  const [scale, ...others] = new Set(views.map((view) => view.scale));
+  if (scale === undefined) return words.none;
+  return others.length === 0 ? words.ratio(scale) : words.asShown;
+}
+
 /** Those sheets with their frames, for the people that `head` names. */
 export function drawingsFramed(
   pages: readonly DrawingPage[],
@@ -126,12 +141,11 @@ export function drawingsFramed(
   words: DrawingWords,
 ): readonly DrawnSheet[] {
   return pages.map((page, i) => {
-    const [view] = page.views;
     const frame = drawingFrame({
       ...{ ...head, title: page.title, code: page.code, names: words.names },
       approved: head.approved(page.code),
       ...{ warns: words.warns, status: words.status, madeWith: words.madeWith, none: words.none },
-      scale: view === undefined ? words.none : words.ratio(view.scale),
+      scale: scaleSaid(page, words),
       sheet: words.sheetOf(i + 1, pages.length),
     });
     return { ...page, frame: marksOf('frame', frame) };
