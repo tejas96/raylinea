@@ -16,6 +16,7 @@ import {
   createTranslator,
   drawingsPaperWords,
   energyPaperWords,
+  paperSetWords,
   roofPaperWords,
 } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
@@ -33,12 +34,15 @@ import {
   StudioPaperRepository,
 } from './studio.paper.repository';
 import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
+import { StudioSetFileService } from './studio.set-file.service';
 
 const PDF = 'application/pdf';
 const PNG = 'image/png';
 
+/** A set is not drawn: its file is those of its papers. */
+type DrawnKind = Exclude<DesignPaperKind, 'set'>;
 /** The web's page that draws each kind. */
-const PRINTS: Readonly<Record<DesignPaperKind, PrintKind>> = {
+const PRINTS: Readonly<Record<DrawnKind, PrintKind>> = {
   bom: 'paper',
   energy: 'energy',
   drawings: 'drawings',
@@ -64,16 +68,18 @@ async function titleOf(paper: StoredPaper): Promise<string> {
     case 'energy':
       return energyPaperWords(t).title;
     case 'drawings':
-      return drawingsPaperWords(t).title;
+      return drawingsPaperWords(t).titleFor(paper.content.reader);
     case 'roof':
       return roofPaperWords(t).titleOf(paper.content.house);
+    case 'set':
+      return paperSetWords(t).titleFor(paper.content.reader);
   }
 }
 
 /**
  * A paper's PDF, whatever it is of, and the picture of one sheet of drawings: each made the first time a person asks,
  * and then kept. The worker prints both from the web's own page, which reads the stored paper, and of drawings the set
- * of sheets that it names.
+ * of sheets that it names. The PDF of a set is joined here, in the step that would have named the page to print.
  */
 @Injectable()
 export class StudioPaperFilesService {
@@ -83,16 +89,24 @@ export class StudioPaperFilesService {
     @Inject(StudioPaperPrintAdminRepository)
     private readonly owners: StudioPaperPrintAdminRepository,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
+    @Inject(StudioSetFileService) private readonly sets: StudioSetFileService,
     @Inject(TemporalGateway) private readonly temporal: TemporalGateway,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {}
 
   /** `null` while it is printed: the next ask joins the same run. Whoever asks for it was let in before. */
   async pdf(tenantId: string, paper: StoredPaper): Promise<PaperFile | null> {
-    const kept =
-      (await this.documents.kept(tenantId, 'design_paper', paper.id)) ??
-      (await this.printed({ tenantId, paperId: paper.id }));
+    const kept = await this.printedPdf(tenantId, paper.id);
     return kept === null ? null : this.link(tenantId, paper, kept, PDF);
+  }
+
+  /**
+   * The file that a paper goes into a set with: the certificate that was signed on paper, or its PDF; `null` while that
+   * is printed.
+   */
+  async made(tenantId: string, paper: StoredPaper): Promise<string | null> {
+    const signed = isPaperOf(paper, 'roof') ? paper.content.signedFileId : null;
+    return signed ?? this.printedPdf(tenantId, paper.id);
   }
 
   /** The picture of its sheet `sheet`, from 1; `null` while it is made. */
@@ -114,7 +128,7 @@ export class StudioPaperFilesService {
    * The paper a print grant names, and the one sheet of it that is printed, where it is not all; or `null`: no such
    * paper of this kind, or a grant that does not hold.
    */
-  async granted<Kind extends DesignPaperKind>(
+  async granted<Kind extends DrawnKind>(
     kind: Kind,
     paperId: string,
     grant: string,
@@ -133,7 +147,7 @@ export class StudioPaperFilesService {
     return paper !== null && isPaperOf(paper, kind) ? { tenantId, paper, sheet } : null;
   }
 
-  /** The page to print and where its file is PUT; nothing to print where it is kept. */
+  /** The page to print and where its file is PUT; nothing to print where it is kept, or joined here. */
   async page(step: PrintStep): Promise<RecordToPrint> {
     const { tenantId, paperId } = step;
     const { of, type } = fileOf(step);
@@ -141,6 +155,9 @@ export class StudioPaperFilesService {
     if (kept !== null) return { kind: 'kept', fileId: kept };
     const paper = await this.papers.find(tenantId, paperId);
     if (paper === null) return null;
+    if (isPaperOf(paper, 'set')) {
+      return { kind: 'kept', fileId: await this.sets.joined(tenantId, paper, Date.now()) };
+    }
     return { kind: 'page', ...(await this.documents.pageToPrint(PRINTS[paper.kind], of, type)) };
   }
 
@@ -171,6 +188,11 @@ export class StudioPaperFilesService {
     const name = (await fileNames()).paper(title, design, project);
     const at = await this.documents.signedDownload(tenantId, fileId, name, Date.now());
     return at === null ? null : { ...at, name: fileNameOf(name, type), type };
+  }
+
+  private async printedPdf(tenantId: string, paperId: string): Promise<string | null> {
+    const kept = await this.documents.kept(tenantId, 'design_paper', paperId);
+    return kept ?? this.printed({ tenantId, paperId });
   }
 
   /**

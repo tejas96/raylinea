@@ -1,11 +1,6 @@
 import type { PaperFile } from '@raylinea/contracts';
 import { documentBytesAt } from '@raylinea/data';
-import type {
-  DrawingsPaperAsk,
-  DrawingsPaperScreen,
-  PaperTaker,
-  PaperUse,
-} from '@raylinea/data/react';
+import type { DrawingsFile, DrawingsFilesScreen, PaperTaker, PaperUse } from '@raylinea/data/react';
 import { saveFile } from '../../../lib/save-file';
 import { shareFile } from '../../../lib/share-file';
 import { fileToPhone, inPhoneWebView } from '../../../lib/web-view-host';
@@ -32,8 +27,8 @@ export const paperTaker = (use: PaperUse): PaperTaker => ({
   },
 });
 
-/** A press for the drawings on paper, or for a file of them. */
+/** A press for a file of the drawings. */
 export const drawingsTakeOf =
-  ({ moves }: Pick<DrawingsPaperScreen, 'moves'>) =>
-  (ask: DrawingsPaperAsk) =>
-    moves.take(ask, paperTaker(ask.use));
+  ({ take }: DrawingsFilesScreen) =>
+  (ask: DrawingsFile) =>
+    take(ask, paperTaker(ask.use));

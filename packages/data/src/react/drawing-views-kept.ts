@@ -1,6 +1,7 @@
 import type { DrawingsPaper, DrawingsPaperWrite } from '@raylinea/contracts';
 import {
   type DrawingReader,
+  drawingsFor,
   hasViewsSheet,
   VIEWS_BARRED,
   VIEWS_SHEET,
@@ -100,7 +101,9 @@ export async function drawingsPaperOf(
   signal: AbortSignal,
 ): Promise<DrawingsPaperMade> {
   const lacks = ({ sheets }: DrawingsPaper) =>
-    panelled && hasViewsSheet(asked.reader) && !sheets.some(({ code }) => code === VIEWS_SHEET);
+    panelled &&
+    hasViewsSheet(asked.drawings ?? drawingsFor(asked.reader)) &&
+    !sheets.some(({ code }) => code === VIEWS_SHEET);
   const first = await at.drawingsPaper.make(at.designId, { ...asked, pictures: 'wait' });
   stillAsked(signal);
   if (first.answer === 'made') {

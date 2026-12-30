@@ -51,21 +51,19 @@ function FittedSheets({ sheetsOf }: { sheetsOf: Sheets }) {
   );
 }
 
-/** A paper on the screen, over everything: the sheets as they are printed, and what is done with them under it. */
+/** Papers on the screen, over everything: their sheets as they are printed, and what is done with them under it. */
 export function StudioPaperView({
-  paperId,
+  papers,
   title,
   closeWord,
   onClose,
-  sheetsOf,
   children,
 }: {
-  /** Another paper is measured anew. */
-  paperId: string;
+  /** One under the other, each as wide as its own sheets. Another paper (`id`) is measured anew. */
+  papers: readonly { readonly id: string; readonly sheetsOf: Sheets }[];
   title: TranslatedText;
   closeWord: TranslatedText;
   onClose: () => void;
-  sheetsOf: Sheets;
   /** What stands under the sheets: `said` first, then the acts that follow *Close*. */
   children: { readonly said: ReactNode; readonly acts: ReactNode };
 }) {
@@ -73,7 +71,9 @@ export function StudioPaperView({
     <StudioFullView {...{ title, onClose }}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: with a keyboard alone the sheets scroll from here */}
       <section className="hg-paper-scroll" aria-label={title} tabIndex={0}>
-        <FittedSheets key={paperId} sheetsOf={sheetsOf} />
+        {papers.map(({ id, sheetsOf }) => (
+          <FittedSheets key={id} sheetsOf={sheetsOf} />
+        ))}
       </section>
       <div className="hg-paper-acts">
         {children.said}

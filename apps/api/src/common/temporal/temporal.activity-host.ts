@@ -9,7 +9,7 @@ import { ApplicationFailure, type IntervalSpec } from '@temporalio/client';
 import { NativeConnection, Worker } from '@temporalio/worker';
 import { PinoLogger } from 'nestjs-pino';
 import { ENV } from '../../config/env';
-import { TemporalGateway } from './temporal.gateway';
+import { type FailedOver, TemporalGateway } from './temporal.gateway';
 import { routeTemporalLogsTo } from './temporal.sdk-logger';
 
 /** A schedule a queue's steps are run by — one per cluster, created when absent. */
@@ -29,10 +29,13 @@ export interface ActivityRegistration {
 
 /**
  * A step that can never succeed — the record it works on is gone — fails for good, so its workflow
- * ends; any other error a step throws is retried by Temporal.
+ * ends; any other error a step throws is retried by Temporal. `why`: what whoever waits for the run reads
+ * (`whyRunFailed`): a word, and the id that it is of.
  */
-export function stepCannotSucceed(message: string): Error {
-  return ApplicationFailure.nonRetryable(message);
+export function stepCannotSucceed(message: string, why?: FailedOver): Error {
+  return why === undefined
+    ? ApplicationFailure.nonRetryable(message)
+    : ApplicationFailure.nonRetryable(message, why.why, why.id);
 }
 
 /**

@@ -9,8 +9,10 @@ import { type SiteSaveFailure, siteSaveFailureOf } from './use-roofs-off-site';
 import { siteSeenOf } from './use-site-form';
 import { useTenantId } from './use-tenant-id';
 
-/** What the Wiring step may tell of a site's supply. */
-export type SupplyTold = Partial<Pick<SaveSite, 'supplyPhase' | 'sanctionedLoadKw'>>;
+/** What the steps after the site's own may tell of its supply. */
+export type SupplyTold = Partial<
+  Pick<SaveSite, 'supplyPhase' | 'sanctionedLoadKw' | 'utilityOperator'>
+>;
 
 /** The phases a site's meter has, as this release knows them; `null` while nobody told. */
 export const supplyPhaseOf = (site: DesignDetail['site'] | null): SupplyPhase | null =>
@@ -49,7 +51,7 @@ export interface SupplySaving {
   readonly failure: SiteSaveFailure | null;
 }
 
-/** The meter's phases and the allowed load, told in the studio and kept with the site. */
+/** The meter's phases, the allowed load and the power company, told in the studio and kept with the site. */
 export function useSupplySave(
   designId: string,
   detail: DesignDetail | null,
@@ -65,6 +67,8 @@ export function useSupplySave(
       queryClient.setQueryData(key, saved);
       onTold();
       after?.();
+      // The supply is a part of what the wiring's sign is of: one given before it may count no more.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.studio.signs(tenantId, designId) });
       const { leadId } = saved.subject;
       await queryClient.invalidateQueries({ queryKey: queryKeys.crm.lead(tenantId, leadId) });
       await queryClient.invalidateQueries({
@@ -76,15 +80,19 @@ export function useSupplySave(
     // The design's own key starts with this one: read again too, it would drop the Undo and what waits to save.
     onFailed: () => void queryClient.invalidateQueries({ queryKey: key, exact: true }),
   });
+  /** Whether the site has it now. It is written over the site as it was read last: a save before this one read it again. */
+  const send = async (told: SupplyTold, after: (() => void) | null = null): Promise<boolean> => {
+    const read = queryClient.getQueryData<DesignDetail>(key) ?? detail;
+    const body = read === null ? null : saveOf(read, told);
+    return body !== null && (await save.run({ body, after })).kind === 'done';
+  };
   return {
     pending: save.pending,
     failure: siteSaveFailureOf(save.failure),
+    send,
     /** Its card closed: one opened later says nothing of the save that failed before it. */
     forget: save.clear,
     /** `after`: what waits for it to be saved; a save that fails leaves its card, which says so. */
-    tell: (told: SupplyTold, after: (() => void) | null = null) => {
-      const body = detail === null ? null : saveOf(detail, told);
-      if (body !== null) void save.run({ body, after });
-    },
+    tell: (told: SupplyTold, after: (() => void) | null = null) => void send(told, after),
   };
 }

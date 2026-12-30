@@ -1,6 +1,6 @@
 'use client';
 import type { PaperChoice } from '@raylinea/data/react';
-import { PAPER_READERS, PAPER_SIZES, type PaperReader } from '@raylinea/domain';
+import { BOM_READERS, type BomReader, PAPER_SIZES } from '@raylinea/domain';
 import { SegmentedControl, Select, type ShellGlyphName } from '@raylinea/ui';
 import { useBomCardFocus } from '../hooks/use-bom-card-focus';
 import { usePaperHands } from '../hooks/use-paper-hands';
@@ -11,7 +11,7 @@ import { BomToolsAt } from './StudioBomTools';
 import { PaperSaid } from './StudioPaperFile';
 import { PaperLookRow, PaperReaders } from './StudioPaperPick';
 
-const READER_GLYPH: Readonly<Record<PaperReader, ShellGlyphName>> = {
+const READER_GLYPH: Readonly<Record<BomReader, ShellGlyphName>> = {
   office: 'briefcase',
   supplier: 'truck',
   crew: 'hammer',
@@ -50,7 +50,7 @@ export function StudioBomPrint({
       <div className="hg-bom-fields">
         <PaperReaders
           label={said.whoFor}
-          readers={PAPER_READERS.map((reader) => ({
+          readers={BOM_READERS.map((reader) => ({
             ...{ reader, name: said.reader(reader), glyph: READER_GLYPH[reader] },
           }))}
           now={choice.reader}

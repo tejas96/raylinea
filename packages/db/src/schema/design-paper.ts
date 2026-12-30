@@ -18,7 +18,7 @@ import { tenant } from './tenant';
 
 /**
  * A paper's envelope: the whole is parsed by the studio's contracts (`bomPaperContentSchema`,
- * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `roofPaperContentSchema`), never here.
+ * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `roofPaperContentSchema`, `paperSetContentSchema`), never here.
  */
 export interface DesignPaperEnvelope {
   /** Which paper it is; a BOM says none. */
@@ -29,7 +29,7 @@ export interface DesignPaperEnvelope {
 
 /**
  * One paper of a design as it was made: its words, its counts and, where it was made with rates, its money. One of
- * drawings names the set of sheets it shows (`designVersionDrawings`). Its files, a PDF, a BOM's Excel, and the CAD
+ * drawings names the set of sheets it shows (`designVersionDrawings`), and one that is a set names other papers. Its files, a PDF, a BOM's Excel, and the CAD
  * file and the pictures of drawings, are read from this row and that set, and kept as files of their own. A copy of a
  * design starts with no paper: a paper is of the drawing it was counted from.
  *

@@ -18,6 +18,7 @@ import { studioObjectsWords } from './studio-objects';
 import { studioObjectsCopiesWords } from './studio-objects-copies';
 import { studioObjectsListWords } from './studio-objects-list';
 import { studioPanelsWords } from './studio-panels';
+import { studioPaperSetWords } from './studio-paper-set';
 import { studioPictureWords } from './studio-picture';
 import { studioProposalWords } from './studio-proposal';
 import { studioResultWords } from './studio-result';
@@ -259,6 +260,7 @@ export function studioCanvasWords(t: T) {
     result: studioResultWords(t),
     energy: studioEnergyWords(t),
     drawings: studioDrawingsWords(t),
+    paperSet: studioPaperSetWords(t),
     approval: studioApprovalWords(t),
     proposal: studioProposalWords(t),
     bom: studioBomWords(t, steel),

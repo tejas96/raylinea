@@ -4,9 +4,10 @@ import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-vi
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
 import type { BomHeld, BomMoves } from './bom-screen-view';
 import type { DesignProposalScreen } from './design-proposal-view';
-import type { DrawingsPaperScreen, DrawingsScreen } from './drawings-view';
+import type { DrawingsFilesScreen, DrawingsScreen } from './drawings-view';
 import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
+import type { PaperSetScreen } from './paper-set-view';
 import type { ResultNote } from './result-note-view';
 import type { RoofPapersScreen } from './roof-papers-view';
 import type { SideSaving } from './studio-save-queue';
@@ -79,8 +80,10 @@ export interface ResultScreen {
   readonly covers: boolean;
   /** The drawings, and their window beside the house. */
   readonly drawings: DrawingsScreen;
-  /** Those drawings on paper, asked for in their window. */
-  readonly drawingsPaper: DrawingsPaperScreen;
+  /** The files of those drawings, asked for in their window. */
+  readonly drawingsPaper: DrawingsFilesScreen;
+  /** The papers of the design for one reader, in one PDF. */
+  readonly paperSet: PaperSetScreen;
   /** The roof certificates of its buildings, in the window of the signs. */
   readonly roofPapers: RoofPapersScreen;
   /** The two signs of the design, and their window. */

@@ -3,9 +3,10 @@ import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
 import { numbersIn } from './drawing-layout-lists';
 import { sizeWithin } from './drawing-letters';
-import type { DrawingCode, DrawingSheet, DrawnPicture } from './drawing-marks';
+import type { DrawingSheet, DrawnPicture } from './drawing-marks';
 import { marksOf, wordsDrawn } from './drawing-pen';
 import type { PlanAsk } from './drawing-plan';
+import type { ConnectionNumbers } from './drawing-readers';
 import { standardsOf } from './drawing-standards';
 import {
   batteriesNamed,
@@ -20,7 +21,7 @@ import { coverPictureIn } from './drawing-views';
 import type { DrawingWords, LegsMade } from './drawing-words';
 import { roofKindOf } from './roof-kind';
 import type { StudioSite } from './site';
-import type { DesignMount } from './vocabulary';
+import type { DesignMount, DrawingCode } from './vocabulary';
 import type { FactTold } from './weather-shown';
 import type { WiredAsk } from './wiring-parts';
 
@@ -93,11 +94,39 @@ export function placeRows(
   ];
 }
 
-/** What the engineer needs of the place says when it is not known; the rest is then left out. */
-function siteRows(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
+/** Who joins the site to the grid, and up to which load. */
+const joinedRows = ({ site }: Pick<CoverAsk, 'site'>, { cover, kw }: DrawingWords) =>
+  ({
+    discom: [cover.facts.discom, site.utilityOperator || null],
+    load: [cover.facts.load, site.sanctionedLoadKw === null ? null : kw(site.sanctionedLoadKw)],
+  }) as const;
+
+/** What a power company looks for first: what is not known of it says so. */
+function companyFacts(
+  ask: Pick<CoverAsk, 'site'>,
+  { consumer, application }: ConnectionNumbers,
+  words: DrawingWords,
+): readonly Fact[] {
+  const { facts } = words.cover;
+  const { discom, load } = joinedRows(ask, words);
+  const rows = [
+    discom,
+    [facts.consumer, consumer],
+    load,
+    [facts.application, application],
+  ] as const;
+  return rows.map(([name, value]) => [name, value ?? words.unknown]);
+}
+
+/**
+ * What the engineer needs of the place says when it is not known; the rest is then left out. `apart`: who joins it to
+ * the grid has a table of its own.
+ */
+function siteRows(ask: CoverAsk, apart: boolean, words: DrawingWords): readonly Fact[] {
   const { document, site, place, scene } = ask;
-  const { cover, kw } = words;
+  const { cover } = words;
   const { facts } = cover;
+  const joined = joinedRows(ask, words);
   const tops = document.roofs.map((roof, i) =>
     roofKindOf(roof) === 'hole' ? 0 : (roofHeights(scene, i)?.topM ?? 0),
   );
@@ -107,8 +136,7 @@ function siteRows(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
   return [
     ...known(facts.address, site.address),
     ...known(facts.pin, site.pin && cover.pin(site.pin.latitude, site.pin.longitude)),
-    ...known(facts.discom, site.utilityOperator),
-    ...known(facts.load, site.sanctionedLoadKw === null ? null : kw(site.sanctionedLoadKw)),
+    ...(apart ? [] : [...known(...joined.discom), ...known(...joined.load)]),
     ...placeRows(ask, words),
     // Near the sea the list of the codes says it; where nobody knows, that list may lack one.
     ...(typeof place.bySea === 'boolean'
@@ -163,10 +191,18 @@ function pictureUnder([left, right]: readonly [Block, Block]): DrawnPicture | nu
   ]);
 }
 
-/** `pictured`: there is a picture of the plant to stand under the lists. */
+/** `pictured`: there is a picture of the plant to stand under the lists; `connection`: the set is for a power company. */
 export function coverDrawing(
   ask: CoverAsk,
-  { others, pictured }: { readonly others: readonly SheetListed[]; readonly pictured: boolean },
+  {
+    others,
+    pictured,
+    connection,
+  }: {
+    readonly others: readonly SheetListed[];
+    readonly pictured: boolean;
+    readonly connection: ConnectionNumbers | null;
+  },
   words: DrawingWords,
 ): DrawingSheet {
   const { cover } = words;
@@ -232,7 +268,10 @@ export function coverDrawing(
       ...stackOf(
         [
           factsBlock(cover.system, systemFacts(ask, words)),
-          factsBlock(cover.site, siteRows(ask, words)),
+          ...(connection === null
+            ? []
+            : [factsBlock(cover.company, companyFacts(ask, connection, words))]),
+          factsBlock(cover.site, siteRows(ask, connection !== null, words)),
           factsBlock(cover.people, persons),
         ],
         DRAWING_COLUMN,

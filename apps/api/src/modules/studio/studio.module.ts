@@ -72,6 +72,8 @@ import { StudioPaperRepository } from './studio.paper.repository';
 import { StudioPaperService } from './studio.paper.service';
 import { StudioPaperFilesService } from './studio.paper-files.service';
 import { StudioPaperPrintAdminRepository } from './studio.paper-print.admin.repository';
+import { StudioPaperSetController } from './studio.paper-set.controller';
+import { StudioPaperSetService } from './studio.paper-set.service';
 import { StudioPictureActivityRegistration } from './studio.picture.activities';
 import { StudioPictureRepository } from './studio.picture.repository';
 import { StudioPictureService } from './studio.picture.service';
@@ -82,6 +84,7 @@ import { StudioRoofPaperController } from './studio.roof-paper.controller';
 import { StudioRoofPaperRepository } from './studio.roof-paper.repository';
 import { StudioRoofPaperService } from './studio.roof-paper.service';
 import { StudioService } from './studio.service';
+import { StudioSetFileService } from './studio.set-file.service';
 import { StudioSignPapersService } from './studio.sign-papers.service';
 import { StudioSignedFileService } from './studio.signed-file.service';
 import { StudioSiteDataRepository } from './studio.site-data.repository';
@@ -226,6 +229,7 @@ const buildingOutlineProvider: Provider = {
     StudioDrawingsPaperController,
     StudioEnergyPaperController,
     StudioRoofPaperController,
+    StudioPaperSetController,
     StudioEnergyStartController,
     PlacesController,
     StudioSteelFramesController,
@@ -269,6 +273,8 @@ const buildingOutlineProvider: Provider = {
     StudioPaperPrintAdminRepository,
     StudioPaperRepository,
     StudioPaperService,
+    StudioPaperSetService,
+    StudioSetFileService,
     StudioPictureActivityRegistration,
     StudioPictureReadRepository,
     StudioPictureRepository,

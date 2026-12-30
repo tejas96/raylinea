@@ -31,17 +31,16 @@ function roofWithPanels(document: StudioDocument): number | null {
   return area > 0 ? area : null;
 }
 
-/** What the window shows, as the paper says it; `null` while it shows no year. */
+/** What the year shows, as the paper says it; `null` while it shows none. */
 function figuresOf(
-  energy: Pick<EnergyWindow, 'shown' | 'inverterKw'> | null,
+  { shown, inverterKw }: Pick<EnergyWindow, 'shown' | 'inverterKw'>,
   { kwp, panels }: DesignSize,
   document: StudioDocument | null,
 ): Figures | null {
-  const shown = energy?.shown ?? null;
-  if (energy === null || shown === null || document === null) return null;
+  if (shown === null || document === null) return null;
   const { kwhPerKw, loadPercent, guessed, limitUnknown, usual, last, sun } = shown;
   return {
-    ...{ kw: kwp, panels, inverterKw: energy.inverterKw, roofM2: roofWithPanels(document) },
+    ...{ kw: kwp, panels, inverterKw, roofM2: roofWithPanels(document) },
     ...{ kwhPerKw, loadPercent, guessed, limitUnknown, usual: [...usual], last },
     sun: sun && {
       kwhM2: sun.kwhM2,
@@ -57,13 +56,15 @@ const IDLE: Out = { kind: 'idle' };
 const PLACE = 'paper';
 
 /**
- * A design's year on paper: made by the server from what the window shows, looked at, saved and sent. Its page of the
+ * A design's year on paper: made by the server from what its window shows, looked at, saved and sent. Its page of the
  * shade is of the pictures that the design's version keeps: where that has none yet, this device makes them first.
  */
 export function useEnergyPaper(input: {
   readonly designId: string;
-  /** The window it is asked in; `null`: it is closed. */
-  readonly energy: EnergyWindow | null;
+  /** The window it is asked in stands open. */
+  readonly open: boolean;
+  /** What the year shows now, also while that window is closed. */
+  readonly energy: () => Pick<EnergyWindow, 'shown' | 'inverterKw'>;
   readonly size: DesignSize;
   readonly now: CountedOnNow;
   readonly latest: { readonly current: History<StudioDocument> | null };
@@ -76,8 +77,10 @@ export function useEnergyPaper(input: {
   readonly screen: EnergyPaperScreen;
   /** The paper on the screen closes; `false` with none there. */
   readonly back: () => boolean;
+  /** The report of the year as it stands at the press, for a set that it goes with. */
+  readonly make: (signal: AbortSignal) => Promise<Shown>;
 } {
-  const { designId, latest, queue, house, sunOf } = input;
+  const { designId, open, latest, queue, house, sunOf } = input;
   const { energyPaper, designProposal, file } = useRepositories();
   const { outOf, press, leave } = usePaperPresses<typeof PLACE, EnergyPaperAsk>();
   const [shown, setShown] = useState<Shown | null>(null);
@@ -85,13 +88,12 @@ export function useEnergyPaper(input: {
     leave(PLACE);
     setShown(null);
   }, [leave]);
-  const open = input.energy !== null;
   // With its window closed nobody waits for a paper.
   useEffect(() => (open ? close : undefined), [open, close]);
-  // A press goes on after it waited for the saves: what the window shows may be another by then.
+  // A press goes on after it waited for the saves: what the year shows may be another by then.
   const now = useStableMoves({
     ...input.now,
-    figures: () => figuresOf(input.energy, input.size, latest.current?.present ?? null),
+    figures: () => figuresOf(input.energy(), input.size, latest.current?.present ?? null),
   });
 
   /**
@@ -197,6 +199,7 @@ export function useEnergyPaper(input: {
     close,
   });
   return {
+    make,
     screen: useSameFields<EnergyPaperScreen>({ shown, out: outOf(PLACE), moves }),
     back: () => {
       if (shown === null) return false;

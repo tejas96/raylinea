@@ -2,7 +2,10 @@ import type { RoofPaper, RoofPaperWrite } from '@raylinea/contracts';
 import type { DrawingWords, HouseSaid } from '@raylinea/domain';
 import type { PaperOut, PaperTaker } from './bom-papers-view';
 
-/** The roof certificates of a design, as the signs' window shows them: a form for each building, and its paper. */
+/**
+ * The roof certificates of a design, as the signs' window shows them: a form for each building, and its paper. The page
+ * that prints the papers of a design lists them too.
+ */
 
 /** A building with tables on it, as the design stands now, and the certificate it has. */
 export interface RoofHouse {
@@ -52,7 +55,7 @@ export interface RoofPapersShown {
 }
 
 export interface RoofPapersScreen {
-  /** `null`: the signs' window is closed. */
+  /** `null`: no window that has them stands open. */
   readonly shown: RoofPapersShown | null;
   /** The paper on the screen, over the window; `null`: there is none. */
   readonly paper: RoofPaper | null;

@@ -14,6 +14,7 @@ export * from './house-sun';
 export * from './objects';
 export { studioPanelsSchema } from './panels';
 export * from './paper';
+export * from './paper-set';
 export * from './picture';
 export * from './places';
 export * from './roof-paper';

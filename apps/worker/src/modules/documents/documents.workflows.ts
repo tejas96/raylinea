@@ -158,15 +158,16 @@ export async function proposalDocument(
 const { designPaperPage, keepDesignPaper, designSheetPage, keepDesignSheet } = proxyActivities<
   DesignPaperActivities & DesignSheetActivities
 >({
-  // One read or one store check; a step still running after this is stuck.
-  startToCloseTimeout: '1 minute',
+  // One read, one store check, or the PDFs of a set read and joined; a step still running after this is stuck.
+  startToCloseTimeout: '2 minutes',
   // As a proposal's: the paper is kept, so an outage only delays its file.
   retry: { initialInterval: '5 seconds', maximumInterval: '5 minutes' },
 });
 
 /**
- * The PDF of a design's paper, printed from the web's own page as a proposal's is. A print that fails its
- * two tries fails the run, and nobody is told: whoever asked is still looking, and asks again.
+ * The PDF of a design's paper, printed from the web's own page as a proposal's is; that of a set the api joins in
+ * its first step, and nothing is printed. A print that fails its two tries fails the run, and nobody is told:
+ * whoever asked is still looking, and asks again.
  */
 export async function designPaper(
   input: WorkflowInput<typeof designPaperWorkflow>,

@@ -4,6 +4,7 @@ import {
   type History,
   onPaperOf,
   PAPER_READERS,
+  type PaperReader,
   type ShownBom,
   type SiteSeen,
   type StudioDocument,
@@ -11,7 +12,7 @@ import {
 import { boughtOf } from '@raylinea/domain/studio-kernel';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
-import { fileOnceMade, stillAsked, yearWorkedOut } from './bom-paper-waits';
+import { fileOnceMade, settledFrom, stillAsked } from './bom-paper-waits';
 import type {
   BomPaperFrom,
   BomPaperMoves,
@@ -19,6 +20,7 @@ import type {
   PaperAsk,
   PaperChoice,
   PaperHands,
+  PaperOf,
 } from './bom-papers-view';
 import type { BomRateQueue } from './bom-rate-queue';
 import { useRepositories } from './context';
@@ -77,6 +79,10 @@ export function useBomPapers(input: {
 }): {
   readonly papers: BomPapers;
   readonly moves: BomPaperMoves;
+  /** The readers that the list has nothing for, on the print page too; with no list counted, all of them. */
+  readonly empty: ReadonlySet<PaperReader>;
+  /** A paper of the list as it stands at the press, for a set that it goes with. */
+  readonly make: (of: PaperOf, hands: PaperHands, signal: AbortSignal) => Promise<BomPaper>;
   /** The paper on the screen closes; `false` with none there. */
   readonly back: () => boolean;
 } {
@@ -94,7 +100,7 @@ export function useBomPapers(input: {
   useEffect(() => (choice === null ? undefined : closePaper), [choice, closePaper]);
   useEffect(() => (open ? () => leave('foot') : undefined), [open, leave]);
 
-  const standsNow = ({ withRates }: PaperAsk): Stands => ({
+  const standsNow = ({ withRates }: PaperOf): Stands => ({
     design: latest.current?.present ?? null,
     round: withRates ? rates.held().round : null,
   });
@@ -108,9 +114,9 @@ export function useBomPapers(input: {
     yearComing: () => input.yearComing,
   });
 
-  const make = async (ask: PaperAsk, hands: PaperHands, signal: AbortSignal) => {
+  const make = async (ask: PaperOf, hands: PaperHands, signal: AbortSignal) => {
     if (ask.withRates) await rates.settled();
-    await yearWorkedOut(now.yearComing, signal);
+    await settledFrom(now.yearComing, signal);
     const version = await input.queue.savedVersion();
     if (version === null) throw new UnsavedError();
     const of = standsNow(ask);
@@ -160,6 +166,8 @@ export function useBomPapers(input: {
     );
   }, [bom]);
   return {
+    empty,
+    make: async (of, hands, signal) => (await make(of, hands, signal)).paper,
     papers: useSameFields<BomPapers>({
       empty,
       shown: shown?.paper ?? null,

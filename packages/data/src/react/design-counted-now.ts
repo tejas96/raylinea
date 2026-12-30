@@ -1,7 +1,7 @@
 import type { DesignCount } from '@raylinea/contracts';
 import type { History, SiteSeen, StudioDocument } from '@raylinea/domain';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
-import { yearWorkedOut } from './bom-paper-waits';
+import { settledFrom } from './bom-paper-waits';
 import type { YearSaid } from './energy-view';
 import type { StudioSaveQueue } from './studio-save-queue';
 
@@ -37,7 +37,7 @@ export async function designCountedNow({
   readonly counted: DesignCount;
 }> {
   const [drawing, site] = [latest.current?.present, now.site()];
-  await yearWorkedOut(() => now.yearComing() || now.count() === null, NEVER_LEFT);
+  await settledFrom(() => now.yearComing() || now.count() === null, NEVER_LEFT);
   const version = await queue.savedVersion();
   if (version === null) throw new UnsavedError();
   // An Undo while it was on its way: the design saved now is not the one that was looked at.

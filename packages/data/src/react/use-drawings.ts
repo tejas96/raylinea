@@ -3,6 +3,7 @@ import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
 import {
   type DesignSignKind,
   drawingsFor,
+  feedsNothing,
   papersOfSign,
   signsAwaited,
   siteLineOf,
@@ -17,7 +18,13 @@ import {
 import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
 import { yearComingOf } from './design-size-of';
-import type { DrawingsScreen, DrawingsShown, SheetsShown, SigningShown } from './drawings-view';
+import type {
+  DrawingsScreen,
+  DrawingsShown,
+  SheetsShown,
+  SigningShown,
+  WiringStands,
+} from './drawings-view';
 import { type ResultReads, wiringFaultsOf } from './result-notes-of';
 import type { DesignSize } from './result-screen-view';
 import { useSameData, useSameFields } from './same-data';
@@ -49,7 +56,7 @@ type Signing = Extract<ResultWindowAt, { page: 'sign' }>;
 const signingOf = ({ at }: ResultWindow): Signing | null =>
   at?.tab === 'approval' && at.page === 'sign' ? at : null;
 
-/** The page that prints them. Signs that are not read are not said to be missing: the server knows them. */
+/** The page that prints the papers of the design. Signs that are not read are not said to be missing: the server knows them. */
 function printOf(
   open: DrawingsOpen | null,
   signed: ApprovalScreen['signed'],
@@ -120,7 +127,7 @@ function yearMissing({ year }: DesignSize): Missing {
   return year.kind === 'failed' ? { retry: year.retry } : null;
 }
 
-/** Closes the sheet that stands open, else the page that prints them. */
+/** Closes the sheet that stands open, else the page that prints the papers. */
 function stepBack(over: DrawingsOpen | Signing | null, moves: DrawingsScreen['moves']): boolean {
   if (over === null) return false;
   if (over.sheet !== null) moves.closeSheet();
@@ -129,12 +136,17 @@ function stepBack(over: DrawingsOpen | Signing | null, moves: DrawingsScreen['mo
   return true;
 }
 
+function wiringStandsOf(wiring: ResultReads['wiring']): WiringStands {
+  if (wiring.kind !== 'made') return wiring.kind === 'making' ? 'feeds' : wiring.kind;
+  return feedsNothing(wiring.value.wired) ? 'bare' : 'feeds';
+}
+
 const wholeSet = (signed: SetAsk['signed'], pictured: SetAsk['pictured']): SetAsk => ({
-  ...{ only: drawingsFor('all'), signed, pictured },
+  ...{ only: drawingsFor('all'), signed, pictured, connection: null },
 });
 /** A sign is of the drawings alone: no picture of the 3D is under it. */
 const setOfSign = (kind: DesignSignKind): SetAsk => ({
-  ...{ only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED },
+  ...{ only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED, connection: null },
 });
 
 /**
@@ -205,7 +217,7 @@ export function useDrawings(input: DrawingsInput): {
   const signed = useSameFields<SigningShown>({ ...set, placeAgain: place.missing?.retry ?? null });
   const shown = useSameFields<DrawingsShown>({
     ...{ ...set, views: views.shown, notes, print, unread: what, canRetry: unread.canRetry },
-    noWiring: wiring.kind === 'none',
+    wiring: wiringStandsOf(wiring),
   });
   const toSheet = (to: number | null) => {
     if (signing !== null) window.to({ ...signing, sheet: to });

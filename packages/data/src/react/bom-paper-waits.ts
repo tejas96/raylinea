@@ -57,12 +57,12 @@ export async function fileOnceMade(
   }
 }
 
-/** How long a paper, or a sign, waits for what its design counts. */
-const YEAR_WAIT_MS = 10_000;
-const YEAR_LOOK_MS = 250;
+/** How long a paper, or a sign, waits for what its design counts, or for the site to be saved. */
+const SETTLE_WAIT_MS = 10_000;
+const SETTLE_LOOK_MS = 250;
 
-/** Until the design's year is worked out, so its version has it; one that stays out is left out. */
-export async function yearWorkedOut(coming: () => boolean, signal: AbortSignal): Promise<void> {
-  const last = Date.now() + YEAR_WAIT_MS;
-  while (coming() && Date.now() < last) await waited(YEAR_LOOK_MS, signal);
+/** Waits while it is `coming`, so the version has it; what has not come in that time is left out. */
+export async function settledFrom(coming: () => boolean, signal: AbortSignal): Promise<void> {
+  const last = Date.now() + SETTLE_WAIT_MS;
+  while (coming() && Date.now() < last) await waited(SETTLE_LOOK_MS, signal);
 }

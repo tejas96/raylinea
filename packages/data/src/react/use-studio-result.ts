@@ -12,14 +12,7 @@ import type { WiringSaid } from './approval-lines';
 import { designCountOf } from './design-count-of';
 import { designSizeOf, yearComingOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
-import {
-  firstNoteOf,
-  listNotesOf,
-  noMeterOf,
-  notesOf,
-  type ResultReads,
-  wiringFaultsOf,
-} from './result-notes-of';
+import { firstNoteOf, listNotesOf, noMeterOf, notesOf, type ResultReads } from './result-notes-of';
 import type { BomShown, CustomerLook, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
@@ -35,14 +28,12 @@ import { type CustomerShown, customerLookOf } from './use-customer-look';
 import { useDesignProposal } from './use-design-proposal';
 import type { DesignYearRead } from './use-design-year';
 import { useDrawings } from './use-drawings';
-import { useDrawingsPaper } from './use-drawings-paper';
 import type { useEnergyHand } from './use-energy-hand';
-import { useEnergyPaper } from './use-energy-paper';
 import { useEnergyWindow } from './use-energy-window';
 import { type HouseSunGround, useHouseSun } from './use-house-sun';
 import type { PanelSuns } from './use-panel-suns';
+import { printedFor, useResultPapers } from './use-result-papers';
 import type { ResultWindow } from './use-result-window';
-import { useRoofPapers } from './use-roof-papers';
 import { useSession } from './use-session';
 import { siteSeenOf } from './use-site-form';
 
@@ -120,13 +111,15 @@ export function useStudioResult(
   const firstNote = useMemo(() => firstNoteOf(notes), [notes]);
   const over = has ? input.window.at : null;
   const open = over?.tab === 'bom';
+  // The page that prints the papers has the BOM among them.
+  const listed = open || printedFor(over) !== null;
   // A sign keeps what its version counts, as a paper does.
   const {
     coming,
     count: countBom,
     ...counts
-  } = useBomCounted(open || over?.tab === 'approval', document, { structure, wiring });
-  const counted = { ...counts, bom: open ? counts.bom : null };
+  } = useBomCounted(listed || over?.tab === 'approval', document, { structure, wiring });
+  const counted = { ...counts, bom: listed ? counts.bom : null };
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
   // Who may see what things cost: without it no price is asked for, and none is shown.
   const roles = useSession().user?.tenant?.roles ?? [];
@@ -140,9 +133,10 @@ export function useStudioResult(
   });
   const listNotes = useMemo(() => listNotesOf(notes, counted.bom), [notes, counted.bom]);
   const held = useSameFields(bom.held);
+  const counting = coming || held.counting;
   const rates = useBomMoney({
-    ...{ designId: input.designId, allowed: prices, bom: held.bom, open },
-    ...{ still: !coming && !held.counting, openAt: bom.openRate },
+    ...{ designId: input.designId, allowed: prices, bom: open ? held.bom : null, open },
+    ...{ still: !counting, openAt: bom.openRate },
     ...{
       card: held.card?.line.key ?? null,
       opening: bom.opening,
@@ -161,9 +155,9 @@ export function useStudioResult(
   };
   const siteNow = () => input.opened && siteSeenOf(input.opened);
   const yearComing = yearComingOf(size.year, sun);
-  const { papers, ...paper } = useBomPapers({
+  const { papers, empty, make, ...paper } = useBomPapers({
     ...{ designId: input.designId, kw: size.kwp, open, choice: held.printing },
-    ...{ bom: held.bom, counting: coming || held.counting, notes: listNotes },
+    ...{ bom: held.bom, counting, notes: listNotes },
     ...{ listNow: bom.listNow, latest: input.latest, rates: rates.queue },
     ...{ count: countNow, site: siteNow, yearComing },
     ...{ queue: input.queue, readAgain: input.readAgain },
@@ -214,26 +208,10 @@ export function useStudioResult(
     timeZone: formats.timeZone,
     now: countedOn,
     toStep: (next) => void input.toStep(next),
-    print: () => {
-      openBom();
-      bom.moves.startPrint();
-    },
+    print: () => window.to({ tab: 'drawings', sheet: null, reader: 'all' }),
   });
   const drawings = useDrawings({
     ...{ ...input, window, size, notes, approval: approval.screen },
-  });
-  const onPaper = useDrawingsPaper({
-    ...{ designId: input.designId, open: over?.tab === 'drawings' },
-    reader: over?.tab === 'drawings' ? over.reader : null,
-    ...{ signed: approval.screen.signed, signsAgain: approval.screen.moves.readAgain },
-    shotsOf: drawings.shotsOf,
-    now: { ...countedOn, wiringFaults: () => wiringFaultsOf(wiring) },
-    ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
-  });
-  const roof = useRoofPapers({
-    ...{ designId: input.designId, window, opened: input.opened, drawn: drawings.drawn },
-    ...{ maySign: holdsOutright(roles, SIGNS_DESIGNS), now: countedOn },
-    ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
   });
   const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
@@ -247,9 +225,11 @@ export function useStudioResult(
     ...{ editable: input.editable, hand: input.energy.hand, lossMoves: input.energy.moves },
   });
   const { energy } = year;
-  const report = useEnergyPaper({
-    ...{ designId: input.designId, energy, size, now: countedOn, sunOf },
-    ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
+  const { screens, back } = useResultPapers({
+    ...{ ...input, window, size, drawings, year, sunOf, now: countedOn },
+    may: { edit: input.editable, sign: holdsOutright(roles, SIGNS_DESIGNS) },
+    signs: { signed: approval.screen.signed, again: approval.screen.moves.readAgain },
+    bom: { empty, make, money, counting, list: held.bom },
     house: input.customer.house,
   });
   const footOpen = [
@@ -275,7 +255,10 @@ export function useStudioResult(
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
       else if (
-        ![onPaper, drawings, roof, approval, paper, bom, report, year].some((part) => part.back())
+        ![
+          ...[back.set, drawings.back, back.roof, approval.back],
+          ...[paper.back, bom.back, back.energy, year.back],
+        ].some((stepBack) => stepBack())
       )
         closeWindow();
       return footOpen;
@@ -283,8 +266,7 @@ export function useStudioResult(
   });
   return useSameFields<ResultScreen>({
     ...{ here, size, yearOpens: year.opens, noMeter: noMeterOf(wiring), note: firstNote },
-    ...{ list, energy, energyPaper: report.screen },
-    ...{ drawings: drawings.screen, drawingsPaper: onPaper.screen, roofPapers: roof.screen },
+    ...{ ...screens, list, energy, drawings: drawings.screen },
     covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     proposal,

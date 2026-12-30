@@ -89,6 +89,7 @@ import {
   type EnergyPaperRepository,
 } from './studio/energy-paper-repository';
 import { createEnergyRepository, type EnergyRepository } from './studio/energy-repository';
+import { createPaperSetRepository, type PaperSetRepository } from './studio/paper-set-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
 import {
   createRoofPaperRepository,
@@ -160,6 +161,8 @@ export interface Repositories {
   drawingsPaper: DrawingsPaperRepository;
   /** The roof certificates of a design, and their files. */
   roofPaper: RoofPaperRepository;
+  /** Papers of a design that go to one reader in one PDF. */
+  paperSet: PaperSetRepository;
   /** The two signs of a design, and who is asked for them. */
   designSign: DesignSignRepository;
   designProposal: DesignProposalRepository;
@@ -274,6 +277,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     energyPaper: createEnergyPaperRepository(api),
     drawingsPaper: createDrawingsPaperRepository(api),
     roofPaper: createRoofPaperRepository(api),
+    paperSet: createPaperSetRepository(api),
     designSign: createDesignSignRepository(api),
     designProposal: createDesignProposalRepository(api),
     places: createPlacesRepository(api),

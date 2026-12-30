@@ -35,8 +35,8 @@ import { siteSeenSchema } from './site';
 const c = initContract();
 
 /*
- * The BOM on paper: the device sends the words and the counts as its list shows them, in English, and the
- * server adds who, when and, where it is asked and allowed, the money. The paper is kept as it was made, and
+ * The BOM on paper: the device sends the words and the counts in English, as its list shows them or, for `outside`,
+ * as they stand at the site, and the server adds who, when and, where it is asked and allowed, the money. The paper is kept as it was made, and
  * its PDF, its Excel and the screen all read that one record. No amount is ever taken from a device.
  */
 
@@ -54,6 +54,7 @@ const rowSchema = z.object({
   wastage: bomQuantitySchema.nullable(),
   /** What those two are counted in, where the order is in another: metres, for an order in rolls. */
   countedIn: paperText.nullable(),
+  /** What is ordered; for `outside`, what stands at the site (`installedOf`). */
   order: bomQuantitySchema,
   unit: paperText,
 });
@@ -107,7 +108,11 @@ export const bomPaperWriteSchema = sharedSchema
   .refine(
     ({ groups }) => groups.reduce((sum, { rows }) => sum + rows.length, 0) <= BOM_COST_LINES_MAX,
     { message: `A paper holds ${BOM_COST_LINES_MAX} lines at most.`, path: ['groups'] },
-  );
+  )
+  .refine(({ reader, withRates }) => reader !== 'outside' || !withRates, {
+    message: 'What things cost to buy goes to no customer and no power company.',
+    path: ['withRates'],
+  });
 export type BomPaperWrite = z.infer<typeof bomPaperWriteSchema>;
 
 /** What a line costs, as the server said it when the paper was made; `rate` `null`: it is missing. */

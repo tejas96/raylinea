@@ -11,7 +11,7 @@ src/config/env.ts      the app's typed env
 src/common/            plumbing 2+ modules need: auth/ (guard, route-access and route-billing maps,
                        cookies, session, the print page's grant), db/ (the pools), temporal/, filters/, errors/, request-id.ts, logging.ts,
                        creation-key.ts, client-version.ts, file-names.ts
-                       (what a saved file is called)
+                       (what a saved file is called), pdf-pages.ts (puts a file behind the pages of a PDF)
 src/modules/<m>/       <m>.module|public|controller|service|repository.ts · internal/
 src/scripts/<verb>-<noun>.ts   boots the app context, calls the service of each thing it does, holds no logic, exits
                                · `redact-credentials.ts`: the scripts' shared helper, not a command

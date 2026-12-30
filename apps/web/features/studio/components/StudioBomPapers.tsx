@@ -1,6 +1,6 @@
 'use client';
 import type { BomActs, BomShown, PaperAsk } from '@raylinea/data/react';
-import type { MeasurementSystem, PaperReader } from '@raylinea/domain';
+import type { BomReader, MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Menu, ShellGlyph } from '@raylinea/ui';
 import { usePaperHands } from '../hooks/use-paper-hands';
@@ -19,7 +19,7 @@ export interface PaperFacts {
 /** Why no paper can be asked for now; `null`: one can. */
 export const paperOffOf = (
   { bom, coming, counting, papers }: BomShown,
-  reader: PaperReader,
+  reader: BomReader,
   { bom: words }: StudioCanvasWords,
 ) => {
   if (bom === null || coming || counting) return words.counting;

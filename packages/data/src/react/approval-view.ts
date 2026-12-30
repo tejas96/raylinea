@@ -237,7 +237,7 @@ export interface ApprovalMoves {
   /** To the step where the thing a note is about is changed. */
   readonly toThing: (point: SignPoint) => void;
   readonly toStep: (step: StepInHand) => void;
-  /** To the papers, with the print card open. */
+  /** To the page that prints the papers of the design. */
   readonly print: () => void;
   readonly startPicking: () => void;
   readonly stopPicking: () => void;

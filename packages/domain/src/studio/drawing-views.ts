@@ -2,7 +2,6 @@ import { buildingsWithTables } from './drawing-buildings';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { numbersIn, panelsOnRoofs, powerOf } from './drawing-layout-lists';
 import {
-  type DrawingCode,
   type DrawingSheet,
   type DrawnPicture,
   type HouseParts,
@@ -20,6 +19,7 @@ import { type Fact, factsBlock, notesBlock, stackOf } from './drawing-tables';
 import type { DrawingWords, LegsMade } from './drawing-words';
 import { rodsOf } from './panels-safety';
 import { VIEW_TILT_3D } from './view-moves';
+import type { DrawingCode } from './vocabulary';
 import type { WiredAsk } from './wiring-parts';
 
 /**

@@ -2,12 +2,12 @@ import type { StandardAbout } from '../format/drawing-facts';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
 import type { ElectricWords } from './drawing-electric-words';
-import type { DrawingCode, DrawingPage, DrawingViewSaid } from './drawing-marks';
+import type { DrawingPage, DrawingViewSaid } from './drawing-marks';
 import type { SteelWords } from './drawing-steel-words';
 import type { RoofName } from './roof-names';
 import type { ParapetBuild } from './roof-parts';
 import type { ObjectKind } from './site-objects';
-import type { DesignMount } from './vocabulary';
+import type { DesignMount, DrawingCode } from './vocabulary';
 
 /** The small names in the cells of a title block. */
 export type FrameName =
@@ -245,6 +245,8 @@ export interface CoverWords {
   readonly noStandards: string;
   readonly about: Readonly<Record<StandardAbout, string>>;
   readonly system: string;
+  /** Over what a power company knows the site by. */
+  readonly company: string;
   readonly site: string;
   readonly people: string;
   readonly facts: Readonly<Record<CoverFact, string>>;
@@ -272,7 +274,9 @@ export type CoverFact =
   | 'address'
   | 'pin'
   | 'discom'
+  | 'consumer'
   | 'load'
+  | 'application'
   | 'wind'
   | 'land'
   | 'quake'

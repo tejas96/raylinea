@@ -7,6 +7,8 @@ import {
   drawingsPaperContentSchema,
   type EnergyPaperContent,
   energyPaperContentSchema,
+  type PaperSetContent,
+  paperSetContentSchema,
   type RoofPaperContent,
   roofPaperContentSchema,
 } from '@raylinea/contracts';
@@ -16,7 +18,7 @@ import {
   designPaper,
   type TenantPool,
 } from '@raylinea/db';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
 
@@ -26,6 +28,8 @@ interface PaperContents {
   readonly energy: EnergyPaperContent;
   readonly drawings: DrawingsPaperContent;
   readonly roof: RoofPaperContent;
+  /** Other papers of the same design, by their ids. */
+  readonly set: PaperSetContent;
 }
 export type DesignPaperKind = keyof PaperContents;
 
@@ -39,6 +43,13 @@ export type StoredPaper<Kind extends DesignPaperKind = DesignPaperKind> = {
     readonly content: PaperContents[Of];
   };
 }[Kind];
+
+/** The same as a set takes it: with the save of the design that it is of, and the version of it. */
+export type PaperToJoin = StoredPaper & {
+  readonly saved: number;
+  /** `null`: a paper of before versions. */
+  readonly versionId: string | null;
+};
 
 export const isPaperOf = <Kind extends DesignPaperKind>(
   paper: StoredPaper,
@@ -102,6 +113,8 @@ function readOf(content: DesignPaperEnvelope) {
       return { kind: 'drawings', content: drawingsPaperContentSchema.parse(content) } as const;
     case 'roof':
       return { kind: 'roof', content: roofPaperContentSchema.parse(content) } as const;
+    case 'set':
+      return { kind: 'set', content: paperSetContentSchema.parse(content) } as const;
     default:
       return { kind: 'energy', content: energyPaperContentSchema.parse(content) } as const;
   }
@@ -122,5 +135,41 @@ export class StudioPaperRepository {
         .where(and(eq(designPaper.tenantId, tenantId), eq(designPaper.id, paperId)));
       return row === undefined ? null : { ...row, ...readOf(row.content) };
     });
+  }
+
+  /** The papers of a design by their ids, in that order; one that is not this design's is left out. */
+  async ofDesign(
+    tenantId: string,
+    designId: string,
+    paperIds: readonly string[],
+  ): Promise<readonly PaperToJoin[]> {
+    const { id, withRates, content, version: saved, designVersionId: versionId } = designPaper;
+    const rows = await this.db.withTenantTransaction(tenantId, (tx) =>
+      tx
+        .select({ id, withRates, content, saved, versionId })
+        .from(designPaper)
+        .where(
+          and(
+            eq(designPaper.tenantId, tenantId),
+            eq(designPaper.designId, designId),
+            inArray(id, [...paperIds]),
+          ),
+        ),
+    );
+    return paperIds.flatMap((paperId) => {
+      const row = rows.find((each) => each.id === paperId);
+      return row === undefined ? [] : [{ designId, ...row, ...readOf(row.content) }];
+    });
+  }
+
+  /** Keeps a paper that is made of nothing but what it says. */
+  keep<Content extends DesignPaperEnvelope>(
+    tenantId: string,
+    paper: Omit<PaperOfVersion<Content>, 'tenantId'>,
+    act: Act,
+  ): Promise<{ readonly id: string; readonly content: Content }> {
+    return this.db.withTenantTransaction(tenantId, (tx) =>
+      paperKeptIn(tx, { tenantId, ...paper }, act),
+    );
   }
 }

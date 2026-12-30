@@ -2,22 +2,19 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import {
   type DrawingsFile,
-  type DrawingsPaperScreen,
+  type DrawingsFilesScreen,
   type DrawingsPlace,
   isUnpicturedAt,
   pressSeenAt,
 } from '@raylinea/data/react';
-import type { DrawingReader } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph } from '@raylinea/ui';
 import { drawingsTakeOf } from '../hooks/paper-taker';
 import { useFilesLeave } from '../hooks/use-phone-files';
-import { DrawingsPaperSheets } from '../paper/DrawingsPaperSheets';
-import { PaperFileActs, PaperSaid, paperActOf } from './StudioPaperFile';
-import { StudioPaperView } from './StudioPaperView';
+import { PaperSaid, paperActOf } from './StudioPaperFile';
 
 interface Facts {
-  readonly paper: DrawingsPaperScreen;
+  readonly paper: DrawingsFilesScreen;
   readonly words: StudioCanvasWords;
 }
 
@@ -67,39 +64,5 @@ export function DrawingsActs({
         {words.bom.papers.title}
       </Button>
     </>
-  );
-}
-
-/** What the paper has not: its 3D views. Where they only failed, a press tries once more. */
-export function viewsLeftOut(
-  { viewsLeftOut: why, moves }: DrawingsPaperScreen,
-  reader: DrawingReader,
-  { drawings }: StudioCanvasWords,
-) {
-  if (why === null) return null;
-  const onAgain = why === 'failed' ? () => moves.again(reader) : null;
-  return { words: drawings.print.viewsLeftOut[why], onAgain };
-}
-
-/** The drawings on paper, over everything: as they are printed, with *Save PDF* and *Send* under them. */
-export function StudioDrawingsPaper({ paper, reader, words }: Facts & { reader: DrawingReader }) {
-  const { shown, out, moves } = paper;
-  const take = drawingsTakeOf(paper);
-  if (shown === null) return null;
-  return (
-    <StudioPaperView
-      paperId={shown.id}
-      title={words.drawings.tab}
-      closeWord={words.closeCard}
-      onClose={moves.close}
-      sheetsOf={(onDrawn) => <DrawingsPaperSheets paper={shown} onDrawn={onDrawn} />}
-    >
-      {{
-        said: (
-          <PaperSaid {...{ out, words }} rest={viewsLeftOut(paper, reader, words)} onAgain={take} />
-        ),
-        acts: <PaperFileActs {...{ out, words }} onTake={(use) => take({ use, reader })} />,
-      }}
-    </StudioPaperView>
   );
 }

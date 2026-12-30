@@ -29,7 +29,7 @@ const NO_FIGURE = /[^0-9.,\s-]/g;
 export const SITE_LOAD_MAX_KW = 100_000;
 
 /** A load as it is typed: what a figure is written with, and nothing else; it is read at the save. */
-const loadTyped = (typed: string): string => westernDigits(typed).replace(NO_FIGURE, '');
+export const siteLoadTyped = (typed: string): string => westernDigits(typed).replace(NO_FIGURE, '');
 
 /** The form a design opens with: the site as its host holds it, the name given once when it has none. */
 export function siteFormOf(
@@ -127,11 +127,11 @@ export function siteFormStep(
     case 'phase-picked':
       return { ...form, supplyPhase: event.phase };
     case 'load-typed':
-      return { ...form, sanctionedLoad: loadTyped(event.load), loadFaults: 0 };
+      return { ...form, sanctionedLoad: siteLoadTyped(event.load), loadFaults: 0 };
     case 'load-read':
       return {
         ...form,
-        loadFaults: loadOf(form.sanctionedLoad) === 'fault' ? form.loadFaults + 1 : 0,
+        loadFaults: siteLoadOf(form.sanctionedLoad) === 'fault' ? form.loadFaults + 1 : 0,
       };
   }
 }
@@ -186,7 +186,7 @@ export function sitePinMoved(form: SiteForm): boolean {
 }
 
 /** The typed load as a figure: none given, one a site can hold, or a text that is no such load. */
-function loadOf(typed: string): number | null | 'fault' {
+export function siteLoadOf(typed: string): number | null | 'fault' {
   if (typed.trim() === '') return null;
   const load = readFigure(typed);
   return load !== null && load > 0 && load <= SITE_LOAD_MAX_KW ? load : 'fault';
@@ -201,7 +201,7 @@ const typedOrNone = (text: string): string | null => (text.trim() === '' ? null 
 export function siteSaveOf(
   form: SiteForm,
 ): (StudioSite & { readonly pin: Coordinate; readonly mount: DesignMount }) | null {
-  const load = loadOf(form.sanctionedLoad);
+  const load = siteLoadOf(form.sanctionedLoad);
   if (form.pin === null || load === 'fault') return null;
   return {
     name: typedOrNone(form.name),

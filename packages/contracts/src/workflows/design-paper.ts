@@ -5,7 +5,8 @@ import { defineWorkflow, type WorkflowResult } from './registry';
 /**
  * The PDF of a paper of a design, made the first time a person asks for it and then kept. The way of
  * a proposal's (`proposal-document.ts`): the api answers the web's own print page, the worker prints it
- * and puts the bytes in the store, the api keeps them against the paper. Its id is the PAPER's, so one
+ * and puts the bytes in the store, the api keeps them against the paper. A set of papers has no page: the
+ * api's first step joins the PDFs of its papers and answers the kept file. Its id is the PAPER's, so one
  * paper gets one run and one PDF; ids alone ride here, and nothing of what the paper says.
  *
  * A render is tried twice, then the run fails and nobody is told: the person who asked is still

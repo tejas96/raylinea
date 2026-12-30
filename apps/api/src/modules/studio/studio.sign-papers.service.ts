@@ -47,7 +47,7 @@ export class StudioSignPapersService {
       ...{ document: of.document, design, weather, formats, roofs },
       // Only the cover and the customer's page say these, and one sign alone covers neither.
       ...{ yearKwh: 'unread' as const, installer: null },
-      set: { only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED },
+      set: { only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED, connection: null },
     };
     try {
       const pages = drawingsMadeOf(t, drawn);

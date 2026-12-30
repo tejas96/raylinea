@@ -136,10 +136,17 @@ export function useStudioDocument(
   }, [repositories, designId, holder, reopen]);
   useEffect(() => onTokenAsked(() => queue.holdUnsaved()), [onTokenAsked, queue]);
 
-  /** The design as it is saved now, its drawing and its site: a write was refused, as one of the two is another. */
+  /**
+   * The design as it is saved now, its drawing and its site: a write was refused, as one of the two is another. A sign
+   * that counted for the one before may count no more.
+   */
   const readAgain = useCallback(async () => {
-    const queryKey = queryKeys.studio.design(tenantId, designId);
-    await Promise.all([refetch(), client.invalidateQueries({ queryKey, exact: true })]);
+    const { design, signs } = queryKeys.studio;
+    await Promise.all([
+      refetch(),
+      client.invalidateQueries({ queryKey: design(tenantId, designId), exact: true }),
+      client.invalidateQueries({ queryKey: signs(tenantId, designId) }),
+    ]);
   }, [refetch, client, tenantId, designId]);
   // The roof facts the studio reads its roofs' heights with, and a read is placed with: read when it
   // lands, never a reason to read it again.

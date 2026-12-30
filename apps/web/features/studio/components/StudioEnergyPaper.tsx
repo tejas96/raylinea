@@ -42,11 +42,15 @@ export function StudioEnergyPaper({ report, words, coming }: Facts & { coming: b
       </Button>
       {shown === null ? null : (
         <StudioPaperView
-          paperId={shown.paper.id}
+          papers={[
+            {
+              id: shown.paper.id,
+              sheetsOf: (onDrawn) => <EnergyPaperSheets paper={shown.paper} onDrawn={onDrawn} />,
+            },
+          ]}
           title={words.energy.report}
           closeWord={words.closeCard}
           onClose={moves.close}
-          sheetsOf={(onDrawn) => <EnergyPaperSheets paper={shown.paper} onDrawn={onDrawn} />}
         >
           {{
             said: (

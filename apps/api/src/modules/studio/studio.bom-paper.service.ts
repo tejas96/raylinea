@@ -88,7 +88,8 @@ export class StudioBomPaperService {
   }
 }
 
-function holdToRates({ roles }: LeadReader, withRates: boolean): void {
+/** A paper with what things cost is for a person with the right to money. */
+export function holdToRates({ roles }: LeadReader, withRates: boolean): void {
   if (withRates && !can(roles, MANAGE_CATALOG)) {
     throw new ForbiddenException('Your role does not see what things cost.');
   }

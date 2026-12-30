@@ -121,6 +121,7 @@ import './studio-bom-list.css';
 import './studio-bom-card.css';
 import './studio-bom-money.css';
 import './studio-bom-papers.css';
+import './studio-paper-set.css';
 import './studio-paper.css';
 import './studio-customer.css';
 import './studio-proposal.css';

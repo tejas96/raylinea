@@ -1,0 +1,97 @@
+/* The page that prints the papers of a design for one reader: what the power company asks for, and which papers go. */
+.hg-paper-set-company {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+/* Two fields on a line; one where they have no room. */
+.hg-paper-set-company > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--sp-24) * 1.5)), 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+:is(.hg-paper-set-company, .hg-paper-set-rates, .hg-paper-set-lacks, .hg-paper-set-waits) > p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+:is(.hg-paper-set-company, .hg-paper-set-rates) > p[data-tone="warning"] {
+  color: var(--warning-text);
+}
+
+:is(.hg-paper-set-rates, .hg-paper-set-lacks, .hg-paper-set-waits) {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.hg-paper-set-waits {
+  justify-items: start;
+}
+
+/* ── which papers go ──────────────────────────────────────────────────────────────────────── */
+
+.hg-paper-set-list > h3 {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.hg-paper-set-list > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--sp-24) * 1.75)), 1fr));
+  column-gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The tick is a target of its own, and its name is one too: the whole line takes the press. */
+.hg-paper-set-list li {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-min);
+  border-block-end: var(--hg-studio-line) solid var(--line-soft);
+  font-size: var(--fs-body-sm);
+}
+
+.hg-paper-set-list li > .hg-checkbox {
+  flex: none;
+  margin-inline-start: calc(-1 * var(--sp-3));
+}
+
+.hg-paper-set-list li > label:not(.hg-checkbox) {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: var(--sp-2);
+  cursor: pointer;
+}
+
+.hg-paper-set-list li[data-waits] > label:not(.hg-checkbox) {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.hg-paper-set-list li b {
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.hg-pressable.hg-paper-set-more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-2);
+  min-block-size: var(--touch-min);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-paper-set-more:focus-visible {
+  outline: var(--sp-0-5) solid var(--accent);
+  outline-offset: var(--sp-0-5);
+}

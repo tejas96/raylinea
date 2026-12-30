@@ -16,8 +16,8 @@ import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
 import { usePageFocus } from '../hooks/use-page-focus';
 import { useShotAddresses } from '../hooks/use-shot-addresses';
 import { DrawingsActs, DrawingsSaid } from './StudioDrawingsPaper';
-import { DrawingsPrint } from './StudioDrawingsPrint';
 import { StudioDrawingView } from './StudioDrawingView';
+import { StudioPaperSet } from './StudioPaperSet';
 import { ResultFirstNote, ResultUnreadNote } from './StudioResultNote';
 import { ResultTabsHead } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
@@ -109,7 +109,7 @@ function Notes({
 interface Facts {
   readonly result: Pick<
     ResultScreen,
-    'moves' | 'drawings' | 'drawingsPaper' | 'approval' | 'yearOpens'
+    'moves' | 'drawings' | 'drawingsPaper' | 'paperSet' | 'roofPapers' | 'approval' | 'yearOpens'
   >;
   readonly shown: DrawingsShown;
   readonly words: StudioCanvasWords;
@@ -117,10 +117,13 @@ interface Facts {
   readonly footRef: Ref<HTMLElement> | null;
 }
 
-/** Which page stands in the window, for the keyboard: a set that comes to wait for a sign loses its buttons. */
-function pageOf({ print }: DrawingsShown, paper: ResultScreen['drawingsPaper']): string {
+/**
+ * Which page stands in the window, for the keyboard: where a set comes to wait for a sign, its drawings can be ticked no
+ * more.
+ */
+function pageOf({ print }: DrawingsShown, set: ResultScreen['paperSet']): string {
   if (print === null) return 'sheets';
-  return awaitedOf(print, paper) === null ? 'print' : 'waits';
+  return awaitedOf(print, set) === null ? 'print' : 'waits';
 }
 
 /** The drawings of the design as it stands now: beside the house on a laptop, a sheet on a phone. */
@@ -142,7 +145,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const facts = { paper: result.drawingsPaper, words, onPrint: () => moves.print('all') };
   const { print, unread } = shown;
   const signsAgain = unread.includes('signs') ? moves.readAgain : null;
-  const holder = usePageFocus(pageOf(shown, result.drawingsPaper));
+  const holder = usePageFocus(pageOf(shown, result.paperSet));
   return (
     <section
       ref={footRef}
@@ -172,7 +175,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
             </div>
           </>
         ) : (
-          <DrawingsPrint {...{ result, print, sheets, signsAgain, words, off }} />
+          <StudioPaperSet {...{ result, print, shown, sheets, signsAgain, words, units, off }} />
         )}
       </div>
       {open === undefined || sheets === null ? null : (

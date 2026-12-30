@@ -235,6 +235,7 @@ export {
   type UtilityRegion,
   type UtilityWait,
 } from './utility';
+export { type PapersAsked, papersAskedBy, type UtilityPapers } from './utility-papers';
 export {
   type BlockerPartyLabel,
   type BlockerReasonLabel,

@@ -1,6 +1,7 @@
 import { DRAWING_WHOLE } from './drawing-frame';
-import type { DrawingCode, DrawingSheet } from './drawing-marks';
+import type { DrawingSheet } from './drawing-marks';
 import { type Block, type Grid, gridBlock, gridRowsIn, stackHigh, stackOf } from './drawing-tables';
+import type { DrawingCode } from './vocabulary';
 
 /** The columns some lists take: a list that has no room under the last one starts a new column. */
 function columnsOf(grids: readonly Grid[]): readonly (readonly Block[])[] {

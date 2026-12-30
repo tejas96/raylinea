@@ -62,6 +62,18 @@ export class FileDocumentService {
     return this.files.documentOf(tenantId, this.store.provider, subjectKind, subjectRef, copy);
   }
 
+  /** Every byte of it, for a workflow step only (the port says why); `null`: it is not made. An outage throws. */
+  async readKept(
+    tenantId: string,
+    subjectKind: SubjectKind,
+    subjectRef: string,
+  ): Promise<Uint8Array | null> {
+    const kept = await this.kept(tenantId, subjectKind, subjectRef);
+    return kept === null
+      ? null
+      : this.store.read(documentKeyOf(tenantId, subjectKind, subjectRef, null));
+  }
+
   /**
    * Stores the bytes, then writes their row, and answers its id. A record whose row exists already
    * keeps it and its bytes: a second render differs byte for byte (its timestamp), and the row,

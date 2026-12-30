@@ -84,6 +84,8 @@ export function useEnergyWindow(
 ): {
   readonly energy: EnergyWindow | null;
   readonly saving: SideSaving;
+  /** What the year shows now, also while its window is closed. */
+  readonly figures: () => Pick<EnergyWindow, 'shown' | 'inverterKw'>;
   /** The year leads here: an api of before says the year alone, and not what it lost. */
   readonly opens: boolean;
   /** What new designs start with goes out again, where it was not saved. */
@@ -125,5 +127,12 @@ export function useEnergyWindow(
     setOpened(null);
     return true;
   };
-  return { energy, saving, again, back, opens: size.year.kind === 'known' && losses !== null };
+  return {
+    ...{ energy, saving, again, back },
+    figures: () => ({
+      shown: shown ?? figuresOf({ document, size, suns, sun, formats }),
+      inverterKw,
+    }),
+    opens: size.year.kind === 'known' && losses !== null,
+  };
 }

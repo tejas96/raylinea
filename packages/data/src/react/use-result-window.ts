@@ -5,8 +5,8 @@ import type { SignPage } from './approval-view';
 
 /**
  * What stands open over the result: the BOM, the energy of a year, the drawings, or the signs at one of their pages.
- * `sheet`: the drawing that is open over it, by its place in the set, from 0. `reader`: who the drawings are printed
- * for, with that page open. `roof`: the building whose certificate is filled, by one of its roofs; `from`: the page that
+ * `sheet`: the drawing that is open over it, by its place in the set, from 0. `reader`: who the papers of the design
+ * are printed for, with that page open. `roof`: the building whose certificate is filled, by one of its roofs; `from`: the page that
  * it was opened from.
  */
 export type ResultWindowAt =

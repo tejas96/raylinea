@@ -17,9 +17,9 @@ import {
   DESIGN_SIGN_KINDS,
   type DesignSignKind,
   DRAWING_CODES,
+  type DrawingCode,
   type DrawingPage,
   type DrawingReader,
-  drawingsFor,
   papersOfSign,
   type RoofFacts,
   type StudioDocument,
@@ -51,7 +51,7 @@ export interface VersionToSign extends FrozenVersion {
 /** The same for a paper: with who signed that moment. */
 export interface VersionToDraw extends VersionToSign {
   readonly signs: PaperSigns;
-  /** The sheets of the reader's set that the signs which count name, as they were signed. */
+  /** The sheets that the paper asks for and that the signs which count name, as they were signed. */
   readonly signed: readonly DrawingPage[];
   /** The names of the pictures of its 3D that it has. */
   readonly pictured: ReadonlySet<string>;
@@ -90,14 +90,14 @@ export class StudioDrawingsPaperRepository {
   versionToDraw(
     tenantId: string,
     ask: VersionAsk,
-    forWhom: DrawingReader,
+    only: readonly DrawingCode[],
     act: Act,
   ): Promise<VersionToDraw | null> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const of = await versionDrawnIn(tx, tenantId, ask, act);
       if (of === null) return null;
       const { signs } = await signsNowIn(tx, tenantId, ask.designId, ask.roofs);
-      const signed = await signedIn(tx, tenantId, signs, forWhom);
+      const signed = await signedIn(tx, tenantId, signs, only);
       const pictured = await viewsKeptIn(tx, tenantId, of.id);
       return { ...of, signs: paperSignsOf(signs), signed, pictured };
     });
@@ -227,14 +227,14 @@ async function pagesIn(
 
 const isKnown = (code: DrawingPage['code']): boolean => DRAWING_CODES.some((each) => each === code);
 
-/** The sheets that the signs which count name, of the reader's set: only those that wait for that sign today. */
+/** The sheets that the signs which count name, of those that are asked for: only what waits for that sign today. */
 async function signedIn(
   tx: DbTransaction,
   tenantId: string,
   signs: SignsNow['signs'],
-  forWhom: DrawingReader,
+  only: readonly DrawingCode[],
 ): Promise<readonly DrawingPage[]> {
-  const set = new Set<DrawingPage['code']>(drawingsFor(forWhom));
+  const set = new Set<DrawingPage['code']>(only);
   const signed: DrawingPage[] = [];
   for (const kind of DESIGN_SIGN_KINDS) {
     const { counts, line } = signs[kind];
