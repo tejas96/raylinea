@@ -1,77 +1,16 @@
 'use client';
-import { type SignedPaper, useSignedPaper } from '@raylinea/data/react';
+import { useSignedPaper } from '@raylinea/data/react';
 import { SIGN_TICKS_MAX, SIGNER_TEXT_MAX } from '@raylinea/domain';
-import { datePickerWords, type StudioCanvasWords } from '@raylinea/i18n';
+import { datePickerWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
-import {
-  Button,
-  DatePicker,
-  IconButton,
-  Input,
-  Pressable,
-  SegmentedControl,
-  ShellGlyph,
-} from '@raylinea/ui';
+import { Button, DatePicker, Input, SegmentedControl, ShellGlyph } from '@raylinea/ui';
 import { useState } from 'react';
-import { pickSignedPaper } from '../../../lib/pick-file';
-import { signLineSaid, tickOf } from '../approval-said';
+import { orNull, signLineSaid, tickOf, wroteBefore } from '../approval-said';
 import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
 import type { KnownFacts } from './approval-facts';
 import { ApprovalFoot } from './StudioApprovalParts';
+import { SignedPaperField } from './StudioSignedPaperField';
 import { SignPapers } from './StudioSignPapers';
-import { Working } from './StudioSteelTile';
-
-type FormWords = StudioCanvasWords['approval']['form'];
-
-function paperLine(paper: SignedPaper, words: FormWords): string {
-  if (paper.refused !== null) {
-    return paper.refused === 'too-large' ? words.paperTooLarge : words.paperNotTaken;
-  }
-  if (paper.uploading) return words.addingPaper;
-  if (paper.uploadFailed) return words.paperNotAdded;
-  return paper.fileId === null ? words.paperKinds : words.paperAdded;
-}
-
-/** The paper an engineer from outside signed: a PDF, or a photo of it. */
-function PaperField({ paper, words }: { paper: SignedPaper; words: FormWords }) {
-  const wrong = paper.refused !== null || paper.uploadFailed;
-  return (
-    <div className="hg-approval-file">
-      <Pressable
-        className="hg-approval-row"
-        disabled={paper.uploading}
-        onPress={() => pickSignedPaper(paper)}
-      >
-        <ShellGlyph
-          name={paper.fileId === null ? 'document' : 'circle-check'}
-          size="md"
-          tone="secondary"
-        />
-        <span className="hg-approval-said">
-          <b>{paper.picked ?? words.addPaper}</b>
-          <small role="status" data-tone={wrong ? 'danger' : undefined}>
-            {paperLine(paper, words)}
-          </small>
-        </span>
-        {paper.uploading ? <Working now /> : null}
-      </Pressable>
-      {paper.picked === null ? null : (
-        <IconButton label={words.dropPaper} variant="ghost" onClick={paper.drop}>
-          <ShellGlyph name="close" size="md" />
-        </IconButton>
-      )}
-    </div>
-  );
-}
-
-const orNull = (typed: string): string | null => (typed.trim() === '' ? null : typed.trim());
-
-/** What this person wrote of themself on a sign of the design before. */
-function wroteBefore({ known: { signs }, shown: { me } }: KnownFacts) {
-  return Object.values(signs)
-    .flatMap(({ line }) => (line?.by.userId === me.userId ? [line.signer] : []))
-    .find((signer) => signer !== null && !signer.outside);
-}
 
 /** The sign itself: who checked the design, and the day; the app never signs for a person. */
 export function ApprovalSign({ facts }: { facts: KnownFacts }) {
@@ -84,7 +23,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   const { approval } = words;
   const wait = drawnWaitOf(signing?.coming ?? true, drawn, words.drawings);
   const { form } = approval;
-  const [before] = useState(() => wroteBefore(facts));
+  const [before] = useState(() => wroteBefore(facts.known.signs, me));
   const [outside, setOutside] = useState(false);
   const [name, setName] = useState(me.name);
   const [qualification, setQualification] = useState(before?.qualification ?? '');
@@ -168,7 +107,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
         {signing === null ? null : (
           <SignPapers {...{ signing, drawn, wait, words }} moves={result.drawings.moves} />
         )}
-        {outside ? <PaperField paper={paper} words={form} /> : null}
+        {outside ? <SignedPaperField label={form.addPaper} {...{ paper, words: form }} /> : null}
         <p className="hg-approval-statement">
           <ShellGlyph name="pencil" size="md" tone="current" />
           {approval.statement(kind)}

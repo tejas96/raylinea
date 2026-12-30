@@ -16,6 +16,8 @@ import {
   drawingAskOf,
   drawingPagesOf,
   drawingsFramed,
+  type HouseCertified,
+  housesOf,
   type SetAsk,
   stepsWorkedOf,
 } from '@raylinea/domain/studio-kernel';
@@ -26,34 +28,32 @@ import type { DesignFacts } from '../studio.repository';
 const figuresOf = (formats: FormatPack) =>
   drawingFiguresOf(formats, PAPER_LANGUAGE, formats.measurementSystem);
 
-/** The sheets of a design as it is drawn: the steel and the cables worked out here, as its steps do on a device. */
-export function drawingsMadeOf(
-  t: Translator['t'],
-  {
-    document,
-    design: { design, customerName, site },
-    yearKwh,
-    weather,
-    formats,
-    roofs,
-    installer,
-    set,
-  }: {
-    readonly document: StudioDocument;
-    readonly design: DesignFacts;
-    readonly yearKwh: DrawingAsk['yearKwh'];
-    readonly weather: SiteWeatherWire;
-    readonly formats: FormatPack;
-    readonly roofs: RoofFacts;
-    readonly installer: string | null;
-    readonly set: SetAsk;
-  },
-): readonly DrawingPage[] {
+/** A design as it is saved, with its site and its market. */
+interface Drawn {
+  readonly document: StudioDocument;
+  readonly design: DesignFacts;
+  readonly yearKwh: DrawingAsk['yearKwh'];
+  readonly weather: SiteWeatherWire;
+  readonly formats: FormatPack;
+  readonly roofs: RoofFacts;
+  readonly installer: string | null;
+}
+
+/** What the drawings of a design are made of: its steel and its cables worked out here, as its steps do on a device. */
+function askOf({
+  document,
+  design: { design, customerName, site },
+  yearKwh,
+  weather,
+  formats,
+  roofs,
+  installer,
+}: Drawn): DrawingAsk {
   const worked = stepsWorkedOf({
     ...{ document, facts: roofs, latitude: site.pin?.latitude ?? 0 },
     ...{ steel: formats.steel, rules: wiringRulesOf(formats), supplyPhase: site.supplyPhase },
   });
-  const ask = drawingAskOf({
+  return drawingAskOf({
     ...{ ...worked, document, facts: roofs, formats, site, mount: design.mount },
     weather: {
       wind: weatherTold(weather, 'code_wind'),
@@ -64,7 +64,22 @@ export function drawingsMadeOf(
     yearKwh,
     ...{ customer: customerName, designer: design.createdByName, installer },
   });
-  return drawingPagesOf(ask, drawingWords(t, figuresOf(formats)), set);
+}
+
+/** The sheets of a design as it is drawn. */
+export const drawingsMadeOf = (
+  t: Translator['t'],
+  { set, ...drawn }: Drawn & { readonly set: SetAsk },
+): readonly DrawingPage[] =>
+  drawingPagesOf(askOf(drawn), drawingWords(t, figuresOf(drawn.formats)), set);
+
+/** The buildings of a design, each with what its roof certificate says: no cable is in it. */
+export function housesSaidOf(
+  t: Translator['t'],
+  { document: { wiring: _wiring, ...document }, ...design }: Omit<Drawn, 'yearKwh' | 'installer'>,
+): readonly HouseCertified[] {
+  const ask = askOf({ ...design, document, yearKwh: 'unread', installer: null });
+  return housesOf(ask, drawingWords(t, figuresOf(design.formats)));
 }
 
 /** The size of the design in kW, as its own screens say it. */

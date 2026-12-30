@@ -9,6 +9,7 @@ import { equipmentLayout } from './drawing-equipment-layout';
 import { drawingFrame } from './drawing-frame';
 import { gaDrawing } from './drawing-ga';
 import { tableGapsOf } from './drawing-gaps';
+import { type HouseCertified, housesSeen } from './drawing-houses';
 import { layoutDrawing } from './drawing-layout';
 import { lightningDrawing } from './drawing-lightning';
 import { lineDrawing, needsTransformer } from './drawing-line';
@@ -161,16 +162,31 @@ function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
   };
 }
 
+/** The design as its drawings read it: all of it on one picture, in 3D, with its tables. */
+function planOf({ document: saved, facts, latitude }: DrawingAsk): PlanAsk {
+  const document = documentRead(saved, facts);
+  const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
+  return { document, facts, scene, tables: tablesPlaced(document, scene) };
+}
+
+/**
+ * The buildings of a design, each with what its roof certificate says; none where the panels stand on the ground, or
+ * before there is steel.
+ */
+export function housesOf(ask: DrawingAsk, words: DrawingWords): readonly HouseCertified[] {
+  const { mount, steel } = ask;
+  return mount === 'ground' || steel === null
+    ? []
+    : housesSeen({ ...ask, ...planOf(ask), steel }, words);
+}
+
 /** The sheets of a set in their order, with no frame yet. */
 export function drawingPagesOf(
   ask: DrawingAsk,
   words: DrawingWords,
   set: SetAsk,
 ): readonly DrawingPage[] {
-  const { facts, latitude } = ask;
-  const document = documentRead(ask.document, facts);
-  const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
-  const plan: PlanAsk = { document, facts, scene, tables: tablesPlaced(document, scene) };
+  const plan = planOf(ask);
   const drawings = setOf(makersOf(ask, plan, words), set);
   const cover = () => coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
   const sheets = [...(set.only.includes(COVER) ? [cover()] : []), ...drawings];

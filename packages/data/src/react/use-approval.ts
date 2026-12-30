@@ -18,6 +18,7 @@ import {
 import { aboutThing, type SteelTables, thingAt } from './approval-pick';
 import type {
   ApprovalMoves,
+  ApprovalPage,
   ApprovalScreen,
   ApprovalShown,
   SignAbout,
@@ -52,7 +53,7 @@ interface InHand {
 const NOTHING: InHand = { at: null, looked: null, picking: false, about: null };
 
 /** Who may sign sees what to check at once, where there is no sign that something else is said of first. */
-const pageOf = (page: SignPage, maySign: boolean, sign: SignShown | undefined): SignPage =>
+const pageOf = (page: ApprovalPage, maySign: boolean, sign: SignShown | undefined): ApprovalPage =>
   page === 'stands' && maySign && sign !== undefined && isToCheck(sign) ? 'list' : page;
 
 const NO_TABLES: SteelTables = [];
@@ -62,8 +63,11 @@ const isToCheck = ({ state, empty }: SignShown): boolean =>
   !empty && state !== 'approved' && state !== 'outdated';
 
 /** The page that a page was opened from: over an old sign what to check is a page of its own. */
-const cameFrom = (page: SignPage, sign: SignShown | undefined): SignPage =>
-  sign?.state === 'outdated' && (page === 'sign' || page === 'back') ? 'list' : 'stands';
+const cameFrom = (open: SignsOpen | null, sign: SignShown | undefined): SignPage => {
+  if (open?.page === 'roof') return open.from;
+  const over = open?.page === 'sign' || open?.page === 'back';
+  return sign?.state === 'outdated' && over ? 'list' : 'stands';
+};
 
 /**
  * The line of the first screen: still to come while nothing is known, or while the design changed since. Signs that
@@ -81,7 +85,7 @@ function firstLineOf(
 
 /** What a page may say of the signs: one that says how they stand says nothing that may not be so any more. */
 function saidOnPage(
-  page: SignPage,
+  page: ApprovalPage,
   known: SignsKnown | null,
   { sure, unread }: { readonly sure: boolean; readonly unread: SignsUnread },
 ): Pick<ApprovalShown, 'known' | 'unread'> {
@@ -269,7 +273,7 @@ export function useApproval(
   const page = pageOf(open?.page ?? 'stands', maySign, state);
   const shown = useSameFields<ApprovalShown>({
     ...{
-      ...{ page, kind, from: cameFrom(page, state) },
+      ...{ page, kind, from: cameFrom(open, state) },
       ...saidOnPage(page, known, { sure, unread: sends.unread }),
       me,
       today: localDate(Date.now(), input.timeZone),

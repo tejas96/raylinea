@@ -1,0 +1,116 @@
+/* RoofCertificate — one sheet of the proposal's paper (`ProposalPages.css`), with the head of the energy report
+   (`EnergyReport.css`): print geometry against the 794 px page, so its measures stay literal, and every colour is a
+   token. */
+
+.hg-rc .hg-pp-body-fit {
+  gap: 16px;
+}
+
+.hg-rc h3 {
+  margin: 0;
+  font-size: var(--doc-fs);
+  line-height: 22px;
+  font-weight: var(--fw-semibold);
+}
+
+.hg-rc-house {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  line-height: 21px;
+}
+.hg-rc-house > span {
+  flex: none;
+  color: var(--text-secondary);
+}
+.hg-rc-house > b {
+  font-weight: var(--fw-semibold);
+}
+
+/* ── what the design says ──────────────────────────────────────────────────── */
+/* One building has one roof or ten: they fill two columns, and none is cut between them. */
+.hg-rc-facts {
+  columns: 2;
+  column-gap: 32px;
+}
+.hg-rc-facts > section {
+  break-inside: avoid;
+  padding-bottom: 14px;
+}
+.hg-rc-facts dl,
+.hg-rc-signer {
+  margin: 0;
+}
+.hg-rc-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--doc-fs-small);
+  line-height: 18px;
+}
+.hg-rc-fact > dt {
+  flex: none;
+  max-width: 45%;
+  color: var(--text-secondary);
+}
+.hg-rc-fact > dd {
+  margin: 0;
+  text-align: end;
+  text-wrap: balance;
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hg-rc-fact[data-tone="warning"] > dd {
+  color: var(--warning-text);
+}
+
+/* ── what only the engineer says ───────────────────────────────────────────── */
+.hg-rc-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.hg-rc-words > p {
+  flex: 1;
+  min-height: 140px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  line-height: 22px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.hg-rc-signer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  grid-template-rows: repeat(2, 58px);
+  gap: 12px 24px;
+}
+.hg-rc-field {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+/* The place for a sign is as tall as the four beside it. */
+.hg-rc-field:last-child {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+}
+.hg-rc-field > dt {
+  font-size: var(--doc-fs-small);
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.hg-rc-field > dd {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  margin: 0;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}

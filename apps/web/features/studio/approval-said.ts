@@ -1,4 +1,4 @@
-import type { SignAbout, SignLineSaid, ThingPicked } from '@raylinea/data/react';
+import type { ApprovalShown, SignAbout, SignLineSaid, ThingPicked } from '@raylinea/data/react';
 import { type FaultTone, type MeasurementSystem, SIGN_TICK_TEXT_MAX } from '@raylinea/domain';
 import type { StudioCanvasWords, WiringFigures } from '@raylinea/i18n';
 import type { MarketFormat } from '@raylinea/ui';
@@ -20,7 +20,7 @@ export interface SaidWith {
 }
 
 export interface LineToCheck {
-  /** How bad a fault is; `null` for a line that only asks to be checked. */
+  /** How bad it is; `null` for a line that only asks to be checked. */
   readonly tone: FaultTone | null;
   readonly title: string;
   /** What it means and where it is from; empty where the title says it all. */
@@ -54,7 +54,7 @@ export function signLineSaid(
     }
     case 'check': {
       const { title, line } = words.wiring.checks.said(said.check, say);
-      return { tone: null, title, line: line ?? '' };
+      return { tone: said.tone, title, line: line ?? '' };
     }
     case 'unread':
       return { tone: null, ...words.approval.unreadLine(said.what) };
@@ -66,6 +66,18 @@ export const tickOf = ({ title, line }: LineToCheck) => ({
   title: title.slice(0, SIGN_TICK_TEXT_MAX),
   line: line.slice(0, SIGN_TICK_TEXT_MAX),
 });
+
+/** What a person typed; `null` for nothing. */
+export const orNull = (typed: string): string | null => (typed.trim() === '' ? null : typed.trim());
+
+/** What a person wrote of themself on a sign of the design before. */
+export const wroteBefore = (
+  signs: NonNullable<ApprovalShown['known']>['signs'],
+  me: ApprovalShown['me'],
+) =>
+  Object.values(signs)
+    .flatMap(({ line }) => (line?.by.userId === me.userId ? [line.signer] : []))
+    .find((signer) => signer !== null && !signer.outside);
 
 const isPicked = (what: SignAbout['what']): what is ThingPicked => 'id' in what;
 

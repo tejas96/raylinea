@@ -90,6 +90,10 @@ import {
 } from './studio/energy-paper-repository';
 import { createEnergyRepository, type EnergyRepository } from './studio/energy-repository';
 import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
+import {
+  createRoofPaperRepository,
+  type RoofPaperRepository,
+} from './studio/roof-paper-repository';
 import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
 import type { TokenStorage } from './transport/storage';
@@ -154,6 +158,8 @@ export interface Repositories {
   /** A design's year on paper, and the paper's PDF. */
   energyPaper: EnergyPaperRepository;
   drawingsPaper: DrawingsPaperRepository;
+  /** The roof certificates of a design, and their files. */
+  roofPaper: RoofPaperRepository;
   /** The two signs of a design, and who is asked for them. */
   designSign: DesignSignRepository;
   designProposal: DesignProposalRepository;
@@ -267,6 +273,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     bomPaper: createBomPaperRepository(api),
     energyPaper: createEnergyPaperRepository(api),
     drawingsPaper: createDrawingsPaperRepository(api),
+    roofPaper: createRoofPaperRepository(api),
     designSign: createDesignSignRepository(api),
     designProposal: createDesignProposalRepository(api),
     places: createPlacesRepository(api),

@@ -11,5 +11,6 @@ export * from './components/DrawingsPrint';
 export * from './components/EnergyReport';
 export * from './components/PagedDocument';
 export * from './components/ProposalPrint';
+export * from './components/RoofCertificate';
 export * from './utils/page-size';
 export * from './utils/print-scope';

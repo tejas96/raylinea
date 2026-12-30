@@ -4,6 +4,7 @@ import {
   darkPanelsOf,
   type FormatPack,
   type GroundUnderRow,
+  type OverRod,
   type PanelKind,
   type PanelRow,
   type RoofScene,
@@ -17,7 +18,12 @@ import {
   type WiringSupply,
   wiringRulesOf,
 } from '@raylinea/domain';
-import { type CableSurfaces, cableSurfacesOf, type WiringOn } from '@raylinea/domain/studio-kernel';
+import {
+  type CableSurfaces,
+  cableSurfacesOf,
+  overRodOf,
+  type WiringOn,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import { type InverterOffered, inverterFilledIn } from './inverter-kind-of';
 import { useGroundUnder } from './use-ground-under';
@@ -63,6 +69,8 @@ export interface WiringFacts {
   readonly groundUnder: GroundUnderRow;
   /** How far the sea is, where it is near enough to eat metal. */
   readonly saltKm: number | null;
+  /** What stands highest over the LAs of its building. */
+  readonly overRod: OverRod | null;
 }
 
 /** The wiring a first offer is laid with: only what a person told before it. */
@@ -199,6 +207,10 @@ export function useWiringFacts(input: {
     () => (seen && document !== null ? cableSurfacesOf(document, scene) : null),
     [seen, document, scene],
   );
+  const overRod = useMemo(
+    () => (reads && document !== null ? overRodOf(document, scene) : null),
+    [reads, document, scene],
+  );
   const sea = seaKmOf(wire);
   return {
     ...{
@@ -216,7 +228,12 @@ export function useWiringFacts(input: {
       sunOf,
       shades,
     },
-    ...{ surfaces, groundUnder, modelsAgain: inverters.kind === 'failed' ? inverters.retry : null },
+    ...{
+      surfaces,
+      overRod,
+      groundUnder,
+      modelsAgain: inverters.kind === 'failed' ? inverters.retry : null,
+    },
     saltKm: sea !== null && sea <= formats.steel.fixingSizes.seaWasherKm ? sea : null,
   };
 }

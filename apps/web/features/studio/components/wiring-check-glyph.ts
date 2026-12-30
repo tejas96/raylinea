@@ -23,6 +23,7 @@ const GLYPHS: Readonly<Record<WiringCheck['kind'], ShellGlyphName>> = {
   lock_switch: 'box',
   relay: 'box',
   earth: 'pin',
+  la_low: 'bolt',
   breaker_strength: 'info',
   joins: 'meter',
   panel_bars: 'box',

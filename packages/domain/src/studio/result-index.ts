@@ -17,4 +17,5 @@ export type * from './drawing-steel-words';
 export type * from './drawing-words';
 export * from './hand-bom';
 export * from './hand-energy';
+export * from './roof-certificate';
 export * from './shown-bom';

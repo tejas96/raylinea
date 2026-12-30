@@ -1,35 +1,27 @@
 import {
   ConflictException,
   ForbiddenException,
-  HttpException,
-  HttpStatus,
   Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import {
-  DESIGN_SIGN_REFUSED,
   type DesignSigns,
   type DesignSignWrite,
-  designSignRefusedEnvelope,
   type SignAskWrite,
   studioDocumentSchema,
   type VersionDrawing,
 } from '@raylinea/contracts';
 import {
-  type DesignSignRefusal,
   hasToSign,
   holdsOutright,
   localDate,
   type MarketPack,
-  PAPER_CONTENT_TYPES,
   roofFactsOf,
 } from '@raylinea/domain';
 import { designReturnedNotice, designSignAskedNotice } from '@raylinea/i18n';
 import type { Act } from '../../common/auth/session-context';
-import { refusalWithFacts } from '../../common/errors/contract-exception';
 import type { LeadReader } from '../crm/crm.public';
-import { FileService } from '../file/file.public';
 import {
   type NoticeWords,
   NotificationPushService,
@@ -47,16 +39,10 @@ import {
 import { StudioDocumentRepository } from './studio.document.repository';
 import { type DesignFacts, StudioRepository } from './studio.repository';
 import { StudioSignPapersService } from './studio.sign-papers.service';
+import { StudioSignedFileService, signRefused } from './studio.signed-file.service';
 import { StudioWeatherService } from './studio.weather.service';
 
 type Looked = Exclude<DesignSignWrite, { decision: 'taken_back' }>;
-
-const refused = (refusal: DesignSignRefusal) =>
-  refusalWithFacts(designSignRefusedEnvelope, HttpStatus.UNPROCESSABLE_ENTITY, {
-    code: DESIGN_SIGN_REFUSED,
-    message: 'This sign cannot be kept as it was sent.',
-    facts: { refusal },
-  });
 
 /**
  * The two signs of a design. Whoever reaches the design reads them and asks for one; whoever may approve designs
@@ -73,7 +59,7 @@ export class StudioDesignSignService {
     @Inject(StudioSignPapersService) private readonly papers: StudioSignPapersService,
     @Inject(StudioWeatherService) private readonly weather: StudioWeatherService,
     @Inject(SettingsService) private readonly settings: SettingsService,
-    @Inject(FileService) private readonly files: FileService,
+    @Inject(StudioSignedFileService) private readonly signed: StudioSignedFileService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
   ) {}
 
@@ -107,7 +93,8 @@ export class StudioDesignSignService {
     }
     const drawing = await this.drawings.documentOf(reader, designId);
     if ((drawing?.version ?? 0) !== write.version) throw savedSince();
-    if (!hasToSign(write.kind, studioDocumentSchema.parse(drawing?.body))) throw refused('nothing');
+    if (!hasToSign(write.kind, studioDocumentSchema.parse(drawing?.body)))
+      throw signRefused('nothing');
     const { version: saved, counted: count, site: seenSite } = write;
     const weather = await this.weather.weather(reader, designId);
     const version: SignToKeep['version'] = {
@@ -197,30 +184,15 @@ export class StudioDesignSignService {
       );
       return { decision, sentTo, notice };
     }
-    if (write.signer.day > localDate(act.now, formats.timeZone)) throw refused('day');
+    if (write.signer.day > localDate(act.now, formats.timeZone)) throw signRefused('day');
     const { paperFileId, kind, seen } = write;
     const { id: designId } = design.design;
-    if (paperFileId !== null) await this.holdToPaper(tenantId, designId, paperFileId);
+    if (paperFileId !== null) await this.signed.held(tenantId, designId, paperFileId);
     const of = { design, formats, ask: { designId, ...version } };
     const papers = await this.papers.drawnFor(tenantId, { kind, seen }, of, act);
     if (papers === 'changed') throw savedSince();
-    if (papers === 'nothing') throw refused('nothing');
+    if (papers === 'nothing') throw signRefused('nothing');
     return { decision, paperFileId, papers };
-  }
-
-  /** The signed paper is a confirmed file of this very design, and one a person can open. */
-  private async holdToPaper(tenantId: string, designId: string, fileId: string): Promise<void> {
-    const stored = await this.files
-      .confirmed(tenantId, fileId, 'design')
-      .catch((error: unknown) => {
-        // Not there, of another kind, or never uploaded.
-        if (error instanceof HttpException) return null;
-        throw error;
-      });
-    const paper = PAPER_CONTENT_TYPES.some((type) => type === stored?.contentType);
-    if (stored?.subjectRef !== designId || !paper) {
-      throw refused('paper');
-    }
   }
 
   private async noticeOf(
@@ -236,7 +208,7 @@ export class StudioDesignSignService {
     const kept = await writing;
     if (kept.outcome === 'gone') throw noDesign();
     if (kept.outcome === 'stale') throw savedSince();
-    if (kept.outcome === 'member') throw refused('member');
+    if (kept.outcome === 'member') throw signRefused('member');
     if (kept.notified.length > 0) {
       await this.push.deliverAfterCommit(tenantId, kept.notified, new Date(act.now));
     }

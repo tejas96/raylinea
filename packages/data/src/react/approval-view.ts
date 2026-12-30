@@ -32,7 +32,7 @@ export type SignLineSaid =
   | { readonly of: 'note'; readonly note: EngineerNote }
   /** `count`: so many inverters stand, so one alone is not numbered. */
   | { readonly of: 'wiring_fault'; readonly row: FaultRow; readonly count: number }
-  | { readonly of: 'check'; readonly check: WiringCheck }
+  | { readonly of: 'check'; readonly check: WiringCheck; readonly tone: CheckRow['tone'] }
   /** It could not be read or worked out, so the lines about it are missing. */
   | {
       readonly of: 'unread';
@@ -85,6 +85,8 @@ export interface SignListShown {
 
 /** `list`: what to check, also over a sign that is old; `returned`: a sign sent back, alone on its card. */
 export type SignPage = 'stands' | 'list' | 'sign' | 'back' | 'ask' | 'returned';
+/** `roof`: the form of a roof certificate. */
+export type ApprovalPage = SignPage | 'roof';
 
 export type SignTrouble =
   | DesignSignRefusal
@@ -142,7 +144,7 @@ export type SignsUnread = 'coming' | { readonly offline: boolean; readonly retry
 /** The window of the signs. */
 export interface ApprovalShown {
   readonly designId: string;
-  readonly page: SignPage;
+  readonly page: ApprovalPage;
   /** The page that the way back of a page leads to. */
   readonly from: SignPage;
   /** Of the two signs the one in hand. */

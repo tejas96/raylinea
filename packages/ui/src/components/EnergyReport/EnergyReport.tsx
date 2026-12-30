@@ -7,6 +7,7 @@ import { LossRows } from '../ProposalBlocks/LossRows';
 import { MonthBars } from '../ProposalBlocks/MonthBars';
 import { lossRowsOf } from '../ProposalBlocks/ProposalBlocks.losses';
 import { PaperSheet, type PaperSheetProps } from '../ProposalPages/PaperSheet';
+import { paperFrameOf } from '../ProposalPages/PaperSheet.frame';
 import type { EnergyReportProps } from './EnergyReport.types';
 
 /** The year, large, with how big the design is. */
@@ -110,34 +111,18 @@ function PowerPage(facts: EnergyReportProps) {
   );
 }
 
-/** What each sheet of the report has round its body: the company, whose job it is, and who made it. */
-function useSheet({ paper, words }: EnergyReportProps) {
-  const format = useFormat();
-  const { company, brandColour, day, madeBy, project, site } = paper;
-  const { name, address, logoUrl } = company;
-  return {
-    company: { name, logoSrc: logoUrl ?? undefined, brandColour },
-    address,
-    head: (
-      <span className="hg-er-of">
-        <b>{words.title}</b>
-        <span>{words.issued(paper)}</span>
-        <span>{words.made(madeBy, format.date(day))}</span>
-      </span>
-    ),
-    foot: [project, site].filter(Boolean).join(', '),
-    madeWith: words.madeWith,
-  } satisfies Partial<PaperSheetProps>;
-}
-
 /**
  * The energy report of a design as it prints: the sun and the shade on its roof, where its version keeps them, and
  * the power it makes. Held still, so the PDF is the same sheets over the same values as the screen.
  */
 export function EnergyReport({ paper, words }: EnergyReportProps) {
   usePageSize({ paper: 'a4', orientation: 'portrait' });
-  const sheet = useSheet({ paper, words });
-  const { shade } = paper;
+  const format = useFormat();
+  const { shade, madeBy, day } = paper;
+  const sheet = paperFrameOf(paper, {
+    head: [words.title, words.issued(paper), words.made(madeBy, format.date(day))],
+    madeWith: words.madeWith,
+  });
   const power = {
     ...{ page: 'power', title: words.power },
     body: <PowerPage paper={paper} words={words} />,
@@ -165,7 +150,7 @@ export function EnergyReport({ paper, words }: EnergyReportProps) {
         <div className="hg-pp-sheet hg-er" key={page}>
           <PaperSheet
             {...sheet}
-            {...{ page, title, still: true }}
+            {...{ page, title }}
             label={words.pageName(title, at + 1, pages.length)}
             place={{ number: at + 1, count: pages.length }}
           >

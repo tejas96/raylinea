@@ -5,6 +5,7 @@ import { Button, ShellGlyph } from '@raylinea/ui';
 import type { KnownFacts } from './approval-facts';
 import { ApprovalAsk } from './StudioApprovalAsk';
 import { ApprovalFoot, OldSign, SIGN_GLYPH, SignedCard, WrittenNote } from './StudioApprovalParts';
+import { RoofPaperRows } from './StudioRoofPaper';
 
 /** The step that a sign is about. */
 const STEP_OF: Readonly<Record<DesignSignKind, StepInHand>> = {
@@ -78,6 +79,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
       <>
         <div className="hg-side-body">
           <SignedCard {...{ sign, facts }} />
+          {shown.kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
         </div>
         <PrintFoot count={1} facts={facts} />
       </>
@@ -87,6 +89,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
     <>
       <div className="hg-side-body">
         <OldSign {...{ sign, facts }} />
+        {shown.kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
       </div>
       <ApprovalFoot facts={facts} hint={null}>
         <BackTo {...{ sign, facts }} />
@@ -127,11 +130,16 @@ function Theirs({ sign, facts }: { sign: SignShown; facts: KnownFacts }) {
   );
 }
 
-/** Where both signs stand. */
+/** Where both signs stand, and the roof certificates. */
 export function BothSigns({ facts }: { facts: KnownFacts }) {
-  return DESIGN_SIGN_KINDS.map((kind) => (
-    <Theirs key={kind} sign={facts.known.signs[kind]} facts={facts} />
-  ));
+  return (
+    <>
+      {DESIGN_SIGN_KINDS.map((kind) => (
+        <Theirs key={kind} sign={facts.known.signs[kind]} facts={facts} />
+      ))}
+      <RoofPaperRows facts={facts} />
+    </>
+  );
 }
 
 /**
@@ -168,5 +176,5 @@ export function ApprovalStands({ facts }: { facts: KnownFacts }) {
 }
 
 /** Whether both signs stand together on the page, so no one of them is picked. */
-export const standTogether = ({ shown, known }: KnownFacts): boolean =>
+export const standTogether = ({ shown, known }: Pick<KnownFacts, 'shown' | 'known'>): boolean =>
   !shown.maySign || known.allGiven;

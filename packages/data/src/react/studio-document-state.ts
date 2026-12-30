@@ -1,5 +1,5 @@
 'use client';
-import type { MemberRef } from '@raylinea/contracts';
+import type { DesignDocumentWire, MemberRef } from '@raylinea/contracts';
 import {
   type FormatPack,
   type History,
@@ -17,6 +17,7 @@ import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState }
 import { queryKeys } from '../cache/keys';
 import { useDataLayer } from './context';
 import { changeHolder, type KeptFor } from './kept-change';
+import { useStableMoves } from './stable-moves';
 import { wireDocument } from './studio-document-wire';
 import { StudioSaveQueue, type StudioSaveState } from './studio-save-queue';
 import type { Turn } from './use-edit-turn';
@@ -47,7 +48,8 @@ export function editingOf(
   if (!canEdit || shut) return { kind: 'view-only', editor: null };
   if (saving.kind === 'turn-held') return { kind: 'view-only', editor: saving.editor };
   if (turn.kind === 'theirs') return { kind: 'view-only', editor: turn.editor };
-  if (turn.kind === 'unknown' || !opened) return { kind: 'opening' };
+  const isReadAgain = saving.kind === 'saved' && saving.readsAgain === true;
+  if (turn.kind === 'unknown' || !opened || isReadAgain) return { kind: 'opening' };
   return { kind: 'editor' };
 }
 
@@ -82,6 +84,7 @@ export function useStudioDocument(
     staleTime: Number.POSITIVE_INFINITY,
     gcTime: 0,
   });
+  const { data: stored, refetch } = documentQuery;
   const [history, setHistoryShown] = useState<History<StudioDocument> | null>(null);
   const savedStraight = history !== null && straightDownShown(history.present);
   const sky = useSkyPicture(designId, ready, designKey, tenantId, savedStraight);
@@ -103,6 +106,18 @@ export function useStudioDocument(
       }),
     [keeper, designId, session],
   );
+  const client = useQueryClient();
+  const { reopen } = useStableMoves({
+    /**
+     * Opens the design as it is saved now, also where that is the one read before: nothing written in over it stays.
+     * Asked past the query, which would wait for a connection: this one fails at once with none.
+     */
+    reopen: async () => {
+      const now = await repositories.studio.document(designId);
+      client.setQueryData([...designKey, 'document'], now);
+      open(now);
+    },
+  });
   const queue = useMemo(() => {
     return new StudioSaveQueue({
       send: (baseVersion, document, opening) =>
@@ -116,13 +131,11 @@ export function useStudioDocument(
         holder.hold({ baseVersion, document: wireDocument(document), opening }),
       release: holder.release,
       changed: setSaving,
+      readAgain: reopen,
     });
-  }, [repositories, designId, holder]);
+  }, [repositories, designId, holder, reopen]);
   useEffect(() => onTokenAsked(() => queue.holdUnsaved()), [onTokenAsked, queue]);
 
-  // A document read — the first, or the one "Open theirs" asks for — starts the history and the queue.
-  const { data: stored, refetch } = documentQuery;
-  const client = useQueryClient();
   /** The design as it is saved now, its drawing and its site: a write was refused, as one of the two is another. */
   const readAgain = useCallback(async () => {
     const queryKey = queryKeys.studio.design(tenantId, designId);
@@ -136,17 +149,22 @@ export function useStudioDocument(
   useInsertionEffect(() => {
     factsNow.current = facts;
   }, [facts]);
+  /** A document read — the first, or the one "Open theirs" asks for — starts the history and the queue. */
+  const open = useCallback(
+    ({ version, document }: DesignDocumentWire) => {
+      // Read again, and nobody else changed it: the history and its Undo stand.
+      if (latest.current !== null && queue.madeVersion(version)) return;
+      // A design whose roofs are put back on the picture it shows takes what stands on them along,
+      // and each thing on the ground to its place there.
+      const aligned = withRiders(document, placesAligned(document));
+      setHistory(historyOf(objectPlacesAfter(document, aligned, factsNow.current)));
+      queue.start(version);
+    },
+    [queue, setHistory],
+  );
   useEffect(() => {
-    if (stored === undefined) return;
-    // Read again, and nobody else changed it: the history and its Undo stand.
-    if (latest.current !== null && queue.madeVersion(stored.version)) return;
-    // A design whose roofs are put back on the picture it shows takes what stands on them along,
-    // and each thing on the ground to its place there.
-    const read = stored.document;
-    const aligned = withRiders(read, placesAligned(read));
-    setHistory(historyOf(objectPlacesAfter(read, aligned, factsNow.current)));
-    queue.start(stored.version);
-  }, [stored, queue, setHistory]);
+    if (stored !== undefined) open(stored);
+  }, [stored, open]);
   return {
     ...{ documentQuery, readAgain, ...sky, history, latest, setHistory, saving, queue, holder },
     ...{ facts, wiringRules },

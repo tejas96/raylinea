@@ -17,7 +17,7 @@ export const isMade = (table: TableLoaded): table is TableLoaded & { readonly ki
 const FEW = 10;
 
 /** A sum as a list says it: one that lacks a part says that it is more, not a number that looks whole. */
-function sumOf(
+export function sumOf(
   kg: number,
   lacks: boolean,
   says: string,
@@ -27,13 +27,15 @@ function sumOf(
   return { warns: kg > 0 ? steel.loads.tables.over(says) : unknown };
 }
 
-/** Kilos on each square metre, as a list says them. */
-function pressOf(kg: number, m2: number, lacks: boolean, words: DrawingWords): GridCell {
-  if (m2 === 0) return words.none;
+/** The number of kilos on each square metre. */
+export const pressSaid = (kg: number, m2: number, { count }: DrawingWords): string => {
   const each = kg / m2;
-  const says = words.count(each < FEW ? Math.round(each * 10) / 10 : Math.round(each));
-  return sumOf(kg, lacks, says, words);
-}
+  return count(each < FEW ? Math.round(each * 10) / 10 : Math.round(each));
+};
+
+/** Kilos on each square metre, as a list says them. */
+const pressOf = (kg: number, m2: number, lacks: boolean, words: DrawingWords): GridCell =>
+  m2 === 0 ? words.none : sumOf(kg, lacks, pressSaid(kg, m2, words), words);
 
 /** A part of a table's kilos that nobody said. */
 const lacksPart = ({ panelKnown, weights }: TableKilos): boolean => !panelKnown || weights === null;
@@ -106,6 +108,20 @@ export function tablesGrid(
   return { title, columns, rows: tables.length > 1 ? [...rows, whole] : rows };
 }
 
+/** A roof's own area, and the kilos of the tables on it; `lacks`: they are more than that. */
+export function roofKilos(
+  document: StudioDocument,
+  tables: readonly TableLoaded[],
+  index: number,
+): { readonly m2: number; readonly kg: number; readonly lacks: boolean } {
+  const own = tables.filter(({ roof }) => roof === index);
+  return {
+    m2: roofAreaM2(document, index),
+    kg: summed(kilosIn(own), ({ all }) => all),
+    lacks: lacksSome(own),
+  };
+}
+
 /** The roofs that carry the tables, each with all that stands on it. */
 export function roofsGrid(
   document: StudioDocument,
@@ -124,14 +140,12 @@ export function roofsGrid(
     ],
     rows: roofs.map((index) => {
       const name = roofNameOf(document, index);
-      const m2 = roofAreaM2(document, index);
-      const own = tables.filter(({ roof }) => roof === index);
-      const kg = summed(kilosIn(own), ({ all }) => all);
+      const { m2, kg, lacks } = roofKilos(document, tables, index);
       return [
         name === null ? words.none : words.roof(name),
         words.area(m2),
-        sumOf(kg, lacksSome(own), words.steel.loads.kg(kg), words),
-        pressOf(kg, m2, lacksSome(own), words),
+        sumOf(kg, lacks, words.steel.loads.kg(kg), words),
+        pressOf(kg, m2, lacks, words),
       ];
     }),
   };

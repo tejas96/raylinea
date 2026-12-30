@@ -6,6 +6,7 @@
 export { combinerStandsOf } from './cable-combiners';
 export { dcdbStandsOf } from './cable-dcdb';
 export { type CableSurfaces, cableSurfacesOf } from './cable-surfaces';
+export { overRodOf } from './rod-over';
 export { wiringAnswerOf } from './wiring-answer';
 export { gridStandsOf } from './wiring-board-stands';
 export { placeReadOf, placeUnder, stillInside } from './wiring-box-place';

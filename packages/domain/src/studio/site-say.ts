@@ -38,7 +38,6 @@ const floorsRoofs = (document: StudioDocument) =>
 export interface SiteSayFacts {
   readonly document: StudioDocument;
   readonly source: SiteDataSource;
-  readonly dataOn: string | null;
   readonly gaps: readonly SiteDataGap[];
   readonly reads: SiteReads | null;
   /** The data the design's heights were made from, as it was saved before this opening. */
@@ -70,11 +69,14 @@ function noGoogleSay(input: SiteSayFacts, floorsAsked: boolean): SiteSay | null 
 
 /** With Google's heights: a roof with no building under it, newer data, else the data's date. */
 function googleSay(input: SiteSayFacts): SiteSay | null {
-  const { dataOn } = input;
+  // What the heights on the screen are made from: newer data may be read and not laid in.
+  const laid = input.document.site?.dataStamp;
   const noBuilding = Object.values(input.reads?.roofs ?? {}).some(
     (read) => read.kind === 'no_building',
   );
   if (noBuilding) return { kind: 'no_building' };
+  if (laid === undefined) return null;
+  const { dataOn } = laid;
   const before = input.stampBefore?.dataOn ?? null;
   if (before !== null && dataOn !== null && dataOn > before) return { kind: 'updated' };
   return { kind: 'from_data', dataOn };

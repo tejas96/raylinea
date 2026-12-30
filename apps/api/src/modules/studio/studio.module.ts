@@ -76,8 +76,12 @@ import { StudioPictureService } from './studio.picture.service';
 import { StudioPictureReadRepository } from './studio.picture-read.repository';
 import { StudioPlacesService } from './studio.places.service';
 import { StudioRepository } from './studio.repository';
+import { StudioRoofPaperController } from './studio.roof-paper.controller';
+import { StudioRoofPaperRepository } from './studio.roof-paper.repository';
+import { StudioRoofPaperService } from './studio.roof-paper.service';
 import { StudioService } from './studio.service';
 import { StudioSignPapersService } from './studio.sign-papers.service';
+import { StudioSignedFileService } from './studio.signed-file.service';
 import { StudioSiteDataRepository } from './studio.site-data.repository';
 import { StudioSiteDataService } from './studio.site-data.service';
 import { StudioSiteSources } from './studio.site-sources.service';
@@ -219,6 +223,7 @@ const buildingOutlineProvider: Provider = {
     StudioDesignSignController,
     StudioDrawingsPaperController,
     StudioEnergyPaperController,
+    StudioRoofPaperController,
     StudioEnergyStartController,
     PlacesController,
     StudioSteelFramesController,
@@ -250,6 +255,9 @@ const buildingOutlineProvider: Provider = {
     StudioSignPapersService,
     StudioEnergyPaperRepository,
     StudioEnergyPaperService,
+    StudioRoofPaperRepository,
+    StudioRoofPaperService,
+    StudioSignedFileService,
     StudioEnergyStartRepository,
     StudioEnergyStartService,
     StudioPaperActivityRegistration,

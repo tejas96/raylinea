@@ -1,3 +1,4 @@
+import type { StudioDocument } from './document';
 import { type CoverAsk, placeRows } from './drawing-cover';
 import { DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
@@ -88,24 +89,42 @@ export function placeFacts(ask: LoadsAsk, roofs: readonly number[], words: Drawi
   ]);
 }
 
+/** What a roof is made of, whether a person said so, and how thick its slab is; `null`: nobody typed it. */
+export function roofBuilt(
+  document: StudioDocument,
+  roof: StudioDocument['roofs'][number],
+  facts: LoadsAsk['facts'],
+) {
+  const material = roofMaterialNow(roof);
+  const mm = floorOn(document, roof.id)?.slabMm;
+  return {
+    ...{ material, shape: roofShapeNow(roof, facts) },
+    materialName: material === 'other' ? (roof.material?.name ?? null) : null,
+    checked: roof.material?.confirmed === true,
+    slab: roofOnSlab(roof, document.steel?.floors ?? [])
+      ? { mm: mm?.setBy === 'person' ? mm.value : null }
+      : ('none' as const),
+  };
+}
+
 /** What the roof is, and whether anyone checked it: the engineer asks for the rest. */
 export function roofFacts(ask: LoadsAsk, roofs: readonly number[], words: DrawingWords): Block {
   const { document, facts } = ask;
   const { roof: says } = words.steel.loads;
-  const floors = document.steel?.floors ?? [];
-  const kind = (at: number) => {
+  const built = (at: number) => {
     const roof = document.roofs[at];
-    if (roof === undefined) return null;
-    const material = roofMaterialNow(roof);
-    const own = material === 'other' ? (roof.material?.name ?? null) : null;
-    const is = says.is(roofShapeNow(roof, facts), material, own);
-    return roof.material?.confirmed === true ? is : says.unchecked(is);
+    return roof === undefined ? null : roofBuilt(document, roof, facts);
+  };
+  const kind = (at: number) => {
+    const roof = built(at);
+    if (roof === null) return null;
+    const is = says.is(roof.shape, roof.material, roof.materialName);
+    return roof.checked ? is : says.unchecked(is);
   };
   const thick = (at: number) => {
-    const roof = document.roofs[at];
-    if (roof === undefined || !roofOnSlab(roof, floors)) return null;
-    const mm = floorOn(document, roof.id)?.slabMm;
-    return mm?.setBy === 'person' ? says.unchecked(says.slab(mm.value)) : says.ask;
+    const slab = built(at)?.slab ?? 'none';
+    if (slab === 'none') return null;
+    return slab.mm === null ? says.ask : says.unchecked(says.slab(slab.mm));
   };
   return factsBlock(says.title, [
     ...ofRoofs(ask, roofs, [says.kind, kind], words),
@@ -209,15 +228,14 @@ const kilosRange = (all: readonly number[], kg: (kg: number) => string): string 
   return least === most ? kg(least) : `${kg(least)}–${kg(most)}`;
 };
 
-/** What the numbers of a sheet's roofs count, and what they leave out. */
-export function loadsNotes(
-  ask: LoadsAsk,
+/** What the kilos of some roofs count, and what they leave out. */
+export function countedNotes(
+  { document, steel }: Pick<LoadsAsk, 'document' | 'steel'>,
   { tables, feet }: LoadsSeen,
   roofs: readonly number[],
   words: DrawingWords,
-): Block {
+): readonly string[] {
   const { notes } = words.steel.loads;
-  const { document, steel, upDeg } = ask;
   const apart = summed(roofs, (at) => steel.walksApartKg.get(document.roofs[at]?.id ?? '') ?? 0);
   const those = (is: (table: TableLoaded) => boolean, says: (tables: string) => string) => {
     const numbers = tables.filter(is).map(({ number }) => number);
@@ -225,28 +243,41 @@ export function loadsNotes(
   };
   const kilos = (is: (kilos: TableKilos) => boolean) => (table: TableLoaded) =>
     isMade(table) && is(table.kilos);
-  const off = Math.abs(offSquare(upDeg));
+  return [
+    notes.nothingElse,
+    ...(feet.some(({ block }) => block > 0) ? [notes.lift] : []),
+    ...those(
+      kilos(({ panelKnown }) => !panelKnown),
+      notes.noPanelKg,
+    ),
+    ...those(
+      kilos(({ weights }) => weights !== null && weights > 0),
+      notes.weights,
+    ),
+    ...those(
+      kilos(({ weights }) => weights === null),
+      notes.noWeights,
+    ),
+    ...those(({ kilos: own }) => own === 'by_engineer', notes.byEngineer),
+    ...those(({ kilos: own }) => own === 'no_steel', notes.noSteel),
+    ...(walksOn(feet, steel) ? [notes.walks] : []),
+    ...(apart > 0 ? [notes.apart(Math.round(apart))] : []),
+  ];
+}
+
+/** The notes of a sheet of loads. */
+export function loadsNotes(
+  ask: LoadsAsk,
+  seen: LoadsSeen,
+  roofs: readonly number[],
+  words: DrawingWords,
+): Block {
+  const { notes } = words.steel.loads;
+  const off = Math.abs(offSquare(ask.upDeg));
   return notesBlock(
     words.notes,
     [
-      notes.nothingElse,
-      ...(feet.some(({ block }) => block > 0) ? [notes.lift] : []),
-      ...those(
-        kilos(({ panelKnown }) => !panelKnown),
-        notes.noPanelKg,
-      ),
-      ...those(
-        kilos(({ weights }) => weights !== null && weights > 0),
-        notes.weights,
-      ),
-      ...those(
-        kilos(({ weights }) => weights === null),
-        notes.noWeights,
-      ),
-      ...those(({ kilos: own }) => own === 'by_engineer', notes.byEngineer),
-      ...those(({ kilos: own }) => own === 'no_steel', notes.noSteel),
-      ...(walksOn(feet, steel) ? [notes.walks] : []),
-      ...(apart > 0 ? [notes.apart(Math.round(apart))] : []),
+      ...countedNotes(ask, seen, roofs, words),
       notes.perM2,
       ...(ask.mount === 'ground' ? [] : [notes.perM2Roof]),
       notes.engineer,

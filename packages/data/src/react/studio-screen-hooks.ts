@@ -86,12 +86,7 @@ export type {
   PanelsTotal,
   WayUpShown,
 } from './panels-screen-view';
-export type {
-  PanelsSunDrawn,
-  PanelsSunView,
-  RoofSunDrawn,
-  SunMoves,
-} from './panels-sun-view';
+export type * from './panels-sun-view';
 export type * from './result-note-view';
 export type * from './result-screen-view';
 export { type RoadSight, roadCameraOnDesign, useRoadSight } from './road-frame';
@@ -105,6 +100,7 @@ export type {
   RoadSky,
 } from './road-screen-view';
 export { NO_SKY } from './road-screen-view';
+export type * from './roof-papers-view';
 export type {
   RoofSheetRowMoves,
   RoofSheetRowsState,

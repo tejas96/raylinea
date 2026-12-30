@@ -8,6 +8,8 @@ import type {
 } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
+import { studioRoofPaperWords } from './roof-paper';
+import { plainWords, studioApprovalForm } from './studio-approval-form';
 import { approvalLineWords } from './studio-approval-line';
 import { STEP_NAME } from './studio-step-names';
 
@@ -115,25 +117,6 @@ const UNREAD = {
   },
 } as const;
 
-const FORM = {
-  who: /*i18n*/ { id: 'Who signs' },
-  me: /*i18n*/ { id: 'Me' },
-  outside: /*i18n*/ { id: 'Someone outside' },
-  name: /*i18n*/ { id: 'Name' },
-  nameNeeded: /*i18n*/ { id: 'Type the name of the person who signs' },
-  qualification: /*i18n*/ { id: 'Qualification' },
-  licence: /*i18n*/ { id: 'Licence number' },
-  day: /*i18n*/ { id: 'Day' },
-  addPaper: /*i18n*/ { id: 'Add the signed paper' },
-  paperKinds: /*i18n*/ { id: 'A PDF or a photo of it' },
-  addingPaper: /*i18n*/ { id: 'Adding the paper' },
-  paperAdded: /*i18n*/ { id: 'Added' },
-  paperNotAdded: /*i18n*/ { id: 'The paper was not added. Press to try again.' },
-  paperTooLarge: /*i18n*/ { id: 'This file is too large. Add one under 2 MB.' },
-  paperNotTaken: /*i18n*/ { id: 'Add a PDF or a photo' },
-  dropPaper: /*i18n*/ { id: 'Take the paper out' },
-} as const;
-
 const BACK = {
   must: /*i18n*/ { id: 'What must change?' },
   mustNeeded: /*i18n*/ { id: 'Write what must change' },
@@ -202,11 +185,6 @@ const TROUBLE: Readonly<Record<Trouble, MessageRef>> = {
   failed: /*i18n*/ { id: 'That did not work. Try again.' },
 };
 
-const plainWords = <Key extends string>(t: T, all: Readonly<Record<Key, MessageRef>>) =>
-  Object.fromEntries(
-    Object.entries<MessageRef>(all).map(([key, message]) => [key, t(message)]),
-  ) as Record<Key, TranslatedText>;
-
 export function studioApprovalWords(t: T) {
   const kinds =
     (all: ByKind) =>
@@ -251,7 +229,8 @@ export function studioApprovalWords(t: T) {
       const said = (HOW as Readonly<Record<string, MessageRef>>)[how];
       return ONE_THING.has(part) || said === undefined ? t(CHANGED) : t(said, { count });
     },
-    form: plainWords(t, FORM),
+    form: studioApprovalForm(t),
+    roof: studioRoofPaperWords(t),
     back: plainWords(t, BACK),
     ask: {
       ...plainWords(t, ASK),

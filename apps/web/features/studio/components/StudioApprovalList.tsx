@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { signLineSaid } from '../approval-said';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
 import { ApprovalFoot, WrittenNote } from './StudioApprovalParts';
+import { RoofPaperRows } from './StudioRoofPaper';
 import { EngineerFrames, EngineerWeight } from './StudioSteelEngineer';
 import { EngineerPlace } from './StudioSteelEngineerPlace';
 import { EngineerWalks } from './StudioSteelEngineerWalks';
@@ -139,6 +140,7 @@ export function ApprovalList({ facts }: { facts: KnownFacts }) {
           </p>
         ) : null}
         <PlainFacts key={kind} facts={facts} />
+        {kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
         {known.signers.length === 0 ? null : (
           <div className="hg-approval-another">
             <Pressable className="hg-studio-link" onPress={() => moves.toPage('ask')}>

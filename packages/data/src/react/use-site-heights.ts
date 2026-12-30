@@ -33,6 +33,7 @@ import type { StudioSaveState } from './studio-save-queue';
 import type { SystemChange } from './studio-views';
 import { useAutomaticLineUp } from './use-automatic-line-up';
 import { useRoofsOff } from './use-roofs-off';
+import { useSignStands } from './use-sign-stands';
 import { useSiteData } from './use-site-data';
 import { useSiteLayers } from './use-site-layers';
 import { useSiteSunReads } from './use-site-sun-reads';
@@ -44,7 +45,8 @@ import { useSunlightKey } from './use-sunlight-key';
 /**
  * The site data, and each drawn roof at the height map's height, laid into every state of the
  * history. An opening that changed nothing never saves a read alone (a second copy open is
- * never refused); one that did saves the heights its change moved, read at the line-up in force.
+ * never refused): the next paper or sign saves it. One that did saves the heights its change moved, read
+ * at the line-up in force. A design that was signed opens as it was signed: a new read alone would end the sign.
  */
 export function useSiteHeights(input: {
   readonly designId: string;
@@ -93,6 +95,7 @@ export function useSiteHeights(input: {
     reader: readers.lineUp,
   });
   const automatic = automaticOf(automaticRead);
+  const signStands = useSignStands(input.designId, input.ready);
   // A drag of the map, in 2D or 3D, shows while the hand moves and is saved once it lifts: the
   // photo and the scan follow it, the roofs' height reads wait for the saved one.
   const [preview, setPreview] = useState<SiteLineUp | null>(null);
@@ -117,9 +120,10 @@ export function useSiteHeights(input: {
     const next = historyWithSiteHeights(history, site.reads, facts);
     if (next === history) return;
     const changedHere = history.past.length > 0 || history.future.length > 0; // an Undo or Redo step
-    const moved = next.present !== history.present && changedHere;
-    system(next, site.readsCurrent && moved);
-  }, [history, site.reads, site.readsCurrent, facts, system]);
+    const moved = next.present !== history.present;
+    if (moved && !changedHere && signStands !== false) return;
+    system(next, moved ? (site.readsCurrent && changedHere ? 'now' : 'owed') : 'never');
+  }, [history, site.reads, site.readsCurrent, facts, system, signStands]);
   const data = site.read.kind === 'ready' ? site.read.value : null;
   // Moved with the map by the line-up in force, as the roofs' reads are.
   const lineUp = useMemo(
@@ -135,7 +139,6 @@ export function useSiteHeights(input: {
         : siteSayOf({
             document,
             source: isSource(data.source) ? data.source : 'none',
-            dataOn: data.dataOn,
             gaps: data.gaps.filter(isGap),
             reads: site.reads,
             ...(stampBefore === undefined ? {} : { stampBefore }),

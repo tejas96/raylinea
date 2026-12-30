@@ -9,7 +9,7 @@ import { footOfCheck, footOfFault, footOfOffered } from './wiring-open-acts';
 /** What the lists of the step are read from. */
 interface ListFrom {
   readonly works: WiringWorks;
-  readonly facts: Pick<WiringFacts, 'saltKm' | 'supply' | 'airOurs' | 'rules'>;
+  readonly facts: Pick<WiringFacts, 'saltKm' | 'overRod' | 'supply' | 'airOurs' | 'rules'>;
   readonly editable: boolean;
   /** The wiring that stands is on the screen, and not an offer. */
   readonly stands: boolean;
@@ -35,6 +35,8 @@ function toneOf(check: WiringCheck): CheckRow['tone'] {
       return check.over === null ? null : 'amber';
     case 'battery_cable':
       return check.askPort ? 'amber' : null;
+    case 'la_low':
+      return 'amber';
     default:
       return null;
   }
@@ -51,9 +53,9 @@ function leadsOf(check: WiringCheck, { works, stands, editable }: ListFrom): Che
 export function checkRowsOf(from: ListFrom): readonly CheckRow[] {
   const { works, facts } = from;
   const { document, wiring, read, worked, cables } = works;
-  const { saltKm, supply, airOurs, rules } = facts;
+  const { saltKm, overRod, supply, airOurs, rules } = facts;
   return wiringChecksOf({
-    ...{ document, wiring, read, saltKm, supply, airOurs, rules },
+    ...{ document, wiring, read, saltKm, overRod, supply, airOurs, rules },
     made: cables === null || worked === null ? null : { cables, worked },
   }).map((check): CheckRow => ({ check, tone: toneOf(check), leads: leadsOf(check, from) }));
 }

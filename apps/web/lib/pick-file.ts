@@ -32,7 +32,7 @@ export function pickProjectFile(screen: ProjectScreen, place: FilePlace): void {
   );
 }
 
-/** The paper that an engineer from outside signed: a PDF, or a photo of it. */
+/** A paper that was signed by hand: a PDF, or a photo of it. */
 export function pickSignedPaper(target: FilePickTarget): void {
   pickFile(target, PAPER_CONTENT_TYPES);
 }
