@@ -93,7 +93,7 @@ export function bomPaperWords(t: T) {
       { signs, issue }: Pick<BomPaperContent, 'signs' | 'issue'>,
       dayOf: (day: string) => string,
     ): readonly PaperSignLine[] =>
-      paperSignLines(t, signs, { version: `${issue?.version ?? '–'}`, dayOf }),
+      paperSignLines(t, signs, { version: issue?.version ?? null, dayOf }),
     sheetOf: (sheet: number, count: number) => t(WITH.sheetOf, { sheet, count }),
     /** "Kulkarni, 23.4 kW"; `size`: as it is printed. */
     projectOf: (project: string | null, size: string): TranslatedText =>

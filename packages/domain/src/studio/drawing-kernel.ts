@@ -3,5 +3,5 @@
 export { type DrawnFor, drawingAskOf } from './drawing-ask';
 export { drawingsDxf } from './drawing-dxf';
 export type { PlaceTold } from './drawing-place';
-export { type DrawingAsk, drawingPagesOf, drawingsFramed } from './drawing-set';
+export { type DrawingAsk, drawingPagesOf, drawingsFramed, type SetAsk } from './drawing-set';
 export { type StepsAsk, stepsWorkedOf } from './steps-worked';

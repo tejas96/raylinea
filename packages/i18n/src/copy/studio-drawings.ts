@@ -1,5 +1,5 @@
 import type { DrawingsPart, TranslatedText } from '@raylinea/contracts';
-import type { DrawingGroup } from '@raylinea/domain';
+import type { DesignSignKind, DrawingGroup, DrawingReader } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 /** The Drawings window of the Result step, and a sheet over the whole screen. A sheet has words of its own. */
@@ -31,6 +31,47 @@ const DRAWINGS = {
   png: /*i18n*/ { id: 'PNG' },
 } as const;
 
+/** The page that prints them: who they are for, and what a customer's set waits for. */
+const PRINT = {
+  back: /*i18n*/ { id: 'Back to the drawings' },
+  customer: /*i18n*/ { id: 'Customer' },
+  all: /*i18n*/ { id: 'All drawings' },
+  forCustomer: /*i18n*/ {
+    id: '{count, plural, one {# paper for the customer} other {# papers for the customer}}',
+  },
+  forAll: /*i18n*/ { id: '{count, plural, one {# paper} other {# papers}}' },
+  steel: /*i18n*/ {
+    id: 'The customer gets the drawings after both signs. The steel needs a sign.',
+  },
+  electric: /*i18n*/ {
+    id: 'The customer gets the drawings after both signs. The wiring needs a sign.',
+  },
+  both: /*i18n*/ {
+    id: 'The customer gets the drawings after both signs. The steel and the wiring need a sign.',
+  },
+  toSign: /*i18n*/ { id: 'Go to the sign' },
+  someNotSigned: /*i18n*/ { id: 'Some papers have no sign that counts' },
+  signsUnread: /*i18n*/ { id: 'The signs could not be read.' },
+} as const;
+
+function printWords(t: Translator['t']) {
+  return {
+    back: t(PRINT.back),
+    reader: {
+      customer: t(PRINT.customer),
+      all: t(PRINT.all),
+    } satisfies Readonly<Record<DrawingReader, TranslatedText>>,
+    papers: (reader: DrawingReader, count: number) =>
+      t(reader === 'customer' ? PRINT.forCustomer : PRINT.forAll, { count }),
+    /** Why a customer's set waits: the signs that are missing. */
+    awaits: ([one, ...more]: readonly [DesignSignKind, ...DesignSignKind[]]) =>
+      t(more.length > 0 ? PRINT.both : PRINT[one]),
+    toSign: t(PRINT.toSign),
+    someNotSigned: t(PRINT.someNotSigned),
+    signsUnread: t(PRINT.signsUnread),
+  };
+}
+
 export function studioDrawingsWords(t: Translator['t']) {
   return {
     tab: t(DRAWINGS.tab),
@@ -52,5 +93,6 @@ export function studioDrawingsWords(t: Translator['t']) {
     /** The CAD file of all sheets, and the picture of one. */
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),
+    print: printWords(t),
   };
 }

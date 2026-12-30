@@ -1,18 +1,48 @@
-import type { DrawnSheet } from '@raylinea/domain';
-import type { DrawingsPaperAsk, DrawingsPaperScreen } from './drawings-view';
+import type { DesignSignKind, DrawnSheet } from '@raylinea/domain';
+import type {
+  DrawingsFile,
+  DrawingsPaperAsk,
+  DrawingsPaperScreen,
+  DrawingsShown,
+} from './drawings-view';
 
-/** Whether two presses are for the same thing: each sheet has a picture of its own. */
-export const isSameAsk = (one: DrawingsPaperAsk, other: DrawingsPaperAsk): boolean =>
-  one.use === 'png' && other.use === 'png'
-    ? one.sheet.code === other.sheet.code && one.sheet.part === other.sheet.part
-    : one.use === other.use;
+/** Whether two presses are for the same thing: each sheet has a picture of its own, and each reader a paper. */
+export function isSameAsk(one: DrawingsPaperAsk, other: DrawingsPaperAsk): boolean {
+  if (one.use === 'dxf' || other.use === 'dxf') return one.use === other.use;
+  if (one.use === 'png' || other.use === 'png')
+    return (
+      one.use === 'png' &&
+      other.use === 'png' &&
+      one.sheet.code === other.sheet.code &&
+      one.sheet.part === other.sheet.part
+    );
+  return one.use === other.use && one.reader === other.reader;
+}
 
-/** Where the last press stands, for one who looks at `sheet`, or at none: the end of a picture is told on its own sheet. */
-export function pressSeenOn(
-  out: DrawingsPaperScreen['out'],
-  sheet: Pick<DrawnSheet, 'code' | 'part'> | undefined,
-): DrawingsPaperScreen['out'] {
-  if (out.kind === 'idle' || out.kind === 'making' || out.ask.use !== 'png') return out;
-  const isOwn = sheet !== undefined && isSameAsk(out.ask, { use: 'png', sheet });
-  return isOwn ? out : { kind: 'idle' };
+/** Where a person looks: at all the sheets, or at one of them. */
+export type DrawingsPlace =
+  | { readonly at: 'all' }
+  | { readonly at: 'sheet'; readonly sheet: Pick<DrawnSheet, 'code' | 'part'> };
+
+const fileOf = (place: DrawingsPlace): DrawingsFile =>
+  place.at === 'all' ? { use: 'dxf' } : { use: 'png', sheet: place.sheet };
+
+/** Where the last press for a file stands, for one who looks there: its end is told in the place that it was asked at. */
+export function pressSeenAt(
+  out: DrawingsPaperScreen['file'],
+  place: DrawingsPlace,
+): DrawingsPaperScreen['file'] {
+  if (out.kind === 'idle' || out.kind === 'making') return out;
+  return isSameAsk(out.ask, fileOf(place)) ? out : { kind: 'idle' };
+}
+
+export type SignsAwaited = readonly [DesignSignKind, ...DesignSignKind[]];
+
+/** The signs that the paper in hand waits for: those that the server missed, else as this device knows them. */
+export function awaitedOf(
+  { awaits }: NonNullable<DrawingsShown['print']>,
+  { missing }: Pick<DrawingsPaperScreen, 'missing'>,
+): SignsAwaited | null {
+  const [first, ...more] = missing.length > 0 ? missing : awaits;
+  return first === undefined ? null : [first, ...more];
 }

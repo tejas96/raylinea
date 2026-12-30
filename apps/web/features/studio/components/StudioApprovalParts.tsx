@@ -3,13 +3,13 @@ import type { SignAsk } from '@raylinea/contracts';
 import type { SignShown, SignTrouble } from '@raylinea/data/react';
 import { DESIGN_SIGN_KINDS, type DesignSignKind } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { Button, IconButton, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
+import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
 import { type ReactNode, useRef } from 'react';
 import { radioWalk } from '../hooks/radio-walk';
 import { useFilesLeave } from '../hooks/use-phone-files';
 import { useSignedPaperSave } from '../hooks/use-signed-paper-save';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
-import { ResultTabsHead } from './StudioResultTabs';
+import { ResultPageHead, ResultTabsHead } from './StudioResultTabs';
 
 export const SIGN_GLYPH: Readonly<Record<DesignSignKind, ShellGlyphName>> = {
   steel: 'hammer',
@@ -30,19 +30,8 @@ export function ApprovalHead({
   if (title === null) {
     return <ResultTabsHead at="approval" title={words.approval.tab} {...{ words, result }} />;
   }
-  return (
-    <div className="hg-panels-head hg-side-head">
-      {onBack === null ? null : (
-        <IconButton label={words.approval.toList} variant="ghost" onClick={onBack}>
-          <ShellGlyph name="chevron-left" size="md" />
-        </IconButton>
-      )}
-      <h2 tabIndex={-1}>{title}</h2>
-      <IconButton label={words.closeCard} variant="ghost" onClick={result.moves.closeBom}>
-        <ShellGlyph name="close" size="md" />
-      </IconButton>
-    </div>
-  );
+  const back = onBack && { label: words.approval.toList, go: onBack };
+  return <ResultPageHead {...{ title, back, words }} onClose={result.moves.closeBom} />;
 }
 
 /** The foot of a page: what went wrong or what the acts mean, and the acts. */
@@ -170,6 +159,13 @@ export function SignedCard({
       {more === null ? null : <small>{more}</small>}
       <small>{approval.on(format.date(day), line.version)}</small>
       {outside ? <small>{approval.enteredBy(line.by.name)}</small> : null}
+      {line.papers === undefined ? null : (
+        <ul className="hg-approval-codes" aria-label={approval.covers}>
+          {line.papers.map((code) => (
+            <li key={code}>{code}</li>
+          ))}
+        </ul>
+      )}
       <span className="hg-approval-card-acts">
         {line.paperFileId === null ? null : <PaperLink fileId={line.paperFileId} words={words} />}
         {shown.maySign ? (

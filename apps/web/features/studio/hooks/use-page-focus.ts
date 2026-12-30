@@ -3,10 +3,10 @@ import { type RefObject, useEffect, useRef } from 'react';
 import { focusFor, useKeyLast } from './use-key-last';
 
 /**
- * The keyboard's way from a page of the signs to the next: the control pressed goes with its page, so the
- * focus, which would fall to the map, goes to the title of the page that came.
+ * The keyboard's way from a page of a window to the next: the control pressed goes with its page, so the focus,
+ * which would fall to the map, goes to the title of the page that came.
  */
-export function useApprovalFocus(page: string): RefObject<HTMLDivElement | null> {
+export function usePageFocus(page: string): RefObject<HTMLDivElement | null> {
   const holder = useRef<HTMLDivElement | null>(null);
   const keyed = useKeyLast();
   const last = useRef(page);

@@ -8,7 +8,13 @@ import type { DesignSignKind, RoofFacts } from '@raylinea/domain';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { memberNameOf } from '../crm/crm.public';
-import { type SignedOn, type SignLine, type SignStand, standOf } from './internal/design-signs';
+import {
+  notSignedYet,
+  type SignedOn,
+  type SignLine,
+  type SignStand,
+  standOf,
+} from './internal/design-signs';
 import { documentRowOf } from './studio.document.repository';
 import { siteSeenNowOf } from './studio.repository';
 
@@ -83,8 +89,6 @@ export interface SignsNow {
   readonly signs: Readonly<Record<DesignSignKind, SignStand>>;
 }
 
-const NOT_SIGNED: SignStand = { state: 'awaiting', line: null, changes: [] };
-
 /** The two signs of a design as it is saved now. It asks nobody's right: its caller did. */
 export async function signsNowIn(
   tx: DbTransaction,
@@ -96,7 +100,7 @@ export async function signsNowIn(
   const site = await siteSeenNowOf(tx, tenantId, designId);
   const newest = await newestLinesIn(tx, tenantId, designId);
   if (row === null || row.version < 1 || site === null || newest.length === 0) {
-    return { saved: row?.version ?? 0, signs: { steel: NOT_SIGNED, electric: NOT_SIGNED } };
+    return { saved: row?.version ?? 0, signs: { steel: notSignedYet, electric: notSignedYet } };
   }
   const approved = newest.filter(({ decision }) => decision === 'approved');
   const versions = await versionsIn(tx, tenantId, [...new Set(approved.map((l) => l.versionId))]);

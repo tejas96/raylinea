@@ -57,6 +57,9 @@ export const queryKeys = {
     /** The two signs of a design: a sign's answer replaces them. */
     signs: (tenantId: string, designId: string) =>
       ['studio', tenantId, 'design', designId, 'signs'] as const,
+    /** The sheets that a sign names: they never change, so no save of the design asks for them again. */
+    signedSheets: (tenantId: string, designId: string, signId: string) =>
+      ['studio', tenantId, 'signed-sheets', designId, signId] as const,
     /** The proposal the design has. */
     proposal: (tenantId: string, designId: string) =>
       ['studio', tenantId, 'design', designId, 'proposal'] as const,

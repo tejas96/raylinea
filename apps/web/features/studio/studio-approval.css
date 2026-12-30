@@ -139,3 +139,48 @@
   color: var(--text-primary);
   text-wrap: pretty;
 }
+
+/* The numbers of the papers that a sign covers: on the form each opens its paper, on a sign they are only said. */
+.hg-approval-papers {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.hg-approval-papers > :is(h3, p) {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.hg-approval-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hg-approval-codes > li {
+  border-radius: var(--r-md);
+  background: var(--fill);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.hg-approval-card .hg-approval-codes {
+  margin-block: var(--sp-1);
+}
+
+.hg-approval-card .hg-approval-codes > li {
+  padding: var(--sp-1) var(--sp-3);
+}
+
+.hg-approval-codes .hg-pressable {
+  min-inline-size: var(--touch-min);
+  min-block-size: var(--touch-min);
+  padding-inline: var(--sp-3);
+  border-radius: inherit;
+}

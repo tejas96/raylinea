@@ -46,6 +46,7 @@ import {
 } from './studio.design-sign.repository';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { type DesignFacts, StudioRepository } from './studio.repository';
+import { StudioSignPapersService } from './studio.sign-papers.service';
 import { StudioWeatherService } from './studio.weather.service';
 
 type Looked = Exclude<DesignSignWrite, { decision: 'taken_back' }>;
@@ -59,8 +60,8 @@ const refused = (refusal: DesignSignRefusal) =>
 
 /**
  * The two signs of a design. Whoever reaches the design reads them and asks for one; whoever may approve designs
- * signs, sends back and takes back. The server keeps the version that was looked at, and says itself if a sign
- * still counts: no device's word is taken for it.
+ * signs, sends back and takes back. The server keeps the version that was looked at and the papers that a sign
+ * covers, and says itself if a sign still counts: no device's word is taken for it.
  */
 @Injectable()
 export class StudioDesignSignService {
@@ -69,6 +70,7 @@ export class StudioDesignSignService {
     @Inject(StudioRepository) private readonly designs: StudioRepository,
     @Inject(StudioDocumentRepository) private readonly drawings: StudioDocumentRepository,
     @Inject(StudioDesignSignRepository) private readonly signs: StudioDesignSignRepository,
+    @Inject(StudioSignPapersService) private readonly papers: StudioSignPapersService,
     @Inject(StudioWeatherService) private readonly weather: StudioWeatherService,
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(FileService) private readonly files: FileService,
@@ -106,16 +108,16 @@ export class StudioDesignSignService {
     const drawing = await this.drawings.documentOf(reader, designId);
     if ((drawing?.version ?? 0) !== write.version) throw savedSince();
     if (!hasToSign(write.kind, studioDocumentSchema.parse(drawing?.body))) throw refused('nothing');
-    const by = await this.decisionOf(tenantId, engineer, design, write, pack, act);
     const { version: saved, counted: count, site: seenSite } = write;
     const weather = await this.weather.weather(reader, designId);
-    const line: SignToKeep = {
-      ...{ kind: write.kind, seen: write.seen, by, said: saidOf(write) },
-      version: {
-        ...{ saved, seenSite, count, weather, packVersion: pack.version },
-        roofs: roofFactsOf(pack.formats),
-      },
+    const version: SignToKeep['version'] = {
+      ...{ saved, seenSite, count, weather, packVersion: pack.version },
+      roofs: roofFactsOf(pack.formats),
     };
+    const { formats } = pack;
+    const by = await this.decisionOf(tenantId, write, { engineer, design, formats, version }, act);
+    const { kind, seen } = write;
+    const line: SignToKeep = { ...{ kind, seen, by, version }, said: saidOf(write) };
     await this.kept(tenantId, this.signs.keep(tenantId, designId, line, act), act);
     return this.readOf(reader, designId, pack.formats);
   }
@@ -170,13 +172,21 @@ export class StudioDesignSignService {
     };
   }
 
-  /** The decision to keep, once what it names is checked: the day, the signed paper. */
+  /** The decision to keep, once what it names is checked: the day, the signed paper; and the papers it covers. */
   private async decisionOf(
     tenantId: string,
-    engineer: string,
-    design: DesignFacts,
     write: Looked,
-    { formats }: MarketPack,
+    {
+      engineer,
+      design,
+      formats,
+      version,
+    }: {
+      readonly engineer: string;
+      readonly design: DesignFacts;
+      readonly formats: MarketPack['formats'];
+      readonly version: SignToKeep['version'];
+    },
     act: Act,
   ): Promise<SignToKeep['by']> {
     const { decision } = write;
@@ -188,9 +198,14 @@ export class StudioDesignSignService {
       return { decision, sentTo, notice };
     }
     if (write.signer.day > localDate(act.now, formats.timeZone)) throw refused('day');
-    const { paperFileId } = write;
-    if (paperFileId !== null) await this.holdToPaper(tenantId, design.design.id, paperFileId);
-    return { decision, paperFileId };
+    const { paperFileId, kind, seen } = write;
+    const { id: designId } = design.design;
+    if (paperFileId !== null) await this.holdToPaper(tenantId, designId, paperFileId);
+    const of = { design, formats, ask: { designId, ...version } };
+    const papers = await this.papers.drawnFor(tenantId, { kind, seen }, of, act);
+    if (papers === 'changed') throw savedSince();
+    if (papers === 'nothing') throw refused('nothing');
+    return { decision, paperFileId, papers };
   }
 
   /** The signed paper is a confirmed file of this very design, and one a person can open. */

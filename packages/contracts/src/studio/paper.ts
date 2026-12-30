@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { extensibleEnum, fileDownloadSchema, fileNameSchema, uuidSchema } from '../common';
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designParamsSchema } from './design';
-import { signerSchema } from './design-sign';
+import { signedCodesSchema, signerSchema } from './design-sign';
 
 /*
  * What the papers of a design have in common: whose each is, of which version of the design, and its file. A
@@ -23,6 +23,8 @@ export const paperIssueSchema = z.object({
 const paperSignSchema = signerSchema.omit({ outside: true }).extend({
   version: z.number().int().positive(),
   counts: z.boolean(),
+  /** The papers it covers; absent: all that wait for it. */
+  papers: signedCodesSchema.optional(),
 });
 export type PaperSign = z.infer<typeof paperSignSchema>;
 

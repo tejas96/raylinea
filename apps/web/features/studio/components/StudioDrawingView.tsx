@@ -27,7 +27,7 @@ export function StudioDrawingView({
   words: StudioCanvasWords;
   toSheet: (nth: number) => void;
   onClose: () => void;
-  /** Its paper and its file: `said`, where a press for one stands, and the buttons after *Close*. */
+  /** `said`: where a press for its file stands; `acts`: the buttons after *Close*. A sheet of a sign has neither. */
   children: { readonly said: ReactNode; readonly acts: ReactNode };
 }) {
   const near = useSheetZoom();

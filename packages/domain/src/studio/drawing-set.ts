@@ -14,7 +14,13 @@ import { lightningDrawing } from './drawing-lightning';
 import { lineDrawing, needsTransformer } from './drawing-line';
 import { loadsDrawing } from './drawing-loads';
 import type { SteelAsked } from './drawing-loads-seen';
-import type { DrawingCode, DrawingPage, DrawingSheet, DrawnSheet } from './drawing-marks';
+import {
+  DRAWING_CODES,
+  type DrawingCode,
+  type DrawingPage,
+  type DrawingSheet,
+  type DrawnSheet,
+} from './drawing-marks';
 import { marksOf } from './drawing-pen';
 import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
@@ -50,6 +56,32 @@ export interface DrawingAsk extends Omit<CoverAsk, 'scene' | 'tables'> {
   readonly concrete: string;
 }
 
+/** Which drawings a set has, and which of them are not drawn anew. */
+export interface SetAsk {
+  readonly only: readonly DrawingCode[];
+  /** The sheets that a sign names, as they were signed: they stand in the place of those of now. */
+  readonly signed: readonly DrawingPage[];
+}
+
+/** Makes one drawing of a design: its sheets, none where the design has nothing for it. */
+type Maker = () => readonly DrawingSheet[];
+const COVER = 'G-01';
+type Makers = Readonly<Record<Exclude<DrawingCode, typeof COVER>, Maker>>;
+
+/**
+ * The sheets of a set, with no cover: a drawing that was signed is the one that was signed, with all its sheets. Only
+ * what the set asks for is drawn, so nothing in another drawing can stop it.
+ */
+function setOf(makers: Makers, { only, signed }: SetAsk): readonly DrawingSheet[] {
+  return DRAWING_CODES.flatMap((code): readonly DrawingSheet[] => {
+    if (code === COVER || !only.includes(code)) return [];
+    const kept = signed.flatMap(({ code: own, page, views }) =>
+      own === code ? [{ code, page, views }] : [],
+    );
+    return kept.length > 0 ? kept : makers[code]();
+  });
+}
+
 /** The sheets as the list of the cover has them: each drawing once, with how many sheets it is on. */
 function listedOf(sheets: readonly DrawingSheet[], words: DrawingWords): readonly SheetListed[] {
   const many = new Map<DrawingCode, number>();
@@ -63,63 +95,85 @@ function electricOf(wired: WiredAsk) {
   return { phased, parts: wiringPartsOf(wired, phased), cables: cablesMarked(wired, phased) };
 }
 
-/** The sheets of a design in their order, with no frame yet. */
-export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly DrawingPage[] {
-  const { facts, latitude, wired, panels, wayInM, mount, standards, signs, yearKwh, steel } = ask;
+const NO_SHEETS: Maker = () => [];
+
+/** The makers of the electrical drawings; a design with no wiring has none of them. */
+function electricMakers(
+  { wired, site, document, mount, standards, signs, yearKwh }: DrawingAsk,
+  plan: PlanAsk,
+  upDeg: number,
+  words: DrawingWords,
+) {
+  if (wired === null) return null;
+  const places = readOn(wired.cables, { shown: document, read: plan.document }, plan.facts);
+  const electric = { document, site, wired, ...electricOf(wired), places };
+  // With no inverter there is nothing to switch off, and nothing to tell a customer.
+  const powered = !feedsNothing(wired);
+  const placed = { ...electric, plan, upDeg };
+  return {
+    electric,
+    makers: {
+      'E-01': powered ? () => clientDrawing({ ...electric, yearKwh }, words) : NO_SHEETS,
+      'E-02': () => lineDrawing(electric, words),
+      'E-03': () => stringsDrawing(placed, words),
+      'E-04': () => equipmentLayout(placed, words),
+      'E-05': () => earthDrawing(placed, words),
+      'E-06': () => lightningDrawing(placed, words),
+      'E-07': () => scheduleDrawing({ ...electric, standards }, words),
+      'E-08': powered
+        ? () => signsDrawing({ ...placed, mount, standards, signs }, words)
+        : NO_SHEETS,
+    },
+  };
+}
+type ElectricMakers = NonNullable<ReturnType<typeof electricMakers>>['makers'];
+
+const NO_ELECTRIC: ElectricMakers = {
+  ...{ 'E-01': NO_SHEETS, 'E-02': NO_SHEETS, 'E-03': NO_SHEETS, 'E-04': NO_SHEETS },
+  ...{ 'E-05': NO_SHEETS, 'E-06': NO_SHEETS, 'E-07': NO_SHEETS, 'E-08': NO_SHEETS },
+};
+
+function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
+  const { panels, wayInM, mount, steel, legs, site } = ask;
+  const { document, facts, scene, tables } = plan;
+  const upDeg = upOf(document, tables);
+  const wired = electricMakers(ask, plan, upDeg, words);
+  const transformer = wired !== null && needsTransformer(wired.electric);
+  return {
+    'G-02': () => siteDrawing({ ...plan, upDeg, places: wired?.electric.places ?? null }, words),
+    'G-03': () =>
+      layoutDrawing(
+        {
+          ...{ ...plan, upDeg, wayInM, legs, walkM: wayOf(document, panels) },
+          gaps: tableGapsOf(document, facts, scene, tables),
+        },
+        words,
+      ),
+    'G-04': () => sectionDrawing({ plan, upDeg, steel, place: site.pin }, words),
+    'G-06':
+      mount === 'ground'
+        ? () => settingDrawing({ ...plan, upDeg, steel, pin: site.pin, transformer }, words)
+        : NO_SHEETS,
+    ...(wired?.makers ?? NO_ELECTRIC),
+    'S-01': steel === null ? NO_SHEETS : () => gaDrawing({ ...ask, ...plan, steel }, words),
+    'S-06':
+      steel === null ? NO_SHEETS : () => loadsDrawing({ ...ask, ...plan, steel, upDeg }, words),
+  };
+}
+
+/** The sheets of a set in their order, with no frame yet. */
+export function drawingPagesOf(
+  ask: DrawingAsk,
+  words: DrawingWords,
+  set: SetAsk,
+): readonly DrawingPage[] {
+  const { facts, latitude } = ask;
   const document = documentRead(ask.document, facts);
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
-  const tables = tablesPlaced(document, scene);
-  const plan: PlanAsk = { document, facts, scene, tables };
-  const upDeg = upOf(document, tables);
-  const electric = wired && {
-    ...{ document: ask.document, site: ask.site, wired },
-    ...electricOf(wired),
-    places: readOn(wired.cables, { shown: ask.document, read: document }, facts),
-  };
-  // With no inverter there is nothing to switch off, and nothing to tell a customer.
-  const powered = wired !== null && !feedsNothing(wired);
-  const drawings = [
-    ...siteDrawing({ ...plan, upDeg, places: electric?.places ?? null }, words),
-    ...layoutDrawing(
-      {
-        ...{ ...plan, upDeg, wayInM, legs: ask.legs, walkM: wayOf(document, panels) },
-        gaps: tableGapsOf(document, facts, scene, tables),
-      },
-      words,
-    ),
-    ...sectionDrawing({ plan, upDeg, steel, place: ask.site.pin }, words),
-    ...(mount === 'ground'
-      ? settingDrawing(
-          {
-            ...{ ...plan, upDeg, steel, pin: ask.site.pin },
-            transformer: electric !== null && needsTransformer(electric),
-          },
-          words,
-        )
-      : []),
-    ...(electric === null
-      ? []
-      : [
-          ...(powered ? clientDrawing({ ...electric, yearKwh }, words) : []),
-          ...lineDrawing(electric, words),
-          ...stringsDrawing({ ...electric, plan, upDeg }, words),
-          ...equipmentLayout({ ...electric, plan, upDeg }, words),
-          ...earthDrawing({ ...electric, plan, upDeg }, words),
-          ...lightningDrawing({ ...electric, plan, upDeg }, words),
-          ...scheduleDrawing({ ...electric, standards }, words),
-          ...(powered
-            ? signsDrawing({ ...electric, plan, upDeg, mount, standards, signs }, words)
-            : []),
-        ]),
-    ...(steel === null
-      ? []
-      : [
-          ...gaDrawing({ ...ask, ...plan, steel }, words),
-          ...loadsDrawing({ ...ask, ...plan, steel, upDeg }, words),
-        ]),
-  ];
-  const cover = coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
-  const sheets = [cover, ...drawings];
+  const plan: PlanAsk = { document, facts, scene, tables: tablesPlaced(document, scene) };
+  const drawings = setOf(makersOf(ask, plan, words), set);
+  const cover = () => coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
+  const sheets = [...(set.only.includes(COVER) ? [cover()] : []), ...drawings];
   return sheets.map((sheet) => {
     const alike = sheets.filter(({ code }) => code === sheet.code);
     const part = alike.length === 1 ? null : words.sheetOf(alike.indexOf(sheet) + 1, alike.length);

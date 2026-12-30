@@ -1,9 +1,7 @@
 'use client';
 import type { PaperChoice } from '@raylinea/data/react';
 import { PAPER_READERS, PAPER_SIZES, type PaperReader } from '@raylinea/domain';
-import { Pressable, SegmentedControl, Select, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
-import { useRef } from 'react';
-import { radioWalk } from '../hooks/radio-walk';
+import { SegmentedControl, Select, type ShellGlyphName } from '@raylinea/ui';
 import { useBomCardFocus } from '../hooks/use-bom-card-focus';
 import { usePaperHands } from '../hooks/use-paper-hands';
 import type { OverListFacts } from './StudioBomCard';
@@ -11,47 +9,13 @@ import { StudioBomPaper } from './StudioBomPaper';
 import { PaperActs, type PaperFacts, paperOffOf } from './StudioBomPapers';
 import { BomToolsAt } from './StudioBomTools';
 import { PaperSaid } from './StudioPaperFile';
-import { Working } from './StudioSteelTile';
+import { PaperLookRow, PaperReaders } from './StudioPaperPick';
 
 const READER_GLYPH: Readonly<Record<PaperReader, ShellGlyphName>> = {
   office: 'briefcase',
   supplier: 'truck',
   crew: 'hammer',
 };
-
-/** Who the paper is for: one of them is always picked. */
-function Readers({
-  reader: now,
-  words: { papers },
-  onPick,
-}: {
-  reader: PaperReader;
-  words: OverListFacts['words']['bom'];
-  onPick: (reader: PaperReader) => void;
-}) {
-  const row = useRef<HTMLDivElement>(null);
-  const walk = radioWalk(
-    row,
-    PAPER_READERS.map((reader) => () => onPick(reader)),
-  );
-  return (
-    <div ref={row} className="hg-bom-readers" role="radiogroup" aria-label={papers.whoFor}>
-      {PAPER_READERS.map((reader, at) => (
-        <Pressable
-          key={reader}
-          className="hg-bom-reader"
-          accessibilityRole="radio"
-          accessibilityState={{ checked: reader === now }}
-          focusGroup={{ tabbable: reader === now, onKey: walk(at) }}
-          onPress={() => onPick(reader)}
-        >
-          <ShellGlyph name={READER_GLYPH[reader]} size="md" tone="current" />
-          {papers.reader(reader)}
-        </Pressable>
-      ))}
-    </div>
-  );
-}
 
 /** *Print or send*: who the BOM is for, on what paper, and whether it has the rates. It changes nothing of the list. */
 export function StudioBomPrint({
@@ -84,9 +48,12 @@ export function StudioBomPrint({
         <BomToolsAt {...facts} said onClose={acts.closeCard} />
       </div>
       <div className="hg-bom-fields">
-        <Readers
-          reader={choice.reader}
-          words={bom}
+        <PaperReaders
+          label={said.whoFor}
+          readers={PAPER_READERS.map((reader) => ({
+            ...{ reader, name: said.reader(reader), glyph: READER_GLYPH[reader] },
+          }))}
+          now={choice.reader}
           onPick={(reader) => acts.choosePaper({ reader })}
         />
         <Select
@@ -117,22 +84,13 @@ export function StudioBomPrint({
             <p data-tone="warning">{said.unsavedRate(money.unsaved)}</p>
           ) : null}
         </div>
-        <Pressable
-          className="hg-bom-paper-row"
-          disabled={off}
-          onPress={() => acts.takePaper({ use: 'look', ...choice }, hands('look'))}
-        >
-          <ShellGlyph name="document" size="md" tone="secondary" />
-          <span>
-            <b>{bom.title}</b>
-            <small>{said.look}</small>
-          </span>
-          {making === 'look' ? (
-            <Working now />
-          ) : (
-            <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
-          )}
-        </Pressable>
+        <PaperLookRow
+          name={bom.title}
+          said={said.look}
+          off={off}
+          making={making === 'look'}
+          onLook={() => acts.takePaper({ use: 'look', ...choice }, hands('look'))}
+        />
       </div>
       <div className="hg-bom-card-foot hg-bom-paper-foot">
         <PaperSaid out={out} words={words} onAgain={(ask) => acts.takePaper(ask, hands(ask.use))} />

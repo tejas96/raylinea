@@ -1,9 +1,11 @@
-import type { DrawingsAbout } from '@raylinea/contracts';
+import type { DrawingsAbout, PaperSigns } from '@raylinea/contracts';
 import {
   type DrawingHeadSaid,
+  type DrawingPage,
   drawingGroupOf,
   formatDate,
   PAPER_LANGUAGE,
+  signStandsOn,
   signsOnSheet,
 } from '@raylinea/domain';
 import type { Translator } from '../runtime';
@@ -17,6 +19,12 @@ export const NOT_SAID = '–';
 export interface DrawingsIssue {
   readonly day: string | number;
   readonly version: number | null;
+}
+
+/** The signs as one sheet has them. */
+function signsOn(code: DrawingPage['code'], { steel, electric }: PaperSigns): PaperSigns {
+  const own = (sign: PaperSigns['steel']) => (sign && signStandsOn(code, sign) ? sign : null);
+  return { steel: own(steel), electric: own(electric) };
 }
 
 /** The frame of the drawings of a design. */
@@ -33,8 +41,8 @@ export function drawingHead(
     project: [customer, sizeOf(kwp)].filter(Boolean).join(', '),
     approved: (code) =>
       signs &&
-      paperSignLines(t, signs, {
-        ...{ version: issue, dayOf, kinds: signsOnSheet(code) },
+      paperSignLines(t, signsOn(code, signs), {
+        ...{ version, dayOf, kinds: signsOnSheet(code) },
         faults: drawingGroupOf(code) === 'electrical' ? wiringFaults : 0,
       }),
     ...{ date: dayOf(made), version: issue },

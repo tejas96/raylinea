@@ -6,10 +6,11 @@ import { userAccount } from './identity';
 import { tenant } from './tenant';
 
 /**
- * One set of the sheets of a version of a design, as the server drew them: its lines and its words, with no frame. The
- * same version has another set only where its sheets came out another: a customer renamed, a height that a person said
- * is right, the weather known since, a later release that draws more. A paper names the set it shows, so one that was
- * sent goes on showing it.
+ * One set of the sheets of a version of a design, as the server drew them: its lines and its words, with no frame. A
+ * version has one for each sign and for each reader of its papers, and another where its sheets came out another: a
+ * customer renamed, a height that a person said is right, the weather known since, a later release that draws more. A
+ * sheet that a sign names stays in a later set as it was signed. A sign and a paper name their set, so what was signed
+ * or sent goes on showing it.
  *
  * Tenant-scoped, all four: SELECT and INSERT for `app_user`. No UPDATE and no DELETE.
  */

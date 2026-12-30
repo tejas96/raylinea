@@ -223,6 +223,8 @@ export function useStudioResult(
   });
   const onPaper = useDrawingsPaper({
     ...{ designId: input.designId, open: over?.tab === 'drawings' },
+    reader: over?.tab === 'drawings' ? over.reader : null,
+    ...{ signed: approval.screen.signed, signsAgain: approval.screen.moves.readAgain },
     now: { ...countedOn, wiringFaults: () => wiringFaultsOf(wiring) },
     ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
   });
@@ -265,7 +267,7 @@ export function useStudioResult(
     back: () => {
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
-      else if (![approval, onPaper, drawings, paper, bom, report, year].some((part) => part.back()))
+      else if (![onPaper, drawings, approval, paper, bom, report, year].some((part) => part.back()))
         closeWindow();
       return footOpen;
     },

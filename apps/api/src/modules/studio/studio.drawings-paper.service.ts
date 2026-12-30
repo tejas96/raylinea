@@ -1,15 +1,26 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type {
-  DrawingsPaper,
-  DrawingsPaperContent,
-  DrawingsPaperWrite,
-  PaperFile,
+import { HttpStatus, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  DRAWINGS_NOT_SIGNED,
+  type DrawingsPaper,
+  type DrawingsPaperContent,
+  type DrawingsPaperWrite,
+  drawingsNotSignedEnvelope,
+  type PaperFile,
+  type SignedSheets,
 } from '@raylinea/contracts';
-import { type DrawingPage, type DrawnSheet, PAPER_LANGUAGE } from '@raylinea/domain';
+import {
+  type DesignSignKind,
+  type DrawingPage,
+  type DrawnSheet,
+  drawingsFor,
+  PAPER_LANGUAGE,
+  signsAwaited,
+} from '@raylinea/domain';
 import { drawingsDxf } from '@raylinea/domain/studio-kernel';
 import { createTranslator, drawingsPaperWords } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
+import { refusalWithFacts } from '../../common/errors/contract-exception';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
@@ -25,9 +36,17 @@ const CAD_COPY = 'dxf';
 
 type Paper = Pick<StoredPaper<'drawings'>, 'id' | 'content'>;
 
+const notSigned = (missing: readonly DesignSignKind[]) =>
+  refusalWithFacts(drawingsNotSignedEnvelope, HttpStatus.UNPROCESSABLE_ENTITY, {
+    code: DRAWINGS_NOT_SIGNED,
+    message: 'The customer gets the drawings after both signs.',
+    facts: { missing: [...missing] },
+  });
+
 /**
- * The drawings of a design on paper. The device says only which design it looked at and what that counts: the sheets
- * are drawn here, from the design as it is saved, and are kept with the version that it is.
+ * The drawings of a design on paper. The device says only which design it looked at, what that counts and who the
+ * paper is for: the sheets are drawn here, from the design as it is saved, and are kept with the version that it is.
+ * A sheet that a sign names is the one that was signed.
  */
 @Injectable()
 export class StudioDrawingsPaperService {
@@ -50,6 +69,7 @@ export class StudioDrawingsPaperService {
     act: Act,
   ): Promise<DrawingsPaper> {
     const { version: saved, site: seenSite, counted: count, yearUnknown, wiringFaults } = asked;
+    const { reader: forWhom = 'all' } = asked;
     const { tenantId } = reader;
     const design = await this.papers.reached(reader, designId);
     await this.papers.holdToSave(reader, designId, saved);
@@ -60,30 +80,44 @@ export class StudioDrawingsPaperService {
       this.papers.keptBeside(reader, designId, pack),
     ]);
     const ask = { designId, saved, seenSite, count, ...beside };
-    const of = await this.rows.versionToDraw(tenantId, ask, act);
+    const of = await this.rows.versionToDraw(tenantId, ask, forWhom, act);
     if (of === null) throw savedSince();
-    const { document, signs } = of;
+    const { document, signs, signed } = of;
+    const missing = signsAwaited(forWhom, signs);
+    if (missing.length > 0) throw notSigned(missing);
     const { t } = await createTranslator(PAPER_LANGUAGE);
     const { weather, roofs } = beside;
-    const { company } = head;
     const yearKwh = count.energy?.kwh ?? (yearUnknown === true ? null : ('unread' as const));
-    const drawn = { document, design, yearKwh, weather, formats, roofs, company };
+    const drawn = {
+      ...{ document, design, yearKwh, weather, formats, roofs, installer: head.company.name },
+      set: { only: drawingsFor(forWhom), signed },
+    };
     const pages = await this.told({ designId, saved }, () => drawingsMadeOf(t, drawn));
-    const paper = await this.rows.keep(
+    const kept = await this.rows.keep(
       tenantId,
       {
-        ...{ designId, saved, versionId: of.id, pages },
+        ...{ designId, saved, versionId: of.id, pages, forWhom, roofs },
         contentOf: (sheetsId): DrawingsPaperContent => ({
           kind: 'drawings',
           ...head,
           issue: { job: of.job, version: of.number },
           ...{ kw: drawnKwOf(document), drawnBy: design.design.createdByName, signs, sheetsId },
-          wiringFaults,
+          ...{ wiringFaults, reader: forWhom },
         }),
       },
       act,
     );
+    if (kept.outcome === 'not_signed') throw notSigned(kept.missing);
+    const { paper } = kept;
     return this.shown(tenantId, paper, await this.framed(tenantId, paper, pages));
+  }
+
+  /** What a sign was given on, for the screen that shows the design under the signer's name. */
+  async signedSheets(reader: LeadReader, designId: string, signId: string): Promise<SignedSheets> {
+    await this.papers.reached(reader, designId);
+    const sheets = await this.rows.sheetsOfSign(reader.tenantId, designId, signId);
+    if (sheets === null) throw new NotFoundException('No such sign.');
+    return { sheets: [...sheets] };
   }
 
   /** `null` while it is printed. */
@@ -170,6 +204,6 @@ export class StudioDrawingsPaperService {
     sheets: readonly DrawnSheet[],
   ): Promise<DrawingsPaper> {
     const { logoUrl } = await this.papers.companyShown(tenantId, content.company);
-    return { id, logoUrl, sheets: [...sheets] };
+    return { id, logoUrl, sheets: [...sheets], reader: content.reader };
   }
 }

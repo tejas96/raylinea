@@ -252,6 +252,8 @@ export interface ApprovalScreen {
   readonly names: boolean | null;
   /** Who gave each sign to the design as it stands now; `null` while that is not known. */
   readonly signed: Readonly<Record<DesignSignKind, PaperSign | null>> | null;
+  /** Of those, the lines of the log that name their papers, by their ids. */
+  readonly named: Readonly<Record<DesignSignKind, string | null>> | null;
   /** Why they are not: still read, or not to be read, with the way to try again. */
   readonly unread: SignsUnread | null;
   /** The sign is this reader's to give: the first screen's main button leads there. */

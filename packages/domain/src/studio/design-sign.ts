@@ -13,13 +13,18 @@ import {
 } from './vocabulary';
 import { boxThingsOf, type StoodThing } from './wiring-things';
 
-/** What a sign reads of the site: the wind and the ground come from the place, the wiring's limits from the supply. */
+/**
+ * What a sign reads of the site, and what its papers print of it: the wind, the ground and the words of the danger
+ * signs come from the place, the wiring's limits from the supply.
+ */
 export interface SignedSite {
   readonly pin: { readonly latitude: number; readonly longitude: number } | null;
+  readonly area: { readonly area: string; readonly district: string | null } | null;
   readonly mount: DesignMount;
   /** Compared, never read: a phase that this build does not know is still told apart. */
   readonly supplyPhase: string | null;
   readonly sanctionedLoadKw: number | null;
+  readonly utilityOperator: string | null;
 }
 
 /** The things of one part by their names, each as one text. */
@@ -45,7 +50,7 @@ const oneThing = (text: string): Things => new Map([['', text]]);
 export function signedOf(
   kind: DesignSignKind,
   document: StudioDocument,
-  { pin, mount, supplyPhase, sanctionedLoadKw }: SignedSite,
+  { pin, area, mount, supplyPhase, sanctionedLoadKw, utilityOperator }: SignedSite,
   facts: RoofFacts,
 ): SignedDesign {
   const { roofs, objects, panels, steel, wiring } = drawnOf(document, facts);
@@ -53,7 +58,7 @@ export function signedOf(
   const { rows: steelRows, walks, ...steelRound } = steel ?? {};
   const built: SignedDesign = {
     // The pin is told apart to the last digit it is kept with, where a drawing is told by the centimetre.
-    place: oneThing(canonicalJson({ pin, mount })),
+    place: oneThing(canonicalJson({ pin, area, mount })),
     roofs: named(roofs, ({ id }) => id),
     objects: named(objects, ({ id }) => id),
     rows: named(rows, ({ id }) => id),
@@ -77,7 +82,7 @@ export function signedOf(
   const { boxes, batteries, strings, ...wiringRound } = wiring ?? {};
   return {
     ...built,
-    supply: oneThing(canonicalJson({ supplyPhase, sanctionedLoadKw })),
+    supply: oneThing(canonicalJson({ supplyPhase, sanctionedLoadKw, utilityOperator })),
     inverters: named(boxes, ({ id }) => id),
     batteries: named(batteries, ({ joins }) => (joins === 'ac' ? joins : joins.box)),
     strings: named(strings, ({ id }) => id),

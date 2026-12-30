@@ -23,6 +23,8 @@ export type PaperTrouble =
   | 'moved_on'
   /** What is drawn is not saved, and a paper is of a design that is. */
   | 'unsaved'
+  /** The set of this reader waits for a sign. */
+  | 'not_signed'
   /** The file is still being made. */
   | 'late'
   | 'offline'

@@ -260558,6 +260558,29 @@
                             },
                             "counts": {
                               "type": "boolean"
+                            },
+                            "papers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "G-01",
+                                  "G-02",
+                                  "G-03",
+                                  "G-04",
+                                  "G-06",
+                                  "E-01",
+                                  "E-02",
+                                  "E-03",
+                                  "E-04",
+                                  "E-05",
+                                  "E-06",
+                                  "E-07",
+                                  "E-08",
+                                  "S-01",
+                                  "S-06"
+                                ]
+                              }
                             }
                           },
                           "required": [
@@ -260600,6 +260623,29 @@
                             },
                             "counts": {
                               "type": "boolean"
+                            },
+                            "papers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "G-01",
+                                  "G-02",
+                                  "G-03",
+                                  "G-04",
+                                  "G-06",
+                                  "E-01",
+                                  "E-02",
+                                  "E-03",
+                                  "E-04",
+                                  "E-05",
+                                  "E-06",
+                                  "E-07",
+                                  "E-08",
+                                  "S-01",
+                                  "S-06"
+                                ]
+                              }
                             }
                           },
                           "required": [
@@ -262676,6 +262722,29 @@
                             },
                             "counts": {
                               "type": "boolean"
+                            },
+                            "papers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "G-01",
+                                  "G-02",
+                                  "G-03",
+                                  "G-04",
+                                  "G-06",
+                                  "E-01",
+                                  "E-02",
+                                  "E-03",
+                                  "E-04",
+                                  "E-05",
+                                  "E-06",
+                                  "E-07",
+                                  "E-08",
+                                  "S-01",
+                                  "S-06"
+                                ]
+                              }
                             }
                           },
                           "required": [
@@ -262718,6 +262787,29 @@
                             },
                             "counts": {
                               "type": "boolean"
+                            },
+                            "papers": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "G-01",
+                                  "G-02",
+                                  "G-03",
+                                  "G-04",
+                                  "G-06",
+                                  "E-01",
+                                  "E-02",
+                                  "E-03",
+                                  "E-04",
+                                  "E-05",
+                                  "E-06",
+                                  "E-07",
+                                  "E-08",
+                                  "S-01",
+                                  "S-06"
+                                ]
+                              }
                             }
                           },
                           "required": [
@@ -263811,6 +263903,13 @@
                   "wiringFaults": {
                     "type": "integer",
                     "minimum": 0
+                  },
+                  "reader": {
+                    "type": "string",
+                    "enum": [
+                      "customer",
+                      "all"
+                    ]
                   }
                 },
                 "required": [
@@ -265270,6 +265369,13 @@
                           "frame"
                         ]
                       }
+                    },
+                    "reader": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "customer",
+                        "all"
+                      ]
                     }
                   },
                   "required": [
@@ -265669,6 +265775,1545 @@
                           "type": "string",
                           "enum": [
                             "CONFLICT"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "DRAWINGS_NOT_SIGNED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        },
+                        "facts": {
+                          "type": "object",
+                          "properties": {
+                            "missing": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "x-extensible-enum": [
+                                  "steel",
+                                  "electric"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "missing"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId",
+                        "facts"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "426",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientUpgradeRequired"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/designs/{id}/signs/{signId}/sheets": {
+      "get": {
+        "summary": "The sheets that a sign of a design names, as they were signed: a screen shows what a paper does",
+        "tags": [
+          "drawingsPaper"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "signId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sheets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "x-extensible-enum": [
+                              "G-01",
+                              "G-02",
+                              "G-03",
+                              "G-04",
+                              "G-06",
+                              "E-01",
+                              "E-02",
+                              "E-03",
+                              "E-04",
+                              "E-05",
+                              "E-06",
+                              "E-07",
+                              "E-08",
+                              "S-01",
+                              "S-06"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "part": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "page": {
+                            "type": "array",
+                            "items": {
+                              "discriminator": {
+                                "propertyName": "is"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "is": {
+                                      "type": "string",
+                                      "enum": [
+                                        "line"
+                                      ]
+                                    },
+                                    "of": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "frame",
+                                        "title",
+                                        "table",
+                                        "legend",
+                                        "note",
+                                        "north",
+                                        "scale",
+                                        "roof",
+                                        "wall",
+                                        "fold",
+                                        "hole",
+                                        "thing",
+                                        "panel",
+                                        "walkway",
+                                        "rail",
+                                        "narrow",
+                                        "start",
+                                        "equipment",
+                                        "size",
+                                        "number",
+                                        "name",
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "leg",
+                                        "steel",
+                                        "block",
+                                        "point",
+                                        "string",
+                                        "plate"
+                                      ]
+                                    },
+                                    "ink": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "ink",
+                                        "soft",
+                                        "thin",
+                                        "size",
+                                        "panel",
+                                        "glass",
+                                        "floor",
+                                        "thing",
+                                        "tight",
+                                        "head",
+                                        "guard",
+                                        "warn",
+                                        "paper",
+                                        "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
+                                      ]
+                                    },
+                                    "wide": {
+                                      "type": "number"
+                                    },
+                                    "fill": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "ink",
+                                        "soft",
+                                        "thin",
+                                        "size",
+                                        "panel",
+                                        "glass",
+                                        "floor",
+                                        "thing",
+                                        "tight",
+                                        "head",
+                                        "guard",
+                                        "warn",
+                                        "paper",
+                                        "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
+                                      ]
+                                    },
+                                    "dashed": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "closed": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "at": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "number"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "is",
+                                    "of",
+                                    "ink",
+                                    "wide",
+                                    "at"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "is": {
+                                      "type": "string",
+                                      "enum": [
+                                        "round"
+                                      ]
+                                    },
+                                    "of": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "frame",
+                                        "title",
+                                        "table",
+                                        "legend",
+                                        "note",
+                                        "north",
+                                        "scale",
+                                        "roof",
+                                        "wall",
+                                        "fold",
+                                        "hole",
+                                        "thing",
+                                        "panel",
+                                        "walkway",
+                                        "rail",
+                                        "narrow",
+                                        "start",
+                                        "equipment",
+                                        "size",
+                                        "number",
+                                        "name",
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "leg",
+                                        "steel",
+                                        "block",
+                                        "point",
+                                        "string",
+                                        "plate"
+                                      ]
+                                    },
+                                    "ink": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "ink",
+                                        "soft",
+                                        "thin",
+                                        "size",
+                                        "panel",
+                                        "glass",
+                                        "floor",
+                                        "thing",
+                                        "tight",
+                                        "head",
+                                        "guard",
+                                        "warn",
+                                        "paper",
+                                        "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
+                                      ]
+                                    },
+                                    "wide": {
+                                      "type": "number"
+                                    },
+                                    "fill": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "ink",
+                                        "soft",
+                                        "thin",
+                                        "size",
+                                        "panel",
+                                        "glass",
+                                        "floor",
+                                        "thing",
+                                        "tight",
+                                        "head",
+                                        "guard",
+                                        "warn",
+                                        "paper",
+                                        "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
+                                      ]
+                                    },
+                                    "at": {},
+                                    "r": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "is",
+                                    "of",
+                                    "ink",
+                                    "wide",
+                                    "at",
+                                    "r"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "is": {
+                                      "type": "string",
+                                      "enum": [
+                                        "words"
+                                      ]
+                                    },
+                                    "of": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "frame",
+                                        "title",
+                                        "table",
+                                        "legend",
+                                        "note",
+                                        "north",
+                                        "scale",
+                                        "roof",
+                                        "wall",
+                                        "fold",
+                                        "hole",
+                                        "thing",
+                                        "panel",
+                                        "walkway",
+                                        "rail",
+                                        "narrow",
+                                        "start",
+                                        "equipment",
+                                        "size",
+                                        "number",
+                                        "name",
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "leg",
+                                        "steel",
+                                        "block",
+                                        "point",
+                                        "string",
+                                        "plate"
+                                      ]
+                                    },
+                                    "ink": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "ink",
+                                        "soft",
+                                        "thin",
+                                        "size",
+                                        "panel",
+                                        "glass",
+                                        "floor",
+                                        "thing",
+                                        "tight",
+                                        "head",
+                                        "guard",
+                                        "warn",
+                                        "paper",
+                                        "earth",
+                                        "sun",
+                                        "act",
+                                        "safe",
+                                        "shock",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
+                                      ]
+                                    },
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "at": {},
+                                    "size": {
+                                      "type": "number"
+                                    },
+                                    "from": {
+                                      "type": "string",
+                                      "enum": [
+                                        "start",
+                                        "middle",
+                                        "end"
+                                      ]
+                                    },
+                                    "bold": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "serif": {
+                                      "type": "boolean",
+                                      "enum": [
+                                        true
+                                      ]
+                                    },
+                                    "turnDeg": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "is",
+                                    "of",
+                                    "ink",
+                                    "text",
+                                    "at",
+                                    "size",
+                                    "from"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "is": {
+                                      "type": "string",
+                                      "enum": [
+                                        "logo"
+                                      ]
+                                    },
+                                    "of": {
+                                      "type": "string",
+                                      "x-extensible-enum": [
+                                        "frame",
+                                        "title",
+                                        "table",
+                                        "legend",
+                                        "note",
+                                        "north",
+                                        "scale",
+                                        "roof",
+                                        "wall",
+                                        "fold",
+                                        "hole",
+                                        "thing",
+                                        "panel",
+                                        "walkway",
+                                        "rail",
+                                        "narrow",
+                                        "start",
+                                        "equipment",
+                                        "size",
+                                        "number",
+                                        "name",
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "leg",
+                                        "steel",
+                                        "block",
+                                        "point",
+                                        "string",
+                                        "plate"
+                                      ]
+                                    },
+                                    "letters": {
+                                      "type": "string"
+                                    },
+                                    "at": {},
+                                    "wide": {
+                                      "type": "number"
+                                    },
+                                    "high": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "is",
+                                    "of",
+                                    "letters",
+                                    "at",
+                                    "wide",
+                                    "high"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "views": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "scale": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": 0
+                                },
+                                "upDeg": {
+                                  "type": "number"
+                                },
+                                "at": {},
+                                "ground": {
+                                  "type": "object",
+                                  "properties": {
+                                    "east": {
+                                      "type": "number"
+                                    },
+                                    "north": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "east",
+                                    "north"
+                                  ]
+                                },
+                                "marks": {
+                                  "type": "array",
+                                  "items": {
+                                    "discriminator": {
+                                      "propertyName": "is"
+                                    },
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "is": {
+                                            "type": "string",
+                                            "enum": [
+                                              "line"
+                                            ]
+                                          },
+                                          "of": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "frame",
+                                              "title",
+                                              "table",
+                                              "legend",
+                                              "note",
+                                              "north",
+                                              "scale",
+                                              "roof",
+                                              "wall",
+                                              "fold",
+                                              "hole",
+                                              "thing",
+                                              "panel",
+                                              "walkway",
+                                              "rail",
+                                              "narrow",
+                                              "start",
+                                              "equipment",
+                                              "size",
+                                              "number",
+                                              "name",
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "leg",
+                                              "steel",
+                                              "block",
+                                              "point",
+                                              "string",
+                                              "plate"
+                                            ]
+                                          },
+                                          "ink": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "ink",
+                                              "soft",
+                                              "thin",
+                                              "size",
+                                              "panel",
+                                              "glass",
+                                              "floor",
+                                              "thing",
+                                              "tight",
+                                              "head",
+                                              "guard",
+                                              "warn",
+                                              "paper",
+                                              "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
+                                            ]
+                                          },
+                                          "wide": {
+                                            "type": "number"
+                                          },
+                                          "fill": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "ink",
+                                              "soft",
+                                              "thin",
+                                              "size",
+                                              "panel",
+                                              "glass",
+                                              "floor",
+                                              "thing",
+                                              "tight",
+                                              "head",
+                                              "guard",
+                                              "warn",
+                                              "paper",
+                                              "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
+                                            ]
+                                          },
+                                          "dashed": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              true
+                                            ]
+                                          },
+                                          "closed": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              true
+                                            ]
+                                          },
+                                          "at": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "number"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "is",
+                                          "of",
+                                          "ink",
+                                          "wide",
+                                          "at"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "is": {
+                                            "type": "string",
+                                            "enum": [
+                                              "round"
+                                            ]
+                                          },
+                                          "of": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "frame",
+                                              "title",
+                                              "table",
+                                              "legend",
+                                              "note",
+                                              "north",
+                                              "scale",
+                                              "roof",
+                                              "wall",
+                                              "fold",
+                                              "hole",
+                                              "thing",
+                                              "panel",
+                                              "walkway",
+                                              "rail",
+                                              "narrow",
+                                              "start",
+                                              "equipment",
+                                              "size",
+                                              "number",
+                                              "name",
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "leg",
+                                              "steel",
+                                              "block",
+                                              "point",
+                                              "string",
+                                              "plate"
+                                            ]
+                                          },
+                                          "ink": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "ink",
+                                              "soft",
+                                              "thin",
+                                              "size",
+                                              "panel",
+                                              "glass",
+                                              "floor",
+                                              "thing",
+                                              "tight",
+                                              "head",
+                                              "guard",
+                                              "warn",
+                                              "paper",
+                                              "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
+                                            ]
+                                          },
+                                          "wide": {
+                                            "type": "number"
+                                          },
+                                          "fill": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "ink",
+                                              "soft",
+                                              "thin",
+                                              "size",
+                                              "panel",
+                                              "glass",
+                                              "floor",
+                                              "thing",
+                                              "tight",
+                                              "head",
+                                              "guard",
+                                              "warn",
+                                              "paper",
+                                              "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
+                                            ]
+                                          },
+                                          "at": {},
+                                          "r": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "is",
+                                          "of",
+                                          "ink",
+                                          "wide",
+                                          "at",
+                                          "r"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "is": {
+                                            "type": "string",
+                                            "enum": [
+                                              "words"
+                                            ]
+                                          },
+                                          "of": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "frame",
+                                              "title",
+                                              "table",
+                                              "legend",
+                                              "note",
+                                              "north",
+                                              "scale",
+                                              "roof",
+                                              "wall",
+                                              "fold",
+                                              "hole",
+                                              "thing",
+                                              "panel",
+                                              "walkway",
+                                              "rail",
+                                              "narrow",
+                                              "start",
+                                              "equipment",
+                                              "size",
+                                              "number",
+                                              "name",
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "leg",
+                                              "steel",
+                                              "block",
+                                              "point",
+                                              "string",
+                                              "plate"
+                                            ]
+                                          },
+                                          "ink": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "ink",
+                                              "soft",
+                                              "thin",
+                                              "size",
+                                              "panel",
+                                              "glass",
+                                              "floor",
+                                              "thing",
+                                              "tight",
+                                              "head",
+                                              "guard",
+                                              "warn",
+                                              "paper",
+                                              "earth",
+                                              "sun",
+                                              "act",
+                                              "safe",
+                                              "shock",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
+                                            ]
+                                          },
+                                          "text": {
+                                            "type": "string"
+                                          },
+                                          "at": {},
+                                          "size": {
+                                            "type": "number"
+                                          },
+                                          "from": {
+                                            "type": "string",
+                                            "enum": [
+                                              "start",
+                                              "middle",
+                                              "end"
+                                            ]
+                                          },
+                                          "bold": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              true
+                                            ]
+                                          },
+                                          "serif": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              true
+                                            ]
+                                          },
+                                          "turnDeg": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "is",
+                                          "of",
+                                          "ink",
+                                          "text",
+                                          "at",
+                                          "size",
+                                          "from"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "is": {
+                                            "type": "string",
+                                            "enum": [
+                                              "logo"
+                                            ]
+                                          },
+                                          "of": {
+                                            "type": "string",
+                                            "x-extensible-enum": [
+                                              "frame",
+                                              "title",
+                                              "table",
+                                              "legend",
+                                              "note",
+                                              "north",
+                                              "scale",
+                                              "roof",
+                                              "wall",
+                                              "fold",
+                                              "hole",
+                                              "thing",
+                                              "panel",
+                                              "walkway",
+                                              "rail",
+                                              "narrow",
+                                              "start",
+                                              "equipment",
+                                              "size",
+                                              "number",
+                                              "name",
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "leg",
+                                              "steel",
+                                              "block",
+                                              "point",
+                                              "string",
+                                              "plate"
+                                            ]
+                                          },
+                                          "letters": {
+                                            "type": "string"
+                                          },
+                                          "at": {},
+                                          "wide": {
+                                            "type": "number"
+                                          },
+                                          "high": {
+                                            "type": "number"
+                                          }
+                                        },
+                                        "required": [
+                                          "is",
+                                          "of",
+                                          "letters",
+                                          "at",
+                                          "wide",
+                                          "high"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "scale",
+                                "upDeg",
+                                "at",
+                                "ground",
+                                "marks"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "title",
+                          "part",
+                          "page",
+                          "views"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "sheets"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "UNAUTHENTICATED",
+                            "NO_CREDENTIAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "FORBIDDEN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "details": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "issue": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "issue"
+                                ]
+                              }
+                            },
+                            "requestId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "type": "string",
+                              "enum": [
+                                "ENTITLEMENT_BLOCKED"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "requestId": {
+                              "type": "string"
+                            },
+                            "blocked": {
+                              "discriminator": {
+                                "propertyName": "reason"
+                              },
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "billing_state"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "phase": {
+                                      "type": "string",
+                                      "enum": [
+                                        "trialing",
+                                        "active",
+                                        "past_due_full_function",
+                                        "past_due_metered_paused",
+                                        "halted",
+                                        "expired",
+                                        "cancelled_post_period"
+                                      ]
+                                    },
+                                    "haltsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "phase",
+                                    "haltsAt"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "reason": {
+                                      "type": "string",
+                                      "enum": [
+                                        "cap"
+                                      ]
+                                    },
+                                    "capability": {
+                                      "type": "string",
+                                      "enum": [
+                                        "read_and_search",
+                                        "export",
+                                        "customer_links",
+                                        "billing_screens",
+                                        "create_edit_records",
+                                        "studio_design_edit",
+                                        "sell_and_deliver",
+                                        "new_file_upload",
+                                        "pending_field_photo_upload",
+                                        "voice_agent",
+                                        "team_invites",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "key": {
+                                      "type": "string",
+                                      "enum": [
+                                        "design_ceiling_kw",
+                                        "proposals_per_cycle",
+                                        "active_projects",
+                                        "voice_minutes",
+                                        "marketing_sends",
+                                        "tracked_field_seats",
+                                        "storage_gb",
+                                        "ai_roof_detections"
+                                      ]
+                                    },
+                                    "resetsAt": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "nullable": true
+                                    },
+                                    "used": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    },
+                                    "limit": {
+                                      "type": "integer",
+                                      "minimum": 0
+                                    }
+                                  },
+                                  "required": [
+                                    "reason",
+                                    "capability",
+                                    "key",
+                                    "resetsAt"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "code",
+                            "message",
+                            "requestId",
+                            "blocked"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "error"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
                           ]
                         },
                         "message": {
@@ -268838,6 +270483,13 @@
                           "frame"
                         ]
                       }
+                    },
+                    "reader": {
+                      "type": "string",
+                      "x-extensible-enum": [
+                        "customer",
+                        "all"
+                      ]
                     }
                   },
                   "required": [
@@ -276582,6 +278234,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [
@@ -276800,6 +278475,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [
@@ -278485,6 +280183,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [
@@ -278703,6 +280424,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [
@@ -279667,6 +281411,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [
@@ -279885,6 +281652,29 @@
                                   "type": "string",
                                   "format": "uuid",
                                   "nullable": true
+                                },
+                                "papers": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "x-extensible-enum": [
+                                      "G-01",
+                                      "G-02",
+                                      "G-03",
+                                      "G-04",
+                                      "G-06",
+                                      "E-01",
+                                      "E-02",
+                                      "E-03",
+                                      "E-04",
+                                      "E-05",
+                                      "E-06",
+                                      "E-07",
+                                      "E-08",
+                                      "S-01",
+                                      "S-06"
+                                    ]
+                                  }
                                 }
                               },
                               "required": [

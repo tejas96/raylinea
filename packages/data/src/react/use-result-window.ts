@@ -1,17 +1,33 @@
 'use client';
-import type { DesignSignKind, StepInHand } from '@raylinea/domain';
+import type { DesignSignKind, DrawingReader, StepInHand } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { SignPage } from './approval-view';
 
 /**
- * What stands open over the result: the BOM, the energy of a year, the drawings, with the one of them that is
- * open by its place in the set, from 0, or the signs at one of their pages.
+ * What stands open over the result: the BOM, the energy of a year, the drawings, or the signs at one of their pages.
+ * `sheet`: the drawing that is open over it, by its place in the set, from 0. `reader`: who the drawings are printed
+ * for, with that page open.
  */
 export type ResultWindowAt =
   | { readonly tab: 'bom' }
   | { readonly tab: 'energy' }
-  | { readonly tab: 'drawings'; readonly sheet: number | null }
-  | { readonly tab: 'approval'; readonly kind: DesignSignKind; readonly page: SignPage };
+  | { readonly tab: 'drawings'; readonly sheet: number | null; readonly reader: null }
+  | { readonly tab: 'drawings'; readonly sheet: null; readonly reader: DrawingReader }
+  | {
+      readonly tab: 'approval';
+      readonly kind: DesignSignKind;
+      readonly page: 'sign';
+      readonly sheet: number | null;
+    }
+  | {
+      readonly tab: 'approval';
+      readonly kind: DesignSignKind;
+      readonly page: Exclude<SignPage, 'sign'>;
+    };
+
+/** The signs at one of their pages, with nothing open over it. */
+export const approvalAt = (kind: DesignSignKind, page: SignPage): ResultWindowAt =>
+  page === 'sign' ? { tab: 'approval', kind, page, sheet: null } : { tab: 'approval', kind, page };
 
 export interface ResultWindow {
   readonly at: ResultWindowAt | null;

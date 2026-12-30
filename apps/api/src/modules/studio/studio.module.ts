@@ -77,6 +77,7 @@ import { StudioPictureReadRepository } from './studio.picture-read.repository';
 import { StudioPlacesService } from './studio.places.service';
 import { StudioRepository } from './studio.repository';
 import { StudioService } from './studio.service';
+import { StudioSignPapersService } from './studio.sign-papers.service';
 import { StudioSiteDataRepository } from './studio.site-data.repository';
 import { StudioSiteDataService } from './studio.site-data.service';
 import { StudioSiteSources } from './studio.site-sources.service';
@@ -246,6 +247,7 @@ const buildingOutlineProvider: Provider = {
     StudioDocumentService,
     StudioDrawingsPaperRepository,
     StudioDrawingsPaperService,
+    StudioSignPapersService,
     StudioEnergyPaperRepository,
     StudioEnergyPaperService,
     StudioEnergyStartRepository,

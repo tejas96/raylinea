@@ -1,6 +1,7 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import {
+  awaitedOf,
   type DrawingsShown,
   type ResultScreen,
   type SheetGroup,
@@ -11,8 +12,10 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable } from '@raylinea/ui';
 import { DesignDrawing } from '@raylinea/ui/print';
 import type { Ref } from 'react';
-import { useDrawnSheets } from '../hooks/use-drawn-sheets';
-import { DrawingsActs, DrawingsSaid, StudioDrawingsPaper } from './StudioDrawingsPaper';
+import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
+import { usePageFocus } from '../hooks/use-page-focus';
+import { DrawingsActs, DrawingsSaid } from './StudioDrawingsPaper';
+import { DrawingsPrint } from './StudioDrawingsPrint';
 import { StudioDrawingView } from './StudioDrawingView';
 import { ResultFirstNote, ResultUnreadNote } from './StudioResultNote';
 import { ResultTabsHead } from './StudioResultTabs';
@@ -98,11 +101,20 @@ function Notes({
 }
 
 interface Facts {
-  readonly result: Pick<ResultScreen, 'moves' | 'drawings' | 'drawingsPaper' | 'approval'>;
+  readonly result: Pick<
+    ResultScreen,
+    'moves' | 'drawings' | 'drawingsPaper' | 'approval' | 'yearOpens'
+  >;
   readonly shown: DrawingsShown;
   readonly words: StudioCanvasWords;
   readonly units: MeasurementSystem;
   readonly footRef: Ref<HTMLElement> | null;
+}
+
+/** Which page stands in the window, for the keyboard: a set that comes to wait for a sign loses its buttons. */
+function pageOf({ print }: DrawingsShown, paper: ResultScreen['drawingsPaper']): string {
+  if (print === null) return 'sheets';
+  return awaitedOf(print, paper) === null ? 'print' : 'waits';
 }
 
 /** The drawings of the design as it stands now: beside the house on a laptop, a sheet on a phone. */
@@ -110,18 +122,18 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const { drawings } = words;
   const { moves } = result.drawings;
   const { logoUrl } = shown;
-  const { sheets, failed, old } = useDrawnSheets(shown);
+  const drawn = useDrawnSheets(shown);
+  const { sheets, failed } = drawn;
   const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = shown.sheet === null ? undefined : sheets?.[nth];
   const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown);
-  const waits = !failed && (shown.coming || old || sheets === null);
-  const wait = waits ? drawings[sheets === null ? 'making' : 'coming'] : null;
-  const facts = {
-    ...{ paper: result.drawingsPaper, words },
-    // A paper is of what stands here: none is asked for while that may still change.
-    off: failed ? drawings.failed : wait,
-  };
-  const paperOpen = result.drawingsPaper.shown !== null;
+  const wait = drawnWaitOf(shown.coming, drawn, drawings);
+  // A paper is of what stands here: none is asked for while that may still change.
+  const off = failed ? drawings.failed : wait;
+  const facts = { paper: result.drawingsPaper, words, onPrint: () => moves.print('all') };
+  const { print, unread } = shown;
+  const signsAgain = unread.includes('signs') ? moves.readAgain : null;
+  const holder = usePageFocus(pageOf(shown, result.drawingsPaper));
   return (
     <section
       ref={footRef}
@@ -129,23 +141,30 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
       data-part="drawings"
       aria-label={drawings.tab}
     >
-      <div className="hg-side-page">
-        <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
-        <div className="hg-side-body">
-          <Notes {...{ result, shown, words, units, failed, wait }} />
-          {groups.map((group) => (
-            <Group
-              key={group.group}
-              {...{ group, logoUrl, toSheet: moves.toSheet, words: drawings }}
-            />
-          ))}
-        </div>
-        <div className="hg-side-foot">
-          <DrawingsSaid {...facts} over={paperOpen || open !== undefined} />
-          <div className="hg-side-acts">
-            <DrawingsActs {...facts} file={{ use: 'dxf' }} />
-          </div>
-        </div>
+      <div ref={holder} className="hg-side-page">
+        {print === null ? (
+          <>
+            <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
+            <div className="hg-side-body">
+              <Notes {...{ result, shown, words, units, failed, wait }} />
+              {groups.map((group) => (
+                <Group
+                  key={group.group}
+                  {...{ group, logoUrl, toSheet: moves.toSheet, words: drawings }}
+                />
+              ))}
+            </div>
+            <div className="hg-side-foot">
+              {/* Under an open sheet nothing is said: a sheet tells of its own file alone. */}
+              <DrawingsSaid {...facts} place={open === undefined ? { at: 'all' } : null} />
+              <div className="hg-side-acts">
+                <DrawingsActs {...{ ...facts, off }} file={{ use: 'dxf' }} />
+              </div>
+            </div>
+          </>
+        ) : (
+          <DrawingsPrint {...{ result, print, sheets, signsAgain, words, off }} />
+        )}
       </div>
       {open === undefined || sheets === null ? null : (
         <StudioDrawingView
@@ -154,12 +173,11 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
           onClose={moves.closeSheet}
         >
           {{
-            said: <DrawingsSaid {...facts} over={paperOpen} sheet={open} />,
-            acts: <DrawingsActs {...facts} file={{ use: 'png', sheet: open }} />,
+            said: <DrawingsSaid {...facts} place={{ at: 'sheet', sheet: open }} />,
+            acts: <DrawingsActs {...{ ...facts, off }} file={{ use: 'png', sheet: open }} />,
           }}
         </StudioDrawingView>
       )}
-      <StudioDrawingsPaper {...facts} />
     </section>
   );
 }

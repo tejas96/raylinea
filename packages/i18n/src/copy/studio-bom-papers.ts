@@ -73,6 +73,7 @@ const DOING = {
 const TROUBLE = {
   moved_on: /*i18n*/ { id: 'The design has just changed' },
   unsaved: /*i18n*/ { id: 'The design is not saved yet' },
+  not_signed: /*i18n*/ { id: 'A sign is missing' },
   late: /*i18n*/ { id: 'It takes longer' },
   offline: /*i18n*/ { id: 'This needs the internet' },
 } as const;
