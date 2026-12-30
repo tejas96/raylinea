@@ -9,7 +9,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawnSheet } from '@raylinea/domain';
 import type { DesignDrawingProps } from '../DesignDrawing/DesignDrawing.types';
 
-export interface DrawingsPrintProps extends Pick<DesignDrawingProps, 'logoUrl'> {
+export interface DrawingsPrintProps extends Pick<DesignDrawingProps, 'logoUrl' | 'pictures'> {
   readonly sheets: readonly DrawnSheet[];
   /** What a screen reader calls a sheet. */
   readonly nameOf: (sheet: DrawnSheet) => TranslatedText;

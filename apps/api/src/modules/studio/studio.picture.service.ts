@@ -62,7 +62,10 @@ const PART_TYPES: Readonly<Record<DesignPictureFileRole, readonly FileContentTyp
   lines: ['application/json'],
 };
 
-export function fileRefused(why: string): ContractException {
+/** A stored file by its id, and the type it has to be of. */
+export type FileSaid = readonly [id: string, type: FileContentType];
+
+function fileRefused(why: string): ContractException {
   return new ContractException(DESIGN_PICTURE_FILE_REFUSED, why, HttpStatus.UNPROCESSABLE_ENTITY);
 }
 
@@ -237,6 +240,20 @@ export class StudioPictureService implements OnModuleInit {
       throw fileRefused('A file is not stored against this design, or not yet confirmed.');
     }
     return stored;
+  }
+
+  /** Each of the files is what it is said to be: this design's own, named once and of its type. */
+  async holdDesignFiles(
+    tenantId: string,
+    designId: string,
+    files: readonly FileSaid[],
+  ): Promise<void> {
+    const named = new Set(files.map(([id]) => id));
+    if (named.size !== files.length) throw fileRefused('A file is named twice.');
+    for (const [id, type] of files) {
+      const stored = await this.designFile(tenantId, designId, id);
+      if (stored.contentType !== type) throw fileRefused(`A file is not of the type ${type}.`);
+    }
   }
 
   private async wireOf(tenantId: string, row: PictureRow, now: number): Promise<DesignPictureWire> {

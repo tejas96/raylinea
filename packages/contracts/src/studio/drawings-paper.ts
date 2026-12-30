@@ -1,4 +1,4 @@
-import { DESIGN_SIGN_KINDS, DRAWING_READERS } from '@raylinea/domain';
+import { DESIGN_SIGN_KINDS, DRAWING_READERS, PICTURE_NAME, VIEWS_BARRED } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import { extensibleEnum, GROWING_BODY, uuidSchema } from '../common';
@@ -20,6 +20,7 @@ import {
   paperPrintAsk,
   paperSignsSchema,
 } from './paper';
+import { designPictureFileRefusedEnvelope } from './picture';
 
 const c = initContract();
 
@@ -46,6 +47,12 @@ export const drawingsPaperWriteSchema = z.object({
   wiringFaults: wiringFaultsSchema.optional(),
   /** Who it is for: the set has the sheets of that reader alone. Absent: every sheet. */
   reader: z.enum(DRAWING_READERS).optional(),
+  /**
+   * The device draws the pictures of the 3D on a sheet. `wait`: it can also take them, where the version lacks one that
+   * its sheets need and this person may keep them; `as_kept`: a version that lacks one has a paper without its 3D
+   * views. Absent: an app that knows no pictures, whose paper has none.
+   */
+  pictures: z.enum(['wait', 'as_kept']).optional(),
 });
 export type DrawingsPaperWrite = z.infer<typeof drawingsPaperWriteSchema>;
 
@@ -74,10 +81,41 @@ export const drawingsPaperSchema = z.object({
   /** Opens for some minutes. */
   logoUrl: z.string().url().nullable(),
   sheets: z.array(drawnSheetSchema),
+  /** The pictures on its sheets by their names, each by an address that opens for some minutes. Absent: it has none. */
+  pictures: z.record(z.string(), z.string().url()).optional(),
   /** Who it is for. An api that does not know readers leaves it out, and its set has every sheet. */
   reader: extensibleEnum(DRAWING_READERS).optional(),
+  /** Why it has no 3D views where the device said it waits for them. Absent: it has them, or the design has none. */
+  viewsBarred: extensibleEnum(VIEWS_BARRED).optional(),
 });
 export type DrawingsPaper = z.infer<typeof drawingsPaperSchema>;
+
+/**
+ * No paper yet: the version lacks a picture that its sheets need, and the reader may keep it. Their device keeps them
+ * (`PUT /designs/{id}/versions/{versionId}/views`) and asks again, or asks for the paper as the version is kept.
+ */
+export const drawingsViewsWantedSchema = z.object({ versionId: uuidSchema });
+/** What an ask for the paper gives. */
+export type DrawingsPaperAnswer =
+  | { readonly answer: 'made'; readonly paper: DrawingsPaper }
+  | ({ readonly answer: 'views_wanted' } & Readonly<z.infer<typeof drawingsViewsWantedSchema>>);
+
+/** More than the sheets of any design have room for. */
+const VIEWS_MAX = 64;
+
+/** Pictures of the 3D of a design's version, each a stored JPEG of this design (`subjectKind: 'design'`). */
+export const keepViewsSchema = z
+  .object({
+    views: z
+      .array(z.object({ view: z.string().regex(PICTURE_NAME), fileId: uuidSchema }).strict())
+      .min(1)
+      .max(VIEWS_MAX)
+      .refine((views) => new Set(views.map(({ view }) => view)).size === views.length, {
+        message: 'A view is named twice.',
+      }),
+  })
+  .strict();
+export type KeepViews = z.infer<typeof keepViewsSchema>;
 
 export const DRAWINGS_NOT_SIGNED = 'DRAWINGS_NOT_SIGNED';
 /** The signs that the set of this reader still waits for. */
@@ -97,12 +135,30 @@ export const drawingsPaperContract = c.router({
     summary: 'A design’s drawings as a paper: its sheets, kept with the version of the design',
     responses: {
       200: drawingsPaperSchema,
+      /** Only to a device that said it waits. */
+      202: drawingsViewsWantedSchema,
       401: unauthenticatedEnvelope,
       404: paperNotFound,
       /** The design was saved since it was counted. */
       409: errorEnvelope(baseError('CONFLICT')),
       /** A customer gets no drawing before both signs are given to the design as it stands. */
       422: drawingsNotSignedEnvelope,
+    },
+  },
+  keepViews: {
+    method: 'PUT',
+    path: '/designs/:id/versions/:versionId/views',
+    pathParams: designParamsSchema.extend({ versionId: uuidSchema }),
+    body: keepViewsSchema,
+    metadata: GROWING_BODY,
+    summary:
+      'Keep the pictures of a design version’s 3D for its drawings; one that it has already stays',
+    responses: {
+      /** `kept: false`: it had them all. */
+      200: z.object({ kept: z.boolean() }),
+      401: unauthenticatedEnvelope,
+      404: paperNotFound,
+      422: designPictureFileRefusedEnvelope,
     },
   },
   signedSheets: {

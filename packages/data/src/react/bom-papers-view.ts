@@ -27,6 +27,10 @@ export type PaperTrouble =
   | 'unsaved'
   /** The set of this reader waits for a sign. */
   | 'not_signed'
+  /** The design keeps no pictures of its 3D yet, and this person may not keep any. */
+  | 'no_views'
+  /** And their company takes no new file now. */
+  | 'no_uploads'
   /** The file is still being made. */
   | 'late'
   | 'offline'

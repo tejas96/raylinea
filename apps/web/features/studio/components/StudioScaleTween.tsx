@@ -3,6 +3,7 @@ import { theme } from '@raylinea/theme';
 import { useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, type RefObject, useLayoutEffect, useRef } from 'react';
 import type { Group } from 'three';
+import { sceneParts } from './scene-parts';
 
 /** How long the first length takes to grow or shrink the picture and the roofs, in ms. */
 const SIZING_MS = theme.motion.durations.standard;
@@ -56,5 +57,9 @@ export function StudioScaleTween({
     if (t < 1) invalidate();
     else started.current = null;
   });
-  return <group ref={group}>{children}</group>;
+  return (
+    <group ref={group} name={sceneParts.site}>
+      {children}
+    </group>
+  );
 }

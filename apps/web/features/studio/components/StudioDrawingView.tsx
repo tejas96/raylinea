@@ -14,6 +14,7 @@ export function StudioDrawingView({
   nth,
   count,
   logoUrl,
+  pictures,
   words,
   toSheet,
   onClose,
@@ -24,6 +25,8 @@ export function StudioDrawingView({
   nth: number;
   count: number;
   logoUrl: string | null;
+  /** Those of the 3D by their names; a sheet of a sign has none. */
+  pictures?: Readonly<Record<string, string>>;
   words: StudioCanvasWords;
   toSheet: (nth: number) => void;
   onClose: () => void;
@@ -54,7 +57,7 @@ export function StudioDrawingView({
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: with a keyboard alone the sheet is moved from here */}
       <section ref={near.room} className="hg-drawing-room" aria-label={title} tabIndex={0}>
         <div ref={near.sheet} className="hg-drawing-near" lang={PAPER_LANGUAGE}>
-          <DesignDrawing key={nth} {...{ sheet, logoUrl }} label={null} />
+          <DesignDrawing key={nth} {...{ sheet, logoUrl, pictures }} label={null} />
         </div>
         {near.ends.farthest ? <p className="hg-drawing-hint">{drawings.howToZoom}</p> : null}
         <StudioZoomPill

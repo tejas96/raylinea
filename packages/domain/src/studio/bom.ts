@@ -1,7 +1,7 @@
 import type { SteelCoat, SteelSection } from '../format/steel-facts';
 import type { LeakGuard, SurgeAsked } from './device-sheets';
 import type { SteelPartName } from './steel-parts';
-import type { WalkPartName } from './steel-walks-count';
+import type { WalkPartWord } from './steel-walks-words';
 import type { StudioStep } from './steps';
 import type { BreakerKind, CableMetal } from './wiring-cable-size';
 
@@ -94,7 +94,7 @@ export type BomName =
   /** As its maker writes it. */
   | { readonly of: 'model'; readonly name: string }
   | { readonly of: 'steel'; readonly part: SteelPartName }
-  | { readonly of: 'walkway'; readonly part: WalkPartName }
+  | { readonly of: 'walkway'; readonly part: WalkPartWord }
   | { readonly of: 'part'; readonly part: BomPlainPart }
   /** `size`: as the trade writes it, never translated. */
   | { readonly of: 'part'; readonly part: BomSizedPart; readonly size: string }

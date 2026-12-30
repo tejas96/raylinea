@@ -19,3 +19,4 @@ export * from './hand-bom';
 export * from './hand-energy';
 export * from './roof-certificate';
 export * from './shown-bom';
+export { walkPartOf } from './steel-walks-words';

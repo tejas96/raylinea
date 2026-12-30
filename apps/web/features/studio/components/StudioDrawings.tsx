@@ -14,6 +14,7 @@ import { DesignDrawing } from '@raylinea/ui/print';
 import type { Ref } from 'react';
 import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
 import { usePageFocus } from '../hooks/use-page-focus';
+import { useShotAddresses } from '../hooks/use-shot-addresses';
 import { DrawingsActs, DrawingsSaid } from './StudioDrawingsPaper';
 import { DrawingsPrint } from './StudioDrawingsPrint';
 import { StudioDrawingView } from './StudioDrawingView';
@@ -26,11 +27,13 @@ function Group({
   group: { group, sheets, missing },
   words: { group: names, missing: why },
   logoUrl,
+  pictures,
   toSheet,
 }: {
   group: SheetGroup;
   words: Pick<StudioCanvasWords['drawings'], 'group' | 'missing'>;
   logoUrl: string | null;
+  pictures: Readonly<Record<string, string>>;
   toSheet: (nth: number) => void;
 }) {
   return (
@@ -42,7 +45,7 @@ function Group({
             <li key={`${sheet.code} ${sheet.part}`}>
               <Pressable className="hg-drawing-tile" onPress={() => toSheet(nth)}>
                 <span className="hg-drawing-small">
-                  <DesignDrawing {...{ sheet, logoUrl }} label={null} />
+                  <DesignDrawing {...{ sheet, logoUrl, pictures }} label={null} />
                 </span>
                 <span lang={PAPER_LANGUAGE}>
                   <b>{sheet.code}</b> {sheet.title}
@@ -61,7 +64,7 @@ function Group({
 /** What there is to say over the sheets: what the steps have still to do, what could not be read, and the wait. */
 function Notes({
   result,
-  shown: { notes, unread, canRetry },
+  shown: { notes, unread, canRetry, views },
   words,
   units,
   failed,
@@ -88,6 +91,9 @@ function Notes({
         />
       )}
       {failed ? <ResultUnreadNote said={drawings.failed} again={null} onAgain={readAgain} /> : null}
+      {views.again === null ? null : (
+        <ResultUnreadNote said={drawings.noViews} again={words.tryAgain} onAgain={views.again} />
+      )}
       <p className="hg-drawing-wait" role="status">
         {wait === null ? null : (
           <>
@@ -124,12 +130,15 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const { logoUrl } = shown;
   const drawn = useDrawnSheets(shown);
   const { sheets, failed } = drawn;
+  const pictures = useShotAddresses(shown.views.shots);
   const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = shown.sheet === null ? undefined : sheets?.[nth];
   const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown);
   const wait = drawnWaitOf(shown.coming, drawn, drawings);
   // A paper is of what stands here: none is asked for while that may still change.
   const off = failed ? drawings.failed : wait;
+  // It waits for its pictures by itself, so their making stops no press.
+  const said = wait ?? (shown.views.coming && !failed ? drawings.viewsComing : null);
   const facts = { paper: result.drawingsPaper, words, onPrint: () => moves.print('all') };
   const { print, unread } = shown;
   const signsAgain = unread.includes('signs') ? moves.readAgain : null;
@@ -146,11 +155,11 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
           <>
             <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
             <div className="hg-side-body">
-              <Notes {...{ result, shown, words, units, failed, wait }} />
+              <Notes {...{ result, shown, words, units, failed, wait: said }} />
               {groups.map((group) => (
                 <Group
                   key={group.group}
-                  {...{ group, logoUrl, toSheet: moves.toSheet, words: drawings }}
+                  {...{ group, logoUrl, pictures, toSheet: moves.toSheet, words: drawings }}
                 />
               ))}
             </div>
@@ -168,7 +177,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
       </div>
       {open === undefined || sheets === null ? null : (
         <StudioDrawingView
-          {...{ sheet: open, nth, count: sheets.length, logoUrl, words }}
+          {...{ sheet: open, nth, count: sheets.length, logoUrl, pictures, words }}
           toSheet={moves.toSheet}
           onClose={moves.closeSheet}
         >

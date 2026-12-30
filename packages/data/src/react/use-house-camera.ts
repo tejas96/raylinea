@@ -1,10 +1,12 @@
 'use client';
+import type { FileContentType } from '@raylinea/contracts';
 import {
   type House3dFile,
   type House3dPlace,
   type HousePicture,
   type HousePictureKind,
   type HouseSun,
+  type HouseView,
   houseFileTypeOf,
   type ScanCasters,
   type SunPicture,
@@ -34,6 +36,9 @@ export interface House3dOf {
   readonly timeZone: string;
 }
 
+/** The JPEG of each view asked for, by its name. */
+export type ViewShots = ReadonlyMap<string, Uint8Array<ArrayBuffer>>;
+
 /** Takes them of the 3D that is drawn. It throws where this device cannot now, and says why. */
 export interface HouseShutter {
   readonly house: () => Promise<HouseShots>;
@@ -41,18 +46,28 @@ export interface HouseShutter {
   readonly sun: (of: HouseSun) => Promise<HouseShots<SunPicture>>;
   /** What is drawn, as one file of its own. */
   readonly house3d: (of: House3dOf) => Promise<House3dMade>;
+  /** For the drawings, on plain white: with no map, and nothing round the house. */
+  readonly views: (of: readonly HouseView[]) => Promise<ViewShots>;
 }
 
-/** The camera that a design's 3D has for its proposal and its energy report. */
+/** The camera that a design's 3D has for its proposal, its energy report and its drawings. */
 export interface HouseCamera {
   /** Filled by the scene while it stands and the house is being pictured. */
   readonly shutter: RefObject<HouseShutter | null>;
   /** The house is being pictured: the 3D shows what the customer sees, and nothing over it. */
   readonly on: boolean;
+  /** It is pictured for the drawings: the person goes on with the 3D as it is, but for the marks of what does not fit. */
+  readonly aside: boolean;
 }
 
-/** The longest a paper waits for its pictures: past it the paper opens, and only what is pictured by then is still kept. */
+/**
+ * The longest the 3D works for the pictures of one paper: past it the 3D is given back, a paper that waits opens, and
+ * only what is pictured by then is still kept. The views of the drawings come as one set, and of one that is late none
+ * is kept: each more of them has more time.
+ */
 const WAIT_MS = 20_000;
+const VIEW_MS = 1_500;
+export const viewsWaitMs = (views: number): number => WAIT_MS + views * VIEW_MS;
 /** The 3D, or the site, may still be on its way when a person presses: it is given this long to come. */
 const COMES_MS = 4_000;
 const LOOK_AGAIN_MS = 100;
@@ -70,7 +85,7 @@ export async function comeIn<Value>(read: () => Value | null, missing: string): 
 
 /** The camera as one job has it: let go, it takes nothing more. `asked` gets every shot, and with it when it ended. */
 function cameraOf(
-  { house, sun, house3d }: HouseShutter,
+  { house, sun, house3d, views }: HouseShutter,
   holds: () => boolean,
   asked: Promise<unknown>[],
 ): HouseShutter {
@@ -84,13 +99,17 @@ function cameraOf(
     house: () => take(house),
     sun: (of) => take(() => sun(of)),
     house3d: (of) => take(() => house3d(of)),
+    views: (of) => take(() => views(of)),
   };
 }
 
+/** `house`: the 3D shows what the customer sees while it is pictured. `aside`: the person goes on with it, and the pictures never come to the screen. */
+type Takes = 'house' | 'aside';
+
 /**
- * The house pictured and kept, while a proposal or an energy report waits to open. Nothing that goes wrong here stands
- * in its way: a proposal opens with the picture its company picked, a report without its page of the shade, and the
- * next ask tries again.
+ * The house pictured and kept, while a proposal, an energy report or a set of drawings waits to open. Nothing that goes
+ * wrong here stands in its way: a proposal opens with the picture its company picked, a report without its page of the
+ * shade, the drawings without their 3D views, and the next ask tries again.
  */
 export function useHouseCamera(
   /** The step they are taken in is in hand: another step shows the design as its own work needs it. */
@@ -103,14 +122,22 @@ export function useHouseCamera(
   readonly take: (
     work: (camera: HouseShutter) => Promise<void>,
     left?: AbortSignal,
+    takes?: Takes,
+    withinMs?: number,
   ) => Promise<void>;
 } {
   const shutter = useRef<HouseShutter | null>(null);
-  const [taking, setTaking] = useState(false);
-  const on = taking && inHand;
+  const [taking, setTaking] = useState<Takes | null>(null);
+  const on = taking === 'house' && inHand;
+  const aside = taking === 'aside' && inHand;
   const last = useRef<Promise<void>>(Promise.resolve());
   const take = useCallback(
-    async (work: (camera: HouseShutter) => Promise<void>, left?: AbortSignal) => {
+    async (
+      work: (camera: HouseShutter) => Promise<void>,
+      left?: AbortSignal,
+      takes: Takes = 'house',
+      withinMs = WAIT_MS,
+    ) => {
       let waits = true;
       let wait: ReturnType<typeof setTimeout> | undefined;
       const letGo = new Promise<void>((done) => {
@@ -119,14 +146,14 @@ export function useHouseCamera(
           done();
         };
         wait = setTimeout(() => {
-          console.error('The pictures of the house are late: its paper opens before them');
+          console.error('The pictures of the house are late: the 3D is given back');
           end();
-        }, WAIT_MS);
+        }, withinMs);
         left?.addEventListener('abort', end, { once: true });
       });
       const mine = last.current.then(async () => {
         if (!waits) return;
-        setTaking(true);
+        setTaking(takes);
         const asked: Promise<unknown>[] = [];
         // The paper opens without them: this alone says why.
         const ended = comeIn(() => shutter.current, 'No 3D is drawn.')
@@ -137,7 +164,7 @@ export function useHouseCamera(
             }
           });
         await Promise.race([ended, letGo]);
-        setTaking(false);
+        setTaking(null);
         // The scene holds one light at a time: the next one starts once this one's last shot has ended. What is stored
         // after that holds nobody up.
         await Promise.allSettled(asked);
@@ -148,7 +175,18 @@ export function useHouseCamera(
     },
     [],
   );
-  return useMemo(() => ({ shutter, on, take }), [on, take]);
+  return useMemo(() => ({ shutter, on, aside, take }), [on, aside, take]);
+}
+
+/** A picture of the house in the store, against its design; the answer is its file. */
+export async function pictureStored(
+  file: Pick<FileRepository, 'store'>,
+  designId: string,
+  contentType: FileContentType,
+  bytes: Uint8Array<ArrayBuffer>,
+): Promise<string> {
+  const kept = { subjectKind: 'design', subjectRef: designId, contentType } as const;
+  return (await file.store({ ...kept, bytes })).id;
 }
 
 /** The files of a set in the store, each against its design. */
@@ -159,11 +197,10 @@ export async function shotsStored<Picture extends HousePictureKind>(
 ): Promise<Record<Picture, string>> {
   const each = Object.entries(shots) as [Picture, Uint8Array<ArrayBuffer>][];
   const stored = await Promise.all(
-    each.map(async ([picture, bytes]) => {
-      const contentType = houseFileTypeOf(picture);
-      const kept = { subjectKind: 'design', subjectRef: designId, contentType } as const;
-      return [picture, (await file.store({ ...kept, bytes })).id];
-    }),
+    each.map(async ([picture, bytes]) => [
+      picture,
+      await pictureStored(file, designId, houseFileTypeOf(picture), bytes),
+    ]),
   );
   return Object.fromEntries(stored) as Record<Picture, string>;
 }

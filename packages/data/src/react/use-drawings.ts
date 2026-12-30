@@ -1,7 +1,19 @@
 'use client';
 import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
-import { drawingsFor, papersOfSign, signsAwaited, siteLineOf } from '@raylinea/domain';
-import { type DrawingAsk, drawingPagesOf, drawingsFramed } from '@raylinea/domain/studio-kernel';
+import {
+  type DesignSignKind,
+  drawingsFor,
+  papersOfSign,
+  signsAwaited,
+  siteLineOf,
+} from '@raylinea/domain';
+import {
+  type DrawingAsk,
+  drawingPagesOf,
+  drawingsFramed,
+  NOT_PICTURED,
+  type SetAsk,
+} from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
 import { yearComingOf } from './design-size-of';
@@ -11,8 +23,10 @@ import type { DesignSize } from './result-screen-view';
 import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { useCompanyOnPaper } from './use-company-on-paper';
+import type { CustomerShown } from './use-customer-look';
 import type { DesignYearRead } from './use-design-year';
 import { type DrawnFrom, useDrawingAsk } from './use-drawing-ask';
+import { useDrawingViews } from './use-drawing-views';
 import { type ResultWindow, type ResultWindowAt, roofWindowOf } from './use-result-window';
 import { useSignedSheets } from './use-signed-sheets';
 import type { useSiteWeather } from './use-site-weather';
@@ -23,6 +37,7 @@ interface DrawingsInput extends DrawnFrom {
   readonly sun: Pick<DesignYearRead, 'coming'>;
   readonly notes: DrawingsShown['notes'];
   readonly approval: Pick<ApprovalScreen, 'signed' | 'named' | 'unread'>;
+  readonly customer: Pick<CustomerShown, 'house'>;
 }
 
 type DrawingsOpen = Extract<ResultWindowAt, { tab: 'drawings' }>;
@@ -114,6 +129,14 @@ function stepBack(over: DrawingsOpen | Signing | null, moves: DrawingsScreen['mo
   return true;
 }
 
+const wholeSet = (signed: SetAsk['signed'], pictured: SetAsk['pictured']): SetAsk => ({
+  ...{ only: drawingsFor('all'), signed, pictured },
+});
+/** A sign is of the drawings alone: no picture of the 3D is under it. */
+const setOfSign = (kind: DesignSignKind): SetAsk => ({
+  ...{ only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED },
+});
+
 /**
  * The drawings of the design, made anew as it changes while their window stands open; and while a sign is written,
  * those that it covers. The roof certificates are worked out from the same (`drawn`).
@@ -122,6 +145,8 @@ export function useDrawings(input: DrawingsInput): {
   readonly screen: DrawingsScreen;
   /** One step back inside the window; `false` where the window itself is what closes. */
   readonly back: () => boolean;
+  /** The pictures of the 3D that this device took of a design (`useDrawingViews`). */
+  readonly shotsOf: ReturnType<typeof useDrawingViews>['shotsOf'];
   /** What papers of the design are drawn from; `coming`: it is still worked out, or asked of the place. */
   readonly drawn: {
     readonly ask: DrawingAsk | null;
@@ -142,17 +167,19 @@ export function useDrawings(input: DrawingsInput): {
   });
   const place = placeOn(signing, weather);
   const signs = useSignsShown(input.designId, open !== null, input.approval);
+  const isRecount = isCounting({ structure, wiring });
+  const views = useDrawingViews({
+    ...{ open: open !== null, ask, coming: isRecount, take: input.customer.house.take },
+  });
+  const { pictured } = views;
   const kind = signing?.kind ?? null;
   const { sheets: kept, sheetsComing } = signs;
   const draw = useMemo((): SheetsShown['draw'] => {
     if (ask === null || sheetsComing) return null;
-    const set =
-      kind === null
-        ? { only: drawingsFor('all'), signed: kept }
-        : { only: papersOfSign(kind), signed: [] };
+    const set = kind === null ? wholeSet(kept, pictured) : setOfSign(kind);
     return (head, words) => drawingsFramed(drawingPagesOf(ask, words, set), head, words);
-  }, [ask, kind, kept, sheetsComing]);
-  const stillDrawn = isCounting({ structure, wiring }) || place.coming;
+  }, [ask, kind, kept, sheetsComing, pictured]);
+  const stillDrawn = isRecount || place.coming;
   const coming =
     draw === null ||
     stillDrawn ||
@@ -177,7 +204,7 @@ export function useDrawings(input: DrawingsInput): {
   const set = useSameFields<SheetsShown>({ sheet, about, logoUrl, coming, draw });
   const signed = useSameFields<SigningShown>({ ...set, placeAgain: place.missing?.retry ?? null });
   const shown = useSameFields<DrawingsShown>({
-    ...{ ...set, notes, print, unread: what, canRetry: unread.canRetry },
+    ...{ ...set, views: views.shown, notes, print, unread: what, canRetry: unread.canRetry },
     noWiring: wiring.kind === 'none',
   });
   const toSheet = (to: number | null) => {
@@ -199,7 +226,7 @@ export function useDrawings(input: DrawingsInput): {
   });
   const steelFailed = structure.kind === 'failed';
   return {
-    ...{ screen, back: () => stepBack(over, moves) },
+    ...{ screen, back: () => stepBack(over, moves), shotsOf: views.shotsOf },
     drawn: { ask, coming: stillDrawn, steelFailed },
   };
 }

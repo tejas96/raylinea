@@ -6,6 +6,7 @@ import {
   type DrawingView,
   type DrawnLine,
   type DrawnLogo,
+  type DrawnPicture,
   type DrawnRound,
   type DrawnSheet,
   type DrawnWords,
@@ -74,12 +75,17 @@ const viewShape = {
   marks: z.array(markSchema),
 } satisfies Fields<DrawingView>;
 
+const pictureShape = {
+  ...{ key: z.string(), at: spot, wide: z.number().positive(), high: z.number().positive() },
+} satisfies Fields<DrawnPicture>;
+
 const pageShape = {
   code: extensibleEnum(DRAWING_CODES),
   title: z.string(),
   part: z.string().nullable(),
   page: z.array(markSchema),
   views: z.array(z.object(viewShape)),
+  pictures: z.array(z.object(pictureShape)).optional(),
 } satisfies Fields<DrawingPage>;
 
 /** A sheet as the version of a design keeps it, with no frame; the cover names the customer, the designer and the installer. */

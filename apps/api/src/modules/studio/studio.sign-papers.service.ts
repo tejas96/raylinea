@@ -5,6 +5,7 @@ import {
   PAPER_LANGUAGE,
   papersOfSign,
 } from '@raylinea/domain';
+import { NOT_PICTURED } from '@raylinea/domain/studio-kernel';
 import { createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
@@ -46,7 +47,7 @@ export class StudioSignPapersService {
       ...{ document: of.document, design, weather, formats, roofs },
       // Only the cover and the customer's page say these, and one sign alone covers neither.
       ...{ yearKwh: 'unread' as const, installer: null },
-      set: { only: papersOfSign(kind), signed: [] },
+      set: { only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED },
     };
     try {
       const pages = drawingsMadeOf(t, drawn);

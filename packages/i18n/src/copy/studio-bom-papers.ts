@@ -75,6 +75,10 @@ const TROUBLE = {
   newer: /*i18n*/ { id: 'There is a newer one now' },
   unsaved: /*i18n*/ { id: 'The design is not saved yet' },
   not_signed: /*i18n*/ { id: 'A sign is missing' },
+  no_views: /*i18n*/ {
+    id: 'A person who can change the design must print the drawings first',
+  },
+  no_uploads: /*i18n*/ { id: 'New file uploads are paused for your company' },
   late: /*i18n*/ { id: 'It takes longer' },
   offline: /*i18n*/ { id: 'This needs the internet' },
 } as const;

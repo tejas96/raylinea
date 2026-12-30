@@ -14,6 +14,7 @@ export type {
   HouseCamera,
   HouseShots,
   HouseShutter,
+  ViewShots,
 } from './use-house-camera';
 
 /**

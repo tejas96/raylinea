@@ -23,6 +23,7 @@ import {
 import { thingMatrixOf } from './ObjectPartInstances';
 import { modelGroupsOf, partsAt } from './object-models';
 import { castersOf } from './StudioHouseSunShot';
+import { sceneParts } from './scene-parts';
 
 /**
  * The house that the scene draws, as shapes of their own for its customer's 3D: triangles and paint, with nothing of
@@ -219,11 +220,11 @@ export async function houseShapesOf(
   scene.updateMatrixWorld();
   const paintOf = paintsOf();
   // The scene is read in one go, before anything is waited for: it may be drawn anew in between.
-  const roofs = seenIn(scene, 'roofs').flatMap((mesh) => {
+  const roofs = seenIn(scene, sceneParts.roofs).flatMap((mesh) => {
     if (wearsPhoto(mesh)) return [photoOf(mesh, ground)];
     return paintsIn(mesh).every(isPaint) ? [copyOf(mesh, paintOf)] : [];
   });
-  const panels = seenIn(scene, 'panels').filter(isSolid);
+  const panels = seenIn(scene, sceneParts.panels).filter(isSolid);
   if (roofs.length === 0 || panels.length === 0) {
     throw new Error('The scene has not drawn the roofs and the panels.');
   }

@@ -36,6 +36,12 @@ export function pressSeenAt(
   return isSameAsk(out.ask, fileOf(place)) ? out : { kind: 'idle' };
 }
 
+/** The PNG that was made of the sheet in sight lacks the picture that the sheet has on the screen. */
+export const isUnpicturedAt = (
+  { file, unpictured }: Pick<DrawingsPaperScreen, 'file' | 'unpictured'>,
+  place: DrawingsPlace,
+): boolean => file.kind !== 'making' && unpictured !== null && isSameAsk(unpictured, fileOf(place));
+
 export type SignsAwaited = readonly [DesignSignKind, ...DesignSignKind[]];
 
 /** The signs that the paper in hand waits for: those that the server missed, else as this device knows them. */

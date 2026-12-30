@@ -182,8 +182,9 @@ export const FILE_SUBJECT_RULES = {
   /**
    * A design's own picture: the cut-out pieces of a photo, a drone map or a picture
    * page, the plan's lines, and a CAD plan read on the server; and the paper that an engineer from
-   * outside signed, a PDF or a photo of it; and its house in 3D for the customer. Who may see the design reads
-   * them, and who may also change it or sign it adds one — the studio's own judge decides, as the CRM does for a lead.
+   * outside signed, a PDF or a photo of it; its house in 3D for the customer; and the pictures of its 3D for its
+   * drawings. Who may see the design reads them, and who may also change it or sign it adds one — the studio's own
+   * judge decides, as the CRM does for a lead.
    */
   design: {
     upload: 'subject',

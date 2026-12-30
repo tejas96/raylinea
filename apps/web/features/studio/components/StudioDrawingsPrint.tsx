@@ -16,7 +16,7 @@ import {
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, type ShellGlyphName } from '@raylinea/ui';
 import { drawingsTakeOf } from '../hooks/paper-taker';
-import { StudioDrawingsPaper } from './StudioDrawingsPaper';
+import { StudioDrawingsPaper, viewsLeftOut } from './StudioDrawingsPaper';
 import { PaperFileActs, PaperSaid } from './StudioPaperFile';
 import { PaperLookRow, PaperReaders } from './StudioPaperPick';
 import { ResultPageHead } from './StudioResultTabs';
@@ -105,9 +105,10 @@ function Acts(facts: Facts) {
   const out = paper.shown === null ? paper.out : ({ kind: 'idle' } as const);
   const take = drawingsTakeOf(paper);
   const unread = signsAgain && { words: words.drawings.print.signsUnread, onAgain: signsAgain };
+  const rest = unread ?? viewsLeftOut(paper, print.reader, words);
   return (
     <>
-      <PaperSaid {...{ out, words }} rest={unread} onAgain={take} />
+      <PaperSaid {...{ out, words, rest }} onAgain={take} />
       {out.kind === 'idle' && unread === null ? <p>{signsLine(facts)}</p> : null}
       <div className="hg-side-acts">
         <PaperFileActs

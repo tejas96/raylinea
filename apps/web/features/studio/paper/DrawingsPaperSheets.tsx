@@ -6,12 +6,12 @@ import { useEffect } from 'react';
 
 /** The drawings as they are printed, at their true size: on the screen and in the PDF the same. */
 export function DrawingsPaperSheets({
-  paper: { sheets, logoUrl },
+  paper: { sheets, logoUrl, pictures },
   onDrawn,
 }: {
-  paper: Pick<DrawingsPaper, 'sheets' | 'logoUrl'>;
+  paper: Pick<DrawingsPaper, 'sheets' | 'logoUrl' | 'pictures'>;
   onDrawn?: () => void;
 }) {
   useEffect(() => onDrawn?.(), [onDrawn]);
-  return <DrawingsPrint {...{ sheets, logoUrl }} nameOf={drawingSheetName} />;
+  return <DrawingsPrint {...{ sheets, logoUrl, pictures }} nameOf={drawingSheetName} />;
 }

@@ -7,24 +7,28 @@ import { responseOf } from '../../common/auth/cookies';
 import { RouteBillingMap } from '../../common/auth/route-billing';
 import { actOf, sessionOf } from '../../common/auth/session-context';
 import { readerOf } from '../crm/crm.public';
+import { StudioDesignViewsService } from './studio.design-views.service';
 import { StudioDrawingsPaperService } from './studio.drawings-paper.service';
 
 /**
  * A design's drawings on paper, for any member who reaches the design: they say what the Drawings window shows. A
- * paper changes nothing of the design, so a plan that is not paid or a closed lead stops none.
+ * paper changes nothing of the design, so a plan that is not paid or a closed lead stops none; the pictures of the 3D
+ * that it shows are files of the design, kept by who may change it.
  */
 @Controller()
 export class StudioDrawingsPaperController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(StudioDrawingsPaperService) private readonly papers: StudioDrawingsPaperService,
+    @Inject(StudioDesignViewsService) private readonly views: StudioDesignViewsService,
   ) {}
 
   // Topmost, so it is applied last: it serves each route from what the maps below declared.
   @TsRestHandler(drawingsPaperContract)
-  @RouteBillingMap(drawingsPaperContract, { make: 'ungated' })
+  @RouteBillingMap(drawingsPaperContract, { make: 'ungated', keepViews: 'create_edit_records' })
   @RouteAccessMap(drawingsPaperContract, {
     make: 'member',
+    keepViews: { capability: 'studio.create_edit_designs' },
     signedSheets: 'member',
     pdf: 'member',
     dxf: 'member',
@@ -38,9 +42,17 @@ export class StudioDrawingsPaperController {
         // Its logo's address opens for some minutes: no browser or web view keeps it.
         responseOf(req).setHeader('Cache-Control', 'no-store');
         const { displayName } = sessionOf(req).actor;
+        const act = actOf(req);
+        const made = await this.papers.make(readerOf(req), params.id, body, displayName, act);
+        return made.answer === 'made'
+          ? { status: 200 as const, body: made.paper }
+          : { status: 202 as const, body: { versionId: made.versionId } };
+      },
+      keepViews: async ({ params, body }) => {
+        const on = { designId: params.id, versionId: params.versionId };
         return {
           status: 200 as const,
-          body: await this.papers.make(readerOf(req), params.id, body, displayName, actOf(req)),
+          body: await this.views.keep(readerOf(req), on, body, actOf(req)),
         };
       },
       signedSheets: async ({ params: { id, signId } }) => {

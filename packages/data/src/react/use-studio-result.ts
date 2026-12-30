@@ -226,6 +226,7 @@ export function useStudioResult(
     ...{ designId: input.designId, open: over?.tab === 'drawings' },
     reader: over?.tab === 'drawings' ? over.reader : null,
     ...{ signed: approval.screen.signed, signsAgain: approval.screen.moves.readAgain },
+    shotsOf: drawings.shotsOf,
     now: { ...countedOn, wiringFaults: () => wiringFaultsOf(wiring) },
     ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
   });

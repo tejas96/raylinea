@@ -2,6 +2,7 @@ import { HttpStatus, Inject, Injectable, NotFoundException } from '@nestjs/commo
 import {
   DRAWINGS_NOT_SIGNED,
   type DrawingsPaper,
+  type DrawingsPaperAnswer,
   type DrawingsPaperContent,
   type DrawingsPaperWrite,
   drawingsNotSignedEnvelope,
@@ -11,12 +12,16 @@ import {
 import {
   type DesignSignKind,
   type DrawingPage,
+  type DrawingReader,
   type DrawnSheet,
   drawingsFor,
+  hasViewsSheet,
   PAPER_LANGUAGE,
+  type StudioDocument,
   signsAwaited,
+  VIEWS_SHEET,
 } from '@raylinea/domain';
-import { drawingsDxf } from '@raylinea/domain/studio-kernel';
+import { drawingsDxf, NOT_PICTURED } from '@raylinea/domain/studio-kernel';
 import { createTranslator, drawingsPaperWords } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
@@ -25,6 +30,7 @@ import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
 import { drawingsMadeOf, drawingsShownOf, drawnKwOf } from './internal/drawings-paper';
+import { StudioDesignViewsService } from './studio.design-views.service';
 import { StudioDrawingsPaperRepository } from './studio.drawings-paper.repository';
 import type { StoredPaper } from './studio.paper.repository';
 import { StudioPaperService, savedSince } from './studio.paper.service';
@@ -35,6 +41,10 @@ const DXF = 'image/vnd.dxf';
 const CAD_COPY = 'dxf';
 
 type Paper = Pick<StoredPaper<'drawings'>, 'id' | 'content'>;
+
+/** The set of this reader has pictures of the panels that stand. */
+const hasViews = ({ panels }: StudioDocument, forWhom: DrawingReader): boolean =>
+  hasViewsSheet(forWhom) && (panels?.rows.length ?? 0) > 0;
 
 const notSigned = (missing: readonly DesignSignKind[]) =>
   refusalWithFacts(drawingsNotSignedEnvelope, HttpStatus.UNPROCESSABLE_ENTITY, {
@@ -55,21 +65,25 @@ export class StudioDrawingsPaperService {
     @Inject(StudioPaperService) private readonly papers: StudioPaperService,
     @Inject(StudioDrawingsPaperRepository) private readonly rows: StudioDrawingsPaperRepository,
     @Inject(StudioPaperFilesService) private readonly files: StudioPaperFilesService,
+    @Inject(StudioDesignViewsService) private readonly views: StudioDesignViewsService,
     @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {}
 
-  /** The same sheets with the same frame, made again by the same person on the same day, are the same paper. */
+  /**
+   * The same sheets with the same frame, made again by the same person on the same day, are the same paper. A version
+   * that lacks a picture that its sheets need asks the reader's device for them first, where it waits for that.
+   */
   async make(
     reader: LeadReader,
     designId: string,
     asked: DrawingsPaperWrite,
     madeBy: string,
     act: Act,
-  ): Promise<DrawingsPaper> {
+  ): Promise<DrawingsPaperAnswer> {
     const { version: saved, site: seenSite, counted: count, yearUnknown, wiringFaults } = asked;
-    const { reader: forWhom = 'all' } = asked;
+    const { reader: forWhom = 'all', pictures } = asked;
     const { tenantId } = reader;
     const design = await this.papers.reached(reader, designId);
     await this.papers.holdToSave(reader, designId, saved);
@@ -82,17 +96,29 @@ export class StudioDrawingsPaperService {
     const ask = { designId, saved, seenSite, count, ...beside };
     const of = await this.rows.versionToDraw(tenantId, ask, forWhom, act);
     if (of === null) throw savedSince();
-    const { document, signs, signed } = of;
+    const { document, signs, signed, pictured } = of;
     const missing = signsAwaited(forWhom, signs);
     if (missing.length > 0) throw notSigned(missing);
+    const wanted = { answer: 'views_wanted', versionId: of.id } as const;
+    const asks = pictures === 'wait' && hasViews(document, forWhom);
+    const viewsBarred = asks ? await this.views.barred(reader, design, act.now) : null;
+    const waits = asks && viewsBarred === null;
+    // With none of them there is no need to draw the rest first.
+    if (waits && pictured.size === 0) return wanted;
     const { t } = await createTranslator(PAPER_LANGUAGE);
     const { weather, roofs } = beside;
     const yearKwh = count.energy?.kwh ?? (yearUnknown === true ? null : ('unread' as const));
     const drawn = {
       ...{ document, design, yearKwh, weather, formats, roofs, installer: head.company.name },
-      set: { only: drawingsFor(forWhom), signed },
+      // An app that knows no pictures would draw a sheet of empty rooms.
+      set: {
+        ...{ only: drawingsFor(forWhom), signed },
+        pictured: pictures === undefined ? NOT_PICTURED : pictured,
+      },
     };
     const pages = await this.told({ designId, saved }, () => drawingsMadeOf(t, drawn));
+    const isPictured = pages.some(({ code }) => code === VIEWS_SHEET);
+    if (waits && !isPictured) return wanted;
     const kept = await this.rows.keep(
       tenantId,
       {
@@ -109,7 +135,10 @@ export class StudioDrawingsPaperService {
     );
     if (kept.outcome === 'not_signed') throw notSigned(kept.missing);
     const { paper } = kept;
-    return this.shown(tenantId, paper, await this.framed(tenantId, paper, pages));
+    const sheets = await this.framed(tenantId, paper, pages);
+    const made = await this.shown(tenantId, paper, sheets);
+    const lacks = isPictured || viewsBarred === null ? undefined : viewsBarred;
+    return { answer: 'made', paper: { ...made, viewsBarred: lacks } };
   }
 
   /** What a sign was given on, for the screen that shows the design under the signer's name. */
@@ -180,8 +209,9 @@ export class StudioDrawingsPaperService {
 
   private async cadBytes(tenantId: string, paper: Paper): Promise<Uint8Array> {
     const { t } = await createTranslator(PAPER_LANGUAGE);
-    const text = drawingsDxf(await this.framed(tenantId, paper), drawingsPaperWords(t).cadNote);
-    return Buffer.from(text);
+    const sheets = await this.framed(tenantId, paper);
+    const pictured = sheets.some(({ pictures }) => pictures !== undefined);
+    return Buffer.from(drawingsDxf(sheets, drawingsPaperWords(t).cadNote(pictured)));
   }
 
   /** Drawing a design may fail on what is odd in it: the person is told that it did, and the log of which design and why. */
@@ -197,13 +227,16 @@ export class StudioDrawingsPaperService {
     }
   }
 
-  /** As a screen and the printer draw it, the logo by an address that opens for some minutes. */
+  /** As a screen and the printer draw it, the logo and the pictures by addresses that open for some minutes. */
   private async shown(
     tenantId: string,
     { id, content }: Paper,
     sheets: readonly DrawnSheet[],
   ): Promise<DrawingsPaper> {
-    const { logoUrl } = await this.papers.companyShown(tenantId, content.company);
-    return { id, logoUrl, sheets: [...sheets], reader: content.reader };
+    const [{ logoUrl }, pictures] = await Promise.all([
+      this.papers.companyShown(tenantId, content.company),
+      this.views.shownOn(tenantId, content.sheetsId, sheets),
+    ]);
+    return { id, logoUrl, sheets: [...sheets], pictures, reader: content.reader };
   }
 }

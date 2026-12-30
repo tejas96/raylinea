@@ -4,6 +4,7 @@ import {
   type DrawingsFile,
   type DrawingsPaperScreen,
   type DrawingsPlace,
+  isUnpicturedAt,
   pressSeenAt,
 } from '@raylinea/data/react';
 import type { DrawingReader } from '@raylinea/domain';
@@ -25,7 +26,9 @@ const IDLE = { kind: 'idle' } as const;
 /** Where a press for a file of the drawings stands; `place`: where a person looks, `null` with another one over it. */
 export function DrawingsSaid({ paper, words, place }: Facts & { place: DrawingsPlace | null }) {
   const out = place === null ? IDLE : pressSeenAt(paper.file, place);
-  return <PaperSaid {...{ out, words }} onAgain={drawingsTakeOf(paper)} />;
+  const lacks = place !== null && isUnpicturedAt(paper, place);
+  const rest = lacks ? { words: words.drawings.print.unpictured, onAgain: null } : null;
+  return <PaperSaid {...{ out, rest, words }} onAgain={drawingsTakeOf(paper)} />;
 }
 
 /** The file of this place, and the way to *Print or send*. */
@@ -67,6 +70,17 @@ export function DrawingsActs({
   );
 }
 
+/** What the paper has not: its 3D views. Where they only failed, a press tries once more. */
+export function viewsLeftOut(
+  { viewsLeftOut: why, moves }: DrawingsPaperScreen,
+  reader: DrawingReader,
+  { drawings }: StudioCanvasWords,
+) {
+  if (why === null) return null;
+  const onAgain = why === 'failed' ? () => moves.again(reader) : null;
+  return { words: drawings.print.viewsLeftOut[why], onAgain };
+}
+
 /** The drawings on paper, over everything: as they are printed, with *Save PDF* and *Send* under them. */
 export function StudioDrawingsPaper({ paper, reader, words }: Facts & { reader: DrawingReader }) {
   const { shown, out, moves } = paper;
@@ -81,7 +95,9 @@ export function StudioDrawingsPaper({ paper, reader, words }: Facts & { reader: 
       sheetsOf={(onDrawn) => <DrawingsPaperSheets paper={shown} onDrawn={onDrawn} />}
     >
       {{
-        said: <PaperSaid {...{ out, words }} onAgain={take} />,
+        said: (
+          <PaperSaid {...{ out, words }} rest={viewsLeftOut(paper, reader, words)} onAgain={take} />
+        ),
         acts: <PaperFileActs {...{ out, words }} onTake={(use) => take({ use, reader })} />,
       }}
     </StudioPaperView>

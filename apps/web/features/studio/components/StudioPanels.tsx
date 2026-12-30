@@ -26,6 +26,7 @@ import { StudioSteelWalkways } from './StudioSteelWalkways';
 import { StudioSteelByEngineer, StudioSteelZones } from './StudioSteelZones';
 import { StudioWeatherPlay } from './StudioWeatherPlay';
 import { StudioWiringScene } from './StudioWiringScene';
+import { sceneParts } from './scene-parts';
 import type { SteelInScene } from './steel-in-scene';
 
 /**
@@ -93,16 +94,16 @@ export const StudioPanels = memo(function StudioPanels({
   // A row in hand is drawn on its own: the others stay as they are while it moves.
   const held = useMemo(() => (inHand === null ? NO_ROWS : [inHand]), [inHand]);
   return (
-    <group name="panels">
+    <group name={sceneParts.panels}>
       <StudioPanelRings rings={drawn.rings} {...{ flat, palette }} />
       <StudioPanelsFloor {...{ drawn, flat, still, palette }} layer={marks.layer} />
       {flat ? null : <StudioRowsInSight rows={rows} free={free} />}
       <StudioSafety drawn={drawn.safety} {...{ flat, palette }} />
       {panelsAs === 'none' ? null : (
-        <>
+        <group name={sceneParts.panelRows}>
           <PanelRows rows={rows} {...look} />
           <PanelRows rows={held} {...look} />
-        </>
+        </group>
       )}
       {flat ? null : <SteelDrawnAs {...{ steel, view, palette, still }} />}
       {flat ? null : <StudioSteelViewMarks steel={views} palette={palette} free={free} />}

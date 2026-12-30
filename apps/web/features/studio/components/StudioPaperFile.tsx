@@ -17,7 +17,7 @@ export function PaperSaid<Ask extends { readonly use: PaperUse }>({
   onAgain,
 }: {
   out: PaperOut<Ask>;
-  /** What there is to say, and to try again, while no press is out. */
+  /** What there is to say, and to try again, while no press is out; the words of it also before a file is handed on. */
   rest?: { readonly words: TranslatedText; readonly onAgain: (() => void) | null } | null;
   words: StudioCanvasWords;
   onAgain: (ask: Ask) => void;
@@ -53,7 +53,11 @@ export function PaperSaid<Ask extends { readonly use: PaperUse }>({
           {papers.making(out.ask.use)}
         </>
       ) : null}
-      {out.kind === 'made' ? papers.ready : null}
+      {out.kind === 'made' ? (
+        <span>
+          {papers.ready} {rest?.words}
+        </span>
+      ) : null}
       {out.kind === 'failed' ? (
         <>
           {papers.trouble(out.why, out.ask.use)}
