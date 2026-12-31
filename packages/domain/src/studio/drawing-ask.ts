@@ -43,7 +43,7 @@ function steelAskedOf(
 ): Pick<DrawingAsk, 'legs' | 'steel'> {
   const { steel } = document;
   if (answer === null || steel === undefined) return { legs: null, steel: null };
-  const { made, feet, tables, cuts } = answer;
+  const { made, feet, tables, cuts, list } = answer;
   const walks = steel.walks ?? [];
   const site = {
     legs: steelLegsOn(document, made).map(({ leg }) => leg),
@@ -51,7 +51,7 @@ function steelAskedOf(
   };
   const counts = walkCountsOf(walks, site, facts);
   const asked: SteelAsked = {
-    ...{ made, feet, tables, cuts, joints: facts.joints },
+    ...{ made, feet, tables, cuts, joints: facts.joints, fixings: list.fixings },
     madeAt: new Map(document.panels?.rows.map(({ id, at }) => [id, at])),
     walkKg: walkLoadsOf(walks, counts, document, made),
     walksApartKg: apartOf(walks, counts),
@@ -69,7 +69,7 @@ export function drawingAskOf(of: DrawnFor): DrawingAsk {
     ...{ panels, standards: drawings.standards, signs: drawings.signs },
     latitude: design.site.pin?.latitude ?? 0,
     wayInM: steel.walkway.rule?.wayIn?.widthM ?? null,
-    concrete: steel.foot.block.concrete,
+    ...{ concrete: steel.foot.block.concrete, cureDays: steel.foot.cureDays },
     place: coverPlaceOf(weather, design.document.steel?.land, steel.fixingSizes.seaWasherKm),
     project: customer,
     people: { customer, designer, installer },

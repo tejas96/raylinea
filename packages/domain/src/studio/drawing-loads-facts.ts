@@ -31,6 +31,8 @@ export interface LoadsAsk extends CoverAsk {
   readonly upDeg: number;
   /** The concrete of a block, by its grade. */
   readonly concrete: string;
+  /** The days that a block cast on the site waits before steel stands on it. */
+  readonly cureDays: number;
 }
 
 /** Past so many roofs that differ, a fact names none of them. */

@@ -206,9 +206,10 @@ export const legendBlock = (title: string, rows: readonly LegendRow[], columns =
 
 /** Numbered notes, each on as many lines as it needs. */
 export function notesBlock(title: string, notes: readonly string[], w: number): Block {
-  const INDENT = 5;
+  // A number of two figures needs more room before its words.
+  const indent = notes.length < 10 ? 5 : 6;
   const lines = notes.flatMap((note, i) =>
-    linesWithin(note, NOTE, w - PAD * 2 - INDENT).map((line, at) => ({
+    linesWithin(note, NOTE, w - PAD * 2 - indent).map((line, at) => ({
       line,
       number: at === 0 ? `${i + 1}.` : null,
     })),
@@ -219,7 +220,7 @@ export function notesBlock(title: string, notes: readonly string[], w: number): 
       const base = onRow(room.y + HEAD_H + i * NOTE_H + 0.5, NOTE_H, NOTE);
       return [
         ...(number === null ? [] : [wordsDrawn(number, [room.x + PAD, base], NOTE)]),
-        wordsDrawn(line, [room.x + PAD + INDENT, base], NOTE),
+        wordsDrawn(line, [room.x + PAD + indent, base], NOTE),
       ];
     }),
   ]);

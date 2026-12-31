@@ -35,11 +35,15 @@ export const steelFinishName = (finish: BoltFinish): string => FINISH[finish];
 
 /** A bolt as it is bought: `M12 × 30, SS 304`; without its finish, `M12 × 30`. */
 export function steelBoltName(
-  bolt: Pick<SteelBoltStart, 'd' | 'long'> & { readonly finish?: BoltFinish },
+  bolt: Readonly<Record<'d' | 'long', number>> & { readonly finish?: BoltFinish },
 ): string {
   const size = `M${bolt.d}${BY}${bolt.long}`;
   return bolt.finish === undefined ? size : `${size}, ${FINISH[bolt.finish]}`;
 }
+
+/** A bolt with no length: one torque turns them all. */
+export const steelBoltKind = ({ d, finish }: Pick<SteelBoltStart, 'd' | 'finish'>): string =>
+  `M${d} ${FINISH[finish]}`;
 
 /** A section's shape mark alone ("RHS", "C"); a shape no table names yet by its own code. */
 export const steelSectionMark = (shape: string): string => MARK[shape] ?? shape.toUpperCase();

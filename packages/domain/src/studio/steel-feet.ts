@@ -1,4 +1,4 @@
-import { blockKgUnder } from './steel-feet-blocks';
+import { blocksUnder } from './steel-feet-blocks';
 import {
   type Line,
   type Place,
@@ -269,8 +269,8 @@ export function steelFeetOf(
   });
   // A joined block lies under legs of more than one table: its kilos are shared once every table stands.
   const legs = stood.flatMap(({ feet }) => feet.flatMap(({ bar }) => bar ?? []));
-  const under = blockKgUnder(made, legs);
-  const blockKgAt = ({ bar }: SteelFootAt) => (bar === null ? 0 : (under.get(bar) ?? 0));
+  const under = blocksUnder(made, legs);
+  const blockKgAt = ({ bar }: SteelFootAt) => (bar === null ? 0 : (under.get(bar)?.kg ?? 0));
   const feet = stood.flatMap((one) =>
     one.feet.map((foot) => ({ ...foot, blockKg: blockKgAt(foot) })),
   );

@@ -18,11 +18,11 @@ import {
   walkedUnder,
   withTables,
 } from '@raylinea/domain';
-import { steelFixingName, steelPartLinesOf } from '@raylinea/domain/studio-kernel';
+import { buildStepsOf, steelFixingName, steelPartLinesOf } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useState } from 'react';
 import type { PanelsCommit } from './panels-commit';
 import { useStableMoves } from './stable-moves';
-import { buildDrawnOf, buildStepsOf, steelBuildOf } from './steel-build-of';
+import { buildDrawnOf, steelBuildOf } from './steel-build-of';
 import { STANDING } from './steel-card-keys';
 import { steelGroundOf, steelPlanOf } from './steel-ground-of';
 import { steelPartsOf } from './steel-parts-of';

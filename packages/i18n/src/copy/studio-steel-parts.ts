@@ -150,6 +150,10 @@ export function steelPartWord(t: T, part: string, form: PartForm): TranslatedTex
   return own === undefined ? null : t(own, { form });
 }
 
+/** A part's name inside a sentence: with a small letter first, but for a name such as J-bolt. */
+export const inSentence = (name: string): string =>
+  /^[A-Z][a-z]/.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+
 /** The words of Parts, a group of the Structure step's words. */
 export function studioSteelPartsWords(t: T) {
   return {

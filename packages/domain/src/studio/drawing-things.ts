@@ -6,6 +6,7 @@ import { boxDrawn, marksOf, shapesDrawn, wordsAmid } from './drawing-pen';
 import { type Stood, stoodOf } from './drawing-standing';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
+import { letterOf } from './letters-of';
 import { objectGroupsOf } from './objects-list';
 import { rodNumbersOf } from './panels-safety';
 import { belongsTo, roofKindOf } from './roof-kind';
@@ -124,15 +125,6 @@ export function thingsNamed(
     })),
     ...wallsRound(document, roofs, facts, words).map(([says, high]) => ({ says, high, tag: null })),
   ];
-}
-
-const FIRST_LETTER = 'A'.charCodeAt(0);
-const LETTERS = 26;
-
-/** `A` to `Z`, then `AA`. */
-export function letterOf(index: number): string {
-  const last = String.fromCharCode(FIRST_LETTER + (index % LETTERS));
-  return index < LETTERS ? last : `${letterOf(Math.floor(index / LETTERS) - 1)}${last}`;
 }
 
 const TAG = 3.4;

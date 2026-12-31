@@ -22,12 +22,12 @@ import {
   stackHigh,
   stackOf,
 } from './drawing-tables';
-import { letterOf } from './drawing-things';
 import { scaleBar } from './drawing-view';
 import { type Named, WALLS, wallSheets } from './drawing-wall-sheets';
 import { CABLE_INKS, wallDrawn } from './drawing-wall-view';
 import { cableLines, type WallSeen, wallsSeen } from './drawing-walls';
 import type { DrawingWords } from './drawing-words';
+import { letterOf } from './letters-of';
 import { roofNameOf } from './roof-names';
 import { BOX_FRONT_M } from './wiring-things';
 

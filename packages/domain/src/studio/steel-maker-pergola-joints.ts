@@ -99,6 +99,7 @@ function knee(
     under: size,
     held: on.purlin,
     slot: true,
+    own: 'under',
   });
   const atPost = [flatPly(size.t), plyOf(post.size, post.size.h)];
   braceBolt(join, given, [from, dir], atPost, post.line);

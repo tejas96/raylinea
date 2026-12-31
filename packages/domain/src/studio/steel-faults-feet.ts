@@ -102,7 +102,7 @@ function footFault(
 }
 
 /** A sloped roof's own small feet and a cable frame's anchors: each keeps its own small half. */
-type SmallFoot = Exclude<SteelFootPart, 'plate' | 'mat' | 'base'>;
+export type SmallFoot = Exclude<SteelFootPart, 'plate' | 'mat' | 'base'>;
 export const SMALL_FEET: ReadonlySet<SteelSpotKind> = new Set<SmallFoot>([
   'hook',
   'hanger',
@@ -112,7 +112,7 @@ export const SMALL_FEET: ReadonlySet<SteelSpotKind> = new Set<SmallFoot>([
   'bracket',
   'line_anchor',
 ]);
-const isSmallFoot = (kind: SteelSpotKind | null): kind is SmallFoot =>
+export const isSmallFoot = (kind: SteelSpotKind | null): kind is SmallFoot =>
   kind !== null && SMALL_FEET.has(kind);
 
 /**

@@ -8,6 +8,7 @@ import type { SteelCutPlan } from './steel-cuts';
 import { steelHolesOf } from './steel-holes';
 import { type SizeKey, type SteelMade, sizeAt } from './steel-maker';
 import { steelAsksOf } from './steel-maker-asks';
+import type { SteelRowAsk } from './steel-maker-input';
 import { STEEL_LEG_KINDS, type SteelBarKind } from './steel-parts';
 import { type PieceMark, pieceMarksOf } from './steel-piece-marks';
 import { steelSectionName } from './steel-section-name';
@@ -16,6 +17,8 @@ import { steelSectionName } from './steel-section-name';
 export interface ShopSeen {
   readonly made: SteelMade;
   readonly frames: readonly SteelFrame[];
+  /** The tables as the maker read them. */
+  readonly asks: readonly SteelRowAsk[];
   readonly joints: SteelJointFacts;
   readonly cuts: readonly SteelCutPlan[];
   readonly marks: readonly PieceMark[];
@@ -32,7 +35,7 @@ export function shopSeen({ document, scene, steel }: ShopAsk): ShopSeen {
   const frames = own?.frames ?? [];
   const asks = own === undefined ? [] : steelAsksOf(document, scene, own);
   const { bars: holes } = steelHolesOf(made, frames, asks, joints);
-  return { made, frames, joints, cuts, marks: pieceMarksOf(made, holes) };
+  return { made, frames, asks, joints, cuts, marks: pieceMarksOf(made, holes) };
 }
 
 const INK: Readonly<Partial<Record<SteelBarKind, DrawingInk>>> = {
@@ -42,9 +45,13 @@ const INK: Readonly<Partial<Record<SteelBarKind, DrawingInk>>> = {
   ...{ brace: 'panel', cross: 'panel', knee: 'panel' },
 };
 
-/** The colour of a piece, the same on each sheet. */
-export const inkOfPiece = ({ kinds: [kind] }: Pick<PieceMark, 'kinds'>): DrawingInk =>
+/** The colour of a bar, the same on each sheet. */
+export const inkOfBar = (kind: SteelBarKind | undefined): DrawingInk =>
   (kind === undefined ? undefined : INK[kind]) ?? 'ink';
+
+/** The colour of a piece. */
+export const inkOfPiece = ({ kinds: [kind] }: Pick<PieceMark, 'kinds'>): DrawingInk =>
+  inkOfBar(kind);
 
 export const isLegPiece = ({ kinds }: Pick<PieceMark, 'kinds'>): boolean =>
   kinds.some((kind) => STEEL_LEG_KINDS.includes(kind));

@@ -26,6 +26,7 @@ export function castM3At(made: SteelMade, i: number): number | null {
 
 /** A block seen from above: its middle, its way, half its sides, and the legs on it. */
 interface Block {
+  readonly spot: number;
   readonly kg: number;
   readonly at: readonly [number, number];
   readonly along: readonly [number, number];
@@ -37,7 +38,7 @@ function blockAt(made: SteelMade, i: number, m3: number): Block {
   const { at, along, long, key } = made.spots;
   const wide = (made.feet[key[i] as number]?.sizeMm[1] ?? 0) / MM_PER_M;
   return {
-    kg: m3 * CONCRETE_KG_M3,
+    ...{ spot: i, kg: m3 * CONCRETE_KG_M3 },
     at: [at[3 * i] as number, at[3 * i + 1] as number],
     along: [along[3 * i] as number, along[3 * i + 1] as number],
     half: [(long[i] as number) / 2, wide / 2],
@@ -98,11 +99,17 @@ function blockNear(cells: ReadonlyMap<string, readonly Block[]>, e: number, n: n
   );
 }
 
-/** The kilos of concrete under each leg, by its bar; a leg on no block is left out. */
-export function blockKgUnder(
+/** The block that a leg stands on, by its small part, and the leg's share of its kilos. */
+interface BlockUnder {
+  readonly spot: number;
+  readonly kg: number;
+}
+
+/** The block under each leg, by its bar, its own or the one that its own joined; a leg on no block is left out. */
+export function blocksUnder(
   made: SteelMade,
   legs: readonly number[],
-): ReadonlyMap<number, number> {
+): ReadonlyMap<number, BlockUnder> {
   const { blocks, places } = castOf(made);
   // A leg on a cast foot with no block of its own: its block joined a neighbour's.
   const joined: number[] = [];
@@ -117,8 +124,8 @@ export function blockKgUnder(
   for (const bar of joined)
     blockNear(cells, from[3 * bar] as number, from[3 * bar + 1] as number)?.bars.push(bar);
   return new Map(
-    [...blocks.values()].flatMap(({ kg, bars }) =>
-      bars.map((bar) => [bar, kg / bars.length] as const),
+    [...blocks.values()].flatMap(({ spot, kg, bars }) =>
+      bars.map((bar) => [bar, { spot, kg: kg / bars.length }] as const),
     ),
   );
 }

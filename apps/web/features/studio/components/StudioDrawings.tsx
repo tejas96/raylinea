@@ -126,7 +126,7 @@ function pageOf({ print }: DrawingsShown, set: ResultScreen['paperSet']): string
   return awaitedOf(print, set) === null ? 'print' : 'waits';
 }
 
-/** The drawings of the design as it stands now, of the plant or of its steel for the workshop: beside the house on a laptop, a sheet on a phone. */
+/** The drawings of the design as it stands now, of the plant, or of its steel for the workshop and the crew: beside the house on a laptop, a sheet on a phone. */
 export function StudioDrawings({ result, shown, words, units, footRef }: Facts) {
   const { drawings } = words;
   const { moves } = result.drawings;

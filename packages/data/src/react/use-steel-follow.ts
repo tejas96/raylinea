@@ -11,11 +11,10 @@ import {
   steelAwaySeenEvery,
   steelSumsRenewed,
 } from '@raylinea/domain';
-import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
+import { type SteelAnswer, steelKept } from '@raylinea/domain/studio-kernel';
 import { useEffect, useMemo, useState } from 'react';
 import { useSameData } from './same-data';
 import { useStableMoves } from './stable-moves';
-import { partsKept } from './steel-build-of';
 import type { SteelPartsDrawn } from './steel-drawn';
 import type { SteelFollowScreen } from './steel-follow-view';
 
@@ -94,7 +93,7 @@ export function useSteelFollow(input: {
       ),
     );
     const { made } = answer;
-    return partsKept(
+    return steelKept(
       made,
       (bar) => tables.has(made.bars.row[bar] as number),
       (spot) => tables.has(made.spots.row[spot] as number),

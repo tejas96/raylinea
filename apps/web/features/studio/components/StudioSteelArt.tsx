@@ -1,6 +1,6 @@
 'use client';
-import type { CardFrame, SteelSize } from '@raylinea/domain';
-import { type OutlinePoint, sectionOutlineOf } from './steel-outline';
+import type { CardFrame, OutlinePoint, SteelSize } from '@raylinea/domain';
+import { sectionOutlineOf } from '@raylinea/domain/studio-kernel';
 
 /**
  * The Structure step's small pictures: a section as a short bar with its true end

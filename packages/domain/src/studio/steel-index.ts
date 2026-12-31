@@ -5,6 +5,7 @@
 
 export * from './steel';
 export * from './steel-edit';
+export type * from './steel-outline';
 export { steelToCentimetre } from './steel-places';
 export * from './steel-ready';
 export * from './steel-ready-roofs';

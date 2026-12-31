@@ -1,7 +1,8 @@
 import type { TableKind } from './drawing-ga-seen';
 import { panelsReach, seenExtent } from './drawing-ga-views';
 import type { SheetMark, Spot } from './drawing-marks';
-import { linesDrawn, marksOf, type Room } from './drawing-pen';
+import { linesDrawn, marksOf, type Room, type ShapeLook } from './drawing-pen';
+import type { FromSide } from './drawing-side';
 import { cornersTo, type SteelBox } from './drawing-steel-boxes';
 import { fromFloorUp, type SteelSeen, seenFrom, steelDrawn } from './drawing-steel-looks';
 import type { Across } from './drawing-view';
@@ -14,7 +15,7 @@ import type { V3 } from './steel-maker';
 const AZIMUTH = 35 * RADIANS;
 const OVER = 24 * RADIANS;
 /** A longer table shows its right end alone, in metres. */
-const WHOLE_M = 8;
+export const WHOLE_M = 8;
 const END_M = 5.5;
 /** This share of the panels is only an outline, so the steel under them is seen. */
 const OPEN = 0.4;
@@ -30,45 +31,87 @@ function cutAt(box: SteelBox, from: number): readonly SteelBox[] {
   return [{ ...box, corners: cornersTo(box.corners, cut) }];
 }
 
-/** The table in 3D as large as its room lets it, some of its panels open; whether all of it is there. */
-export function solidDrawn(
-  { boxes }: Pick<TableKind, 'boxes'>,
+/** How a table in 3D lies in its room: the same for all of it and for some of its parts. */
+export interface SolidView {
+  /** All of the table is there, not its right end alone. */
+  readonly whole: boolean;
+  /** Its boxes, or what of them stands at that end. */
+  readonly shown: readonly SteelBox[];
+  /** From where along the table it is shown. */
+  readonly from: number;
+  readonly seen: (boxes: readonly SteelBox[]) => readonly SteelSeen[];
+  readonly spot: (at: Across) => Spot;
+  /** How high it stands on the paper. */
+  readonly high: number;
+  /** A place in the table, on the paper. */
+  readonly put: (at: V3) => Spot;
+  /** Whether a panel is only an outline, so the steel under it is seen. */
+  readonly isOpen: (box: SteelBox) => boolean;
+}
+
+const [SIN_A, COS_A] = [Math.sin(AZIMUTH), Math.cos(AZIMUTH)];
+const [SIN_O, COS_O] = [Math.sin(OVER), Math.cos(OVER)];
+
+const sight = ([along, deep, high]: V3): FromSide => ({
+  right: along * COS_A + deep * SIN_A,
+  up: -along * SIN_A * SIN_O + deep * COS_A * SIN_O + high * COS_O,
+  farM: -along * SIN_A * COS_O + deep * COS_A * COS_O - high * SIN_O,
+});
+
+/** A table in 3D as large as its room lets it; `beside`: other places that must be in the room too. */
+export function solidView(
+  boxes: readonly SteelBox[],
   room: Room,
-): { readonly whole: boolean; readonly marks: readonly SheetMark[] } {
+  beside: (from: number) => readonly V3[] = () => [],
+): SolidView {
   const { right } = panelsReach({ boxes });
   const whole = right[1] - right[0] <= WHOLE_M;
-  const from = right[1] - END_M;
+  const from = whole ? right[0] : right[1] - END_M;
   const shown = whole ? boxes : boxes.flatMap((box) => cutAt(box, from));
-  const [sinA, cosA] = [Math.sin(AZIMUTH), Math.cos(AZIMUTH)];
-  const [sinO, cosO] = [Math.sin(OVER), Math.cos(OVER)];
-  const seen = seenFrom(shown, ([along, deep, high]) => ({
-    right: along * cosA + deep * sinA,
-    up: -along * sinA * sinO + deep * cosA * sinO + high * cosO,
-    farM: -along * sinA * cosO + deep * cosA * cosO - high * sinO,
-  }));
-  const extent = seenExtent(seen, []);
+  const extent = seenExtent(seenFrom(shown, sight), beside(from).map(sight));
   const [wide, high] = [extent.right[1] - extent.right[0], extent.up[1] - extent.up[0]];
   const k = Math.min(room.w / wide, room.h / high);
   const spot = (at: Across): Spot => [
     room.x + (room.w - wide * k) / 2 + (at.right - extent.right[0]) * k,
     room.y + (room.h - high * k) / 2 + (extent.up[1] - at.up) * k,
   ];
-  const start = whole ? right[0] : from;
-  const openFrom = right[1] - (right[1] - start) * OPEN;
-  const opens = ({ box }: SteelSeen) =>
-    box.of === 'panel' && Math.max(...box.corners.map(([along]) => along)) > openFrom;
-  const open = seen.filter(opens);
+  const openFrom = right[1] - (right[1] - from) * OPEN;
   return {
-    whole,
+    ...{ whole, shown, from, spot, high: high * k },
+    seen: (some) => seenFrom(some, sight),
+    put: (at) => spot(sight(at)),
+    isOpen: ({ of, corners }) =>
+      of === 'panel' && Math.max(...corners.map(([along]) => along)) > openFrom,
+  };
+}
+
+/** The panels that are only an outline. */
+export const openDrawn = (
+  { spot }: Pick<SolidView, 'spot'>,
+  open: readonly SteelSeen[],
+  { ink, wide }: Pick<ShapeLook, 'ink' | 'wide'>,
+): readonly SheetMark[] =>
+  marksOf('panel', [
+    linesDrawn(
+      ink,
+      wide,
+      open.map(({ ring }) => [...ring, ...ring.slice(0, 1)].map(spot)),
+    ),
+  ]);
+
+/** The table in 3D as large as its room lets it, some of its panels open; whether all of it is there. */
+export function solidDrawn(
+  { boxes }: Pick<TableKind, 'boxes'>,
+  room: Room,
+): { readonly whole: boolean; readonly marks: readonly SheetMark[] } {
+  const view = solidView(boxes, room);
+  const seen = view.seen(view.shown);
+  const isOpen = ({ box }: SteelSeen) => view.isOpen(box);
+  return {
+    whole: view.whole,
     marks: [
-      ...steelDrawn(fromFloorUp(seen.filter((one) => !opens(one))), spot),
-      ...marksOf('panel', [
-        linesDrawn(
-          'panel',
-          0.15,
-          open.map(({ ring }) => [...ring, ...ring.slice(0, 1)].map(spot)),
-        ),
-      ]),
+      ...steelDrawn(fromFloorUp(seen.filter((one) => !isOpen(one))), view.spot),
+      ...openDrawn(view, seen.filter(isOpen), { ink: 'panel', wide: 0.15 }),
     ],
   };
 }

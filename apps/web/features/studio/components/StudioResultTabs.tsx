@@ -12,7 +12,7 @@ interface Facts {
   readonly result: Pick<ResultScreen, 'moves' | 'drawings' | 'approval'>;
 }
 
-/** The tabs between the BOM, the drawings, those of the workshop and the two signs; the energy of a year stands alone. */
+/** The tabs between the BOM, the drawings, those of the workshop and the crew, and the two signs; the energy of a year stands alone. */
 export function StudioResultTabs({ at, words, result: { moves, drawings, approval } }: Facts) {
   const ofSheets = (tab: SheetsTab) => ({
     ...{ value: tab, label: words.drawings.tabs[tab], open: () => drawings.moves.open(tab) },

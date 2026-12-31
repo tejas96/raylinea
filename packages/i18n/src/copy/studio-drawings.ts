@@ -26,6 +26,8 @@ const DRAWINGS = {
   structure: /*i18n*/ { id: 'Structure' },
   /** Over the sheets that the steel is made from. */
   workshop: /*i18n*/ { id: 'For the workshop' },
+  /** Over the sheets that a table is put up from. */
+  crew: /*i18n*/ { id: 'For the crew' },
   /** Under the electrical name, where the design has no wiring. */
   noWiring: /*i18n*/ { id: 'They come once the panels are wired.' },
   /** Under the name of the structure and of the workshop, where the app has made the steel of no table. */
@@ -118,6 +120,7 @@ export function studioDrawingsWords(t: Translator['t']) {
       electrical: t(DRAWINGS.electrical),
       structure: t(DRAWINGS.structure),
       workshop: t(DRAWINGS.workshop),
+      crew: t(DRAWINGS.crew),
     } satisfies Readonly<Record<DrawingGroup, TranslatedText>>,
     missing: {
       ...{ wiring: t(DRAWINGS.noWiring), la: t(DRAWINGS.noLa) },

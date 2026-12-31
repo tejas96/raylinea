@@ -5,7 +5,7 @@ import type {
   RoofName,
   SteelBuildDoes,
   SteelBuildStep,
-  SteelBuildTight,
+  SteelBuildTightens,
   SteelPartGroup,
   SteelPartLine,
   SteelUnweighed,
@@ -177,14 +177,7 @@ export interface SteelBuildView {
   /** The purlins' step: how its purlins lie by their sections (`purlinSidesOf`); `null` for another. */
   readonly purlins: PurlinSides | null;
   /** Each joint it tightens: its bolt, and the torque of the pack's table (`null`: the maker's value). */
-  readonly tightens: readonly {
-    readonly joint: SteelBuildTight;
-    /** As it is bought: `M12 × 30, SS 304`. */
-    readonly bolt: string;
-    readonly nm: number | null;
-    /** Through a closed tube: each over its crush sleeve. */
-    readonly sleeved: boolean;
-  }[];
+  readonly tightens: readonly SteelBuildTightens[];
   /** Days a block cast on site cures before steel stands on it; for the blocks' step alone. */
   readonly cureDays: number | null;
   /** The blocks cut the floor's waterproof coat here: restoring it is by others. `null`: no coat said. */

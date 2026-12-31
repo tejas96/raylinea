@@ -6,6 +6,9 @@
 
 export { objectSolidGround } from './objects-shade';
 export { distanceToSegment } from './roof-shape';
+export { buildDoesOf } from './steel-build-does';
+export { buildJointsOf, fastenedAt, jointPartsOf } from './steel-build-joints';
+export { buildOrderOf, buildPlaceOf, buildStepsOf, NO_STEP } from './steel-build-order';
 export {
   type SteelCorner,
   type SteelCornerLeg,
@@ -22,7 +25,6 @@ export {
   stockOf,
 } from './steel-cuts';
 export { endClampBoltsOf } from './steel-end-clamps';
-export { fastenedOf } from './steel-fastened';
 export {
   type SteelCheckInput,
   type SteelFault,
@@ -31,10 +33,10 @@ export {
   type SteelWalkFault,
   steelFaultsOf,
 } from './steel-faults';
-export { SMALL_FEET } from './steel-faults-feet';
 export { type SteelFootLoad, type SteelTableLoad, steelFeetOf } from './steel-feet';
 export { blockM3, castM3At } from './steel-feet-blocks';
 export { type SteelHole, type SteelHoles, steelHolesOf } from './steel-holes';
+export { steelKept } from './steel-kept';
 export {
   type SteelTapGrid,
   type SteelTapLine,
@@ -50,17 +52,12 @@ export {
   spotKg,
   steelListOf,
 } from './steel-list';
-export { castAnchorsOf } from './steel-list-feet';
 export { type SteelFixingLine, type SteelFixings, steelFixingName } from './steel-list-fixings';
 export {
-  BAR_PART,
   type PartsSaid,
-  SPOT_PART,
   type SteelAnswered,
-  sleeveSize,
   steelFastenersOf,
   steelPartLinesOf,
-  washerSize,
 } from './steel-list-lines';
 export {
   holdsCountedOf,
@@ -98,6 +95,7 @@ export { steelPiecesOf } from './steel-maker-pieces';
 export { panelLinesOf, purlinCountsOf, purlinPlacesOf } from './steel-maker-purlins';
 export { BAR_PAST_M, placeOf } from './steel-maker-run';
 export { sidesIn, steelSiteOf } from './steel-maker-site';
+export { sectionOutlineOf } from './steel-outline';
 export { type PieceMark, pieceMarksOf } from './steel-piece-marks';
 export { splitRoomed } from './steel-split-room';
 export { steelTablesOf } from './steel-tables';

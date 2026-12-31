@@ -1,3 +1,4 @@
+import { letterOf } from './letters-of';
 import {
   type CornerCross,
   type CornerSquare,
@@ -45,7 +46,6 @@ const LEG_CLEAR_M = 0.1;
 const PAST_COST = 12;
 /** Legs of one line up the table stand within this of each other, across. */
 const SAME_LINE_M = 0.3;
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 const unit2 = (a: P2): P2 => {
   const l = Math.hypot(a[0], a[1]) || 1;
@@ -259,17 +259,13 @@ export function steelCornersOf(
     });
   }
   const byCost = [...found].sort((p, q) => p.cost - q.cost);
-  const letters: string[] = [];
-  for (const one of byCost) {
-    const key = `${one.corner}|${one.at.join(',')}`;
-    if (!letters.includes(key)) letters.push(key);
-  }
-  const letterOf = (one: (typeof found)[number]) =>
-    LETTERS[letters.indexOf(`${one.corner}|${one.at.join(',')}`)] ?? '?';
+  const letters = new Map<string, number>();
+  const keyOf = (one: (typeof found)[number]) => `${one.corner}|${one.at.join(',')}`;
+  for (const one of byCost) if (!letters.has(keyOf(one))) letters.set(keyOf(one), letters.size);
   const corners = byCost
-    .map((one) => ({ ...one, letter: letterOf(one) }))
-    .sort((p, q) => p.letter.localeCompare(q.letter) || p.cost - q.cost)
-    .map((one): SteelCorner => {
+    .map((one) => ({ ...one, nth: letters.get(keyOf(one)) ?? 0 }))
+    .sort((p, q) => p.nth - q.nth || p.cost - q.cost)
+    .map(({ nth, ...one }): SteelCorner => {
       const own = placed.get(one.row);
       const sorted = [...(own?.legs ?? [])].sort((x, y) => x.along - y.along || x.in - y.in);
       const numbered = sorted.map((leg, i) => ({
@@ -287,7 +283,7 @@ export function steelCornersOf(
           .at(-1);
         return on === undefined ? leg : { ...leg, from: { n: on.n, more: leg.along - on.along } };
       });
-      return { ...one, legs, ...diagonals(legs, own?.ats ?? new Map()) };
+      return { ...one, letter: letterOf(nth), legs, ...diagonals(legs, own?.ats ?? new Map()) };
     });
   return { corners, none };
 }
