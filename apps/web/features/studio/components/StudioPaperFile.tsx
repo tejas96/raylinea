@@ -83,6 +83,7 @@ export function PaperFileActs({
   out,
   off = null,
   words,
+  saveWord = words.bom.papers.save,
   onTake,
 }: {
   /** Where the last press for this paper stands: a press while one is out does nothing. */
@@ -90,6 +91,8 @@ export function PaperFileActs({
   /** Why its file cannot be asked for now; `null`: it can. */
   off?: TranslatedText | null;
   words: StudioCanvasWords;
+  /** What *Save PDF* says where its file is another. */
+  saveWord?: TranslatedText | undefined;
   onTake: (use: 'save' | 'send') => void;
 }) {
   const leaves = useFilesLeave();
@@ -105,7 +108,7 @@ export function PaperFileActs({
         icon={<ShellGlyph name="download" size="md" />}
         {...actOf('save')}
       >
-        {said.save}
+        {saveWord}
       </Button>
       {sends ? (
         <Button variant="primary" icon={<ShellGlyph name="send" size="md" />} {...actOf('send')}>

@@ -58,6 +58,10 @@ export interface LoadsWords {
   readonly roofs: {
     readonly title: string;
     readonly heads: Readonly<Record<'roof' | 'area' | 'weight', string>>;
+    /** The heaviest of its feet. */
+    readonly heaviest: string;
+    /** Kilos on each square metre, with their unit. */
+    readonly onEach: (kgM2: string) => string;
   };
   readonly under: {
     readonly title: string;

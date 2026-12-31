@@ -1,5 +1,5 @@
 /* EnergyReport — two sheets of the proposal's paper (`ProposalPages.css`): print geometry against the 794 px page,
-   so its measures stay literal, and every colour is a token. */
+   so its measures stay literal, and every colour is a token. The roof certificate has the same head. */
 
 /* Its head has three lines: the room for them comes from what stands round the title. */
 .hg-er .hg-pp {

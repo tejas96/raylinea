@@ -229,6 +229,7 @@ export type {
   UncountedHolderWords,
 } from './copy/roles-reference';
 export { ROLES_REFERENCE, rolesReferenceWords } from './copy/roles-reference';
+export { roofPaperWords } from './copy/roof-paper';
 export * from './copy/scope-note';
 export * from './copy/search-field';
 export * from './copy/select';

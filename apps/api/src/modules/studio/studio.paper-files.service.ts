@@ -16,6 +16,7 @@ import {
   createTranslator,
   drawingsPaperWords,
   energyPaperWords,
+  roofPaperWords,
 } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
 import { copyOfPrintGrant } from '../../common/auth/print-grant';
@@ -41,6 +42,7 @@ const PRINTS: Readonly<Record<DesignPaperKind, PrintKind>> = {
   bom: 'paper',
   energy: 'energy',
   drawings: 'drawings',
+  roof: 'roof',
 };
 
 /** What is printed of a paper: all of it, as a PDF, or one sheet of its drawings, as a picture. */
@@ -63,6 +65,8 @@ async function titleOf(paper: StoredPaper): Promise<string> {
       return energyPaperWords(t).title;
     case 'drawings':
       return drawingsPaperWords(t).title;
+    case 'roof':
+      return roofPaperWords(t).titleOf(paper.content.house);
   }
 }
 

@@ -1,21 +1,7 @@
 'use client';
-import type { DesignDetail, DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
-import {
-  drawingsFor,
-  type FormatPack,
-  papersOfSign,
-  type RoofFacts,
-  type StudioDocument,
-  signsAwaited,
-  siteLineOf,
-  weatherTold,
-} from '@raylinea/domain';
-import {
-  type DrawingAsk,
-  drawingAskOf,
-  drawingPagesOf,
-  drawingsFramed,
-} from '@raylinea/domain/studio-kernel';
+import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
+import { drawingsFor, papersOfSign, signsAwaited, siteLineOf } from '@raylinea/domain';
+import { type DrawingAsk, drawingPagesOf, drawingsFramed } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
 import { yearComingOf } from './design-size-of';
@@ -26,18 +12,13 @@ import { useSameData, useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { useCompanyOnPaper } from './use-company-on-paper';
 import type { DesignYearRead } from './use-design-year';
-import type { ResultWindow, ResultWindowAt } from './use-result-window';
+import { type DrawnFrom, useDrawingAsk } from './use-drawing-ask';
+import { type ResultWindow, type ResultWindowAt, roofWindowOf } from './use-result-window';
 import { useSignedSheets } from './use-signed-sheets';
-import { mountOf, siteOf } from './use-site-form';
-import { useSiteWeather } from './use-site-weather';
+import type { useSiteWeather } from './use-site-weather';
 
-interface DrawingsInput extends ResultReads {
-  readonly designId: string;
+interface DrawingsInput extends DrawnFrom {
   readonly window: ResultWindow;
-  readonly document: StudioDocument | null;
-  readonly facts: RoofFacts;
-  readonly formats: FormatPack;
-  readonly opened: DesignDetail | null;
   readonly size: DesignSize;
   readonly sun: Pick<DesignYearRead, 'coming'>;
   readonly notes: DrawingsShown['notes'];
@@ -135,45 +116,32 @@ function stepBack(over: DrawingsOpen | Signing | null, moves: DrawingsScreen['mo
 
 /**
  * The drawings of the design, made anew as it changes while their window stands open; and while a sign is written,
- * those that it covers.
+ * those that it covers. The roof certificates are worked out from the same (`drawn`).
  */
 export function useDrawings(input: DrawingsInput): {
   readonly screen: DrawingsScreen;
   /** One step back inside the window; `false` where the window itself is what closes. */
   readonly back: () => boolean;
+  /** What papers of the design are drawn from; `coming`: it is still worked out, or asked of the place. */
+  readonly drawn: {
+    readonly ask: DrawingAsk | null;
+    readonly coming: boolean;
+    readonly steelFailed: boolean;
+  };
 } {
-  const { window, document, facts, formats, opened, size, structure, wiring, notes } = input;
+  const { window, opened, size, structure, wiring, notes } = input;
   const open = drawingsOpenOf(window);
   const signing = signingOf(window);
   const over = open ?? signing;
-  const isOpen = over !== null;
-  const { company, logoUrl, ...companyRead } = useCompanyOnPaper(isOpen);
-  const weather = useSiteWeather(input.designId, isOpen, opened?.site ?? null);
-  const said = weather.read.kind === 'ready' ? weather.read.value : null;
-  const told = useSameData({
-    wind: weatherTold(said, 'code_wind'),
-    quake: weatherTold(said, 'quake_zone'),
-    heat: weatherTold(said, 'heat'),
-    sea: weatherTold(said, 'sea_km'),
+  const isOpen = over !== null || roofWindowOf(window) !== null;
+  const { company, logoUrl, ...companyRead } = useCompanyOnPaper(over !== null);
+  const { ask, weather } = useDrawingAsk(input, {
+    isOpen,
+    yearKwh: yearTold(size),
+    installer: company?.name ?? null,
   });
   const place = placeOn(signing, weather);
-  const yearKwh = yearTold(size);
   const signs = useSignsShown(input.designId, open !== null, input.approval);
-  const installer = company?.name ?? null;
-  const ask = useMemo((): DrawingAsk | null => {
-    const waits = structure.kind === 'making' || wiring.kind === 'making';
-    if (!isOpen || document === null || opened === null || waits) return null;
-    const { design, subject } = opened;
-    return drawingAskOf({
-      ...{ document, facts, formats, weather: told, yearKwh, installer },
-      mount: mountOf(design.mount),
-      site: siteOf(opened.site),
-      customer: subject.customerName,
-      designer: design.createdBy?.name ?? null,
-      wired: wiring.kind === 'made' ? wiring.value.wired : null,
-      steel: structure.kind === 'made' ? structure.value.steel.answer : null,
-    });
-  }, [isOpen, document, facts, formats, yearKwh, told, opened, structure, wiring, installer]);
   const kind = signing?.kind ?? null;
   const { sheets: kept, sheetsComing } = signs;
   const draw = useMemo((): SheetsShown['draw'] => {
@@ -184,10 +152,10 @@ export function useDrawings(input: DrawingsInput): {
         : { only: papersOfSign(kind), signed: [] };
     return (head, words) => drawingsFramed(drawingPagesOf(ask, words, set), head, words);
   }, [ask, kind, kept, sheetsComing]);
+  const stillDrawn = isCounting({ structure, wiring }) || place.coming;
   const coming =
     draw === null ||
-    isCounting({ structure, wiring }) ||
-    place.coming ||
+    stillDrawn ||
     // The papers of a sign say no year and no other sign.
     (kind === null && (yearComingOf(size.year, input.sun) || companyRead.coming || signs.coming));
   const unread = unreadOf({
@@ -229,5 +197,9 @@ export function useDrawings(input: DrawingsInput): {
     ...{ shown: open === null ? null : shown, signing: signing === null ? null : signed },
     moves,
   });
-  return { screen, back: () => stepBack(over, moves) };
+  const steelFailed = structure.kind === 'failed';
+  return {
+    ...{ screen, back: () => stepBack(over, moves) },
+    drawn: { ask, coming: stillDrawn, steelFailed },
+  };
 }

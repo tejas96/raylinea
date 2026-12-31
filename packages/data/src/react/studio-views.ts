@@ -27,6 +27,7 @@ import type { DesignChange } from './panels-commit';
 import { type SteelGuard, useSteelHeld } from './steel-held';
 import { fitsSave } from './studio-document-wire';
 import type { StudioPicture } from './studio-picture';
+import type { StudioSaveQueue } from './studio-save-queue';
 import { sitePhasesOf } from './use-supply-save';
 
 /**
@@ -162,7 +163,7 @@ export function useStudioChanges(
   editable: boolean,
   latest: { readonly current: History<StudioDocument> | null },
   setHistory: (next: History<StudioDocument>) => void,
-  queue: { readonly put: (document: StudioDocument) => void },
+  queue: Pick<StudioSaveQueue, 'put' | 'owe'>,
   facts: RoofFacts,
   rules: WiringRules,
   opened: DesignDetail | null,
@@ -184,8 +185,14 @@ export function useStudioChanges(
   return { change, system, full, setFull, closeFull: () => setFull(false), steelAsk: ask };
 }
 
-/** Writes a system value in; `saves`, on when left out: `false` only shows it. */
-export type SystemChange = (next: History<StudioDocument>, saves?: boolean) => void;
+/**
+ * When a system value is saved: at once, with the next paper or sign (`StudioSaveQueue.owe`), or never. One that is owed
+ * is not even shown to a person who cannot save it: they see the design that its papers are made of.
+ */
+export type SystemSave = 'now' | 'owed' | 'never';
+
+/** Writes a system value in, saved at once when nothing is said. */
+export type SystemChange = (next: History<StudioDocument>, save?: SystemSave) => void;
 
 /**
  * A system value written in — the system's place on the scan: shown, and for an editor saved in one
@@ -196,14 +203,17 @@ export type SystemChange = (next: History<StudioDocument>, saves?: boolean) => v
 export function systemChangeOf(
   editable: boolean,
   setHistory: (next: History<StudioDocument>) => void,
-  queue: { readonly put: (document: StudioDocument) => void },
+  queue: Pick<StudioSaveQueue, 'put' | 'owe'>,
   steel?: Pick<SteelGuard, 'ride'>,
 ): SystemChange {
-  return (next, saves = true) => {
+  return (next, save = 'now') => {
+    if (save === 'owed' && !editable) return;
     // Asked before the screen moves on: the question stands while the screen shows its change.
     const held = steel?.ride(next) === true;
     setHistory(next);
-    if (!held && editable && saves) queue.put(next.present);
+    if (held || !editable || save === 'never') return;
+    if (save === 'now') queue.put(next.present);
+    else queue.owe(next.present);
   };
 }
 

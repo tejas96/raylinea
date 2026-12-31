@@ -6,10 +6,13 @@ import { ApiError } from '../errors/errors';
 import { REFUSED_AS_ANOTHER_TYPE } from '../file/repository';
 import { useRepositories } from './context';
 import type { FilePickTarget, PickedFile, PickRefusal } from './picked-file';
+import { useStableMoves } from './stable-moves';
 
-/** The paper that an engineer from outside signed, as the form of the sign holds it until the sign is given. */
+const nobodyHears = () => {};
+
+/** A paper that was signed by hand, as its form holds it: of an engineer from outside, or a roof certificate. */
 export interface SignedPaper extends FilePickTarget {
-  /** What the sign keeps; `null` until the paper is stored. */
+  /** The stored file; `null` until it is there. */
   readonly fileId: string | null;
   /** The picked file's own name; `null` with none. */
   readonly picked: string | null;
@@ -18,8 +21,14 @@ export interface SignedPaper extends FilePickTarget {
   readonly drop: () => void;
 }
 
-/** A paper is stored against the design before the sign that names it exists. */
-export function useSignedPaper(designId: string): SignedPaper {
+/**
+ * A paper is stored against the design before the sign, or the certificate, that names it exists. `onStored` hears of it
+ * as it is there.
+ */
+export function useSignedPaper(
+  designId: string,
+  onStored: (fileId: string) => void = nobodyHears,
+): SignedPaper {
   const { file: files } = useRepositories();
   const [fileId, setFileId] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -28,6 +37,8 @@ export function useSignedPaper(designId: string): SignedPaper {
   const last = useRef<PickedFile | null>(null);
   /** The pick whose answer still counts: one taken out, or picked over, says nothing any more. */
   const turn = useRef<object | null>(null);
+
+  const { stored } = useStableMoves({ stored: onStored });
 
   const start = (name: string | null, why: PickRefusal | null) => {
     turn.current = {};
@@ -54,6 +65,7 @@ export function useSignedPaper(designId: string): SignedPaper {
         if (turn.current !== mine) return;
         setFileId(id);
         setGoing(null);
+        stored(id);
       },
       (error: unknown) => {
         if (turn.current !== mine) return;

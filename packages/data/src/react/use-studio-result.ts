@@ -25,7 +25,7 @@ import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { legOffersOf } from './steel-leg-sheets-of';
 import { worstSaving } from './studio-save-queue';
-import { useApproval } from './use-approval';
+import { SIGNS_DESIGNS, useApproval } from './use-approval';
 import { useBomChanges } from './use-bom-changes';
 import { useBomCounted } from './use-bom-counted';
 import { useBomItems } from './use-bom-items';
@@ -42,6 +42,7 @@ import { useEnergyWindow } from './use-energy-window';
 import { type HouseSunGround, useHouseSun } from './use-house-sun';
 import type { PanelSuns } from './use-panel-suns';
 import type { ResultWindow } from './use-result-window';
+import { useRoofPapers } from './use-roof-papers';
 import { useSession } from './use-session';
 import { siteSeenOf } from './use-site-form';
 
@@ -228,6 +229,11 @@ export function useStudioResult(
     now: { ...countedOn, wiringFaults: () => wiringFaultsOf(wiring) },
     ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
   });
+  const roof = useRoofPapers({
+    ...{ designId: input.designId, window, opened: input.opened, drawn: drawings.drawn },
+    ...{ maySign: holdsOutright(roles, SIGNS_DESIGNS), now: countedOn },
+    ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
+  });
   const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
@@ -267,7 +273,9 @@ export function useStudioResult(
     back: () => {
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
-      else if (![onPaper, drawings, approval, paper, bom, report, year].some((part) => part.back()))
+      else if (
+        ![onPaper, drawings, roof, approval, paper, bom, report, year].some((part) => part.back())
+      )
         closeWindow();
       return footOpen;
     },
@@ -275,7 +283,7 @@ export function useStudioResult(
   return useSameFields<ResultScreen>({
     ...{ here, size, yearOpens: year.opens, noMeter: noMeterOf(wiring), note: firstNote },
     ...{ list, energy, energyPaper: report.screen },
-    ...{ drawings: drawings.screen, drawingsPaper: onPaper.screen },
+    ...{ drawings: drawings.screen, drawingsPaper: onPaper.screen, roofPapers: roof.screen },
     covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     proposal,

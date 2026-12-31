@@ -2,6 +2,7 @@ import type { MemberRef, SavedDocument } from '@raylinea/contracts';
 import type { StudioDocument } from '@raylinea/domain';
 import { aKey } from '../client/creation-key';
 import { DataError, isUnanswered, UnauthorizedError } from '../errors/errors';
+import { DesignMovedOnError } from '../studio/bom-paper-repository';
 import { DesignActRefusedError, DocumentConflictError } from '../studio/studio-repository';
 
 /**
@@ -9,10 +10,11 @@ import { DesignActRefusedError, DocumentConflictError } from '../studio/studio-r
  * waits and goes when the connection returns. `failed`: the api answered but did not save; the
  * change waits for a retry. The last four stop the queue: someone saved first, another person
  * holds the turn, the design's lead takes no more change, or the api refused the reader outright —
- * their right to edit or to see the design is gone.
+ * their right to edit or to see the design is gone. `readsAgain`: another save came first and nothing of this person
+ * waited, so the design is read again, and nobody changes it meanwhile.
  */
 export type StudioSaveState =
-  | { readonly kind: 'saved' }
+  | { readonly kind: 'saved'; readonly readsAgain?: true }
   | { readonly kind: 'saving' }
   | { readonly kind: 'offline' }
   | { readonly kind: 'failed' }
@@ -40,6 +42,8 @@ interface QueueWiring {
   /** The change held is saved after all, or was answered another way: it is held no more. */
   release(): void;
   changed(state: StudioSaveState): void;
+  /** Reads the design as it is saved now, and starts the queue again; it throws where it could not be read. */
+  readAgain(): Promise<void>;
 }
 
 /**
@@ -53,6 +57,12 @@ export class StudioSaveQueue {
   private waiting: StudioDocument | null = null;
   /** The change on its way; `null` while none is. */
   private out: StudioDocument | null = null;
+  /** The design with what the data alone wrote in, shown and not saved; `null` with none. */
+  private owed: StudioDocument | null = null;
+  /** What waits or is out holds only what the data wrote in: nothing of a person is lost with it. */
+  private byData = false;
+  /** Why such a write was refused, while the design is read again; told only where that fails. */
+  private overtaken: StudioSaveState | null = null;
   /** The login is in doubt: the newest change not saved yet is held on the device until one is saved. */
   private held = false;
   private stopped = false;
@@ -67,6 +77,9 @@ export class StudioSaveQueue {
   start(version: number): void {
     this.version = version;
     this.waiting = null;
+    this.owed = null;
+    this.byData = false;
+    this.overtaken = null;
     this.stopped = false;
     this.changed({ kind: 'saved' });
   }
@@ -121,9 +134,19 @@ export class StudioSaveQueue {
     return tried;
   }
 
-  /** The save that holds everything drawn so far, once nothing waits; `null`: it could not be saved. */
+  /**
+   * The save that holds everything on the screen, once nothing waits; `null`: it could not be saved. It throws where
+   * another save came first and nothing of this person waited: the design is read again.
+   */
   async savedVersion(): Promise<number | null> {
+    if (this.owed !== null) {
+      this.byData = !this.unsaved;
+      this.send(this.owed);
+    }
     await this.lastTry();
+    if (this.overtaken !== null) {
+      throw new DesignMovedOnError('The design was saved by another meanwhile.', 'CONFLICT');
+    }
     return this.unsaved || this.stopped ? null : this.version;
   }
 
@@ -134,9 +157,25 @@ export class StudioSaveQueue {
     if (!this.unsaved) for (const resolve of this.settledWaiters.splice(0)) resolve();
   }
 
+  /**
+   * What the data alone wrote in is on the screen: no opening saves it by itself, and a paper or a sign, which are
+   * made of the design as saved, save it first.
+   */
+  owe(document: StudioDocument): void {
+    if (!this.stopped) this.owed = document;
+  }
+
+  /** A change that a person made, or that rides on one. */
   put(document: StudioDocument): void {
+    this.tellOvertaken();
+    this.byData = false;
+    this.send(document);
+  }
+
+  private send(document: StudioDocument): void {
     if (this.stopped) return;
     this.waiting = document;
+    this.owed = null;
     if (this.held) this.holdUnsaved();
     void this.flush();
   }
@@ -167,25 +206,43 @@ export class StudioSaveQueue {
     }
   }
 
+  /** Another save came first, or another person edits now: this queue saves no more until the design is read again. */
+  private refused({ conflict }: DocumentConflictError, document: StudioDocument): void {
+    if (conflict.kind === 'saved-first' && conflict.byThisOpening) {
+      // This opening's own save landed while its answer was lost: go on from it. The same person
+      // saving from another device is another opening — a conflict like any other.
+      this.version = conflict.version;
+      this.waiting ??= document;
+      void this.flush();
+      return;
+    }
+    this.stopped = true;
+    this.waiting = null;
+    this.release();
+    const why: StudioSaveState =
+      conflict.kind === 'saved-first'
+        ? { kind: 'saved-first', savedBy: conflict.savedBy, savedAt: conflict.savedAt }
+        : { kind: 'turn-held', editor: conflict.editor };
+    if (!this.byData) {
+      this.changed(why);
+      return;
+    }
+    // Nothing of the person's is in it, so nothing of theirs is lost: what is saved now is read, and nobody is asked.
+    this.overtaken = why;
+    this.changed({ kind: 'saved', readsAgain: true });
+    this.wiring.readAgain().catch(() => this.tellOvertaken());
+  }
+
+  private tellOvertaken(): void {
+    const why = this.overtaken;
+    if (why === null) return;
+    this.overtaken = null;
+    this.changed(why);
+  }
+
   private failed(error: unknown, document: StudioDocument): void {
     if (error instanceof DocumentConflictError) {
-      const { conflict } = error;
-      if (conflict.kind === 'saved-first' && conflict.byThisOpening) {
-        // This opening's own save landed while its answer was lost: go on from it. The same person
-        // saving from another device is another opening — a conflict like any other.
-        this.version = conflict.version;
-        this.waiting ??= document;
-        void this.flush();
-        return;
-      }
-      this.stopped = true;
-      this.waiting = null;
-      this.release();
-      this.changed(
-        conflict.kind === 'saved-first'
-          ? { kind: 'saved-first', savedBy: conflict.savedBy, savedAt: conflict.savedAt }
-          : { kind: 'turn-held', editor: conflict.editor },
-      );
+      this.refused(error, document);
       return;
     }
     if (error instanceof DesignActRefusedError) {

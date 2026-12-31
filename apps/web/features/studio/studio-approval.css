@@ -184,3 +184,57 @@
   padding-inline: var(--sp-3);
   border-radius: inherit;
 }
+
+/* ── the roof certificates: a line for each building, and what its form says of the design ───── */
+.hg-approval-roofs {
+  display: grid;
+}
+
+.hg-approval-said small[data-tone="warning"] {
+  color: var(--warning-text);
+}
+
+.hg-roof-facts {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.hg-roof-facts :is(h3, h4, p, dl, dd) {
+  margin: 0;
+}
+
+.hg-roof-facts > :is(h3, p) {
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-roof-facts h4 {
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+}
+
+.hg-roof-facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-block: var(--sp-2);
+  border-block-end: thin solid var(--line-soft);
+  font-size: var(--fs-body-sm);
+}
+
+.hg-roof-facts dt {
+  color: var(--text-secondary);
+}
+
+.hg-roof-facts dd {
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  text-wrap: balance;
+}
+
+.hg-roof-facts [data-tone="warning"] > dd {
+  color: var(--warning-text);
+}

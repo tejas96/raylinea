@@ -7,6 +7,8 @@ import {
   drawingsPaperContentSchema,
   type EnergyPaperContent,
   energyPaperContentSchema,
+  type RoofPaperContent,
+  roofPaperContentSchema,
 } from '@raylinea/contracts';
 import {
   type DbTransaction,
@@ -23,6 +25,7 @@ interface PaperContents {
   readonly bom: BomPaperContent;
   readonly energy: EnergyPaperContent;
   readonly drawings: DrawingsPaperContent;
+  readonly roof: RoofPaperContent;
 }
 export type DesignPaperKind = keyof PaperContents;
 
@@ -54,7 +57,7 @@ interface PaperOfVersion<Content> {
 }
 
 /** Of all it says, its day and its maker with it: the same made again that day is the same paper. */
-const hashOf = (content: DesignPaperEnvelope): string =>
+const paperHashOf = (content: DesignPaperEnvelope): string =>
   createHash('sha256').update(JSON.stringify(content)).digest('hex');
 
 /** The paper as it is kept: the one that is there already, where the same was made before. */
@@ -63,7 +66,7 @@ export async function paperKeptIn<Content extends DesignPaperEnvelope>(
   { tenantId, designId, saved, versionId, withRates, content }: PaperOfVersion<Content>,
   act: Act,
 ): Promise<{ readonly id: string; readonly content: Content }> {
-  const contentHash = hashOf(content);
+  const contentHash = paperHashOf(content);
   const [kept] = await tx
     .insert(designPaper)
     .values({
@@ -97,6 +100,8 @@ function readOf(content: DesignPaperEnvelope) {
       return { kind: 'bom', content: bomPaperContentSchema.parse(content) } as const;
     case 'drawings':
       return { kind: 'drawings', content: drawingsPaperContentSchema.parse(content) } as const;
+    case 'roof':
+      return { kind: 'roof', content: roofPaperContentSchema.parse(content) } as const;
     default:
       return { kind: 'energy', content: energyPaperContentSchema.parse(content) } as const;
   }

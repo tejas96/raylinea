@@ -6,7 +6,8 @@ import type { SignPage } from './approval-view';
 /**
  * What stands open over the result: the BOM, the energy of a year, the drawings, or the signs at one of their pages.
  * `sheet`: the drawing that is open over it, by its place in the set, from 0. `reader`: who the drawings are printed
- * for, with that page open.
+ * for, with that page open. `roof`: the building whose certificate is filled, by one of its roofs; `from`: the page that
+ * it was opened from.
  */
 export type ResultWindowAt =
   | { readonly tab: 'bom' }
@@ -22,12 +23,31 @@ export type ResultWindowAt =
   | {
       readonly tab: 'approval';
       readonly kind: DesignSignKind;
-      readonly page: Exclude<SignPage, 'sign'>;
+      readonly page: 'stands' | 'list';
+    }
+  | {
+      readonly tab: 'approval';
+      readonly kind: DesignSignKind;
+      readonly page: 'back' | 'ask' | 'returned';
+    }
+  | {
+      readonly tab: 'approval';
+      readonly kind: DesignSignKind;
+      readonly page: 'roof';
+      readonly roof: string;
+      readonly from: 'stands' | 'list';
     };
 
 /** The signs at one of their pages, with nothing open over it. */
 export const approvalAt = (kind: DesignSignKind, page: SignPage): ResultWindowAt =>
   page === 'sign' ? { tab: 'approval', kind, page, sheet: null } : { tab: 'approval', kind, page };
+
+/** The pages of the signs' window that have the roof certificates on them, and the form of one. */
+type RoofWindowAt = Extract<ResultWindowAt, { page: 'stands' | 'list' | 'roof' }>;
+export const roofWindowOf = ({ at }: Pick<ResultWindow, 'at'>): RoofWindowAt | null =>
+  at?.tab === 'approval' && (at.page === 'stands' || at.page === 'list' || at.page === 'roof')
+    ? at
+    : null;
 
 export interface ResultWindow {
   readonly at: ResultWindowAt | null;

@@ -1,6 +1,8 @@
 import type { WiringCables } from './cables';
 import type { LeakGuard, SurgeAsked } from './device-sheets';
 import type { StudioDocument } from './document';
+import type { RoofName } from './roof-names';
+import type { ObjectKind } from './site-objects';
 import type { StudioWiring, WiringAir } from './wiring';
 import type { BreakerKind, CablePick } from './wiring-cable-size';
 import type { WiringSupply } from './wiring-faults';
@@ -19,10 +21,20 @@ export interface ChecksAsk {
   readonly made: { readonly cables: WiringCables; readonly worked: WiringWorked } | null;
   /** How far the sea is, where it is near enough to eat metal; `null`: it is not, or not known. */
   readonly saltKm: number | null;
+  /** What stands highest over the LAs of its building; `null`: nothing does, or there is no LA. */
+  readonly overRod: OverRod | null;
   readonly supply: WiringSupply;
   /** Our own air for the site, whatever a person typed; `null` while no station says it. */
   readonly airOurs: WiringAir | null;
   readonly rules: WiringRules;
+}
+
+/** Something on a building that stands higher than every LA of it. */
+export interface OverRod {
+  /** Its own id: a thing's, or a roof's. */
+  readonly id: string;
+  readonly is: { readonly thing: ObjectKind } | { readonly roof: RoofName };
+  readonly byM: number;
 }
 
 /**
@@ -195,6 +207,7 @@ export type WiringCheck =
       readonly boxMm2: number;
       readonly rod: boolean;
     }
+  | ({ readonly kind: 'la_low' } & OverRod)
   /** How strong each breaker must be is the power company's to say. */
   | { readonly kind: 'breaker_strength' }
   /** The bars of the main electrical panel carry the street and the sun together. */

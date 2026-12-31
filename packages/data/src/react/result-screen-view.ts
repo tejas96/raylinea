@@ -8,6 +8,7 @@ import type { DrawingsPaperScreen, DrawingsScreen } from './drawings-view';
 import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
 import type { ResultNote } from './result-note-view';
+import type { RoofPapersScreen } from './roof-papers-view';
 import type { SideSaving } from './studio-save-queue';
 
 /**
@@ -80,6 +81,8 @@ export interface ResultScreen {
   readonly drawings: DrawingsScreen;
   /** Those drawings on paper, asked for in their window. */
   readonly drawingsPaper: DrawingsPaperScreen;
+  /** The roof certificates of its buildings, in the window of the signs. */
+  readonly roofPapers: RoofPapersScreen;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
   /** The proposal made from the design. */

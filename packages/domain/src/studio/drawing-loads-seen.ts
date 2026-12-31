@@ -112,6 +112,13 @@ export const walksOn = (
   { walkKg }: Pick<SteelAsked, 'walkKg'>,
 ): boolean => feet.some(({ bar }) => walkKgAt(walkKg, bar) > 0);
 
+/** The one that presses the most, with its block; `null`: there is none. */
+export const heaviestFoot = (feet: readonly FootLoaded[]): FootLoaded | null =>
+  feet.reduce<FootLoaded | null>(
+    (most, one) => (most === null || one.kg + one.block > most.kg + most.block ? one : most),
+    null,
+  );
+
 /** What a foot stands on: its block, its share of a joined one, or its base plate. */
 function standsOn(foot: SteelFoot | undefined, blockKg: number): UnderFoot {
   if (foot === undefined) return { presses: 'foot' };

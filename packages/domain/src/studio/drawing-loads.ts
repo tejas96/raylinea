@@ -12,6 +12,7 @@ import { fillBlock, roofsGrid, tablesGrid } from './drawing-loads-lists';
 import { type LoadsShown, loadsPlan } from './drawing-loads-plan';
 import {
   type FootLoaded,
+  heaviestFoot,
   type LoadsSeen,
   loadsSeen,
   type TableLoaded,
@@ -74,12 +75,8 @@ const LINE = 5;
 /** What the heaviest foot of each kind presses on, and how hard. */
 function underFeet(feet: readonly FootLoaded[], { steel }: DrawingWords): readonly SheetMark[] {
   const { under } = steel.loads;
-  const heaviest = (of: Presses): readonly FootLoaded[] => {
-    const all = feet.filter(({ presses }) => presses === of);
-    return all.length === 0
-      ? []
-      : [all.reduce((most, one) => (one.kg + one.block > most.kg + most.block ? one : most))];
-  };
+  const heaviest = (of: Presses): readonly FootLoaded[] =>
+    [heaviestFoot(feet.filter(({ presses }) => presses === of))].flatMap((foot) => foot ?? []);
   const lines = (['block', 'share', 'plate', 'foot'] as const).flatMap(heaviest).flatMap((foot) => {
     const kg = foot.kg + foot.block;
     if (foot.presses === 'foot') return [under.takes('foot', kg, null)];

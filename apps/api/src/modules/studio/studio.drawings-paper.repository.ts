@@ -188,7 +188,7 @@ export class StudioDrawingsPaperRepository {
 }
 
 /** The design's version as it stands, and the design as it is saved; `null`: it was saved since it was counted. */
-async function versionDrawnIn(
+export async function versionDrawnIn(
   tx: DbTransaction,
   tenantId: string,
   ask: VersionAsk,

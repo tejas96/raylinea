@@ -6,6 +6,7 @@ import { Button } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 import { signLineSaid } from '../approval-said';
 import { usePageFocus } from '../hooks/use-page-focus';
+import { useRoofHouses } from '../hooks/use-roof-houses';
 import { useSaidWith } from '../hooks/use-said-with';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
 import { ApprovalAsk } from './StudioApprovalAsk';
@@ -15,6 +16,8 @@ import { ApprovalHead, SignPicks } from './StudioApprovalParts';
 import { ApprovalReturned } from './StudioApprovalReturned';
 import { ApprovalSign } from './StudioApprovalSign';
 import { ApprovalStands, standTogether } from './StudioApprovalStands';
+import { RoofForm } from './StudioRoofForm';
+import { RoofPaperOver } from './StudioRoofPaper';
 import { Working } from './StudioSteelTile';
 
 /** The signs are still read, or could not be: a person never takes that for "not signed". */
@@ -69,6 +72,8 @@ function Page({ facts }: { facts: KnownFacts }): ReactNode {
           <ApprovalAsk facts={facts} />
         </>
       );
+    case 'roof':
+      return <RoofForm {...{ facts, onBack }} />;
     case 'list':
       return (
         <>
@@ -136,8 +141,10 @@ export function StudioApproval({
 }) {
   const { page, kind, at, picking, known } = shown;
   const said = useSaidWith(words, units, shown);
-  const facts = { shown, result, said };
-  const holder = usePageFocus(`${page}:${kind}`);
+  const together = known !== null && standTogether({ shown, known });
+  const roofs = useRoofHouses(result.roofPapers.shown, units, kind === 'steel' || together);
+  const facts = { shown, result, said, roofs };
+  const holder = usePageFocus(`${page}:${kind}:${result.roofPapers.shown?.open ?? ''}`);
   const aside = phone && (at !== null || picking);
   return (
     <section
@@ -160,6 +167,7 @@ export function StudioApproval({
           <Page facts={{ ...facts, known }} />
         )}
       </div>
+      <RoofPaperOver facts={facts} />
     </section>
   );
 }

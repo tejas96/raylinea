@@ -3,6 +3,8 @@ import type { CablePick, WiringAir, WiringCheck } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { sentencesOf } from './list-of';
+import { objectKindName } from './studio-objects';
+import { roofNameWord } from './studio-roof-kinds';
 import type { WiringFigures } from './studio-wiring-figures';
 
 type T = Translator['t'];
@@ -84,6 +86,8 @@ const NOTE = {
     id: '{count, plural, one {# cable goes over a walkway} other {# cables go over a walkway}}',
   },
   bridgeWhy: /*i18n*/ { id: 'Put a small bridge over it, so nobody trips' },
+  overLa: /*i18n*/ { id: 'Higher than the LA: {thing}' },
+  overLaWhy: /*i18n*/ { id: '{length} higher. Lightning can hit it first' },
   ground: /*i18n*/ { id: 'On the ground: 50 cm above the highest water' },
   parts: /*i18n*/ { id: '{count, plural, one {# optimiser: {name}} other {# optimisers: {name}}}' },
   partsWhy: /*i18n*/ { id: 'One under each panel in shade' },
@@ -195,6 +199,12 @@ export const CHECK_NOTES = {
   bridge: (t: T, { count }: NoteOf<'bridge'>): Note => ({
     title: t(NOTE.bridge, { count }),
     line: t(NOTE.bridgeWhy),
+  }),
+  la_low: (t: T, { is, byM }: NoteOf<'la_low'>, say: WiringFigures): Note => ({
+    title: t(NOTE.overLa, {
+      thing: 'thing' in is ? objectKindName(t, is.thing) : roofNameWord(t, is.roof),
+    }),
+    line: t(NOTE.overLaWhy, { length: say.metres(byM) }),
   }),
   ground: (t: T): Note => ({ title: t(NOTE.ground), line: t(NOTE.groundWhy) }),
 };

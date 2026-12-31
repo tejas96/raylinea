@@ -229,9 +229,9 @@ function partsCheck({ optimisers }: StudioWiring): WiringCheck | null {
   };
 }
 
-/** Every line of the list, in the order the power goes: from the panels to the street, and the earth last. */
+/** Every line of the list, in the order the power goes: from the panels to the street, then the earth and the LA. */
 export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
-  const { wiring, made, saltKm, rules } = ask;
+  const { wiring, made, saltKm, overRod, rules } = ask;
   const worked = made?.worked ?? null;
   const offGrid = wiring.grid === 'none';
   const { earth } = rules.facts;
@@ -282,6 +282,7 @@ export function wiringChecksOf(ask: ChecksAsk): readonly WiringCheck[] {
               .map(({ pick }) => Math.min(pick.mm2, earth.boxWireMostMm2)),
           ),
         },
+    overRod === null ? null : { kind: 'la_low', ...overRod },
   ];
   return lines.flatMap((line) =>
     line === null || (nothing && line.kind !== 'cold') ? [] : [line],

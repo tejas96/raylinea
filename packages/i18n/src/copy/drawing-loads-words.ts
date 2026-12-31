@@ -67,6 +67,7 @@ const ROOFS = {
   roof: /*i18n*/ { id: 'Roof' },
   area: /*i18n*/ { id: 'Area' },
   weight: /*i18n*/ { id: 'Weight' },
+  heaviest: /*i18n*/ { id: 'Heaviest foot' },
 } as const;
 
 const TAKES: Words<Presses> = {
@@ -189,6 +190,8 @@ export function drawingLoadsWords(t: T, say: DrawingFigures): LoadsWords {
     roofs: {
       title: t(ROOFS.title),
       heads: { roof: t(ROOFS.roof), area: t(ROOFS.area), weight: t(ROOFS.weight) },
+      heaviest: t(ROOFS.heaviest),
+      onEach: (kgM2) => assembled(`${kgM2} kg/m²`),
     },
     under: {
       title: t(UNDER.title),

@@ -11,10 +11,14 @@ import { readFailureOf } from './read';
 /** What the paper is of is another by now, or is being counted again. */
 export class PaperMovedOnError extends Error {}
 
+/** There is a newer paper than the one the press was made over. */
+export class NewerPaperError extends Error {}
+
 function troubleOf(error: unknown): PaperTrouble {
   if (error instanceof UnsavedError) return 'unsaved';
   if (error instanceof LateError) return 'late';
   if (error instanceof DrawingsNotSignedError) return 'not_signed';
+  if (error instanceof NewerPaperError) return 'newer';
   if (error instanceof DesignMovedOnError || error instanceof PaperMovedOnError) return 'moved_on';
   // One that no part of the app names is told to nobody but here.
   if (!(error instanceof DataError)) console.error('A paper was not made', error);

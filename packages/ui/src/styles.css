@@ -183,6 +183,7 @@
 @import "./components/DesignDrawing/DesignDrawing.css";
 @import "./components/DrawingsPrint/DrawingsPrint.css";
 @import "./components/EnergyReport/EnergyReport.css";
+@import "./components/RoofCertificate/RoofCertificate.css";
 @import "./components/ProposalTemplateSettings/ProposalTemplateSettings.css";
 @import "./components/Provenance/Provenance.css";
 @import "./components/QRCode/QRCode.css";

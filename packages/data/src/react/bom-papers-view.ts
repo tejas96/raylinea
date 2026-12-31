@@ -21,6 +21,8 @@ export interface PaperAsk extends PaperChoice {
 export type PaperTrouble =
   /** The design, or what its list holds, is another than the paper would be of. */
   | 'moved_on'
+  /** Another person made a newer one, which this press never saw. */
+  | 'newer'
   /** What is drawn is not saved, and a paper is of a design that is. */
   | 'unsaved'
   /** The set of this reader waits for a sign. */

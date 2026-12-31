@@ -123,7 +123,7 @@ function asksPerson({ check, tone }: CheckRow): boolean {
   }
 }
 
-/** The inverter, the string or the cable that a line names by its number or its name. */
+/** The inverter, the string or the cable that a line names by its number or its name, or the roof or the thing on it. */
 function thingsWired(
   about: FaultRow['fault'] | CheckRow['check'],
   { boxes, strings }: StudioWiring,
@@ -136,6 +136,8 @@ function thingsWired(
   switch (about.kind) {
     case 'meter_gone':
       return [caseNameOf(about.of)];
+    case 'la_low':
+      return [about.id];
     case 'joins':
       return [caseNameOf('joins')];
     case 'battery':
@@ -160,8 +162,8 @@ export function electricLinesOf(said: WiringSaid | null): LinesRead {
       said: { of: 'wiring_fault', row, count } as const,
       things: thingsWired(row.fault, wiring),
     })),
-    ...checks.filter(asksPerson).map(({ check }) => ({
-      said: { of: 'check', check } as const,
+    ...checks.filter(asksPerson).map(({ check, tone }) => ({
+      said: { of: 'check', check, tone } as const,
       things: thingsWired(check, wiring),
     })),
   ]);

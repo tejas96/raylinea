@@ -16,6 +16,7 @@ export { studioPanelsSchema } from './panels';
 export * from './paper';
 export * from './picture';
 export * from './places';
+export * from './roof-paper';
 export * from './site';
 export * from './site-data';
 export * from './site-map-bridge';
