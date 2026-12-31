@@ -10,7 +10,7 @@ import {
   steelTableSplitAt,
   type WiringRules,
 } from '@raylinea/domain';
-import { rowSurfaceOf, splitRoomed } from '@raylinea/domain/studio-kernel';
+import { rowSurfaceOf, splitRoomed, steelEndsApart } from '@raylinea/domain/studio-kernel';
 import { aKey } from '../client/creation-key';
 import type { PanelsCommit } from './panels-commit';
 import { partTargetOf } from './steel-acts-of';
@@ -56,6 +56,22 @@ function gapped(
   return splitRoomed(now, room, (by) => steelTableSplitAt(now, at, how, rules, by));
 }
 
+/** The design with every two tables too near end to end moved apart, each giving way where there is room. */
+const movedApart = (now: StudioDocument, { scene }: RowsSource, room: SplitRoom) =>
+  splitRoomed(now, room, (by) => steelEndsApart(now, scene, by));
+
+/** How many panels no longer fit once the tables the open notes name stand apart; `null` where none would move. */
+export function apartOffOf(
+  { source, room }: Pick<GapAsked, 'source' | 'room'>,
+  foot: StructureFoot | null,
+): number | null {
+  const { document, made } = source;
+  const near = made?.rows.some(({ notes }) => notes.some(({ kind }) => kind === 'ends_near'));
+  if (document === null || foot?.kind !== 'notes' || near !== true) return null;
+  const apart = movedApart(document, source, room);
+  return apart === null || apart.document === document ? null : apart.off;
+}
+
 /** How many panels no longer fit after the heat gap the foot offers now; 0 where it offers none. */
 export function gapOffOf(
   asked: GapAsked,
@@ -80,8 +96,8 @@ export function gapOffOf(
 /**
  * Acts on the steel a tap, a picked join, a row's sheet or a note makes: a brace put in an empty
  * bay; a heat gap at a long bar's join — the table as two at the panel gaps nearest the join, the
- * market's heat gap between them, each half with its own steel; and every row past its longest run cut
- * so at once. Each is one Undo step. One with nothing
+ * market's heat gap between their bars' ends, each half with its own steel; every row past its longest run cut
+ * so at once; and tables too near end to end moved apart. Each is one Undo step. One with nothing
  * to act on writes nothing; `null` is kept for a change past a limit of the design, which the bar says.
  */
 export function steelPartExtraMoves(context: {
@@ -91,7 +107,7 @@ export function steelPartExtraMoves(context: {
   readonly source: () => RowsSource;
   /** What says whether a panel still fits: a table's halves give way where there is room. */
   readonly room: () => SplitRoom;
-}): Pick<SteelRowsMoves, 'braceAt' | 'heatGap' | 'splitLong'> {
+}): Pick<SteelRowsMoves, 'braceAt' | 'heatGap' | 'splitLong' | 'moveApart'> {
   const change = (
     make: (now: StudioDocument, source: RowsSource, rules: WiringRules) => StudioDocument | null,
   ) => {
@@ -124,5 +140,7 @@ export function steelPartExtraMoves(context: {
         const split = gapped(now, { source, room: context.room(), rules }, { to }, aKey);
         return split === undefined ? now : (split?.document ?? null);
       }),
+    moveApart: () =>
+      change((now, source) => movedApart(now, source, context.room())?.document ?? null),
   };
 }

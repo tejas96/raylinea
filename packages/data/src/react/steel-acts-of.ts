@@ -23,6 +23,7 @@ import {
   legEndOf,
   legsOf,
   minus3,
+  namesEnd,
   panelLinesOf,
   plus3,
   pointOf,
@@ -273,7 +274,8 @@ function beamTarget(picked: Picked): PartTarget | null {
       one.from !== one.to &&
       pair.includes(one.from) &&
       pair.includes(one.to) &&
-      one.end === end?.end &&
+      end !== null &&
+      namesEnd(one.end, end.end) &&
       (one.end !== 'middle' || (one.mid ?? 0) === end.mid),
   );
   const ids = table.ids.filter((id) => id !== null);

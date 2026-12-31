@@ -1,4 +1,5 @@
 import type { StudioDocument } from './document';
+import { endsApartOf } from './frame-ends';
 import { type GroundPoint, savedPoint } from './ground';
 import { alongOf, backOf, type FillFrame, fillFrame, groundAt } from './panel-fill-ground';
 import { rowIsOwn } from './panel-kept';
@@ -173,8 +174,8 @@ export function placesInLine(
     const along = alongOf(frame, other.at) - u;
     const apart = Math.abs(along) - (its.wideM + lay.wideM) / 2;
     if (!alike || apart > BESIDE_M) return [];
-    // Against its end, a panel's gap between them.
-    return [{ off, touch: Math.sign(along) * (apart - row.gap.metres) }];
+    // Against its end, with the room two frame ends need.
+    return [{ off, touch: Math.sign(along) * (apart - endsApartOf(row.gap.metres)) }];
   });
   if (beside.some(({ off }) => Math.abs(off) < SAME_SIZE_M)) return [];
   const steps = Math.round(ALONG_M / ALONG_STEP_M);

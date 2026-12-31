@@ -16,12 +16,22 @@ import type { RoofScene, SceneFace } from './roof-scene';
 import type { SteelFrame, SteelRow, StudioSteel } from './steel';
 import { minus3, plus3, type SteelNote, type SteelTable, times3, type V3 } from './steel-maker';
 import {
+  type BothWays,
   bandDeepOf,
   bandWideOf,
   type SteelBand,
   type SteelRowAsk,
   type SteelSideAsk,
 } from './steel-maker-input';
+import {
+  type BandLaid,
+  clearOf,
+  liesAlone,
+  nearNotes,
+  type TablePanels,
+  tablePanelsOf,
+  tablesNear,
+} from './steel-maker-near';
 import { steelTablesOf } from './steel-tables';
 
 /**
@@ -65,7 +75,7 @@ function clampOf({ spec }: PanelKind): SteelBand['clamp'] {
   return { fromM: from / MM_PER_M, toM: to / MM_PER_M, shortSide: spec.clampShortSide === true };
 }
 
-function bandOf(laid: Laid, side: number, at: { x: number; s: number }): SteelBand {
+function bandOf(laid: Laid, side: number, at: { x: number; s: number }): BandLaid {
   const { row, lay, kind } = laid;
   const holes = kind.spec.holeSpacingMm;
   const perSide = row.across * row.up;
@@ -88,7 +98,7 @@ function bandOf(laid: Laid, side: number, at: { x: number; s: number }): SteelBa
   };
 }
 
-function sidesOf(laid: Laid, joined: readonly Laid[]): SteelSideAsk[] {
+function sidesOf(laid: Laid, joined: readonly Laid[], near: readonly TablePanels[]) {
   return laid.lay.sides.map((side, k): SteelSideAsk => {
     const table: SteelTable = {
       corner: cornerOf(laid, side),
@@ -107,9 +117,20 @@ function sidesOf(laid: Laid, joined: readonly Laid[]): SteelSideAsk[] {
       const s = off[0] * table.u[0] + off[1] * table.u[1] + off[2] * table.u[2];
       bands.push(bandOf(other, 0, { x, s }));
     }
-    return { table, bands };
+    const clear = clearOf(table, bands, near);
+    return { table, bands: bands.map((band, i) => ({ ...band, clear: clear[i] as BothWays })) };
   });
 }
+
+/** The outline of each of a row's sides, on its panels' back. */
+const ringsOf = (laid: Laid): V3[][] =>
+  laid.lay.sides.map((side) => {
+    const corner = cornerOf(laid, side);
+    const along = times3(v3(side.along), bandWideOf(laid.lay));
+    const up = times3(v3(side.up), bandDeepOf(laid.lay));
+    const far = plus3(corner, along);
+    return [corner, far, plus3(far, up), plus3(corner, up)];
+  });
 
 function laidOf(
   document: StudioDocument,
@@ -147,37 +168,63 @@ function joinedNotes(own: SteelRow, others: readonly SteelRow[]): SteelNote[] {
   return notes;
 }
 
-/** One table's ask; `null` where its row, panel, roof or frame is gone. */
-function askOf(
+/** A table as it lies: its rows, the one that leads it first, and its panels as the frame beside it meets them. */
+interface TableLaid {
+  readonly rows: readonly [Laid, ...Laid[]];
+  readonly panels: TablePanels;
+}
+
+/** Every table the maker makes, as it lies, by the row that leads it. */
+export function steelTablesLaid(
   document: StudioDocument,
   scene: Pick<RoofScene, 'faces' | 'levels'>,
+  steel: StudioSteel,
+  { leads, joined } = steelTablesOf(document, steel),
+): ReadonlyMap<string, TableLaid> {
+  const byId = new Map((document.panels?.rows ?? []).map((row) => [row.id, row]));
+  const tables = new Map<string, TableLaid>();
+  for (const lead of leads) {
+    const row = byId.get(lead);
+    const first = row === undefined ? null : laidOf(document, scene, row);
+    if (first === null) continue;
+    const others = (joined.get(lead) ?? []).flatMap((each) => laidOf(document, scene, each) ?? []);
+    const rows = [first, ...others] as const;
+    const table = { lead, roof: first.roof, sideways: liesAlone(rows.map(({ lay }) => lay)) };
+    tables.set(lead, { rows: [...rows], panels: tablePanelsOf(table, rows.flatMap(ringsOf)) });
+  }
+  return tables;
+}
+
+/** One table's ask; `null` where its frame is gone. */
+function askOf(
+  scene: Pick<RoofScene, 'faces'>,
   table: {
-    readonly own: SteelRow | undefined;
-    readonly row: PanelRow | undefined;
-    readonly joined: readonly PanelRow[];
+    readonly own: SteelRow;
+    readonly laid: TableLaid['rows'];
     readonly joinedOwn: readonly SteelRow[];
+    readonly near: readonly TablePanels[];
   },
   steel: StudioSteel,
   index: number,
 ): SteelRowAsk | null {
-  const { own, row, joined } = table;
-  const frame = own === undefined ? undefined : frameOf(steel, own);
-  const laid = row === undefined ? null : laidOf(document, scene, row);
-  if (own === undefined || frame === undefined || laid === null) return null;
-  const others = joined.flatMap((each) => laidOf(document, scene, each) ?? []);
-  return {
+  const { own, near } = table;
+  const frame = frameOf(steel, own);
+  const [laid, ...others] = table.laid;
+  if (frame === undefined) return null;
+  const ask: SteelRowAsk = {
     rows: [own.row, ...others.map((each) => each.row.id)],
     index,
     roof: laid.roof,
     hold: laid.row.hold,
     form: laid.row.form,
     lowM: laid.row.low.metres,
-    sides: sidesOf(laid, others),
+    sides: sidesOf(laid, others, near),
+    ridgeGapM: laid.lay.ridgeGapM,
     frame,
     hand: own.hand ?? null,
     face: faceOf(scene, laid),
-    notes: joinedNotes(own, table.joinedOwn),
   };
+  return { ...ask, notes: [...joinedNotes(own, table.joinedOwn), ...nearNotes(ask)] };
 }
 
 /**
@@ -191,23 +238,22 @@ export function steelAsksOf(
   steel: StudioSteel,
   only?: readonly string[],
 ): SteelRowAsk[] {
-  const rows = document.panels?.rows ?? [];
   const steelOf = new Map(steel.rows.map((own) => [own.row, own]));
   const tables = steelTablesOf(document, steel);
   // A row joined to another is asked as the table that one leads.
   const order =
     only === undefined ? tables.leads : new Set(only.map((id) => tables.leadOf.get(id) ?? id));
-  const byId = new Map(rows.map((row) => [row.id, row]));
+  // The ones not asked too: a bar stops short of the frame beside it.
+  const laid = steelTablesLaid(document, scene, steel, tables);
+  const all = [...laid.values()].map(({ panels }) => panels);
   const asks: SteelRowAsk[] = [];
   for (const id of order) {
-    const joined = tables.joined.get(id) ?? [];
-    const table = {
-      own: steelOf.get(id),
-      row: byId.get(id),
-      joined,
-      joinedOwn: joined.flatMap((each) => steelOf.get(each.id) ?? []),
-    };
-    const ask = askOf(document, scene, table, steel, asks.length);
+    const table = laid.get(id);
+    const own = steelOf.get(id);
+    if (table === undefined || own === undefined) continue;
+    const joinedOwn = (tables.joined.get(id) ?? []).flatMap((each) => steelOf.get(each.id) ?? []);
+    const near = tablesNear(table.panels, all);
+    const ask = askOf(scene, { own, laid: table.rows, joinedOwn, near }, steel, asks.length);
     if (ask !== null) asks.push(ask);
   }
   return asks;

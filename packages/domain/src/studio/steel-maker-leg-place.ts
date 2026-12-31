@@ -78,7 +78,7 @@ export function mirrored(
   });
 }
 
-/** The feet of a line that stand on this side: a tent's second side stands on the first's top legs. */
+/** The feet of a line that stand on this side: a tent's second side stands on the first's top legs, where they share them (`onOneTop`). */
 export const ownLegs = (run: FrameRun) =>
   run.legsAt.filter(({ end }) => !(run.side === 1 && end === 'top'));
 

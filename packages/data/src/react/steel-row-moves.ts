@@ -76,6 +76,7 @@ export function steelRowMoves(context: {
   | 'braceAt'
   | 'heatGap'
   | 'splitLong'
+  | 'moveApart'
   | 'split'
   | 'notHere'
 > {

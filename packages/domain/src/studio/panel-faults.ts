@@ -68,7 +68,7 @@ const OVERLAP_M = 0.012;
  * Two rows on one surface stand too near when this much of the gap between their panels is gone: two
  * places saved to the centimetre take up to 14 mm of it, so rows laid a whole gap apart are never marked.
  */
-const NEARER_M = 0.015;
+export const NEARER_M = 0.015;
 const RADIANS = Math.PI / 180;
 
 /** What one roof gives its panels to stand on, worked out once for all its rows. */

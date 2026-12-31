@@ -46,6 +46,20 @@ export function tableMakerOf(
   }
 }
 
+/** The maker's frames with no end clamp: a cable frame's own parts, and in-roof's own kit. */
+const NO_END_CLAMP: ReadonlySet<KnownReady> = new Set(['cable', 'in_roof']);
+
+/** The maker of a table whose panels end clamps hold; `null` where none do. */
+export function clampMakerOf(
+  hold: PanelRow['hold'],
+  frame: Pick<SteelFrame, 'ready' | 'hold'>,
+): TableMaker | null {
+  if (readyIn(NO_END_CLAMP, frame.ready)) return null;
+  const maker = tableMakerOf(hold, frame.ready);
+  // Bolts through the panel's own holes hold it on a frame on legs, where the frame says so.
+  return maker === 'frame' && frame.hold === 'bolts' ? null : maker;
+}
+
 /**
  * Whether a row's table takes a wind shield (MNRE 3.7): a frame on legs with one high edge. A tent's two
  * sides meet at theirs, and no other maker makes one.

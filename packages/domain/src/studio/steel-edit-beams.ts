@@ -2,6 +2,7 @@ import type { StudioDocument } from './document';
 import type { LegEnd, PartId, SteelHand, SteelSize, TentSide } from './steel';
 import { handWithLines } from './steel-edit-lines';
 import { type LineAt, steelHandsChanged } from './steel-edit-rows';
+import { namesEnd } from './steel-leg-places';
 
 /**
  * A beam over a thing a leg cannot stand on, changed by hand: put in, sized, moved a line
@@ -49,8 +50,11 @@ export type BeamOf = Pick<
   readonly side: TentSide;
 };
 
-const sameBeam = (a: Omit<BeamOf, 'side'>, b: Omit<BeamOf, 'side'>) =>
-  a.from === b.from && a.to === b.to && a.end === b.end && (a.mid ?? 0) === (b.mid ?? 0);
+const sameBeam = (saved: Omit<BeamOf, 'side'>, at: Omit<BeamOf, 'side'>) =>
+  saved.from === at.from &&
+  saved.to === at.to &&
+  namesEnd(saved.end, at.end) &&
+  (saved.mid ?? 0) === (at.mid ?? 0);
 
 /** The design with a row's beam changed: `null` takes it away; the same document where it is gone. */
 function beamChanged(

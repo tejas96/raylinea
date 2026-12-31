@@ -276,7 +276,8 @@ function leg(
 
 /**
  * A line: its rafter and its legs. `bare` names the leg ends (`legEndCode`) a hand's beam carries
- * instead of a leg of their own. The second side of a tent stands on the first side's top legs.
+ * instead of a leg of their own. The second side of a tent stands on the first side's top legs,
+ * where they share them (`onOneTop`).
  */
 export function lineSteel(
   pieces: SteelPieces,

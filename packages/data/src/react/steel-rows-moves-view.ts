@@ -108,6 +108,8 @@ export interface SteelRowsMoves {
    * fewest rows that are not, a heat gap between them: one change.
    */
   readonly splitLong: (to: SteelTablesTo) => void;
+  /** Every two tables of the design too near end to end for an end clamp on each moved apart: one change. */
+  readonly moveApart: () => void;
   /** A beam moved one line along, or taken away. */
   readonly beamBy: (by: 1 | -1) => void;
   readonly beamDrop: () => void;

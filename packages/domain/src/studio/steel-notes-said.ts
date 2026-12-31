@@ -149,6 +149,7 @@ function worse(a: SteelMakerSaid, b: SteelMakerSaid): SteelMakerSaid {
       return same(a).mm > a.mm ? b : a;
     case 'anchor_edge':
     case 'purlins_touch':
+    case 'ends_near':
       return same(a).mm < a.mm ? b : a;
     case 'purlin_off': {
       const other = same(a);

@@ -1,3 +1,4 @@
+import { endsApartOf } from './frame-ends';
 import { endsOf } from './panel-fill-beside';
 import { type Bands, STRETCH_LEAST_M, type StackAsk } from './panel-fill-stack';
 import { type LaidTable, LINE_STEP_M, type TableKind, tableOn } from './panel-fill-tables';
@@ -30,7 +31,8 @@ function takenOn(ask: StackAsk, tables: readonly LaidTable[], kind: number, fron
     const clearInFront = front + mine.deepM + ask.betweenM(mine, theirs) <= table.front + 1e-6;
     if (clearBehind || clearInFront) return [];
     const [from, to] = endsOf(ask, table);
-    return [[from - ask.rules.gapM, to + ask.rules.gapM]];
+    const apartM = endsApartOf(ask.rules.gapM);
+    return [[from - apartM, to + apartM]];
   });
 }
 

@@ -14,7 +14,7 @@ import { bandDeepOf, pitchOf, type SteelBand, sideWideOf, tierLowOf } from './st
 import { barCuts, joinSpots, joinsKept, withKnees } from './steel-maker-joins';
 import { barOver, type RunLine } from './steel-maker-leg-place';
 import type { RunBar } from './steel-maker-purlins';
-import { BAR_PAST_M, type FrameRun, placeOf } from './steel-maker-run';
+import { type FrameRun, placeOf } from './steel-maker-run';
 import type { SteelBarKind } from './steel-parts';
 
 /**
@@ -80,8 +80,9 @@ function purlinCleats(
 ) {
   const { purlin } = run.sizes;
   const { frame, hand } = run.ask;
+  const [before, after] = run.past.along;
   for (const line of lines) {
-    if (line.x < bar.x0 - BAR_PAST_M || line.x > bar.x1 + BAR_PAST_M) continue;
+    if (line.x < bar.x0 - before || line.x > bar.x1 + after) continue;
     const at = placeOn(run.table, line.x, bar.s - sizeB(purlin) / 2, -sizeH(purlin));
     const under = barOver(run, line.id);
     const given = boltFor(frame, hand, 'rafter_purlin', placeOf(line.id));
@@ -111,8 +112,9 @@ function purlins(
   const used: number[] = [];
   /** Each purlin's joins by hand that none of its bars takes. */
   const off = new Map<PartId, readonly number[]>();
+  const [before, after] = run.past.along;
   for (const bar of run.bars) {
-    const [from, to] = [bar.x0 - BAR_PAST_M, bar.x1 + BAR_PAST_M];
+    const [from, to] = [bar.x0 - before, bar.x1 + after];
     const forced = joinsOf(run, bar.id);
     const kept = joinsKept(from, to, forced, run.least);
     if (bar.id !== null)
@@ -148,8 +150,9 @@ function sidewaysRail(
   const { purlin } = run.sizes;
   const deep = bandDeepOf(band);
   const p = Math.floor((x - band.x) / pitchOf(band));
-  const low = placeOn(run.table, x, band.s - BAR_PAST_M, -sizeH(purlin) / 2);
-  const high = placeOn(run.table, x, band.s + deep + BAR_PAST_M, -sizeH(purlin) / 2);
+  const [under, over] = run.past.up;
+  const low = placeOn(run.table, x, band.s - under, -sizeH(purlin) / 2);
+  const high = placeOn(run.table, x, band.s + deep + over, -sizeH(purlin) / 2);
   pieces.bar('rail', purlin, low, high, run.table.n);
   const filled = (k: number) => k >= 0 && k < band.tiers && band.filled.has(k * band.across + p);
   if (run.ask.frame.hold === 'bolts') {
@@ -209,9 +212,9 @@ function sideways(
   const kneed = run.tall ? withKnees(xs, frame.rules.kneeM) : [];
   const spots = joinSpots(xs, [...rails, ...kneed]);
   const used: number[] = [];
+  const [before, after] = run.past.along;
   for (const bar of run.bars) {
-    const ends = [bar.x0 - BAR_PAST_M, bar.x1 + BAR_PAST_M] as const;
-    const cuts = barCuts(ends[0], ends[1], spots, run.barM, used, [], run.least);
+    const cuts = barCuts(bar.x0 - before, bar.x1 + after, spots, run.barM, used, [], run.least);
     const longBar = { s: bar.s, h: run.hRaf, kind: 'long', size: run.sizes.rafter } as const;
     barRun(pieces, run, longBar, cuts, notes);
   }

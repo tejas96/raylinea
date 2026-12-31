@@ -122,7 +122,9 @@ export interface PanelKind {
 }
 
 /** How a row is held: by blocks, bolts, a frame people walk under, weights, or flat on the roof. */
-export type PanelHold = Stored<'blocks' | 'bolted' | 'walk_under' | 'weights' | 'flat_on'>;
+export const PANEL_HOLDS = ['blocks', 'bolted', 'walk_under', 'weights', 'flat_on'] as const;
+export type KnownHold = (typeof PANEL_HOLDS)[number];
+export type PanelHold = Stored<KnownHold>;
 
 /** Some panels of the design, each by its row and its place there. */
 export type PanelPlaces = readonly { readonly row: string; readonly cell: number }[];
@@ -158,7 +160,7 @@ export interface PanelRow {
    * underside of the panels' frame, on a sloped one.
    */
   readonly low: SetMetres;
-  /** Between its panels: along, up, and at the top of a tent. */
+  /** Between its panels, along and up; at a tent's top, `ridgeGapOf`. */
   readonly gap: SetMetres;
   /** What holds it to the roof. One roof may hold rows of two kinds, so each row says its own. */
   readonly hold: PanelHold;

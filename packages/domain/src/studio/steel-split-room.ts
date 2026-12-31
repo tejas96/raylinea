@@ -3,21 +3,21 @@ import { type FaultInput, panelFaultsOf } from './panel-faults';
 import { SPLIT_BY, type SplitBy } from './steel-edit-split';
 
 /**
- * A row split in two takes more room than it had, and beside it may be the roof's edge, a thing or another
- * row. The split is tried with both halves giving way, then with one of them alone, and the first where
- * every panel still fits is taken; where none does, the one that leaves the fewest with no place, and how
- * many those are, so the question can say it.
+ * A row split in two, or tables moved apart, take more room than they had, and beside them may be the roof's
+ * edge, a thing or another row. The change is tried with both sides of the gap giving way, then with one of them
+ * alone, and the first where every panel still fits is taken; where none does, the one that leaves the fewest
+ * with no place, and how many those are, so the question can say it.
  */
 
 interface SplitRoomed {
   readonly document: StudioDocument;
-  /** Which half gave way. */
+  /** Which side of the gap gave way. */
   readonly by: SplitBy;
   /** How many more panels do not fit than before it, those of the rows beside it too. */
   readonly off: number;
 }
 
-/** `split`: the design with the row split, that half giving way; `null` past the rows a design holds. */
+/** `split`: the design with the gap made, that side of it giving way; `null` past the rows a design holds. */
 export function splitRoomed(
   before: StudioDocument,
   room: Omit<FaultInput, 'document'>,

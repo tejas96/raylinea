@@ -1,6 +1,8 @@
-import { placeOn, sizeB, sizeH } from './steel-maker';
+import { BAR_PAST_M } from './frame-ends';
+import { type AtEnds, placeOn, sizeB, sizeH } from './steel-maker';
 import { bandDeepOf } from './steel-maker-input';
 import { stationsOf } from './steel-maker-lines';
+import { pastOf } from './steel-maker-near';
 import {
   type ClampPlace,
   clampLines,
@@ -23,7 +25,6 @@ import {
   supportsAlong,
   supportsUp,
 } from './steel-maker-roof-supports';
-import { BAR_PAST_M } from './steel-maker-run';
 
 /**
  * Rails on a sloped roof's own feet: one layer along the row, or two — on tiles and
@@ -43,10 +44,22 @@ const SAME_M = 1e-6;
  */
 export type RailsLaid = 'along' | 'apart' | null;
 
+/** Where a rail along the row ends, past its first and its last panel. */
+const alongPast = ({ x0, x1, room }: RoofRun): AtEnds => {
+  const [before, after] = pastOf(room.along);
+  return [x0 - before, x1 + after];
+};
+
+/** Where a rail up the slope ends, past its low and its high panel edge. */
+const upPast = ({ band, room }: RoofRun): AtEnds => {
+  const [under, over] = pastOf(room.up);
+  return [band.s - under, band.s + bandDeepOf(band) + over];
+};
+
 /** Upright panels on one layer: a rail along each clamp line, on the roof's feet. */
 export function oneLayerAlong(run: RoofRun): RailsLaid {
   const h = -sizeH(run.rail) / 2;
-  const near = [run.x0 - BAR_PAST_M, run.x1 + BAR_PAST_M] as const;
+  const near = alongPast(run);
   const loads = [run.x0, run.x1] as const;
   const used: number[] = [];
   let laid: RailsLaid = null;
@@ -56,7 +69,7 @@ export function oneLayerAlong(run: RoofRun): RailsLaid {
     laid = 'along';
     noteWide(run, past);
     for (const x of at) support(run, onRoof(run.table, run.ask.lowM, x, s), run.table.a);
-    rail(run, 'roof_rail', (x) => placeOn(run.table, x, s, h), endsPast(near, at), at, used);
+    rail(run, 'roof_rail', (x) => placeOn(run.table, x, s, h), endsPast(run, near, at), at, used);
     clampsAlong(run, s);
   }
   return laid;
@@ -87,14 +100,14 @@ export function twoLayersOnPurlins(run: RoofRun): RailsLaid {
   const [hTop, hLow] = [-sizeH(run.rail) / 2, -sizeH(run.rail) * 1.5];
   const deep = bandDeepOf(band);
   const mid = band.s + deep / 2;
-  const across = [run.x0 - BAR_PAST_M, run.x1 + BAR_PAST_M] as const;
+  const across = alongPast(run);
   const stations = supportsOf(
     across,
     run.spacing,
     stripsOf(run, pathAlong(table, mid, hLow), across),
     null,
   ).at.map((x) => crested(run, x, mid));
-  const ups = [band.s - BAR_PAST_M, band.s + deep + BAR_PAST_M] as const;
+  const ups = upPast(run);
   const lines = clampLines(run);
   const carried = [Math.min(...lines), Math.max(...lines)] as const;
   const usedUp: number[] = [];
@@ -136,7 +149,7 @@ function onCrest(run: RoofRun, place: ClampPlace): number {
 export function oneLayerUp(run: RoofRun): RailsLaid {
   const { band, table } = run;
   const h = -sizeH(run.rail) / 2;
-  const ups = [band.s - BAR_PAST_M, band.s + bandDeepOf(band) + BAR_PAST_M] as const;
+  const ups = upPast(run);
   const loads = [band.s, band.s + bandDeepOf(band)] as const;
   const used: number[] = [];
   let laid: RailsLaid = null;
@@ -180,10 +193,10 @@ export function twoLayersAcross(run: RoofRun): RailsLaid {
     stood.push(s);
     noteWide(run, past);
     for (const x of at) support(run, onRoof(table, run.ask.lowM, x, s), table.a);
-    rail(run, 'under_rail', (x) => placeOn(table, x, s, hLow), endsPast(near, at), at, used);
+    rail(run, 'under_rail', (x) => placeOn(table, x, s, hLow), endsPast(run, near, at), at, used);
   }
   if (stood.length === 0) return null;
-  const upEnds = [band.s - BAR_PAST_M, band.s + deep + BAR_PAST_M] as const;
+  const upEnds = upPast(run);
   const usedUp: number[] = [];
   const cleat = run.pieces.sizeKey(run.rail);
   for (const x of ups) {

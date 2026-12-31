@@ -124,6 +124,9 @@ export const boltAt = (made: Pick<SteelMade, 'bolts'>, key: BoltKey | null) =>
 export const plateAt = (made: Pick<SteelMade, 'plates'>, key: PlateKey | null) =>
   key === null ? undefined : made.plates[key];
 
+/** Two figures of a stretch: at the end counted from, and at the other. */
+export type AtEnds = readonly [first: number, last: number];
+
 /** One table's lines and what a screen reads of it. */
 export interface SteelRowMade {
   /** The panel rows of this table, the one that leads first (a table of two ways holds two). */
@@ -145,6 +148,8 @@ export interface SteelRowMade {
   readonly stubbed: readonly (LineSlides | null)[];
   /** Distances between neighbouring lines of one run. */
   readonly spans: readonly number[];
+  /** How far its long bars pass its first and its last panel; `null` for a table with none. */
+  readonly past: AtEnds | null;
   readonly legs: number;
   /**
    * The row whose posts it stands on: a pergola's rows stand on the posts of the first of them (its id);

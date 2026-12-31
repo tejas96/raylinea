@@ -9,7 +9,13 @@ import {
 } from './panel-rows';
 import { rowsWithout } from './panel-rows-cut';
 import { rowsSettled, type Settling } from './panel-settle';
-import type { PanelFacts, PanelPlaces, PanelRow } from './panels';
+import {
+  type KnownHold,
+  PANEL_HOLDS,
+  type PanelFacts,
+  type PanelPlaces,
+  type PanelRow,
+} from './panels';
 
 /**
  * A layout offered, as plain values the page holds: every panel that fits, the order
@@ -21,9 +27,7 @@ import type { PanelFacts, PanelPlaces, PanelRow } from './panels';
 export const PANEL_LIES = ['house', 'east_west', 'sun', 'block'] as const;
 export type PanelLie = (typeof PANEL_LIES)[number];
 
-/** The holds this studio knows, as a design stores them. */
-export const PANEL_HOLDS = ['blocks', 'bolted', 'walk_under', 'weights', 'flat_on'] as const;
-export type KnownHold = (typeof PANEL_HOLDS)[number];
+export { type KnownHold, PANEL_HOLDS };
 /** Whether this studio knows a hold; a later release may have written another. */
 export const isKnownHold = (hold: string): hold is KnownHold =>
   (PANEL_HOLDS as readonly string[]).includes(hold);

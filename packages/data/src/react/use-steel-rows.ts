@@ -27,7 +27,7 @@ import { steelInHandOf } from './steel-in-hand';
 import { jointOf } from './steel-joint-bolts';
 import { feetOf } from './steel-joints-of';
 import { steelManyMoves } from './steel-many-moves';
-import { gapOffOf, steelPartExtraMoves } from './steel-part-extra-moves';
+import { apartOffOf, gapOffOf, steelPartExtraMoves } from './steel-part-extra-moves';
 import { steelPartPullOf } from './steel-part-pull';
 import { steelRailMoves } from './steel-rail-moves';
 import { steelRailsOf } from './steel-rails-of';
@@ -182,6 +182,7 @@ export function useSteelRows(input: {
     () => made?.rows.some((table) => table.notes.some((note) => note.kind === 'run_long')) === true,
     [made],
   );
+  const apartOff = useMemo(() => apartOffOf({ source, room }, foot), [source, room, foot]);
   const gapOff = useMemo(
     () => gapOffOf({ source, room, rules }, foot, { row, acts, cuts }),
     [source, room, rules, foot, row, acts, cuts],
@@ -211,6 +212,7 @@ export function useSteelRows(input: {
       pull,
       cuts,
       gapOff,
+      apartOff,
       open,
       slopeRoof,
       rod,
@@ -232,6 +234,7 @@ export function useSteelRows(input: {
       pull,
       cuts,
       gapOff,
+      apartOff,
       open,
       slopeRoof,
       rod,

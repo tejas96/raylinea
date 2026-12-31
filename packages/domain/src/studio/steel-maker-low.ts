@@ -305,5 +305,5 @@ export function lowSteel(pieces: SteelPieces, site: SteelMakerSite, ask: SteelRo
   // Its posts stand on the panels' joints: a hand's leg lines move none of them.
   const legs = 2 * joints.length;
   const ids = lines.map(() => null);
-  return { lines, ids, stubbed: [], spans, legs, handLines: false, notes };
+  return { ...NOTHING, lines, ids, spans, legs, notes };
 }
