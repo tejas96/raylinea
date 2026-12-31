@@ -115,7 +115,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   };
   return (
     <>
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <SegmentedControl
           fill
           label={form.who}

@@ -6,6 +6,7 @@ export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type * from './design-proposal-view';
+export type * from './drawings-view';
 export type * from './energy-papers-view';
 export type * from './energy-view';
 export type {

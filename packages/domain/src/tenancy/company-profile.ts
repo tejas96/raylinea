@@ -183,12 +183,36 @@ export interface CompanyLetterhead {
 const ACCOUNT_ENDING_LENGTH = 4;
 const NOT_LETTER_OR_DIGIT = /[^\p{L}\p{N}]/gu;
 
+/** What stands where a company has no logo: the first letters of its name, two at most, and a bullet for no name. */
+export function companyLetters(name: string): string {
+  const letters = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.slice(0, 1))
+    .join('')
+    .toUpperCase();
+  return letters === '' ? '•' : letters;
+}
+
+/** A company's address as its papers print it: the street lines, then the city with its postal code. */
+export function companyAddress(
+  company: Readonly<Record<'address' | 'city' | 'postalCode', string | null>>,
+  between: string,
+): string {
+  const place = [company.city, company.postalCode].filter(isHeld).join(' ');
+  return [company.address, place].filter((part) => part !== null && part !== '').join(between);
+}
+
 export function companyLetterhead(facts: CompanyProfileFacts, tax: TaxPack): CompanyLetterhead {
-  const cityAndPostalCode = [typed(facts.city), typed(facts.postalCode)].filter(isHeld).join(' ');
+  const { address, city, postalCode } = facts;
   const bank = bankDetailsHeld(facts.bank);
   return {
     companyName: facts.companyName.trim(),
-    addressLine: [typed(facts.address), typed(cityAndPostalCode)].filter(isHeld).join(', '),
+    addressLine: companyAddress(
+      { address: typed(address), city: typed(city), postalCode: typed(postalCode) },
+      ', ',
+    ),
     registration: registrationTyped(facts, tax),
     bank:
       bank === null

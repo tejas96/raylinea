@@ -28,7 +28,7 @@ const NEARER_M = 0.05;
 const RAYS = [0, -0.98, 0.98, -0.5, 0.5] as const;
 
 /** How far a ray goes until it meets a line; `null` where it does not. */
-function rayMeets(from: GroundPoint, way: GroundPoint, [a, b]: HandSegment): number | null {
+export function rayMeets(from: GroundPoint, way: GroundPoint, [a, b]: HandSegment): number | null {
   const [e, n] = [b.east - a.east, b.north - a.north];
   const cross = way.east * n - way.north * e;
   if (Math.abs(cross) < SLACK_M) return null;

@@ -91,7 +91,7 @@ export const rowsInLine = (
     .sort((a, b) => a.front - b.front);
 
 /** Rows this much nearer than a way is wide keep it still: they are saved to the centimetre. */
-const NEARER_M = 0.02;
+export const WAY_SLACK_M = 0.02;
 
 /**
  * Whether the rows that stand as they were laid keep a way this wide from one to the next, on the flat roofs:
@@ -113,8 +113,8 @@ export function rowsKeepWay(document: StudioDocument, facts: RoofFacts, wayM: nu
     return lined.every((ahead, i) =>
       lined.slice(i + 1).every((behind) => {
         const gapM = behind.front - ahead.front - ahead.deepM;
-        const touches = gapM <= ahead.row.gap.metres + NEARER_M;
-        return touches || gapM >= wayM - NEARER_M || !passes(ahead, behind);
+        const touches = gapM <= ahead.row.gap.metres + WAY_SLACK_M;
+        return touches || gapM >= wayM - WAY_SLACK_M || !passes(ahead, behind);
       }),
     );
   });

@@ -132,6 +132,7 @@ export const queryKeys = {
   /** A company's settings as stored; a write's answer replaces what is held. */
   settings: {
     businessProfile: (tenantId: string) => ['settings', tenantId, 'business-profile'] as const,
+    onPaper: (tenantId: string) => ['settings', tenantId, 'on-paper'] as const,
     taxRegistrations: (tenantId: string) => ['settings', tenantId, 'tax-registrations'] as const,
     branding: (tenantId: string) => ['settings', tenantId, 'branding'] as const,
     /**

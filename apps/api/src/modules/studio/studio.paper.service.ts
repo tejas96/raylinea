@@ -1,7 +1,12 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { PaperHead } from '@raylinea/contracts';
-import { localDate, type MarketPack, roofFactsOf } from '@raylinea/domain';
-import { companyAddress } from '../../common/company-address';
+import {
+  companyAddress,
+  localDate,
+  type MarketPack,
+  roofFactsOf,
+  siteLineOf,
+} from '@raylinea/domain';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
@@ -18,12 +23,6 @@ import { StudioWeatherService } from './studio.weather.service';
 
 export const savedSince = () =>
   new ConflictException('The design was saved after this paper was counted.');
-
-/** The site as a person finds it: its name, then its address, or its area where no one typed an address. */
-function siteSaid({ name, address, area }: DesignFacts['site']): string | null {
-  const place = address ?? (area && [area.area, area.district].filter(Boolean).join(', '));
-  return [name, place].filter(Boolean).join(', ') || null;
-}
 
 /** What the papers of a design have in common: who reaches one, whose it is, and which version it is of. */
 @Injectable()
@@ -66,7 +65,7 @@ export class StudioPaperService {
         logoFileId: profile.logoFileId,
       },
       project: customerName,
-      site: siteSaid(site),
+      site: siteLineOf(site),
       design: design.ordinal,
     };
   }

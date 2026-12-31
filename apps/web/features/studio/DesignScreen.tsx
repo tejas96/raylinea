@@ -113,6 +113,8 @@ import './studio-result.css';
 import './studio-energy.css';
 import './studio-energy-losses.css';
 import './studio-bom.css';
+import './studio-result-side.css';
+import './studio-drawings.css';
 import './studio-approval.css';
 import './studio-approval-signs.css';
 import './studio-bom-list.css';

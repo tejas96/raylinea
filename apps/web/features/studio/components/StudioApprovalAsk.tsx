@@ -19,7 +19,7 @@ export function ApprovalAsk({ facts, children }: { facts: KnownFacts; children?:
   const to = signers.find(({ userId }) => userId === picked) ?? signers[0];
   return (
     <>
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <ApprovalNote glyph="document" tone="info">
           <b>{own.proposal}</b> {own.before}
         </ApprovalNote>

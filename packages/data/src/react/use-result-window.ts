@@ -3,10 +3,14 @@ import type { DesignSignKind, StepInHand } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { SignPage } from './approval-view';
 
-/** What stands open over the result: the BOM, the energy of a year, or the signs at one of their pages. */
+/**
+ * What stands open over the result: the BOM, the energy of a year, the drawings, with the one of them that is
+ * open by its place in the set, from 0, or the signs at one of their pages.
+ */
 export type ResultWindowAt =
   | { readonly tab: 'bom' }
   | { readonly tab: 'energy' }
+  | { readonly tab: 'drawings'; readonly sheet: number | null }
   | { readonly tab: 'approval'; readonly kind: DesignSignKind; readonly page: SignPage };
 
 export interface ResultWindow {

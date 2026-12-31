@@ -10,7 +10,7 @@ src/app.ts · main.ts   createApp() is the ONE boot path; main.ts listens
 src/config/env.ts      the app's typed env
 src/common/            plumbing 2+ modules need: auth/ (guard, route-access and route-billing maps,
                        cookies, session, the print page's grant), db/ (the pools), temporal/, filters/, errors/, request-id.ts, logging.ts,
-                       creation-key.ts, client-version.ts, company-address.ts, file-names.ts
+                       creation-key.ts, client-version.ts, file-names.ts
                        (what a saved file is called)
 src/modules/<m>/       <m>.module|public|controller|service|repository.ts · internal/
 src/scripts/<verb>-<noun>.ts   boots the app context, calls the service of each thing it does, holds no logic, exits

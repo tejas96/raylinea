@@ -1,0 +1,162 @@
+/* The drawings of a design beside the house, and one of them over the whole screen (`studio-paper.css` has its
+   ground). */
+.hg-drawing-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hg-drawing-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-2);
+  inline-size: 100%;
+  font-size: var(--fs-body-sm);
+  line-height: 1.4;
+  text-align: start;
+  color: var(--text-primary);
+}
+
+.hg-drawing-tile b {
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.hg-drawing-small {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  box-shadow:
+    0 0 0 var(--hg-studio-line) var(--line-soft),
+    var(--e2);
+  /* A tile out of sight is not laid out: a large design has many sheets of many lines. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--sp-24) * 1.5);
+}
+
+.hg-drawing-wait {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hg-drawing-wait:empty {
+  position: absolute;
+}
+
+/* ── one sheet over the whole screen ──────────────────────────────────────────────────────── */
+
+.hg-drawing-room {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 0;
+  overflow: hidden;
+  /* The hand is the sheet's own: it neither scrolls nor zooms the page. */
+  touch-action: none;
+  user-select: none;
+  container-type: size;
+  outline: none;
+}
+
+.hg-drawing-view[data-tabbed="true"] .hg-drawing-room:focus-visible {
+  outline: var(--sp-0-5) solid var(--scene-mark);
+  outline-offset: calc(-1 * var(--sp-1));
+}
+
+/* As large as the whole of it fits. */
+.hg-drawing-near {
+  --hg-drawing-edge: var(--sp-6);
+
+  inline-size: min(100cqi - var(--hg-drawing-edge), (100cqb - var(--hg-drawing-edge)) * 420 / 297);
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+
+.hg-drawing-hint {
+  position: absolute;
+  inset-block-start: calc(50% + min(50cqb, 50cqi * 297 / 420) + var(--sp-2));
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--scene-mark);
+  pointer-events: none;
+}
+
+.hg-drawing-room > .hg-studio-zoom-pill {
+  position: absolute;
+  inset-block-end: var(--sp-3);
+  inset-inline-end: max(var(--sp-4), env(safe-area-inset-right));
+}
+
+.hg-drawing-acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4)
+    max(var(--sp-4), env(safe-area-inset-bottom), var(--hg-phone-inset-bottom, 0px));
+}
+
+.hg-drawing-acts > p {
+  min-inline-size: 8ch;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--scene-mark);
+}
+
+.hg-studio .hg-drawing-acts .hg-button {
+  --hg-studio-act: var(--touch-min);
+
+  block-size: var(--touch-min);
+}
+
+/* A mouse has the wheel. */
+@media (pointer: fine) {
+  .hg-drawing-hint {
+    display: none;
+  }
+}
+
+/* A phone on its side: the sheet takes the whole height, and its buttons stand beside it. */
+@media (width < 968px) and (aspect-ratio >= 16 / 9) {
+  .hg-drawing-hint {
+    display: none;
+  }
+
+  .hg-drawing-acts {
+    display: contents;
+  }
+
+  .hg-drawing-acts > * {
+    position: absolute;
+  }
+
+  .hg-drawing-acts > p {
+    inset-block-start: var(--sp-5);
+    inset-inline-start: max(var(--sp-4), env(safe-area-inset-left));
+  }
+
+  .hg-studio .hg-drawing-acts > .hg-button {
+    inset-block-start: var(--sp-3);
+    inset-inline-end: max(var(--sp-4), env(safe-area-inset-right));
+  }
+
+  .hg-drawing-acts > .hg-icon-button {
+    inset-block-start: calc(50% - var(--sp-6));
+  }
+
+  .hg-drawing-acts > .hg-icon-button:first-child {
+    inset-inline-start: max(var(--sp-4), env(safe-area-inset-left));
+  }
+
+  .hg-drawing-acts > p + .hg-icon-button {
+    inset-inline-end: max(var(--sp-4), env(safe-area-inset-right));
+  }
+}

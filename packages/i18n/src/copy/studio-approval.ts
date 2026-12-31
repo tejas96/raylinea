@@ -20,7 +20,7 @@ type ByKind = Readonly<Record<DesignSignKind, MessageRef>>;
  */
 const PLAIN = {
   tab: /*i18n*/ { id: 'Approval' },
-  tabs: /*i18n*/ { id: 'BOM or approval' },
+  tabs: /*i18n*/ { id: 'BOM, drawings or approval' },
   whichSign: /*i18n*/ { id: 'Which sign' },
   signed: /*i18n*/ { id: 'Signed' },
   notSigned: /*i18n*/ { id: 'Not signed' },

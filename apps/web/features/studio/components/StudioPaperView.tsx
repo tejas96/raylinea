@@ -6,10 +6,10 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
+import { StudioFullView } from './StudioFullView';
 import { Working } from './StudioSteelTile';
 
 /** The sheets as wide as their room, never wider than they are. */
@@ -69,30 +69,8 @@ export function StudioPaperView({
   /** What stands under the sheets: `said` first, then the acts that follow *Close*. */
   children: { readonly said: ReactNode; readonly acts: ReactNode };
 }) {
-  const page = useRef<HTMLDialogElement>(null);
-  const [tabbed, setTabbed] = useState(false);
-  useLayoutEffect(() => {
-    const at = page.current;
-    at?.showModal();
-    // Closed before it goes: the focus goes back to where it came from only then.
-    return () => at?.close();
-  }, []);
   return (
-    <dialog
-      ref={page}
-      className="hg-paper-view"
-      aria-label={title}
-      onClose={() => {
-        // One that was closed and opened again in the same turn is not closed.
-        if (page.current?.open !== true) onClose();
-      }}
-      // The studio under it hears no key: an Undo there would change the design that this paper is of.
-      onKeyDown={(event) => {
-        event.stopPropagation();
-        if (event.key === 'Tab') setTabbed(true);
-      }}
-      data-tabbed={tabbed}
-    >
+    <StudioFullView {...{ title, onClose }}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: with a keyboard alone the sheets scroll from here */}
       <section className="hg-paper-scroll" aria-label={title} tabIndex={0}>
         <FittedSheets key={paperId} sheetsOf={sheetsOf} />
@@ -104,6 +82,6 @@ export function StudioPaperView({
         </Button>
         {children.acts}
       </div>
-    </dialog>
+    </StudioFullView>
   );
 }

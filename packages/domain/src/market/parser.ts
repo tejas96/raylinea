@@ -114,6 +114,9 @@ function issuesOf(issue: z.ZodIssue): PackIssue[] {
  */
 function droppedKeys(stored: unknown, kept: unknown, path: readonly string[]): PackIssue[] {
   if (Array.isArray(stored) && Array.isArray(kept)) {
+    // A list without the entries this code does not know: what is left stands at other places in it.
+    const lost = stored.length - kept.length;
+    if (lost > 0) return [issueAt(path, `${lost} of its entries not known to this code — dropped`)];
     return stored.flatMap((item, index) =>
       droppedKeys(item, kept[index], [...path, String(index)]),
     );

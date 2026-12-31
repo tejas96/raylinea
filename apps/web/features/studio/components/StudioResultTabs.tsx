@@ -1,33 +1,53 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import type { ResultScreen } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import { SegmentedControl } from '@raylinea/ui';
+import { IconButton, SegmentedControl, ShellGlyph } from '@raylinea/ui';
 
-/** The tabs between the BOM and the two signs; the energy of a year stands alone. */
-export function StudioResultTabs({
-  at,
-  words,
-  result: { moves, approval },
-}: {
-  at: 'bom' | 'approval';
-  words: StudioCanvasWords;
-  result: {
-    readonly moves: Pick<ResultScreen['moves'], 'openBom'>;
-    readonly approval: { readonly moves: Pick<ResultScreen['approval']['moves'], 'open'> };
-  };
-}) {
+type Tab = 'bom' | 'drawings' | 'approval';
+
+interface Facts {
+  readonly at: Tab;
+  readonly words: StudioCanvasWords;
+  readonly result: Pick<ResultScreen, 'moves' | 'drawings' | 'approval'>;
+}
+
+/** The tabs between the BOM, the drawings and the two signs; the energy of a year stands alone. */
+export function StudioResultTabs({ at, words, result: { moves, drawings, approval } }: Facts) {
+  const tabs: readonly { readonly value: Tab; readonly label: TranslatedText; open: () => void }[] =
+    [
+      { value: 'bom', label: words.bom.title, open: moves.openBom },
+      { value: 'drawings', label: words.drawings.tab, open: drawings.moves.open },
+      { value: 'approval', label: words.approval.tab, open: approval.moves.open },
+    ];
   return (
     <span className="hg-result-tabs">
       <SegmentedControl
         fill
         ariaLabel={words.approval.tabs}
         value={at}
-        options={[
-          { value: 'bom', label: words.bom.title },
-          { value: 'approval', label: words.approval.tab },
-        ]}
-        onChange={(to) => (to === 'bom' ? moves.openBom() : approval.moves.open())}
+        options={tabs.map(({ value, label }) => ({ value, label }))}
+        onChange={(to) => tabs.find(({ value }) => value === to)?.open()}
       />
     </span>
+  );
+}
+
+/** The head of a window beside the house: the tabs in place of its name, which is only spoken; and ×. */
+export function ResultTabsHead({ title, ...facts }: Facts & { title: string }) {
+  return (
+    <div className="hg-panels-head hg-side-head">
+      <h2 tabIndex={-1} className="hg-spoken-only">
+        {title}
+      </h2>
+      <StudioResultTabs {...facts} />
+      <IconButton
+        label={facts.words.closeCard}
+        variant="ghost"
+        onClick={facts.result.moves.closeBom}
+      >
+        <ShellGlyph name="close" size="md" />
+      </IconButton>
+    </div>
   );
 }

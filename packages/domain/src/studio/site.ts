@@ -18,6 +18,16 @@ export interface StudioSite {
   readonly sanctionedLoadKw: number | null;
 }
 
+/** The site as a paper names it: its name, then its address, or its area where no one typed an address. */
+export function siteLineOf({
+  name,
+  address,
+  area,
+}: Pick<StudioSite, 'name' | 'address' | 'area'>): string | null {
+  const place = address ?? (area && [area.area, area.district].filter(Boolean).join(', '));
+  return [name, place].filter(Boolean).join(', ') || null;
+}
+
 /**
  * The site and the design's mount exactly as a read gave them — a phase or a mount this build does
  * not know included. A save carries the one its form opened from, and the server refuses it when the

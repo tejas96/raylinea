@@ -109,6 +109,7 @@ export {
   formatVolume,
   formatWithUnit,
   LENGTH_STEP,
+  METRES_PER_FOOT,
   MM_PER_M,
   metresOfFeetAndInches,
   PROCUREMENT_SYSTEM,

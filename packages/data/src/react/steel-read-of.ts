@@ -1,6 +1,7 @@
 import {
   byEngineerStanding,
   type FormatPack,
+  type LegsMade,
   type StudioDocument,
   tableByEngineer,
 } from '@raylinea/domain';
@@ -32,6 +33,18 @@ export const tablesByEngineer = (
   marked: ReadonlySet<string>,
 ): readonly number[] =>
   made.rows.flatMap((table, at) => (tableByEngineer(table, marked) ? [at] : []));
+
+/** The legs of the steel as it is made: a table that an engineer draws, or one with no steel, has none yet. */
+export function legsMadeOf(
+  { steel, panels }: StudioDocument,
+  { answer: { made }, byEngineer, bareRows }: SteelCounted['steel'],
+): LegsMade {
+  const left = tablesByEngineer({ made }, byEngineerStanding(steel?.byEngineer, panels));
+  return {
+    legs: made.rows.reduce((sum, row, at) => sum + (left.includes(at) ? 0 : row.legs), 0),
+    tablesLeft: byEngineer + bareRows,
+  };
+}
 
 /** The steel as the BOM counts it. */
 export interface SteelCounted extends Pick<BomAsk, 'walks' | 'screw'> {

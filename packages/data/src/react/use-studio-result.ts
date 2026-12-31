@@ -1,15 +1,13 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
 import {
-  type CountedStep,
   can,
   type FormatPack,
   holdsOutright,
   type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
-import { bomOf } from '@raylinea/domain/studio-kernel';
-import { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { WiringSaid } from './approval-lines';
 import { designCountOf } from './design-count-of';
 import { designSizeOf, yearComingOf } from './design-size-of';
@@ -22,12 +20,14 @@ import { legOffersOf } from './steel-leg-sheets-of';
 import { worstSaving } from './studio-save-queue';
 import { useApproval } from './use-approval';
 import { useBomChanges } from './use-bom-changes';
+import { useBomCounted } from './use-bom-counted';
 import { useBomItems } from './use-bom-items';
 import { useBomMoney } from './use-bom-money';
 import { useBomPapers } from './use-bom-papers';
 import { type CustomerShown, customerLookOf } from './use-customer-look';
 import { useDesignProposal } from './use-design-proposal';
 import type { DesignYearRead } from './use-design-year';
+import { useDrawings } from './use-drawings';
 import type { useEnergyHand } from './use-energy-hand';
 import { useEnergyPaper } from './use-energy-paper';
 import { useEnergyWindow } from './use-energy-window';
@@ -36,42 +36,6 @@ import type { PanelSuns } from './use-panel-suns';
 import type { ResultWindow } from './use-result-window';
 import { useSession } from './use-session';
 import { siteSeenOf } from './use-site-form';
-
-/**
- * The steps done far enough that a line the BOM no longer has is gone. A wiring with no string yet is not,
- * though its boxes are counted: its cables wait for their strings.
- */
-function stepsDone({ structure, wiring }: ResultReads): ReadonlySet<CountedStep> {
-  const strung = wiring.kind === 'made' && wiring.value.wired.wiring.strings.length > 0;
-  return new Set([
-    ...(structure.kind === 'made' ? (['structure'] as const) : []),
-    ...(strung ? (['wiring'] as const) : []),
-  ]);
-}
-
-/** The BOM of the design as it stands, counted behind the window that opens. */
-function useBomCounted(open: boolean, document: StudioDocument | null, reads: ResultReads) {
-  // The window stands first; the count comes a moment after it.
-  const counts = useDeferredValue(open);
-  const { structure: steel, wiring } = reads;
-  const count = useCallback(() => {
-    const waits = steel.kind === 'making' || wiring.kind === 'making';
-    if (document === null || waits) return null;
-    const made = steel.kind === 'made' ? steel.value : null;
-    return bomOf({
-      document,
-      steel: made?.steel ?? null,
-      walks: made?.walks ?? [],
-      screw: made?.screw ?? null,
-      wired: wiring.kind === 'made' ? wiring.value.wired : null,
-    });
-  }, [document, steel, wiring]);
-  const bom = useMemo(() => (counts ? count() : null), [counts, count]);
-  const coming =
-    (steel.kind === 'made' && steel.coming) || (wiring.kind === 'made' && wiring.coming);
-  const done = useMemo(() => stepsDone({ structure: steel, wiring }), [steel, wiring]);
-  return { bom, count, coming, done, wired: wiring.kind === 'made' ? wiring.value.wired : null };
-}
 
 type Approval = Parameters<typeof useApproval>[0];
 
@@ -88,14 +52,14 @@ const windowOver = (
   },
 });
 
-/** The BOM and the energy of a year stand over the whole house; the signs beside it. */
+/** The BOM and the energy of a year stand over the whole house; the signs and the drawings beside it. */
 const coversHouse = (at: ResultWindow['at']) => at?.tab === 'bom' || at?.tab === 'energy';
 
 const leadOf = (opened: DesignDetail | null) => opened?.subject.leadId ?? null;
 
 /**
  * The Result step as the studio holds it: the size of the design, the BOM counted from what the steps
- * before worked out, what a person changes of it, the two signs, and what the customer sees.
+ * before worked out, what a person changes of it, the drawings, the two signs, and what the customer sees.
  */
 export function useStudioResult(
   input: ResultReads &
@@ -152,7 +116,7 @@ export function useStudioResult(
     coming,
     count: countBom,
     ...counts
-  } = useBomCounted(over !== null && over.tab !== 'energy', document, { structure, wiring });
+  } = useBomCounted(open || over?.tab === 'approval', document, { structure, wiring });
   const counted = { ...counts, bom: open ? counts.bom : null };
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
   // Who may see what things cost: without it no price is asked for, and none is shown.
@@ -246,6 +210,9 @@ export function useStudioResult(
       bom.moves.startPrint();
     },
   });
+  const drawings = useDrawings({
+    ...{ ...input, window, size, notes, approval: approval.screen },
+  });
   const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
@@ -263,9 +230,9 @@ export function useStudioResult(
     ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
     house: input.customer.house,
   });
-  const footOpen = [stands, list, energy, approval.screen.shown, proposal.asks].some(
-    (part) => part !== null,
-  );
+  const footOpen = [
+    ...[stands, list, energy, drawings.screen.shown, approval.screen.shown, proposal.asks],
+  ].some((part) => part !== null);
   const saving = worstSaving([rates.saving, own.saving, year.saving]);
   const moves = useStableMoves<ResultScreen['moves']>({
     ...{ openBom, closeBom: closeWindow, letGo: rates.letGo },
@@ -285,13 +252,14 @@ export function useStudioResult(
     back: () => {
       if (stands !== null) customer.close();
       else if (proposal.asks !== null) proposal.moves.close();
-      else if (![approval, paper, bom, report, year].some((part) => part.back())) closeWindow();
+      else if (![approval, drawings, paper, bom, report, year].some((part) => part.back()))
+        closeWindow();
       return footOpen;
     },
   });
   return useSameFields<ResultScreen>({
     ...{ here, size, yearOpens: year.opens, noMeter: noMeterOf(wiring), note: firstNote },
-    ...{ list, energy, energyPaper: report.screen },
+    ...{ list, energy, energyPaper: report.screen, drawings: drawings.screen },
     covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
     proposal,

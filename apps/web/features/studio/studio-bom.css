@@ -148,6 +148,16 @@
     order: 2;
   }
 
+  /* The tabs need the whole line with ×: Undo and Redo go under them, at the end of the count's line. */
+  .hg-result-tabs ~ .hg-bom-tools {
+    display: contents;
+  }
+
+  .hg-result-tabs ~ .hg-bom-tools > .hg-foot-undo {
+    order: 3;
+    margin-inline-start: auto;
+  }
+
   .hg-bom-body > .hg-result-note {
     padding: var(--sp-3);
   }

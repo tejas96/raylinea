@@ -10,6 +10,7 @@ import {
 } from '../market/stored-values';
 import { FORECAST_STAGES } from '../proposals/forecast-stage';
 import { CHECKLIST_ROW_MAKERS } from './checklist';
+import { DRAWING_FACTS_SCHEMA } from './drawing-facts';
 import { ENERGY_FACTS_SCHEMA } from './energy-facts-schema';
 import { isCalendarDate } from './holidays';
 import { type FormatPack, MEASUREMENT_SYSTEMS } from './pack';
@@ -193,4 +194,6 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
   wiring: WIRING_FACTS_SCHEMA.default({}),
   /** A pack stored before the energy facts reads the code's own values, each fact by itself. */
   energy: ENERGY_FACTS_SCHEMA.default({}),
+  /** A pack stored before the drawings names no standard: another market's would be wrong there. */
+  drawings: DRAWING_FACTS_SCHEMA.default({}),
 });

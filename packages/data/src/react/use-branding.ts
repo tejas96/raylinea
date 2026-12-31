@@ -167,6 +167,8 @@ export function useBranding(): BrandingPage {
           ? held
           : { ...held, logoFileId: answer.logoFileId },
       );
+      // The papers and the drawings have the logo in their head.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.settings.onPaper(tenantId) });
       return { logoRefused: false } as const;
     },
     {

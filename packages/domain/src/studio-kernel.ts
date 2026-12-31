@@ -23,7 +23,8 @@
  *
  * And the count of the BOM (`bomOf`), which reads what those makers worked out, with what a person changes of it
  * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`):
- * the shapes of all are on the index. And what a proposal takes of the design (`proposedOf`), with its shapes.
+ * the shapes of all are on the index. And what a proposal takes of the design (`proposedOf`), with its shapes. And
+ * the drawings (`drawingsOf`), whose marks and words are on the index too.
  *
  * Belongs here: the studio's pure maths that the index may not carry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.
@@ -39,6 +40,7 @@ export {
   proposedOf,
 } from './proposals/design-proposed';
 export * from './studio/bom-index';
+export * from './studio/drawing-kernel';
 export * from './studio/objects-kernel';
 export * from './studio/panels-kernel';
 export { roadSees, roofEdgePoints, streetLevelAt } from './studio/road-sight';
@@ -320,10 +322,6 @@ export {
   yearSunSamples,
 } from './studio/site-sunlight';
 export { type UtmPoint, type UtmZone, utmOf, utmZoneOfEpsg } from './studio/site-utm';
-// A long bar's join taken out by hand (`M15`): where it goes, by the maker's own join places.
-export { type JoinDrop, joinDropOf } from './studio/steel-cuts-hand';
 export * from './studio/steel-kernel';
 export * from './studio/steel-maker-kernel';
-export { walkOffersOf, walksReachOf } from './studio/steel-walks-offers';
-export { walkFloorsOf } from './studio/steel-walks-reach';
 export * from './studio/wiring-kernel';

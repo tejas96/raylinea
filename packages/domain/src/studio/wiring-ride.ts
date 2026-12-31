@@ -66,9 +66,18 @@ export function wiringAtPlaces(
   const { wiring } = document;
   if (wiring === undefined) return {};
   if (place === placesShownOf(document)) return { wiring };
+  return { wiring: wiringPlaced(wiring, movesOnto(document, place, by, guess())) };
+}
+
+/** How each of the wiring's things goes to its place on `place`; `elsewhere`: where the roofs say its ground is. */
+export function movesOnto(
+  document: StudioDocument,
+  place: PicturePlace,
+  by: ReadonlyMap<string, GroundPoint>,
+  elsewhere: GroundPoint,
+) {
   const opened = document.shiftBy?.[place] !== undefined;
-  const elsewhere = guess();
-  const moves = {
+  return {
     roof: (id: string) => {
       const shift = by.get(id);
       return shift && { place: (at: GroundPoint) => plus(at, shift), turnDeg: 0 };
@@ -78,7 +87,6 @@ export function wiringAtPlaces(
       shiftBy,
     }),
   };
-  return { wiring: wiringPlaced(wiring, moves) };
 }
 
 /** A switch of the picture on screen, as the wiring's things on the ground follow it. */

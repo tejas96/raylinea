@@ -1,0 +1,44 @@
+/* A drawing of a design: paper, so it is light in every scheme (`[data-paper]`). Each ink of a sheet is one token. */
+.hg-drawing {
+  /* biome-ignore lint/plugin/raw-white-css: it is a sheet of paper */
+  --hg-drawing-paper: var(--surface);
+  --hg-drawing-ink: var(--text-primary);
+  --hg-drawing-soft: var(--text-secondary);
+  --hg-drawing-thin: var(--line-strong);
+  --hg-drawing-size: var(--danger-text);
+  --hg-drawing-panel: var(--scene-panel-top);
+  --hg-drawing-glass: var(--info-bg);
+  --hg-drawing-floor: var(--canvas);
+  --hg-drawing-thing: var(--neutral-bg);
+  --hg-drawing-tight: color-mix(in srgb, var(--sun) 60%, var(--hg-drawing-paper));
+  --hg-drawing-head: var(--fill);
+  --hg-drawing-guard: var(--success);
+  --hg-drawing-warn: var(--danger-text);
+
+  /* A3, lying: its room stands before it is drawn. */
+  aspect-ratio: 420 / 297;
+  overflow: hidden;
+  background: var(--hg-drawing-paper);
+}
+
+.hg-drawing > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  font-family: var(--font-sans);
+  /* Every letter is as wide as the sheet's maker took it to be (`drawing-letters.ts`): whatever the page round it
+     says of its letters and digits, and at every size. */
+  font-weight: var(--fw-regular);
+  font-variant-numeric: normal;
+  font-optical-sizing: none;
+  letter-spacing: normal;
+  text-rendering: geometricprecision;
+}
+
+.hg-drawing text[data-bold="true"] {
+  font-weight: var(--fw-semibold);
+}
+
+.hg-drawing text[data-serif="true"] {
+  font-family: var(--font-display);
+}

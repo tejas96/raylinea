@@ -7,6 +7,7 @@ import { useSteelFootFocus } from '../hooks/use-steel-foot-focus';
 import { StudioApproval } from './StudioApproval';
 import { StudioBomWindow } from './StudioBomWindow';
 import { StudioCustomerCard } from './StudioCustomerCard';
+import { StudioDrawings } from './StudioDrawings';
 import { StudioEnergyWindow } from './StudioEnergyWindow';
 import { footUndoOf } from './StudioFootUndo';
 import { StudioPanelsNotice } from './StudioPanelsNotice';
@@ -46,7 +47,7 @@ function CustomerAsks({
 }
 
 /**
- * What stands open at the foot of the Result step: the BOM, the energy of a year, the two signs, what a
+ * What stands open at the foot of the Result step: the BOM, the energy of a year, the drawings, the two signs, what a
  * proposal takes, or what the customer sees, which the Structure step opens too.
  */
 export function StudioResultFoot({
@@ -64,11 +65,12 @@ export function StudioResultFoot({
   footRef: Ref<HTMLElement> | null;
 }) {
   const { result } = studio;
-  const { list, energy, bomActs: acts, customer, approval, proposal } = result;
+  const { list, energy, bomActs: acts, customer, drawings, approval, proposal } = result;
   // The part that opens takes the keyboard's focus, and gives it back to its opener. The BOM and the
   // energy cover the house: they are not measured, so the camera makes no room for them.
   const { asks } = proposal;
-  const measured = customer.stands !== null || asks !== null || approval.shown !== null;
+  const beside = [customer.stands, asks, drawings.shown, approval.shown];
+  const measured = beside.some((part) => part !== null);
   const footRef = useSteelFootFocus(measured ? given : null);
   if (customer.stands === 'asks') return <CustomerAsks {...{ customer, words, footRef }} />;
   if (customer.stands === 'open') return <StudioCustomerCard {...{ result, words, footRef }} />;
@@ -77,6 +79,9 @@ export function StudioResultFoot({
   const { units } = studio;
   if (shown !== null) {
     return <StudioApproval {...{ result, shown, words, units, phone, footRef }} />;
+  }
+  if (drawings.shown !== null) {
+    return <StudioDrawings {...{ result, shown: drawings.shown, words, units, footRef }} />;
   }
   const tools = footUndoOf(studio, words, studio.editing.kind === 'editor');
   if (energy !== null) {

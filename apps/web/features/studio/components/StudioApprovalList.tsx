@@ -116,7 +116,7 @@ export function ApprovalList({ facts }: { facts: KnownFacts }) {
   const sign = known.signs[kind];
   return (
     <>
-      <div className="hg-approval-body">
+      <div className="hg-side-body">
         <WrittenNote
           of={sign.state === 'returned' ? sign.line : askedMe ? ask : null}
           facts={facts}
