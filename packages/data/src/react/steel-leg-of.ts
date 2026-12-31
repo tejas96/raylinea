@@ -20,6 +20,7 @@ import {
   minus3,
   plus3,
   pointOf,
+  rafterUpOf,
   type SteelMade,
   type SteelRowMade,
   times3,
@@ -116,8 +117,9 @@ function sideUpOf(
     if (back !== undefined) return unit3(minus3(back.top, front.top));
   }
   for (let i = row.bars[0]; i < row.bars[1]; i++) {
-    if (made.bars.kind[i] === RAFTER && made.bars.tentSide[i] === side)
-      return unit3(minus3(pointOf(made.bars.to, i), pointOf(made.bars.from, i)));
+    if (made.bars.kind[i] !== RAFTER || made.bars.tentSide[i] !== side) continue;
+    const [low, high] = rafterUpOf(made, i);
+    return unit3(minus3(high, low));
   }
   return null;
 }

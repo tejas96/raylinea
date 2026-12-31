@@ -1,4 +1,4 @@
-import type { SteelBolt, SteelSize } from './steel';
+import type { SteelSize } from './steel';
 import {
   dot3,
   minus3,
@@ -8,20 +8,15 @@ import {
   type SteelTable,
   sizeH,
 } from './steel-maker';
-import { barCuts, clampOn, joinAt, joinSpots, jointClamp } from './steel-maker-bars';
 import { raiseOf } from './steel-maker-braces';
 import { NOTHING, type TableMade } from './steel-maker-frame';
 import { boltFor, pieceLeastOf, sizeFor, walkUnderFreeOf } from './steel-maker-hand';
 import {
   bandDeepOf,
-  bandWideOf,
   leadOf,
-  pitchOf,
-  type SteelBand,
   type SteelMakerSite,
   type SteelRowAsk,
   sideWideOf,
-  tierLowOf,
 } from './steel-maker-input';
 import { beamLines, stationsOf } from './steel-maker-lines';
 import {
@@ -31,8 +26,9 @@ import {
   pergolaRods,
 } from './steel-maker-pergola-joints';
 import { type PostRun, post } from './steel-maker-pergola-posts';
+import { type PurlinRun, pergolaPurlins } from './steel-maker-pergola-purlins';
 import { overThings, type PergolaPlan, rain } from './steel-maker-pergola-under';
-import { anchorRuleOf, BAR_PAST_M, barMostOf } from './steel-maker-run';
+import { anchorRuleOf, barMostOf } from './steel-maker-run';
 
 export type { PergolaPlan } from './steel-maker-pergola-under';
 
@@ -126,58 +122,6 @@ export function pergolasOf(asks: readonly SteelRowAsk[]): Map<string, PergolaPla
     }
   }
   return out;
-}
-
-/** What every purlin of a pergola row reads: its section, its bar, where its beams stand, its bolts. */
-interface PurlinRun {
-  readonly size: SteelSize;
-  readonly barM: number;
-  readonly least: number;
-  readonly beamsAt: readonly number[];
-  /** A clamp's bolt reaches this far past the panel's frame height, mm. */
-  readonly clampPastMm: number;
-  /** Where two pieces of a purlin are joined, and the joint's bolt. */
-  readonly join: PergolaJoin;
-  readonly joinBolt: SteelBolt;
-}
-
-/** The purlins of one band of a pergola row, on its beams, joined where cut, and their clamps; their places up it. */
-function bandPurlins(ask: SteelRowAsk, band: SteelBand, run: PurlinRun): number[] {
-  const { pieces, table, notes } = run.join;
-  const share = ask.frame.clampShare.share;
-  const ends = [band.x - BAR_PAST_M, band.x + bandWideOf(band) + BAR_PAST_M] as const;
-  const used: number[] = [];
-  const placed: number[] = [];
-  const clamp = clampOn(pieces, ask, { frame: band, pastMm: run.clampPastMm });
-  for (let k = 0; k < band.tiers; k++) {
-    const low = tierLowOf(band, k);
-    for (const s of [low + band.size.upM * share, low + band.size.upM * (1 - share)]) {
-      placed.push(s);
-      const at = (x: number) => placeOn(table, x, s, -sizeH(run.size) / 2);
-      const spots = joinSpots(run.beamsAt, run.beamsAt);
-      const cuts = barCuts(ends[0], ends[1], spots, run.barM, used, [], run.least);
-      for (let i = 0; i + 1 < cuts.length; i++) {
-        pieces.bar('purlin', run.size, at(cuts[i] as number), at(cuts[i + 1] as number), table.n);
-        const ways = [table.n, table.a] as const;
-        const size = run.size;
-        if (i > 0)
-          joinAt(pieces, run.join, notes, {
-            size,
-            at: at(cuts[i] as number),
-            ways,
-            bolt: run.joinBolt,
-          });
-      }
-      const filled = (p: number) =>
-        p >= 0 && p < band.across && band.filled.has(k * band.across + p);
-      for (let j = 0; j <= band.across; j++) {
-        const place = (offset: number) => placeOn(table, band.x + j * pitchOf(band) + offset, s, 0);
-        const places = { l: filled(j - 1), r: filled(j), gap: band.gapM };
-        jointClamp(pieces, places, place, table.n, table.a, clamp);
-      }
-    }
-  }
-  return placed;
 }
 
 /** The stations of a pergola's posts along its lead's row: over the beams below, else by its span. */
@@ -293,7 +237,7 @@ export function pergolaSteel(
     join,
     joinBolt: boltFor(frame, hand, 'bar_join'),
   };
-  const ss = side.bands.flatMap((band) => bandPurlins(ask, band, run));
+  const ss = pergolaPurlins(ask, side.bands, run);
   const purlinsAt = [Math.min(...ss), Math.max(...ss)] as const;
   pergolaRods(join, run.beamsAt, purlinsAt, -sizeH(purlin) / 2);
   if (plan.lead !== leadOf(ask)) return { ...NOTHING, postsOf: plan.lead, notes };

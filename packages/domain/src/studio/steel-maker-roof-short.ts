@@ -1,6 +1,6 @@
 import { MM_PER_M } from '../format/measurement';
 import { placeOn, sizeH, type V3 } from './steel-maker';
-import { jointClamp } from './steel-maker-bars';
+import { jointClamp } from './steel-maker-clamps';
 import { isSideways, pitchOf, tierLowOf } from './steel-maker-input';
 import {
   clampIn,

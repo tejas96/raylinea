@@ -15,6 +15,7 @@ export { drawsWhole } from './drawing-known';
 export * from './drawing-marks';
 export * from './drawing-readers';
 export type * from './drawing-safety-words';
+export type * from './drawing-shop-words';
 export type * from './drawing-steel-words';
 export type * from './drawing-words';
 export * from './hand-bom';

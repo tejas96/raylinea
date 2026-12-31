@@ -13,6 +13,9 @@ import type { ViewShots } from './use-house-camera';
 
 /** The drawings of the design as they stand now: made on this device from what the steps worked out. */
 
+/** Where they stand: those of the plant, and those that its steel is made from. */
+export type SheetsTab = 'drawings' | 'fabrication';
+
 /** A set of sheets, and what its frame says. */
 export interface SheetsShown {
   /** The sheet that stands open, by its place in the set from 0; `null`: none. */
@@ -46,6 +49,7 @@ export interface ViewsShown {
 export type WiringStands = 'none' | 'failed' | 'bare' | 'feeds';
 
 export interface DrawingsShown extends SheetsShown {
+  readonly tab: SheetsTab;
   readonly views: ViewsShown;
   /** The steps' own words of what is not done or not right. */
   readonly notes: readonly ResultNote[];
@@ -69,10 +73,12 @@ export interface DrawingsScreen {
   /** The papers that the sign in hand covers; `null`: no sign is being written. */
   readonly signing: SigningShown | null;
   readonly moves: {
-    readonly open: () => void;
+    readonly open: (tab: SheetsTab) => void;
     readonly toSheet: (sheet: number) => void;
     readonly closeSheet: () => void;
-    /** Opens the page that prints the papers of the design, or picks another reader there. */
+    /** Opens the page that prints the papers of the design, for the one who reads what stands open. */
+    readonly toPrint: () => void;
+    /** Picks another reader there. */
     readonly print: (reader: DrawingReader) => void;
     readonly closePrint: () => void;
     /** What could not be read is read again. */

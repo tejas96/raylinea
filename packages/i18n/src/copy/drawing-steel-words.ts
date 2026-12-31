@@ -6,6 +6,7 @@ import { drawingGaWords } from './drawing-ga-words';
 import { drawingLoadsWords } from './drawing-loads-words';
 import { drawingSectionWords } from './drawing-section-words';
 import { drawingSettingWords } from './drawing-setting-words';
+import { drawingCutsWords, drawingHolesWords } from './drawing-shop-words';
 
 type T = Translator['t'];
 
@@ -25,5 +26,6 @@ export function drawingSteelWords(t: T, say: DrawingFigures): SteelWords {
     ...{ loads: drawingLoadsWords(t, say), setting: drawingSettingWords(t, say) },
     ga: drawingGaWords(t, say),
     section: drawingSectionWords(t, say),
+    ...{ cuts: drawingCutsWords(t, say), holes: drawingHolesWords(t) },
   };
 }

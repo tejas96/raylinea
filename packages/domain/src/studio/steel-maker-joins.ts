@@ -18,29 +18,45 @@ const JOIN_SHARE = 0.2;
 const PLATE_CLEAR_M = 0.16;
 const PLATE_STEPS = [0, 0.05, -0.05, 0.1, -0.1, 0.15, -0.15, 0.2, -0.2];
 
+/** A bar is never cut nearer than this to the middle of a gap between panels: a clamp's bolt stands there. */
+const GAP_CLEAR_M = 0.05;
+
 /** A place a bar may join, and the bay it stands in. */
 interface JoinSpot {
   readonly q: number;
   readonly bay: number;
 }
 
-/** A joint plate clear of anything bolted on the bar where it can be; where it cannot, where it was. */
-function clearOf(q: number, bolted: readonly number[]): number {
-  for (const step of PLATE_STEPS) {
-    if (bolted.every((x) => Math.abs(x - q - step) >= PLATE_CLEAR_M)) return q + step;
-  }
-  return q;
+/**
+ * A joint plate clear of anything bolted on the bar, and its cut clear of the clamps in the panels' gaps, where it
+ * can be; where it cannot, as far from what is bolted there as it can stand.
+ */
+function clearOf(q: number, bolted: readonly number[], gaps: readonly number[]): number {
+  const nearest = (at: number, places: readonly number[]) =>
+    Math.min(...places.map((x) => Math.abs(x - at)));
+  const places = PLATE_STEPS.map((step) => ({ at: q + step, off: nearest(q + step, bolted) }));
+  const free = places.filter(({ off }) => off >= PLATE_CLEAR_M);
+  const best = free[0] ?? places.reduce((far, one) => (one.off > far.off ? one : far));
+  return (free.find(({ at }) => nearest(at, gaps) >= GAP_CLEAR_M) ?? best).at;
 }
 
-/** Where a bar may join: a fifth of each bay from both its legs. */
-export function joinSpots(lines: readonly number[], bolted: readonly number[]): JoinSpot[] {
+/** The lines a purlin is bolted at, with the knees on both sides of each. */
+export const withKnees = (lines: readonly number[], kneeM: number): number[] =>
+  lines.flatMap((x) => [x - kneeM, x, x + kneeM]);
+
+/** Where a bar may join: a fifth of each bay from both its legs. `gaps`: the middles of the panels' gaps over it. */
+export function joinSpots(
+  lines: readonly number[],
+  bolted: readonly number[],
+  gaps: readonly number[] = [],
+): JoinSpot[] {
   const spots: JoinSpot[] = [];
+  const push = (q: number, bay: number) => spots.push({ q: clearOf(q, bolted, gaps), bay });
   lines.forEach((x, i) => {
     const next = lines[i + 1];
     const prev = lines[i - 1];
-    if (next !== undefined) spots.push({ q: clearOf(x + (next - x) * JOIN_SHARE, bolted), bay: i });
-    if (prev !== undefined)
-      spots.push({ q: clearOf(x - (x - prev) * JOIN_SHARE, bolted), bay: i - 1 });
+    if (next !== undefined) push(x + (next - x) * JOIN_SHARE, i);
+    if (prev !== undefined) push(x - (x - prev) * JOIN_SHARE, i - 1);
   });
   return spots;
 }

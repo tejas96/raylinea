@@ -6,6 +6,7 @@ const TITLE: Readonly<Record<DrawingReader, MessageRef>> = {
   customer: /*i18n*/ { id: 'Papers for the customer' },
   discom: /*i18n*/ { id: 'Papers for the DISCOM' },
   crew: /*i18n*/ { id: 'Papers for the crew' },
+  workshop: /*i18n*/ { id: 'Papers for the workshop' },
   engineer: /*i18n*/ { id: 'Papers for the engineer' },
   all: /*i18n*/ { id: 'All papers' },
 };

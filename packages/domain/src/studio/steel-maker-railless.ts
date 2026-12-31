@@ -2,7 +2,8 @@ import { MM_PER_M } from '../format/measurement';
 import { toCentimetre } from './ground';
 import type { RoofMaterial } from './roof-material';
 import { placeOn, type SteelNote, type SteelPieces, type SteelTable } from './steel-maker';
-import { clampOn, jointClamp } from './steel-maker-bars';
+import { jointClamp } from './steel-maker-clamps';
+import { clampOn } from './steel-maker-fasten';
 import { NOTHING, type TableMade } from './steel-maker-frame';
 import {
   bandWideOf,

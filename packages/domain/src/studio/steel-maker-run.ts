@@ -199,8 +199,34 @@ function halfOf(ask: SteelRowAsk): number {
   return side / MM_PER_M / 2 + footClearOf(ask.frame);
 }
 
+/**
+ * Where a tent's two sides meet, along a side's own tilt: `meetS`, where the middle lines of its rafters do, right
+ * under the panels' ridge, and `sR1`, where a side's rafter ends, so that the lower corners of two sawn ends keep
+ * the gap. Rafters lie under the panels, so both stand lower than the ridge. The long bars of a sideways tent
+ * have no such room: they stay at the ridge, where an engineer draws their joint.
+ */
+function ridgeOf(gapM: number, ridge: number, sideways: boolean, { table, sizes }: Ridge) {
+  if (sideways) return { meetS: ridge, sR1: ridge - RIDGE_GAP_M };
+  const level = Math.hypot(table.u[0], table.u[1]);
+  const rise = table.u[2] / level;
+  // The gap between the two sides is level; a side's own places run up its tilt.
+  const top = ridge + (gapM / 2) * (1 / level - 1);
+  const under = -rafterDownOf(sizes);
+  const deep = sizeH(sizes.rafter) / 2;
+  return { meetS: top - under * rise, sR1: top - (under + deep) * rise - RIDGE_GAP_M };
+}
+
+interface Ridge {
+  readonly table: SteelTable;
+  readonly sizes: Pick<FrameSizes, 'rafter' | 'purlin'>;
+}
+
+/** The rafter's middle over the panels' back: under it, by the purlin and half of itself. */
+const rafterDownOf = ({ purlin, rafter }: Ridge['sizes']): number =>
+  -sizeH(purlin) - sizeH(rafter) / 2;
+
 /** The run's places up the tilt, for upright panels or for one sideways band. */
-function upTheTilt(ask: SteelRowAsk, run: SideRun, sideways: boolean) {
+function upTheTilt(ask: SteelRowAsk, run: SideRun, sideways: boolean, on: Ridge) {
   const { bands } = run;
   const tent = ask.form === 'tent';
   const first = bands[0] as SteelBand;
@@ -212,12 +238,15 @@ function upTheTilt(ask: SteelRowAsk, run: SideRun, sideways: boolean) {
   const rules = ask.frame.rules;
   const sR0 = sideways ? first.size.upM * SIDEWAYS_IN_SHARE : sFirst - rules.rafterPastM;
   const highEnd = sideways ? deep - first.size.upM * SIDEWAYS_IN_SHARE : sLast + rules.rafterPastM;
-  const sR1 = ridge === null ? highEnd : ridge - RIDGE_GAP_M;
+  const top = ridge === null ? null : ridgeOf(first.gapM, ridge, sideways, on);
+  const sR1 = top?.sR1 ?? highEnd;
   const { front, back } = legEndsUp({
     ...{ purlins: bars.map(({ s }) => s), deepM: deep, upM: first.size.upM, sideways },
     ridgeM: ridge,
   });
-  const legsAt = legPlaces(front, back, rules.rafterSpanM, tent);
+  const legsAt = legPlaces(front, back, rules.rafterSpanM, tent).map((place) =>
+    place.end === 'top' && top !== null ? { ...place, s: top.meetS } : place,
+  );
   // A sideways row's long bars lie on its legs, a line of them for each line of legs up the tilt.
   const longBars = legsAt.map(({ s }) => ({ s, x0: run.x0, x1: run.x1, id: null }));
   return { sR0, sR1, legsAt, bars: sideways ? longBars : bars, clamps: sideways ? [] : clamps };
@@ -265,8 +294,8 @@ export function frameRunOf(
     tent: ask.form === 'tent',
     span: rowSpanOf(ask),
     endMost: endShareMostOf(frame),
-    ...upTheTilt(ask, run, sideways),
-    hRaf: -sizeH(sizes.purlin) - sizeH(sizes.rafter) / 2,
+    ...upTheTilt(ask, run, sideways, { table: own.table, sizes }),
+    hRaf: rafterDownOf(sizes),
     half: halfOf(ask),
     barM: barMostOf(site, ask),
     least: pieceLeastOf(frame),

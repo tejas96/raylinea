@@ -1,6 +1,6 @@
 import type { SteelNote, V3 } from './steel-maker';
-import { barCuts, joinSpots } from './steel-maker-bars';
 import { inRing, type P2, toSegment } from './steel-maker-input';
+import { barCuts, joinSpots } from './steel-maker-joins';
 import type { RoofRun } from './steel-maker-roof-run';
 import { gridOnPath, pathAlong, pathUp, stripsOn, supportsOf } from './steel-maker-roof-site';
 import type { SteelBarKind } from './steel-parts';

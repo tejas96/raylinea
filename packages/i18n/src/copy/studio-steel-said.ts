@@ -47,7 +47,7 @@ export const SAID_LINE = {
   join: /*i18n*/ { id: 'no smaller tube slides inside the tube bars' },
   cleat: /*i18n*/ { id: 'no angle of your steel holds the purlins by their middle line' },
   tilted: /*i18n*/ {
-    id: 'the long bars lie at the panels’ tilt, so no flat plate fits the legs',
+    id: 'the long bars run across the legs, so no flat plate fits both',
   },
   sideOff: /*i18n*/ { id: 'a side of the roof gets no steel from this frame' },
   noSize: /*i18n*/ { id: 'your frame names no size for the {part}' },

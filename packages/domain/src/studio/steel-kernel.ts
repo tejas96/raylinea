@@ -19,7 +19,6 @@ export {
   type SteelCutPlan,
   type SteelStock,
   steelCutsOf,
-  steelMarksOf,
   stockOf,
 } from './steel-cuts';
 export { endClampBoltsOf } from './steel-end-clamps';
@@ -35,7 +34,7 @@ export {
 export { SMALL_FEET } from './steel-faults-feet';
 export { type SteelFootLoad, type SteelTableLoad, steelFeetOf } from './steel-feet';
 export { blockM3, castM3At } from './steel-feet-blocks';
-export { type HoleSide, type SteelHole, type SteelHoles, steelHolesOf } from './steel-holes';
+export { type SteelHole, type SteelHoles, steelHolesOf } from './steel-holes';
 export {
   type SteelTapGrid,
   type SteelTapLine,
@@ -92,11 +91,13 @@ export {
   type SteelSite,
 } from './steel-maker-input';
 export { CLEAT_M, JOIN_PLATE_M } from './steel-maker-joins';
+export { rafterUpOf } from './steel-maker-leg-place';
 export { BOLT_IN_LEG, BOLT_IN_RAFTER } from './steel-maker-legs';
 export { KEEP_IN_M, SPAN_SLACK_M, stationsOf } from './steel-maker-lines';
 export { steelPiecesOf } from './steel-maker-pieces';
 export { panelLinesOf, purlinCountsOf, purlinPlacesOf } from './steel-maker-purlins';
 export { BAR_PAST_M, placeOf } from './steel-maker-run';
 export { sidesIn, steelSiteOf } from './steel-maker-site';
+export { type PieceMark, pieceMarksOf } from './steel-piece-marks';
 export { splitRoomed } from './steel-split-room';
 export { steelTablesOf } from './steel-tables';

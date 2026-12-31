@@ -9,15 +9,20 @@ import {
   VIEWS_SHEET,
 } from '@raylinea/domain';
 import type { ApprovalScreen } from './approval-view';
-import type { WiringStands } from './drawings-view';
+import type { DrawingsShown, SheetsTab, WiringStands } from './drawings-view';
 
 /**
- * What the design has not, so that a sheet is not in its set: nothing is wired, the wiring could not be worked out, no
- * inverter stands, no table has steel yet, there is no LA, or the pictures of the 3D were not made.
+ * What the design has not, so that a sheet is not in its set, in the order that a list says them: nothing is wired, the
+ * wiring could not be worked out, no inverter stands, no table has steel yet, its steel has no bar to cut, no piece of it
+ * is drilled in the workshop, there is no LA, or the pictures of the 3D were not made.
  */
-export type SheetLack = 'wiring' | 'wiring_failed' | 'inverter' | 'steel' | 'la' | 'views';
+export const SHEET_LACKS = [
+  ...(['wiring', 'wiring_failed', 'inverter', 'steel', 'bars', 'holes', 'la', 'views'] as const),
+] as const;
+export type SheetLack = (typeof SHEET_LACKS)[number];
 
 const LA_SHEET: DrawingCode = 'E-06';
+const CUT_SHEET: DrawingCode = 'S-04';
 // An inverter with no string on it has a set without the drawing of the strings.
 const ELECTRIC_LACK: Readonly<Record<WiringStands, SheetLack>> = {
   none: 'wiring',
@@ -26,10 +31,20 @@ const ELECTRIC_LACK: Readonly<Record<WiringStands, SheetLack>> = {
   feeds: 'wiring',
 };
 
+/** Why a sheet for the workshop is not in the set: panels held straight on a roof have steel, and no bar of it. */
+function lackOfWorkshop(sheets: readonly DrawnSheet[]): 'steel' | 'bars' | 'holes' {
+  if (sheets.some(({ code }) => code === CUT_SHEET)) return 'holes';
+  return sheets.some(({ code }) => drawingGroupOf(code) === 'structure') ? 'bars' : 'steel';
+}
+
 /** Why a sheet is not in the set; `null`: a design such as this one has none, and misses nothing. */
-export function lackOfSheet(code: DrawingCode, wiring: WiringStands): SheetLack | null {
+export function lackOfSheet(
+  code: DrawingCode,
+  { sheets, wiring }: { readonly sheets: readonly DrawnSheet[]; readonly wiring: WiringStands },
+): SheetLack | null {
   if (code === VIEWS_SHEET) return 'views';
   const group = drawingGroupOf(code);
+  if (group === 'workshop') return lackOfWorkshop(sheets);
   if (group === 'structure') return 'steel';
   if (group !== 'electrical') return null;
   if (code === LA_SHEET && wiring !== 'none' && wiring !== 'failed') return 'la';
@@ -41,28 +56,42 @@ export interface SheetGroup {
   readonly group: DrawingGroup;
   readonly sheets: readonly { readonly sheet: DrawnSheet; readonly nth: number }[];
   /** What the design has not, so that every sheet of this kind is missing, or the one of the LA. */
-  readonly missing: 'wiring' | 'steel' | 'la' | null;
+  readonly missing: Extract<SheetLack, 'wiring' | 'steel' | 'bars' | 'la'> | null;
 }
 
 /** What a kind of sheet waits for while the set has none of it. A wiring that failed is said by its own step. */
-function lackOf(group: DrawingGroup, wiring: WiringStands): SheetGroup['missing'] {
+function lackOf(
+  group: DrawingGroup,
+  sheets: readonly DrawnSheet[],
+  wiring: WiringStands,
+): SheetGroup['missing'] {
   if (group === 'electrical' && wiring === 'none') return 'wiring';
-  return group === 'structure' ? 'steel' : null;
+  if (group === 'structure') return 'steel';
+  // Pieces that are not drilled still have a sheet that cuts them, so none of the group is missing for that.
+  const lack = group === 'workshop' ? lackOfWorkshop(sheets) : null;
+  return lack === 'holes' ? null : lack;
 }
 
-/** The sheets of a set by their kind. A kind with none is left out, unless it waits for something. */
+const TAB_OF: Readonly<Record<DrawingGroup, SheetsTab>> = {
+  ...{ layout: 'drawings', electrical: 'drawings', structure: 'drawings' },
+  workshop: 'fabrication',
+};
+
+/** The sheets of a tab by their kind. A kind with none is left out, unless it waits for something. */
 export function sheetGroupsOf(
   sheets: readonly DrawnSheet[],
-  { wiring }: { readonly wiring: WiringStands },
+  { tab, wiring }: Pick<DrawingsShown, 'tab' | 'wiring'>,
 ): readonly SheetGroup[] {
-  return DRAWING_GROUPS.map((group): SheetGroup => {
-    const own = sheets.flatMap((sheet, nth) =>
-      drawingGroupOf(sheet.code) === group ? [{ sheet, nth }] : [],
-    );
-    if (own.length === 0) return { group, sheets: own, missing: lackOf(group, wiring) };
-    const noLa = group === 'electrical' && !own.some(({ sheet }) => sheet.code === LA_SHEET);
-    return { group, sheets: own, missing: noLa ? 'la' : null };
-  }).filter(({ sheets: own, missing }) => own.length > 0 || missing !== null);
+  return DRAWING_GROUPS.filter((group) => TAB_OF[group] === tab)
+    .map((group): SheetGroup => {
+      const own = sheets.flatMap((sheet, nth) =>
+        drawingGroupOf(sheet.code) === group ? [{ sheet, nth }] : [],
+      );
+      if (own.length === 0) return { group, sheets: own, missing: lackOf(group, sheets, wiring) };
+      const noLa = group === 'electrical' && !own.some(({ sheet }) => sheet.code === LA_SHEET);
+      return { group, sheets: own, missing: noLa ? 'la' : null };
+    })
+    .filter(({ sheets: own, missing }) => own.length > 0 || missing !== null);
 }
 
 /** The drawings, each by its first sheet and that sheet's place among all, from 0. */

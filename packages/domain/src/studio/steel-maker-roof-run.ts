@@ -8,7 +8,8 @@ import {
   type SteelPieces,
   type SteelTable,
 } from './steel-maker';
-import { type ClampHold, jointClamp } from './steel-maker-bars';
+import { jointClamp } from './steel-maker-clamps';
+import type { ClampHold } from './steel-maker-fasten';
 import {
   type P2,
   pitchOf,

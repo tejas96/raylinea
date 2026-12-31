@@ -100,6 +100,8 @@ export const designSignWriteSchema = z.discriminatedUnion('decision', [
     /** The paper that an engineer from outside signed. */
     paperFileId: uuidSchema.nullable(),
     ticks: designSignSaidSchema.shape.ticks,
+    /** The papers of this sign that the person's device can show; absent: a device older than the workshop's sheets. */
+    shown: signedCodesSchema.optional(),
   }),
   z.object({
     decision: z.literal(designSignDecisionSchema.enum.returned),

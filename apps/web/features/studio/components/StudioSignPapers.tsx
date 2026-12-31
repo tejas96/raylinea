@@ -64,6 +64,7 @@ export function SignPapers({
       </p>
       {open === undefined || sheets === null ? null : (
         <StudioDrawingView
+          title={drawings.tabs.drawings}
           {...{ sheet: open, nth, count: sheets.length, logoUrl, words }}
           toSheet={moves.toSheet}
           onClose={moves.closeSheet}

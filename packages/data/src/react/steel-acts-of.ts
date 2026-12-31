@@ -27,6 +27,7 @@ import {
   plus3,
   pointOf,
   purlinPlacesOf,
+  rafterUpOf,
   type SteelMade,
   spotCodeOf,
   times3,
@@ -63,8 +64,8 @@ function waysOf(made: SteelMade, table: number, side = 0) {
   let up: { readonly from: V3; readonly u: V3 } | null = null;
   for (let i = row.bars[0]; i < row.bars[1] && up === null; i++) {
     if (made.bars.kind[i] !== RAFTER || made.bars.tentSide[i] !== side) continue;
-    const from = pointOf(made.bars.from, i);
-    up = { from, u: unit3(minus3(pointOf(made.bars.to, i), from)) };
+    const [low, high] = rafterUpOf(made, i);
+    up = { from: low, u: unit3(minus3(high, low)) };
   }
   const front = frontOf(legsOf(made, row));
   const first = front[0];

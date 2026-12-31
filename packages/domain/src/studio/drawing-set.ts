@@ -3,16 +3,19 @@ import type { PanelMarketFacts } from '../format/panel-facts';
 import { cablesMarked } from './drawing-cables';
 import { clientDrawing } from './drawing-client';
 import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
+import { cutsDrawing } from './drawing-cuts';
 import { earthDrawing } from './drawing-earth';
 import { equipmentLayout } from './drawing-equipment-layout';
 import { drawingFrame } from './drawing-frame';
 import { gaDrawing } from './drawing-ga';
 import { tableGapsOf } from './drawing-gaps';
+import { holesDrawing } from './drawing-holes';
 import { type HouseCertified, housesSeen } from './drawing-houses';
 import { layoutDrawing } from './drawing-layout';
 import { lightningDrawing } from './drawing-lightning';
 import { lineDrawing, needsTransformer } from './drawing-line';
 import { loadsDrawing } from './drawing-loads';
+import type { LoadsAsk } from './drawing-loads-facts';
 import type { SteelAsked } from './drawing-loads-seen';
 import {
   type DrawingPage,
@@ -29,6 +32,7 @@ import type { ConnectionNumbers } from './drawing-readers';
 import { scheduleDrawing } from './drawing-schedule';
 import { sectionDrawing } from './drawing-section';
 import { settingDrawing } from './drawing-setting';
+import { type ShopSeen, shopSeen } from './drawing-shop';
 import { signsDrawing } from './drawing-signs';
 import { siteDrawing } from './drawing-site';
 import { stringsDrawing } from './drawing-strings';
@@ -145,6 +149,26 @@ const NO_ELECTRIC: ElectricMakers = {
   ...{ 'E-05': NO_SHEETS, 'E-06': NO_SHEETS, 'E-07': NO_SHEETS, 'E-08': NO_SHEETS },
 };
 
+type SteelCode = 'S-01' | 'S-04' | 'S-05' | 'S-06';
+const NO_STEEL: Readonly<Record<SteelCode, Maker>> = {
+  ...{ 'S-01': NO_SHEETS, 'S-04': NO_SHEETS, 'S-05': NO_SHEETS, 'S-06': NO_SHEETS },
+};
+
+/** The makers of the drawings of the steel. What the workshop's sheets share is worked out once, and only for them. */
+function steelMakers(ask: LoadsAsk, words: DrawingWords): Readonly<Record<SteelCode, Maker>> {
+  let seen: ShopSeen | null = null;
+  const shop = () => {
+    seen ??= shopSeen(ask);
+    return seen;
+  };
+  return {
+    'S-01': () => gaDrawing(ask, words),
+    'S-04': () => cutsDrawing(shop(), words),
+    'S-05': () => holesDrawing(shop(), words),
+    'S-06': () => loadsDrawing(ask, words),
+  };
+}
+
 function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
   const { panels, wayInM, mount, steel, legs, site } = ask;
   const { document, facts, scene, tables } = plan;
@@ -167,9 +191,7 @@ function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
         ? () => settingDrawing({ ...plan, upDeg, steel, pin: site.pin, transformer }, words)
         : NO_SHEETS,
     ...(wired?.makers ?? NO_ELECTRIC),
-    'S-01': steel === null ? NO_SHEETS : () => gaDrawing({ ...ask, ...plan, steel }, words),
-    'S-06':
-      steel === null ? NO_SHEETS : () => loadsDrawing({ ...ask, ...plan, steel, upDeg }, words),
+    ...(steel === null ? NO_STEEL : steelMakers({ ...ask, ...plan, steel, upDeg }, words)),
   };
 }
 

@@ -10,11 +10,15 @@ import {
 
 type Code = DrawingPage['code'];
 
-export const DRAWING_GROUPS = ['layout', 'electrical', 'structure'] as const;
+export const DRAWING_GROUPS = ['layout', 'electrical', 'structure', 'workshop'] as const;
 export type DrawingGroup = (typeof DRAWING_GROUPS)[number];
 
-/** A sheet is numbered by its kind: `E-02` is electrical. */
+/** The sheets that the steel is cut and drilled from. */
+const WORKSHOP: readonly Code[] = ['S-04', 'S-05'];
+
+/** A sheet is numbered by its kind: `E-02` is electrical. Of the steel's, some are for the workshop. */
 export function drawingGroupOf(code: Code): DrawingGroup {
+  if (WORKSHOP.includes(code)) return 'workshop';
   if (code.startsWith('E-')) return 'electrical';
   return code.startsWith('S-') ? 'structure' : 'layout';
 }
@@ -23,6 +27,7 @@ const SIGNS: Readonly<Record<DrawingGroup, readonly DesignSignKind[]>> = {
   layout: DESIGN_SIGN_KINDS,
   electrical: ['electric'],
   structure: ['steel'],
+  workshop: ['steel'],
 };
 
 /**
@@ -38,12 +43,30 @@ const ALONE: Readonly<Partial<Record<Code, readonly DesignSignKind[]>>> = {
 export const signsOnSheet = (code: Code): readonly DesignSignKind[] =>
   ALONE[code] ?? SIGNS[drawingGroupOf(code)];
 
-/** Whether a sign stands on a sheet that waits for it: one that names its papers is on no other that waits for it alone. */
+/**
+ * Whether a sign stands on a sheet that waits for it: one that names its papers is on no other that waits for it alone.
+ * One that names none is older than the sheets for the workshop, so it is not on them.
+ */
 export const signStandsOn = (
   code: Code,
   { papers }: { readonly papers?: readonly string[] | undefined },
-): boolean => papers === undefined || papers.includes(code) || signsOnSheet(code).length > 1;
+): boolean => {
+  if (signsOnSheet(code).length > 1) return true;
+  return papers === undefined ? drawingGroupOf(code) !== 'workshop' : papers.includes(code);
+};
 
 /** The papers of one sign: the sheets that wait for it and for no other. */
 export const papersOfSign = (kind: DesignSignKind): readonly DrawingCode[] =>
   DRAWING_CODES.filter((code) => signsOnSheet(code).every((each) => each === kind));
+
+/**
+ * The papers that a sign covers: those of its kind that stood on the screen of the person who gave it (`shown`). A
+ * device that does not say them is older than the sheets for the workshop, and showed none of those.
+ */
+export const papersSigned = (
+  kind: DesignSignKind,
+  shown: readonly string[] | undefined,
+): readonly DrawingCode[] =>
+  papersOfSign(kind).filter((code) =>
+    shown === undefined ? drawingGroupOf(code) !== 'workshop' : shown.includes(code),
+  );

@@ -1,4 +1,5 @@
 import type { ProvenanceTier } from '../format/qualified';
+import type { CutsWords, HolesWords } from './drawing-shop-words';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import type { UtmZone } from './site-utm';
 import type { SteelPartName } from './steel-parts';
@@ -257,4 +258,6 @@ export interface SteelWords {
   readonly setting: SettingWords;
   readonly ga: GaWords;
   readonly section: SectionWords;
+  readonly cuts: CutsWords;
+  readonly holes: HolesWords;
 }

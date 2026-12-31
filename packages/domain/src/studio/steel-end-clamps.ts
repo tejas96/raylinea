@@ -36,8 +36,9 @@ export function endClampBoltsOf(
     const hands = maker === 'frame' ? sides : [own.hand ?? null];
     const { clampPastMm: pastMm } = facts.fixingSizes;
     return hands.map((hand) => {
-      // On legs a clamp's bolt goes into the purlin, wall to wall through a closed tube.
-      const purlin = maker === 'frame' ? sizeFor(frame, hand, 'purlin') : null;
+      // On legs and on a pergola a clamp's bolt goes into the purlin, wall to wall through a closed tube.
+      const onPurlins = maker === 'frame' || maker === 'pergola';
+      const purlin = onPurlins ? sizeFor(frame, hand, 'purlin') : null;
       const on = purlin === null ? undefined : { size: purlin, joints: facts.joints };
       return clampBoltOf({ frame, hand }, { frameMm, pastMm }, on).long;
     });

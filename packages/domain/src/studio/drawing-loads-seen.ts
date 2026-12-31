@@ -1,4 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
+import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { StudioDocument } from './document';
 import type { PlanAsk } from './drawing-plan';
 import { summed } from './drawing-tables';
@@ -14,7 +15,9 @@ import { walkKgAt } from './steel-walks-loads';
 /** What stands on the roofs, in whole kilos: each table and each foot, as the Structure step works them out. */
 
 /** The steel of a design as its drawings read it. */
-export interface SteelAsked extends Pick<SteelAnswered, 'made' | 'feet' | 'tables'> {
+export interface SteelAsked extends Pick<SteelAnswered, 'made' | 'feet' | 'tables' | 'cuts'> {
+  /** How the market's joints are made: how far a hole keeps from an edge, and its washers and sleeves. */
+  readonly joints: SteelJointFacts;
   /** Where each row lay when its steel was made, by its id: on the picture that a person had open. */
   readonly madeAt: ReadonlyMap<string, GroundPoint>;
   /** The kilos of the raised walkways on each leg that carries one, by the leg's bar. */

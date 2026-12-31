@@ -1,10 +1,10 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ResultScreen } from '@raylinea/data/react';
+import type { ResultScreen, SheetsTab } from '@raylinea/data/react';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { IconButton, SegmentedControl, ShellGlyph } from '@raylinea/ui';
 
-type Tab = 'bom' | 'drawings' | 'approval';
+type Tab = 'bom' | SheetsTab | 'approval';
 
 interface Facts {
   readonly at: Tab;
@@ -12,12 +12,16 @@ interface Facts {
   readonly result: Pick<ResultScreen, 'moves' | 'drawings' | 'approval'>;
 }
 
-/** The tabs between the BOM, the drawings and the two signs; the energy of a year stands alone. */
+/** The tabs between the BOM, the drawings, those of the workshop and the two signs; the energy of a year stands alone. */
 export function StudioResultTabs({ at, words, result: { moves, drawings, approval } }: Facts) {
+  const ofSheets = (tab: SheetsTab) => ({
+    ...{ value: tab, label: words.drawings.tabs[tab], open: () => drawings.moves.open(tab) },
+  });
   const tabs: readonly { readonly value: Tab; readonly label: TranslatedText; open: () => void }[] =
     [
       { value: 'bom', label: words.bom.title, open: moves.openBom },
-      { value: 'drawings', label: words.drawings.tab, open: drawings.moves.open },
+      ofSheets('drawings'),
+      ofSheets('fabrication'),
       { value: 'approval', label: words.approval.tab, open: approval.moves.open },
     ];
   return (

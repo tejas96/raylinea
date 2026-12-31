@@ -5,6 +5,7 @@ import {
   historyAfter,
   historyMadeIn,
   objectPlacesAfter,
+  papersOfSign,
   placesAligned,
   type RoofFacts,
   SIGN_TICK_TEXT_MAX,
@@ -88,6 +89,7 @@ export function useApprovalSends(input: {
     ) =>
       signs.moves.send(kind, async () => ({
         ...{ decision: 'approved', kind, signer, paperFileId, ticks: [...ticks] },
+        shown: [...papersOfSign(kind)],
         ...(await lookedAt(kind)),
       })),
     sendBack: (
