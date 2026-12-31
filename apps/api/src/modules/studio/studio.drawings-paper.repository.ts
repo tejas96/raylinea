@@ -31,7 +31,9 @@ import { z } from 'zod';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { isSentBackSince, paperSignsOf } from './internal/design-signs';
+import { lockedDesign } from './studio.design-read.repository';
 import { newestLinesIn, type SignsNow, signsNowIn } from './studio.design-sign-log.repository';
+import { type StageDrawn, stageDrawnIn, stageLineIn } from './studio.design-stage.repository';
 import { type FrozenVersion, type VersionAsk, versionIn } from './studio.design-version.repository';
 import { viewsKeptIn } from './studio.design-views.repository';
 import { documentRowOf } from './studio.document.repository';
@@ -39,7 +41,7 @@ import { paperKeptIn, type StoredPaper } from './studio.paper.repository';
 
 const pagesSchema = z.array(drawingPageSchema);
 
-/** The version that drawings are of. */
+/** The version that a paper is of. */
 export interface VersionToSign extends FrozenVersion {
   /**
    * The design as it is saved, not as its version has it: a version stays the same where a person only said that a
@@ -48,14 +50,17 @@ export interface VersionToSign extends FrozenVersion {
   readonly document: StudioDocument;
 }
 
-/** The same for a paper: with who signed that moment. */
-export interface VersionToDraw extends VersionToSign {
+/** The same for its drawings: with what they say they are. */
+export type VersionStaged = VersionToSign & StageDrawn;
+
+/** The same for a set of them: with who signed that moment. */
+export type VersionToDraw = VersionStaged & {
   readonly signs: PaperSigns;
   /** The sheets that the paper asks for and that the signs which count name, as they were signed. */
   readonly signed: readonly DrawingPage[];
   /** The names of the pictures of its 3D that it has. */
   readonly pictured: ReadonlySet<string>;
-}
+};
 
 /** Its number in the set, and which sheet of its drawing it is. */
 export type SheetName = Pick<DrawingPage, 'code' | 'part'>;
@@ -99,20 +104,33 @@ export class StudioDrawingsPaperRepository {
       const { signs } = await signsNowIn(tx, tenantId, ask.designId, ask.roofs);
       const signed = await signedIn(tx, tenantId, signs, only);
       const pictured = await viewsKeptIn(tx, tenantId, of.id);
-      return { ...of, signs: paperSignsOf(signs), signed, pictured };
+      const said = await stageDrawnIn(tx, tenantId, ask);
+      return { ...of, ...said, signs: paperSignsOf(signs), signed, pictured };
     });
   }
 
-  /** The same for a sign that is about to be given; `null` also where the design was sent back unseen. */
+  /**
+   * The same for a sign that is about to be given; `null` also where the design was sent back, or its papers became
+   * those of another stage, unseen.
+   */
   versionToSign(
     tenantId: string,
     ask: VersionAsk,
-    sign: Parameters<typeof isSentBackSince>[1],
+    sign: Parameters<typeof isSentBackSince>[1] & {
+      /** The line on the person's screen that says what the papers are for; `undefined`: their device does not know it. */
+      readonly stage: string | null | undefined;
+    },
     act: Act,
-  ): Promise<VersionToSign | null> {
+  ): Promise<VersionStaged | null> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
+      // Locked first: what is compared here is what the sheets are then drawn with.
+      if (!(await lockedDesign(tx, tenantId, ask.designId))) return null;
       const newest = await newestLinesIn(tx, tenantId, ask.designId);
-      return isSentBackSince(newest, sign) ? null : versionDrawnIn(tx, tenantId, ask, act);
+      if (isSentBackSince(newest, sign)) return null;
+      const line = await stageLineIn(tx, tenantId, ask.designId);
+      if (sign.stage !== undefined && sign.stage !== (line?.id ?? null)) return null;
+      const of = await versionDrawnIn(tx, tenantId, ask, act);
+      return of && { ...of, ...(await stageDrawnIn(tx, tenantId, ask)) };
     });
   }
 

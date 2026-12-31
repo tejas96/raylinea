@@ -51,6 +51,16 @@ export interface SignedOn {
   readonly site: SignedSite;
 }
 
+/**
+ * Whether two designs have the same drawings: the electric sign is of all that they are drawn from. What a person said
+ * of the BOM or of the year is on none of them.
+ */
+export function isDrawnSame(one: SignedOn, other: SignedOn, roofs: RoofFacts): boolean {
+  const textOf = ({ document, site }: SignedOn) =>
+    signedText(signedOf('electric', document, site, roofs));
+  return textOf(one) === textOf(other);
+}
+
 /** Where one sign stands. */
 export interface SignStand {
   readonly state: SignOff['kind'];

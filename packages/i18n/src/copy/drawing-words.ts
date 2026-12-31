@@ -1,6 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawingWords } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { builtWords } from './built-words';
 import { drawingBasisWords } from './drawing-basis-words';
 import { drawingBoxNames } from './drawing-box-names';
 import { drawingCoverWords } from './drawing-cover-words';
@@ -58,7 +59,6 @@ const TITLE = {
 const SHEET = {
   warns: /*i18n*/ { id: 'Drawn from the 3D design. Do not measure on the paper.' },
   madeWith: /*i18n*/ { id: 'Made with Raylinea' },
-  forApproval: /*i18n*/ { id: 'For approval' },
   of: /*i18n*/ { id: '{nth, number} of {count, number}' },
   north: /*i18n*/ { id: 'N' },
   legend: /*i18n*/ { id: 'Legend' },
@@ -175,7 +175,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     ...{ legend: t(SHEET.legend), notes: t(SHEET.notes), unknown: t(SHEET.unknown) },
     andMore: (names, count) => t(SHEET.andMore, { names, count }),
     noPower: t(SHEET.noPower),
-    ...{ none: NOT_SAID, status: t(SHEET.forApproval) },
+    none: NOT_SAID,
     sheetOf: (nth, count) => t(SHEET.of, { nth, count }),
     ratio: (scale) => `1:${scale}`,
     asShown: t(SHEET.asShown),
@@ -195,5 +195,6 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     ...{ cover: drawingCoverWords(t, say), basis: drawingBasisWords(t, say) },
     views: drawingViewsWords(t),
     steel: drawingSteelWords(t, say),
+    built: builtWords(t, say),
   };
 }

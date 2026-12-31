@@ -67,6 +67,8 @@ export const APPEND_ONLY_LEDGERS: Record<string, string> = {
     'who signed a design, sent it back or took a sign back; a change of mind is a new line, never an edit',
   design_sign_ask:
     'who asked whom to sign a design: it opens that one design for them, so it is never rewritten',
+  design_stage:
+    'what the drawings of a design are for, and the changes on the site that a person wrote: the newest line holds, so none is rewritten',
   design_version_house:
     'the pictures of the house, taken of one version of its design: a proposal that was sent names them',
   design_version_sun:

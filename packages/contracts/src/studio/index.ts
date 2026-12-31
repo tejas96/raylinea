@@ -4,6 +4,7 @@ export * from './bom-paper';
 export * from './bom-rates';
 export * from './design';
 export * from './design-sign';
+export * from './design-stage';
 export * from './design-version';
 export * from './document';
 export * from './drawing-sheets';

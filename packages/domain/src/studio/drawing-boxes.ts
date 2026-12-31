@@ -1,8 +1,9 @@
 import type { CaseKey, CompanyCase } from './cables';
 import type { CableMarked } from './drawing-electric';
-import { numbersSaid, type PlanAsk } from './drawing-plan';
+import type { PlanAsk } from './drawing-plan';
 import type { WiringPlaces } from './drawing-read';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import type { WirePlace } from './wiring';
 import { batterySizeOf } from './wiring-battery';
 import { companyCasesOf } from './wiring-guards';

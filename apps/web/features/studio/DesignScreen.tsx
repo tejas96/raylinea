@@ -117,6 +117,7 @@ import './studio-result-side.css';
 import './studio-drawings.css';
 import './studio-approval.css';
 import './studio-approval-signs.css';
+import './studio-after-build.css';
 import './studio-bom-list.css';
 import './studio-bom-card.css';
 import './studio-bom-money.css';

@@ -4,9 +4,9 @@ import { basisRow, checkRows, notKnown } from './drawing-basis-rows';
 import type { BasisCable } from './drawing-basis-words';
 import { cablesMarked, cutStringsOf } from './drawing-cables';
 import type { CableMarked } from './drawing-electric';
-import { numbersSaid } from './drawing-plan';
 import { summed } from './drawing-tables';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import { rodsOf } from './panels-safety';
 import { overRodOf } from './rod-over';
 

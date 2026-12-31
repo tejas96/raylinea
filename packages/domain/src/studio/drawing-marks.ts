@@ -111,6 +111,8 @@ export const DRAWING_PARTS = [
   'string',
   /** A plate or a label that is made for the site. */
   'plate',
+  /** The line round what is not as it was when the drawings went to the crew. */
+  'cloud',
 ] as const;
 export type DrawingPart = (typeof DRAWING_PARTS)[number];
 

@@ -18,7 +18,7 @@ import { and, desc, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
-import { lockLeadOfCompany, memberNameOf } from '../crm/crm.public';
+import { memberNameOf } from '../crm/crm.public';
 import {
   type NoticeWords,
   recipientsFor,
@@ -32,8 +32,14 @@ import {
   type SignPapers,
   type SignWritten,
 } from './internal/design-signs';
-import { leadIdOfDesign } from './studio.design-read.repository';
-import { newestLinesIn, type SignsNow, signsNowIn } from './studio.design-sign-log.repository';
+import { lockedDesign } from './studio.design-read.repository';
+import {
+  newestLinesIn,
+  type SignsNow,
+  signsNowIn,
+  type VersionMade,
+  versionsIn,
+} from './studio.design-sign-log.repository';
 import { fixersIn, signersIn } from './studio.design-sign-people.repository';
 import { type VersionAsk, versionIn } from './studio.design-version.repository';
 
@@ -260,11 +266,11 @@ export class StudioDesignSignRepository {
     });
   }
 
-  /** A kept version's drawing as it was stored; `null`: the design has no such version. */
-  drawingOf(tenantId: string, designId: string, number: number): Promise<unknown | null> {
+  /** What a version was made of; `null`: the design has no such version. */
+  versionOf(tenantId: string, designId: string, number: number): Promise<VersionMade | null> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [row] = await tx
-        .select({ body: designVersion.body })
+        .select({ id: designVersion.id })
         .from(designVersion)
         .where(
           and(
@@ -273,19 +279,10 @@ export class StudioDesignSignRepository {
             eq(designVersion.number, number),
           ),
         );
-      return row?.body ?? null;
+      if (row === undefined) return null;
+      return (await versionsIn(tx, tenantId, [row.id])).get(row.id) ?? null;
     });
   }
-}
-
-/** The lead's lock, as every write of a design takes it; `false`: the design is not there. */
-async function lockedDesign(
-  tx: DbTransaction,
-  tenantId: string,
-  designId: string,
-): Promise<boolean> {
-  const leadId = await leadIdOfDesign(tx, tenantId, designId);
-  return leadId !== null && (await lockLeadOfCompany(tx, tenantId, leadId)) !== null;
 }
 
 /** Tells the one person an act names. That they reach the design was just read, on this transaction. */

@@ -16,6 +16,7 @@ import * as designDrawings from './design-drawings';
 import * as designHouse from './design-house';
 import * as designPaper from './design-paper';
 import * as designSign from './design-sign';
+import * as designStage from './design-stage';
 import * as designVersion from './design-version';
 import * as dunning from './dunning';
 import * as energyEstimate from './energy-estimate';
@@ -102,6 +103,7 @@ export const schema = {
   ...designHouse,
   ...designPaper,
   ...designSign,
+  ...designStage,
   ...designVersion,
   ...steelFrame,
   ...customerLink,
@@ -131,6 +133,7 @@ export * from './design-drawings';
 export * from './design-house';
 export * from './design-paper';
 export * from './design-sign';
+export * from './design-stage';
 export * from './design-version';
 export * from './dunning';
 export * from './energy-estimate';

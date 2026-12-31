@@ -4,6 +4,7 @@ import type { Translator } from '../runtime';
 import { shownAsSent } from './assembled';
 import { MAP_SURFACE } from './map-surface';
 import { designPageWords } from './site-details';
+import { studioAfterBuildWords } from './studio-after-build';
 import { studioApprovalWords } from './studio-approval';
 import { studioBomWords } from './studio-bom';
 import { studioDrawingsWords } from './studio-drawings';
@@ -268,6 +269,7 @@ export function studioCanvasWords(t: T) {
     drawings: studioDrawingsWords(t),
     paperSet: studioPaperSetWords(t),
     approval: studioApprovalWords(t),
+    afterBuild: studioAfterBuildWords(t),
     proposal: studioProposalWords(t),
     bom: studioBomWords(t, steel),
     noScene: t(CANVAS.noScene),

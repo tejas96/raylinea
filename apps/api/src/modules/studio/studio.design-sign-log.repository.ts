@@ -1,7 +1,9 @@
 import {
+  type DesignVersionFacts,
   designSignSaidSchema,
   designVersionFactsSchema,
   studioDocumentSchema,
+  type VersionDrawing,
 } from '@raylinea/contracts';
 import { type DbTransaction, designSign, designVersion, userAccount } from '@raylinea/db';
 import type { DesignSignKind, RoofFacts } from '@raylinea/domain';
@@ -64,12 +66,17 @@ export async function newestLinesIn(
   return rows.map((row) => ({ ...row, said: designSignSaidSchema.parse(row.said) }));
 }
 
-/** What each version was made of: its drawing and its site. */
-async function versionsIn(
+/** What a version was made of. */
+export interface VersionMade extends SignedOn {
+  readonly document: VersionDrawing['document'];
+  readonly site: DesignVersionFacts['site'];
+}
+
+export async function versionsIn(
   tx: DbTransaction,
   tenantId: string,
   ids: readonly string[],
-): Promise<ReadonlyMap<string, SignedOn>> {
+): Promise<ReadonlyMap<string, VersionMade>> {
   if (ids.length === 0) return new Map();
   const rows = await tx
     .select({ id: designVersion.id, body: designVersion.body, facts: designVersion.facts })
@@ -81,6 +88,19 @@ async function versionsIn(
       return [id, { document: studioDocumentSchema.parse(body), site }];
     }),
   );
+}
+
+/** A design as it is saved now; `now`: `null` where nothing is, or it is not there. */
+export async function designNowIn(
+  tx: DbTransaction,
+  tenantId: string,
+  designId: string,
+): Promise<{ readonly saved: number; readonly now: SignedOn | null }> {
+  const row = await documentRowOf(tx, tenantId, designId, false);
+  const saved = row?.version ?? 0;
+  const site = await siteSeenNowOf(tx, tenantId, designId);
+  if (row === null || saved < 1 || site === null) return { saved, now: null };
+  return { saved, now: { document: studioDocumentSchema.parse(row.body), site } };
 }
 
 /** Where the two signs of a design stand, against the save it has now; `saved` 0: nothing is saved. */
@@ -96,15 +116,13 @@ export async function signsNowIn(
   designId: string,
   roofs: RoofFacts,
 ): Promise<SignsNow> {
-  const row = await documentRowOf(tx, tenantId, designId, false);
-  const site = await siteSeenNowOf(tx, tenantId, designId);
+  const { saved, now } = await designNowIn(tx, tenantId, designId);
   const newest = await newestLinesIn(tx, tenantId, designId);
-  if (row === null || row.version < 1 || site === null || newest.length === 0) {
-    return { saved: row?.version ?? 0, signs: { steel: notSignedYet, electric: notSignedYet } };
+  if (now === null || newest.length === 0) {
+    return { saved, signs: { steel: notSignedYet, electric: notSignedYet } };
   }
   const approved = newest.filter(({ decision }) => decision === 'approved');
   const versions = await versionsIn(tx, tenantId, [...new Set(approved.map((l) => l.versionId))]);
-  const now = { document: studioDocumentSchema.parse(row.body), site };
   const stand = (kind: DesignSignKind) => standOf(kind, newest, versions, now, roofs);
-  return { saved: row.version, signs: { steel: stand('steel'), electric: stand('electric') } };
+  return { saved, signs: { steel: stand('steel'), electric: stand('electric') } };
 }

@@ -102,7 +102,7 @@ export class StudioDrawingsPaperService {
     const ask = { designId, saved, seenSite, count, ...beside };
     const of = await this.rows.versionToDraw(tenantId, ask, only, act);
     if (of === null) throw savedSince();
-    const { document, signs, signed, pictured } = of;
+    const { document, signs, signed, pictured, stage, built } = of;
     const missing = signsAwaited(forWhom, signs);
     if (missing.length > 0) throw notSigned(missing);
     const wanted = { answer: 'views_wanted', versionId: of.id } as const;
@@ -116,7 +116,7 @@ export class StudioDrawingsPaperService {
     const { weather, roofs } = beside;
     const drawn = {
       ...{ document, design, weather, formats, roofs, installer: head.company.name },
-      yearKwh: yearOf(asked),
+      ...{ yearKwh: yearOf(asked), built },
       // An app that knows no pictures would draw a sheet of empty rooms.
       set: {
         ...{ only, signed, connection },
@@ -135,9 +135,10 @@ export class StudioDrawingsPaperService {
         contentOf: (sheetsId): DrawingsPaperContent => ({
           kind: 'drawings',
           ...head,
-          issue: { job: of.job, version: of.number },
+          // A version that differs in its BOM alone has the drawings that the crew builds from.
+          issue: { job: of.job, version: of.crewVersion ?? of.number },
           ...{ kw: drawnKwOf(document), drawnBy: design.design.createdByName, signs, sheetsId },
-          ...{ wiringFaults, reader: forWhom },
+          ...{ wiringFaults, reader: forWhom, stage },
         }),
       },
       act,

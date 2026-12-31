@@ -2,7 +2,7 @@ import { MM_PER_M } from '../format/measurement';
 import { DRAWING_COLUMN } from './drawing-frame';
 import type { TableGap } from './drawing-gaps';
 import type { TablePlaced } from './drawing-placed';
-import { guardsOn, numbersSaid, type PlanAsk } from './drawing-plan';
+import { guardsOn, type PlanAsk } from './drawing-plan';
 import {
   type Block,
   type Fact,
@@ -15,6 +15,7 @@ import {
 import { roofsNamed, type ThingNamed } from './drawing-things';
 import { type Across, offSquare, type ViewPlace } from './drawing-view';
 import type { DrawingWords, LayoutWords, LegsMade } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import { kwOfPanels } from './panel-size';
 import type { PanelKind } from './panels';
 import { roofSlopeDeg } from './roof-built';

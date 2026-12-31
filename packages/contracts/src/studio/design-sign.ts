@@ -1,6 +1,7 @@
 import {
   DESIGN_CHANGE_HOWS,
   DESIGN_CHANGE_PARTS,
+  DESIGN_MOUNTS,
   DESIGN_SIGN_KINDS,
   DESIGN_SIGN_REFUSALS,
   DRAWING_CODES,
@@ -24,6 +25,7 @@ import {
 import { designParamsSchema } from './design';
 import { designLookedAt } from './design-version';
 import { studioDocumentSchema } from './document';
+import { studioSiteSchema } from './site';
 
 const c = initContract();
 
@@ -102,6 +104,11 @@ export const designSignWriteSchema = z.discriminatedUnion('decision', [
     ticks: designSignSaidSchema.shape.ticks,
     /** The papers of this sign that the person's device can show; absent: a device older than the workshop's sheets. */
     shown: signedCodesSchema.optional(),
+    /**
+     * The line on the person's screen that says what the papers are for; `null`: there was none. Absent: a device that
+     * does not know it.
+     */
+    stage: uuidSchema.nullable().optional(),
   }),
   z.object({
     decision: z.literal(designSignDecisionSchema.enum.returned),
@@ -190,6 +197,8 @@ export type SignAskWrite = z.infer<typeof signAskWriteSchema>;
 export const versionDrawingSchema = z.object({
   number: z.number().int().positive(),
   document: studioDocumentSchema,
+  /** The site that it was made for; absent: from an api that does not say it. */
+  site: studioSiteSchema.extend({ mount: extensibleEnum(DESIGN_MOUNTS) }).optional(),
 });
 export type VersionDrawing = z.infer<typeof versionDrawingSchema>;
 

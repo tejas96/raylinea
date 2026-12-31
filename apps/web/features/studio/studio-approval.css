@@ -95,6 +95,11 @@
   text-align: start;
 }
 
+/* Alone in the window it is as tall as its words. */
+.hg-side-body > .hg-pressable.hg-approval-row {
+  flex: none;
+}
+
 .hg-approval-facts {
   display: flex;
   flex-direction: column;

@@ -3,6 +3,7 @@ import type { SignShown } from '@raylinea/data/react';
 import { DESIGN_SIGN_KINDS, type DesignSignKind, type StepInHand } from '@raylinea/domain';
 import { Button, ShellGlyph } from '@raylinea/ui';
 import type { KnownFacts } from './approval-facts';
+import { AfterBuildRow } from './StudioAfterBuild';
 import { ApprovalAsk } from './StudioApprovalAsk';
 import { ApprovalFoot, OldSign, SIGN_GLYPH, SignedCard, WrittenNote } from './StudioApprovalParts';
 import { RoofPaperRows } from './StudioRoofPaper';
@@ -71,6 +72,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
     return (
       <div className="hg-side-body">
         <Empty kind={shown.kind} facts={facts} />
+        <AfterBuildRow {...{ facts, signed: false }} />
       </div>
     );
   }
@@ -80,6 +82,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
         <div className="hg-side-body">
           <SignedCard {...{ sign, facts }} />
           {shown.kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
+          <AfterBuildRow {...{ facts, signed: false }} />
         </div>
         <PrintFoot count={1} facts={facts} />
       </>
@@ -90,6 +93,7 @@ function Mine({ facts }: { facts: KnownFacts }) {
       <div className="hg-side-body">
         <OldSign {...{ sign, facts }} />
         {shown.kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
+        <AfterBuildRow {...{ facts, signed: false }} />
       </div>
       <ApprovalFoot facts={facts} hint={null}>
         <BackTo {...{ sign, facts }} />
@@ -130,7 +134,7 @@ function Theirs({ sign, facts }: { sign: SignShown; facts: KnownFacts }) {
   );
 }
 
-/** Where both signs stand, and the roof certificates. */
+/** Where both signs stand, the roof certificates, and what the drawings are for. */
 export function BothSigns({ facts }: { facts: KnownFacts }) {
   return (
     <>
@@ -138,6 +142,7 @@ export function BothSigns({ facts }: { facts: KnownFacts }) {
         <Theirs key={kind} sign={facts.known.signs[kind]} facts={facts} />
       ))}
       <RoofPaperRows facts={facts} />
+      <AfterBuildRow {...{ facts, signed: facts.known.allGiven }} />
     </>
   );
 }

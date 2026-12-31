@@ -18,6 +18,8 @@ export type PartId = string & { readonly [STEEL_PART]: true };
 declare const STEEL_WALK: unique symbol;
 /** A walkway of the design, `w1` to `w99`. */
 export type WalkId = string & { readonly [STEEL_WALK]: true };
+/** What a walkway is called by. */
+export const walkNumberOf = (id: WalkId): number => Number.parseInt(id.slice(1), 10);
 
 declare const STEEL_PERGOLA: unique symbol;
 /** A pergola of the design, `g1` to `g50`. Its posts are `PartId`s, given inside it. */

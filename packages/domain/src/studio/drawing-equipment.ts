@@ -3,11 +3,11 @@ import { DRAWING_BODY } from './drawing-frame';
 import { sizeWithin } from './drawing-letters';
 import type { DrawingMark, Spot } from './drawing-marks';
 import { boxDrawn, linesDrawn, type Room, wordsDrawn } from './drawing-pen';
-import { numbersSaid } from './drawing-plan';
 import type { WiringPlaces } from './drawing-read';
 import type { ViewPlace } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
+import { numbersSaid } from './numbers-said';
 import type { WirePlace } from './wiring';
 
 /** The equipment of the wiring on a plan, each with its name beside the plan. */

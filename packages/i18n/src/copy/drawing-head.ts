@@ -32,7 +32,7 @@ export function drawingHead(
   t: Translator['t'],
   { pack, kwp: sizeOf }: Pick<DrawingFigures, 'pack' | 'kwp'>,
   { day: made, version }: DrawingsIssue,
-  { company, customer, kwp, site, madeBy, signs, wiringFaults }: DrawingsAbout,
+  { company, customer, kwp, site, madeBy, signs, wiringFaults, stage }: DrawingsAbout,
 ): DrawingHeadSaid {
   const dayOf = (day: string | number) => formatDate(pack, day, PAPER_LANGUAGE);
   const issue = version === null ? NOT_SAID : `${version}`;
@@ -45,6 +45,6 @@ export function drawingHead(
         ...{ version, dayOf, kinds: signsOnSheet(code) },
         faults: drawingGroupOf(code) === 'electrical' ? wiringFaults : 0,
       }),
-    ...{ date: dayOf(made), version: issue },
+    ...{ date: dayOf(made), version: issue, stage },
   };
 }

@@ -25,8 +25,8 @@ export class StudioSignPapersService {
   ) {}
 
   /**
-   * `changed`: the design was saved or sent back since the person looked (`seen`: the newest line on their screen;
-   * `shown`: the papers that stood there);
+   * `changed`: the design was saved or sent back since the person looked, or its papers are for another stage (`seen`:
+   * the newest line on their screen; `shown`: the papers that stood there; `stage`: the line that said what for);
    * `nothing`: it has no paper of this kind. A design that fails to be drawn is not signed.
    */
   async drawnFor(
@@ -35,6 +35,7 @@ export class StudioSignPapersService {
       readonly kind: DesignSignKind;
       readonly seen: string | null;
       readonly shown: readonly string[] | undefined;
+      readonly stage: string | null | undefined;
     },
     {
       design,
@@ -49,7 +50,7 @@ export class StudioSignPapersService {
     const { t } = await createTranslator(PAPER_LANGUAGE);
     const { weather, roofs } = ask;
     const drawn = {
-      ...{ document: of.document, design, weather, formats, roofs },
+      ...{ document: of.document, built: of.built, design, weather, formats, roofs },
       // Only the cover and the customer's page say these, and one sign alone covers neither.
       ...{ yearKwh: 'unread' as const, installer: null },
       set: {

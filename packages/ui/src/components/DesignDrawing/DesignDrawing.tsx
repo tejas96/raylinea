@@ -8,6 +8,7 @@ import {
   type DrawnWords,
   LOGO_LETTERS,
   PAPER_LANGUAGE,
+  type SheetMark,
 } from '@raylinea/domain';
 import { memo, useState } from 'react';
 import type { DesignDrawingProps } from './DesignDrawing.types';
@@ -128,6 +129,9 @@ function Mark({ mark, logoUrl }: { mark: DrawingMark; logoUrl: string | null }) 
   }
 }
 
+/** A cloud stands over what it is round: under it, the floor of a roof would hide it. */
+const isCloud = ({ of }: SheetMark): boolean => of === 'cloud';
+
 /** One sheet of a design's drawings, as wide as its holder: lines and letters, so it is sharp at any size. */
 export const DesignDrawing = memo(function DesignDrawing({
   sheet,
@@ -135,7 +139,9 @@ export const DesignDrawing = memo(function DesignDrawing({
   logoUrl,
   pictures,
 }: DesignDrawingProps) {
-  const marks = [...sheet.frame, ...sheet.page, ...sheet.views.flatMap((view) => view.marks)];
+  const page = sheet.page.filter((mark) => !isCloud(mark));
+  const views = sheet.views.flatMap((view) => view.marks);
+  const marks = [...sheet.frame, ...page, ...views, ...sheet.page.filter(isCloud)];
   return (
     <div
       className="hg-drawing"

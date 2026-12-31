@@ -85,6 +85,10 @@ import {
   type DesignSignRepository,
 } from './studio/design-sign-repository';
 import {
+  createDesignStageRepository,
+  type DesignStageRepository,
+} from './studio/design-stage-repository';
+import {
   createDrawingsPaperRepository,
   type DrawingsPaperRepository,
 } from './studio/drawings-paper-repository';
@@ -171,6 +175,7 @@ export interface Repositories {
   paperSet: PaperSetRepository;
   /** The two signs of a design, and who is asked for them. */
   designSign: DesignSignRepository;
+  designStage: DesignStageRepository;
   designProposal: DesignProposalRepository;
   places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
@@ -286,6 +291,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     roofPaper: createRoofPaperRepository(api),
     paperSet: createPaperSetRepository(api),
     designSign: createDesignSignRepository(api),
+    designStage: createDesignStageRepository(api),
     designProposal: createDesignProposalRepository(api),
     places: createPlacesRepository(api),
     customerLinks: createCustomerLinksRepository(api),

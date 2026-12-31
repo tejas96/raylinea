@@ -20,6 +20,7 @@ import {
   waysOn,
 } from './drawing-view';
 import type { GroundPoint } from './ground';
+import { numbersSaid } from './numbers-said';
 import { roofKindOf } from './roof-kind';
 import type { RoofFacts } from './roof-levels';
 import { parapetInsidesOf } from './roof-parapet-inside';
@@ -256,17 +257,6 @@ export function tableTag(
   if (size < LEAST) return null;
   const said = [wordsAmid(says, amid, size, { bold: true })];
   return [...behindWords(said), ...said];
-}
-
-/** Numbers one after the other as one: `1–5, 9`. */
-export function numbersSaid(numbers: readonly number[]): string {
-  const runs: [number, number][] = [];
-  for (const number of [...new Set(numbers)].sort((a, b) => a - b)) {
-    const last = runs.at(-1);
-    if (last?.[1] === number - 1) last[1] = number;
-    else runs.push([number, number]);
-  }
-  return runs.map(([a, b]) => (a === b ? String(a) : `${a}–${b}`)).join(', ');
 }
 
 /** The least room up the sheet for a line's numbers. */

@@ -7,7 +7,6 @@ import { marksBrief } from './drawing-line-room';
 import type { DrawingMark, DrawingSheet, SheetMark } from './drawing-marks';
 import { furtherSheets } from './drawing-more';
 import { linesDrawn, marksOf, type Room } from './drawing-pen';
-import { numbersSaid } from './drawing-plan';
 import { standing, standsLegend, standsSheet } from './drawing-stands';
 import {
   type Block,
@@ -28,6 +27,7 @@ import { CABLE_INKS, wallDrawn } from './drawing-wall-view';
 import { cableLines, type WallSeen, wallsSeen } from './drawing-walls';
 import type { DrawingWords } from './drawing-words';
 import { letterOf } from './letters-of';
+import { numbersSaid } from './numbers-said';
 import { roofNameOf } from './roof-names';
 import { BOX_FRONT_M } from './wiring-things';
 

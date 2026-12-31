@@ -12,9 +12,9 @@ import {
   type WalksCovered,
   type WiringLost,
   type WiringRules,
+  walkNumberOf,
   wiringLostOf,
 } from '@raylinea/domain';
-import { walkNumberOf } from './steel-walks-shown';
 
 /** The questions a held change asks (`steel-held.ts`): what each names, their order, and their answers. */
 

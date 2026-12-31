@@ -1,5 +1,6 @@
 /** The design studio's view models: one per screen pair, the web's and the phone's alike. */
 
+export type * from './after-build-view';
 export type * from './approval-view';
 export type * from './bom-money-view';
 export type * from './bom-papers-view';

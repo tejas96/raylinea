@@ -11,7 +11,6 @@ import { HEADING_H, headingDrawn } from './drawing-heading';
 import type { DrawingMark, DrawingSheet } from './drawing-marks';
 import { furtherSheets } from './drawing-more';
 import { boxDrawn, linesDrawn, marksOf, type Room, wordsDrawn } from './drawing-pen';
-import { numbersSaid } from './drawing-plan';
 import {
   type Block,
   type Fact,
@@ -24,6 +23,7 @@ import {
   stackOf,
 } from './drawing-tables';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import type { WiredAsk } from './wiring-parts';
 
 /** The cable schedule: every cable with its mark, how its ends are marked on the site, and how much of each is needed. */

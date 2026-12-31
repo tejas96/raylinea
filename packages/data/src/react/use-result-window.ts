@@ -33,7 +33,7 @@ export type ResultWindowAt =
   | {
       readonly tab: 'approval';
       readonly kind: DesignSignKind;
-      readonly page: 'back' | 'ask' | 'returned';
+      readonly page: 'back' | 'ask' | 'returned' | 'built';
     }
   | {
       readonly tab: 'approval';
@@ -56,6 +56,10 @@ export const roofWindowOf = ({ at }: Pick<ResultWindow, 'at'>): RoofWindowAt | n
   at?.tab === 'approval' && (at.page === 'stands' || at.page === 'list' || at.page === 'roof')
     ? at
     : null;
+
+/** The page that says what the drawings are for, and what changed on the site. */
+export const isBuiltPage = ({ at }: Pick<ResultWindow, 'at'>): boolean =>
+  at?.tab === 'approval' && at.page === 'built';
 
 export interface ResultWindow {
   readonly at: ResultWindowAt | null;

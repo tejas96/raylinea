@@ -1,6 +1,6 @@
 'use client';
-import type { SignAsk } from '@raylinea/contracts';
-import type { SignShown, SignTrouble } from '@raylinea/data/react';
+import type { SignAsk, TranslatedText } from '@raylinea/contracts';
+import type { SignShown, SignsUnread, SignTrouble } from '@raylinea/data/react';
 import { DESIGN_SIGN_KINDS, type DesignSignKind } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui';
@@ -10,6 +10,7 @@ import { useFilesLeave } from '../hooks/use-phone-files';
 import { useSignedPaperSave } from '../hooks/use-signed-paper-save';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
 import { ResultPageHead, ResultTabsHead } from './StudioResultTabs';
+import { Working } from './StudioSteelTile';
 
 export const SIGN_GLYPH: Readonly<Record<DesignSignKind, ShellGlyphName>> = {
   steel: 'hammer',
@@ -32,6 +33,34 @@ export function ApprovalHead({
   }
   const back = onBack && { label: words.approval.toList, go: onBack };
   return <ResultPageHead {...{ title, back, words }} onClose={result.moves.closeBom} />;
+}
+
+/** Something is still read, or could not be: a person never takes that for "not signed". */
+export function SignsNotRead({
+  unread,
+  words,
+  again,
+}: {
+  unread: SignsUnread | null;
+  words: Pick<StudioCanvasWords['approval'], 'reading' | 'unread' | 'unreadOffline'>;
+  again: TranslatedText;
+}) {
+  if (unread === null || unread === 'coming') {
+    return (
+      <p className="hg-approval-wait" role="status">
+        <Working now />
+        {words.reading}
+      </p>
+    );
+  }
+  return (
+    <div className="hg-approval-empty" role="status">
+      <p>{unread.offline ? words.unreadOffline : words.unread}</p>
+      <Button variant="secondary" size="md" onClick={unread.retry}>
+        {again}
+      </Button>
+    </div>
+  );
 }
 
 /** The foot of a page: what went wrong or what the acts mean, and the acts. */

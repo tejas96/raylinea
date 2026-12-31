@@ -1,12 +1,14 @@
 import type { MarketSigns } from '../format/drawing-facts';
 import type { PanelMarketFacts } from '../format/panel-facts';
+import { type BuiltAsk, builtOn } from './drawing-built-on';
 import { cablesMarked } from './drawing-cables';
+import { changesDrawing } from './drawing-changes';
 import { clientDrawing } from './drawing-client';
+import { isClouded, unclouded } from './drawing-clouds';
 import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
 import { cutsDrawing } from './drawing-cuts';
 import { earthDrawing } from './drawing-earth';
 import { equipmentLayout } from './drawing-equipment-layout';
-import { drawingFrame } from './drawing-frame';
 import { gaDrawing } from './drawing-ga';
 import { tableGapsOf } from './drawing-gaps';
 import { holesDrawing } from './drawing-holes';
@@ -19,14 +21,8 @@ import { lineDrawing, needsTransformer } from './drawing-line';
 import { loadsDrawing } from './drawing-loads';
 import type { LoadsAsk } from './drawing-loads-facts';
 import type { SteelAsked } from './drawing-loads-seen';
-import {
-  type DrawingPage,
-  type DrawingSheet,
-  type DrawnSheet,
-  type HouseView,
-  VIEWS_SHEET,
-} from './drawing-marks';
-import { marksOf } from './drawing-pen';
+import { type DrawingPage, type DrawingSheet, type HouseView, VIEWS_SHEET } from './drawing-marks';
+import { drawnOnce } from './drawing-once';
 import { type PlanAsk, upOf } from './drawing-plan';
 import { planOf } from './drawing-planned';
 import { readOn } from './drawing-read';
@@ -40,14 +36,15 @@ import { siteDrawing } from './drawing-site';
 import { stepsDrawing } from './drawing-steps';
 import { stringsDrawing } from './drawing-strings';
 import { COVER_VIEW, houseViewsOf, viewsDrawing } from './drawing-views';
-import type { DrawingHeadSaid, DrawingWords } from './drawing-words';
+import type { DrawingWords } from './drawing-words';
 import { wayOf } from './panel-cross-ways';
+import type { DrawnSet } from './site-changes';
 import { DRAWING_CODES, type DrawingCode } from './vocabulary';
 import { feedsNothing } from './wiring-lines';
 import { phasedParts, type WiredAsk, wiringPartsOf } from './wiring-parts';
 
 /**
- * Every drawing of a design, and the frame of each: made of the design and of what its steps worked out, with no
+ * Every drawing of a design: made of the design and of what its steps worked out, with no
  * screen, so a page of the app and a server draw the same.
  */
 
@@ -69,12 +66,17 @@ export interface DrawingAsk extends Omit<CoverAsk, 'scene' | 'tables'> {
 /** Which drawings a set has, and which of them are not drawn anew. */
 export interface SetAsk {
   readonly only: readonly DrawingCode[];
-  /** The sheets that a sign names, as they were signed: they stand in the place of those of now. */
+  /**
+   * The sheets that a sign names, as they were signed: they stand in the place of those of now. Their clouds are drawn
+   * anew: another version may be for construction since.
+   */
   readonly signed: readonly DrawingPage[];
   /** The pictures of the 3D that there are, by their names. With one of them missing the 3D views are left out. */
   readonly pictured: ReadonlySet<string> | 'all';
   /** For a power company: what it knows the site by, on the cover. `null`: the set is for another reader. */
   readonly connection: ConnectionNumbers | null;
+  /** Only for a set as built: a cloud stands round what is not as it was. */
+  readonly built: BuiltAsk<DrawingAsk> | null;
 }
 
 /** Makes one drawing of a design: its sheets, none where the design has nothing for it. */
@@ -245,52 +247,61 @@ function withViews(
   );
 }
 
+/** The sheets of a set, with its 3D views and without its cover. */
+function drawnOf(
+  ask: DrawingAsk,
+  plan: PlanAsk,
+  { only, signed, pictured }: Omit<SetAsk, 'connection' | 'built'>,
+  words: DrawingWords,
+): readonly DrawingSheet[] {
+  const others = setOf(makersOf(ask, plan, words), { only, signed });
+  const has = (picture: string) => pictured === 'all' || pictured.has(picture);
+  return only.includes(VIEWS_SHEET) ? withViews(others, ask, plan, has, words) : others;
+}
+
 /** The sheets of a set in their order, with no frame yet. */
-export function drawingPagesOf(
+export const drawingPagesOf = (
   ask: DrawingAsk,
   words: DrawingWords,
   set: SetAsk,
-): readonly DrawingPage[] {
+): readonly DrawingPage[] => drawnSetOf(ask, words, set).pages;
+
+/** The same, with what is not as it was. */
+export function drawnSetOf(
+  ask: DrawingAsk,
+  words: DrawingWords,
+  { connection, built, signed, only, pictured }: SetAsk,
+): DrawnSet {
   const plan = planOf(ask);
-  const { only, pictured, connection } = set;
-  const others = setOf(makersOf(ask, plan, words), set);
-  const has = (picture: string) => pictured === 'all' || pictured.has(picture);
-  const drawings = only.includes(VIEWS_SHEET) ? withViews(others, ask, plan, has, words) : others;
+  const clouded = new Set(signed.filter(isClouded).map(({ code }) => code));
+  const now = drawnOf(ask, plan, { only, pictured, signed: signed.map(unclouded) }, words);
+  const { drawings, told } =
+    built === null
+      ? { drawings: now, told: null }
+      : builtOn(built, {
+          ...{ ask, drawings: now },
+          signed: new Set(signed.flatMap(({ code }) => (clouded.has(code) ? [] : [code]))),
+          // Of its 3D only the words are compared, so no picture is awaited.
+          drawnOf: (before) =>
+            drawnOnce(before, { only, words }, () =>
+              drawnOf(before, planOf(before), { only, pictured: 'all', signed: [] }, words),
+            ),
+        });
+  const further = told === null ? [] : changesDrawing(told, words);
   const cover = () =>
     coverDrawing(
       { ...ask, ...plan },
-      { others: listedOf(drawings, words), pictured: has(COVER_VIEW), connection },
+      {
+        ...{ others: listedOf(drawings, words), own: 1 + further.length, connection },
+        pictured: pictured === 'all' || pictured.has(COVER_VIEW),
+      },
       words,
     );
-  const sheets = [...(only.includes(COVER) ? [cover()] : []), ...drawings];
-  return sheets.map((sheet) => {
+  const sheets = [...(only.includes(COVER) ? [cover(), ...further] : []), ...drawings];
+  const pages = sheets.map((sheet) => {
     const alike = sheets.filter(({ code }) => code === sheet.code);
     const part = alike.length === 1 ? null : words.sheetOf(alike.indexOf(sheet) + 1, alike.length);
     return { ...sheet, title: words.title(sheet.code), part };
   });
-}
-
-/** The scale of a sheet; where its views have different ones, each says its own. */
-function scaleSaid({ views }: Pick<DrawingPage, 'views'>, words: DrawingWords): string {
-  const [scale, ...others] = new Set(views.map((view) => view.scale));
-  if (scale === undefined) return words.none;
-  return others.length === 0 ? words.ratio(scale) : words.asShown;
-}
-
-/** Those sheets with their frames, for the people that `head` names. */
-export function drawingsFramed(
-  pages: readonly DrawingPage[],
-  head: DrawingHeadSaid,
-  words: DrawingWords,
-): readonly DrawnSheet[] {
-  return pages.map((page, i) => {
-    const frame = drawingFrame({
-      ...{ ...head, title: page.title, code: page.code, names: words.names },
-      approved: head.approved(page.code),
-      ...{ warns: words.warns, status: words.status, madeWith: words.madeWith, none: words.none },
-      scale: scaleSaid(page, words),
-      sheet: words.sheetOf(i + 1, pages.length),
-    });
-    return { ...page, frame: marksOf('frame', frame) };
-  });
+  return { pages, told };
 }

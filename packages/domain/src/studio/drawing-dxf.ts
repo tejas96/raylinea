@@ -64,6 +64,7 @@ const LAYERS: Readonly<Record<DrawingPart, string>> = {
   point: 'PV-POINT',
   string: 'PV-STRING',
   plate: 'PV-LABEL',
+  cloud: 'PV-CLOUD',
 };
 
 /** The colour of each ink, by the numbers that every CAD program knows; 7 is black on white and white on black. */

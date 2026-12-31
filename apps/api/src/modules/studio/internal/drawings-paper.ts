@@ -8,12 +8,14 @@ import {
   PAPER_LANGUAGE,
   type RoofFacts,
   type StudioDocument,
+  SUPPLY_PHASES,
   weatherSource,
   weatherTold,
   wiringAirOf,
   wiringRulesOf,
 } from '@raylinea/domain';
 import {
+  type BuiltAsk,
   basisOf,
   type DrawingAsk,
   designSizeOf,
@@ -26,6 +28,7 @@ import {
   stepsWorkedOf,
 } from '@raylinea/domain/studio-kernel';
 import { drawingFiguresOf, drawingHead, drawingWords, type Translator } from '@raylinea/i18n';
+import type { BuiltFrom } from '../studio.design-stage.repository';
 import type { DesignFacts } from '../studio.repository';
 
 /** The papers' own language and the market's units: what the screens draw the sheets with too. */
@@ -72,12 +75,43 @@ function askOf({
   });
 }
 
-/** The sheets of a design as it is drawn. */
+/** The version that was for construction, drawn as today: only what a person changed is not as it was. */
+function builtAskOf(drawn: Drawn, { before, byHand }: BuiltFrom): BuiltAsk<DrawingAsk> {
+  if (before === null) return { before, byHand };
+  const { version, at, document, site } = before;
+  const { mount, ...builtAt } = site;
+  const { design } = drawn;
+  const then = {
+    ...design,
+    design: { ...design.design, mount },
+    // Its name and its address are no part of what is built.
+    site: {
+      ...{ ...builtAt, name: design.site.name, address: design.site.address },
+      supplyPhase: SUPPLY_PHASES.find((phase) => phase === site.supplyPhase) ?? null,
+    },
+  };
+  return {
+    before: {
+      since: { version, day: at.getTime() },
+      ask: askOf({ ...drawn, document, design: then }),
+    },
+    byHand,
+  };
+}
+
+/** The sheets of a design as it is drawn; `built`: only as built, with what they are told against. */
 export const drawingsMadeOf = (
   t: Translator['t'],
-  { set, ...drawn }: Drawn & { readonly set: SetAsk },
+  {
+    set,
+    built,
+    ...drawn
+  }: Drawn & { readonly set: Omit<SetAsk, 'built'>; readonly built: BuiltFrom | null },
 ): readonly DrawingPage[] =>
-  drawingPagesOf(askOf(drawn), drawingWords(t, figuresOf(drawn.formats)), set);
+  drawingPagesOf(askOf(drawn), drawingWords(t, figuresOf(drawn.formats)), {
+    ...set,
+    built: built && builtAskOf(drawn, built),
+  });
 
 /** The buildings of a design, each with what its roof certificate says: no cable is in it. */
 export function housesSaidOf(
@@ -127,14 +161,25 @@ export function drawingsShownOf(
   t: Translator['t'],
   formats: FormatPack,
   pages: readonly DrawingPage[],
-  { company, project, site, kw, drawnBy, signs, wiringFaults, day, issue }: DrawingsPaperContent,
+  {
+    company,
+    project,
+    site,
+    kw,
+    drawnBy,
+    signs,
+    wiringFaults,
+    stage,
+    day,
+    issue,
+  }: DrawingsPaperContent,
 ): readonly DrawnSheet[] {
   const figures = figuresOf(formats);
   const { name, address } = company;
   const about = {
     company: { name, address, letters: companyLetters(name) },
     ...{ customer: project, kwp: kw, site, madeBy: drawnBy, signs },
-    wiringFaults: wiringFaults ?? null,
+    ...{ wiringFaults: wiringFaults ?? null, stage: stage ?? 'approval' },
   };
   const head = drawingHead(t, figures, { day, version: issue.version }, about);
   return drawingsFramed(pages, head, drawingWords(t, figures));

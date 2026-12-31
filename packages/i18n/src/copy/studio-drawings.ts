@@ -14,6 +14,7 @@ const DRAWINGS = {
   year: /*i18n*/ { id: 'energy a year' },
   company: /*i18n*/ { id: 'your company' },
   signs: /*i18n*/ { id: 'signs' },
+  stage: /*i18n*/ { id: 'what the drawings are for' },
   failed: /*i18n*/ { id: 'The drawings could not be made for this design.' },
   /** Over the sheets: this device could not take the pictures of the 3D. */
   noViews: /*i18n*/ { id: 'The 3D views (G-05) could not be made on this device.' },

@@ -3,7 +3,7 @@ import { DRAWING_COLUMN } from './drawing-frame';
 import { inputNumber } from './drawing-line-lists';
 import type { Spot } from './drawing-marks';
 import { linesDrawn, type Room, roundDrawn, wordsAmid } from './drawing-pen';
-import { guardRow, numbersSaid } from './drawing-plan';
+import { guardRow } from './drawing-plan';
 import {
   DOT_R,
   dashedOf,
@@ -27,6 +27,7 @@ import {
   stackHigh,
 } from './drawing-tables';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import type { WiredAsk } from './wiring-parts';
 import { stringVoltsOf } from './wiring-string-reads';
 

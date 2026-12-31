@@ -200,10 +200,13 @@ export function coverDrawing(
   ask: CoverAsk,
   {
     others,
+    own,
     pictured,
     connection,
   }: {
     readonly others: readonly SheetListed[];
+    /** On how many sheets the cover is, with those after it. */
+    readonly own: number;
     readonly pictured: boolean;
     readonly connection: ConnectionNumbers | null;
   },
@@ -224,7 +227,7 @@ export function coverDrawing(
   const named = standardsOf(ask.standards, {
     ...{ document: ask.document, wired, steel: ask.legs !== null, bySea: ask.place.bySea === true },
   });
-  const listed = [{ code: 'G-01', title: words.title('G-01'), many: 1 } as const, ...others];
+  const listed = [{ code: 'G-01', title: words.title('G-01'), many: own } as const, ...others];
   const lists = [
     gridBlock({
       title: cover.list,
