@@ -1,5 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
-import type { BomGroupName, BomLeft, BomSpec, Spare } from './bom';
+import type { BomGroupName, BomLeft, BomName, BomSpec, Spare } from './bom';
 import { barsBought, coatOf } from './bom-bars';
 import {
   BAG_SPARE,
@@ -21,6 +21,7 @@ import {
   type WalkCount,
   type WalkPartName,
 } from './steel-walks-count';
+import { walkPartWord } from './steel-walks-words';
 
 /**
  * The steel of a BOM beside its bars (`bom-bars.ts`): every small part the steel list counts, the feet with
@@ -165,6 +166,8 @@ function civilBought({ list: { civil, ballast } }: SteelAnswered): readonly Coun
 /** Its length and its weight are figures of a walkway, not things to buy. */
 const NOT_BOUGHT: ReadonlySet<WalkPartName> = new Set(['metres', 'kg']);
 
+const walkNamed = (part: WalkPartName): BomName => ({ of: 'walkway', part: walkPartWord(part) });
+
 /** The parts of all the walkways together. */
 export const walksBought = (
   walks: readonly WalkCount[],
@@ -173,7 +176,7 @@ export const walksBought = (
   walks.flatMap((walk) =>
     WALK_PART_NAMES.filter((part) => !NOT_BOUGHT.has(part)).map(
       (part): Counted => ({
-        ...{ group: 'mms', part: `walkway_${part}`, name: { of: 'walkway', part } },
+        ...{ group: 'mms', part: `walkway_${part}`, name: walkNamed(part) },
         spec: part === 'screws' && screw !== null ? { kind: 'size', size: screw } : null,
         ...{ amount: walk[part], unit: WALK_PART_UNITS[part] === 'm' ? 'm' : 'nos' },
       }),

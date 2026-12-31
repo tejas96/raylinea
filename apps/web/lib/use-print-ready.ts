@@ -60,16 +60,16 @@ export function usePrintReady(drawn: boolean): void {
 
 /**
  * A print page that cannot print its paper whole — a grant expired or not its own, a page of the
- * document this web does not know — says so on its root
+ * document this web does not know, a picture that did not come — says so on its root
  * element at once (`PRINT_REFUSED_ATTRIBUTE`), so the renderer fails the print now rather than
  * waiting out its timeout, and no empty page is ever kept as the PDF.
  */
-export function usePrintRefused(refused: boolean): void {
+export function usePrintRefused(refused: boolean, why: PrintRefusal = 'document'): void {
   useEffect(() => {
     if (!refused) return;
-    refuse('document');
+    refuse(why);
     return () => document.documentElement.removeAttribute(PRINT_REFUSED_ATTRIBUTE);
-  }, [refused]);
+  }, [refused, why]);
 }
 
 /** The page's title is the document's own name, which the PDF carries as its title. */

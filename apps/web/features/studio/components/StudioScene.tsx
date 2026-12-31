@@ -66,7 +66,7 @@ export interface StudioSceneProps {
   objects: ObjectsInScene;
   /** The design's panels, placed and offered, and the steel under them. */
   panels: PanelsInScene;
-  /** The camera that takes the house for its proposal and its energy report. */
+  /** The camera that takes the house for its proposal, its energy report and its drawings. */
   house: HouseCamera;
   /** Measure's marks, in every step and view; `null` while Measure is off, or a proposal's pictures are taken. */
   measure: MeasureInScene | null;
@@ -305,9 +305,11 @@ export function StudioScene({
         <StudioHouseCamera
           house={house}
           lamp={lamp}
-          waits={!house.on || tops.stageWaits || tops.roofsComing}
+          waits={tops.stageWaits || tops.roofsComing}
           tops={asked.house?.tops}
           rows={panels.drawn.rows}
+          roofs={roofScene}
+          rods={panels.drawn.safety.rods}
           things={objects.shown}
           picture={picture.kind}
           {...{ clear, room, rise }}

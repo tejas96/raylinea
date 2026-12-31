@@ -5,9 +5,11 @@ import type {
   DrawingReader,
   DrawingWords,
   DrawnSheet,
+  ViewsBarred,
 } from '@raylinea/domain';
 import type { PaperOut, PaperTaker } from './bom-papers-view';
 import type { ResultNote } from './result-note-view';
+import type { ViewShots } from './use-house-camera';
 
 /** The drawings of the design as they stand now: made on this device from what the steps worked out. */
 
@@ -28,7 +30,17 @@ export interface SigningShown extends SheetsShown {
   readonly placeAgain: (() => void) | null;
 }
 
+/** The pictures of the 3D on the sheets, taken by this device of the design as it stands. */
+export interface ViewsShown {
+  /** Empty until they are taken: their rooms on the sheets stand empty. */
+  readonly shots: ViewShots;
+  readonly coming: boolean;
+  /** They could not be taken, so their sheets are left out: tries once more. `null`: they did not fail. */
+  readonly again: (() => void) | null;
+}
+
 export interface DrawingsShown extends SheetsShown {
+  readonly views: ViewsShown;
   /** The steps' own words of what is not done or not right. */
   readonly notes: readonly ResultNote[];
   /** The design has no wiring, so the set has no drawing of it. */
@@ -66,7 +78,7 @@ export interface DrawingsScreen {
 /** A file beside the paper's own: all drawings for a CAD program, or the picture of `sheet`. */
 export type DrawingsFile =
   | { readonly use: 'dxf' }
-  | { readonly use: 'png'; readonly sheet: Pick<DrawnSheet, 'code' | 'part'> };
+  | { readonly use: 'png'; readonly sheet: Pick<DrawnSheet, 'code' | 'part' | 'pictures'> };
 
 /** One press for the paper of a reader. `look`: on the screen. */
 export interface DrawingsPrintAsk {
@@ -75,9 +87,16 @@ export interface DrawingsPrintAsk {
 }
 export type DrawingsPaperAsk = DrawingsPrintAsk | DrawingsFile;
 
+/** Why a paper has not the 3D views of its set: this device could not keep them, or keeps none. */
+export type ViewsLeftOut = 'failed' | ViewsBarred;
+
 export interface DrawingsPaperScreen {
   /** The paper on the screen, over the window; `null`: there is none. */
   readonly shown: DrawingsPaper | null;
+  /** Of the last paper made to look at, print or send; `null`: nothing is left out of it. */
+  readonly viewsLeftOut: ViewsLeftOut | null;
+  /** The sheet whose PNG was made without the picture that it has on the screen; `null`: that of none. */
+  readonly unpictured: DrawingsFile | null;
   /** Where the last press for the paper stands. */
   readonly out: PaperOut<DrawingsPrintAsk>;
   /** And the last one for a file beside it: it goes on while the page that prints them is open. */
@@ -87,6 +106,8 @@ export interface DrawingsPaperScreen {
   readonly moves: {
     /** A press while one of its kind is out does nothing. The paper in sight is the one that is saved. */
     readonly take: (ask: DrawingsPaperAsk, hands: PaperTaker) => void;
+    /** Makes the paper in sight anew, in its place: its 3D views are tried again. */
+    readonly again: (reader: DrawingReader) => void;
     readonly close: () => void;
   };
 }

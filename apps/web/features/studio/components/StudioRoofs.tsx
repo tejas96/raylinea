@@ -8,6 +8,7 @@ import type { Texture } from 'three';
 import type { RoofTopPicture } from './photo-reader';
 import { StudioRoofLooks, useRoofMeshes } from './StudioRoofLooks';
 import { quietKind, RoofMove } from './StudioRoofMotion';
+import { sceneParts } from './scene-parts';
 import { type SceneScreen, screenOfFrame } from './scene-screen';
 import { type SteelBoxes, steelBoxesOf } from './steel-see-through';
 
@@ -115,7 +116,7 @@ function RoofModel({
       ref={(group) => {
         if (group !== null) standAt(group, rise.current);
       }}
-      name="roofs"
+      name={sceneParts.roofs}
       userData={{ rises: true, metres: Math.max(model.topM, highest) }}
     >
       <StudioRoofLooks model={model} palette={palette} photo={map} steel={steel} />

@@ -4,6 +4,7 @@ import {
   type DrawingMark,
   type DrawnLine,
   type DrawnLogo,
+  type DrawnPicture,
   type DrawnWords,
   LOGO_LETTERS,
   PAPER_LANGUAGE,
@@ -75,6 +76,29 @@ function Logo({ mark, logoUrl }: { mark: DrawnLogo; logoUrl: string | null }) {
   );
 }
 
+/** The line round a picture, as wide as the thin ones of a sheet. */
+const EDGE_MM = 0.18;
+
+/** A picture of the 3D in its room, which stands empty until it is there. */
+function Picture({ room, url }: { room: DrawnPicture; url: string | undefined }) {
+  const [notThere, setNotThere] = useState<string | null>(null);
+  const box = { x: room.at[0], y: room.at[1], width: room.wide, height: room.high };
+  return (
+    <>
+      <rect {...box} style={{ fill: inkOf('floor') }} />
+      {url === undefined || url === notThere ? null : (
+        <image
+          href={url}
+          {...box}
+          preserveAspectRatio="xMidYMid slice"
+          onError={() => setNotThere(url)}
+        />
+      )}
+      <rect {...box} strokeWidth={EDGE_MM} style={{ fill: 'none', stroke: inkOf('soft') }} />
+    </>
+  );
+}
+
 function Mark({ mark, logoUrl }: { mark: DrawingMark; logoUrl: string | null }) {
   switch (mark.is) {
     case 'words':
@@ -109,6 +133,7 @@ export const DesignDrawing = memo(function DesignDrawing({
   sheet,
   label,
   logoUrl,
+  pictures,
 }: DesignDrawingProps) {
   const marks = [...sheet.frame, ...sheet.page, ...sheet.views.flatMap((view) => view.marks)];
   return (
@@ -122,6 +147,9 @@ export const DesignDrawing = memo(function DesignDrawing({
         {marks.map((mark, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: a sheet's marks are drawn once, in their order
           <Mark key={i} {...{ mark, logoUrl }} />
+        ))}
+        {sheet.pictures?.map((room) => (
+          <Picture key={room.key} room={room} url={pictures?.[room.key]} />
         ))}
       </svg>
     </div>

@@ -1,6 +1,6 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { DesignSet, KeepHouse, KeepHouse3d, KeepSun } from '@raylinea/contracts';
-import { type FileContentType, type HousePictureKind, houseFileTypeOf } from '@raylinea/domain';
+import { type HousePictureKind, houseFileTypeOf } from '@raylinea/domain';
 import type { Act } from '../../common/auth/session-context';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
@@ -10,7 +10,7 @@ import {
   type KeptOutcome,
   StudioDesignHouseRepository,
 } from './studio.design-house.repository';
-import { fileRefused, StudioPictureService } from './studio.picture.service';
+import { type FileSaid, StudioPictureService } from './studio.picture.service';
 import { StudioRepository } from './studio.repository';
 
 type CardLook = Pick<DesignSet['designs'][number], 'size' | 'picture'>;
@@ -48,7 +48,7 @@ export class StudioDesignHouseService {
     return keptOf(await this.rows.keep3d(reader, on, house, act));
   }
 
-  /** The reader may keep files of this design's house, and each is what it is said to be: its own, named once. */
+  /** The reader may keep files of this design's house, and each is what it is said to be. */
   private async holdFiles(
     reader: LeadReader,
     designId: string,
@@ -57,12 +57,7 @@ export class StudioDesignHouseService {
     const facts = await this.designs.factsOf(reader, designId);
     if (facts === null) throw new NotFoundException('No such design.');
     this.proposals.holdToRight(reader);
-    const named = new Set(files.map(([id]) => id));
-    if (named.size !== files.length) throw fileRefused('A file is named twice.');
-    for (const [id, type] of files) {
-      const stored = await this.pictures.designFile(reader.tenantId, designId, id);
-      if (stored.contentType !== type) throw fileRefused(`A file is not of the type ${type}.`);
-    }
+    await this.pictures.holdDesignFiles(reader.tenantId, designId, files);
   }
 
   /** How big each design is, and its house, for its card. */
@@ -86,14 +81,12 @@ export class StudioDesignHouseService {
   }
 }
 
-/** A stored file by its id, and the type it has to be of. */
-type FileSaid = readonly [id: string, type: FileContentType];
 const saidOf = <Kind extends HousePictureKind>(
   files: Readonly<Record<Kind, string>>,
 ): readonly FileSaid[] =>
   (Object.entries(files) as [Kind, string][]).map(([kind, id]) => [id, houseFileTypeOf(kind)]);
 
-function keptOf(outcome: KeptOutcome): NonNullable<KeptOutcome> {
+export function keptOf(outcome: KeptOutcome): NonNullable<KeptOutcome> {
   if (outcome === null) throw new NotFoundException('No such version of the design.');
   return outcome;
 }

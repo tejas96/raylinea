@@ -17,7 +17,8 @@
   geometry, its site maths** (the height map, the fit, the skyline, the sunlight), **the panel fill
   and what a hand does to a row, the steel maker, the wiring maker with its cables, the count of the BOM,
   what a person changes of it, each line as the thing that is bought, what a proposal takes of the
-  design (`proposedOf`), the maker of its drawings (`drawingPagesOf`, `drawingsFramed`), their CAD file (`drawingsDxf`)
+  design (`proposedOf`), the maker of its drawings (`drawingPagesOf`, `drawingsFramed`), the pictures of the 3D that
+  they need (`viewsAskedOf`), their CAD file (`drawingsDxf`)
   and the steps a server works out for them (`stepsWorkedOf`)**, and the one shape library it hides (`polygon-clipping`). Nothing
   the index exports reaches it, and the phone app never imports it (dependency-cruiser `roof-kernel-has-its-own-entry`).
 

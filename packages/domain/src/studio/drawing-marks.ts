@@ -8,7 +8,7 @@ import type { Stored } from './roof-parts';
 
 /** The drawings of a set, in the order they are bound. G: general; E: electrical; S: structure. */
 export const DRAWING_CODES = [
-  ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-06'] as const),
+  ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06'] as const),
   ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
   ...(['S-01', 'S-06'] as const),
 ] as const;
@@ -197,12 +197,71 @@ export interface DrawingView {
   readonly marks: readonly SheetMark[];
 }
 
+/** The sheet of the 3D views: it has pictures and no lines of the plant. */
+export const VIEWS_SHEET = 'G-05' satisfies DrawingCode;
+
+/** The corners of the compass that the 3D views look from. */
+export const VIEW_CORNERS = ['se', 'sw', 'ne', 'nw'] as const;
+export type ViewCorner = (typeof VIEW_CORNERS)[number];
+
+const VIEW_NAMES = [...VIEW_CORNERS, 'steel', 'close'] as const;
+type ViewName = (typeof VIEW_NAMES)[number];
+
+/** What a picture of the 3D is called: what it shows, after the number of its building on a site with more than one. */
+export type PictureName = ViewName | `${number}-${ViewName}`;
+export const PICTURE_NAME = new RegExp(`^(?:\\d{1,2}-)?(?:${VIEW_NAMES.join('|')})$`);
+
+/** What a picture of the 3D shows: the plant from a corner of the compass, its steel alone, or one table. */
+export type DrawingViewSaid =
+  | { readonly is: 'corner'; readonly from: ViewCorner }
+  | { readonly is: 'steel' }
+  | { readonly is: 'close'; readonly table: number };
+
+/** Roofs by their place in the design, and rows of panels by their ids. */
+export interface HouseParts {
+  readonly roofs: readonly number[];
+  readonly rows: readonly string[];
+}
+
+/** What one picture is of, and where the one who looks at it stands. */
+export interface HouseView {
+  /** Its name among the pictures of one version of a design. */
+  readonly key: PictureName;
+  /** From south to the east, and from straight above, in radians. */
+  readonly turn: number;
+  readonly tilt: number;
+  /** What it holds whole: these roofs with all that stands on them, and these rows of panels. */
+  readonly holds: HouseParts;
+  /** The building that stands alone in it: no other one hides it. `null`: all that is built is in it. */
+  readonly alone: HouseParts | null;
+  /**
+   * A corner of the whole plant has an LA on the ground beside the house in it too; the steel has no panel in it; the
+   * close one holds only the panels in the middle of its rows.
+   */
+  readonly shows: DrawingViewSaid;
+}
+
+/**
+ * The room of a picture that a device took of the 3D. It is no mark: a picture has no lines, so a CAD file has none of
+ * it, and whoever draws the sheet has the picture or leaves its room empty.
+ */
+export interface DrawnPicture {
+  /** Its name among the pictures of a version of the design. A kept sheet may have one that this release does not know. */
+  readonly key: string;
+  /** Its top left corner. */
+  readonly at: Spot;
+  readonly wide: number;
+  readonly high: number;
+}
+
 /** One sheet. A drawing with more than fits goes on: the same code on the next sheet. */
 export interface DrawingSheet {
   readonly code: DrawingCode;
   /** What is on no scale: tables, notes, a legend. */
   readonly page: readonly SheetMark[];
   readonly views: readonly DrawingView[];
+  /** Absent: it has none. */
+  readonly pictures?: readonly DrawnPicture[];
 }
 
 /** A sheet as the design draws it, whoever its set is for. */

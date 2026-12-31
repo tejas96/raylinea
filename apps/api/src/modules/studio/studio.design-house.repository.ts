@@ -88,22 +88,8 @@ export class StudioDesignHouseRepository {
   ): Promise<KeptOutcome> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const leadId = await leadIdOfDesign(tx, tenantId, on.designId);
-      if (leadId === null || (await lockLeadInScope(tx, reader, leadId)) === null) {
-        return null;
-      }
-      const [version] = await tx
-        .select({ id: designVersion.id })
-        .from(designVersion)
-        .where(
-          and(
-            eq(designVersion.tenantId, tenantId),
-            eq(designVersion.designId, on.designId),
-            eq(designVersion.id, on.versionId),
-          ),
-        );
-      if (version === undefined) return null;
-      const has = await housePicturedOf(tx, tenantId, version.id);
+      if (!(await versionInReach(tx, reader, on))) return null;
+      const has = await housePicturedOf(tx, tenantId, on.versionId);
       if (has[part] !== null) return { kept: false };
       await write(tx);
       return { kept: true };
@@ -120,6 +106,28 @@ export class StudioDesignHouseRepository {
   sizes(tenantId: string, designIds: readonly string[]): Promise<DesignLooks['sizes']> {
     return this.db.withTenantTransaction(tenantId, (tx) => sizesOf(tx, tenantId, designIds));
   }
+}
+
+/** The design has this version, and its lead is in the reader's reach: the lead is locked from here on. */
+export async function versionInReach(
+  tx: DbTransaction,
+  reader: LeadReader,
+  { designId, versionId }: DesignVersionAt,
+): Promise<boolean> {
+  const { tenantId } = reader;
+  const leadId = await leadIdOfDesign(tx, tenantId, designId);
+  if (leadId === null || (await lockLeadInScope(tx, reader, leadId)) === null) return false;
+  const [version] = await tx
+    .select({ id: designVersion.id })
+    .from(designVersion)
+    .where(
+      and(
+        eq(designVersion.tenantId, tenantId),
+        eq(designVersion.designId, designId),
+        eq(designVersion.id, versionId),
+      ),
+    );
+  return version !== undefined;
 }
 
 /** Each picture of a set, as a row of the version it is of. */

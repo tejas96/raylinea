@@ -21,6 +21,8 @@ import {
   type DrawingPage,
   type DrawingSheet,
   type DrawnSheet,
+  type HouseView,
+  VIEWS_SHEET,
 } from './drawing-marks';
 import { marksOf } from './drawing-pen';
 import { tablesPlaced } from './drawing-placed';
@@ -32,6 +34,7 @@ import { settingDrawing } from './drawing-setting';
 import { signsDrawing } from './drawing-signs';
 import { siteDrawing } from './drawing-site';
 import { stringsDrawing } from './drawing-strings';
+import { COVER_VIEW, houseViewsOf, viewsDrawing } from './drawing-views';
 import type { DrawingHeadSaid, DrawingWords } from './drawing-words';
 import { wayOf } from './panel-cross-ways';
 import { roofSceneOf } from './roof-scene-build';
@@ -62,20 +65,29 @@ export interface SetAsk {
   readonly only: readonly DrawingCode[];
   /** The sheets that a sign names, as they were signed: they stand in the place of those of now. */
   readonly signed: readonly DrawingPage[];
+  /** The pictures of the 3D that there are, by their names. With one of them missing the 3D views are left out. */
+  readonly pictured: ReadonlySet<string> | 'all';
 }
 
 /** Makes one drawing of a design: its sheets, none where the design has nothing for it. */
 type Maker = () => readonly DrawingSheet[];
 const COVER = 'G-01';
-type Makers = Readonly<Record<Exclude<DrawingCode, typeof COVER>, Maker>>;
+/** The cover and the 3D views name the other sheets of their set, so they are drawn after them. */
+type Named = typeof COVER | typeof VIEWS_SHEET;
+type Makers = Readonly<Record<Exclude<DrawingCode, Named>, Maker>>;
+/** The sheets that give the sizes of what the 3D views show. */
+const SIZED: readonly DrawingCode[] = ['G-03', 'G-04', 'S-01'];
 
 /**
- * The sheets of a set, with no cover: a drawing that was signed is the one that was signed, with all its sheets. Only
- * what the set asks for is drawn, so nothing in another drawing can stop it.
+ * The sheets of a set, with no cover and no 3D views: a drawing that was signed is the one that was signed, with all
+ * its sheets. Only what the set asks for is drawn, so nothing in another drawing can stop it.
  */
-function setOf(makers: Makers, { only, signed }: SetAsk): readonly DrawingSheet[] {
+function setOf(
+  makers: Makers,
+  { only, signed }: Pick<SetAsk, 'only' | 'signed'>,
+): readonly DrawingSheet[] {
   return DRAWING_CODES.flatMap((code): readonly DrawingSheet[] => {
-    if (code === COVER || !only.includes(code)) return [];
+    if (code === COVER || code === VIEWS_SHEET || !only.includes(code)) return [];
     const kept = signed.flatMap(({ code: own, page, views }) =>
       own === code ? [{ code, page, views }] : [],
     );
@@ -163,7 +175,11 @@ function makersOf(ask: DrawingAsk, plan: PlanAsk, words: DrawingWords): Makers {
 }
 
 /** The design as its drawings read it: all of it on one picture, in 3D, with its tables. */
-function planOf({ document: saved, facts, latitude }: DrawingAsk): PlanAsk {
+function planOf({
+  document: saved,
+  facts,
+  latitude,
+}: Pick<DrawingAsk, 'document' | 'facts' | 'latitude'>): PlanAsk {
   const document = documentRead(saved, facts);
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
   return { document, facts, scene, tables: tablesPlaced(document, scene) };
@@ -180,6 +196,30 @@ export function housesOf(ask: DrawingAsk, words: DrawingWords): readonly HouseCe
     : housesSeen({ ...ask, ...planOf(ask), steel }, words);
 }
 
+/** For a set of sheets that shows no picture of the 3D. */
+export const NOT_PICTURED: ReadonlySet<string> = new Set();
+
+/** The pictures of the 3D that the drawings of a design have a room for. */
+export const viewsAskedOf = (
+  ask: Pick<DrawingAsk, 'document' | 'facts' | 'latitude' | 'legs'>,
+): readonly HouseView[] => houseViewsOf({ ...planOf(ask), legs: ask.legs });
+
+/** The sheets of a set with its 3D views in their place, where every picture of them is there. */
+function withViews(
+  others: readonly DrawingSheet[],
+  ask: DrawingAsk,
+  plan: PlanAsk,
+  has: (picture: string) => boolean,
+  words: DrawingWords,
+): readonly DrawingSheet[] {
+  const sizesOn = SIZED.filter((sized) => others.some(({ code }) => code === sized));
+  const views = viewsDrawing({ ...ask, ...plan, sizesOn }, words);
+  if (!views.every(({ pictures = [] }) => pictures.every(({ key }) => has(key)))) return others;
+  return [...others, ...views].sort(
+    (a, b) => DRAWING_CODES.indexOf(a.code) - DRAWING_CODES.indexOf(b.code),
+  );
+}
+
 /** The sheets of a set in their order, with no frame yet. */
 export function drawingPagesOf(
   ask: DrawingAsk,
@@ -187,9 +227,17 @@ export function drawingPagesOf(
   set: SetAsk,
 ): readonly DrawingPage[] {
   const plan = planOf(ask);
-  const drawings = setOf(makersOf(ask, plan, words), set);
-  const cover = () => coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
-  const sheets = [...(set.only.includes(COVER) ? [cover()] : []), ...drawings];
+  const { only, pictured } = set;
+  const others = setOf(makersOf(ask, plan, words), set);
+  const has = (picture: string) => pictured === 'all' || pictured.has(picture);
+  const drawings = only.includes(VIEWS_SHEET) ? withViews(others, ask, plan, has, words) : others;
+  const cover = () =>
+    coverDrawing(
+      { ...ask, ...plan },
+      { others: listedOf(drawings, words), pictured: has(COVER_VIEW) },
+      words,
+    );
+  const sheets = [...(only.includes(COVER) ? [cover()] : []), ...drawings];
   return sheets.map((sheet) => {
     const alike = sheets.filter(({ code }) => code === sheet.code);
     const part = alike.length === 1 ? null : words.sheetOf(alike.indexOf(sheet) + 1, alike.length);

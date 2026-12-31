@@ -3,7 +3,7 @@ import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { heightKnown, roofHeights } from './drawing-heights';
 import { numbersIn } from './drawing-layout-lists';
 import { sizeWithin } from './drawing-letters';
-import type { DrawingCode, DrawingSheet, SheetMark } from './drawing-marks';
+import type { DrawingCode, DrawingSheet, DrawnPicture } from './drawing-marks';
 import { marksOf, wordsDrawn } from './drawing-pen';
 import type { PlanAsk } from './drawing-plan';
 import { standardsOf } from './drawing-standards';
@@ -15,7 +15,8 @@ import {
   powerSaid,
   toldOr,
 } from './drawing-system';
-import { type Fact, factsBlock, gridBlock, stackOf } from './drawing-tables';
+import { type Block, type Fact, factsBlock, gridBlock, stackOf } from './drawing-tables';
+import { coverPictureIn } from './drawing-views';
 import type { DrawingWords, LegsMade } from './drawing-words';
 import { roofKindOf } from './roof-kind';
 import type { StudioSite } from './site';
@@ -23,7 +24,7 @@ import type { DesignMount } from './vocabulary';
 import type { FactTold } from './weather-shown';
 import type { WiredAsk } from './wiring-parts';
 
-/** G-01: what the plant is, where it stands, whose it is, its drawings and the standards behind them. */
+/** G-01: what the plant is and looks like, where it stands, whose it is, its drawings and the standards behind them. */
 
 /** The weather and the land of the place, by the market's codes. */
 export interface CoverPlace {
@@ -144,10 +145,28 @@ const WIDE = DRAWING_BODY.w - 24;
 const TITLE_Y = DRAWING_BODY.y + 34;
 const LISTS_Y = TITLE_Y + 26;
 const BETWEEN = 12;
+const LIST_W = (WIDE - BETWEEN) / 2;
+const RIGHT = LEFT + LIST_W + BETWEEN;
+/** Over the picture, and under it to the end of the room. */
+const PICTURE_APART = 8;
 
+/** The picture under the two lists: under both of them, or beside the longer one where it is larger there. */
+function pictureUnder([left, right]: readonly [Block, Block]): DrawnPicture | null {
+  const room = (x: number, w: number, under: number) => {
+    const y = LISTS_Y + under + PICTURE_APART;
+    return { x, y, w, h: DRAWING_BODY.y + DRAWING_BODY.h - PICTURE_APART - y };
+  };
+  return coverPictureIn([
+    room(LEFT, WIDE, Math.max(left.h, right.h)),
+    room(LEFT, LIST_W, left.h),
+    room(RIGHT, LIST_W, right.h),
+  ]);
+}
+
+/** `pictured`: there is a picture of the plant to stand under the lists. */
 export function coverDrawing(
   ask: CoverAsk,
-  others: readonly SheetListed[],
+  { others, pictured }: { readonly others: readonly SheetListed[]; readonly pictured: boolean },
   words: DrawingWords,
 ): DrawingSheet {
   const { cover } = words;
@@ -165,10 +184,9 @@ export function coverDrawing(
   const named = standardsOf(ask.standards, {
     ...{ document: ask.document, wired, steel: ask.legs !== null, bySea: ask.place.bySea === true },
   });
-  const w = (WIDE - BETWEEN) / 2;
   const listed = [{ code: 'G-01', title: words.title('G-01'), many: 1 } as const, ...others];
-  const lists: readonly SheetMark[] = [
-    ...gridBlock({
+  const lists = [
+    gridBlock({
       title: cover.list,
       columns: [
         { head: cover.number, share: 0.5, side: 'start', bold: true },
@@ -176,8 +194,8 @@ export function coverDrawing(
         { head: cover.sheets, share: 0.5, side: 'end' },
       ],
       rows: listed.map(({ code, title, many }) => [code, title, words.count(many)]),
-    }).at({ x: LEFT, y: LISTS_Y, w }),
-    ...gridBlock({
+    }),
+    gridBlock({
       title: cover.standards,
       columns: [
         { head: cover.ofWhat, share: 0.7, side: 'start' },
@@ -188,8 +206,9 @@ export function coverDrawing(
         named.length === 0
           ? [[cover.noStandards, words.none]]
           : named.map(({ about, names }) => [cover.about[about], names.join(' · ')]),
-    }).at({ x: LEFT + w + BETWEEN, y: LISTS_Y, w }),
-  ];
+    }),
+  ] as const;
+  const picture = pictured && ask.tables.length > 0 ? pictureUnder(lists) : null;
   const persons = (['customer', 'designer', 'installer'] as const).flatMap((who): Fact[] => {
     const name = people[who] ?? (who === 'installer' ? words.none : null);
     return name === null ? [] : [[cover.facts[who], name]];
@@ -209,7 +228,7 @@ export function coverDrawing(
               }),
             ]),
       ]),
-      ...lists,
+      ...lists.flatMap((list, i) => list.at({ x: i === 0 ? LEFT : RIGHT, y: LISTS_Y, w: LIST_W })),
       ...stackOf(
         [
           factsBlock(cover.system, systemFacts(ask, words)),
@@ -220,5 +239,6 @@ export function coverDrawing(
       ),
     ],
     views: [],
+    ...(picture !== null && { pictures: [picture] }),
   };
 }

@@ -12,6 +12,7 @@ import {
   LOGO_LETTERS,
   type SheetMark,
   type Spot,
+  VIEWS_SHEET,
 } from './drawing-marks';
 import { CAPS } from './drawing-pen';
 import {
@@ -247,9 +248,9 @@ function drawnIn(file: DxfFile, laid: Laid, mark: SheetMark, dash: number): void
   for (const ways of linesOn(laid, mark)) file.line(line, ways, mark.closed === true);
 }
 
-/** The sheets as the text of a DXF file. `note`: what a person has to know who opens it. */
-export function drawingsDxf(sheets: readonly DrawnSheet[], note: string): string {
-  const laid = laidOut(sheets);
+/** The sheets as the text of a DXF file, but for the 3D views: a picture has no lines for a CAD program. `note`: what a person has to know who opens it. */
+export function drawingsDxf(set: readonly DrawnSheet[], note: string): string {
+  const laid = laidOut(set.filter(({ code }) => code !== VIEWS_SHEET));
   const boxes = laid.map(boxOf);
   const drawn = laid.map((each) => {
     const { frame, page, views } = each.sheet;

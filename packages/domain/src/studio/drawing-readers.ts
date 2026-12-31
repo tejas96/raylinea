@@ -1,5 +1,5 @@
 import { signsOnSheet } from './drawing-kinds';
-import { DRAWING_CODES, type DrawingCode } from './drawing-marks';
+import { DRAWING_CODES, type DrawingCode, VIEWS_SHEET } from './drawing-marks';
 import { DESIGN_SIGN_KINDS, type DesignSignKind } from './vocabulary';
 
 /** Who a set of drawings is for, which sheets each of them gets, and what a set waits for. */
@@ -15,11 +15,22 @@ export type DrawingReader = (typeof DRAWING_READERS)[number];
 const SETS: Readonly<
   Record<DrawingReader, { readonly codes: readonly DrawingCode[]; readonly waits: boolean }>
 > = {
-  customer: { codes: ['G-01', 'G-03', 'E-01'], waits: true },
+  customer: { codes: ['G-01', 'G-03', 'G-05', 'E-01'], waits: true },
   all: { codes: DRAWING_CODES, waits: false },
 };
 
 export const drawingsFor = (reader: DrawingReader): readonly DrawingCode[] => SETS[reader].codes;
+
+/** Whether this reader's set has the 3D views. */
+export const hasViewsSheet = (reader: DrawingReader): boolean =>
+  drawingsFor(reader).includes(VIEWS_SHEET);
+
+/**
+ * Why a device keeps no pictures of the 3D for the drawings: its person may not change the design, or their company
+ * takes no new file now.
+ */
+export const VIEWS_BARRED = ['not_theirs', 'no_uploads'] as const;
+export type ViewsBarred = (typeof VIEWS_BARRED)[number];
 
 export const waitsForSigns = (reader: DrawingReader): boolean => SETS[reader].waits;
 

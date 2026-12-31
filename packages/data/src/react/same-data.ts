@@ -41,21 +41,22 @@ export function useSameFields<T extends object>(value: T): T {
   return useMemo(() => value, Object.values(value));
 }
 
+/** The two are one design but for what a person changed of its BOM, or said of its losses. */
+export const sameBesideBom = (one: StudioDocument, other: StudioDocument): boolean =>
+  [...new Set([...Object.keys(one), ...Object.keys(other)])].every(
+    (key) =>
+      key === 'bom' ||
+      key === 'energy' ||
+      one[key as keyof StudioDocument] === other[key as keyof StudioDocument],
+  );
+
 /**
  * The design, the same object while only what a person changed of its BOM or said of its losses changes: what
  * is drawn reads neither.
  */
 export function useBesideBom(document: StudioDocument | null): StudioDocument | null {
   const [steady, setSteady] = useState(document);
-  const same =
-    document !== null &&
-    steady !== null &&
-    [...new Set([...Object.keys(document), ...Object.keys(steady)])].every(
-      (key) =>
-        key === 'bom' ||
-        key === 'energy' ||
-        document[key as keyof StudioDocument] === steady[key as keyof StudioDocument],
-    );
+  const same = document !== null && steady !== null && sameBesideBom(document, steady);
   if (!same && steady !== document) setSteady(document);
   return same ? steady : document;
 }

@@ -7,6 +7,7 @@ import type {
   BomPartName,
   ShownLine,
 } from '@raylinea/domain';
+import { walkPartOf } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled, shownAsSent } from './assembled';
 import { studioBomChangeWords } from './studio-bom-card';
@@ -184,7 +185,8 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     if (name.of === 'model') return shownAsSent(name.name);
     if (name.of === 'option') return bomOptionSaid(t, name.option, names);
     if (name.of === 'steel') return steel.parts.part(name.part);
-    if (name.of === 'walkway') return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
+    if (name.of === 'walkway')
+      return t(HEAD.walkway, { part: steel.parts.walkPart(walkPartOf(name.part)) });
     return bomPartSaid(t, name, names);
   };
   const nameOf = ({ name, words }: Pick<ShownLine, 'name' | 'words'>, say: BomFigures) => {

@@ -5,10 +5,13 @@ import type {
   HouseCamera,
   HouseShots,
   PanelRowShown,
+  SafetyDrawn,
+  SceneLightView,
   StudioPicture,
+  ViewShots,
 } from '@raylinea/data/react';
 import { type SunShot, sunShotsOf } from '@raylinea/data/react/studio';
-import type { HouseSun, SunPicture } from '@raylinea/domain';
+import type { HouseSun, HouseView, RoofScene, SunPicture } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -16,7 +19,7 @@ import type { Group } from 'three';
 import { SceneSunLight } from '../../../lib/scene/SceneSunLight';
 import type { ClearGround } from './camera-limits';
 import { house3dFilesOf } from './house-3d-file';
-import { shoot } from './house-shoot';
+import { type ShotLook, shoot } from './house-shoot';
 import {
   type Aim,
   type HouseStood,
@@ -26,15 +29,19 @@ import {
   houseSunOf,
   sunAimOf,
 } from './house-shots';
+import { viewAimOf, viewLookOf, viewSunOf } from './house-views';
 import { modelsRead } from './object-models';
 import { StudioHouseSunShot } from './StudioHouseSunShot';
+import { StudioHouseViewSet } from './StudioHouseViewSet';
 import type { RoofRise } from './StudioRoofs';
 import type { SceneRoom } from './scene-room';
 import type { useSunLamp } from './sun-lamp';
 
 interface Stood extends HouseStood {
   readonly rows: readonly PanelRowShown[];
-  /** What lies under the house is not all there yet, or marks still stand over it. */
+  readonly roofs: RoofScene;
+  readonly rods: SafetyDrawn['rods'];
+  /** What lies under the house is not all there yet. */
   readonly waits: boolean;
   readonly rise: RoofRise;
   readonly picture: StudioPicture['kind'];
@@ -63,12 +70,20 @@ async function stands(waits: () => boolean, gone: () => boolean): Promise<boolea
   return false;
 }
 
+/** What the scene holds for one picture that has a light of its own. */
+interface Laid {
+  /** `null`: that of the house's other pictures. */
+  readonly light: SceneLightView | null;
+  /** The panels in the colours of their sun; `null`: as they are. */
+  readonly sun: SunShot | null;
+}
+
 /**
- * One picture of the sun after the other is laid in the scene; the one that waits is told once its shot stands in it, or
+ * One picture's light after the other is laid in the scene; the one that waits is told once its shot stands in it, or
  * when the scene goes. None may be laid after that.
  */
 function useShotLaid() {
-  const [shot, setShot] = useState<SunShot | null>(null);
+  const [shot, setShot] = useState<Laid | null>(null);
   const laid = useRef<(() => void) | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: it answers for the shot that is laid now
   useLayoutEffect(() => {
@@ -77,7 +92,7 @@ function useShotLaid() {
   useEffect(() => () => laid.current?.(), []);
   const lay = useMemo(
     () => ({
-      next: (next: SunShot) =>
+      next: (next: Laid) =>
         new Promise<void>((done) => {
           laid.current = done;
           setShot(next);
@@ -90,18 +105,19 @@ function useShotLaid() {
 }
 
 /**
- * The camera that takes the pictures of the house for its proposal and its energy report, from the scene that is
- * drawn. It has a shutter only while it is on: switched off, what is being taken ends at once.
+ * The camera that takes the pictures of the house for its proposal, its energy report and its drawings, from the scene
+ * that is drawn. It has a shutter only while it is on: switched off, what is being taken ends at once.
  */
 export function StudioHouseCamera({
-  house: { shutter, on },
+  house: { shutter, on: forHouse, aside },
   lamp,
   ...stood
 }: Stood & { readonly house: HouseCamera; readonly lamp: ReturnType<typeof useSunLamp> }) {
-  const { tops, rows, things } = stood;
+  const { tops, rows, things, rods } = stood;
   const { room, way } = lamp;
   const own = useRef<Group>(null);
   const { shot, lay } = useShotLaid();
+  const on = forHouse || aside;
   const day = useMemo(() => {
     if (!on) return null;
     const house = { tops, rows, things };
@@ -121,10 +137,37 @@ export function StudioHouseCamera({
       if (await stands(waits, () => gone)) return;
       throw new Error(gone ? 'The scene is gone.' : 'The scene did not stand in time.');
     };
-    const take = <Picture extends string>(aims: Readonly<Record<Picture, Aim>> | null) => {
+    const take = <Picture extends string>(
+      aims: Readonly<Record<Picture, Aim>> | null,
+      look: ShotLook | null = null,
+    ) => {
       if (aims === null) throw new Error('No house stands in the scene.');
       if (own.current === null) throw new Error('The scene is gone.');
-      return shoot(get(), aims, now.current, own.current);
+      return shoot(get(), aims, now.current, own.current, look);
+    };
+    /**
+     * Drawn one after the other: each has a light and a look of its own. Their JPEGs are made side by side, as a
+     * browser that is busy, or whose tab is hidden, may leave each one waiting a second.
+     */
+    const inTurn = async <Shot, Made>(
+      shots: readonly Shot[],
+      laidOf: (shot: Shot) => Laid,
+      takeOne: (shot: Shot) => Promise<Made>,
+    ): Promise<readonly Made[]> => {
+      const taken: Promise<Made>[] = [];
+      try {
+        for (const next of shots) {
+          if (gone) throw new Error('The scene is gone.');
+          await lay.next(laidOf(next));
+          const one = takeOne(next);
+          // Its fault is thrown below; it may come while the next one is still laid.
+          one.catch(() => undefined);
+          taken.push(one);
+        }
+      } finally {
+        lay.none();
+      }
+      return Promise.all(taken);
     };
     const onMap = () => now.current.picture === 'sky';
     const house = async (): Promise<HouseShots> => {
@@ -133,26 +176,26 @@ export function StudioHouseCamera({
     };
     const sun = async (of: HouseSun): Promise<HouseShots<SunPicture>> => {
       await ready();
-      const taken: ReturnType<typeof take<SunPicture>>[] = [];
-      try {
-        // Drawn one after the other: each has a light and colours of its own. Their JPEGs are made side by side, as a
-        // browser that is busy, or whose tab is hidden, may leave each one waiting a second.
-        for (const next of sunShotsOf(of)) {
-          if (gone) throw new Error('The scene is gone.');
-          await lay.next(next);
-          const one = take(sunAimOf(now.current, next.picture));
-          // Its fault is thrown below; it may come while the next one is still laid.
-          one.catch(() => undefined);
-          taken.push(one);
-        }
-      } finally {
-        lay.none();
-      }
-      const shots: HouseShots<SunPicture>['shots'] = Object.assign(
-        {},
-        ...(await Promise.all(taken)),
+      const taken = await inTurn(
+        sunShotsOf(of),
+        (sun) => ({ light: sun.light, sun }),
+        ({ picture }) => take(sunAimOf(now.current, picture)),
       );
+      const shots: HouseShots<SunPicture>['shots'] = Object.assign({}, ...taken);
       return { shots, googleMap: onMap() };
+    };
+    const views = async (of: readonly HouseView[]): Promise<ViewShots> => {
+      await ready();
+      const taken = await inTurn(
+        of,
+        (view) => ({ light: viewSunOf(view), sun: null }),
+        (view) => {
+          if (own.current === null) throw new Error('The scene is gone.');
+          const look = viewLookOf(view, get(), own.current, now.current, theme.palettes.light);
+          return take({ [view.key]: viewAimOf(view, now.current) }, look);
+        },
+      );
+      return new Map(taken.flatMap((shots) => Object.entries(shots)));
     };
     const house3d = async ({ scan, place, timeZone }: House3dOf): Promise<House3dMade> => {
       await ready();
@@ -163,7 +206,7 @@ export function StudioHouseCamera({
       const shots = await house3dFilesOf(get(), { ...facts, way: longest, place, timeZone }, of);
       return { shots, googleMap: onMap() };
     };
-    shutter.current = { house, sun, house3d };
+    shutter.current = { house, sun, house3d, views };
     return () => {
       gone = true;
       shutter.current = null;
@@ -173,9 +216,12 @@ export function StudioHouseCamera({
   return (
     <group ref={own} visible={false}>
       <SceneSunLight {...lamp} room={day.room} light={shot?.light ?? day.light} shows seen={null} />
-      {shot === null ? null : (
-        <StudioHouseSunShot shot={shot} rows={rows} palette={theme.palettes.light} />
+      {shot === null || shot.sun === null ? null : (
+        <StudioHouseSunShot shot={shot.sun} rows={rows} palette={theme.palettes.light} />
       )}
+      {aside ? (
+        <StudioHouseViewSet {...{ things, rods, room: day.room }} palette={theme.palettes.light} />
+      ) : null}
     </group>
   );
 }

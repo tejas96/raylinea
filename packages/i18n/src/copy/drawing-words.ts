@@ -8,6 +8,7 @@ import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLayoutWords } from './drawing-layout-words';
 import { drawingSteelWords } from './drawing-steel-words';
+import { drawingViewsWords } from './drawing-views-words';
 import { objectKindName } from './studio-objects';
 import { roofNameWord } from './studio-roof-kinds';
 
@@ -34,6 +35,7 @@ const TITLE = {
   'G-02': /*i18n*/ { id: 'Site plan' },
   'G-03': /*i18n*/ { id: 'Array layout' },
   'G-04': /*i18n*/ { id: 'Sections' },
+  'G-05': /*i18n*/ { id: '3D views' },
   'G-06': /*i18n*/ { id: 'Setting-out plan' },
   'E-01': /*i18n*/ { id: 'Client SLD' },
   'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
@@ -185,6 +187,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     layout: drawingLayoutWords(t, say),
     ...{ place, electric: drawingElectricWords(t, say, place.company) },
     cover: drawingCoverWords(t, say),
+    views: drawingViewsWords(t),
     steel: drawingSteelWords(t, say),
   };
 }

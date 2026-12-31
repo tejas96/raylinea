@@ -2,7 +2,7 @@ import type { StandardAbout } from '../format/drawing-facts';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
 import type { ElectricWords } from './drawing-electric-words';
-import type { DrawingCode, DrawingPage } from './drawing-marks';
+import type { DrawingCode, DrawingPage, DrawingViewSaid } from './drawing-marks';
 import type { SteelWords } from './drawing-steel-words';
 import type { RoofName } from './roof-names';
 import type { ParapetBuild } from './roof-parts';
@@ -108,6 +108,7 @@ export interface DrawingWords {
   readonly layout: LayoutWords;
   readonly place: SiteWords;
   readonly cover: CoverWords;
+  readonly views: ViewsWords;
   readonly electric: ElectricWords;
   readonly steel: SteelWords;
 }
@@ -209,6 +210,19 @@ export interface SiteWords {
   readonly unnamed: (names: readonly string[]) => string;
   /** No wiring yet, so no place of the boards or of the meter. */
   readonly noWiring: string;
+}
+
+/** The 3D views. */
+export interface ViewsWords {
+  readonly plant: string;
+  readonly caption: (nth: number, shows: DrawingViewSaid) => string;
+  readonly roofs: string;
+  readonly rods: string;
+  readonly itself: string;
+  /** `sheets`: those of the set that have the sizes. */
+  readonly noSize: (sheets: readonly DrawingCode[]) => string;
+  /** The first `shown` buildings have a sheet of their own, and `left` have none. */
+  readonly buildingsLeft: (shown: number, left: number) => string;
 }
 
 /** The cover. */

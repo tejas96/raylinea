@@ -16,4 +16,6 @@ export interface DesignDrawingProps {
   readonly label: TranslatedText | null;
   /** The company's logo; `null` until its picture is there and where it has none: its first letters stand there. */
   readonly logoUrl: string | null;
+  /** The pictures of the 3D by the names that its rooms ask for; one that is not here leaves its room empty. */
+  readonly pictures?: Readonly<Record<string, string>> | undefined;
 }

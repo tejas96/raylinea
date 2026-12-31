@@ -54,6 +54,8 @@ import { StudioDesignProposalService } from './studio.design-proposal.service';
 import { StudioDesignSignController } from './studio.design-sign.controller';
 import { StudioDesignSignRepository } from './studio.design-sign.repository';
 import { StudioDesignSignService } from './studio.design-sign.service';
+import { StudioDesignViewsRepository } from './studio.design-views.repository';
+import { StudioDesignViewsService } from './studio.design-views.service';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioDocumentService } from './studio.document.service';
 import { StudioDrawingsPaperController } from './studio.drawings-paper.controller';
@@ -244,6 +246,8 @@ const buildingOutlineProvider: Provider = {
     StudioBomRatesRepository,
     StudioDesignHouseRepository,
     StudioDesignHouseService,
+    StudioDesignViewsRepository,
+    StudioDesignViewsService,
     StudioDesignProposalRepository,
     StudioDesignProposalService,
     StudioDesignSignRepository,

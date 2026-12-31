@@ -46,10 +46,8 @@ const HOUR_FRAME: Frame = { widthPx: 660, heightPx: 440, over: 0.05, under: 0.05
 /** How far round from the side the panels look to: two sides of the house show, and the glass of the panels. */
 const CORNER_TURN_DEGREES = 30;
 const CORNER_TURN = CORNER_TURN_DEGREES * MathUtils.DEG2RAD;
-/** The sun stands as far round again: it lights both sides that show, and no panel throws it at a camera. */
-const SUN_TURN = 2 * CORNER_TURN;
-const SUN_ELEVATION_DEGREES = 50;
-const SOUTH_DEGREES = 180;
+/** The sun stands as far round again from the camera: it lights both sides that show, and no panel throws it into the camera. */
+export const shotSun = { turn: CORNER_TURN, elevationDegrees: 50, southDegrees: 180 } as const;
 const CLOSE_TILT_DEGREES = 40;
 /** The panels that the close picture is of; those round them fill the rest of it. */
 const CLOSE_PANELS = 8;
@@ -71,11 +69,11 @@ function facingOf(row: Row | null): number {
   return Math.atan2(normal.east, -normal.north);
 }
 
-const pointOf = (at: { readonly east: number; readonly north: number }, upM: number) =>
+export const pointOf = (at: { readonly east: number; readonly north: number }, upM: number) =>
   new Vector3(at.east, upM, -at.north);
 
 /** The corners of a thing on a roof: a tank or a stair room stands over all else. */
-const thingCorners = ({ at, width, depth, footM, height }: ObjectShown): Vector3[] => {
+export const thingCorners = ({ at, width, depth, footM, height }: ObjectShown): Vector3[] => {
   const reach = Math.max(width, depth) / 2;
   return [-reach, reach].flatMap((east) =>
     [-reach, reach].map((north) =>
@@ -126,7 +124,7 @@ function chiefRowOf(rows: readonly Row[]): Row | null {
 }
 
 /** The corners of the panels in the middle of a row. */
-function middlePanels(row: Row): Vector3[] {
+export function middlePanels(row: Row): Vector3[] {
   const { model, size } = row;
   const middle = rowMiddle(row);
   const near = [...model.panels].sort(
@@ -172,10 +170,10 @@ function sideOf(stood: HouseStood): { readonly facing: number; readonly side: 1 
 /** The sun of the pictures: from the camera's side of the house, whatever the hour they are taken at. */
 export function houseSunOf(stood: HouseStood): SceneLightView {
   const { facing, side } = sideOf(stood);
-  const turn = facing + side * SUN_TURN;
+  const turn = facing + side * (CORNER_TURN + shotSun.turn);
   return sceneLightViewOf({
-    azimuthDegrees: SOUTH_DEGREES - turn * MathUtils.RAD2DEG,
-    elevationDegrees: SUN_ELEVATION_DEGREES,
+    azimuthDegrees: shotSun.southDegrees - turn * MathUtils.RAD2DEG,
+    elevationDegrees: shotSun.elevationDegrees,
   });
 }
 

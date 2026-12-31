@@ -33,6 +33,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 import { isSentBackSince, paperSignsOf } from './internal/design-signs';
 import { newestLinesIn, type SignsNow, signsNowIn } from './studio.design-sign-log.repository';
 import { type FrozenVersion, type VersionAsk, versionIn } from './studio.design-version.repository';
+import { viewsKeptIn } from './studio.design-views.repository';
 import { documentRowOf } from './studio.document.repository';
 import { paperKeptIn, type StoredPaper } from './studio.paper.repository';
 
@@ -52,6 +53,8 @@ export interface VersionToDraw extends VersionToSign {
   readonly signs: PaperSigns;
   /** The sheets of the reader's set that the signs which count name, as they were signed. */
   readonly signed: readonly DrawingPage[];
+  /** The names of the pictures of its 3D that it has. */
+  readonly pictured: ReadonlySet<string>;
 }
 
 /** Its number in the set, and which sheet of its drawing it is. */
@@ -95,7 +98,8 @@ export class StudioDrawingsPaperRepository {
       if (of === null) return null;
       const { signs } = await signsNowIn(tx, tenantId, ask.designId, ask.roofs);
       const signed = await signedIn(tx, tenantId, signs, forWhom);
-      return { ...of, signs: paperSignsOf(signs), signed };
+      const pictured = await viewsKeptIn(tx, tenantId, of.id);
+      return { ...of, signs: paperSignsOf(signs), signed, pictured };
     });
   }
 

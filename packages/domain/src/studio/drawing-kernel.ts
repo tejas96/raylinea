@@ -9,6 +9,9 @@ export {
   drawingPagesOf,
   drawingsFramed,
   housesOf,
+  NOT_PICTURED,
   type SetAsk,
+  viewsAskedOf,
 } from './drawing-set';
+export { HOUSE_VIEW_PX } from './drawing-views';
 export { type StepsAsk, stepsWorkedOf } from './steps-worked';

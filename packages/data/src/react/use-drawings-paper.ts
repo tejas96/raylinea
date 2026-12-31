@@ -1,7 +1,13 @@
 'use client';
 import type { DrawingsPaper, PaperFile } from '@raylinea/contracts';
-import type { DesignSignKind, DrawingReader, History, StudioDocument } from '@raylinea/domain';
-import { useCallback, useEffect, useState } from 'react';
+import {
+  type DesignSignKind,
+  type DrawingReader,
+  type History,
+  type StudioDocument,
+  VIEWS_SHEET,
+} from '@raylinea/domain';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
 import { DrawingsNotSignedError } from '../studio/drawings-paper-repository';
 import type { ApprovalScreen } from './approval-view';
@@ -9,16 +15,24 @@ import { fileOnceMade, stillAsked } from './bom-paper-waits';
 import type { PaperTaker } from './bom-papers-view';
 import { useRepositories } from './context';
 import { type CountedOnNow, designCountedNow } from './design-counted-now';
+import {
+  type DrawingsPaperMade,
+  drawingsPaperOf,
+  ViewsNotKeptError,
+  type ViewsOnTheirWay,
+} from './drawing-views-kept';
 import { isSameAsk } from './drawings-press';
 import type {
   DrawingsFile,
   DrawingsPaperAsk,
   DrawingsPaperScreen,
   DrawingsPrintAsk,
+  ViewsLeftOut,
 } from './drawings-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue } from './studio-save-queue';
+import type { useDrawings } from './use-drawings';
 import { PaperMovedOnError, type PaperPressed, usePaperPresses } from './use-paper-presses';
 
 const IDLE = { kind: 'idle' } as const;
@@ -32,12 +46,15 @@ interface Refused {
 
 /** The place of a sheet in the paper's set, from 1: by its number, as the set of the screen may be older. */
 function placeOf(
-  { sheets }: DrawingsPaper,
+  { paper: { sheets }, viewsLeftOut }: DrawingsPaperMade,
   { code, part }: Extract<DrawingsFile, { use: 'png' }>['sheet'],
 ): number {
   const at = sheets.findIndex((sheet) => sheet.code === code && sheet.part === part);
-  if (at < 0) throw new PaperMovedOnError();
-  return at + 1;
+  if (at >= 0) return at + 1;
+  if (code !== VIEWS_SHEET || viewsLeftOut === null) throw new PaperMovedOnError();
+  throw viewsLeftOut === 'failed'
+    ? new Error('The 3D views were not kept.')
+    : new ViewsNotKeptError(viewsLeftOut);
 }
 
 /**
@@ -59,17 +76,21 @@ export function useDrawingsPaper(input: {
   /** The signs as this device knows them, and the way to read them again: the server may know of one less. */
   readonly signed: ApprovalScreen['signed'];
   readonly signsAgain: () => void;
+  readonly shotsOf: ReturnType<typeof useDrawings>['shotsOf'];
 }): {
   readonly screen: DrawingsPaperScreen;
   /** The paper on the screen closes; `false` with none there. */
   readonly back: () => boolean;
 } {
   const { designId, open, reader, latest, queue, readAgain, signed } = input;
-  const { drawingsPaper } = useRepositories();
+  const { drawingsPaper, file } = useRepositories();
   const papers = usePaperPresses<'paper', DrawingsPrintAsk>();
   const files = usePaperPresses<'file', DrawingsFile>();
   const [shown, setShown] = useState<DrawingsPaper | null>(null);
+  const [viewsLeftOut, setLeftOut] = useState<ViewsLeftOut | null>(null);
+  const [unpictured, setUnpictured] = useState<DrawingsFile | null>(null);
   const [refused, setRefused] = useState<Refused | null>(null);
+  const onTheirWay = useRef<ViewsOnTheirWay>(new Map()).current;
   // Signs that are read since say themselves what is missing, and the refusal of before them is told no more.
   const refusal = refused?.signed === signed ? refused : null;
   const last = papers.outOf('paper');
@@ -79,24 +100,40 @@ export function useDrawingsPaper(input: {
   const close = useCallback(() => {
     leave('paper');
     setShown(null);
+    setLeftOut(null);
     setRefused(null);
   }, [leave]);
   // With its window closed nobody waits for a paper, nor for a file.
   useEffect(() => (open ? close : undefined), [open, close]);
-  useEffect(() => (open ? () => leaveFile('file') : undefined), [open, leaveFile]);
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      leaveFile('file');
+      setUnpictured(null);
+    };
+  }, [open, leaveFile]);
   // Nor for the paper of a reader that is no longer picked.
   useEffect(() => (reader === null ? undefined : close), [reader, close]);
   // A press goes on after it waited for the saves: what the design counts may be another by then.
   const now = useStableMoves(input.now);
 
-  const make = async (forWhom: DrawingReader, signal: AbortSignal): Promise<DrawingsPaper> => {
+  const make = async (forWhom: DrawingReader, signal: AbortSignal): Promise<DrawingsPaperMade> => {
     const counted = await designCountedNow({ now, queue, latest });
     stillAsked(signal);
     // What it counts has no year for two reasons, and a cover says which.
     const yearUnknown = now.year().kind === 'unknown' || undefined;
     const wiringFaults = now.wiringFaults() ?? undefined;
     const asked = { ...counted, yearUnknown, wiringFaults, reader: forWhom };
-    const paper = await drawingsPaper.make(designId, asked).catch(async (error: unknown) => {
+    const drawn = latest.current?.present ?? null;
+    const made = await drawingsPaperOf(
+      { drawingsPaper, file, designId, onTheirWay },
+      {
+        asked,
+        panelled: (drawn?.panels?.rows.length ?? 0) > 0,
+        shots: () => (drawn === null ? Promise.resolve(null) : input.shotsOf(drawn, signal)),
+      },
+      signal,
+    ).catch(async (error: unknown) => {
       // The next press is for the design, and for its signs, as they are saved now.
       if (error instanceof DesignMovedOnError) await readAgain();
       if (error instanceof DrawingsNotSignedError) {
@@ -107,18 +144,39 @@ export function useDrawingsPaper(input: {
       throw error;
     });
     // An api that does not know readers makes the whole set: a customer never gets that one.
-    if ((paper.reader ?? 'all') !== forWhom) throw new Error('the drawings are not of this reader');
-    return paper;
+    if ((made.paper.reader ?? 'all') !== forWhom)
+      throw new Error('the drawings are not of this reader');
+    return made;
   };
 
-  const fileOf = (
+  /** The paper that a press for a reader is of: the one in sight, else a new one, and then it is told what that one lacks. */
+  const paperFor = async (forWhom: DrawingReader, signal: AbortSignal): Promise<DrawingsPaper> => {
+    if (shown !== null) return shown;
+    setLeftOut(null);
+    const made = await make(forWhom, signal);
+    stillAsked(signal);
+    setLeftOut(made.viewsLeftOut);
+    return made.paper;
+  };
+
+  /** The file of a press; the CAD file and the picture are of the whole set, whichever paper was looked at. */
+  const fileOf = async (
     ask: DrawingsPaperAsk,
-    paper: DrawingsPaper,
     signal: AbortSignal,
-  ): Promise<PaperFile | null> => {
-    if (ask.use === 'png')
-      return drawingsPaper.sheetPng(designId, paper.id, placeOf(paper, ask.sheet), signal);
-    return drawingsPaper[ask.use === 'dxf' ? 'dxf' : 'pdf'](designId, paper.id, signal);
+  ): Promise<(asked: AbortSignal) => Promise<PaperFile | null>> => {
+    if (ask.use === 'dxf' || ask.use === 'png') {
+      setUnpictured(null);
+      const made = await make('all', signal);
+      stillAsked(signal);
+      const { id, sheets } = made.paper;
+      if (ask.use === 'dxf') return (asked) => drawingsPaper.dxf(designId, id, asked);
+      const at = placeOf(made, ask.sheet);
+      if (ask.sheet.pictures !== undefined && sheets[at - 1]?.pictures === undefined)
+        setUnpictured(ask);
+      return (asked) => drawingsPaper.sheetPng(designId, id, at, asked);
+    }
+    const { id } = await paperFor(ask.reader, signal);
+    return (asked) => drawingsPaper.pdf(designId, id, asked);
   };
 
   /** One press, from the paper to the hands that take its file. */
@@ -129,35 +187,47 @@ export function useDrawingsPaper(input: {
         await before.go();
         return IDLE;
       }
-      const isFile = ask.use === 'dxf' || ask.use === 'png';
-      // The CAD file and the picture are of the whole set, whichever paper was looked at.
-      const paper = isFile
-        ? await make('all', signal)
-        : (shown ?? (await make(ask.reader, signal)));
-      stillAsked(signal);
       if (ask.use === 'look') {
-        setShown(paper);
+        setShown(await paperFor(ask.reader, signal));
         return IDLE;
       }
-      const file = await fileOnceMade((asked) => fileOf(ask, paper, asked), signal);
+      const read = await fileOf(ask, signal);
       stillAsked(signal);
-      const go = await hands.take(file, signal, refused);
+      const made = await fileOnceMade(read, signal);
+      stillAsked(signal);
+      const go = await hands.take(made, signal, refused);
       return go === null ? IDLE : { kind: 'made', ask, go };
     };
 
+  /** The paper in sight made anew, in its place. */
+  const again = (forWhom: DrawingReader) =>
+    void papers.press('paper', { use: 'look', reader: forWhom }, async (signal) => {
+      const made = await make(forWhom, signal);
+      stillAsked(signal);
+      setShown(made.paper);
+      setLeftOut(made.viewsLeftOut);
+      return IDLE;
+    });
+
   const moves = useStableMoves<DrawingsPaperScreen['moves']>({
     take: (ask, hands) => {
+      // One in sight that did not come anew is asked for once more: a look at it would only show what is there.
+      if (ask.use === 'look' && shown !== null) {
+        again(ask.reader);
+        return;
+      }
       if (ask.use === 'dxf' || ask.use === 'png') {
         void files.press('file', ask, work(files.outOf('file'), ask, hands));
         return;
       }
       void papers.press('paper', ask, work(papers.outOf('paper'), ask, hands));
     },
+    again,
     close,
   });
   return {
     screen: useSameFields<DrawingsPaperScreen>({
-      ...{ shown, missing: refusal?.missing ?? NONE },
+      ...{ shown, viewsLeftOut, unpictured, missing: refusal?.missing ?? NONE },
       ...{ out: isOver ? IDLE : last, file: files.outOf('file') },
       moves,
     }),

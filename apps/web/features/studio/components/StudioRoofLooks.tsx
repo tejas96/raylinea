@@ -29,6 +29,7 @@ import {
   type RoofGeometries,
   roofGeometries,
 } from './roof-dressed-mesh';
+import { plasterRoughness, roofDressed } from './scene-parts';
 import { type SteelBoxes, useSteelSeen, wallsSeeThrough } from './steel-see-through';
 
 /**
@@ -38,8 +39,6 @@ import { type SteelBoxes, useSteelSeen, wallsSeeThrough } from './steel-see-thro
  * drawn; until then it shows its plain colour, so a roof is never blank.
  */
 
-/** Walls, and a roof's top where there is no picture: matt plaster. */
-const PLASTER_ROUGHNESS = 0.92;
 const turnedAwayKey = () => 'shade-turned-away';
 /** A sawtooth's glass: how much of the sky it lets through, and its shine. */
 const GLASS_OPACITY = 0.45;
@@ -183,7 +182,7 @@ export function StudioRoofLooks({
         <meshStandardMaterial
           ref={wallsRef}
           color={palette['scene-wall']}
-          roughness={PLASTER_ROUGHNESS}
+          roughness={plasterRoughness}
           shadowSide={DoubleSide}
           transparent={fades}
         />
@@ -192,16 +191,22 @@ export function StudioRoofLooks({
         <meshStandardMaterial
           ref={keep}
           color={palette['scene-wall']}
-          roughness={PLASTER_ROUGHNESS}
+          roughness={plasterRoughness}
           transparent={fades}
         />
       </mesh>
-      <mesh geometry={model.photo} customDepthMaterial={depth} castShadow receiveShadow>
+      <mesh
+        name={roofDressed.photo}
+        geometry={model.photo}
+        customDepthMaterial={depth}
+        castShadow
+        receiveShadow
+      >
         {photo === null ? (
           <meshStandardMaterial
             ref={keep}
             color={palette['scene-wall']}
-            roughness={PLASTER_ROUGHNESS}
+            roughness={plasterRoughness}
             side={FrontSide}
             shadowSide={DoubleSide}
             transparent={fades}
@@ -223,7 +228,7 @@ export function StudioRoofLooks({
           top — Sunlight's colours — still shows. It is lifted by one depth step and none of its
           slope: lifted with its slope, its edge shows through the outer wall as a thin dark line. */}
       {photo === null ? null : (
-        <mesh geometry={model.photo} receiveShadow>
+        <mesh name={roofDressed.photoShade} geometry={model.photo} receiveShadow>
           <PictureShadeMaterial
             side={FrontSide}
             depthWrite={false}

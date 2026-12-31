@@ -10,7 +10,7 @@ export interface CustomerShown {
   /** The person was asked, and wants to show the design as it is. */
   readonly anyway: boolean;
   readonly to: (stands: CustomerStands | null, anyway?: boolean) => void;
-  /** The proposal's pictures are of what the customer sees too, while they are taken. */
+  /** The camera of the house: while it takes pictures, the 3D shows no fault. */
   readonly house: ReturnType<typeof useHouseCamera>;
 }
 

@@ -1,5 +1,5 @@
 import type { DrawingsPart, TranslatedText } from '@raylinea/contracts';
-import type { DesignSignKind, DrawingGroup, DrawingReader } from '@raylinea/domain';
+import type { DesignSignKind, DrawingGroup, DrawingReader, ViewsBarred } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 
 /** The Drawings window of the Result step, and a sheet over the whole screen. A sheet has words of its own. */
@@ -14,6 +14,9 @@ const DRAWINGS = {
   company: /*i18n*/ { id: 'your company' },
   signs: /*i18n*/ { id: 'signs' },
   failed: /*i18n*/ { id: 'The drawings could not be made for this design.' },
+  /** Over the sheets: this device could not take the pictures of the 3D. */
+  noViews: /*i18n*/ { id: 'The 3D views (G-05) could not be made on this device.' },
+  viewsComing: /*i18n*/ { id: 'Making the 3D views' },
   next: /*i18n*/ { id: 'Next drawing' },
   previous: /*i18n*/ { id: 'Previous drawing' },
   howToZoom: /*i18n*/ { id: 'Pinch or double tap to zoom' },
@@ -52,6 +55,14 @@ const PRINT = {
   toSign: /*i18n*/ { id: 'Go to the sign' },
   someNotSigned: /*i18n*/ { id: 'Some papers have no sign that counts' },
   signsUnread: /*i18n*/ { id: 'The signs could not be read.' },
+  viewsFailed: /*i18n*/ { id: 'The 3D views (G-05) are not in this paper.' },
+  viewsNotTheirs: /*i18n*/ {
+    id: 'The 3D views (G-05) are not in this paper. A person who can change the design must print the drawings first.',
+  },
+  viewsNoUploads: /*i18n*/ {
+    id: 'The 3D views (G-05) are not in this paper. New file uploads are paused for your company.',
+  },
+  unpictured: /*i18n*/ { id: 'The picture of the 3D is not on the saved sheet.' },
 } as const;
 
 function printWords(t: Translator['t']) {
@@ -69,6 +80,13 @@ function printWords(t: Translator['t']) {
     toSign: t(PRINT.toSign),
     someNotSigned: t(PRINT.someNotSigned),
     signsUnread: t(PRINT.signsUnread),
+    /** Why a paper has not the 3D views of its set: they could not be kept, or this device keeps none. */
+    viewsLeftOut: {
+      failed: t(PRINT.viewsFailed),
+      not_theirs: t(PRINT.viewsNotTheirs),
+      no_uploads: t(PRINT.viewsNoUploads),
+    } satisfies Readonly<Record<'failed' | ViewsBarred, TranslatedText>>,
+    unpictured: t(PRINT.unpictured),
   };
 }
 
@@ -79,7 +97,8 @@ export function studioDrawingsWords(t: Translator['t']) {
     coming: t(DRAWINGS.coming),
     unread: (what: readonly DrawingsPart[]) =>
       t(DRAWINGS.unread, { what: what.map((part) => t(DRAWINGS[part])).join(', ') }),
-    failed: t(DRAWINGS.failed),
+    ...{ failed: t(DRAWINGS.failed), noViews: t(DRAWINGS.noViews) },
+    viewsComing: t(DRAWINGS.viewsComing),
     next: t(DRAWINGS.next),
     previous: t(DRAWINGS.previous),
     howToZoom: t(DRAWINGS.howToZoom),

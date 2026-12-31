@@ -61,6 +61,11 @@ export class FileService {
     this.logger.setContext(FileService.name);
   }
 
+  /** Whether a new file of the company would be taken now, for who would ask a person for one they never thought of. */
+  takesUploads(tenantId: string, now: number): Promise<boolean> {
+    return this.usage.takesUploads(tenantId, now);
+  }
+
   async declare(
     tenantId: string,
     roles: readonly RolePreset[],

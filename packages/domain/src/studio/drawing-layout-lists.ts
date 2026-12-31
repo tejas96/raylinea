@@ -146,6 +146,38 @@ function kindsSaid(
 export const numbersIn = (tables: readonly TablePlaced[]): number =>
   new Set(tables.map(({ number }) => number)).size;
 
+/** The panels of some tables and what they give, in kW; `null`: a datasheet does not say it. */
+export function powerOf(
+  { panels }: Pick<PlanAsk['document'], 'panels'>,
+  tables: readonly TablePlaced[],
+): { readonly panels: number; readonly kw: number | null } {
+  const watt = new Map((panels?.kinds ?? []).map(({ id, spec }) => [id, spec.watt]));
+  const each = tables.map(({ row, panels: placed }) => {
+    const one = watt.get(row.kind) ?? null;
+    return one === null ? null : kwOfPanels(placed.length, one);
+  });
+  return {
+    panels: summed(tables, (table) => table.panels.length),
+    kw: each.reduce((sum, one) => (sum === null || one === null ? null : sum + one), 0),
+  };
+}
+
+/** Each of the roofs that holds some of the tables, by its name, with its panels and how large it is. */
+export function panelsOnRoofs(
+  { document, roofs, tables }: Pick<PlanAsk, 'document' | 'tables'> & Pick<LayoutShown, 'roofs'>,
+  words: DrawingWords,
+): readonly Fact[] {
+  return roofsNamed(document, roofs).flatMap(({ index, name }): Fact[] => {
+    const many = powerOf(
+      document,
+      tables.filter(({ roof }) => roof === index),
+    ).panels;
+    if (many === 0) return [];
+    const area = words.area(roofAreaM2(document, index));
+    return [[words.roof(name), words.layout.onRoof(many, area)]];
+  });
+}
+
 /** Past this many kinds of panel, or roofs, their rows stand on a sheet of their own. */
 const KINDS_MAX = 2;
 const ROOFS_MAX = 4;
@@ -161,17 +193,9 @@ export function panelFacts(
   const used = (document.panels?.kinds ?? []).filter(({ id }) =>
     tables.some(({ row }) => row.kind === id),
   );
-  const panelsOf = (of: readonly TablePlaced[]) => summed(of, ({ panels }) => panels.length);
-  const watt = new Map(used.map(({ id, spec }) => [id, spec.watt ?? 0]));
-  const kw = summed(tables, ({ row, panels }) =>
-    kwOfPanels(panels.length, watt.get(row.kind) ?? 0),
-  );
+  const { panels, kw } = powerOf(document, tables);
   const kinds = kindsSaid(used, tables, words);
-  const onRoofs = roofsNamed(document, roofs).flatMap(({ index, name }): Fact[] => {
-    const many = panelsOf(tables.filter(({ roof }) => roof === index));
-    if (many === 0) return [];
-    return [[words.roof(name), layout.onRoof(many, words.area(roofAreaM2(document, index)))]];
-  });
+  const onRoofs = panelsOnRoofs({ document, roofs, tables }, words);
   const looks = looksOf(tables, layout);
   const numbers = numbersIn(tables);
   const whole = numbers === numbersIn(ask.tables);
@@ -180,7 +204,7 @@ export function panelFacts(
     kinds.length > KINDS_MAX ? [[layout.make, layout.ways(kinds.length)]] : kinds.flat();
   const facts: Fact[] = [
     ...kindRows,
-    [layout.countPower, layout.many(panelsOf(tables), words.kwp(kw))],
+    [layout.countPower, layout.many(panels, kw === null ? words.noPower : words.kwp(kw))],
     [layout.tiltFacing, looks.length > 1 ? layout.inList : (looks[0] ?? '')],
     // The legs are counted for the whole design, so a sheet of a part of it does not say them.
     ...(whole

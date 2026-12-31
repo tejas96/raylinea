@@ -2,6 +2,7 @@ import { BOM_PLAIN_PARTS, BOM_SIZED_PARTS, type BomLine, type BomName, type BomS
 import type { StoredBomName } from './hand-bom';
 import { STEEL_PART_NAMES } from './steel-parts';
 import { WALK_PART_NAMES } from './steel-walks-count';
+import { walkPartWord } from './steel-walks-words';
 
 /**
  * The name of a line as a design holds it, with the size of a part that has it in its facts: once the design
@@ -41,6 +42,8 @@ const UNTOLD: ReadonlySet<BomSpec['kind']> = new Set([
 /** Whether a line's name tells it from every other line of its part. */
 export const toldByName = ({ spec }: Named): boolean => spec === null || !UNTOLD.has(spec.kind);
 
+const WALK_WORDS = WALK_PART_NAMES.map(walkPartWord);
+
 const isOneOf = <Name extends string>(names: readonly Name[], name: string): name is Name =>
   (names as readonly string[]).includes(name);
 
@@ -49,7 +52,7 @@ function nameOf(stored: StoredBomName): BomName {
   if ('name' in stored) return stored;
   const { of, part, size, cores } = stored;
   if (of === 'steel' && isOneOf(STEEL_PART_NAMES, part)) return { of: 'steel', part };
-  if (of === 'walkway' && isOneOf(WALK_PART_NAMES, part)) return { of: 'walkway', part };
+  if (of === 'walkway' && isOneOf(WALK_WORDS, part)) return { of: 'walkway', part };
   if (of === 'part' && isOneOf(BOM_PLAIN_PARTS, part)) return { of: 'part', part };
   if (of === 'part' && size !== undefined) {
     if (isOneOf(BOM_SIZED_PARTS, part)) return { of: 'part', part, size };

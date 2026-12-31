@@ -24,43 +24,72 @@ export function PrintDrawingsScreen({ paperId, grant }: { paperId: string; grant
   );
 }
 
-/**
- * The logo once it is there, and `null` for a company without one or where it does not come: the sheets draw it
- * among their lines, where the page does not wait for a picture. `undefined`: it is still read.
- */
-function useLogoRead(url: string | null): string | null | undefined {
-  const [read, setRead] = useState<string | null | undefined>(url === null ? null : undefined);
+/** `null`: it did not come. */
+function readOf(url: string): Promise<HTMLImageElement | null> {
+  const picture = new Image();
+  picture.src = url;
+  return picture.decode().then(
+    () => picture,
+    () => null,
+  );
+}
+
+/** What the sheets draw among their lines, where the page does not wait for a picture. */
+interface PicturesRead {
+  /** `null`: the company has none, or it did not come, and its first letters stand there. */
+  readonly logoUrl: string | null;
+  /** The views of the 3D that the sheets have a room for: held, so the sheets draw them at once. `null`: one is missing. */
+  readonly views: readonly HTMLImageElement[] | null;
+}
+
+/** `null`: they are still read. */
+function usePicturesRead({ sheets, logoUrl, pictures }: DrawingsPaper): PicturesRead | null {
+  const [read, setRead] = useState<PicturesRead | null>(null);
   useEffect(() => {
-    if (url === null) return;
     let left = false;
-    const say = (to: string | null) => {
-      if (!left) setRead(to);
-    };
-    const picture = new Image();
-    picture.src = url;
-    picture.decode().then(
-      () => say(url),
-      () => say(null),
+    const views = sheets.flatMap((sheet) =>
+      (sheet.pictures ?? []).map(({ key }) => pictures?.[key]),
+    );
+    const viewsRead = Promise.all(views.map((url) => (url === undefined ? null : readOf(url))));
+    void Promise.all([logoUrl === null ? null : readOf(logoUrl), viewsRead]).then(
+      ([logo, each]) => {
+        if (left) return;
+        const held = each.filter((view) => view !== null);
+        setRead({
+          logoUrl: logo === null ? null : logoUrl,
+          views: held.length === each.length ? held : null,
+        });
+      },
     );
     return () => {
       left = true;
     };
-  }, [url]);
+  }, [sheets, logoUrl, pictures]);
   return read;
 }
 
 function PrintedDrawings({ paper }: { paper: DrawingsPaper }) {
   const { t } = useI18n();
   const [drawn, setDrawn] = useState(false);
-  const logoUrl = useLogoRead(paper.logoUrl);
+  const [lost, setLost] = useState(false);
+  const read = usePicturesRead(paper);
   usePrintReady(drawn);
+  usePrintRefused(lost || read?.views === null, 'picture');
   usePrintTitle(drawingsPaperWords(t).title);
   const onDrawn = useCallback(() => setDrawn(true), []);
-  if (logoUrl === undefined) return null;
+  if (read === null || read.views === null) return null;
   return (
     // As wide as a sheet, and not as the window: a picture is taken of it.
-    <div {...{ [PRINT_PICTURE_ATTRIBUTE]: '' }} style={{ inlineSize: 'max-content' }}>
-      <DrawingsPaperSheets paper={{ sheets: paper.sheets, logoUrl }} onDrawn={onDrawn} />
+    <div
+      {...{ [PRINT_PICTURE_ATTRIBUTE]: '' }}
+      style={{ inlineSize: 'max-content' }}
+      onErrorCapture={({ target }) => {
+        // The first letters stand in for a logo, and nothing for a view.
+        if (target instanceof SVGImageElement && target.href.baseVal !== read.logoUrl)
+          setLost(true);
+      }}
+    >
+      <DrawingsPaperSheets paper={{ ...paper, logoUrl: read.logoUrl }} onDrawn={onDrawn} />
     </div>
   );
 }
