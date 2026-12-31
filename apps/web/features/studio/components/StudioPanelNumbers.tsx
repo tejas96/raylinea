@@ -24,21 +24,6 @@ type PickedFacts = PickerFacts & {
 
 /** The panel's height on its numbers' page, in CSS pixels. */
 const ART_PX = 120;
-/** A number's unit on a datasheet; a length is drawn beside the panel, and a warranty has words. */
-const UNIT: Readonly<Partial<Record<PanelNumber, string>>> = {
-  watt: 'W',
-  lengthMm: 'mm',
-  widthMm: 'mm',
-  vocV: 'V',
-  vmpV: 'V',
-  iscA: 'A',
-  impA: 'A',
-  tempCoeffVocPct: '%',
-  tempCoeffPmaxPct: '%',
-  weightKg: 'kg',
-  firstYearFallPct: '%',
-  yearlyFallPct: '%',
-};
 /** The numbers drawn as the panel's own shape and title, so the list does not say them again. */
 const DRAWN: ReadonlySet<PanelNumber> = new Set(['watt', 'lengthMm', 'widthMm']);
 
@@ -63,7 +48,7 @@ function NumbersHead({ picked, moves, words, close }: PickedFacts) {
   );
 }
 
-function FactLine({ name, children }: { name: TranslatedText; children: ReactNode }) {
+export function FactLine({ name, children }: { name: TranslatedText; children: ReactNode }) {
   return (
     <div className="hg-panel-fact">
       <dt>{name}</dt>
@@ -84,7 +69,7 @@ export function StudioPanelNumbers(facts: PickedFacts) {
     if (fact === 'warrantyYears') return words.years(value);
     const { decimals } = PANEL_NUMBER_ENDS[fact];
     const least = fact === 'iscA' || fact === 'impA' ? decimals : undefined;
-    return format.withUnit(value, UNIT[fact] ?? '', {
+    return format.withUnit(value, words.unit(fact) ?? '', {
       ...(least === undefined ? {} : { minimumFractionDigits: least }),
       maximumFractionDigits: decimals,
     });
@@ -164,7 +149,7 @@ export function StudioPanelFill(facts: PickedFacts) {
         {asked.map((fact) => {
           const { min, max, decimals } = PANEL_NUMBER_ENDS[fact];
           const value = picked.spec[fact] ?? null;
-          const unit = UNIT[fact];
+          const unit = words.unit(fact);
           return (
             <NumberField
               key={fact}

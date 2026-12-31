@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { designPaper, type TenantPool } from '@raylinea/db';
-import type { RoofFacts } from '@raylinea/domain';
+import { programNumbersFrom, type RoofFacts } from '@raylinea/domain';
 import { and, eq } from 'drizzle-orm';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { isDrawnSame, type SignedOn } from './internal/design-signs';
@@ -14,7 +14,8 @@ export class StudioDesignProgramsRepository {
 
   /**
    * The design that a drawings paper is of. As it is saved now where that has the same drawings: another colour of a
-   * roof makes no new version, and the 3D shows it. Else as its version has it; `null`: the paper names none.
+   * roof makes no new version, and the 3D shows it. Else as its version has it, with the numbers that are typed for
+   * PVsyst now: they make no new version either. `null`: the paper names none.
    */
   designOf(
     tenantId: string,
@@ -30,9 +31,13 @@ export class StudioDesignProgramsRepository {
       const kept = id === null ? undefined : (await versionsIn(tx, tenantId, [id])).get(id);
       if (kept === undefined) return null;
       const { now } = await designNowIn(tx, tenantId, designId);
-      return now !== null && isDrawnSame(kept, now, roofs)
-        ? { ...kept, document: now.document }
-        : kept;
+      if (now === null) return kept;
+      return {
+        ...kept,
+        document: isDrawnSame(kept, now, roofs)
+          ? now.document
+          : programNumbersFrom(kept.document, now.document),
+      };
     });
   }
 }

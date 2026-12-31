@@ -123,12 +123,13 @@ export function panelsHoldPlace({ panels }: StudioDocument): boolean {
 }
 
 /**
- * What a design keeps of its panels on another site: its main panel model, the person's own choice.
- * Nothing else of them means anything there.
+ * What a design keeps of its panels on another site: its main panel model, the person's own choice, and the numbers
+ * that are typed for a model, wherever it lies. Nothing else of them means anything there.
  */
-export function panelsCleared(panels: StudioPanels): StudioPanels {
+export function panelsCleared({ kinds, programNumbers }: StudioPanels): StudioPanels {
   return {
-    kinds: panels.kinds.slice(0, 1),
+    kinds: kinds.slice(0, 1),
+    ...(programNumbers === undefined ? {} : { programNumbers }),
     setups: [],
     rows: [],
     keepFree: [],

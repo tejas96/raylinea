@@ -27,6 +27,14 @@ export interface ProgramGroup {
   readonly groups: readonly ProgramGroup[];
 }
 
+/** A flat face that a program makes a table of panels of; those of one panel model have one `material`. */
+export interface ActiveFace {
+  readonly name: string;
+  readonly material: string;
+  /** Anticlockwise as the sun sees it. */
+  readonly corners: readonly [V3, V3, V3, V3];
+}
+
 /** A part whose shape is no other's. */
 export const partOf = (name: string, solid: Solid, colour: ProgramColour): ProgramPart => ({
   ...{ name, colour, at: null },

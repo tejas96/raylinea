@@ -97,8 +97,8 @@ export function drawnOf(document: StudioDocument, facts: RoofFacts): DrawnDesign
 /**
  * Kept beside a thing, and no part of what is built: its place on other pictures, the sum of the row its steel
  * was made for, a lock against a slip, the layout a roof was filled by, an offer or a warning a person put off,
- * who gave a value and whether a person confirmed it, and the numbers given last, which only keep a new string or
- * inverter from an old one's name.
+ * who gave a value and whether a person confirmed it, the numbers given last, which only keep a new string or
+ * inverter from an old one's name, and what PVsyst wants to know of a panel or an inverter.
  */
 const BESIDE: ReadonlySet<string> = new Set([
   'shiftBy',
@@ -112,6 +112,7 @@ const BESIDE: ReadonlySet<string> = new Set([
   'confirmed',
   'lastString',
   'lastBox',
+  'programNumbers',
 ]);
 /** A place is kept to the centimetre: one moved to another picture and back comes home to it. */
 const PLACE_KEYS: ReadonlySet<string> = new Set(['east', 'north']);

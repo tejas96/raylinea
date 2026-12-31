@@ -212,6 +212,7 @@ export {
 } from './copy/proposal-template';
 export * from './copy/proposal-template-phase';
 export { provenanceWords, standingLabel, tierLabel } from './copy/provenance';
+export { pvsystWords } from './copy/pvsyst-words';
 export * from './copy/qr-code';
 export * from './copy/range-field';
 export type { RemoveRolesWords, RolesRemovedToast } from './copy/remove-roles';

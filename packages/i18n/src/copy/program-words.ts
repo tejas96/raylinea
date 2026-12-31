@@ -25,6 +25,7 @@ const TITLE: Words<ProgramFile> = {
   sketchup: /*i18n*/ { id: '3D model' },
   viewer: /*i18n*/ { id: '3D model with colours' },
   staad: /*i18n*/ { id: 'Steel for STAAD.Pro' },
+  pvsyst: /*i18n*/ { id: 'Files for PVsyst' },
   all: /*i18n*/ { id: 'CAD and 3D files' },
 };
 const OF = /*i18n*/ { id: 'Design {number}, version {version}' };

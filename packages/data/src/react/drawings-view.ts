@@ -9,8 +9,11 @@ import type {
   ViewsBarred,
 } from '@raylinea/domain';
 import type { PaperOut, PaperTaker } from './bom-papers-view';
+import type { ProgramsMoves, ProgramsShown } from './programs-view';
 import type { ResultNote } from './result-note-view';
 import type { ViewShots } from './use-house-camera';
+
+export type * from './programs-view';
 
 /** The drawings of the design as they stand now: made on this device from what the steps worked out. */
 
@@ -70,15 +73,6 @@ export interface PrintShown {
   readonly awaits: readonly DesignSignKind[];
 }
 
-/** The page of the files for other programs: which of them the design has something for. That of its drawings it always has. */
-export interface ProgramsShown {
-  readonly at: 'programs';
-  /** Anything stands in its 3D. */
-  readonly model: boolean;
-  /** `no_bars`: its steel is brackets and clamps alone. */
-  readonly steel: 'bars' | 'no_bars' | 'none';
-}
-
 export interface DrawingsScreen {
   /** `null`: the window is closed. */
   readonly shown: DrawingsShown | null;
@@ -92,13 +86,11 @@ export interface DrawingsScreen {
     readonly toPrint: () => void;
     /** Picks another reader there. */
     readonly print: (reader: DrawingReader) => void;
-    /** Opens the page of the files for other programs. */
-    readonly toPrograms: () => void;
     /** From one of the two pages back to the sheets. */
     readonly toSheets: () => void;
     /** What could not be read is read again. */
     readonly readAgain: () => void;
-  };
+  } & ProgramsMoves;
 }
 
 /** A file beside their paper: all drawings for a CAD program, the design for another one, or the picture of `sheet`. */

@@ -26,6 +26,9 @@ import {
   PANELS_OUT_READ_MAX,
   PANELS_UP_MAX,
   PANELS_WANTED_MAX,
+  PROGRAM_NUMBER_MAX,
+  PROGRAM_NUMBER_MIN,
+  PROGRAM_NUMBERS_MAX,
   ROOF_CORNERS_MIN,
   ROOFS_READ_MAX,
   STEEL_CLAMP_MM,
@@ -124,16 +127,19 @@ const panelFactsSchema = z
     { message: 'A clamp range starts before it ends.', path: ['clampToMm'] },
   );
 
+/** The name of a fact, read open: a later build may know one that this one does not. */
+const factNameSchema = z.string().regex(/^[a-z][A-Za-z0-9]{0,39}$/);
+/** The brand or the model of a thing, as its datasheet has it. */
+const sheetNameSchema = z.string().min(1).max(120);
+
 const panelKindSchema = z
   .object({
     id: uuidSchema,
     item: uuidSchema.nullable(),
-    brand: z.string().min(1).max(120),
-    model: z.string().min(1).max(120),
+    ...{ brand: sheetNameSchema, model: sheetNameSchema },
     marks: z.array(z.string().min(1).max(40)).max(PANEL_MARKS_READ_MAX),
     spec: panelFactsSchema,
-    // Names of facts, read open: a fact a later studio adds may be filled in too.
-    filledIn: z.array(z.string().regex(/^[a-z][A-Za-z0-9]{0,39}$/)).max(40),
+    filledIn: z.array(factNameSchema).max(40),
   })
   .passthrough();
 
@@ -228,6 +234,15 @@ const panelSafetySchema = z
   })
   .passthrough();
 
+/** What PVsyst wants to know of a panel or an inverter, and no datasheet of the design has. */
+const programNumberSchema = z
+  .object({
+    ...{ brand: sheetNameSchema, model: sheetNameSchema },
+    fact: factNameSchema,
+    value: z.number().min(PROGRAM_NUMBER_MIN).max(PROGRAM_NUMBER_MAX),
+  })
+  .passthrough();
+
 /** Typed as domain's own shape, so every place the document travels names it, never spells it out. */
 export const studioPanelsSchema: z.ZodType<StudioPanels, z.ZodTypeDef, StudioPanels> = z
   .object({
@@ -249,5 +264,15 @@ export const studioPanelsSchema: z.ZodType<StudioPanels, z.ZodTypeDef, StudioPan
     ),
     safety: panelSafetySchema,
     askedKwp: z.number().min(0).max(PANELS_ASKED_KWP_MAX).optional(),
+    programNumbers: z
+      .array(programNumberSchema)
+      .max(PROGRAM_NUMBERS_MAX)
+      .refine(
+        (typed) =>
+          new Set(typed.map(({ brand, model, fact }) => JSON.stringify([brand, model, fact])))
+            .size === typed.length,
+        { message: 'A model has one value for a fact.' },
+      )
+      .optional(),
   })
   .passthrough();

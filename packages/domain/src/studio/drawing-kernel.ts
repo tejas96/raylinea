@@ -26,5 +26,6 @@ export { type ProgramAsk, programAskOf } from './program-ask';
 export { programDae } from './program-dae';
 export { programGlb } from './program-glb';
 export { programGroupsOf, programModelOf } from './program-model';
+export { type PvsystAsk, type PvsystFile, type PvsystMade, programPvsyst } from './program-pvsyst';
 export { programStd } from './program-std';
 export { type StepsAsk, stepsWorkedOf } from './steps-worked';

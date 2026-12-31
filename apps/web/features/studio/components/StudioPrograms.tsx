@@ -15,6 +15,7 @@ import { Button, Pressable, ShellGlyph, type ShellGlyphName } from '@raylinea/ui
 import { drawingsTakeOf } from '../hooks/paper-taker';
 import { BuiltLine } from './StudioAfterBuildChanges';
 import { PaperSaid, paperActOf } from './StudioPaperFile';
+import { StudioProgramNumbers } from './StudioProgramNumbers';
 import { ResultPageHead } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
 
@@ -22,6 +23,7 @@ type ProgramUse = Exclude<DrawingsFile['use'], 'png' | 'all'>;
 
 const GLYPH: Readonly<Record<ProgramUse, ShellGlyphName>> = {
   dxf: 'drafting-compass',
+  pvsyst: 'sun',
   sketchup: 'house',
   viewer: 'layers',
   staad: 'hammer',
@@ -46,14 +48,37 @@ const placeOf = (use: ProgramUse | 'all'): DrawingsPlace => ({ at: 'file', file:
 function lackOf(use: ProgramUse, { programs, words }: Facts): TranslatedText | null {
   const { missing, programs: said } = words.drawings;
   if (use === 'dxf') return null;
+  if (use === 'pvsyst') return programs.pvsyst.hasPanel ? null : said.noPanel;
   if (use !== 'staad') return programs.model ? null : said.noModel;
   return { bars: null, no_bars: missing.bars, none: said.noSteel }[programs.steel];
 }
 
+/** PVsyst wants numbers that no datasheet of the design has: the row opens the page where they are typed. */
+function NumbersFirst({
+  line,
+  facts: { result, programs, words },
+}: {
+  line: Pick<Parameters<typeof BuiltLine>[0], 'glyph' | 'title'>;
+  facts: Facts;
+}) {
+  const { missing, canType } = programs.pvsyst;
+  return (
+    <div className="hg-program-row">
+      <Pressable className="hg-approval-row" onPress={result.drawings.moves.toNumbers}>
+        <BuiltLine
+          {...line}
+          under={words.drawings.programs.numbers.missing(missing, canType)}
+          end={<ShellGlyph name="chevron-right" size="sm" tone="secondary" />}
+        />
+      </Pressable>
+    </div>
+  );
+}
+
 /** One file: the program that it is for, and what it has. The foot says that a file is on its way, the row that its own failed. */
 function ProgramRow({ use, facts }: { use: ProgramUse; facts: Facts }) {
-  const { result, sheets, words, off } = facts;
-  const { drawingsPaper: paper } = result;
+  const { result, programs, sheets, words, off } = facts;
+  const { drawingsPaper: paper, drawings } = result;
   const { program, under, type } = words.drawings.programs.row(
     use,
     sheets && papersOf(sheets).length,
@@ -66,6 +91,9 @@ function ProgramRow({ use, facts }: { use: ProgramUse; facts: Facts }) {
         <BuiltLine {...line} under={lack} end={null} />
       </div>
     );
+  }
+  if (use === 'pvsyst' && programs.pvsyst.missing > 0) {
+    return <NumbersFirst line={line} facts={facts} />;
   }
   const { loading, disabled } = paperActOf(paper.file, off)(use);
   const out = pressSeenAt(paper.file, placeOf(use));
@@ -95,6 +123,16 @@ function ProgramRow({ use, facts }: { use: ProgramUse; facts: Facts }) {
         />
       </Pressable>
       <PaperSaid out={out.kind === 'making' ? IDLE : out} words={words} onAgain={take} />
+      {use === 'pvsyst' && programs.pvsyst.models.length > 0 && programs.pvsyst.canType ? (
+        <Button
+          variant="ghost"
+          size="md"
+          icon={<ShellGlyph name="pencil" size="sm" />}
+          onClick={drawings.moves.toNumbers}
+        >
+          {words.drawings.programs.numbers.change}
+        </Button>
+      ) : null}
     </div>
   );
 }
@@ -109,14 +147,21 @@ function fromOf({ result, sheets, signsAgain, words }: Facts): TranslatedText | 
 
 /** *CAD and 3D files*: the design for each program that reads one, and all of them at once. */
 export function StudioPrograms(props: Facts) {
-  const { result, signsAgain, words, off } = props;
+  const { result, programs, signsAgain, words, off } = props;
   const { drawingsPaper: paper, drawings, moves } = result;
   const { print, programs: said, tabs } = words.drawings;
+  if (programs.page === 'numbers') {
+    return (
+      <StudioProgramNumbers
+        {...{ pvsyst: programs.pvsyst, moves: drawings.moves, words, onClose: moves.closeBom }}
+      />
+    );
+  }
   const from = off ?? fromOf(props);
   const take = drawingsTakeOf(paper);
   const parts = [
     { title: tabs.drawings, uses: ['dxf'] },
-    { title: said.model, uses: ['sketchup', 'viewer'] },
+    { title: said.model, uses: ['pvsyst', 'sketchup', 'viewer'] },
     { title: said.steel, uses: ['staad'] },
   ] as const;
   return (

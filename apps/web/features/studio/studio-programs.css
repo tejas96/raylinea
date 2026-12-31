@@ -57,6 +57,29 @@
   color: var(--text-disabled);
 }
 
+/* The link to the numbers of a file, under its row: its glyph in line with the words of the row. */
+.hg-program-row > .hg-button {
+  margin-block-end: var(--sp-2);
+  margin-inline-start: calc(var(--sp-3) + var(--sp-5) - var(--sp-4));
+}
+
+.hg-program-said {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.hg-program-model {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.hg-program-model > h3 {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+}
+
 @media (width >= 968px) {
   .hg-side-foot.hg-programs-foot {
     flex-direction: row;

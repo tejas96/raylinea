@@ -29,6 +29,8 @@ export * from './handover-paper';
 export { numbersSaid } from './numbers-said';
 export type * from './program-colours';
 export * from './program-files';
+export * from './program-numbers';
+export type * from './program-pvsyst-words';
 export type { StdWords } from './program-std-lines';
 export type * from './program-words';
 export * from './roof-certificate';

@@ -3,6 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   awaitedOf,
   type DrawingsShown,
+  placeInTab,
   type ResultScreen,
   type SheetGroup,
   type SheetsTab,
@@ -170,12 +171,9 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const { sheets, failed } = drawn;
   const pictures = useShotAddresses(shown.views.shots);
   const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown);
-  // A sheet turns to the next one of its own tab; a set that has become shorter shows its last.
+  // A sheet turns to the next one of its own tab.
   const own = groups.flatMap((group) => group.sheets);
-  const at = Math.max(
-    0,
-    own.findLastIndex(({ nth }) => nth <= (shown.sheet ?? 0)),
-  );
+  const at = placeInTab(own, shown.sheet ?? 0);
   const open = shown.sheet === null ? undefined : own[at]?.sheet;
   const wait = drawnWaitOf(shown.coming, drawn, drawings);
   // A paper is of what stands here: none is asked for while that may still change.

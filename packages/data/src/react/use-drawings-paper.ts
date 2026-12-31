@@ -93,6 +93,12 @@ export function useDrawingsPaper(input: {
   // A press goes on after it waited for the saves: what the design counts may be another by then.
   const now = useStableMoves(input.now);
 
+  /** The next press is for the design as it is saved now. */
+  const movedOn = async (error: unknown): Promise<never> => {
+    if (error instanceof DesignMovedOnError) await readAgain();
+    throw error;
+  };
+
   const make = async (
     { reader, drawings, connection }: DrawingsOf,
     signal: AbortSignal,
@@ -111,11 +117,7 @@ export function useDrawingsPaper(input: {
         shots: () => (drawn === null ? Promise.resolve(null) : input.shotsOf(drawn, signal)),
       },
       signal,
-    ).catch(async (error: unknown) => {
-      // The next press is for the design as it is saved now.
-      if (error instanceof DesignMovedOnError) await readAgain();
-      throw error;
-    });
+    ).catch(movedOn);
     // An api that does not know readers makes the whole set: a customer never gets that one.
     if ((made.paper.reader ?? 'all') !== reader)
       throw new Error('the drawings are not of this reader');
@@ -137,7 +139,10 @@ export function useDrawingsPaper(input: {
     if (ask.use === 'dxf')
       return { version, read: (asked) => drawingsPaper.dxf(designId, id, asked) };
     if (ask.use !== 'png')
-      return { version, read: (asked) => designPrograms.file(designId, id, ask.use, asked) };
+      return {
+        version,
+        read: (asked) => designPrograms.file(designId, id, ask.use, asked).catch(movedOn),
+      };
     const at = placeOf(made, ask.sheet);
     if (ask.sheet.pictures !== undefined && sheets[at - 1]?.pictures === undefined)
       setUnpictured(ask);

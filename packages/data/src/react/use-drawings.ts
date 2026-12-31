@@ -1,6 +1,13 @@
 'use client';
 import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
-import { type DrawingReader, feedsNothing, signsAwaited, siteLineOf } from '@raylinea/domain';
+import {
+  type DrawingReader,
+  feedsNothing,
+  programNumberMeant,
+  programNumberSet,
+  signsAwaited,
+  siteLineOf,
+} from '@raylinea/domain';
 import type { DrawingAsk } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { AfterBuildShown } from './after-build-view';
@@ -10,12 +17,13 @@ import type {
   DrawingsScreen,
   DrawingsShown,
   PrintShown,
-  ProgramsShown,
   SheetsShown,
   SheetsTab,
   SigningShown,
   WiringStands,
 } from './drawings-view';
+import { panelsCommitOf } from './panels-commit';
+import { programsAt, programsOf } from './programs-page';
 import { type ResultReads, wiringFaultsOf } from './result-notes-of';
 import type { DesignSize } from './result-screen-view';
 import { useSameData, useSameFields } from './same-data';
@@ -37,7 +45,10 @@ import {
 import { useSignedSheets } from './use-signed-sheets';
 import type { useSiteWeather } from './use-site-weather';
 
-interface DrawingsInput extends DrawnFrom {
+type Commits = Omit<Parameters<typeof panelsCommitOf>[0], 'formats'>;
+
+interface DrawingsInput extends DrawnFrom, Commits {
+  readonly editable: boolean;
   readonly window: ResultWindow;
   readonly size: DesignSize;
   readonly sun: Pick<DesignYearRead, 'coming'>;
@@ -66,25 +77,13 @@ const printOf = (reader: DrawingReader, signed: ApprovalScreen['signed']): Print
   awaits: signed === null ? [] : signsAwaited(reader, signed),
 });
 
-/** Which files the design has something for. What is still worked out counts as there: no file can be asked for yet. */
-function programsOf(ask: DrawingAsk | null): ProgramsShown {
-  if (ask === null) return { at: 'programs', model: true, steel: 'bars' };
-  const { document, steel } = ask;
-  const stands = [document.roofs, document.objects ?? [], document.panels?.rows ?? []];
-  const bars = steel === null ? null : steel.made.bars.count;
-  return {
-    ...{ at: 'programs', model: stands.some(({ length }) => length > 0) },
-    steel: bars === null ? 'none' : bars > 0 ? 'bars' : 'no_bars',
-  };
-}
-
 /** The page that stands open over the sheets. */
 function pageOf(
   open: SheetsWindowAt | null,
   signed: ApprovalScreen['signed'],
-  ask: DrawingAsk | null,
+  design: Parameters<typeof programsOf>[1],
 ): DrawingsShown['page'] {
-  if (open?.programs === true) return programsOf(ask);
+  if (open?.programs !== undefined) return programsOf(open, design);
   return open === null || open.reader === null ? null : printOf(open.reader, signed);
 }
 
@@ -154,10 +153,11 @@ function yearMissing({ year }: DesignSize): Missing {
   return year.kind === 'failed' ? { retry: year.retry } : null;
 }
 
-/** Closes the sheet that stands open, else the page of the papers or of the files for other programs. */
+/** Closes the sheet that stands open, else the page of the papers, of the files for other programs, or of their numbers. */
 function stepBack(over: SheetsWindowAt | Signing | null, moves: DrawingsScreen['moves']): boolean {
   if (over === null) return false;
   if (over.sheet !== null) moves.closeSheet();
+  else if (over.tab !== 'approval' && over.programs === 'numbers') moves.toPrograms();
   else if (over.tab !== 'approval' && (over.reader !== null || over.programs)) moves.toSheets();
   else return false;
   return true;
@@ -244,7 +244,11 @@ export function useDrawings(input: DrawingsInput): {
     madeBy: opened?.design.createdBy?.name ?? null,
     ...{ wiringFaults: wiringFaultsOf(wiring), stage: stage.said },
   });
-  const page = useSameData(pageOf(open, input.approval.signed, ask));
+  const page = useSameData(
+    pageOf(open, input.approval.signed, {
+      ...{ ask, document: input.document, canType: input.editable },
+    }),
+  );
   const sheet = over?.sheet ?? null;
   const set = useSameFields<SheetsShown>({ sheet, about, logoUrl, coming, draw });
   const signed = useSameFields<SigningShown>({
@@ -267,7 +271,11 @@ export function useDrawings(input: DrawingsInput): {
     closeSheet: () => toSheet(null),
     toPrint: () => printFor(READER_OF[tab]),
     print: printFor,
-    toPrograms: () => window.to({ tab: 'drawings', sheet: null, reader: null, programs: true }),
+    toPrograms: () => window.to(programsAt('files')),
+    toNumbers: () => window.to(programsAt('numbers')),
+    typeNumber: (model, fact, value) =>
+      void panelsCommitOf(input)((now) => programNumberSet(now, model, fact, value)),
+    numberMeant: programNumberMeant,
     toSheets: () => toList(tab),
     readAgain: unread.retry,
   });

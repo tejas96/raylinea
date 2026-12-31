@@ -19,7 +19,7 @@ import {
   partsIn,
 } from './program-parts';
 import { sectionSolid, UNIT_BOX } from './program-solids';
-import { housesIn, thingsIn, walksIn } from './program-standing';
+import { housesIn, standsOf, walksIn } from './program-standing';
 import type { ProgramWords } from './program-words';
 import {
   barKindOf,
@@ -141,7 +141,7 @@ export function programModelOf(ask: ProgramAsk, words: ProgramWords): ProgramMod
   const numbers = new Map(tables.map(({ row, number }) => [row.id, number]));
   return {
     house: housesIn(plan, words),
-    things: thingsIn(plan, words),
+    things: standsOf(plan, words).flatMap(({ parts }) => parts),
     walks: walksIn(plan, words),
     panels: tables.map((table) => ({
       ...{ name: words.table(table.number), groups: [] },
