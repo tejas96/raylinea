@@ -2,10 +2,11 @@ import type { StudioDocument } from './document';
 import { wordsWide } from './drawing-letters';
 import type { DrawingMark, SheetMark, Spot } from './drawing-marks';
 import { seenOrder } from './drawing-order';
-import { linesDrawn, marksOf, roundDrawn, shapesDrawn, wordsAmid } from './drawing-pen';
+import { boxDrawn, linesDrawn, marksOf, roundDrawn, shapesDrawn, wordsAmid } from './drawing-pen';
 import type { TablePlaced } from './drawing-placed';
 import { behindWords, roomOf } from './drawing-room';
 import { stoodOf } from './drawing-standing';
+import type { LegendRow } from './drawing-tables';
 import { thingsDrawn } from './drawing-things';
 import {
   type Across,
@@ -150,6 +151,12 @@ export function guardsOn(
   const lines = (panels?.safety.lines ?? []).filter(({ on }) => ids.has(on));
   return { walks, lines, many: walks.length + lines.length };
 }
+
+/** What a legend says of them. */
+export const guardRow = (says: string): LegendRow => ({
+  says,
+  drawn: (room) => [boxDrawn({ ink: 'guard', wide: 0.3 }, room)],
+});
 
 /** Where walkways run, their whole width. */
 function walkBands(walks: Walks): readonly (readonly GroundPoint[])[] {

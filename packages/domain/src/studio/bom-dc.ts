@@ -1,4 +1,3 @@
-import type { WiringMarketFacts } from '../format/wiring-facts';
 import {
   type Counted,
   CUT_SPARE,
@@ -10,27 +9,16 @@ import {
   smallPart,
   smallSized,
 } from './bom-lines';
-import { type StringCable, type WiringCables, wayLengthM } from './cables';
-import type { StudioWiring } from './wiring';
-import { dcBoxesOf } from './wiring-guards';
+import { type StringCable, wayLengthM } from './cables';
 import type { BoxId, StringId } from './wiring-ids';
-import { surgeAskedOf, type WiringWorked } from './wiring-protect';
+import type { WiredAsk, WiringParts } from './wiring-parts';
 import { SPARE_TIMES } from './wiring-protect-grid';
-import type { WiringRead } from './wiring-reads';
+import { plusIsFirst } from './wiring-string-reads';
 
 /**
  * The panels' side of a BOM: the red and the black cable, their connectors, the box before each inverter,
  * the pipes, and the cables of combiners and batteries.
  */
-
-/** What the count of a wiring reads: what the Wiring step worked out. */
-export interface WiredAsk {
-  readonly wiring: StudioWiring;
-  readonly read: WiringRead;
-  readonly cables: WiringCables;
-  readonly worked: WiringWorked;
-  readonly facts: WiringMarketFacts;
-}
 
 /** The glands and lugs of a string's two cables, in and out of what they go through, and at a combiner; and of any one cable: ours, confirm. */
 const ENDS_A_STRING = 4;
@@ -40,8 +28,13 @@ export const ENDS_A_CABLE = 2;
 const PAIRS_A_STRING = 2;
 
 /** The red and the black cable of one string: its two ways, half of what lies between its rows, and its room. */
-function redAndBlack({ ends, jumps, metres }: StringCable): readonly [number, number] {
-  const [plus, minus] = [ends[0], ends[1]].map((way) => (way === undefined ? 0 : wayLengthM(way)));
+function redAndBlack(
+  { ends: [first, last], jumps, metres }: StringCable,
+  fromFirst: boolean,
+): readonly [number, number] {
+  const [plus, minus] = (fromFirst ? [first, last] : [last, first]).map((way) =>
+    way === undefined ? 0 : wayLengthM(way),
+  );
   const between = jumps.reduce((sum, way) => sum + wayLengthM(way), 0);
   const room = metres - (plus ?? 0) - (minus ?? 0) - between;
   const half = (between + room) / 2;
@@ -63,64 +56,45 @@ const pairOf = (
     ...{ spec: spec ?? null, amount: metres[i] ?? 0, spare: CUT_SPARE, unit: 'm' },
   }));
 
-function dcdbsOf(ask: WiredAsk): readonly Counted[] {
-  return dcBoxesOf(ask).map(({ load, strings }) => {
-    const { inputs } = load;
-    const used = inputs.filter((input) => input.strings.length > 0).length;
-    const isolators = inputs.length === 0 ? null : used;
-    const fuses = strings.flatMap(({ fuseA }) => fuseA ?? []);
-    const fuseA = fuses.length === 0 ? null : Math.max(...fuses);
-    return {
-      ...{ group: 'dc', part: 'dcdb', name: partNamed('dcdb'), amount: 1 },
-      spec: { kind: 'dcdb', isolators, surge: surgeAskedOf(ask.worked), fuseA },
-    };
+const dcdbsOf = ({ boxes, surge }: WiringParts): readonly Counted[] =>
+  boxes.flatMap(({ dcdb }): readonly Counted[] => {
+    if (dcdb === null) return [];
+    const { isolators, fuse } = dcdb;
+    return [
+      {
+        ...{ group: 'dc', part: 'dcdb', name: partNamed('dcdb'), amount: 1 },
+        spec: { kind: 'dcdb', isolators, fuseA: fuse?.amps ?? null, surge },
+      },
+    ];
   });
-}
 
-/**
- * What stands on a string's cable besides the DC box: an SPD at the panels where the way is long, one for
- * each string since each has cables of its own there, and an isolator for each input in use where the
- * cable enters a house. A combiner is the SPD of its strings.
- */
-function dcGuardsOf(ask: WiredAsk): readonly Counted[] {
-  const { read, cables, worked, facts } = ask;
-  const combined = new Set(cables.combinerStands.flatMap(({ strings }) => strings));
-  const far = worked.strings.filter(
-    ({ string, wayM }) => wayM > facts.surge.bothEndsPastM && !combined.has(string),
-  );
-  const isolators = read.boxes.map(({ box, inputs }) => {
-    const used = inputs.filter(({ strings }) => strings.length > 0).length;
-    return entersHouse(ask).has(box.id) ? Math.max(1, used) : 0;
-  });
-  return [
-    {
-      ...{ group: 'dc', part: 'dc_spd', name: partNamed('dc_spd'), amount: far.length },
-      spec: { kind: 'surge', surge: surgeAskedOf(worked), at: 'panels' },
-    },
-    {
-      ...{ group: 'dc', part: 'dc_isolator', name: partNamed('dc_isolator') },
-      amount: isolators.reduce((sum, count) => sum + count, 0),
-    },
-  ];
-}
+/** What stands on a string's cable besides the DC box. */
+const dcGuardsOf = ({ boxes, atPanels, surge }: WiringParts): readonly Counted[] => [
+  {
+    ...{ group: 'dc', part: 'dc_spd', name: partNamed('dc_spd'), amount: atPanels.size },
+    spec: { kind: 'surge', surge, at: 'panels' },
+  },
+  {
+    ...{ group: 'dc', part: 'dc_isolator', name: partNamed('dc_isolator') },
+    amount: boxes.reduce((sum, { atDoor }) => sum + atDoor, 0),
+  },
+];
 
-/** The inverters in a room that panels lead to: their cable goes through an isolator where it enters the house. */
-const entersHouse = ({ worked, read }: WiredAsk): ReadonlySet<BoxId> => {
-  const fed = new Set(read.boxes.flatMap(({ box, strings }) => (strings.length > 0 ? box.id : [])));
-  return new Set(
-    worked.boxes.flatMap(({ box, insideSwitch }) => (insideSwitch && fed.has(box) ? box : [])),
-  );
-};
+/** The inverters whose panels' cable goes through an isolator where it enters the house. */
+const entersHouse = ({ boxes }: WiringParts): ReadonlySet<BoxId> =>
+  new Set(boxes.flatMap(({ load, atDoor }) => (atDoor > 0 ? load.box.id : [])));
 
 /** The cables, connectors, glands and lugs of the strings. */
-function stringsBought(ask: WiredAsk): readonly Counted[] {
-  const { cables, worked } = ask;
-  const inside = entersHouse(ask);
+function stringsBought({ read, cables, worked }: WiredAsk, parts: WiringParts): readonly Counted[] {
+  const inside = entersHouse(parts);
+  const redFirst = new Set(read.strings.filter(plusIsFirst).map(({ nth }) => nth));
   const byId = new Map(cables.strings.map((cable) => [cable.string, cable]));
   const onCombiner = new Set(
     cables.combinerStands.flatMap(({ strings }) => strings.map((id): StringId => id)),
   );
-  const boxed = new Set(dcBoxesOf(ask).flatMap(({ strings }) => strings.map(({ nth }) => nth)));
+  const boxed = new Set(
+    parts.boxes.flatMap(({ dcdb, load }) => (dcdb === null ? [] : load.strings)),
+  );
   return worked.strings.flatMap(({ string, nth, pick }): readonly Counted[] => {
     const cable = byId.get(string);
     if (cable === undefined || cable.box === null) return [];
@@ -130,7 +104,7 @@ function stringsBought(ask: WiredAsk): readonly Counted[] {
     const pairs = (combined ? 1 : PAIRS_A_STRING) + cable.jumps.length;
     const spec = { kind: 'cable', metal: pick.metal, xlpe: false } as const;
     return [
-      ...pairOf(['dc_red', 'dc_black'], pick.mm2, spec, redAndBlack(cable)),
+      ...pairOf(['dc_red', 'dc_black'], pick.mm2, spec, redAndBlack(cable, redFirst.has(nth))),
       { ...smallPart('dc', 'mc4', pairs), unit: 'pairs' },
       smallPart('dc', 'dc_gland', ends),
       smallSized('dc', 'dc_lug', pick.mm2, ends),
@@ -139,17 +113,17 @@ function stringsBought(ask: WiredAsk): readonly Counted[] {
 }
 
 /** The combiners and their thick cables: there and back, each as many side by side as it takes. */
-const combinersBought = (ask: WiredAsk): readonly Counted[] =>
-  ask.worked.combiners.flatMap((each): readonly Counted[] => {
+const combinersBought = ({ worked }: WiredAsk, parts: WiringParts): readonly Counted[] =>
+  worked.combiners.flatMap((each): readonly Counted[] => {
     const { box, strings, switchA, metres, pick, hotKind } = each;
     const oneM = (metres / SPARE_TIMES / 2) * pick.sideBySide;
-    const pieces = entersHouse(ask).has(box) ? 2 : 1;
+    const pieces = entersHouse(parts).has(box) ? 2 : 1;
     const ends = 2 * pick.sideBySide * pieces * ENDS_A_CABLE;
     const spec = { kind: 'cable', metal: pick.metal, xlpe: hotKind } as const;
     return [
       {
         ...{ group: 'dc', part: 'combiner', name: partNamed('combiner'), amount: 1 },
-        spec: { kind: 'combiner', strings, surge: surgeAskedOf(ask.worked), switchA },
+        spec: { kind: 'combiner', strings, surge: parts.surge, switchA },
         rank: strings,
       },
       ...pairOf(['combiner_red', 'combiner_black'], pick.mm2, spec, [oneM, oneM]),
@@ -192,11 +166,11 @@ function pipedDc({ cables, worked }: WiredAsk): readonly Piped[] {
 }
 
 /** The panels' side of a wiring. */
-export const dcBought = (ask: WiredAsk): readonly Counted[] => [
-  ...stringsBought(ask),
-  ...dcdbsOf(ask),
-  ...dcGuardsOf(ask),
-  ...combinersBought(ask),
+export const dcBought = (ask: WiredAsk, parts: WiringParts): readonly Counted[] => [
+  ...stringsBought(ask, parts),
+  ...dcdbsOf(parts),
+  ...dcGuardsOf(parts),
+  ...combinersBought(ask, parts),
   ...batteriesBought(ask),
   ...pipesOf('dc', pipedDc(ask), ask.facts.conduit),
 ];

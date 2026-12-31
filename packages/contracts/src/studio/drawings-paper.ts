@@ -23,10 +23,17 @@ const c = initContract();
  * picture of one sheet all read that one record.
  */
 
+const wiringFaultsSchema = z.number().int().nonnegative();
+
 export const drawingsPaperWriteSchema = z.object({
   ...designLookedAt,
   /** No source knows what the place makes in a year. Absent: a year that `counted` does not say could not be read. */
   yearUnknown: z.literal(true).optional(),
+  /**
+   * The red faults of the Wiring step; its warnings are not in it. Absent: the design has no wiring, the device could
+   * not work it out, or the app is older than this.
+   */
+  wiringFaults: wiringFaultsSchema.optional(),
 });
 export type DrawingsPaperWrite = z.infer<typeof drawingsPaperWriteSchema>;
 
@@ -40,6 +47,8 @@ export const drawingsPaperContentSchema = z.object({
   /** Who drew the design, where `madeBy` made the paper of it. */
   drawnBy: z.string().nullable(),
   signs: paperSignsSchema,
+  /** As the device that made it counted them: the sheets of the wiring say it, also where it is absent. */
+  wiringFaults: wiringFaultsSchema.optional(),
   /** The set of sheets it shows, as its version keeps it. */
   sheetsId: uuidSchema,
 });

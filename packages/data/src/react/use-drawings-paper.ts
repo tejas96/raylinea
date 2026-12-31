@@ -37,7 +37,8 @@ export function useDrawingsPaper(input: {
   readonly designId: string;
   /** The window it is asked in stands open. */
   readonly open: boolean;
-  readonly now: CountedOnNow;
+  /** With it, the red faults of Wiring, without its warnings; `null`: nobody has counted them. */
+  readonly now: CountedOnNow & { readonly wiringFaults: () => number | null };
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly queue: Pick<StudioSaveQueue, 'savedVersion'>;
   /** The design is read again: it was saved elsewhere. */
@@ -65,8 +66,9 @@ export function useDrawingsPaper(input: {
     stillAsked(signal);
     // What it counts has no year for two reasons, and a cover says which.
     const yearUnknown = now.year().kind === 'unknown' || undefined;
+    const wiringFaults = now.wiringFaults() ?? undefined;
     try {
-      return await drawingsPaper.make(designId, { ...counted, yearUnknown });
+      return await drawingsPaper.make(designId, { ...counted, yearUnknown, wiringFaults });
     } catch (error) {
       // The next press is for the design as it is saved now.
       if (error instanceof DesignMovedOnError) await readAgain();

@@ -222,6 +222,10 @@ export interface Piped {
   readonly metres: number;
 }
 
+/** The pipe a cable goes in; none: too thick for any. */
+export const conduitFor = (sizes: readonly ConduitSize[], mm2: number): ConduitSize | undefined =>
+  sizes.find(({ toMm2 }) => toMm2 >= mm2);
+
 /**
  * The pipes some cables lie in, with their saddles. Cables of two thicknesses that take one pipe share it;
  * those too thick for any lie in one tray.
@@ -236,7 +240,7 @@ export function pipesOf(
   for (const { mm2, metres: longM } of piped) {
     const inPipe = new Map<ConduitSize | undefined, number>();
     for (const each of mm2) {
-      const pipe = rule[group].find(({ toMm2 }) => toMm2 >= each);
+      const pipe = conduitFor(rule[group], each);
       inPipe.set(pipe, (inPipe.get(pipe) ?? 0) + 1);
     }
     for (const [pipe, cables] of inPipe) {

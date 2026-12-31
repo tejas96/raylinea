@@ -160,6 +160,19 @@ const LEFT: Readonly<Record<BomLeftKind, MessageRef>> = {
   },
 };
 
+/** What the design holds and no line counts. */
+export const bomLeftSaid = (t: T, { kind, count }: BomLeft): TranslatedText =>
+  t(LEFT[kind], { count });
+
+type PartName = Extract<NonNullable<ShownLine['name']>, { readonly of: 'part' }>;
+/** A part that no other step has a name for, by its trade name. */
+export function bomPartSaid(t: T, name: PartName, names: BomFigures['names']): TranslatedText {
+  if (name.part === 'bar' || name.part === 'bar_long') return assembled(name.size);
+  if (name.part === 'dcdb') return assembled(names.dcBox);
+  if (name.part === 'acdb') return assembled(names.acBox);
+  return t(PART[name.part], { ...names, ...name });
+}
+
 type SpecLine = Pick<ShownLine, 'name' | 'words' | 'spec' | 'own'>;
 
 /** The words of the BOM, a group of the studio canvas's; `steel`: the names its parts have in Parts. */
@@ -172,10 +185,7 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     if (name.of === 'option') return bomOptionSaid(t, name.option, names);
     if (name.of === 'steel') return steel.parts.part(name.part);
     if (name.of === 'walkway') return t(HEAD.walkway, { part: steel.parts.walkPart(name.part) });
-    if (name.part === 'bar' || name.part === 'bar_long') return assembled(name.size);
-    if (name.part === 'dcdb') return assembled(names.dcBox);
-    if (name.part === 'acdb') return assembled(names.acBox);
-    return t(PART[name.part], { ...names, ...name });
+    return bomPartSaid(t, name, names);
   };
   const nameOf = ({ name, words }: Pick<ShownLine, 'name' | 'words'>, say: BomFigures) => {
     if (words.name !== undefined) return shownAsSent(words.name);
@@ -240,7 +250,7 @@ export function studioBomWords(t: T, steel: StudioSteelWords) {
     change,
     money: studioBomMoneyWords(t),
     papers: studioBomPapersWords(t),
-    left: ({ kind, count }: BomLeft) => t(LEFT[kind], { count }),
+    left: (left: BomLeft) => bomLeftSaid(t, left),
   };
 }
 

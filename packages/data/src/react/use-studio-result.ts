@@ -12,7 +12,14 @@ import type { WiringSaid } from './approval-lines';
 import { designCountOf } from './design-count-of';
 import { designSizeOf, yearComingOf } from './design-size-of';
 import { panelsCommitOf } from './panels-commit';
-import { firstNoteOf, listNotesOf, noMeterOf, notesOf, type ResultReads } from './result-notes-of';
+import {
+  firstNoteOf,
+  listNotesOf,
+  noMeterOf,
+  notesOf,
+  type ResultReads,
+  wiringFaultsOf,
+} from './result-notes-of';
 import type { BomShown, CustomerLook, ResultScreen } from './result-screen-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
@@ -215,7 +222,8 @@ export function useStudioResult(
     ...{ ...input, window, size, notes, approval: approval.screen },
   });
   const onPaper = useDrawingsPaper({
-    ...{ designId: input.designId, open: over?.tab === 'drawings', now: countedOn },
+    ...{ designId: input.designId, open: over?.tab === 'drawings' },
+    now: { ...countedOn, wiringFaults: () => wiringFaultsOf(wiring) },
     ...{ latest: input.latest, queue: input.queue, readAgain: input.readAgain },
   });
   const sunOf = useHouseSun(input);

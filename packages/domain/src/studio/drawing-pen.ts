@@ -19,7 +19,8 @@ const THOUSANDTHS = 1000;
 /** A place on the sheet, to the thousandth of a millimetre. */
 export const mm = (value: number): number => Math.round(value * THOUSANDTHS) / THOUSANDTHS + 0;
 
-const flat = (line: readonly Spot[]): readonly number[] =>
+/** A line's places one after the other: right, down, right, down. */
+export const flat = (line: readonly Spot[]): readonly number[] =>
   line.flatMap(([right, down]) => [mm(right), mm(down)]);
 
 export const linesDrawn = (
@@ -83,6 +84,27 @@ export const wordsDrawn = (
   size: number,
   { ink = 'ink', from = 'start', ...look }: WordsLook = {},
 ): DrawnWords => ({ is: 'words', ink, text, at: [mm(right), mm(down)], size, from, ...look });
+
+/** Marks drawn from a corner of their own, at their place on the sheet and as large as `scale` says. */
+export function marksAt<Mark extends DrawingMark>(
+  marks: readonly Mark[],
+  { x, y, scale }: Pick<Room, 'x' | 'y'> & { readonly scale: number },
+): readonly Mark[] {
+  const spot = ([right, down]: Spot): Spot => [mm(x + right * scale), mm(y + down * scale)];
+  const placed = (mark: DrawingMark): DrawingMark => {
+    if (mark.is === 'words') return { ...mark, at: spot(mark.at), size: mm(mark.size * scale) };
+    const wide = mm(mark.wide * scale);
+    if (mark.is === 'round') return { ...mark, wide, at: spot(mark.at), r: mm(mark.r * scale) };
+    if (mark.is === 'logo')
+      return { ...mark, wide, at: spot(mark.at), high: mm(mark.high * scale) };
+    const at = mark.at.map((line) =>
+      line.map((each, i) => mm((i % 2 === 0 ? x : y) + each * scale)),
+    );
+    return { ...mark, wide, at };
+  };
+  // Each mark stays of its own kind: only its places and its sizes are new.
+  return marks.map((mark) => placed(mark) as Mark);
+}
 
 /** How far the letters of a line stand up from it, as a share of their size. */
 export const CAPS = 0.71;

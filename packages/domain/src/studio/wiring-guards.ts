@@ -12,7 +12,16 @@ import { SPARE_TIMES } from './wiring-protect-grid';
 import type { BoxLoad, WiringRead } from './wiring-reads';
 import { acBoardsOf, acSourcesOf, ampsTogether, boardsByMain } from './wiring-sources';
 
-/** What must stand beside the inverters and at the meter. *Checks*, the BOM and the drawing read it here, so they ask for the same things. */
+/**
+ * What must stand beside the inverters and at the meter. *Checks* reads it here; the BOM and the electrical drawings
+ * read it through `wiring-parts.ts`, so all ask for the same things.
+ */
+
+/** A switch on an AC cable: as large as that cable's breaker. */
+export interface SwitchPart {
+  readonly amps: number | null;
+  readonly poles: 2 | 4;
+}
 
 /**
  * Whether the SPD inside an inverter is enough. A type 2 is not, where a lightning arrestor asks for a

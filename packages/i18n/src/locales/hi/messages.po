@@ -160,9 +160,15 @@ msgid "{amps} flow here. The engineer splits it"
 msgstr "यहाँ {amps} बहता है। इंजीनियर इसे बाँटेंगे"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:55
 #: src/copy/studio-bom-spec.ts:33
 msgid "{amps} isolator"
 msgstr "{amps} आइसोलेटर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:66
+msgid "{amps}, short circuit {short}"
+msgstr "{amps}, शॉर्ट सर्किट {short}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:60
@@ -287,9 +293,19 @@ msgid "{box}"
 msgstr "{box}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:63
+#: src/copy/drawing-box-names.ts:8
 msgid "{box} {nth}"
 msgstr "{box} {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:67
+msgid "{box} to {end}"
+msgstr "{box} से {end}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:68
+msgid "{box} to net meter"
+msgstr "{box} से नेट मीटर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:143
@@ -345,6 +361,26 @@ msgstr "इस प्रस्ताव पर {brand}"
 #: src/copy/proposal-builder-findings.ts:85
 msgid "{brand} panels add up to {panels} kW"
 msgstr "{brand} पैनल कुल {panels} kW के हैं"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:33
+msgid "{cable}, by hand. The drawings have {size}."
+msgstr "{cable}, हाथ से बदला। ड्रॉइंग में {size} है।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:35
+msgid "{cable}: {amount} fewer, by hand."
+msgstr "{cable}: {amount} कम, हाथ से बदला।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:34
+msgid "{cable}: {amount} more, by hand."
+msgstr "{cable}: {amount} ज़्यादा, हाथ से बदला।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:36
+msgid "{cable}: not in the order."
+msgstr "{cable}: ऑर्डर में नहीं है।"
 
 #. js-lingui-explicit-id
 #: src/copy/invite.ts:70
@@ -931,6 +967,11 @@ msgid "{count, plural, one {# fault in {step}} other {# faults in {step}}}"
 msgstr "{count, plural, one {{step} में # ग़लती} other {{step} में # ग़लतियाँ}}"
 
 #. js-lingui-explicit-id
+#: src/copy/paper-signs.ts:17
+msgid "{count, plural, one {# fault in Wiring} other {# faults in Wiring}}"
+msgstr "{count, plural, one {वायरिंग में # ग़लती} other {वायरिंग में # ग़लतियाँ}}"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:63
 msgid "{count, plural, one {# field not saved} other {# fields not saved}}"
 msgstr "{count, plural, one {# फ़ील्ड सहेजी नहीं गई} other {# फ़ील्ड सहेजी नहीं गईं}}"
@@ -1004,6 +1045,11 @@ msgstr "{count, plural, one {दिन में # घंटा} other {दि�
 #: src/copy/studio-wiring-place.ts:39
 msgid "{count, plural, one {# hour of sun a day} other {# hours of sun a day}}"
 msgstr "{count, plural, one {दिन में # घंटा धूप} other {दिन में # घंटे धूप}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:59
+msgid "{count, plural, one {# input} other {# inputs}}"
+msgstr "{count, plural, one {# इनपुट} other {# इनपुट}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:46
@@ -1400,6 +1446,11 @@ msgid "{count, plural, one {# panel is too few for your inverters} other {# pane
 msgstr "{count, plural, one {आपके इन्वर्टरों के लिए # पैनल कम है} other {आपके इन्वर्टरों के लिए # पैनल कम हैं}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:43
+msgid "{count, plural, one {# panel is} other {# panels are}} in no string."
+msgstr "{count, plural, one {# पैनल} other {# पैनल}} किसी स्ट्रिंग में नहीं।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-holds.ts:43
 msgid "{count, plural, one {# panel lies on rails. Its roof cannot take rails.} other {# panels lie on rails. Their roof cannot take rails.}}"
 msgstr "{count, plural, one {# पैनल रेल पर लेटा है। उसकी छत पर रेल नहीं लग सकती।} other {# पैनल रेल पर लेटे हैं। उनकी छत पर रेल नहीं लग सकती।}}"
@@ -1476,6 +1527,7 @@ msgstr "{count, plural, one {# पैनल, {kwp} kWp} other {# पैनल, 
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:172
+#: src/copy/drawing-line-words.ts:17
 #: src/copy/energy-paper.ts:18
 #: src/copy/proposal-parts.ts:34
 #: src/copy/studio-panels-many.ts:12
@@ -1511,6 +1563,11 @@ msgstr "{count, plural, one {# पैनल} other {# पैनल}}, {kwp} kWp
 #: src/copy/studio-panels-many.ts:11
 msgid "{count, plural, one {# panel} other {# panels}}, {sun} of their sun"
 msgstr "{count, plural, one {# पैनल} other {# पैनल}}, अपनी धूप का {sun}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:19
+msgid "{count, plural, one {# panel} other {# panels}}: hottest, coldest"
+msgstr "{count, plural, one {# पैनल} other {# पैनल}}: सबसे गरम, सबसे ठंडा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:168
@@ -1882,6 +1939,7 @@ msgid "{count, plural, one {# string on an input. A fuse starts at {from, number
 msgstr "{count, plural, one {एक इनपुट पर # स्ट्रिंग। फ़्यूज़ {from, number} से लगता है} other {एक इनपुट पर # स्ट्रिंग। फ़्यूज़ {from, number} से लगता है}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:54
 #: src/copy/studio-bom-spec.ts:32
 #: src/copy/studio-wiring-big.ts:14
 #: src/copy/studio-wiring.ts:41
@@ -1904,7 +1962,7 @@ msgid "{count, plural, one {# thing cannot be reached} other {# things cannot be
 msgstr "{count, plural, one {# चीज़ तक नहीं पहुँच सकते} other {# चीज़ों तक नहीं पहुँच सकते}}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:78
+#: src/copy/drawing-words.ts:80
 msgid "{count, plural, one {# thing is} other {# things are}} not drawn, too far from the house. The nearest: {thing}."
 msgstr "{count, plural, one {# चीज़ नहीं बनाई गई} other {# चीज़ें नहीं बनाई गईं}}, घर से बहुत दूर हैं। सबसे पास: {thing}।"
 
@@ -2181,6 +2239,11 @@ msgid "{count, plural, one {Inbox, # waiting} other {Inbox, # waiting}}"
 msgstr "{count, plural, one {इनबॉक्स, # इंतज़ार में} other {इनबॉक्स, # इंतज़ार में}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:20
+msgid "{count, plural, one {Inverter {numbers}} other {Inverters {numbers}}}"
+msgstr "{count, plural, one {इन्वर्टर {numbers}} other {इन्वर्टर {numbers}}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:93
 msgid "{count, plural, one {It is empty. # panel goes on it} other {It is empty. # panels go on it}}"
 msgstr "{count, plural, one {वह ख़ाली है। # पैनल इस पर आएगा} other {वह ख़ाली है। # पैनल इस पर आएँगे}}"
@@ -2282,6 +2345,11 @@ msgid "{count, plural, one {Lights, fans, fridge (1 kW): about # hour} other {Li
 msgstr "{count, plural, one {लाइट, पंखे, फ्रिज (1 kW): करीब # घंटा} other {लाइट, पंखे, फ्रिज (1 kW): करीब # घंटे}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:16
+msgid "{count, plural, one {Line {numbers}} other {Lines {numbers}}}"
+msgstr "{count, plural, one {लाइन {numbers}} other {लाइन {numbers}}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:23
 msgid "{count, plural, one {litre} other {litres}}"
 msgstr "{count, plural, one {लीटर} other {लीटर}}"
@@ -2340,6 +2408,11 @@ msgstr "{count, plural, one {रेलिंग नहीं। छत तक {f
 #: src/copy/studio-steel.ts:113
 msgid "{count, plural, one {No steel under this panel yet} other {No steel under these # panels yet}}"
 msgstr "{count, plural, one {इस पैनल के नीचे अभी स्टील नहीं} other {इन # पैनलों के नीचे अभी स्टील नहीं}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:74
+msgid "{count, plural, one {No string fuse: an input has 1 string.} other {No string fuse: an input has # strings at most.}}"
+msgstr "{count, plural, one {स्ट्रिंग फ़्यूज़ नहीं: एक इनपुट पर 1 स्ट्रिंग है।} other {स्ट्रिंग फ़्यूज़ नहीं: एक इनपुट पर ज़्यादा से ज़्यादा # स्ट्रिंग हैं।}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:107
@@ -2599,6 +2672,11 @@ msgstr "{count, plural, one {# पाया उसके जे-बोल्ट 
 #: src/copy/studio-steel.ts:56
 msgid "{count, plural, one {Steel for # panel} other {Steel for # panels}}"
 msgstr "{count, plural, one {# पैनल के लिए स्टील} other {# पैनलों के लिए स्टील}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:15
+msgid "{count, plural, one {String {numbers}} other {Strings {numbers}}}"
+msgstr "{count, plural, one {स्ट्रिंग {numbers}} other {स्ट्रिंग {numbers}}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:38
@@ -3200,6 +3278,11 @@ msgid "{days}-day trial · {range}"
 msgstr "{days}-दिन का ट्रायल · {range}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:83
+msgid "{dcBox}: on the wall beside the inverter."
+msgstr "{dcBox}: इन्वर्टर के पास दीवार पर।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:29
 msgid "{degrees}°"
 msgstr "{degrees}°"
@@ -3759,6 +3842,11 @@ msgid "{from}–{to} of {total}"
 msgstr "{total} में से {from}–{to}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:65
+msgid "{fromV, number} to {toV, number}, limit {mostV, number}"
+msgstr "{fromV, number} से {toV, number}, सीमा {mostV, number}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:92
 msgid "{front}, {back}"
 msgstr "{front}, {back}"
@@ -3801,7 +3889,7 @@ msgid "{height} above {roof}, the lowest a roof can stand"
 msgstr "{roof} से {height} ऊपर, छत इससे नीची नहीं हो सकती"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:59
+#: src/copy/drawing-words.ts:64
 msgid "{heights}, not measured"
 msgstr "{heights}, नापी नहीं गई"
 
@@ -4456,6 +4544,11 @@ msgid "{many, plural, one {# row} other {# rows}}"
 msgstr "{many, plural, one {# पंक्ति} other {# पंक्तियाँ}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:39
+msgid "{mark} black"
+msgstr "{mark} काली"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:25
 msgid "{mark} first, for the subsidy"
 msgstr "सब्सिडी के लिए {mark} पहले"
@@ -4464,6 +4557,11 @@ msgstr "सब्सिडी के लिए {mark} पहले"
 #: src/copy/studio-panels.ts:34
 msgid "{mark} only"
 msgstr "सिर्फ़ {mark}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:38
+msgid "{mark} red"
+msgstr "{mark} लाल"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:121
@@ -5166,6 +5264,11 @@ msgid "{name} would hold no presets."
 msgstr "{name} के पास कोई प्रीसेट नहीं रहेगा।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:49
+msgid "{name}, {count, number} nos"
+msgstr "{name}, {count, number} नग"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:59
 msgid "{name}, {price}"
 msgstr "{name}, {price}"
@@ -5306,8 +5409,8 @@ msgid "{note} · saved, not printed"
 msgstr "{note} · सहेजा गया, प्रिंट नहीं होगा"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:39
-#: src/copy/studio-drawings.ts:19
+#: src/copy/drawing-words.ts:44
+#: src/copy/studio-drawings.ts:24
 msgid "{nth, number} of {count, number}"
 msgstr "{count, number} में से {nth, number}"
 
@@ -5437,6 +5540,11 @@ msgid "{nth, plural, =0 {Too many panels for this inverter} other {Inverter # ha
 msgstr "{nth, plural, =0 {इस इन्वर्टर के लिए पैनल ज़्यादा हैं} other {इन्वर्टर # पर पैनल ज़्यादा हैं}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:15
+msgid "{nth}: {count, plural, one {# panel} other {# panels}}, {to}"
+msgstr "{nth}: {count, plural, one {# पैनल} other {# पैनल}}, {to}"
+
+#. js-lingui-explicit-id
 #: src/copy/payments-sheet.ts:38
 msgid "{number} · {count, plural, one {# part} other {# parts}}"
 msgstr "{number} · {count, plural, one {# हिस्सा} other {# हिस्से}}"
@@ -5486,6 +5594,11 @@ msgstr "{number} / {count} · {title}"
 #: src/copy/studio-proposal.ts:29
 msgid "{number} still says {kwh} kWh a year."
 msgstr "{number} में अब भी साल के {kwh} kWh लिखे हैं।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:18
+msgid "{numbers}: hottest, coldest"
+msgstr "{numbers}: सबसे गरम, सबसे ठंडा"
 
 #. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:105
@@ -5779,6 +5892,11 @@ msgid "{percent} % of the best sun"
 msgstr "सबसे अच्छी धूप का {percent} %"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:47
+msgid "{percent} at most"
+msgstr "ज़्यादा से ज़्यादा {percent}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:60
 msgid "{percent} less each year after the first"
 msgstr "पहले साल के बाद हर साल {percent} कम"
@@ -5894,6 +6012,11 @@ msgid "{phases}-phase"
 msgstr "{phases}-फेज़"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:67
+msgid "{phases}-phase, {volts}"
+msgstr "{phases}-फ़ेज़, {volts}"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-detail.ts:32
 msgid "{phone} · {city}"
 msgstr "{phone} · {city}"
@@ -5994,6 +6117,7 @@ msgid "{points, plural, one {# clamp point has no rib in the panel’s range: no
 msgstr "{points, plural, one {# क्लैंप बिंदु को पैनल की सीमा में रिब नहीं मिली: यहाँ अभी स्टील नहीं है} other {# क्लैंप बिंदुओं को पैनल की सीमा में रिब नहीं मिली: यहाँ अभी स्टील नहीं है}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:56
 #: src/copy/studio-bom-spec.ts:35
 msgid "{poles}-pole"
 msgstr "{poles}-पोल"
@@ -6002,6 +6126,11 @@ msgstr "{poles}-पोल"
 #: src/copy/studio-bom-items.ts:50
 msgid "{powerCompany} charges"
 msgstr "{powerCompany} का शुल्क"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:62
+msgid "{powerCompany}, load"
+msgstr "{powerCompany}, लोड"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:40
@@ -6639,6 +6768,11 @@ msgid "{string}. It needs a look"
 msgstr "{string}। इसे देखना ज़रूरी है"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:18
+msgid "{strings, number} × {each} panels"
+msgstr "{strings, number} × {each} पैनल"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-big.ts:15
 msgid "{strings}, {from, number} to {to, number}"
 msgstr "{strings}, {from, number} से {to, number}"
@@ -6724,12 +6858,12 @@ msgid "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly 
 msgstr "{tenths, plural, =0 {कुछ ही घंटे} =5 {लगभग आधे घंटे} =10 {लगभग सभी घंटे} one {10 में से लगभग 1 घंटा} other {10 में से लगभग # घंटे}} हवा {way} या उसके पास से आती है, {speed} की।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:47
+#: src/copy/drawing-words.ts:52
 msgid "{thing} {number}"
 msgstr "{thing} {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:76
+#: src/copy/drawing-words.ts:78
 msgid "{thing}, {length} off"
 msgstr "{thing}, {length} दूर"
 
@@ -6862,6 +6996,11 @@ msgstr "{tranche} · {share}%"
 #: src/copy/sign-in.ts:49
 msgid "{tries} wrong tries use a code up"
 msgstr "{tries} गलत कोशिशें एक कोड को खर्च कर देती हैं"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:53
+msgid "{type}, {volts} DC or more"
+msgstr "{type}, {volts} DC या ज़्यादा"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:35
@@ -7002,6 +7141,11 @@ msgid "{volts, number} V × {amps, number} A is {makes, number} W, not {given, n
 msgstr "{volts, number} V × {amps, number} A = {makes, number} W होता है, {given, number} W नहीं। डेटाशीट देखें।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:58
+msgid "{volts} DC, {amps} or more"
+msgstr "{volts} DC, {amps} या ज़्यादा"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-inbox.ts:19
 msgid "{waiting, plural, one {# waiting} other {# waiting}} · {pastDay, plural, one {# past 24 h} other {# past 24 h}}"
 msgstr "{waiting, plural, one {# इंतज़ार में} other {# इंतज़ार में}} · {pastDay, plural, one {# 24 घंटे से ज़्यादा} other {# 24 घंटे से ज़्यादा}}"
@@ -7025,6 +7169,11 @@ msgstr "{watt} बाइफ़ेशियल"
 #: src/copy/drawing-layout-words.ts:14
 msgid "{watt}, {size}"
 msgstr "{watt}, {size}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:57
+msgid "{watt}, bifacial"
+msgstr "{watt}, बाइफ़ेशियल"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-parts.ts:36
@@ -7055,6 +7204,11 @@ msgstr "{way} · सबसे ऊपर का हिस्सा निचल�
 #: src/copy/studio-sheet.ts:60
 msgid "{way} ({degrees}°)"
 msgstr "{way} ({degrees}°)"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:73
+msgid "{way}, {count, plural, one {# wire} other {# wires}}"
+msgstr "{way}, {count, plural, one {# तार} other {# तार}}"
 
 #. js-lingui-explicit-id
 #: src/copy/notifications.ts:33
@@ -7147,7 +7301,7 @@ msgid "{who} declined — call, then mark lost or share again"
 msgstr "{who} ने मना किया — कॉल करें, फिर हारी हुई चिह्नित करें या फिर से शेयर करें"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:54
+#: src/copy/drawing-words.ts:59
 msgid "{wide} × {deep}"
 msgstr "{wide} × {deep}"
 
@@ -7239,7 +7393,7 @@ msgid "+ {amount} extra"
 msgstr "+ {amount} अतिरिक्त"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:57
+#: src/copy/drawing-words.ts:62
 msgid "+{height}"
 msgstr "+{height}"
 
@@ -7249,7 +7403,7 @@ msgid "+{kg} of steel"
 msgstr "+{kg} स्टील"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:58
+#: src/copy/drawing-words.ts:63
 msgid "+{low} to +{height}"
 msgstr "+{low} से +{height}"
 
@@ -7326,6 +7480,11 @@ msgstr "दोपहर 12 बजे"
 #: src/copy/proposal-defaults-words.ts:77
 msgid "12, Shivtirth Nagar, Kothrud, Pune 411038"
 msgstr "12, शिवतीर्थ नगर, कोथरूड, पुणे 411038"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:57
+msgid "2 poles a string"
+msgstr "हर स्ट्रिंग 2 पोल"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-meter.ts:12
@@ -7571,6 +7730,11 @@ msgid "A city is needed — it is where your company is based."
 msgstr "शहर ज़रूरी है — यही बताता है कि आपकी कंपनी कहाँ है।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:50
+msgid "A clip each {metres}."
+msgstr "हर {metres} पर एक क्लिप।"
+
+#. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:36
 msgid "A closed lead cannot be won. Reopen it first."
 msgstr "बंद लीड जीती नहीं जा सकती। पहले इसे फिर से खोलें।"
@@ -7757,7 +7921,7 @@ msgid "A height is at most {height}."
 msgstr "ऊँचाई ज़्यादा से ज़्यादा {height} हो।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:72
+#: src/copy/drawing-words.ts:74
 msgid "A height that says “not measured” is a start value. Measure it on site."
 msgstr "जिस ऊँचाई पर “नापी नहीं गई” लिखा है, वह शुरुआती मान है। उसे साइट पर नापें।"
 
@@ -8399,6 +8563,11 @@ msgid "A straight side again. Undo makes it round."
 msgstr "फिर से सीधा किनारा। पहले जैसा करें से गोल होगा।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:27
+msgid "A string, by its number"
+msgstr "एक स्ट्रिंग, अपने नंबर से"
+
+#. js-lingui-explicit-id
 #: src/copy/actor-class.ts:33
 msgid "a team member"
 msgstr "टीम के एक सदस्य"
@@ -8676,7 +8845,13 @@ msgid "Above the inverter’s limit"
 msgstr "इन्वर्टर की सीमा से ऊपर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:58
+msgid "AC"
+msgstr "AC"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:71
+#: src/copy/drawing-electric-words.ts:45
 #: src/copy/studio-energy.ts:78
 msgid "AC cable"
 msgstr "AC केबल"
@@ -8692,6 +8867,11 @@ msgid "AC cable gland"
 msgstr "AC केबल ग्लैंड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:30
+msgid "AC cable of a line"
+msgstr "एक लाइन की AC केबल"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:65
 msgid "AC cable on the roof: with XLPE cover, made for 90 °C"
 msgstr "छत पर AC केबल: XLPE कवर वाली, 90 °C के लिए बनी"
@@ -8702,12 +8882,13 @@ msgid "AC cable, {cores}-core {size}"
 msgstr "AC केबल, {cores}-कोर {size}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:43
 #: src/copy/studio-bom.ts:82
 msgid "AC isolator"
 msgstr "AC आइसोलेटर"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:68
+#: src/copy/drawing-words.ts:70
 #: src/copy/studio-bom.ts:83
 #: src/copy/studio-wiring-checks.ts:80
 #: src/copy/studio-wiring-marks.ts:23
@@ -8718,6 +8899,11 @@ msgstr "AC आइसोलेटर (लॉक वाला)"
 #: src/copy/studio-wiring-checks.ts:67
 msgid "AC isolator beside the inverter"
 msgstr "इन्वर्टर के पास AC आइसोलेटर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:14
+msgid "AC lines"
+msgstr "AC लाइनें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:89
@@ -8740,6 +8926,7 @@ msgid "AC side"
 msgstr "AC साइड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:44
 #: src/copy/studio-bom.ts:81
 msgid "AC SPD"
 msgstr "AC SPD"
@@ -9658,6 +9845,11 @@ msgid "All day"
 msgstr "पूरा दिन"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:87
+msgid "All earth wires go to one pit."
+msgstr "सभी अर्थिंग तार एक पिट में जाते हैं।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-money.ts:24
 msgid "All except panels, inverters and services"
 msgstr "पैनल, इन्वर्टर और सेवाओं को छोड़कर सब"
@@ -9683,12 +9875,12 @@ msgid "All languages"
 msgstr "सभी भाषाएँ"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:45
+#: src/copy/drawing-words.ts:50
 msgid "All lengths are in feet and inches."
 msgstr "सभी लंबाइयाँ फ़ुट और इंच में हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:44
+#: src/copy/drawing-words.ts:49
 msgid "All lengths are in metres."
 msgstr "सभी लंबाइयाँ मीटर में हैं।"
 
@@ -9859,6 +10051,7 @@ msgid "Also for you"
 msgstr "आपके लिए यह भी"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:79
 #: src/copy/studio-bom-card.ts:67
 #: src/copy/studio-bom-spec.ts:41
 #: src/copy/studio-steel-walks-one.ts:57
@@ -9954,6 +10147,11 @@ msgstr "आसान भुगतान योजना"
 #: src/copy/studio-steel-kits.ts:91
 msgid "an edge"
 msgstr "एक किनारा"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:90
+msgid "An engineer checks each symbol and each rating."
+msgstr "इंजीनियर हर चिह्न और हर रेटिंग जाँचता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:77
@@ -10308,7 +10506,7 @@ msgid "Approved"
 msgstr "मंज़ूरी"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:19
+#: src/copy/drawing-words.ts:21
 msgid "Approved: name, licence no., date"
 msgstr "मंज़ूर: नाम, लाइसेंस नं., तारीख़"
 
@@ -10388,7 +10586,7 @@ msgid "around {perimeter}"
 msgstr "घेरा {perimeter}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:32
+#: src/copy/drawing-words.ts:34
 msgid "Array layout"
 msgstr "पैनल लेआउट"
 
@@ -10637,6 +10835,11 @@ msgid "Ask, change or decline"
 msgstr "पूछें, बदलें या मना करें"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:70
+msgid "Ask, not known"
+msgstr "पूछें, पता नहीं"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:55
 msgid "Asked {when}. Make a new version and share it."
 msgstr "{when} पूछा। नया वर्शन बनाकर शेयर करें।"
@@ -10759,6 +10962,11 @@ msgstr "मान लिया गया"
 #: src/copy/proposal-builder-steps-rest.ts:19
 msgid "Assumptions"
 msgstr "मान्यताएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:20
+msgid "At {celsius}"
+msgstr "{celsius} पर"
 
 #. js-lingui-explicit-id
 #: src/copy/provenance.ts:52
@@ -11119,7 +11327,9 @@ msgstr "बैटरियाँ"
 #: src/copy/catalog-spec-words.ts:190
 #: src/copy/customer-messages.ts:104
 #: src/copy/drawing-cover-words.ts:48
-#: src/copy/drawing-words.ts:50
+#: src/copy/drawing-line-list-words.ts:46
+#: src/copy/drawing-line-words.ts:40
+#: src/copy/drawing-words.ts:55
 #: src/copy/proposal-after-versions.ts:68
 #: src/copy/proposal-builder-sheets.ts:19
 #: src/copy/proposal-builder-system.ts:84
@@ -11144,6 +11354,11 @@ msgstr "बैटरी केबल {size}, काली"
 #: src/copy/studio-bom.ts:76
 msgid "Battery cable {size}, red"
 msgstr "बैटरी केबल {size}, लाल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:41
+msgid "Battery fuse"
+msgstr "बैटरी फ़्यूज़"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:78
@@ -11196,6 +11411,11 @@ msgstr "बैटरी का आकार"
 #: src/copy/proposal-builder-system.ts:86
 msgid "Battery size, kWh"
 msgstr "बैटरी का आकार, kWh"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:62
+msgid "Battery to {end}"
+msgstr "बैटरी से {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:136
@@ -11825,6 +12045,12 @@ msgid "Breadcrumb"
 msgstr "नेविगेशन पथ"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:40
+#: src/copy/drawing-line-words.ts:45
+msgid "Breaker"
+msgstr "ब्रेकर"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:72
 msgid "Brick or jack-arch terrace"
 msgstr "ईंट या जैक-आर्च की छत"
@@ -11880,13 +12106,13 @@ msgid "Build one in about a minute."
 msgstr "लगभग एक मिनट में प्रस्ताव बनाएँ।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:55
+#: src/copy/drawing-words.ts:60
 #: src/copy/studio-roof-kinds.ts:24
 msgid "Building"
 msgstr "इमारत"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:56
+#: src/copy/drawing-words.ts:61
 msgid "Building {nth}"
 msgstr "इमारत {nth}"
 
@@ -12017,9 +12243,15 @@ msgid "C section"
 msgstr "C सेक्शन"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:18
 #: src/copy/studio-wiring.ts:49
 msgid "Cable"
 msgstr "केबल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:37
+msgid "Cable {size}, copper, solar kind."
+msgstr "केबल {size}, कॉपर, सोलर वाली।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:78
@@ -12050,6 +12282,16 @@ msgstr "कमरे के अंदर की केबल"
 #: src/copy/studio-steel-views.ts:41
 msgid "Cable lines"
 msgstr "केबल लाइनें"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:37
+msgid "Cable schedule"
+msgstr "केबल शेड्यूल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:38
+msgid "Cable sizes: see the cable schedule."
+msgstr "केबल का साइज़: केबल शेड्यूल देखें।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:103
@@ -12113,10 +12355,16 @@ msgid "Cable type"
 msgstr "केबल का प्रकार"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:17
 #: src/copy/proposal-builder-sheets.ts:16
 #: src/copy/proposal-parts.ts:17
 msgid "Cables"
 msgstr "केबल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:49
+msgid "Cables go in conduit or tray."
+msgstr "केबल कंड्यूट या ट्रे में जाती हैं।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:90
@@ -12137,6 +12385,11 @@ msgstr "स्लैब में केबल या खोखली जगह�
 #: src/copy/studio-steel-roofs.ts:74
 msgid "Cables or hollows in the slab: no bolts"
 msgstr "स्लैब में केबल या खोखली जगहें: बोल्ट नहीं"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:27
+msgid "Cables W1 and on: see the cable schedule, E-07"
+msgstr "केबल W1 से आगे: केबल शेड्यूल E-07 देखें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:176
@@ -12778,7 +13031,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "मन बदल गया, या यह वही कंपनी नहीं है?"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:69
+#: src/copy/drawing-words.ts:71
 #: src/copy/studio-bom.ts:85
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
@@ -13691,6 +13944,7 @@ msgid "Columns left out are named here, never dropped quietly."
 msgstr "छोड़े गए कॉलम यहाँ लिखे हैं, चुपचाप हटाए नहीं जाते।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:34
 #: src/copy/studio-bom.ts:73
 #: src/copy/studio-wiring-marks.ts:27
 msgid "Combiner box (SCB)"
@@ -13836,6 +14090,11 @@ msgstr "कंक्रीट की टंकी"
 #: src/copy/studio-roof-list.ts:81
 msgid "Concrete tile"
 msgstr "कंक्रीट टाइल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:24
+msgid "Conduit"
+msgstr "कंड्यूट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:70
@@ -14037,6 +14296,7 @@ msgid "Copied. Paste it in your own app."
 msgstr "कॉपी हो गया। अपने ऐप में पेस्ट करें।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:78
 #: src/copy/studio-bom-spec.ts:40
 msgid "Copper"
 msgstr "कॉपर"
@@ -14491,6 +14751,11 @@ msgid "counts as passed"
 msgstr "पार माना गया"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:64
+msgid "Counts in and out, by the {powerCompany}"
+msgstr "आने और जाने की गिनती, {powerCompany} की ओर से"
+
+#. js-lingui-explicit-id
 #: src/copy/roles-reference.ts:26
 msgid "Counts include active members only. Someone whose invite is still open, or who was deactivated, is named under the role but not counted."
 msgstr "गिनती में सिर्फ़ सक्रिय सदस्य हैं। जिसका आमंत्रण अभी खुला है, या जिसे निष्क्रिय किया गया, उसका नाम भूमिका के नीचे है पर उसे गिना नहीं जाता।"
@@ -14516,7 +14781,7 @@ msgid "Cover"
 msgstr "कवर"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:30
+#: src/copy/drawing-words.ts:32
 msgid "Cover and drawing list"
 msgstr "कवर और ड्रॉइंग सूची"
 
@@ -14762,6 +15027,7 @@ msgstr "कस्टम"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:61
+#: src/copy/drawing-line-list-words.ts:31
 #: src/copy/project-detail.ts:73
 #: src/copy/proposal-after-list.ts:26
 msgid "Customer"
@@ -14955,7 +15221,8 @@ msgstr "डेटा अधिकार"
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:127
 #: src/copy/bom-paper.ts:23
-#: src/copy/drawing-words.ts:23
+#: src/copy/drawing-line-list-words.ts:34
+#: src/copy/drawing-words.ts:25
 #: src/copy/lead-detail-sheets.ts:53
 msgid "Date"
 msgstr "तारीख"
@@ -15058,9 +15325,15 @@ msgid "DC cable gland"
 msgstr "DC केबल ग्लैंड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:36
 #: src/copy/studio-bom.ts:67
 msgid "DC isolator"
 msgstr "DC आइसोलेटर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:37
+msgid "DC isolator at the house"
+msgstr "घर पर DC आइसोलेटर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-guards.ts:40
@@ -15083,6 +15356,7 @@ msgid "DC side"
 msgstr "DC साइड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:33
 #: src/copy/studio-bom.ts:66
 msgid "DC SPD"
 msgstr "DC SPD"
@@ -15096,6 +15370,16 @@ msgstr "DC सर्ज सुरक्षा"
 #: src/copy/catalog-spec-words.ts:56
 msgid "DC switch inside"
 msgstr "अंदर DC स्विच"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:25
+msgid "DC volts"
+msgstr "DC वोल्ट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:60
+msgid "DC, AC, DC to AC"
+msgstr "DC, AC, DC से AC"
 
 #. js-lingui-explicit-id
 #: src/copy/team-acts.ts:14
@@ -15968,7 +16252,7 @@ msgstr "अपना बनाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:15
-#: src/copy/drawing-words.ts:20
+#: src/copy/drawing-words.ts:22
 msgid "Drawing"
 msgstr "ड्रॉइंग"
 
@@ -15983,7 +16267,7 @@ msgid "Drawing stopped · Undo brings it back"
 msgstr "ड्रॉइंग रोकी · पहले जैसा करें से वापस आएगी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:6
+#: src/copy/studio-drawings.ts:7
 msgid "Drawings"
 msgstr "ड्रॉइंग"
 
@@ -15998,7 +16282,7 @@ msgid "Drawings show steel"
 msgstr "ड्रॉइंग में स्टील"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:18
+#: src/copy/drawing-words.ts:20
 #: src/copy/studio-lidar.ts:29
 msgid "Drawn"
 msgstr "बनाई गई"
@@ -16009,7 +16293,7 @@ msgid "Drawn by the app, sized by the engineer"
 msgstr "ऐप ने बनाया, साइज़ इंजीनियर तय करते हैं"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:36
+#: src/copy/drawing-words.ts:41
 msgid "Drawn from the 3D design. Do not measure on the paper."
 msgstr "3D डिज़ाइन से बनाई गई। काग़ज़ पर न नापें।"
 
@@ -16117,7 +16401,7 @@ msgid "Dust"
 msgstr "धूल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:20
+#: src/copy/studio-drawings.ts:25
 msgid "DXF"
 msgstr "DXF"
 
@@ -16142,6 +16426,11 @@ msgstr "हर राशि"
 #: src/copy/usage-page.ts:46
 msgid "Each call the voice agent makes is listed here."
 msgstr "वॉइस एजेंट की हर कॉल यहाँ दिखती है।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:26
+msgid "Each DC input"
+msgstr "हर DC इनपुट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:22
@@ -16269,6 +16558,17 @@ msgid "Earlier versions are kept as they were sent"
 msgstr "पिछले वर्शन वैसे ही रखे जाते हैं जैसे भेजे गए थे"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:80
+#: src/copy/drawing-line-list-words.ts:44
+msgid "Earth"
+msgstr "अर्थिंग"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:48
+msgid "Earth leakage relay"
+msgstr "अर्थ लीकेज रिले"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-spec.ts:37
 msgid "earth leakage relay (an engineer sets it)"
 msgstr "अर्थ लीकेज रिले (इंजीनियर सेट करते हैं)"
@@ -16277,6 +16577,16 @@ msgstr "अर्थ लीकेज रिले (इंजीनियर स�
 #: src/copy/studio-wiring-checks.ts:71
 msgid "Earth leakage relay: an RCCB is too small here"
 msgstr "अर्थ लीकेज रिले: यहाँ RCCB छोटा पड़ता है"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:72
+msgid "Earth pit to earth pit"
+msgstr "अर्थिंग पिट से अर्थिंग पिट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:88
+msgid "Earth pits, one each: {pits}."
+msgstr "अर्थिंग पिट, हर एक के लिए एक: {pits}।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:89
@@ -16540,23 +16850,24 @@ msgid "Electric pole"
 msgstr "बिजली का खंभा"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:11
+#: src/copy/paper-signs.ts:12
 msgid "Electric: {who}"
 msgstr "इलेक्ट्रिक: {who}"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:13
+#: src/copy/paper-signs.ts:14
 msgid "Electric: not signed"
 msgstr "इलेक्ट्रिक: साइन नहीं हुआ"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:15
+#: src/copy/paper-signs.ts:16
 msgid "Electric: signed for version {signed}. This is version {version}"
 msgstr "इलेक्ट्रिक: वर्शन {signed} के लिए साइन हुआ। यह वर्शन {version} है"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:17
 #: src/copy/proposal-parts.ts:18
+#: src/copy/studio-drawings.ts:21
 msgid "Electrical"
 msgstr "इलेक्ट्रिकल"
 
@@ -16747,7 +17058,7 @@ msgid "Ends"
 msgstr "खत्म होगा"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:12
+#: src/copy/studio-drawings.ts:13
 msgid "energy a year"
 msgstr "साल की बिजली"
 
@@ -16771,6 +17082,11 @@ msgstr "यहाँ की ऊर्जा पता नहीं"
 #: src/copy/studio-energy.ts:42
 msgid "Energy report"
 msgstr "बिजली की रिपोर्ट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:30
+msgid "Engineer"
+msgstr "इंजीनियर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:151
@@ -16858,7 +17174,7 @@ msgid "Equinox"
 msgstr "विषुव"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:61
+#: src/copy/drawing-words.ts:66
 msgid "Equipment"
 msgstr "उपकरण"
 
@@ -17343,6 +17659,16 @@ msgid "Farm shed"
 msgstr "खेत का शेड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:64
+msgid "Fault level at meter"
+msgstr "मीटर पर फ़ॉल्ट लेवल"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-signs.ts:18
+msgid "Faults in Wiring: not counted"
+msgstr "वायरिंग की ग़लतियाँ: गिनी नहीं गईं"
+
+#. js-lingui-explicit-id
 #: src/copy/profile-preferences.ts:34
 #: src/copy/studio-length.ts:14
 msgid "Feet"
@@ -17802,7 +18128,7 @@ msgid "For an account you already have with another company."
 msgstr "किसी दूसरी कंपनी के साथ आपके मौजूदा खाते के लिए।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:38
+#: src/copy/drawing-words.ts:43
 msgid "For approval"
 msgstr "मंज़ूरी के लिए"
 
@@ -18212,6 +18538,11 @@ msgid "From your signup"
 msgstr "आपके साइनअप से"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:19
+msgid "From, to"
+msgstr "कहाँ से, कहाँ तक"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:55
 msgid "Front leg"
 msgstr "आगे का पाया"
@@ -18255,6 +18586,11 @@ msgstr "पूरी धूप"
 #: src/copy/allocation.ts:11
 msgid "Fully allocated."
 msgstr "पूरा बाँटा गया।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:41
+msgid "Fuse"
+msgstr "फ़्यूज़"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:63
@@ -18407,12 +18743,17 @@ msgid "Generation by month, highest in {month}"
 msgstr "महीने-वार उत्पादन, सबसे ज़्यादा {month} में"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:67
+#: src/copy/drawing-words.ts:69
 #: src/copy/studio-bom.ts:84
 #: src/copy/studio-wiring-checks.ts:79
 #: src/copy/studio-wiring-marks.ts:22
 msgid "Generation meter"
 msgstr "जनरेशन मीटर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:27
+msgid "Generator"
+msgstr "जनरेटर"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-messages.ts:26
@@ -18443,6 +18784,11 @@ msgstr "इस जगह का मौसम ला रहे हैं…"
 #: src/copy/studio-steel-walks-one.ts:58
 msgid "GI steel"
 msgstr "GI स्टील"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:81
+msgid "GI strip"
+msgstr "GI पट्टी"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:95
@@ -18771,9 +19117,19 @@ msgid "Green is where people can walk."
 msgstr "हरी जगह पर लोग चल सकते हैं।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:24
+msgid "Grid"
+msgstr "ग्रिड"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:189
 msgid "Grid side"
 msgstr "ग्रिड की तरफ़"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:25
+msgid "Grid, {volts}"
+msgstr "ग्रिड, {volts}"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:30
@@ -19122,7 +19478,7 @@ msgid "Height of the rod"
 msgstr "LA की ऊँचाई"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:62
+#: src/copy/drawing-words.ts:67
 msgid "Height over the ground"
 msgstr "ज़मीन से ऊँचाई"
 
@@ -19345,6 +19701,11 @@ msgid "High wind district: SELCO’s guide asks for low frames"
 msgstr "तेज़ हवा का ज़िला: SELCO की गाइड नीचे फ़्रेम माँगती है"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:29
+msgid "High-voltage side: your engineer draws it"
+msgstr "हाई वोल्टेज वाला हिस्सा: आपका इंजीनियर बनाता है"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:60
 msgid "Highest roof"
 msgstr "सबसे ऊँची छत"
@@ -19434,6 +19795,11 @@ msgid "Hooks under the tiles"
 msgstr "टाइलों के नीचे हुक"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:43
+msgid "Hot roof"
+msgstr "गरम छत"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:75
 msgid "hot-dip zinc, grade 8.8"
 msgstr "हॉट-डिप ज़िंक, ग्रेड 8.8"
@@ -19442,6 +19808,11 @@ msgstr "हॉट-डिप ज़िंक, ग्रेड 8.8"
 #: src/copy/studio-steel-frames.ts:118
 msgid "House"
 msgstr "घर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:26
+msgid "House board"
+msgstr "घर का बोर्ड"
 
 #. js-lingui-explicit-id
 #: src/copy/house-sun.ts:51
@@ -19987,6 +20358,11 @@ msgid "In front of row {row}, {length}"
 msgstr "पंक्ति {row} के आगे, {length}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:31
+msgid "In no string"
+msgstr "किसी स्ट्रिंग में नहीं"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:138
 msgid "In our scope"
 msgstr "हमारे काम में शामिल"
@@ -20157,6 +20533,16 @@ msgid "Inner sleeves, tube to tube"
 msgstr "अंदरूनी स्लीव, ट्यूब से ट्यूब"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:18
+msgid "Input"
+msgstr "इनपुट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:16
+msgid "input {input}"
+msgstr "इनपुट {input}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:13
 msgid "Input {input}"
 msgstr "इनपुट {input}"
@@ -20170,6 +20556,11 @@ msgstr "इनपुट {input} पर जगह है"
 #: src/copy/studio-wiring-checks.ts:36
 msgid "Input {input}: {work} of {most}, short circuit {short} of {mostShort}"
 msgstr "इनपुट {input}: {most} में से {work}, शॉर्ट सर्किट {mostShort} में से {short}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:19
+msgid "Input {number}"
+msgstr "इनपुट {number}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:63
@@ -20295,6 +20686,7 @@ msgstr "{date} को इंस्टॉल हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:63
+#: src/copy/drawing-line-list-words.ts:29
 msgid "Installer"
 msgstr "इंस्टॉलर"
 
@@ -20339,15 +20731,27 @@ msgid "Internal note"
 msgstr "आंतरिक नोट"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:28
+msgid "Internet, for the app"
+msgstr "इंटरनेट, ऐप के लिए"
+
+#. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:55
 msgid "Into {name}"
 msgstr "{name} में"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:63
+msgid "inverter"
+msgstr "इन्वर्टर"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:133
 #: src/copy/drawing-cover-words.ts:45
 #: src/copy/drawing-cover-words.ts:69
-#: src/copy/drawing-words.ts:48
+#: src/copy/drawing-line-list-words.ts:54
+#: src/copy/drawing-line-words.ts:42
+#: src/copy/drawing-words.ts:53
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
@@ -20377,11 +20781,21 @@ msgid "Inverter {inverterKw} kW, panels {panelKw} kW"
 msgstr "इन्वर्टर {inverterKw} kW, पैनल {panelKw} kW"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:49
+#: src/copy/drawing-electric-words.ts:64
+msgid "inverter {nth}"
+msgstr "इन्वर्टर {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:54
 #: src/copy/studio-wiring-boxes.ts:9
 #: src/copy/studio-wiring-place.ts:12
 msgid "Inverter {nth}"
 msgstr "इन्वर्टर {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:66
+msgid "Inverter {nth} to {end}"
+msgstr "इन्वर्टर {nth} से {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:25
@@ -20389,10 +20803,25 @@ msgid "Inverter {size}"
 msgstr "इन्वर्टर {size}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:85
+msgid "inverter and boxes"
+msgstr "इन्वर्टर और बॉक्स"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:70
+msgid "Inverter and boxes to earth pit"
+msgstr "इन्वर्टर और बॉक्स से अर्थिंग पिट"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-guards.ts:49
 #: src/copy/studio-wiring-checks.ts:25
 msgid "Inverter datasheet"
 msgstr "इन्वर्टर की डेटाशीट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:24
+msgid "Inverter models"
+msgstr "इन्वर्टर मॉडल"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-items.ts:33
@@ -20415,6 +20844,11 @@ msgid "Inverter size check skipped"
 msgstr "इन्वर्टर आकार की जाँच नहीं हुई"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:65
+msgid "Inverter to {end}"
+msgstr "इन्वर्टर से {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:49
 #: src/copy/proposal-builder-sheets.ts:112
 msgid "Inverter type"
@@ -20422,6 +20856,7 @@ msgstr "इन्वर्टर का प्रकार"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:141
+#: src/copy/drawing-line-list-words.ts:21
 #: src/copy/proposal-design-said.ts:22
 #: src/copy/studio-approval.ts:173
 #: src/copy/studio-bom.ts:46
@@ -20569,6 +21004,11 @@ msgstr "Isc"
 #: src/copy/studio-bom-spec.ts:22
 msgid "Isc {amps}"
 msgstr "Isc {amps}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:39
+msgid "Isolator"
+msgstr "आइसोलेटर"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:35
@@ -21530,7 +21970,7 @@ msgid "Keep the rows I changed"
 msgstr "मेरी बदली हुई पंक्तियाँ रखें"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:75
+#: src/copy/drawing-words.ts:77
 msgid "Keep the stairs free."
 msgstr "सीढ़ियाँ ख़ाली रखें।"
 
@@ -21630,6 +22070,7 @@ msgstr "किलो प्रति वर्ग मीटर"
 #: src/copy/activity-stream.ts:29
 #: src/copy/catalog-import-fields.ts:14
 #: src/copy/catalog-import.ts:93
+#: src/copy/drawing-electric-words.ts:21
 #: src/copy/studio-steel-walks-one.ts:101
 msgid "Kind"
 msgstr "प्रकार"
@@ -21682,6 +22123,11 @@ msgid "kWh of sun on each m²"
 msgstr "kWh धूप हर m² पर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:86
+msgid "LA"
+msgstr "LA"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-row-acts.ts:47
 msgid "LA {n}"
 msgstr "LA {n}"
@@ -21700,6 +22146,16 @@ msgstr "LA {n}: {height}, सबसे ऊँचे पैनल से {length}
 #: src/copy/studio-steel-engineer.ts:86
 msgid "LA {n}: {height}, {length} over the highest panel"
 msgstr "LA {n}: {height}, सबसे ऊँचे पैनल से {length} ऊपर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:78
+msgid "LA on the roof, so the SPDs are type 1+2."
+msgstr "छत पर LA है, इसलिए SPD टाइप 1+2 हैं।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:71
+msgid "LA to its earth pit"
+msgstr "LA से उसका अर्थिंग पिट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:108
@@ -21903,9 +22359,19 @@ msgid "Layer, spec data and compliance"
 msgstr "लेयर, स्पेसिफ़िकेशन डेटा और अनुपालन"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:46
+msgid "Laying"
+msgstr "बिछाना"
+
+#. js-lingui-explicit-id
 #: src/copy/paged-document.ts:19
 msgid "Laying out the document"
 msgstr "दस्तावेज़ तैयार किया जा रहा है"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:20
+msgid "Layout"
+msgstr "लेआउट"
 
 #. js-lingui-explicit-id
 #: src/copy/leads-list.ts:56
@@ -21992,6 +22458,11 @@ msgstr "बिना मालिक की लीड, देर से भु�
 #: src/copy/door-story.ts:7
 msgid "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
 msgstr "लीड, सर्वे, 3D डिज़ाइन, प्रस्ताव और भुगतान, एक शांत जगह पर, फ़ोन पर भी और डेस्क पर भी।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:42
+msgid "Leakage relay"
+msgstr "लीकेज रिले"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:89
@@ -22136,7 +22607,7 @@ msgid "Leg plan of row {row}"
 msgstr "पंक्ति {row} के पायों का प्लान"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:41
+#: src/copy/drawing-words.ts:46
 msgid "Legend"
 msgstr "चिह्नों का अर्थ"
 
@@ -22178,6 +22649,7 @@ msgstr "वॉकवे के नीचे के पाये: साइज़
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:11
+#: src/copy/drawing-electric-words.ts:22
 #: src/copy/studio-panels.ts:80
 #: src/copy/studio-size.ts:14
 #: src/copy/studio-steel-parts.ts:106
@@ -22194,6 +22666,11 @@ msgstr "लंबाई {length}"
 #: src/copy/studio-size.ts:16
 msgid "Length × width"
 msgstr "लंबाई × चौड़ाई"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:28
+msgid "Length of one way, with no wastage"
+msgstr "एक रास्ते की लंबाई, वेस्टेज के बिना"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-canvas.ts:115
@@ -22365,6 +22842,11 @@ msgid "Lightning arrestor (LA)"
 msgstr "लाइटनिंग अरेस्टर (LA)"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:63
+msgid "Limit on a house, DC"
+msgstr "घर पर सीमा, DC"
+
+#. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:66
 msgid "limit reached"
 msgstr "सीमा पूरी हुई"
@@ -22401,9 +22883,19 @@ msgid "Line {nth}"
 msgstr "लाइन {nth}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:59
+msgid "Line {nth} to {end}"
+msgstr "लाइन {nth} से {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-small.ts:31
 msgid "Line {nth}, on phase {phase, number}"
 msgstr "लाइन {nth}, फ़ेज़ {phase, number} पर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:33
+msgid "Line {nth}, small inverter {panel}"
+msgstr "लाइन {nth}, छोटा इन्वर्टर {panel}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:31
@@ -22484,6 +22976,11 @@ msgstr "आपकी छतों से मिला दिया गया"
 #: src/copy/studio-wiring-small.ts:15
 msgid "Lines"
 msgstr "लाइनें"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:16
+msgid "Lines of small inverters"
+msgstr "छोटे इन्वर्टर की लाइनें"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:21
@@ -23191,9 +23688,25 @@ msgid "Loose rubber tiles only where they are held down, never in the windy edge
 msgstr "ढीली रबर टाइलें सिर्फ़ वहीं जहाँ वे दबी रहें, किनारे की हवादार पट्टियों में कभी नहीं। कोई छेद नहीं होता।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:23
+#: src/copy/drawing-line-list-words.ts:19
+msgid "Loss"
+msgstr "नुकसान"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-document.ts:37
 msgid "Loss {amount} · {percent}"
 msgstr "घाटा {amount} · {percent}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:42
+msgid "Loss, AC"
+msgstr "नुकसान, AC"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:41
+msgid "Loss, DC"
+msgstr "नुकसान, DC"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-performance.ts:42
@@ -23344,7 +23857,7 @@ msgstr "{mark} से बनाया गया"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:32
-#: src/copy/drawing-words.ts:37
+#: src/copy/drawing-words.ts:42
 msgid "Made with Raylinea"
 msgstr "Raylinea से बनाया"
 
@@ -23374,13 +23887,13 @@ msgid "Main {acBox}"
 msgstr "मुख्य {acBox}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:64
+#: src/copy/drawing-box-names.ts:9
 #: src/copy/studio-wiring-marks.ts:20
 msgid "Main {box}"
 msgstr "मुख्य {box}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:65
+#: src/copy/drawing-box-names.ts:10
 msgid "Main {box} {nth}"
 msgstr "मुख्य {box} {nth}"
 
@@ -23390,9 +23903,19 @@ msgid "main {breaker}"
 msgstr "मुख्य {breaker}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:46
+msgid "Main {breaker}"
+msgstr "मेन {breaker}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:145
 msgid "Main AC cable {size}, {percent} lost"
 msgstr "मुख्य AC केबल {size}, {percent} नुक़सान"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:47
+msgid "Main breaker"
+msgstr "मेन ब्रेकर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-marks.ts:21
@@ -23411,6 +23934,7 @@ msgstr "रखरखाव"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:36
+#: src/copy/drawing-line-list-words.ts:23
 #: src/copy/studio-bom-card.ts:73
 #: src/copy/studio-bom.ts:37
 msgid "Make"
@@ -23547,7 +24071,7 @@ msgid "Making primary…"
 msgstr "मुख्य बनाया जा रहा है…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:7
+#: src/copy/studio-drawings.ts:8
 msgid "Making the drawings"
 msgstr "ड्रॉइंग बन रही हैं"
 
@@ -23701,6 +24225,16 @@ msgid "Mark as Recommended"
 msgstr "सुझाया गया के रूप में चिह्नित करें"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:40
+msgid "Mark both ends of an AC line with its number."
+msgstr "AC लाइन के दोनों सिरों पर उसका नंबर लगाएँ।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:39
+msgid "Mark both ends: {marks}."
+msgstr "दोनों सिरों पर निशान लगाएँ: {marks}।"
+
+#. js-lingui-explicit-id
 #: src/copy/my-day.ts:33
 msgid "Mark done: {name}"
 msgstr "हो गया चिह्नित करें: {name}"
@@ -23805,6 +24339,11 @@ msgstr "मार्केटिंग"
 #: src/copy/invoice-document.ts:50
 msgid "Marketing sends"
 msgstr "मार्केटिंग संदेश"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:37
+msgid "Marks on site"
+msgstr "साइट पर निशान"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-line-up.ts:28
@@ -24067,6 +24606,7 @@ msgid "Metal shed"
 msgstr "मेटल शेड"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:45
 #: src/copy/studio-wiring-marks.ts:17
 msgid "Meter"
 msgstr "मीटर"
@@ -24077,7 +24617,7 @@ msgid "Meter fitted"
 msgstr "मीटर लगा"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:66
+#: src/copy/drawing-words.ts:68
 msgid "Meter, solar joins here"
 msgstr "मीटर, सोलर यहाँ जुड़ता है"
 
@@ -24131,6 +24671,11 @@ msgstr "मेरी"
 #: src/copy/role-matrix.ts:88
 msgid "Mint, label and re-mint a customer link for a named contact"
 msgstr "किसी संपर्क के लिए ग्राहक लिंक बनाएँ, नाम दें और फिर से बनाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:29
+msgid "Minus end, black cable"
+msgstr "माइनस सिरा, काली केबल"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:78
@@ -25015,7 +25560,7 @@ msgid "My Visits Today"
 msgstr "आज की मेरी विज़िट"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:40
+#: src/copy/drawing-words.ts:45
 #: src/copy/house-sun.ts:24
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:40
@@ -25026,6 +25571,7 @@ msgstr "उ"
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:156
 #: src/copy/customer-merge.ts:106
+#: src/copy/drawing-line-list-words.ts:32
 #: src/copy/lead-detail-sheets.ts:106
 #: src/copy/lead-import.ts:120
 #: src/copy/lead-timeline.ts:66
@@ -25116,6 +25662,11 @@ msgstr "बताया गया"
 #: src/copy/lead-import.ts:71
 msgid "Named in the report, never dropped quietly."
 msgstr "रिपोर्ट में लिखा जाता है, चुपचाप हटाया नहीं जाता।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:28
+msgid "Names and signs"
+msgstr "नाम और हस्ताक्षर"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-money.ts:57
@@ -25310,6 +25861,7 @@ msgid "Net cost {amount}"
 msgstr "शुद्ध लागत {amount}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:23
 #: src/copy/studio-bom.ts:87
 msgid "Net meter"
 msgstr "नेट मीटर"
@@ -25682,7 +26234,7 @@ msgid "Next cable"
 msgstr "अगली केबल"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:16
+#: src/copy/studio-drawings.ts:17
 msgid "Next drawing"
 msgstr "अगली ड्रॉइंग"
 
@@ -26177,6 +26729,11 @@ msgid "No Google heights here. How many floors?"
 msgstr "यहाँ Google की ऊँचाइयाँ नहीं हैं। कितनी मंज़िलें?"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:69
+msgid "No grid"
+msgstr "ग्रिड नहीं"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-lidar.ts:73
 msgid "No height data here"
 msgstr "यहाँ ऊँचाई का डेटा नहीं है"
@@ -26235,6 +26792,11 @@ msgstr "आज कोई काम नहीं"
 #: src/copy/kanban.ts:17
 msgid "No jobs in this pipeline"
 msgstr "इस पाइपलाइन में कोई काम नहीं"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:51
+msgid "No joint inside a conduit."
+msgstr "कंड्यूट के अंदर कोई जोड़ नहीं।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:206
@@ -27021,6 +27583,11 @@ msgid "No wall stops a fall from here."
 msgstr "यहाँ गिरने से रोकने वाली दीवार नहीं है।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:82
+msgid "No way found"
+msgstr "रास्ता नहीं मिला"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walk-shape.ts:41
 msgid "No way up reaches it."
 msgstr "ऊपर आने का कोई रास्ता इस तक नहीं पहुँचता।"
@@ -27044,6 +27611,12 @@ msgstr "अभी वज़न नहीं: इनके बिना यह �
 #: src/copy/studio-wiring.ts:60
 msgid "No wiring yet"
 msgstr "अभी वायरिंग नहीं है"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:11
+#: src/copy/drawing-line-list-words.ts:22
+msgid "No."
+msgstr "नं."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:146
@@ -27415,7 +27988,7 @@ msgid "Not drawn yet"
 msgstr "अभी बनाए नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:77
+#: src/copy/drawing-words.ts:79
 msgid "Not drawn, too far from the house: {things}."
 msgstr "नहीं बनाया, घर से बहुत दूर: {things}।"
 
@@ -27515,7 +28088,7 @@ msgstr "पता नहीं"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:41
-#: src/copy/drawing-words.ts:43
+#: src/copy/drawing-words.ts:48
 #: src/copy/studio-steel-engineer.ts:33
 #: src/copy/studio-steel-sheets.ts:35
 #: src/copy/studio-steel-sheets.ts:41
@@ -27680,7 +28253,7 @@ msgid "Not read yet"
 msgstr "अभी पढ़ा नहीं गया"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:10
+#: src/copy/studio-drawings.ts:11
 msgid "Not read: {what}. The drawings say “–” there."
 msgstr "नहीं पढ़ा गया: {what}। ड्रॉइंग में वहाँ “–” लिखा है।"
 
@@ -27836,7 +28409,7 @@ msgstr "साइन नहीं"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:25
-#: src/copy/paper-signs.ts:9
+#: src/copy/paper-signs.ts:10
 #: src/copy/studio-approval.ts:26
 msgid "Not signed"
 msgstr "साइन नहीं हुआ"
@@ -27958,7 +28531,7 @@ msgstr "भुगतान पर नोट: {note}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:50
-#: src/copy/drawing-words.ts:42
+#: src/copy/drawing-words.ts:47
 #: src/copy/studio-steel-engineer.ts:25
 msgid "Notes"
 msgstr "नोट"
@@ -28404,7 +28977,7 @@ msgstr "10 cm खिसकाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:14
-#: src/copy/drawing-words.ts:22
+#: src/copy/drawing-words.ts:24
 #: src/copy/proposal-after-list.ts:27
 msgid "Number"
 msgstr "नंबर"
@@ -28620,6 +29193,16 @@ msgid "On a line of their own to the meter"
 msgstr "मीटर तक उनकी अपनी लाइन पर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:11
+msgid "On a panel: the line, then its small inverter"
+msgstr "पैनल पर: लाइन, फिर उसका छोटा इन्वर्टर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:10
+msgid "On a panel: the string, then the panel"
+msgstr "पैनल पर: स्ट्रिंग, फिर पैनल"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:49
 msgid "on a phone"
 msgstr "फ़ोन पर"
@@ -28722,12 +29305,12 @@ msgid "On the ground: 50 cm above the highest water"
 msgstr "ज़मीन पर: सबसे ऊँचे पानी से 50 cm ऊपर"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:82
+#: src/copy/drawing-words.ts:84
 msgid "On the plan with no room for the name: {things} and {count, number} more."
 msgstr "प्लान पर हैं, नाम की जगह नहीं: {things} और {count, number} और।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:81
+#: src/copy/drawing-words.ts:83
 msgid "On the plan with no room for the name: {things}."
 msgstr "प्लान पर हैं, नाम की जगह नहीं: {things}।"
 
@@ -29142,6 +29725,11 @@ msgid "Only shuts off"
 msgstr "सिर्फ़ बंद करता है"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:48
+msgid "Only the first and the last panel of a string have a number."
+msgstr "स्ट्रिंग के सिर्फ़ पहले और आख़िरी पैनल पर नंबर है।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-offer.ts:97
 msgid "Only the other panels get new strings"
 msgstr "सिर्फ़ बाक़ी पैनल को नई स्ट्रिंग मिलेगी"
@@ -29470,6 +30058,8 @@ msgstr "ऑपरेशंस होम"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:136
+#: src/copy/drawing-line-list-words.ts:47
+#: src/copy/drawing-line-words.ts:38
 msgid "Optimiser"
 msgstr "ऑप्टिमाइज़र"
 
@@ -29524,10 +30114,16 @@ msgstr "{item} ऑर्डर करें"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:39
+#: src/copy/drawing-electric-words.ts:32
 #: src/copy/studio-bom-card.ts:44
 #: src/copy/studio-bom.ts:33
 msgid "Order qty"
 msgstr "ऑर्डर मात्रा"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:29
+msgid "Order qty, as in the BOM"
+msgstr "ऑर्डर मात्रा, जैसी BOM में है"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:60
@@ -29972,6 +30568,8 @@ msgstr "ताड़"
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:132
 #: src/copy/drawing-cover-words.ts:67
+#: src/copy/drawing-line-list-words.ts:38
+#: src/copy/drawing-line-list-words.ts:53
 msgid "Panel"
 msgstr "पैनल"
 
@@ -30044,6 +30642,7 @@ msgstr "पैनल"
 #: src/copy/catalog-settings.ts:140
 #: src/copy/drawing-cover-words.ts:43
 #: src/copy/drawing-layout-words.ts:11
+#: src/copy/drawing-line-list-words.ts:17
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
 #: src/copy/proposal-design-said.ts:21
@@ -30052,6 +30651,16 @@ msgstr "पैनल"
 #: src/copy/studio-wiring-place.ts:171
 msgid "Panels"
 msgstr "पैनल"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:84
+msgid "panels and MMS"
+msgstr "पैनल और MMS"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:69
+msgid "Panels and MMS to earth pit"
+msgstr "पैनल और MMS से अर्थिंग पिट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:143
@@ -30067,6 +30676,11 @@ msgstr "यहाँ पैनल हैं"
 #: src/copy/studio-panels-place.ts:80
 msgid "Panels go on the roof over it: {roof}."
 msgstr "पैनल इसके ऊपर वाली छत पर लगते हैं: {roof}।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:12
+msgid "Panels in no string"
+msgstr "किसी स्ट्रिंग में न जुड़े पैनल"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:50
@@ -30104,9 +30718,19 @@ msgid "Panels per unit"
 msgstr "प्रति यूनिट पैनल"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:49
+msgid "Panels with no string here: see the other sheets."
+msgstr "जिन पैनल पर यहाँ स्ट्रिंग नहीं है: दूसरी शीट देखें।"
+
+#. js-lingui-explicit-id
 #: src/copy/document-defaults.ts:38
 msgid "Panels, inverter and structure are ordered for your site."
 msgstr "आपकी साइट के लिए पैनल, इन्वर्टर और स्ट्रक्चर ऑर्डर किए जाते हैं।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:59
+msgid "Panels, strings"
+msgstr "पैनल, स्ट्रिंग"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:17
@@ -30161,6 +30785,7 @@ msgid "Parapet wall"
 msgstr "मुंडेर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:12
 #: src/copy/studio-steel-kits.ts:44
 #: src/copy/studio-steel-sizes.ts:73
 msgid "Part"
@@ -30240,6 +30865,7 @@ msgid "Partly over {roof}"
 msgstr "कुछ हिस्सा {roof} के ऊपर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:10
 #: src/copy/payments-screen.ts:34
 #: src/copy/proposal-defaults-words.ts:30
 #: src/copy/studio-steel-parts.ts:129
@@ -30773,6 +31399,11 @@ msgid "Phases"
 msgstr "फ़ेज़"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:68
+msgid "Phases not known"
+msgstr "फ़ेज़ पता नहीं"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:78
 msgid "phone"
 msgstr "फ़ोन"
@@ -31174,7 +31805,7 @@ msgid "Pin: {pin}"
 msgstr "पिन: {pin}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:18
+#: src/copy/studio-drawings.ts:19
 msgid "Pinch or double tap to zoom"
 msgstr "ज़ूम के लिए पिंच करें या दो बार टैप करें"
 
@@ -31349,6 +31980,11 @@ msgid "Plans and prices"
 msgstr "प्लान और कीमतें"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:55
+msgid "Plant"
+msgstr "प्लांट"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:113
 #: src/copy/catalog-settings.ts:120
 #: src/copy/catalog-words.ts:45
@@ -31396,6 +32032,11 @@ msgid "Plus at panel {plus}, minus at panel {minus}"
 msgstr "प्लस पैनल {plus} पर, माइनस पैनल {minus} पर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:28
+msgid "Plus end, red cable"
+msgstr "प्लस सिरा, लाल केबल"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:87
 msgid "Pmax per °C"
 msgstr "Pmax प्रति °C"
@@ -31406,7 +32047,7 @@ msgid "Pmax temp. coefficient"
 msgstr "Pmax तापमान गुणांक"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:21
+#: src/copy/studio-drawings.ts:26
 msgid "PNG"
 msgstr "PNG"
 
@@ -31487,9 +32128,19 @@ msgid "posts, rain and head room"
 msgstr "खंभे, बारिश और सिर के ऊपर जगह"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:56
+msgid "Power"
+msgstr "पावर"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:53
 msgid "Power company"
 msgstr "बिजली कंपनी"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:14
+msgid "Power goes down the page"
+msgstr "बिजली पेज पर ऊपर से नीचे जाती है"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:140
@@ -31557,7 +32208,7 @@ msgid "Preview"
 msgstr "प्रीव्यू"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:17
+#: src/copy/studio-drawings.ts:18
 msgid "Previous drawing"
 msgstr "पिछली ड्रॉइंग"
 
@@ -31763,7 +32414,7 @@ msgstr "प्रगति"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:20
-#: src/copy/drawing-words.ts:15
+#: src/copy/drawing-words.ts:17
 #: src/copy/lead-detail.ts:44
 #: src/copy/projects.ts:57
 msgid "Project"
@@ -32239,6 +32890,11 @@ msgid "Put the legs back"
 msgstr "पाये वापस लगाएँ"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:48
+msgid "Put the mark of a cable at both ends."
+msgstr "केबल का निशान दोनों सिरों पर लगाएँ।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:96
 msgid "Put the red field right."
 msgstr "लाल खाना ठीक करें।"
@@ -32265,6 +32921,7 @@ msgstr "QR कोड उपलब्ध नहीं"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:37
+#: src/copy/drawing-electric-words.ts:30
 #: src/copy/studio-bom.ts:31
 msgid "Qty"
 msgstr "मात्रा"
@@ -32570,6 +33227,11 @@ msgid "Rates in force"
 msgstr "लागू दरें"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:13
+msgid "Rating"
+msgstr "रेटिंग"
+
+#. js-lingui-explicit-id
 #: src/copy/sign-in.ts:93
 msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
 msgstr "Raylinea खाते मोबाइल नंबर होते हैं। Google से कभी दूसरा खाता नहीं बनता।"
@@ -32695,6 +33357,11 @@ msgid "RCCB, if the inverter has no leak protection inside"
 msgstr "RCCB, अगर इन्वर्टर के अंदर लीकेज सुरक्षा न हो"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:80
+msgid "RCCB: only where the inverter has none inside. Its manual gives the size."
+msgstr "RCCB: सिर्फ़ वहाँ जहाँ इन्वर्टर के अंदर नहीं है। साइज़ उसके मैनुअल में है।"
+
+#. js-lingui-explicit-id
 #: src/copy/on-its-way.ts:59
 msgid "Reach people on the channels they already use"
 msgstr "लोगों तक उन्हीं चैनलों पर पहुँचें जिन्हें वे पहले से इस्तेमाल करते हैं"
@@ -32818,6 +33485,11 @@ msgstr "आपके निर्माता पढ़ रहे हैं…"
 #: src/copy/project-stages.ts:48
 msgid "Readings and papers handed over"
 msgstr "रीडिंग और कागज़ सौंपे"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:63
+msgid "Reads the power at the meter"
+msgstr "मीटर पर पावर पढ़ता है"
 
 #. js-lingui-explicit-id
 #: src/copy/brand-colour-field.ts:47
@@ -34063,6 +34735,11 @@ msgid "Rule: {source}"
 msgstr "नियम: {source}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:40
+msgid "Rules used"
+msgstr "इस्तेमाल किए नियम"
+
+#. js-lingui-explicit-id
 #: src/copy/role-matrix.ts:41
 msgid "Run a remote survey"
 msgstr "रिमोट सर्वे करें"
@@ -34081,6 +34758,11 @@ msgstr "मार्केटिंग"
 #: src/copy/assign-roles.ts:57
 msgid "run operations"
 msgstr "ऑपरेशंस"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:42
+msgid "Run plus and minus together."
+msgstr "प्लस और माइनस साथ-साथ ले जाएँ।"
 
 #. js-lingui-explicit-id
 #: src/copy/assign-roles.ts:52
@@ -34185,6 +34867,11 @@ msgstr "वही रंग, {ratio}:1 तक गहरा।"
 #: src/copy/studio-bom.ts:110
 msgid "Same make as on the panel"
 msgstr "उसी कंपनी का, जो पैनल पर है"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:41
+msgid "Same make of MC4 on both sides."
+msgstr "दोनों तरफ़ एक ही कंपनी का MC4।"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:32
@@ -34576,7 +35263,7 @@ msgid "Scaffolding"
 msgstr "मचान (स्कैफ़ोल्डिंग)"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:17
+#: src/copy/drawing-words.ts:19
 msgid "Scale at A3"
 msgstr "A3 पर स्केल"
 
@@ -34609,6 +35296,26 @@ msgstr "इसे अपने फ़ोन से स्कैन करें,
 #: src/copy/payments-screen.ts:82
 msgid "Scan with any UPI app · the amount is filled in"
 msgstr "किसी भी UPI ऐप से स्कैन करें · रकम भरी हुई है"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-box-names.ts:11
+msgid "SCB"
+msgstr "SCB"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-box-names.ts:12
+msgid "SCB {nth}"
+msgstr "SCB {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:60
+msgid "SCB {nth} to {end}"
+msgstr "SCB {nth} से {end}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:61
+msgid "SCB to {end}"
+msgstr "SCB से {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/plan-selection.ts:122
@@ -35326,6 +36033,11 @@ msgid "Setup steps"
 msgstr "सेटअप के कदम"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:49
+msgid "Several alike"
+msgstr "कई एक जैसे"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:74
 msgid "Several products we carry match this row — which one is it?"
 msgstr "हमारे कई प्रोडक्ट इस पंक्ति से मेल खाते हैं — यह कौन-सा है?"
@@ -35547,7 +36259,7 @@ msgstr "शेड"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:26
-#: src/copy/drawing-words.ts:25
+#: src/copy/drawing-words.ts:27
 #: src/copy/studio-steel-sheets.ts:53
 msgid "Sheet"
 msgstr "शीट"
@@ -35839,6 +36551,11 @@ msgid "Sideways"
 msgstr "आड़े"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:33
+msgid "Sign"
+msgstr "हस्ताक्षर"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:85
 msgid "Sign electric"
 msgstr "इलेक्ट्रिक साइन करें"
@@ -36001,7 +36718,7 @@ msgid "Signing up again would not make a second company"
 msgstr "दोबारा साइन अप करने से दूसरी कंपनी नहीं बनेगी"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:14
+#: src/copy/studio-drawings.ts:15
 msgid "signs"
 msgstr "साइन"
 
@@ -36027,6 +36744,11 @@ msgid "Since today, {date}"
 msgstr "आज से, {date}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:35
+msgid "Single line diagram (SLD)"
+msgstr "सिंगल लाइन डायग्राम (SLD)"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-site.ts:22
 #: src/copy/proposal-builder-system.ts:57
 #: src/copy/proposal-parts.ts:39
@@ -36041,7 +36763,7 @@ msgstr "सिंगल फ़ेज़"
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:21
 #: src/copy/drawing-cover-words.ts:22
-#: src/copy/drawing-words.ts:16
+#: src/copy/drawing-words.ts:18
 #: src/copy/lead-detail-parts.ts:76
 #: src/copy/studio-step-names.ts:5
 msgid "Site"
@@ -36072,7 +36794,7 @@ msgid "Site not suitable"
 msgstr "साइट उपयुक्त नहीं"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:31
+#: src/copy/drawing-words.ts:33
 msgid "Site plan"
 msgstr "साइट प्लान"
 
@@ -36097,6 +36819,7 @@ msgid "Site: change the place and details"
 msgstr "साइट: जगह और विवरण बदलें"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:20
 #: src/copy/proposal-design-said.ts:19
 #: src/copy/studio-bom-card.ts:59
 #: src/copy/studio-objects.ts:62
@@ -36287,6 +37010,12 @@ msgid "Slotted strut"
 msgstr "स्लॉटेड स्ट्रट"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:48
+#: src/copy/drawing-line-words.ts:39
+msgid "Small inverter"
+msgstr "छोटा इन्वर्टर"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-small.ts:16
 msgid "Small inverter: does it take this panel?"
 msgstr "छोटा इन्वर्टर: क्या यह पैनल इस पर चलता है?"
@@ -36409,6 +37138,16 @@ msgid "Soil depth"
 msgstr "मिट्टी की गहराई"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:77
+msgid "Solar"
+msgstr "सोलर"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:44
+msgid "Solar cable"
+msgstr "सोलर केबल"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-checks.ts:97
 msgid "Solar joins at the main electrical panel"
 msgstr "सोलर मुख्य बिजली पैनल पर जुड़ता है"
@@ -36419,7 +37158,7 @@ msgid "Solar joins at the meter"
 msgstr "सोलर मीटर पर जुड़ता है"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:60
+#: src/copy/drawing-words.ts:65
 #: src/copy/proposal-builder-sheets.ts:14
 #: src/copy/proposal-parts.ts:15
 #: src/copy/studio-bom.ts:45
@@ -36716,6 +37455,11 @@ msgid "SPD, DC side: in the inverter"
 msgstr "SPD, DC साइड: इन्वर्टर के अंदर"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:43
+msgid "SPD, to earth"
+msgstr "SPD, अर्थिंग तक"
+
+#. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:35
 #: src/copy/catalog-add-item.ts:28
 #: src/copy/proposal-builder-sheets.ts:115
@@ -37003,7 +37747,7 @@ msgstr "पहले राज्य"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:129
-#: src/copy/drawing-words.ts:21
+#: src/copy/drawing-words.ts:23
 #: src/copy/projects.ts:61
 #: src/copy/proposal-after-list.ts:30
 #: src/copy/team.ts:12
@@ -37084,17 +37828,17 @@ msgid "Steel, zinc"
 msgstr "स्टील, ज़िंक"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:10
+#: src/copy/paper-signs.ts:11
 msgid "Steel: {who}"
 msgstr "स्टील: {who}"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:12
+#: src/copy/paper-signs.ts:13
 msgid "Steel: not signed"
 msgstr "स्टील: साइन नहीं हुआ"
 
 #. js-lingui-explicit-id
-#: src/copy/paper-signs.ts:14
+#: src/copy/paper-signs.ts:15
 msgid "Steel: signed for version {signed}. This is version {version}"
 msgstr "स्टील: वर्शन {signed} के लिए साइन हुआ। यह वर्शन {version} है"
 
@@ -37261,7 +38005,7 @@ msgid "Still working it out. More lines may come."
 msgstr "अभी हिसाब चल रहा है। और लाइनें आ सकती हैं।"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:8
+#: src/copy/studio-drawings.ts:9
 msgid "Still working it out. The drawings may change."
 msgstr "अभी हिसाब चल रहा है। ड्रॉइंग बदल सकती हैं।"
 
@@ -37365,6 +38109,7 @@ msgstr "स्ट्रिंग"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:47
+#: src/copy/drawing-line-list-words.ts:15
 msgid "String"
 msgstr "स्ट्रिंग"
 
@@ -37372,6 +38117,11 @@ msgstr "स्ट्रिंग"
 #: src/copy/studio-wiring-strings.ts:12
 msgid "String {nth}"
 msgstr "स्ट्रिंग {nth}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:58
+msgid "String {nth} to {end}"
+msgstr "स्ट्रिंग {nth} से {end}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:126
@@ -37382,6 +38132,26 @@ msgstr "स्ट्रिंग {nth}, हाथ से बनाई"
 #: src/copy/studio-wiring-offer.ts:24
 msgid "String {nth}, made by hand, goes"
 msgstr "स्ट्रिंग {nth}, हाथ से बनाई, हटेगी"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:32
+msgid "String {nth}, panel {panel}"
+msgstr "स्ट्रिंग {nth}, पैनल {panel}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:44
+msgid "String {numbers}: no way found between two rows. A straight line shows it."
+msgstr "स्ट्रिंग {numbers}: दो कतारों के बीच रास्ता नहीं मिला। सीधी लाइन उसे दिखाती है।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:52
+msgid "String {numbers}: no way found between two rows. The length is without that cable."
+msgstr "स्ट्रिंग {numbers}: दो कतारों के बीच रास्ता नहीं मिला। लंबाई में वह केबल नहीं है।"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:47
+msgid "String {numbers}: not drawn. Its panels have no place on the plan."
+msgstr "स्ट्रिंग {numbers}: नहीं बनाई। इसके पैनलों की प्लान पर जगह नहीं है।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:30
@@ -37435,7 +38205,13 @@ msgid "String {string}: {cold} V cold, {hot} V hot"
 msgstr "स्ट्रिंग {string}: ठंड में {cold} V, गर्मी में {hot} V"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:36
+msgid "String drawing"
+msgstr "स्ट्रिंग ड्रॉइंग"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:73
+#: src/copy/drawing-line-words.ts:35
 msgid "String fuse"
 msgstr "स्ट्रिंग फ़्यूज़"
 
@@ -37461,6 +38237,8 @@ msgstr "स्ट्रिंगर की छड़ें"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:47
+#: src/copy/drawing-line-list-words.ts:14
+#: src/copy/drawing-string-words.ts:13
 #: src/copy/studio-approval.ts:175
 #: src/copy/studio-wiring.ts:48
 msgid "Strings"
@@ -37684,6 +38462,7 @@ msgid "Supplier, stock, transport"
 msgstr "सप्लायर, स्टॉक, परिवहन"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:61
 #: src/copy/lead-site.ts:20
 #: src/copy/proposal-builder-system.ts:54
 msgid "Supply"
@@ -39575,7 +40354,7 @@ msgid "The drains"
 msgstr "नालियाँ"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:15
+#: src/copy/studio-drawings.ts:16
 msgid "The drawings could not be made for this design."
 msgstr "इस डिज़ाइन की ड्रॉइंग नहीं बन पाईं।"
 
@@ -39922,6 +40701,11 @@ msgid "The inverter (DC)"
 msgstr "इन्वर्टर से (DC)"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:79
+msgid "The inverter also has SPDs inside. Read its datasheet."
+msgstr "इन्वर्टर के अंदर भी SPD हैं। उसकी डेटाशीट पढ़ें।"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:33
 msgid "The inverter breaks above {volts}"
 msgstr "{volts} से ऊपर इन्वर्टर ख़राब हो जाता है"
@@ -39955,6 +40739,11 @@ msgstr "उनकी जगह इन्वर्टर है।"
 #: src/copy/studio-wiring-fault-strings.ts:19
 msgid "The inverter stops on a hot day"
 msgstr "गर्म दिन में इन्वर्टर बंद हो जाता है"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:77
+msgid "The inverter stops when the grid is off."
+msgstr "ग्रिड बंद होने पर इन्वर्टर रुक जाता है।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:43
@@ -40613,7 +41402,7 @@ msgid "The plan’s unit"
 msgstr "नक्शे की इकाई"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:71
+#: src/copy/drawing-words.ts:73
 msgid "The plot line is not in this design. Check it on site."
 msgstr "प्लॉट की सीमा इस डिज़ाइन में नहीं है। साइट पर जाँचें।"
 
@@ -41059,6 +41848,11 @@ msgid "The same number stands in the Panels step and in the proposal"
 msgstr "यही संख्या पैनल स्टेप और प्रस्ताव में भी है"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-list-words.ts:89
+msgid "The sanctioned load must go up first: solar is more than it."
+msgstr "पहले मंज़ूर लोड बढ़ाना होगा: सोलर उससे ज़्यादा है।"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:85
 msgid "the savings"
 msgstr "बचत"
@@ -41424,7 +42218,7 @@ msgid "The top"
 msgstr "ऊपर का हिस्सा"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:46
+#: src/copy/drawing-words.ts:51
 msgid "The top of the sheet is {degrees} away from north."
 msgstr "शीट का ऊपरी हिस्सा उत्तर से {degrees} हटा है।"
 
@@ -41624,7 +42418,7 @@ msgid "The window has to end after it starts — {from} to {to} is not a window.
 msgstr "समय-सीमा शुरू होने के बाद ही ख़त्म होनी चाहिए — {from} से {to} कोई समय-सीमा नहीं है।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:85
+#: src/copy/drawing-words.ts:87
 msgid "The wiring is not made. The meter and the boards have no place yet."
 msgstr "वायरिंग नहीं बनी है। मीटर और बोर्ड की जगह अभी तय नहीं।"
 
@@ -41897,6 +42691,11 @@ msgstr "ये आपके ‘मेरा दिन’ पर हैं"
 #: src/copy/studio-wiring-battery.ts:33
 msgid "They are too big for this battery: they stay off."
 msgstr "ये इस बैटरी के लिए बहुत बड़े हैं: ये बंद रहते हैं।"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:23
+msgid "They come once the panels are wired."
+msgstr "पैनल की वायरिंग होने के बाद ये आएँगी।"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:96
@@ -42855,6 +43654,11 @@ msgid "This screen arrives in a later update."
 msgstr "यह स्क्रीन बाद के किसी अपडेट में आएगी।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:23
+msgid "This sheet"
+msgstr "यह शीट"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-sheet.ts:92
 msgid "This side"
 msgstr "यह तरफ़"
@@ -43302,6 +44106,11 @@ msgid "To the sea"
 msgstr "समुद्र तक"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:22
+msgid "To: {end}"
+msgstr "यहाँ तक: {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:15
 #: src/copy/billing-records.ts:54
 #: src/copy/my-day.ts:24
@@ -43589,6 +44398,11 @@ msgstr "ढुलाई और उतराई"
 #: src/copy/studio-roof-list.ts:74
 msgid "Trapezoidal sheet"
 msgstr "ट्रेपेज़ॉइडल शीट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-electric-words.ts:83
+msgid "Tray"
+msgstr "ट्रे"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:93
@@ -44964,7 +45778,7 @@ msgstr "कोड की जाँच से आपका खाता बनत
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:29
-#: src/copy/drawing-words.ts:24
+#: src/copy/drawing-words.ts:26
 msgid "Version"
 msgstr "वर्शन"
 
@@ -45197,6 +46011,11 @@ msgstr "वॉइस मिनट"
 #: src/copy/pricing.ts:76
 msgid "Voice minutes a month"
 msgstr "हर महीने वॉइस मिनट"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-string-words.ts:17
+msgid "Volts"
+msgstr "वोल्ट"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:103
@@ -45446,6 +46265,7 @@ msgstr "पहले {amount}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:38
+#: src/copy/drawing-electric-words.ts:31
 #: src/copy/studio-bom-card.ts:71
 #: src/copy/studio-bom.ts:32
 msgid "Wastage"
@@ -45899,7 +46719,7 @@ msgid "Weather"
 msgstr "मौसम"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:11
+#: src/copy/studio-drawings.ts:12
 msgid "weather and codes of the place"
 msgstr "जगह का मौसम और कोड"
 
@@ -46637,6 +47457,11 @@ msgstr "ग्राहक कहाँ भुगतान करे"
 #: src/copy/studio-steel-rails.ts:34
 msgid "Where the edge strip lies: {source}"
 msgstr "किनारे की पट्टी कहाँ है: {source}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:61
+msgid "Where the inverter has none inside"
+msgstr "जहाँ इन्वर्टर के अंदर नहीं है"
 
 #. js-lingui-explicit-id
 #: src/copy/derivation.ts:11
@@ -47973,7 +48798,7 @@ msgid "Your choices"
 msgstr "आपके चुनाव"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:13
+#: src/copy/studio-drawings.ts:14
 msgid "your company"
 msgstr "आपकी कंपनी"
 
@@ -48158,9 +48983,19 @@ msgid "Your engineer checks it."
 msgstr "आपके इंजीनियर इसे जाँचते हैं।"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:60
+msgid "Your engineer chooses it"
+msgstr "आपका इंजीनियर चुनता है"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:86
 msgid "Your engineer says this roof carries no weights"
 msgstr "आपके इंजीनियर कहते हैं यह छत वज़न नहीं उठाती"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-line-words.ts:62
+msgid "Your engineer sets it"
+msgstr "आपका इंजीनियर तय करता है"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-rows.ts:109
@@ -48917,7 +49752,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z या C, एंगल, चैनल या लकड़ी: हर एक का अपना स्क्रू या बोल्ट।"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:70
+#: src/copy/drawing-words.ts:72
 #: src/copy/studio-bom.ts:86
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"

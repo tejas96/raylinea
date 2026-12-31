@@ -14,6 +14,10 @@ export interface ResultReads extends Readonly<Record<CountedStep, StepRead<unkno
 export const noMeterOf = (wiring: ResultReads['wiring']): boolean =>
   wiring.kind === 'made' && wiring.value.wired.wiring.grid === 'none';
 
+/** What the Wiring step holds its way on for; `null`: there is no wiring, or it is not worked out. */
+export const wiringFaultsOf = (wiring: ResultReads['wiring']): number | null =>
+  wiring.kind === 'made' ? wiring.value.red : null;
+
 /** The warnings of the site, all in one note: one press puts any of them right. */
 function siteNoteOf([first, ...more]: WiringCounted['warns']): readonly ResultNote[] {
   return first === undefined ? [] : [{ kind: 'site', step: 'wiring', faults: [first, ...more] }];

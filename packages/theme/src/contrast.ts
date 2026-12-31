@@ -1,5 +1,5 @@
 import type { ColorToken, ThemePalette } from './tokens/colors';
-import { STRING_COLOURS } from './tokens/scene';
+import { PAPER_STRING_COLOURS, STRING_COLOURS } from './tokens/scene';
 
 /**
  * The WCAG 2.x contrast pairs the interface draws, each with the floor its role must keep. Floors
@@ -171,6 +171,12 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     fg: 'scene-string-ink' as const,
     bg,
     role: "a string's number on its colour",
+    floor: 4.5,
+  })),
+  ...PAPER_STRING_COLOURS.map((fg) => ({
+    fg,
+    bg: 'scene-mark' as const,
+    role: "a string's number, and its sign in its round, on a drawing",
     floor: 4.5,
   })),
   {

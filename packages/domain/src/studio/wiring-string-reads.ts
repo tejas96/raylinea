@@ -101,6 +101,10 @@ export interface StringRead {
   readonly faults: readonly StringFault[];
 }
 
+/** The current walks a string from its first panel to its last, and leaves at the plus end; a person may swap the two. */
+export const plusIsFirst = ({ string }: Pick<StringRead, 'string'>): boolean =>
+  string.flip === true;
+
 /** Less than this over what an input takes is lost only in the few brightest minutes of a year. */
 const CLIPS_FROM = 1.05;
 

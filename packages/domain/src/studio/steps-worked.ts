@@ -1,6 +1,5 @@
 import type { SteelMarketFacts } from '../format/steel-facts';
 import { PHASE_COUNT, type SupplyPhase } from '../format/supply-phase';
-import type { WiredAsk } from './bom-dc';
 import { wiringCablesOf } from './cable-router';
 import type { StudioDocument } from './document';
 import type { LegsMade } from './drawing-words';
@@ -12,6 +11,7 @@ import type { SteelMade } from './steel-maker';
 import { steelAnswerOf } from './steel-maker-answer';
 import { wiringLegsOf } from './wiring-legs';
 import type { WiringRules } from './wiring-lengths';
+import type { WiredAsk } from './wiring-parts';
 import { onMeter } from './wiring-phases';
 import { wiringWorkedOf } from './wiring-protect';
 import { wiringReadOf } from './wiring-reads';

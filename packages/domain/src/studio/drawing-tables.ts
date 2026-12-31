@@ -107,10 +107,13 @@ export interface GridColumn {
   readonly bold?: true;
 }
 
+/** What stands in a row; `warns`: something is missing there. */
+export type GridCell = string | { readonly warns: string };
+
 export interface Grid {
   readonly title: string;
   readonly columns: readonly GridColumn[];
-  readonly rows: readonly (readonly string[])[];
+  readonly rows: readonly (readonly GridCell[])[];
 }
 
 /** Facts as a list on a sheet of its own. */
@@ -127,31 +130,47 @@ export const pairsGrid = (title: string, rows: readonly Fact[]): Grid => ({
 export const gridRowsIn = (h: number): number =>
   Math.max(0, Math.floor((h - HEAD_H - ROW_H) / ROW_H));
 
-export function gridBlock({ title, columns, rows }: Grid): Block {
-  const row = (cells: readonly string[], y: number, room: Pick<Room, 'x' | 'w'>, head: boolean) => {
-    const whole = columns.reduce((sum, { share }) => sum + share, 0);
+/** A cell of a row from `at`, in a width; nothing for an empty one. */
+function cellDrawn(
+  cell: GridCell,
+  { side, bold }: Pick<GridColumn, 'side' | 'bold'>,
+  [x, y]: Spot,
+  { wide, letters }: { readonly wide: number; readonly letters: number },
+): readonly DrawingMark[] {
+  const text = typeof cell === 'string' ? cell : cell.warns;
+  if (text === '') return [];
+  const look: WordsLook = typeof cell === 'string' ? { from: side } : { from: side, ink: 'warn' };
+  const at: Spot = [side === 'start' ? x : x + wide, y];
+  return [
+    wordsDrawn(text, at, sizeWithin(text, letters, wide - 0.8), { ...look, ...(bold && { bold }) }),
+  ];
+}
+
+/** `high`: a row of it. */
+export function gridBlock({ title, columns, rows }: Grid, high = ROW_H): Block {
+  const letters = Math.min(LETTERS, (SMALL * high) / ROW_H);
+  const whole = columns.reduce((sum, { share }) => sum + share, 0);
+  const row = (
+    cells: readonly GridCell[],
+    y: number,
+    room: Pick<Room, 'x' | 'w'>,
+    head: boolean,
+  ) => {
     let x = room.x + PAD;
-    return columns.flatMap(({ share, side, bold }, i): DrawingMark[] => {
-      const text = cells[i] ?? '';
+    return columns.flatMap(({ share, side, bold }, i) => {
       const wide = ((room.w - PAD * 2) * share) / whole;
-      const at = side === 'start' ? x : x + wide;
+      const from = x;
       x += wide;
-      const look: WordsLook = head || bold ? { bold: true } : {};
-      return text === ''
-        ? []
-        : [
-            wordsDrawn(text, [at, onRow(y, ROW_H, SMALL)], sizeWithin(text, SMALL, wide - 0.8), {
-              ...{ from: side, ...look },
-            }),
-          ];
+      const look = { side, ...((head || bold) && { bold: true as const }) };
+      return cellDrawn(cells[i] ?? '', look, [from, onRow(y, high, letters)], { wide, letters });
     });
   };
   const heads = columns.some(({ head }) => head !== '') ? [columns.map(({ head }) => head)] : [];
-  return blockOf('table', HEAD_H + (heads.length + rows.length) * ROW_H, (room) => [
+  return blockOf('table', HEAD_H + (heads.length + rows.length) * high, (room) => [
     ...headOf(title, room),
     ...[...heads, ...rows].flatMap((cells, i) => {
-      const y = room.y + HEAD_H + i * ROW_H;
-      return [...row(cells, y, room, i < heads.length), under(y + ROW_H, room)];
+      const y = room.y + HEAD_H + i * high;
+      return [...row(cells, y, room, i < heads.length), under(y + high, room)];
     }),
   ]);
 }
@@ -164,15 +183,18 @@ export interface LegendRow {
 
 const PICTURE_W = 13;
 
-export const legendBlock = (title: string, rows: readonly LegendRow[]): Block =>
-  blockOf('legend', HEAD_H + rows.length * LEGEND_H, (room) => [
+/** `columns`: so many rows side by side. */
+export const legendBlock = (title: string, rows: readonly LegendRow[], columns = 1): Block =>
+  blockOf('legend', HEAD_H + Math.ceil(rows.length / columns) * LEGEND_H, (room) => [
     ...headOf(title, room),
     ...rows.flatMap(({ says, drawn }, i) => {
-      const y = room.y + HEAD_H + i * LEGEND_H;
-      const words: Spot = [room.x + PAD * 2 + PICTURE_W, onRow(y, LEGEND_H, LETTERS)];
-      const wide = room.w - PICTURE_W - PAD * 3;
+      const w = room.w / columns;
+      const x = room.x + (i % columns) * w;
+      const y = room.y + HEAD_H + Math.floor(i / columns) * LEGEND_H;
+      const words: Spot = [x + PAD * 2 + PICTURE_W, onRow(y, LEGEND_H, LETTERS)];
+      const wide = w - PICTURE_W - PAD * 3;
       return [
-        ...drawn({ x: room.x + PAD, y: y + 1.4, w: PICTURE_W, h: LEGEND_H - 2.8 }),
+        ...drawn({ x: x + PAD, y: y + 1.4, w: PICTURE_W, h: LEGEND_H - 2.8 }),
         wordsDrawn(says, words, sizeWithin(says, LETTERS, wide)),
       ];
     }),

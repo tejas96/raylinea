@@ -263807,6 +263807,10 @@
                     "enum": [
                       true
                     ]
+                  },
+                  "wiringFaults": {
+                    "type": "integer",
+                    "minimum": 0
                   }
                 },
                 "required": [
@@ -263845,7 +263849,10 @@
                             "x-extensible-enum": [
                               "G-01",
                               "G-02",
-                              "G-03"
+                              "G-03",
+                              "E-02",
+                              "E-03",
+                              "E-07"
                             ]
                           },
                           "title": {
@@ -263895,7 +263902,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -263913,7 +263925,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -263934,7 +263953,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "dashed": {
@@ -264000,7 +264026,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -264018,7 +264049,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -264039,7 +264077,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "at": {},
@@ -264089,7 +264134,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -264107,7 +264157,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "text": {
@@ -264184,7 +264241,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "letters": {
@@ -264279,7 +264341,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -264297,7 +264364,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "wide": {
@@ -264318,7 +264392,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "dashed": {
@@ -264384,7 +264465,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -264402,7 +264488,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "wide": {
@@ -264423,7 +264516,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "at": {},
@@ -264473,7 +264573,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -264491,7 +264596,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "text": {
@@ -264568,7 +264680,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "letters": {
@@ -264644,7 +264761,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -264662,7 +264784,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -264683,7 +264812,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "dashed": {
@@ -264749,7 +264885,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -264767,7 +264908,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -264788,7 +264936,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "at": {},
@@ -264838,7 +264993,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -264856,7 +265016,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "text": {
@@ -264933,7 +265100,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "letters": {
@@ -267116,7 +267288,10 @@
                             "x-extensible-enum": [
                               "G-01",
                               "G-02",
-                              "G-03"
+                              "G-03",
+                              "E-02",
+                              "E-03",
+                              "E-07"
                             ]
                           },
                           "title": {
@@ -267166,7 +267341,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -267184,7 +267364,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -267205,7 +267392,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "dashed": {
@@ -267271,7 +267465,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -267289,7 +267488,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -267310,7 +267516,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "at": {},
@@ -267360,7 +267573,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -267378,7 +267596,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "text": {
@@ -267455,7 +267680,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "letters": {
@@ -267550,7 +267780,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -267568,7 +267803,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "wide": {
@@ -267589,7 +267831,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "dashed": {
@@ -267655,7 +267904,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -267673,7 +267927,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "wide": {
@@ -267694,7 +267955,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "at": {},
@@ -267744,7 +268012,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "ink": {
@@ -267762,7 +268035,14 @@
                                               "head",
                                               "guard",
                                               "warn",
-                                              "paper"
+                                              "paper",
+                                              "earth",
+                                              "string_1",
+                                              "string_2",
+                                              "string_3",
+                                              "string_4",
+                                              "string_5",
+                                              "string_6"
                                             ]
                                           },
                                           "text": {
@@ -267839,7 +268119,12 @@
                                               "size",
                                               "number",
                                               "name",
-                                              "level"
+                                              "level",
+                                              "cable",
+                                              "symbol",
+                                              "board",
+                                              "earth",
+                                              "string"
                                             ]
                                           },
                                           "letters": {
@@ -267915,7 +268200,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -267933,7 +268223,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -267954,7 +268251,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "dashed": {
@@ -268020,7 +268324,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -268038,7 +268347,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "wide": {
@@ -268059,7 +268375,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "at": {},
@@ -268109,7 +268432,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "ink": {
@@ -268127,7 +268455,14 @@
                                         "head",
                                         "guard",
                                         "warn",
-                                        "paper"
+                                        "paper",
+                                        "earth",
+                                        "string_1",
+                                        "string_2",
+                                        "string_3",
+                                        "string_4",
+                                        "string_5",
+                                        "string_6"
                                       ]
                                     },
                                     "text": {
@@ -268204,7 +268539,12 @@
                                         "size",
                                         "number",
                                         "name",
-                                        "level"
+                                        "level",
+                                        "cable",
+                                        "symbol",
+                                        "board",
+                                        "earth",
+                                        "string"
                                       ]
                                     },
                                     "letters": {

@@ -8,7 +8,7 @@ import { between, nearestOnSegment } from './roof-shape';
  */
 
 /** A run of points kept where it turns more than `tolerance` off its chord (Douglas–Peucker). */
-function simplifiedRun(points: readonly GroundPoint[], tolerance: number): GroundPoint[] {
+export function simplifiedRun(points: readonly GroundPoint[], tolerance: number): GroundPoint[] {
   const first = points[0];
   const last = points[points.length - 1];
   if (first === undefined || last === undefined || points.length < 3) return [...points];

@@ -49,7 +49,10 @@ const METAL: Readonly<Record<CableMetal, MessageRef>> = {
   aluminium: SPEC.aluminium,
 };
 /** As the trade writes them on the box. */
-const SPD_TYPE: Readonly<Record<SurgeAsked, string>> = { type_1_2: 'Type 1+2', type_2: 'Type 2' };
+export const SPD_TYPE: Readonly<Record<SurgeAsked, string>> = {
+  type_1_2: 'Type 1+2',
+  type_2: 'Type 2',
+};
 const spdSaid = (surge: SurgeAsked): string => `SPD ${SPD_TYPE[surge]}`;
 const SURGE_AT = {
   panels: SPEC.atPanels,

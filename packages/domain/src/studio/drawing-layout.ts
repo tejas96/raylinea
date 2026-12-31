@@ -1,3 +1,4 @@
+import { sheetRoofs } from './drawing-buildings';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { narrowOf } from './drawing-gaps';
 import {
@@ -21,7 +22,7 @@ import {
   shapesDrawn,
   wordsAmid,
 } from './drawing-pen';
-import { guardsOn, planDrawn, planExtent } from './drawing-plan';
+import { guardRow, guardsOn, planDrawn, planExtent } from './drawing-plan';
 import {
   type Block,
   factsBlock,
@@ -37,7 +38,6 @@ import {
 import { letterTag, thingsNamed } from './drawing-things';
 import { northDrawn, ringOn, scaleBar, scaleFor, viewIn } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
-import { buildingsOf } from './roof-buildings';
 
 /** The array layout: every table with its place, every gap, and each thing on the roof with its height. */
 
@@ -46,8 +46,6 @@ const AROUND = { left: 19, right: 13, top: 6, under: 19 };
 const SIDE_W = 46;
 const THINGS_TOP = 34;
 const BAR_H = 24;
-/** Past this scale a building has a sheet of its own. */
-const SITE_SCALE = 200;
 
 const planRoom = (aside = 0): Room => ({
   x: DRAWING_BODY.x + AROUND.left + aside,
@@ -55,19 +53,6 @@ const planRoom = (aside = 0): Room => ({
   w: DRAWING_BODY.w - AROUND.left - AROUND.right - SIDE_W - aside,
   h: DRAWING_BODY.h - AROUND.top - AROUND.under,
 });
-
-/** The roofs of each sheet: the whole site on one, or each building on its own where that shows it larger. */
-function sheetRoofs(ask: LayoutAsk): readonly (readonly number[])[] {
-  const withTables = new Set(ask.tables.map(({ roof }) => roof));
-  const buildings = buildingsOf(ask.document)
-    .map(({ members }) => members)
-    .filter((members) => members.some((roof) => withTables.has(roof)));
-  const all = buildings.flat();
-  const scale = scaleFor(planExtent(ask.document, all, ask.upDeg), planRoom());
-  // Roofs that stand on each other in a ring are of no building.
-  if (buildings.length === 0) return [[...withTables]];
-  return buildings.length < 2 || scale <= SITE_SCALE ? [all] : buildings;
-}
 
 /** The place that the list of tables measures from. */
 const markDrawn = ([x, y]: Spot): readonly DrawingMark[] => [
@@ -114,9 +99,7 @@ function layoutLegend(
           drawn: (room) => [boxDrawn({ ink: 'tight', fill: 'tight', wide: 0 }, room)],
         }
       : null,
-    has.guards
-      ? { says: layout.guard, drawn: (room) => [boxDrawn({ ink: 'guard', wide: 0.3 }, room)] }
-      : null,
+    has.guards ? guardRow(layout.guard) : null,
     { says: layout.mark, drawn: (room) => markDrawn(amid(room)) },
   ];
   return legendBlock(
@@ -223,4 +206,4 @@ function layoutSheets(
 export const layoutDrawing = (ask: LayoutAsk, words: DrawingWords): readonly DrawingSheet[] =>
   ask.tables.length === 0
     ? []
-    : sheetRoofs(ask).flatMap((roofs) => layoutSheets(ask, roofs, words));
+    : sheetRoofs(ask, ask.upDeg, planRoom()).flatMap((roofs) => layoutSheets(ask, roofs, words));
