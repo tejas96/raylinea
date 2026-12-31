@@ -13,6 +13,7 @@ import {
   type StudioDocument,
   steelFaultListed,
   steelMarksGrouped,
+  walkNumberOf,
 } from '@raylinea/domain';
 import { rodsOverPanels, type SteelAnswer, walkKgAt } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
@@ -26,7 +27,6 @@ import type {
   EngineerScreen,
 } from './steel-follow-view';
 import { steelTiedOf } from './steel-tied';
-import { walkNumberOf } from './steel-walks-shown';
 import type { WalkCounted } from './steel-walks-view';
 import type { SiteWeatherRead } from './use-site-weather';
 import { roofsWithPanels, weatherEdgesOf } from './weather-roofs';

@@ -3,6 +3,7 @@ import {
   DESIGN_SIGN_KINDS,
   DRAWING_CODES,
   DRAWING_READERS,
+  DRAWING_STAGES,
   PICTURE_NAME,
   VIEWS_BARRED,
 } from '@raylinea/domain';
@@ -86,6 +87,8 @@ export const drawingsPaperContentSchema = z.object({
   sheetsId: uuidSchema,
   /** Who it is for; absent: a paper of before it was said, with every sheet. */
   reader: extensibleEnum(DRAWING_READERS).optional(),
+  /** What its drawings are for; absent: a paper of before it was said, for approval. */
+  stage: extensibleEnum(DRAWING_STAGES).optional(),
 });
 export type DrawingsPaperContent = z.infer<typeof drawingsPaperContentSchema>;
 

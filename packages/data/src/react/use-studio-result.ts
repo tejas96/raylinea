@@ -18,6 +18,7 @@ import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import { legOffersOf } from './steel-leg-sheets-of';
 import { worstSaving } from './studio-save-queue';
+import { useAfterBuild, useStageOfDrawings } from './use-after-build';
 import { SIGNS_DESIGNS, useApproval } from './use-approval';
 import { useBomChanges } from './use-bom-changes';
 import { useBomCounted } from './use-bom-counted';
@@ -200,9 +201,10 @@ export function useStudioResult(
     yearComing: () => yearComing,
     year: () => size.year,
   };
+  const stage = useStageOfDrawings({ ...input, window, now: countedOn });
   const approval = useApproval({
     ...input,
-    ...{ window, has, here, looked: stands === 'open' },
+    ...{ window, has, here, looked: stands === 'open', stage: stage.said },
     ...{ steel: structure, wiring: input.signs },
     write: input.system,
     timeZone: formats.timeZone,
@@ -211,8 +213,9 @@ export function useStudioResult(
     print: () => window.to({ tab: 'drawings', sheet: null, reader: 'all' }),
   });
   const drawings = useDrawings({
-    ...{ ...input, window, size, notes, approval: approval.screen },
+    ...{ ...input, window, size, notes, approval: approval.screen, stage },
   });
+  const afterBuild = useAfterBuild(window, stage, drawings.after);
   const sunOf = useHouseSun(input);
   const proposal = useDesignProposal({
     ...{ designId: input.designId, leadId: leadOf(input.opened), on: here && has },
@@ -269,7 +272,7 @@ export function useStudioResult(
     ...{ ...screens, list, energy, drawings: drawings.screen },
     covers: coversHouse(over),
     ...{ bomActs, customer, footOpen, moves, saving, approval: approval.screen },
-    proposal,
+    ...{ proposal, afterBuild },
     unsent: rates.waits || saving !== 'saved',
   });
 }

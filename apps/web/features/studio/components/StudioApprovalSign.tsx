@@ -37,7 +37,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   // A paper picked and not stored would be left out of the sign without a word.
   const waits = outside && paper.picked !== null && paper.fileId === null;
   // Nobody signs papers that they could not look at, or that lack what the signed ones will say.
-  const whole = signing !== null && signing.placeAgain === null;
+  const whole = signing !== null && signing.unread.length === 0;
   const seen = whole && (drawn.sheets?.length ?? 0) > 0 && wait === null;
   const toWho = (who: string) => {
     const other = who === 'outside';

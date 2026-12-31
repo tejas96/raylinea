@@ -4,10 +4,13 @@ import { focusFor, useKeyLast } from './use-key-last';
 
 /**
  * The keyboard's way from a page of a window to the next: the control pressed goes with its page, so the focus,
- * which would fall to the map, goes to the title of the page that came.
+ * which would fall to the map, goes to the title of the page that came (`to`: to another part of it).
  */
-export function usePageFocus(page: string): RefObject<HTMLDivElement | null> {
-  const holder = useRef<HTMLDivElement | null>(null);
+export function usePageFocus<Holder extends HTMLElement = HTMLDivElement>(
+  page: string,
+  to = 'h2',
+): RefObject<Holder | null> {
+  const holder = useRef<Holder | null>(null);
   const keyed = useKeyLast();
   const last = useRef(page);
   useEffect(() => {
@@ -17,11 +20,11 @@ export function usePageFocus(page: string): RefObject<HTMLDivElement | null> {
     const frame = requestAnimationFrame(() => {
       const at = document.activeElement;
       if (at !== document.body && at?.matches('.hg-studio-scene') !== true) return;
-      focusFor(holder.current?.querySelector<HTMLElement>('h2'), keyed.current, {
+      focusFor(holder.current?.querySelector<HTMLElement>(to), keyed.current, {
         preventScroll: true,
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [page, keyed]);
+  }, [page, to, keyed]);
   return holder;
 }

@@ -46,6 +46,7 @@ import { basisPaperContract } from './studio/basis-paper';
 import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
 import { designSignContract } from './studio/design-sign';
+import { designStageContract } from './studio/design-stage';
 import { drawingsPaperContract } from './studio/drawings-paper';
 import { energyPaperContract } from './studio/energy-paper';
 import { energyStartContract } from './studio/energy-start';
@@ -276,6 +277,7 @@ const studioRouters = c.router(
   {
     designProposal: designProposalContract,
     designSign: designSignContract,
+    designStage: designStageContract,
     bomRates: bomRatesContract,
     energyStart: energyStartContract,
     places: placesContract,

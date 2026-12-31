@@ -12,6 +12,7 @@ import {
   type WalkSite,
   walkEdgesOf,
   walkFaultsOf,
+  walkNumberOf,
 } from '@raylinea/domain';
 import {
   roofsWorked,
@@ -34,7 +35,6 @@ import {
 import { type WalksLine, walksLineOf } from './steel-walks-line';
 import { WALKS_PAGE_START, type WalksPage, walksMovesOf } from './steel-walks-moves';
 import { pageStanding, type WalksMovesContext } from './steel-walks-page';
-import { walkNumberOf } from './steel-walks-shown';
 import { walkLookSiteOf, walkSiteOf } from './steel-walks-site-of';
 import { drawnDraftOf, snapOf } from './steel-walks-snap';
 import type { WalkCounted, WalksDrawn, WalksScreen, WalksSheet } from './steel-walks-view';

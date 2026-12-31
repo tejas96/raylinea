@@ -51,7 +51,7 @@ curl localhost:8084/health                               # liveness · /health/r
   through `creationKeyOf` (`common/creation-key.ts`), so the same idempotency key returns the first
   answer. Three kinds of row take no key: one that is unique by its own content (`design_paper`), where
   the same content returns the first row; a line of a log whose newest line decides (`design_sign`,
-  `design_sign_ask`), where the body names the newest line the person saw; and one that its parent holds
+  `design_sign_ask`, `design_stage`), where the body names the newest line the person saw; and one that its parent holds
   once (the open draft of a lead, made from a design), found again under the parent's lock.
 - **An audited `PUT` or `PATCH` sent again with what is stored** writes, records and moves nothing.
 - **Start workflows through `TemporalGateway`** with the contract from

@@ -1,4 +1,5 @@
 import type { BomOwn, StepInHand } from '@raylinea/domain';
+import type { AfterBuildScreen } from './after-build-view';
 import type { ApprovalScreen } from './approval-view';
 import type { BomItems, BomMoney, BomPriced, BomRateMoves } from './bom-money-view';
 import type { BomPaperMoves, BomPapers } from './bom-papers-view';
@@ -88,6 +89,8 @@ export interface ResultScreen {
   readonly roofPapers: RoofPapersScreen;
   /** The two signs of the design, and their window. */
   readonly approval: ApprovalScreen;
+  /** What the drawings are for, and what changed on the site: a page of the signs' window. */
+  readonly afterBuild: AfterBuildScreen;
   /** The proposal made from the design. */
   readonly proposal: DesignProposalScreen;
   readonly customer: CustomerLook;

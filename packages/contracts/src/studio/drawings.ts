@@ -13,7 +13,8 @@ export interface DrawingsAbout {
   readonly signs: PaperSigns | null;
   /** The red faults of Wiring, without its warnings; `null`: nobody has counted them. */
   readonly wiringFaults: number | null;
+  readonly stage: DrawingHeadSaid['stage'];
 }
 
 /** What the drawings read of outside the design. */
-export type DrawingsPart = 'place' | 'year' | 'company' | 'signs';
+export type DrawingsPart = 'place' | 'year' | 'company' | 'signs' | 'stage';

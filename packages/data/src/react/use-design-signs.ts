@@ -12,6 +12,7 @@ import { DataError, isUnanswered } from '../errors/errors';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
 import { SignRefusedError } from '../studio/design-sign-repository';
 import { useAction } from './action';
+import type { StageTrouble } from './after-build-view';
 import type { SignSending, SignsUnread, SignTrouble } from './approval-view';
 import { useRepositories } from './context';
 import { UnsavedError } from './design-counted-now';
@@ -23,12 +24,17 @@ import { useTenantId } from './use-tenant-id';
 const isRefusal = (text: string): text is DesignSignRefusal =>
   (DESIGN_SIGN_REFUSALS as readonly string[]).includes(text);
 
-export function signTroubleOf(error: unknown): SignTrouble {
+/** Why a press on the design as it stands was not kept. */
+export function pressTroubleOf(error: unknown): StageTrouble {
   if (error instanceof UnsavedError) return 'unsaved';
   if (error instanceof DesignMovedOnError) return 'moved_on';
-  if (error instanceof SignRefusedError && isRefusal(error.refusal)) return error.refusal;
   return readFailureOf(error) === 'no_connection' ? 'offline' : 'failed';
 }
+
+export const signTroubleOf = (error: unknown): SignTrouble =>
+  error instanceof SignRefusedError && isRefusal(error.refusal)
+    ? error.refusal
+    : pressTroubleOf(error);
 
 /** A sign is written on the newest save there is: `body` reads it as the press goes out. */
 type Sent =
@@ -111,7 +117,11 @@ export function useDesignSigns(input: {
       },
       onFailed: (failure) => {
         // The next press is for the design, its signs and its people as they are saved now.
-        if (failure instanceof DesignMovedOnError) void readAgain();
+        if (failure instanceof DesignMovedOnError) {
+          void readAgain();
+          // Or somebody said since that the drawings are for something else.
+          void client.invalidateQueries({ queryKey: queryKeys.studio.stage(tenantId, designId) });
+        }
         void refetch();
       },
     },

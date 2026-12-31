@@ -204,14 +204,21 @@ export const legendBlock = (title: string, rows: readonly LegendRow[], columns =
     }),
   ]);
 
-/** Numbered notes, each on as many lines as it needs. */
-export function notesBlock(title: string, notes: readonly string[], w: number): Block {
+/** One line under a title, for a list that has nothing in it. */
+export const saidBlock = (title: string, said: string): Block =>
+  blockOf('note', HEAD_H + NOTE_H + 1, (room) => [
+    ...headOf(title, room),
+    wordsDrawn(said, [room.x + PAD, onRow(room.y + HEAD_H + 0.5, NOTE_H, NOTE)], NOTE),
+  ]);
+
+/** Numbered notes, each on as many lines as it needs; `from`: so many of them stand in a block before it. */
+export function notesBlock(title: string, notes: readonly string[], w: number, from = 0): Block {
   // A number of two figures needs more room before its words.
-  const indent = notes.length < 10 ? 5 : 6;
+  const indent = from + notes.length < 10 ? 5 : 6;
   const lines = notes.flatMap((note, i) =>
     linesWithin(note, NOTE, w - PAD * 2 - indent).map((line, at) => ({
       line,
-      number: at === 0 ? `${i + 1}.` : null,
+      number: at === 0 ? `${from + i + 1}.` : null,
     })),
   );
   return blockOf('note', HEAD_H + lines.length * NOTE_H + 1, (room) => [

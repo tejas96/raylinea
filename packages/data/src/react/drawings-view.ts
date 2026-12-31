@@ -29,8 +29,8 @@ export interface SheetsShown {
 }
 
 export interface SigningShown extends SheetsShown {
-  /** They say the wind and the codes of the place, and those could not be read: reads them again. */
-  readonly placeAgain: (() => void) | null;
+  /** What they say and could not be read: the place, or what the drawings are for. No sign is given on them till then. */
+  readonly unread: readonly DrawingsPart[];
 }
 
 /** The pictures of the 3D on the sheets, taken by this device of the design as it stands. */

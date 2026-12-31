@@ -13,8 +13,7 @@ import { type DrawnDesign, designJobOf, drawnOf, drawnText } from '@raylinea/dom
 import { and, eq, max } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { nextNumber } from '../../common/db/tenant-counter.repository';
-import { lockLeadOfCompany } from '../crm/crm.public';
-import { leadIdOfDesign } from './studio.design-read.repository';
+import { lockedDesign } from './studio.design-read.repository';
 import { documentRowOf } from './studio.document.repository';
 import { siteSeenNowOf } from './studio.repository';
 
@@ -52,8 +51,7 @@ export async function versionIn(
   { designId, saved, seenSite, roofs, ...known }: VersionAsk,
   act: Act,
 ): Promise<FrozenVersion | null> {
-  const leadId = await leadIdOfDesign(tx, tenantId, designId);
-  if (leadId === null || (await lockLeadOfCompany(tx, tenantId, leadId)) === null) return null;
+  if (!(await lockedDesign(tx, tenantId, designId))) return null;
   const row = await documentRowOf(tx, tenantId, designId, true);
   const site = await siteSeenNowOf(tx, tenantId, designId);
   if (row === null || site === null || saved < 1 || row.version !== saved) return null;

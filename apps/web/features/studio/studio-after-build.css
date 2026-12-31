@@ -1,0 +1,108 @@
+/* The page *After the build*: what the drawings are for, what changed on the site, and the papers of the design as built
+   (`studio-result-side.css` has the window, `studio-approval.css` its rows). */
+:is(.hg-built-say, .hg-built-changes, .hg-built-papers, .hg-built-form) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+:is(.hg-built-say, .hg-built-changes, .hg-built-papers) > :is(h3, p) {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-built-say b {
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+/* The design moved on since the crew got it: the way to give them the one of now. */
+.hg-built-now {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+
+.hg-built-now > p {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-built-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-block-size: var(--touch-min);
+  padding-block: var(--sp-2);
+  border-block-end: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-built-line > svg,
+.hg-built-line > .hg-approval-row > svg {
+  flex: none;
+}
+
+/* A line that opens is as far in as one that does not. */
+:is(.hg-built-line, .hg-built-papers) > .hg-pressable.hg-approval-row {
+  padding-inline: 0;
+}
+
+.hg-built-line > .hg-pressable.hg-approval-row {
+  margin-block: calc(-1 * var(--sp-2));
+}
+
+.hg-built-drawn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-caption);
+  color: var(--success-text);
+}
+
+.hg-built-form {
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 0 0 var(--hg-studio-line) var(--line-strong);
+}
+
+.hg-built-form > fieldset {
+  display: grid;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hg-built-form legend {
+  margin-block-end: var(--sp-2);
+  padding: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-built-form fieldset > p {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.hg-built-form fieldset > p:empty {
+  display: none;
+}
+
+.hg-built-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}

@@ -1,8 +1,8 @@
 import type { EngineerNote, StudioDocument, StudioWiring } from '@raylinea/domain';
+import { walkNumberOf } from '@raylinea/domain';
 import { caseNameOf, type HouseDrawn, pointsOfThings } from './approval-points';
 import type { SignLine, SignLineSaid } from './approval-view';
 import type { EngineerLookAt, EngineerScreen } from './steel-follow-view';
-import { walkNumberOf } from './steel-walks-shown';
 import type { StepRead } from './step-read';
 import type { CheckRow, ChecksView } from './wiring-checks-shown';
 import type { FaultRow } from './wiring-parts-shown';

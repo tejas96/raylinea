@@ -14,12 +14,12 @@ import {
   rowLayOf,
   type StructureFoot,
   type StudioDocument,
+  walkNumberOf,
   walkRunsInto,
 } from '@raylinea/domain';
 import { rodFloorOf, rodFootOf, rodsOverPanels } from '@raylinea/domain/studio-kernel';
 import { steelLengthIn } from './steel-length-typing';
 import type { SteelRodActs } from './steel-rod-view';
-import { walkNumberOf } from './steel-walks-shown';
 import { steelChosen } from './use-steel-made';
 
 /**

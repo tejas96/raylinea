@@ -2,11 +2,13 @@ import type { StandardAbout } from '../format/drawing-facts';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
 import type { BasisWords } from './drawing-basis-words';
+import type { BuiltWords } from './drawing-built-words';
 import type { ElectricWords } from './drawing-electric-words';
 import type { DrawingPage, DrawingViewSaid } from './drawing-marks';
 import type { SteelWords } from './drawing-steel-words';
 import type { RoofName } from './roof-names';
-import type { ParapetBuild } from './roof-parts';
+import type { ParapetBuild, Stored } from './roof-parts';
+import type { DrawingStage } from './site-changes';
 import type { ObjectKind } from './site-objects';
 import type { DesignMount, DrawingCode } from './vocabulary';
 
@@ -47,6 +49,8 @@ export interface DrawingHeadSaid {
   readonly approved: (code: DrawingPage['code']) => readonly SignLine[] | null;
   readonly date: string;
   readonly version: string;
+  /** What the drawings are for; `null`: it is not read. */
+  readonly stage: Stored<DrawingStage> | null;
 }
 
 /** What a gap beside a table reaches to. */
@@ -80,8 +84,6 @@ export interface DrawingWords {
   readonly noPower: string;
   /** In a cell of the frame that has nothing to say. */
   readonly none: string;
-  /** What the paper is for. */
-  readonly status: string;
   readonly sheetOf: (nth: number, many: number) => string;
   /** `1:75`. */
   readonly ratio: (scale: number) => string;
@@ -113,6 +115,7 @@ export interface DrawingWords {
   readonly electric: ElectricWords;
   readonly steel: SteelWords;
   readonly basis: BasisWords;
+  readonly built: BuiltWords;
 }
 
 /** The array layout. */

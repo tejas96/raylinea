@@ -2,10 +2,11 @@ import type { FootLoaded, TableLoaded } from './drawing-loads-seen';
 import type { DrawingMark, SheetMark, Spot } from './drawing-marks';
 import { boxDrawn, marksOf, roundDrawn, shapesDrawn, wordsAmid, wordsDrawn } from './drawing-pen';
 import type { TablePlaced } from './drawing-placed';
-import { linesNumbered, numbersSaid, type PlanAsk, planDrawn, TAG, tableTag } from './drawing-plan';
+import { linesNumbered, type PlanAsk, planDrawn, TAG, tableTag } from './drawing-plan';
 import { behindWords, wordsPlaced } from './drawing-room';
 import { ringOn, type ViewPlace } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 
 /** The plan of the weights: every table light, a square for each leg, and its kilos beside it. */
 

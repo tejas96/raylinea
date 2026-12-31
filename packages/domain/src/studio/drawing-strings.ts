@@ -7,7 +7,7 @@ import type { DrawingSheet, SheetMark } from './drawing-marks';
 import { furtherSheets } from './drawing-more';
 import { keyDrawn, PART_ROOM, PART_WINDOW, SIDE_W, WHOLE, WHOLE_ROOM } from './drawing-part-key';
 import { marksOf } from './drawing-pen';
-import { guardsOn, numbersSaid, planDrawn, planExtent } from './drawing-plan';
+import { guardsOn, planDrawn, planExtent } from './drawing-plan';
 import { roomOf, roomsMeet, wordsPlaced } from './drawing-room';
 import { stringEndsMarks, stringEndsOf } from './drawing-string-ends';
 import { stringColumn } from './drawing-string-lists';
@@ -46,6 +46,7 @@ import {
   viewIn,
 } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
+import { numbersSaid } from './numbers-said';
 import { optimisedPanels } from './wiring-optimisers';
 import type { WiredAsk } from './wiring-parts';
 

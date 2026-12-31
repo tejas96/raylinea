@@ -57,6 +57,12 @@ export const queryKeys = {
     /** The two signs of a design: a sign's answer replaces them. */
     signs: (tenantId: string, designId: string) =>
       ['studio', tenantId, 'design', designId, 'signs'] as const,
+    /** What the drawings of a design are for: a write's answer replaces it. */
+    stage: (tenantId: string, designId: string) =>
+      ['studio', tenantId, 'design', designId, 'stage'] as const,
+    /** The design as one of its versions has it: it never changes. */
+    versionDrawing: (tenantId: string, designId: string, version: number) =>
+      ['studio', tenantId, 'version-drawing', designId, version] as const,
     /** The sheets that a sign names: they never change, so no save of the design asks for them again. */
     signedSheets: (tenantId: string, designId: string, signId: string) =>
       ['studio', tenantId, 'signed-sheets', designId, signId] as const,

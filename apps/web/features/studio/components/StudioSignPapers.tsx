@@ -25,7 +25,7 @@ export function SignPapers({
   words: StudioCanvasWords;
 }) {
   const { approval, drawings } = words;
-  const { logoUrl, placeAgain } = signing;
+  const { logoUrl, unread } = signing;
   if (sheets?.length === 0) return null;
   const nth = Math.min(signing.sheet ?? 0, (sheets?.length ?? 0) - 1);
   const open = signing.sheet === null ? undefined : sheets?.[nth];
@@ -46,11 +46,11 @@ export function SignPapers({
           ))}
         </ul>
       )}
-      {placeAgain === null ? null : (
+      {unread.length === 0 ? null : (
         <ResultUnreadNote
-          said={drawings.unread(['place'])}
+          said={drawings.unread(unread)}
           again={words.tryAgain}
-          onAgain={placeAgain}
+          onAgain={moves.readAgain}
         />
       )}
       <p className="hg-drawing-wait" role="status">

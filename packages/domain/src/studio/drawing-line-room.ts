@@ -1,8 +1,8 @@
 import type { LineWords } from './drawing-electric-words';
 import { wordsWide } from './drawing-letters';
 import type { BoardAt, GroupAt, SourceAt, StringsAt } from './drawing-line-alike';
-import { numbersSaid } from './drawing-plan';
 import { SYMBOL_H } from './drawing-symbols';
+import { numbersSaid } from './numbers-said';
 
 /** Where each part of the single line diagram stands on the paper, in millimetres from its own top left corner. */
 

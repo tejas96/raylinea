@@ -1,16 +1,10 @@
 'use client';
 import type { TranslatedText } from '@raylinea/contracts';
 import type { SheetsShown } from '@raylinea/data/react';
-import { type DrawnSheet, PAPER_LANGUAGE } from '@raylinea/domain';
-import {
-  drawingFiguresOf,
-  drawingHead,
-  drawingWords,
-  type StudioCanvasWords,
-} from '@raylinea/i18n';
-import { useFormat } from '@raylinea/ui';
+import type { DrawnSheet } from '@raylinea/domain';
+import { drawingHead, type StudioCanvasWords } from '@raylinea/i18n';
 import { useDeferredValue, useMemo } from 'react';
-import { usePaperRuntime } from './use-paper-runtime';
+import { usePaperWords } from './use-paper-words';
 
 type Asked = Pick<SheetsShown, 'draw' | 'about'>;
 
@@ -23,8 +17,7 @@ export function useDrawnSheets(of: Asked | null): {
   readonly failed: boolean;
   readonly old: boolean;
 } {
-  const { pack } = useFormat();
-  const { t } = usePaperRuntime();
+  const { t, figures, words } = usePaperWords();
   const draw = of?.draw ?? null;
   const about = of?.about ?? null;
   const asked = useMemo(() => ({ draw, about }), [draw, about]);
@@ -32,16 +25,15 @@ export function useDrawnSheets(of: Asked | null): {
   const now = useDeferredValue<typeof asked | null>(asked, null);
   const made = useMemo(() => {
     if (now?.draw == null || now.about === null) return { sheets: null, failed: false };
-    const figures = drawingFiguresOf(pack, PAPER_LANGUAGE, pack.measurementSystem);
     const head = drawingHead(t, figures, { day: Date.now(), version: null }, now.about);
     try {
-      return { sheets: now.draw(head, drawingWords(t, figures)), failed: false };
+      return { sheets: now.draw(head, words), failed: false };
     } catch (error) {
       // One design that cannot be drawn never takes the studio down with it.
       console.error('The drawings of the design could not be made', error);
       return { sheets: null, failed: true };
     }
-  }, [now, pack, t]);
+  }, [now, t, figures, words]);
   return { ...made, old: now !== asked };
 }
 

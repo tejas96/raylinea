@@ -3,6 +3,7 @@ import type { TablePlaced } from './drawing-placed';
 import { type Across, acrossOf, type Extent, extentOf } from './drawing-view';
 import { RADIANS } from './earth';
 import type { GroundPoint } from './ground';
+import { grouped } from './grouped';
 
 /** What a surveyor sets out on a ground site: the corners of the field, the ends of each row, the posts of a table. */
 
@@ -91,18 +92,6 @@ function turnOf([a, , , d]: readonly Across[]): number {
   const deg = Math.atan2(d.up - a.up, d.right - a.right) / RADIANS;
   if (deg > TURN_OVER_DEG) return deg - 180;
   return deg <= TURN_OVER_DEG - 180 ? deg + 180 : deg;
-}
-
-/** Some things by their key, in the order they come. */
-function grouped<K, T>(all: readonly T[], keyOf: (one: T) => K): ReadonlyMap<K, readonly T[]> {
-  const groups = new Map<K, T[]>();
-  for (const one of all) {
-    const key = keyOf(one);
-    const group = groups.get(key);
-    if (group === undefined) groups.set(key, [one]);
-    else group.push(one);
-  }
-  return groups;
 }
 
 function stoodOf(

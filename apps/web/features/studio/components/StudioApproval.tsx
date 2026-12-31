@@ -9,38 +9,16 @@ import { usePageFocus } from '../hooks/use-page-focus';
 import { useRoofHouses } from '../hooks/use-roof-houses';
 import { useSaidWith } from '../hooks/use-said-with';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
+import { AfterBuild } from './StudioAfterBuild';
 import { ApprovalAsk } from './StudioApprovalAsk';
 import { ApprovalBack } from './StudioApprovalBack';
 import { ApprovalList } from './StudioApprovalList';
-import { ApprovalHead, SignPicks } from './StudioApprovalParts';
+import { ApprovalHead, SignPicks, SignsNotRead } from './StudioApprovalParts';
 import { ApprovalReturned } from './StudioApprovalReturned';
 import { ApprovalSign } from './StudioApprovalSign';
 import { ApprovalStands, standTogether } from './StudioApprovalStands';
 import { RoofForm } from './StudioRoofForm';
 import { RoofPaperOver } from './StudioRoofPaper';
-import { Working } from './StudioSteelTile';
-
-/** The signs are still read, or could not be: a person never takes that for "not signed". */
-function NotRead({ facts: { shown, said } }: { facts: ApprovalFacts }) {
-  const { words } = said;
-  const { unread } = shown;
-  if (unread === null || unread === 'coming') {
-    return (
-      <p className="hg-approval-wait" role="status">
-        <Working now />
-        {words.approval.reading}
-      </p>
-    );
-  }
-  return (
-    <div className="hg-approval-empty" role="status">
-      <p>{unread.offline ? words.approval.unreadOffline : words.approval.unread}</p>
-      <Button variant="secondary" size="md" onClick={unread.retry}>
-        {words.tryAgain}
-      </Button>
-    </div>
-  );
-}
 
 function Page({ facts }: { facts: KnownFacts }): ReactNode {
   const { shown, known, result, said } = facts;
@@ -51,6 +29,8 @@ function Page({ facts }: { facts: KnownFacts }): ReactNode {
   switch (page) {
     case 'returned':
       return <ApprovalReturned facts={facts} />;
+    case 'built':
+      return null;
     case 'sign':
       return (
         <>
@@ -156,11 +136,13 @@ export function StudioApproval({
     >
       {aside ? <Aside facts={facts} /> : null}
       <div ref={holder} className="hg-side-page" hidden={aside}>
-        {known === null ? (
+        {page === 'built' ? (
+          <AfterBuild {...{ facts, units }} />
+        ) : known === null ? (
           <>
             <ApprovalHead facts={facts} />
             <div className="hg-side-body">
-              <NotRead facts={facts} />
+              <SignsNotRead unread={shown.unread} words={words.approval} again={words.tryAgain} />
             </div>
           </>
         ) : (

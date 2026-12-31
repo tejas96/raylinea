@@ -1,7 +1,7 @@
 import { type DbTransaction, design, designSignAsk } from '@raylinea/db';
 import { type Capability, designScopeOf, holdsOutright } from '@raylinea/domain';
 import { and, eq, or, type SQL, sql } from 'drizzle-orm';
-import { type LeadReader, leadScopeWhere } from '../crm/crm.public';
+import { type LeadReader, leadScopeWhere, lockLeadOfCompany } from '../crm/crm.public';
 
 /** The right to sign a design, to send it back and to take a sign back. */
 export const SIGN = 'studio.approve_designs' as const satisfies Capability;
@@ -34,4 +34,14 @@ export async function leadIdOfDesign(
     .from(design)
     .where(and(eq(design.tenantId, tenantId), eq(design.id, designId)));
   return found?.leadId ?? null;
+}
+
+/** The lead's lock, as every write of a design takes it: nothing comes between. `false`: the design is not there. */
+export async function lockedDesign(
+  tx: DbTransaction,
+  tenantId: string,
+  designId: string,
+): Promise<boolean> {
+  const leadId = await leadIdOfDesign(tx, tenantId, designId);
+  return leadId !== null && (await lockLeadOfCompany(tx, tenantId, leadId)) !== null;
 }

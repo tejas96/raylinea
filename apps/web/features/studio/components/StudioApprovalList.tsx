@@ -4,6 +4,7 @@ import { Button, Checkbox, Pressable, ShellGlyph } from '@raylinea/ui';
 import { useState } from 'react';
 import { signLineSaid } from '../approval-said';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
+import { AfterBuildRow } from './StudioAfterBuild';
 import { ApprovalFoot, WrittenNote } from './StudioApprovalParts';
 import { RoofPaperRows } from './StudioRoofPaper';
 import { EngineerFrames, EngineerWeight } from './StudioSteelEngineer';
@@ -141,6 +142,7 @@ export function ApprovalList({ facts }: { facts: KnownFacts }) {
         ) : null}
         <PlainFacts key={kind} facts={facts} />
         {kind === 'steel' ? <RoofPaperRows facts={facts} /> : null}
+        <AfterBuildRow {...{ facts, signed: false }} />
         {known.signers.length === 0 ? null : (
           <div className="hg-approval-another">
             <Pressable className="hg-studio-link" onPress={() => moves.toPage('ask')}>

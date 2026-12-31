@@ -83,8 +83,11 @@ export interface SignListShown {
   readonly coming: boolean;
 }
 
-/** `list`: what to check, also over a sign that is old; `returned`: a sign sent back, alone on its card. */
-export type SignPage = 'stands' | 'list' | 'sign' | 'back' | 'ask' | 'returned';
+/**
+ * `list`: what to check, also over a sign that is old; `returned`: a sign sent back, alone on its card; `built`: what
+ * the drawings are for, and what changed on the site (`after-build-view.ts`).
+ */
+export type SignPage = 'stands' | 'list' | 'sign' | 'back' | 'ask' | 'returned' | 'built';
 /** `roof`: the form of a roof certificate. */
 export type ApprovalPage = SignPage | 'roof';
 

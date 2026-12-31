@@ -30,7 +30,7 @@ export const DRAWING_WHOLE: Room = { ...EDGE, h: DRAWING_BODY.h };
 /** Where the company's logo stands. */
 const LOGO: Room = { x: EDGE.x + 3, y: BLOCK_Y + 6, w: 18, h: 18 };
 
-export interface DrawingHead extends Omit<DrawingHeadSaid, 'approved'> {
+export interface DrawingHead extends Omit<DrawingHeadSaid, 'approved' | 'stage'> {
   /** Of this sheet; `null`: not read yet. */
   readonly approved: readonly SignLine[] | null;
   readonly scale: string;

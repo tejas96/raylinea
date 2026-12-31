@@ -131,9 +131,9 @@ export class StudioDesignSignService {
     number: number,
   ): Promise<VersionDrawing> {
     await this.reached(reader, designId);
-    const body = await this.signs.drawingOf(reader.tenantId, designId, number);
-    if (body === null) throw new NotFoundException('No such version.');
-    return { number, document: studioDocumentSchema.parse(body) };
+    const kept = await this.signs.versionOf(reader.tenantId, designId, number);
+    if (kept === null) throw new NotFoundException('No such version.');
+    return { number, ...kept };
   }
 
   private async reached(reader: LeadReader, designId: string): Promise<DesignFacts> {
@@ -185,11 +185,11 @@ export class StudioDesignSignService {
       return { decision, sentTo, notice };
     }
     if (write.signer.day > localDate(act.now, formats.timeZone)) throw signRefused('day');
-    const { paperFileId, kind, seen, shown } = write;
+    const { paperFileId, kind, seen, shown, stage } = write;
     const { id: designId } = design.design;
     if (paperFileId !== null) await this.signed.held(tenantId, designId, paperFileId);
     const of = { design, formats, ask: { designId, ...version } };
-    const papers = await this.papers.drawnFor(tenantId, { kind, seen, shown }, of, act);
+    const papers = await this.papers.drawnFor(tenantId, { kind, seen, shown, stage }, of, act);
     if (papers === 'changed') throw savedSince();
     if (papers === 'nothing') throw signRefused('nothing');
     return { decision, paperFileId, papers };

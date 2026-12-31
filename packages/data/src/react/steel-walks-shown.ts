@@ -11,7 +11,6 @@ import {
   WALK_KIND_PARTS,
   type WalkCount,
   type WalkFault,
-  type WalkId,
   type WalkKindName,
   type WalkMadeName,
   type WalkOffer,
@@ -23,6 +22,7 @@ import {
   walkAlongRidge,
   walkKindsOf,
   walkLengthOf,
+  walkNumberOf,
   walkOfferGroupOf,
   walkSlopeOf,
   walkSplitAt,
@@ -46,8 +46,6 @@ import type {
 /** The views of the walkways: the list offered, one walkway's sheet, its shape. */
 
 type Walkway = SteelMarketFacts['walkway'];
-
-export const walkNumberOf = (id: WalkId): number => Number.parseInt(id.slice(1), 10);
 
 const madeOf = (made: SteelWalk['made']): WalkMadeName | 'own' =>
   typeof made === 'object' ? 'own' : (made as WalkMadeName);

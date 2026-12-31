@@ -14,6 +14,7 @@ import {
   withRiders,
 } from '@raylinea/domain';
 import { useAction } from './action';
+import type { StageSaid } from './after-build-view';
 import type { ApprovalMoves } from './approval-view';
 import { useRepositories } from './context';
 import { type CountedOnNow, designCountedNow } from './design-counted-now';
@@ -52,8 +53,10 @@ export function useApprovalSends(input: {
   /** Writes a drawing as it is: nothing asks about it again. */
   readonly write: (next: History<StudioDocument>) => void;
   readonly onSent: (sent: SignSent) => void;
+  /** What the papers say they are for, as it is on the screen; `null`: it is not read. */
+  readonly stage: Pick<StageSaid, 'line'> | null;
 }) {
-  const { designId, me, on, saving, queue, readAgain, latest, onSent } = input;
+  const { designId, me, on, saving, queue, readAgain, latest, onSent, stage } = input;
   const { designSign } = useRepositories();
   const now = useStableMoves(input.now);
   const signs = useDesignSigns({ designId, me, on, saving, queue, readAgain, onSent });
@@ -90,6 +93,7 @@ export function useApprovalSends(input: {
       signs.moves.send(kind, async () => ({
         ...{ decision: 'approved', kind, signer, paperFileId, ticks: [...ticks] },
         shown: [...papersOfSign(kind)],
+        ...(stage === null ? {} : { stage: stage.line }),
         ...(await lookedAt(kind)),
       })),
     sendBack: (
