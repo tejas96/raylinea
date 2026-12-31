@@ -230,6 +230,23 @@ export interface PanelSafety {
   readonly rods: readonly PanelRod[];
 }
 
+/** The most typed numbers a design keeps: a model that is taken out and put back has its numbers again. */
+export const PROGRAM_NUMBERS_MAX = 400;
+/** The least and the most any of them reads as. */
+export const PROGRAM_NUMBER_MIN = -10_000;
+export const PROGRAM_NUMBER_MAX = 10_000;
+
+/**
+ * A number of a panel or of an inverter that PVsyst wants and no datasheet of the design has, typed by a person
+ * (`program-numbers.ts` names the facts). A model goes by its name, so one that is put back has its numbers again.
+ */
+export interface ProgramNumberTyped {
+  readonly brand: string;
+  readonly model: string;
+  readonly fact: string;
+  readonly value: number;
+}
+
 export interface StudioPanels {
   readonly kinds: readonly PanelKind[];
   /** One for each roof at most. */
@@ -242,4 +259,6 @@ export interface StudioPanels {
    * gives the number of panels in place.
    */
   readonly askedKwp?: number;
+  /** One for each fact of a model at most. They change nothing that is built. */
+  readonly programNumbers?: readonly ProgramNumberTyped[];
 }

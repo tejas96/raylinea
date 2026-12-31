@@ -20,7 +20,7 @@
   design (`proposedOf`), the maker of its drawings (`drawingPagesOf`, `drawingsFramed`), what of them is not as it was in
   the version that the crew built from (`drawnSetOf`), the pictures of the 3D that
   they need (`viewsAskedOf`), their CAD file (`drawingsDxf`), the design as files for other programs (`programAskOf`, then `programModelOf`,
-  `programGroupsOf` and `programDae` or `programGlb`; `programStd`), the design basis report (`basisOf`), the papers
+  `programGroupsOf` and `programDae` or `programGlb`; `programStd`; `programPvsyst`, whose missing datasheet numbers are `program-numbers.ts` on the index), the design basis report (`basisOf`), the papers
   for after the build (`handoverOf`) and the steps a server works out for them (`stepsWorkedOf`)**, and the one shape library it hides (`polygon-clipping`). Nothing
   the index exports reaches it, and the phone app never imports it (dependency-cruiser `roof-kernel-has-its-own-entry`).
 

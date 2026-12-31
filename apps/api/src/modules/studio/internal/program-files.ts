@@ -8,17 +8,20 @@ import {
   type RoofSwatch,
   roofFactsOf,
   type StudioDocument,
+  wiringRulesOf,
 } from '@raylinea/domain';
 import {
   type ProgramAsk,
+  type PvsystMade,
   programAskOf,
   programDae,
   programGlb,
   programGroupsOf,
   programModelOf,
+  programPvsyst,
   programStd,
 } from '@raylinea/domain/studio-kernel';
-import { programOf, programWords, stdWords, type Translator } from '@raylinea/i18n';
+import { programOf, programWords, pvsystWords, stdWords, type Translator } from '@raylinea/i18n';
 import { theme } from '@raylinea/theme';
 import type { SignedOn } from './design-signs';
 import { figuresOf } from './drawings-paper';
@@ -29,12 +32,13 @@ const TYPE = {
   sketchup: 'model/vnd.collada+xml',
   viewer: 'model/gltf-binary',
   staad: 'application/x-staad',
+  pvsyst: 'application/zip',
   all: 'application/zip',
 } as const satisfies Readonly<Record<ProgramFile, FileContentType>>;
 export const programTypeOf = (file: ProgramFile): FileContentType => TYPE[file];
 
-/** `all` is the ZIP of the others. */
-export type Program = Exclude<ProgramFile, 'all'>;
+/** Those that are one file; `pvsyst` is a ZIP of some, and `all` is that of everything. */
+export type Program = Exclude<ProgramFile, 'all' | 'pvsyst'>;
 
 /** Daylight's colours: a file has one look, whatever the screen has. */
 const DAY = theme.palettes.light;
@@ -56,11 +60,18 @@ const COLOURS: ProgramColours = {
 };
 
 const NAME_CHARS = 12;
-/** Under which name a paper keeps a file: a roof that gets another colour has another one, and still the same paper. */
-export function programCopyOf(file: ProgramFile, { roofs }: Pick<StudioDocument, 'roofs'>): string {
-  const colours = JSON.stringify(roofs.map(({ colour }) => colour ?? null));
-  const looks = createHash('sha256').update(colours).digest('hex').slice(0, NAME_CHARS);
-  return `${file}-${looks}`;
+/**
+ * Under which name a paper keeps a file: a roof that gets another colour, or a number that is typed for PVsyst, has
+ * another one, and still the same paper.
+ */
+export function programCopyOf(
+  file: ProgramFile,
+  { roofs, panels }: Pick<StudioDocument, 'roofs' | 'panels'>,
+): string {
+  const colours = roofs.map(({ colour }) => colour ?? null);
+  const hasNumbers = file === 'pvsyst' || file === 'all';
+  const beside = JSON.stringify([colours, hasNumbers ? (panels?.programNumbers ?? []) : []]);
+  return `${file}-${createHash('sha256').update(beside).digest('hex').slice(0, NAME_CHARS)}`;
 }
 
 /** What a file is made of: a version of a design, and its place in the company's list. */
@@ -103,4 +114,17 @@ export function programsMadeOf(
       : Buffer.from(programDae(groups, { ...look, madeAt }));
   };
   return new Map(wanted.map((program) => [program, bytesOf(program)]));
+}
+
+/** The files for PVsyst, or why there are none. */
+export function pvsystMadeOf(t: Translator['t'], of: ProgramOf): PvsystMade {
+  const { on, formats, madeAt } = of;
+  return programPvsyst(
+    {
+      ...{ document: on.document, facts: roofFactsOf(formats), place: on.site.pin ?? null },
+      ...{ supply: wiringRulesOf(formats).facts.supply, design: programOf(t, of) },
+      ...{ colours: COLOURS, madeAt },
+    },
+    pvsystWords(t, figuresOf(formats)),
+  );
 }

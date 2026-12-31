@@ -43,7 +43,7 @@ const partsOf = (name: string, bodies: readonly Body[]): readonly ProgramPart[] 
 /** Each roof with its walls: its top in the colour that a person picked, else in the first that its material is sold in. */
 export function housesIn(
   { document, scene }: Planned,
-  words: ProgramWords,
+  words: Pick<ProgramWords, 'house' | 'roof'>,
 ): readonly ProgramGroup[] {
   return document.roofs.map((_, index): ProgramGroup => {
     const skin = scene.skins[index];
@@ -100,8 +100,6 @@ function treeOf(prisms: readonly ScenePrism[]): readonly Body[] {
 
 /** What of a thing is a body, and what the sun gets by; `kind`: `null` for what the panels and the wiring need. */
 function bodiesOf(prisms: readonly ScenePrism[], kind: string | null): readonly Body[] {
-  if (kind !== null && GREEN.has(kind) && prisms.some((prism) => stopsOf(prism) < 1))
-    return treeOf(prisms);
   const footM = Math.min(...prisms.map((prism) => prism.footM));
   // What a tank or a shed stands on stops as little of the sun, but is there.
   const bodies = prisms.filter((prism) => stopsOf(prism) >= NOTHING || prism.footM === footM);
@@ -112,16 +110,34 @@ function bodiesOf(prisms: readonly ScenePrism[], kind: string | null): readonly 
   }));
 }
 
+export interface Standing {
+  readonly id: string;
+  /** Its name in the studio. */
+  readonly name: string;
+  readonly parts: readonly ProgramPart[];
+  readonly isTree: boolean;
+  /** The sun gets through it, or through a part of it. */
+  readonly isSeeThrough: boolean;
+}
+
 /** What stands on the roofs and round them, each by its name in the studio. */
-export function thingsIn(
+export function standsOf(
   { document, scene }: Planned,
-  words: ProgramWords,
-): readonly ProgramPart[] {
+  words: Pick<ProgramWords, 'thing' | 'battery' | 'inverter' | 'things'>,
+): readonly Standing[] {
   const says = new Map(thingsOf(document, words).map(({ id, says: name }) => [id, name]));
   const kinds = new Map(objectsOf(document).map(({ id, kind }) => [id, objectKindOf(kind)]));
-  return thingSolidsOf(document, scene).flatMap(({ id, prisms }) =>
-    partsOf(says.get(id) || words.things, bodiesOf(prisms, kinds.get(id) ?? null)),
-  );
+  return thingSolidsOf(document, scene).map(({ id, prisms }) => {
+    const kind = kinds.get(id) ?? null;
+    const name = says.get(id) || words.things;
+    const lets = prisms.some((prism) => stopsOf(prism) < 1);
+    const isTree = kind !== null && GREEN.has(kind) && lets;
+    return {
+      ...{ id, name, isTree },
+      parts: partsOf(name, isTree ? treeOf(prisms) : bodiesOf(prisms, kind)),
+      isSeeThrough: !isTree && prisms.some((prism) => stopsOf(prism) < SOLID),
+    };
+  });
 }
 
 /** How thick a walkway is drawn. */

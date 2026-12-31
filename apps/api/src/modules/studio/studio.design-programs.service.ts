@@ -1,6 +1,7 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { PaperFile } from '@raylinea/contracts';
 import { PAPER_LANGUAGE, PROGRAM_FILES, type ProgramFile, roofFactsOf } from '@raylinea/domain';
+import type { PvsystFile } from '@raylinea/domain/studio-kernel';
 import {
   createTranslator,
   drawingsPaperWords,
@@ -8,6 +9,7 @@ import {
   type Translator,
 } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
+import { ContractException } from '../../common/errors/contract-exception';
 import { fileNames } from '../../common/file-names';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService, fileNameOf } from '../file/file.public';
@@ -18,6 +20,7 @@ import {
   programCopyOf,
   programsMadeOf,
   programTypeOf,
+  pvsystMadeOf,
 } from './internal/program-files';
 import { type ZipEntry, zipOf } from './internal/zip-encode';
 import { StudioDesignProgramsRepository } from './studio.design-programs.repository';
@@ -27,7 +30,10 @@ import { StudioPaperService } from './studio.paper.service';
 import { StudioPaperFilesService } from './studio.paper-files.service';
 
 const DXF = 'image/vnd.dxf';
-const EACH = PROGRAM_FILES.filter((file): file is Program => file !== 'all');
+const EACH = PROGRAM_FILES.filter((file): file is Program => file !== 'all' && file !== 'pvsyst');
+
+const entriesOf = (files: readonly PvsystFile[], folder = ''): readonly ZipEntry[] =>
+  files.map(({ name, text }) => ({ name: `${folder}${name}`, bytes: Buffer.from(text) }));
 
 /**
  * A design as files for other programs. Each is made of the design that the drawings paper is of, the first time a
@@ -65,8 +71,8 @@ export class StudioDesignProgramsService {
       });
       return await this.files.linkAs(tenantId, paper, kept, { type, title: programTitle(t, file) });
     } catch (error) {
-      // A person is told only that it failed: the log says of which design, and why.
-      if (!(error instanceof NotFoundException))
+      // A person is told only that it failed: the log says of which design, and why. A refusal says it itself.
+      if (!(error instanceof HttpException && error.getStatus() < HttpStatus.INTERNAL_SERVER_ERROR))
         this.logger.error(
           { err: error, designId, paperId, file },
           'a file of a design is not made',
@@ -93,12 +99,25 @@ export class StudioDesignProgramsService {
     file: ProgramFile,
   ): Promise<Uint8Array> {
     if (file === 'all') return this.zipped(t, tenantId, paper, of);
+    if (file === 'pvsyst') return this.forPvsyst(t, of);
     const bytes = programsMadeOf(t, of, [file]).get(file) ?? null;
     if (bytes === null) throw new NotFoundException('The design has nothing for this program.');
     return bytes;
   }
 
-  /** Every file that the design has, each under its own name. */
+  private forPvsyst(t: Translator['t'], of: ProgramOf): Promise<Uint8Array> {
+    const made = pvsystMadeOf(t, of);
+    if (made.kind === 'nothing') throw new NotFoundException('The design has nothing for PVsyst.');
+    if (made.kind === 'missing')
+      throw new ContractException(
+        'DOMAIN_RULE_VIOLATION',
+        `PVsyst wants ${made.numbers} more numbers of the panels and the inverters.`,
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    return zipOf(entriesOf(made.files), of.madeAt);
+  }
+
+  /** Every file that the design has, each under its own name; those for PVsyst in a folder, once no number is missing. */
   private async zipped(
     t: Translator['t'],
     tenantId: string,
@@ -116,6 +135,9 @@ export class StudioDesignProgramsService {
     const made = [...programsMadeOf(t, of, EACH)].flatMap(([file, bytes]): ZipEntry[] =>
       bytes === null ? [] : [{ name: nameOf(programTitle(t, file), programTypeOf(file)), bytes }],
     );
-    return zipOf([drawn, ...made], of.madeAt);
+    const pvsyst = pvsystMadeOf(t, of);
+    const folder =
+      pvsyst.kind === 'made' ? entriesOf(pvsyst.files, `${programTitle(t, 'pvsyst')}/`) : [];
+    return zipOf([drawn, ...made, ...folder], of.madeAt);
   }
 }

@@ -843,7 +843,7 @@ msgid "{count, plural, one {# ask for a new invite} other {# asks for a new invi
 msgstr "{count, plural, one {# ask for a new invite} other {# asks for a new invite}}"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:43
+#: src/copy/program-words.ts:44
 msgid "{count, plural, one {# bar has} other {# bars have}} no section yet. The group _NOSECTION has them."
 msgstr "{count, plural, one {# bar has} other {# bars have}} no section yet. The group _NOSECTION has them."
 
@@ -994,7 +994,7 @@ msgid "{count, plural, one {# dormant lead, show it} other {# dormant leads, sho
 msgstr "{count, plural, one {# dormant lead, show it} other {# dormant leads, show them}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:24
+#: src/copy/studio-programs.ts:27
 msgid "{count, plural, one {# drawing, in true size} other {All # drawings, in true size}}"
 msgstr "{count, plural, one {# drawing, in true size} other {All # drawings, in true size}}"
 
@@ -1110,6 +1110,7 @@ msgstr "{count, plural, one {# hour of sun a day} other {# hours of sun a day}}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-line-words.ts:59
+#: src/copy/pvsyst-words.ts:168
 msgid "{count, plural, one {# input} other {# inputs}}"
 msgstr "{count, plural, one {# input} other {# inputs}}"
 
@@ -1124,6 +1125,7 @@ msgid "{count, plural, one {# inverter, {panels}} other {# inverters, {panels}}}
 msgstr "{count, plural, one {# inverter, {panels}} other {# inverters, {panels}}}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:167
 #: src/copy/studio-wiring-boxes.ts:10
 #: src/copy/studio-wiring-marks.ts:35
 msgid "{count, plural, one {# inverter} other {# inverters}}"
@@ -1380,6 +1382,11 @@ msgid "{count, plural, one {# notification} other {# notifications}}"
 msgstr "{count, plural, one {# notification} other {# notifications}}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:71
+msgid "{count, plural, one {# number is not typed yet.} other {# numbers are not typed yet.}} Until then, “Save all” leaves this out."
+msgstr "{count, plural, one {# number is not typed yet.} other {# numbers are not typed yet.}} Until then, “Save all” leaves this out."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-steps-words.ts:57
 msgid "{count, plural, one {# nut M{d}} other {# nuts M{d}}}, {nm}"
 msgstr "{count, plural, one {# nut M{d}} other {# nuts M{d}}}, {nm}"
@@ -1527,6 +1534,11 @@ msgid "{count, plural, one {# panel is on no string. Open it} other {# panels ar
 msgstr "{count, plural, one {# panel is on no string. Open it} other {# panels are on no string. Open them}}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:118
+msgid "{count, plural, one {# panel is on no string.} other {# panels are on no string.}}"
+msgstr "{count, plural, one {# panel is on no string.} other {# panels are on no string.}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-site.ts:5
 #: src/copy/studio-wiring.ts:43
 msgid "{count, plural, one {# panel is on no string} other {# panels are on no string}}"
@@ -1630,7 +1642,7 @@ msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 #: src/copy/energy-paper.ts:18
 #: src/copy/proposal-parts.ts:34
 #: src/copy/studio-panels-many.ts:12
-#: src/copy/studio-panels.ts:96
+#: src/copy/studio-panels.ts:118
 #: src/copy/studio-result.ts:14
 #: src/copy/studio-roof-kinds.ts:66
 #: src/copy/studio-steel-frames.ts:44
@@ -1806,7 +1818,7 @@ msgid "{count, plural, one {# rate needs the newer app to show. It stays as it i
 msgstr "{count, plural, one {# rate needs the newer app to show. It stays as it is.} other {# rates need the newer app to show. They stay as they are.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:103
+#: src/copy/studio-bom-papers.ts:107
 msgid "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 msgstr "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 
@@ -2004,6 +2016,7 @@ msgid "{count, plural, one {# sign-off requested} other {# sign-offs requested}}
 msgstr "{count, plural, one {# sign-off requested} other {# sign-offs requested}}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:169
 #: src/copy/studio-wiring-small.ts:10
 msgid "{count, plural, one {# small inverter} other {# small inverters}}"
 msgstr "{count, plural, one {# small inverter} other {# small inverters}}"
@@ -2936,6 +2949,11 @@ msgid "{count, plural, one {Table {numbers}} other {Tables {numbers}}}"
 msgstr "{count, plural, one {Table {numbers}} other {Tables {numbers}}}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:141
+msgid "{count, plural, one {Table {tables} lies} other {Tables {tables} lie}} less than 3 cm from the roof, and PVsyst takes that for a fault. In Tools, tick Deactivate verification of field interpenetration."
+msgstr "{count, plural, one {Table {tables} lies} other {Tables {tables} lie}} less than 3 cm from the roof, and PVsyst takes that for a fault. In Tools, tick Deactivate verification of field interpenetration."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-setting-words.ts:48
 msgid "{count, plural, one {Table {tables}: # post} other {Table {tables}: # posts}}"
 msgstr "{count, plural, one {Table {tables}: # post} other {Table {tables}: # posts}}"
@@ -3087,6 +3105,11 @@ msgid "{count, plural, one {Then # panel no longer fits.} other {Then # panels n
 msgstr "{count, plural, one {Then # panel no longer fits.} other {Then # panels no longer fit.}}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:115
+msgid "{count, plural, one {There is # inverter in all, and it is} other {There are # inverters in all, and some are}} in more than one line. For these lines, tick Use multi-MPPT feature, and type how many inputs the line has, not how many inverters."
+msgstr "{count, plural, one {There is # inverter in all, and it is} other {There are # inverters in all, and some are}} in more than one line. For these lines, tick Use multi-MPPT feature, and type how many inputs the line has, not how many inverters."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-result.ts:50
 msgid "{count, plural, one {This list still counts it.} other {This list still counts them.}}"
 msgstr "{count, plural, one {This list still counts it.} other {This list still counts them.}}"
@@ -3140,6 +3163,11 @@ msgstr "{count, plural, one {Turn on the switch on the inverter, if it has one.}
 #: src/copy/drawing-switch-words.ts:45
 msgid "{count, plural, one {Turn on the switch on the inverter.} other {Turn on the switch on each inverter.}}"
 msgstr "{count, plural, one {Turn on the switch on the inverter.} other {Turn on the switch on each inverter.}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:68
+msgid "{count, plural, one {Type # number first.} other {Type # numbers first.}} Until then, “Save all” leaves this out."
+msgstr "{count, plural, one {Type # number first.} other {Type # numbers first.}} Until then, “Save all” leaves this out."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-steps-words.ts:62
@@ -4314,6 +4342,11 @@ msgstr "{inverter}: {panels} on {strings}."
 #: src/copy/studio-wiring-faults.ts:108
 msgid "{inverter}: one number is missing, most current for a short circuit"
 msgstr "{inverter}: one number is missing, most current for a short circuit"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:75
+msgid "{inverters}: the datasheet does not say the AC voltage. The file has that of the grid. Check it in PVsyst."
+msgstr "{inverters}: the datasheet does not say the AC voltage. The file has that of the grid. Check it in PVsyst."
 
 #. js-lingui-explicit-id
 #: src/copy/invite-decline.ts:15
@@ -6278,6 +6311,26 @@ msgid "{panels}, {free, number} on no string"
 msgstr "{panels}, {free, number} on no string"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:69
+msgid "{panels}: the datasheet does not say of what the cells are. The file says mono silicon. Check it in PVsyst."
+msgstr "{panels}: the datasheet does not say of what the cells are. The file says mono silicon. Check it in PVsyst."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:72
+msgid "{panels}: the datasheet does not say the highest system voltage. Type it in PVsyst."
+msgstr "{panels}: the datasheet does not say the highest system voltage. Type it in PVsyst."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:78
+msgid "{panels}: the datasheet says thin film, and not of which kind. The file says CdTe. Check the kind in PVsyst."
+msgstr "{panels}: the datasheet says thin film, and not of which kind. The file says CdTe. Check the kind in PVsyst."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:66
+msgid "{panels}: the numbers of the datasheet do not fit together, so the file has no diode numbers. Open the panel in PVsyst, and let PVsyst give its own model parameters."
+msgstr "{panels}: the numbers of the datasheet do not fit together, so the file has no diode numbers. Open the panel in PVsyst, and let PVsyst give its own model parameters."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-faults.ts:77
 msgid "{panels}. It takes {most} at most"
 msgstr "{panels}. It takes {most} at most"
@@ -7320,6 +7373,11 @@ msgid "{strings, number} × {each} panels"
 msgstr "{strings, number} × {each} panels"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:170
+msgid "{strings} × {panels} in series"
+msgstr "{strings} × {panels} in series"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-big.ts:15
 msgid "{strings}, {from, number} to {to, number}"
 msgstr "{strings}, {from, number} to {to, number}"
@@ -8075,6 +8133,11 @@ msgid "1–3 months"
 msgstr "1–3 months"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:36
+msgid "1. What is in this folder"
+msgstr "1. What is in this folder"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-frames.ts:53
 msgid "12 frames are the most. Use one of them"
 msgstr "12 frames are the most. Use one of them"
@@ -8113,6 +8176,16 @@ msgstr "2 poles a string"
 #: src/copy/studio-wiring-meter.ts:12
 msgid "2 wires come in"
 msgstr "2 wires come in"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:56
+msgid "2. Put in the panel"
+msgstr "2. Put in the panel"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:55
+msgid "2. Put in the panel and the inverter"
+msgstr "2. Put in the panel and the inverter"
 
 #. js-lingui-explicit-id
 #: src/copy/house-sun.ts:39
@@ -8158,9 +8231,19 @@ msgid "3–6 months"
 msgstr "3–6 months"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:83
+msgid "3. The site and its weather"
+msgstr "3. The site and its weather"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:60
 msgid "3D"
 msgstr "3D"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:37
+msgid "3D for the shade"
+msgstr "3D for the shade"
 
 #. js-lingui-explicit-id
 #: src/copy/program-words.ts:25
@@ -8186,6 +8269,21 @@ msgstr "3D views"
 #: src/copy/studio-wiring-meter.ts:14
 msgid "4 wires come in"
 msgstr "4 wires come in"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:96
+msgid "4. The project and its system"
+msgstr "4. The project and its system"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:123
+msgid "5. The 3D for the shade"
+msgstr "5. The 3D for the shade"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:146
+msgid "6. What is not in these files"
+msgstr "6. What is not in these files"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-notices.ts:91
@@ -8453,6 +8551,11 @@ msgid "A cyclone passed {km} from here"
 msgstr "A cyclone passed {km} from here"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:47
+msgid "A datasheet does not have the diode numbers of a panel. They are worked out as PVsyst does it: the curve goes through the three points of the datasheet, and the panel is 3 % less efficient at 200 W/m²."
+msgstr "A datasheet does not have the diode numbers of a panel. They are worked out as PVsyst does it: the curve goes through the three points of the datasheet, and the panel is 3 % less efficient at 200 W/m²."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-draw.ts:41
 #: src/copy/studio-size.ts:26
 msgid "A design holds at most {max} roofs"
@@ -8683,6 +8786,11 @@ msgid "a line of legs you placed no longer stands under the panels"
 msgstr "a line of legs you placed no longer stands under the panels"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:104
+msgid "A line with more than one plane has strings that go over from one plane to another. PVsyst cannot count such a string. Lay it again in the Wiring step, or give the line the plane that most of its panels lie in."
+msgstr "A line with more than one plane has strings that go over from one plane to another. PVsyst cannot count such a string. Lay it again in the Wiring step, or give the line the plane that most of its panels lie in."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:31
 msgid "A little power is lost"
 msgstr "A little power is lost"
@@ -8810,6 +8918,11 @@ msgid "a panel"
 msgstr "a panel"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:39
+msgid "A panel"
+msgstr "A panel"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-handover-manual-words.ts:47
 msgid "A panel is broken, a cable hangs loose, or a bolt is out."
 msgstr "A panel is broken, a cable hangs loose, or a bolt is out."
@@ -8818,6 +8931,11 @@ msgstr "A panel is broken, a cable hangs loose, or a bolt is out."
 #: src/copy/studio-wiring-faults.ts:37
 msgid "A panel stands over the battery"
 msgstr "A panel stands over the battery"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:66
+msgid "A panel with half cells has half of them in series."
+msgstr "A panel with half cells has half of them in series."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:145
@@ -8870,7 +8988,7 @@ msgid "A person walks here."
 msgstr "A person walks here."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:95
+#: src/copy/studio-bom-papers.ts:99
 msgid "A person who can change the design must print the drawings first"
 msgstr "A person who can change the design must print the drawings first"
 
@@ -9191,7 +9309,7 @@ msgid "A side this steep: ask the rail maker"
 msgstr "A side this steep: ask the rail maker"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:94
+#: src/copy/studio-bom-papers.ts:98
 msgid "A sign is missing"
 msgstr "A sign is missing"
 
@@ -9329,6 +9447,11 @@ msgstr "A tranche carries a share between 0.01% and 100%."
 #: src/copy/studio-wiring-fault-site.ts:23
 msgid "A transformer stands between your boards and the line. An engineer draws it"
 msgstr "A transformer stands between your boards and the line. An engineer draws it"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:124
+msgid "A tree is solid in this 3D. PVsyst counts more shade of it than the design does."
+msgstr "A tree is solid in this 3D. PVsyst counts more shade of it than the design does."
 
 #. js-lingui-explicit-id
 #: src/copy/api-error.ts:68
@@ -10638,7 +10761,7 @@ msgid "All facts"
 msgstr "All facts"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:14
+#: src/copy/studio-programs.ts:17
 msgid "All files are in metres. A change in another program does not come back here."
 msgstr "All files are in metres. A change in another program does not come back here."
 
@@ -11112,6 +11235,11 @@ msgid "An hour"
 msgstr "An hour"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:40
+msgid "An inverter"
+msgstr "An inverter"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:33
 msgid "An inverter does not say its kW, so the energy above its limit is not counted."
 msgstr "An inverter does not say its kW, so the energy above its limit is not counted."
@@ -11288,7 +11416,7 @@ msgid "Any"
 msgstr "Any"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:36
+#: src/copy/studio-programs.ts:44
 msgid "Any 3D viewer"
 msgstr "Any 3D viewer"
 
@@ -12003,7 +12131,7 @@ msgid "Author campaign content and per-language campaign templates, and submit t
 msgstr "Author campaign content and per-language campaign templates, and submit them for channel registration"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:29
+#: src/copy/studio-programs.ts:32
 msgid "AutoCAD"
 msgstr "AutoCAD"
 
@@ -12027,6 +12155,11 @@ msgstr "AutoPay"
 #: src/copy/branding.ts:83
 msgid "Awaiting your decision"
 msgstr "Awaiting your decision"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:17
+msgid "Azimuth in PVsyst"
+msgstr "Azimuth in PVsyst"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-legs-words.ts:36
@@ -12160,6 +12293,11 @@ msgstr "Back to the design"
 #: src/copy/studio-drawings.ts:48
 msgid "Back to the drawings"
 msgstr "Back to the drawings"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:58
+msgid "Back to the files"
+msgstr "Back to the files"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:56
@@ -12307,7 +12445,7 @@ msgid "Bars of one table: table {tables}"
 msgstr "Bars of one table: table {tables}"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:40
+#: src/copy/program-words.ts:41
 msgid "Bars that touch have one joint. A member offset says how far each bar lies from it."
 msgstr "Bars that touch have one joint. A member offset says how far each bar lies from it."
 
@@ -13560,12 +13698,12 @@ msgid "Cables, boards and earthing are not in this list."
 msgstr "Cables, boards and earthing are not in this list."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:9
+#: src/copy/studio-programs.ts:11
 msgid "CAD and 3D"
 msgstr "CAD and 3D"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:28
+#: src/copy/program-words.ts:29
 msgid "CAD and 3D files"
 msgstr "CAD and 3D files"
 
@@ -13909,6 +14047,11 @@ msgid "Cell technology"
 msgstr "Cell technology"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:76
+msgid "Cells in series"
+msgstr "Cells in series"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-list.ts:111
 msgid "Cement"
 msgstr "Cement"
@@ -14107,7 +14250,12 @@ msgid "Change the layout?"
 msgstr "Change the layout?"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-panels.ts:95
+#: src/copy/studio-programs.ts:64
+msgid "Change the numbers"
+msgstr "Change the numbers"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-panels.ts:117
 msgid "Change the panel: {panel}"
 msgstr "Change the panel: {panel}"
 
@@ -14309,6 +14457,11 @@ msgstr "Check that the battery port of the inverter takes {size}"
 #: src/copy/site-details.ts:90
 msgid "Check the connection and try again."
 msgstr "Check the connection and try again."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:138
+msgid "Check the direction: table {number} looks to the {way}. If it looks the other way in PVsyst, turn the scene by 180°."
+msgstr "Check the direction: table {number} looks to the {way}. If it looks the other way in PVsyst, turn the scene by 180°."
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:89
@@ -16507,7 +16660,7 @@ msgid "Cyclones within {km}"
 msgstr "Cyclones within {km}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:33
+#: src/copy/studio-programs.ts:41
 msgid "DAE"
 msgstr "DAE"
 
@@ -16560,6 +16713,11 @@ msgstr "Datasheet of the inverter"
 #: src/copy/drawing-basis-words.ts:69
 msgid "Datasheet of the panel"
 msgstr "Datasheet of the panel"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:29
+msgid "Datasheet, by Raylinea"
+msgstr "Datasheet, by Raylinea"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:127
@@ -16989,7 +17147,7 @@ msgid "Design {number}, job {job}, version {version}"
 msgstr "Design {number}, job {job}, version {version}"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:30
+#: src/copy/program-words.ts:31
 msgid "Design {number}, version {version}"
 msgstr "Design {number}, version {version}"
 
@@ -17362,6 +17520,7 @@ msgstr "done"
 #: src/copy/studio-panels-row.ts:25
 #: src/copy/studio-panels-safety.ts:16
 #: src/copy/studio-panels.ts:71
+#: src/copy/studio-programs.ts:65
 #: src/copy/studio-steel-frames.ts:86
 #: src/copy/studio-steel-sizes.ts:90
 #: src/copy/studio-steel.ts:100
@@ -17844,7 +18003,7 @@ msgstr "Dust"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-drawings.ts:42
-#: src/copy/studio-programs.ts:29
+#: src/copy/studio-programs.ts:32
 msgid "DXF"
 msgstr "DXF"
 
@@ -18842,6 +19001,11 @@ msgid "Estimated"
 msgstr "Estimated"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:78
+msgid "European efficiency"
+msgstr "European efficiency"
+
+#. js-lingui-explicit-id
 #: src/copy/usage-page.ts:90
 msgid "Events this cycle"
 msgstr "Events this cycle"
@@ -19426,6 +19590,7 @@ msgstr "Figure"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:15
+#: src/copy/pvsyst-words.ts:13
 msgid "File"
 msgstr "File"
 
@@ -19439,6 +19604,11 @@ msgstr "File name"
 #: src/copy/lead-detail-parts.ts:113
 msgid "Files"
 msgstr "Files"
+
+#. js-lingui-explicit-id
+#: src/copy/program-words.ts:28
+msgid "Files for PVsyst"
+msgstr "Files for PVsyst"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:42
@@ -20315,22 +20485,22 @@ msgid "From today to switch-on"
 msgstr "From today to switch-on"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:50
+#: src/copy/studio-programs.ts:105
 msgid "From version {version}, not all signed"
 msgstr "From version {version}, not all signed"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:49
+#: src/copy/studio-programs.ts:104
 msgid "From version {version}, not signed"
 msgstr "From version {version}, not signed"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:51
+#: src/copy/studio-programs.ts:106
 msgid "From version {version}, signed"
 msgstr "From version {version}, signed"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:52
+#: src/copy/studio-programs.ts:107
 msgid "From version {version}. The signs could not be read."
 msgstr "From version {version}. The signs could not be read."
 
@@ -20733,7 +20903,7 @@ msgid "Glass"
 msgstr "Glass"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:38
+#: src/copy/studio-programs.ts:46
 msgid "GLB"
 msgstr "GLB"
 
@@ -21806,7 +21976,12 @@ msgid "House board"
 msgstr "House board"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:32
+#: src/copy/studio-programs.ts:35
+msgid "House, trees and panels, for the shade"
+msgstr "House, trees and panels, for the shade"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:40
 msgid "House, trees, panels and steel"
 msgstr "House, trees, panels and steel"
 
@@ -22164,6 +22339,11 @@ msgid "If the generator runs, a zero-export device keeps solar power out of it."
 msgstr "If the generator runs, a zero-export device keeps solar power out of it."
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:44
+msgid "If the maker of a panel or an inverter has a PAN or OND file of its own, use that one. It is made from tests. These files are made from the datasheet."
+msgstr "If the maker of a panel or an inverter has a PAN or OND file of its own, use that one. It is made from tests. These files are made from the datasheet."
+
+#. js-lingui-explicit-id
 #: src/copy/billing-notices.ts:75
 msgid "If the payment stays unpaid, your plan halts within a day. Your data stays safe and readable."
 msgstr "If the payment stays unpaid, your plan halts within a day. Your data stays safe and readable."
@@ -22252,6 +22432,16 @@ msgstr "Import another file"
 #: src/copy/catalog-import.ts:89
 msgid "Import as your own SKU"
 msgstr "Import as your own SKU"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:63
+msgid "Import each panel file (PAN) and each inverter file (OND)."
+msgstr "Import each panel file (PAN) and each inverter file (OND)."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:64
+msgid "Import each panel file (PAN)."
+msgstr "Import each panel file (PAN)."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import.ts:23
@@ -22423,6 +22613,11 @@ msgstr "In search and pickers"
 #: src/copy/studio-wiring-shade.ts:16
 msgid "In shade"
 msgstr "In shade"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:103
+msgid "In System, make one sub-array for each line."
+msgstr "In System, make one sub-array for each line."
 
 #. js-lingui-explicit-id
 #: src/copy/pricing.ts:25
@@ -22841,6 +23036,7 @@ msgstr "inverter"
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
+#: src/copy/pvsyst-words.ts:23
 #: src/copy/studio-energy.ts:76
 #: src/copy/studio-wiring-place.ts:172
 msgid "Inverter"
@@ -23112,6 +23308,11 @@ msgid "Isc {amps}"
 msgstr "Isc {amps}"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:77
+msgid "Isc per °C"
+msgstr "Isc per °C"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-line-list-words.ts:39
 msgid "Isolator"
 msgstr "Isolator"
@@ -23168,12 +23369,17 @@ msgid "It comes back at 09:00 that day, with a follow-up task."
 msgstr "It comes back at 09:00 that day, with a follow-up task."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:12
+#: src/copy/studio-programs.ts:16
+msgid "It comes once a panel is placed."
+msgstr "It comes once a panel is placed."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:14
 msgid "It comes once a roof, an object or a panel is drawn."
 msgstr "It comes once a roof, an object or a panel is drawn."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:13
+#: src/copy/studio-programs.ts:15
 msgid "It comes once the app makes the steel of a table."
 msgstr "It comes once the app makes the steel of a table."
 
@@ -23505,7 +23711,7 @@ msgid "It takes less than {most}. You have {kw}"
 msgstr "It takes less than {most}. You have {kw}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:99
+#: src/copy/studio-bom-papers.ts:103
 msgid "It takes longer"
 msgstr "It takes longer"
 
@@ -24306,6 +24512,11 @@ msgid "kWh of sun on each m²"
 msgstr "kWh of sun on each m²"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:21
+msgid "kWp"
+msgstr "kWp"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:52
 #: src/copy/drawing-basis-words.ts:154
 #: src/copy/drawing-earth-words.ts:37
@@ -24539,6 +24750,11 @@ msgid "Latitude"
 msgstr "Latitude"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:93
+msgid "Latitude {latitude}, longitude {longitude}"
+msgstr "Latitude {latitude}, longitude {longitude}"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:53
 msgid "Latitude, longitude"
 msgstr "Latitude, longitude"
@@ -24769,6 +24985,11 @@ msgstr "Leave out"
 #: src/copy/studio-canvas.ts:56
 msgid "Leave the design"
 msgstr "Leave the design"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:133
+msgid "Leave the units as they are. The file is in metres."
+msgstr "Leave the units as they are. The file is in metres."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:63
@@ -25012,6 +25233,7 @@ msgid "level"
 msgstr "level"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:31
 #: src/copy/studio-steel-rows.ts:129
 msgid "Level"
 msgstr "Level"
@@ -26005,6 +26227,11 @@ msgid "Looks right."
 msgstr "Looks right."
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:18
+msgid "Looks to"
+msgstr "Looks to"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walk-shape.ts:55
 msgid "Loose pads in the windy edge strip: only welded, taped or bonded pads stand there."
 msgstr "Loose pads in the windy edge strip: only welded, taped or bonded pads stand there."
@@ -26217,11 +26444,12 @@ msgstr "Made with {mark}"
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:34
 #: src/copy/drawing-words.ts:61
+#: src/copy/pvsyst-words.ts:32
 msgid "Made with Raylinea"
 msgstr "Made with Raylinea"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:33
+#: src/copy/program-words.ts:34
 msgid "Made with Raylinea from the 3D design. Lengths are in metres, and Y is up."
 msgstr "Made with Raylinea from the 3D design. Lengths are in metres, and Y is up."
 
@@ -26323,6 +26551,11 @@ msgstr "Make {who} the primary contact"
 #: src/copy/proposal-after-links.ts:21
 msgid "Make a new address for {label}. The old one keeps working."
 msgstr "Make a new address for {label}. The old one keeps working."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:97
+msgid "Make a new grid-connected project on this site. In Orientation, type these planes."
+msgstr "Make a new grid-connected project on this site. In Orientation, type these planes."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:38
@@ -26518,6 +26751,7 @@ msgstr "Making the steel…"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:84
+#: src/copy/studio-bom-papers.ts:88
 msgid "Making the ZIP"
 msgstr "Making the ZIP"
 
@@ -28518,7 +28752,7 @@ msgid "New file uploads are paused"
 msgstr "New file uploads are paused"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:98
+#: src/copy/studio-bom-papers.ts:102
 msgid "New file uploads are paused for your company"
 msgstr "New file uploads are paused for your company"
 
@@ -29657,7 +29891,7 @@ msgstr "No panels on this roof"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-designs.ts:48
-#: src/copy/studio-panels.ts:97
+#: src/copy/studio-panels.ts:119
 #: src/copy/studio-result.ts:20
 msgid "No panels yet"
 msgstr "No panels yet"
@@ -30466,7 +30700,7 @@ msgid "not added yet · from Business profile"
 msgstr "not added yet · from Business profile"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:21
+#: src/copy/studio-programs.ts:24
 msgid "Not all signed"
 msgstr "Not all signed"
 
@@ -31184,7 +31418,7 @@ msgstr "not signed"
 #: src/copy/bom-paper.ts:27
 #: src/copy/paper-signs.ts:10
 #: src/copy/studio-approval.ts:28
-#: src/copy/studio-programs.ts:19
+#: src/copy/studio-programs.ts:22
 msgid "Not signed"
 msgstr "Not signed"
 
@@ -31254,6 +31488,11 @@ msgstr "Not to scale. Lengths in metres."
 #: src/copy/proposal-builder-system.ts:94
 msgid "Not typed · never printed"
 msgstr "Not typed · never printed"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:63
+msgid "Not typed yet"
+msgstr "Not typed yet"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-inbox-acts.ts:35
@@ -31815,6 +32054,11 @@ msgid "Numbers"
 msgstr "Numbers"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:57
+msgid "Numbers for PVsyst"
+msgstr "Numbers for PVsyst"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:104
 #: src/copy/studio-sun.ts:47
 msgid "NW"
@@ -31981,6 +32225,7 @@ msgstr "oldest first"
 #: src/copy/drawing-ga-words.ts:41
 #: src/copy/lead-timeline.ts:54
 #: src/copy/plan-selection.ts:139
+#: src/copy/pvsyst-words.ts:25
 #: src/copy/studio-steel-frames.ts:79
 msgid "On"
 msgstr "On"
@@ -32122,6 +32367,11 @@ msgstr "On the conduit, every {metres}"
 #: src/copy/drawing-sign-words.ts:31
 msgid "On the cover"
 msgstr "On the cover"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:59
+msgid "On the first page of PVsyst, open File, then Import components."
+msgstr "On the first page of PVsyst, open File, then Import components."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:23
@@ -32685,6 +32935,11 @@ msgid "Only under tall frames"
 msgstr "Only under tall frames"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:147
+msgid "Only what is drawn in the design throws a shadow here. A hill, a tree or a house that nobody drew is not in the 3D."
+msgstr "Only what is drawn in the design throws a shadow here. A hill, a tree or a house that nobody drew is not in the 3D."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:48
 msgid "Only where a sheet or a skylight is fragile"
 msgstr "Only where a sheet or a skylight is fragile"
@@ -32761,6 +33016,11 @@ msgid "Open existing"
 msgstr "Open existing"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:130
+msgid "Open File, then Import, then Import a 3D scene (3DS, DAE, PVC). Choose the DAE file."
+msgstr "Open File, then Import, then Import a 3D scene (3DS, DAE, PVC). Choose the DAE file."
+
+#. js-lingui-explicit-id
 #: src/copy/branding.ts:38
 #: src/copy/proposal-template.ts:27
 msgid "Open full size"
@@ -32780,6 +33040,11 @@ msgstr "open leads"
 #: src/copy/owner-dashboard.ts:60
 msgid "Open My Day"
 msgstr "Open My Day"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:129
+msgid "Open Near shadings, then Construction/Perspective."
+msgstr "Open Near shadings, then Construction/Perspective."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:26
@@ -32866,6 +33131,11 @@ msgstr "Open the inbox"
 #: src/copy/lead-import-rows.ts:50
 msgid "Open the Inbox"
 msgstr "Open the Inbox"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:89
+msgid "Open the list of the geographical sites, and press New."
+msgstr "Open the list of the geographical sites, and press New."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-track-rows.ts:40
@@ -33520,6 +33790,7 @@ msgstr "panel"
 #: src/copy/drawing-line-list-words.ts:53
 #: src/copy/drawing-section-words.ts:45
 #: src/copy/program-words.ts:19
+#: src/copy/pvsyst-words.ts:22
 msgid "Panel"
 msgstr "Panel"
 
@@ -33616,6 +33887,7 @@ msgstr "panels"
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
 #: src/copy/proposal-design-said.ts:21
+#: src/copy/pvsyst-words.ts:20
 #: src/copy/studio-steel-views.ts:47
 #: src/copy/studio-step-names.ts:8
 #: src/copy/studio-wiring-place.ts:171
@@ -35082,6 +35354,11 @@ msgid "Plan swaps"
 msgstr "Plan swaps"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:15
+msgid "Plane"
+msgstr "Plane"
+
+#. js-lingui-explicit-id
 #: src/copy/pricing.ts:66
 msgid "Plans"
 msgstr "Plans"
@@ -35229,7 +35506,7 @@ msgid "Points with no rib"
 msgstr "Points with no rib"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:42
+#: src/copy/studio-programs.ts:50
 msgid "Points, bars and sections. The engineer adds the loads"
 msgstr "Points, bars and sections. The engineer adds the loads"
 
@@ -35396,6 +35673,11 @@ msgstr "Prepared by {person} · {phone}"
 #: src/copy/assign-roles.ts:26
 msgid "Presets"
 msgstr "Presets"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:91
+msgid "Press Import to get the weather of the place, and save the site."
+msgstr "Press Import to get the weather of the place, and save the site."
 
 #. js-lingui-explicit-id
 #: src/copy/name-and-photo-editor.ts:18
@@ -36166,6 +36448,36 @@ msgstr "Put version {version} in force?"
 #: src/copy/pricing.ts:47
 msgid "PV and energy reports"
 msgstr "PV and energy reports"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:34
+msgid "PVsyst"
+msgstr "PVsyst"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:113
+msgid "PVsyst counts the azimuth from north: west is plus, and east is minus."
+msgstr "PVsyst counts the azimuth from north: west is plus, and east is minus."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:112
+msgid "PVsyst counts the azimuth from south: west is plus, and east is minus."
+msgstr "PVsyst counts the azimuth from south: west is plus, and east is minus."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:59
+msgid "PVsyst needs these numbers. The datasheets in this design do not have them. Take them from the paper of the maker."
+msgstr "PVsyst needs these numbers. The datasheets in this design do not have them. Take them from the paper of the maker."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:62
+msgid "PVsyst needs these numbers. Who edits the design can type them."
+msgstr "PVsyst needs these numbers. Who edits the design can type them."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:30
+msgid "PVsyst, step by step"
+msgstr "PVsyst, step by step"
 
 #. js-lingui-explicit-id
 #: src/copy/qr-code.ts:8
@@ -38314,7 +38626,7 @@ msgstr "Sanctioned load check skipped"
 #: src/copy/payments-screen.ts:141
 #: src/copy/project-sheets.ts:106
 #: src/copy/project-sheets.ts:124
-#: src/copy/studio-programs.ts:17
+#: src/copy/studio-programs.ts:20
 #: src/copy/studio-steel-frames.ts:84
 msgid "Save"
 msgstr "Save"
@@ -38325,7 +38637,7 @@ msgid "Save {amount}"
 msgstr "Save {amount}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:18
+#: src/copy/studio-programs.ts:21
 msgid "Save all"
 msgstr "Save all"
 
@@ -40105,7 +40417,7 @@ msgstr "Sign-off"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:27
-#: src/copy/studio-programs.ts:20
+#: src/copy/studio-programs.ts:23
 #: src/copy/studio-steel-frames.ts:35
 msgid "Signed"
 msgstr "Signed"
@@ -40393,7 +40705,7 @@ msgid "Sizes: Raylinea's own, not a code. Your engineer checks."
 msgstr "Sizes: Raylinea's own, not a code. Your engineer checks."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:31
+#: src/copy/studio-programs.ts:39
 msgid "SketchUp"
 msgstr "SketchUp"
 
@@ -41117,7 +41429,7 @@ msgid "Square washer {side} × {thick} under each nut"
 msgstr "Square washer {side} × {thick} under each nut"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:41
+#: src/copy/studio-programs.ts:49
 msgid "STAAD.Pro"
 msgstr "STAAD.Pro"
 
@@ -41370,7 +41682,7 @@ msgid "Stays inside the {kw} kW load"
 msgstr "Stays inside the {kw} kW load"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:43
+#: src/copy/studio-programs.ts:51
 msgid "STD"
 msgstr "STD"
 
@@ -41894,6 +42206,7 @@ msgstr "Stringer bars"
 #: src/copy/drawing-handover-words.ts:22
 #: src/copy/drawing-line-list-words.ts:14
 #: src/copy/drawing-string-words.ts:13
+#: src/copy/pvsyst-words.ts:24
 #: src/copy/studio-approval.ts:161
 #: src/copy/studio-wiring.ts:48
 msgid "Strings"
@@ -42465,6 +42778,7 @@ msgstr "Table to table"
 #. js-lingui-explicit-id
 #: src/copy/drawing-layout-words.ts:22
 #: src/copy/drawing-section-words.ts:32
+#: src/copy/pvsyst-words.ts:19
 msgid "Tables"
 msgstr "Tables"
 
@@ -43623,7 +43937,7 @@ msgstr "The 3 phases are not even"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:65
-#: src/copy/studio-programs.ts:10
+#: src/copy/studio-programs.ts:12
 msgid "The 3D design"
 msgstr "The 3D design"
 
@@ -43791,6 +44105,11 @@ msgstr "The battery"
 #: src/copy/drawing-client-words.ts:44
 msgid "The battery does not run the house."
 msgstr "The battery does not run the house."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:156
+msgid "The battery is not in the files. Add it in PVsyst."
+msgstr "The battery is not in the files. Add it in PVsyst."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-site.ts:16
@@ -44272,9 +44591,19 @@ msgid "The design has it again"
 msgstr "The design has it again"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:90
+#: src/copy/studio-bom-papers.ts:94
 msgid "The design has just changed"
 msgstr "The design has just changed"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:84
+msgid "The design has no pin on the map. Find the latitude and the longitude first."
+msgstr "The design has no pin on the map. Find the latitude and the longitude first."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:107
+msgid "The design has no strings yet. Do the Wiring step first, or choose an inverter in PVsyst."
+msgstr "The design has no strings yet. Do the Wiring step first, or choose an inverter in PVsyst."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-handover-words.ts:103
@@ -44303,7 +44632,7 @@ msgid "The design is not on the roof yet. Line it up once for this house."
 msgstr "The design is not on the roof yet. Line it up once for this house."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:92
+#: src/copy/studio-bom-papers.ts:96
 msgid "The design is not saved yet"
 msgstr "The design is not saved yet"
 
@@ -44343,7 +44672,7 @@ msgid "The designs did not load"
 msgstr "The designs did not load"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:93
+#: src/copy/studio-bom-papers.ts:97
 msgid "The DISCOM or the load is not saved"
 msgstr "The DISCOM or the load is not saved"
 
@@ -44664,7 +44993,7 @@ msgid "The ground can carry, kN/m²"
 msgstr "The ground can carry, kN/m²"
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:39
+#: src/copy/program-words.ts:40
 msgid "The group _FEET has the joints where the steel is held."
 msgstr "The group _FEET has the joints where the steel is held."
 
@@ -44777,6 +45106,11 @@ msgstr "The house has no solar power at night."
 #: src/copy/studio-wiring-battery.ts:73
 msgid "The house is dark at night"
 msgstr "The house is dark at night"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:38
+msgid "The house, the things round it, and the glass of each table"
+msgstr "The house, the things round it, and the glass of each table"
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:80
@@ -45304,6 +45638,11 @@ msgid "The only one in {state}. Picked for you."
 msgstr "The only one in {state}. Picked for you."
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:157
+msgid "The optimisers are not in the files. PVsyst has a list of its own."
+msgstr "The optimisers are not in the files. PVsyst has a list of its own."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-legs-words.ts:101
 msgid "The other lists are on the next sheets."
 msgstr "The other lists are on the next sheets."
@@ -45372,6 +45711,11 @@ msgstr "The panel allows {volts} at most"
 #: src/copy/studio-wiring-checks.ts:45
 msgid "The panel datasheet gives no short-circuit current"
 msgstr "The panel datasheet gives no short-circuit current"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:50
+msgid "The panel file does not say how many bypass diodes the panel has. Most panels have three. Type it in PVsyst."
+msgstr "The panel file does not say how many bypass diodes the panel has. Most panels have three. Type it in PVsyst."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels.ts:55
@@ -46256,7 +46600,7 @@ msgstr "The signed certificate"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-drawings.ts:66
-#: src/copy/studio-programs.ts:22
+#: src/copy/studio-programs.ts:25
 msgid "The signs could not be read."
 msgstr "The signs could not be read."
 
@@ -46299,6 +46643,11 @@ msgstr "The size of the beams comes from the engineer."
 #: src/copy/company-profile.ts:41
 msgid "The size you sell most often"
 msgstr "The size you sell most often"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:153
+msgid "The sizes and the lengths of the cables are in the cable schedule of the drawings. Type them in Detailed losses."
+msgstr "The sizes and the lengths of the cables are in the cable schedule of the drawings. Type them in Detailed losses."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-canvas.ts:107
@@ -46411,7 +46760,7 @@ msgid "the start time"
 msgstr "the start time"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:11
+#: src/copy/studio-programs.ts:13
 msgid "The steel"
 msgstr "The steel"
 
@@ -46459,6 +46808,11 @@ msgstr "The steel of this design has no bar to cut."
 #: src/copy/studio-steel-said-why.ts:14
 msgid "The steel stands on a start value until you set it."
 msgstr "The steel stands on a start value until you set it."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:150
+msgid "The steel under the panels, the walkways and the rails are not in the 3D."
+msgstr "The steel under the panels, the walkways and the rails are not in the 3D."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:109
@@ -47031,7 +47385,7 @@ msgid "There is a meter"
 msgstr "There is a meter"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:91
+#: src/copy/studio-bom-papers.ts:95
 msgid "There is a newer one now"
 msgstr "There is a newer one now"
 
@@ -47104,6 +47458,11 @@ msgstr "These are not coordinates. The latitude is from −90 to 90. The longitu
 #: src/copy/studio-paper-set.ts:30
 msgid "These are the papers that {operator} asks for, with a cover. We read it in: {source}, {year}."
 msgstr "These are the papers that {operator} asks for, with a cover. We read it in: {source}, {year}."
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:100
+msgid "These azimuths are for a place north of the equator: the design has no pin."
+msgstr "These azimuths are for a place north of the equator: the design has no pin."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:194
@@ -47538,7 +47897,7 @@ msgid "This field is required."
 msgstr "This field is required."
 
 #. js-lingui-explicit-id
-#: src/copy/program-words.ts:36
+#: src/copy/program-words.ts:37
 msgid "This file has no support, no load and no result. The engineer adds them."
 msgstr "This file has no support, no load and no result. The engineer adds them."
 
@@ -47880,7 +48239,7 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:100
+#: src/copy/studio-bom-papers.ts:104
 msgid "This needs the internet"
 msgstr "This needs the internet"
 
@@ -48548,6 +48907,7 @@ msgstr "Tiles on RCC"
 #: src/copy/drawing-ga-words.ts:38
 #: src/copy/drawing-layout-words.ts:39
 #: src/copy/drawing-section-words.ts:33
+#: src/copy/pvsyst-words.ts:16
 #: src/copy/studio-panels-row.ts:55
 #: src/copy/studio-steel-frames.ts:105
 msgid "Tilt"
@@ -49490,6 +49850,11 @@ msgid "Type the distance: {length}"
 msgstr "Type the distance: {length}"
 
 #. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:90
+msgid "Type the latitude and the longitude."
+msgstr "Type the latitude and the longitude."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-length.ts:13
 msgid "Type the length"
 msgstr "Type the length"
@@ -49708,6 +50073,11 @@ msgstr "Unlimited"
 #: src/copy/studio-picture.ts:42
 msgid "Unlock the plan"
 msgstr "Unlock the plan"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:60
+msgid "Unpack the ZIP file. Choose the folder that this page is in."
+msgstr "Unpack the ZIP file. Choose the folder that this page is in."
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:106
@@ -51316,6 +51686,7 @@ msgstr "We could not save the STD"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:85
+#: src/copy/studio-bom-papers.ts:89
 msgid "We could not save the ZIP"
 msgstr "We could not save the ZIP"
 
@@ -51940,6 +52311,7 @@ msgstr "What it does"
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:32
 #: src/copy/catalog-settings.ts:38
+#: src/copy/pvsyst-words.ts:14
 #: src/copy/studio-roof-kinds.ts:33
 #: src/copy/studio-sheet.ts:29
 msgid "What it is"
@@ -51964,6 +52336,11 @@ msgstr "What it will generate"
 #: src/copy/proposal-builder-frame.ts:32
 msgid "What it will save"
 msgstr "What it will save"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:159
+msgid "What lets most of the sun through is not in the 3D, because PVsyst would take it for a wall. It is all or a part of: {things}."
+msgstr "What lets most of the sun through is not in the 3D, because PVsyst would take it for a wall. It is all or a part of: {things}."
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:56
@@ -52095,6 +52472,11 @@ msgstr "What this gives them"
 #: src/copy/proposal-template.ts:84
 msgid "What this proposal covers"
 msgstr "What this proposal covers"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:162
+msgid "What throws no shadow in the design is not in the 3D: {things}."
+msgstr "What throws no shadow in the design is not in the 3D: {things}."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-legs.ts:18
@@ -52412,6 +52794,11 @@ msgstr "Where may a clamp hold this panel?"
 #: src/copy/studio-panels-card.ts:140
 msgid "Where people come up"
 msgstr "Where people come up"
+
+#. js-lingui-explicit-id
+#: src/copy/pvsyst-words.ts:135
+msgid "Where PVsyst asks for the materials of the PV faces, tick {materials}. It makes its tables of these faces."
+msgstr "Where PVsyst asks for the materials of the PV faces, tick {materials}. It makes its tables of these faces."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:70
@@ -52875,7 +53262,7 @@ msgid "With another size, the energy comes from the place and not from the desig
 msgstr "With another size, the energy comes from the place and not from the design."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-programs.ts:37
+#: src/copy/studio-programs.ts:45
 msgid "With colours, to look at"
 msgstr "With colours, to look at"
 
@@ -54856,6 +55243,11 @@ msgstr "Zinc"
 #: src/copy/drawing-steps-words.ts:128
 msgid "Zinc paint, paint marker"
 msgstr "Zinc paint, paint marker"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-programs.ts:36
+msgid "ZIP"
+msgstr "ZIP"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:23

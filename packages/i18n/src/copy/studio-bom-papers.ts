@@ -80,6 +80,10 @@ const DOING = {
     making: /*i18n*/ { id: 'Making the STD' },
     failed: /*i18n*/ { id: 'We could not save the STD' },
   },
+  pvsyst: {
+    making: /*i18n*/ { id: 'Making the ZIP' },
+    failed: /*i18n*/ { id: 'We could not save the ZIP' },
+  },
   all: {
     making: /*i18n*/ { id: 'Making the ZIP' },
     failed: /*i18n*/ { id: 'We could not save the ZIP' },

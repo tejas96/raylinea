@@ -271857,6 +271857,7 @@
             "schema": {
               "type": "string",
               "enum": [
+                "pvsyst",
                 "sketchup",
                 "viewer",
                 "staad",
@@ -272259,6 +272260,61 @@
                           "type": "string",
                           "enum": [
                             "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "DOMAIN_RULE_VIOLATION"
                           ]
                         },
                         "message": {
@@ -294982,6 +295038,41 @@
                               "type": "number",
                               "minimum": 0,
                               "maximum": 100000
+                            },
+                            "programNumbers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "model": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "fact": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "model",
+                                  "fact",
+                                  "value"
+                                ],
+                                "additionalProperties": true
+                              },
+                              "maxItems": 400
                             }
                           },
                           "required": [
@@ -329195,6 +329286,41 @@
                               "type": "number",
                               "minimum": 0,
                               "maximum": 100000
+                            },
+                            "programNumbers": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "brand": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "model": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 120
+                                  },
+                                  "fact": {
+                                    "type": "string",
+                                    "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+                                  },
+                                  "value": {
+                                    "type": "number",
+                                    "minimum": -10000,
+                                    "maximum": 10000
+                                  }
+                                },
+                                "required": [
+                                  "brand",
+                                  "model",
+                                  "fact",
+                                  "value"
+                                ],
+                                "additionalProperties": true
+                              },
+                              "maxItems": 400
                             }
                           },
                           "required": [
@@ -339614,6 +339740,41 @@
                             "type": "number",
                             "minimum": 0,
                             "maximum": 100000
+                          },
+                          "programNumbers": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "brand": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                },
+                                "model": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                },
+                                "fact": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][A-Za-z0-9]{0,39}$"
+                                },
+                                "value": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                }
+                              },
+                              "required": [
+                                "brand",
+                                "model",
+                                "fact",
+                                "value"
+                              ],
+                              "additionalProperties": true
+                            },
+                            "maxItems": 400
                           }
                         },
                         "required": [

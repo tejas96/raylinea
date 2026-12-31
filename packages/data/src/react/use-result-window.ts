@@ -3,10 +3,11 @@ import type { DesignSignKind, DrawingReader, StepInHand } from '@raylinea/domain
 import { useMemo, useState } from 'react';
 import type { SignPage } from './approval-view';
 import type { SheetsTab } from './drawings-view';
+import type { ProgramsShown } from './programs-view';
 
 /**
  * A tab of sheets with its list, one sheet of the set, the page that prints the papers of the design, or the page of
- * its files for other programs.
+ * its files for other programs, with the one behind it for the numbers that PVsyst wants.
  */
 export type SheetsWindowAt =
   | {
@@ -25,7 +26,7 @@ export type SheetsWindowAt =
       readonly tab: 'drawings';
       readonly sheet: null;
       readonly reader: null;
-      readonly programs: true;
+      readonly programs: ProgramsShown['page'];
     };
 
 /**

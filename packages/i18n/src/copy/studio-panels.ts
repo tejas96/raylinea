@@ -91,6 +91,28 @@ const NUMBER = {
   yearlyFallPct: /*i18n*/ { id: 'Fall each later year' },
 } as const satisfies Record<PanelNumber, unknown>;
 
+/** A number's unit on a datasheet; a length is drawn beside the panel, and a warranty has words. */
+const UNIT: Readonly<Partial<Record<PanelNumber, string>>> = {
+  watt: 'W',
+  lengthMm: 'mm',
+  widthMm: 'mm',
+  vocV: 'V',
+  vmpV: 'V',
+  iscA: 'A',
+  impA: 'A',
+  tempCoeffVocPct: '%',
+  tempCoeffPmaxPct: '%',
+  weightKg: 'kg',
+  firstYearFallPct: '%',
+  yearlyFallPct: '%',
+};
+
+/** A panel's number by its name, and its unit. */
+export const panelNumberWords = (t: Translator['t'], fact: PanelNumber) => ({
+  label: t(NUMBER[fact]),
+  unit: UNIT[fact] ?? null,
+});
+
 const PILL = {
   changePanel: /*i18n*/ { id: 'Change the panel: {panel}' },
   panels: /*i18n*/ { id: '{count, plural, one {# panel} other {# panels}}' },
@@ -152,6 +174,7 @@ export function studioPanelsWords(t: T, kindName: (kind: ObjectKind) => Translat
       short ? t(PICKER.fillShort) : t(PICKER.fillMissing, { count }),
     filledDone: t(PICKER.filledDone),
     number: (fact: PanelNumber) => t(NUMBER[fact]),
+    unit: (fact: PanelNumber) => UNIT[fact],
     price: t(PICKER.price),
     years: (count: number) => t(PICKER.years, { count }),
     more: t(PICKER.more),
