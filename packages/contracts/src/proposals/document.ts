@@ -20,7 +20,7 @@ import { basisLineSchema, proposalPageReadSchema, supplyPhaseSchema } from './vo
  * in a version's.
  */
 
-/** The site's region and district — shared with the studio's site, so its home is `common.ts`. */
+/** The site's region and district — shared with the lead's site, so its home is `common.ts`. */
 export { type AreaRefWire, areaRefSchema } from '../common';
 
 /** What the proposal reads of its lead and customer — the lead's own facts, never a copy. */

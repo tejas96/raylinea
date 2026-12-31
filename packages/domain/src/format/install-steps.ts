@@ -2,7 +2,7 @@ import type { PackLabel } from './languages';
 
 /**
  * Owner ruling 2026-11-10 — the standard installation steps a market's projects carry
- * until the design studio derives a work order per design (block 7). The ROW SET is the pack's,
+ * until a work order is made from the design. The ROW SET is the pack's,
  * the step keys are open-set strings checked against it, and the projects module seeds and ticks them.
  * Every step expects a photo.
  */

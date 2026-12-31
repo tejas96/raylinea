@@ -41,11 +41,6 @@ import { projectsContract } from './projects/projects';
 import { proposalsContract } from './proposals/proposals';
 import { savedPartsContract } from './proposals/saved-parts';
 import { searchContract } from './search';
-import { bomPaperContract } from './studio/bom-paper';
-import { bomRatesContract } from './studio/bom-rates';
-import { designSignContract } from './studio/design-sign';
-import { steelFramesContract } from './studio/steel-frames';
-import { placesContract, studioContract } from './studio/studio';
 import { tenantContract } from './tenant';
 import { tenantSettingsContract } from './tenant-settings';
 import { userContract } from './user';
@@ -124,7 +119,6 @@ export * from './ports/identity-provider';
 export * from './ports/message-delivery';
 export * from './ports/object-store';
 export * from './ports/push';
-export * from './ports/roof-data';
 export * from './ports/session';
 // The price book: versioned non-catalog rates.
 export * from './price-book';
@@ -141,7 +135,6 @@ export * from './proposals/acts';
 export * from './proposals/checklist';
 export * from './proposals/detail';
 export * from './proposals/document';
-export * from './proposals/entries';
 export * from './proposals/field-set';
 export * from './proposals/money';
 export * from './proposals/proposals';
@@ -150,26 +143,6 @@ export * from './proposals/vocabulary';
 // Global search: leads, customers, people and catalog items in one read.
 export * from './search';
 export * from './session';
-export * from './studio/bom-paper';
-export * from './studio/bom-rates';
-export * from './studio/design';
-export * from './studio/design-sign';
-export * from './studio/design-version';
-export * from './studio/document';
-export * from './studio/objects';
-export * from './studio/picture';
-export * from './studio/places';
-export * from './studio/site';
-export * from './studio/site-data';
-export * from './studio/site-map-bridge';
-export * from './studio/sky-ground';
-export * from './studio/steel-cost';
-export * from './studio/steel-frames';
-export * from './studio/studio';
-export * from './studio/sun-yield';
-export * from './studio/vocabulary';
-export * from './studio/weather';
-export * from './studio/web-view-bridge';
 // The tenant: signup, the tenant facts, the roster, the request-to-join steer.
 export * from './tenant';
 // Tenant settings: every setting's one home, and the resolved read.
@@ -262,27 +235,10 @@ const proposalRouters = c.router(
   ROOT_OPTIONS,
 );
 
-/**
- * The design studio: a lead's designs and their site, the search that finds a site's place,
- * the company's own steel frames, and what a BOM costs and says on paper.
- */
-const studioRouters = c.router(
-  {
-    bomPaper: bomPaperContract,
-    designSign: designSignContract,
-    bomRates: bomRatesContract,
-    places: placesContract,
-    steelFrames: steelFramesContract,
-    studio: studioContract,
-  },
-  ROOT_OPTIONS,
-);
-
 export type ApiContract = typeof platformRouters &
   typeof crmRouters &
   typeof deliveryRouters &
-  typeof proposalRouters &
-  typeof studioRouters;
+  typeof proposalRouters;
 
 /**
  * The root API contract. Feature modules mount their routers here — contract FIRST,
@@ -293,5 +249,4 @@ export const apiContract: ApiContract = {
   ...crmRouters,
   ...deliveryRouters,
   ...proposalRouters,
-  ...studioRouters,
 };

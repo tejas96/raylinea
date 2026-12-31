@@ -171,7 +171,7 @@ export const leadSiteSchema = z.object({
   area: z.object({ area: z.string(), district: z.string().nullable() }).nullable(),
   sanctionedLoadKw: z.number().positive().nullable(),
   supplyPhase: extensibleEnum(SUPPLY_PHASES).nullable(),
-  /** The site's own name, the roof's exact point and the network operator — the studio's Site details. */
+  /** The site's own name, the roof's exact point and the network operator. */
   name: z.string().nullable(),
   pin: geoPointSchema.nullable(),
   utilityOperator: z.string().nullable(),
@@ -212,7 +212,7 @@ export type LeadProposals = z.infer<typeof leadProposalsSchema>;
 /**
  * One lead, as Lead Detail shows it: the header facts, its customer with contacts, the
  * qualifying answers, the R9 standing, the call facts, where it came from, the booked visit, open
- * tasks and each section's count. Designs and proposals count 0 until their modules land.
+ * tasks and each section's count.
  */
 const leadDetailShape = {
   currencyCode: currencyCodeSchema,
@@ -230,6 +230,7 @@ const leadDetailShape = {
   visit: visitSchema.nullable(),
   openTasks: z.array(taskSchema),
   sections: z.object({
+    /** The 3D studio's designs. A web tab open from the release before refuses a lead without it. */
     designs: z.number().int().nonnegative(),
     proposals: z.number().int().nonnegative(),
     files: z.number().int().nonnegative(),

@@ -1,28 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type {
-  ProposalEntries,
-  ProposalEntry,
-  ProposalList,
-  ProposalRow,
-} from '@raylinea/contracts';
+import type { ProposalList, ProposalRow } from '@raylinea/contracts';
 import {
   can,
   draftProgress,
   listFilterOf,
   type MarketPack,
   minorUnits,
-  type ProposalEntryFilter,
   type ProposalListFilter,
   proposalStandingOf,
 } from '@raylinea/domain';
 import { minorUnitsToDecimal, proposalNumberOf } from '@raylinea/domain/server';
 import { type LeadReader, memberRefOf } from '../crm/crm.public';
 import { SettingsService } from '../settings/settings.public';
-import {
-  type ProposalEntriesRead,
-  type ProposalListRead,
-  ProposalsListRepository,
-} from './proposals.list.repository';
+import { type ProposalListRead, ProposalsListRepository } from './proposals.list.repository';
 import { latestFreshness } from './proposals.track-wire';
 
 type ListRow = ProposalListRead['rows'][number];
@@ -94,35 +84,6 @@ export class ProposalsListService {
       ...head,
     };
   }
-
-  /**
-   * The Proposals page: the list's rows with each design that has no proposal yet
-   * between them, in the order the union paged them; `all` counts both and `3d` the designs.
-   */
-  async entries(
-    reader: LeadReader,
-    query: { filter: ProposalEntryFilter; limit: number; page: number },
-  ): Promise<ProposalEntries> {
-    const pack = await this.settings.packOf(reader.tenantId);
-    const read = await this.rows.entries(reader, {
-      filter: query.filter,
-      limit: query.limit,
-      offset: (query.page - 1) * query.limit,
-    });
-    const head = headOf(read.byStatus, reader, pack.formats.minorUnitDigits);
-    const counts = {
-      '3d': read.designCount,
-      ...head.counts,
-      all: head.counts.all + read.designCount,
-    };
-    return {
-      currencyCode: pack.formats.currency,
-      rows: { items: entriesInOrder(read, pack), totalCount: counts[query.filter] },
-      counts,
-      waitingValue: head.waitingValue,
-      canStart: head.canStart,
-    };
-  }
 }
 
 /** Each chip's count, what the waiting proposals are worth, and whether *New proposal* is offered. */
@@ -150,35 +111,6 @@ function headOf(
       can(reader.roles, 'crm.add_edit_leads') &&
       can(reader.roles, 'proposals.create_edit_proposals'),
   };
-}
-
-/** The page's rows in the union's order; an id read whole by neither side was gone between the two reads. */
-function entriesInOrder(read: ProposalEntriesRead, pack: MarketPack): ProposalEntry[] {
-  const proposals = new Map(read.proposals.map((row) => [row.id, row]));
-  const designs = new Map(read.designs.map((row) => [row.id, row]));
-  return read.page.flatMap((entry): ProposalEntry[] => {
-    if (entry.kind === 'proposal') {
-      const row = proposals.get(entry.id);
-      return row === undefined ? [] : [{ kind: 'proposal', ...rowWire(row, pack) }];
-    }
-    const row = designs.get(entry.id);
-    if (row === undefined) return [];
-    return [
-      {
-        kind: 'design',
-        id: row.id,
-        leadId: row.leadId,
-        customerName: row.customerName,
-        customerPhone: row.customerPhone,
-        city: row.city,
-        ordinal: row.ordinal,
-        mount: row.mount,
-        status: row.status,
-        changedAt: row.updatedAt.toISOString(),
-        changedBy: memberRefOf(row.updatedBy, row.updaterName),
-      },
-    ];
-  });
 }
 
 function rowWire(row: ListRow, pack: MarketPack): ProposalRow {

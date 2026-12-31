@@ -1,8 +1,7 @@
 /**
  * Two values hold the same content however they were built — object keys in any order, `undefined`
  * keys dropped. A settings draft compares itself with what is saved through this, so moving a field and
- * moving it back reads as unchanged; the design studio compares two steels the same way, one of them
- * read back from storage with its keys in another order.
+ * moving it back reads as unchanged.
  */
 export function sameContent(a: unknown, b: unknown): boolean {
   return canonicalJson(a) === canonicalJson(b);

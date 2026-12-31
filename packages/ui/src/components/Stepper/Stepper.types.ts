@@ -29,10 +29,8 @@ export interface StepperStep {
  * Next-disabled rule is killed"*. It is the default because a component that gates by inheritance
  * makes a policy decision no row asked it to make.
  *
- * **It is not "every flow unless it says otherwise" — the design studio is ruled the other way, at
- * P0.** The studio keeps step gating and adds the clamp — an error-level
- * electrical issue blocks Next and makes the later steps unreachable. A studio surface passes
- * `reachability="entered"` plus per-step `reachable: false`, and says why in words.
+ * A flow whose later steps rest on an earlier one passes `reachability="entered"` plus per-step
+ * `reachable: false`, and says why in words.
  *
  * `entered` — **opt-in gating**: done, in-progress and errors are reachable, not-started is not.
  */

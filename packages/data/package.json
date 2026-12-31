@@ -2,7 +2,7 @@
   "name": "@raylinea/data",
   "version": "0.0.1",
   "private": true,
-  "description": "The frontend SDK — the ONLY data path for the studio",
+  "description": "The frontend SDK — the ONLY data path for the frontends",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -13,10 +13,6 @@
     "./react": {
       "types": "./dist/react/index.d.ts",
       "default": "./dist/react/index.js"
-    },
-    "./react/studio": {
-      "types": "./dist/react/studio.d.ts",
-      "default": "./dist/react/studio.js"
     }
   },
   "scripts": {

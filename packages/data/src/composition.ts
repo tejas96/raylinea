@@ -9,19 +9,10 @@ import { createFileRepository, type FileRepository } from './file/repository';
 import { createInvitationRepository, type InvitationRepository } from './invitation/repository';
 import { createMarketRepository, type MarketRepository } from './market/repository';
 import { createOnboardingRepository, type OnboardingRepository } from './onboarding/repository';
-import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
-import { type BomRepository, createBomRepository } from './studio/bom-repository';
-import {
-  createDesignSignRepository,
-  type DesignSignRepository,
-} from './studio/design-sign-repository';
-import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
-import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
 import type { TokenStorage } from './transport/storage';
 import {
   type BlockedSignals,
-  type BorrowedToken,
   createTransport,
   type ReaderLanguage,
   type SessionSignals,
@@ -40,16 +31,6 @@ export interface Repositories {
   onboarding: OnboardingRepository;
   tenant: TenantRepository;
   user: UserRepository;
-
-  /** The design studio: a lead's designs, and the search that finds a site's place. */
-  studio: StudioRepository;
-  /** What a design's BOM costs to buy, and the company's own items. */
-  bom: BomRepository;
-  /** A design's BOM on paper, and the paper's files. */
-  bomPaper: BomPaperRepository;
-  /** The two signs of a design, and who is asked for them. */
-  designSign: DesignSignRepository;
-  places: PlacesRepository;
 }
 
 type RepositoryRegistryConfig = { baseUrl: string } & (
@@ -61,13 +42,6 @@ type RepositoryRegistryConfig = { baseUrl: string } & (
       appVersion: string;
       session: SessionSignals;
       upgrade: UpgradeSignals;
-      blocked: BlockedSignals;
-    }
-  | {
-      mode: 'borrowed';
-      token: BorrowedToken;
-      session: SessionSignals;
-      language: ReaderLanguage;
       blocked: BlockedSignals;
     }
 );
@@ -90,22 +64,13 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
           upgrade: config.upgrade,
           blocked: config.blocked,
         })
-      : config.mode === 'borrowed'
-        ? createTransport({
-            mode: 'borrowed',
-            token: config.token,
-            baseUrl: config.baseUrl,
-            session: config.session,
-            language: config.language,
-            blocked: config.blocked,
-          })
-        : createTransport({
-            mode: 'browser',
-            baseUrl: config.baseUrl,
-            session: config.session,
-            language: config.language,
-            blocked: config.blocked,
-          });
+      : createTransport({
+          mode: 'browser',
+          baseUrl: config.baseUrl,
+          session: config.session,
+          language: config.language,
+          blocked: config.blocked,
+        });
   const api = createApiClient(config.baseUrl, transport);
   return {
     auth: createAuthRepository(api),
@@ -117,11 +82,5 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     onboarding: createOnboardingRepository(api),
     tenant: createTenantRepository(api),
     user: createUserRepository(api),
-
-    studio: createStudioRepository(api),
-    bom: createBomRepository(api),
-    bomPaper: createBomPaperRepository(api),
-    designSign: createDesignSignRepository(api),
-    places: createPlacesRepository(api),
   };
 }

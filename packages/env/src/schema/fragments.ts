@@ -80,16 +80,13 @@ export const portSchema = z.coerce.number().int().min(1).max(65535).default(8080
 
 /**
  * The port apps/api binds when nothing says otherwise. A FRAGMENT rather than a literal in each
- * schema: the api's own default, the web's dev origin and the phone's two platform fallbacks are
- * one fact, and four copies are four places a moved port is half-moved. `CLAUDE.md` §5 fixes the
- * number itself — ports are dedicated and never reassigned.
+ * schema: the api's own default and the web's dev origin are one fact, and two copies are two places
+ * a moved port is half-moved. `CLAUDE.md` §5 fixes the number itself — ports are dedicated and never
+ * reassigned.
  */
 export const API_PORT_DEFAULT = 8084;
 
-/**
- * The port apps/studio serves on when nothing says otherwise: the api's default web origin and the
- * phone's two platform fallbacks for the pages it shows in a web view are one fact.
- */
+/** The port the web app serves on when nothing says otherwise: the api's default web origin reads it. */
 export const WEB_PORT_DEFAULT = 3002;
 
 /** Node's conventional lifecycle switch. */

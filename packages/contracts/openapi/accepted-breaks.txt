@@ -15,3 +15,42 @@ GET /catalog/release-preview added `subschema #1, subschema #2, subschema #3, su
 GET /catalog/release-preview added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/before/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
 GET /catalog/releases/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/after/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
 GET /catalog/releases/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/before/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
+GET /bom/items api path removed without deprecation
+PUT /bom/items api path removed without deprecation
+GET /designs/{id} api path removed without deprecation
+POST /designs/{id}/bom/cost api path removed without deprecation
+POST /designs/{id}/bom/papers api path removed without deprecation
+GET /designs/{id}/bom/papers/{paperId}/excel api path removed without deprecation
+GET /designs/{id}/bom/papers/{paperId}/pdf api path removed without deprecation
+PUT /designs/{id}/bom/rate api path removed without deprecation
+POST /designs/{id}/cad-plans api path removed without deprecation
+GET /designs/{id}/document api path removed without deprecation
+PUT /designs/{id}/document api path removed without deprecation
+DELETE /designs/{id}/edit-turn api path removed without deprecation
+PUT /designs/{id}/edit-turn api path removed without deprecation
+POST /designs/{id}/pictures api path removed without deprecation
+GET /designs/{id}/pictures/{pictureId} api path removed without deprecation
+PUT /designs/{id}/recommended api path removed without deprecation
+POST /designs/{id}/sign-asks api path removed without deprecation
+GET /designs/{id}/signs api path removed without deprecation
+POST /designs/{id}/signs api path removed without deprecation
+PUT /designs/{id}/site api path removed without deprecation
+GET /designs/{id}/site-data api path removed without deprecation
+GET /designs/{id}/sky-ground api path removed without deprecation
+GET /designs/{id}/sky-picture api path removed without deprecation
+GET /designs/{id}/steel-cost api path removed without deprecation
+GET /designs/{id}/sun-yield api path removed without deprecation
+GET /designs/{id}/versions/{number}/drawing api path removed without deprecation
+GET /designs/{id}/weather api path removed without deprecation
+POST /files removed the enum value `design` of the request property `subjectKind`
+GET /leads/{id}/designs api path removed without deprecation
+POST /leads/{id}/designs api path removed without deprecation
+GET /paper-print/{paperId} api path removed without deprecation
+GET /places/at api path removed without deprecation
+GET /places/details api path removed without deprecation
+GET /places/suggestions api path removed without deprecation
+GET /proposal-entries api path removed without deprecation
+GET /studio/steel-frames api path removed without deprecation
+POST /studio/steel-frames api path removed without deprecation
+DELETE /studio/steel-frames/{id} api path removed without deprecation
+PATCH /studio/steel-frames/{id} api path removed without deprecation

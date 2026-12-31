@@ -50,6 +50,9 @@ export const UI_LANGUAGES = Object.keys(LANGUAGES) as unknown as readonly [
  */
 export const UI_SOURCE_LOCALE = 'en' satisfies UiLanguage;
 
+/** The one language our own papers and the files we make are written in, whoever reads them. */
+export const PAPER_LANGUAGE: UiLanguage = 'en';
+
 /**
  * A language as a response carries it, read by a build that may be older than the server: a
  * phone in the field meets the language a later release added. It reads the source language —

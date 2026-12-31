@@ -2,15 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "studio",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/studio-app dev"
-      ],
-      "port": 3002
-    },
-    {
       "name": "site",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
@@ -18,15 +9,6 @@
         "lsof -ti tcp:3003 -sTCP:LISTEN >/dev/null && { echo 'Port 3003 is busy. If Raylinea site is running, reuse http://localhost:3003'; exit 1; }; exec pnpm --filter @raylinea/site dev"
       ],
       "port": 3003
-    },
-    {
-      "name": "studio-built",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": [
-        "-c",
-        "lsof -ti tcp:3002 -sTCP:LISTEN >/dev/null && { echo 'port 3002 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm --filter @raylinea/studio-app build && exec pnpm --filter @raylinea/studio-app start"
-      ],
-      "port": 3002
     },
     {
       "name": "api",

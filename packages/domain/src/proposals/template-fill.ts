@@ -7,9 +7,7 @@ import type { SubsidyPack } from '../subsidy/pack';
 import { isIncentiveOffered } from '../subsidy/path';
 import type { SystemSupplyRates } from '../tax/pack';
 import type { DealSegment } from '../tenancy/segment';
-import { systemMonthlyKwh, yearlyKwh } from './energy';
 import type {
-  MonthlyFigures,
   PaymentFields,
   PerformanceFields,
   ProposalFieldSet,
@@ -39,15 +37,6 @@ const NEW_PERFORMANCE: PerformanceFields = {
   editedMonthlyKwh: null,
   editedAtCapacityKw: null,
 };
-
-/**
- * What 1 kWp makes in a year once a new proposal took its losses, from what the source
- * answered at zero loss — its months, or the year as one figure. The studio's kWh rests on it, so a
- * design and a new proposal for its lead start from the same year.
- */
-export function newDraftYearlyKwhPerKwp(perKwp: MonthlyFigures): number {
-  return yearlyKwh(systemMonthlyKwh({ ...NEW_PERFORMANCE, yieldPerKwp: perKwp }, 1) ?? []);
-}
 
 export interface TemplateFillInput {
   /** The settings in force: the company's templates, or the platform's defaults behind them. */

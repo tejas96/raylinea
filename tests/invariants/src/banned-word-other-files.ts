@@ -17,15 +17,7 @@ import { newlinesOf, walkFiles } from './repo-files';
  */
 const BANNED_WORD = /quot(e|ation|ing)|कोटेश|क्वोट|क्वॉट/i;
 const SKIPPED_FOLDERS: ReadonlySet<string> = new Set(['node_modules', 'dist', '.next']);
-const WORD_DIRS = [
-  'apps/api/src',
-  'apps/worker/src',
-  'apps/studio/app',
-  'apps/studio/features',
-  'apps/studio/lib',
-  'packages/db/migrations',
-];
-const WORD_FILES = ['apps/studio/next.config.ts'];
+const WORD_DIRS = ['apps/api/src', 'apps/worker/src', 'packages/db/migrations'];
 
 const blankComments: Record<string, (text: string) => string> = {
   '.po': (text) => text.replace(/^#[^\n]*/gm, ''),
@@ -49,7 +41,7 @@ function packageSources(repo: string): string[] {
 }
 
 function scanBannedWord(repo: string): { findings: string[]; files: number } {
-  const places = [...WORD_DIRS, ...packageSources(repo), ...WORD_FILES];
+  const places = [...WORD_DIRS, ...packageSources(repo)];
   const missing = places.filter((place) => !existsSync(join(repo, place)));
   const files = [...new Set(places.flatMap((place) => walkFiles(repo, place, SKIPPED_FOLDERS)))]
     .filter((file) => Object.hasOwn(blankComments, extname(file)))

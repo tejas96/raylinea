@@ -33,10 +33,6 @@ export const TASK_QUEUES = [
   'raylinea-projects',
   /** The owner's reports — the monthly summary. */
   'raylinea-reporting',
-  /** The studio's work off the request: a design's CAD plan read into lines. */
-  'raylinea-studio',
-  /** The CAD reader: only the worker polls it, one plan at a time (`designPlanReadWorkflow`). */
-  'raylinea-cad',
 ] as const;
 export type TaskQueue = (typeof TASK_QUEUES)[number];
 

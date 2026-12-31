@@ -58,9 +58,9 @@ export const SUBJECT_KINDS = [
   'customer_link',
   /** A company's saved cable, electrical or structure part. */
   'saved_part',
-  /** One design of the studio — what its own picture's files are stored against. */
+  /** One design of the 3D studio, a separate app: its rows and files are still stored under these kinds. */
   'design',
-  /** One picture of a design's own — what the lines our server reads from a CAD plan are kept against. */
+  /** One picture of a design's own. */
   'design_picture',
   /** What a company saved of a thing it buys. */
   'bom_rate',

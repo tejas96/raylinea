@@ -23,8 +23,7 @@ export type PlanChangeStatus = (typeof PLAN_CHANGE_STATUSES)[number];
 
 /**
  * What a downgrade's preview counts against the lower plan. It grows with the module
- * that lands each table (Law 9): designs over the kW ceiling with the studio, proposals this cycle
- * with proposals, active projects with projects. Values append in the order the enum grew.
+ * that lands each table (Law 9). Values append in the order the enum grew.
  */
 export const PLAN_CHANGE_BLOCKS = ['storage', 'active_projects'] as const;
 export type PlanChangeBlock = (typeof PLAN_CHANGE_BLOCKS)[number];

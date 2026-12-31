@@ -1,6 +1,6 @@
-import { COAST_LEVELS } from '@raylinea/domain';
 import { sql } from 'drizzle-orm';
 import { check, integer, jsonb, pgTable, primaryKey, text } from 'drizzle-orm/pg-core';
+import { COAST_LEVELS } from './studio-words';
 
 /**
  * OpenStreetMap's coastline, cut into cells at its two levels (`COAST_LEVELS`): how far the sea is from a pin is read

@@ -53,7 +53,7 @@ const defaultMarginPctSchema = percentSchema.refine((pct) => {
 
 /**
  * One rate: the tenant's name for it — one value, as written — how it applies, and its
- * amount. The basis is a set that grows (`per_kg_steel` came with the studio's steel), so a read
+ * amount. The basis is a set that grows (`per_kg_steel` came with a design's steel), so a read
  * carries it open: a build from this release on leaves a basis a later release added out of every
  * list (`priceBookRatesSplit`) and sends it back as read. A build from before #528 reads the closed
  * four and refuses a version holding a steel rate. What keeps it out: the release ships a phone build

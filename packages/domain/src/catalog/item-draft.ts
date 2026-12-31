@@ -180,7 +180,7 @@ function certificationsOf(
 /**
  * The draft judged as the route will judge it: the spec through `catalogSpecSchema`, a switched-on
  * list scheme with its reference, the price only for a person who may write one (`priced`). A panel's
- * sides also stay inside what a design takes: the schema reads stored rows, so it holds no such end.
+ * sides also stay inside what a real panel has: the schema reads stored rows, so it holds no such end.
  */
 export function judgeItemDraft(
   draft: ItemDraft,

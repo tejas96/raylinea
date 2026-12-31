@@ -1,4 +1,3 @@
-import { DESIGN_SIGN_KINDS, SIGN_OFF_DECISIONS } from '@raylinea/domain';
 import { sql } from 'drizzle-orm';
 import { check, index, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
@@ -6,9 +5,9 @@ import { design } from './design';
 import { designVersion } from './design-version';
 import { file } from './file';
 import { userAccount } from './identity';
+import { DESIGN_SIGN_KINDS, SIGN_OFF_DECISIONS } from './studio-words';
 import { tenant } from './tenant';
 
-/** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
 export const designSignKind = pgEnum('design_sign_kind', DESIGN_SIGN_KINDS);
 export const designSignDecision = pgEnum('design_sign_decision', SIGN_OFF_DECISIONS);
 

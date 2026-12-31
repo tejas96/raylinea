@@ -36,8 +36,6 @@ export function projectionOf(
       displayName: account.name ?? '',
       interfaceLanguage: account.interfaceLanguage,
       unitPreference: account.unitPreference,
-      studioHelpersOff: [...account.studioHelpersOff],
-      numberEntry: account.numberEntry,
     },
     membership: claimsOf(account.id, row.id, membership).membership,
     expiry: {

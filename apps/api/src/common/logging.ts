@@ -45,8 +45,8 @@ const REDACTED_PATHS = [
   'req.query.phone',
   // What a person typed into a search — a name, a number's digits — is theirs, not the log's.
   'req.query.q',
-  // The place search of Site details: an address as it is typed, the point of a home, and the
-  // picked place's id, which names that address as surely as its words do.
+  // An address or a point in a query: the point of a home and a place's id name it as surely as its
+  // words do.
   'req.query.query',
   'req.query.latitude',
   'req.query.longitude',

@@ -61,11 +61,6 @@ function offsetMs(instant: number, timeZone: string): number {
   return asUtc - Math.floor(instant / 60_000) * 60_000;
 }
 
-/** How far that zone's clock stands from UTC at this instant, in minutes (summer time included). */
-export function localOffsetMinutes(instant: number, timeZone: string): number {
-  return offsetMs(instant, timeZone) / 60_000;
-}
-
 /**
  * The instant at which that zone's clock next reads `minutesPastMidnight`, at or after `from`.
  *

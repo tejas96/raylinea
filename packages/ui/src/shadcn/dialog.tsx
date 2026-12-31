@@ -1,9 +1,8 @@
 import { AlertDialog as AlertDialogPrimitive } from '@animate-ui/react/primitives/base-ui/alert-dialog';
 import { Dialog as DialogPrimitive } from '@animate-ui/react/primitives/base-ui/dialog';
-import type { TranslatedText } from '@raylinea/contracts';
 import type { ComponentProps } from 'react';
 import { cn, type Styled } from './cn';
-import { OVERLAY, OVERLAY_FOCUS, OVERLAY_PLACE, OVERLAY_TITLE, SCRIM } from './overlay';
+import { OVERLAY, OVERLAY_PLACE, OVERLAY_TITLE, SCRIM } from './overlay';
 
 /** Base UI's dialog, moved by Animate UI. It holds the focus, the page's scroll and Escape. */
 export const Dialog = DialogPrimitive.Root;
@@ -28,30 +27,6 @@ export function DialogContent({ className, ...props }: Styled<DialogPrimitive.Po
           />
         </div>
       </DialogPrimitive.Viewport>
-    </DialogPrimitive.Portal>
-  );
-}
-
-interface DialogScreenProps extends Styled<DialogPrimitive.Popup.Props> {
-  /** Its name: it draws no `DialogTitle`. */
-  'aria-label': TranslatedText;
-}
-
-/** A dialog that is the whole window: it comes up from the window's foot. */
-export function DialogScreen({ className, ...props }: DialogScreenProps) {
-  return (
-    <DialogPrimitive.Portal>
-      <DialogPrimitive.Popup
-        data-slot="dialog-screen"
-        data-side="bottom"
-        className={cn(
-          OVERLAY_PLACE,
-          OVERLAY_FOCUS,
-          'hg-float bg-track data-ending-style:pointer-events-none',
-          className,
-        )}
-        {...props}
-      />
     </DialogPrimitive.Portal>
   );
 }

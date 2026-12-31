@@ -23,8 +23,8 @@ This file holds only what you cannot know from the code. How to do the work well
   Check these first.
 - **Global.** No field, word, rule or format assumes India: country, currency, tax, address, phone,
   units and subsidy come from the company's market (§9).
-- **The 3D studio is connected, not changed.** What the app needs of it is a `StudioHost` field
-  (`packages/studio/CLAUDE.md`).
+- **The 3D studio is its own app, in its own repository.** None of it is built here. Its tables stay in
+  `packages/db` until the owner says to drop them.
 - **The feature list** is `.ops/redesign.md`. What is not on it goes under *Waiting for the owner*
   there and is not built.
 
@@ -52,8 +52,8 @@ Code comments name these ids and this file's section numbers; never renumber one
   work that does not need it. Never guess past it and never fake it.
 - Until PR #576 is merged, `chore/frontend-cleanup` is the master branch: branch from it and open PRs
   into it, never `main`. #576 is merged when the whole new app is done.
-- `main` is the live product. After each studio PR there, merge `origin/main` here and push that merge
-  commit itself: a squashed PR would bring the same conflicts back.
+- `main` is the live product. When a change there touches what is still here, merge `origin/main` and push
+  that merge commit itself: a squashed PR would bring the same conflicts back. The studio stays out.
 - **Proof is the running app**, never a mock. No tests are written or run; the old ones stay
   untouched.
 - Before a PR: `/pr-review-toolkit:review-pr code errors types comments`, `pnpm check` and the static
@@ -76,7 +76,7 @@ Code comments name these ids and this file's section numbers; never renumber one
 - `pnpm infra:up` / `infra:down` · `pnpm check` (fast) · `pnpm check:all` (CI's full gate) ·
   `pnpm lint:fix` · `pnpm db:migration:new`, then `pnpm db:migrate` (never a hand-made migration).
 - Static invariants, in seconds and with no database: `pnpm --filter @raylinea/invariants exec tsx src/run.ts`.
-- Ports are fixed: studio 3002 · site 3003 · api 8084 · Postgres 5544 · object store 9000 · Temporal
+- Ports are fixed: web 3002 · site 3003 · api 8084 · Postgres 5544 · object store 9000 · Temporal
   7233. Reuse a healthy one; free a foreign one only with the `clean-dev-ports` launch configuration.
 - QA and the database invariants run on `raylinea_test`, never the owner's `raylinea_dev`, one session
   at a time (`tests/qa-seed/CLAUDE.md`). Put **the test-database prefix** in front of the command:

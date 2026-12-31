@@ -18,15 +18,13 @@ export type StorageProvider = (typeof STORAGE_PROVIDERS)[number];
 export const FILE_CONTENT_TYPES = [
   'image/png',
   'image/jpeg',
-  /** A piece of a picture with see-through edges, a drone map's. */
+  /** This one, the JSON and the two CAD types below are on rows the 3D studio stored: no upload rule takes them. */
   'image/webp',
   'text/csv',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   /** A document the platform renders — an invoice's PDF; no upload rule takes it. */
   'application/pdf',
-  /** A plan's lines, read from a DWG, DXF or PDF: text the studio draws. */
   'application/json',
-  /** A CAD plan read on the server alone (`CAD_PLAN_CONTENT_TYPES`): a DWG, or a DXF saved in binary. */
   'image/vnd.dwg',
   'image/vnd.dxf',
 ] as const;

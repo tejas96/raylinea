@@ -139,9 +139,9 @@ export type {
 } from './lead-qualify';
 export { QUALIFY_CHOICES, QUALIFY_QUESTIONS, qualifyCardOf, qualifyEditOf } from './lead-qualify';
 export type { LeadReach, LeadScope } from './lead-scope';
-export { designScopeOf, LEAD_REACHES, leadScopeOf } from './lead-scope';
+export { LEAD_REACHES, leadScopeOf } from './lead-scope';
 export type { LeadSiteFacts, LeadSiteView } from './lead-site-view';
-export { leadSiteViewOf } from './lead-site-view';
+export { leadSiteViewOf, SITE_LOAD_MAX_KW, SITE_NAME_MAX } from './lead-site-view';
 export type {
   LeadListSortKey,
   LeadRowNext,
@@ -253,4 +253,5 @@ export {
   quickAddDraftFor,
   quickAddDuplicateOf,
 } from './quick-add-view';
+export { pinRecordText } from './site-pin';
 export * from './vocabulary';

@@ -32,8 +32,8 @@ Source: Firebase Auth docs, the Firebase pricing page and the Identity Platform 
 - **Do not upgrade to "Firebase Authentication with Identity Platform".** After that upgrade,
   email and Google stop being unlimited. Spark gets 3,000 daily active users. Blaze gets 50,000
   monthly active users free, then $0.0055 per user.
-- **The project will be on Blaze anyway.** Google Maps (place search, sky picture, map tiles,
-  Solar heights, road view) needs a billing account, and linking billing moves Firebase to Blaze.
+- **The project will be on Blaze anyway.** The 3D studio's Google Maps (place search, sky picture,
+  map tiles, Solar heights, road view) needs a billing account, and linking billing moves Firebase to Blaze.
   Email and Google sign-in stay free there. Set a budget alert.
 - **Firebase sends the account emails** (verify, reset). With invites as copied links, the
   platform needs **no email or SMS provider of its own** for now.
@@ -71,7 +71,7 @@ The phone number is the account's main key today. These must change before OTP c
   `login-reducer.ts`, the invite landing's code step (`invite-landing.ts`, `invite-join.ts`),
   `packages/data/src/auth/repository.ts`, the session store, `packages/contracts/src/auth.ts`
   and the OpenAPI file.
-- The web has a sign-in page with the phone code and Google (`apps/studio/app/(door)/login/page.tsx`),
+- The live web (`main`) has a sign-in page with the phone code and Google,
   and the phone app has the same door. Both lose their code step.
 
 Customer and lead phone numbers (CRM, proposals, customer link, payments) are separate. They stay.
@@ -170,8 +170,8 @@ With a copied link, **the link itself is the invite**. Anyone who holds it can j
 | `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | web | Same value as `FIREBASE_PROJECT_ID` |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | web | From the Firebase web app config |
 
-The web values go in `apps/studio/.env.local`, because Next reads env files from `apps/studio` only.
-Each new key also needs its schema: `packages/env/src/schema/api.ts` and `apps/studio/lib/env.ts`.
+The web values go in the web app's own `.env.local`, because Next reads env files from its app's folder only.
+Each new key also needs its schema: `packages/env/src/schema/api.ts` and the web app's `lib/env.ts`.
 
 **Remove from `.env.example`** (and from the env schemas and CI):
 

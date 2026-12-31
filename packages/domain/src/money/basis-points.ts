@@ -32,8 +32,8 @@ const WHOLE_SHARE: Share = { parts: 1, ofParts: 1 };
 
 /**
  * `amount × rate × share`, rounded ONCE to the minor unit, half away from zero. This is the only
- * place money rounds: a second rounding, anywhere, is how a BOM and its proposal come to differ
- * by a paisa.
+ * place money rounds: a second rounding, anywhere, is how a proposal and its invoice come to
+ * differ by a paisa.
  *
  * BigInt, not float: `amount × rate` passes 2^53 well inside numeric(14,3)'s range, and a float
  * would then carry the wrong paisa without a word.
@@ -81,9 +81,6 @@ export function shareOfBasisPoints(rate: number): number {
 export function shareTextOf(rate: number): string {
   return String(shareOfBasisPoints(rate));
 }
-
-/** The most decimals of a percent a person types or reads: a basis point. */
-export const PERCENT_DECIMALS = 2;
 
 /**
  * A percent as a person typed it — `5`, `5.5` — as the wire's two-decimal text (`"5.00"`). Text

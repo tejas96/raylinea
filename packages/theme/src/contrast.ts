@@ -1,5 +1,4 @@
 import type { ColorToken, ThemePalette } from './tokens/colors';
-import { STRING_COLOURS } from './tokens/scene';
 
 /**
  * The WCAG 2.x contrast pairs the interface draws, each with the floor its role must keep. Floors
@@ -162,44 +161,6 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 4.5,
   },
   { fg: 'text-inverse', bg: 'danger-text', role: 'a destructive button label', floor: 4.5 },
-  { fg: 'scene-mark', bg: 'scene-shade', role: "a tag's words on the studio picture", floor: 7 },
-  {
-    fg: 'scene-mark',
-    bg: 'scene-sun-glass',
-    role: "the sun bar's words on its dark glass",
-    floor: 7,
-  },
-  { fg: 'scene-sun-ink', bg: 'scene-sun-gold', role: "the picked day chip's words", floor: 7 },
-  ...STRING_COLOURS.map((bg) => ({
-    fg: 'scene-string-ink' as const,
-    bg,
-    role: "a string's number on its colour",
-    floor: 4.5,
-  })),
-  {
-    fg: 'scene-sun-ink',
-    bg: 'scene-sun-noon',
-    role: "an hour mark's words on its pill",
-    floor: 4.5,
-  },
-  ...(['success', 'scene-line'] as const).map((fg) => ({
-    fg,
-    bg: 'scene-shade' as const,
-    role: `a length label's ${fg} outline on the studio picture (non-text)`,
-    floor: 3,
-  })),
-  {
-    fg: 'scene-mark',
-    bg: 'scene-bad',
-    role: "a refusal tag's words, and the × that removes a corner",
-    floor: 4.5,
-  },
-  {
-    fg: 'scene-line',
-    bg: 'scene-mark',
-    role: "a roof's line and a corner's ring (non-text)",
-    floor: 3,
-  },
   { fg: 'text-inverse', bg: 'text-primary', role: 'words on the ink fill', floor: 4.5 },
   { fg: 'line-strong', bg: 'surface', role: "a field's resting outline (non-text)", floor: 1.4 },
   { fg: 'on-panel', bg: 'panel', role: 'hero figures and words on the solar glass', floor: 7 },

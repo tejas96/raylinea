@@ -1,4 +1,3 @@
-import { BINARY_DXF_SIGNATURE } from '../studio/dxf-pairs';
 import type { FileContentType } from './vocabulary';
 
 /**
@@ -24,7 +23,8 @@ const SIGNATURES: Readonly<
   'application/pdf': [0x25, 0x50, 0x44, 0x46, 0x2d],
   /** `AC10` and the release's two digits: `AC1015` is AutoCAD 2000, `AC1032` is 2018. */
   'image/vnd.dwg': ascii('AC10'),
-  'image/vnd.dxf': BINARY_DXF_SIGNATURE,
+  /** A DXF saved in binary, whatever its release. */
+  'image/vnd.dxf': [...ascii('AutoCAD Binary DXF\r\n'), 0x1a, 0x00],
 };
 
 /** How many leading bytes to read from the store: enough to see a CSV is text. */

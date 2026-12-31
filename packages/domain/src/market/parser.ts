@@ -10,6 +10,7 @@ import { TAX_PACK_SCHEMA } from '../tax/pack-schema';
 import { marketCode } from './code';
 import type { PackEnvelope } from './envelope';
 import type { MarketPack } from './pack';
+import { isRecord } from './stored-values';
 import { packVersion } from './version';
 
 /** The keys a row stores today: `MarketPack`'s own, in `PACK_KEYS` order (`dataRights` waits). */
@@ -129,8 +130,4 @@ function droppedKeys(stored: unknown, kept: unknown, path: readonly string[]): P
 function issueAt(path: readonly string[], found: string): PackIssue {
   const [key = '', ...inside] = path;
   return { key, path: inside.join('.'), found };
-}
-
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

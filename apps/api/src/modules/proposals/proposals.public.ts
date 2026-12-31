@@ -4,7 +4,6 @@
  * function on the CALLER's transaction, naming its tenant, so a customer's answer, the task it
  * raises and the proposal's status commit together.
  */
-export { ProposalsEnergyService } from './proposals.energy.service';
 export { companyOwner } from './proposals.facts.repository';
 export {
   type AnsweredLead,
@@ -30,6 +29,5 @@ export {
   type WonBasisOfLead,
   wonBasisOfLead,
 } from './proposals.pipeline.repository';
-export type { KeptPlane } from './proposals.plane-yield.reference.repository';
 export { ProposalsPrintService } from './proposals.print.service';
 export { ProposalsVersionsService } from './proposals.versions.service';

@@ -10,7 +10,7 @@
 export type { MarketCode } from './code';
 export { IN_MARKET } from './code';
 export type { PackEnvelope } from './envelope';
-export { envelopeOf, nextEnvelope } from './envelope';
+export { envelopeOf } from './envelope';
 export type { PackKey, TenantReadableKey } from './keys';
 export { PACK_KEYS, TENANT_READABLE_KEYS } from './keys';
 export { isLaunchable, unauthoredKeys } from './launch';
@@ -28,6 +28,7 @@ export {
 } from './parser';
 export type { PackPayload } from './payload';
 export { payloadOf, tenantReadablePayload } from './payload';
+export { nextEnvelope } from './publish';
 export type { PackPin } from './staleness';
 export { stalePinnedKeys } from './staleness';
 export type { PackVersion } from './version';

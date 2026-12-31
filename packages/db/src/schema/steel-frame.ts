@@ -1,4 +1,3 @@
-import { STEEL_NAME_MAX } from '@raylinea/domain';
 import { sql } from 'drizzle-orm';
 import {
   check,
@@ -15,6 +14,7 @@ import {
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
 import { userAccount } from './identity';
+import { STEEL_NAME_MAX } from './studio-words';
 import { tenant } from './tenant';
 
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });

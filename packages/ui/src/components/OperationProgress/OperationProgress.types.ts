@@ -96,7 +96,7 @@ export interface OperationProgressProps {
    * its subject; a job you left always does (see `JobTray`).
    */
   destination?: ReactNode;
-  /** Brand gradient fill for AI / studio computation, per the one-accent-gesture rule. */
+  /** Brand gradient fill for AI computation, per the one-accent-gesture rule. */
   gradient?: boolean;
   /** `block` (default), `inline` — smaller label, tighter rhythm, for a tray row or a cell — or `ring`. */
   size?: OperationProgressSize;

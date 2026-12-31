@@ -9,7 +9,7 @@ import type { CatalogAvailability, CatalogProvenanceLabel, CatalogSource } from 
 
 /**
  * One catalog item as a tenant sees it on a date. The list and item
- * routes, the pickers, BOM and M06's component lines all read this, and nothing else decides which
+ * routes, the pickers and a proposal's component lines all read this, and nothing else decides which
  * price, tax or flag is in force. It hands out a money figure, so it is on `./server` alone.
  * An amount keeps its entry's own currency: the one-currency law is held where an entry is written.
  */

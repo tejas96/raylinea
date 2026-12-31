@@ -1,6 +1,6 @@
 /**
  * The supply a site meets: one phase or three. A fact of the site, read by the
- * lead, the proposal and the studio alike, so it lives beside the market's utility directory and
+ * lead and the proposal alike, so it lives beside the market's utility directory and
  * in no module's own folder.
  */
 export const SUPPLY_PHASES = ['single', 'three'] as const;

@@ -26,6 +26,9 @@ export interface PublishOutcome {
  */
 @Injectable()
 export class MarketPackService {
+  /** The versions whose undeclared properties are logged: once each, never on every read. */
+  private readonly named = new Set<string>();
+
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(MarketPackReferenceRepository) private readonly packs: MarketPackReferenceRepository,
@@ -99,12 +102,13 @@ export class MarketPackService {
 
   /**
    * The stored row, parsed whole. A malformed row throws, so the request answers
-   * `INTERNAL`; a property this code does not declare is dropped, never served, and logged, so a
-   * row newer than the code during a rolling release reads — and says what it skipped.
+   * `INTERNAL`; a property this code does not declare — the 3D studio's facts, or a row
+   * newer than the code during a rolling release — is dropped, never served, and logged once.
    */
   private stored(envelope: PackEnvelope): MarketPack {
     const { pack, dropped } = readStoredPack(envelope);
-    if (dropped.length > 0) {
+    if (dropped.length > 0 && !this.named.has(pack.version)) {
+      this.named.add(pack.version);
       this.logger.warn(
         { market: envelope.market, revision: envelope.revision, dropped },
         'the stored pack carries properties this code does not declare',

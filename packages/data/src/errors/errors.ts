@@ -63,9 +63,8 @@ export class NetworkError extends DataError {
 }
 
 export class RequestTimeoutError extends DataError {
-  /** `retryable`: false after a wait so long that a person is better told than kept waiting again. */
-  constructor(retryable = true) {
-    super('The network request timed out.', retryable, 'no_answer');
+  constructor() {
+    super('The network request timed out.', true, 'no_answer');
     this.name = 'RequestTimeoutError';
   }
 }

@@ -15,7 +15,6 @@ import {
 import {
   basisPointsToPercent,
   isOfferedRateBasis,
-  type MinorUnits,
   minorUnitsOfDecimal,
   type OfferedRateBasis,
   PLATFORM_DEFAULT_MARGIN,
@@ -33,13 +32,6 @@ import {
 } from './catalog.price-book.repository';
 import { CatalogService } from './catalog.service';
 import { admitWrite, amountAtScale } from './internal/write-checks';
-
-/** The company's price for a kg of steel, in minor units of its price book's currency. */
-export interface SteelRate {
-  readonly currencyCode: string;
-  readonly minorUnitDigits: number;
-  readonly perKg: MinorUnits;
-}
 
 /**
  * The price book: a tenant's non-catalog rates as immutable versions, the newest in
@@ -99,22 +91,6 @@ export class CatalogPriceBookService {
       ...summaryWire(found.version),
       currencyCode: found.version.currencyCode,
       rates: found.rates.map((rate) => rateWire(rate, digits)),
-    };
-  }
-
-  /**
-   * The company's price for a kg of steel: the one `per_kg_steel` rate of the version
-   * in force; `null` before the first publish or with no such rate.
-   */
-  async steelRate(tenantId: string, now: number): Promise<SteelRate | null> {
-    const newest = await this.book.newest(tenantId);
-    const rate = newest?.rates.find((each) => each.basis === STEEL_RATE_BASIS);
-    if (newest === null || rate === undefined) return null;
-    const digits = (await this.catalog.scopeOf(tenantId, now)).resolve.minorUnitDigits;
-    return {
-      currencyCode: newest.version.currencyCode,
-      minorUnitDigits: digits,
-      perKg: minorUnitsOfDecimal(rate.amount, digits),
     };
   }
 
@@ -192,7 +168,7 @@ function refuseBasisNotOffered(rates: SentRates): asserts rates is OfferedRates 
 }
 
 /**
- * A version holds one price for a kg of steel: the studio finds the steel's price by
+ * A version holds one price for a kg of steel: a design finds the steel's price by
  * its basis, so a second one would leave it to guess. Refused naming every steel rate after the first.
  */
 function refuseSecondSteelRate(rates: RateBases): void {

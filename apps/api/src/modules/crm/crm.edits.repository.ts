@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { LeadDetail } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, type TenantPool } from '@raylinea/db';
-import { isClosed, minorUnitsOfDecimal, roundPin } from '@raylinea/domain';
+import { isClosed, minorUnitsOfDecimal } from '@raylinea/domain';
 import { and, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
@@ -172,20 +172,14 @@ function siteChanges(edit: LeadFieldEdit, changed: Changed) {
     }),
     ...(changed.has('sanctionedLoadKw') && { sanctionedLoadKw: edit.sanctionedLoadKw ?? null }),
     ...(changed.has('supplyPhase') && { supplyPhase: edit.supplyPhase ?? null }),
-    ...studioSiteChanges(edit, changed),
+    ...namedSiteChanges(edit, changed),
   };
 }
 
-/** What the studio's Site details adds: the site's name, the roof's exact point and the operator. */
-function studioSiteChanges(edit: LeadFieldEdit, changed: Changed) {
-  // The pin is stored as it is recorded: rounded once, so what is saved is what is read back.
-  const sitePin = edit.sitePin == null ? null : roundPin(edit.sitePin);
+/** What else says which site it is: its name and the network operator. */
+function namedSiteChanges(edit: LeadFieldEdit, changed: Changed) {
   return {
     ...(changed.has('siteName') && { siteName: edit.siteName ?? null }),
-    ...(changed.has('sitePin') && {
-      siteLatitude: sitePin?.latitude ?? null,
-      siteLongitude: sitePin?.longitude ?? null,
-    }),
     ...(changed.has('utilityOperator') && { siteUtility: edit.utilityOperator ?? null }),
   };
 }

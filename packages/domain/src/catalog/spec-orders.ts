@@ -1,4 +1,3 @@
-import { PANEL_SIDE_MAX_MM, PANEL_SIDE_MIN_MM } from '../studio/panels';
 import type { SpecPath } from './spec-shapes';
 import type { ComponentKind } from './vocabulary';
 
@@ -60,11 +59,11 @@ export function brokenOrders(spec: { readonly kind: ComponentKind }): readonly F
   });
 }
 
-/** A panel's side, from the first length a design lays to the last: past them it could never be used. */
-export const PANEL_SIDE_ENDS = { min: PANEL_SIDE_MIN_MM, max: PANEL_SIDE_MAX_MM };
+/** The shortest and the longest side a real panel has, in mm: past them the sheet was read wrong. */
+export const PANEL_SIDE_ENDS = { min: 200, max: 5_000 };
 const PANEL_SIDES = ['lengthMm', 'widthMm'] as const;
 
-/** The sides of a panel no design can lay. One of 0 or less, or not told, fails its own gate. */
+/** The sides of a panel no maker sells. One of 0 or less, or not told, fails its own gate. */
 export function sidesPastEnds(spec: {
   readonly kind: ComponentKind;
 }): readonly (typeof PANEL_SIDES)[number][] {

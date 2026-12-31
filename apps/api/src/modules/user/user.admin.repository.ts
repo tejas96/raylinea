@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, userAccount } from '@raylinea/db';
-import type { MeasurementSystem, NumberEntry, StudioHelper, UiLanguage } from '@raylinea/domain';
+import type { MeasurementSystem, UiLanguage } from '@raylinea/domain';
 import { eq } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 
@@ -10,8 +10,6 @@ export interface ProfileRow {
   readonly name: string | null;
   readonly interfaceLanguage: UiLanguage;
   readonly unitPreference: MeasurementSystem;
-  readonly studioHelpersOff: StudioHelper[];
-  readonly numberEntry: NumberEntry;
 }
 
 /**
@@ -39,8 +37,6 @@ export class UserAdminRepository {
       name?: string;
       interfaceLanguage?: UiLanguage;
       unitPreference?: MeasurementSystem;
-      studioHelpersOff?: StudioHelper[];
-      numberEntry?: NumberEntry;
     },
   ): Promise<ProfileRow | null> {
     const [row] = await this.db
@@ -59,7 +55,5 @@ function profileColumns() {
     name: userAccount.name,
     interfaceLanguage: userAccount.interfaceLanguage,
     unitPreference: userAccount.unitPreference,
-    studioHelpersOff: userAccount.studioHelpersOff,
-    numberEntry: userAccount.numberEntry,
   };
 }

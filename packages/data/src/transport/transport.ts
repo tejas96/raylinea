@@ -3,7 +3,6 @@ import type { SessionLoss, UiLanguage } from '@raylinea/domain';
 import { type ApiFetcher, type ApiFetcherArgs, tsRestFetchApi } from '@ts-rest/core';
 import { ZodError } from 'zod';
 import { InvalidResponseError, RequestCancelledError } from '../errors/errors';
-import { type BorrowedToken, renewedBorrowed } from './borrowed';
 import { openRequestDeadline } from './deadline';
 import {
   type BlockedSignals,
@@ -13,7 +12,6 @@ import {
 } from './refusals';
 import type { TokenStorage } from './storage';
 
-export type { BorrowedToken } from './borrowed';
 export type { BlockedSignals, UpgradeSignals } from './refusals';
 
 type HeadersWithSetCookie = Headers & { getSetCookie?: () => string[] };
@@ -60,14 +58,6 @@ type TransportConfig =
       baseUrl: string;
       session: SessionSignals;
       upgrade: UpgradeSignals;
-      blocked: BlockedSignals;
-    }
-  | {
-      mode: 'borrowed';
-      token: BorrowedToken;
-      language: ReaderLanguage;
-      baseUrl: string;
-      session: SessionSignals;
       blocked: BlockedSignals;
     };
 
@@ -135,10 +125,6 @@ async function sendRequest(
 ): Promise<Awaited<ReturnType<ApiFetcher>>> {
   const headers = { ...args.headers };
   headers[ACCEPT_LANGUAGE_HEADER] = config.language();
-  if (config.mode === 'borrowed') {
-    const token = await config.token.current();
-    if (token !== null) headers.authorization = `Bearer ${token}`;
-  }
   if (config.mode === 'mobile') {
     const cookie = await config.storage.get();
     if (cookie) headers.cookie = cookie;
@@ -208,9 +194,6 @@ async function refreshedOnce(
   first: Awaited<ReturnType<ApiFetcher>>,
 ): Promise<Awaited<ReturnType<ApiFetcher>>> {
   if (first.status !== UNAUTHENTICATED) return first;
-  if (config.mode === 'borrowed') {
-    return renewedBorrowed(config, first, () => sendRequest(config, args, signal), lossOf);
-  }
   const { pathname } = new URL(args.path);
   if (pathname === `${AUTH_PREFIX}refresh`) return first;
   if (!config.session.couldHoldSession()) return first;
@@ -260,7 +243,7 @@ export function createTransport(config: TransportConfig): ApiFetcher {
     // failure, which is what a retry policy would act on.
     if (callerSignal?.aborted) throw new RequestCancelledError();
 
-    const deadline = openRequestDeadline(callerSignal, args.route);
+    const deadline = openRequestDeadline(callerSignal);
     try {
       const first = await sendRequest(config, args, deadline.signal);
       const answer = await refreshedOnce(config, args, deadline.signal, first);

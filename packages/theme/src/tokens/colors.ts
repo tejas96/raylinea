@@ -8,7 +8,6 @@
  */
 import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS } from './brand';
 import { NAV_DARK, NAV_LIGHT, NAV_TOKENS } from './nav';
-import { DAYLIGHT, SCENE_TOKENS } from './scene';
 export const COLOR_TOKENS = [
   // The ladder: page → card → raised control, each one brighter than what holds it.
   'canvas',
@@ -81,8 +80,6 @@ export const COLOR_TOKENS = [
   'hue-plum-text',
   // The sun on the door's sky: art, never words or status.
   'sun',
-  // The studio's daylight scene, the marks on its picture and a roof's colours (`scene.ts`).
-  ...SCENE_TOKENS,
   // The solar-glass hero.
   'panel',
   'panel-deep',
@@ -165,9 +162,6 @@ export const LIGHT: ThemePalette = {
   'hue-plum-bg': '#F3E6F1',
   'hue-plum-text': '#6A3A65',
   sun: '#F7C548',
-  ...DAYLIGHT,
-  'scene-line': '#006EAA',
-  'scene-steel': '#AAB4BD',
   panel: '#FFFFFF',
   'panel-deep': '#EFF6F8',
   'on-panel': '#09090B',
@@ -247,9 +241,6 @@ export const DARK: ThemePalette = {
   'hue-plum-bg': '#2E1A2C',
   'hue-plum-text': '#E7BFE0',
   sun: '#F7C548',
-  ...DAYLIGHT,
-  'scene-line': '#0A84C6',
-  'scene-steel': '#BAC3CB',
   panel: '#062B3F',
   'panel-deep': '#03161F',
   'on-panel': '#EEF5F4',
@@ -297,7 +288,6 @@ export const FIELD: Partial<ThemePalette> = {
   'danger-text': '#801F11',
   'info-text': '#1B3B5C',
   'neutral-text': '#2C2C31',
-  'scene-steel': '#28303A',
 };
 
 export const PALETTES: Readonly<Record<ColorScheme, ThemePalette>> = { light: LIGHT, dark: DARK };

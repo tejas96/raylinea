@@ -33,7 +33,7 @@ export interface FileRepository {
   /**
    * Declares the file, sends its bytes straight to the store and confirms them. The same file sent
    * again after a failure carries the same key, so it resumes the row the first send made. An equal
-   * file sent while the first is on its way is a file of its own: a plan's two blank pieces.
+   * file sent while the first is on its way is a file of its own.
    */
   store(file: FileToStore): Promise<StoredFile>;
   /** A short-lived link to a confirmed file. */

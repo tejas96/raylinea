@@ -6,7 +6,7 @@
   calendar is on React DayPicker, the code field on `input-otp`), moved by Animate UI's.
   `src/components/<Name>` puts our contract, words and rules on it and is what the apps use;
   nothing outside this package imports `src/shadcn/`. A style outside reaches a part by its `data-slot`,
-  or by the `hg-` class an earlier part keeps: search the studio's CSS before renaming one, as nothing
+  or by the `hg-` class an earlier part keeps: search the apps' CSS before renaming one, as nothing
   fails. A part not yet built on it still has its own
   CSS file, which goes when the part moves. A button sinks under a
   press only through `Press` (`shadcn/press.tsx`), never by a rule of its own.
@@ -56,8 +56,7 @@
   never says what a name does not.
 - **What opens over the page, besides a menu or a list, is one of these**: a `Dialog` to read or to
   choose; a `ConfirmDialog` before something is lost; a `SidePanel` for a form beside the page that
-  opened it; an `Explainer` behind an information control. Never a per-screen one; only the bigger
-  map takes the whole window (`DialogScreen`). A part mounted only while it is open stands under
+  opened it; an `Explainer` behind an information control. Never a per-screen one. A part mounted only while it is open stands under
   `AnimatePresence`, or it leaves with no motion.
 
 ## Folder shape — a closed set; never invent a folder
@@ -71,7 +70,7 @@ src/components/<Name>/
                       through the index
   <Part>.tsx          a sub-part of <Name>, kept beside it
   <Name>.<concern>.ts a pure helper split from .logic.ts (.words.ts, .shapes.ts …)
-  <helper>.ts         a pure helper named for what it does (time-parse.ts, commit-draft.ts)
+  <helper>.ts         a pure helper named for what it does (iso-day.ts, commit-draft.ts)
   moments/            LottieMoment's JSON files
   <Name>.parts.types.ts  the inner parts' contracts, only when <Name>.types.ts would pass 300 lines
   use-<thing>.ts      a hook only this component uses
@@ -79,7 +78,7 @@ src/components/<Name>/
 src/shadcn/           the base parts and `cn`
 src/tailwind.css      the class names, each a token
 src/primitives/       the atoms every component is built from
-src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …)
+src/utils/            shared helpers with no markup (format.ts, page-size.ts …)
 ```
 
 ## Local conventions
@@ -108,12 +107,12 @@ src/utils/            shared helpers with no markup (format.ts, qr-encode.ts …
 ## Traps
 
 - `GLYPH_MOVES` names a line by its place in Lucide's drawing, so a Lucide upgrade that redraws an icon moves the wrong line, and nothing fails → after an upgrade, look at each icon whose `node` changed.
-- `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate` (`.hg-roof-at > *`), or on a holder.
+- `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate`, or on a holder.
 - Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by → press through `Press`, which rests at none.
-- A float is drawn on the page's root, so a rule scoped to a screen never reaches it, and a press or the focus in it is outside the part that opened it → style it by its own classes, and let an "outside" check pass `.hg-float` by (`usePressAway`).
-- A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref (`StudioBomPaper`).
+- A float is drawn on the page's root, so a rule scoped to a screen never reaches it, and a press or the focus in it is outside the part that opened it → style it by its own classes, and let an "outside" check pass `.hg-float` by.
+- A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref.
 - `Button`'s `ref` is a focus handle, not the element, so a menu or a bubble that opens from it by `ref` stands in the window's corner → hand it the layer's props through `opener`.
-- Classes sit in Tailwind's layer, and the CSS files and the studio's CSS sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
+- Classes sit in Tailwind's layer, and the CSS files here and an app's own sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
 - The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as the import's `ofRows` does.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).

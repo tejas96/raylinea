@@ -3,8 +3,7 @@
 ## What lives here / what must never live here
 
 - NEVER: UI, navigation or business logic (that is `@raylinea/domain`); `baseUrl` is passed in.
-  Entries: `.` (framework-free), `./react` (React Query adapter), `./react/studio` (the design
-  studio's canvas hook, which asks `@raylinea/domain/studio-kernel`).
+  Entries: `.` (framework-free), `./react` (React Query adapter).
 
 ## Local conventions
 
@@ -15,9 +14,8 @@
 - **Every failure leaves this package as a `DataError`.** A repository normalises in its own
   `catch`; raw `ZodError`s and ts-rest classes never reach a screen.
 - **Retry is `DataError.retryable`, not a count**, set where the failure is classified:
-  network, timeout and 5xx yes (max 2, reads only); cancellation, a declared 4xx and the timeout of a
-  route whose body grows (`bodyGrows`: it already waited a minute) no. Mutations never retry. Never
-  re-add a bare `retry: N`.
+  network, timeout and 5xx yes (max 2, reads only); cancellation and a declared 4xx no. Mutations
+  never retry. Never re-add a bare `retry: N`.
 - **Read methods take an `AbortSignal` and forward it.** A repository that ignores it makes
   cancellation a lie all the way up.
 - **`session/store.ts` is the one session store**: a `subscribe`/`getSnapshot`
@@ -27,7 +25,7 @@
 
 ## Done means
 
-Consumed by the studio; transport, error and retry behaviour checked on the running app
+Consumed by a frontend; transport, error and retry behaviour checked on the running app
 (malformed body, unknown status, non-envelope, timeout, cancellation, refused connection).
 
 ## Traps

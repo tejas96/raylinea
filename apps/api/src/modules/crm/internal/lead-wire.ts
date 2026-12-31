@@ -32,7 +32,7 @@ export function memberRefOf(userId: string | null, name: string | null): MemberR
 }
 
 /** The bill typed from a call is `assumed`; the document carries the currency. */
-export function monthlyBillOf(minor: number | null, money: LeadMoney): MonthlyBill | null {
+function monthlyBillOf(minor: number | null, money: LeadMoney): MonthlyBill | null {
   if (minor === null) return null;
   return { amount: minorUnitsToDecimal(minorUnits(minor), money.minorUnitDigits), tier: 'assumed' };
 }

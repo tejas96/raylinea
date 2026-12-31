@@ -20,8 +20,7 @@ import type { OtpVerifyOutcome } from './login-state';
  * work waiting to upload. The sign-in flow consults it before it lets a DIFFERENT user in, so
  * the person whose work would be lost is told first. No capture feature has landed, so the
  * default answers empty; the first task that holds a capture implements this and the warning
- * gains its count. The studio's change a lost login turned away is held for its own person, and
- * no switch takes it, so it is none of this.
+ * gains its count.
  */
 export interface HeldWorkSummary {
   readonly count: number;
@@ -46,11 +45,6 @@ export interface SessionUser {
   interfaceLanguage: UiLanguage;
   /** The person's own measurement preference, seeded from the market at signup. */
   unitPreference: MeasurementSystem;
-  /**
-   * The studio's drawing helpers the person turned off. A helper name this
-   * build does not know is kept, and turns nothing off.
-   */
-  studioHelpersOff: readonly string[];
   /** Null until a company exists — the signup that resumes at the company step. */
   tenant: { id: string; roles: readonly RolePreset[] } | null;
 }
@@ -147,7 +141,7 @@ export interface SessionSnapshot {
 }
 
 /** The person's own preferences the session holds and saves through `PATCH /users/me`. */
-export type ProfilePreference = 'language' | 'units' | 'studio';
+export type ProfilePreference = 'language' | 'units';
 
 /**
  * How a code check ended, with the tries left ON THIS CODE — counted on the device, because the

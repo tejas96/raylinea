@@ -13,17 +13,6 @@ import type { FileContentType } from './vocabulary';
 export const FILE_MAX_BYTES = 2_000_000;
 
 /**
- * A CAD plan file is the one file larger than the ceiling: a house's DWG runs to
- * many MB, it cannot be shrunk on the device, and it is read on our server alone, because its
- * reader may not ship to a device. Every other file stays under `FILE_MAX_BYTES`.
- */
-export const CAD_PLAN_MAX_BYTES = 20_000_000;
-export const CAD_PLAN_CONTENT_TYPES = [
-  'image/vnd.dwg',
-  'image/vnd.dxf',
-] as const satisfies readonly FileContentType[];
-
-/**
  * A document that we make ourselves: a proposal with all its pictures prints near 2 MB, so one past this is
  * broken. No store keeps it, and no device reads it into its memory.
  */
@@ -90,7 +79,6 @@ export const FILE_SUBJECT_KINDS = [
   'project',
   'project_payment',
   'proposal_version',
-  'design',
 ] as const satisfies readonly SubjectKind[];
 export type FileSubjectKind = (typeof FILE_SUBJECT_KINDS)[number];
 
@@ -179,39 +167,9 @@ export const FILE_SUBJECT_RULES = {
     maxBytes: FILE_MAX_BYTES,
     contentTypes: ['application/pdf'],
   },
-  /**
-   * A design's own picture: the cut-out pieces of a photo, a drone map or a picture
-   * page, the plan's lines, and a CAD plan read on the server; and the paper that an engineer from
-   * outside signed, a PDF or a photo of it. Who may see the design reads them, and who may also
-   * change it or sign it adds one — the studio's own judge decides, as the CRM does for a lead.
-   */
-  design: {
-    upload: 'subject',
-    read: 'subject',
-    maxBytes: FILE_MAX_BYTES,
-    contentTypes: [
-      'image/jpeg',
-      // A drone map's piece with see-through edges: WebP, or PNG where the device writes no WebP.
-      'image/webp',
-      'image/png',
-      'application/json',
-      'application/pdf',
-      ...CAD_PLAN_CONTENT_TYPES,
-    ],
-  },
 } as const satisfies Readonly<Record<FileSubjectKind, FileSubjectRule>>;
 
 export type FileDeclarationVerdict = 'accepted' | 'too-large' | 'type-not-taken';
-
-/** The largest file of this type the rule takes: a CAD plan's own limit, else the kind's. */
-export function maxBytesOf(
-  rule: Pick<FileSubjectRule, 'maxBytes'>,
-  contentType: FileContentType,
-): number {
-  return (CAD_PLAN_CONTENT_TYPES as readonly FileContentType[]).includes(contentType)
-    ? CAD_PLAN_MAX_BYTES
-    : rule.maxBytes;
-}
 
 export function judgeFileDeclaration(
   rule: Pick<FileSubjectRule, 'contentTypes' | 'maxBytes'>,
@@ -219,7 +177,7 @@ export function judgeFileDeclaration(
   byteSize: number,
 ): FileDeclarationVerdict {
   if (!rule.contentTypes.includes(contentType)) return 'type-not-taken';
-  if (byteSize > maxBytesOf(rule, contentType)) return 'too-large';
+  if (byteSize > rule.maxBytes) return 'too-large';
   return 'accepted';
 }
 

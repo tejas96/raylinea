@@ -5,7 +5,6 @@ import {
   ScheduleAlreadyRunning,
   ScheduleOverlapPolicy,
   WorkflowExecutionAlreadyStartedError,
-  WorkflowFailedError,
   type WorkflowHandle,
 } from '@temporalio/client';
 import type { z } from 'zod';
@@ -14,9 +13,6 @@ import { TEMPORAL_CLIENT } from './temporal.tokens';
 
 /** How long an ask waits for a run a person is watching before it answers "not yet". */
 const PERSON_WAIT_MS = 15_000;
-
-/** Whether a wait ended because the run itself failed, and not because Temporal is out of reach. */
-export const isFailedRun = (error: unknown): boolean => error instanceof WorkflowFailedError;
 
 /**
  * The ONE seam through which this app starts, signals, queries and schedules workflows.
@@ -145,8 +141,8 @@ export class TemporalGateway {
   /**
    * Starts a workflow — or joins its run — and waits for its result while a person is watching
    * (`PERSON_WAIT_MS`): a run still going after the wait answers null, and the next ask joins the same
-   * run (its id is the record's). A run that fails inside the wait throws (`isFailedRun`), and so
-   * does a Temporal that cannot be reached.
+   * run (its id is the record's). A run that fails inside the wait throws, and so does a
+   * Temporal that cannot be reached.
    */
   async resultWhileAPersonWaits<D extends WorkflowDefinition>(
     definition: D,
