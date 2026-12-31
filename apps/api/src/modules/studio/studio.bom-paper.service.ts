@@ -27,7 +27,7 @@ export class StudioBomPaperService {
     @Inject(SettingsService) private readonly settings: SettingsService,
   ) {}
 
-  /** The same list with the same signs, made again by the same person on the same day, is the same paper. */
+  /** The same list of one version with the same signs, made again by the same person on the same day, is the same paper. */
   async make(
     reader: LeadReader,
     designId: string,

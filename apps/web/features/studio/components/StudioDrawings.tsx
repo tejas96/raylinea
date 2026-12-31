@@ -109,7 +109,15 @@ function Notes({
 interface Facts {
   readonly result: Pick<
     ResultScreen,
-    'moves' | 'drawings' | 'drawingsPaper' | 'paperSet' | 'roofPapers' | 'approval' | 'yearOpens'
+    | 'moves'
+    | 'size'
+    | 'drawings'
+    | 'drawingsPaper'
+    | 'paperSet'
+    | 'roofPapers'
+    | 'approval'
+    | 'afterBuild'
+    | 'yearOpens'
   >;
   readonly shown: DrawingsShown;
   readonly words: StudioCanvasWords;

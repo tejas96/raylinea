@@ -12,15 +12,10 @@ import { overRodOf } from './rod-over';
 
 import type { WiringCheck } from './wiring-check-kinds';
 import { wiringChecksOf } from './wiring-checks';
-import { feedsNothing } from './wiring-lines';
 import { phasedParts, type WiredAsk } from './wiring-parts';
 import { stringLimitsOf } from './wiring-reads';
 
 /** The electrical parts of the design basis report: the strings, the cables, the earth and the LAs. */
-
-/** The wiring where it feeds something; `null`: there is none yet, or no inverter is in it. */
-export const wiredOn = ({ wired }: DrawingBasis): WiredAsk | null =>
-  wired === null || feedsNothing(wired) ? null : wired;
 
 /** What *Checks* says of the wiring, for the site and the market of the report. */
 export function checksOf(ask: DrawingBasis, wired: WiredAsk): readonly WiringCheck[] {

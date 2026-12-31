@@ -2,7 +2,7 @@ import { WIRED_LOSSES, type WiredLoss } from '../format/energy-facts';
 import type { BasisFact, BasisSaid } from './design-basis';
 import type { StudioDocument } from './document';
 import type { BasisAsk, DrawingBasis } from './drawing-basis-ask';
-import { cableRows, checksOf, earthRowsOf, stringRowsOf, wiredOn } from './drawing-basis-electric';
+import { cableRows, checksOf, earthRowsOf, stringRowsOf } from './drawing-basis-electric';
 import { basisRow, checkRows, knownRow, togetherByName, toldRow } from './drawing-basis-rows';
 import { equipmentRows } from './drawing-basis-sheets';
 import { steelRows } from './drawing-basis-steel';
@@ -19,7 +19,7 @@ import { startsOf } from './steel-engineer-starts';
 import type { WiringAir } from './wiring';
 import { dawnPassed } from './wiring-air';
 import type { WiringCheck } from './wiring-check-kinds';
-import { feedsNothing, linesOf } from './wiring-lines';
+import { feedingOf, linesOf } from './wiring-lines';
 import { leftOf, type YearLossName } from './year-loss';
 
 /**
@@ -180,8 +180,9 @@ function energyRows({ year, document }: DrawingBasis, words: DrawingWords): read
 }
 
 /** The losses of the wiring that are only usual ones: all with no wiring, else those of inverters that do not say theirs. */
-function usualLosses({ wired }: DrawingBasis): readonly WiredLoss[] {
-  if (wired === null || feedsNothing(wired)) return WIRED_LOSSES;
+function usualLosses(ask: DrawingBasis): readonly WiredLoss[] {
+  const wired = feedingOf(ask.wired);
+  if (wired === null) return WIRED_LOSSES;
   const isSaid =
     linesOf(wired.wiring).length === 0 &&
     modelsOn(wired).every(({ spec }) => spec?.efficiencyPct != null);
@@ -233,7 +234,7 @@ function codeRows(ask: DrawingBasis, { cover, none }: DrawingWords): readonly Ba
 export function basisOf(asked: BasisAsk, words: DrawingWords): BasisSaid {
   const { basis, cover } = words;
   const ask: DrawingBasis = { ...asked, ...planOf(asked) };
-  const wired = wiredOn(ask);
+  const wired = feedingOf(ask.wired);
   const checks = wired === null ? [] : checksOf(ask, wired);
   const steel = engineerFramesOf(ask.document, ask.market);
   const notMade = (name: string) => [basisRow(name, cover.notMade, null, true)];

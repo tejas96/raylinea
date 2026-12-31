@@ -70,7 +70,10 @@ export const basisPaperContract = c.router({
     pathParams: designParamsSchema,
     body: basisPaperWriteSchema,
     metadata: GROWING_BODY,
-    /** Sent again it makes no second one: the same values, by one person on one day, are the same paper. */
+    /**
+     * Sent again it makes no second one: the same values of one version of the design, by one person on one day, are the
+     * same paper.
+     */
     summary:
       'The design basis report: each value that the design was worked out from, and its source',
     responses: {

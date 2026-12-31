@@ -1,10 +1,17 @@
-import type { DesignCount, DrawingsPaperContent, SiteWeatherWire } from '@raylinea/contracts';
+import type {
+  DesignCount,
+  DrawingsPaperContent,
+  DrawingsPaperWrite,
+  SiteWeatherWire,
+} from '@raylinea/contracts';
 import {
   type BasisSaid,
   companyLetters,
   type DrawingPage,
   type DrawnSheet,
   type FormatPack,
+  type HandoverPaperKind,
+  type HandoverSaid,
   PAPER_LANGUAGE,
   type RoofFacts,
   type StudioDocument,
@@ -22,12 +29,20 @@ import {
   drawingAskOf,
   drawingPagesOf,
   drawingsFramed,
+  type HandoverAsk,
   type HouseCertified,
+  handoverOf,
   housesOf,
   type SetAsk,
   stepsWorkedOf,
 } from '@raylinea/domain/studio-kernel';
-import { drawingFiguresOf, drawingHead, drawingWords, type Translator } from '@raylinea/i18n';
+import {
+  drawingFiguresOf,
+  drawingHandoverWords,
+  drawingHead,
+  drawingWords,
+  type Translator,
+} from '@raylinea/i18n';
 import type { BuiltFrom } from '../studio.design-stage.repository';
 import type { DesignFacts } from '../studio.repository';
 
@@ -149,6 +164,27 @@ export function basisSaidOf(
       ...{ year, market: formats.steel, rules },
     },
     drawingWords(t, figuresOf(formats)),
+  );
+}
+
+/** The kWh of the year as a device told them: `null`: no source knows them; `unread`: they could not be read. */
+export const yearToldOf = ({
+  counted,
+  yearUnknown,
+}: Pick<DrawingsPaperWrite, 'counted' | 'yearUnknown'>): DrawingAsk['yearKwh'] =>
+  counted.energy?.kwh ?? (yearUnknown === true ? null : 'unread');
+
+/** What a paper after the build says of a design; `null`: it has no panel. */
+export function handoverSaidOf(
+  t: Translator['t'],
+  kind: HandoverPaperKind,
+  { of, ...drawn }: Drawn & { readonly of: Pick<HandoverAsk, 'stage' | 'version' | 'company'> },
+): HandoverSaid | null {
+  const figures = figuresOf(drawn.formats);
+  return handoverOf(
+    kind,
+    { ...askOf(drawn), ...of, rules: wiringRulesOf(drawn.formats) },
+    { drawing: drawingWords(t, figures), own: drawingHandoverWords(t, figures) },
   );
 }
 

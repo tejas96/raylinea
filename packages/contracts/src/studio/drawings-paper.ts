@@ -148,7 +148,7 @@ export const drawingsPaperContract = c.router({
     pathParams: designParamsSchema,
     body: drawingsPaperWriteSchema,
     metadata: GROWING_BODY,
-    /** The same sheets with the same frame, made again by the same person on the same day, are the same paper. */
+    /** The same sheets of one version with the same frame, made again by the same person that day, are the same paper. */
     summary: 'A design’s drawings as a paper: its sheets, kept with the version of the design',
     responses: {
       200: drawingsPaperSchema,

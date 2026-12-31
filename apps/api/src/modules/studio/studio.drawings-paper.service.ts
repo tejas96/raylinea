@@ -29,7 +29,7 @@ import { refusalWithFacts } from '../../common/errors/contract-exception';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
-import { drawingsMadeOf, drawingsShownOf, drawnKwOf } from './internal/drawings-paper';
+import { drawingsMadeOf, drawingsShownOf, drawnKwOf, yearToldOf } from './internal/drawings-paper';
 import { StudioDesignViewsService } from './studio.design-views.service';
 import { StudioDrawingsPaperRepository } from './studio.drawings-paper.repository';
 import type { StoredPaper } from './studio.paper.repository';
@@ -53,10 +53,6 @@ const notSigned = (missing: readonly DesignSignKind[]) =>
     facts: { missing: [...missing] },
   });
 
-/** What the place makes in a year, as the sheets say it. */
-const yearOf = ({ counted, yearUnknown }: DrawingsPaperWrite) =>
-  counted.energy?.kwh ?? (yearUnknown === true ? null : ('unread' as const));
-
 /**
  * The drawings of a design on paper. The device says which design it looked at, what that counts, who the paper is for,
  * which drawings a person picked, and the numbers that a power company knows the site by: the sheets are drawn here,
@@ -77,7 +73,7 @@ export class StudioDrawingsPaperService {
   ) {}
 
   /**
-   * The same sheets with the same frame, made again by the same person on the same day, are the same paper. A version
+   * The same sheets of one version with the same frame, made again by the same person that day, are the same paper. A version
    * that lacks a picture that its sheets need asks the reader's device for them first, where it waits for that.
    */
   async make(
@@ -87,19 +83,13 @@ export class StudioDrawingsPaperService {
     madeBy: string,
     act: Act,
   ): Promise<DrawingsPaperAnswer> {
-    const { version: saved, site: seenSite, counted: count, wiringFaults } = asked;
+    const { version: saved, wiringFaults } = asked;
     const { reader: forWhom = 'all', pictures, connection = null } = asked;
     const only = asked.drawings ?? drawingsFor(forWhom);
     const { tenantId } = reader;
-    const design = await this.papers.reached(reader, designId);
-    await this.papers.holdToSave(reader, designId, saved);
-    const pack = await this.settings.packOf(tenantId);
-    const { formats } = pack;
-    const [head, beside] = await Promise.all([
-      this.papers.headOf(tenantId, design, { madeBy, now: act.now, formats }),
-      this.papers.keptBeside(reader, designId, pack),
-    ]);
-    const ask = { designId, saved, seenSite, count, ...beside };
+    const start = await this.papers.startOf(reader, designId, asked, madeBy, act);
+    const { head, ask } = start;
+    const { design, roofs } = start.drawn;
     const of = await this.rows.versionToDraw(tenantId, ask, only, act);
     if (of === null) throw savedSince();
     const { document, signs, signed, pictured, stage, built } = of;
@@ -113,10 +103,9 @@ export class StudioDrawingsPaperService {
     // With none of them there is no need to draw the rest first.
     if (waits && pictured.size === 0) return wanted;
     const { t } = await createTranslator(PAPER_LANGUAGE);
-    const { weather, roofs } = beside;
     const drawn = {
-      ...{ document, design, weather, formats, roofs, installer: head.company.name },
-      ...{ yearKwh: yearOf(asked), built },
+      ...start.drawn,
+      ...{ document, yearKwh: yearToldOf(asked), built },
       // An app that knows no pictures would draw a sheet of empty rooms.
       set: {
         ...{ only, signed, connection },

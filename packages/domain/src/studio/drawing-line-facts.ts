@@ -5,6 +5,7 @@ import { nameOf } from './drawing-parts';
 import { type Block, type Fact, factsBlock } from './drawing-tables';
 import type { DrawingWords } from './drawing-words';
 import type { StudioSite } from './site';
+import { boxStringsOf } from './wiring-lines';
 import type { WiredAsk } from './wiring-parts';
 import type { BoxLoad } from './wiring-reads';
 import { acSourcesOf, supplyVolts } from './wiring-sources';
@@ -143,7 +144,7 @@ function plantFacts(ask: LineFactsAsk, words: DrawingWords): Block {
   return factsBlock(
     say.plant,
     known([
-      [names.many, `${count(read.panels)}, ${count(wiring.strings.length)}`],
+      [names.many, `${count(read.panels)}, ${count(boxStringsOf(wiring))}`],
       [
         names.ratio,
         [

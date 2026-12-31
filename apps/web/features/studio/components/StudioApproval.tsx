@@ -17,6 +17,7 @@ import { ApprovalHead, SignPicks, SignsNotRead } from './StudioApprovalParts';
 import { ApprovalReturned } from './StudioApprovalReturned';
 import { ApprovalSign } from './StudioApprovalSign';
 import { ApprovalStands, standTogether } from './StudioApprovalStands';
+import { HandoverPaperOver } from './StudioHandoverPapers';
 import { RoofForm } from './StudioRoofForm';
 import { RoofPaperOver } from './StudioRoofPaper';
 
@@ -150,6 +151,7 @@ export function StudioApproval({
         )}
       </div>
       <RoofPaperOver facts={facts} />
+      <HandoverPaperOver facts={facts} />
     </section>
   );
 }

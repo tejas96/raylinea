@@ -73,6 +73,9 @@ import { StudioEnergyPaperService } from './studio.energy-paper.service';
 import { StudioEnergyStartController } from './studio.energy-start.controller';
 import { StudioEnergyStartRepository } from './studio.energy-start.repository';
 import { StudioEnergyStartService } from './studio.energy-start.service';
+import { StudioHandoverPaperController } from './studio.handover-paper.controller';
+import { StudioHandoverPaperRepository } from './studio.handover-paper.repository';
+import { StudioHandoverPaperService } from './studio.handover-paper.service';
 import { StudioPaperActivityRegistration } from './studio.paper.activities';
 import { StudioPaperRepository } from './studio.paper.repository';
 import { StudioPaperService } from './studio.paper.service';
@@ -235,6 +238,7 @@ const buildingOutlineProvider: Provider = {
     StudioDrawingsPaperController,
     StudioEnergyPaperController,
     StudioBasisPaperController,
+    StudioHandoverPaperController,
     StudioRoofPaperController,
     StudioPaperSetController,
     StudioEnergyStartController,
@@ -273,7 +277,9 @@ const buildingOutlineProvider: Provider = {
     StudioEnergyPaperRepository,
     StudioEnergyPaperService,
     StudioBasisPaperRepository,
+    StudioHandoverPaperRepository,
     StudioBasisPaperService,
+    StudioHandoverPaperService,
     StudioRoofPaperRepository,
     StudioRoofPaperService,
     StudioSignedFileService,

@@ -12,6 +12,7 @@ export type * from './drawings';
 export * from './drawings-paper';
 export * from './energy-paper';
 export * from './energy-start';
+export * from './handover-paper';
 export * from './house-sun';
 export * from './objects';
 export { studioPanelsSchema } from './panels';

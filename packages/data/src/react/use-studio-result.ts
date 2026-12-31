@@ -230,6 +230,7 @@ export function useStudioResult(
   const { energy } = year;
   const { screens, back } = useResultPapers({
     ...{ ...input, window, size, drawings, year, sunOf, now: countedOn },
+    stageComing: () => stage.sending.kind === 'sending',
     may: { edit: input.editable, sign: holdsOutright(roles, SIGNS_DESIGNS) },
     signs: { signed: approval.screen.signed, again: approval.screen.moves.readAgain },
     bom: { empty, make, money, counting, list: held.bom },
@@ -259,7 +260,7 @@ export function useStudioResult(
       else if (proposal.asks !== null) proposal.moves.close();
       else if (
         ![
-          ...[back.set, drawings.back, back.roof, approval.back],
+          ...[back.set, drawings.back, back.roof, back.handover, approval.back],
           ...[paper.back, bom.back, back.energy, year.back],
         ].some((stepBack) => stepBack())
       )

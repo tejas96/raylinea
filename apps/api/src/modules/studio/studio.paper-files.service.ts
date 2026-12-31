@@ -17,6 +17,7 @@ import {
   createTranslator,
   drawingsPaperWords,
   energyPaperWords,
+  handoverPaperWords,
   paperSetWords,
   roofPaperWords,
 } from '@raylinea/i18n';
@@ -48,6 +49,7 @@ const PRINTS: Readonly<Record<DrawnKind, PrintKind>> = {
   energy: 'energy',
   drawings: 'drawings',
   basis: 'basis',
+  handover: 'handover',
   roof: 'roof',
 };
 
@@ -73,6 +75,8 @@ async function titleOf(paper: StoredPaper): Promise<string> {
       return drawingsPaperWords(t).titleFor(paper.content.reader);
     case 'basis':
       return basisPaperWords(t).title;
+    case 'handover':
+      return handoverPaperWords(t).titleOf(paper.content.what);
     case 'roof':
       return roofPaperWords(t).titleOf(paper.content.house);
     case 'set':

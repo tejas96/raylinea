@@ -6,6 +6,7 @@ import {
   type DrawingReader,
   type DrawnSheet,
   drawingsFor,
+  HANDOVER_PAPERS,
   VIEWS_SHEET,
 } from '@raylinea/domain';
 import { lackOfSheet, papersOf, SHEET_LACKS } from './drawing-groups';
@@ -36,18 +37,35 @@ export interface PaperListAsk {
   readonly viewsComing: DrawingsShown['views']['coming'];
   /** The drawings of this reader wait for a sign. */
   readonly waits: boolean;
+  readonly plant: {
+    /** Panels stand in the design, so there is something to build. */
+    readonly has: boolean;
+    /**
+     * Its drawings are for construction or as built: the papers that go with a plant belong to the usual set. `null`:
+     * that could not be read.
+     */
+    readonly isBuilt: boolean | null;
+  };
 }
 
 /** The cover has the numbers that a power company knows a site by, so its usual set has one, whatever it asks for. */
 const COVER: DrawingCode = 'G-01';
 
 /** What this reader usually gets: a power company what its own paper asks for, where that was read. */
-function usualOf({ reader, set: { company } }: Pick<PaperListAsk, 'reader' | 'set'>): {
+function usualOf({
+  reader,
+  set: { company },
+  plant,
+}: Pick<PaperListAsk, 'reader' | 'set' | 'plant'>): {
   readonly drawings: readonly DrawingCode[];
   readonly beside: ReadonlySet<string>;
 } {
-  if (reader !== 'discom' || company.asked === null)
-    return { drawings: drawingsFor(reader), beside: new Set(besideFor(reader)) };
+  if (reader !== 'discom' || company.asked === null) {
+    const beside = besideFor(reader).filter(
+      (each) => each !== 'handover' || plant.isBuilt === true,
+    );
+    return { drawings: drawingsFor(reader), beside: new Set(beside) };
+  }
   const { drawings, bom } = company.asked;
   return { drawings: [COVER, ...drawings], beside: new Set(bom ? ['bom'] : []) };
 }
@@ -62,6 +80,7 @@ function offeredOf({
   sheets,
   set,
   roofs: { houses },
+  plant,
 }: PaperListAsk): readonly (readonly [PaperKey, PaperOffered])[] {
   return [
     ...papersOf(sheets).flatMap(({ sheet }) => {
@@ -77,6 +96,9 @@ function offeredOf({
       const paper = standsFor(house);
       return paper === null ? [] : [[`roof ${house.roof}`, { kind: 'roof', paper }] as const];
     }),
+    ...(plant.has ? HANDOVER_PAPERS : []).map(
+      (what) => [`handover ${what}`, { kind: 'handover', what }] as const,
+    ),
   ];
 }
 
@@ -94,7 +116,8 @@ const drawingLacksOf = (missing: readonly DrawingCode[], ask: PaperListAsk): rea
 
 /** What could not be read is said to every reader: it may be a paper that a person wants to put in. */
 function lacksOf(ask: PaperListAsk, usual: ReturnType<typeof usualOf>): readonly PaperLack[] {
-  const { sheets, set, roofs } = ask;
+  const { sheets, set, roofs, plant, reader } = ask;
+  const noStage = plant.has && plant.isBuilt === null && besideFor(reader).includes('handover');
   const lost = set.energy === 'lost';
   const noYear = lost || (set.energy === 'none' && usual.beside.has('energy'));
   return [
@@ -102,6 +125,7 @@ function lacksOf(ask: PaperListAsk, usual: ReturnType<typeof usualOf>): readonly
     ...(usual.beside.has('bom') && set.bom === 'none' ? [{ why: 'bom' } as const] : []),
     ...(noYear ? [{ why: 'energy', lost } as const] : []),
     ...roofLacksOf(roofs, usual.beside.has('roof')),
+    ...(noStage ? [{ why: 'stage' } as const] : []),
   ];
 }
 
@@ -153,6 +177,7 @@ export function paperAskOf(
     drawings: DRAWING_CODES.filter((code) => has.has(code)),
     ...{ bom: has.has('bom'), energy: has.has('energy'), basis: has.has('basis') },
     roofs: ticked.flatMap(({ offered }) => (offered.kind === 'roof' ? [offered.paper] : [])),
+    handover: ticked.flatMap(({ offered }) => (offered.kind === 'handover' ? [offered.what] : [])),
     withRates: withRates && has.has('bom'),
     connection:
       reader === 'discom' && has.has(COVER)

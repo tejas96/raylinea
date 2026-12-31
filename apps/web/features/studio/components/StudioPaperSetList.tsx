@@ -13,6 +13,25 @@ import { drawingSheetName, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Checkbox, Pressable, ShellGlyph } from '@raylinea/ui';
 import { type ReactNode, useId, useState } from 'react';
 
+function nameOf(
+  offered: Exclude<PaperOffered, { kind: 'drawing' }>,
+  { paperSet, energy, approval }: StudioCanvasWords,
+  reader: DrawingReader,
+): TranslatedText {
+  switch (offered.kind) {
+    case 'bom':
+      return paperSet.bomFor(reader);
+    case 'energy':
+      return energy.report;
+    case 'basis':
+      return paperSet.basis;
+    case 'roof':
+      return approval.roof.titleOf(offered.paper.house);
+    case 'handover':
+      return paperSet.handover(offered.what);
+  }
+}
+
 /** A paper by its name: a drawing by its number too, in the papers' own language. */
 function namedOf(
   offered: PaperOffered,
@@ -28,15 +47,7 @@ function namedOf(
     );
     return { name: drawingSheetName({ ...offered.sheet, part: null }), seen };
   }
-  const names = {
-    bom: () => words.paperSet.bomFor(reader),
-    energy: () => words.energy.report,
-    basis: () => words.paperSet.basis,
-  };
-  const name =
-    offered.kind === 'roof'
-      ? words.approval.roof.titleOf(offered.paper.house)
-      : names[offered.kind]();
+  const name = nameOf(offered, words, reader);
   return { name, seen: <span>{name}</span> };
 }
 
@@ -108,11 +119,10 @@ export function PaperSetList({
   );
 }
 
+type LackInLine = Exclude<PaperLack, { why: 'roof' | 'roofs' }>;
+
 /** Why a paper of this reader is not in the list, said in one line. */
-function lackSaid(
-  lack: Exclude<PaperLack, { why: 'roof' | 'roofs' }>,
-  words: StudioCanvasWords,
-): TranslatedText {
+function lackSaid(lack: LackInLine, words: StudioCanvasWords): TranslatedText {
   const { lacks } = words.paperSet;
   switch (lack.why) {
     case 'la':
@@ -123,9 +133,21 @@ function lackSaid(
       return lacks.bom;
     case 'energy':
       return lacks.energy(lack.lost);
+    case 'stage':
+      return lacks.stage;
     default:
       return lacks.drawings(lack.why, lack.codes);
   }
+}
+
+/** Reads again what a line is about, where that may help. */
+function againOf(
+  lack: LackInLine,
+  { drawings, afterBuild }: Pick<ResultScreen, 'drawings' | 'afterBuild'>,
+  canRetry: boolean,
+): (() => void) | null {
+  if (lack.why === 'stage') return afterBuild.moves.readAgain;
+  return lack.why === 'energy' && lack.lost && canRetry ? drawings.moves.readAgain : null;
 }
 
 /** A line of what is not there, and a press that reads it again where that may help. */
@@ -153,16 +175,17 @@ function LackLine({
 /** What this reader's set has not: a line each, and the way to where a certificate is made. */
 export function PaperSetLacks({
   list: { lacks },
-  result: { approval, roofPapers, drawings },
+  result,
   canRetry,
   words,
 }: {
   list: PaperList;
-  result: Pick<ResultScreen, 'approval' | 'roofPapers' | 'drawings'>;
+  result: Pick<ResultScreen, 'approval' | 'roofPapers' | 'drawings' | 'afterBuild'>;
   /** What the drawings could not read may be there the next time: the energy of a year is a part of that. */
   canRetry: boolean;
   words: StudioCanvasWords;
 }) {
+  const { approval, roofPapers } = result;
   const { roof } = words.approval;
   if (lacks.length === 0) return null;
   return (
@@ -174,8 +197,7 @@ export function PaperSetLacks({
           return <LackLine key="roofs" {...{ said, again, words }} />;
         }
         if (lack.why !== 'roof') {
-          const again =
-            lack.why === 'energy' && lack.lost && canRetry ? drawings.moves.readAgain : null;
+          const again = againOf(lack, result, canRetry);
           return <LackLine key={lack.why} said={lackSaid(lack, words)} {...{ again, words }} />;
         }
         const { place, old } = lack;

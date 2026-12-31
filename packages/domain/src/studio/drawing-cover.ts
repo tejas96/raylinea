@@ -23,6 +23,7 @@ import { roofKindOf } from './roof-kind';
 import type { StudioSite } from './site';
 import type { DesignMount, DrawingCode } from './vocabulary';
 import type { FactTold } from './weather-shown';
+import { boxStringsOf } from './wiring-lines';
 import type { WiredAsk } from './wiring-parts';
 
 /** G-01: what the plant is and looks like, where it stands, whose it is, its drawings and the standards behind them. */
@@ -54,9 +55,11 @@ export interface CoverAsk extends PlanAsk {
   readonly standards: readonly MarketStandard[];
 }
 
-/** The panels, and what the steps after them made of them; a step not done says so. */
-function systemFacts(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
-  const { document, wired } = ask;
+/** The panels and the inverters that a design has; with no wiring yet it says so. */
+export function systemRows(
+  { document, wired }: Pick<CoverAsk, 'document' | 'wired'>,
+  words: DrawingWords,
+): readonly Fact[] {
   const { cover, kw, count } = words;
   const { facts } = cover;
   const inverters = wired === null ? [] : invertersOf(wired);
@@ -72,11 +75,21 @@ function systemFacts(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
       : [
           ...kindsRows(facts.inverter, inverters, cover),
           [facts.inverterPower, gives === null ? words.unknown : kw(gives)] as const,
-          [facts.strings, count(wired?.wiring.strings.length ?? 0)] as const,
+          ...(wired?.read.boxes.length
+            ? [[facts.strings, count(boxStringsOf(wired.wiring))] as const]
+            : []),
         ]),
     ...kindsRows(facts.battery, batteriesNamed(wired), cover),
-    [facts.year, toldOr(ask.yearKwh, words, cover.year)],
-    [facts.tables, words.layout.legs(numbersIn(ask.tables), ask.legs)],
+  ];
+}
+
+/** The same with what the steps after them made; a step not done says so. */
+function systemFacts(ask: CoverAsk, words: DrawingWords): readonly Fact[] {
+  const { cover, layout } = words;
+  return [
+    ...systemRows(ask, words),
+    [cover.facts.year, toldOr(ask.yearKwh, words, cover.year)],
+    [cover.facts.tables, layout.legs(numbersIn(ask.tables), ask.legs)],
   ];
 }
 
@@ -95,7 +108,7 @@ export function placeRows(
 }
 
 /** Who joins the site to the grid, and up to which load. */
-const joinedRows = ({ site }: Pick<CoverAsk, 'site'>, { cover, kw }: DrawingWords) =>
+export const joinedRows = ({ site }: Pick<CoverAsk, 'site'>, { cover, kw }: DrawingWords) =>
   ({
     discom: [cover.facts.discom, site.utilityOperator || null],
     load: [cover.facts.load, site.sanctionedLoadKw === null ? null : kw(site.sanctionedLoadKw)],

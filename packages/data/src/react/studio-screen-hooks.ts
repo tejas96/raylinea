@@ -12,6 +12,7 @@ export { awaitedOf, type DrawingsPlace, isUnpicturedAt, pressSeenAt } from './dr
 export type * from './drawings-view';
 export type * from './energy-papers-view';
 export type * from './energy-view';
+export type * from './handover-papers-view';
 export type {
   LidarCut,
   LidarCuts,

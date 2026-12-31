@@ -18,10 +18,10 @@ import { useRoofHouses } from './use-roof-houses';
 export interface PaperSetFacts {
   readonly result: Pick<
     ResultScreen,
-    'moves' | 'drawings' | 'paperSet' | 'roofPapers' | 'approval'
+    'moves' | 'size' | 'drawings' | 'paperSet' | 'roofPapers' | 'approval' | 'afterBuild'
   >;
   readonly print: NonNullable<DrawingsShown['print']>;
-  readonly shown: Pick<DrawingsShown, 'wiring' | 'views' | 'canRetry'>;
+  readonly shown: Pick<DrawingsShown, 'wiring' | 'views' | 'canRetry' | 'unread'>;
   /** Every sheet of the design; `null` until they are made. */
   readonly sheets: readonly DrawnSheet[] | null;
   readonly words: StudioCanvasWords;
@@ -66,7 +66,8 @@ function waitsFor(
 /** The papers of the reader that is picked, which of them are ticked, and the press that takes them. */
 export function usePaperSetSeen(facts: PaperSetFacts): PaperSetSeen {
   const { result, print, shown, sheets, words, units, off } = facts;
-  const { paperSet: set, roofPapers } = result;
+  const { paperSet: set, roofPapers, size, afterBuild } = result;
+  const stage = shown.unread.includes('stage') ? null : (afterBuild.said?.onSheets ?? null);
   const { reader } = print;
   const format = useFormat();
   const wrongLoad = words.paperSet.company.loadWrong(format.number(SITE_LOAD_MAX_KW));
@@ -80,6 +81,7 @@ export function usePaperSetSeen(facts: PaperSetFacts): PaperSetSeen {
           ...{ reader, sheets, set, wiring: shown.wiring, waits: awaits !== null },
           viewsComing: shown.views.coming,
           roofs: { ...roofs, shown: roofPapers.shown },
+          plant: { has: size.panels > 0, isBuilt: stage && stage !== 'approval' },
         });
   const ask = list && paperAskOf(list, reader, set.choice);
   return {

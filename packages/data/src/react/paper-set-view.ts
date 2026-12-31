@@ -3,6 +3,7 @@ import type {
   BomPaper,
   DrawingsPaper,
   EnergyPaper,
+  HandoverPaper,
   RoofPaper,
 } from '@raylinea/contracts';
 import type {
@@ -11,6 +12,7 @@ import type {
   DrawingCode,
   DrawingReader,
   DrawnSheet,
+  HandoverPaperKind,
   PapersAsked,
 } from '@raylinea/domain';
 import type { PaperHands, PaperOut } from './bom-papers-view';
@@ -23,7 +25,13 @@ import type { SupplySaving } from './use-supply-save';
 /** The papers of a design for one reader, picked one by one, that leave the window as one PDF. */
 
 /** Names a paper to a tick; `roof` stands with one of the building's roofs. */
-export type PaperKey = DrawingCode | 'bom' | 'energy' | 'basis' | `roof ${string}`;
+export type PaperKey =
+  | DrawingCode
+  | 'bom'
+  | 'energy'
+  | 'basis'
+  | `roof ${string}`
+  | `handover ${HandoverPaperKind}`;
 
 /** One paper that the design has. */
 export type PaperOffered =
@@ -32,7 +40,8 @@ export type PaperOffered =
   | { readonly kind: 'bom' }
   | { readonly kind: 'energy' }
   | { readonly kind: 'basis' }
-  | { readonly kind: 'roof'; readonly paper: RoofPaper };
+  | { readonly kind: 'roof'; readonly paper: RoofPaper }
+  | { readonly kind: 'handover'; readonly what: HandoverPaperKind };
 
 export interface PaperRow {
   readonly key: PaperKey;
@@ -55,7 +64,9 @@ export type PaperLack =
   /** The building has no certificate that is of it now; `old`: the one that it had before the design changed. */
   | { readonly why: 'roof'; readonly place: RoofHouse['place']; readonly old: RoofPaper | null }
   /** The certificates could not be read, or what they are of not worked out, whoever the set is for. */
-  | { readonly why: 'roofs' };
+  | { readonly why: 'roofs' }
+  /** What the drawings are for could not be read, so the papers of a plant that is built are not ticked. */
+  | { readonly why: 'stage' };
 
 export interface PaperList {
   /** What this reader usually gets. */
@@ -88,6 +99,7 @@ export interface PaperSetAsk {
   readonly energy: boolean;
   readonly basis: boolean;
   readonly roofs: readonly RoofPaper[];
+  readonly handover: readonly HandoverPaperKind[];
   readonly withRates: boolean;
   /** For the cover; `null`: the set is for another reader than the power company, or has no cover. */
   readonly connection: ConnectionNumbers | null;
@@ -99,7 +111,8 @@ export type PaperInSet =
   | { readonly kind: 'bom'; readonly paper: BomPaper }
   | { readonly kind: 'energy'; readonly paper: EnergyPaper }
   | { readonly kind: 'basis'; readonly paper: BasisPaper }
-  | { readonly kind: 'roof'; readonly paper: RoofPaper };
+  | { readonly kind: 'roof'; readonly paper: RoofPaper }
+  | { readonly kind: 'handover'; readonly paper: HandoverPaper };
 
 /** What the papers that were made last have not. */
 export interface LeftOutOfSet {

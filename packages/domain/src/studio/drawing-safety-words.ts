@@ -21,9 +21,11 @@ export interface ShutdownStep {
   readonly unsure?: true;
 }
 
-/** How a person switches the solar off: the same words on the customer's page and on the plan at the main switch. */
+/** How a person switches the solar off: the same words on the customer's page, on the plan at the main switch and in the O&M manual. */
 export interface SwitchOffWords {
   readonly step: (step: ShutdownStep) => string;
+  /** The same step, to switch it on again. */
+  readonly stepOn: (step: ShutdownStep) => string;
   /** After the last step. `dc`: the panels' cables keep their power; else the small inverters stop too. */
   readonly still: (dc: boolean) => string;
 }

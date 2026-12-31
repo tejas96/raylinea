@@ -4,6 +4,7 @@ import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import { basisPaperWords } from './basis-paper';
 import { bomPaperWords } from './bom-paper';
+import { handoverPaperWords } from './handover-paper';
 import { paperSetWords } from './paper-set';
 import { siteConnectionWords } from './site-details';
 import { studioBomPapersWords } from './studio-bom-papers';
@@ -44,6 +45,9 @@ const SET = {
     id: 'Not here: the energy report. The energy of a year could not be read.',
   },
   noEnergy: /*i18n*/ { id: 'Not here: the energy report. The energy of a year is not known.' },
+  stageUnread: /*i18n*/ {
+    id: 'We could not read what the drawings are for. For a plant that is built, tick its papers yourself.',
+  },
   noBom: /*i18n*/ { id: 'Not here: the BOM. It has nothing for this paper.' },
   notMade: /*i18n*/ { id: 'Not made yet' },
   unreadable: /*i18n*/ {
@@ -67,6 +71,7 @@ export function studioPaperSetWords(t: T) {
     bomShows: (reader: DrawingReader) =>
       bomReaderFor(reader) === 'crew' ? studioBomPapersWords(t).shows('crew') : null,
     basis: basisPaperWords(t).title,
+    handover: handoverPaperWords(t).titleOf,
     count: (count: number) => t(SET.count, { count }),
     more: (count: number) => t(SET.more, { count }),
     none: t(SET.none),
@@ -91,6 +96,7 @@ export function studioPaperSetWords(t: T) {
         t(NO_SHEET[why], { papers: codes.join(', ') }),
       energy: (lost: boolean) => t(lost ? SET.yearUnread : SET.noEnergy),
       bom: t(SET.noBom),
+      stage: t(SET.stageUnread),
       roof: t(SET.notMade),
     },
     /** Whose signed certificate stopped the PDF, by the name of that paper. */
