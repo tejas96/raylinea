@@ -1,4 +1,5 @@
 import { MM_PER_M } from '../format/measurement';
+import { ridgeGapOf } from './frame-ends';
 import type { GroundPoint } from './ground';
 import type { PanelFacts, PanelRow } from './panels';
 
@@ -104,6 +105,8 @@ export interface RowLay {
   readonly across: number;
   readonly tiers: number;
   readonly sides: readonly RowSide[];
+  /** How far apart a tent's two sides stand at its top, level (`ridgeGapOf`); `null` for a plain row. */
+  readonly ridgeGapM: number | null;
   /** The whole table seen from above: along the row, and across it. */
   readonly wideM: number;
   readonly deepM: number;
@@ -111,7 +114,7 @@ export interface RowLay {
   readonly riseM: number;
 }
 
-type Laid = Pick<PanelRow, 'form' | 'turnDeg' | 'way' | 'across' | 'up' | 'tilt' | 'gap'>;
+type Laid = Pick<PanelRow, 'form' | 'turnDeg' | 'way' | 'across' | 'up' | 'tilt' | 'gap' | 'hold'>;
 
 /** The ways of a row's one side: low edge looking `turnDeg`, tilted from its surface. */
 function waysOf(ground: RowGround, turnDeg: number, tiltDeg: number) {
@@ -145,24 +148,28 @@ export function rowLayOf(row: Laid, size: PanelSize, ground: RowGround = LEVEL_G
   const tiltDeg = row.tilt.degrees;
   const first = waysOf(ground, row.turnDeg, tiltDeg);
   const flat = deep * Math.cos(tiltDeg * RADIANS);
-  const tent = row.form === 'tent';
+  const ridgeGapM = row.form === 'tent' ? ridgeGapOf(row, gapM) : null;
+  const bothM = ridgeGapM === null ? null : 2 * flat + ridgeGapM;
   const one = (ways: ReturnType<typeof waysOf>): RowSide => ({
     along: ways.along,
     up: ways.up,
     normal: ways.normal,
-    // The two sides of a tent stand back to back, a panel gap apart at the top.
-    off: times(ways.back, tent ? -(flat + gapM) / 2 : 0),
+    // The two sides of a tent stand back to back, their gap between them at the top.
+    off: times(ways.back, ridgeGapM === null ? 0 : -(flat + ridgeGapM) / 2),
   });
-  const sides = tent ? [one(first), one(waysOf(ground, row.turnDeg + 180, tiltDeg))] : [one(first)];
-  const seen = tent
-    ? (2 * flat + gapM) * Math.hypot(first.back.east, first.back.north)
-    : deep * Math.hypot(first.up.east, first.up.north);
+  const sides =
+    bothM !== null ? [one(first), one(waysOf(ground, row.turnDeg + 180, tiltDeg))] : [one(first)];
+  const seen =
+    bothM === null
+      ? deep * Math.hypot(first.up.east, first.up.north)
+      : bothM * Math.hypot(first.back.east, first.back.north);
   return {
     size,
     gapM,
     across: row.across,
     tiers: row.up,
     sides,
+    ridgeGapM,
     wideM: panelsLongOf(row.across, size.alongM, gapM),
     deepM: seen,
     riseM: deep * Math.sin(tiltDeg * RADIANS),

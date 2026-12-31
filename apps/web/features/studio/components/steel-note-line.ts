@@ -53,7 +53,8 @@ export function noteFiguresOf(
     return { mm: format.withUnit(say.mm, 'mm'), most: format.withUnit(say.mostMm, 'mm') };
   if (say.kind === 'anchor_edge')
     return { mm: format.withUnit(say.mm, 'mm'), least: format.withUnit(say.leastMm, 'mm') };
-  if (say.kind === 'purlins_touch') return { m: format.withUnit(say.mm, 'mm') };
+  if (say.kind === 'purlins_touch' || say.kind === 'ends_near')
+    return { m: format.withUnit(say.mm, 'mm') };
   if (say.kind === 'end_no_room') return { m: format.steelLength(say.endM, units) };
   return 'm' in say ? { m: format.steelLength(say.m, units) } : {};
 }

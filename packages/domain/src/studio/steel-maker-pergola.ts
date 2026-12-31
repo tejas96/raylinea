@@ -19,6 +19,7 @@ import {
   sideWideOf,
 } from './steel-maker-input';
 import { beamLines, stationsOf } from './steel-maker-lines';
+import { pastOf, roomOf } from './steel-maker-near';
 import {
   type PergolaJoin,
   type PostMade,
@@ -228,8 +229,10 @@ export function pergolaSteel(
   const stations = stationsFor(site, ask, plan, notes);
   // The lead's stations, in this row's own ways: rows of one pergola stand in one line.
   const join: PergolaJoin = { pieces, ask, table: side.table, notes, ...site };
+  const past = pastOf(roomOf(side.bands).along);
   const run: PurlinRun = {
     size: purlin,
+    past,
     barM: barMostOf(site, ask),
     least: pieceLeastOf(frame),
     beamsAt: stations.map((x) => x - plan.at),
@@ -249,6 +252,7 @@ export function pergolaSteel(
     lines: stations,
     ids: stations.map(() => null),
     spans: stations.slice(1).map((x, i) => x - (stations[i] as number)),
+    past,
     legs: 2 * stations.length,
     notes,
   };

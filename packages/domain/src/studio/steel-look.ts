@@ -14,7 +14,7 @@ import { purlinsUnderTier } from './steel-edit-purlins';
 import { footDrills, slabCabled, slabHangs, slabUndrilled } from './steel-floor-asks';
 import { handSidesOf } from './steel-hand-side';
 import type { SteelFrameId } from './steel-ids';
-import { legEndsUp, legMiddlesOf } from './steel-leg-places';
+import { legEndsUp, legMiddlesOf, namesEnd, onOneTop } from './steel-leg-places';
 import { type SteelLookNote, steelNotesToLook } from './steel-notes';
 import type { SteelGround } from './steel-ready';
 import { readyFramesFor } from './steel-ready-roofs';
@@ -162,6 +162,10 @@ function rowUp({ document, frame }: Table, row: PanelRow) {
   };
 }
 
+/** Whether a table is one row alone whose panels lie sideways: its bars and legs stand as the maker's `isSideways`. */
+const laidSideways = ({ row, joined }: Table): boolean =>
+  joined.length === 0 && row.way === 'sideways';
+
 /**
  * How many middle legs a line of a table's side has, by the maker's own rule (`steel-leg-places.ts`): at
  * the most where some lines run under the front row alone.
@@ -176,12 +180,13 @@ function middlesOf(table: Table, side: SteelHand): number {
     .flatMap((each) => rowUp(table, each)?.purlins ?? [])
     .map((at) => front.deepM + row.gap.metres + at);
   const own = side.purlins?.map(({ at }) => at) ?? [...front.purlins, ...behind];
+  const sideways = laidSideways(table);
   const ends = legEndsUp({
     purlins: own.sort((p, q) => p - q),
     deepM: front.deepM,
     upM: front.size.upM,
-    sideways: joined.length === 0 && front.size.alongM > front.size.upM,
-    ridgeM: row.form === 'tent' ? front.deepM + row.gap.metres / 2 : null,
+    sideways,
+    ridgeM: onOneTop(row.form, sideways) ? front.deepM + row.gap.metres / 2 : null,
   });
   return legMiddlesOf(ends.front, ends.back, frame.rules.rafterSpanM);
 }
@@ -190,8 +195,9 @@ function middlesOf(table: Table, side: SteelHand): number {
 function everyLegFooted(table: Table, side: SteelHand, far: boolean): boolean {
   const { feet = [], lines = [] } = side;
   if (feet.some((one) => one.line === undefined)) return true;
-  // A tent's two sides share their top legs: the first side's feet hold them.
-  const high: readonly LegEnd[] = table.row.form !== 'tent' ? ['back'] : far ? [] : ['top'];
+  // Where a tent's two sides share their top legs, the first side's feet hold them.
+  const oneTop = onOneTop(table.row.form, laidSideways(table));
+  const high: readonly LegEnd[] = !oneTop ? ['back'] : far ? [] : ['top'];
   const ends = [
     ...(['front', ...high] as const).map((end) => ({ end, mid: 0 })),
     ...Array.from({ length: middlesOf(table, side) }, (_, mid) => ({
@@ -206,7 +212,7 @@ function everyLegFooted(table: Table, side: SteelHand, far: boolean): boolean {
         feet.some(
           (one) =>
             one.line === id &&
-            (one.end === undefined || (one.end === end && (one.mid ?? 0) === mid)),
+            (one.end === undefined || (namesEnd(one.end, end) && (one.mid ?? 0) === mid)),
         ),
       ),
     )

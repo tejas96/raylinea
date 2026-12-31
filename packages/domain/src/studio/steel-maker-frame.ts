@@ -1,6 +1,8 @@
 import type { LineSlides, PartId } from './steel';
+import { onOneTop } from './steel-leg-places';
 import { takesShield } from './steel-made-by';
 import {
+  type AtEnds,
   legEndCode,
   placeOn,
   raised3,
@@ -15,6 +17,7 @@ import { bareOf, carryOf, handBeams, pieceLeastOf, shieldOn } from './steel-make
 import {
   askOnSide,
   bandDeepOf,
+  bandWideOf,
   type SteelBand,
   type SteelMakerSite,
   type SteelRowAsk,
@@ -46,6 +49,8 @@ export interface TableMade {
   /** What each line slid onto a column stub (`SteelRowMade.stubbed`). */
   readonly stubbed: readonly (LineSlides | null)[];
   readonly spans: readonly number[];
+  /** How far its long bars pass its first and its last panel (`SteelRowMade.past`). */
+  readonly past: AtEnds | null;
   readonly legs: number;
   /** The row whose posts it stands on (`SteelRowMade.postsOf`). */
   readonly postsOf?: string;
@@ -60,6 +65,7 @@ export const NOTHING: TableMade = {
   ids: [],
   stubbed: [],
   spans: [],
+  past: null,
   legs: 0,
   handLines: false,
   notes: [],
@@ -70,6 +76,7 @@ function beams(pieces: SteelPieces, run: FrameRun, made: readonly LineMade[]) {
   for (const beam of handBeams(
     run.ask.hand,
     made.map((line) => line.id),
+    onOneTop(run.ask.form, run.sideways),
   )) {
     const legOf = (line: LineMade | undefined) =>
       line?.legs.find((leg) => legEndCode(leg.end, leg.mid) === beam.end);
@@ -118,9 +125,15 @@ const SHIELD_GAP_M = 0.02;
 function shield(pieces: SteelPieces, run: FrameRun) {
   const { hold, frame, hand } = run.ask;
   if (!takesShield(hold, frame.ready, run.tent) || !shieldOn(frame, hand)) return;
-  const top = Math.max(...run.bands.map((band) => band.s + bandDeepOf(band)));
-  const from = placeOn(run.table, run.x0 + SHIELD_GAP_M, top, 0);
-  const to = placeOn(run.table, run.x1 - SHIELD_GAP_M, top, 0);
+  const topOf = (band: SteelBand) => band.s + bandDeepOf(band);
+  const back = run.bands.reduce((high, band) => (topOf(band) > topOf(high) ? band : high));
+  const top = topOf(back);
+  // Where the back row is shorter than the front one, no panel stands over a sheet past its ends.
+  const high = run.bands.filter((band) => band.s > back.s - back.size.upM / 2);
+  const x0 = Math.max(run.x0, Math.min(...high.map((band) => band.x)));
+  const x1 = Math.min(run.x1, Math.max(...high.map((band) => band.x + bandWideOf(band))));
+  const from = placeOn(run.table, x0 + SHIELD_GAP_M, top, 0);
+  const to = placeOn(run.table, x1 - SHIELD_GAP_M, top, 0);
   pieces.bar('shield', null, from, to, run.table.n);
 }
 
@@ -136,6 +149,7 @@ function runSteel(
     handBeams(
       run.ask.hand,
       lines.map((line) => line.id),
+      onOneTop(run.ask.form, run.sideways),
     ),
   );
   pieces.tentSide(run.side);
@@ -171,6 +185,12 @@ function frameNotes(site: SteelSite, ask: SteelRowAsk): SteelNote[] {
   return carry !== null && carry < least ? [{ kind: 'carry_short', m: carry }] : [];
 }
 
+/** How far a table's bars pass its first panel, on its first stretch, and its last one, on its last. */
+function pastEnds(pasts: readonly AtEnds[]): AtEnds | null {
+  const [first, last] = [pasts[0], pasts.at(-1)];
+  return first === undefined || last === undefined ? null : [first[0], last[1]];
+}
+
 /**
  * The steel of a table's sides, run by run; a tent's second side stands on the first side's lines, its
  * parts marked as its own (`tentSide`) and its feet checked where they stand.
@@ -190,6 +210,7 @@ function sidesSteel(
   };
   const firstSide: { lines: RunLine[]; first: number }[] = [];
   const stretches: LineMade[][] = [];
+  const pasts: AtEnds[] = [];
   const wide = sideWideOf(ask.sides[0]?.bands ?? []);
   tableRunsOf(ask).forEach((runs, k) => {
     runs.forEach((one, r) => {
@@ -206,6 +227,7 @@ function sidesSteel(
       const made = runSteel(pieces, run, lines, numbers, notes);
       out.legs += made.reduce((sum, line) => sum + line.legs.length, 0);
       if (k > 0) return;
+      pasts.push(run.past.along);
       firstSide.push({ lines, first });
       stretches.push(made);
       lines.forEach((line, i) => {
@@ -219,7 +241,7 @@ function sidesSteel(
   });
   pieces.tentSide(0);
   for (const made of stretches) earths(pieces, made);
-  return out;
+  return { ...out, past: pastEnds(pasts) };
 }
 
 /** A tilted frame's steel for one table. */

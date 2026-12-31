@@ -1,4 +1,5 @@
 import type { PanelMarketFacts } from '../format/panel-facts';
+import { ridgeGapOf } from './frame-ends';
 import { type FillAsk, type Filled, panelsFilled, tierMiddle } from './panel-fill';
 import type { LaidTable, TableKind } from './panel-fill-tables';
 import { holdAt } from './panel-holds';
@@ -70,6 +71,8 @@ function tableOf(
     readonly tiltDeg: number;
     readonly slopeDeg: number;
     readonly gapM: number;
+    /** How far apart a tent's two sides stand at its top, their panels lying `way`. */
+    readonly ridgeOf: (way: PanelRow['way']) => number;
     /** The way a table of two tiers keeps before and behind it. */
     readonly wayM: number;
   },
@@ -83,8 +86,8 @@ function tableOf(
   const tiers = ways.map((way) => {
     const size = sizes[way === SIDEWAYS ? SIDEWAYS : UPRIGHT];
     const tier = { way, alongM: size.alongM, deepM: size.upM * seen, inM };
-    // The two sides of a tent stand a panel gap apart; tiers on one plane, a panel gap along it.
-    inM += tier.deepM + (form === 'tent' ? at.gapM : at.gapM * seen);
+    // The two sides of a tent stand their own gap apart; tiers on one plane, a panel gap along it.
+    inM += tier.deepM + (form === 'tent' ? at.ridgeOf(tier.way) : at.gapM * seen);
     up += size.upM + at.gapM;
     return tier;
   });
@@ -137,7 +140,9 @@ function kindsOf(ask: TableAsk): FillAsk['kinds'] | null {
   const { slopeDeg } = ask.room.ground;
   // Along an edge nobody walks, the second of two tiers is reached from a way of its own.
   const wayM = liesLevel(ask) && ask.edgeShut ? ask.wayM : 0;
-  const at = { tiltDeg: tiltOf(ask), slopeDeg, gapM: ask.facts.gapM, wayM };
+  const { gapM } = ask.facts;
+  const ridgeOf = (way: PanelRow['way']) => ridgeGapOf({ way, hold: ask.hold }, gapM);
+  const at = { tiltDeg: tiltOf(ask), slopeDeg, gapM, ridgeOf, wayM };
   return ask.lows.flatMap((lowM) =>
     shapes.map((ways, i) => ({
       ...tableOf(ways, sizes, { ...at, lowM }, form),

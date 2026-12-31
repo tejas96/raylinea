@@ -1,4 +1,6 @@
 import { STEEL_SPAN_M } from '../format/steel-ranges';
+import type { PanelRow } from './panels';
+import type { LegEnd } from './steel';
 
 /**
  * Where a frame's legs stand up the tilt of a table: the front and the back line, and how many middle
@@ -15,6 +17,21 @@ const LEG_IN_M = 0.06;
 export const SIDEWAYS_IN_SHARE = 0.1;
 const SIDEWAYS_LEG_IN_M = 0.1;
 
+/**
+ * Whether both sides of a tent stand on one line of legs at its top, a flat plate there on both sides'
+ * rafters. Sideways panels lie on long bars along the row, and two of those have no room on one leg: each
+ * side then stands on a back line of its own, as a plain row does.
+ */
+export const onOneTop = (form: PanelRow['form'], sideways: boolean): boolean =>
+  form === 'tent' && !sideways;
+
+/**
+ * Whether a change of one end of a line is a leg's. A sideways tent once stood on one line of top legs, so what
+ * a person changed there is saved as `top`: each side's own back leg takes it.
+ */
+export const namesEnd = (saved: LegEnd | undefined, end: LegEnd | undefined): boolean =>
+  saved === end || (saved === 'top' && end === 'back');
+
 /** A stretch of a table as its legs read it, metres up from its low edge. */
 export interface LegsUnder {
   /** Its purlins' places, lowest first. */
@@ -24,7 +41,7 @@ export interface LegsUnder {
   readonly upM: number;
   /** One row alone whose panels lie sideways. */
   readonly sideways: boolean;
-  /** Where a tent's two sides meet, on their one line of top legs; `null` for a row. */
+  /** Where a tent's two sides meet on one line of top legs (`onOneTop`); `null` where they do not. */
   readonly ridgeM: number | null;
 }
 

@@ -19,6 +19,7 @@ import {
 import { steelFollowsFrame } from './steel-edit-rows';
 import type { PartScope } from './steel-foot';
 import { handSidesOf, legSideOf } from './steel-hand-side';
+import { namesEnd } from './steel-leg-places';
 import { steelTablesOf } from './steel-tables';
 
 /**
@@ -75,7 +76,7 @@ export function steelPartSizedHere(
       const same = (one: SteelOnLine & { readonly part: string }) =>
         one.part === part &&
         one.line === place.line &&
-        (!leg || (one.end === at.end && (at.end !== 'middle' || one.mid === at.mid)));
+        (!leg || (namesEnd(one.end, at.end) && (at.end !== 'middle' || one.mid === at.mid)));
       const sizes = [...(hand.sizes ?? []).filter((one) => !same(one)), { ...place, part, size }];
       return { ...hand, sizes };
     },

@@ -1,3 +1,4 @@
+import { endsApartOf } from './frame-ends';
 import { type GroundPoint, savedPoint } from './ground';
 import { liesOnSlope } from './panel-holds';
 import { rowEndPulled, rowTierLess, rowTurnedTo } from './panel-row-edit';
@@ -251,7 +252,7 @@ export function rowsCopyFree(ready: HandReady, newIds: readonly string[]): reado
     return Math.max(...at) - Math.min(...at);
   };
   const deep = reach(back) + gapM;
-  const wide = reach(along) + row.gap.metres;
+  const wide = reach(along) + endsApartOf(row.gap.metres);
   const pitch = lay.deepM + gapM;
   const moved = (axis: GroundPoint, by: number) =>
     ready.allAt({

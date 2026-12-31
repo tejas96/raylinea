@@ -16,7 +16,8 @@ const RIB_FACTS: ReadonlySet<RoofAsked> = new Set<RoofAsked>(['ribs', 'rib_at', 
 /**
  * Where a note is answered: the floor's sheet, the question of the beams below, the panel's frame height,
  * the question of the ribs (`rib`), the card at a roof's line, the feet's sheet, or the sheet of the
- * points with no rib; and `split`, a note answered by its own button: its rows cut where a heat gap is due.
+ * points with no rib; and the notes answered by their own button: `split`, its rows cut where a heat gap is
+ * due, and `apart`, frames that stand too near end to end moved apart.
  */
 export type SteelNoteAnswer =
   | 'floor'
@@ -26,7 +27,13 @@ export type SteelNoteAnswer =
   | 'card'
   | 'feet'
   | 'ribs'
-  | 'split';
+  | SteelNoteAct;
+
+/** The answers that are an act of the note's own button, and open nothing. */
+export const STEEL_NOTE_ACTS = ['split', 'apart'] as const;
+export type SteelNoteAct = (typeof STEEL_NOTE_ACTS)[number];
+export const isSteelNoteAct = (set: SteelNoteAnswer | null): set is SteelNoteAct =>
+  (STEEL_NOTE_ACTS as readonly (SteelNoteAnswer | null)[]).includes(set);
 
 /** Where a fact the maker asks is said. */
 function askedIn(fact: RoofAsked): SteelNoteAnswer | null {
@@ -46,6 +53,7 @@ export function steelNoteSetOf(note: SteelCardNote): SteelNoteAnswer | null {
       return note.say.kind === 'no_rib' ? 'ribs' : null;
     case 'said':
       if (note.say.kind === 'beams_taken') return 'beams';
+      if (note.say.kind === 'ends_near') return 'apart';
       return note.say.kind === 'run_long' ? 'split' : null;
     case 'hold':
       return note.fits ? 'card' : null;

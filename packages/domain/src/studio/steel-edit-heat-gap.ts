@@ -1,4 +1,5 @@
 import type { StudioDocument } from './document';
+import { ENDS_APART_M } from './frame-ends';
 import { panelSizeOf, type RowLay, rowLayOf } from './panel-rows';
 import type { PanelRow } from './panels';
 import type { GroundUnderRow } from './panels-cut';
@@ -56,6 +57,7 @@ const halvesFrom = (
 /** What a heat gap is made with: ids for the halves, its width, and the ground each row stands on. */
 export interface HeatGapHow {
   readonly newId: () => string;
+  /** Between the ends of the bars: the panels stand farther apart, by what each bar passes them. */
   readonly apartM: number;
   readonly groundUnder: GroundUnderRow;
 }
@@ -110,8 +112,8 @@ function rowsBesideCut(
 
 /**
  * A heat gap in a table's long bars, `atM` metres from its leading row's first panel edge: each of its
- * rows two panels wide or more that runs over that place split at its own panel gap nearest it, the
- * halves `apartM` apart, or more where a panel gap is near it, and the others gone with the half beside
+ * rows two panels wide or more that runs over that place split at its own panel gap nearest it, the bars
+ * of the halves `apartM` apart, or more where a panel gap is near it, and the others gone with the half beside
  * them. The cuts are one change: what a hand placed goes to the halves once all of them stand. The same
  * design where no row runs over it; `null` past the rows a design holds.
  */
@@ -136,7 +138,7 @@ export function steelTableSplitAt(
       uncut.push({ row, lay, before: own >= longM / 2 });
       continue;
     }
-    const wideM = Math.max(apartM, lay.gapM + HEAT_PAST_M);
+    const wideM = Math.max(apartM + ENDS_APART_M, lay.gapM + HEAT_PAST_M);
     const front = row.way === first.row.way;
     const cut = rowCutNear(row, lay, front ? own : own + rowPitchOf(lay) / 2 - BACK_BEFORE_M);
     // The rows behind are cut where the front line was, not where the bars' join stood.
@@ -208,8 +210,8 @@ function runSplit(
 }
 
 /**
- * Every table whose bars run on too long as the pieces its run names, a heat gap `apartM` wide between
- * them: one change. `null` past the rows a design holds, with nothing cut.
+ * Every table whose bars run on too long as the pieces its run names, their bars' ends
+ * a heat gap of `apartM` apart: one change. `null` past the rows a design holds, with nothing cut.
  */
 export function steelRunsSplit(
   document: StudioDocument,

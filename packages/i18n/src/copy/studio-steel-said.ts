@@ -81,6 +81,9 @@ export const SAID_LINE = {
     id: '{n, plural, one {a purlin you placed holds no panel} other {# purlins you placed hold no panel}}',
   },
   purlinsTouch: /*i18n*/ { id: 'two purlins stand too near: {m} from middle to middle' },
+  endsNear: /*i18n*/ {
+    id: 'the end of one frame stands too near the next: {m} between their panels',
+  },
   joinOff: /*i18n*/ { id: 'a joint you placed was too near a bar’s end' },
   joinedFrame: /*i18n*/ { id: 'a row joined to it has a frame of its own' },
   joinedHand: /*i18n*/ { id: 'a row joined to it has changes of its own' },
@@ -197,6 +200,8 @@ function plainLine(t: T, say: SteelMakerSaid, m: string): TranslatedText {
       return t(SAID_LINE.purlinOff, { n: say.n });
     case 'purlins_touch':
       return t(SAID_LINE.purlinsTouch, { m });
+    case 'ends_near':
+      return t(SAID_LINE.endsNear, { m });
     case 'join_off':
       return t(SAID_LINE.joinOff);
     case 'joined_own':

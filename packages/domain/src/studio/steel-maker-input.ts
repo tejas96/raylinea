@@ -8,7 +8,7 @@ import type { SceneFace } from './roof-scene';
 import { distanceToSegment, pointInside } from './roof-shape';
 import type { SteelBolt, SteelFloor, SteelFrame, SteelHand } from './steel';
 import { handOnSide, tentSideOf } from './steel-hand-side';
-import type { SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
+import type { AtEnds, SteelClash, SteelNote, SteelTable, V3 } from './steel-maker';
 
 /**
  * What the steel maker reads: each roof as the feet meet it — its outline and walls,
@@ -120,6 +120,12 @@ export function makerSiteOf(
   };
 }
 
+/** Such figures for each way of a table: along it, and up it. */
+export interface BothWays {
+  readonly along: AtEnds;
+  readonly up: AtEnds;
+}
+
 /** One band of a table: a row's panels, where they stand in the table's own ways. */
 export interface SteelBand {
   /** Its first panel edge along the table, and its low edge up it. */
@@ -145,6 +151,8 @@ export interface SteelBand {
     readonly toM: number;
     readonly shortSide: boolean;
   } | null;
+  /** How far past each of its own edges the next frame's panels stand; `Infinity` where none is near. */
+  readonly clear: BothWays;
 }
 
 /** One side of a table: its ways and its bands, the lead row's first. */
@@ -164,13 +172,15 @@ export interface SteelRowAsk {
   readonly form: PanelRow['form'];
   /** The low edge's height over the surface. */
   readonly lowM: number;
-  /** A tent has two, back to back; side 1 stands on side 0's top legs. */
+  /** A tent has two, back to back; side 1 stands on side 0's top legs, where they have some (`onOneTop`). */
   readonly sides: readonly SteelSideAsk[];
+  /** How far apart a tent's two sides stand at its top, level; `null` for a plain row. */
+  readonly ridgeGapM: number | null;
   readonly frame: SteelFrame;
   readonly hand: SteelHand | null;
   /** The side of its roof the table lies on, as the 3D model draws it; `null` on a flat roof. */
   readonly face: SceneFace | null;
-  /** What the table says before any maker: another row's own frame or hand, which it does not use. */
+  /** What the table says before any maker: another row's own frame or hand, which it does not use, and a next frame too near (`nearNotes`). */
   readonly notes?: readonly SteelNote[];
 }
 
@@ -256,7 +266,8 @@ export const clashAt = (roof: SteelRoofSite, at: V3, half: number): SteelClash |
   clashOf(roof, at, half)?.why ?? null;
 
 /** Upright panels: their long side up the tilt. Sideways panels lie with it along the row. */
-export const isSideways = (band: SteelBand): boolean => band.size.alongM > band.size.upM;
+export const isSideways = (band: Pick<SteelBand, 'size'>): boolean =>
+  band.size.alongM > band.size.upM;
 
 /** A band's step along the table from one panel edge to the next: a panel and its gap. */
 export const pitchOf = (band: Pick<SteelBand, 'size' | 'gapM'>): number =>

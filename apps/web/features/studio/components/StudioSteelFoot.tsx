@@ -88,8 +88,10 @@ export function StudioSteelFoot({
           coming={held.coming}
           storm={held.storm}
           roofs={steel.roofs.moves}
-          onSplit={() => steel.hand.moves.splitLong('all')}
-          gapOff={steel.hand.gapOff}
+          acts={{
+            split: { press: () => steel.hand.moves.splitLong('all'), off: steel.hand.gapOff },
+            apart: { press: steel.hand.moves.moveApart, off: steel.hand.apartOff ?? 0 },
+          }}
           editable={steel.editable}
           {...{ moves, words, units, onSite, footRef }}
         />

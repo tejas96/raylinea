@@ -87,6 +87,8 @@ export type SteelNote =
   | { readonly kind: 'purlin_off'; readonly n: number }
   /** Two purlins a hand put with next to no room between them. */
   | { readonly kind: 'purlins_touch'; readonly mm: number }
+  /** The next frame's panels stand `mm` past this one's: too near for an end clamp on each. */
+  | { readonly kind: 'ends_near'; readonly mm: number }
   /** A hand placed the purlins for a row of `was` tiers; the row now has `tiers`. */
   | { readonly kind: 'purlins_old'; readonly was: number; readonly tiers: number }
   /** A hand's join of a purlin too near the bar's end, or off it: the bar is joined where it may be. */

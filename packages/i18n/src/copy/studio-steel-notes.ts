@@ -97,6 +97,7 @@ const NOTE = {
   changeFeet: /*i18n*/ { id: 'Change the feet' },
   showThem: /*i18n*/ { id: 'Show them' },
   splitThem: /*i18n*/ { id: 'Split at the heat gap' },
+  moveApart: /*i18n*/ { id: 'Move them apart' },
 } as const;
 
 const MORE = {
@@ -248,6 +249,7 @@ export function studioSteelNotesWords(t: T) {
       feet: t(NOTE.changeFeet),
       ribs: t(NOTE.showThem),
       split: t(NOTE.splitThem),
+      apart: t(NOTE.moveApart),
     } satisfies Record<SteelNoteAnswer, TranslatedText>,
     moreTitle: t(MORE.title),
     moreChange: t(MORE.change),

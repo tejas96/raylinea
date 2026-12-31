@@ -1,3 +1,4 @@
+import { BAR_PAST_M } from './frame-ends';
 import type { RoofMaterial } from './roof-material';
 import { panelsInZones } from './roof-zones';
 import { dot3, placeOn, type SteelNote, type SteelPieces, UP } from './steel-maker';
@@ -17,6 +18,7 @@ import {
 } from './steel-maker-input';
 import { inRoofSteel } from './steel-maker-inroof';
 import { longRunOf } from './steel-maker-long-run';
+import { roomOf } from './steel-maker-near';
 import { raillessSteel } from './steel-maker-railless';
 import type { RoofPlans } from './steel-maker-roof-plans';
 import {
@@ -37,7 +39,7 @@ import {
   roofSideOf,
 } from './steel-maker-roof-site';
 import { FEET, railSays, railWaits, SHEETS } from './steel-maker-roof-waits';
-import { BAR_PAST_M, barMostOf, runsOf } from './steel-maker-run';
+import { barMostOf, runsOf } from './steel-maker-run';
 
 /**
  * A row that lies on a sloped roof: its frame by the roof's own feet — rails on hooks to
@@ -175,7 +177,7 @@ function spacingOf(ask: SteelRowAsk, foot: RoofFoot) {
   return { every: frame.rail?.everyM.metres ?? start, edge: frame.rail?.edgeM?.metres ?? null };
 }
 
-type RunBase = Omit<RoofRun, 'band' | 'x0' | 'x1'>;
+type RunBase = Omit<RoofRun, 'band' | 'x0' | 'x1' | 'room'>;
 
 /** What every stretch of a row's rails reads: the roof's foot and grids, the spacing, the bar, the bolts. */
 function runBase(
@@ -233,7 +235,10 @@ function bandRails(base: RunBase, roof: SteelRoofSite, band: SteelBand, shortOnl
   for (const one of runsOf([band])) {
     const pastMm = base.clampPastMm;
     const clamp = clampOn(base.pieces, base.ask, { frame: band, pastMm });
-    const run: RoofRun = { ...base, bolts: { ...base.bolts, clamp }, band, x0: one.x0, x1: one.x1 };
+    const run: RoofRun = {
+      ...{ ...base, bolts: { ...base.bolts, clamp }, band, x0: one.x0, x1: one.x1 },
+      room: roomOf([band], one),
+    };
     const laid = railsOf(run, shortOnly, roof.shape === 'curved');
     if (laid === null) continue;
     earths(base.pieces, base.ask, band, one.x0, one.x1);

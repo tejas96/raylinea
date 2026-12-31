@@ -3,6 +3,7 @@ import type { SteelRoofMoves, SteelScreen, SteelStormSaid } from '@raylinea/data
 import type {
   MeasurementSystem,
   SteelCardNote,
+  SteelNoteAct,
   SteelNoteAnswer,
   SteelNoteKind,
 } from '@raylinea/domain';
@@ -40,10 +41,29 @@ const NOTE_GLYPH: Readonly<Record<SteelNoteKind, ShellGlyphName>> = {
   said: 'info',
 };
 
+/** An act a note's own button makes: what a press does, and how many panels no longer fit after it. */
+interface NoteAct {
+  readonly press: () => void;
+  readonly off: number;
+}
+type SteelNoteActs = Readonly<Record<SteelNoteAct, NoteAct>>;
+
+/** The act a note is answered by; none where its button opens a sheet, or it has no button. */
+const actOf = (
+  set: SteelNoteAnswer | null,
+  acts: Readonly<Partial<Record<SteelNoteAnswer, NoteAct>>>,
+): NoteAct | undefined => (set === null ? undefined : acts[set]);
+
+/** What a note's own act costs, said beside it: nothing where every panel still fits. */
+function offSaid(set: SteelNoteAnswer | null, acts: SteelNoteActs, words: StudioCanvasWords) {
+  const off = actOf(set, acts)?.off ?? 0;
+  return off > 0 ? [words.steel.rows.split.off(off)] : [];
+}
+
 /**
  * The button of a note a person answers: *Set it* for the floor's sheet or the question of the beams
- * below, *Choose a frame* for the card, *Change the feet* for theirs, *Show them* for points with no rib, and *Split at the heat gap*, which
- * cuts every row the note counts at once;
+ * below, *Choose a frame* for the card, *Change the feet* for theirs, *Show them* for points with no rib;
+ * and *Split at the heat gap* and *Move them apart*, which change every row the note counts at once;
  * *Show* beside the checker's marks: the engineer's list, orange on the steel. Nothing for a note that
  * only says something, or for a reader who may not change the design.
  */
@@ -53,7 +73,7 @@ function SetIt({
   editable,
   moves,
   roofs,
-  onSplit,
+  acts,
   words,
 }: {
   note: SteelCardNote;
@@ -62,7 +82,7 @@ function SetIt({
   editable: boolean;
   moves: NotesMoves;
   roofs: SteelRoofMoves;
-  onSplit: () => void;
+  acts: SteelNoteActs;
   words: StudioCanvasWords;
 }) {
   const show = note.kind === 'marked';
@@ -72,9 +92,10 @@ function SetIt({
       ? null
       : words.steel.noteSet[set];
   if (label === null || (!show && !editable)) return null;
+  const act = actOf(set, acts);
   const press = () => {
     if (show) moves.openOwn('engineer');
-    else if (set === 'split') onSplit();
+    else if (act !== undefined) act.press();
     else roofs.setNote(note);
   };
   return (
@@ -103,8 +124,7 @@ export function StudioSteelNotes({
   storm,
   moves,
   roofs,
-  onSplit,
-  gapOff,
+  acts,
   editable,
   words,
   units,
@@ -121,10 +141,8 @@ export function StudioSteelNotes({
   storm: SteelStormSaid | null;
   moves: NotesMoves & Pick<SteelScreen['moves'], 'weatherAgain'>;
   roofs: SteelRoofMoves;
-  /** Cuts every row past its longest run where a heat gap is due. */
-  onSplit: () => void;
-  /** How many panels no longer fit after that cut. */
-  gapOff: number;
+  /** What a note's own button does. */
+  acts: SteelNoteActs;
   /** The reader may change the design: only then is a note set from here. */
   editable: boolean;
   words: StudioCanvasWords;
@@ -169,9 +187,7 @@ export function StudioSteelNotes({
               <span className="hg-steel-note-said">
                 <span className="hg-steel-note-line">{lineOf(note)}</span>
                 <span className="hg-panels-line">
-                  {sets[i] === 'split' && gapOff > 0
-                    ? `${whyOf(note)} ${words.steel.rows.split.off(gapOff)}`
-                    : whyOf(note)}
+                  {[whyOf(note), ...offSaid(sets[i] ?? null, acts, words)].join(' ')}
                 </span>
               </span>
               <SetIt
@@ -180,7 +196,7 @@ export function StudioSteelNotes({
                 editable={editable}
                 moves={moves}
                 roofs={roofs}
-                onSplit={onSplit}
+                acts={acts}
                 words={words}
               />
             </li>

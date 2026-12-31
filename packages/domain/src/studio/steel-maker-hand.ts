@@ -14,6 +14,7 @@ import {
   type SteelPart,
   type SteelSize,
 } from './steel';
+import { namesEnd } from './steel-leg-places';
 import { legEndCode } from './steel-maker';
 
 /**
@@ -36,8 +37,8 @@ function fitOf(on: SteelOnLine, place: PartPlace): number {
   if (on.line === undefined) return 0;
   if (on.line !== place.line) return -1;
   if (on.end === undefined) return 1;
-  if (on.end !== place.end) return -1;
-  return on.end === 'middle' && on.mid !== place.mid ? -1 : 2;
+  if (!namesEnd(on.end, place.end) || (on.end === 'middle' && on.mid !== place.mid)) return -1;
+  return on.end === place.end ? 3 : 2;
 }
 
 /** The change of a list that names a place best; `undefined` with none. */
@@ -164,13 +165,21 @@ export interface HandBeam {
   readonly size: SteelSize;
 }
 
-/** A hand's beams over the lines `ids` names, each from its lower line to its higher; one of a line gone is passed by. */
-export function handBeams(hand: SteelHand | null, ids: readonly (PartId | null)[]): HandBeam[] {
+/**
+ * A hand's beams over the lines `ids` names, each from its lower line to its higher; one of a line gone is passed
+ * by. `oneTop`: the table's two sides share their top legs (`onOneTop`), else a beam over one lies on the back legs.
+ */
+export function handBeams(
+  hand: SteelHand | null,
+  ids: readonly (PartId | null)[],
+  oneTop: boolean,
+): HandBeam[] {
   const out: HandBeam[] = [];
   for (const beam of hand?.beams ?? []) {
     const [a, b] = [ids.indexOf(beam.from), ids.indexOf(beam.to)];
     if (a < 0 || b < 0 || a === b) continue;
-    const end = legEndCode(beam.end, beam.end === 'middle' ? (beam.mid ?? 0) : 0);
+    const over = !oneTop && namesEnd(beam.end, 'back') ? 'back' : beam.end;
+    const end = legEndCode(over, over === 'middle' ? (beam.mid ?? 0) : 0);
     out.push({ from: Math.min(a, b), to: Math.max(a, b), end, size: beam.size });
   }
   return out;

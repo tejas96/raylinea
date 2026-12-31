@@ -267,7 +267,7 @@ export interface SteelMarketFacts {
   };
   /** A stock bar's length and the saw's cut; the shortest piece is a rule (`pieceLeastM`). */
   readonly bar: { readonly m: number; readonly sawMm: number };
-  /** The longest run before a heat gap, by material, and the gap. */
+  /** The longest run before a heat gap, by material, and the gap between the bars' ends. */
   readonly heatGap: {
     readonly steelM: number;
     readonly aluminiumM: number;

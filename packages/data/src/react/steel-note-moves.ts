@@ -1,6 +1,7 @@
 import {
   type CardLine,
   cardLinesOf,
+  isSteelNoteAct,
   type ReadyAsk,
   type SteelCardNote,
   type SteelStepEvent,
@@ -48,8 +49,8 @@ export function noteSet(context: NoteContext, note: SteelCardNote) {
   const { dispatch } = context;
   const document = context.document();
   const set = steelNoteSetOf(note);
-  // A split is the note's own act (`splitLong`): it opens nothing.
-  if (document === null || set === null || set === 'split') return;
+  // A split and a move apart are the note's own acts (`splitLong`, `moveApart`): they open nothing.
+  if (document === null || set === null || isSteelNoteAct(set)) return;
   if (set === 'feet') return drilledOpened(context);
   if (set === 'ribs') return dispatch({ type: 'open_frame', frame: 'ribs' });
   const roof = noteRoofOf(note);

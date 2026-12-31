@@ -286,6 +286,11 @@ export interface SteelRowsScreen {
   readonly cuts: boolean;
   /** How many panels no longer fit after the heat gap offered at the foot now; 0 with none offered. */
   readonly gapOff: number;
+  /**
+   * How many panels no longer fit once the tables that stand too near end to end are moved apart (`moveApart`);
+   * `null` while no notes are open, or where nothing may move.
+   */
+  readonly apartOff: number | null;
   /** A sheet of these holds the foot. */
   readonly open: boolean;
   /** The roof whose fall More opens: the first with steel; `null` with none. */

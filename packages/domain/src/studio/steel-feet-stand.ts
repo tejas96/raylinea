@@ -1,5 +1,6 @@
 import type { TentSide } from './steel';
 import { handOnSide, tentSideOf } from './steel-hand-side';
+import { onOneTop } from './steel-leg-places';
 import {
   barKindOf,
   type SteelMade,
@@ -9,6 +10,7 @@ import {
 } from './steel-maker';
 import { handBeams } from './steel-maker-hand';
 import type { SteelRowAsk } from './steel-maker-input';
+import { liesAlone } from './steel-maker-near';
 import { STEEL_LEG_KINDS } from './steel-parts';
 
 /**
@@ -133,10 +135,13 @@ interface LegOn {
 
 /** The hand's beams of a table, each with the side of it it lies on. */
 const beamsOf = (ask: SteelRowAsk, row: SteelRowMade) =>
-  ask.sides.flatMap((_, k) => {
+  ask.sides.flatMap(({ bands }, k) => {
     const side = tentSideOf(k);
     const hand = ask.hand && handOnSide(ask.hand, side);
-    return handBeams(hand, row.ids).map((beam) => ({ ...beam, side }));
+    return handBeams(hand, row.ids, onOneTop(ask.form, liesAlone(bands))).map((beam) => ({
+      ...beam,
+      side,
+    }));
   });
 
 /** The legs of a table, by their line. */

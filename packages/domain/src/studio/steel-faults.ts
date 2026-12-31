@@ -1,7 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import { STEEL_SPAN_M } from '../format/steel-ranges';
+import { ON_LEGS } from './frame-ends';
 import { walkedUnder } from './panel-holds';
-import type { KnownHold } from './panel-layout';
 import type { SteelFrame } from './steel';
 import { cutMmOf } from './steel-cuts';
 import { TO_MM_M } from './steel-edit';
@@ -42,8 +42,6 @@ export type {
 
 /** The shortest leg a block or a plate takes: ours, confirm. */
 const LEG_LEAST_M = 0.15;
-/** The holds a tilted frame on legs is made for: their lines, ends and rafters are checked. */
-const ON_LEGS: ReadonlySet<KnownHold> = new Set(['blocks', 'bolted', 'walk_under']);
 
 /** One piece longer than a bar gives or than people carry up; a leg too short. */
 function pieceFault(
@@ -153,7 +151,7 @@ function tableFaults(
     (pergola === undefined ? rowSpanOf(ask) + input.spanSlackM : frame.rules.sagRodM);
   for (const m of row.spans)
     if (m > most + TO_MM_M) out.push({ kind: 'span', row: row.index, m, most });
-  if ((ON_LEGS as ReadonlySet<string>).has(ask.hold) && !readyIn(NO_LEG_LINES, frame.ready)) {
+  if (ON_LEGS.has(ask.hold) && !readyIn(NO_LEG_LINES, frame.ready)) {
     endFaults(row, ask, out);
     rafterFaults(input, row, ask, out);
   }

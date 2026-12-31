@@ -2,13 +2,10 @@ import type { SteelMarketFacts } from '../format/steel-facts';
 import type { PanelRow } from './panels';
 import type { StudioSteel } from './steel';
 import { handSidesOf } from './steel-hand-side';
-import { tableMakerOf } from './steel-made-by';
+import { clampMakerOf } from './steel-made-by';
 import { clampBoltOf } from './steel-maker-fasten';
 import { sizeFor } from './steel-maker-hand';
 import type { SteelTables } from './steel-tables';
-
-/** The maker's frames with no end clamp: a cable frame's own parts, and in-roof's own kit. */
-const NO_END_CLAMP: readonly string[] = ['cable', 'in_roof'];
 
 /**
  * How long the end clamps' bolts are over panels `frameMm` tall, on the rows given: the
@@ -27,10 +24,9 @@ export function endClampBoltsOf(
   const longs = steel.rows.flatMap((own) => {
     const hold = leadOf.has(own.row) ? undefined : holds.get(own.row);
     const frame = steel.frames.find((each) => each.id === own.frame);
-    if (hold === undefined || frame === undefined || NO_END_CLAMP.includes(frame.ready)) return [];
-    const maker = tableMakerOf(hold, frame.ready);
-    // Bolts through the panel's own holes hold it on a frame on legs, where the frame says so.
-    if (maker === null || (maker === 'frame' && frame.hold === 'bolts')) return [];
+    if (hold === undefined || frame === undefined) return [];
+    const maker = clampMakerOf(hold, frame);
+    if (maker === null) return [];
     // A frame on legs reads each side of a tent by itself.
     const sides = own.hand === undefined ? [null] : handSidesOf(own.hand);
     const hands = maker === 'frame' ? sides : [own.hand ?? null];

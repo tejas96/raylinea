@@ -1,3 +1,4 @@
+import { endsApartOf } from './frame-ends';
 import type { GroundPoint } from './ground';
 import { liesOnSlope } from './panel-holds';
 import type { RowDraft } from './panel-layout';
@@ -43,12 +44,12 @@ export function roundRows(
   });
 }
 
-/** A row's table from above, a way wider in front of it and behind it, and a gap wider at its ends. */
+/** A row's table from above, a way wider in front of it and behind it, and the room of two frame ends wider at its own. */
 function rowRing(row: RowDraft, lay: RowLay, wayM: number, gapM: number): readonly GroundPoint[] {
   const side = lay.sides[0];
   const along = side?.along ?? { east: 1, north: 0, up: 0 };
   const back = { east: along.north, north: -along.east };
-  const w = lay.wideM / 2 + gapM;
+  const w = lay.wideM / 2 + endsApartOf(gapM);
   const d = lay.deepM / 2 + wayM;
   return (
     [

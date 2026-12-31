@@ -1,7 +1,9 @@
 import type { SteelFixing } from '../format/steel-facts';
+import { BAR_PAST_M } from './frame-ends';
 import type { FaceEdgeKind } from './roof-scene';
 import type { SteelSize } from './steel';
 import {
+  type AtEnds,
   type BoltKey,
   placeOn,
   type SteelNote,
@@ -11,6 +13,7 @@ import {
 import { jointClamp } from './steel-maker-clamps';
 import type { ClampHold } from './steel-maker-fasten';
 import {
+  type BothWays,
   type P2,
   pitchOf,
   type SteelBand,
@@ -19,7 +22,6 @@ import {
   tierLowOf,
 } from './steel-maker-input';
 import type { RoofSide, SideGrid } from './steel-maker-roof-site';
-import { BAR_PAST_M } from './steel-maker-run';
 
 /**
  * One stretch of a table lying on a sloped roof, as its rails and short rails read it:
@@ -50,6 +52,8 @@ export interface RoofRun {
   readonly band: SteelBand;
   readonly x0: number;
   readonly x1: number;
+  /** The most a rail may run past its panels; `pastOf` it where no support draws the rail on. */
+  readonly room: BothWays;
   readonly rail: SteelSize;
   readonly spacing: { readonly every: number; readonly edge: number | null };
   readonly footM: number;
@@ -170,7 +174,7 @@ export const clampIn = (l: boolean, r: boolean, gap: number): number =>
 /**
  * A rail along the row over rafters or seams may run on to the next one past its last load, so nothing
  * it carries hangs past a support: where its supports are sought, one spacing past its loads on a grid,
- * else its own ends (`near`).
+ * else its own ends (`near`). It never runs into the next frame's.
  */
 export function reachAlong(
   run: RoofRun,
@@ -179,12 +183,20 @@ export function reachAlong(
 ) {
   const every = run.spacing.every;
   const gridded = run.grid !== null && run.foot.grid !== 'purlins';
-  return gridded ? ([loads[0] - every, loads[1] + every] as const) : near;
+  const [lo, hi] = mostAlong(run);
+  return gridded
+    ? ([Math.max(lo, loads[0] - every), Math.min(hi, loads[1] + every)] as const)
+    : near;
 }
 
+/** The farthest a rail along the row may reach, each way. */
+const mostAlong = ({ x0, x1, room }: RoofRun): AtEnds => [x0 - room.along[0], x1 + room.along[1]];
+
 /** A rail's ends: its own (`near`), or a bar's allowance past its outermost supports where they stand farther out. */
-export const endsPast = (near: readonly [number, number], at: readonly number[]) =>
-  [
-    Math.min(near[0], (at[0] ?? near[0]) - BAR_PAST_M),
-    Math.max(near[1], (at.at(-1) ?? near[1]) + BAR_PAST_M),
-  ] as const;
+export function endsPast(run: RoofRun, near: AtEnds, at: readonly number[]): AtEnds {
+  const [lo, hi] = mostAlong(run);
+  return [
+    Math.max(lo, Math.min(near[0], (at[0] ?? near[0]) - BAR_PAST_M)),
+    Math.min(hi, Math.max(near[1], (at.at(-1) ?? near[1]) + BAR_PAST_M)),
+  ];
+}

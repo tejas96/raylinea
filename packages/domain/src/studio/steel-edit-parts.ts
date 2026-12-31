@@ -19,6 +19,7 @@ import { handWithLines, idsFrom } from './steel-edit-lines';
 import { handWithPurlins, purlinBesideOf, purlinLandsAt } from './steel-edit-purlins';
 import { frameOfRow, type LineAt, steelFramesChanged, steelHandsChanged } from './steel-edit-rows';
 import { legSideOf } from './steel-hand-side';
+import { namesEnd } from './steel-leg-places';
 import type { PanelReach } from './steel-panel-line';
 
 /**
@@ -41,8 +42,10 @@ const placeOf = (id: PartId, end: LegEnd | null, mid: number): SteelOnLine => ({
   ...(end === 'middle' ? { mid } : {}),
 });
 
-const samePlace = (on: SteelOnLine, place: SteelOnLine): boolean =>
-  on.line === place.line && on.end === place.end && (on.mid ?? 0) === (place.mid ?? 0);
+const samePlace = (saved: SteelOnLine, place: SteelOnLine): boolean =>
+  saved.line === place.line &&
+  namesEnd(saved.end, place.end) &&
+  (saved.mid ?? 0) === (place.mid ?? 0);
 
 /**
  * The design with the hand of a part's row changed at its place: the same design where there is no such
