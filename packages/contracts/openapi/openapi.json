@@ -263850,6 +263850,7 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "G-04",
                               "G-06",
                               "E-01",
                               "E-02",
@@ -263859,6 +263860,7 @@
                               "E-06",
                               "E-07",
                               "E-08",
+                              "S-01",
                               "S-06"
                             ]
                           },
@@ -263915,6 +263917,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -264050,6 +264054,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -264169,6 +264175,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -264283,6 +264291,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -264386,6 +264396,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -264521,6 +264533,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -264640,6 +264654,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -264754,6 +264770,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -264838,6 +264856,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -264973,6 +264993,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -265092,6 +265114,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -265206,6 +265230,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -267392,6 +267418,7 @@
                               "G-01",
                               "G-02",
                               "G-03",
+                              "G-04",
                               "G-06",
                               "E-01",
                               "E-02",
@@ -267401,6 +267428,7 @@
                               "E-06",
                               "E-07",
                               "E-08",
+                              "S-01",
                               "S-06"
                             ]
                           },
@@ -267457,6 +267485,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -267592,6 +267622,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -267711,6 +267743,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -267825,6 +267859,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -267928,6 +267964,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -268063,6 +268101,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -268182,6 +268222,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -268296,6 +268338,8 @@
                                               "board",
                                               "earth",
                                               "leg",
+                                              "steel",
+                                              "block",
                                               "point",
                                               "string",
                                               "plate"
@@ -268380,6 +268424,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -268515,6 +268561,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -268634,6 +268682,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"
@@ -268748,6 +268798,8 @@
                                         "board",
                                         "earth",
                                         "leg",
+                                        "steel",
+                                        "block",
                                         "point",
                                         "string",
                                         "plate"

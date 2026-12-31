@@ -51,7 +51,7 @@ export function whereGrid(
   tables: readonly TablePlaced[],
   place: ViewPlace,
   from: Across,
-  { count, layout, length }: DrawingWords,
+  { count, degrees, layout, length }: DrawingWords,
 ): Grid {
   // Tables that all look one way say it once, in the facts.
   const each = looksOf(tables, layout).length > 1;
@@ -71,9 +71,7 @@ export function whereGrid(
       return [
         count(number),
         ...[near.right - from.right, near.up - from.up, wideM, deepM, highM].map(length),
-        ...(each
-          ? [layout.degrees(tiltDeg), tent ? layout.bothWays : layout.degrees(facingDeg)]
-          : []),
+        ...(each ? [degrees(tiltDeg), tent ? layout.bothWays : layout.bearing(facingDeg)] : []),
       ];
     }),
   };

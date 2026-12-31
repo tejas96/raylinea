@@ -84,6 +84,8 @@ export interface DrawingWords {
   readonly sheetOf: (nth: number, many: number) => string;
   /** `1:75`. */
   readonly ratio: (scale: number) => string;
+  /** For a sheet whose views have different scales. */
+  readonly asShown: string;
   /** On a drawing, with no unit; in feet and inches it says them. */
   readonly length: (metres: number) => string;
   readonly lengthUnit: (metres: number) => string;
@@ -101,6 +103,8 @@ export interface DrawingWords {
   /** The note that names the unit of every length. */
   readonly unit: string;
   readonly offNorth: (degrees: number) => string;
+  /** How steep something stands, or a sun, to a tenth. */
+  readonly degrees: (degrees: number) => string;
   readonly layout: LayoutWords;
   readonly place: SiteWords;
   readonly cover: CoverWords;
@@ -140,7 +144,8 @@ export interface LayoutWords {
   ];
   /** The last two columns, where the tables do not all look one way. */
   readonly eachWay: readonly [tilt: string, facing: string];
-  readonly degrees: (degrees: number) => string;
+  /** A way of the compass. */
+  readonly bearing: (degrees: number) => string;
   readonly bothWays: string;
   /** That a fact differs from table to table: the list has it. */
   readonly inList: string;

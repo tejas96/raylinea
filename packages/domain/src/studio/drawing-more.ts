@@ -17,6 +17,19 @@ function columnsOf(grids: readonly Grid[]): readonly (readonly Block[])[] {
   return columns;
 }
 
+/**
+ * What stands in the column beside a drawing, and what goes to a sheet of its own where that is too high: the first
+ * blocks go first.
+ */
+export function columnFits(
+  blocks: readonly Block[],
+  high: number,
+): readonly [here: readonly Block[], further: readonly Block[]] {
+  let from = 0;
+  while (from < blocks.length - 1 && stackHigh(blocks.slice(from)) > high) from += 1;
+  return [blocks.slice(from), blocks.slice(0, from)];
+}
+
 /** Lists that a sheet has no room for, on sheets of their own: so many columns side by side. */
 export function furtherSheets(
   code: DrawingCode,

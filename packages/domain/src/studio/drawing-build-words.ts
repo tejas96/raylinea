@@ -107,6 +107,8 @@ export interface LightningWords {
   readonly sideUnder: string;
   readonly ground: string;
   readonly panels: string;
+  /** A note: so many heights of roofs have no room beside a side view. */
+  readonly moreHeights: (many: number) => string;
   readonly list: {
     readonly title: string;
     readonly heads: Readonly<Record<'la' | 'on' | 'rod' | 'top' | 'right' | 'up', string>>;

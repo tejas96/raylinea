@@ -34,7 +34,7 @@ export const linesDrawn = (
 });
 
 /** How a shape is drawn: a maker names only the inks there are. */
-interface ShapeLook {
+export interface ShapeLook {
   readonly ink: DrawingInk;
   readonly fill?: DrawingInk;
   readonly wide: number;

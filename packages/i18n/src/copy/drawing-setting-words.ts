@@ -35,7 +35,6 @@ const SITE = {
   across: /*i18n*/ { id: 'A to C and B to D' },
   rowToRow: /*i18n*/ { id: 'Row to row' },
   tableToTable: /*i18n*/ { id: 'Table to table' },
-  span: /*i18n*/ { id: '{low} to {high}' },
 } as const;
 
 const LEGEND = {
@@ -91,15 +90,11 @@ const NOTES = {
   bare: /*i18n*/ { id: 'Table {tables} has no posts yet: its point is its corner.' },
 } as const;
 
-const EXACT = 3;
 /** A share of a length, in hundredths of a percent: 1 cm in 100 m. */
 const PER_SHARE = 10_000;
 const HUNDREDTHS = { maximumFractionDigits: 2 };
 
-export function drawingSettingWords(
-  t: T,
-  { length, lengthUnit, unit }: DrawingFigures,
-): SettingWords {
+export function drawingSettingWords(t: T, { lengthUnit, unit }: DrawingFigures): SettingWords {
   const plain = (metres: number, digits: number) => assembled(metres.toFixed(digits));
   return {
     under: (map) => t(map ? SETTING.under : SETTING.underBare),
@@ -116,8 +111,6 @@ export function drawingSettingWords(
       ...{ across: t(SITE.across), rowToRow: t(SITE.rowToRow) },
       tableToTable: t(SITE.tableToTable),
       utm: ({ zone, north }) => assembled(`WGS 84, UTM ${zone}${north ? 'N' : 'S'}`),
-      span: (low, high) =>
-        low === high ? lengthUnit(low) : t(SITE.span, { low: length(low), high: lengthUnit(high) }),
     },
     legend: {
       ...{ corner: t(LEGEND.corner), end: t(LEGEND.end) },
@@ -126,7 +119,6 @@ export function drawingSettingWords(
     posts: {
       title: (tables, count) => t(POSTS.title, { tables, count }),
       noScale: t(POSTS.noScale),
-      exact: (metres) => plain(metres, EXACT),
       section: (names) => t(POSTS.section, { names }),
       near: (mm) => t(POSTS.near, { size: unit(mm, 'mm', { maximumFractionDigits: 0 }) }),
       string: t(POSTS.string),

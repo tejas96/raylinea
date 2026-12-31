@@ -1,3 +1,4 @@
+import { type ProvenanceTier, weakestTier } from '../format/qualified';
 import type { StudioDocument } from './document';
 import { roofHeightOf } from './roof-height';
 import { standsOn } from './roof-kind';
@@ -45,17 +46,22 @@ export function roofHeights(
   return { lowM, topM, lows: at(lowM), tops: at(topM) };
 }
 
-/** Whether a person measured a roof's height, or a scan, and that of each roof under it. */
-export function heightKnown(document: StudioDocument, index: number): boolean {
+/** Who knows how high a roof stands: it is no surer than any of the roofs under it. */
+export function heightTier(document: StudioDocument, index: number): ProvenanceTier {
   // Links stored in a ring end where they began.
   const seen = new Set<number>();
+  const tiers: ProvenanceTier[] = [];
   let at: number | null = index;
   while (at !== null && !seen.has(at)) {
     seen.add(at);
     const roof: StudioDocument['roofs'][number] | undefined = document.roofs[at];
-    if (roof === undefined) return true;
-    if (roofHeightOf(roof, 0).tier === 'assumed') return false;
+    if (roof === undefined) break;
+    tiers.push(roofHeightOf(roof, 0).tier);
     at = standsOn(document, roof);
   }
-  return true;
+  return weakestTier(tiers) ?? 'measured';
 }
+
+/** Whether a person measured a roof's height, or a scan, and that of each roof under it. */
+export const heightKnown = (document: StudioDocument, index: number): boolean =>
+  heightTier(document, index) !== 'assumed';

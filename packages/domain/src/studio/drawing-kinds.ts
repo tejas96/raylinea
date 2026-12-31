@@ -20,6 +20,15 @@ const SIGNS: Readonly<Record<DrawingGroup, readonly DesignSignKind[]>> = {
   structure: ['steel'],
 };
 
-/** The signs of a sheet: the wiring and the steel each wait for their own; the customer's page and all else for both. */
+/**
+ * What the customer reads waits for both signs. Of the wiring a section shows only boxes that stand on a roof, whose
+ * weight the steel's sign covers.
+ */
+const ALONE: Readonly<Partial<Record<Code, readonly DesignSignKind[]>>> = {
+  'E-01': DESIGN_SIGN_KINDS,
+  'G-04': SIGNS.structure,
+};
+
+/** The signs of a sheet: the wiring and the steel each wait for their own, all else for both. */
 export const signsOnSheet = (code: Code): readonly DesignSignKind[] =>
-  code === 'E-01' ? DESIGN_SIGN_KINDS : SIGNS[drawingGroupOf(code)];
+  ALONE[code] ?? SIGNS[drawingGroupOf(code)];

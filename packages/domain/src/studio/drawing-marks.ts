@@ -8,9 +8,9 @@ import type { Stored } from './roof-parts';
 
 /** The drawings of a set, in the order they are bound. G: general; E: electrical; S: structure. */
 export const DRAWING_CODES = [
-  ...(['G-01', 'G-02', 'G-03', 'G-06'] as const),
+  ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-06'] as const),
   ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
-  ...(['S-06'] as const),
+  ...(['S-01', 'S-06'] as const),
 ] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 
@@ -39,16 +39,19 @@ export const DRAWING_INKS = [
   'tight',
   /** The head of a table. */
   'head',
-  /** A rail, a lifeline, a walkway. */
+  /** A rail, a lifeline, a walkway; in the steel its rafters, beams and under-rails. */
   'guard',
   /** What a person has to see: no sign, a fault, a cable with no way. */
   'warn',
   'paper',
   /** An earth wire and its sign. */
   'earth',
-  /** Solar power on the customer's page, and a plate that tells of more than one supply. */
+  /**
+   * Solar power on the customer's page, a plate that tells of more than one supply, an LA with its strip, a ray of
+   * the sun, and what holds the steel to a roof.
+   */
   'sun',
-  /** Power from the grid there, and a plate that says what to do. */
+  /** Power from the grid there, a plate that says what to do; in the steel its purlins, rails and base bars. */
   'act',
   /** The plate that tells a fire crew of the solar. */
   'safe',
@@ -103,8 +106,12 @@ export const DRAWING_PARTS = [
   /** The line round what stands in one box. */
   'board',
   'earth',
-  /** A leg, a post or a foot of the steel, from above. */
+  /** A leg, a post or a foot of the steel. */
   'leg',
+  /** The other bars of the steel. */
+  'steel',
+  /** What the steel stands on, or is held to a roof with. */
+  'block',
   /** A point that a surveyor sets out. */
   'point',
   /** A string from panel to panel. */
@@ -175,9 +182,9 @@ export type DrawingMark = DrawnLine | DrawnRound | DrawnWords | DrawnLogo;
 export type SheetMark = DrawingMark & { readonly of: Stored<DrawingPart> };
 
 /**
- * A part of a sheet drawn to scale, one scale for all of a sheet. Its marks are millimetres of the sheet as all
- * are; the rest says how to go back from them to metres on the ground, north up. What is seen from before or from
- * the side lies on no ground: there only the scale holds.
+ * A part of a sheet drawn to scale. Its marks are millimetres of the sheet as all are; the rest says how to go
+ * back from them to metres on the ground, north up. What is seen from before or from the side lies on no ground:
+ * there only the scale holds.
  */
 export interface DrawingView {
   /** One to so many. */

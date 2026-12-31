@@ -1,7 +1,12 @@
+import type { ProvenanceTier } from '../format/qualified';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import type { UtmZone } from './site-utm';
+import type { SteelPartName } from './steel-parts';
 
-/** What the sheets of the steel say: the weights for the engineer, and the points for the surveyor. */
+/**
+ * What the sheets of the steel say: the weights for the engineer, the points for the surveyor, the parts of a
+ * table, and the house where it is cut.
+ */
 
 /** What a table stands on: its legs, the posts of a ground site, or the feet on a sloped roof. */
 export type StandsOn = 'leg' | 'post' | 'foot';
@@ -123,14 +128,11 @@ export interface SettingWords {
     >
   > & {
     readonly utm: (zone: UtmZone) => string;
-    readonly span: (leastM: number, mostM: number) => string;
   };
   readonly legend: Readonly<Record<'corner' | 'end' | 'endBare' | 'post', string>>;
   readonly posts: {
     readonly title: (tables: string, posts: number) => string;
     readonly noScale: string;
-    /** To the millimetre: many equal lengths add up to the whole. */
-    readonly exact: (metres: number) => string;
     readonly section: (names: string) => string;
     readonly near: (mm: number) => string;
     readonly string: string;
@@ -151,7 +153,104 @@ export interface SettingWords {
   };
 }
 
+/** Each table from above, from before it and from its side, with what it is made of. */
+export interface GaWords {
+  /** By the tables that are alike. */
+  readonly top: (tables: string) => string;
+  /** The steel lies under the panels, and is drawn all the same. */
+  readonly through: string;
+  readonly front: string;
+  /** On a sloped roof a person looks along it, not level. */
+  readonly along: string;
+  readonly side: string;
+  readonly solid: string;
+  /** `end`: only the right end of a long table is there. */
+  readonly solidUnder: (end: boolean) => string;
+  readonly members: Readonly<
+    Record<'title' | 'number' | 'part' | 'size' | 'many' | 'byEngineer', string>
+  > & {
+    readonly name: (part: SteelPartName) => string;
+    readonly block: (longMm: number, wideMm: number, highMm: number) => string;
+  };
+  readonly table: {
+    /** `frames`: the tables of one pergola stand on one. */
+    readonly title: (tables: number, frames: number) => string;
+    readonly heads: Readonly<
+      Record<'tables' | 'panels' | 'legs' | 'tilt' | 'low' | 'high' | 'roof', string>
+    >;
+    /** The roofs that they stand on, where these are too many for a name each. */
+    readonly roofs: (many: number) => string;
+  };
+  readonly notes: Readonly<
+    Record<
+      'exact' | 'edges' | 'legs' | 'square' | 'bolts' | 'estimate' | 'beam' | 'shared' | 'falls',
+      string
+    >
+  > & {
+    /** Supports drawn on one line stand up to this far apart. */
+    readonly offLine: (length: string) => string;
+    readonly noSteel: (tables: string) => string;
+    readonly byEngineer: (tables: string) => string;
+  };
+}
+
+/** The house and its tables where they are cut. */
+export interface SectionWords {
+  readonly title: string;
+  /** From the way at the left to the way at the right, looking the third way, in degrees from north. */
+  readonly under: (fromDeg: number, toDeg: number, lookDeg: number) => string;
+  /** The letter at both ends of the cut on the plan. */
+  readonly letter: string;
+  readonly inside: string;
+  readonly rows: {
+    readonly title: string;
+    /** `june`: the lowest noon sun is June's, south of the equator. */
+    readonly sun: (degrees: number, june: boolean) => string;
+  };
+  readonly heights: Readonly<Record<'title' | 'wall', string>> & {
+    /** A height, and who knows it. */
+    readonly from: (height: string, from: ProvenanceTier) => string;
+    /** A sloped roof is as high as its low edge. */
+    readonly eave: (roof: string) => string;
+    readonly slab: (roof: string) => string;
+  };
+  readonly facts: Readonly<Record<'title' | 'tables' | 'tilt' | 'gap', string>> & {
+    readonly noon: (june: boolean) => string;
+    /** `noon`: the sun's height at noon says it; else it is one that shines straight on the rows. */
+    readonly limit: (noon: boolean) => string;
+    readonly over: (degrees: number) => string;
+  };
+  readonly legend: Readonly<Record<'cut' | 'behind' | 'panel' | 'la' | 'before', string>>;
+  readonly notes: Readonly<
+    Record<
+      | 'cut'
+      | 'broken'
+      | 'slab'
+      | 'site'
+      | 'level'
+      | 'turned'
+      | 'aside'
+      | 'noPin'
+      | 'noSteel'
+      | 'someNumbers',
+      string
+    >
+  > & {
+    /** The roofs whose height nobody measured. */
+    readonly guess: (names: string) => string;
+    readonly shade: (june: boolean) => string;
+    /** A floor that falls one in so many to its drain. */
+    readonly fall: (roof: string, oneIn: number) => string;
+    readonly byEngineer: (tables: string) => string;
+  };
+}
+
 export interface SteelWords {
+  /** In metres to the millimetre: many equal lengths add up to the whole. */
+  readonly exact: (metres: number) => string;
+  readonly span: (least: string, most: string) => string;
   readonly loads: LoadsWords;
   readonly setting: SettingWords;
+  readonly ga: GaWords;
+  readonly section: SectionWords;
 }
