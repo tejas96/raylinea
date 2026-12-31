@@ -94,6 +94,10 @@ function moneyColumns(
   ];
 }
 
+/** The one count of a paper that is no office's and has no rates: what to order, or what stands at the site. */
+const countHead = (reader: BomPaper['reader'], { qty, order }: BomPaperWords) =>
+  reader === 'outside' ? qty : order;
+
 /** The columns a reader of the paper needs, and with rates what each line costs. */
 export function usePaperColumns(paper: BomPaper, words: BomPaperWords): readonly ItemColumn[] {
   const format = useFormat();
@@ -147,7 +151,7 @@ export function usePaperColumns(paper: BomPaper, words: BomPaperWords): readonly
         ? orderApart
         : [
             {
-              ...{ head: words.order, width: WIDTH.ordered, figure: true },
+              ...{ head: countHead(reader, words), width: WIDTH.ordered, figure: true },
               of: ({ order, unit }: PaperRow) => (
                 <b>
                   {number(order)} {unit}

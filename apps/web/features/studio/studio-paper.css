@@ -26,6 +26,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Between two papers of a set. */
+  gap: var(--sp-5);
   min-block-size: 0;
   padding: max(var(--sp-5), env(safe-area-inset-top), var(--hg-phone-inset-top, 0px)) var(--sp-5)
     var(--sp-3);

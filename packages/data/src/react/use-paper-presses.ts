@@ -12,11 +12,15 @@ import { readFailureOf } from './read';
 /** What the paper is of is another by now, or is being counted again. */
 export class PaperMovedOnError extends Error {}
 
+/** What was told of the site is not kept with it, and the paper would say what stood before. */
+export class SiteUnsavedError extends Error {}
+
 /** There is a newer paper than the one the press was made over. */
 export class NewerPaperError extends Error {}
 
 function troubleOf(error: unknown): PaperTrouble {
   if (error instanceof UnsavedError) return 'unsaved';
+  if (error instanceof SiteUnsavedError) return 'site_unsaved';
   if (error instanceof LateError) return 'late';
   if (error instanceof DrawingsNotSignedError) return 'not_signed';
   if (error instanceof NewerPaperError) return 'newer';

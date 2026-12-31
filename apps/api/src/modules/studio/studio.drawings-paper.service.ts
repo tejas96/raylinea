@@ -11,8 +11,8 @@ import {
 } from '@raylinea/contracts';
 import {
   type DesignSignKind,
+  type DrawingCode,
   type DrawingPage,
-  type DrawingReader,
   type DrawnSheet,
   drawingsFor,
   hasViewsSheet,
@@ -42,9 +42,9 @@ const CAD_COPY = 'dxf';
 
 type Paper = Pick<StoredPaper<'drawings'>, 'id' | 'content'>;
 
-/** The set of this reader has pictures of the panels that stand. */
-const hasViews = ({ panels }: StudioDocument, forWhom: DrawingReader): boolean =>
-  hasViewsSheet(forWhom) && (panels?.rows.length ?? 0) > 0;
+/** These drawings have pictures of the panels that stand. */
+const hasViews = ({ panels }: StudioDocument, only: readonly DrawingCode[]): boolean =>
+  hasViewsSheet(only) && (panels?.rows.length ?? 0) > 0;
 
 const notSigned = (missing: readonly DesignSignKind[]) =>
   refusalWithFacts(drawingsNotSignedEnvelope, HttpStatus.UNPROCESSABLE_ENTITY, {
@@ -53,10 +53,15 @@ const notSigned = (missing: readonly DesignSignKind[]) =>
     facts: { missing: [...missing] },
   });
 
+/** What the place makes in a year, as the sheets say it. */
+const yearOf = ({ counted, yearUnknown }: DrawingsPaperWrite) =>
+  counted.energy?.kwh ?? (yearUnknown === true ? null : ('unread' as const));
+
 /**
- * The drawings of a design on paper. The device says only which design it looked at, what that counts and who the
- * paper is for: the sheets are drawn here, from the design as it is saved, and are kept with the version that it is.
- * A sheet that a sign names is the one that was signed.
+ * The drawings of a design on paper. The device says which design it looked at, what that counts, who the paper is for,
+ * which drawings a person picked, and the numbers that a power company knows the site by: the sheets are drawn here,
+ * from the design as it is saved, and are kept with the version that it is. A sheet that a sign names is the one that
+ * was signed.
  */
 @Injectable()
 export class StudioDrawingsPaperService {
@@ -82,8 +87,9 @@ export class StudioDrawingsPaperService {
     madeBy: string,
     act: Act,
   ): Promise<DrawingsPaperAnswer> {
-    const { version: saved, site: seenSite, counted: count, yearUnknown, wiringFaults } = asked;
-    const { reader: forWhom = 'all', pictures } = asked;
+    const { version: saved, site: seenSite, counted: count, wiringFaults } = asked;
+    const { reader: forWhom = 'all', pictures, connection = null } = asked;
+    const only = asked.drawings ?? drawingsFor(forWhom);
     const { tenantId } = reader;
     const design = await this.papers.reached(reader, designId);
     await this.papers.holdToSave(reader, designId, saved);
@@ -94,29 +100,32 @@ export class StudioDrawingsPaperService {
       this.papers.keptBeside(reader, designId, pack),
     ]);
     const ask = { designId, saved, seenSite, count, ...beside };
-    const of = await this.rows.versionToDraw(tenantId, ask, forWhom, act);
+    const of = await this.rows.versionToDraw(tenantId, ask, only, act);
     if (of === null) throw savedSince();
     const { document, signs, signed, pictured } = of;
     const missing = signsAwaited(forWhom, signs);
     if (missing.length > 0) throw notSigned(missing);
     const wanted = { answer: 'views_wanted', versionId: of.id } as const;
-    const asks = pictures === 'wait' && hasViews(document, forWhom);
-    const viewsBarred = asks ? await this.views.barred(reader, design, act.now) : null;
-    const waits = asks && viewsBarred === null;
+    const { waits, viewsBarred } =
+      pictures === 'wait' && hasViews(document, only)
+        ? await this.askedForViews(reader, design, act.now)
+        : { waits: false, viewsBarred: null };
     // With none of them there is no need to draw the rest first.
     if (waits && pictured.size === 0) return wanted;
     const { t } = await createTranslator(PAPER_LANGUAGE);
     const { weather, roofs } = beside;
-    const yearKwh = count.energy?.kwh ?? (yearUnknown === true ? null : ('unread' as const));
     const drawn = {
-      ...{ document, design, yearKwh, weather, formats, roofs, installer: head.company.name },
+      ...{ document, design, weather, formats, roofs, installer: head.company.name },
+      yearKwh: yearOf(asked),
       // An app that knows no pictures would draw a sheet of empty rooms.
       set: {
-        ...{ only: drawingsFor(forWhom), signed },
+        ...{ only, signed, connection },
         pictured: pictures === undefined ? NOT_PICTURED : pictured,
       },
     };
     const pages = await this.told({ designId, saved }, () => drawingsMadeOf(t, drawn));
+    // The design has none of the drawings that a person picked: a paper with no sheet is no paper.
+    if (pages.length === 0) throw new NotFoundException('No such sheet.');
     const isPictured = pages.some(({ code }) => code === VIEWS_SHEET);
     if (waits && !isPictured) return wanted;
     const kept = await this.rows.keep(
@@ -139,6 +148,12 @@ export class StudioDrawingsPaperService {
     const made = await this.shown(tenantId, paper, sheets);
     const lacks = isPictured || viewsBarred === null ? undefined : viewsBarred;
     return { answer: 'made', paper: { ...made, viewsBarred: lacks } };
+  }
+
+  /** A device is waited for only where this person may keep what it takes; `viewsBarred`: why they may not. */
+  private async askedForViews(...of: Parameters<StudioDesignViewsService['barred']>) {
+    const viewsBarred = await this.views.barred(...of);
+    return { waits: viewsBarred === null, viewsBarred };
   }
 
   /** What a sign was given on, for the screen that shows the design under the signer's name. */

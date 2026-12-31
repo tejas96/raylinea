@@ -34,7 +34,7 @@ export function SignPapers({
       <h3>{approval.covers}</h3>
       {sheets === null ? null : (
         <ul className="hg-approval-codes">
-          {papersOf(sheets, 'all').map(({ sheet, nth: at }) => (
+          {papersOf(sheets).map(({ sheet, nth: at }) => (
             <li key={sheet.code}>
               <Pressable
                 accessibilityLabel={drawingSheetName({ ...sheet, part: null })}

@@ -105,6 +105,15 @@ const SITE = {
   trail: /*i18n*/ { id: 'Breadcrumb' },
 } as const;
 
+/** The power company of a site and the load that it allows: the page that prints the papers asks for them too. */
+export const siteConnectionWords = (t: T) => ({
+  operator: t(SITE.operator),
+  operatorPlaceholder: t(SITE.operatorPlaceholder),
+  load: t(SITE.load),
+  loadUnit: t(SITE.loadUnit),
+  loadWrong: (most: string) => t(SITE.loadWrong, { most }),
+});
+
 /**
  * Every word the Site details form says. `started`: the design already opened once,
  * so the form is a change to its site — its button saves and goes back to the design. `drawingStays`:
@@ -160,17 +169,13 @@ export function siteDetailsWords(
     districtPlaceholder: t(SITE.districtPlaceholder),
     districtWhy: t(SITE.districtWhy),
     needsState: t(SITE.needsState),
-    operator: t(SITE.operator),
-    operatorPlaceholder: t(SITE.operatorPlaceholder),
+    ...siteConnectionWords(t),
     operatorOnly: (state: string) => t(SITE.operatorOnly, { state }),
     operatorNone: (state: string) => t(SITE.operatorNone, { state }),
     closeList: t(SITE.closeList),
     phase: t(SITE.phase),
     phases: { single: t(SITE.single), three: t(SITE.three) },
-    load: t(SITE.load),
-    loadUnit: t(SITE.loadUnit),
     loadLater: t(SITE.loadLater),
-    loadWrong: (most: string) => t(SITE.loadWrong, { most }),
     next: started
       ? { roof: t(drawingStays ? SITE.nextAgainStays : SITE.nextAgain), ground: t(SITE.nextAgain) }
       : { roof: t(SITE.nextRoof), ground: t(SITE.nextLand) },

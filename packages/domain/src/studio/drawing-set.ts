@@ -16,8 +16,6 @@ import { lineDrawing, needsTransformer } from './drawing-line';
 import { loadsDrawing } from './drawing-loads';
 import type { SteelAsked } from './drawing-loads-seen';
 import {
-  DRAWING_CODES,
-  type DrawingCode,
   type DrawingPage,
   type DrawingSheet,
   type DrawnSheet,
@@ -28,6 +26,7 @@ import { marksOf } from './drawing-pen';
 import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
 import { readOn } from './drawing-read';
+import type { ConnectionNumbers } from './drawing-readers';
 import { scheduleDrawing } from './drawing-schedule';
 import { sectionDrawing } from './drawing-section';
 import { settingDrawing } from './drawing-setting';
@@ -39,6 +38,7 @@ import type { DrawingHeadSaid, DrawingWords } from './drawing-words';
 import { wayOf } from './panel-cross-ways';
 import { roofSceneOf } from './roof-scene-build';
 import { roofsWorked } from './roof-worked';
+import { DRAWING_CODES, type DrawingCode } from './vocabulary';
 import { feedsNothing } from './wiring-lines';
 import { phasedParts, type WiredAsk, wiringPartsOf } from './wiring-parts';
 
@@ -67,6 +67,8 @@ export interface SetAsk {
   readonly signed: readonly DrawingPage[];
   /** The pictures of the 3D that there are, by their names. With one of them missing the 3D views are left out. */
   readonly pictured: ReadonlySet<string> | 'all';
+  /** For a power company: what it knows the site by, on the cover. `null`: the set is for another reader. */
+  readonly connection: ConnectionNumbers | null;
 }
 
 /** Makes one drawing of a design: its sheets, none where the design has nothing for it. */
@@ -227,14 +229,14 @@ export function drawingPagesOf(
   set: SetAsk,
 ): readonly DrawingPage[] {
   const plan = planOf(ask);
-  const { only, pictured } = set;
+  const { only, pictured, connection } = set;
   const others = setOf(makersOf(ask, plan, words), set);
   const has = (picture: string) => pictured === 'all' || pictured.has(picture);
   const drawings = only.includes(VIEWS_SHEET) ? withViews(others, ask, plan, has, words) : others;
   const cover = () =>
     coverDrawing(
       { ...ask, ...plan },
-      { others: listedOf(drawings, words), pictured: has(COVER_VIEW) },
+      { others: listedOf(drawings, words), pictured: has(COVER_VIEW), connection },
       words,
     );
   const sheets = [...(only.includes(COVER) ? [cover()] : []), ...drawings];

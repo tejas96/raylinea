@@ -1,18 +1,11 @@
 import type { GroundPoint } from './ground';
 import type { Stored } from './roof-parts';
+import type { DrawingCode } from './vocabulary';
 
 /**
  * A drawing of a design on an A3 sheet: one list of lines, circles and words, in millimetres from the
  * sheet's top left corner. Whatever shows a sheet reads this list, so no two ever differ.
  */
-
-/** The drawings of a set, in the order they are bound. G: general; E: electrical; S: structure. */
-export const DRAWING_CODES = [
-  ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06'] as const),
-  ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
-  ...(['S-01', 'S-06'] as const),
-] as const;
-export type DrawingCode = (typeof DRAWING_CODES)[number];
 
 /** A3, lying. */
 export const DRAWING_MM = { wide: 420, deep: 297 } as const;

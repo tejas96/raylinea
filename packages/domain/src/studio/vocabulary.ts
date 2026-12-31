@@ -34,6 +34,14 @@ export type DesignActRefusal = (typeof DESIGN_ACT_REFUSALS)[number];
 export const DESIGN_SIGN_KINDS = ['steel', 'electric'] as const;
 export type DesignSignKind = (typeof DESIGN_SIGN_KINDS)[number];
 
+/** The drawings of a set, in the order they are bound. G: general; E: electrical; S: structure. */
+export const DRAWING_CODES = [
+  ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06'] as const),
+  ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
+  ...(['S-01', 'S-06'] as const),
+] as const;
+export type DrawingCode = (typeof DRAWING_CODES)[number];
+
 /** Whether a design has what a sign of this kind is of: steel under its panels, or its wiring. */
 export const hasToSign = (
   kind: DesignSignKind,

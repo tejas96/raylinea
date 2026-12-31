@@ -1,11 +1,15 @@
 import type { BomPaper, BomPaperWrite, PaperFile } from '@raylinea/contracts';
-import type { BoughtBom, PaperReader, ShownBom } from '@raylinea/domain';
+import type { BomReader, BoughtBom, PaperReader, ShownBom } from '@raylinea/domain';
 import type { ResultNote } from './result-note-view';
 
 /** The BOM on paper, as its window shows it: what a paper is asked for, the paper itself, and its files. */
 
-/** What a person picks of a paper. */
-export type PaperChoice = Pick<BomPaperWrite, 'reader' | 'size' | 'withRates'>;
+/** What a paper of the BOM is asked for with. */
+export type PaperOf = Pick<BomPaperWrite, 'reader' | 'size' | 'withRates'>;
+/** What a person picks of a paper in the BOM's own window. */
+export interface PaperChoice extends PaperOf {
+  readonly reader: BomReader;
+}
 
 /**
  * What a press asks of a paper. `look`: on the screen; `save` and `send`: its PDF. Of the BOM alone, `excel`: the
@@ -25,6 +29,8 @@ export type PaperTrouble =
   | 'newer'
   /** What is drawn is not saved, and a paper is of a design that is. */
   | 'unsaved'
+  /** Nor is what was told of the site beside the paper, and the paper says it. */
+  | 'site_unsaved'
   /** The set of this reader waits for a sign. */
   | 'not_signed'
   /** The design keeps no pictures of its 3D yet, and this person may not keep any. */
@@ -55,7 +61,7 @@ export interface BomPapers {
 }
 
 /** What a paper is written from: the whole list, whatever part of it is in sight, and the save it is of. */
-export interface BomPaperFrom extends PaperChoice, Readonly<Pick<BomPaperWrite, 'version' | 'kw'>> {
+export interface BomPaperFrom extends PaperOf, Readonly<Pick<BomPaperWrite, 'version' | 'kw'>> {
   readonly bom: ShownBom;
   readonly bought: BoughtBom;
   readonly notes: readonly ResultNote[];

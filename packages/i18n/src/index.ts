@@ -171,6 +171,7 @@ export * from './copy/otp-input';
 export * from './copy/owner-dashboard';
 export * from './copy/owner-dashboard-csv';
 export * from './copy/paged-document';
+export { paperSetWords } from './copy/paper-set';
 export * from './copy/payment-messages';
 export type { PaymentTermsWords } from './copy/payment-terms';
 export {

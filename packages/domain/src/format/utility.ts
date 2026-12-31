@@ -15,6 +15,7 @@
  */
 
 import { type HomeTariff, IN_HOME_TARIFFS } from './home-tariff';
+import { IN_UTILITY_PAPERS, type UtilityPapers } from './utility-papers';
 
 export interface UtilityRegion {
   readonly region: string;
@@ -44,6 +45,8 @@ export interface UtilityDirectory {
   readonly waits: readonly UtilityWait[];
   /** What an operator charges a home; none for an operator whose order has not been read. */
   readonly homeTariffs: readonly HomeTariff[];
+  /** The papers that an operator asks for; none for an operator whose rule has not been read. */
+  readonly papers: readonly UtilityPapers[];
 }
 
 /** The operators serving a region — empty where the market declares none. */
@@ -146,4 +149,5 @@ export const IN_UTILITIES: UtilityDirectory = {
    */
   waits: [{ procedure: 'net_metering_approval', typicalWeeks: { from: 3, to: 6 } }],
   homeTariffs: IN_HOME_TARIFFS,
+  papers: IN_UTILITY_PAPERS,
 };

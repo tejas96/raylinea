@@ -92,7 +92,10 @@ export interface PageToPrint {
   readonly put: SignedUpload;
 }
 
-/** A record's page to print; its file kept already, so nothing is made again; or null: no such record. */
+/**
+ * A record's page to print; `kept`: its file is there, made before or by this very step, so nothing is printed; or
+ * null: no such record.
+ */
 export type RecordToPrint =
   | ({ readonly kind: 'page' } & PageToPrint)
   | { readonly kind: 'kept'; readonly fileId: string }

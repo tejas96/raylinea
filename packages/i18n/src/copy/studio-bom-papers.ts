@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { PaperReader, PaperSize } from '@raylinea/domain';
+import type { BomReader, PaperSize } from '@raylinea/domain';
 import type { MessageRef, Translator } from '../runtime';
 import { assembled } from './assembled';
 
@@ -27,7 +27,7 @@ const PLAIN = {
   empty: /*i18n*/ { id: 'The list has nothing for this paper' },
 } as const;
 
-const READER: Readonly<Record<PaperReader, { name: MessageRef; shows: MessageRef }>> = {
+const READER: Readonly<Record<BomReader, { name: MessageRef; shows: MessageRef }>> = {
   office: {
     name: /*i18n*/ { id: 'Office' },
     shows: /*i18n*/ { id: 'It shows all that the list has' },
@@ -74,6 +74,7 @@ const TROUBLE = {
   moved_on: /*i18n*/ { id: 'The design has just changed' },
   newer: /*i18n*/ { id: 'There is a newer one now' },
   unsaved: /*i18n*/ { id: 'The design is not saved yet' },
+  site_unsaved: /*i18n*/ { id: 'The DISCOM or the load is not saved' },
   not_signed: /*i18n*/ { id: 'A sign is missing' },
   no_views: /*i18n*/ {
     id: 'A person who can change the design must print the drawings first',
@@ -94,9 +95,9 @@ export function studioBomPapersWords(t: T) {
   ) as Record<keyof typeof PLAIN, TranslatedText>;
   return {
     ...all,
-    reader: (reader: PaperReader) => t(READER[reader].name),
+    reader: (reader: BomReader) => t(READER[reader].name),
     /** What is on the paper of this reader, and on no other. */
-    shows: (reader: PaperReader) => t(READER[reader].shows),
+    shows: (reader: BomReader) => t(READER[reader].shows),
     /** "A4": a size has one name in each language. */
     sizeOf: (size: PaperSize): TranslatedText => assembled(size.toUpperCase()),
     making: (use: keyof typeof DOING) => t(DOING[use].making),

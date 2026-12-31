@@ -13,12 +13,15 @@ import { Working } from './StudioSteelTile';
 export function PaperSaid<Ask extends { readonly use: PaperUse }>({
   out,
   rest = null,
+  failed = null,
   words,
   onAgain,
 }: {
   out: PaperOut<Ask>;
   /** What there is to say, and to try again, while no press is out; the words of it also before a file is handed on. */
   rest?: { readonly words: TranslatedText; readonly onAgain: (() => void) | null } | null;
+  /** Why the last press failed, where that names one of the papers. */
+  failed?: TranslatedText | null;
   words: StudioCanvasWords;
   onAgain: (ask: Ask) => void;
 }) {
@@ -60,7 +63,7 @@ export function PaperSaid<Ask extends { readonly use: PaperUse }>({
       ) : null}
       {out.kind === 'failed' ? (
         <>
-          {papers.trouble(out.why, out.ask.use)}
+          {failed ?? papers.trouble(out.why, out.ask.use)}
           {tryAgain(() => onAgain(out.ask))}
         </>
       ) : null}

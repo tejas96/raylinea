@@ -203,36 +203,3 @@
     inset-inline-end: max(var(--sp-4), env(safe-area-inset-right));
   }
 }
-
-/* ── who they are printed for ─────────────────────────────────────────────────────────────── */
-
-.hg-drawing-papers > h3 {
-  margin: 0;
-  font-size: var(--fs-body-sm);
-  font-weight: var(--fw-regular);
-  color: var(--text-secondary);
-}
-
-.hg-drawing-papers > ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--sp-24) * 1.75)), 1fr));
-  column-gap: var(--sp-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hg-drawing-papers li {
-  display: flex;
-  gap: var(--sp-3);
-  align-items: baseline;
-  padding-block: var(--sp-3);
-  border-block-end: var(--hg-studio-line) solid var(--line-soft);
-  font-size: var(--fs-body-sm);
-}
-
-.hg-drawing-papers li b {
-  flex: none;
-  font-weight: var(--fw-regular);
-  color: var(--text-secondary);
-}

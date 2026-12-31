@@ -71,9 +71,11 @@ function housesWith(papers: readonly RoofPaper[], ask: DrawingAsk): RoofPapersSh
 export function useRoofPapers(input: {
   readonly designId: string;
   readonly window: ResultWindow;
+  /** The page that prints the papers of the design is open: it lists the certificates, and the buildings with none. */
+  readonly printing: boolean;
   readonly maySign: boolean;
   readonly opened: DesignDetail | null;
-  /** What the design's papers are drawn from, while the signs' window stands open. */
+  /** What the design's papers are drawn from, while a window with certificates stands open. */
   readonly drawn: {
     readonly ask: DrawingAsk | null;
     readonly coming: boolean;
@@ -85,7 +87,7 @@ export function useRoofPapers(input: {
   /** The design is read again: it was saved elsewhere. */
   readonly readAgain: () => Promise<unknown>;
 }): { readonly screen: RoofPapersScreen; readonly back: () => boolean } {
-  const { designId, window, maySign, opened, drawn, latest, queue } = input;
+  const { designId, window, printing, maySign, opened, drawn, latest, queue } = input;
   const { roofPaper } = useRepositories();
   const cache = useQueryClient();
   const tenantId = useTenantId();
@@ -95,7 +97,7 @@ export function useRoofPapers(input: {
   const query = useQuery({
     queryKey,
     queryFn: ({ signal }) => roofPaper.list(designId, signal),
-    enabled: isOpen && tenantId !== '',
+    enabled: (isOpen || printing) && tenantId !== '',
   });
   const { data: papers = null, refetch } = query;
   const { outOf, press, leave } = usePaperPresses<string, RoofPaperAsk>();
@@ -169,10 +171,10 @@ export function useRoofPapers(input: {
 
   const { ask } = drawn;
   const houses = useMemo(() => {
-    // Who may not sign sees the certificates that were made, and no form.
-    if (ask === null || papers === null || (papers.length === 0 && !maySign)) return null;
-    return housesWith(papers, ask);
-  }, [ask, papers, maySign]);
+    if (ask === null || papers === null) return null;
+    // Who may not sign sees the certificates that were made, and no form; the print page also names the buildings with none.
+    return papers.length > 0 || maySign || printing ? housesWith(papers, ask) : null;
+  }, [ask, papers, maySign, printing]);
   const readAgain = useCallback(() => void refetch(), [refetch]);
   const whose = [opened?.subject.customerName, opened && siteLineOf(opened.site)];
   const shown = useSameFields<RoofPapersShown>({
@@ -203,7 +205,7 @@ export function useRoofPapers(input: {
   });
   return {
     screen: useSameFields<RoofPapersScreen>({
-      ...{ shown: isOpen ? shown : null, paper },
+      ...{ shown: isOpen || printing ? shown : null, paper },
       ...{ out: outOf(here), moves },
     }),
     back: () => {

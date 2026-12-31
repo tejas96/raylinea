@@ -5,6 +5,7 @@ import {
   type BoughtLine,
   type CrewFacts,
   crewFactsOf,
+  installedOf,
   NOT_AS_DRAWN,
   offPaperOf,
   onPaperOf,
@@ -61,7 +62,7 @@ function crewLabel(label: BomLabel, line: ShownLine, { t, words, say }: Said): s
 }
 
 function labelsOf(line: ShownLine, reader: BomPaperWrite['reader'], said: Said): string[] {
-  if (reader === 'supplier') return [];
+  if (reader === 'supplier' || reader === 'outside') return [];
   if (reader === 'office') {
     return line.labels.map((label) => said.words.change.label(label, said.say).said);
   }
@@ -69,6 +70,11 @@ function labelsOf(line: ShownLine, reader: BomPaperWrite['reader'], said: Said):
     .filter(({ kind }) => FOR_CREW.has(kind))
     .map((label) => crewLabel(label, line, said));
 }
+
+const pricedOf = (line: ShownLine, bought: BoughtLine, words: StudioBomWords): Row['priced'] => ({
+  ...{ thing: bought.thing, tax: bought.tax, amount: bought.amount },
+  per: bought.per === line.unit ? null : words.unit(bought.per, 1),
+});
 
 function rowOf(
   line: ShownLine,
@@ -78,6 +84,14 @@ function rowOf(
 ): Row {
   const { words, say } = said;
   const office = reader === 'office';
+  if (reader === 'outside') {
+    const { line: stands, count, unit } = installedOf(line);
+    return {
+      ...{ name: words.name(stands, say), spec: words.spec(stands, say) || null },
+      ...{ make: line.make, note: null, labels: [], qty: null, wastage: null, countedIn: null },
+      ...{ order: count, unit: words.unit(unit, count), priced: pricedOf(line, bought, words) },
+    };
+  }
   return {
     name: words.name(line, say),
     spec: words.spec(line, say) || null,
@@ -92,10 +106,7 @@ function rowOf(
         : null,
     order: line.order,
     unit: words.unitOf(line, say),
-    priced: {
-      ...{ thing: bought.thing, tax: bought.tax, amount: bought.amount },
-      per: bought.per === line.unit ? null : words.unit(bought.per, 1),
-    },
+    priced: pricedOf(line, bought, words),
   };
 }
 

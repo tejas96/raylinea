@@ -1,5 +1,10 @@
-import { DRAWING_CODES, type DrawingCode, type DrawingPage } from './drawing-marks';
-import { DESIGN_SIGN_KINDS, type DesignSignKind } from './vocabulary';
+import type { DrawingPage } from './drawing-marks';
+import {
+  DESIGN_SIGN_KINDS,
+  type DesignSignKind,
+  DRAWING_CODES,
+  type DrawingCode,
+} from './vocabulary';
 
 /** What kind of drawing a sheet is: in which group of the set it stands, and whose sign it waits for. */
 

@@ -41,6 +41,14 @@ const proposalFacts = z.object({
   forecastLikelihood: z.array(z.object({ stage: z.enum(FORECAST_STAGES), likelihood: packRate })),
 });
 
+const utilityPapers = z.object({
+  operator: z.string(),
+  drawings: z.array(z.string()).min(1),
+  bom: z.boolean(),
+  mostKw: z.number().positive().nullable(),
+  source: z.object({ name: z.string(), year: packCount }),
+});
+
 const homeTariff = z.object({
   operator: z.string(),
   from: z.string().refine(isCalendarDate),
@@ -175,6 +183,8 @@ export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = 
     ),
     /** A pack stored before the Panels step holds no home prices: the usual tariff is read. */
     homeTariffs: z.array(homeTariff).default([]),
+    /** A pack stored before the sets of papers holds none: each power company gets the usual set. */
+    papers: z.array(utilityPapers).default([]),
   }),
   /** A pack stored before proposals declares no areas and no proposal facts, until the next revision. */
   areas: z.array(area).default([]),

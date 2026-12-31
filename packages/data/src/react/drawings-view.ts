@@ -1,4 +1,4 @@
-import type { DrawingsAbout, DrawingsPaper, DrawingsPart } from '@raylinea/contracts';
+import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
 import type {
   DesignSignKind,
   DrawingHeadSaid,
@@ -39,18 +39,23 @@ export interface ViewsShown {
   readonly again: (() => void) | null;
 }
 
+/**
+ * Where the wiring stands for the drawings of it: the design has none, it could not be worked out (`failed`), nothing
+ * in it feeds a house yet (`bare`: no inverter), or it does.
+ */
+export type WiringStands = 'none' | 'failed' | 'bare' | 'feeds';
+
 export interface DrawingsShown extends SheetsShown {
   readonly views: ViewsShown;
   /** The steps' own words of what is not done or not right. */
   readonly notes: readonly ResultNote[];
-  /** The design has no wiring, so the set has no drawing of it. */
-  readonly noWiring: boolean;
+  readonly wiring: WiringStands;
   /** What of the sheets could not be read; `canRetry`: reading it again may help, and else it comes by itself. */
   readonly unread: readonly DrawingsPart[];
   readonly canRetry: boolean;
   /**
-   * The page that prints them, for this reader; `awaits`: the signs that the reader's set waits for, as far as this
-   * device knows them. `null`: it is closed.
+   * The page that prints the papers of the design, for this reader; `awaits`: the signs that this reader's drawings
+   * wait for, as far as this device knows them. `null`: it is closed.
    */
   readonly print: {
     readonly reader: DrawingReader;
@@ -67,7 +72,7 @@ export interface DrawingsScreen {
     readonly open: () => void;
     readonly toSheet: (sheet: number) => void;
     readonly closeSheet: () => void;
-    /** Opens the page that prints them, or picks another reader there. */
+    /** Opens the page that prints the papers of the design, or picks another reader there. */
     readonly print: (reader: DrawingReader) => void;
     readonly closePrint: () => void;
     /** What could not be read is read again. */
@@ -75,39 +80,20 @@ export interface DrawingsScreen {
   };
 }
 
-/** A file beside the paper's own: all drawings for a CAD program, or the picture of `sheet`. */
+/** A file beside their paper: all drawings for a CAD program, or the picture of `sheet`. */
 export type DrawingsFile =
   | { readonly use: 'dxf' }
   | { readonly use: 'png'; readonly sheet: Pick<DrawnSheet, 'code' | 'part' | 'pictures'> };
 
-/** One press for the paper of a reader. `look`: on the screen. */
-export interface DrawingsPrintAsk {
-  readonly use: 'look' | 'save' | 'send';
-  readonly reader: DrawingReader;
-}
-export type DrawingsPaperAsk = DrawingsPrintAsk | DrawingsFile;
-
 /** Why a paper has not the 3D views of its set: this device could not keep them, or keeps none. */
 export type ViewsLeftOut = 'failed' | ViewsBarred;
 
-export interface DrawingsPaperScreen {
-  /** The paper on the screen, over the window; `null`: there is none. */
-  readonly shown: DrawingsPaper | null;
-  /** Of the last paper made to look at, print or send; `null`: nothing is left out of it. */
-  readonly viewsLeftOut: ViewsLeftOut | null;
+/** The files that leave the drawings' own window; their paper leaves with the others (`paper-set-view.ts`). */
+export interface DrawingsFilesScreen {
   /** The sheet whose PNG was made without the picture that it has on the screen; `null`: that of none. */
   readonly unpictured: DrawingsFile | null;
-  /** Where the last press for the paper stands. */
-  readonly out: PaperOut<DrawingsPrintAsk>;
-  /** And the last one for a file beside it: it goes on while the page that prints them is open. */
+  /** Where the last press stands: it goes on while the page that prints them is open. */
   readonly file: PaperOut<DrawingsFile>;
-  /** The signs that the server missed as it refused that paper. */
-  readonly missing: readonly DesignSignKind[];
-  readonly moves: {
-    /** A press while one of its kind is out does nothing. The paper in sight is the one that is saved. */
-    readonly take: (ask: DrawingsPaperAsk, hands: PaperTaker) => void;
-    /** Makes the paper in sight anew, in its place: its 3D views are tried again. */
-    readonly again: (reader: DrawingReader) => void;
-    readonly close: () => void;
-  };
+  /** A press while one is out does nothing. */
+  readonly take: (ask: DrawingsFile, hands: PaperTaker) => void;
 }

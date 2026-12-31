@@ -75,7 +75,7 @@ function PrintedDrawings({ paper }: { paper: DrawingsPaper }) {
   const read = usePicturesRead(paper);
   usePrintReady(drawn);
   usePrintRefused(lost || read?.views === null, 'picture');
-  usePrintTitle(drawingsPaperWords(t).title);
+  usePrintTitle(drawingsPaperWords(t).titleFor(paper.reader));
   const onDrawn = useCallback(() => setDrawn(true), []);
   if (read === null || read.views === null) return null;
   return (

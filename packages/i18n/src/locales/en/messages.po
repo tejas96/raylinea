@@ -485,7 +485,7 @@ msgid "{complete}/{of}"
 msgstr "{complete}/{of}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:25
+#: src/copy/drawing-cover-words.ts:26
 msgid "{count, number} × {name}"
 msgstr "{count, number} × {name}"
 
@@ -1063,7 +1063,7 @@ msgid "{count, plural, one {# isolator} other {# isolators}}"
 msgstr "{count, plural, one {# isolator} other {# isolators}}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:30
+#: src/copy/bom-paper-rows.ts:31
 msgid "{count, plural, one {# item is on no drawing. Ask where it goes.} other {# items are on no drawing. Ask where they go.}}"
 msgstr "{count, plural, one {# item is on no drawing. Ask where it goes.} other {# items are on no drawing. Ask where they go.}}"
 
@@ -1241,6 +1241,11 @@ msgstr "{count, plural, one {# more panel comes off} other {# more panels come o
 #: src/copy/studio-panels-cut.ts:22
 msgid "{count, plural, one {# more panel shares their frame. It goes with them.} other {# more panels share their frames. They go with them.}}"
 msgstr "{count, plural, one {# more panel shares their frame. It goes with them.} other {# more panels share their frames. They go with them.}}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:14
+msgid "{count, plural, one {# more paper} other {# more papers}}"
+msgstr "{count, plural, one {# more paper} other {# more papers}}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-earth-words.ts:133
@@ -1561,12 +1566,7 @@ msgid "{count, plural, one {# panel} other {# panels}}: hottest, coldest"
 msgstr "{count, plural, one {# panel} other {# panels}}: hottest, coldest"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:42
-msgid "{count, plural, one {# paper for the customer} other {# papers for the customer}}"
-msgstr "{count, plural, one {# paper for the customer} other {# papers for the customer}}"
-
-#. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:45
+#: src/copy/studio-paper-set.ts:13
 msgid "{count, plural, one {# paper} other {# papers}}"
 msgstr "{count, plural, one {# paper} other {# papers}}"
 
@@ -1698,7 +1698,7 @@ msgid "{count, plural, one {# rate needs the newer app to show. It stays as it i
 msgstr "{count, plural, one {# rate needs the newer app to show. It stays as it is.} other {# rates need the newer app to show. They stay as they are.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:86
+#: src/copy/studio-bom-papers.ts:87
 msgid "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 msgstr "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 
@@ -4081,12 +4081,12 @@ msgid "{item} and {count} more"
 msgstr "{item} and {count} more"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:28
+#: src/copy/bom-paper-rows.ts:29
 msgid "{item}: {what}."
 msgstr "{item}: {what}."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:29
+#: src/copy/bom-paper-rows.ts:30
 msgid "{item}: it is on the drawings and not on this paper."
 msgstr "{item}: it is on the drawings and not on this paper."
 
@@ -4216,7 +4216,7 @@ msgid "{kind}, in front of row {row}"
 msgstr "{kind}, in front of row {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:26
+#: src/copy/drawing-cover-words.ts:27
 msgid "{kinds, plural, one {{count, number} of # more kind} other {{count, number} of # more kinds}}"
 msgstr "{kinds, plural, one {{count, number} of # more kind} other {{count, number} of # more kinds}}"
 
@@ -4387,7 +4387,7 @@ msgid "{language} at {time}"
 msgstr "{language} at {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:31
+#: src/copy/drawing-cover-words.ts:32
 msgid "{latitude}, {longitude}"
 msgstr "{latitude}, {longitude}"
 
@@ -4604,7 +4604,7 @@ msgid "{low} or {high}"
 msgstr "{low} or {high}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:30
+#: src/copy/drawing-cover-words.ts:31
 #: src/copy/drawing-loads-words.ts:46
 #: src/copy/drawing-steel-words.ts:14
 #: src/copy/studio-code-wind.ts:19
@@ -5353,7 +5353,7 @@ msgid "{name} saved {value}."
 msgstr "{name} saved {value}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:60
+#: src/copy/studio-canvas.ts:61
 msgid "{name} saved at {time}. Your change is not saved."
 msgstr "{name} saved at {time}. Your change is not saved."
 
@@ -5423,7 +5423,7 @@ msgid "{name}, {price}"
 msgstr "{name}, {price}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:24
+#: src/copy/drawing-cover-words.ts:25
 msgid "{name}, {watt}"
 msgstr "{name}, {watt}"
 
@@ -5553,7 +5553,7 @@ msgid "{names}: only one way to the pit. Both strips lie side by side."
 msgstr "{names}: only one way to the pit. Both strips lie side by side."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:26
+#: src/copy/bom-paper-rows.ts:27
 msgid "{need} + {more} extra"
 msgstr "{need} + {more} extra"
 
@@ -5724,7 +5724,7 @@ msgid "{number} · {place}"
 msgstr "{number} · {place}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:77
+#: src/copy/studio-canvas.ts:78
 msgid "{number} · {step}"
 msgstr "{number} · {step}"
 
@@ -5993,6 +5993,11 @@ msgstr "{panels}. It takes {most} at most"
 #: src/copy/paged-document.ts:32
 msgid "{paper} · {points}pt · {column}px column · {lines} lines a page"
 msgstr "{paper} · {points}pt · {column}px column · {lines} lines a page"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:44
+msgid "{paper}: the signed file cannot be read. Add it again, or leave it out."
+msgstr "{paper}: the signed file cannot be read. Add it again, or leave it out."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:25
@@ -6714,7 +6719,7 @@ msgid "{sheet, select, other {Feet}}"
 msgstr "{sheet, select, other {Feet}}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:55
+#: src/copy/bom-paper.ts:57
 msgid "{sheet} of {count}"
 msgstr "{sheet} of {count}"
 
@@ -6860,7 +6865,7 @@ msgid "{size}: show the part"
 msgstr "{size}: show the part"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:91
+#: src/copy/studio-canvas.ts:92
 msgid "{source} · {detail}"
 msgstr "{source} · {detail}"
 
@@ -7578,7 +7583,7 @@ msgid "% a year"
 msgstr "% a year"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:27
+#: src/copy/bom-paper-rows.ts:28
 msgid "+ {amount}"
 msgstr "+ {amount}"
 
@@ -7735,7 +7740,7 @@ msgid "3D"
 msgstr "3D"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:113
+#: src/copy/studio-canvas.ts:114
 msgid "3D view"
 msgstr "3D view"
 
@@ -8412,7 +8417,7 @@ msgid "A person walks here."
 msgstr "A person walks here."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:78
+#: src/copy/studio-bom-papers.ts:79
 msgid "A person who can change the design must print the drawings first"
 msgstr "A person who can change the design must print the drawings first"
 
@@ -8728,7 +8733,7 @@ msgid "A side this steep: ask the rail maker"
 msgstr "A side this steep: ask the rail maker"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:77
+#: src/copy/studio-bom-papers.ts:78
 msgid "A sign is missing"
 msgstr "A sign is missing"
 
@@ -9115,7 +9120,7 @@ msgid "AC breaker at the transformer"
 msgstr "AC breaker at the transformer"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:71
+#: src/copy/drawing-cover-words.ts:74
 #: src/copy/drawing-electric-words.ts:47
 #: src/copy/drawing-equipment-words.ts:51
 #: src/copy/studio-energy.ts:78
@@ -9966,7 +9971,7 @@ msgid "Adding the paper"
 msgstr "Adding the paper"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:94
+#: src/copy/studio-canvas.ts:95
 msgid "Adding your own picture is coming soon"
 msgstr "Adding your own picture is coming soon"
 
@@ -9977,7 +9982,7 @@ msgstr "address"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:75
-#: src/copy/drawing-cover-words.ts:51
+#: src/copy/drawing-cover-words.ts:52
 #: src/copy/proposal-builder-steps.ts:68
 #: src/copy/site-details.ts:21
 msgid "Address"
@@ -10137,11 +10142,6 @@ msgid "All day"
 msgstr "All day"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:41
-msgid "All drawings"
-msgstr "All drawings"
-
-#. js-lingui-explicit-id
 #: src/copy/drawing-line-list-words.ts:86
 msgid "All earth wires go to one pit."
 msgstr "All earth wires go to one pit."
@@ -10215,6 +10215,12 @@ msgstr "All of it goes out"
 #: src/copy/studio-panels-safety.ts:19
 msgid "All open edges"
 msgstr "All open edges"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-set.ts:10
+#: src/copy/studio-drawings.ts:44
+msgid "All papers"
+msgstr "All papers"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:52
@@ -10780,6 +10786,12 @@ msgid "Appearance"
 msgstr "Appearance"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-cover-words.ts:57
+#: src/copy/studio-paper-set.ts:17
+msgid "Application number"
+msgstr "Application number"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-template.ts:67
 msgid "Applies to every new proposal, Quick ones included."
 msgstr "Applies to every new proposal, Quick ones included."
@@ -10820,7 +10832,7 @@ msgid "Approve spend-adjacent campaign settings"
 msgstr "Approve spend-adjacent campaign settings"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:24
+#: src/copy/bom-paper.ts:26
 msgid "Approved"
 msgstr "Approved"
 
@@ -11053,7 +11065,7 @@ msgid "Ask another person"
 msgstr "Ask another person"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:49
+#: src/copy/bom-paper.ts:51
 msgid "Ask before you start"
 msgstr "Ask before you start"
 
@@ -11440,7 +11452,7 @@ msgstr "Awaiting your decision"
 #: src/copy/lead-import.ts:25
 #: src/copy/project-detail.ts:22
 #: src/copy/proposal-builder-frame.ts:55
-#: src/copy/studio-canvas.ts:47
+#: src/copy/studio-canvas.ts:48
 #: src/copy/studio-objects.ts:49
 #: src/copy/studio-panels-card.ts:70
 #: src/copy/studio-sheet.ts:91
@@ -11473,7 +11485,7 @@ msgid "Back to {name}’s lead"
 msgstr "Back to {name}’s lead"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:79
+#: src/copy/studio-canvas.ts:80
 #: src/copy/studio-steel.ts:118
 msgid "Back to {step}"
 msgstr "Back to {step}"
@@ -11566,7 +11578,7 @@ msgid "Back to the joint’s bolts"
 msgstr "Back to the joint’s bolts"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:188
+#: src/copy/site-details.ts:193
 msgid "Back to the lead"
 msgstr "Back to the lead"
 
@@ -11715,7 +11727,7 @@ msgstr "battery"
 #: src/copy/catalog-settings.ts:134
 #: src/copy/catalog-spec-words.ts:190
 #: src/copy/customer-messages.ts:104
-#: src/copy/drawing-cover-words.ts:48
+#: src/copy/drawing-cover-words.ts:49
 #: src/copy/drawing-equipment-words.ts:24
 #: src/copy/drawing-line-list-words.ts:46
 #: src/copy/drawing-line-words.ts:40
@@ -12383,7 +12395,7 @@ msgid "Box"
 msgstr "Box"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:81
+#: src/copy/drawing-cover-words.ts:84
 #: src/copy/drawing-earth-words.ts:76
 msgid "Boxes"
 msgstr "Boxes"
@@ -13447,7 +13459,7 @@ msgstr "Change to one {kw}"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:88
-#: src/copy/bom-paper.ts:43
+#: src/copy/bom-paper.ts:45
 #: src/copy/catalog-editor.ts:85
 #: src/copy/price-book.ts:70
 #: src/copy/proposal-after-versions.ts:57
@@ -13667,7 +13679,7 @@ msgid "Check your country's rule: none is named here for walkways."
 msgstr "Check your country's rule: none is named here for walkways."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:107
+#: src/copy/studio-canvas.ts:108
 msgid "Checked"
 msgstr "Checked"
 
@@ -14104,7 +14116,7 @@ msgid "Close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:114
+#: src/copy/studio-canvas.ts:115
 msgid "Close 3D view"
 msgstr "Close 3D view"
 
@@ -14134,7 +14146,7 @@ msgid "Close Measure"
 msgstr "Close Measure"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:111
+#: src/copy/studio-canvas.ts:112
 msgid "Close Picture"
 msgstr "Close Picture"
 
@@ -14284,7 +14296,7 @@ msgid "Code limits"
 msgstr "Code limits"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:55
+#: src/copy/drawing-cover-words.ts:58
 #: src/copy/studio-steel-frames.ts:106
 msgid "Code wind"
 msgstr "Code wind"
@@ -14335,7 +14347,7 @@ msgid "Coldest dawn {temperature}"
 msgstr "Coldest dawn {temperature}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:59
+#: src/copy/drawing-cover-words.ts:62
 msgid "Coldest, hottest"
 msgstr "Coldest, hottest"
 
@@ -14651,6 +14663,12 @@ msgstr "Connection"
 #: src/copy/catalog-spec-words.ts:75
 msgid "Connects on"
 msgstr "Connects on"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-cover-words.ts:55
+#: src/copy/studio-paper-set.ts:16
+msgid "Consumer number"
+msgstr "Consumer number"
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:30
@@ -15188,7 +15206,7 @@ msgid "Count, power"
 msgstr "Count, power"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:30
+#: src/copy/bom-paper.ts:32
 msgid "Counted from the 3D design."
 msgstr "Counted from the 3D design."
 
@@ -15432,6 +15450,7 @@ msgstr "Credit note number"
 #: src/copy/installer-job.ts:34
 #: src/copy/project-detail.ts:63
 #: src/copy/studio-bom-papers.ts:40
+#: src/copy/studio-drawings.ts:42
 msgid "Crew"
 msgstr "Crew"
 
@@ -15515,7 +15534,7 @@ msgid "Custom"
 msgstr "Custom"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:61
+#: src/copy/drawing-cover-words.ts:64
 #: src/copy/drawing-line-list-words.ts:31
 #: src/copy/project-detail.ts:73
 #: src/copy/proposal-after-list.ts:26
@@ -15714,7 +15733,7 @@ msgid "Danger plate, DC"
 msgstr "Danger plate, DC"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:84
+#: src/copy/drawing-cover-words.ts:87
 msgid "Danger plates"
 msgstr "Danger plates"
 
@@ -15735,7 +15754,7 @@ msgstr "data rights"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:127
-#: src/copy/bom-paper.ts:23
+#: src/copy/bom-paper.ts:25
 #: src/copy/drawing-line-list-words.ts:34
 #: src/copy/drawing-words.ts:27
 #: src/copy/lead-detail-sheets.ts:53
@@ -15814,7 +15833,7 @@ msgid "DC breaker inside"
 msgstr "DC breaker inside"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:70
+#: src/copy/drawing-cover-words.ts:73
 #: src/copy/drawing-equipment-words.ts:50
 #: src/copy/studio-energy.ts:75
 msgid "DC cable"
@@ -16143,16 +16162,16 @@ msgid "Design {amount} + {wastage} wastage"
 msgstr "Design {amount} + {wastage} wastage"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:54
+#: src/copy/bom-paper.ts:56
 #: src/copy/design-notices.ts:9
 #: src/copy/file-names.ts:13
 #: src/copy/lead-designs.ts:24
-#: src/copy/site-details.ts:184
+#: src/copy/site-details.ts:189
 msgid "Design {number}"
 msgstr "Design {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:56
+#: src/copy/bom-paper.ts:58
 msgid "Design {number}, job {job}, version {version}"
 msgstr "Design {number}, job {job}, version {version}"
 
@@ -16192,7 +16211,7 @@ msgid "Design was {was}, is {is}"
 msgstr "Design was {was}, is {is}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:62
+#: src/copy/drawing-cover-words.ts:65
 msgid "Designer"
 msgstr "Designer"
 
@@ -16302,6 +16321,7 @@ msgstr "Discard this panel?"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:60
+#: src/copy/studio-drawings.ts:41
 msgid "DISCOM"
 msgstr "DISCOM"
 
@@ -16497,7 +16517,7 @@ msgstr "done"
 #: src/copy/proposal-builder-sheets.ts:272
 #: src/copy/proposal-defaults-words.ts:28
 #: src/copy/studio-bom-card.ts:87
-#: src/copy/studio-canvas.ts:80
+#: src/copy/studio-canvas.ts:81
 #: src/copy/studio-height.ts:17
 #: src/copy/studio-objects.ts:87
 #: src/copy/studio-panels-card.ts:148
@@ -16733,12 +16753,12 @@ msgid "Drag, or − + for {step}. The first length sizes the whole roof."
 msgstr "Drag, or − + for {step}. The first length sizes the whole roof."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:126
+#: src/copy/studio-canvas.ts:127
 msgid "Draw a roof"
 msgstr "Draw a roof"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:82
+#: src/copy/studio-canvas.ts:83
 msgid "Draw a roof first"
 msgstr "Draw a roof first"
 
@@ -16799,9 +16819,30 @@ msgid "Drawing stopped · Undo brings it back"
 msgstr "Drawing stopped · Undo brings it back"
 
 #. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:21
 #: src/copy/studio-drawings.ts:7
 msgid "Drawings"
 msgstr "Drawings"
+
+#. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:19
+msgid "Drawings for the crew"
+msgstr "Drawings for the crew"
+
+#. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:17
+msgid "Drawings for the customer"
+msgstr "Drawings for the customer"
+
+#. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:18
+msgid "Drawings for the DISCOM"
+msgstr "Drawings for the DISCOM"
+
+#. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:20
+msgid "Drawings for the engineer"
+msgstr "Drawings for the engineer"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom-card.ts:20
@@ -17187,7 +17228,7 @@ msgid "Earth points"
 msgstr "Earth points"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:76
+#: src/copy/drawing-cover-words.ts:79
 msgid "Earthing"
 msgstr "Earthing"
 
@@ -17224,7 +17265,7 @@ msgid "Earthing lug {size}"
 msgstr "Earthing lug {size}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:80
+#: src/copy/drawing-cover-words.ts:83
 msgid "Earthquake"
 msgstr "Earthquake"
 
@@ -17234,7 +17275,7 @@ msgid "Earthquake check"
 msgstr "Earthquake check"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:57
+#: src/copy/drawing-cover-words.ts:60
 #: src/copy/studio-weather.ts:140
 msgid "Earthquake zone"
 msgstr "Earthquake zone"
@@ -17694,7 +17735,7 @@ msgid "energy a year"
 msgstr "energy a year"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:49
+#: src/copy/drawing-cover-words.ts:50
 msgid "Energy a year"
 msgstr "Energy a year"
 
@@ -17717,6 +17758,7 @@ msgstr "Energy report"
 #. js-lingui-explicit-id
 #: src/copy/drawing-line-list-words.ts:30
 #: src/copy/drawing-loads-words.ts:61
+#: src/copy/studio-drawings.ts:43
 msgid "Engineer"
 msgstr "Engineer"
 
@@ -18144,7 +18186,7 @@ msgid "Extra charges"
 msgstr "Extra charges"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:34
+#: src/copy/bom-paper-rows.ts:35
 msgid "Extra stays with the customer or comes back. Ask the owner."
 msgstr "Extra stays with the customer or comes back. Ask the owner."
 
@@ -18845,6 +18887,11 @@ msgstr "For the GI strip of the LA"
 #: src/copy/pricing.ts:21
 msgid "For the largest designs and utility work."
 msgstr "For the largest designs and utility work."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-cover-words.ts:22
+msgid "For the power company"
+msgstr "For the power company"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-roofs.ts:54
@@ -19625,7 +19672,7 @@ msgstr "Go to finance"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:67
-#: src/copy/site-details.ts:191
+#: src/copy/site-details.ts:196
 msgid "Go to home"
 msgstr "Go to home"
 
@@ -19693,7 +19740,7 @@ msgid "Go to the project board"
 msgstr "Go to the project board"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:55
+#: src/copy/studio-drawings.ts:54
 msgid "Go to the sign"
 msgstr "Go to the sign"
 
@@ -19763,7 +19810,7 @@ msgid "Good morning, {name}"
 msgstr "Good morning, {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:88
+#: src/copy/studio-canvas.ts:89
 msgid "Google"
 msgstr "Google"
 
@@ -19783,7 +19830,7 @@ msgid "Google height map · {sharpness}"
 msgstr "Google height map · {sharpness}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:90
+#: src/copy/studio-canvas.ts:91
 msgid "Google Maps"
 msgstr "Google Maps"
 
@@ -19912,7 +19959,7 @@ msgid "Ground solar, {power}"
 msgstr "Ground solar, {power}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:33
+#: src/copy/bom-paper.ts:35
 #: src/copy/studio-bom-card.ts:79
 msgid "Group"
 msgstr "Group"
@@ -20506,7 +20553,7 @@ msgid "Higher than the LA: {thing}"
 msgstr "Higher than the LA: {thing}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:60
+#: src/copy/drawing-cover-words.ts:63
 msgid "Highest roof"
 msgstr "Highest roof"
 
@@ -20564,7 +20611,7 @@ msgstr "Holidays this year"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:93
-#: src/copy/site-details.ts:190
+#: src/copy/site-details.ts:195
 msgid "Home"
 msgstr "Home"
 
@@ -21532,7 +21579,7 @@ msgid "Installed {date}"
 msgstr "Installed {date}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:63
+#: src/copy/drawing-cover-words.ts:66
 #: src/copy/drawing-line-list-words.ts:29
 msgid "Installer"
 msgstr "Installer"
@@ -21595,8 +21642,8 @@ msgstr "inverter"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:133
-#: src/copy/drawing-cover-words.ts:45
-#: src/copy/drawing-cover-words.ts:69
+#: src/copy/drawing-cover-words.ts:46
+#: src/copy/drawing-cover-words.ts:72
 #: src/copy/drawing-line-list-words.ts:54
 #: src/copy/drawing-line-words.ts:42
 #: src/copy/drawing-switch-words.ts:40
@@ -21688,7 +21735,7 @@ msgid "Inverter or box"
 msgstr "Inverter or box"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:46
+#: src/copy/drawing-cover-words.ts:47
 msgid "Inverter power"
 msgstr "Inverter power"
 
@@ -22233,7 +22280,7 @@ msgid "It takes less than {most}. You have {kw}"
 msgstr "It takes less than {most}. You have {kw}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:82
+#: src/copy/studio-bom-papers.ts:83
 msgid "It takes longer"
 msgstr "It takes longer"
 
@@ -22303,7 +22350,7 @@ msgid "Italic"
 msgstr "Italic"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:34
+#: src/copy/bom-paper.ts:36
 #: src/copy/catalog-settings.ts:37
 #: src/copy/studio-bom.ts:31
 msgid "Item"
@@ -22551,7 +22598,7 @@ msgid "job"
 msgstr "job"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:28
+#: src/copy/bom-paper.ts:30
 msgid "Job"
 msgstr "Job"
 
@@ -22581,17 +22628,17 @@ msgid "Joined by"
 msgstr "Joined by"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:38
+#: src/copy/drawing-cover-words.ts:39
 msgid "Joined to the grid, 1-phase."
 msgstr "Joined to the grid, 1-phase."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:39
+#: src/copy/drawing-cover-words.ts:40
 msgid "Joined to the grid, 3-phase."
 msgstr "Joined to the grid, 3-phase."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:37
+#: src/copy/drawing-cover-words.ts:38
 msgid "Joined to the grid."
 msgstr "Joined to the grid."
 
@@ -22601,7 +22648,7 @@ msgid "Joined with {roof}"
 msgstr "Joined with {roof}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:83
+#: src/copy/drawing-cover-words.ts:86
 msgid "Joining the grid"
 msgstr "Joining the grid"
 
@@ -23122,7 +23169,7 @@ msgid "Land round it"
 msgstr "Land round it"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:56
+#: src/copy/drawing-cover-words.ts:59
 msgid "Land round the house"
 msgstr "Land round the house"
 
@@ -23243,7 +23290,7 @@ msgid "Latitude"
 msgstr "Latitude"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:52
+#: src/copy/drawing-cover-words.ts:53
 msgid "Latitude, longitude"
 msgstr "Latitude, longitude"
 
@@ -23374,7 +23421,7 @@ msgstr "Lead-acid"
 #: src/copy/leads-list.ts:28
 #: src/copy/search.ts:64
 #: src/copy/shell.ts:94
-#: src/copy/site-details.ts:189
+#: src/copy/site-details.ts:194
 msgid "Leads"
 msgstr "Leads"
 
@@ -23444,7 +23491,7 @@ msgid "Leave {schemes} off and the item shows no badges."
 msgstr "Leave {schemes} off and the item shows no badges."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:68
+#: src/copy/studio-canvas.ts:69
 #: src/copy/studio-wiring-shade.ts:14
 msgid "Leave it"
 msgstr "Leave it"
@@ -23465,7 +23512,7 @@ msgid "Leave out"
 msgstr "Leave out"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:48
+#: src/copy/studio-canvas.ts:49
 msgid "Leave the design"
 msgstr "Leave the design"
 
@@ -23623,7 +23670,7 @@ msgid "Length of one way, with no wastage"
 msgstr "Length of one way, with no wastage"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:115
+#: src/copy/studio-canvas.ts:116
 #: src/copy/studio-objects.ts:69
 msgid "Lengths"
 msgstr "Lengths"
@@ -23798,7 +23845,7 @@ msgid "Lightest that meets {code}"
 msgstr "Lightest that meets {code}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:77
+#: src/copy/drawing-cover-words.ts:80
 #: src/copy/drawing-earth-words.ts:143
 msgid "Lightning"
 msgstr "Lightning"
@@ -24082,6 +24129,11 @@ msgid "Lip, mm"
 msgstr "Lip, mm"
 
 #. js-lingui-explicit-id
+#: src/copy/bom-paper.ts:18
+msgid "List of parts"
+msgstr "List of parts"
+
+#. js-lingui-explicit-id
 #: src/copy/billing-strip.ts:118
 msgid "listening to past calls"
 msgstr "listening to past calls"
@@ -24327,7 +24379,7 @@ msgid "Loading the rows"
 msgstr "Loading the rows"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:92
+#: src/copy/studio-canvas.ts:93
 msgid "Loading the sky picture"
 msgstr "Loading the sky picture"
 
@@ -24815,7 +24867,7 @@ msgid "Made at handover"
 msgstr "Made at handover"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:22
+#: src/copy/bom-paper.ts:24
 #: src/copy/proposal-after-lead.ts:112
 msgid "Made by"
 msgstr "Made by"
@@ -24857,7 +24909,7 @@ msgid "Made with {mark}"
 msgstr "Made with {mark}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:32
+#: src/copy/bom-paper.ts:34
 #: src/copy/drawing-words.ts:54
 msgid "Made with Raylinea"
 msgstr "Made with Raylinea"
@@ -24934,7 +24986,7 @@ msgid "Maintenance"
 msgstr "Maintenance"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:36
+#: src/copy/bom-paper.ts:38
 #: src/copy/drawing-line-list-words.ts:23
 #: src/copy/studio-bom-card.ts:73
 #: src/copy/studio-bom.ts:38
@@ -25185,7 +25237,7 @@ msgid "Map columns"
 msgstr "Map columns"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:124
+#: src/copy/studio-canvas.ts:125
 msgid "Map. Arrow keys move it, and plus and minus zoom."
 msgstr "Map. Arrow keys move it, and plus and minus zoom."
 
@@ -25468,7 +25520,7 @@ msgid "MC4, under load"
 msgstr "MC4, under load"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:72
+#: src/copy/drawing-cover-words.ts:75
 msgid "MCB, isolator"
 msgstr "MCB, isolator"
 
@@ -25524,7 +25576,7 @@ msgid "Measured on site"
 msgstr "Measured on site"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:109
+#: src/copy/studio-canvas.ts:110
 msgid "Measurement units"
 msgstr "Measurement units"
 
@@ -25725,7 +25777,7 @@ msgid "Mismatch"
 msgstr "Mismatch"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:47
+#: src/copy/bom-paper.ts:49
 #: src/copy/studio-panels.ts:66
 msgid "Missing"
 msgstr "Missing"
@@ -26752,7 +26804,7 @@ msgid "Near the roof"
 msgstr "Near the roof"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:58
+#: src/copy/drawing-cover-words.ts:61
 msgid "Near the sea"
 msgstr "Near the sea"
 
@@ -27036,7 +27088,7 @@ msgid "New file uploads are paused"
 msgstr "New file uploads are paused"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:81
+#: src/copy/studio-bom-papers.ts:82
 msgid "New file uploads are paused for your company"
 msgstr "New file uploads are paused for your company"
 
@@ -27347,7 +27399,7 @@ msgid "Next step"
 msgstr "Next step"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:78
+#: src/copy/studio-canvas.ts:79
 msgid "Next step: {step}"
 msgstr "Next step: {step}"
 
@@ -27614,7 +27666,7 @@ msgid "No connection — your typing stays here"
 msgstr "No connection — your typing stays here"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:51
+#: src/copy/studio-canvas.ts:52
 msgid "No connection · not saved"
 msgstr "No connection · not saved"
 
@@ -27624,7 +27676,7 @@ msgid "No connection."
 msgstr "No connection."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:52
+#: src/copy/studio-canvas.ts:53
 msgid "No connection. Not saved yet, you can go on."
 msgstr "No connection. Not saved yet, you can go on."
 
@@ -27698,6 +27750,11 @@ msgstr "No diesel generator"
 #: src/copy/site-details.ts:63
 msgid "No DISCOM is listed for {state}."
 msgstr "No DISCOM is listed for {state}."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:23
+msgid "No DISCOM is listed for this state"
+msgstr "No DISCOM is listed for this state"
 
 #. js-lingui-explicit-id
 #: src/copy/paged-document.ts:21
@@ -28201,7 +28258,7 @@ msgid "No photo was taken here."
 msgstr "No photo was taken here."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:86
+#: src/copy/studio-canvas.ts:87
 msgid "No picture"
 msgstr "No picture"
 
@@ -28211,7 +28268,7 @@ msgid "No picture of the house yet"
 msgstr "No picture of the house yet"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:97
+#: src/copy/studio-canvas.ts:98
 msgid "No picture: type the size, or draw on the grid."
 msgstr "No picture: type the size, or draw on the grid."
 
@@ -28337,7 +28394,7 @@ msgid "No rate matches."
 msgstr "No rate matches."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:31
+#: src/copy/bom-paper.ts:33
 msgid "No rates on this paper."
 msgstr "No rates on this paper."
 
@@ -28514,7 +28571,7 @@ msgid "No size yet"
 msgstr "No size yet"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:98
+#: src/copy/studio-canvas.ts:99
 msgid "No sky picture is set up yet. Type the size, or draw on the grid."
 msgstr "No sky picture is set up yet. Type the size, or draw on the grid."
 
@@ -29172,6 +29229,41 @@ msgid "Not from your number"
 msgstr "Not from your number"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:36
+msgid "Not here until an inverter stands: {papers}"
+msgstr "Not here until an inverter stands: {papers}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:33
+msgid "Not here until the app makes the steel of a table: {papers}"
+msgstr "Not here until the app makes the steel of a table: {papers}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:32
+msgid "Not here until the panels are wired: {papers}"
+msgstr "Not here until the panels are wired: {papers}"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:37
+msgid "Not here: {papers}. The wiring could not be worked out."
+msgstr "Not here: {papers}. The wiring could not be worked out."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:42
+msgid "Not here: the BOM. It has nothing for this paper."
+msgstr "Not here: the BOM. It has nothing for this paper."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:38
+msgid "Not here: the energy report. The energy of a year could not be read."
+msgstr "Not here: the energy report. The energy of a year could not be read."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:41
+msgid "Not here: the energy report. The energy of a year is not known."
+msgstr "Not here: the energy report. The energy of a year is not known."
+
+#. js-lingui-explicit-id
 #: src/copy/lead-import-rows.ts:54
 #: src/copy/lead-import-rows.ts:61
 msgid "Not imported"
@@ -29188,7 +29280,7 @@ msgid "Not in the design now"
 msgstr "Not in the design now"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:41
+#: src/copy/bom-paper-rows.ts:42
 msgid "Not in the design now, decide in the BOM: {items}"
 msgstr "Not in the design now, decide in the BOM: {items}"
 
@@ -29198,7 +29290,7 @@ msgid "Not in the total"
 msgstr "Not in the total"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:40
+#: src/copy/bom-paper-rows.ts:41
 msgid "Not in this list: {items}"
 msgstr "Not in this list: {items}"
 
@@ -29215,7 +29307,7 @@ msgid "Not interested"
 msgstr "Not interested"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:36
+#: src/copy/drawing-cover-words.ts:37
 msgid "Not joined to the grid."
 msgstr "Not joined to the grid."
 
@@ -29297,7 +29389,8 @@ msgid "Not lined up to your roofs"
 msgstr "Not lined up to your roofs"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:29
+#: src/copy/drawing-cover-words.ts:30
+#: src/copy/studio-paper-set.ts:43
 msgid "Not made yet"
 msgstr "Not made yet"
 
@@ -29360,7 +29453,7 @@ msgid "Not now · keep the file"
 msgstr "Not now · keep the file"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:48
+#: src/copy/bom-paper.ts:50
 msgid "Not on the drawings"
 msgstr "Not on the drawings"
 
@@ -29447,7 +29540,7 @@ msgid "Not said yet: {start} to start"
 msgstr "Not said yet: {start} to start"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:56
+#: src/copy/studio-canvas.ts:57
 msgid "Not saved"
 msgstr "Not saved"
 
@@ -29572,7 +29665,7 @@ msgid "not signed"
 msgstr "not signed"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:25
+#: src/copy/bom-paper.ts:27
 #: src/copy/paper-signs.ts:10
 #: src/copy/studio-approval.ts:28
 msgid "Not signed"
@@ -29687,7 +29780,7 @@ msgstr "Not you? Use a different Google account"
 
 #. js-lingui-explicit-id
 #: src/copy/activity-stream.ts:48
-#: src/copy/bom-paper.ts:41
+#: src/copy/bom-paper.ts:43
 #: src/copy/crm-vocabulary.ts:163
 #: src/copy/derivation.ts:13
 #: src/copy/lead-detail-sheets.ts:40
@@ -29711,7 +29804,7 @@ msgid "Note on the payment: {note}"
 msgstr "Note on the payment: {note}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:50
+#: src/copy/bom-paper.ts:52
 #: src/copy/drawing-words.ts:59
 #: src/copy/studio-steel-engineer.ts:25
 msgid "Notes"
@@ -31212,7 +31305,7 @@ msgid "Open the usage screen and the subscription invoice list"
 msgstr "Open the usage screen and the subscription invoice list"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:62
+#: src/copy/studio-canvas.ts:63
 msgid "Open theirs"
 msgstr "Open theirs"
 
@@ -31301,7 +31394,7 @@ msgid "Opening the report you kept."
 msgstr "Opening the report you kept."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:70
+#: src/copy/studio-canvas.ts:71
 msgid "Opening the studio"
 msgstr "Opening the studio"
 
@@ -31372,7 +31465,7 @@ msgid "Order {item}"
 msgstr "Order {item}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:39
+#: src/copy/bom-paper.ts:41
 #: src/copy/studio-bom-card.ts:44
 #: src/copy/studio-bom.ts:34
 msgid "Order qty"
@@ -31825,7 +31918,7 @@ msgstr "Palm"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:132
-#: src/copy/drawing-cover-words.ts:67
+#: src/copy/drawing-cover-words.ts:70
 #: src/copy/drawing-line-list-words.ts:38
 #: src/copy/drawing-line-list-words.ts:53
 #: src/copy/drawing-section-words.ts:45
@@ -31853,7 +31946,7 @@ msgid "Panel length"
 msgstr "Panel length"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:68
+#: src/copy/drawing-cover-words.ts:71
 msgid "Panel near the sea"
 msgstr "Panel near the sea"
 
@@ -31899,7 +31992,7 @@ msgstr "panels"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:140
-#: src/copy/drawing-cover-words.ts:43
+#: src/copy/drawing-cover-words.ts:44
 #: src/copy/drawing-earth-words.ts:136
 #: src/copy/drawing-ga-words.ts:36
 #: src/copy/drawing-layout-words.ts:11
@@ -32024,6 +32117,26 @@ msgstr "Panels, strings"
 #: src/copy/studio-bom-papers.ts:17
 msgid "Paper size"
 msgstr "Paper size"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-set.ts:8
+msgid "Papers for the crew"
+msgstr "Papers for the crew"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-set.ts:6
+msgid "Papers for the customer"
+msgstr "Papers for the customer"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-set.ts:7
+msgid "Papers for the DISCOM"
+msgstr "Papers for the DISCOM"
+
+#. js-lingui-explicit-id
+#: src/copy/paper-set.ts:9
+msgid "Papers for the engineer"
+msgstr "Papers for the engineer"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-approval.ts:43
@@ -32570,7 +32683,7 @@ msgid "PDF · {files, plural, one {# file} other {# files}} · made when you han
 msgstr "PDF · {files, plural, one {# file} other {# files}} · made when you hand over"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:23
+#: src/copy/drawing-cover-words.ts:24
 #: src/copy/search.ts:67
 #: src/copy/shell.ts:97
 msgid "People"
@@ -32757,7 +32870,7 @@ msgid "Photo uploading"
 msgstr "Photo uploading"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:93
+#: src/copy/studio-canvas.ts:94
 msgid "Photo, drone map or plan, from above"
 msgstr "Photo, drone map or plan, from above"
 
@@ -33054,17 +33167,17 @@ msgid "Pickers"
 msgstr "Pickers"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:110
+#: src/copy/studio-canvas.ts:111
 msgid "Picture"
 msgstr "Picture"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:106
+#: src/copy/studio-canvas.ts:107
 msgid "Picture updated · check the outline"
 msgstr "Picture updated · check the outline"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:87
+#: src/copy/studio-canvas.ts:88
 msgid "Picture: {name}"
 msgstr "Picture: {name}"
 
@@ -33074,7 +33187,7 @@ msgid "Pieces"
 msgstr "Pieces"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:118
+#: src/copy/studio-canvas.ts:119
 msgid "Pin"
 msgstr "Pin"
 
@@ -33497,7 +33610,7 @@ msgid "Power"
 msgstr "Power"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:53
+#: src/copy/drawing-cover-words.ts:54
 msgid "Power company"
 msgstr "Power company"
 
@@ -33792,7 +33905,7 @@ msgid "Progress"
 msgstr "Progress"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:20
+#: src/copy/bom-paper.ts:22
 #: src/copy/drawing-words.ts:19
 #: src/copy/lead-detail.ts:44
 #: src/copy/projects.ts:57
@@ -34088,7 +34201,7 @@ msgstr "Proposal withdrawn. Its link now says it is no longer active."
 #: src/copy/search.ts:66
 #: src/copy/shell.ts:95
 #: src/copy/shell.ts:111
-#: src/copy/site-details.ts:192
+#: src/copy/site-details.ts:197
 msgid "Proposals"
 msgstr "Proposals"
 
@@ -34309,7 +34422,7 @@ msgid "QR code unavailable"
 msgstr "QR code unavailable"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:37
+#: src/copy/bom-paper.ts:39
 #: src/copy/drawing-electric-words.ts:35
 #: src/copy/studio-bom.ts:32
 msgid "Qty"
@@ -34579,7 +34692,7 @@ msgid "Rate name"
 msgstr "Rate name"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:44
+#: src/copy/bom-paper.ts:46
 msgid "Rate per"
 msgstr "Rate per"
 
@@ -35096,7 +35209,7 @@ msgid "Red lines: the DC cables. They have power in daylight, also when all is o
 msgstr "Red lines: the DC cables. They have power in daylight, also when all is off."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:117
+#: src/copy/studio-canvas.ts:118
 msgid "Redo"
 msgstr "Redo"
 
@@ -36251,7 +36364,7 @@ msgid "Safety and free space"
 msgstr "Safety and free space"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:82
+#: src/copy/drawing-cover-words.ts:85
 msgid "Safety law"
 msgstr "Safety law"
 
@@ -36343,7 +36456,7 @@ msgid "Sample customer and proposal number"
 msgstr "Sample customer and proposal number"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:54
+#: src/copy/drawing-cover-words.ts:56
 #: src/copy/lead-site.ts:19
 #: src/copy/proposal-builder-system.ts:53
 #: src/copy/site-details.ts:68
@@ -36491,7 +36604,7 @@ msgstr "Save your company profile and continue setting up Raylinea"
 #: src/copy/project-toast.ts:23
 #: src/copy/proposal-builder-frame.ts:61
 #: src/copy/proposal-builder-steps.ts:18
-#: src/copy/studio-canvas.ts:49
+#: src/copy/studio-canvas.ts:50
 #: src/copy/studio-steel-frames.ts:27
 msgid "Saved"
 msgstr "Saved"
@@ -36616,7 +36729,7 @@ msgstr "Saves both; you can change them in your company profile."
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:62
 #: src/copy/proposal-builder-steps.ts:19
-#: src/copy/studio-canvas.ts:50
+#: src/copy/studio-canvas.ts:51
 msgid "Saving"
 msgstr "Saving"
 
@@ -37339,7 +37452,7 @@ msgid "Services"
 msgstr "Services"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:35
+#: src/copy/bom-paper-rows.ts:36
 msgid "Services are not on this paper."
 msgstr "Services are not on this paper."
 
@@ -37439,7 +37552,7 @@ msgid "Set the location first."
 msgstr "Set the location first."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:186
+#: src/copy/site-details.ts:191
 msgid "Set the location of the site first."
 msgstr "Set the location of the site first."
 
@@ -37467,6 +37580,11 @@ msgstr "Set the size in System and the site’s state in Client first."
 #: src/copy/proposal-builder-performance.ts:20
 msgid "Set the size in System first."
 msgstr "Set the size in System first."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:22
+msgid "Set the state in the site details first"
+msgstr "Set the state in the site details first"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-roof.ts:40
@@ -37730,7 +37848,7 @@ msgid "Shed"
 msgstr "Shed"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:26
+#: src/copy/bom-paper.ts:28
 #: src/copy/drawing-words.ts:29
 #: src/copy/studio-steel-sheets.ts:53
 msgid "Sheet"
@@ -37852,7 +37970,7 @@ msgid "Show all {count} {noun}"
 msgstr "Show all {count} {noun}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:119
+#: src/copy/studio-canvas.ts:120
 msgid "Show all the roofs"
 msgstr "Show all the roofs"
 
@@ -38253,8 +38371,8 @@ msgid "Single phase"
 msgstr "Single phase"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:21
-#: src/copy/drawing-cover-words.ts:22
+#: src/copy/bom-paper.ts:23
+#: src/copy/drawing-cover-words.ts:23
 #: src/copy/drawing-words.ts:20
 #: src/copy/lead-detail-parts.ts:76
 #: src/copy/studio-step-names.ts:5
@@ -38270,7 +38388,7 @@ msgstr "Site address"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:9
-#: src/copy/site-details.ts:187
+#: src/copy/site-details.ts:192
 #: src/copy/studio-weather.ts:89
 msgid "Site details"
 msgstr "Site details"
@@ -38306,7 +38424,7 @@ msgid "Site visit"
 msgstr "Site visit"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:72
+#: src/copy/studio-canvas.ts:73
 msgid "Site: change the place and details"
 msgstr "Site: change the place and details"
 
@@ -38422,7 +38540,7 @@ msgid "Skipped during setup · your first proposal needs it"
 msgstr "Skipped during setup · your first proposal needs it"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:84
+#: src/copy/studio-canvas.ts:85
 msgid "Sky picture"
 msgstr "Sky picture"
 
@@ -38682,7 +38800,7 @@ msgstr "Solar panels"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-client-words.ts:32
-#: src/copy/drawing-cover-words.ts:44
+#: src/copy/drawing-cover-words.ts:45
 msgid "Solar power"
 msgstr "Solar power"
 
@@ -38730,7 +38848,7 @@ msgid "Some of what you typed is not saved yet. It is lost if you leave."
 msgstr "Some of what you typed is not saved yet. It is lost if you leave."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:56
+#: src/copy/studio-drawings.ts:55
 msgid "Some papers have no sign that counts"
 msgstr "Some papers have no sign that counts"
 
@@ -38786,7 +38904,7 @@ msgid "Someone else changed this site just now. Try again."
 msgstr "Someone else changed this site just now. Try again."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:61
+#: src/copy/studio-canvas.ts:62
 msgid "Someone else saved at {time}. Your change is not saved."
 msgstr "Someone else saved at {time}. Your change is not saved."
 
@@ -38951,7 +39069,7 @@ msgid "Spares kit"
 msgstr "Spares kit"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:74
+#: src/copy/drawing-cover-words.ts:77
 msgid "SPD"
 msgstr "SPD"
 
@@ -38981,7 +39099,7 @@ msgid "SPD, to earth"
 msgstr "SPD, to earth"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:35
+#: src/copy/bom-paper.ts:37
 #: src/copy/catalog-add-item.ts:28
 #: src/copy/proposal-builder-sheets.ts:115
 #: src/copy/proposal-builder-sheets.ts:191
@@ -39362,7 +39480,7 @@ msgid "Steel, changed by hand"
 msgstr "Steel, changed by hand"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:78
+#: src/copy/drawing-cover-words.ts:81
 msgid "Steel, zinc"
 msgstr "Steel, zinc"
 
@@ -39437,7 +39555,7 @@ msgid "Step {number}"
 msgstr "Step {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:81
+#: src/copy/studio-canvas.ts:82
 msgid "Step {number} of {total}"
 msgstr "Step {number} of {total}"
 
@@ -39499,7 +39617,7 @@ msgstr "step by step, for the installer"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:52
 #: src/copy/stepper.ts:14
-#: src/copy/studio-canvas.ts:76
+#: src/copy/studio-canvas.ts:77
 msgid "Steps"
 msgstr "Steps"
 
@@ -39759,7 +39877,7 @@ msgid "String drawing"
 msgstr "String drawing"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:73
+#: src/copy/drawing-cover-words.ts:76
 #: src/copy/drawing-line-words.ts:35
 msgid "String fuse"
 msgstr "String fuse"
@@ -39785,7 +39903,7 @@ msgid "Stringer bars"
 msgstr "Stringer bars"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:47
+#: src/copy/drawing-cover-words.ts:48
 #: src/copy/drawing-line-list-words.ts:14
 #: src/copy/drawing-string-words.ts:13
 #: src/copy/studio-approval.ts:161
@@ -40009,7 +40127,7 @@ msgid "Sunset {time}"
 msgstr "Sunset {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:45
+#: src/copy/bom-paper.ts:47
 #: src/copy/invoice-document.ts:22
 #: src/copy/studio-bom-money.ts:56
 #: src/copy/studio-bom-papers.ts:36
@@ -40298,7 +40416,7 @@ msgid "Tables in this line"
 msgstr "Tables in this line"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:50
+#: src/copy/drawing-cover-words.ts:51
 #: src/copy/drawing-layout-words.ts:23
 msgid "Tables, legs"
 msgstr "Tables, legs"
@@ -41425,22 +41543,22 @@ msgid "The 3D scan did not open."
 msgstr "The 3D scan did not open."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:127
+#: src/copy/studio-canvas.ts:128
 msgid "The 3D view cannot start on this device. Try another browser."
 msgstr "The 3D view cannot start on this device. Try another browser."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:58
+#: src/copy/studio-drawings.ts:57
 msgid "The 3D views (G-05) are not in this paper."
 msgstr "The 3D views (G-05) are not in this paper."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:59
+#: src/copy/studio-drawings.ts:58
 msgid "The 3D views (G-05) are not in this paper. A person who can change the design must print the drawings first."
 msgstr "The 3D views (G-05) are not in this paper. A person who can change the design must print the drawings first."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:62
+#: src/copy/studio-drawings.ts:61
 msgid "The 3D views (G-05) are not in this paper. New file uploads are paused for your company."
 msgstr "The 3D views (G-05) are not in this paper. New file uploads are paused for your company."
 
@@ -41889,17 +42007,17 @@ msgid "The customer answered again. The value is now the one they accepted — c
 msgstr "The customer answered again. The value is now the one they accepted — check it and send."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:52
+#: src/copy/studio-drawings.ts:51
 msgid "The customer gets the drawings after both signs. The steel and the wiring need a sign."
 msgstr "The customer gets the drawings after both signs. The steel and the wiring need a sign."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:46
+#: src/copy/studio-drawings.ts:45
 msgid "The customer gets the drawings after both signs. The steel needs a sign."
 msgstr "The customer gets the drawings after both signs. The steel needs a sign."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:49
+#: src/copy/studio-drawings.ts:48
 msgid "The customer gets the drawings after both signs. The wiring needs a sign."
 msgstr "The customer gets the drawings after both signs. The wiring needs a sign."
 
@@ -42047,6 +42165,11 @@ msgstr "The design was just changed. Look at the list again."
 #: src/copy/lead-designs.ts:40
 msgid "The designs did not load"
 msgstr "The designs did not load"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:77
+msgid "The DISCOM or the load is not saved"
+msgstr "The DISCOM or the load is not saved"
 
 #. js-lingui-explicit-id
 #: src/copy/roof-paper.ts:21
@@ -43217,12 +43340,12 @@ msgid "the picture change"
 msgstr "the picture change"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:96
+#: src/copy/studio-canvas.ts:97
 msgid "The picture is a guide. Lengths you set are the true size."
 msgstr "The picture is a guide. Lengths you set are the true size."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:65
+#: src/copy/studio-drawings.ts:64
 msgid "The picture of the 3D is not on the saved sheet."
 msgstr "The picture of the 3D is not on the saved sheet."
 
@@ -43849,7 +43972,7 @@ msgid "The signed certificate"
 msgstr "The signed certificate"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:57
+#: src/copy/studio-drawings.ts:56
 msgid "The signs could not be read."
 msgstr "The signs could not be read."
 
@@ -43894,7 +44017,7 @@ msgid "The size you sell most often"
 msgstr "The size you sell most often"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:99
+#: src/copy/studio-canvas.ts:100
 msgid "The sky picture did not load. Type the size, or draw on the grid."
 msgstr "The sky picture did not load. Type the size, or draw on the grid."
 
@@ -43927,6 +44050,11 @@ msgstr "The small inverters under the panels stop too."
 #: src/copy/sign-in.ts:51
 msgid "The SMS network turned it away"
 msgstr "The SMS network turned it away"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:24
+msgid "The solar is {kw} and the sanctioned load is {load}. The sanctioned load must go up first."
+msgstr "The solar is {kw} and the sanctioned load is {load}. The sanctioned load must go up first."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-client-words.ts:46
@@ -44089,7 +44217,7 @@ msgid "The stubs’ size is not said: {stub} to start"
 msgstr "The stubs’ size is not said: {stub} to start"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:185
+#: src/copy/site-details.ts:190
 msgid "The studio opens here"
 msgstr "The studio opens here"
 
@@ -44434,6 +44562,11 @@ msgid "The wiring is not made. The meter and the boards have no place yet."
 msgstr "The wiring is not made. The meter and the boards have no place yet."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:21
+msgid "The wiring is signed. A new DISCOM or a new load needs a new sign."
+msgstr "The wiring is signed. A new DISCOM or a new load needs a new sign."
+
+#. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:12
 msgid "The work keeps running on the server."
 msgstr "The work keeps running on the server."
@@ -44614,7 +44747,7 @@ msgid "There is no room there. Tap another line."
 msgstr "There is no room there. Tap another line."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:103
+#: src/copy/studio-canvas.ts:104
 msgid "There is no sky picture of this place. Type the size, or draw on the grid."
 msgstr "There is no sky picture of this place. Type the size, or draw on the grid."
 
@@ -44632,6 +44765,11 @@ msgstr "There is nothing to sign yet."
 #: src/copy/site-details.ts:32
 msgid "These are not coordinates. The latitude is from −90 to 90. The longitude is from −180 to 180."
 msgstr "These are not coordinates. The latitude is from −90 to 90. The longitude is from −180 to 180."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:27
+msgid "These are the papers that {operator} asks for, with a cover. We read it in: {source}, {year}."
+msgstr "These are the papers that {operator} asks for, with a cover. We read it in: {source}, {year}."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:194
@@ -44707,6 +44845,11 @@ msgstr "These terms will print in {language}."
 #: src/copy/customer-merge.ts:43
 msgid "These two differ on a detail this version cannot show. Update the app to merge them."
 msgstr "These two differ on a detail this version cannot show. Update the app to merge them."
+
+#. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:18
+msgid "These two numbers go on the cover of this paper only. Type them again for the next one."
+msgstr "These two numbers go on the cover of this paper only. Type them again for the next one."
 
 #. js-lingui-explicit-id
 #: src/copy/owner-dashboard.ts:50
@@ -45206,6 +45349,11 @@ msgid "This is the plan you’re on. Pick another plan or cycle."
 msgstr "This is the plan you’re on. Pick another plan or cycle."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:30
+msgid "This is the usual set. Your DISCOM may ask for more."
+msgstr "This is the usual set. Your DISCOM may ask for more."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:72
 msgid "This is the way from the stairs."
 msgstr "This is the way from the stairs."
@@ -45241,7 +45389,7 @@ msgid "This lead is closed, so it takes no proposal."
 msgstr "This lead is closed, so it takes no proposal."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:69
+#: src/copy/studio-canvas.ts:70
 msgid "This lead is closed. Changes are not saved."
 msgstr "This lead is closed. Changes are not saved."
 
@@ -45383,7 +45531,7 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:83
+#: src/copy/studio-bom-papers.ts:84
 msgid "This needs the internet"
 msgstr "This needs the internet"
 
@@ -45832,6 +45980,11 @@ msgid "Tick {list} on {first}'s row again."
 msgstr "Tick {list} on {first}'s row again."
 
 #. js-lingui-explicit-id
+#: src/copy/studio-paper-set.ts:15
+msgid "Tick a paper first"
+msgstr "Tick a paper first"
+
+#. js-lingui-explicit-id
 #: src/copy/assign-roles.ts:34
 msgid "Tick at least one preset."
 msgstr "Tick at least one preset."
@@ -45842,7 +45995,7 @@ msgid "Tick at least one role before sending — an invite with none would open 
 msgstr "Tick at least one role before sending — an invite with none would open an empty app."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper-rows.ts:33
+#: src/copy/bom-paper-rows.ts:34
 msgid "Tick each item when it comes."
 msgstr "Tick each item when it comes."
 
@@ -46387,7 +46540,7 @@ msgid "Top leg"
 msgstr "Top leg"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:112
+#: src/copy/studio-canvas.ts:113
 msgid "Top view"
 msgstr "Top view"
 
@@ -46578,7 +46731,7 @@ msgstr "Try a part of the invoice number."
 #: src/copy/roles-reference.ts:34
 #: src/copy/sign-in.ts:40
 #: src/copy/site-details.ts:91
-#: src/copy/studio-canvas.ts:57
+#: src/copy/studio-canvas.ts:58
 #: src/copy/studio-panels-place.ts:151
 #: src/copy/studio-panels.ts:53
 #: src/copy/studio-steel-frames.ts:31
@@ -46957,7 +47110,7 @@ msgid "Type the size"
 msgstr "Type the size"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:95
+#: src/copy/studio-canvas.ts:96
 msgid "Type the size instead"
 msgstr "Type the size instead"
 
@@ -47049,7 +47202,7 @@ msgstr "Under your file’s own headers, so each row is easy to find and fix."
 #: src/copy/my-day.ts:54
 #: src/copy/project-toast.ts:17
 #: src/copy/remove-roles.ts:32
-#: src/copy/studio-canvas.ts:116
+#: src/copy/studio-canvas.ts:117
 msgid "Undo"
 msgstr "Undo"
 
@@ -47099,7 +47252,7 @@ msgid "Undone. Redo puts it back."
 msgstr "Undone. Redo puts it back."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:40
+#: src/copy/bom-paper.ts:42
 #: src/copy/studio-bom-card.ts:74
 #: src/copy/studio-bom.ts:37
 msgid "Unit"
@@ -47548,7 +47701,7 @@ msgstr "Use inverter {nth}"
 #: src/copy/brand-colour-field.ts:29
 #: src/copy/proposal-design-said.ts:54
 #: src/copy/studio-bom-money.ts:50
-#: src/copy/studio-canvas.ts:67
+#: src/copy/studio-canvas.ts:68
 #: src/copy/studio-panels.ts:50
 #: src/copy/studio-roof-list.ts:63
 #: src/copy/studio-steel-frames.ts:49
@@ -47879,7 +48032,7 @@ msgid "Verifying the code creates your account. Your company is created at the n
 msgstr "Verifying the code creates your account. Your company is created at the next step."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:29
+#: src/copy/bom-paper.ts:31
 #: src/copy/drawing-words.ts:28
 msgid "Version"
 msgstr "Version"
@@ -47993,7 +48146,7 @@ msgid "View"
 msgstr "View"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:58
+#: src/copy/studio-canvas.ts:59
 msgid "View only"
 msgstr "View only"
 
@@ -48008,7 +48161,7 @@ msgid "View only — an owner or Operations edits."
 msgstr "View only — an owner or Operations edits."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:59
+#: src/copy/studio-canvas.ts:60
 msgid "View only · {name} is editing"
 msgstr "View only · {name} is editing"
 
@@ -48408,7 +48561,7 @@ msgid "Wash them with plain water, in the morning."
 msgstr "Wash them with plain water, in the morning."
 
 #. js-lingui-explicit-id
-#: src/copy/bom-paper.ts:38
+#: src/copy/bom-paper.ts:40
 #: src/copy/drawing-electric-words.ts:36
 #: src/copy/studio-bom-card.ts:71
 #: src/copy/studio-bom.ts:33
@@ -50007,7 +50160,7 @@ msgid "Win rate"
 msgstr "Win rate"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:79
+#: src/copy/drawing-cover-words.ts:82
 #: src/copy/studio-steel-frames.ts:117
 #: src/copy/studio-weather.ts:16
 msgid "Wind"
@@ -50079,7 +50232,7 @@ msgid "Wiring tools"
 msgstr "Wiring tools"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-cover-words.ts:75
+#: src/copy/drawing-cover-words.ts:78
 msgid "Wiring, laying"
 msgstr "Wiring, laying"
 
@@ -50867,7 +51020,7 @@ msgid "You were signed out"
 msgstr "You were signed out"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:63
+#: src/copy/studio-canvas.ts:64
 msgid "You were signed out. Your last change was not saved."
 msgstr "You were signed out. Your last change was not saved."
 
@@ -51380,12 +51533,12 @@ msgid "Your language was not saved"
 msgstr "Your language was not saved"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:53
+#: src/copy/studio-canvas.ts:54
 msgid "Your last change is not saved yet. If you leave now, it is lost."
 msgstr "Your last change is not saved yet. If you leave now, it is lost."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:73
+#: src/copy/studio-canvas.ts:74
 msgid "Your last change is not saved yet. Site details open once it is."
 msgstr "Your last change is not saved yet. Site details open once it is."
 
@@ -51401,7 +51554,7 @@ msgid "Your last change was not saved. The draft stays with the lead, for {perso
 msgstr "Your last change was not saved. The draft stays with the lead, for {person}."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:64
+#: src/copy/studio-canvas.ts:65
 msgid "Your last change was not saved. To use it, first undo your new changes."
 msgstr "Your last change was not saved. To use it, first undo your new changes."
 
@@ -51627,12 +51780,12 @@ msgid "Your pick"
 msgstr "Your pick"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:85
+#: src/copy/studio-canvas.ts:86
 msgid "Your picture"
 msgstr "Your picture"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:100
+#: src/copy/studio-canvas.ts:101
 msgid "Your picture did not load. Try again, or draw on the grid."
 msgstr "Your picture did not load. Try again, or draw on the grid."
 
@@ -52047,11 +52200,11 @@ msgid "Zoom out — level {level}"
 msgstr "Zoom out — level {level}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:121
+#: src/copy/studio-canvas.ts:122
 msgid "Zoomed in as far as it goes"
 msgstr "Zoomed in as far as it goes"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-canvas.ts:123
+#: src/copy/studio-canvas.ts:124
 msgid "Zoomed out as far as it goes"
 msgstr "Zoomed out as far as it goes"

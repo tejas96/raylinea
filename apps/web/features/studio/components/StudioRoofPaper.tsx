@@ -86,11 +86,15 @@ export function RoofPaperOver({ facts }: { facts: ApprovalFacts }) {
   const take = roofTakeOf(facts);
   return (
     <StudioPaperView
-      paperId={paper.id}
+      papers={[
+        {
+          id: paper.id,
+          sheetsOf: (onDrawn) => <RoofPaperSheets paper={paper} onDrawn={onDrawn} />,
+        },
+      ]}
       title={words.approval.roof.titleOf(paper.house)}
       closeWord={words.closeCard}
       onClose={moves.close}
-      sheetsOf={(onDrawn) => <RoofPaperSheets paper={paper} onDrawn={onDrawn} />}
     >
       {{
         said: <PaperSaid {...{ out, words }} onAgain={take} />,

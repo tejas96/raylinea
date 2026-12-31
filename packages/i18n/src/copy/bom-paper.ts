@@ -14,6 +14,8 @@ const TITLE = {
   rates: /*i18n*/ { id: 'BOM with rates' },
   crewCounts: /*i18n*/ { id: 'BOM for the crew' },
   crewRates: /*i18n*/ { id: 'BOM for the crew with rates' },
+  /** For a customer or a power company: what stands at the site. */
+  outside: /*i18n*/ { id: 'List of parts' },
 } as const;
 
 const PLAIN = {
@@ -80,6 +82,7 @@ export function bomPaperWords(t: T) {
   return {
     ...all,
     title: ({ reader, money: rates }: Pick<BomPaperContent, 'reader' | 'money'>) => {
+      if (reader === 'outside') return t(TITLE.outside);
       const crew = reader === 'crew';
       if (rates === null) return t(crew ? TITLE.crewCounts : TITLE.counts);
       return t(crew ? TITLE.crewRates : TITLE.rates);

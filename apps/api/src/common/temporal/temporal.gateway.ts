@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { WorkflowDefinition } from '@raylinea/contracts/workflows';
 import {
+  ActivityFailure,
+  ApplicationFailure,
   type IntervalSpec,
   ScheduleAlreadyRunning,
   ScheduleOverlapPolicy,
@@ -17,6 +19,21 @@ const PERSON_WAIT_MS = 15_000;
 
 /** Whether a wait ended because the run itself failed, and not because Temporal is out of reach. */
 export const isFailedRun = (error: unknown): boolean => error instanceof WorkflowFailedError;
+
+/** Why a step gave its run up for good: a word of its own, and the id of the record that it could not go on with. */
+export interface FailedOver {
+  readonly why: string;
+  readonly id: string;
+}
+
+/** What the step that ended a run said of it (`stepCannotSucceed`); `null`: it named nothing, or no run failed. */
+export function whyRunFailed(error: unknown): FailedOver | null {
+  const step = error instanceof WorkflowFailedError ? error.cause : null;
+  const said = step instanceof ActivityFailure ? step.cause : null;
+  if (!(said instanceof ApplicationFailure)) return null;
+  const [id] = said.details ?? [];
+  return typeof said.type === 'string' && typeof id === 'string' ? { why: said.type, id } : null;
+}
 
 /**
  * The ONE seam through which this app starts, signals, queries and schedules workflows.

@@ -38,11 +38,10 @@ const DRAWINGS = {
 const PRINT = {
   back: /*i18n*/ { id: 'Back to the drawings' },
   customer: /*i18n*/ { id: 'Customer' },
-  all: /*i18n*/ { id: 'All drawings' },
-  forCustomer: /*i18n*/ {
-    id: '{count, plural, one {# paper for the customer} other {# papers for the customer}}',
-  },
-  forAll: /*i18n*/ { id: '{count, plural, one {# paper} other {# papers}}' },
+  discom: /*i18n*/ { id: 'DISCOM' },
+  crew: /*i18n*/ { id: 'Crew' },
+  engineer: /*i18n*/ { id: 'Engineer' },
+  all: /*i18n*/ { id: 'All papers' },
   steel: /*i18n*/ {
     id: 'The customer gets the drawings after both signs. The steel needs a sign.',
   },
@@ -70,10 +69,11 @@ function printWords(t: Translator['t']) {
     back: t(PRINT.back),
     reader: {
       customer: t(PRINT.customer),
+      discom: t(PRINT.discom),
+      crew: t(PRINT.crew),
+      engineer: t(PRINT.engineer),
       all: t(PRINT.all),
     } satisfies Readonly<Record<DrawingReader, TranslatedText>>,
-    papers: (reader: DrawingReader, count: number) =>
-      t(reader === 'customer' ? PRINT.forCustomer : PRINT.forAll, { count }),
     /** Why a customer's set waits: the signs that are missing. */
     awaits: ([one, ...more]: readonly [DesignSignKind, ...DesignSignKind[]]) =>
       t(more.length > 0 ? PRINT.both : PRINT[one]),

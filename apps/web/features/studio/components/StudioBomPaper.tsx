@@ -12,11 +12,15 @@ export function StudioBomPaper({ paper, ...facts }: PaperFacts & { paper: BomPap
   const hands = usePaperHands(units);
   return (
     <StudioPaperView
-      paperId={paper.id}
+      papers={[
+        {
+          id: paper.id,
+          sheetsOf: (onDrawn) => <BomPaperSheets paper={paper} onDrawn={onDrawn} />,
+        },
+      ]}
       title={words.bom.title}
       closeWord={words.closeCard}
       onClose={acts.closePaper}
-      sheetsOf={(onDrawn) => <BomPaperSheets paper={paper} onDrawn={onDrawn} />}
     >
       {{
         said: (

@@ -87,6 +87,8 @@ export type {
   WayUpShown,
 } from './panels-screen-view';
 export type * from './panels-sun-view';
+export { paperAskOf, paperListOf, papersAsked } from './paper-set-list';
+export type * from './paper-set-view';
 export type * from './result-note-view';
 export type * from './result-screen-view';
 export { type RoadSight, roadCameraOnDesign, useRoadSight } from './road-frame';
