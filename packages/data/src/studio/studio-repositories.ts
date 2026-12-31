@@ -3,6 +3,10 @@ import { type BasisPaperRepository, createBasisPaperRepository } from './basis-p
 import { type BomPaperRepository, createBomPaperRepository } from './bom-paper-repository';
 import { type BomRepository, createBomRepository } from './bom-repository';
 import {
+  createDesignProgramsRepository,
+  type DesignProgramsRepository,
+} from './design-programs-repository';
+import {
   createDesignProposalRepository,
   type DesignProposalRepository,
 } from './design-proposal-repository';
@@ -35,6 +39,8 @@ export interface StudioRepositories {
   /** A design's year on paper, and the paper's PDF. */
   energyPaper: EnergyPaperRepository;
   drawingsPaper: DrawingsPaperRepository;
+  /** A design as files for other programs. */
+  designPrograms: DesignProgramsRepository;
   /** What a design was worked out from, on paper. */
   basisPaper: BasisPaperRepository;
   /** What goes with a plant once it is built, on paper. */
@@ -58,6 +64,7 @@ export const createStudioRepositories = (api: ApiClient): StudioRepositories => 
   bomPaper: createBomPaperRepository(api),
   energyPaper: createEnergyPaperRepository(api),
   drawingsPaper: createDrawingsPaperRepository(api),
+  designPrograms: createDesignProgramsRepository(api),
   basisPaper: createBasisPaperRepository(api),
   handoverPaper: createHandoverPaperRepository(api),
   roofPaper: createRoofPaperRepository(api),

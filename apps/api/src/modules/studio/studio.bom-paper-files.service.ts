@@ -12,9 +12,6 @@ import { StudioPaperFilesService } from './studio.paper-files.service';
 
 const EXCEL = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-const excelOf = (tenantId: string, paperId: string) =>
-  ({ tenantId, subjectKind: 'design_paper_excel', subjectRef: paperId }) as const;
-
 /** The two files of a BOM paper: its PDF as every paper's, and its Excel, written here the first time a person asks. */
 @Injectable()
 export class StudioBomPaperFilesService {
@@ -36,14 +33,10 @@ export class StudioBomPaperFilesService {
   async excel(reader: LeadReader, designId: string, paperId: string): Promise<PaperFile | null> {
     const { tenantId } = reader;
     const paper = await this.papers.readable(reader, designId, paperId);
-    const kept =
-      (await this.documents.kept(tenantId, 'design_paper_excel', paperId)) ??
-      (await this.documents.keep({
-        ...excelOf(tenantId, paperId),
-        contentType: EXCEL,
-        bytes: await this.workbook(tenantId, paper),
-        now: Date.now(),
-      }));
+    const kept = await this.documents.keepOnce({
+      ...{ tenantId, subjectKind: 'design_paper_excel', subjectRef: paperId, contentType: EXCEL },
+      make: () => this.workbook(tenantId, paper),
+    });
     return this.paperFiles.link(tenantId, paper, kept, EXCEL);
   }
 

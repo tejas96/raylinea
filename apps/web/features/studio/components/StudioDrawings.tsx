@@ -5,19 +5,21 @@ import {
   type DrawingsShown,
   type ResultScreen,
   type SheetGroup,
+  type SheetsTab,
   sheetGroupsOf,
 } from '@raylinea/data/react';
 import { type MeasurementSystem, PAPER_LANGUAGE } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Pressable } from '@raylinea/ui';
 import { DesignDrawing } from '@raylinea/ui/print';
-import type { Ref } from 'react';
+import type { ComponentProps, Ref } from 'react';
 import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
 import { usePageFocus } from '../hooks/use-page-focus';
 import { useShotAddresses } from '../hooks/use-shot-addresses';
 import { DrawingsActs, DrawingsSaid } from './StudioDrawingsPaper';
 import { StudioDrawingView } from './StudioDrawingView';
 import { StudioPaperSet } from './StudioPaperSet';
+import { StudioPrograms } from './StudioPrograms';
 import { ResultFirstNote, ResultUnreadNote } from './StudioResultNote';
 import { ResultTabsHead } from './StudioResultTabs';
 import { Working } from './StudioSteelTile';
@@ -129,9 +131,34 @@ interface Facts {
  * Which page stands in the window, for the keyboard: where a set comes to wait for a sign, its drawings can be ticked no
  * more.
  */
-function pageOf({ print }: DrawingsShown, set: ResultScreen['paperSet']): string {
-  if (print === null) return 'sheets';
-  return awaitedOf(print, set) === null ? 'print' : 'waits';
+function pageOf({ page }: DrawingsShown, set: ResultScreen['paperSet']): string {
+  if (page === null) return 'sheets';
+  return page.at === 'print' && awaitedOf(page, set) !== null ? 'waits' : page.at;
+}
+
+/** The foot of a tab: the CAD file of all sheets, or for those of the plant the way to every file; and *Print or send*. */
+function SheetsFoot({
+  isCovered,
+  tab,
+  off,
+  moves,
+  ...facts
+}: Omit<ComponentProps<typeof DrawingsActs>, 'file'> & {
+  tab: SheetsTab;
+  /** A sheet stands open over it, and that tells of its own file alone. */
+  isCovered: boolean;
+}) {
+  return (
+    <div className="hg-side-foot">
+      <DrawingsSaid {...facts} place={isCovered ? null : { at: 'all' }} />
+      <div className="hg-side-acts">
+        <DrawingsActs
+          {...{ ...facts, off, moves }}
+          file={tab === 'drawings' ? null : { use: 'dxf' }}
+        />
+      </div>
+    </div>
+  );
 }
 
 /** The drawings of the design as it stands now, of the plant, or of its steel for the workshop and the crew: beside the house on a laptop, a sheet on a phone. */
@@ -154,10 +181,10 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   // A paper is of what stands here: none is asked for while that may still change.
   const off = failed ? drawings.failed : wait;
   // It waits for its pictures by itself, so their making stops no press.
-  const { tab, print, unread } = shown;
+  const { tab, page, unread } = shown;
   const isPictured = tab === 'drawings' && shown.views.coming && !failed;
   const said = wait ?? (isPictured ? drawings.viewsComing : null);
-  const facts = { paper: result.drawingsPaper, words, onPrint: moves.toPrint };
+  const facts = { paper: result.drawingsPaper, words };
   const signsAgain = unread.includes('signs') ? moves.readAgain : null;
   const holder = usePageFocus(pageOf(shown, result.paperSet));
   return (
@@ -168,7 +195,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
       aria-label={drawings.tabs[tab]}
     >
       <div ref={holder} className="hg-side-page">
-        {print === null ? (
+        {page === null ? (
           <>
             <ResultTabsHead at={tab} title={drawings.tabs[tab]} {...{ words, result }} />
             {/* Each tab begins at its top, wherever the other one was left. */}
@@ -181,17 +208,17 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
                 />
               ))}
             </div>
-            <div className="hg-side-foot">
-              {/* Under an open sheet nothing is said: a sheet tells of its own file alone. */}
-              <DrawingsSaid {...facts} place={open === undefined ? { at: 'all' } : null} />
-              <div className="hg-side-acts">
-                <DrawingsActs {...{ ...facts, off }} file={{ use: 'dxf' }} />
-              </div>
-            </div>
+            <SheetsFoot {...{ ...facts, off, moves, tab }} isCovered={open !== undefined} />
           </>
-        ) : (
-          <StudioPaperSet {...{ result, print, shown, sheets, signsAgain, words, units, off }} />
-        )}
+        ) : null}
+        {page?.at === 'print' ? (
+          <StudioPaperSet
+            {...{ result, print: page, shown, sheets, signsAgain, words, units, off }}
+          />
+        ) : null}
+        {page?.at === 'programs' ? (
+          <StudioPrograms {...{ result, programs: page, sheets, signsAgain, words, off }} />
+        ) : null}
       </div>
       {open === undefined ? null : (
         <StudioDrawingView
@@ -202,7 +229,7 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
         >
           {{
             said: <DrawingsSaid {...facts} place={{ at: 'sheet', sheet: open }} />,
-            acts: <DrawingsActs {...{ ...facts, off }} file={{ use: 'png', sheet: open }} />,
+            acts: <DrawingsActs {...{ ...facts, off, moves }} file={{ use: 'png', sheet: open }} />,
           }}
         </StudioDrawingView>
       )}

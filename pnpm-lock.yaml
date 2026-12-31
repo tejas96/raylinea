@@ -72,6 +72,9 @@ importers:
       '@raylinea/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@raylinea/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       '@temporalio/client':
         specifier: 1.22.0
         version: 1.22.0

@@ -1,6 +1,7 @@
 import type { DrawingsPart, TranslatedText } from '@raylinea/contracts';
 import type { DesignSignKind, DrawingGroup, DrawingReader, ViewsBarred } from '@raylinea/domain';
 import type { Translator } from '../runtime';
+import { studioProgramsWords } from './studio-programs';
 
 /** The Drawings window of the Result step, and a sheet over the whole screen. A sheet has words of its own. */
 const DRAWINGS = {
@@ -131,5 +132,6 @@ export function studioDrawingsWords(t: Translator['t']) {
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),
     print: printWords(t),
+    programs: studioProgramsWords(t),
   };
 }

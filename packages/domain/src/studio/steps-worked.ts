@@ -40,7 +40,12 @@ export interface StepsWorked {
 }
 
 /** The steel of every row; `null`: no row has a frame. */
-function steelMade({ document, facts, latitude, steel: pack }: StepsAsk): SteelAnswered | null {
+export function steelWorkedOf({
+  document,
+  facts,
+  latitude,
+  steel: pack,
+}: Omit<StepsAsk, 'rules' | 'supplyPhase'>): SteelAnswered | null {
   const { steel, ...bare } = document;
   if (steel === undefined || steel.rows.length === 0) return null;
   const ask = { document: bare, facts, latitude, steel, walkUnderFreeM: null, pack };
@@ -73,6 +78,6 @@ function wiredOf(ask: StepsAsk, made: SteelMade | null): WiredAsk | null {
 }
 
 export function stepsWorkedOf(ask: StepsAsk): StepsWorked {
-  const steel = steelMade(ask);
+  const steel = steelWorkedOf(ask);
   return { steel, wired: wiredOf(ask, steel?.made ?? null) };
 }

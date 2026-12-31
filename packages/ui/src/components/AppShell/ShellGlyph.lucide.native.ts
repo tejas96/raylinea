@@ -53,6 +53,7 @@ export { default as CreditCardIcon } from 'lucide-react-native/icons/credit-card
 export { default as DiamondIcon } from 'lucide-react-native/icons/diamond';
 export { default as DotIcon } from 'lucide-react-native/icons/dot';
 export { default as DownloadIcon } from 'lucide-react-native/icons/download';
+export { default as DraftingCompassIcon } from 'lucide-react-native/icons/drafting-compass';
 export { default as DropletIcon } from 'lucide-react-native/icons/droplet';
 export { default as EllipsisIcon } from 'lucide-react-native/icons/ellipsis';
 export { default as ExpandIcon } from 'lucide-react-native/icons/expand';

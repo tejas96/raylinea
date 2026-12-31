@@ -4,7 +4,7 @@ import { clampsOn, gapsAlong } from './steel-maker-clamps';
 import { joinAt } from './steel-maker-fasten';
 import { bandWideOf, type SteelBand, type SteelRowAsk, tierLowOf } from './steel-maker-input';
 import { barCuts, joinSpots, withKnees } from './steel-maker-joins';
-import type { PergolaJoin } from './steel-maker-pergola-joints';
+import type { PergolaJoin, PurlinAt } from './steel-maker-pergola-joints';
 import { type ClampLine, joinedBars } from './steel-maker-purlins';
 import { BAR_PAST_M } from './steel-maker-run';
 
@@ -39,13 +39,13 @@ function clampLines(ask: SteelRowAsk, bands: readonly SteelBand[]): ClampLine[] 
 
 /**
  * The purlins of a pergola row on its beams, one bar under bands that stand side by side, each joined where
- * cut; and their clamps. Gives their places up the row.
+ * cut; and their clamps. Gives where each runs.
  */
 export function pergolaPurlins(
   ask: SteelRowAsk,
   bands: readonly SteelBand[],
   run: PurlinRun,
-): number[] {
+): readonly PurlinAt[] {
   const { pieces, table, notes, joints } = run.join;
   const clamps = clampLines(ask, bands);
   const own = clamps.map(({ s, band }) => ({
@@ -73,5 +73,5 @@ export function pergolaPurlins(
   const { clampPastMm } = run;
   const on = { ask, table, x0, x1, clamps, clampPastMm, joints, sizes: { purlin: run.size } };
   for (const line of clamps) clampsOn(pieces, on, line);
-  return bars.map((bar) => bar.s);
+  return bars.map(({ s, x0, x1 }) => ({ s, x0: x0 - BAR_PAST_M, x1: x1 + BAR_PAST_M }));
 }

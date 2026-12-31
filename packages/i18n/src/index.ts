@@ -192,6 +192,7 @@ export {
   STUDIO_INCLUDES,
 } from './copy/pricing';
 export * from './copy/profile-preferences';
+export { programOf, programTitle, programWords, stdWords } from './copy/program-words';
 export * from './copy/project-cancel';
 export * from './copy/project-detail';
 export * from './copy/project-handover';

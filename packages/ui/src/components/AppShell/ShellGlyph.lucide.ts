@@ -47,6 +47,7 @@ export {
   DiamondIcon,
   DotIcon,
   DownloadIcon,
+  DraftingCompassIcon,
   DropletIcon,
   EllipsisIcon,
   ExpandIcon,

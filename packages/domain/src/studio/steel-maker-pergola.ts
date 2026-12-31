@@ -237,9 +237,10 @@ export function pergolaSteel(
     join,
     joinBolt: boltFor(frame, hand, 'bar_join'),
   };
-  const ss = pergolaPurlins(ask, side.bands, run);
+  const purlins = pergolaPurlins(ask, side.bands, run);
+  const ss = purlins.map(({ s }) => s);
   const purlinsAt = [Math.min(...ss), Math.max(...ss)] as const;
-  pergolaRods(join, run.beamsAt, purlinsAt, -sizeH(purlin) / 2);
+  pergolaRods(join, run.beamsAt, purlins, -sizeH(purlin) / 2);
   if (plan.lead !== leadOf(ask)) return { ...NOTHING, postsOf: plan.lead, notes };
   leadSteel(pieces, site, ask, { plan, stations, purlin, leg, notes, purlinsAt, join });
   // Its posts stand where the pergola's plan puts them: a hand's leg lines move none of them.

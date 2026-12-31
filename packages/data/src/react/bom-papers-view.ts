@@ -1,5 +1,5 @@
 import type { BomPaper, BomPaperWrite, PaperFile } from '@raylinea/contracts';
-import type { BomReader, BoughtBom, PaperReader, ShownBom } from '@raylinea/domain';
+import type { BomReader, BoughtBom, PaperReader, ProgramFile, ShownBom } from '@raylinea/domain';
 import type { ResultNote } from './result-note-view';
 
 /** The BOM on paper, as its window shows it: what a paper is asked for, the paper itself, and its files. */
@@ -13,13 +13,14 @@ export interface PaperChoice extends PaperOf {
 
 /**
  * What a press asks of a paper. `look`: on the screen; `save` and `send`: its PDF. Of the BOM alone, `excel`: the
- * office's list; of the drawings alone, `dxf`: all of them as a CAD file, and `png`: the picture of one.
+ * office's list; of the drawings alone, `dxf`: all of them as a CAD file, `png`: the picture of one, and the design as a
+ * file for another program.
  */
-export type PaperUse = 'look' | 'save' | 'send' | 'excel' | 'dxf' | 'png';
+export type PaperUse = 'look' | 'save' | 'send' | 'excel' | 'dxf' | 'png' | ProgramFile;
 
 /** One press for a paper of the BOM; `excel` is asked for at the foot of the list. */
 export interface PaperAsk extends PaperChoice {
-  readonly use: Exclude<PaperUse, 'dxf' | 'png'>;
+  readonly use: Exclude<PaperUse, 'dxf' | 'png' | ProgramFile>;
 }
 
 export type PaperTrouble =

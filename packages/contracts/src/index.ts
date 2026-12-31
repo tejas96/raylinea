@@ -45,6 +45,7 @@ import { searchContract } from './search';
 import { basisPaperContract } from './studio/basis-paper';
 import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
+import { designProgramsContract } from './studio/design-programs';
 import { designSignContract } from './studio/design-sign';
 import { designStageContract } from './studio/design-stage';
 import { drawingsPaperContract } from './studio/drawings-paper';
@@ -255,13 +256,14 @@ const proposalRouters = c.router(
 );
 
 /**
- * What a design says on paper: its BOM, its year, its drawings, its basis, the certificate of a roof and what goes
+ * What a design says on paper: its BOM, its year, its drawings and its files for other programs, its basis, the certificate of a roof and what goes
  * with the plant once it is built, and those papers as one PDF.
  */
 const designPaperRouters = c.router(
   {
     bomPaper: bomPaperContract,
     drawingsPaper: drawingsPaperContract,
+    designPrograms: designProgramsContract,
     energyPaper: energyPaperContract,
     basisPaper: basisPaperContract,
     handoverPaper: handoverPaperContract,

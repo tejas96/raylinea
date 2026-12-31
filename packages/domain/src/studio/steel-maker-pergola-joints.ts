@@ -40,22 +40,32 @@ export interface PergolaJoin {
   readonly notes: SteelNote[];
 }
 
+/** One purlin of a row: how far up the row it lies, and from where to where it runs along it. */
+export interface PurlinAt {
+  readonly s: number;
+  readonly x0: number;
+  readonly x1: number;
+}
+
 /**
- * Sag rods of a row: one at the middle of each bay between its beams (`beamsAt`, along the row) wider
- * than the rule's span, across the purlins from the first (`s0`) to the last (`s1`), `h` out of the back.
+ * Sag rods of a row: one at the middle of each bay between the beams (`beamsAt`, along the row) wider than the
+ * rule's span, `h` out of the back, across the row's own purlins that run there, from the first to the last. The
+ * beams go on under the other rows of the pergola, and each has its own rods.
  */
 export function pergolaRods(
   join: PergolaJoin,
   beamsAt: readonly number[],
-  [s0, s1]: readonly [number, number],
+  purlins: readonly PurlinAt[],
   h: number,
 ) {
   const most = join.ask.frame.rules.sagRodM;
-  if (s1 - s0 < 1e-6) return;
   beamsAt.forEach((x, i) => {
     const next = beamsAt[i + 1];
     if (next === undefined || next - x <= most + 1e-6) return;
     const mid = (x + next) / 2;
+    const there = purlins.filter(({ x0, x1 }) => x0 <= mid && mid <= x1).map(({ s }) => s);
+    const [s0, s1] = [Math.min(...there), Math.max(...there)];
+    if (there.length < 2 || s1 - s0 < 1e-6) return;
     const [from, to] = [placeOn(join.table, mid, s0, h), placeOn(join.table, mid, s1, h)];
     join.pieces.bar('rod', null, from, to, join.table.a);
   });

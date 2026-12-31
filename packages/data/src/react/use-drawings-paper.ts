@@ -57,7 +57,8 @@ function placeOf(
 
 /**
  * A design's drawings on paper: the server draws them from the design as it is saved and keeps them. The CAD file of
- * all of them, and the picture of one, leave from here; the paper itself leaves with the others of its set.
+ * all of them, the picture of one, and the design's files for other programs leave from here; the paper itself leaves
+ * with the others of its set.
  */
 export function useDrawingsPaper(input: {
   readonly designId: string;
@@ -75,9 +76,10 @@ export function useDrawingsPaper(input: {
   readonly make: (of: DrawingsOf, signal: AbortSignal) => Promise<DrawingsPaperMade>;
 } {
   const { designId, open, latest, queue, readAgain } = input;
-  const { drawingsPaper, file } = useRepositories();
+  const { drawingsPaper, designPrograms, file } = useRepositories();
   const { outOf, press, leave } = usePaperPresses<typeof PLACE, DrawingsFile>();
   const [unpictured, setUnpictured] = useState<DrawingsFile | null>(null);
+  const [version, setVersion] = useState<number | null>(null);
   const onTheirWay = useRef<ViewsOnTheirWay>(new Map()).current;
   // With its window closed nobody waits for a file.
   useEffect(() => {
@@ -85,6 +87,7 @@ export function useDrawingsPaper(input: {
     return () => {
       leave(PLACE);
       setUnpictured(null);
+      setVersion(null);
     };
   }, [open, leave]);
   // A press goes on after it waited for the saves: what the design counts may be another by then.
@@ -122,16 +125,23 @@ export function useDrawingsPaper(input: {
   const fileOf = async (
     ask: DrawingsFile,
     signal: AbortSignal,
-  ): Promise<(asked: AbortSignal) => Promise<PaperFile | null>> => {
+  ): Promise<{
+    readonly version: number | null;
+    readonly read: (asked: AbortSignal) => Promise<PaperFile | null>;
+  }> => {
     setUnpictured(null);
     const made = await make(WHOLE, signal);
     stillAsked(signal);
     const { id, sheets }: DrawingsPaper = made.paper;
-    if (ask.use === 'dxf') return (asked) => drawingsPaper.dxf(designId, id, asked);
+    const version = made.paper.version ?? null;
+    if (ask.use === 'dxf')
+      return { version, read: (asked) => drawingsPaper.dxf(designId, id, asked) };
+    if (ask.use !== 'png')
+      return { version, read: (asked) => designPrograms.file(designId, id, ask.use, asked) };
     const at = placeOf(made, ask.sheet);
     if (ask.sheet.pictures !== undefined && sheets[at - 1]?.pictures === undefined)
       setUnpictured(ask);
-    return (asked) => drawingsPaper.sheetPng(designId, id, at, asked);
+    return { version, read: (asked) => drawingsPaper.sheetPng(designId, id, at, asked) };
   };
 
   const take = async (
@@ -140,10 +150,11 @@ export function useDrawingsPaper(input: {
     signal: AbortSignal,
     refused: () => void,
   ): Promise<PaperPressed<DrawingsFile>> => {
-    const read = await fileOf(ask, signal);
+    const { version: of, read } = await fileOf(ask, signal);
     stillAsked(signal);
     const made = await fileOnceMade(read, signal);
     stillAsked(signal);
+    setVersion(of);
     const go = await hands.take(made, signal, refused);
     return go === null ? IDLE : { kind: 'made', ask, go };
   };
@@ -158,7 +169,10 @@ export function useDrawingsPaper(input: {
     },
   });
   return {
-    screen: useSameFields<DrawingsFilesScreen>({ unpictured, file: outOf(PLACE), ...moves }),
+    screen: useSameFields<DrawingsFilesScreen>({
+      ...{ unpictured, version, file: outOf(PLACE) },
+      ...moves,
+    }),
     make,
   };
 }

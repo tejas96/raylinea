@@ -164,14 +164,11 @@ export class StudioDrawingsPaperService {
   async dxf(reader: LeadReader, designId: string, paperId: string): Promise<PaperFile | null> {
     const { tenantId } = reader;
     const paper = await this.papers.readable(reader, designId, paperId, 'drawings');
-    const of = { tenantId, subjectKind: 'design_paper', subjectRef: paperId } as const;
-    const kept =
-      (await this.documents.kept(tenantId, of.subjectKind, paperId, CAD_COPY)) ??
-      (await this.documents.keep({
-        ...{ ...of, copy: CAD_COPY, contentType: DXF },
-        bytes: await this.told({ designId, paperId }, () => this.cadBytes(tenantId, paper)),
-        now: Date.now(),
-      }));
+    const kept = await this.documents.keepOnce({
+      ...{ tenantId, subjectKind: 'design_paper', subjectRef: paperId, copy: CAD_COPY },
+      contentType: DXF,
+      make: () => this.told({ designId, paperId }, () => this.cadFile(tenantId, paper)),
+    });
     return this.files.link(tenantId, paper, kept, DXF);
   }
 
@@ -212,7 +209,8 @@ export class StudioDrawingsPaperService {
     return drawingsShownOf(t, formats, pages, content);
   }
 
-  private async cadBytes(tenantId: string, paper: Paper): Promise<Uint8Array> {
+  /** All its sheets as one CAD file; whoever asks was let in before. */
+  async cadFile(tenantId: string, paper: Paper): Promise<Uint8Array> {
     const { t } = await createTranslator(PAPER_LANGUAGE);
     const sheets = await this.framed(tenantId, paper);
     const pictured = sheets.some(({ pictures }) => pictures !== undefined);
@@ -242,6 +240,7 @@ export class StudioDrawingsPaperService {
       this.papers.companyShown(tenantId, content.company),
       this.views.shownOn(tenantId, content.sheetsId, sheets),
     ]);
-    return { id, logoUrl, sheets: [...sheets], pictures, reader: content.reader };
+    const { reader, issue } = content;
+    return { id, logoUrl, sheets: [...sheets], pictures, reader, version: issue.version };
   }
 }

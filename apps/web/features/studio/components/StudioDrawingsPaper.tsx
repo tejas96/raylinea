@@ -4,9 +4,11 @@ import {
   type DrawingsFile,
   type DrawingsFilesScreen,
   type DrawingsPlace,
+  type DrawingsScreen,
   isUnpicturedAt,
   pressSeenAt,
 } from '@raylinea/data/react';
+import type { ProgramFile } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button, ShellGlyph } from '@raylinea/ui';
 import { drawingsTakeOf } from '../hooks/paper-taker';
@@ -28,24 +30,34 @@ export function DrawingsSaid({ paper, words, place }: Facts & { place: DrawingsP
   return <PaperSaid {...{ out, rest, words }} onAgain={drawingsTakeOf(paper)} />;
 }
 
-/** The file of this place, and the way to *Print or send*. */
+/** The file of this place, or the way to those for other programs (`null`); and the way to *Print or send*. */
 export function DrawingsActs({
   paper,
   words,
   file,
   off,
-  onPrint,
+  moves,
 }: Facts & {
-  file: DrawingsFile;
+  file: Exclude<DrawingsFile, { use: ProgramFile }> | null;
   /** Why no file can be asked for now; `null`: it can. */
   off: TranslatedText | null;
-  onPrint: () => void;
+  moves: Pick<DrawingsScreen['moves'], 'toPrint' | 'toPrograms'>;
 }) {
   const leaves = useFilesLeave();
   const stands = paperActOf(paper.file, off);
   return (
     <>
-      {leaves ? (
+      {leaves && file === null ? (
+        <Button
+          variant="secondary"
+          size="md"
+          icon={<ShellGlyph name="download" size="md" />}
+          onClick={moves.toPrograms}
+        >
+          {words.drawings.programs.open}
+        </Button>
+      ) : null}
+      {leaves && file !== null ? (
         <Button
           variant="secondary"
           icon={<ShellGlyph name="download" size="md" />}
@@ -59,7 +71,7 @@ export function DrawingsActs({
         variant="primary"
         size="md"
         icon={<ShellGlyph name="printer" size="md" />}
-        onClick={onPrint}
+        onClick={moves.toPrint}
       >
         {words.bom.papers.title}
       </Button>

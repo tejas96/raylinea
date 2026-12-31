@@ -47,7 +47,7 @@ import type { BuiltFrom } from '../studio.design-stage.repository';
 import type { DesignFacts } from '../studio.repository';
 
 /** The papers' own language and the market's units: what the screens draw the sheets with too. */
-const figuresOf = (formats: FormatPack) =>
+export const figuresOf = (formats: FormatPack) =>
   drawingFiguresOf(formats, PAPER_LANGUAGE, formats.measurementSystem);
 
 /** A design as it is saved, with its site and its market. */

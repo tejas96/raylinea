@@ -5,6 +5,7 @@ import {
   type DrawingsShown,
   type PaperList,
   type PaperSetAsk,
+  type PrintShown,
   paperAskOf,
   paperListOf,
   type ResultScreen,
@@ -20,7 +21,7 @@ export interface PaperSetFacts {
     ResultScreen,
     'moves' | 'size' | 'drawings' | 'paperSet' | 'roofPapers' | 'approval' | 'afterBuild'
   >;
-  readonly print: NonNullable<DrawingsShown['print']>;
+  readonly print: PrintShown;
   readonly shown: Pick<DrawingsShown, 'wiring' | 'views' | 'canRetry' | 'unread'>;
   /** Every sheet of the design; `null` until they are made. */
   readonly sheets: readonly DrawnSheet[] | null;

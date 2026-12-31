@@ -4,10 +4,29 @@ import { useMemo, useState } from 'react';
 import type { SignPage } from './approval-view';
 import type { SheetsTab } from './drawings-view';
 
-/** A tab of sheets with its list, one sheet of the set, or the page that prints the papers of the design. */
+/**
+ * A tab of sheets with its list, one sheet of the set, the page that prints the papers of the design, or the page of
+ * its files for other programs.
+ */
 export type SheetsWindowAt =
-  | { readonly tab: SheetsTab; readonly sheet: number | null; readonly reader: null }
-  | { readonly tab: SheetsTab; readonly sheet: null; readonly reader: DrawingReader };
+  | {
+      readonly tab: SheetsTab;
+      readonly sheet: number | null;
+      readonly reader: null;
+      readonly programs?: never;
+    }
+  | {
+      readonly tab: SheetsTab;
+      readonly sheet: null;
+      readonly reader: DrawingReader;
+      readonly programs?: never;
+    }
+  | {
+      readonly tab: 'drawings';
+      readonly sheet: null;
+      readonly reader: null;
+      readonly programs: true;
+    };
 
 /**
  * What stands open over the result: the BOM, the energy of a year, drawings, or the signs at one of their pages.

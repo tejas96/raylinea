@@ -27,6 +27,10 @@ const SIGNATURES: Readonly<
   'image/vnd.dxf': BINARY_DXF_SIGNATURE,
   /** Its two marks, and the one way of zipping there is. */
   'application/gzip': [0x1f, 0x8b, 0x08],
+  'application/zip': [0x50, 0x4b, 0x03, 0x04],
+  'model/gltf-binary': ascii('glTF'),
+  'model/vnd.collada+xml': ascii('<?xml'),
+  'application/x-staad': ascii('STAAD'),
 };
 
 /** How many leading bytes to read from the store: enough to see a CSV is text. */
