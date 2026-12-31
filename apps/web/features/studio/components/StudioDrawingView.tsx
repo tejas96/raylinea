@@ -1,8 +1,9 @@
 'use client';
 import { type DrawnSheet, PAPER_LANGUAGE } from '@raylinea/domain';
-import type { StudioCanvasWords } from '@raylinea/i18n';
+import { drawingSheetName, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
 import { DesignDrawing } from '@raylinea/ui/print';
+import type { ReactNode } from 'react';
 import { useSheetZoom } from '../hooks/use-sheet-zoom';
 import { StudioFullView } from './StudioFullView';
 import { StudioZoomPill } from './StudioZoomPill';
@@ -16,6 +17,7 @@ export function StudioDrawingView({
   words,
   toSheet,
   onClose,
+  children,
 }: {
   sheet: DrawnSheet;
   /** Its place in the set, from 0. */
@@ -25,10 +27,12 @@ export function StudioDrawingView({
   words: StudioCanvasWords;
   toSheet: (nth: number) => void;
   onClose: () => void;
+  /** Its paper and its file: `said`, where a press for one stands, and the buttons after *Close*. */
+  children: { readonly said: ReactNode; readonly acts: ReactNode };
 }) {
   const near = useSheetZoom();
   const { drawings } = words;
-  const title = `${sheet.code} ${sheet.title}${sheet.part === null ? '' : `, ${sheet.part}`}`;
+  const title = drawingSheetName(sheet);
   // The last sheet leads to the first: neither button is ever dead.
   const turn = (by: 1 | -1) => toSheet((nth + by + count) % count);
   const keys: Readonly<Record<string, () => void>> = {
@@ -61,6 +65,7 @@ export function StudioDrawingView({
         />
       </section>
       <div className="hg-drawing-acts">
+        {children.said}
         <IconButton label={drawings.previous} onClick={() => turn(-1)}>
           <ShellGlyph name="chevron-left" size="md" />
         </IconButton>
@@ -71,6 +76,7 @@ export function StudioDrawingView({
         <Button variant="secondary" size="md" onClick={onClose}>
           {words.closeCard}
         </Button>
+        <div className="hg-drawing-files">{children.acts}</div>
       </div>
     </StudioFullView>
   );

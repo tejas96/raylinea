@@ -1640,7 +1640,7 @@ msgid "{count, plural, one {# rate needs the newer app to show. It stays as it i
 msgstr "{count, plural, one {# rate needs the newer app to show. It stays as it is.} other {# rates need the newer app to show. They stay as they are.}}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:69
+#: src/copy/studio-bom-papers.ts:80
 msgid "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 msgstr "{count, plural, one {# rate not saved. The paper shows the saved one} other {# rates not saved. The paper shows the saved ones}}"
 
@@ -14501,7 +14501,7 @@ msgid "Counts nearby buildings and trees · see them in LiDAR"
 msgstr "Counts nearby buildings and trees · see them in LiDAR"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:15
+#: src/copy/studio-bom-papers.ts:18
 msgid "Counts only"
 msgstr "Counts only"
 
@@ -14677,7 +14677,7 @@ msgstr "Credit note number"
 #. js-lingui-explicit-id
 #: src/copy/installer-job.ts:34
 #: src/copy/project-detail.ts:63
-#: src/copy/studio-bom-papers.ts:37
+#: src/copy/studio-bom-papers.ts:40
 msgid "Crew"
 msgstr "Crew"
 
@@ -16117,6 +16117,11 @@ msgid "Dust"
 msgstr "Dust"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:20
+msgid "DXF"
+msgstr "DXF"
+
+#. js-lingui-explicit-id
 #: src/copy/pricing.ts:48
 msgid "DXF, SVG and PDF export"
 msgstr "DXF, SVG and PDF export"
@@ -16204,12 +16209,12 @@ msgid "Each panel needs a shut-off part here"
 msgstr "Each panel needs a shut-off part here"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:18
+#: src/copy/studio-bom-papers.ts:21
 msgid "Each paper says “Not signed”"
 msgstr "Each paper says “Not signed”"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:19
+#: src/copy/studio-bom-papers.ts:22
 msgid "Each paper says who signed, and for which version"
 msgstr "Each paper says who signed, and for which version"
 
@@ -17094,7 +17099,7 @@ msgid "Everything, including team and roles, the agent, billing and company sett
 msgstr "Everything, including team and roles, the agent, billing and company settings"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:11
+#: src/copy/studio-bom-papers.ts:14
 msgid "Excel"
 msgstr "Excel"
 
@@ -20884,17 +20889,17 @@ msgid "It sets how panels are fixed, and the first shape, slope and parapet."
 msgstr "It sets how panels are fixed, and the first shape, slope and parapet."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:38
+#: src/copy/studio-bom-papers.ts:41
 msgid "It shows “87 + 30 extra”, and what is not on the drawings"
 msgstr "It shows “87 + 30 extra”, and what is not on the drawings"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:30
+#: src/copy/studio-bom-papers.ts:33
 msgid "It shows all that the list has"
 msgstr "It shows all that the list has"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:34
+#: src/copy/studio-bom-papers.ts:37
 msgid "It shows what to order, without your notes"
 msgstr "It shows what to order, without your notes"
 
@@ -20929,7 +20934,7 @@ msgid "It takes less than {most}. You have {kw}"
 msgstr "It takes less than {most}. You have {kw}"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:65
+#: src/copy/studio-bom-papers.ts:76
 msgid "It takes longer"
 msgstr "It takes longer"
 
@@ -23547,7 +23552,12 @@ msgid "Making the drawings"
 msgstr "Making the drawings"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:57
+#: src/copy/studio-bom-papers.ts:64
+msgid "Making the DXF"
+msgstr "Making the DXF"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:60
 msgid "Making the Excel"
 msgstr "Making the Excel"
 
@@ -23557,13 +23567,13 @@ msgid "Making the pack…"
 msgstr "Making the pack…"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:45
+#: src/copy/studio-bom-papers.ts:48
 msgid "Making the paper"
 msgstr "Making the paper"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:49
-#: src/copy/studio-bom-papers.ts:53
+#: src/copy/studio-bom-papers.ts:52
+#: src/copy/studio-bom-papers.ts:56
 msgid "Making the PDF"
 msgstr "Making the PDF"
 
@@ -23576,6 +23586,11 @@ msgstr "Making the PDF…"
 #: src/copy/studio-proposal.ts:21
 msgid "Making the pictures of the house"
 msgstr "Making the pictures of the house"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:68
+msgid "Making the PNG"
+msgstr "Making the PNG"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:104
@@ -28543,7 +28558,7 @@ msgid "Offer them"
 msgstr "Offer them"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:29
+#: src/copy/studio-bom-papers.ts:32
 msgid "Office"
 msgstr "Office"
 
@@ -29007,6 +29022,11 @@ msgid "One under each panel. Your strings stay"
 msgstr "One under each panel. Your strings stay"
 
 #. js-lingui-explicit-id
+#: src/copy/drawings-paper.ts:9
+msgid "One unit is one metre. North is up."
+msgstr "One unit is one metre. North is up."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks.ts:119
 msgid "One walkway stays on one roof. Tap on the roof of the first point."
 msgstr "One walkway stays on one roof. Tap on the roof of the first point."
@@ -29244,7 +29264,7 @@ msgid "Open My Day"
 msgstr "Open My Day"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:23
+#: src/copy/studio-bom-papers.ts:26
 msgid "Open on a computer to save it"
 msgstr "Open on a computer to save it"
 
@@ -30089,7 +30109,7 @@ msgid "Panels, inverter and structure are ordered for your site."
 msgstr "Panels, inverter and structure are ordered for your site."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:14
+#: src/copy/studio-bom-papers.ts:17
 msgid "Paper size"
 msgstr "Paper size"
 
@@ -31386,6 +31406,11 @@ msgid "Pmax temp. coefficient"
 msgstr "Pmax temp. coefficient"
 
 #. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:21
+msgid "PNG"
+msgstr "PNG"
+
+#. js-lingui-explicit-id
 #: src/copy/company-logo.ts:23
 msgid "PNG or JPG, up to {maxMegabytes} MB, at least {minWidth} px wide"
 msgstr "PNG or JPG, up to {maxMegabytes} MB, at least {minWidth} px wide"
@@ -31692,7 +31717,7 @@ msgid "Print bank details on this proposal"
 msgstr "Print bank details on this proposal"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:12
+#: src/copy/studio-bom-papers.ts:15
 msgid "Print or send"
 msgstr "Print or send"
 
@@ -34286,7 +34311,7 @@ msgid "Save manager"
 msgstr "Save manager"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:20
+#: src/copy/studio-bom-papers.ts:23
 msgid "Save PDF"
 msgstr "Save PDF"
 
@@ -34821,7 +34846,7 @@ msgid "See the page"
 msgstr "See the page"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:17
+#: src/copy/studio-bom-papers.ts:20
 msgid "See the paper"
 msgstr "See the paper"
 
@@ -34969,7 +34994,7 @@ msgid "Selling and delivery are paused"
 msgstr "Selling and delivery are paused"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:21
+#: src/copy/studio-bom-papers.ts:24
 msgid "Send"
 msgstr "Send"
 
@@ -37649,7 +37674,7 @@ msgstr "Sunset {time}"
 #: src/copy/bom-paper.ts:45
 #: src/copy/invoice-document.ts:22
 #: src/copy/studio-bom-money.ts:56
-#: src/copy/studio-bom-papers.ts:33
+#: src/copy/studio-bom-papers.ts:36
 msgid "Supplier"
 msgstr "Supplier"
 
@@ -39470,7 +39495,7 @@ msgid "The design has it again"
 msgstr "The design has it again"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:63
+#: src/copy/studio-bom-papers.ts:74
 msgid "The design has just changed"
 msgstr "The design has just changed"
 
@@ -39480,7 +39505,7 @@ msgid "The design is not on the roof yet. Line it up once for this house."
 msgstr "The design is not on the roof yet. Line it up once for this house."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:64
+#: src/copy/studio-bom-papers.ts:75
 msgid "The design is not saved yet"
 msgstr "The design is not saved yet"
 
@@ -40090,7 +40115,7 @@ msgid "The list for new designs is not saved."
 msgstr "The list for new designs is not saved."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:24
+#: src/copy/studio-bom-papers.ts:27
 msgid "The list has nothing for this paper"
 msgstr "The list has nothing for this paper"
 
@@ -40462,7 +40487,7 @@ msgid "The PDF did not open. Try again."
 msgstr "The PDF did not open. Try again."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:22
+#: src/copy/studio-bom-papers.ts:25
 msgid "The PDF is ready. Press Send."
 msgstr "The PDF is ready. Press Send."
 
@@ -42523,7 +42548,7 @@ msgid "This needs {needs} frames. A design keeps {most} at most: put a roof you 
 msgstr "This needs {needs} frames. A design keeps {most} at most: put a roof you changed back on “As now”."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:66
+#: src/copy/studio-bom-papers.ts:77
 msgid "This needs the internet"
 msgstr "This needs the internet"
 
@@ -45587,7 +45612,7 @@ msgid "We could not get the kWh of this design. Try that again first."
 msgstr "We could not get the kWh of this design. Try that again first."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:46
+#: src/copy/studio-bom-papers.ts:49
 msgid "We could not make the paper"
 msgstr "We could not make the paper"
 
@@ -45633,14 +45658,24 @@ msgid "We could not read your catalog"
 msgstr "We could not read your catalog"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:58
+#: src/copy/studio-bom-papers.ts:65
+msgid "We could not save the DXF"
+msgstr "We could not save the DXF"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:61
 msgid "We could not save the Excel"
 msgstr "We could not save the Excel"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:50
+#: src/copy/studio-bom-papers.ts:53
 msgid "We could not save the PDF"
 msgstr "We could not save the PDF"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-bom-papers.ts:69
+msgid "We could not save the PNG"
+msgstr "We could not save the PNG"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:38
@@ -45653,7 +45688,7 @@ msgid "We could not send the code"
 msgstr "We could not send the code"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:54
+#: src/copy/studio-bom-papers.ts:57
 msgid "We could not send the PDF"
 msgstr "We could not send the PDF"
 
@@ -46755,7 +46790,7 @@ msgstr "Who is it for?"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:37
-#: src/copy/studio-bom-papers.ts:13
+#: src/copy/studio-bom-papers.ts:16
 msgid "Who it is for"
 msgstr "Who it is for"
 
@@ -47024,7 +47059,7 @@ msgid "With no losses"
 msgstr "With no losses"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-bom-papers.ts:16
+#: src/copy/studio-bom-papers.ts:19
 msgid "With rates"
 msgstr "With rates"
 

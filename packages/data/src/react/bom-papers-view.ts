@@ -7,9 +7,15 @@ import type { ResultNote } from './result-note-view';
 /** What a person picks of a paper. */
 export type PaperChoice = Pick<BomPaperWrite, 'reader' | 'size' | 'withRates'>;
 
-/** One press for a paper. `look`: on the screen; `excel` is the office's list, asked for at the foot of the list. */
+/**
+ * What a press asks of a paper. `look`: on the screen; `save` and `send`: its PDF. Of the BOM alone, `excel`: the
+ * office's list; of the drawings alone, `dxf`: all of them as a CAD file, and `png`: the picture of one.
+ */
+export type PaperUse = 'look' | 'save' | 'send' | 'excel' | 'dxf' | 'png';
+
+/** One press for a paper of the BOM; `excel` is asked for at the foot of the list. */
 export interface PaperAsk extends PaperChoice {
-  readonly use: 'look' | 'save' | 'send' | 'excel';
+  readonly use: Exclude<PaperUse, 'dxf' | 'png'>;
 }
 
 export type PaperTrouble =

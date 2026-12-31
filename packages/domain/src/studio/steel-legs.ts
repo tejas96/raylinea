@@ -1,16 +1,13 @@
-import {
-  barCodeOf,
-  legEndCode,
-  placeKeyOf,
-  pointOf,
-  spotCodeOf,
-  type V3,
-} from '@raylinea/domain/studio-kernel';
-import type { SteelPartsDrawn } from './steel-drawn';
+import { legEndCode } from './steel-leg-code';
+import { pointOf, type SteelRowMade, type V3 } from './steel-maker';
+import { barCodeOf, type PlaceLists, placeKeyOf, spotCodeOf } from './steel-maker-kinds';
 
-/** The maker's lists as the legs are read off them: the answer's own, or as the 3D holds them. */
-type Made = Pick<SteelPartsDrawn, 'bars' | 'spots'>;
-type RowMade = SteelPartsDrawn['rows'][number];
+/** The maker's lists as the legs are read off them: the answer's own, or as a picture holds them. */
+interface Made {
+  readonly bars: PlaceLists & Record<'kind' | 'from' | 'to', ArrayLike<number>>;
+  readonly spots: PlaceLists & Record<'kind' | 'at', ArrayLike<number>>;
+}
+type RowMade = Pick<SteelRowMade, 'bars' | 'spots'>;
 
 /**
  * The legs of a table as the sizes on the steel read them: each with its side, the floor

@@ -2,8 +2,12 @@ import type { StudioDocument } from '@raylinea/domain';
 import {
   BAR_PAST_M,
   barCodeOf,
+  blockOf,
   dot3,
   flat3,
+  frontOf,
+  legsOf,
+  type MarkedLeg,
   minus3,
   plus3,
   pointOf,
@@ -15,7 +19,6 @@ import {
   times3,
   type V3,
 } from '@raylinea/domain/studio-kernel';
-import { blockOf, frontOf, legsOf, type MarkedLeg } from './steel-legs-of';
 import { steelPickOfBar, steelPickOfSpot } from './steel-pick';
 import { mostOf, roofTableMarks } from './steel-roof-marks';
 import type { SteelApart, SteelSizeMark } from './steel-sizes-view';

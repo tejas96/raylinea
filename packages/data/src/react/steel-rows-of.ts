@@ -14,6 +14,7 @@ import {
 } from '@raylinea/domain';
 import {
   legEndCode,
+  legsOf,
   type SteelMade,
   type SteelRowAsk,
   type SteelRowMade,
@@ -22,7 +23,6 @@ import {
   tableHoldsOf,
   tablesKgOf,
 } from '@raylinea/domain/studio-kernel';
-import { legsOf } from './steel-legs-of';
 import { postsRowOf, rowNameOf } from './steel-number-of';
 import { rowsToChange } from './steel-row-kind';
 import type { SteelScopeView, SteelTablesTo } from './steel-rows-moves-view';

@@ -96,14 +96,20 @@
 .hg-drawing-acts {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2) var(--sp-3);
   padding: var(--sp-3) var(--sp-4)
     max(var(--sp-4), env(safe-area-inset-bottom), var(--hg-phone-inset-bottom, 0px));
 }
 
-.hg-drawing-acts > p {
+.hg-drawing-files {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.hg-drawing-acts > p:not(.hg-paper-said) {
   min-inline-size: 8ch;
   margin: 0;
   font-variant-numeric: tabular-nums;
@@ -134,12 +140,30 @@
     display: contents;
   }
 
-  .hg-drawing-acts > * {
+  /* As strong as the studio's own rule for a button, which gives it another place. */
+  .hg-studio .hg-drawing-acts > :is(*, .hg-button[data-size]) {
     position: absolute;
   }
 
-  .hg-drawing-acts > p {
+  .hg-drawing-acts > p:not(.hg-paper-said) {
     inset-block-start: var(--sp-5);
+    inset-inline-start: max(var(--sp-4), env(safe-area-inset-left));
+  }
+
+  /* It lies on the sheet. */
+  .hg-drawing-acts > .hg-paper-said:not(:empty) {
+    inset-block-start: var(--sp-3);
+    max-inline-size: 50%;
+    padding: var(--sp-1) var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--scene-shade);
+  }
+
+  .hg-drawing-files {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--sp-2);
+    inset-block-end: var(--sp-3);
     inset-inline-start: max(var(--sp-4), env(safe-area-inset-left));
   }
 
@@ -152,11 +176,12 @@
     inset-block-start: calc(50% - var(--sp-6));
   }
 
-  .hg-drawing-acts > .hg-icon-button:first-child {
+  .hg-drawing-acts > .hg-icon-button {
     inset-inline-start: max(var(--sp-4), env(safe-area-inset-left));
   }
 
-  .hg-drawing-acts > p + .hg-icon-button {
+  .hg-drawing-acts > p:not(.hg-paper-said) + .hg-icon-button {
+    inset-inline-start: auto;
     inset-inline-end: max(var(--sp-4), env(safe-area-inset-right));
   }
 }

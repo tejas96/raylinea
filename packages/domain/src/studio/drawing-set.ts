@@ -6,7 +6,7 @@ import { type CoverAsk, coverDrawing, type SheetListed } from './drawing-cover';
 import { drawingFrame } from './drawing-frame';
 import { tableGapsOf } from './drawing-gaps';
 import { layoutDrawing } from './drawing-layout';
-import type { DrawingCode, DrawingSheet, DrawnSheet } from './drawing-marks';
+import type { DrawingCode, DrawingPage, DrawingSheet, DrawnSheet } from './drawing-marks';
 import { marksOf } from './drawing-pen';
 import { tablesPlaced } from './drawing-placed';
 import { type PlanAsk, upOf } from './drawing-plan';
@@ -22,7 +22,7 @@ import { minus, placeMoved } from './wiring-places';
 import { movesOnto } from './wiring-ride';
 
 /**
- * Every drawing of a design, each with its frame: made of the design and of what its steps worked out, with no
+ * Every drawing of a design, and the frame of each: made of the design and of what its steps worked out, with no
  * screen, so a page of the app and a server draw the same.
  */
 
@@ -66,11 +66,8 @@ function listedOf(sheets: readonly DrawingSheet[], words: DrawingWords): readonl
   return [...many].map(([code, count]) => ({ code, title: words.title(code), many: count }));
 }
 
-export function drawingsOf(
-  ask: DrawingAsk,
-  head: DrawingHeadSaid,
-  words: DrawingWords,
-): readonly DrawnSheet[] {
+/** The sheets of a design in their order, with no frame yet. */
+export function drawingPagesOf(ask: DrawingAsk, words: DrawingWords): readonly DrawingPage[] {
   const { facts, latitude, wired, panels, wayInM } = ask;
   const document = documentRead(ask.document, facts);
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, latitude));
@@ -91,17 +88,27 @@ export function drawingsOf(
   ];
   const cover = coverDrawing({ ...ask, ...plan }, listedOf(drawings, words), words);
   const sheets = [cover, ...drawings];
-  return sheets.map((sheet, i) => {
-    const title = words.title(sheet.code);
+  return sheets.map((sheet) => {
     const alike = sheets.filter(({ code }) => code === sheet.code);
     const part = alike.length === 1 ? null : words.sheetOf(alike.indexOf(sheet) + 1, alike.length);
-    const [view] = sheet.views;
+    return { ...sheet, title: words.title(sheet.code), part };
+  });
+}
+
+/** Those sheets with their frames, for the people that `head` names. */
+export function drawingsFramed(
+  pages: readonly DrawingPage[],
+  head: DrawingHeadSaid,
+  words: DrawingWords,
+): readonly DrawnSheet[] {
+  return pages.map((page, i) => {
+    const [view] = page.views;
     const frame = drawingFrame({
-      ...{ ...head, title, code: sheet.code, names: words.names },
+      ...{ ...head, title: page.title, code: page.code, names: words.names },
       ...{ warns: words.warns, status: words.status, madeWith: words.madeWith, none: words.none },
       scale: view === undefined ? words.none : words.ratio(view.scale),
-      sheet: words.sheetOf(i + 1, sheets.length),
+      sheet: words.sheetOf(i + 1, pages.length),
     });
-    return { ...sheet, title, part, frame: marksOf('frame', frame) };
+    return { ...page, frame: marksOf('frame', frame) };
   });
 }

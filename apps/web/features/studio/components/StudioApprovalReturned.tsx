@@ -17,7 +17,7 @@ export function ApprovalReturned({ facts }: { facts: KnownFacts }) {
     <>
       <ApprovalHead facts={facts} title={approval.sentBack} />
       <WrittenNote of={sign.line} facts={facts} />
-      <div className="hg-approval-acts">
+      <div className="hg-side-acts">
         <Button
           variant={step === undefined ? 'primary' : 'secondary'}
           size="md"

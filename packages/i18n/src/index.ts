@@ -111,6 +111,7 @@ export { DOOR_STORY, type DoorStoryWords, doorStoryWords } from './copy/door-sto
 export { type DrawingFigures, drawingFiguresOf } from './copy/drawing-figures';
 export { drawingHead } from './copy/drawing-head';
 export { drawingWords } from './copy/drawing-words';
+export { drawingSheetName, drawingsPaperWords } from './copy/drawings-paper';
 export * from './copy/dropzone';
 export { energyPaperWords } from './copy/energy-paper';
 export { energySourceLabel } from './copy/energy-source';

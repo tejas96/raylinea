@@ -58,11 +58,11 @@ export function ApprovalFoot({
   const { sending } = shown;
   const trouble: SignTrouble | null = sending.kind === 'failed' ? sending.why : null;
   return (
-    <div className="hg-approval-foot">
+    <div className="hg-side-foot">
       <p role="status" data-tone={trouble === null ? undefined : 'danger'}>
         {trouble === null ? hint : said.words.approval.trouble(trouble)}
       </p>
-      {children === undefined ? null : <div className="hg-approval-acts">{children}</div>}
+      {children === undefined ? null : <div className="hg-side-acts">{children}</div>}
     </div>
   );
 }

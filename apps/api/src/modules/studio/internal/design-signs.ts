@@ -1,9 +1,9 @@
 import type {
-  BomPaperContent,
   DesignSignLine,
   DesignSignSaid,
   DesignSignStand,
   PaperSign,
+  PaperSigns,
 } from '@raylinea/contracts';
 import {
   type DesignChange,
@@ -113,7 +113,7 @@ function paperSignOf({ state, line }: SignStand): PaperSign | null {
 export const paperSignsOf = ({
   steel,
   electric,
-}: Readonly<Record<DesignSignKind, SignStand>>): NonNullable<BomPaperContent['signs']> => ({
+}: Readonly<Record<DesignSignKind, SignStand>>): PaperSigns => ({
   steel: paperSignOf(steel),
   electric: paperSignOf(electric),
 });

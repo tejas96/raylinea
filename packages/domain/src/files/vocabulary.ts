@@ -26,7 +26,10 @@ export const FILE_CONTENT_TYPES = [
   'application/pdf',
   /** A plan's lines, read from a DWG, DXF or PDF: text the studio draws. */
   'application/json',
-  /** A CAD plan read on the server alone (`CAD_PLAN_CONTENT_TYPES`): a DWG, or a DXF saved in binary. */
+  /**
+   * A CAD plan read on the server alone (`CAD_PLAN_CONTENT_TYPES`): a DWG, or a DXF saved in binary. A DXF that we
+   * make ourselves, of a design's drawings, is text.
+   */
   'image/vnd.dwg',
   'image/vnd.dxf',
   /** A house in 3D for its customer: a glTF model, zipped. */

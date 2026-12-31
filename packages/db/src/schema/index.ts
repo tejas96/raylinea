@@ -12,6 +12,7 @@ import * as customer from './customer';
 import * as customerLink from './customer-link';
 import * as dashboard from './dashboard';
 import * as design from './design';
+import * as designDrawings from './design-drawings';
 import * as designHouse from './design-house';
 import * as designPaper from './design-paper';
 import * as designSign from './design-sign';
@@ -97,6 +98,7 @@ export const schema = {
   ...proposal,
   ...design,
   ...bomRates,
+  ...designDrawings,
   ...designHouse,
   ...designPaper,
   ...designSign,
@@ -125,6 +127,7 @@ export * from './customer';
 export * from './customer-link';
 export * from './dashboard';
 export * from './design';
+export * from './design-drawings';
 export * from './design-house';
 export * from './design-paper';
 export * from './design-sign';

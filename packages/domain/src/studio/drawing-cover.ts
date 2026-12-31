@@ -15,22 +15,20 @@ import { kwOfPanels } from './panel-size';
 import { roofKindOf } from './roof-kind';
 import type { StudioSite } from './site';
 import type { DesignMount } from './vocabulary';
+import type { FactTold } from './weather-shown';
 import { isSmall, linesOf, unitsOf } from './wiring-lines';
 
 /** G-01: what the plant is, where it stands, whose it is, its drawings and the standards behind them. */
 
-/** What a cover is told of the place: `null`: read, and nobody knows it; `unread`: not read yet, or it failed. */
-type Told<Value> = Value | null | 'unread';
-
 /** The weather and the land of the place, by the market's codes. */
 export interface CoverPlace {
   /** The least and the highest wind the code names for the district, in metres a second. */
-  readonly wind: Told<{ readonly low: number; readonly high: number }>;
-  readonly quake: Told<readonly string[]>;
+  readonly wind: FactTold<{ readonly low: number; readonly high: number }>;
+  readonly quake: FactTold<readonly string[]>;
   /** The class of the land round the house, by the code's own name; `null`: nobody said it. */
   readonly land: string | null;
-  readonly air: Told<{ readonly lowC: number; readonly highC: number }>;
-  readonly bySea: Told<boolean>;
+  readonly air: FactTold<{ readonly lowC: number; readonly highC: number }>;
+  readonly bySea: FactTold<boolean>;
 }
 
 export interface CoverAsk extends PlanAsk {
@@ -42,7 +40,7 @@ export interface CoverAsk extends PlanAsk {
   /** `null`: the steel is not made. */
   readonly legs: LegsMade | null;
   /** The year of the design as its screens say it. */
-  readonly yearKwh: Told<number>;
+  readonly yearKwh: FactTold<number>;
   readonly place: CoverPlace;
   /** `null`: nobody is named; for the installer, its company is not read. */
   readonly people: Readonly<Record<'customer' | 'designer' | 'installer', string | null>>;
@@ -51,7 +49,7 @@ export interface CoverAsk extends PlanAsk {
 
 /** What a row says of a thing told, or that nobody knows it, or that it is not read. */
 const toldOr = <Value>(
-  told: Told<Value>,
+  told: FactTold<Value>,
   { unknown, none }: Pick<DrawingWords, 'unknown' | 'none'>,
   say: (value: Value) => string,
 ): string => {

@@ -18,7 +18,7 @@ import { tenant } from './tenant';
 
 /**
  * A paper's envelope: the whole is parsed by the studio's contracts (`bomPaperContentSchema`,
- * `energyPaperContentSchema`), never here.
+ * `energyPaperContentSchema`, `drawingsPaperContentSchema`), never here.
  */
 export interface DesignPaperEnvelope {
   /** Which paper it is; a BOM says none. */
@@ -28,9 +28,10 @@ export interface DesignPaperEnvelope {
 }
 
 /**
- * One paper of a design as it was made: its words, its counts and, where it was made with rates, its money.
- * Its files, a PDF and a BOM's Excel, are read from this row and kept as files of their own. A copy of a design starts
- * with no paper: a paper is of the drawing it was counted from.
+ * One paper of a design as it was made: its words, its counts and, where it was made with rates, its money. One of
+ * drawings names the set of sheets it shows (`designVersionDrawings`). Its files, a PDF, a BOM's Excel, and the CAD
+ * file and the pictures of drawings, are read from this row and that set, and kept as files of their own. A copy of a
+ * design starts with no paper: a paper is of the drawing it was counted from.
  *
  * Tenant-scoped, all four: SELECT and INSERT for `app_user`. No UPDATE and no DELETE: what changed is a
  * new paper, and one already sent still says what it said.

@@ -1,4 +1,4 @@
-import { cutsBox, type ScreenBox, type ScreenPoint } from '@raylinea/domain';
+import { cutsBox, type ScreenBox, type ScreenPoint, type WordEnd } from '@raylinea/domain';
 
 /**
  * Where the words of the Height sheet's side view stand, in the drawing's own
@@ -16,9 +16,6 @@ const OFF_LINE = 2.5;
 const REACH = 4;
 const STEPS = [0, ...Array.from({ length: REACH }, (_, k) => [k + 1, -(k + 1)]).flat()];
 
-/** Which end of a word stands on its point. */
-export type SteelSideAnchor = 'start' | 'middle' | 'end';
-
 /** A line of the drawing, in the view's units: what it draws, end to end. */
 export interface SteelSideLine {
   readonly kind: 'floor' | 'leg' | 'panel' | 'dim' | 'cut';
@@ -30,7 +27,7 @@ export interface SteelSideLine {
 export interface SteelSideWord {
   readonly x: number;
   readonly y: number;
-  readonly anchor: SteelSideAnchor;
+  readonly anchor: WordEnd;
   readonly text: string;
 }
 

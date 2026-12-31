@@ -10,6 +10,19 @@ export class DesignMovedOnError extends ApiError {
   }
 }
 
+type Refused = { readonly error: { readonly message: string; readonly code: string } };
+
+/** The answer to an ask for a paper; a design saved elsewhere since is `DesignMovedOnError`. */
+export function ofDesignAsSaved<Body>(
+  answer:
+    | { readonly answered: true; readonly body: Body }
+    | { readonly answered: false; readonly refusal: Refused },
+): Body {
+  if (answer.answered) return answer.body;
+  const { message, code } = answer.refusal.error;
+  throw new DesignMovedOnError(message, code);
+}
+
 /** A design's BOM on paper, and the paper's files; `null`: the file is still being made. */
 export interface BomPaperRepository {
   /** The same list with the same signs, sent again on the same day, answers the same paper. */
@@ -24,14 +37,8 @@ export function createBomPaperRepository(api: ApiClient): BomPaperRepository {
   const routes = api.bomPaper;
   const at = (id: string, paperId: string) => ({ params: { id, paperId } });
   return {
-    make: async (id, body) => {
-      const answer = await bodyOrRefusalAt(() => routes.make({ params: { id }, body }), 201, 409);
-      if (!answer.answered) {
-        const { message, code } = answer.refusal.error;
-        throw new DesignMovedOnError(message, code);
-      }
-      return answer.body;
-    },
+    make: async (id, body) =>
+      ofDesignAsSaved(await bodyOrRefusalAt(() => routes.make({ params: { id }, body }), 201, 409)),
     pdf: async (id, paperId, signal) => {
       const made = await bodyAt(
         () => routes.pdf({ ...at(id, paperId), fetchOptions: { signal } }),

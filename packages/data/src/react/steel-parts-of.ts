@@ -3,8 +3,8 @@ import {
   type PartsSaid,
   type SteelAnswered,
   steelPartLinesOf,
+  tablesByEngineer,
 } from '@raylinea/domain/studio-kernel';
-import { tablesByEngineer } from './steel-read-of';
 import type { SteelPartsGroup, SteelPartsView } from './steel-views-view';
 
 /**
@@ -32,6 +32,6 @@ export function steelPartsOf(
     buyKg: list.kg.wholeBars,
     aluminiumKg: list.kg.aluminium,
     groups,
-    byEngineer: tablesByEngineer(answer, marked).map((at) => at + 1),
+    byEngineer: tablesByEngineer(answer.made, marked).map((at) => at + 1),
   };
 }

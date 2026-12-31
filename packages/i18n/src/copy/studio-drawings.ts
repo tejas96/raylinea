@@ -17,6 +17,8 @@ const DRAWINGS = {
   previous: /*i18n*/ { id: 'Previous drawing' },
   howToZoom: /*i18n*/ { id: 'Pinch or double tap to zoom' },
   nth: /*i18n*/ { id: '{nth, number} of {count, number}' },
+  dxf: /*i18n*/ { id: 'DXF' },
+  png: /*i18n*/ { id: 'PNG' },
 } as const;
 
 export function studioDrawingsWords(t: Translator['t']) {
@@ -31,5 +33,8 @@ export function studioDrawingsWords(t: Translator['t']) {
     previous: t(DRAWINGS.previous),
     howToZoom: t(DRAWINGS.howToZoom),
     nth: (nth: number, count: number) => t(DRAWINGS.nth, { nth, count }),
+    /** The CAD file of all sheets, and the picture of one. */
+    dxf: t(DRAWINGS.dxf),
+    png: t(DRAWINGS.png),
   };
 }

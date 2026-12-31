@@ -1,11 +1,10 @@
 'use client';
 import { type FreeJoined, freeJoined, type WiringCables } from '@raylinea/domain';
-import type { WiringOn } from '@raylinea/domain/studio-kernel';
+import type { WiringLegs, WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import type { WiringWorks } from './use-wiring-works';
-import type { WiringLegs } from './wiring-legs';
 
 /** Panels beside their string add less cable than this. */
 const FAR_M = 5;

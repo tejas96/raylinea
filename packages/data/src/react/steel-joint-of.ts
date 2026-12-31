@@ -9,8 +9,11 @@ import {
   barCodeOf,
   barKindOf,
   barSizeKey,
+  blockOf,
   dot3,
+  legsOf,
   length3,
+  type MarkedLeg,
   minus3,
   placeKeyOf,
   plus3,
@@ -24,7 +27,6 @@ import {
   times3,
   type V3,
 } from '@raylinea/domain/studio-kernel';
-import { blockOf, legsOf, type MarkedLeg } from './steel-legs-of';
 import { steelPartAt, steelPickOfBar, steelPickOfSpot } from './steel-pick';
 import type { SteelPartView, SteelSizeMark } from './steel-sizes-view';
 

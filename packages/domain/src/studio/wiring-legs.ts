@@ -1,12 +1,8 @@
-import type { PanelLeg } from '@raylinea/domain';
-import {
-  type EarthFrame,
-  pointOf,
-  type SteelAnswer,
-  spotCodeOf,
-  type V3,
-} from '@raylinea/domain/studio-kernel';
-import { legsOf } from './steel-legs-of';
+import type { PanelLeg } from './panel-row-model';
+import { legsOf } from './steel-legs';
+import { pointOf, type SteelMade, type V3 } from './steel-maker';
+import { spotCodeOf } from './steel-maker-kinds';
+import type { EarthFrame } from './wiring-earth-frames';
 
 /** What the wiring reads of the steel the Structure step made. */
 export interface WiringLegs {
@@ -21,8 +17,8 @@ const EARTH = spotCodeOf('earth');
 
 /** The frames of a table: its maker puts two earth points on each, the one after the other. */
 function framesOf(
-  { spots }: SteelAnswer['made'],
-  { spots: [from, to], rows }: SteelAnswer['made']['rows'][number],
+  { spots }: SteelMade,
+  { spots: [from, to], rows }: SteelMade['rows'][number],
 ): readonly EarthFrame[] {
   const points: V3[] = [];
   for (let i = from; i < to; i++) if (spots.kind[i] === EARTH) points.push(pointOf(spots.at, i));
@@ -33,7 +29,7 @@ function framesOf(
   });
 }
 
-export function wiringLegsOf(made: SteelAnswer['made'] | null): WiringLegs {
+export function wiringLegsOf(made: SteelMade | null): WiringLegs {
   if (made === null) return NO_LEGS;
   const legs: Record<string, readonly PanelLeg[]> = {};
   for (const table of made.rows) {

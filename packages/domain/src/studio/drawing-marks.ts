@@ -1,4 +1,5 @@
 import type { GroundPoint } from './ground';
+import type { Stored } from './roof-parts';
 
 /**
  * A drawing of a design on an A3 sheet: one list of lines, circles and words, in millimetres from the
@@ -12,70 +13,80 @@ export type DrawingCode = (typeof DRAWING_CODES)[number];
 /** A3, lying. */
 export const DRAWING_MM = { wide: 420, deep: 297 } as const;
 
+/** A dashed line of a sheet: so many millimetres of it, then so many without. */
+export const DRAWING_DASH_MM = [2, 1.2] as const;
+
+/** The letters in the place of a logo, as a share of its height. */
+export const LOGO_LETTERS = 0.42;
+
 /** How a mark looks: a sheet gives each ink its colour. */
-export type DrawingInk =
-  | 'ink'
-  | 'soft'
-  | 'thin'
+export const DRAWING_INKS = [
+  'ink',
+  'soft',
+  'thin',
   /** A length, its line and its ends. */
-  | 'size'
-  | 'panel'
+  'size',
+  'panel',
   /** What a panel is filled with. */
-  | 'glass'
-  | 'floor'
-  | 'thing'
+  'glass',
+  'floor',
+  'thing',
   /** Too narrow to walk. */
-  | 'tight'
+  'tight',
   /** The head of a table. */
-  | 'head'
+  'head',
   /** A rail, a lifeline, a walkway. */
-  | 'guard'
+  'guard',
   /** What a person has to see: nobody signed. */
-  | 'warn'
-  | 'paper';
+  'warn',
+  'paper',
+] as const;
+export type DrawingInk = (typeof DRAWING_INKS)[number];
 
 /** What a mark is of, however it looks: a CAD file puts each on a layer of its own. */
-export type DrawingPart =
-  | 'frame'
-  | 'title'
-  | 'table'
-  | 'legend'
-  | 'note'
-  | 'north'
-  | 'scale'
-  | 'roof'
+export const DRAWING_PARTS = [
+  'frame',
+  'title',
+  'table',
+  'legend',
+  'note',
+  'north',
+  'scale',
+  'roof',
   /** The inside of a wall round a roof. */
-  | 'wall'
+  'wall',
   /** Where two sides of a roof meet. */
-  | 'fold'
-  | 'hole'
+  'fold',
+  'hole',
   /** What stands on a roof or beside it. */
-  | 'thing'
-  | 'panel'
-  | 'walkway'
+  'thing',
+  'panel',
+  'walkway',
   /** A rail or a lifeline. */
-  | 'rail'
+  'rail',
   /** The ground of a gap too narrow to walk. */
-  | 'narrow'
+  'narrow',
   /** The place that a list measures from. */
-  | 'start'
-  | 'equipment'
-  | 'size'
+  'start',
+  'equipment',
+  'size',
   /** The number of a table, or of a line of them. */
-  | 'number'
-  | 'name'
+  'number',
+  'name',
   /** How high a roof stands. */
-  | 'level';
+  'level',
+] as const;
+export type DrawingPart = (typeof DRAWING_PARTS)[number];
 
 /** A place on the sheet: right from its left edge, down from its top. */
 export type Spot = readonly [number, number];
 
 export interface DrawnLine {
   readonly is: 'line';
-  readonly ink: DrawingInk;
+  readonly ink: Stored<DrawingInk>;
   /** How thick, in millimetres; 0: only filled. */
   readonly wide: number;
-  readonly fill?: DrawingInk;
+  readonly fill?: Stored<DrawingInk>;
   readonly dashed?: true;
   readonly closed?: true;
   /** Each line as its places one after the other: right, down, right, down. */
@@ -84,23 +95,27 @@ export interface DrawnLine {
 
 export interface DrawnRound {
   readonly is: 'round';
-  readonly ink: DrawingInk;
+  readonly ink: Stored<DrawingInk>;
   /** How thick its line is, in millimetres; 0: only filled. */
   readonly wide: number;
-  readonly fill?: DrawingInk;
+  readonly fill?: Stored<DrawingInk>;
   readonly at: Spot;
   readonly r: number;
 }
 
+/** Which end of a word stands on its place. */
+export const WORD_ENDS = ['start', 'middle', 'end'] as const;
+export type WordEnd = (typeof WORD_ENDS)[number];
+
 export interface DrawnWords {
   readonly is: 'words';
-  readonly ink: DrawingInk;
+  readonly ink: Stored<DrawingInk>;
   readonly text: string;
   /** On the line the letters stand on. */
   readonly at: Spot;
   /** The size of the letters as a font counts it, in millimetres: a capital stands less high. */
   readonly size: number;
-  readonly from: 'start' | 'middle' | 'end';
+  readonly from: WordEnd;
   readonly bold?: true;
   readonly serif?: true;
   /** Turned to the left by so many degrees round its place. */
@@ -121,7 +136,7 @@ export interface DrawnLogo {
 export type DrawingMark = DrawnLine | DrawnRound | DrawnWords | DrawnLogo;
 
 /** A mark on a sheet, which says what it is of. */
-export type SheetMark = DrawingMark & { readonly of: DrawingPart };
+export type SheetMark = DrawingMark & { readonly of: Stored<DrawingPart> };
 
 /**
  * A part of a sheet drawn to scale. Its marks are millimetres of the sheet as all are; the rest says how to
@@ -146,10 +161,15 @@ export interface DrawingSheet {
   readonly views: readonly DrawingView[];
 }
 
-/** A sheet with its frame, and what it is called. */
-export interface DrawnSheet extends DrawingSheet {
-  readonly frame: readonly SheetMark[];
+/** A sheet as the design draws it, whoever its set is for. */
+export interface DrawingPage extends Omit<DrawingSheet, 'code'> {
+  readonly code: Stored<DrawingCode>;
   readonly title: string;
   /** Which sheet of its drawing it is, `1 of 2`; `null` where it is the only one. */
   readonly part: string | null;
+}
+
+/** A sheet with its frame, which says whose the set is. */
+export interface DrawnSheet extends DrawingPage {
+  readonly frame: readonly SheetMark[];
 }

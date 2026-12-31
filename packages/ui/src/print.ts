@@ -7,6 +7,7 @@
 
    `DocumentSection` here is PagedDocument's; the main entry's is DocumentPreview's. */
 export * from './components/DesignDrawing';
+export * from './components/DrawingsPrint';
 export * from './components/EnergyReport';
 export * from './components/PagedDocument';
 export * from './components/ProposalPrint';

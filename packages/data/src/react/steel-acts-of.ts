@@ -17,9 +17,11 @@ import {
   barKindOf,
   dot3,
   flat3,
+  frontOf,
   type JoinDrop,
   joinDropOf,
   legEndOf,
+  legsOf,
   minus3,
   panelLinesOf,
   plus3,
@@ -31,7 +33,6 @@ import {
   unit3,
   type V3,
 } from '@raylinea/domain/studio-kernel';
-import { frontOf, legsOf } from './steel-legs-of';
 import { steelRowAt } from './steel-number-of';
 import { steelPartAt } from './steel-pick';
 import { type RowsSource, tableAsksOf } from './steel-rows-of';

@@ -130,3 +130,32 @@ export function rainLitresOf(areaM2: number, mm: number): number {
   const step = 10 ** Math.max(0, Math.floor(Math.log10(litres)) - 1);
   return Math.round(litres / step) * step;
 }
+
+/** What is told of a fact; `null`: read, and nobody knows it; `'unread'`: it is not read yet, or its read failed. */
+export type FactTold<Value> = Value | null | 'unread';
+
+/** What the weather of a site says, a fact by its key; `asking`: some are still on their way. */
+interface WeatherSaid<Fact extends { readonly key: string; readonly value: unknown }> {
+  readonly asking: boolean;
+  readonly facts: readonly Fact[];
+}
+
+/** The code's facts come from the market's pack at once: one with no value is never one still coming. */
+const FROM_THE_PACK: ReadonlySet<string> = new Set(['code_wind', 'quake_zone', 'rain_hour']);
+
+/** One fact of the weather; `null`: nobody knows it, `'unread'`: it is still on its way. */
+export function weatherTold<
+  Fact extends { readonly key: string; readonly value: unknown },
+  Key extends Fact['key'],
+>(
+  /** `null`: the weather is not read. */
+  said: WeatherSaid<Fact> | null,
+  key: Key,
+): FactTold<NonNullable<Extract<Fact, { readonly key: Key }>['value']>> {
+  type Mine = Extract<Fact, { readonly key: Key }>;
+  if (said === null) return 'unread';
+  const { asking, facts } = said;
+  const fact = facts.find((each): each is Mine => each.key === key);
+  if (fact?.value != null) return fact.value as NonNullable<Mine['value']>;
+  return asking && (fact === undefined || !FROM_THE_PACK.has(key)) ? 'unread' : null;
+}

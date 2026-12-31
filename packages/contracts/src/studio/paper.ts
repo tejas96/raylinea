@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { extensibleEnum, fileDownloadSchema, fileNameSchema, uuidSchema } from '../common';
 import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
 import { designParamsSchema } from './design';
+import { signerSchema } from './design-sign';
 
 /*
  * What the papers of a design have in common: whose each is, of which version of the design, and its file. A
@@ -17,6 +18,20 @@ export const paperIssueSchema = z.object({
   job: paperText,
   version: z.number().int().positive(),
 });
+
+/** A sign as a paper says it: whose, and of which version; `counts` `false`: what was signed is not what this paper is of. */
+const paperSignSchema = signerSchema.omit({ outside: true }).extend({
+  version: z.number().int().positive(),
+  counts: z.boolean(),
+});
+export type PaperSign = z.infer<typeof paperSignSchema>;
+
+/** The two signs as they stood when the paper was made; `null`: not signed. */
+export const paperSignsSchema = z.object({
+  steel: paperSignSchema.nullable(),
+  electric: paperSignSchema.nullable(),
+});
+export type PaperSigns = z.infer<typeof paperSignsSchema>;
 
 /** What the server says of a paper: a device never does. */
 export const paperHeadShape = {

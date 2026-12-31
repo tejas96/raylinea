@@ -15,11 +15,10 @@ import {
   wiringReadOf,
   wiringWorkedOf,
 } from '@raylinea/domain';
-import type { WiringOn } from '@raylinea/domain/studio-kernel';
+import type { WiringLegs, WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
-import type { WiringLegs } from './wiring-legs';
 
 /** The wiring on the screen — the one that stands, or the one offered — with all that is worked out of it. */
 export interface WiringWorks {

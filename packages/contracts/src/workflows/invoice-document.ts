@@ -78,11 +78,13 @@ export interface DocumentRenderActivities {
    * prints at megabytes, past what a Temporal payload may carry.
    */
   renderPagePdf(input: PageToPrint): Promise<PrintedDocument>;
+  /** The same page as a picture (PNG): of the one part that it marks with `PRINT_PICTURE_ATTRIBUTE`, whole. */
+  renderPagePng(input: PageToPrint): Promise<PrintedDocument>;
 }
 
 /**
  * A page to print: its address, the only origins its requests may reach, and the store's signed
- * address its PDF is PUT to (sent from the renderer's own process, never from the page).
+ * address its PDF or its picture is PUT to (sent from the renderer's own process, never from the page).
  */
 export interface PageToPrint {
   readonly url: string;
@@ -90,14 +92,14 @@ export interface PageToPrint {
   readonly put: SignedUpload;
 }
 
-/** A record's page to print; its PDF kept already, so nothing is made again; or null: no such record. */
+/** A record's page to print; its file kept already, so nothing is made again; or null: no such record. */
 export type RecordToPrint =
   | ({ readonly kind: 'page' } & PageToPrint)
   | { readonly kind: 'kept'; readonly fileId: string }
   | null;
 
 /** What a print page of the web app draws: the part of its address after `/print/`, and what its grant is for. */
-export type PrintKind = 'proposal' | 'paper' | 'energy';
+export type PrintKind = 'proposal' | 'paper' | 'energy' | 'drawings';
 
 /** What the renderer PUT, for the keep step to check the store against. */
 export interface PrintedDocument {
@@ -116,5 +118,7 @@ export const PRINT_READY_ATTRIBUTE = 'data-print-ready';
  * timeout, and never keeps an empty or a short PDF. It holds a `PrintRefusal`; a web of before, nothing.
  */
 export const PRINT_REFUSED_ATTRIBUTE = 'data-print-refused';
-/** Why, for the renderer's log. `document`: its grant, or a page of it. */
+/** The attribute of the part of a print page that a picture is taken of: the page of a design's drawings has one, no other. */
+export const PRINT_PICTURE_ATTRIBUTE = 'data-print-picture';
+/** Why a page is refused, for the renderer's log. `document`: its grant, or a page of it. */
 export type PrintRefusal = 'document' | 'picture';

@@ -48,15 +48,15 @@ const foundAt = (spot: Spot, studio: ParentNode): HTMLElement | null =>
 /** What a part is for, where it has one: a number's slider, the frame or the choice in force. */
 const PICKS = 'input[type="range"], [role="slider"], [role="radio"][aria-checked="true"]';
 
-/** What takes a sign back: a key still held from the control that opened the part never presses it. */
-const TAKES_BACK = '.hg-approval-card-acts *';
+/** What takes a sign back, and what makes a file: a key still held from the control that opened the part never presses it. */
+const NEVER_HELD = '.hg-approval-card-acts *, [data-part="drawings"] .hg-side-foot *';
 
 /**
  * Where the focus lands in a part that opens: under its head (its × and back arrow come after what the
  * part is for), its first slider or choice in force, else its first control.
  */
 function firstOf(part: HTMLElement): HTMLElement | null {
-  const stops = tabStops(part).filter((control) => !control.matches(`${TYPED}, ${TAKES_BACK}`));
+  const stops = tabStops(part).filter((control) => !control.matches(`${TYPED}, ${NEVER_HELD}`));
   const head = part.querySelector('.hg-panels-head');
   const body = stops.filter((control) => head === null || !head.contains(control));
   return body.find((control) => control.matches(PICKS)) ?? body[0] ?? stops[0] ?? null;

@@ -1,20 +1,23 @@
 import {
+  DRAWING_DASH_MM,
   DRAWING_MM,
-  type DrawingInk,
   type DrawingMark,
   type DrawnLine,
   type DrawnLogo,
   type DrawnWords,
+  LOGO_LETTERS,
   PAPER_LANGUAGE,
 } from '@raylinea/domain';
 import { memo, useState } from 'react';
 import type { DesignDrawingProps } from './DesignDrawing.types';
 
-const inkOf = (ink: DrawingInk | undefined): string =>
-  ink === undefined ? 'none' : `var(--hg-drawing-${ink})`;
+/** A kept sheet may name an ink of a later release: a line or a word is drawn in the plain one. */
+const inkOf = (ink: string): string => `var(--hg-drawing-${ink}, var(--hg-drawing-ink))`;
+/** And nothing is filled with it: the plain one would hide what lies under. */
+const fillOf = (ink: string | undefined): string =>
+  ink === undefined ? 'none' : `var(--hg-drawing-${ink}, none)`;
 
-/** A thin line of the sheet, dashed: so many millimetres of it, then so many without. */
-const DASH = '2 1.2';
+const DASH = DRAWING_DASH_MM.join(' ');
 
 function pathOf({ at, closed }: DrawnLine): string {
   const end = closed === true ? 'Z' : '';
@@ -46,8 +49,7 @@ function Words({ mark }: { mark: DrawnWords }) {
   );
 }
 
-/** The letters of a tile, and how round it is: shares of its height, as `TenantHeader.Mark` has them. */
-const LETTERS = 0.42;
+/** How round the tile of the letters is: a share of its height, as `TenantHeader.Mark` has it. */
 const ROUND = 0.3;
 
 /** The company's logo in its room; its first letters where there is no picture, or it does not come. */
@@ -61,7 +63,7 @@ function Logo({ mark, logoUrl }: { mark: DrawnLogo; logoUrl: string | null }) {
       <rect {...room} rx={mark.high * ROUND} style={{ fill: inkOf('head') }} />
       <text
         {...{ x: room.x + room.width / 2, y: room.y + room.height / 2 }}
-        fontSize={mark.high * LETTERS}
+        fontSize={mark.high * LOGO_LETTERS}
         textAnchor="middle"
         dominantBaseline="central"
         data-bold={true}
@@ -82,7 +84,7 @@ function Mark({ mark, logoUrl }: { mark: DrawingMark; logoUrl: string | null }) 
         <circle
           {...{ cx: mark.at[0], cy: mark.at[1], r: mark.r }}
           strokeWidth={mark.wide}
-          style={{ fill: inkOf(mark.fill), stroke: inkOf(mark.ink) }}
+          style={{ fill: fillOf(mark.fill), stroke: inkOf(mark.ink) }}
         />
       );
     case 'line':
@@ -92,8 +94,8 @@ function Mark({ mark, logoUrl }: { mark: DrawingMark; logoUrl: string | null }) 
           strokeWidth={mark.wide}
           strokeDasharray={mark.dashed === true ? DASH : undefined}
           style={{
-            fill: inkOf(mark.fill),
-            stroke: inkOf(mark.wide === 0 ? undefined : mark.ink),
+            fill: fillOf(mark.fill),
+            stroke: mark.wide === 0 ? 'none' : inkOf(mark.ink),
           }}
         />
       );

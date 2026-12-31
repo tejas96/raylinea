@@ -13,6 +13,7 @@ export { type WiringGround, wiringGroundOf } from './wiring-ground';
 export type { HomeOf } from './wiring-homes';
 export type { LayAnswer, WiringLaid } from './wiring-lay';
 export type { AskedBox } from './wiring-lay-places';
+export { type WiringLegs, wiringLegsOf } from './wiring-legs';
 export { tooBigForOnePhase } from './wiring-one-phase';
 export { wiredPoseOf } from './wiring-pose';
 export { rowUnder } from './wiring-row-place';

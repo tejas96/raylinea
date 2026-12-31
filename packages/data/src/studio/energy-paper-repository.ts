@@ -6,7 +6,7 @@ import type {
 } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { bodyAt, bodyOrRefusalAt } from '../errors/errors';
-import { DesignMovedOnError } from './bom-paper-repository';
+import { ofDesignAsSaved } from './bom-paper-repository';
 
 /** A design's year on paper, and the paper's PDF; `null`: it is still being made. */
 export interface EnergyPaperRepository {
@@ -23,14 +23,8 @@ export interface EnergyPaperRepository {
 export function createEnergyPaperRepository(api: ApiClient): EnergyPaperRepository {
   const routes = api.energyPaper;
   return {
-    make: async (id, body) => {
-      const answer = await bodyOrRefusalAt(() => routes.make({ params: { id }, body }), 200, 409);
-      if (!answer.answered) {
-        const { message, code } = answer.refusal.error;
-        throw new DesignMovedOnError(message, code);
-      }
-      return answer.body;
-    },
+    make: async (id, body) =>
+      ofDesignAsSaved(await bodyOrRefusalAt(() => routes.make({ params: { id }, body }), 200, 409)),
     pdf: async (id, paperId, signal) => {
       const made = await bodyAt(
         () => routes.pdf({ params: { id, paperId }, fetchOptions: { signal } }),

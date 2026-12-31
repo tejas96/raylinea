@@ -1,5 +1,5 @@
-import type { DesignSignKind, DrawingHeadSaid } from '@raylinea/domain';
-import type { PaperSign } from './bom-paper';
+import type { DrawingHeadSaid } from '@raylinea/domain';
+import type { PaperSigns } from './paper';
 
 /** What the frame of a design's drawings says of the design: the screens read it, and the words of a sheet say it. */
 export interface DrawingsAbout {
@@ -10,7 +10,7 @@ export interface DrawingsAbout {
   readonly site: string | null;
   readonly madeBy: string | null;
   /** Who gave each sign; `null`: not read. */
-  readonly signs: Readonly<Record<DesignSignKind, PaperSign | null>> | null;
+  readonly signs: PaperSigns | null;
 }
 
 /** What the drawings read of outside the design. */

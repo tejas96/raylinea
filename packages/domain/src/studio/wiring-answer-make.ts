@@ -22,10 +22,9 @@ import {
   wiringOffersOf,
 } from './wiring-offers';
 import { ON_ONE_PHASE } from './wiring-one-phase';
-import { onMeter } from './wiring-phases';
 import type { CatalogInverter, ModelLine } from './wiring-shapes';
 import { siteKw, wiringSiteOf } from './wiring-site';
-import { phasesOrGuess, supplyRefuses } from './wiring-supply';
+import { onLikelyMeter, phasesOrGuess, supplyRefuses } from './wiring-supply';
 import type { WiringAskOf, WiringCounted, WiringOffered, WiringOn } from './wiring-wants';
 
 /**
@@ -40,8 +39,8 @@ export const documentOf = (
 ): StudioDocument => {
   const { wiring: _before, ...document } = ground.withRows(rows, kinds);
   if (wiring === null) return document;
-  const likely = phasesOrGuess(phases, siteKw(document), rules.facts.supply);
-  return { ...document, wiring: onMeter(wiring, likely) };
+  const { supply } = rules.facts;
+  return { ...document, wiring: onLikelyMeter(wiring, phases, siteKw(document), supply) };
 };
 
 const offeredOf = ({ key, spec }: CatalogInverter): OfferedModel[] =>

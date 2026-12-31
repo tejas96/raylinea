@@ -33,6 +33,7 @@ import {
 } from '@raylinea/domain';
 import {
   edgeStripWidthOf,
+  legsOf,
   objectSolidGround,
   type RoofsWorked,
   rodFootOf,
@@ -42,7 +43,6 @@ import {
   steelSiteOf,
   waysOnto,
 } from '@raylinea/domain/studio-kernel';
-import { legsOf } from './steel-legs-of';
 
 /**
  * The design's roofs as a walkway meets them, built once while the walkways are open:

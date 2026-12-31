@@ -2,12 +2,20 @@ import { createHash } from 'node:crypto';
 import {
   type DocumentRenderActivities,
   type PageToPrint,
+  PRINT_PICTURE_ATTRIBUTE,
   PRINT_READY_ATTRIBUTE,
   PRINT_REFUSED_ATTRIBUTE,
   type PrintedDocument,
   type PrintRefusal,
 } from '@raylinea/contracts/workflows';
-import { type APIRequestContext, type Browser, type BrowserContext, chromium } from 'playwright';
+import {
+  type APIRequestContext,
+  type Browser,
+  type BrowserContext,
+  type BrowserContextOptions,
+  chromium,
+  type Page,
+} from 'playwright';
 
 /**
  * The renderer: Chromium prints the page as it is — its HarfBuzz
@@ -56,17 +64,45 @@ export function createDocumentRenderActivities(): DocumentRenderActivities {
       }
     },
 
-    async renderPagePdf({ url, origins, put }) {
-      const context = await (await running()).newContext();
-      try {
-        return await printedPage(context, url, origins, put);
-      } catch (failed) {
-        throw withoutQueries(failed);
-      } finally {
-        await context.close();
-      }
-    },
+    renderPagePdf: async (input) =>
+      printedIn(await running(), input, {}, (page) =>
+        page.pdf({ preferCSSPageSize: true, printBackground: true }),
+      ),
+
+    renderPagePng: async (input) =>
+      printedIn(await running(), input, { deviceScaleFactor: PICTURE_SCALE }, pictureOf),
   };
+}
+
+/** A picture has so many dots for each one of the page: an A3 sheet comes out over 3,000 wide, and its smallest letters are read. */
+const PICTURE_SCALE = 2;
+
+/** The part that the page marks, whole: the window grows to it first, as what lies past its edge is cut off. */
+async function pictureOf(page: Page): Promise<Buffer> {
+  await page.emulateMedia({ media: 'print' });
+  const part = page.locator(`[${PRINT_PICTURE_ATTRIBUTE}]`);
+  const box = await part.boundingBox();
+  if (box === null) throw new Error('the print page has no part to take a picture of');
+  await page.setViewportSize({ width: Math.ceil(box.width), height: Math.ceil(box.height) });
+  return part.screenshot({ type: 'png' });
+}
+
+/** A page of the web app in a context of its own, taken as `taken` takes it, and PUT where its file goes. */
+async function printedIn(
+  browser: Browser,
+  { url, origins, put }: PageToPrint,
+  how: BrowserContextOptions,
+  taken: (page: Page) => Promise<Buffer>,
+): Promise<PrintedDocument> {
+  const context = await browser.newContext(how);
+  try {
+    const page = await drawnPage(context, url, origins);
+    return await stored(context.request, await taken(page), put);
+  } catch (failed) {
+    throw withoutQueries(failed);
+  } finally {
+    await context.close();
+  }
 }
 
 /**
@@ -80,12 +116,12 @@ function withoutQueries(failed: unknown): Error {
   return new Error(message.replace(/(https?:\/\/[^\s"'?]*)\?[^\s"']*/g, '$1'));
 }
 
-async function printedPage(
+/** The page once every sheet of it is drawn. */
+async function drawnPage(
   context: BrowserContext,
   url: string,
   origins: readonly string[],
-  put: PageToPrint['put'],
-): Promise<PrintedDocument> {
+): Promise<Page> {
   const page = await context.newPage();
   // The page loads from the product's own web, api and file store alone; anything else is refused.
   await page.route('**/*', (route) =>
@@ -112,33 +148,32 @@ async function printedPage(
         : 'the print page refused: its grant does not hold, or it does not know a page',
     );
   }
-  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
-  return await stored(context.request, pdf, put);
+  return page;
 }
 
 /** A store that has not taken the bytes within this is stuck; Temporal retries the render. */
 const STORE_PUT_TIMEOUT_MS = 30_000;
 
 /**
- * The PDF PUT to the store by the context's own request client, which runs in this process and
- * outside the page's routes — so the page never holds the address its PDF goes to. No
+ * The file PUT to the store by the context's own request client, which runs in this process and
+ * outside the page's routes — so the page never holds the address its file goes to. No
  * redirect is followed: the bytes go to the signed address alone.
  */
 async function stored(
   client: APIRequestContext,
-  pdf: Buffer,
+  bytes: Buffer,
   put: PageToPrint['put'],
 ): Promise<PrintedDocument> {
   const answer = await client.put(put.url, {
     headers: { ...put.headers },
-    data: pdf,
+    data: bytes,
     maxRedirects: 0,
     timeout: STORE_PUT_TIMEOUT_MS,
   });
-  if (!answer.ok()) throw new Error(`the store refused the PDF: ${answer.status()}`);
+  if (!answer.ok()) throw new Error(`the store refused the file: ${answer.status()}`);
   return {
-    byteSize: pdf.length,
-    checksumSha256: createHash('sha256').update(pdf).digest('base64'),
+    byteSize: bytes.length,
+    checksumSha256: createHash('sha256').update(bytes).digest('base64'),
   };
 }
 

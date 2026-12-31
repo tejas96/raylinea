@@ -21,15 +21,7 @@ import {
   steelSaidOf,
   steelUnweighed,
 } from '@raylinea/domain';
-import {
-  holdsCountedOf,
-  roofOnSlab,
-  SPOT_MARKS,
-  type SteelAnswer,
-  type SteelRowMade,
-  spotKindOf,
-  steelTablesOf,
-} from '@raylinea/domain/studio-kernel';
+import { holdsCountedOf, rowsWithSteel, type SteelAnswer } from '@raylinea/domain/studio-kernel';
 import { blockFeetOf, rowsReaching } from './steel-feet-count';
 import { holdsShownOf } from './steel-figures-view';
 import { kitsMadeOf, type SteelKitsMade } from './steel-kits-made';
@@ -59,27 +51,6 @@ export interface SteelFigures extends SteelHoldsCounted {
   readonly unweighed: SteelUnweighed | null;
 }
 
-/**
- * The rows of the design with steel, each with its table, frame, roof and hold, and its table's low edge
- * (a row joined up the slope stands higher on the same frame): none gone with its panels.
- */
-function rowsWithSteel(document: StudioDocument, steel: StudioSteel) {
-  const rows = new Map((document.panels?.rows ?? []).map((row) => [row.id, row]));
-  const { leadOf } = steelTablesOf(document, steel);
-  const slabs = new Set(
-    document.roofs.flatMap((roof) => (roofOnSlab(roof, steel.floors) ? [roof.id] : [])),
-  );
-  return steel.rows.flatMap((own) => {
-    const row = rows.get(own.row);
-    if (row === undefined) return [];
-    const table = leadOf.get(own.row) ?? own.row;
-    const lowM = (rows.get(table) ?? row).low.metres;
-    return [
-      { table, frame: own.frame, roof: row.on, hold: row.hold, lowM, slab: slabs.has(row.on) },
-    ];
-  });
-}
-
 /** How many legs the maker moved off a thing, and how many found no free place. */
 function legNotes(answer: SteelAnswer) {
   let moved = 0;
@@ -96,33 +67,6 @@ function legNotes(answer: SteelAnswer) {
 /** The tables the maker found no way to make. */
 const tablesNotMade = ({ made }: Pick<SteelAnswer, 'made'>): number =>
   made.rows.filter(({ notes }) => notes.some(({ kind }) => kind === 'not_made')).length;
-
-/** Whether the maker made no part for a table: a place it only marks is none. */
-function madeNothing({ spots }: SteelAnswer['made'], table: SteelRowMade): boolean {
-  if (table.bars[0] !== table.bars[1]) return false;
-  for (let i = table.spots[0]; i < table.spots[1]; i++) {
-    const kind = spotKindOf(spots.kind[i] as number);
-    if (kind === null || !SPOT_MARKS.has(kind)) return false;
-  }
-  return true;
-}
-
-/**
- * The tables with no steel, whatever they wait for, and the rows of panels given none; those an engineer
- * draws (`byEngineer`, their places in the maker's list) are counted apart.
- */
-export function bareRowsOf(
-  { made }: Pick<SteelAnswer, 'made'>,
-  document: StudioDocument,
-  steel: StudioSteel,
-  byEngineer: readonly number[],
-): number {
-  const rows = document.panels?.rows ?? [];
-  const bare = made.rows.filter(
-    (table, at) => !byEngineer.includes(at) && madeNothing(made, table),
-  );
-  return bare.length + rows.length - rowsWithSteel(document, steel).length;
-}
 
 /** What the figures read beside the maker's answer. */
 export interface FiguresFrom {

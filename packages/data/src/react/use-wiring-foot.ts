@@ -5,14 +5,13 @@ import {
   type WiringFoot,
   type WiringStepState,
 } from '@raylinea/domain';
-import type { WiringOn } from '@raylinea/domain/studio-kernel';
+import type { WiringLegs, WiringOn } from '@raylinea/domain/studio-kernel';
 import { useMemo, useState } from 'react';
 import type { PanelGround } from './use-panel-design';
 import { useWiringAsk } from './use-wiring-ask';
 import type { WiringFacts } from './use-wiring-facts';
 import { useWiringJoined } from './use-wiring-joined';
 import type { WiringWorks } from './use-wiring-works';
-import type { WiringLegs } from './wiring-legs';
 import { type PartsFrom, wiringPartOf } from './wiring-parts';
 import type { WiringFootShown } from './wiring-screen-view';
 import { shareAskOf } from './wiring-share-ask';

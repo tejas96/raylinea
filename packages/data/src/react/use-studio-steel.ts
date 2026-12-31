@@ -10,7 +10,7 @@ import {
   type StudioDocument,
   showsSteel,
 } from '@raylinea/domain';
-import type { SteelAnswer } from '@raylinea/domain/studio-kernel';
+import { type SteelAnswer, type WiringLegs, wiringLegsOf } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import { type DesignChange, panelsCommitOf } from './panels-commit';
 import { useSameData } from './same-data';
@@ -29,7 +29,6 @@ import { heatCOf, seaKmOf } from './use-steel-rows';
 import { useSteelStep } from './use-steel-step';
 import type { StepsInHand } from './use-step-in-hand';
 import { useStudioWeather } from './use-studio-weather';
-import { type WiringLegs, wiringLegsOf } from './wiring-legs';
 
 /**
  * The Structure step as the studio holds it: true steel under the panels, offered on one
