@@ -7,7 +7,7 @@ export type * from './bom-papers-view';
 export { underRate } from './bom-rates-held';
 export type * from './bom-screen-view';
 export type * from './design-proposal-view';
-export { papersOf, type SheetGroup, sheetGroupsOf, signsOnPapers } from './drawing-groups';
+export * from './drawing-groups';
 export { awaitedOf, type DrawingsPlace, isUnpicturedAt, pressSeenAt } from './drawings-press';
 export type * from './drawings-view';
 export type * from './energy-papers-view';

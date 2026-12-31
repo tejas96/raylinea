@@ -97,6 +97,18 @@ export function sheetGroupsOf(
     .filter(({ sheets: own, missing }) => own.length > 0 || missing !== null);
 }
 
+/**
+ * Where the sheet that is asked for stands among those of a tab; the nearest one before it, where the set has become
+ * shorter. The sheets of a tab stand by their kind, so their places in the set do not only go up.
+ */
+export function placeInTab(own: SheetGroup['sheets'], asked: number): number {
+  const near = Math.max(...own.map(({ nth }) => nth).filter((nth) => nth <= asked));
+  return Math.max(
+    0,
+    own.findIndex(({ nth }) => nth === near),
+  );
+}
+
 /** The drawings, each by its first sheet and that sheet's place among all, from 0. */
 export const papersOf = (
   sheets: readonly DrawnSheet[],
