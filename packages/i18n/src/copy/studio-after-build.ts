@@ -1,8 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { BuiltChange, ChangeSaid, DrawingStage } from '@raylinea/domain';
+import type { BuiltChange, ChangeSaid, DrawingStage, HandoverPaperKind } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { builtChangeWord, drawingStageWord } from './built-words';
 import { eachWord } from './each-word';
+import { handoverPaperWords } from './handover-paper';
 
 type T = Translator['t'];
 
@@ -79,6 +80,13 @@ const DRAWINGS: Readonly<Record<DrawingStage, { readonly id: string }>> = {
   as_built: /*i18n*/ { id: 'As-built drawings' },
 };
 
+/** What stands in each paper that goes with the plant. */
+const HANDOVER: Readonly<Record<HandoverPaperKind, { readonly id: string }>> = {
+  manual: /*i18n*/ { id: 'How to switch off, clean and check the plant' },
+  tests: /*i18n*/ { id: 'What to measure, with boxes to fill in by hand' },
+  completion: /*i18n*/ { id: 'What was built, with a box for each panel number' },
+};
+
 const TROUBLE = {
   moved_on: /*i18n*/ { id: 'This was just changed. Look at it again.' },
   unsaved: /*i18n*/ { id: 'Your last change is not saved yet. Try again when it is.' },
@@ -114,6 +122,10 @@ export function studioAfterBuildWords(t: T) {
       const sheets = t(WITH.sheets, { count });
       return version === null ? sheets : t(WITH.ofVersion, { sheets, version: `${version}` });
     },
+    handover: (what: HandoverPaperKind) => ({
+      title: handoverPaperWords(t).titleOf(what),
+      under: t(HANDOVER[what]),
+    }),
     trouble: eachWord(t, TROUBLE),
   };
 }

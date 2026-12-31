@@ -1,5 +1,5 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
-import type { PaperHead } from '@raylinea/contracts';
+import type { BasisPaperWrite, PaperHead } from '@raylinea/contracts';
 import {
   companyAddress,
   localDate,
@@ -7,6 +7,7 @@ import {
   roofFactsOf,
   siteLineOf,
 } from '@raylinea/domain';
+import type { Act } from '../../common/auth/session-context';
 import type { LeadReader } from '../crm/crm.public';
 import { FileDocumentService } from '../file/file.public';
 import { SettingsService } from '../settings/settings.public';
@@ -20,6 +21,9 @@ import {
 } from './studio.paper.repository';
 import { type DesignFacts, StudioRepository } from './studio.repository';
 import { StudioWeatherService } from './studio.weather.service';
+
+/** The design as a device looked at it. */
+type LookedAt = Pick<BasisPaperWrite, 'version' | 'site' | 'counted'>;
 
 export const savedSince = () =>
   new ConflictException('The design was saved after this paper was counted.');
@@ -78,6 +82,35 @@ export class StudioPaperService {
   ): Promise<Pick<VersionAsk, 'weather' | 'packVersion' | 'roofs'>> {
     const weather = await this.weather.weather(reader, designId);
     return { weather, packVersion: version, roofs: roofFactsOf(formats) };
+  }
+
+  /**
+   * What a paper that the server makes of a design starts from: whose it is, and what its version is asked with. A
+   * design that was saved since the device looked is refused.
+   */
+  async startOf(
+    reader: LeadReader,
+    designId: string,
+    { version: saved, site: seenSite, counted: count }: LookedAt,
+    madeBy: string,
+    act: Act,
+  ) {
+    const { tenantId } = reader;
+    const design = await this.reached(reader, designId);
+    await this.holdToSave(reader, designId, saved);
+    const pack = await this.settings.packOf(tenantId);
+    const { formats } = pack;
+    const [head, beside] = await Promise.all([
+      this.headOf(tenantId, design, { madeBy, now: act.now, formats }),
+      this.keptBeside(reader, designId, pack),
+    ]);
+    const { weather, roofs } = beside;
+    return {
+      head,
+      ask: { designId, saved, seenSite, count, ...beside } satisfies VersionAsk,
+      /** The same for its sums. */
+      drawn: { design, weather, formats, roofs, installer: head.company.name },
+    };
   }
 
   /** A paper of this kind for one of its files; the reader reaches its design. */

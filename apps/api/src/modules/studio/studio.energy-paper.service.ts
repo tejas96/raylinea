@@ -35,7 +35,7 @@ export class StudioEnergyPaperService {
   ) {}
 
   /**
-   * The same figures with the same page of the shade, made again by the same person on the same day, are the same
+   * The same figures of one version with the same page of the shade, made again by the same person that day, are the same
    * paper. A version with no pictures of its shade asks the reader for them first, where they may keep them: with the
    * right to make a proposal, and with the design's lead in their reach. It goes without for everyone else.
    */

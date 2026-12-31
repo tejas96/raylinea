@@ -8,6 +8,7 @@ import type { DesignProposalScreen } from './design-proposal-view';
 import type { DrawingsFilesScreen, DrawingsScreen } from './drawings-view';
 import type { EnergyPaperScreen } from './energy-papers-view';
 import type { EnergyWindow, YearSaid } from './energy-view';
+import type { HandoverPaperScreen } from './handover-papers-view';
 import type { PaperSetScreen } from './paper-set-view';
 import type { ResultNote } from './result-note-view';
 import type { RoofPapersScreen } from './roof-papers-view';
@@ -91,6 +92,8 @@ export interface ResultScreen {
   readonly approval: ApprovalScreen;
   /** What the drawings are for, and what changed on the site: a page of the signs' window. */
   readonly afterBuild: AfterBuildScreen;
+  /** The papers that go with the plant, asked for on that page. */
+  readonly handoverPaper: HandoverPaperScreen;
   /** The proposal made from the design. */
   readonly proposal: DesignProposalScreen;
   readonly customer: CustomerLook;

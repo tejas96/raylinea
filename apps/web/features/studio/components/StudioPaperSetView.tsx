@@ -2,12 +2,13 @@
 import type { PaperInSet, PaperSetAsk, PaperSetScreen } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
 import type { StudioCanvasWords } from '@raylinea/i18n';
-import type { ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { usePaperHands } from '../hooks/use-paper-hands';
 import { BasisPaperSheets } from '../paper/BasisPaperSheets';
 import { BomPaperSheets } from '../paper/BomPaperSheets';
 import { DrawingsPaperSheets } from '../paper/DrawingsPaperSheets';
 import { EnergyPaperSheets } from '../paper/EnergyPaperSheets';
+import { HandoverPaperSheets } from '../paper/HandoverPaperSheets';
 import { RoofPaperSheets } from '../paper/RoofPaperSheets';
 import { PaperFileActs, PaperSaid } from './StudioPaperFile';
 import { StudioPaperView } from './StudioPaperView';
@@ -36,7 +37,7 @@ export const unreadableOf = (
   { approval, paperSet }: StudioCanvasWords,
 ) => unreadable && paperSet.unreadable(approval.roof.titleOf(unreadable));
 
-function sheetsOf(one: PaperInSet, onDrawn: () => void): ReactNode {
+function sheetsOf(one: PaperInSet, onDrawn: () => void): ReactElement {
   switch (one.kind) {
     case 'drawings':
       return <DrawingsPaperSheets paper={one.paper} onDrawn={onDrawn} />;
@@ -48,6 +49,8 @@ function sheetsOf(one: PaperInSet, onDrawn: () => void): ReactNode {
       return <BasisPaperSheets paper={one.paper} onDrawn={onDrawn} />;
     case 'roof':
       return <RoofPaperSheets paper={one.paper} onDrawn={onDrawn} />;
+    case 'handover':
+      return <HandoverPaperSheets paper={one.paper} onDrawn={onDrawn} />;
   }
 }
 

@@ -26,8 +26,8 @@
  * laid on top (`bomWith`), the acts that change it, and each line as the thing that is bought (`boughtOf`):
  * the shapes of all are on the index. And what a proposal takes of the design (`proposedOf`), with its shapes. And
  * the drawings (`drawingPagesOf`), what of them is not as it was in an older version (`drawnSetOf`), their CAD file,
- * the design basis report (`basisOf`), and the steps a server works out for them (`stepsWorkedOf`); the marks and the
- * words of a drawing, and which kind a sheet is, are on the index too.
+ * the design basis report (`basisOf`), the papers for after the build (`handoverOf`), and the steps a server works out
+ * for them (`stepsWorkedOf`); the marks and the words of a drawing, and which kind a sheet is, are on the index too.
  *
  * Belongs here: the studio's pure maths that the index may not carry. Never here: a reducer, a view model, anything a screen of the
  * phone app needs.

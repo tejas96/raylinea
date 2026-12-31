@@ -101,18 +101,25 @@ export interface WiredLine {
   readonly to: StringOnLine;
 }
 
-/** Whether nothing of a wiring gives power yet: no inverter, and no line of small ones. */
-export const feedsNothing = ({
-  read,
-  wiring,
-}: {
+interface Fed {
   readonly read: { readonly boxes: readonly unknown[] };
   readonly wiring: Pick<StudioWiring, 'strings'>;
-}): boolean => read.boxes.length === 0 && linesOf(wiring).length === 0;
+}
+/** Whether nothing of a wiring gives power yet: no inverter, and no line of small ones. */
+export const feedsNothing = ({ read, wiring }: Fed): boolean =>
+  read.boxes.length === 0 && linesOf(wiring).length === 0;
+
+/** The wiring where it feeds something; `null`: there is none yet, or no inverter is in it. */
+export const feedingOf = <Wired extends Fed>(wired: Wired | null): Wired | null =>
+  wired === null || feedsNothing(wired) ? null : wired;
 
 /** The lines of small inverters of a wiring, in the order a person reads them. */
 export const linesOf = ({ strings }: Pick<StudioWiring, 'strings'>): readonly WiredLine[] =>
   strings.flatMap((string) => (endsOnBox(string.to) ? [] : [{ string, to: string.to }]));
+
+/** How many strings go to an inverter: a line of small ones is none. */
+export const boxStringsOf = (wiring: Pick<StudioWiring, 'strings'>): number =>
+  wiring.strings.length - linesOf(wiring).length;
 
 /** The lines that stand beside inverters with strings: another share of the roof over those leaves them be. */
 export const linesBeside = (

@@ -125,7 +125,7 @@ export const energyPaperContract = c.router({
     pathParams: designParamsSchema,
     body: energyPaperWriteSchema,
     metadata: GROWING_BODY,
-    /** Sent again it makes no second one: the same figures with the same page of the shade, by one person on one day, are the same paper. */
+    /** Sent again it makes no second one: the same figures of one version with the same page of the shade, by one person on one day, are the same paper. */
     summary: 'A design’s year as a paper: the shade on its panels, its months and its losses',
     responses: {
       200: energyPaperAnswerSchema,

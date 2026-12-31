@@ -170,7 +170,7 @@ export const bomPaperContract = c.router({
     pathParams: designParamsSchema,
     body: bomPaperWriteSchema,
     metadata: GROWING_BODY,
-    /** Sent again it makes no second one: the same list with the same signs on the same day is the same paper. */
+    /** Sent again it makes no second one: the same list of one version with the same signs on the same day is the same paper. */
     summary: 'A design’s BOM as a paper for one reader, counts only or with rates',
     responses: {
       201: bomPaperSchema,

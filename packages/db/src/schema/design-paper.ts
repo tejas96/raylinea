@@ -18,8 +18,8 @@ import { tenant } from './tenant';
 
 /**
  * A paper's envelope: the whole is parsed by the studio's contracts (`bomPaperContentSchema`,
- * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `basisPaperContentSchema`, `roofPaperContentSchema`,
- * `paperSetContentSchema`), never here.
+ * `energyPaperContentSchema`, `drawingsPaperContentSchema`, `basisPaperContentSchema`, `handoverPaperContentSchema`,
+ * `roofPaperContentSchema`, `paperSetContentSchema`), never here.
  */
 export interface DesignPaperEnvelope {
   /** Which paper it is; a BOM says none. */
@@ -56,7 +56,7 @@ export const designPaper = pgTable(
     /** It holds money: only a person with the right to it may open its files. */
     withRates: boolean('with_rates').notNull(),
     content: jsonb('content').$type<DesignPaperEnvelope>().notNull(),
-    /** Of `content`, its day and its maker with it: the same made again that day is the same paper. */
+    /** Of `content`, its day and its maker with it, and of its version: the same made again that day is the same paper. */
     contentHash: text('content_hash').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull(),
     createdBy: uuid('created_by')

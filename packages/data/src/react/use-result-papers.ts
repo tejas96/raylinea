@@ -23,11 +23,12 @@ import type { useBomPapers } from './use-bom-papers';
 import type { useDrawings } from './use-drawings';
 import { useDrawingsPaper } from './use-drawings-paper';
 import { useEnergyPaper } from './use-energy-paper';
+import { useHandoverPaper } from './use-handover-paper';
 import type { useHouseCamera } from './use-house-camera';
 import type { ReadHouseSun } from './use-house-sun';
 import { usePaperSet } from './use-paper-set';
 import { usePowerCompany } from './use-power-company';
-import { type ResultWindow, sheetsWindowOf } from './use-result-window';
+import { isBuiltPage, type ResultWindow, sheetsWindowOf } from './use-result-window';
 import { useRoofPapers } from './use-roof-papers';
 
 /** Who the page that prints the papers of the design is at; `null`: it is closed. */
@@ -73,7 +74,7 @@ function bomStands(
 
 /**
  * The papers of a design beside its BOM: the drawings' files, the report of its year, its roof certificates, its
- * design basis report, and all of them together for one reader.
+ * design basis report, what goes with the plant once it is built, and all of them together for one reader.
  */
 export function useResultPapers(input: {
   readonly designId: string;
@@ -84,6 +85,8 @@ export function useResultPapers(input: {
   readonly formats: Pick<FormatPack, 'utilities'>;
   readonly wiring: ResultReads['wiring'];
   readonly now: CountedOnNow;
+  /** What the drawings are for is on its way to the server. */
+  readonly stageComing: () => boolean;
   readonly latest: { readonly current: History<StudioDocument> | null };
   readonly queue: Pick<StudioSaveQueue, 'savedVersion'>;
   readonly readAgain: () => Promise<unknown>;
@@ -98,9 +101,12 @@ export function useResultPapers(input: {
   readonly house: ReturnType<typeof useHouseCamera>;
   readonly sunOf: ReadHouseSun;
 }): {
-  readonly screens: Pick<ResultScreen, 'drawingsPaper' | 'energyPaper' | 'roofPapers' | 'paperSet'>;
+  readonly screens: Pick<
+    ResultScreen,
+    'drawingsPaper' | 'energyPaper' | 'roofPapers' | 'handoverPaper' | 'paperSet'
+  >;
   /** One step back in each: `false` with nothing open there. */
-  readonly back: Readonly<Record<'set' | 'roof' | 'energy', () => boolean>>;
+  readonly back: Readonly<Record<'set' | 'roof' | 'energy' | 'handover', () => boolean>>;
 } {
   const { designId, window, size, may, opened, wiring, signs, bom, year } = input;
   const { now, latest, queue, readAgain } = input;
@@ -113,6 +119,10 @@ export function useResultPapers(input: {
     now: told,
   });
   const basis = useBasisPaper({ ...saved, now: told });
+  const handover = useHandoverPaper({
+    ...{ ...saved, open: isBuiltPage(window) },
+    now: { ...told, stageComing: input.stageComing },
+  });
   const energy = useEnergyPaper({
     ...{ ...saved, now, size, open: window.at?.tab === 'energy', energy: year.figures },
     ...{ house: input.house, sunOf: input.sunOf },
@@ -133,13 +143,16 @@ export function useResultPapers(input: {
       ...{ company, energy: energyStands(size, year.opens), bom: bomStands(bom, reader) },
       rates,
     },
-    makes: { drawings: files.make, bom: bom.make, energy: energy.make, basis: basis.make },
+    makes: {
+      ...{ drawings: files.make, bom: bom.make, energy: energy.make, basis: basis.make },
+      handover: handover.make,
+    },
   });
   return {
     screens: {
       ...{ drawingsPaper: files.screen, energyPaper: energy.screen },
-      ...{ roofPapers: roof.screen, paperSet: set.screen },
+      ...{ roofPapers: roof.screen, handoverPaper: handover.screen, paperSet: set.screen },
     },
-    back: { set: set.back, roof: roof.back, energy: energy.back },
+    back: { set: set.back, roof: roof.back, energy: energy.back, handover: handover.back },
   };
 }

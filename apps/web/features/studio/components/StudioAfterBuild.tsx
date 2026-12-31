@@ -8,6 +8,7 @@ import type { ApprovalFacts } from './approval-facts';
 import { type AfterBuildFacts, BuiltLine, SiteChanges } from './StudioAfterBuildChanges';
 import type { ChangeDraft } from './StudioAfterBuildForm';
 import { ApprovalHead, ApprovalNote, SignsNotRead } from './StudioApprovalParts';
+import { HandoverRows } from './StudioHandoverPapers';
 import { Working } from './StudioSteelTile';
 
 /** The stage on the screen: the one that a person just picked, until it is kept. */
@@ -86,7 +87,7 @@ function Choice(all: AfterBuildFacts) {
   );
 }
 
-/** The drawings of the design, by what they are for. */
+/** The drawings of the design, by what they are for, and the papers that go with the plant. */
 function Papers({ facts, shown, now, seen }: AfterBuildFacts & { seen: ChangesSeen }) {
   const { result, said } = facts;
   const words = said.words.afterBuild;
@@ -103,6 +104,7 @@ function Papers({ facts, shown, now, seen }: AfterBuildFacts & { seen: ChangesSe
           end={<ShellGlyph name="chevron-right" size="sm" tone="secondary" />}
         />
       </Pressable>
+      <HandoverRows facts={facts} />
     </section>
   );
 }
@@ -139,7 +141,7 @@ function Body({ units, draft, onDraft, ...all }: AfterBuildFacts & InHand) {
   );
 }
 
-/** What the drawings are for, what changed on the site since the crew got them, and the drawings themselves. */
+/** What the drawings are for, what changed on the site since the crew got them, and the papers of the design. */
 export function AfterBuild({ facts, units }: { facts: ApprovalFacts; units: MeasurementSystem }) {
   const { result, said } = facts;
   const { shown } = result.afterBuild;

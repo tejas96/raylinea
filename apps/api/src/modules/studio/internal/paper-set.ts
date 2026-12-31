@@ -14,14 +14,23 @@ function fits(paper: StoredPaper, reader: DrawingReader): boolean {
       );
     case 'energy':
     case 'basis':
+    case 'handover':
     case 'roof':
       return true;
   }
 }
 
-/** Each building has a certificate of its own; of every other paper a set has one. */
-const nameIn = (paper: StoredPaper): string =>
-  paper.kind === 'roof' ? `roof ${paper.content.roof}` : paper.kind;
+/** Each building has a certificate of its own, and a plant that is built more than one paper; of every other kind a set has one. */
+function nameIn(paper: StoredPaper): string {
+  switch (paper.kind) {
+    case 'roof':
+      return `roof ${paper.content.roof}`;
+    case 'handover':
+      return `handover ${paper.content.what}`;
+    default:
+      return paper.kind;
+  }
+}
 
 /**
  * Why these papers are no set. `not_theirs`: one was made for another reader, has rates that this one may not see, or

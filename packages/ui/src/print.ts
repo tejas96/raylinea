@@ -10,6 +10,7 @@ export * from './components/DesignBasis';
 export * from './components/DesignDrawing';
 export * from './components/DrawingsPrint';
 export * from './components/EnergyReport';
+export * from './components/HandoverReport';
 export * from './components/PagedDocument';
 export * from './components/ProposalPrint';
 export * from './components/RoofCertificate';

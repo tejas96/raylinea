@@ -1,5 +1,5 @@
 'use client';
-import type { DesignDetail, PaperFile } from '@raylinea/contracts';
+import type { DesignDetail, HandoverPaper, PaperFile } from '@raylinea/contracts';
 import {
   bomReaderFor,
   type DesignSignKind,
@@ -15,19 +15,15 @@ import { fileOnceMade, settledFrom, stillAsked } from './bom-paper-waits';
 import type { PaperHands } from './bom-papers-view';
 import { useRepositories } from './context';
 import { isSamePapers } from './paper-set-list';
-import type {
-  LeftOutOfSet,
-  PaperInSet,
-  PaperSetAsk,
-  PaperSetChoice,
-  PaperSetScreen,
-} from './paper-set-view';
+import type { LeftOutOfSet, PaperInSet, PaperSetAsk, PaperSetScreen } from './paper-set-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
 import type { useBasisPaper } from './use-basis-paper';
 import type { useBomPapers } from './use-bom-papers';
 import type { useDrawingsPaper } from './use-drawings-paper';
 import type { useEnergyPaper } from './use-energy-paper';
+import type { useHandoverPaper } from './use-handover-paper';
+import { usePaperChoice } from './use-paper-choice';
 import { type PaperPressed, SiteUnsavedError, usePaperPresses } from './use-paper-presses';
 
 /** The design and its site as a press found them: a file that waits for its second press is of these. */
@@ -49,10 +45,6 @@ const IDLE: Out = { kind: 'idle' };
 const PLACE = 'set';
 const NO_SIGNS: readonly DesignSignKind[] = [];
 const WHOLE: LeftOutOfSet = { views: null, shade: 'in' };
-const USUAL: PaperSetChoice = {
-  ...{ changed: new Map(), withRates: false },
-  connection: { consumer: null, application: null },
-};
 
 /** The building of the certificate that this is; `null`: it is another paper. */
 function certificateOf(papers: readonly PaperInSet[], id: string): PaperSetScreen['unreadable'] {
@@ -77,26 +69,6 @@ interface Refused {
   readonly signed: ApprovalScreen['signed'];
 }
 
-/** What a person picks of a set: for another reader they pick anew, and the power company's numbers stay typed. */
-function useChoice(reader: DrawingReader | null) {
-  const [choice, setChoice] = useState(USUAL);
-  const [of, setOf] = useState(reader);
-  if (of !== reader) {
-    setOf(reader);
-    setChoice(({ connection }) => ({ ...USUAL, connection }));
-  }
-  return {
-    choice,
-    moves: useStableMoves<Pick<PaperSetScreen['moves'], 'tick' | 'rates' | 'number'>>({
-      tick: (key, on) =>
-        setChoice((was) => ({ ...was, changed: new Map([...was.changed, [key, on]]) })),
-      rates: (withRates) => setChoice((was) => ({ ...was, withRates })),
-      number: (which, typed) =>
-        setChoice((was) => ({ ...was, connection: { ...was.connection, [which]: typed } })),
-    }),
-  };
-}
-
 /**
  * The papers of a design for one reader: each is made by its own route from the design as it is saved, looked at one
  * under the other, and saved or sent as one PDF.
@@ -111,6 +83,7 @@ export function usePaperSet(input: {
     readonly bom: ReturnType<typeof useBomPapers>['make'];
     readonly energy: ReturnType<typeof useEnergyPaper>['make'];
     readonly basis: ReturnType<typeof useBasisPaper>['make'];
+    readonly handover: ReturnType<typeof useHandoverPaper>['make'];
   };
   /** The design is read again: it was saved elsewhere. */
   readonly readAgain: () => Promise<unknown>;
@@ -127,14 +100,14 @@ export function usePaperSet(input: {
   readonly back: () => boolean;
 } {
   const { designId, reader, makes, signed } = input;
-  const { drawingsPaper, bomPaper, energyPaper, basisPaper, roofPaper, paperSet } =
+  const { drawingsPaper, bomPaper, energyPaper, basisPaper, roofPaper, handoverPaper, paperSet } =
     useRepositories();
   const { outOf, press, leave } = usePaperPresses<
     typeof PLACE,
     PaperSetAsk,
     { readonly of: Stands | null }
   >();
-  const { choice, moves: picks } = useChoice(reader);
+  const { choice, moves: picks } = usePaperChoice(reader);
   const [shown, setShown] = useState<(NonNullable<PaperSetScreen['shown']> & Made) | null>(null);
   const [leftOut, setLeftOut] = useState(WHOLE);
   const [refused, setRefused] = useState<Refused | null>(null);
@@ -199,6 +172,11 @@ export function usePaperSet(input: {
     const bom = await askedFor(ask.bom, () => makes.bom(of, hands, signal), signal);
     const energy = await askedFor(ask.energy, () => makes.energy(signal), signal);
     const basis = await askedFor(ask.basis, () => makes.basis(signal), signal);
+    const handover: HandoverPaper[] = [];
+    for (const what of ask.handover) {
+      handover.push(await makes.handover(what, signal));
+      stillAsked(signal);
+    }
     setLeftOut({ views: drawings?.viewsLeftOut ?? null, shade: energy?.shade ?? 'in' });
     return {
       of: standing,
@@ -208,6 +186,7 @@ export function usePaperSet(input: {
         ...(energy === null ? [] : [{ kind: 'energy', paper: energy.paper } as const]),
         ...(basis === null ? [] : [{ kind: 'basis', paper: basis } as const]),
         ...ask.roofs.map((paper) => ({ kind: 'roof', paper }) as const),
+        ...handover.map((paper) => ({ kind: 'handover', paper }) as const),
       ],
     };
   };
@@ -224,6 +203,7 @@ export function usePaperSet(input: {
       const own = {
         ...{ drawings: drawingsPaper.pdf, bom: bomPaper.pdf, energy: energyPaper.pdf },
         ...{ basis: basisPaper.pdf, roof: roofPaper.file },
+        handover: handoverPaper.pdf,
       };
       return (asked) => own[first.kind](designId, id, asked);
     }

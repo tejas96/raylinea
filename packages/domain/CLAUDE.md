@@ -19,8 +19,8 @@
   what a person changes of it, each line as the thing that is bought, what a proposal takes of the
   design (`proposedOf`), the maker of its drawings (`drawingPagesOf`, `drawingsFramed`), what of them is not as it was in
   the version that the crew built from (`drawnSetOf`), the pictures of the 3D that
-  they need (`viewsAskedOf`), their CAD file (`drawingsDxf`), the design basis report (`basisOf`)
-  and the steps a server works out for them (`stepsWorkedOf`)**, and the one shape library it hides (`polygon-clipping`). Nothing
+  they need (`viewsAskedOf`), their CAD file (`drawingsDxf`), the design basis report (`basisOf`), the papers
+  for after the build (`handoverOf`) and the steps a server works out for them (`stepsWorkedOf`)**, and the one shape library it hides (`polygon-clipping`). Nothing
   the index exports reaches it, and the phone app never imports it (dependency-cruiser `roof-kernel-has-its-own-entry`).
 
 ## Local conventions

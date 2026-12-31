@@ -11,7 +11,8 @@
 
 - **Repositories are interfaces with factories, and their types are INFERRED from the contract,**
   never hand-written. That is what makes a data-source swap one change for both platforms.
-- **A new repository is one edit**: add it to `createRepositoryRegistry` (`src/composition.ts`);
+- **A new repository is one edit**: add it to `createRepositoryRegistry` (`src/composition.ts`), one of the design
+  studio to `createStudioRepositories` (`src/studio/studio-repositories.ts`);
   apps construct only through `createDataLayer` and `createServerDataContext`.
 - **Every failure leaves this package as a `DataError`.** A repository normalises in its own
   `catch`; raw `ZodError`s and ts-rest classes never reach a screen.

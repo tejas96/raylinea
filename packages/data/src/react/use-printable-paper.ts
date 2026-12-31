@@ -4,9 +4,10 @@ import type {
   BomPaper,
   DrawingsPaper,
   EnergyPaper,
+  HandoverPaper,
   RoofPaper,
 } from '@raylinea/contracts';
-import { drawsWhole, type Read } from '@raylinea/domain';
+import { drawsHandover, drawsWhole, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
@@ -47,20 +48,41 @@ export const usePrintableRoofPaper = (paperId: string, grant: string): Printable
   usePrintable(useRepositories().roofPaper.print, paperId, grant);
 
 /**
- * A design's drawings: every sheet, or the one that the grant is for. A file is kept for good, so sheets with an ink or
- * a part that this release does not know fail here, and a later print draws them right.
+ * A paper that this release may not draw whole. A file is kept for good, so one with a part that a later release added
+ * fails here, and a later print draws it right.
  */
+const readWhole =
+  <Paper>(
+    read: (paperId: string, grant: string, signal?: AbortSignal) => Promise<Paper>,
+    isWhole: (paper: Paper) => boolean,
+  ) =>
+  async (...ask: Parameters<typeof read>): Promise<Paper> => {
+    const paper = await read(...ask);
+    if (!isWhole(paper)) throw new Error('A later release made this paper.');
+    return paper;
+  };
+
+/** The O&M manual, the test report or the work completion report of a design. */
+export function usePrintableHandoverPaper(
+  paperId: string,
+  grant: string,
+): Printable<HandoverPaper> {
+  const { print } = useRepositories().handoverPaper;
+  return usePrintable(
+    readWhole(print, ({ tables }) => drawsHandover(tables)),
+    paperId,
+    grant,
+  );
+}
+
+/** A design's drawings: every sheet, or the one that the grant is for. */
 export function usePrintableDrawingsPaper(
   paperId: string,
   grant: string,
 ): Printable<DrawingsPaper> {
-  const { drawingsPaper } = useRepositories();
+  const { print } = useRepositories().drawingsPaper;
   return usePrintable(
-    async (...ask) => {
-      const paper = await drawingsPaper.print(...ask);
-      if (!drawsWhole(paper.sheets)) throw new Error('A later release drew these sheets.');
-      return paper;
-    },
+    readWhole(print, ({ sheets }) => drawsWhole(sheets)),
     paperId,
     grant,
   );

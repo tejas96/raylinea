@@ -9,6 +9,8 @@ import {
   drawingsPaperContentSchema,
   type EnergyPaperContent,
   energyPaperContentSchema,
+  type HandoverPaperContent,
+  handoverPaperContentSchema,
   type PaperSetContent,
   paperSetContentSchema,
   type RoofPaperContent,
@@ -30,6 +32,7 @@ interface PaperContents {
   readonly energy: EnergyPaperContent;
   readonly drawings: DrawingsPaperContent;
   readonly basis: BasisPaperContent;
+  readonly handover: HandoverPaperContent;
   readonly roof: RoofPaperContent;
   /** Other papers of the same design, by their ids. */
   readonly set: PaperSetContent;
@@ -70,9 +73,14 @@ interface PaperOfVersion<Content> {
   readonly content: Content;
 }
 
-/** Of all it says, its day and its maker with it: the same made again that day is the same paper. */
-const paperHashOf = (content: DesignPaperEnvelope): string =>
-  createHash('sha256').update(JSON.stringify(content)).digest('hex');
+/**
+ * Of all it says, its day and its maker with it: the same made again that day is the same paper. And of its version:
+ * a change that the paper does not show makes another one, or it is in no set with the papers that show it.
+ */
+const paperHashOf = (content: DesignPaperEnvelope, versionId: string | undefined): string =>
+  createHash('sha256')
+    .update(JSON.stringify(versionId === undefined ? content : [content, versionId]))
+    .digest('hex');
 
 /** The paper as it is kept: the one that is there already, where the same was made before. */
 export async function paperKeptIn<Content extends DesignPaperEnvelope>(
@@ -80,7 +88,7 @@ export async function paperKeptIn<Content extends DesignPaperEnvelope>(
   { tenantId, designId, saved, versionId, withRates, content }: PaperOfVersion<Content>,
   act: Act,
 ): Promise<{ readonly id: string; readonly content: Content }> {
-  const contentHash = paperHashOf(content);
+  const contentHash = paperHashOf(content, versionId);
   const [kept] = await tx
     .insert(designPaper)
     .values({
@@ -116,6 +124,8 @@ function readOf(content: DesignPaperEnvelope) {
       return { kind: 'drawings', content: drawingsPaperContentSchema.parse(content) } as const;
     case 'basis':
       return { kind: 'basis', content: basisPaperContentSchema.parse(content) } as const;
+    case 'handover':
+      return { kind: 'handover', content: handoverPaperContentSchema.parse(content) } as const;
     case 'roof':
       return { kind: 'roof', content: roofPaperContentSchema.parse(content) } as const;
     case 'set':

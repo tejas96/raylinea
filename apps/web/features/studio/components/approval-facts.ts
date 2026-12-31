@@ -7,7 +7,7 @@ export interface ApprovalFacts {
   readonly shown: ApprovalShown;
   readonly result: Pick<
     ResultScreen,
-    'moves' | 'drawings' | 'approval' | 'roofPapers' | 'afterBuild'
+    'moves' | 'size' | 'drawings' | 'approval' | 'roofPapers' | 'afterBuild' | 'handoverPaper'
   >;
   readonly said: SaidWith;
   /** The buildings that a roof certificate is made for. */

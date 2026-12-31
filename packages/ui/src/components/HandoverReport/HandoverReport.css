@@ -1,0 +1,110 @@
+/* HandoverReport — sheets of the proposal's paper (`ProposalPages.css`), with the head of the energy report
+   (`EnergyReport.css`): print geometry against the 794 px page, so its measures stay literal, and every colour is a
+   token. The heights here are what `HandoverReport.logic.ts` packs its pages by. */
+
+.hg-ho .hg-pp-body {
+  margin-top: 6px;
+}
+.hg-ho .hg-pp-body-fit {
+  gap: 0;
+}
+
+.hg-ho-lacks,
+.hg-ho .hg-er-notes {
+  margin-top: 14px;
+}
+.hg-ho-lacks > p {
+  margin: 0;
+  font-size: var(--doc-fs-small);
+  line-height: 17px;
+  color: var(--warning-text);
+}
+
+.hg-ho-part > h3 {
+  margin: 0;
+  padding-block: 18px 6px;
+  font-size: var(--doc-fs);
+  font-weight: var(--fw-semibold);
+  line-height: 24px;
+}
+.hg-ho-part > p {
+  margin: 0;
+  padding-bottom: 4px;
+  font-size: var(--doc-fs-small);
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.hg-ho-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--doc-fs-small);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 17px;
+}
+.hg-ho-table th,
+.hg-ho-table td {
+  padding: 4px 12px 4px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: start;
+  vertical-align: top;
+  font-weight: var(--fw-regular);
+  overflow-wrap: anywhere;
+}
+.hg-ho-table th {
+  color: var(--text-secondary);
+}
+.hg-ho-table td:last-child,
+.hg-ho-table th:last-child {
+  padding-inline-end: 0;
+}
+.hg-ho-table td {
+  font-weight: var(--fw-medium);
+}
+
+.hg-ho-table[data-look="facts"] td:first-child {
+  width: 30%;
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+.hg-ho-table[data-look="checks"] td:first-child {
+  width: 24%;
+}
+.hg-ho-table[data-look="checks"] td + td,
+.hg-ho-table[data-look="points"] td,
+.hg-ho-table[data-look="steps"] td + td {
+  font-weight: var(--fw-regular);
+}
+.hg-ho-table[data-look="steps"] td:first-child {
+  width: 24px;
+}
+.hg-ho-table[data-look="numbers"] td:nth-child(odd) {
+  width: 14%;
+}
+
+/* A box that a person writes in, with what the design says in small print; a tick has a small one. */
+.hg-ho-write {
+  display: block;
+  min-height: 24px;
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+}
+.hg-ho-write[data-write="tick"] {
+  width: 18px;
+  min-height: 18px;
+  padding: 0;
+}
+.hg-ho-write > small {
+  font-size: var(--doc-fs-small);
+  font-weight: var(--fw-regular);
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+.hg-ho-table[data-look="tests"] .hg-ho-write[data-write="words"] {
+  min-height: 42px;
+}
+.hg-ho-table[data-look="signs"] .hg-ho-write {
+  min-height: 46px;
+}

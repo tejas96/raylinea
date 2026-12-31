@@ -10,11 +10,13 @@ import { createTranslator } from '@raylinea/i18n';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
 import type { LeadReader } from '../crm/crm.public';
-import { SettingsService } from '../settings/settings.public';
 import { basisSaidOf } from './internal/drawings-paper';
-import { type BasisPaperKept, StudioBasisPaperRepository } from './studio.basis-paper.repository';
+import { StudioBasisPaperRepository } from './studio.basis-paper.repository';
+import { type StoredPaper, StudioPaperRepository } from './studio.paper.repository';
 import { StudioPaperService, savedSince } from './studio.paper.service';
 import { StudioPaperFilesService } from './studio.paper-files.service';
+
+type Kept = Pick<StoredPaper<'basis'>, 'id' | 'content'>;
 
 /**
  * The design basis report. The device says which design it looked at and what that counts: every other value is worked
@@ -25,13 +27,13 @@ export class StudioBasisPaperService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(
     @Inject(StudioPaperService) private readonly papers: StudioPaperService,
-    @Inject(StudioBasisPaperRepository) private readonly rows: StudioBasisPaperRepository,
+    @Inject(StudioBasisPaperRepository) private readonly versions: StudioBasisPaperRepository,
+    @Inject(StudioPaperRepository) private readonly rows: StudioPaperRepository,
     @Inject(StudioPaperFilesService) private readonly files: StudioPaperFilesService,
-    @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {}
 
-  /** The same values, made again by the same person on the same day, are the same paper. */
+  /** The same values of one version, made again by the same person on the same day, are the same paper. */
   async make(
     reader: LeadReader,
     designId: string,
@@ -39,23 +41,14 @@ export class StudioBasisPaperService {
     madeBy: string,
     act: Act,
   ): Promise<BasisPaper> {
-    const { version: saved, site: seenSite, counted: count, yearUnknown, wiringFaults } = asked;
+    const { version: saved, counted: count, yearUnknown, wiringFaults } = asked;
     const { tenantId } = reader;
-    const design = await this.papers.reached(reader, designId);
-    await this.papers.holdToSave(reader, designId, saved);
-    const pack = await this.settings.packOf(tenantId);
-    const { formats } = pack;
-    const [head, beside] = await Promise.all([
-      this.papers.headOf(tenantId, design, { madeBy, now: act.now, formats }),
-      this.papers.keptBeside(reader, designId, pack),
-    ]);
-    const ask = { designId, saved, seenSite, count, ...beside };
-    const of = await this.rows.versionOf(tenantId, ask, act);
+    const { head, ask, drawn } = await this.papers.startOf(reader, designId, asked, madeBy, act);
+    const of = await this.versions.versionOf(tenantId, ask, act);
     if (of === null) throw savedSince();
     const { document, signs } = of;
-    const { weather, roofs } = beside;
     const { groups, notes } = await this.said({
-      ...{ document, design, weather, formats, roofs, installer: head.company.name },
+      ...{ ...drawn, document },
       year: count.energy ?? (yearUnknown === true ? null : 'unread'),
     });
     const content: BasisPaperContent = {
@@ -70,7 +63,7 @@ export class StudioBasisPaperService {
     };
     const kept = await this.rows.keep(
       tenantId,
-      { designId, saved, versionId: of.id, content },
+      { designId, saved, versionId: of.id, withRates: false, content },
       act,
     );
     return this.shown(tenantId, kept);
@@ -101,7 +94,7 @@ export class StudioBasisPaperService {
   }
 
   /** As a screen and the printer draw it, the logo by an address that opens for some minutes. */
-  private async shown(tenantId: string, { id, content }: BasisPaperKept): Promise<BasisPaper> {
+  private async shown(tenantId: string, { id, content }: Kept): Promise<BasisPaper> {
     const { kind: _kind, ...said } = content;
     return { ...said, id, company: await this.papers.companyShown(tenantId, content.company) };
   }

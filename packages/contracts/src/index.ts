@@ -50,6 +50,7 @@ import { designStageContract } from './studio/design-stage';
 import { drawingsPaperContract } from './studio/drawings-paper';
 import { energyPaperContract } from './studio/energy-paper';
 import { energyStartContract } from './studio/energy-start';
+import { handoverPaperContract } from './studio/handover-paper';
 import { paperSetContract } from './studio/paper-set';
 import { roofPaperContract } from './studio/roof-paper';
 import { steelFramesContract } from './studio/steel-frames';
@@ -254,8 +255,8 @@ const proposalRouters = c.router(
 );
 
 /**
- * What a design says on paper: its BOM, its year, its drawings, its basis and the certificate of a roof, and those
- * papers as one PDF.
+ * What a design says on paper: its BOM, its year, its drawings, its basis, the certificate of a roof and what goes
+ * with the plant once it is built, and those papers as one PDF.
  */
 const designPaperRouters = c.router(
   {
@@ -263,6 +264,7 @@ const designPaperRouters = c.router(
     drawingsPaper: drawingsPaperContract,
     energyPaper: energyPaperContract,
     basisPaper: basisPaperContract,
+    handoverPaper: handoverPaperContract,
     roofPaper: roofPaperContract,
     paperSet: paperSetContract,
   },

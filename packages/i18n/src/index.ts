@@ -108,6 +108,7 @@ export { documentDefaults } from './copy/document-defaults';
 export { DOOR_GREETING, doorGreeting } from './copy/door-greeting';
 export { DOOR_STORY, type DoorStoryWords, doorStoryWords } from './copy/door-story';
 export { type DrawingFigures, drawingFiguresOf } from './copy/drawing-figures';
+export { drawingHandoverWords } from './copy/drawing-handover-words';
 export { drawingHead } from './copy/drawing-head';
 export { drawingWords } from './copy/drawing-words';
 export * from './copy/dropzone';

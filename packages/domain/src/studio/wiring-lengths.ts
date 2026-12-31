@@ -42,6 +42,12 @@ export interface PanelVolts {
 
 type AirSpan = Pick<WiringAir, 'coldC' | 'hotC'>;
 
+/** How much warmer than the air a panel is that is held this way. */
+const riseOf = (
+  hold: PanelRow['hold'],
+  { riseFlatC, riseFrameC }: WiringRules['facts']['strings'],
+): number => (hold === 'flat_on' ? riseFlatC : riseFrameC);
+
 /** One panel's volts in this air, held this way; `null` while its datasheet gives no volts. */
 export function panelVoltsOf(
   panel: Pick<PanelFacts, 'vocV' | 'vmpV' | 'tempCoeffVocPct' | 'tempCoeffPmaxPct'>,
@@ -51,11 +57,22 @@ export function panelVoltsOf(
 ): PanelVolts | null {
   const { vocV, vmpV, tempCoeffVocPct, tempCoeffPmaxPct } = panel;
   if (vocV === null || vmpV === null || tempCoeffVocPct === null) return null;
-  const { riseFlatC, riseFrameC, tempCoeffPmaxPct: guess } = facts.strings;
-  const riseC = hold === 'flat_on' ? riseFlatC : riseFrameC;
   const coldV = warmed(vocV, tempCoeffVocPct, coldC);
-  const hotV = warmed(vmpV, tempCoeffPmaxPct ?? guess, hotC + riseC);
+  const guess = facts.strings.tempCoeffPmaxPct;
+  const hotV = warmed(vmpV, tempCoeffPmaxPct ?? guess, hotC + riseOf(hold, facts.strings));
   return coldV > 0 && hotV > 0 ? { coldV, hotV } : null;
+}
+
+/** One panel's open volts from the hottest day to the coldest dawn, as a meter reads them; `null`: its datasheet lacks them. */
+export function openVoltsOf(
+  { vocV, tempCoeffVocPct }: Pick<PanelFacts, 'vocV' | 'tempCoeffVocPct'>,
+  hold: PanelRow['hold'],
+  { coldC, hotC }: AirSpan,
+  { facts }: WiringRules,
+): { readonly leastV: number; readonly mostV: number } | null {
+  if (vocV === null || tempCoeffVocPct === null) return null;
+  const at = (celsius: number) => warmed(vocV, tempCoeffVocPct, celsius);
+  return { leastV: at(hotC + riseOf(hold, facts.strings)), mostV: at(coldC) };
 }
 
 /** The kinds of place a string may touch; the lowest of their limits counts. */

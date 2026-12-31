@@ -3,8 +3,8 @@ import type { WiredAsk, WiringParts } from './wiring-parts';
 import { acBoardsOf, mainBoardsOf } from './wiring-sources';
 
 /**
- * How a person switches the solar off: one list, so the customer's page and the plates on the boxes never name
- * another box or another order. First the grid's side, so that no switch for direct current opens under load; then
+ * How a person switches the solar off: one list, so the customer's page, the O&M manual and the plates on the boxes
+ * never name another box or another order. First the grid's side, so that no switch for direct current opens under load; then
  * the panels' side; the battery last, as makers ask for it.
  */
 

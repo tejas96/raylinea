@@ -70,40 +70,7 @@ import {
 } from './proposals/saved-parts-repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
-import {
-  type BasisPaperRepository,
-  createBasisPaperRepository,
-} from './studio/basis-paper-repository';
-import { type BomPaperRepository, createBomPaperRepository } from './studio/bom-paper-repository';
-import { type BomRepository, createBomRepository } from './studio/bom-repository';
-import {
-  createDesignProposalRepository,
-  type DesignProposalRepository,
-} from './studio/design-proposal-repository';
-import {
-  createDesignSignRepository,
-  type DesignSignRepository,
-} from './studio/design-sign-repository';
-import {
-  createDesignStageRepository,
-  type DesignStageRepository,
-} from './studio/design-stage-repository';
-import {
-  createDrawingsPaperRepository,
-  type DrawingsPaperRepository,
-} from './studio/drawings-paper-repository';
-import {
-  createEnergyPaperRepository,
-  type EnergyPaperRepository,
-} from './studio/energy-paper-repository';
-import { createEnergyRepository, type EnergyRepository } from './studio/energy-repository';
-import { createPaperSetRepository, type PaperSetRepository } from './studio/paper-set-repository';
-import { createPlacesRepository, type PlacesRepository } from './studio/places-repository';
-import {
-  createRoofPaperRepository,
-  type RoofPaperRepository,
-} from './studio/roof-paper-repository';
-import { createStudioRepository, type StudioRepository } from './studio/studio-repository';
+import { createStudioRepositories, type StudioRepositories } from './studio/studio-repositories';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
 import type { TokenStorage } from './transport/storage';
 import {
@@ -118,7 +85,7 @@ import {
 import { createUserRepository, type UserRepository } from './user/repository';
 
 /** Every repository an app can reach. One entry per contract router. */
-export interface Repositories {
+export interface Repositories extends StudioRepositories {
   audit: AuditRepository;
   notification: NotificationRepository;
   auth: AuthRepository;
@@ -157,27 +124,6 @@ export interface Repositories {
   visits: VisitsRepository;
   proposals: ProposalsRepository;
   savedParts: SavedPartsRepository;
-  /** The design studio: a lead's designs, and the search that finds a site's place. */
-  studio: StudioRepository;
-  /** What a design's BOM costs to buy, and the company's own items. */
-  bom: BomRepository;
-  energy: EnergyRepository;
-  /** A design's BOM on paper, and the paper's files. */
-  bomPaper: BomPaperRepository;
-  /** A design's year on paper, and the paper's PDF. */
-  energyPaper: EnergyPaperRepository;
-  drawingsPaper: DrawingsPaperRepository;
-  /** What a design was worked out from, on paper. */
-  basisPaper: BasisPaperRepository;
-  /** The roof certificates of a design, and their files. */
-  roofPaper: RoofPaperRepository;
-  /** Papers of a design that go to one reader in one PDF. */
-  paperSet: PaperSetRepository;
-  /** The two signs of a design, and who is asked for them. */
-  designSign: DesignSignRepository;
-  designStage: DesignStageRepository;
-  designProposal: DesignProposalRepository;
-  places: PlacesRepository;
   customerLinks: CustomerLinksRepository;
   /** The customer's own side of a link: signed-out, the token its whole authority. */
   customerLinkPublic: CustomerLinkPublicRepository;
@@ -281,19 +227,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     visits: createVisitsRepository(api),
     proposals: createProposalsRepository(api),
     savedParts: createSavedPartsRepository(api),
-    studio: createStudioRepository(api),
-    bom: createBomRepository(api),
-    energy: createEnergyRepository(api),
-    bomPaper: createBomPaperRepository(api),
-    energyPaper: createEnergyPaperRepository(api),
-    drawingsPaper: createDrawingsPaperRepository(api),
-    basisPaper: createBasisPaperRepository(api),
-    roofPaper: createRoofPaperRepository(api),
-    paperSet: createPaperSetRepository(api),
-    designSign: createDesignSignRepository(api),
-    designStage: createDesignStageRepository(api),
-    designProposal: createDesignProposalRepository(api),
-    places: createPlacesRepository(api),
+    ...createStudioRepositories(api),
     customerLinks: createCustomerLinksRepository(api),
     customerLinkPublic: createCustomerLinkPublicRepository(api),
   };

@@ -22,7 +22,7 @@ export const DRAWING_READERS = [
 export type DrawingReader = (typeof DRAWING_READERS)[number];
 
 /** The papers of a set beside its drawings, in the order that they stand behind them. */
-export const PAPERS_BESIDE = ['bom', 'energy', 'basis', 'roof'] as const;
+export const PAPERS_BESIDE = ['bom', 'energy', 'basis', 'roof', 'handover'] as const;
 export type PaperBeside = (typeof PAPERS_BESIDE)[number];
 
 interface ReaderSet {
