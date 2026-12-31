@@ -33,6 +33,34 @@ export function StudioResultTabs({ at, words, result: { moves, drawings, approva
   );
 }
 
+/** The head of a page inside a window: its title between the way back and ×. */
+export function ResultPageHead({
+  title,
+  back,
+  words,
+  onClose,
+}: {
+  title: string;
+  /** `null`: it is the first page. */
+  back: { readonly label: TranslatedText; readonly go: () => void } | null;
+  words: Pick<StudioCanvasWords, 'closeCard'>;
+  onClose: () => void;
+}) {
+  return (
+    <div className="hg-panels-head hg-side-head">
+      {back === null ? null : (
+        <IconButton label={back.label} variant="ghost" onClick={back.go}>
+          <ShellGlyph name="chevron-left" size="md" />
+        </IconButton>
+      )}
+      <h2 tabIndex={-1}>{title}</h2>
+      <IconButton label={words.closeCard} variant="ghost" onClick={onClose}>
+        <ShellGlyph name="close" size="md" />
+      </IconButton>
+    </div>
+  );
+}
+
 /** The head of a window beside the house: the tabs in place of its name, which is only spoken; and ×. */
 export function ResultTabsHead({ title, ...facts }: Facts & { title: string }) {
   return (

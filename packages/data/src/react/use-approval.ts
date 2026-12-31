@@ -32,7 +32,7 @@ import { useStableMoves } from './stable-moves';
 import type { EngineerScreen } from './steel-follow-view';
 import type { StepRead } from './step-read';
 import { useApprovalSends } from './use-approval-sends';
-import type { ResultWindow, ResultWindowAt } from './use-result-window';
+import { approvalAt, type ResultWindow, type ResultWindowAt } from './use-result-window';
 import { useSession } from './use-session';
 import { useSignLists } from './use-sign-list';
 import { type SignsHouse, useSignsHouse, useSignsOnHouse } from './use-signs-on-house';
@@ -168,7 +168,7 @@ export function useApproval(
     // A press that failed with the window closed is told as it opens again.
     if (open !== null) sends.forget();
     setHand((was) => (page === 'back' ? { ...NOTHING, about: was.looked } : NOTHING));
-    window.to({ tab: 'approval', kind, page });
+    window.to(approvalAt(kind, page));
   };
   const kind = open?.kind ?? 'steel';
   // Asked as the answer comes: the window may be closed since the press.

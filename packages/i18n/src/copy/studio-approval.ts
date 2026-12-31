@@ -38,6 +38,7 @@ const PLAIN = {
   facts: /*i18n*/ { id: 'Plain facts' },
   toList: /*i18n*/ { id: 'Back to the list' },
   asItIs: /*i18n*/ { id: 'You sign the design as it is now. A later change needs a new sign.' },
+  covers: /*i18n*/ { id: 'Papers this sign covers' },
   checkAndSign: /*i18n*/ { id: 'Check and sign' },
   sendBack: /*i18n*/ { id: 'Send back' },
   takeBack: /*i18n*/ { id: 'Take back' },
@@ -54,7 +55,7 @@ const WITH = {
   on: /*i18n*/ { id: '{day}, version {version}' },
   enteredBy: /*i18n*/ { id: 'Signed outside the app. Entered by {name}.' },
   names: /*i18n*/ {
-    id: '{count, plural, one {The name now stands on each paper} other {The names now stand on each paper}}',
+    id: '{count, plural, one {The name now stands on the papers it is for} other {The names now stand on the papers they are for}}',
   },
   backTo: /*i18n*/ { id: 'Back to version {version}' },
   backToWhy: /*i18n*/ {
@@ -89,8 +90,10 @@ const SIGN_TITLE: ByKind = {
   electric: /*i18n*/ { id: 'Sign the wiring' },
 };
 const STATEMENT: ByKind = {
-  steel: /*i18n*/ { id: '“I checked the steel of this design as it is now.”' },
-  electric: /*i18n*/ { id: '“I checked the wiring of this design as it is now.”' },
+  steel: /*i18n*/ { id: '“I checked the steel of this design as it is now, on these papers.”' },
+  electric: /*i18n*/ {
+    id: '“I checked the wiring of this design as it is now, on these papers.”',
+  },
 };
 const LATER: ByKind = {
   steel: /*i18n*/ { id: 'A later change to the steel needs a new sign' },

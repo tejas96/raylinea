@@ -3,6 +3,7 @@ import {
   DESIGN_CHANGE_PARTS,
   DESIGN_SIGN_KINDS,
   DESIGN_SIGN_REFUSALS,
+  DRAWING_CODES,
   SIGN_NOTE_MAX,
   SIGN_OFF_DECISIONS,
   SIGN_OFF_STATES,
@@ -66,12 +67,20 @@ export const signPointSchema = z.object({
 });
 export type SignPoint = z.infer<typeof signPointSchema>;
 
+/** The papers that a sign covers, by the numbers of their sheets. */
+export const signedCodesSchema = z.array(extensibleEnum(DRAWING_CODES));
+
 /** What a line of the log says beside who, when and of which version; kept as it was written. */
 export const designSignSaidSchema = z.object({
   signer: signerSchema.nullable(),
   note: note.nullable(),
   point: signPointSchema.nullable(),
   ticks: z.array(tickSchema).max(SIGN_TICKS_MAX),
+  /**
+   * The papers it covers, as the server drew them: the kept set, and its sheets. A paper made later shows these while
+   * the sign counts. Absent: no sign, or one given before signs named their papers, which covers all of its kind.
+   */
+  papers: z.object({ sheetsId: uuidSchema, codes: signedCodesSchema }).optional(),
 });
 export type DesignSignSaid = z.infer<typeof designSignSaidSchema>;
 
@@ -123,6 +132,8 @@ export const designSignLineSchema = z.object({
   point: signPointSchema.nullable(),
   sentTo: memberRefSchema.nullable(),
   paperFileId: uuidSchema.nullable(),
+  /** The papers that a sign covers; absent: no sign, or one given before signs named them. */
+  papers: signedCodesSchema.optional(),
 });
 export type DesignSignLine = z.infer<typeof designSignLineSchema>;
 

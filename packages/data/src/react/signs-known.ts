@@ -56,22 +56,27 @@ const namesSigner = ({ signs }: SignsKnown): boolean =>
 function signerOf({ state, line }: SignShown): PaperSign | null {
   if (state !== 'approved' || !line?.signer) return null;
   const { name, qualification, licence, day } = line.signer;
-  return { ...{ name, qualification, licence, day }, version: line.version, counts: true };
+  const { version, papers } = line;
+  return { ...{ name, qualification, licence, day }, version, counts: true, papers };
 }
+
+const namedBy = ({ state, line }: SignShown): string | null =>
+  state === 'approved' && line?.papers !== undefined ? line.id : null;
 
 /** What the papers and the drawings say of the signs; `sure`: they are known for the design as it stands now. */
 export const signedNowOf = (
   known: SignsKnown | null,
   sure: boolean,
-): Pick<ApprovalScreen, 'names' | 'signed'> =>
+): Pick<ApprovalScreen, 'names' | 'signed' | 'named'> =>
   known === null || !sure
-    ? { names: null, signed: null }
+    ? { names: null, signed: null, named: null }
     : {
         names: namesSigner(known),
         signed: {
           steel: signerOf(known.signs.steel),
           electric: signerOf(known.signs.electric),
         },
+        named: { steel: namedBy(known.signs.steel), electric: namedBy(known.signs.electric) },
       };
 
 /** A person still has to sign it. */

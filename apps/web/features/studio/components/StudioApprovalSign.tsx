@@ -15,8 +15,10 @@ import {
 import { useState } from 'react';
 import { pickSignedPaper } from '../../../lib/pick-file';
 import { signLineSaid, tickOf } from '../approval-said';
+import { drawnWaitOf, useDrawnSheets } from '../hooks/use-drawn-sheets';
 import type { KnownFacts } from './approval-facts';
 import { ApprovalFoot } from './StudioApprovalParts';
+import { SignPapers } from './StudioSignPapers';
 import { Working } from './StudioSteelTile';
 
 type FormWords = StudioCanvasWords['approval']['form'];
@@ -76,8 +78,11 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   const t = useTranslate();
   const { shown, result, said } = facts;
   const { kind, lists, me, today, sending } = shown;
+  const { signing } = result.drawings;
+  const drawn = useDrawnSheets(signing);
   const { words } = said;
   const { approval } = words;
+  const wait = drawnWaitOf(signing?.coming ?? true, drawn, words.drawings);
   const { form } = approval;
   const [before] = useState(() => wroteBefore(facts));
   const [outside, setOutside] = useState(false);
@@ -92,6 +97,9 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
   const missing = name.trim() === '';
   // A paper picked and not stored would be left out of the sign without a word.
   const waits = outside && paper.picked !== null && paper.fileId === null;
+  // Nobody signs papers that they could not look at, or that lack what the signed ones will say.
+  const whole = signing !== null && signing.placeAgain === null;
+  const seen = whole && (drawn.sheets?.length ?? 0) > 0 && wait === null;
   const toWho = (who: string) => {
     const other = who === 'outside';
     setOutside(other);
@@ -157,6 +165,9 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
             }}
           />
         </div>
+        {signing === null ? null : (
+          <SignPapers {...{ signing, drawn, wait, words }} moves={result.drawings.moves} />
+        )}
         {outside ? <PaperField paper={paper} words={form} /> : null}
         <p className="hg-approval-statement">
           <ShellGlyph name="pencil" size="md" tone="current" />
@@ -168,7 +179,7 @@ export function ApprovalSign({ facts }: { facts: KnownFacts }) {
           variant="primary"
           size="md"
           loading={sending.kind === 'sending'}
-          disabled={left > 0 || coming || waits}
+          disabled={left > 0 || coming || waits || !seen}
           onClick={send}
         >
           {approval.sign(kind)}

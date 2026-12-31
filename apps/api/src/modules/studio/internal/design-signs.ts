@@ -6,8 +6,10 @@ import type {
   PaperSigns,
 } from '@raylinea/contracts';
 import {
+  canonicalJson,
   type DesignChange,
   type DesignSignKind,
+  mayReachCustomer,
   type RoofFacts,
   type SignOff,
   type SignOffDecision,
@@ -16,6 +18,16 @@ import {
 } from '@raylinea/domain';
 import { designChanges, type SignedSite, signedOf, signedText } from '@raylinea/domain/server';
 import { memberRefOf } from '../../crm/crm.public';
+
+/** What the person wrote of a line; the papers of a sign are the server's. */
+export type SignWritten = Omit<DesignSignSaid, 'papers'>;
+export type SignPapers = NonNullable<DesignSignSaid['papers']>;
+
+/** Whether a person wrote the same again as a kept line has: its papers are drawn anew at each try. */
+export const isWrittenSame = (
+  { papers: _papers, ...kept }: DesignSignSaid,
+  written: SignWritten,
+): boolean => canonicalJson(kept) === canonicalJson(written);
 
 /** One line of a design's sign log, with the version it is of. */
 export interface SignLine {
@@ -44,7 +56,14 @@ export interface SignStand {
   readonly state: SignOff['kind'];
   readonly line: SignLine | null;
   readonly changes: readonly DesignChange[];
+  /** It is given to the design as it is now, which may go to its customer as far as this sign goes. */
+  readonly counts: boolean;
 }
+
+/** No line of the log: nobody signed it, and nobody sent it back. */
+export const notSignedYet: SignStand = {
+  ...{ state: 'awaiting', line: null, changes: [], counts: false },
+};
 
 /**
  * Where one sign stands: the newest lines of its kind, each read against the design as it is now by the code of
@@ -72,27 +91,39 @@ export function standOf(
       };
       return { line, content, record };
     });
+  const text = signedText(present);
   const stands = signOffOf(
     read.map(({ record }) => record),
-    signedText(present),
+    text,
   );
-  if (stands.kind === 'awaiting') return { state: stands.kind, line: null, changes: [] };
+  if (stands.kind === 'awaiting') return notSignedYet;
   const decided = read.find(({ record }) => record === stands.decision);
   return {
     state: stands.kind,
     line: decided?.line ?? null,
     changes:
       stands.kind === 'outdated' && decided?.content ? designChanges(decided.content, present) : [],
+    counts: mayReachCustomer(stands, text),
   };
 }
 
+/** Whether the design was sent back since a person looked: they sign nothing unseen. */
+export function isSentBackSince(
+  newest: readonly SignLine[],
+  { kind, seen }: { readonly kind: DesignSignKind; readonly seen: string | null },
+): boolean {
+  const last = newest.find((line) => line.kind === kind);
+  return last?.decision === 'returned' && last.id !== seen;
+}
+
 function signLineOf(line: SignLine): DesignSignLine {
-  const { signer, note, point } = line.said;
+  const { signer, note, point, papers } = line.said;
   return {
     ...{ id: line.id, decision: line.decision, version: line.version, signer, note, point },
     ...{ at: line.decidedAt.toISOString(), paperFileId: line.paperFileId },
     by: { userId: line.decidedBy, name: line.decidedByName ?? '' },
     sentTo: memberRefOf(line.sentTo, line.sentToName),
+    papers: papers && [...papers.codes],
   };
 }
 
@@ -103,11 +134,12 @@ export const signStandWireOf = ({ state, line, changes }: SignStand): DesignSign
 });
 
 /** A sign as a paper of the design says it. One whose part of the design changed since is kept, and does not count. */
-function paperSignOf({ state, line }: SignStand): PaperSign | null {
+function paperSignOf({ state, line, counts }: SignStand): PaperSign | null {
   const signer = line?.said.signer;
   if (line === null || !signer || (state !== 'approved' && state !== 'outdated')) return null;
   const { outside: _outside, ...written } = signer;
-  return { ...written, version: line.version, counts: state === 'approved' };
+  const papers = line.said.papers && [...line.said.papers.codes];
+  return { ...written, version: line.version, counts, papers };
 }
 
 export const paperSignsOf = ({

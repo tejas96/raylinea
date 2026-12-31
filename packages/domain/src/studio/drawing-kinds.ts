@@ -1,4 +1,4 @@
-import type { DrawingPage } from './drawing-marks';
+import { DRAWING_CODES, type DrawingCode, type DrawingPage } from './drawing-marks';
 import { DESIGN_SIGN_KINDS, type DesignSignKind } from './vocabulary';
 
 /** What kind of drawing a sheet is: in which group of the set it stands, and whose sign it waits for. */
@@ -32,3 +32,13 @@ const ALONE: Readonly<Partial<Record<Code, readonly DesignSignKind[]>>> = {
 /** The signs of a sheet: the wiring and the steel each wait for their own, all else for both. */
 export const signsOnSheet = (code: Code): readonly DesignSignKind[] =>
   ALONE[code] ?? SIGNS[drawingGroupOf(code)];
+
+/** Whether a sign stands on a sheet that waits for it: one that names its papers is on no other that waits for it alone. */
+export const signStandsOn = (
+  code: Code,
+  { papers }: { readonly papers?: readonly string[] | undefined },
+): boolean => papers === undefined || papers.includes(code) || signsOnSheet(code).length > 1;
+
+/** The papers of one sign: the sheets that wait for it and for no other. */
+export const papersOfSign = (kind: DesignSignKind): readonly DrawingCode[] =>
+  DRAWING_CODES.filter((code) => signsOnSheet(code).every((each) => each === kind));

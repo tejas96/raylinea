@@ -25,6 +25,7 @@ export class StudioDrawingsPaperController {
   @RouteBillingMap(drawingsPaperContract, { make: 'ungated' })
   @RouteAccessMap(drawingsPaperContract, {
     make: 'member',
+    signedSheets: 'member',
     pdf: 'member',
     dxf: 'member',
     sheetPng: 'member',
@@ -41,6 +42,12 @@ export class StudioDrawingsPaperController {
           status: 200 as const,
           body: await this.papers.make(readerOf(req), params.id, body, displayName, actOf(req)),
         };
+      },
+      signedSheets: async ({ params: { id, signId } }) => {
+        // As the drawing of a version: nothing of a design is kept on the device.
+        responseOf(req).setHeader('Cache-Control', 'no-store');
+        const body = await this.papers.signedSheets(readerOf(req), id, signId);
+        return { status: 200 as const, body };
       },
       pdf: async ({ params }) => ({
         status: 200 as const,

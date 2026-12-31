@@ -12,6 +12,8 @@ const SIGNS = {
   electric: /*i18n*/ { id: 'Electric: {who}' },
   steelNot: /*i18n*/ { id: 'Steel: not signed' },
   electricNot: /*i18n*/ { id: 'Electric: not signed' },
+  steelOn: /*i18n*/ { id: 'Steel: {who}. Signed on version {signed}, still counts' },
+  electricOn: /*i18n*/ { id: 'Electric: {who}. Signed on version {signed}, still counts' },
   steelOld: /*i18n*/ { id: 'Steel: signed for version {signed}. This is version {version}' },
   electricOld: /*i18n*/ { id: 'Electric: signed for version {signed}. This is version {version}' },
   faults: /*i18n*/ { id: '{count, plural, one {# fault in Wiring} other {# faults in Wiring}}' },
@@ -23,7 +25,8 @@ export interface PaperSignLine extends SignLine {
 }
 
 interface SignsAsk {
-  readonly version: string;
+  /** The version that the paper is of; `null`: of the design as it is worked on. */
+  readonly version: number | null;
   /** As the day of a sign is printed. */
   readonly dayOf: (day: string) => string;
   /** The signs that the paper waits for: both where none is said. */
@@ -48,10 +51,17 @@ export function paperSignLines(
     const sign = signs?.[kind] ?? null;
     if (sign === null) return { text: t(SIGNS[`${kind}Not`]), counts: false };
     if (!sign.counts) {
-      return { text: t(SIGNS[`${kind}Old`], { signed: sign.version, version }), counts: false };
+      const old = { signed: sign.version, version: `${version ?? '–'}` };
+      return { text: t(SIGNS[`${kind}Old`], old), counts: false };
     }
-    const who = [sign.name, sign.qualification, sign.licence, dayOf(sign.day)];
-    return { text: t(SIGNS[kind], { who: who.filter(Boolean).join(', ') }), counts: true };
+    const by = [sign.name, sign.qualification, sign.licence, dayOf(sign.day)];
+    const who = by.filter(Boolean).join(', ');
+    // A change that touches no part of a sign makes a new version, and the sign still counts for it.
+    const isOlder = version !== null && sign.version !== version;
+    const text = isOlder
+      ? t(SIGNS[`${kind}On`], { who, signed: sign.version })
+      : t(SIGNS[kind], { who });
+    return { text, counts: true };
   });
   return [...lines, ...wrong];
 }

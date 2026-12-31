@@ -2,6 +2,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { DataError } from '../errors/errors';
 import { DesignMovedOnError } from '../studio/bom-paper-repository';
+import { DrawingsNotSignedError } from '../studio/drawings-paper-repository';
 import { LateError } from './bom-paper-waits';
 import type { PaperOut, PaperTrouble } from './bom-papers-view';
 import { UnsavedError } from './design-counted-now';
@@ -13,6 +14,7 @@ export class PaperMovedOnError extends Error {}
 function troubleOf(error: unknown): PaperTrouble {
   if (error instanceof UnsavedError) return 'unsaved';
   if (error instanceof LateError) return 'late';
+  if (error instanceof DrawingsNotSignedError) return 'not_signed';
   if (error instanceof DesignMovedOnError || error instanceof PaperMovedOnError) return 'moved_on';
   // One that no part of the app names is told to nobody but here.
   if (!(error instanceof DataError)) console.error('A paper was not made', error);

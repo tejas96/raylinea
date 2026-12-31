@@ -1,9 +1,8 @@
-import type { BomName } from './bom';
+import type { BomLine, BomName } from './bom';
 import type { CompanyCase } from './cables';
 import type { BuildWords } from './drawing-build-words';
 import type { CableMarked, LinePart, MadePart } from './drawing-electric';
 import type { SafetyWords } from './drawing-safety-words';
-import type { DesignLine } from './shown-bom';
 
 /** What the electrical drawings say. The words are `@raylinea/i18n`'s: the drawing only places them. */
 
@@ -138,12 +137,9 @@ export interface LineNoteWords {
   readonly checked: string;
 }
 
-/** A cable as the BOM orders it. */
-export interface OrderedCable
-  extends Pick<DesignLine, 'qty' | 'wastage' | 'by' | 'order' | 'unit' | 'ownUnit' | 'counts'> {
+/** A cable as the BOM counts it from the design. */
+export interface NeededCable extends Pick<BomLine, 'qty' | 'wastage' | 'order' | 'unit'> {
   readonly name: Extract<BomName, { readonly of: 'part' }>;
-  /** The size of the drawings, where the BOM has another. */
-  readonly drawn: string | null;
 }
 
 /** The cables, on the diagram and in their own list. */
@@ -161,15 +157,13 @@ export interface CableWords {
   readonly percent: (percent: number | null) => string;
   readonly pipe: (pipe: CableMarked['pipe']) => string;
   /** As the BOM calls it. */
-  readonly bought: (name: OrderedCable['name']) => string;
+  readonly bought: (name: NeededCable['name']) => string;
   /** How its lengths are measured. */
   readonly under: string;
-  readonly order: ListWords<'cable' | 'qty' | 'wastage' | 'order'> & {
+  readonly need: ListWords<'cable' | 'qty' | 'wastage' | 'all'> & {
     readonly amount: (count: number, unit: string) => string;
-    /** The BOM has another size than the drawings. */
-    readonly drawn: (cable: string, size: string) => string;
-    readonly byHand: (cable: string, amount: string, more: boolean) => string;
-    readonly off: (cable: string) => string;
+    /** Where it stands what is ordered. */
+    readonly byBom: string;
   };
   /** The two cables of a string, as their ends are marked. */
   readonly marks: {

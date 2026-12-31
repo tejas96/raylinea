@@ -1,4 +1,4 @@
-import type { DrawingsPaperContent, PaperHead, SiteWeatherWire } from '@raylinea/contracts';
+import type { DrawingsPaperContent, SiteWeatherWire } from '@raylinea/contracts';
 import {
   companyLetters,
   type DrawingPage,
@@ -16,6 +16,7 @@ import {
   drawingAskOf,
   drawingPagesOf,
   drawingsFramed,
+  type SetAsk,
   stepsWorkedOf,
 } from '@raylinea/domain/studio-kernel';
 import { drawingFiguresOf, drawingHead, drawingWords, type Translator } from '@raylinea/i18n';
@@ -35,7 +36,8 @@ export function drawingsMadeOf(
     weather,
     formats,
     roofs,
-    company,
+    installer,
+    set,
   }: {
     readonly document: StudioDocument;
     readonly design: DesignFacts;
@@ -43,7 +45,8 @@ export function drawingsMadeOf(
     readonly weather: SiteWeatherWire;
     readonly formats: FormatPack;
     readonly roofs: RoofFacts;
-    readonly company: PaperHead['company'];
+    readonly installer: string | null;
+    readonly set: SetAsk;
   },
 ): readonly DrawingPage[] {
   const worked = stepsWorkedOf({
@@ -59,9 +62,9 @@ export function drawingsMadeOf(
       sea: weatherTold(weather, 'sea_km'),
     },
     yearKwh,
-    ...{ customer: customerName, designer: design.createdByName, installer: company.name },
+    ...{ customer: customerName, designer: design.createdByName, installer },
   });
-  return drawingPagesOf(ask, drawingWords(t, figuresOf(formats)));
+  return drawingPagesOf(ask, drawingWords(t, figuresOf(formats)), set);
 }
 
 /** The size of the design in kW, as its own screens say it. */

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DesignSignSaid, MemberRef, SignAsk, SignAskWrite } from '@raylinea/contracts';
+import type { MemberRef, SignAsk, SignAskWrite } from '@raylinea/contracts';
 import {
   type DbTransaction,
   designSign,
@@ -9,7 +9,6 @@ import {
   userAccount,
 } from '@raylinea/db';
 import {
-  canonicalJson,
   type DesignSignKind,
   type NotificationType,
   type RoofFacts,
@@ -26,7 +25,13 @@ import {
   recordNotificationsOnceTo,
   type TenantQuietHours,
 } from '../notification/notification.public';
-import type { SignLine } from './internal/design-signs';
+import {
+  isSentBackSince,
+  isWrittenSame,
+  type SignLine,
+  type SignPapers,
+  type SignWritten,
+} from './internal/design-signs';
 import { leadIdOfDesign } from './studio.design-read.repository';
 import { newestLinesIn, type SignsNow, signsNowIn } from './studio.design-sign-log.repository';
 import { fixersIn, signersIn } from './studio.design-sign-people.repository';
@@ -51,12 +56,17 @@ export interface SignNotice {
 /** A line to keep, of the version that the person looked at. */
 export interface SignToKeep {
   readonly kind: DesignSignKind;
-  readonly said: DesignSignSaid;
+  readonly said: SignWritten;
   readonly version: Omit<VersionAsk, 'designId'>;
   /** The newest line of this sign on the person's screen. */
   readonly seen: string | null;
   readonly by:
-    | { readonly decision: 'approved'; readonly paperFileId: string | null }
+    | {
+        readonly decision: 'approved';
+        readonly paperFileId: string | null;
+        /** What it covers: a sign that names none would stand on every paper of its kind. */
+        readonly papers: SignPapers;
+      }
     | { readonly decision: 'returned'; readonly sentTo: string; readonly notice: SignNotice };
 }
 
@@ -67,10 +77,13 @@ export type SignKept =
   | { readonly outcome: 'stale' }
   | { readonly outcome: 'member' };
 
-const SAYS_NOTHING: DesignSignSaid = { signer: null, note: null, point: null, ticks: [] };
+const SAYS_NOTHING: SignWritten = { signer: null, note: null, point: null, ticks: [] };
 const TOLD_BEFORE: SignKept = { outcome: 'kept', notified: [] };
 
-/** Refused after its version was written: thrown, so the version and its number go with it. */
+/**
+ * Refused after the line's version was found: thrown, so one that was written for it goes with it. That of a sign is
+ * kept before, with its papers.
+ */
 class NotKept extends Error {
   constructor(readonly outcome: 'stale' | 'member') {
     super(outcome);
@@ -101,7 +114,7 @@ function isSentAgain(
     last.versionId === versionId &&
     last.paperFileId === paper &&
     last.sentTo === sentTo &&
-    canonicalJson(last.said) === canonicalJson(said)
+    isWrittenSame(last.said, said)
   );
 }
 
@@ -154,23 +167,25 @@ export class StudioDesignSignRepository {
     });
   }
 
-  /** Signs a design or sends it back, with the version it is of and, sent back, the notice: all of it or nothing. */
+  /** Signs a design, or sends it back with the version it is of and the notice: all of that or nothing. */
   async keep(tenantId: string, designId: string, sign: SignToKeep, act: Act): Promise<SignKept> {
     const writing = this.db.withTenantTransaction(tenantId, async (tx): Promise<SignKept> => {
       const { kind, said, version, seen, by } = sign;
       const of = await versionIn(tx, tenantId, { designId, ...version }, act);
       if (of === null) return { outcome: 'stale' };
       // Read under the lead's lock that the version took: no line comes between.
-      const last = (await newestLinesIn(tx, tenantId, designId)).find((line) => line.kind === kind);
+      const newest = await newestLinesIn(tx, tenantId, designId);
+      const last = newest.find((line) => line.kind === kind);
       if (isSentAgain(last, sign, of.id, act)) return TOLD_BEFORE;
-      if (last?.decision === 'returned' && last.id !== seen) throw new NotKept('stale');
+      if (isSentBackSince(newest, { kind, seen })) throw new NotKept('stale');
       const line = {
         ...{ tenantId, designId, designVersionId: of.id, kind, said },
         ...{ decidedAt: dateAfter(act, last?.decidedAt), decidedBy: act.actorUserId },
       };
       if (by.decision === 'approved') {
-        const { decision, paperFileId } = by;
-        await tx.insert(designSign).values({ ...line, decision, paperFileId });
+        const { decision, paperFileId, papers } = by;
+        const signed = { ...line, said: { ...said, papers } };
+        await tx.insert(designSign).values({ ...signed, decision, paperFileId });
         return { outcome: 'kept', notified: [] };
       }
       const { decision, sentTo, notice } = by;

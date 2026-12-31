@@ -5,7 +5,7 @@ import type { StudioCanvasWords } from '@raylinea/i18n';
 import { Button } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 import { signLineSaid } from '../approval-said';
-import { useApprovalFocus } from '../hooks/use-approval-focus';
+import { usePageFocus } from '../hooks/use-page-focus';
 import { useSaidWith } from '../hooks/use-said-with';
 import type { ApprovalFacts, KnownFacts } from './approval-facts';
 import { ApprovalAsk } from './StudioApprovalAsk';
@@ -137,7 +137,7 @@ export function StudioApproval({
   const { page, kind, at, picking, known } = shown;
   const said = useSaidWith(words, units, shown);
   const facts = { shown, result, said };
-  const holder = useApprovalFocus(`${page}:${kind}`);
+  const holder = usePageFocus(`${page}:${kind}`);
   const aside = phone && (at !== null || picking);
   return (
     <section

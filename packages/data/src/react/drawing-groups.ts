@@ -1,9 +1,14 @@
 import {
   DRAWING_GROUPS,
   type DrawingGroup,
+  type DrawingReader,
   type DrawnSheet,
   drawingGroupOf,
+  drawingsFor,
+  signStandsOn,
+  signsOnSheet,
 } from '@raylinea/domain';
+import type { ApprovalScreen } from './approval-view';
 import type { DrawingsShown } from './drawings-view';
 
 /** The sheets of one kind, each with its place in the set from 0. */
@@ -33,4 +38,33 @@ export function sheetGroupsOf(
     const noLa = group === 'electrical' && !own.some(({ sheet }) => sheet.code === 'E-06');
     return { group, sheets: own, missing: noLa ? 'la' : null };
   }).filter(({ sheets: own, missing }) => own.length > 0 || missing !== null);
+}
+
+/** The papers of a reader's set, each by its first sheet and that sheet's place in the whole set, from 0. */
+export function papersOf(
+  sheets: readonly DrawnSheet[],
+  reader: DrawingReader,
+): readonly { readonly sheet: DrawnSheet; readonly nth: number }[] {
+  const own = drawingsFor(reader);
+  return sheets.flatMap((sheet, nth) => {
+    const isFirst = sheets.findIndex(({ code }) => code === sheet.code) === nth;
+    const isTheirs = own.some((code) => code === sheet.code);
+    return isFirst && isTheirs ? [{ sheet, nth }] : [];
+  });
+}
+
+/** Whether the papers of a set say who signed: `all` or `some` of them, or `none`; `null`: it is not known. */
+export function signsOnPapers(
+  papers: ReturnType<typeof papersOf>,
+  { names, signed }: Pick<ApprovalScreen, 'names' | 'signed'>,
+): 'all' | 'some' | 'none' | null {
+  if (names === null || signed === null) return null;
+  if (!names) return 'none';
+  const isWhole = papers.every(({ sheet: { code } }) =>
+    signsOnSheet(code).every((kind) => {
+      const sign = signed[kind];
+      return sign !== null && signStandsOn(code, sign);
+    }),
+  );
+  return isWhole ? 'all' : 'some';
 }

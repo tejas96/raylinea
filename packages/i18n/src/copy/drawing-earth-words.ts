@@ -64,7 +64,7 @@ const EARTH_NOTE = {
   measure: /*i18n*/ { id: 'Measure each pit after the build. Write the ohm on the plate.' },
   twice: /*i18n*/ { id: 'Each box has two earthing cables.' },
   seeCables: /*i18n*/ {
-    id: 'Each length is for all cables of its kind, with no wastage. Order qty: see the cable schedule.',
+    id: 'Each length is for all cables of its kind, with no wastage. With wastage: see the cable schedule.',
   },
   thick: /*i18n*/ { id: 'The cable of the frames is {size}, because the house has an LA.' },
   strip: /*i18n*/ { id: 'Keep the LA strip {length} from solar cables.' },

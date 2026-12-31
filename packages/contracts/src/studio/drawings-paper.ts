@@ -1,10 +1,16 @@
+import { DESIGN_SIGN_KINDS, DRAWING_READERS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import { GROWING_BODY, uuidSchema } from '../common';
-import { baseError, errorEnvelope, unauthenticatedEnvelope } from '../error';
+import { extensibleEnum, GROWING_BODY, uuidSchema } from '../common';
+import {
+  baseError,
+  errorEnvelope,
+  errorEnvelopeWithFacts,
+  unauthenticatedEnvelope,
+} from '../error';
 import { designParamsSchema } from './design';
 import { designLookedAt } from './design-version';
-import { drawnSheetSchema } from './drawing-sheets';
+import { drawingPageSchema, drawnSheetSchema } from './drawing-sheets';
 import {
   paperFileAnswers,
   paperHeadShape,
@@ -19,9 +25,13 @@ const c = initContract();
 
 /*
  * A design's drawings as a paper. The server draws the sheets itself, from the design as it is saved, and keeps them
- * with the version that design is; the paper keeps whose set it is. The screen, the PDF, the CAD file and the
+ * with the version that design is; a sheet that a sign names is the one that was signed. The paper keeps whose set it is. The screen, the PDF, the CAD file and the
  * picture of one sheet all read that one record.
  */
+
+/** The sheets that a sign names, as they were signed, with no frame. */
+export const signedSheetsSchema = z.object({ sheets: z.array(drawingPageSchema) });
+export type SignedSheets = z.infer<typeof signedSheetsSchema>;
 
 const wiringFaultsSchema = z.number().int().nonnegative();
 
@@ -34,6 +44,8 @@ export const drawingsPaperWriteSchema = z.object({
    * not work it out, or the app is older than this.
    */
   wiringFaults: wiringFaultsSchema.optional(),
+  /** Who it is for: the set has the sheets of that reader alone. Absent: every sheet. */
+  reader: z.enum(DRAWING_READERS).optional(),
 });
 export type DrawingsPaperWrite = z.infer<typeof drawingsPaperWriteSchema>;
 
@@ -51,6 +63,8 @@ export const drawingsPaperContentSchema = z.object({
   wiringFaults: wiringFaultsSchema.optional(),
   /** The set of sheets it shows, as its version keeps it. */
   sheetsId: uuidSchema,
+  /** Who it is for; absent: a paper of before it was said, with every sheet. */
+  reader: extensibleEnum(DRAWING_READERS).optional(),
 });
 export type DrawingsPaperContent = z.infer<typeof drawingsPaperContentSchema>;
 
@@ -60,8 +74,17 @@ export const drawingsPaperSchema = z.object({
   /** Opens for some minutes. */
   logoUrl: z.string().url().nullable(),
   sheets: z.array(drawnSheetSchema),
+  /** Who it is for. An api that does not know readers leaves it out, and its set has every sheet. */
+  reader: extensibleEnum(DRAWING_READERS).optional(),
 });
 export type DrawingsPaper = z.infer<typeof drawingsPaperSchema>;
+
+export const DRAWINGS_NOT_SIGNED = 'DRAWINGS_NOT_SIGNED';
+/** The signs that the set of this reader still waits for. */
+export const drawingsNotSignedEnvelope = errorEnvelopeWithFacts(
+  z.literal(DRAWINGS_NOT_SIGNED),
+  z.object({ missing: z.array(extensibleEnum(DESIGN_SIGN_KINDS)) }),
+);
 
 export const drawingsPaperContract = c.router({
   make: {
@@ -78,7 +101,17 @@ export const drawingsPaperContract = c.router({
       404: paperNotFound,
       /** The design was saved since it was counted. */
       409: errorEnvelope(baseError('CONFLICT')),
+      /** A customer gets no drawing before both signs are given to the design as it stands. */
+      422: drawingsNotSignedEnvelope,
     },
+  },
+  signedSheets: {
+    method: 'GET',
+    path: '/designs/:id/signs/:signId/sheets',
+    pathParams: designParamsSchema.extend({ signId: uuidSchema }),
+    summary:
+      'The sheets that a sign of a design names, as they were signed: a screen shows what a paper does',
+    responses: { 200: signedSheetsSchema, 401: unauthenticatedEnvelope, 404: paperNotFound },
   },
   pdf: {
     method: 'GET',

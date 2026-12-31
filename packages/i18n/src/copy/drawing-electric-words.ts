@@ -31,14 +31,11 @@ const HEAD = {
 
 const SCHEDULE = {
   under: /*i18n*/ { id: 'Length of one way, with no wastage' },
-  order: /*i18n*/ { id: 'Order qty, as in the BOM' },
+  need: /*i18n*/ { id: 'Cables that the design needs' },
   qty: /*i18n*/ { id: 'Qty' },
   wastage: /*i18n*/ { id: 'Wastage' },
-  orderQty: /*i18n*/ { id: 'Order qty' },
-  drawn: /*i18n*/ { id: '{cable}, by hand. The drawings have {size}.' },
-  more: /*i18n*/ { id: '{cable}: {amount} more, by hand.' },
-  fewer: /*i18n*/ { id: '{cable}: {amount} fewer, by hand.' },
-  off: /*i18n*/ { id: '{cable}: not in the order.' },
+  all: /*i18n*/ { id: 'With wastage' },
+  byBom: /*i18n*/ { id: 'What is ordered stands in the BOM.' },
   marks: /*i18n*/ { id: 'Marks on site' },
   red: /*i18n*/ { id: '{mark} red' },
   black: /*i18n*/ { id: '{mark} black' },
@@ -163,16 +160,14 @@ function cableWords(t: T, say: DrawingFigures): ElectricWords['cable'] {
     pipe: (pipe) => (pipe === null ? NOT_SAID : pipe === 'tray' ? t(MADE.tray) : `${pipe} mm`),
     bought: (name) => bomPartSaid(t, name, say.names),
     under: t(SCHEDULE.under),
-    order: {
-      title: t(SCHEDULE.order),
+    need: {
+      title: t(SCHEDULE.need),
       heads: {
         ...{ cable: t(HEAD.cable), qty: t(SCHEDULE.qty), wastage: t(SCHEDULE.wastage) },
-        order: t(SCHEDULE.orderQty),
+        all: t(SCHEDULE.all),
       },
       amount: (count, unit) => `${say.number(count)} ${bomUnitSaid(t, unit, count)}`,
-      drawn: (cable, size) => t(SCHEDULE.drawn, { cable, size }),
-      byHand: (cable, amount, more) => t(more ? SCHEDULE.more : SCHEDULE.fewer, { cable, amount }),
-      off: (cable) => t(SCHEDULE.off, { cable }),
+      byBom: t(SCHEDULE.byBom),
     },
     marks: {
       title: t(SCHEDULE.marks),

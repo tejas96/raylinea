@@ -1,11 +1,10 @@
 import type { MarketStandard, StandardAbout } from '../format/drawing-facts';
-import { type BomGroupName, type BomPartName, COUNTED_STEPS } from './bom';
+import type { BomGroupName, BomPartName } from './bom';
 import { bomOf } from './bom-count';
-import { bomWith } from './bom-with';
 import type { StudioDocument } from './document';
 import { cableGrid } from './drawing-cable-list';
 import type { CableMarked } from './drawing-electric';
-import type { CableWords, OrderedCable } from './drawing-electric-words';
+import type { CableWords, NeededCable } from './drawing-electric-words';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
 import { HEADING_H, headingDrawn } from './drawing-heading';
 import type { DrawingMark, DrawingSheet } from './drawing-marks';
@@ -26,7 +25,7 @@ import {
 import type { DrawingWords } from './drawing-words';
 import type { WiredAsk } from './wiring-parts';
 
-/** The cable schedule: every cable with its mark, how its ends are marked on the site, and what is ordered. */
+/** The cable schedule: every cable with its mark, how its ends are marked on the site, and how much of each is needed. */
 
 export interface ScheduleAsk {
   readonly document: StudioDocument;
@@ -39,7 +38,7 @@ const BODY: Room = {
   ...{ x: DRAWING_BODY.x + 6, y: DRAWING_BODY.y + 2 },
   ...{ w: DRAWING_BODY.w - 12, h: DRAWING_BODY.h - 6 },
 };
-const ORDER_W = 200;
+const NEED_W = 200;
 /** A short list has higher rows. */
 const ROW_MOST = 8.5;
 
@@ -50,22 +49,20 @@ const CABLES: ReadonlySet<string> = new Set<`${BomGroupName}/${BomPartName}`>([
   ...(['protection/earthing_cable', 'protection/gi_strip'] as const),
 ]);
 
-/** The cables as the BOM orders them, with what a person changed there. */
-function orderedOf({ document, wired }: ScheduleAsk): readonly OrderedCable[] {
+/**
+ * The cables that the design needs. What a person changed in the BOM is not here: no sign is of it, and it would
+ * change a sheet that is signed.
+ */
+function neededOf({ document, wired }: ScheduleAsk): readonly NeededCable[] {
   const bom = bomOf({ document, steel: null, walks: [], screw: null, wired });
-  const shown = bomWith(bom, document.bom ?? {}, new Set(COUNTED_STEPS));
-  return shown.groups
+  return bom.groups
     .flatMap(({ lines }) => lines)
-    .flatMap((line): OrderedCable[] => {
-      if (line.from !== 'design' || !CABLES.has(line.line.part)) return [];
-      if (line.name?.of !== 'part') return [];
-      const { name, qty, wastage, by, order, unit, ownUnit, counts, labels } = line;
-      const drawn = labels.find((label) => label.kind === 'size')?.drawn ?? null;
-      return [{ name, qty, wastage, by, order, unit, ownUnit, counts, drawn }];
-    });
+    .flatMap(({ part, name, ...line }): NeededCable[] =>
+      CABLES.has(part) && name.of === 'part' ? [{ ...line, name }] : [],
+    );
 }
 
-function orderGrid(ordered: readonly OrderedCable[], { order: words, bought }: CableWords): Grid {
+function needGrid(needed: readonly NeededCable[], { need: words, bought }: CableWords): Grid {
   const { title, heads } = words;
   return {
     title,
@@ -73,12 +70,11 @@ function orderGrid(ordered: readonly OrderedCable[], { order: words, bought }: C
       { head: heads.cable, share: 2.2, side: 'start', bold: true },
       { head: heads.qty, share: 1, side: 'end' },
       { head: heads.wastage, share: 1, side: 'end' },
-      { head: heads.order, share: 1.2, side: 'end', bold: true },
+      { head: heads.all, share: 1.2, side: 'end', bold: true },
     ],
-    rows: ordered.map(({ name, qty, wastage, order, unit, ownUnit, counts }) => [
+    rows: needed.map(({ name, qty, wastage, order, unit }) => [
       bought(name),
-      ...[words.amount(qty, ownUnit), words.amount(wastage, ownUnit)],
-      words.amount(counts ? order : 0, unit),
+      ...[qty, wastage, order].map((count) => words.amount(count, unit)),
     ]),
   };
 }
@@ -140,17 +136,6 @@ function rulesBlock({ wired, standards }: ScheduleAsk, { rules }: CableWords): B
   ]);
 }
 
-/** Where the BOM no longer says what the drawings say. */
-const changesSaid = (ordered: readonly OrderedCable[], { order, bought }: CableWords) =>
-  ordered.flatMap(({ name, drawn, by, ownUnit, counts }) => {
-    const said = bought(name);
-    if (!counts) return [order.off(said)];
-    return [
-      ...(drawn === null ? [] : [order.drawn(said, drawn)]),
-      ...(by === 0 ? [] : [order.byHand(said, order.amount(Math.abs(by), ownUnit), by > 0)]),
-    ];
-  });
-
 /** What stands in none of the metres. */
 function lostSaid({ read, cables }: WiredAsk, words: CableWords): readonly string[] {
   const cut = new Set(
@@ -166,11 +151,11 @@ function lostSaid({ read, cables }: WiredAsk, words: CableWords): readonly strin
 
 export function scheduleDrawing(ask: ScheduleAsk, words: DrawingWords): readonly DrawingSheet[] {
   const { cable } = words.electric;
-  const ordered = orderedOf(ask);
+  const needed = neededOf(ask);
   const all = cableGrid(ask.cables, cable, true);
   const cards = cardsBlock(ask, cable);
-  const order = ordered.length === 0 ? [] : [gridBlock(orderGrid(ordered, cable))];
-  const room = BODY.h - HEADING_H - stackHigh([...cards, ...order]) - 12;
+  const need = needed.length === 0 ? [] : [gridBlock(needGrid(needed, cable))];
+  const room = BODY.h - HEADING_H - stackHigh([...cards, ...need]) - 12;
   const fits = Math.min(all.rows.length, gridRowsIn(room));
   const high = room / (fits + 2);
   const table = gridBlock({ ...all, rows: all.rows.slice(0, fits) }, Math.min(ROW_MOST, high));
@@ -179,7 +164,7 @@ export function scheduleDrawing(ask: ScheduleAsk, words: DrawingWords): readonly
   const notes = [
     ...lostSaid(ask.wired, cable),
     ...cable.notes(heldEveryM),
-    ...changesSaid(ordered, cable),
+    ...(needed.length === 0 ? [] : [cable.need.byBom]),
   ];
   const top = BODY.y + HEADING_H;
   return [
@@ -189,8 +174,8 @@ export function scheduleDrawing(ask: ScheduleAsk, words: DrawingWords): readonly
         ...headingDrawn(words.title('E-07'), cable.under, BODY),
         ...table.at({ x: BODY.x, y: top, w: BODY.w }),
         ...stackOf(cards, { x: BODY.x, y: top + table.h + 5, w: BODY.w }),
-        ...stackOf(order, {
-          ...{ x: BODY.x, w: ORDER_W },
+        ...stackOf(need, {
+          ...{ x: BODY.x, w: NEED_W },
           y: top + table.h + 5 + stackHigh(cards) + (cards.length > 0 ? 6 : 0),
         }),
         ...stackOf(
