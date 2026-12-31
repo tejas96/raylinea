@@ -264,7 +264,7 @@ function listFrameOf(
   document: StudioDocument,
   steel: StudioSteel,
   frame: SteelFrame,
-  input: EngineerInput,
+  market: SteelMarketFacts,
   counts: ReadonlyMap<SteelFrameId, number>,
 ): EngineerListFrame {
   const { leadOf } = steelTablesOf(document, steel);
@@ -277,7 +277,7 @@ function listFrameOf(
   );
   // *All rows* writes the size on the frame, a company's frame too: its source no longer holds for it.
   const onFrame = Object.values(frame.parts).some((size) => size?.setBy === 'person');
-  const { under, other } = steelCodeSizesOf(steel, document, input.market, frame.id);
+  const { under, other } = steelCodeSizesOf(steel, document, market, frame.id);
   return {
     ...engineerFrameOf(document, steel, frame, counts),
     byHand: onRows || onFrame,
@@ -286,16 +286,27 @@ function listFrameOf(
   };
 }
 
+/** The frames that hold rows, as they stand in the design, and what the list says of each. */
+export function engineerFramesOf(document: StudioDocument, market: SteelMarketFacts) {
+  const { steel } = document;
+  if (steel === undefined) return { used: [], frames: [] };
+  const counts = rowsOnFrames(document);
+  const used = steel.frames.filter((frame) => (counts.get(frame.id) ?? 0) > 0);
+  return {
+    used,
+    frames: used.map((frame) => listFrameOf(document, steel, frame, market, counts)),
+  };
+}
+
 /** The list of the design's steel; empty with no steel chosen. */
 export function engineerListOf(document: StudioDocument, input: EngineerInput): EngineerList {
   const steel = document.steel;
   if (steel === undefined || steel.rows.length === 0)
     return { frames: [], code: null, starts: [], torqueNm: null, notes: [] };
-  const counts = rowsOnFrames(document);
-  const used = steel.frames.filter((frame) => (counts.get(frame.id) ?? 0) > 0);
+  const { used, frames } = engineerFramesOf(document, input.market);
   const main = used[0];
   return {
-    frames: used.map((frame) => listFrameOf(document, steel, frame, input, counts)),
+    frames,
     code: input.market.bandsSource,
     starts: startsOf(used, document),
     torqueNm: main?.bolts.rafter_purlin.torqueNm ?? main?.bolts.leg_rafter.torqueNm ?? null,

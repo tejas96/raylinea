@@ -18,7 +18,7 @@ import {
 } from './wiring-lengths';
 import { acKwOf } from './wiring-phases';
 import { type PanelAt, panelKey, panelsOfRuns } from './wiring-runs';
-import { type StringRead, stringFaultsOf } from './wiring-string-reads';
+import { type StringRead, stringFaultsOf, stringVoltsOf } from './wiring-string-reads';
 import { boxOf, inputKey, kwOf, panelsOn, type WiringWork, wiringWorkOf } from './wiring-work';
 
 /**
@@ -187,4 +187,16 @@ export function inputAmpsOf(
     shortA += panelShortAmpsOf(spec, rules) ?? 0;
   }
   return { workA, shortA };
+}
+
+/** A string's volts and what its inverter takes; `null`: a datasheet does not say them, or it ends on no inverter. */
+export function stringLimitsOf({ boxes }: Pick<WiringRead, 'boxes'>, string: StringRead) {
+  const volts = stringVoltsOf(string);
+  const spec = string.box === null ? null : (boxes[string.box - 1]?.spec ?? null);
+  if (volts === null || spec?.mppt == null || spec.maxDcV == null) return null;
+  const toV = Math.min(spec.maxDcV, string.span?.stopV ?? spec.maxDcV);
+  return {
+    ...{ nth: string.nth, volts, fromV: spec.mppt.minV, toV },
+    worksV: string.span?.worksV ?? toV,
+  };
 }

@@ -1,6 +1,7 @@
 import {
   type FormatPack,
   formatArea,
+  formatLength,
   formatNumber,
   formatRoofLength,
   formatSteelLength,
@@ -11,7 +12,7 @@ import {
   type MeasurementSystem,
   type UiLanguage,
 } from '@raylinea/domain';
-import { marketNamesOf } from './studio-wiring-figures';
+import { marketNamesOf, wiringFiguresOf } from './studio-wiring-figures';
 
 /** A length on a drawing is written to the centimetre. */
 const TO_THE_CM = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
@@ -27,6 +28,7 @@ export const drawingFiguresOf = (
   language: UiLanguage,
   units: MeasurementSystem,
 ) => {
+  const names = marketNamesOf(pack, language);
   const number = (value: number) => formatNumber(pack, value);
   const wholeBearing = (degrees: number) => number(Math.round(degrees) % 360);
   /** With no unit in metres: a note of the sheet names it. */
@@ -68,7 +70,17 @@ export const drawingFiguresOf = (
     wind: (ms: number) => `${formatWithUnit(pack, ms, 'm/s', TENTHS)} (${number(kmhOf(ms))} km/h)`,
     celsius: (degrees: number) => formatWithUnit(pack, degrees, '°C', { maximumFractionDigits: 0 }),
     place: (degrees: number) => formatNumber(pack, degrees, PLACE),
-    names: marketNamesOf(pack, language),
+    names,
+    /** What the words of the Wiring step place: as its own screen has it. */
+    wiring: wiringFiguresOf(
+      {
+        number: (value, options) => formatNumber(pack, value, options),
+        withUnit: (value, unit, options) => formatWithUnit(pack, value, unit, options),
+        length: (metres, system, digits) => formatLength(pack, metres, system, digits),
+      },
+      units,
+      names,
+    ),
   };
 };
 export type DrawingFigures = ReturnType<typeof drawingFiguresOf>;

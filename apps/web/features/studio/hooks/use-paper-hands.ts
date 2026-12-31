@@ -7,11 +7,11 @@ import {
   createTranslator,
   marketNamesOf,
   studioCanvasWords,
+  wiringFiguresOf,
 } from '@raylinea/i18n';
 import { useFormat } from '@raylinea/ui';
 import { resultNoteSentences } from '../result-note-said';
 import { paperTaker } from './paper-taker';
-import { wiringFiguresOf } from './use-wiring-figures';
 
 /** What makes the list short: each reader is told. The rest is what the company has to put right in its design. */
 const SHORT: ReadonlySet<ResultNote['kind']> = new Set(['not_done', 'failed', 'left']);

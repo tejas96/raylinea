@@ -1,6 +1,6 @@
 'use client';
 import type { SteadyStudio, SteelBarView, SteelPlace } from '@raylinea/data/react';
-import type { StudioCanvasWords } from '@raylinea/i18n';
+import { frameKindNamed, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, Pressable, ShellGlyph, type ShellGlyphName, useFormat } from '@raylinea/ui';
 import { useRef } from 'react';
 import { useFlashOn } from '../hooks/use-flash-on';
@@ -11,7 +11,6 @@ import { MORE_OPENER, type MoreStudio, StudioSteelMorePop, useMorePop } from './
 import { StudioSteelPart } from './StudioSteelPart';
 import { Working } from './StudioSteelTile';
 import { stockLength } from './steel-bar-length';
-import { frameKindNamed } from './steel-frame-name';
 import { holdsWord } from './steel-holds-word';
 
 interface BarFacts {

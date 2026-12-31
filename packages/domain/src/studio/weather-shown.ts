@@ -159,3 +159,11 @@ export function weatherTold<
   if (fact?.value != null) return fact.value as NonNullable<Mine['value']>;
   return asking && (fact === undefined || !FROM_THE_PACK.has(key)) ? 'unread' : null;
 }
+
+/** Who printed one fact of the weather; `null`: it is not read. */
+export const weatherSource = <
+  Fact extends { readonly key: string; readonly value: unknown; readonly source: string },
+>(
+  said: WeatherSaid<Fact> | null,
+  key: Fact['key'],
+): string | null => said?.facts.find((each) => each.key === key)?.source ?? null;

@@ -42,6 +42,7 @@ import { designProposalContract } from './proposals/from-design';
 import { proposalsContract } from './proposals/proposals';
 import { savedPartsContract } from './proposals/saved-parts';
 import { searchContract } from './search';
+import { basisPaperContract } from './studio/basis-paper';
 import { bomPaperContract } from './studio/bom-paper';
 import { bomRatesContract } from './studio/bom-rates';
 import { designSignContract } from './studio/design-sign';
@@ -253,14 +254,15 @@ const proposalRouters = c.router(
 
 /**
  * The design studio: a lead's designs and their site, the search that finds a site's place,
- * the company's own steel frames, what a BOM costs, what the BOM, the year, the drawings and the roof certificate say
- * on paper, those papers as one PDF, and what a new design loses in a year.
+ * the company's own steel frames, what a BOM costs, what the BOM, the year, the drawings, the design basis
+ * and the roof certificate say on paper, those papers as one PDF, and what a new design loses in a year.
  */
 const studioRouters = c.router(
   {
     bomPaper: bomPaperContract,
     drawingsPaper: drawingsPaperContract,
     energyPaper: energyPaperContract,
+    basisPaper: basisPaperContract,
     roofPaper: roofPaperContract,
     paperSet: paperSetContract,
     designProposal: designProposalContract,

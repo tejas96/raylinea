@@ -24,6 +24,7 @@ import type {
 } from './paper-set-view';
 import { useSameFields } from './same-data';
 import { useStableMoves } from './stable-moves';
+import type { useBasisPaper } from './use-basis-paper';
 import type { useBomPapers } from './use-bom-papers';
 import type { useDrawingsPaper } from './use-drawings-paper';
 import type { useEnergyPaper } from './use-energy-paper';
@@ -57,6 +58,17 @@ const USUAL: PaperSetChoice = {
 function certificateOf(papers: readonly PaperInSet[], id: string): PaperSetScreen['unreadable'] {
   const of = papers.find(({ paper }) => paper.id === id);
   return of?.kind === 'roof' ? of.paper.house : null;
+}
+
+/** A paper of the set, where it is asked for. */
+async function askedFor<Paper>(
+  isAsked: boolean,
+  makeIt: () => Promise<Paper>,
+  signal: AbortSignal,
+): Promise<Paper | null> {
+  const made = isAsked ? await makeIt() : null;
+  stillAsked(signal);
+  return made;
 }
 
 /** The signs that the server missed, and the signs as this device knew them then. */
@@ -98,6 +110,7 @@ export function usePaperSet(input: {
     readonly drawings: ReturnType<typeof useDrawingsPaper>['make'];
     readonly bom: ReturnType<typeof useBomPapers>['make'];
     readonly energy: ReturnType<typeof useEnergyPaper>['make'];
+    readonly basis: ReturnType<typeof useBasisPaper>['make'];
   };
   /** The design is read again: it was saved elsewhere. */
   readonly readAgain: () => Promise<unknown>;
@@ -114,7 +127,8 @@ export function usePaperSet(input: {
   readonly back: () => boolean;
 } {
   const { designId, reader, makes, signed } = input;
-  const { drawingsPaper, bomPaper, energyPaper, roofPaper, paperSet } = useRepositories();
+  const { drawingsPaper, bomPaper, energyPaper, basisPaper, roofPaper, paperSet } =
+    useRepositories();
   const { outOf, press, leave } = usePaperPresses<
     typeof PLACE,
     PaperSetAsk,
@@ -182,10 +196,9 @@ export function usePaperSet(input: {
     stillAsked(signal);
     const { withRates } = ask;
     const of = { reader: bomReaderFor(ask.reader), size: 'a4', withRates } as const;
-    const bom = ask.bom ? await makes.bom(of, hands, signal) : null;
-    stillAsked(signal);
-    const energy = ask.energy ? await makes.energy(signal) : null;
-    stillAsked(signal);
+    const bom = await askedFor(ask.bom, () => makes.bom(of, hands, signal), signal);
+    const energy = await askedFor(ask.energy, () => makes.energy(signal), signal);
+    const basis = await askedFor(ask.basis, () => makes.basis(signal), signal);
     setLeftOut({ views: drawings?.viewsLeftOut ?? null, shade: energy?.shade ?? 'in' });
     return {
       of: standing,
@@ -193,6 +206,7 @@ export function usePaperSet(input: {
         ...(drawings === null ? [] : [{ kind: 'drawings', paper: drawings.paper } as const]),
         ...(bom === null ? [] : [{ kind: 'bom', paper: bom } as const]),
         ...(energy === null ? [] : [{ kind: 'energy', paper: energy.paper } as const]),
+        ...(basis === null ? [] : [{ kind: 'basis', paper: basis } as const]),
         ...ask.roofs.map((paper) => ({ kind: 'roof', paper }) as const),
       ],
     };
@@ -209,7 +223,7 @@ export function usePaperSet(input: {
       const { id } = first.paper;
       const own = {
         ...{ drawings: drawingsPaper.pdf, bom: bomPaper.pdf, energy: energyPaper.pdf },
-        roof: roofPaper.file,
+        ...{ basis: basisPaper.pdf, roof: roofPaper.file },
       };
       return (asked) => own[first.kind](designId, id, asked);
     }

@@ -35,6 +35,17 @@ export const paperSignsSchema = z.object({
 });
 export type PaperSigns = z.infer<typeof paperSignsSchema>;
 
+/** The red faults of the Wiring step, as the device that made the paper counted them; its warnings are not in it. */
+export const wiringFaultsSchema = z.number().int().nonnegative();
+
+/** What only the device can tell of a design, for a paper that the server makes of it. */
+export const designToldShape = {
+  /** No source knows what the place makes in a year. Absent: a year that `counted` does not say could not be read. */
+  yearUnknown: z.literal(true).optional(),
+  /** Absent: the design has no wiring, the device could not work it out, or the app is older than this. */
+  wiringFaults: wiringFaultsSchema.optional(),
+};
+
 /** What the server says of a paper: a device never does. */
 export const paperHeadShape = {
   /** The company's own calendar day. */

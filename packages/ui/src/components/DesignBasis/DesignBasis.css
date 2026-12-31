@@ -1,0 +1,75 @@
+/* DesignBasis — sheets of the proposal's paper (`ProposalPages.css`), with the head of the energy report
+   (`EnergyReport.css`): print geometry against the 794 px page, so its measures stay literal, and every colour is a
+   token. The heights here are what `DesignBasis.logic.ts` packs its pages by. */
+
+.hg-db .hg-pp-body {
+  margin-top: 20px;
+}
+.hg-db .hg-pp-body-fit {
+  gap: 20px;
+}
+
+.hg-db-values {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--doc-fs-small);
+  line-height: 17px;
+}
+.hg-db-values th,
+.hg-db-values td {
+  padding: 4px 12px 4px 0;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: start;
+  vertical-align: top;
+  font-weight: var(--fw-regular);
+  overflow-wrap: anywhere;
+}
+.hg-db-values th {
+  color: var(--text-secondary);
+}
+.hg-db-values td {
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hg-db-values td + td {
+  padding-inline-end: 0;
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+.hg-db-values td[data-tone="warning"] {
+  color: var(--warning-text);
+}
+.hg-db-values thead th {
+  border-bottom-color: var(--line-strong);
+}
+.hg-db-values thead th:first-child {
+  width: 25%;
+}
+.hg-db-values thead th:last-child {
+  width: 33%;
+}
+.hg-db-values .hg-db-title {
+  padding-top: 14px;
+  border-bottom-color: var(--line-strong);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.hg-db-end {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hg-db-end h3,
+.hg-db-end section > p {
+  margin: 0;
+  font-size: var(--doc-fs-small);
+  line-height: 20px;
+}
+.hg-db-end h3 {
+  font-weight: var(--fw-semibold);
+}
+.hg-db-end section > p[data-tone="warning"] {
+  color: var(--warning-text);
+}

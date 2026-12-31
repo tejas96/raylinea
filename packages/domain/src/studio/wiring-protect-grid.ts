@@ -8,6 +8,7 @@ import {
   type CablePick,
   type CableWork,
   cableFor,
+  carriedA,
   carriesIt,
   losesTooMuch,
   lossPercent,
@@ -47,6 +48,10 @@ export interface GridPart {
   readonly wayLossPercent: number;
   /** It lies where only a cable made for 90 °C may lie. */
   readonly hotKind: boolean;
+  /** How hot the air round it gets. */
+  readonly heatC: number;
+  /** What it carries there; `null`: the market does not list its size. */
+  readonly carriesA: number | null;
   readonly state: CableState;
 }
 
@@ -198,7 +203,8 @@ export function gridPartsOf(
       metres: part.metres * SPARE_TIMES,
       lossPercent: lossPercent(list, pick, work),
       wayLossPercent: most.get(each) ?? 0,
-      hotKind: needsHotKind(list, work.heatC),
+      ...{ hotKind: needsHotKind(list, work.heatC), heatC: work.heatC },
+      carriesA: carriedA(list, pick, work.heatC),
     };
   });
 }

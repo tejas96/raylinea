@@ -1,5 +1,6 @@
-import type { DrawingsPaperContent, SiteWeatherWire } from '@raylinea/contracts';
+import type { DesignCount, DrawingsPaperContent, SiteWeatherWire } from '@raylinea/contracts';
 import {
+  type BasisSaid,
   companyLetters,
   type DrawingPage,
   type DrawnSheet,
@@ -7,10 +8,13 @@ import {
   PAPER_LANGUAGE,
   type RoofFacts,
   type StudioDocument,
+  weatherSource,
   weatherTold,
+  wiringAirOf,
   wiringRulesOf,
 } from '@raylinea/domain';
 import {
+  basisOf,
   type DrawingAsk,
   designSizeOf,
   drawingAskOf,
@@ -39,6 +43,14 @@ interface Drawn {
   readonly installer: string | null;
 }
 
+/** What the weather of a site tells its papers. */
+const placeToldOf = (weather: SiteWeatherWire) => ({
+  wind: weatherTold(weather, 'code_wind'),
+  quake: weatherTold(weather, 'quake_zone'),
+  heat: weatherTold(weather, 'heat'),
+  sea: weatherTold(weather, 'sea_km'),
+});
+
 /** What the drawings of a design are made of: its steel and its cables worked out here, as its steps do on a device. */
 function askOf({
   document,
@@ -55,13 +67,7 @@ function askOf({
   });
   return drawingAskOf({
     ...{ ...worked, document, facts: roofs, formats, site, mount: design.mount },
-    weather: {
-      wind: weatherTold(weather, 'code_wind'),
-      quake: weatherTold(weather, 'quake_zone'),
-      heat: weatherTold(weather, 'heat'),
-      sea: weatherTold(weather, 'sea_km'),
-    },
-    yearKwh,
+    ...{ weather: placeToldOf(weather), yearKwh },
     ...{ customer: customerName, designer: design.createdByName, installer },
   });
 }
@@ -80,6 +86,36 @@ export function housesSaidOf(
 ): readonly HouseCertified[] {
   const ask = askOf({ ...design, document, yearKwh: 'unread', installer: null });
   return housesOf(ask, drawingWords(t, figuresOf(design.formats)));
+}
+
+/** What the design basis report of a design says; `year`: what its device counted, as the sheets have its kWh. */
+export function basisSaidOf(
+  t: Translator['t'],
+  {
+    year,
+    ...drawn
+  }: Omit<Drawn, 'yearKwh'> & {
+    readonly year: NonNullable<DesignCount['energy']> | null | 'unread';
+  },
+): BasisSaid {
+  const { formats, weather } = drawn;
+  const yearKwh = year === null || year === 'unread' ? year : year.kwh;
+  const rules = wiringRulesOf(formats);
+  const heat = weather.facts.find((fact) => fact.key === 'heat');
+  return basisOf(
+    {
+      ...askOf({ ...drawn, yearKwh }),
+      weather: placeToldOf(weather),
+      sources: {
+        wind: weatherSource(weather, 'code_wind'),
+        quake: weatherSource(weather, 'quake_zone'),
+        sea: weatherSource(weather, 'sea_km'),
+      },
+      airOurs: heat === undefined ? null : wiringAirOf(heat, rules.facts.height),
+      ...{ year, market: formats.steel, rules },
+    },
+    drawingWords(t, figuresOf(formats)),
+  );
 }
 
 /** The size of the design in kW, as its own screens say it. */

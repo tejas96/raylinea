@@ -34,6 +34,7 @@ const DC = {
   voltsWhy: /*i18n*/ { id: 'It must stay between {from} and {to} V' },
   voltsWait: /*i18n*/ { id: 'The inverter waits until it is under {volts}' },
   input: /*i18n*/ { id: 'Input {input}: {work} of {most}, short circuit {short} of {mostShort}' },
+  inputNoShort: /*i18n*/ { id: 'Input {input}: {work} of {most}, short circuit not known' },
   inputCuts: /*i18n*/ { id: 'A little power is lost at noon' },
   inputBreaks: /*i18n*/ { id: 'It is more than the input takes in a short circuit' },
   noFuse: /*i18n*/ { id: 'No string fuse' },
@@ -62,6 +63,9 @@ const AC = {
   tooBigWhy: /*i18n*/ { id: '{amps} flow here. The engineer splits it' },
   cable: /*i18n*/ { id: 'AC cable {size}, {percent} lost' },
   cableWhy: /*i18n*/ { id: 'It carries more than the {amps} breaker' },
+  cableOver: /*i18n*/ {
+    id: 'More than {percent} is lost on the whole way. A thicker cable loses less',
+  },
   hot: /*i18n*/ { id: 'AC cable on the roof: with XLPE cover, made for 90 °C' },
   hotWhy: /*i18n*/ { id: 'A roof in the sun is too hot for a cable with PVC cover' },
   switch: /*i18n*/ { id: 'AC isolator beside the inverter' },
@@ -158,13 +162,16 @@ function breakerSaid(t: T, check: OfKind<'breaker'>, say: WiringFigures): CheckS
 }
 
 function acCableSaid(t: T, check: OfKind<'ac_cable'>, say: WiringFigures): CheckSaid {
-  const { at, picks, thin, lossPercent, breakerA } = check;
+  const { at, picks, thin, overPercent, lossPercent, breakerA } = check;
   const title = t(FEEDS[at].cable, {
     size: sizesSaid(t, picks, say),
     ...{ percent: say.percent(lossPercent), box: say.names.acBox },
   });
   if (breakerA === null) return pair(title, t(AC.tooBig));
-  return pair(title, thin ? t(CABLE.thinWhy) : t(AC.cableWhy, { amps: say.amps(breakerA) }));
+  if (thin) return pair(title, t(CABLE.thinWhy));
+  return overPercent === null
+    ? pair(title, t(AC.cableWhy, { amps: say.amps(breakerA) }))
+    : pair(title, t(AC.cableOver, { percent: say.percent(overPercent) }));
 }
 
 function exportSaid(t: T, { kw, brands }: OfKind<'export'>, say: WiringFigures): CheckSaid {
@@ -184,7 +191,8 @@ function fuseSaid(t: T, { fuseA, strings, from }: OfKind<'fuse'>, say: WiringFig
 function inputSaid(t: T, check: OfKind<'input'>, say: WiringFigures): CheckSaid {
   const { input, workA, maxA, shortA, mostShortA, guessed, over } = check;
   const from = guessed ? t(FROM.partGuess, { amps: say.amps(mostShortA) }) : t(FROM.sheet);
-  const title = t(DC.input, {
+  // 0: the datasheet of the panels does not say it.
+  const title = t(shortA === 0 ? DC.inputNoShort : DC.input, {
     ...{ input: input + 1, work: say.amps(workA), most: say.amps(maxA) },
     ...{ short: say.amps(shortA), mostShort: say.amps(mostShortA) },
   });

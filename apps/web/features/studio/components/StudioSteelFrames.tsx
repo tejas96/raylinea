@@ -1,12 +1,11 @@
 'use client';
-import type { FramesScreen, OwnFrameShown } from '@raylinea/data/react';
+import type { DesignFrameShown, FramesScreen, OwnFrameShown } from '@raylinea/data/react';
 import type { MeasurementSystem } from '@raylinea/domain';
-import type { StudioCanvasWords } from '@raylinea/i18n';
+import { frameNameOf, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, Pressable, ShellGlyph, useFormat } from '@raylinea/ui';
 import type { ReactNode, Ref } from 'react';
 import { framesSaidOf, StudioSteelFrameForm } from './StudioSteelFrameForm';
 import { StudioSteelFrameLimits } from './StudioSteelFrameLimits';
-import { frameNameOf as nameOf, frameRowsOf as rowsOf } from './steel-frame-name';
 
 /**
  * More → *Your own frames*: the design's frames, each kept as the company's
@@ -125,6 +124,13 @@ function CompanyRows({ facts }: { facts: Facts }) {
   return company.map((frame) => <CompanyRow key={frame.id} frame={frame} facts={facts} />);
 }
 
+/** A section's name never breaks across lines: its sizes are read as one. */
+const NBSP = '\u00a0';
+
+/** How many rows a frame of the design is on, and its legs' section. */
+const rowsOf = (frame: DesignFrameShown, words: StudioCanvasWords) =>
+  words.steel.follow.frames.rowsLegs(frame.rows, frame.legs?.replaceAll(' ', NBSP) ?? null);
+
 function ListPage({ facts }: { facts: Facts }) {
   const { frames, words } = facts;
   const said = words.steel.follow.frames;
@@ -138,7 +144,7 @@ function ListPage({ facts }: { facts: Facts }) {
             <div key={frame.id} className="hg-steel-more-item">
               <ShellGlyph name="frame-side" size="md" tone="current" />
               <span className="hg-steel-more-said">
-                <b>{nameOf(frame, words)}</b>
+                <b>{frameNameOf(frame, words.steel)}</b>
                 <span>{rowsOf(frame, words)}</span>
               </span>
               {frame.own !== null ? (
@@ -254,7 +260,7 @@ export function StudioSteelFrames(facts: Facts) {
         {...facts}
         title={said.keep.title}
         named
-        start={{ name: nameOf(frame, words), signed: null, limits: frame.limits }}
+        start={{ name: frameNameOf(frame, words.steel), signed: null, limits: frame.limits }}
         onSend={(typed) => frames.moves.keep(frame.id, typed)}
       />
     );
@@ -311,7 +317,7 @@ export function StudioSteelFrames(facts: Facts) {
           >
             <ShellGlyph name="frame-side" size="md" tone="current" />
             <span className="hg-steel-more-said">
-              <b>{said.instead(nameOf(each, words))}</b>
+              <b>{said.instead(frameNameOf(each, words.steel))}</b>
               <span>{rowsOf(each, words)}</span>
             </span>
             <ShellGlyph name="chevron-right" size="md" tone="current" />

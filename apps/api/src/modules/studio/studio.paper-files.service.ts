@@ -12,6 +12,7 @@ import {
 } from '@raylinea/contracts/workflows';
 import { PAPER_LANGUAGE } from '@raylinea/domain';
 import {
+  basisPaperWords,
   bomPaperWords,
   createTranslator,
   drawingsPaperWords,
@@ -46,6 +47,7 @@ const PRINTS: Readonly<Record<DrawnKind, PrintKind>> = {
   bom: 'paper',
   energy: 'energy',
   drawings: 'drawings',
+  basis: 'basis',
   roof: 'roof',
 };
 
@@ -69,6 +71,8 @@ async function titleOf(paper: StoredPaper): Promise<string> {
       return energyPaperWords(t).title;
     case 'drawings':
       return drawingsPaperWords(t).titleFor(paper.content.reader);
+    case 'basis':
+      return basisPaperWords(t).title;
     case 'roof':
       return roofPaperWords(t).titleOf(paper.content.house);
     case 'set':

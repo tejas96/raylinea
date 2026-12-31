@@ -43,6 +43,7 @@ export * from './row-hand';
 export { readyOfRow } from './steel-row-ready';
 export * from './sun-ramp';
 export type {
+  DesignLosses,
   SetLoss,
   SheetFrom,
   YearLoss,

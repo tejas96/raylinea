@@ -31,6 +31,7 @@ function namedOf(
   const names = {
     bom: () => words.paperSet.bomFor(reader),
     energy: () => words.energy.report,
+    basis: () => words.paperSet.basis,
   };
   const name =
     offered.kind === 'roof'

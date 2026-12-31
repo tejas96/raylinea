@@ -179,6 +179,17 @@ function earthRows({ cables, worked, facts }: WiredAsk): readonly Row[] {
   });
 }
 
+/** The strings that have two rows with no way between them, by their numbers: their metres lack that cable. */
+export function cutStringsOf({
+  read,
+  cables,
+}: Pick<WiredAsk, 'read' | 'cables'>): readonly number[] {
+  const cut = new Set(
+    cables.strings.flatMap(({ string, jumpsLost }) => (jumpsLost > 0 ? [string] : [])),
+  );
+  return read.strings.flatMap(({ string, nth }) => (cut.has(string.id) ? [nth] : []));
+}
+
 /** The cables of a wiring in the order of their marks: the strings, then what carries their power on, then the earth. */
 export function cablesMarked(ask: WiredAsk, phased: readonly Phased[]): readonly CableMarked[] {
   const gridBy = new Map(phased.map((each) => [each.part.cable, each]));

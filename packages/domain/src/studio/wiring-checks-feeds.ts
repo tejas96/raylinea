@@ -70,7 +70,7 @@ export function feedChecks(
   { wiring, rules }: { readonly wiring: StudioWiring; readonly rules: WiringRules },
   { grid, combiners, batteries }: WiringWorked,
 ): readonly WiringCheck[] {
-  const { breaker, supply } = rules.facts;
+  const { breaker, supply, loss } = rules.facts;
   const sources = acSourcesOf(wiring, supply);
   const lineIds = new Set<SourceId>(linesOf(wiring).map(({ string }) => string.id));
   const atOf = ([id]: GridPart['from']): FeedsAt =>
@@ -100,8 +100,11 @@ export function feedChecks(
         count: own.length,
         poles: polesOf(phases),
       });
-      const thin = own.some(({ state }) => state === 'cannot');
-      lines.push({ kind: 'ac_cable', at, cable, picks: sizesOf(own), thin, breakerA, lossPercent });
+      lines.push({
+        ...{ kind: 'ac_cable', at, cable, picks: sizesOf(own), breakerA, lossPercent },
+        thin: own.some(({ state }) => state === 'cannot'),
+        overPercent: own.some(({ state }) => state === 'loses') ? loss.acPercent : null,
+      });
     }
   };
   for (const at of ['box', 'line', 'battery'] as const) {

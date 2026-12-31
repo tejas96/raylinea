@@ -7,3 +7,7 @@ export function nameInLine(name: string): string {
   const [first = '', second = ''] = name;
   return second !== second.toLocaleUpperCase() ? first.toLocaleLowerCase() + name.slice(1) : name;
 }
+
+/** Words that open a line: their first letter a capital, in a script that has them. */
+export const capitalised = (words: string): string =>
+  words.charAt(0).toLocaleUpperCase() + words.slice(1);

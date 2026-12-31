@@ -6,13 +6,13 @@ import { kwOfPanels } from './panel-size';
 import type { PanelFacts } from './panels';
 import {
   leftAfter,
+  leftOf,
   meanSaid,
   planeOf,
   type Said,
   type SetLoss,
   type SheetFrom,
   type TakenLoss,
-  type YearLoss,
   type YearLosses,
   type YearLossesAsk,
 } from './year-loss';
@@ -89,8 +89,6 @@ function sourceLosses({ kwhPerKwp, parts }: BareYear): readonly TakenLoss[] {
   ];
 }
 
-const leftOf = (lines: readonly YearLoss[]) =>
-  lines.reduce((share, { percent }) => share * leftAfter(percent), 1);
 const percentOf = (part: number, whole: number) => (whole <= 0 ? 0 : (PERCENT * part) / whole);
 
 /** Every loss of a design's year. Before there is a panel they say what one would give. */

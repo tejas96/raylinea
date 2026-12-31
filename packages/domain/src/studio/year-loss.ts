@@ -2,6 +2,7 @@ import type { EnergyMarketFacts } from '../format/energy-facts';
 import type { EnergyHand, EnergySet } from './hand-energy';
 import type { BareYear } from './panel-energy';
 import type { PanelKind, PanelRow } from './panels';
+import type { Stored } from './roof-parts';
 import type { YearCables, YearFeed } from './wiring-year';
 
 /** One loss of a design's year, what the list of them is worked out from, and how a mean of them is taken. */
@@ -62,6 +63,29 @@ export interface YearLosses {
   readonly startKwh: number;
 }
 
+/** One of them as the design was counted, and as a version holds it. */
+export interface DesignLoss {
+  readonly name: Stored<YearLossName>;
+  /** Below 0 where a cold place adds to the year. */
+  readonly kwh: number;
+  /** Of what was left before it. */
+  readonly percent: number;
+}
+
+export interface LossList {
+  /** Less each line, it is the year. */
+  readonly startKwh: number;
+  /** The years of weather behind it; `null` where the source does not say them. */
+  readonly years: { readonly from: number; readonly to: number } | null;
+  /** In the order they are taken off. */
+  readonly lines: readonly DesignLoss[];
+}
+
+export interface DesignLosses extends LossList {
+  /** It starts at the sun on the panels; else at what they give with no losses, where the source says only that. */
+  readonly fromSun: boolean;
+}
+
 /** The sun of one row, panel by panel (`PlacedRowSun`). */
 export interface RowSunRead {
   readonly shares: ArrayLike<number>;
@@ -85,6 +109,9 @@ export interface YearLossesAsk {
 const PERCENT = 100;
 /** What is left after a loss, as a share. */
 export const leftAfter = (percent: number): number => 1 - percent / PERCENT;
+/** What is left after all of these, one after the other, as a share. */
+export const leftOf = (lines: readonly { readonly percent: number }[]): number =>
+  lines.reduce((share, { percent }) => share * leftAfter(percent), 1);
 
 /**
  * What the plane of a row, or of some of its panels, leaves of the best one's year. The lit ones tell it: with

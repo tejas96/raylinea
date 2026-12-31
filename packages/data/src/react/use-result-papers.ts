@@ -18,6 +18,7 @@ import { type ResultReads, wiringFaultsOf } from './result-notes-of';
 import type { DesignSize, ResultScreen } from './result-screen-view';
 import { useSameData } from './same-data';
 import type { StudioSaveQueue } from './studio-save-queue';
+import { useBasisPaper } from './use-basis-paper';
 import type { useBomPapers } from './use-bom-papers';
 import type { useDrawings } from './use-drawings';
 import { useDrawingsPaper } from './use-drawings-paper';
@@ -71,8 +72,8 @@ function bomStands(
 }
 
 /**
- * The papers of a design beside its BOM: the drawings' files, the report of its year, its roof certificates, and all
- * of them together for one reader.
+ * The papers of a design beside its BOM: the drawings' files, the report of its year, its roof certificates, its
+ * design basis report, and all of them together for one reader.
  */
 export function useResultPapers(input: {
   readonly designId: string;
@@ -106,10 +107,12 @@ export function useResultPapers(input: {
   const reader = printedFor(window.at);
   const saved = { designId, latest, queue, readAgain };
   const rates = useSameData(ratesOf(bom, reader));
+  const told = { ...now, wiringFaults: () => wiringFaultsOf(wiring) };
   const files = useDrawingsPaper({
     ...{ ...saved, open: window.at?.tab === 'drawings', shotsOf: input.drawings.shotsOf },
-    now: { ...now, wiringFaults: () => wiringFaultsOf(wiring) },
+    now: told,
   });
+  const basis = useBasisPaper({ ...saved, now: told });
   const energy = useEnergyPaper({
     ...{ ...saved, now, size, open: window.at?.tab === 'energy', energy: year.figures },
     ...{ house: input.house, sunOf: input.sunOf },
@@ -130,7 +133,7 @@ export function useResultPapers(input: {
       ...{ company, energy: energyStands(size, year.opens), bom: bomStands(bom, reader) },
       rates,
     },
-    makes: { drawings: files.make, bom: bom.make, energy: energy.make },
+    makes: { drawings: files.make, bom: bom.make, energy: energy.make, basis: basis.make },
   });
   return {
     screens: {

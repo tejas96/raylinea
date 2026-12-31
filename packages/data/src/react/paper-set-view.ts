@@ -1,4 +1,10 @@
-import type { BomPaper, DrawingsPaper, EnergyPaper, RoofPaper } from '@raylinea/contracts';
+import type {
+  BasisPaper,
+  BomPaper,
+  DrawingsPaper,
+  EnergyPaper,
+  RoofPaper,
+} from '@raylinea/contracts';
 import type {
   ConnectionNumbers,
   DesignSignKind,
@@ -17,7 +23,7 @@ import type { SupplySaving } from './use-supply-save';
 /** The papers of a design for one reader, picked one by one, that leave the window as one PDF. */
 
 /** Names a paper to a tick; `roof` stands with one of the building's roofs. */
-export type PaperKey = DrawingCode | 'bom' | 'energy' | `roof ${string}`;
+export type PaperKey = DrawingCode | 'bom' | 'energy' | 'basis' | `roof ${string}`;
 
 /** One paper that the design has. */
 export type PaperOffered =
@@ -25,6 +31,7 @@ export type PaperOffered =
   | { readonly kind: 'drawing'; readonly sheet: DrawnSheet }
   | { readonly kind: 'bom' }
   | { readonly kind: 'energy' }
+  | { readonly kind: 'basis' }
   | { readonly kind: 'roof'; readonly paper: RoofPaper };
 
 export interface PaperRow {
@@ -79,6 +86,7 @@ export interface PaperSetAsk {
   readonly drawings: readonly DrawingCode[];
   readonly bom: boolean;
   readonly energy: boolean;
+  readonly basis: boolean;
   readonly roofs: readonly RoofPaper[];
   readonly withRates: boolean;
   /** For the cover; `null`: the set is for another reader than the power company, or has no cover. */
@@ -90,6 +98,7 @@ export type PaperInSet =
   | { readonly kind: 'drawings'; readonly paper: DrawingsPaper }
   | { readonly kind: 'bom'; readonly paper: BomPaper }
   | { readonly kind: 'energy'; readonly paper: EnergyPaper }
+  | { readonly kind: 'basis'; readonly paper: BasisPaper }
   | { readonly kind: 'roof'; readonly paper: RoofPaper };
 
 /** What the papers that were made last have not. */

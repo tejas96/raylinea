@@ -1,5 +1,5 @@
 import type { StudioDocument } from './document';
-import { roofOnSlab } from './panel-holds';
+import { roofMaterialLike, roofOnSlab } from './panel-holds';
 import { panelsOf } from './panels-edit';
 import type { SteelFrame, SteelHand, SteelOnLine } from './steel';
 import { steelRowsStanding } from './steel-away';
@@ -20,6 +20,7 @@ export const ENGINEER_STARTS = [
   'zinc',
   'level',
   'coat',
+  'soil',
 ] as const;
 export type EngineerStart = (typeof ENGINEER_STARTS)[number];
 
@@ -50,8 +51,9 @@ export function startsOf(frames: readonly SteelFrame[], document: StudioDocument
   const steelRoofs = new Set(
     panelsOf(document).rows.flatMap((row) => (onSteel.has(row.id) ? [row.on] : [])),
   );
-  const slabs = document.roofs
-    .filter((roof) => steelRoofs.has(roof.id) && roofOnSlab(roof, steel?.floors))
+  const roofs = document.roofs.filter((roof) => steelRoofs.has(roof.id));
+  const slabs = roofs
+    .filter((roof) => roofOnSlab(roof, steel?.floors))
     .map((roof) => floorOn(document, roof.id));
   const has: Record<EngineerStart, boolean> = {
     sizes: frames.some((frame) => Object.values(frame.parts).some(system)),
@@ -63,6 +65,11 @@ export function startsOf(frames: readonly SteelFrame[], document: StudioDocument
     zinc: frames.some((frame) => frame.zincUm !== null),
     level: slabs.some((floor) => floor?.fallIn === undefined),
     coat: slabs.some((floor) => floor?.coat === undefined),
+    soil: roofs.some(
+      (roof) =>
+        roofMaterialLike(roof, steel?.floors) === 'roof_garden' &&
+        floorOn(document, roof.id)?.soilMm === undefined,
+    ),
   };
   return frames.length === 0 ? [] : ENGINEER_STARTS.filter((start) => has[start]);
 }

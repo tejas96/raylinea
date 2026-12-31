@@ -1,6 +1,7 @@
 import type { StandardAbout } from '../format/drawing-facts';
 import type { SupplyPhase } from '../format/supply-phase';
 import type { CompanyCase } from './cables';
+import type { BasisWords } from './drawing-basis-words';
 import type { ElectricWords } from './drawing-electric-words';
 import type { DrawingPage, DrawingViewSaid } from './drawing-marks';
 import type { SteelWords } from './drawing-steel-words';
@@ -111,6 +112,7 @@ export interface DrawingWords {
   readonly views: ViewsWords;
   readonly electric: ElectricWords;
   readonly steel: SteelWords;
+  readonly basis: BasisWords;
 }
 
 /** The array layout. */

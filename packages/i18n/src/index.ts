@@ -26,8 +26,6 @@ export * from './copy/billing-records';
 export * from './copy/billing-strip';
 export * from './copy/block';
 export { bomFiguresOf } from './copy/bom-figures';
-export { type BomPaperWords, bomPaperWords, type PaperSum } from './copy/bom-paper';
-export { bomPaperOf } from './copy/bom-paper-rows';
 export { BOOT, bootLabel } from './copy/boot';
 export type { BrandColourFieldWords } from './copy/brand-colour-field';
 export { brandColourFieldWords } from './copy/brand-colour-field';
@@ -102,6 +100,7 @@ export * from './copy/date-picker';
 export * from './copy/date-set';
 export * from './copy/derivation';
 export * from './copy/design-notices';
+export * from './copy/design-papers';
 export * from './copy/detail-panel';
 export { disclosureLead, disclosureLine } from './copy/disclosure';
 export { BASIS_LINE_WORD } from './copy/document-basis';
@@ -111,9 +110,7 @@ export { DOOR_STORY, type DoorStoryWords, doorStoryWords } from './copy/door-sto
 export { type DrawingFigures, drawingFiguresOf } from './copy/drawing-figures';
 export { drawingHead } from './copy/drawing-head';
 export { drawingWords } from './copy/drawing-words';
-export { drawingSheetName, drawingsPaperWords } from './copy/drawings-paper';
 export * from './copy/dropzone';
-export { energyPaperWords } from './copy/energy-paper';
 export { energySourceLabel } from './copy/energy-source';
 export { type ExplainerWords, explainerPagerWords } from './copy/explainer';
 export * from './copy/field-override';
@@ -171,7 +168,6 @@ export * from './copy/otp-input';
 export * from './copy/owner-dashboard';
 export * from './copy/owner-dashboard-csv';
 export * from './copy/paged-document';
-export { paperSetWords } from './copy/paper-set';
 export * from './copy/payment-messages';
 export type { PaymentTermsWords } from './copy/payment-terms';
 export {
@@ -230,7 +226,6 @@ export type {
   UncountedHolderWords,
 } from './copy/roles-reference';
 export { ROLES_REFERENCE, rolesReferenceWords } from './copy/roles-reference';
-export { roofPaperWords } from './copy/roof-paper';
 export * from './copy/scope-note';
 export * from './copy/search-field';
 export * from './copy/select';

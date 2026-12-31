@@ -1,5 +1,11 @@
 'use client';
-import type { BomPaper, DrawingsPaper, EnergyPaper, RoofPaper } from '@raylinea/contracts';
+import type {
+  BasisPaper,
+  BomPaper,
+  DrawingsPaper,
+  EnergyPaper,
+  RoofPaper,
+} from '@raylinea/contracts';
 import { drawsWhole, type Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../cache/keys';
@@ -31,6 +37,10 @@ export const usePrintablePaper = (paperId: string, grant: string): Printable<Bom
 /** A design's year. */
 export const usePrintableEnergyPaper = (paperId: string, grant: string): Printable<EnergyPaper> =>
   usePrintable(useRepositories().energyPaper.print, paperId, grant);
+
+/** A design basis report. */
+export const usePrintableBasisPaper = (paperId: string, grant: string): Printable<BasisPaper> =>
+  usePrintable(useRepositories().basisPaper.print, paperId, grant);
 
 /** A roof certificate of a design. */
 export const usePrintableRoofPaper = (paperId: string, grant: string): Printable<RoofPaper> =>
