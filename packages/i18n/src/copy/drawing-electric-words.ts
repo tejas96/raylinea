@@ -1,11 +1,14 @@
 import type { CableMarked, DrawingWords, ElectricWords } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { drawingBoxNames } from './drawing-box-names';
+import { drawingClientWords } from './drawing-client-words';
 import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLineListWords } from './drawing-line-list-words';
 import { drawingLineWords } from './drawing-line-words';
+import { drawingSignWords } from './drawing-sign-words';
 import { drawingStringWords } from './drawing-string-words';
+import { drawingSwitchWords } from './drawing-switch-words';
 import { bomLeftSaid, bomPartSaid } from './studio-bom';
 import { bomUnitSaid } from './studio-bom-items';
 
@@ -196,8 +199,14 @@ export function drawingElectricWords(
   caseOf: DrawingWords['place']['company'],
 ): ElectricWords {
   const { line, part } = drawingLineWords(t, say, caseOf);
+  const switchOff = drawingSwitchWords(t, say);
   return {
     ...{ line, ...drawingLineListWords(t, say, part) },
     ...{ cable: cableWords(t, say), strings: drawingStringWords(t, say) },
+    safety: {
+      switchOff,
+      client: drawingClientWords(t, say),
+      signs: drawingSignWords(t, say, switchOff),
+    },
   };
 }

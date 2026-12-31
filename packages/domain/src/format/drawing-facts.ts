@@ -21,6 +21,7 @@ export const STANDARD_ABOUT = [
   'boxes',
   'safety_law',
   'grid_law',
+  'signs',
 ] as const;
 export type StandardAbout = (typeof STANDARD_ABOUT)[number];
 
@@ -30,15 +31,47 @@ export interface MarketStandard {
   readonly names: readonly string[];
 }
 
+/** What a market's law and its standard for danger plates ask of the signs on a site. */
+export interface MarketSigns {
+  /** Past these volts a danger plate has the skull too. */
+  readonly skullPastV: number;
+  /** A label on the pipe of a solar DC cable every so many metres: ours, for no standard we read gives a number. */
+  readonly cableEachM: number;
+  /** The word for danger that every plate of the country has. */
+  readonly danger: readonly string[];
+  /**
+   * The same word in the language of an area, by the area's code. An area that is not here has a language whose word
+   * no standard of ours gives: the sheet then asks for it.
+   */
+  readonly dangerIn: Readonly<Record<string, string>>;
+}
+
 export interface DrawingMarketFacts {
   /** In the order the cover lists them. */
   readonly standards: readonly MarketStandard[];
+  readonly signs: MarketSigns;
 }
+
+/** For a pack stored before its market said any of it, and what India's own starts from. */
+const PLAIN_SIGNS: MarketSigns = {
+  ...{ skullPastV: 250, cableEachM: 5 },
+  danger: ['DANGER'],
+  dangerIn: {},
+};
+
+const HINDI = 'ख़तरा';
+/** Hindi is the language of these areas: the plate has its word already. */
+const HINDI_AREAS = [
+  ...['IN-BR', 'IN-CG', 'IN-CH', 'IN-DL', 'IN-HP', 'IN-HR', 'IN-JH', 'IN-MP', 'IN-RJ', 'IN-UK'],
+  ...['IN-UP', 'IN-AN'],
+];
 
 /**
  * India. The numbers and the years are those of the Bureau of Indian Standards' own list; the panel by the sea, the
  * lightning, the steel and the boxes as the ministry's technical rules for rooftop plants name them (MNRE, PM Surya
- * Ghar guidelines, Annexure 3, 7 June 2024).
+ * Ghar guidelines, Annexure 3, 7 June 2024). The signs: the volts by the CEA safety rules of 2023, regulation 20; the
+ * words for danger by IS 2551: 1982, figure 1 and appendix B, which has none for Telugu, Kannada, Gujarati, Konkani
+ * and the languages of the north-east.
  */
 export const IN_DRAWING_FACTS: DrawingMarketFacts = {
   standards: [
@@ -62,11 +95,31 @@ export const IN_DRAWING_FACTS: DrawingMarketFacts = {
     { about: 'boxes', names: ['IEC 60529: IP 65 outside, IP 54 inside'] },
     { about: 'safety_law', names: ['CEA safety rules, 2023'] },
     { about: 'grid_law', names: ['CEA rules for joining the grid, 2013, changed 2019'] },
+    { about: 'signs', names: ['IS 2551: 1982'] },
   ],
+  signs: {
+    ...PLAIN_SIGNS,
+    danger: [HINDI, 'DANGER'],
+    dangerIn: {
+      ...Object.fromEntries(HINDI_AREAS.map((area) => [area, HINDI])),
+      'IN-JK': 'خطرہ',
+      'IN-KL': 'അപായം',
+      'IN-LD': 'അപായം',
+      'IN-MH': 'धोका',
+      'IN-OD': 'ବିପଦ',
+      'IN-PB': 'ਖ਼ਤਰਾ',
+      'IN-PY': 'அபாயம்',
+      'IN-TN': 'அபாயம்',
+      'IN-TR': 'বিপদ',
+      'IN-WB': 'বিপদ',
+    },
+  },
 };
 
 const isAbout = (about: string): about is StandardAbout =>
   STANDARD_ABOUT.some((known) => known === about);
+
+const DANGER_WORD = z.string().min(1).max(40);
 
 /** `pack.formats.drawings` as a row stores it. A standard of a thing a later release adds is left out. */
 export const DRAWING_FACTS_SCHEMA = z.object({
@@ -82,4 +135,12 @@ export const DRAWING_FACTS_SCHEMA = z.object({
     .transform((rows): readonly MarketStandard[] =>
       rows.flatMap(({ about, names }) => (isAbout(about) ? [{ about, names }] : [])),
     ),
+  signs: z
+    .object({
+      skullPastV: z.number().positive(),
+      cableEachM: z.number().positive(),
+      danger: z.array(DANGER_WORD).min(1).max(4).readonly(),
+      dangerIn: z.record(z.string().min(1).max(12), DANGER_WORD).readonly(),
+    })
+    .default(PLAIN_SIGNS),
 }) satisfies z.ZodType<DrawingMarketFacts, z.ZodTypeDef, unknown>;

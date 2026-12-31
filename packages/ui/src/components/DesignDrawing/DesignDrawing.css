@@ -15,6 +15,10 @@
   --hg-drawing-guard: var(--success);
   --hg-drawing-warn: var(--danger-text);
   --hg-drawing-earth: var(--success);
+  --hg-drawing-sun: var(--scene-paper-sun);
+  --hg-drawing-act: var(--scene-paper-act);
+  --hg-drawing-safe: var(--scene-paper-safe);
+  --hg-drawing-shock: var(--scene-paper-shock);
   --hg-drawing-string_1: var(--scene-paper-string-1);
   --hg-drawing-string_2: var(--scene-paper-string-2);
   --hg-drawing-string_3: var(--scene-paper-string-3);

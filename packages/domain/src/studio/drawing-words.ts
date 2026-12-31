@@ -72,6 +72,8 @@ export interface DrawingWords {
   readonly legend: string;
   readonly notes: string;
   readonly unknown: string;
+  /** Where the datasheet of a thing does not say its power. */
+  readonly noPower: string;
   /** In a cell of the frame that has nothing to say. */
   readonly none: string;
   /** What the paper is for. */

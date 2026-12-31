@@ -7,7 +7,10 @@ import type { Stored } from './roof-parts';
  */
 
 /** The drawings of a set, in the order they are bound. G: general; E: electrical. */
-export const DRAWING_CODES = ['G-01', 'G-02', 'G-03', 'E-02', 'E-03', 'E-07'] as const;
+export const DRAWING_CODES = [
+  ...(['G-01', 'G-02', 'G-03'] as const),
+  ...(['E-01', 'E-02', 'E-03', 'E-07', 'E-08'] as const),
+] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 
 /** A3, lying. */
@@ -42,6 +45,14 @@ export const DRAWING_INKS = [
   'paper',
   /** An earth wire and its sign. */
   'earth',
+  /** Solar power on the customer's page, and a plate that tells of more than one supply. */
+  'sun',
+  /** Power from the grid there, and a plate that says what to do. */
+  'act',
+  /** The plate that tells a fire crew of the solar. */
+  'safe',
+  /** The triangle that warns of a shock. */
+  'shock',
   /** Strings that lie beside each other. */
   'string_1',
   'string_2',
@@ -93,6 +104,8 @@ export const DRAWING_PARTS = [
   'earth',
   /** A string from panel to panel. */
   'string',
+  /** A plate or a label that is made for the site. */
+  'plate',
 ] as const;
 export type DrawingPart = (typeof DRAWING_PARTS)[number];
 

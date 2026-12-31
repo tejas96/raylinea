@@ -109,7 +109,7 @@ export function supplyOf({ wired, site }: Pick<LineFactsAsk, 'wired' | 'site'>) 
 }
 
 /** What all that makes power gives together; `null`: a datasheet does not say its own. */
-function acKwOf({ read, wiring, facts }: WiredAsk): number | null {
+export function solarKwOf({ read, wiring, facts }: WiredAsk): number | null {
   const makers = acSourcesOf(wiring, facts.supply).filter(({ id }) => id !== 'ac');
   return makers.length === 0 || makers.some(({ acKw }) => acKw <= 0) ? null : read.acKw;
 }
@@ -119,7 +119,7 @@ function plantFacts(ask: LineFactsAsk, words: DrawingWords): Block {
   const { read, wiring, facts } = wired;
   const { names, ...say } = words.electric.facts;
   const { kwp, kw, count, none } = words;
-  const acKw = acKwOf(wired);
+  const acKw = solarKwOf(wired);
   const grid = wiring.grid !== 'none';
   const load = site.sanctionedLoadKw;
   const limitV = facts.dcLimitV.building;

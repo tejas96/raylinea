@@ -40,6 +40,7 @@ export function standardsOf(
     boxes: strings.length > 0,
     safety_law: true,
     grid_law: wired !== null && wired.wiring.grid !== 'none',
+    signs: wired !== null,
   };
   return market.filter(({ about }) => has[about]);
 }

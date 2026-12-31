@@ -32,9 +32,11 @@ const TITLE = {
   'G-01': /*i18n*/ { id: 'Cover and drawing list' },
   'G-02': /*i18n*/ { id: 'Site plan' },
   'G-03': /*i18n*/ { id: 'Array layout' },
+  'E-01': /*i18n*/ { id: 'Client SLD' },
   'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
   'E-03': /*i18n*/ { id: 'String drawing' },
   'E-07': /*i18n*/ { id: 'Cable schedule' },
+  'E-08': /*i18n*/ { id: 'Warning labels' },
 } as const;
 
 const SHEET = {
@@ -46,6 +48,7 @@ const SHEET = {
   legend: /*i18n*/ { id: 'Legend' },
   notes: /*i18n*/ { id: 'Notes' },
   unknown: /*i18n*/ { id: 'Not known' },
+  noPower: /*i18n*/ { id: 'Power not known' },
   metres: /*i18n*/ { id: 'All lengths are in metres.' },
   feet: /*i18n*/ { id: 'All lengths are in feet and inches.' },
   offNorth: /*i18n*/ { id: 'The top of the sheet is {degrees} away from north.' },
@@ -152,6 +155,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     title: (code) => t(TITLE[code]),
     ...{ warns: t(SHEET.warns), madeWith: t(SHEET.madeWith), north: t(SHEET.north) },
     ...{ legend: t(SHEET.legend), notes: t(SHEET.notes), unknown: t(SHEET.unknown) },
+    noPower: t(SHEET.noPower),
     ...{ none: NOT_SAID, status: t(SHEET.forApproval) },
     sheetOf: (nth, count) => t(SHEET.of, { nth, count }),
     ratio: (scale) => `1:${scale}`,

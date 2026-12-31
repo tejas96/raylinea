@@ -10,9 +10,10 @@ import {
   smallSized,
 } from './bom-lines';
 import { type StringCable, wayLengthM } from './cables';
-import type { BoxId, StringId } from './wiring-ids';
+import type { BoxId } from './wiring-ids';
 import type { WiredAsk, WiringParts } from './wiring-parts';
 import { SPARE_TIMES } from './wiring-protect-grid';
+import { connectorPairs, stringsOnCombiners } from './wiring-signs';
 import { plusIsFirst } from './wiring-string-reads';
 
 /**
@@ -24,8 +25,6 @@ import { plusIsFirst } from './wiring-string-reads';
 const ENDS_A_STRING = 4;
 const ENDS_ON_COMBINER = 2;
 export const ENDS_A_CABLE = 2;
-/** Connectors: at both ends of a string, and one for each cable between two rows. */
-const PAIRS_A_STRING = 2;
 
 /** The red and the black cable of one string: its two ways, half of what lies between its rows, and its room. */
 function redAndBlack(
@@ -89,9 +88,7 @@ function stringsBought({ read, cables, worked }: WiredAsk, parts: WiringParts): 
   const inside = entersHouse(parts);
   const redFirst = new Set(read.strings.filter(plusIsFirst).map(({ nth }) => nth));
   const byId = new Map(cables.strings.map((cable) => [cable.string, cable]));
-  const onCombiner = new Set(
-    cables.combinerStands.flatMap(({ strings }) => strings.map((id): StringId => id)),
-  );
+  const onCombiner = stringsOnCombiners(cables);
   const boxed = new Set(
     parts.boxes.flatMap(({ dcdb, load }) => (dcdb === null ? [] : load.strings)),
   );
@@ -101,11 +98,10 @@ function stringsBought({ read, cables, worked }: WiredAsk, parts: WiringParts): 
     const combined = onCombiner.has(string);
     const through = (boxed.has(nth) ? 1 : 0) + (inside.has(cable.box) ? 1 : 0);
     const ends = combined ? ENDS_ON_COMBINER : through * ENDS_A_STRING;
-    const pairs = (combined ? 1 : PAIRS_A_STRING) + cable.jumps.length;
     const spec = { kind: 'cable', metal: pick.metal, xlpe: false } as const;
     return [
       ...pairOf(['dc_red', 'dc_black'], pick.mm2, spec, redAndBlack(cable, redFirst.has(nth))),
-      { ...smallPart('dc', 'mc4', pairs), unit: 'pairs' },
+      { ...smallPart('dc', 'mc4', connectorPairs(cable, combined)), unit: 'pairs' },
       smallPart('dc', 'dc_gland', ends),
       smallSized('dc', 'dc_lug', pick.mm2, ends),
     ];

@@ -81,6 +81,7 @@ const ABOUT = {
   boxes: /*i18n*/ { id: 'Boxes' },
   safety_law: /*i18n*/ { id: 'Safety law' },
   grid_law: /*i18n*/ { id: 'Joining the grid' },
+  signs: /*i18n*/ { id: 'Danger plates' },
 } as const;
 
 const each = <Name extends string>(

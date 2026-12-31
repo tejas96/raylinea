@@ -173,6 +173,12 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     role: "a string's number on its colour",
     floor: 4.5,
   })),
+  ...(['scene-paper-sun', 'scene-paper-act', 'scene-paper-safe'] as const).map((bg) => ({
+    fg: 'scene-mark' as const,
+    bg,
+    role: "a plate's words on its head, on a drawing",
+    floor: 4.5,
+  })),
   ...PAPER_STRING_COLOURS.map((fg) => ({
     fg,
     bg: 'scene-mark' as const,
