@@ -3,7 +3,7 @@ import {
   type DesignSignKind,
   type FormatPack,
   PAPER_LANGUAGE,
-  papersOfSign,
+  papersSigned,
 } from '@raylinea/domain';
 import { NOT_PICTURED } from '@raylinea/domain/studio-kernel';
 import { createTranslator } from '@raylinea/i18n';
@@ -25,12 +25,17 @@ export class StudioSignPapersService {
   ) {}
 
   /**
-   * `changed`: the design was saved or sent back since the person looked (`seen`: the newest line on their screen);
+   * `changed`: the design was saved or sent back since the person looked (`seen`: the newest line on their screen;
+   * `shown`: the papers that stood there);
    * `nothing`: it has no paper of this kind. A design that fails to be drawn is not signed.
    */
   async drawnFor(
     tenantId: string,
-    sign: { readonly kind: DesignSignKind; readonly seen: string | null },
+    sign: {
+      readonly kind: DesignSignKind;
+      readonly seen: string | null;
+      readonly shown: readonly string[] | undefined;
+    },
     {
       design,
       formats,
@@ -38,7 +43,7 @@ export class StudioSignPapersService {
     }: { readonly design: DesignFacts; readonly formats: FormatPack; readonly ask: VersionAsk },
     act: Act,
   ): Promise<SignPapers | 'changed' | 'nothing'> {
-    const { kind } = sign;
+    const { kind, shown } = sign;
     const of = await this.rows.versionToSign(tenantId, ask, sign, act);
     if (of === null) return 'changed';
     const { t } = await createTranslator(PAPER_LANGUAGE);
@@ -47,7 +52,12 @@ export class StudioSignPapersService {
       ...{ document: of.document, design, weather, formats, roofs },
       // Only the cover and the customer's page say these, and one sign alone covers neither.
       ...{ yearKwh: 'unread' as const, installer: null },
-      set: { only: papersOfSign(kind), signed: [], pictured: NOT_PICTURED, connection: null },
+      set: {
+        only: papersSigned(kind, shown),
+        signed: [],
+        pictured: NOT_PICTURED,
+        connection: null,
+      },
     };
     try {
       const pages = drawingsMadeOf(t, drawn);

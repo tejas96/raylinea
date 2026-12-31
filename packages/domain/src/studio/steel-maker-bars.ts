@@ -1,38 +1,27 @@
 import type { PartId, SteelSize } from './steel';
+import { placeOn, type SteelNote, type SteelPieces, sizeB, sizeH, times3 } from './steel-maker';
 import {
-  NO_KEY,
-  placeOn,
-  type SteelNote,
-  type SteelPieces,
-  sizeB,
-  sizeH,
-  times3,
-  type V3,
-} from './steel-maker';
-import {
-  type ClampHold,
-  clampOn,
-  cleatOf,
-  engineerDraws,
-  joinAt,
-  topBolt,
-} from './steel-maker-fasten';
-import { boltFor, sizeFor } from './steel-maker-hand';
+  clampsOn,
+  columnsIn,
+  gapsAlong,
+  HOLE_IN_M,
+  jointClamp,
+  panelBolts,
+} from './steel-maker-clamps';
+import { clampOn, cleatOf, engineerDraws, joinAt, topBolt } from './steel-maker-fasten';
+import { boltFor } from './steel-maker-hand';
 import { bandDeepOf, pitchOf, type SteelBand, sideWideOf, tierLowOf } from './steel-maker-input';
-import { barCuts, joinSpots, joinsKept } from './steel-maker-joins';
-import type { RunLine } from './steel-maker-leg-place';
-import { BAR_PAST_M, type ClampLine, type FrameRun, placeOf } from './steel-maker-run';
+import { barCuts, joinSpots, joinsKept, withKnees } from './steel-maker-joins';
+import { barOver, type RunLine } from './steel-maker-leg-place';
+import type { RunBar } from './steel-maker-purlins';
+import { BAR_PAST_M, type FrameRun, placeOf } from './steel-maker-run';
 import type { SteelBarKind } from './steel-parts';
 
 /**
  * The long bars of a run: purlins along the row, or a sideways row's long bars and its
- * short rails up the tilt, each cut and joined as `steel-maker-joins.ts` says, clear of a cleat or a
- * rail; the clamps or the panel bolts on them.
+ * short rails up the tilt, each cut and joined as `steel-maker-joins.ts` says, clear of a cleat, a rail
+ * or a clamp.
  */
-
-// The rails of the sloped roofs read the joins from here too, and the other makers the clamps' bolt.
-export { type ClampHold, clampOn, joinAt } from './steel-maker-fasten';
-export { barCuts, joinSpots, joinsKept } from './steel-maker-joins';
 
 /** One bar run, its pieces and the joints between them. */
 function barRun(
@@ -69,74 +58,41 @@ function joinsOf(run: FrameRun, id: PartId | null): number[] {
     .map((j) => (wide === null ? j.at : wide - j.at));
 }
 
-/** A band's columns that stand in the run. */
-function columnsIn(run: FrameRun, band: SteelBand): [number, number] {
-  const p0 = Math.max(0, Math.round((run.x0 - band.x) / pitchOf(band)));
-  const p1 = Math.min(
-    band.across - 1,
-    Math.round((run.x1 + band.gapM - band.x) / pitchOf(band)) - 1,
-  );
-  return [p0, p1];
-}
-
 /**
- * A clamp where two places meet, either of which may be empty: a mid clamp between two panels, an end
- * clamp at the edge of one alone, keyed by the height of the frame it holds. `at` gives the clamp's
- * place from its offset to the joint's far side; `clamp` its bolt and the panel's frame height.
+ * Where each purlin may join: clear of its rafters, of the panels' gaps, and of the knees that end on the
+ * purlins over the legs of a walk-under frame.
  */
-export function jointClamp(
+function purlinSpots(run: FrameRun, xs: readonly number[]) {
+  const gaps = gapsAlong(run);
+  const free = joinSpots(xs, xs, gaps);
+  if (!run.tall) return () => free;
+  const kneed = joinSpots(xs, withKnees(xs, run.ask.frame.rules.kneeM), gaps);
+  return (bar: RunBar) => (bar === run.bars[0] || bar === run.bars.at(-1) ? kneed : free);
+}
+
+/** A purlin's cleats, one on each rafter it crosses. */
+function purlinCleats(
   pieces: SteelPieces,
-  places: { readonly l: boolean; readonly r: boolean; readonly gap: number },
-  at: (offset: number) => V3,
-  up: V3,
-  along: V3,
-  clamp: ClampHold,
+  run: FrameRun,
+  bar: RunBar,
+  lines: readonly (RunLine & { readonly number: number })[],
+  notes: SteelNote[],
 ) {
-  const { l, r, gap } = places;
-  if (!l && !r) return;
-  const offset = l && r ? -gap / 2 : l ? -gap : 0;
-  const side = l && r ? 0 : l ? 1 : -1;
-  const { bolt, frameMm } = clamp;
-  if (l && r) pieces.spot('mid', at(offset), up, along, { side, bolt });
-  else pieces.spot('end', at(offset), up, along, { side, bolt, key: frameMm ?? NO_KEY });
-}
-
-/** The clamps of one line on the purlins, at each joint of its tier along the run. */
-function clampsOn(pieces: SteelPieces, run: FrameRun, { s, band, tier }: ClampLine) {
-  const [p0, p1] = columnsIn(run, band);
-  const filled = (p: number) => p >= p0 && p <= p1 && band.filled.has(tier * band.across + p);
-  const frame = { frame: band, pastMm: run.clampPastMm };
-  const bolt = clampOn(pieces, run.ask, frame, { size: run.sizes.purlin, joints: run.joints });
-  for (let j = p0; j <= p1 + 1; j++) {
-    const at = (offset: number) => placeOn(run.table, band.x + j * pitchOf(band) + offset, s, 0);
-    const places = { l: filled(j - 1), r: filled(j), gap: band.gapM };
-    jointClamp(pieces, places, at, run.table.n, run.table.a, bolt);
-  }
-}
-
-/** A panel's own mounting holes stand 17.5 mm in from each long side, in its frame. */
-const HOLE_IN_M = 0.0175;
-
-/** Held by bolts: four through each panel's own holes, where its purlins cross its long sides. */
-function panelBolts(pieces: SteelPieces, run: FrameRun) {
-  const on = { size: run.sizes.purlin, joints: run.joints };
-  const bolt = pieces.boltKey(topBolt(boltFor(run.ask.frame, run.ask.hand, 'panel_bolt'), on, 1));
-  for (const band of run.bands) {
-    const [p0, p1] = columnsIn(run, band);
-    for (let tier = 0; tier < band.tiers; tier++) {
-      const low = tierLowOf(band, tier);
-      const ss = run.bars.map((bar) => bar.s).filter((s) => s > low && s < low + band.size.upM);
-      for (let p = p0; p <= p1; p++) {
-        if (!band.filled.has(tier * band.across + p)) continue;
-        const left = band.x + p * pitchOf(band);
-        const xs = [left + HOLE_IN_M, left + band.size.alongM - HOLE_IN_M];
-        for (const [x, s] of xs.flatMap((x) => ss.map((one) => [x, one] as const))) {
-          pieces.spot('panel_bolt', placeOn(run.table, x, s, 0), run.table.n, run.table.u, {
-            bolt,
-          });
-        }
-      }
-    }
+  const { purlin } = run.sizes;
+  const { frame, hand } = run.ask;
+  for (const line of lines) {
+    if (line.x < bar.x0 - BAR_PAST_M || line.x > bar.x1 + BAR_PAST_M) continue;
+    const at = placeOn(run.table, line.x, bar.s - sizeB(purlin) / 2, -sizeH(purlin));
+    const under = barOver(run, line.id);
+    const given = boltFor(frame, hand, 'rafter_purlin', placeOf(line.id));
+    const cleat = cleatOf(pieces, run, given, { under, held: purlin, slot: true });
+    if (cleat === null) engineerDraws(notes, 'cleat');
+    else
+      pieces.spot('cleat', at, run.table.n, times3(run.table.u, -1), {
+        line: line.number,
+        key: cleat.key,
+        bolt: cleat.bolt,
+      });
   }
 }
 
@@ -149,9 +105,9 @@ function purlins(
   notes: SteelNote[],
 ) {
   const { purlin } = run.sizes;
-  const { frame, hand } = run.ask;
   const xs = lines.map((line) => line.x);
-  const spots = joinSpots(xs, xs);
+  const numbered = lines.map((line, i) => ({ ...line, number: numbers[i] ?? i }));
+  const spotsOf = purlinSpots(run, xs);
   const used: number[] = [];
   /** Each purlin's joins by hand that none of its bars takes. */
   const off = new Map<PartId, readonly number[]>();
@@ -164,29 +120,16 @@ function purlins(
         bar.id,
         (off.get(bar.id) ?? forced).filter((x) => !kept.includes(x)),
       );
-    const cuts = barCuts(from, to, spots, run.barM, used, kept, run.least);
+    const cuts = barCuts(from, to, spotsOf(bar), run.barM, used, kept, run.least);
     const purlinBar = { s: bar.s, h: -sizeH(purlin) / 2, kind: 'purlin', size: purlin } as const;
     barRun(pieces, run, purlinBar, cuts, notes);
-    lines.forEach((line, i) => {
-      if (line.x < from || line.x > to) return;
-      const at = placeOn(run.table, line.x, bar.s - sizeB(purlin) / 2, -sizeH(purlin));
-      const under = sizeFor(frame, hand, 'rafter', placeOf(line.id)) ?? run.sizes.rafter;
-      const given = boltFor(frame, hand, 'rafter_purlin', placeOf(line.id));
-      const cleat = cleatOf(pieces, run, given, { under, held: purlin, slot: true });
-      if (cleat === null) engineerDraws(notes, 'cleat');
-      else
-        pieces.spot('cleat', at, run.table.n, times3(run.table.u, -1), {
-          line: numbers[i] ?? i,
-          key: cleat.key,
-          bolt: cleat.bolt,
-        });
-    });
+    purlinCleats(pieces, run, bar, numbered, notes);
   }
   // A join one side cannot take, the other cannot either: said once, as side 0 measures it.
   if (run.side === 0)
     for (const [purlin, joins] of off)
       for (const at of joins) notes.push({ kind: 'join_off', purlin, at });
-  if (frame.hold === 'bolts') panelBolts(pieces, run);
+  if (run.ask.frame.hold === 'bolts') panelBolts(pieces, run);
   else for (const line of run.clamps) clampsOn(pieces, run, line);
 }
 
@@ -262,10 +205,9 @@ function sideways(
     { length: p1 - p0 + 1 },
     (_, k) => band.x + (p0 + k) * pitchOf(band),
   ).flatMap((left) => pair.map((q) => left + q));
-  const spots = joinSpots(
-    lines.map((line) => line.x),
-    rails,
-  );
+  const xs = lines.map((line) => line.x);
+  const kneed = run.tall ? withKnees(xs, frame.rules.kneeM) : [];
+  const spots = joinSpots(xs, [...rails, ...kneed]);
   const used: number[] = [];
   for (const bar of run.bars) {
     const ends = [bar.x0 - BAR_PAST_M, bar.x1 + BAR_PAST_M] as const;

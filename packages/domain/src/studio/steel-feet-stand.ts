@@ -9,7 +9,7 @@ import {
 } from './steel-maker';
 import { handBeams } from './steel-maker-hand';
 import type { SteelRowAsk } from './steel-maker-input';
-import type { SteelBarKind } from './steel-parts';
+import { STEEL_LEG_KINDS } from './steel-parts';
 
 /**
  * What a table stands on, as the weight on its feet reads it: its lines of supports —
@@ -122,9 +122,6 @@ function roofStand(made: SteelMade, row: SteelRowMade, place: Place): Stand | nu
   return { place: read, lines: lines.sort((p, q) => p.x - q.x), feet };
 }
 
-/** The bars a table stands on. */
-const LEGS: readonly SteelBarKind[] = ['leg', 'post'];
-
 /** A leg on its line: its bar, its end, its side of a tent. */
 interface LegOn {
   readonly bar: number;
@@ -147,7 +144,7 @@ function legsOf(made: SteelMade, row: SteelRowMade, place: Place) {
   const legs = new Map<number, LegOn[]>();
   for (let i = row.bars[0]; i < row.bars[1]; i++) {
     const kind = barKindOf(made.bars.kind[i] as number);
-    if (kind === null || !LEGS.includes(kind)) continue;
+    if (kind === null || !STEEL_LEG_KINDS.includes(kind)) continue;
     const { x, t } = placeOf(made.bars.from, i, place);
     const line = made.bars.line[i] as number;
     const side = tentSideOf(made.bars.tentSide[i]);

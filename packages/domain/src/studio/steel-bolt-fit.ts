@@ -34,6 +34,12 @@ export const isClosed = (size: Pick<SteelSection, 'shape'>): boolean => CLOSED.i
 export const holeMmOf = (bolt: { readonly d: number }): number =>
   bolt.d + (bolt.d <= 14 ? 1 : bolt.d <= 24 ? 2 : 3);
 
+/** The bolt that a round hole is made for; `null`: none has a hole so wide. */
+export function boltThrough(holeMm: number): number | null {
+  for (let d = holeMm; d > 0; d--) if (holeMmOf({ d }) === holeMm) return d;
+  return null;
+}
+
 /** One thing a bolt goes through: its thickness along the bolt, and a closed tube's inside (`null`: solid). */
 export interface BoltPly {
   readonly mm: number;

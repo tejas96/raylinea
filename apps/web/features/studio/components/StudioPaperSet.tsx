@@ -15,6 +15,7 @@ const READER_GLYPH: Readonly<Record<DrawingReader, ShellGlyphName>> = {
   customer: 'house',
   discom: 'utility-pole',
   crew: 'hammer',
+  workshop: 'wrench',
   engineer: 'briefcase',
   all: 'layers',
 };
@@ -44,6 +45,7 @@ function Rates({ result: { paperSet }, print: { reader }, words, seen: { ask } }
   const { choice, moves, rates } = paperSet;
   const { title, papers } = words.bom;
   if (ask?.bom !== true) return null;
+  const shows = words.paperSet.bomShows(reader);
   return (
     <div className="hg-paper-set-rates">
       {rates === null ? null : (
@@ -57,7 +59,7 @@ function Rates({ result: { paperSet }, print: { reader }, words, seen: { ask } }
           onChange={(picked) => moves.rates(picked === 'rates')}
         />
       )}
-      {reader === 'crew' ? <p>{papers.shows('crew')}</p> : null}
+      {shows === null ? null : <p>{shows}</p>}
       {choice.withRates && rates !== null && rates.unsaved > 0 ? (
         <p data-tone="warning">{papers.unsavedRate(rates.unsaved)}</p>
       ) : null}

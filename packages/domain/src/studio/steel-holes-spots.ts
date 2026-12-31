@@ -2,15 +2,18 @@ import { MM_PER_M } from '../format/measurement';
 import type { SteelJointFacts } from '../format/steel-joint-facts';
 import type { SteelBolt, SteelFrame, SteelJoint, SteelSize } from './steel';
 import { holeMmOf } from './steel-bolt-fit';
-import { along, type Piece, type Put, throughOf } from './steel-holes-on';
+import { along, type Piece, type Put, sideOut, throughOf } from './steel-holes-on';
 import {
   boltAt,
   dot3,
+  legEndCode,
+  length3,
   plus3,
   pointOf,
   type SteelMade,
   type SteelSpotKind,
   sizeAt,
+  sizeB,
   sizeH,
   spotBoltKey,
   spotKindOf,
@@ -30,16 +33,21 @@ import type { SteelBarKind } from './steel-parts';
  * panel's own hole.
  */
 
+/** A tent's top leg. */
+const TOP = legEndCode('top');
 /** An end clamp's bolt stands this far outside the panel's frame. */
 const END_CLAMP_OUT_M = 0.012;
 /** A joint plate's inner bolts, each side of the joint; its outer ones stand by the plate's ends. */
 const SPLICE_IN_M = 0.04;
+/** A piece this near a joint ends there. */
+const AT_END_M = 0.005;
+/** A part touches the piece it is made for to the millimetre: a purlin a hand put beside it is this far off at least. */
+const TOUCH_M = 0.002;
 /** A drain hole stands this far beside its leg's cleat, 10 mm wide. */
 const DRAIN_BESIDE_M = 0.05;
 const DRAIN_MM = 10;
 /** How near a part stands to a piece's line to touch it, by kind. */
-export const REACH_M: Partial<Record<SteelSpotKind | 'brace', number>> = {
-  brace: 0.06,
+const REACH_M: Partial<Record<SteelSpotKind, number>> = {
   bolt: 0.075,
   cleat: 0.085,
   splice: 0.06,
@@ -87,10 +95,24 @@ function boltHoles(piece: Piece, spot: Spot, put: Put) {
     put(on, { mm: boltMm(spot, 'leg_rafter'), side: 'web', ...slot, ...throughOf(piece) });
 }
 
+const isAt = (m: number, atM: number): boolean => Math.abs(m - atM) <= TOUCH_M;
+
+/** Whether a cleat's foot lies on a piece's own face, not on the face of one that lies over or under it. */
+const standsOn = ({ size }: Piece, { up }: Spot, off: V3): boolean =>
+  size === undefined || isAt(dot3(off, unit3(up)), sizeH(size) / 2);
+
+/** Whether a cleat holds this purlin, by its back or, a knee's, by its middle: another may stand close beside it. */
+function holdsIt({ kind, size }: Piece, { way }: Spot, off: V3): boolean {
+  if (kind !== 'purlin' || size === undefined) return true;
+  const beside = dot3(off, unit3(way));
+  return isAt(beside, sizeB(size) / 2) || isAt(beside, 0);
+}
+
 /**
  * A cleat: through the bar it stands on at the gauge of the cleat's lying leg, and through the bar it
  * holds on that bar's middle line (`cleatAngleOf`) — slotted along a purlin, so it slides to the
- * panel; a drain hole beside it in a C purlin's lip.
+ * panel; a drain hole beside it in the lower side of an open purlin. It stands on the bar's side that
+ * its own `up` points out of: a purlin's on the top of the rafter, a knee's under it.
  */
 function cleatHoles(piece: Piece, spot: Spot, put: Put) {
   if (piece.kind === 'leg') return;
@@ -101,18 +123,22 @@ function cleatHoles(piece: Piece, spot: Spot, put: Put) {
     ? plus3(spot.at, times3(spot.way, gauge))
     : plus3(spot.at, times3(unit3(spot.up), middle));
   const on = along(piece, at, spot.reach);
-  if (on === null) return;
+  if (on === null || !(under ? standsOn(piece, spot, on.off) : holdsIt(piece, spot, on.off)))
+    return;
   const slot = piece.kind === 'purlin' && !under ? { slot: spot.frame.slots.cleatMm } : {};
   const mm = boltMm(spot, 'rafter_purlin');
-  put(on, { mm, side: under ? 'flange' : 'web', ...slot, ...throughOf(piece) });
-  if (piece.kind === 'purlin' && throughOf(piece).through === undefined)
-    put(on.s + DRAIN_BESIDE_M, { mm: DRAIN_MM, side: 'flange', drain: true });
+  const side = under ? sideOut(piece, spot.up) : 'web';
+  const holds = put(on, { mm, side, ...slot, ...throughOf(piece) });
+  if (holds && piece.kind === 'purlin' && throughOf(piece).through === undefined)
+    put(on.s + DRAIN_BESIDE_M, { mm: DRAIN_MM, side: 'under', drain: true });
 }
 
-/** A joint plate or an inner sleeve: four bolts through the bars it joins, the outer ones the cut edge's distance in from its ends. */
+/** A joint plate or an inner sleeve: four bolts through the two bars that end at it, the outer ones the cut edge's distance in from its ends. */
 function spliceHoles(piece: Piece, spot: Spot, put: Put) {
   const on = CARRIERS.includes(piece.kind) ? along(piece, spot.at, spot.reach) : null;
-  if (on === null) return;
+  // Its middle is the joint: the end of another bar close beside it is off this line.
+  if (on === null || length3(on.off) > AT_END_M) return;
+  if (Math.min(on.s, piece.long - on.s) > AT_END_M) return;
   const mm = boltMm(spot, 'bar_join');
   const out = JOIN_PLATE_M / 2 - (spot.joints.edgeHoles.cut * mm) / MM_PER_M;
   for (const d of [-out, -SPLICE_IN_M, SPLICE_IN_M, out])
@@ -155,6 +181,9 @@ export function spotHoles(
   const holes = kind === null ? undefined : SPOT_HOLES[kind];
   const reach = kind === null ? undefined : REACH_M[kind];
   if (holes === undefined || reach === undefined) return;
+  // A tent's second side has no part of the first's but the bolts of the plate at the ridge, which holds both rafters.
+  const atRidge = kind === 'bolt' && made.spots.end[i] === TOP;
+  if (made.spots.tentSide[i] !== piece.tentSide && !atRidge) return;
   const spot = {
     at: pointOf(made.spots.at, i),
     up: pointOf(made.spots.up, i),

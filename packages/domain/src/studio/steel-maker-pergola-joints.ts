@@ -8,13 +8,12 @@ import {
   type SteelNote,
   type SteelPieces,
   type SteelTable,
-  sizeB,
   sizeH,
   times3,
   unit3,
   type V3,
 } from './steel-maker';
-import { BRACE_PAST_M } from './steel-maker-braces';
+import { BRACE_PAST_M, reachOf } from './steel-maker-brace-places';
 import { cleatOf, engineerDraws } from './steel-maker-fasten';
 import { boltFor, braceStands, sizeFor } from './steel-maker-hand';
 import type { SteelMakerSite, SteelRowAsk } from './steel-maker-input';
@@ -88,7 +87,7 @@ function knee(
   if (size === null) return;
   const along = frame.rules.kneeM;
   const to = placeOn(table, post.x + way * along, on.s, -sizeH(on.purlin));
-  const below = BRACE_PAST_M + Math.max(sizeH(size), sizeB(size)) / 2;
+  const below = reachOf(size);
   const room = to[2] - post.floor - on.free - below;
   const drop = Math.max(Math.min(along, room), Math.min(along, KNEE_LEAST_M));
   const from = raised3(post.top, Math.min(0, to[2] - drop - post.top[2]));

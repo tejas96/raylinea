@@ -10,8 +10,15 @@ import {
 
 /** Who a set of papers is for, which papers each of them gets, and what a set waits for. */
 
-/** `discom`: the power company, and its inspector; `all`: every paper, for the office. */
-export const DRAWING_READERS = ['customer', 'discom', 'crew', 'engineer', 'all'] as const;
+/** `discom`: the power company, and its inspector; `workshop`: who cuts and drills the steel; `all`: every paper, for the office. */
+export const DRAWING_READERS = [
+  'customer',
+  'discom',
+  'crew',
+  'workshop',
+  'engineer',
+  'all',
+] as const;
 export type DrawingReader = (typeof DRAWING_READERS)[number];
 
 /** The papers of a set beside its drawings, in the order that they stand behind them. */
@@ -28,35 +35,47 @@ interface ReaderSet {
   readonly waits: boolean;
   /** Whose BOM it has. */
   readonly bom: PaperReader;
+  /** What things cost to buy may stand in it. */
+  readonly rates: boolean;
 }
 
 /** What each reader gets. A person can leave a paper out, or put another one in. */
 const SETS: Readonly<Record<DrawingReader, ReaderSet>> = {
   customer: {
     drawings: ['G-01', 'G-03', VIEWS_SHEET, 'E-01'],
-    ...{ beside: ['energy'], waits: true, bom: 'outside' },
+    ...{ beside: ['energy'], waits: true, bom: 'outside', rates: false },
   },
   discom: {
     drawings: ['G-01', 'G-02', 'G-03', 'G-04', 'E-02', 'E-04', 'E-05', 'E-06'],
-    ...{ beside: ['bom'], waits: false, bom: 'outside' },
+    ...{ beside: ['bom'], waits: false, bom: 'outside', rates: false },
   },
   crew: {
     drawings: [
       ...(['G-01', 'G-03', 'G-04', VIEWS_SHEET, 'G-06', 'E-03', 'E-04', 'E-05'] as const),
       ...(['E-06', 'E-07', 'E-08', 'S-01'] as const),
     ],
-    ...{ beside: ['bom'], waits: false, bom: 'crew' },
+    ...{ beside: ['bom'], waits: false, bom: 'crew', rates: true },
   },
-  engineer: { drawings: DRAWING_CODES, beside: ['basis', 'roof'], waits: false, bom: 'office' },
-  all: { drawings: DRAWING_CODES, beside: PAPERS_BESIDE, waits: false, bom: 'office' },
+  workshop: {
+    drawings: ['S-01', 'S-04', 'S-05'],
+    ...{ beside: [], waits: false, bom: 'crew', rates: false },
+  },
+  engineer: {
+    drawings: DRAWING_CODES,
+    ...{ beside: ['basis', 'roof'], waits: false, bom: 'office', rates: true },
+  },
+  all: {
+    drawings: DRAWING_CODES,
+    ...{ beside: PAPERS_BESIDE, waits: false, bom: 'office', rates: true },
+  },
 };
 
 export const drawingsFor = (reader: DrawingReader): readonly DrawingCode[] => SETS[reader].drawings;
 export const besideFor = (reader: DrawingReader): readonly PaperBeside[] => SETS[reader].beside;
 export const bomReaderFor = (reader: DrawingReader): PaperReader => SETS[reader].bom;
 
-/** Whether what things cost to buy may stand in this reader's set: never for a customer or a power company. */
-export const mayHaveRates = (reader: DrawingReader): boolean => bomReaderFor(reader) !== 'outside';
+/** Whether what things cost to buy may stand in this reader's set: never for a customer, a power company or a workshop. */
+export const mayHaveRates = (reader: DrawingReader): boolean => SETS[reader].rates;
 
 /** Whether these drawings have the 3D views. */
 export const hasViewsSheet = (drawings: readonly DrawingCode[]): boolean =>

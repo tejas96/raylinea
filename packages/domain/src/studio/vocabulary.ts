@@ -38,7 +38,7 @@ export type DesignSignKind = (typeof DESIGN_SIGN_KINDS)[number];
 export const DRAWING_CODES = [
   ...(['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06'] as const),
   ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
-  ...(['S-01', 'S-06'] as const),
+  ...(['S-01', 'S-04', 'S-05', 'S-06'] as const),
 ] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 

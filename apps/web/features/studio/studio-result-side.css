@@ -45,9 +45,18 @@
 
 /* The window's own parts, in place of its title. */
 .hg-result-tabs {
+  container: hg-result-tabs / inline-size;
   flex: 1;
   min-inline-size: 0;
   max-inline-size: calc(var(--sp-24) * 4);
+}
+
+/* Four names beside × on a narrow phone. */
+@container hg-result-tabs (width < 34ch) {
+  .hg-studio .hg-segmented-control-segment {
+    padding-inline: 0;
+    font-size: var(--fs-caption);
+  }
 }
 
 /* Only what stands between the head and the foot scrolls. */

@@ -1,8 +1,8 @@
 import type { RoofMaterial } from './roof-material';
 import { panelsInZones } from './roof-zones';
 import { dot3, placeOn, type SteelNote, type SteelPieces, UP } from './steel-maker';
-import { clampOn } from './steel-maker-bars';
 import { cableSteel } from './steel-maker-cable';
+import { clampOn } from './steel-maker-fasten';
 import { NOTHING, type TableMade } from './steel-maker-frame';
 import { boltFor, pieceLeastOf } from './steel-maker-hand';
 import {

@@ -17,8 +17,8 @@ import {
   UP,
   type V3,
 } from './steel-maker';
-import { clampOn, jointClamp } from './steel-maker-bars';
-import type { ClampHold } from './steel-maker-fasten';
+import { jointClamp } from './steel-maker-clamps';
+import { type ClampHold, clampOn } from './steel-maker-fasten';
 import { floorAt } from './steel-maker-floor';
 import { NOTHING, type TableMade } from './steel-maker-frame';
 import { boltFor, footClearOf, sizeFor } from './steel-maker-hand';

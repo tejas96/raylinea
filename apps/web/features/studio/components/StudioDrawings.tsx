@@ -64,7 +64,7 @@ function Group({
 /** What there is to say over the sheets: what the steps have still to do, what could not be read, and the wait. */
 function Notes({
   result,
-  shown: { notes, unread, canRetry, views },
+  shown: { tab, notes, unread, canRetry, views },
   words,
   units,
   failed,
@@ -91,7 +91,7 @@ function Notes({
         />
       )}
       {failed ? <ResultUnreadNote said={drawings.failed} again={null} onAgain={readAgain} /> : null}
-      {views.again === null ? null : (
+      {views.again === null || tab !== 'drawings' ? null : (
         <ResultUnreadNote said={drawings.noViews} again={words.tryAgain} onAgain={views.again} />
       )}
       <p className="hg-drawing-wait" role="status">
@@ -126,7 +126,7 @@ function pageOf({ print }: DrawingsShown, set: ResultScreen['paperSet']): string
   return awaitedOf(print, set) === null ? 'print' : 'waits';
 }
 
-/** The drawings of the design as it stands now: beside the house on a laptop, a sheet on a phone. */
+/** The drawings of the design as it stands now, of the plant or of its steel for the workshop: beside the house on a laptop, a sheet on a phone. */
 export function StudioDrawings({ result, shown, words, units, footRef }: Facts) {
   const { drawings } = words;
   const { moves } = result.drawings;
@@ -134,16 +134,22 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
   const drawn = useDrawnSheets(shown);
   const { sheets, failed } = drawn;
   const pictures = useShotAddresses(shown.views.shots);
-  const nth = Math.min(shown.sheet ?? 0, (sheets?.length ?? 0) - 1);
-  const open = shown.sheet === null ? undefined : sheets?.[nth];
   const groups = sheets === null ? [] : sheetGroupsOf(sheets, shown);
+  // A sheet turns to the next one of its own tab; a set that has become shorter shows its last.
+  const own = groups.flatMap((group) => group.sheets);
+  const at = Math.max(
+    0,
+    own.findLastIndex(({ nth }) => nth <= (shown.sheet ?? 0)),
+  );
+  const open = shown.sheet === null ? undefined : own[at]?.sheet;
   const wait = drawnWaitOf(shown.coming, drawn, drawings);
   // A paper is of what stands here: none is asked for while that may still change.
   const off = failed ? drawings.failed : wait;
   // It waits for its pictures by itself, so their making stops no press.
-  const said = wait ?? (shown.views.coming && !failed ? drawings.viewsComing : null);
-  const facts = { paper: result.drawingsPaper, words, onPrint: () => moves.print('all') };
-  const { print, unread } = shown;
+  const { tab, print, unread } = shown;
+  const isPictured = tab === 'drawings' && shown.views.coming && !failed;
+  const said = wait ?? (isPictured ? drawings.viewsComing : null);
+  const facts = { paper: result.drawingsPaper, words, onPrint: moves.toPrint };
   const signsAgain = unread.includes('signs') ? moves.readAgain : null;
   const holder = usePageFocus(pageOf(shown, result.paperSet));
   return (
@@ -151,13 +157,14 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
       ref={footRef}
       className="hg-studio-glass hg-panels-card hg-side"
       data-part="drawings"
-      aria-label={drawings.tab}
+      aria-label={drawings.tabs[tab]}
     >
       <div ref={holder} className="hg-side-page">
         {print === null ? (
           <>
-            <ResultTabsHead at="drawings" title={drawings.tab} {...{ words, result }} />
-            <div className="hg-side-body">
+            <ResultTabsHead at={tab} title={drawings.tabs[tab]} {...{ words, result }} />
+            {/* Each tab begins at its top, wherever the other one was left. */}
+            <div key={tab} className="hg-side-body">
               <Notes {...{ result, shown, words, units, failed, wait: said }} />
               {groups.map((group) => (
                 <Group
@@ -178,10 +185,11 @@ export function StudioDrawings({ result, shown, words, units, footRef }: Facts) 
           <StudioPaperSet {...{ result, print, shown, sheets, signsAgain, words, units, off }} />
         )}
       </div>
-      {open === undefined || sheets === null ? null : (
+      {open === undefined ? null : (
         <StudioDrawingView
-          {...{ sheet: open, nth, count: sheets.length, logoUrl, pictures, words }}
-          toSheet={moves.toSheet}
+          title={drawings.tabs[tab]}
+          {...{ sheet: open, nth: at, count: own.length, logoUrl, pictures, words }}
+          toSheet={(to) => own[to] && moves.toSheet(own[to].nth)}
           onClose={moves.closeSheet}
         >
           {{

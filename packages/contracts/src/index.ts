@@ -253,11 +253,10 @@ const proposalRouters = c.router(
 );
 
 /**
- * The design studio: a lead's designs and their site, the search that finds a site's place,
- * the company's own steel frames, what a BOM costs, what the BOM, the year, the drawings, the design basis
- * and the roof certificate say on paper, those papers as one PDF, and what a new design loses in a year.
+ * What a design says on paper: its BOM, its year, its drawings, its basis and the certificate of a roof, and those
+ * papers as one PDF.
  */
-const studioRouters = c.router(
+const designPaperRouters = c.router(
   {
     bomPaper: bomPaperContract,
     drawingsPaper: drawingsPaperContract,
@@ -265,6 +264,16 @@ const studioRouters = c.router(
     basisPaper: basisPaperContract,
     roofPaper: roofPaperContract,
     paperSet: paperSetContract,
+  },
+  ROOT_OPTIONS,
+);
+
+/**
+ * The design studio: a lead's designs and their site, the search that finds a site's place, the company's own steel
+ * frames, what a BOM costs, and what a new design loses in a year.
+ */
+const studioRouters = c.router(
+  {
     designProposal: designProposalContract,
     designSign: designSignContract,
     bomRates: bomRatesContract,
@@ -280,6 +289,7 @@ export type ApiContract = typeof platformRouters &
   typeof crmRouters &
   typeof deliveryRouters &
   typeof proposalRouters &
+  typeof designPaperRouters &
   typeof studioRouters;
 
 /**
@@ -291,5 +301,6 @@ export const apiContract: ApiContract = {
   ...crmRouters,
   ...deliveryRouters,
   ...proposalRouters,
+  ...designPaperRouters,
   ...studioRouters,
 };

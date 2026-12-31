@@ -160,7 +160,7 @@ function handPurlinNotes(sides: readonly SteelRowAsk[]): SteelNote[] {
 }
 
 /** The purlins of rows side by side in one line, a panel gap apart, made one bar. */
-function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
+export function joinedBars(bars: readonly RunBar[], gapM: number): RunBar[] {
   const joined: RunBar[] = [];
   const nearM = gapM + MEET_M;
   for (const bar of [...bars].sort((p, q) => p.x0 - q.x0)) {

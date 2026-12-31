@@ -112,7 +112,7 @@ export function useStudioResult(
   const over = has ? input.window.at : null;
   const open = over?.tab === 'bom';
   // The page that prints the papers has the BOM among them.
-  const listed = open || printedFor(over) !== null;
+  const listed = open || printedFor({ at: over }) !== null;
   // A sign keeps what its version counts, as a paper does.
   const {
     coming,

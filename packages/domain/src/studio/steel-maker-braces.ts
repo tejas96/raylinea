@@ -1,5 +1,5 @@
 import type { LegEnd, PartId, SteelSize } from './steel';
-import { boltMadeOf, flatPly, plyOf } from './steel-bolt-fit';
+import { boltMadeOf, flatPly, holeMmOf, plyOf } from './steel-bolt-fit';
 import {
   dot3,
   flat3,
@@ -15,9 +15,19 @@ import {
   unit3,
   type V3,
 } from './steel-maker';
+import {
+  BRACE_PAST_M,
+  braceAt,
+  clearOn,
+  kneeAcrossFrom,
+  kneeAlongFrom,
+  type LineKneed,
+  topOver,
+} from './steel-maker-brace-places';
 import { cleatOf, engineerDraws } from './steel-maker-fasten';
-import { boltFor, braceStands, sizeFor } from './steel-maker-hand';
-import { legOffsetOf, rafterOpenOf } from './steel-maker-leg-place';
+import { boltFor, braceStands } from './steel-maker-hand';
+import { angleGaugeMm } from './steel-maker-joint-parts';
+import { barAt, barOver, legOffsetOf, legOpenOf } from './steel-maker-leg-place';
 import type { LegMade, LineMade } from './steel-maker-legs';
 import { type FrameRun, placeOf } from './steel-maker-run';
 import type { SteelBarKind } from './steel-parts';
@@ -32,8 +42,6 @@ import type { SteelBarKind } from './steel-parts';
  * 25 mm longer than its holes at each end.
  */
 
-/** Steel past each end's hole. */
-export const BRACE_PAST_M = 0.025;
 /** A crossed brace starts this far over a leg's foot and ends this far under its top, clear of its cleat's bolts. */
 const BRACE_LOW_M = 0.06;
 const BRACE_HIGH_M = 0.1;
@@ -41,12 +49,9 @@ const BRACE_HIGH_M = 0.1;
 const CROSS_LOW_M = 0.05;
 /** A knee across meets the rafter this share of its length along it. */
 const KNEE_ALONG = 0.9;
-/** A knee shorter down its leg than this does not brace it (ours, confirm). */
-const KNEE_LEAST_M = 0.15;
 /** The raise a row is offered steps in this much. */
 const RAISE_STEP_M = 0.05;
 
-/** What a brace's bolts go through at one end: the brace and a leg (`deep`: how much of a tube), or its cleat. */
 /** What a brace's bolts go through at one end: the brace and a leg (`deep`: how much of a tube), or the cleat a knee ends on (its thickness); `null`: no bolt there, an engineer draws that end. */
 type BraceEnd =
   | { readonly leg: LegMade; readonly deep: 'h' | 'b' }
@@ -88,43 +93,16 @@ function brace(
   });
 }
 
-const sizeAt = (run: FrameRun, id: PartId | null) =>
-  sizeFor(run.ask.frame, run.ask.hand, 'brace', placeOf(id)) ?? run.sizes.brace;
-
-/**
- * How high a leg's frame stands over the floor under it — to the rafter's top over it, as the rules
- * measure a frame: a block counts, it lifts the leg.
- */
-const topOver = (leg: LegMade | undefined) =>
-  leg === undefined ? 0 : leg.frameTop[2] - leg.floor[2];
-
-/**
- * A point on a leg, moved down where it would stand nearer its cleat's bolts than a brace may; on the
- * leg's back (`size`: the brace there), also clear of its cleat plate by the brace's end.
- */
-function clearOn(leg: LegMade, at: V3, size?: SteelSize): V3 {
-  const under = size === undefined ? leg.clear : Math.min(leg.clear, leg.plateLow - reachOf(size));
-  return at[2] > under ? [at[0], at[1], under] : at;
-}
-
-/** How far a brace's steel reaches past its hole: its end, and half its width. */
-const reachOf = (size: SteelSize) => BRACE_PAST_M + Math.max(sizeH(size), sizeB(size)) / 2;
-
 /** From a leg's middle to a brace on its back, under its cleat plate. */
-const backOf3 = (run: FrameRun, size: SteelSize): V3 =>
-  times3(rafterOpenOf(run), -(sizeB(run.sizes.leg) + sizeB(size)) / 2);
+const onBackOf = (run: FrameRun, leg: LegMade, size: SteelSize): V3 =>
+  times3(legOpenOf(run), -(sizeB(leg.size) + sizeB(size)) / 2);
 
-/**
- * How far down its leg a knee starts: the frame's knee, or shorter where that would hang its steel
- * under the free height (`walkUnderFreeOf`), so long as it still braces; a leg too short for both
- * keeps the least knee, and the checker marks the row's head room.
- */
-function kneeDrop(run: FrameRun, leg: LegMade, size: SteelSize): number {
-  const most = run.ask.frame.rules.kneeM;
-  const below = BRACE_PAST_M + Math.max(sizeH(size), sizeB(size)) / 2;
-  const room = topOver(leg) - run.free - below;
-  return Math.max(Math.min(most, room), Math.min(most, KNEE_LEAST_M));
-}
+/** The under side of the bar over a leg, from the panels' back. */
+const underBar = (run: FrameRun, { over }: LegMade): number => barAt(run, over) - sizeH(over) / 2;
+
+/** From the line of that bar to the leg's middle. */
+const besideBar = (run: FrameRun, { size, over }: LegMade): V3 =>
+  legOffsetOf(run, { leg: size, rafter: over });
 
 /** How far a row is raised so its lowest steel clears `freeM`: the gap, up to the next 5 cm; 0 where it does. */
 export const raiseOf = (lowestM: number, freeM: number): number =>
@@ -141,9 +119,23 @@ const backOf = (line: LineMade) => line.legs.find(({ end }) => end === 'back' ||
 const kneeWays = (end: LegEnd): readonly number[] =>
   end === 'front' ? [1] : end === 'middle' ? [1, -1] : [-1];
 
+/** The line that leads a bay: its first in the table's order, whose braces run along the bay. */
+const leadOf = (one: LineMade, next: LineMade): LineMade => (one.index <= next.index ? one : next);
+
+/** The line `i` as its knees read it. */
+const kneedOf = (lines: readonly LineMade[], i: number): LineKneed => ({
+  id: lines[i]?.id ?? null,
+  leads: [i - 1, i].flatMap((at) => {
+    const [one, next] = [lines[at], lines[at + 1]];
+    return one === undefined || next === undefined ? [] : [leadOf(one, next).id];
+  }),
+});
+
 /**
  * A knee from a leg to a bar, and the cleat that holds its end, bolted as a purlin's cleat: through
- * the knee, and through the purlin by its slot or the rafter's underside (`to`).
+ * the knee, and through the purlin by its slot or the rafter's underside (`to`). `up` points away from the
+ * leg's face; under a rafter the cleat hangs on the knee's own face, its lying leg on the rafter. Front to
+ * back in a sideways row no bar stands over the leg line: an engineer draws where that knee ends.
  */
 function knee(
   pieces: SteelPieces,
@@ -160,27 +152,31 @@ function knee(
   notes: SteelNote[],
 ) {
   const given = boltFor(run.ask.frame, run.ask.hand, 'rafter_purlin', placeOf(line.id));
-  const cleat = cleatOf(
-    pieces,
-    run,
-    given,
-    line.to === 'purlin'
-      ? { under: size, held: run.sizes.purlin, slot: true }
-      : { under: run.sizes.rafter, held: size, slot: false },
-  );
+  const toPurlin = line.to === 'purlin';
+  const on = toPurlin
+    ? { under: size, held: run.sizes.purlin, slot: true }
+    : { under: barOver(run, line.id), held: size, slot: false };
+  const cut = run.sideways && !toPurlin ? null : cleatOf(pieces, run, given, on);
+  // On a rafter its lying leg starts at the web's back: a narrow rafter has no steel where its bolt would stand.
+  const seated = (angle: SteelSize) =>
+    toPurlin || angleGaugeMm(angle) + holeMmOf(given) / 2 <= on.under.b;
+  const cleat = cut !== null && seated(cut.angle) ? cut : null;
   const far = cleat === null ? null : { cleatMm: cleat.angle.t };
   brace(pieces, run, { kind: 'knee', size, up }, ends, {
     ends: [line.leg, far],
     id: line.id,
     line: line.index,
   });
-  if (cleat === null) engineerDraws(notes, 'cleat');
-  else
-    pieces.spot('cleat', ends[1], run.table.n, up, {
-      line: line.index,
-      key: cleat.key,
-      bolt: cleat.bolt,
-    });
+  if (cleat === null) {
+    engineerDraws(notes, 'cleat');
+    return;
+  }
+  const more = { line: line.index, key: cleat.key, bolt: cleat.bolt };
+  if (toPurlin) pieces.spot('cleat', ends[1], run.table.n, run.table.u, more);
+  else {
+    const face = minus3(ends[1], times3(up, sizeB(size) / 2));
+    pieces.spot('cleat', face, times3(run.table.n, -1), times3(up, -1), more);
+  }
 }
 
 /**
@@ -190,78 +186,82 @@ function knee(
 export function lineBraces(
   pieces: SteelPieces,
   run: FrameRun,
-  line: LineMade,
-  atEnd: boolean,
+  lines: readonly LineMade[],
+  i: number,
   notes: SteelNote[],
 ) {
+  const line = lines[i];
+  if (line === undefined) return;
+  const atEnd = i === 0 || i === lines.length - 1;
   const back = backOf(line);
   const { rules } = run.ask.frame;
   const auto = run.tall || (atEnd && topOver(back) > rules.braceFromM);
   if (!braceStands(run.ask.hand, run.ask.frame, line.id, 'across', auto)) return;
-  const size = sizeAt(run, line.id);
-  const under = run.hRaf - sizeH(run.sizes.rafter) / 2;
-  // On the legs' backs, beside the rafter's web, under the cleat plates.
-  const side = plus3(backOf3(run, size), legOffsetOf(run, run.sizes));
+  const size = braceAt(run, line.id);
+  // Along the row, away from the legs' backs it stands on, so its flat leg lies on them.
+  const up = times3(run.table.a, -Math.sign(dot3(legOpenOf(run), run.table.a)) || 1);
   if (run.tall) {
     for (const leg of line.legs) {
-      const drop = kneeDrop(run, leg, size);
+      const from = kneeAcrossFrom(run, leg, kneedOf(lines, i));
+      // On the leg's back, beside the rafter's web, under the cleat plate.
+      const onBack = onBackOf(run, leg, size);
+      const side = plus3(onBack, besideBar(run, leg));
       for (const way of kneeWays(leg.end)) {
-        const to = placeOn(run.table, line.x, leg.s + way * rules.kneeM * KNEE_ALONG, under);
-        const from = clearOn(leg, raised3(leg.frameTop, -drop), size);
-        const ends = [plus3(from, backOf3(run, size)), plus3(to, side)] as const;
+        const s = leg.s + way * rules.kneeM * KNEE_ALONG;
+        const to = placeOn(run.table, line.x, s, underBar(run, leg));
+        const ends = [plus3(from, onBack), plus3(to, side)] as const;
         const on = { leg, deep: 'b' } as const;
-        knee(pieces, run, size, ends, run.table.a, { ...line, to: 'rafter', leg: on }, notes);
+        knee(pieces, run, size, ends, up, { ...line, to: 'rafter', leg: on }, notes);
       }
     }
     return;
   }
   const front = line.legs.find(({ end }) => end === 'front');
   if (front === undefined || back === undefined) return;
-  const holes = [raised3(front.base, CROSS_LOW_M), highOn(back, size)] as const;
-  const onBack = backOf3(run, size);
   const ends = [
     { leg: front, deep: 'b' },
     { leg: back, deep: 'b' },
   ] as const;
-  // Along the row, away from the legs' backs it stands on, so its flat leg lies on them.
-  const up = times3(run.table.a, Math.sign(dot3(onBack, run.table.a)) || 1);
   const part = { kind: 'cross', size, up } as const;
-  const at = [plus3(holes[0], onBack), plus3(holes[1], onBack)] as const;
+  const at = [
+    plus3(raised3(front.base, CROSS_LOW_M), onBackOf(run, front, size)),
+    plus3(highOn(back, size), onBackOf(run, back, size)),
+  ] as const;
   brace(pieces, run, part, at, { ends, id: line.id, line: line.index });
 }
 
 /** Where a knee along the row ends: on the purlin over its leg, or a sideways row's long bar. */
 function kneeEnd(run: FrameRun, leg: LegMade): { readonly s: number; readonly h: number } {
-  if (run.sideways) return { s: leg.s, h: run.hRaf - sizeH(run.sizes.rafter) / 2 };
+  if (run.sideways) return { s: leg.s, h: underBar(run, leg) };
   const bar = leg.end === 'front' ? run.bars[0] : run.bars.at(-1);
   return { s: bar?.s ?? leg.s, h: -sizeH(run.sizes.purlin) };
 }
 
 /**
- * Along the row in one bay of a walk-under frame: a knee from each leg to the purlin over it, each on
- * the bay's first line in the table's order (`lead`).
+ * Along the row in the bay from the line `i` of a walk-under frame: a knee from each leg to the purlin over it,
+ * each on the line that leads the bay.
  */
 function bayKnees(
   pieces: SteelPieces,
   run: FrameRun,
-  lines: readonly [LineMade, LineMade],
+  lines: readonly LineMade[],
+  i: number,
   lead: LineMade,
   notes: SteelNote[],
 ) {
   const { rules } = run.ask.frame;
-  const beside = legOffsetOf(run, run.sizes);
-  const size = sizeAt(run, lead.id);
+  const size = braceAt(run, lead.id);
   for (const end of ['front', 'back', 'top'] as const) {
-    lines.forEach((line, k) => {
+    lines.slice(i, i + 2).forEach((line, k) => {
       const leg = line.legs.find((one) => one.end === end);
       if (leg === undefined) return;
       const { s, h } = kneeEnd(run, leg);
       const along = (k === 0 ? 1 : -1) * rules.kneeM;
-      const to = plus3(placeOn(run.table, line.x + along, s, h), beside);
-      const from = clearOn(leg, raised3(leg.frameTop, -kneeDrop(run, leg, size)));
+      const to = plus3(placeOn(run.table, line.x + along, s, h), besideBar(run, leg));
+      const from = kneeAlongFrom(run, leg, size, kneedOf(lines, i + k));
       const on = { leg, deep: 'h' } as const;
       const onPurlin = { ...lead, to: 'purlin', leg: on } as const;
-      knee(pieces, run, size, [from, to], run.table.u, onPurlin, notes);
+      knee(pieces, run, size, [from, to], flat3(run.table.u), onPurlin, notes);
     });
   }
 }
@@ -278,20 +278,23 @@ function bayCross(
 ) {
   const [l, r] = [backOf(lines[0]), backOf(lines[1])];
   if (l === undefined || r === undefined) return;
-  const size = sizeAt(run, lead.id);
-  const face = times3(flat3(run.table.u), sizeH(run.sizes.leg) / 2 + sizeB(size) / 2);
-  const low = (leg: LegMade) => raised3(leg.base, BRACE_LOW_M);
-  const high = (leg: LegMade) => highOn(leg);
+  const size = braceAt(run, lead.id);
+  const out = flat3(run.table.u);
+  // On the closed face of each leg that a side looks out of: 1 toward the back, −1 toward the front.
+  const on3 = (leg: LegMade, at: V3, way: 1 | -1) =>
+    plus3(at, times3(out, (way * (sizeH(leg.size) + sizeB(size))) / 2));
+  const low = (leg: LegMade, way: 1 | -1) => on3(leg, raised3(leg.base, BRACE_LOW_M), way);
+  const high = (leg: LegMade, way: 1 | -1) => on3(leg, highOn(leg), way);
   // Each brace's `up` points away from the faces it stands on, so its flat leg lies on them.
   const part = (up: V3) => ({ kind: 'brace', size, up }) as const;
   const on = (leg: LegMade) => ({ leg, deep: 'h' }) as const;
   const { id } = lead;
-  brace(pieces, run, part(run.table.u), [plus3(low(l), face), plus3(high(r), face)], {
+  brace(pieces, run, part(out), [low(l, 1), high(r, 1)], {
     ends: [on(l), on(r)],
     id,
   });
-  const otherFace = times3(run.table.u, -1);
-  brace(pieces, run, part(otherFace), [minus3(low(r), face), minus3(high(l), face)], {
+  const otherFace = times3(out, -1);
+  brace(pieces, run, part(otherFace), [low(r, -1), high(l, -1)], {
     ends: [on(r), on(l)],
     id,
   });
@@ -315,10 +318,10 @@ export function bayBraces(
   const first = Math.min(...lines.map((line) => line.index));
   for (let i = 0; i + 1 < lines.length; i++) {
     const pair = [lines[i], lines[i + 1]] as [LineMade, LineMade];
-    const lead = pair[0].index <= pair[1].index ? pair[0] : pair[1];
+    const lead = leadOf(...pair);
     const auto = row && (lead.index - first) % every === 0;
     if (!braceStands(run.ask.hand, run.ask.frame, lead.id, 'along', auto)) continue;
-    if (run.tall) bayKnees(pieces, run, pair, lead, notes);
+    if (run.tall) bayKnees(pieces, run, lines, i, lead, notes);
     else bayCross(pieces, run, pair, lead);
   }
 }

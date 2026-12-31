@@ -8,7 +8,7 @@ import {
   drawingsFor,
   VIEWS_SHEET,
 } from '@raylinea/domain';
-import { lackOfSheet, papersOf } from './drawing-groups';
+import { lackOfSheet, papersOf, SHEET_LACKS } from './drawing-groups';
 import type { DrawingsShown, WiringStands } from './drawings-view';
 import type {
   PaperKey,
@@ -83,16 +83,11 @@ function offeredOf({
 const missingOf = (sheets: readonly DrawnSheet[], usual: readonly DrawingCode[]) =>
   usual.filter((code) => !sheets.some((sheet) => sheet.code === code));
 
-const LACKS = ['wiring', 'wiring_failed', 'inverter', 'steel', 'la', 'views'] as const;
-
 /** The drawings that a reader usually gets and the design has not, one line for each reason. */
-const drawingLacksOf = (
-  missing: readonly DrawingCode[],
-  { wiring, viewsComing }: PaperListAsk,
-): readonly PaperLack[] =>
-  LACKS.flatMap((why): PaperLack[] => {
-    if (why === 'views' && viewsComing) return [];
-    const [first, ...more] = missing.filter((code) => lackOfSheet(code, wiring) === why);
+const drawingLacksOf = (missing: readonly DrawingCode[], ask: PaperListAsk): readonly PaperLack[] =>
+  SHEET_LACKS.flatMap((why): PaperLack[] => {
+    if (why === 'views' && ask.viewsComing) return [];
+    const [first, ...more] = missing.filter((code) => lackOfSheet(code, ask) === why);
     if (first === undefined) return [];
     return [why === 'la' ? { why } : { why, codes: [first, ...more] }];
   });

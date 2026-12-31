@@ -306,6 +306,10 @@ export const pointOf = (list: ArrayLike<number>, i: number): V3 => [
   list[3 * i + 2] as number,
 ];
 
+/** Every place of a stretch of a list, such as a row's `bars` or `spots`: from one to another, the last left out. */
+export const placesIn = ([from, to]: readonly [number, number]): readonly number[] =>
+  Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
+
 /**
  * One side of a table, as every maker reads it: its low-left corner on the panels' back (the low
  * edge, at the row's first panel edge), the ways along the row, up the tilt and out of the glass, and

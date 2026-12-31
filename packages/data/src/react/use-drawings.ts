@@ -2,6 +2,7 @@
 import type { DrawingsAbout, DrawingsPart } from '@raylinea/contracts';
 import {
   type DesignSignKind,
+  type DrawingReader,
   drawingsFor,
   feedsNothing,
   papersOfSign,
@@ -22,6 +23,7 @@ import type {
   DrawingsScreen,
   DrawingsShown,
   SheetsShown,
+  SheetsTab,
   SigningShown,
   WiringStands,
 } from './drawings-view';
@@ -34,7 +36,13 @@ import type { CustomerShown } from './use-customer-look';
 import type { DesignYearRead } from './use-design-year';
 import { type DrawnFrom, useDrawingAsk } from './use-drawing-ask';
 import { useDrawingViews } from './use-drawing-views';
-import { type ResultWindow, type ResultWindowAt, roofWindowOf } from './use-result-window';
+import {
+  type ResultWindow,
+  type ResultWindowAt,
+  roofWindowOf,
+  type SheetsWindowAt,
+  sheetsWindowOf,
+} from './use-result-window';
 import { useSignedSheets } from './use-signed-sheets';
 import type { useSiteWeather } from './use-site-weather';
 
@@ -47,9 +55,13 @@ interface DrawingsInput extends DrawnFrom {
   readonly customer: Pick<CustomerShown, 'house'>;
 }
 
-type DrawingsOpen = Extract<ResultWindowAt, { tab: 'drawings' }>;
-const drawingsOpenOf = ({ at }: ResultWindow): DrawingsOpen | null =>
-  at?.tab === 'drawings' ? at : null;
+/** Who reads the drawings of a tab. */
+const READER_OF: Readonly<Record<SheetsTab, DrawingReader>> = {
+  drawings: 'all',
+  fabrication: 'workshop',
+};
+
+const tabOf = (open: SheetsWindowAt | null): SheetsTab => open?.tab ?? 'drawings';
 
 /** A sign that is being written shows the papers that it covers. */
 type Signing = Extract<ResultWindowAt, { page: 'sign' }>;
@@ -58,7 +70,7 @@ const signingOf = ({ at }: ResultWindow): Signing | null =>
 
 /** The page that prints the papers of the design. Signs that are not read are not said to be missing: the server knows them. */
 function printOf(
-  open: DrawingsOpen | null,
+  open: SheetsWindowAt | null,
   signed: ApprovalScreen['signed'],
 ): DrawingsShown['print'] {
   const reader = open?.reader ?? null;
@@ -128,10 +140,10 @@ function yearMissing({ year }: DesignSize): Missing {
 }
 
 /** Closes the sheet that stands open, else the page that prints the papers. */
-function stepBack(over: DrawingsOpen | Signing | null, moves: DrawingsScreen['moves']): boolean {
+function stepBack(over: SheetsWindowAt | Signing | null, moves: DrawingsScreen['moves']): boolean {
   if (over === null) return false;
   if (over.sheet !== null) moves.closeSheet();
-  else if (over.tab === 'drawings' && over.reader !== null) moves.closePrint();
+  else if (over.tab !== 'approval' && over.reader !== null) moves.closePrint();
   else return false;
   return true;
 }
@@ -167,7 +179,8 @@ export function useDrawings(input: DrawingsInput): {
   };
 } {
   const { window, opened, size, structure, wiring, notes } = input;
-  const open = drawingsOpenOf(window);
+  const open = sheetsWindowOf(window);
+  const tab = tabOf(open);
   const signing = signingOf(window);
   const over = open ?? signing;
   const isOpen = over !== null || roofWindowOf(window) !== null;
@@ -216,20 +229,23 @@ export function useDrawings(input: DrawingsInput): {
   const set = useSameFields<SheetsShown>({ sheet, about, logoUrl, coming, draw });
   const signed = useSameFields<SigningShown>({ ...set, placeAgain: place.missing?.retry ?? null });
   const shown = useSameFields<DrawingsShown>({
-    ...{ ...set, views: views.shown, notes, print, unread: what, canRetry: unread.canRetry },
+    ...{ ...set, tab, views: views.shown, notes, print },
+    ...{ unread: what, canRetry: unread.canRetry },
     wiring: wiringStandsOf(wiring),
   });
   const toSheet = (to: number | null) => {
     if (signing !== null) window.to({ ...signing, sheet: to });
-    else if (open !== null) window.to({ tab: 'drawings', sheet: to, reader: null });
+    else if (open !== null) window.to({ tab, sheet: to, reader: null });
   };
-  const toList = () => window.to({ tab: 'drawings', sheet: null, reader: null });
+  const toList = (of: SheetsTab) => window.to({ tab: of, sheet: null, reader: null });
+  const printFor = (reader: DrawingReader) => window.to({ tab, sheet: null, reader });
   const moves = useStableMoves<DrawingsScreen['moves']>({
     open: toList,
     toSheet,
     closeSheet: () => toSheet(null),
-    print: (reader) => window.to({ tab: 'drawings', sheet: null, reader }),
-    closePrint: toList,
+    toPrint: () => printFor(READER_OF[tab]),
+    print: printFor,
+    closePrint: () => toList(tab),
     readAgain: unread.retry,
   });
   const screen = useSameFields<DrawingsScreen>({

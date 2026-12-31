@@ -12,6 +12,7 @@ import {
   dot3,
   footAt,
   minus3,
+  placesIn,
   plus3,
   pointOf,
   SPOT_LENGTHS,
@@ -189,10 +190,6 @@ function spotBox(made: SteelMade, i: number, step: V3): SteelBox | null {
     corners: boxRound(at, sides, [halfLong as number, halfWide as number, 0, high as number]),
   };
 }
-
-/** Every place from one to another, the last left out. */
-export const placesIn = ([from, to]: readonly [number, number]): readonly number[] =>
-  Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
 
 /** A leg stands on a block when its foot is this near over it. */
 const ON_M = 0.01;

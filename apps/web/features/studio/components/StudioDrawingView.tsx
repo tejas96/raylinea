@@ -1,4 +1,5 @@
 'use client';
+import type { TranslatedText } from '@raylinea/contracts';
 import { type DrawnSheet, PAPER_LANGUAGE } from '@raylinea/domain';
 import { drawingSheetName, type StudioCanvasWords } from '@raylinea/i18n';
 import { Button, IconButton, ShellGlyph } from '@raylinea/ui';
@@ -10,6 +11,7 @@ import { StudioZoomPill } from './StudioZoomPill';
 
 /** One sheet of the drawings over the whole screen: brought near by hand, and the next one a press away. */
 export function StudioDrawingView({
+  title,
   sheet,
   nth,
   count,
@@ -20,8 +22,10 @@ export function StudioDrawingView({
   onClose,
   children,
 }: {
+  /** Of the list that it was opened from. */
+  title: TranslatedText;
   sheet: DrawnSheet;
-  /** Its place in the set, from 0. */
+  /** Its place in that list, from 0. */
   nth: number;
   count: number;
   logoUrl: string | null;
@@ -35,7 +39,7 @@ export function StudioDrawingView({
 }) {
   const near = useSheetZoom();
   const { drawings } = words;
-  const title = drawingSheetName(sheet);
+  const name = drawingSheetName(sheet);
   // The last sheet leads to the first: neither button is ever dead.
   const turn = (by: 1 | -1) => toSheet((nth + by + count) % count);
   const keys: Readonly<Record<string, () => void>> = {
@@ -48,14 +52,14 @@ export function StudioDrawingView({
   return (
     <StudioFullView
       className="hg-drawing-view"
-      title={drawings.tab}
+      title={title}
       onClose={onClose}
       onKey={(key) => {
         if (!near.move(key)) keys[key]?.();
       }}
     >
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: with a keyboard alone the sheet is moved from here */}
-      <section ref={near.room} className="hg-drawing-room" aria-label={title} tabIndex={0}>
+      <section ref={near.room} className="hg-drawing-room" aria-label={name} tabIndex={0}>
         <div ref={near.sheet} className="hg-drawing-near" lang={PAPER_LANGUAGE}>
           <DesignDrawing key={nth} {...{ sheet, logoUrl, pictures }} label={null} />
         </div>

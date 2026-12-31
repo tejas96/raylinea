@@ -1,8 +1,7 @@
 import { MM_PER_M } from '../format/measurement';
 import type { SteelFrame } from './steel';
-import type { SteelHole } from './steel-holes';
 import { barKindOf, barSizeKey, type SizeKey, type SteelMade, sizeAt } from './steel-maker';
-import type { SteelBarKind } from './steel-parts';
+import { STEEL_LEG_KINDS } from './steel-parts';
 
 /**
  * The bars to cut: pieces to the millimetre, the saw's cut between them, the bar's ragged
@@ -11,8 +10,8 @@ import type { SteelBarKind } from './steel-parts';
  * millimetres), equal bars cut the same way; or each piece, longest first, goes into the bar it leaves
  * least room in. A leg is cut up to the next 10 mm: the slot at its rafter takes the rest up on site,
  * and a floor that falls gives few lengths, not one a leg. Past `KNAPSACK_MOST` lengths of one section
- * the knapsack is too slow for the lane and the second plan stands alone. Each length of each part has
- * one mark — L1, R1, P1, B1 — and where the holes differ a small letter follows: L1a has the most holes.
+ * the knapsack is too slow for the lane and the second plan stands alone. Each piece's mark is its own
+ * file's (`steel-piece-marks.ts`).
  */
 
 /** The bar a frame buys and how it is cut: its length, the saw's cut, the ragged end that stays. */
@@ -50,7 +49,6 @@ export interface SteelCutPlan {
 
 /** A leg is cut up to the next this many mm: within the play of the slot at its rafter. */
 const LEG_ROUND_MM = 10;
-const LEGS: readonly SteelBarKind[] = ['leg', 'post'];
 /** The most lengths of one section the knapsack plan is tried on. */
 const KNAPSACK_MOST = 24;
 
@@ -58,7 +56,7 @@ const KNAPSACK_MOST = 24;
 export function cutMmOf(made: SteelMade, i: number): number {
   const mm = (made.bars.long[i] as number) * MM_PER_M;
   const kind = barKindOf(made.bars.kind[i] as number);
-  return kind !== null && LEGS.includes(kind)
+  return kind !== null && STEEL_LEG_KINDS.includes(kind)
     ? Math.ceil(mm / LEG_ROUND_MM - 1e-6) * LEG_ROUND_MM
     : Math.round(mm);
 }
@@ -229,65 +227,4 @@ export function steelCutsOf(made: SteelMade, frames: readonly SteelFrame[]): Ste
     }
   }
   return [...groups.values()].map((group) => cutPlanOf(group.mm, group.stock, group.size));
-}
-
-/** The letter of each part's mark: leg, rafter, purlin, brace; the others their own; none for no mark. */
-const LETTER: Readonly<Record<SteelBarKind, string>> = {
-  leg: 'L',
-  post: 'L',
-  rafter: 'R',
-  purlin: 'P',
-  long: 'P',
-  brace: 'B',
-  cross: 'B',
-  knee: 'B',
-  rail: 'S',
-  base: 'A',
-  roof_rail: 'A',
-  short_rail: 'A',
-  under_rail: 'A',
-  beam: 'E',
-  rod: 'D',
-  shield: '',
-  cable: '',
-};
-const HOLE_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
-
-/**
- * Each bar's mark, by its place in `made.bars`: by letter, each section and cut length a number, the
- * longest first; where pieces of one length have other holes, a letter follows, the most holes first.
- * A bar with no section has none.
- */
-export function steelMarksOf(made: SteelMade, holes: readonly (readonly SteelHole[])[]): string[] {
-  const groups = new Map<string, Map<string, number[]>>();
-  for (let i = 0; i < made.bars.count; i++) {
-    const kind = barKindOf(made.bars.kind[i] as number);
-    const letter = kind === null ? '' : LETTER[kind];
-    if (letter === '' || sizeAt(made, barSizeKey(made.bars, i)) === undefined) continue;
-    const key = `${letter}|${made.bars.size[i]}|${cutMmOf(made, i)}`;
-    const byHoles = groups.get(key) ?? new Map<string, number[]>();
-    const sign = JSON.stringify(holes[i] ?? []);
-    byHoles.set(sign, [...(byHoles.get(sign) ?? []), i]);
-    groups.set(key, byHoles);
-  }
-  const marks: string[] = Array<string>(made.bars.count).fill('');
-  const numbered = new Map<string, number>();
-  const order = [...groups.keys()].sort((p, q) => {
-    const [lp, sp, mp] = p.split('|');
-    const [lq, sq, mq] = q.split('|');
-    return (lp ?? '').localeCompare(lq ?? '') || Number(sp) - Number(sq) || Number(mq) - Number(mp);
-  });
-  for (const key of order) {
-    const letter = key.split('|')[0] ?? '';
-    const n = (numbered.get(letter) ?? 0) + 1;
-    numbered.set(letter, n);
-    const byHoles = [...(groups.get(key) ?? new Map<string, number[]>())].sort(
-      ([p], [q]) => JSON.parse(q).length - JSON.parse(p).length,
-    );
-    byHoles.forEach(([, bars], k) => {
-      const mark = `${letter}${n}${byHoles.length > 1 ? (HOLE_LETTERS[k] ?? '') : ''}`;
-      for (const i of bars) marks[i] = mark;
-    });
-  }
-  return marks;
 }

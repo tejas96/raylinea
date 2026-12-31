@@ -2,9 +2,15 @@
 import type { DesignSignKind, DrawingReader, StepInHand } from '@raylinea/domain';
 import { useMemo, useState } from 'react';
 import type { SignPage } from './approval-view';
+import type { SheetsTab } from './drawings-view';
+
+/** A tab of sheets with its list, one sheet of the set, or the page that prints the papers of the design. */
+export type SheetsWindowAt =
+  | { readonly tab: SheetsTab; readonly sheet: number | null; readonly reader: null }
+  | { readonly tab: SheetsTab; readonly sheet: null; readonly reader: DrawingReader };
 
 /**
- * What stands open over the result: the BOM, the energy of a year, the drawings, or the signs at one of their pages.
+ * What stands open over the result: the BOM, the energy of a year, drawings, or the signs at one of their pages.
  * `sheet`: the drawing that is open over it, by its place in the set, from 0. `reader`: who the papers of the design
  * are printed for, with that page open. `roof`: the building whose certificate is filled, by one of its roofs; `from`: the page that
  * it was opened from.
@@ -12,8 +18,7 @@ import type { SignPage } from './approval-view';
 export type ResultWindowAt =
   | { readonly tab: 'bom' }
   | { readonly tab: 'energy' }
-  | { readonly tab: 'drawings'; readonly sheet: number | null; readonly reader: null }
-  | { readonly tab: 'drawings'; readonly sheet: null; readonly reader: DrawingReader }
+  | SheetsWindowAt
   | {
       readonly tab: 'approval';
       readonly kind: DesignSignKind;
@@ -37,6 +42,9 @@ export type ResultWindowAt =
       readonly roof: string;
       readonly from: 'stands' | 'list';
     };
+
+export const sheetsWindowOf = ({ at }: Pick<ResultWindow, 'at'>): SheetsWindowAt | null =>
+  at?.tab === 'drawings' || at?.tab === 'fabrication' ? at : null;
 
 /** The signs at one of their pages, with nothing open over it. */
 export const approvalAt = (kind: DesignSignKind, page: SignPage): ResultWindowAt =>

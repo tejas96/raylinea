@@ -185,11 +185,11 @@ export class StudioDesignSignService {
       return { decision, sentTo, notice };
     }
     if (write.signer.day > localDate(act.now, formats.timeZone)) throw signRefused('day');
-    const { paperFileId, kind, seen } = write;
+    const { paperFileId, kind, seen, shown } = write;
     const { id: designId } = design.design;
     if (paperFileId !== null) await this.signed.held(tenantId, designId, paperFileId);
     const of = { design, formats, ask: { designId, ...version } };
-    const papers = await this.papers.drawnFor(tenantId, { kind, seen }, of, act);
+    const papers = await this.papers.drawnFor(tenantId, { kind, seen, shown }, of, act);
     if (papers === 'changed') throw savedSince();
     if (papers === 'nothing') throw signRefused('nothing');
     return { decision, paperFileId, papers };

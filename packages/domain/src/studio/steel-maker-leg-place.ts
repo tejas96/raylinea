@@ -2,12 +2,24 @@ import type { LegEnd, LineSlides, PartId, SteelHand, SteelSize } from './steel';
 import { toMm } from './steel-edit';
 import { footSlideOf } from './steel-edit-legs';
 import { handOnSide } from './steel-hand-side';
-import { cross3, flat3, placeOn, plus3, sizeB, times3, unit3, type V3 } from './steel-maker';
-import type { FrameRun } from './steel-maker-run';
+import {
+  cross3,
+  flat3,
+  placeOn,
+  plus3,
+  pointOf,
+  type SteelMade,
+  sizeB,
+  sizeH,
+  times3,
+  type V3,
+} from './steel-maker';
+import { sizeFor } from './steel-maker-hand';
+import { type FrameRun, placeOf } from './steel-maker-run';
 
 /**
  * Where a leg stands: its line along the row and its foot's slide along its rafter, and
- * its place against the bar its top meets — under it, turned web to web with it, so the cleat plate
+ * its place against the bar its top meets — under it, turned web to web with a rafter, so the cleat plate
  * lies flat on the backs of both (`legCleatOf`).
  */
 
@@ -74,23 +86,59 @@ export const ownLegs = (run: FrameRun) =>
 export const barWayOf = (run: Pick<FrameRun, 'table' | 'sideways'>): V3 =>
   run.sideways ? run.table.a : run.table.u;
 
-/** The way the bar a leg's top meets opens, flat: a leg's cleat plate lies on its web's back, the far side. */
-export const rafterOpenOf = (run: Pick<FrameRun, 'table' | 'sideways'>): V3 =>
-  flat3(cross3(run.table.n, barWayOf(run)));
+/** The bar over a line's legs: the rafter a hand chose for the line, else the row's; a sideways row's long bar. */
+export const barOver = ({ ask, sizes, sideways }: FrameRun, id: PartId | null): SteelSize =>
+  sideways ? sizes.rafter : (sizeFor(ask.frame, ask.hand, 'rafter', placeOf(id)) ?? sizes.rafter);
 
-/** A bar's web this far off upright reads as tilted, a sine (1°: ours, confirm). */
-const UPRIGHT_SIN = Math.sin(Math.PI / 180);
+/** How much higher that bar is than the row's. */
+const higherBy = (run: FrameRun, bar: SteelSize): number => sizeH(bar) - sizeH(run.sizes.rafter);
+
+/** Its middle line over the panels' back: its top lies under the purlins, however high it is. */
+export const barAt = (run: FrameRun, bar: SteelSize): number => run.hRaf - higherBy(run, bar) / 2;
+
+/** How far up the tilt it runs: at a ridge the lower corners of two sawn ends keep apart, so a higher one ends sooner. */
+export function barEndOf(run: FrameRun, bar: SteelSize): number {
+  const [east, north, up] = run.table.u;
+  return run.tent ? run.sR1 - (higherBy(run, bar) * up) / Math.hypot(east, north) : run.sR1;
+}
+
+/** What a leg's place against the bar over it reads of its run. */
+type Under = Pick<FrameRun, 'table' | 'sideways' | 'side'>;
+
+/** A tent's second side. */
+const FAR_SIDE = 1;
 
 /**
- * Whether the bar a leg's top meets stands tilted with the panels — a sideways row's long bar on a
- * tilted table — so no flat plate lies on both its web and the leg's upright back.
+ * Whether a side's rafters run from the ridge down: a tent's second side's do, so their webs stand in the
+ * plane of the first side's, and one cleat plate at the ridge lies flat on both.
  */
-export const barTiltedOf = (run: Pick<FrameRun, 'table' | 'sideways'>): boolean =>
-  Math.abs(unit3(cross3(run.table.n, barWayOf(run)))[2]) > UPRIGHT_SIN;
+export const fromRidge = (run: Pick<FrameRun, 'sideways' | 'side'>): boolean =>
+  run.side === FAR_SIDE && !run.sideways;
+
+/** The two ends of the rafter `bar`, the one low on the tilt first: a tent's second side's run the other way. */
+export function rafterUpOf(
+  { bars }: Pick<SteelMade, 'bars'>,
+  bar: number,
+): readonly [low: V3, high: V3] {
+  const [from, to] = [pointOf(bars.from, bar), pointOf(bars.to, bar)];
+  return bars.tentSide[bar] === FAR_SIDE ? [to, from] : [from, to];
+}
+
+/** The way the bar a leg's top meets opens, flat: a leg's cleat plate lies on its web's back, the far side. */
+export const rafterOpenOf = (run: Under): V3 =>
+  times3(flat3(cross3(run.table.n, barWayOf(run))), fromRidge(run) ? -1 : 1);
+
+/**
+ * The way a leg's section opens, flat: as the bar its top meets, so one plate lies on both backs. A sideways
+ * row's long bars run across that way and lie at the panels' tilt, so no flat plate lies on both; its legs open
+ * as on an upright row: the braces along the row lie on their two closed faces, those front to back on their web.
+ */
+export const legOpenOf = (run: Under): V3 =>
+  run.sideways ? flat3(cross3(run.table.n, run.table.u)) : rafterOpenOf(run);
 
 /** From the rafter's line to a leg's middle: its back in the rafter web's plane, the cleat plate flat on both. */
 export const legOffsetOf = (
-  run: Pick<FrameRun, 'table' | 'sideways'>,
+  run: Under,
   sizes: { readonly leg: SteelSize; readonly rafter: SteelSize },
 ): V3 => times3(rafterOpenOf(run), (sizeB(sizes.leg) - sizeB(sizes.rafter)) / 2);
 
@@ -101,5 +149,5 @@ export function footPlace(
   s: number,
   sizes: { readonly leg: SteelSize; readonly rafter: SteelSize } = run.sizes,
 ) {
-  return plus3(placeOn(run.table, x, s, run.hRaf), legOffsetOf(run, sizes));
+  return plus3(placeOn(run.table, x, s, barAt(run, sizes.rafter)), legOffsetOf(run, sizes));
 }

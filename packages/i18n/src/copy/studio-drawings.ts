@@ -5,6 +5,7 @@ import type { Translator } from '../runtime';
 /** The Drawings window of the Result step, and a sheet over the whole screen. A sheet has words of its own. */
 const DRAWINGS = {
   tab: /*i18n*/ { id: 'Drawings' },
+  fabrication: /*i18n*/ { id: 'Fabrication' },
   making: /*i18n*/ { id: 'Making the drawings' },
   coming: /*i18n*/ { id: 'Still working it out. The drawings may change.' },
   /** Over the sheets: what of them could not be read, and what they say in its place. */
@@ -23,10 +24,14 @@ const DRAWINGS = {
   layout: /*i18n*/ { id: 'Layout' },
   electrical: /*i18n*/ { id: 'Electrical' },
   structure: /*i18n*/ { id: 'Structure' },
-  /** Under that name, where the design has no wiring. */
+  /** Over the sheets that the steel is made from. */
+  workshop: /*i18n*/ { id: 'For the workshop' },
+  /** Under the electrical name, where the design has no wiring. */
   noWiring: /*i18n*/ { id: 'They come once the panels are wired.' },
-  /** Under the name of the structure, where the app has made the steel of no table. */
+  /** Under the name of the structure and of the workshop, where the app has made the steel of no table. */
   noSteel: /*i18n*/ { id: 'They come once the app makes the steel of a table.' },
+  /** Under the name of the workshop: the steel of the design is clamps and feet alone. */
+  noBars: /*i18n*/ { id: 'The steel of this design has no bar to cut.' },
   /** Under the electrical sheets. */
   noLa: /*i18n*/ { id: 'No LA in this design, so no LA drawing.' },
   nth: /*i18n*/ { id: '{nth, number} of {count, number}' },
@@ -40,6 +45,7 @@ const PRINT = {
   customer: /*i18n*/ { id: 'Customer' },
   discom: /*i18n*/ { id: 'DISCOM' },
   crew: /*i18n*/ { id: 'Crew' },
+  workshop: /*i18n*/ { id: 'Workshop' },
   engineer: /*i18n*/ { id: 'Engineer' },
   all: /*i18n*/ { id: 'All papers' },
   steel: /*i18n*/ {
@@ -71,6 +77,7 @@ function printWords(t: Translator['t']) {
       customer: t(PRINT.customer),
       discom: t(PRINT.discom),
       crew: t(PRINT.crew),
+      workshop: t(PRINT.workshop),
       engineer: t(PRINT.engineer),
       all: t(PRINT.all),
     } satisfies Readonly<Record<DrawingReader, TranslatedText>>,
@@ -92,7 +99,10 @@ function printWords(t: Translator['t']) {
 
 export function studioDrawingsWords(t: Translator['t']) {
   return {
-    tab: t(DRAWINGS.tab),
+    tabs: {
+      drawings: t(DRAWINGS.tab),
+      fabrication: t(DRAWINGS.fabrication),
+    },
     making: t(DRAWINGS.making),
     coming: t(DRAWINGS.coming),
     unread: (what: readonly DrawingsPart[]) =>
@@ -107,8 +117,12 @@ export function studioDrawingsWords(t: Translator['t']) {
       layout: t(DRAWINGS.layout),
       electrical: t(DRAWINGS.electrical),
       structure: t(DRAWINGS.structure),
+      workshop: t(DRAWINGS.workshop),
     } satisfies Readonly<Record<DrawingGroup, TranslatedText>>,
-    missing: { wiring: t(DRAWINGS.noWiring), steel: t(DRAWINGS.noSteel), la: t(DRAWINGS.noLa) },
+    missing: {
+      ...{ wiring: t(DRAWINGS.noWiring), la: t(DRAWINGS.noLa) },
+      ...{ steel: t(DRAWINGS.noSteel), bars: t(DRAWINGS.noBars) },
+    },
     /** The CAD file of all sheets, and the picture of one. */
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),

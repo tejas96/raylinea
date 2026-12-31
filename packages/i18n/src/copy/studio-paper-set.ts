@@ -6,6 +6,7 @@ import { basisPaperWords } from './basis-paper';
 import { bomPaperWords } from './bom-paper';
 import { paperSetWords } from './paper-set';
 import { siteConnectionWords } from './site-details';
+import { studioBomPapersWords } from './studio-bom-papers';
 
 type T = Translator['t'];
 
@@ -34,6 +35,9 @@ const SET = {
   noSteel: /*i18n*/ {
     id: 'Not here until the app makes the steel of a table: {papers}',
   },
+  noBars: /*i18n*/ { id: 'Not here: {papers}. The steel of this design has no bar to cut.' },
+  /** What has no hole here, and who drills it, stands on S-04. */
+  noHoles: /*i18n*/ { id: 'Not here: {papers}. S-04 says why.' },
   noInverter: /*i18n*/ { id: 'Not here until an inverter stands: {papers}' },
   wiringFailed: /*i18n*/ { id: 'Not here: {papers}. The wiring could not be worked out.' },
   yearUnread: /*i18n*/ {
@@ -50,7 +54,7 @@ const SET = {
 /** Why drawings of the electric or of the structure are not in the list. */
 const NO_SHEET = {
   ...{ wiring: SET.noWiring, wiring_failed: SET.wiringFailed, inverter: SET.noInverter },
-  steel: SET.noSteel,
+  ...{ steel: SET.noSteel, bars: SET.noBars, holes: SET.noHoles },
 } as const;
 
 export function studioPaperSetWords(t: T) {
@@ -59,6 +63,9 @@ export function studioPaperSetWords(t: T) {
     /** The BOM by the name that stands on this reader's paper. */
     bomFor: (reader: DrawingReader) =>
       bomPaperWords(t).title({ reader: bomReaderFor(reader), money: null }),
+    /** What that BOM says more, or less, than the list on the screen; `null`: it says the same as the paper's name. */
+    bomShows: (reader: DrawingReader) =>
+      bomReaderFor(reader) === 'crew' ? studioBomPapersWords(t).shows('crew') : null,
     basis: basisPaperWords(t).title,
     count: (count: number) => t(SET.count, { count }),
     more: (count: number) => t(SET.more, { count }),

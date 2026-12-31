@@ -22,7 +22,7 @@ import {
   sideWideOf,
 } from './steel-maker-input';
 import { mirrored, type RunLine, stubbedOf } from './steel-maker-leg-place';
-import { type LineMade, lineSteel } from './steel-maker-legs';
+import { type LegMade, type LineMade, lineSteel } from './steel-maker-legs';
 import { linesOf, sideClashes } from './steel-maker-lines';
 import { longRunOf } from './steel-maker-long-run';
 import {
@@ -75,14 +75,9 @@ function beams(pieces: SteelPieces, run: FrameRun, made: readonly LineMade[]) {
       line?.legs.find((leg) => legEndCode(leg.end, leg.mid) === beam.end);
     const [a, b] = [legOf(made[beam.from]), legOf(made[beam.to])];
     if (a === undefined || b === undefined) continue;
-    const drop = sizeH(run.sizes.rafter) + sizeH(beam.size) / 2;
-    pieces.bar(
-      'beam',
-      beam.size,
-      raised3(a.frameTop, -drop),
-      raised3(b.frameTop, -drop),
-      run.table.u,
-    );
+    const under = (leg: LegMade) =>
+      raised3(leg.frameTop, -(sizeH(leg.over) + sizeH(beam.size) / 2));
+    pieces.bar('beam', beam.size, under(a), under(b), run.table.u);
   }
 }
 
@@ -148,8 +143,7 @@ function runSteel(
   const made = lines.map((line, i) =>
     lineSteel(pieces, run, line, numbers[i] ?? i, notes, bare.get(i) ?? new Set()),
   );
-  for (const [i, line] of made.entries())
-    lineBraces(pieces, run, line, i === 0 || i === made.length - 1, notes);
+  for (const i of made.keys()) lineBraces(pieces, run, made, i, notes);
   bayBraces(pieces, run, made, notes);
   runBars(pieces, run, lines, numbers, notes);
   beams(pieces, run, made);

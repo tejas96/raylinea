@@ -33,6 +33,9 @@ export const STEEL_BAR_KINDS = [
 ] as const;
 export type SteelBarKind = (typeof STEEL_BAR_KINDS)[number];
 
+/** What a table stands on: its legs, or a pergola's posts. */
+export const STEEL_LEG_KINDS: readonly SteelBarKind[] = ['leg', 'post'];
+
 /**
  * The bars the panels or the whole table lie along, by their code: every frame has some, and from far they
  * alone say there is steel, so a site too big to draw whole shows these on every table (`STEEL_DRAW`).
@@ -166,3 +169,10 @@ export interface SteelHoldsCounted {
 
 /** The same as a screen shows it: `null` while a count is worked out. */
 export type SteelHoldsShown = { readonly [Kind in keyof SteelHoldsCounted]: number | null };
+
+/**
+ * Seen from the back of its web, the way its section's height stands up, a piece runs from its first end at the left
+ * to its other end at the right. `web`: its tall side; `top` and `under`: its two narrow sides; `face`: the flat of an
+ * angle or a plate. A leg's height stands along the ground, so its `top` is the narrow side that way.
+ */
+export type HoleSide = 'web' | 'top' | 'under' | 'face';

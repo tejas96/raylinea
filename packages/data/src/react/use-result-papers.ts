@@ -27,12 +27,12 @@ import type { useHouseCamera } from './use-house-camera';
 import type { ReadHouseSun } from './use-house-sun';
 import { usePaperSet } from './use-paper-set';
 import { usePowerCompany } from './use-power-company';
-import type { ResultWindow, ResultWindowAt } from './use-result-window';
+import { type ResultWindow, sheetsWindowOf } from './use-result-window';
 import { useRoofPapers } from './use-roof-papers';
 
 /** Who the page that prints the papers of the design is at; `null`: it is closed. */
-export const printedFor = (at: ResultWindowAt | null): DrawingReader | null =>
-  at?.tab === 'drawings' ? at.reader : null;
+export const printedFor = (window: Pick<ResultWindow, 'at'>): DrawingReader | null =>
+  sheetsWindowOf(window)?.reader ?? null;
 
 /** What a person may do with the papers. */
 interface MayDo {
@@ -104,12 +104,12 @@ export function useResultPapers(input: {
 } {
   const { designId, window, size, may, opened, wiring, signs, bom, year } = input;
   const { now, latest, queue, readAgain } = input;
-  const reader = printedFor(window.at);
+  const reader = printedFor(window);
   const saved = { designId, latest, queue, readAgain };
   const rates = useSameData(ratesOf(bom, reader));
   const told = { ...now, wiringFaults: () => wiringFaultsOf(wiring) };
   const files = useDrawingsPaper({
-    ...{ ...saved, open: window.at?.tab === 'drawings', shotsOf: input.drawings.shotsOf },
+    ...{ ...saved, open: sheetsWindowOf(window) !== null, shotsOf: input.drawings.shotsOf },
     now: told,
   });
   const basis = useBasisPaper({ ...saved, now: told });
