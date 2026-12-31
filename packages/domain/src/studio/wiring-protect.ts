@@ -96,6 +96,13 @@ export function fuseFrom(
   return Math.floor((maxFuseA ?? facts.strings.panelMaxFuseA) / iscA + HAIR) + 2;
 }
 
+/** Whether so many strings on one input each need a fuse. */
+export const needsFuseOf = (
+  panel: Pick<PanelFacts, 'iscA' | 'maxFuseA'>,
+  twins: number,
+  rules: WiringRules,
+): boolean => twins >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY);
+
 /** What a string's cable has to do; `null` while a datasheet does not say. */
 function stringWork(
   { span, panels, twins }: StringRead,
@@ -108,7 +115,7 @@ function stringWork(
   const at = worksAt(panel, span, panels.length);
   if (at === null) return null;
   const { facts } = rules;
-  const needsFuse = twins.length >= (fuseFrom(panel, rules) ?? Number.POSITIVE_INFINITY);
+  const needsFuse = needsFuseOf(panel, twins.length, rules);
   const fuseA = needsFuse ? stringFuseOf(panel, rules) : null;
   return {
     ...{ fuseA, needsFuse },

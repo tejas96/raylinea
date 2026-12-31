@@ -58,7 +58,7 @@ function wiredOf(ask: StepsAsk, made: SteelMade | null): WiredAsk | null {
   const likely = onLikelyMeter(wiring, phases, siteKw(document), facts.supply);
   const { legs, frames } = wiringLegsOf(made);
   const cables = wiringCablesOf({
-    ...{ document: { ...document, wiring: likely }, wiring, frames, facts },
+    ...{ document: { ...document, wiring: likely }, wiring, frames, rules },
     scene: roofSceneOf(document, roofs, roofsWorked(document, roofs, latitude)),
     legs: new Map(Object.entries(legs)),
   });

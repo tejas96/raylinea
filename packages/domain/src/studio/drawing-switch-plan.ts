@@ -23,7 +23,6 @@ import { acrossOf, extentOf, northDrawn, scaleFor, type ViewPlace, viewIn } from
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
 import { insideRings } from './panel-quads';
-import type { WiringParts } from './wiring-parts';
 import { shutdownOf } from './wiring-shutdown';
 
 /**
@@ -42,7 +41,7 @@ const FAR_OFF = 1000;
 /** Round the roofs, for the numbers. */
 const ROUND_IT = 11;
 
-/** Where each step of the list is on the plan. The DC box has no place of its own: it stands at its inverter. */
+/** Where each step of the list is on the plan. */
 function spotsOf({
   plan,
   parts,
@@ -51,15 +50,14 @@ function spotsOf({
   const { boxes = [], batteries = [] } = plan.document.wiring ?? {};
   const placed = (all: readonly { readonly place: { readonly at: GroundPoint } | null }[]) =>
     all.flatMap(({ place }) => place?.at ?? []);
-  const beside = (has: (part: WiringParts['boxes'][number]) => boolean) => {
-    const ids = new Set(parts.boxes.filter(has).map(({ load }) => load.box.id));
-    return placed(boxes.filter(({ id }) => ids.has(id)));
-  };
+  const switched = new Set(
+    parts.boxes.flatMap(({ load }) => (load.spec?.dcSwitch === 'no' ? [] : [load.box.id])),
+  );
   return {
     main_board: placed(places.stands.mains),
     board: placed(places.stands.boards),
-    inverter: beside(({ load }) => load.spec?.dcSwitch !== 'no'),
-    dc_box: beside(({ dcdb }) => dcdb !== null),
+    inverter: placed(boxes.filter(({ id }) => switched.has(id))),
+    dc_box: placed(places.dcdbs),
     combiner: placed(places.combiners),
     // Neither has a place in a design: the list says it in words.
     ...{ door: [], transformer: [] },

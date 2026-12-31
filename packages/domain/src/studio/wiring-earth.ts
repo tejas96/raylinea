@@ -55,7 +55,7 @@ export interface EarthedCase {
   readonly end: CableEnd;
   /** Metres of its wire inside its room. */
   readonly insideM: number;
-  /** The cable that leaves it, whose size its wire follows; `null` where none of ours does. */
+  /** The cable whose size its wire follows: the one that leaves it, or its inverter; `null` where none of ours does. */
   readonly cable: CableName | null;
 }
 
@@ -67,9 +67,11 @@ export interface EarthAsk {
   readonly rowOf: (id: string) => CableRow | null;
   /** The frames the Structure step made. */
   readonly frames: readonly EarthFrame[];
-  /** The inverters, the batteries, and the boards and cases of the AC side. */
+  /** The inverters with their DCDBs, the batteries, and the boards and cases of the AC side. */
   readonly cases: readonly EarthedCase[];
-  /** The DC boxes out at the panels. */
+  /** The DCDBs that no place was found for: their wires are laid nowhere. */
+  readonly unplaced: number;
+  /** The combiners out at the panels. */
   readonly combiners: readonly { readonly end: CableEnd; readonly cable: CableName }[];
   /** Where the first string begins: the frames' pit is dug near there. */
   readonly begins: GroundPoint | null;
@@ -189,7 +191,7 @@ function rodWays(
   });
 }
 
-/** The two wires of a DC box out at the panels: to the two nearest frames, else to a pit. */
+/** The two wires of a combiner: to the two nearest frames, else to a pit. */
 function combinerWays(
   net: CableNet,
   { node, into }: CableEnd,
@@ -247,14 +249,14 @@ function nearWhat(
 
 /** The pits of a design, every wire to them, and how many things find no way to one. */
 export function earthOf(ask: EarthAsk): WiringEarth {
-  const { document, net, surfaces, rowOf, cases, combiners } = ask;
+  const { document, net, surfaces, rowOf, cases, combiners, unplaced } = ask;
   const frames = frameJoints(document, { net, surfaces, rowOf }, ask.frames);
   const rods = rodsOf(document).map((at) => rodFoot(ask, at));
   const pits = pitsOf(ask, nearWhat(ask, frames));
   const [one, ...others] = pits;
   if (one === undefined) {
     // A market that asks for no pit asks for no wire; else all of it stands without earth.
-    const all = frames.length + combiners.length + cases.length + rods.length;
+    const all = frames.length + combiners.length + cases.length + rods.length + unplaced;
     return { pits: [], wires: [], lost: ask.count === 0 ? 0 : all };
   }
   // Where the market asks for fewer pits, one takes what has none of its own.
@@ -288,6 +290,6 @@ export function earthOf(ask: EarthAsk): WiringEarth {
       ...laid,
       { part: 'joint', ways: joint } as const,
     ].flatMap(wiresOf),
-    lost: joined.lost + laid.filter(({ ways }) => ways.length === 0).length,
+    lost: joined.lost + laid.filter(({ ways }) => ways.length === 0).length + unplaced,
   };
 }

@@ -183,6 +183,8 @@ export interface SiteWords {
   readonly height: string;
   /** Those that stand together by their numbers; `null`: the only one. */
   readonly inverters: (numbers: string | null) => string;
+  /** By the numbers of their inverters. */
+  readonly dcdb: (numbers: string | null) => string;
   readonly acdb: (numbers: string | null) => string;
   readonly main: (numbers: string | null) => string;
   readonly meter: string;

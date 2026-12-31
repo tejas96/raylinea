@@ -1,13 +1,14 @@
-import type { GridStands } from './cables';
 import type { StudioDocument } from './document';
 import { DRAWING_BODY } from './drawing-frame';
 import { sizeWithin } from './drawing-letters';
 import type { DrawingMark, Spot } from './drawing-marks';
 import { boxDrawn, linesDrawn, type Room, wordsDrawn } from './drawing-pen';
 import { numbersSaid } from './drawing-plan';
+import type { WiringPlaces } from './drawing-read';
 import type { ViewPlace } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
 import type { GroundPoint } from './ground';
+import type { WirePlace } from './wiring';
 
 /** The equipment of the wiring on a plan, each with its name beside the plan. */
 
@@ -54,16 +55,29 @@ export function together({ places, say }: StandingKind, nearM: number): readonly
   );
 }
 
-/** The inverters and the batteries, then the boards, the company's own cases and the meter. */
+/** The place of the DCDB of each inverter, in the order of the inverters: it has the number of its own. */
+export const dcdbPlaces = (
+  wiring: StudioDocument['wiring'],
+  dcdbs: WiringPlaces['dcdbs'],
+): readonly (WirePlace | null)[] =>
+  (wiring?.boxes ?? []).map(({ id }) => dcdbs.find(({ box }) => box === id)?.place ?? null);
+
+/** The inverters with their DCDBs and the batteries, then the boards, the company's own cases and the meter. */
 export function equipmentOf(
   { wiring }: Pick<StudioDocument, 'wiring'>,
-  stands: GridStands | null,
+  places: Pick<WiringPlaces, 'stands' | 'dcdbs'> | null,
   { battery, place }: DrawingWords,
 ): readonly Standing[] {
-  const { boards = [], mains = [], company = [], meter = null }: Partial<GridStands> = stands ?? {};
+  const {
+    boards = [],
+    mains = [],
+    company = [],
+    meter = null,
+  }: Partial<WiringPlaces['stands']> = places?.stands ?? {};
   const cases = [...new Set(company.map(({ kind }) => kind))];
   const kinds: readonly StandingKind[] = [
     { places: (wiring?.boxes ?? []).map((box) => box.place), say: place.inverters },
+    { places: dcdbPlaces(wiring, places?.dcdbs ?? []), say: place.dcdb },
     { places: (wiring?.batteries ?? []).map((each) => each.place), say: () => battery },
     { places: boards.map((board) => board.place), say: place.acdb },
     { places: mains.map((board) => board.place), say: place.main },
@@ -86,12 +100,16 @@ const NAMES_APART = 5.6;
 const OUT = 13;
 const ASIDE = 14;
 
-/** One box of the equipment, the same size at every scale. */
-export const equipmentBox = ([x, y]: Spot): DrawingMark =>
-  boxDrawn(
-    { ink: 'ink', fill: 'paper', wide: 0.45 },
-    { x: x - BOX / 2, y: y - BOX / 2, w: BOX, h: BOX },
-  );
+/** The room of one box of the equipment, the same size at every scale. */
+export const equipmentRoom = ([x, y]: Spot): Room => ({
+  x: x - BOX / 2,
+  y: y - BOX / 2,
+  w: BOX,
+  h: BOX,
+});
+
+export const equipmentBox = (at: Spot): DrawingMark =>
+  boxDrawn({ ink: 'ink', fill: 'paper', wide: 0.45 }, equipmentRoom(at));
 
 export type PlanSide = 'left' | 'right' | 'over' | 'under';
 

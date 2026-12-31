@@ -111,6 +111,12 @@ export interface CombinerStand {
   readonly place: WirePlace | null;
 }
 
+/** The DCDB before an inverter: its strings go through it. `null`: no place is free, and they go straight on. */
+export interface DcdbStand {
+  readonly box: BoxId;
+  readonly place: WirePlace | null;
+}
+
 /** The cable that takes a combiner's strings on to its inverter. */
 export interface CombinerCable {
   readonly box: BoxId;
@@ -143,6 +149,8 @@ export interface WiringCables {
   readonly stands: GridStands;
   readonly combinerStands: readonly CombinerStand[];
   readonly combiners: readonly CombinerCable[];
+  /** One for each inverter that has a DCDB, in their order. */
+  readonly dcdbs: readonly DcdbStand[];
   readonly strings: readonly StringCable[];
   readonly stretches: readonly CableStretch[];
   readonly grid: readonly GridCable[];

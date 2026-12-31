@@ -6,7 +6,7 @@ import { type CombinerCable, type CombinerStand, wayLengthM } from './cables';
 import type { StudioDocument } from './document';
 import { meanOf } from './ground';
 import type { StudioWiring } from './wiring';
-import { boardName } from './wiring-boards';
+import { boardName, boardsPlaced } from './wiring-boards';
 import { placeGone } from './wiring-box-place';
 import { combinersOf } from './wiring-combiners';
 import { type BoxId, cableNameOf } from './wiring-ids';
@@ -28,7 +28,9 @@ export function combinerStandsOf(
   const { spot } = wiringSiteOf(document);
   const byId = new Map(wiring.strings.map((string) => [string.id, string]));
   const moved = new Map((wiring.boards ?? []).map((board) => [boardName(board), board.place]));
-  const before: Standing[] = [];
+  const before: Standing[] = boardsPlaced(wiring.boards).map(({ place: { at }, size }) => ({
+    ...{ at, wideM: size.wideM },
+  }));
   const free = freeStands({ document, surfaces }, COMBINER_CASE);
   return all.map((combiner): CombinerStand => {
     const { box, nth, strings } = combiner;

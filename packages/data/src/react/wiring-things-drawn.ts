@@ -2,6 +2,7 @@ import {
   type BoxId,
   batteryAt,
   batteryHoldsKwh,
+  dcdbOf,
   faultTone,
   type InHand,
   type StoodThing,
@@ -116,10 +117,15 @@ export function thingsDrawn(
     i: number,
   ): ThingDrawn['holds'] =>
     each.board.boxes.length === 0 ? null : { nth: i + 1, boxes: each.board.boxes.length };
+  const beforeOf = (box: BoxId): ThingDrawn['holds'] =>
+    cables.dcdbs.length < 2 ? null : { before: wiring.boxes.findIndex(({ id }) => id === box) + 1 };
   return [
     ...batteries,
     ...cables.combinerStands.flatMap(({ box, nth, place }) =>
       one('dc', `dc:${box}:${nth}`, board({ kind: 'dc', boxes: [box], nth }), place),
+    ),
+    ...cables.dcdbs.flatMap(({ box, place }) =>
+      one('dcdb', `dcdb:${box}`, board(dcdbOf(box)), place, beforeOf(box)),
     ),
     ...boards.flatMap((each, i) =>
       one('ac', `ac:${i}`, board(each.board), each.place, listed === 'ac' ? of(each, i) : null),

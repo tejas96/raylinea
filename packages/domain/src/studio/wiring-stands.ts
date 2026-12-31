@@ -1,7 +1,7 @@
 import { type GroundPoint, meanOf } from './ground';
 import type { WirePlace } from './wiring';
 import { BOXES_ON_BOARD, boardsOf } from './wiring-boards';
-import { BOARD_ROOM_M, type StandSize } from './wiring-stand-size';
+import { BOARD_ROOM_M, type RowSize, type StandSize } from './wiring-stand-size';
 import { freeStands, type Standing } from './wiring-stands-free';
 import {
   bestWallSpot,
@@ -60,14 +60,14 @@ function byBoard<Item>(items: readonly Item[], boards: readonly number[] | undef
 
 /**
  * The room each box takes along its wall, and in it the room of the board that stands on its left: beside
- * the middle box of a group, where there is more than one group (`gridStandsOf`).
+ * the middle box of a group, where there is more than one group (`gridStandsOf`). Its DCDB stands on its right.
  */
-export function roomsOf(sizes: readonly StandSize[], boards?: readonly number[]) {
+export function roomsOf(sizes: readonly RowSize[], boards?: readonly number[]) {
   const many = sizes.length > BOXES_ON_BOARD;
   return byBoard(sizes, boards).flatMap((group) =>
-    group.map(({ wideM, sideM }, i) => {
+    group.map(({ wideM, sideM, rightM }, i) => {
       const boardM = many && i === Math.floor((group.length - 1) / 2) ? BOARD_ROOM_M : 0;
-      return { boardM, wideM: wideM + sideM + boardM };
+      return { boardM, rightM, wideM: wideM + sideM + boardM + rightM };
     }),
   );
 }
@@ -113,7 +113,7 @@ function rowSpot(
 /** A box with the room it takes in its row (`roomsOf`), and the panels it is near. */
 interface InRow {
   readonly size: StandSize;
-  readonly room: { readonly boardM: number; readonly wideM: number };
+  readonly room: ReturnType<typeof roomsOf>[number];
   readonly panels: readonly GroundPoint[];
 }
 
@@ -137,7 +137,7 @@ function inOneRow(
   const left = spot.alongM - (by * wideM) / 2;
   let at = left + by * meterM;
   const boxes = row.map(({ size, room }) => {
-    const middle = at + (by * (room.wideM + room.boardM)) / 2;
+    const middle = at + (by * (room.wideM + room.boardM - room.rightM)) / 2;
     at += by * room.wideM;
     return hungAt(spot, middle, size.highM);
   });
@@ -201,14 +201,14 @@ function inRows(laying: Laying, row: readonly InRow[]): Laying | null {
  */
 export function standsOf(
   ask: StandsAsk,
-  sizes: readonly StandSize[],
+  sizes: readonly RowSize[],
   panelsOf: readonly (readonly GroundPoint[])[],
 ): Stands | null {
   const rooms = roomsOf(sizes, ask.boards);
   const all = sizes.map(
     (size, i): InRow => ({
       ...{ size, panels: panelsOf[i] ?? [] },
-      room: rooms[i] ?? { boardM: 0, wideM: size.wideM + size.sideM },
+      room: rooms[i] ?? { boardM: 0, rightM: 0, wideM: size.wideM + size.sideM },
     }),
   );
   const start: Laying = {

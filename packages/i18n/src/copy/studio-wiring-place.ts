@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Translator } from '../runtime';
 import { sentencesOf } from './list-of';
-import type { WiringFigures } from './studio-wiring-figures';
+import { boxNamed, type WiringFigures } from './studio-wiring-figures';
 import { numberWords } from './studio-wiring-number';
 
 type T = Translator['t'];
@@ -180,9 +180,9 @@ export function studioWiringPlaceWords(t: T) {
         nth === null ? t(WHAT.box) : t(WHAT.nth, { nth }),
       all: (count: number) => t(WHAT.all, { count }),
       meter: t(WHAT.meter),
-      /** By its kind; a kind of a later release reads as an AC box. */
-      board: (kind: string, say: WiringFigures) =>
-        t(BOARD[kind] ?? WHAT.board, { box: say.names.acBox }),
+      /** By what it is called (`boardCalled`); one of a later release reads as an AC box. */
+      board: (called: string, say: WiringFigures) =>
+        t(BOARD[called] ?? WHAT.board, { box: boxNamed(called, say) }),
       joins: t(WHAT.joins),
       battery: t(WHAT.battery),
     },

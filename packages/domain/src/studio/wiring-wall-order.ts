@@ -1,7 +1,7 @@
 import type { GroundPoint } from './ground';
 import { between, nearestOnSegment } from './roof-shape';
 import type { CableWall } from './wiring-shapes';
-import type { StandSize } from './wiring-stand-size';
+import type { RowSize } from './wiring-stand-size';
 import { middleOf } from './wiring-stands';
 import { bestWallSpot, rightAlong, type SpotsAsk } from './wiring-wall-spots';
 
@@ -11,7 +11,7 @@ import { bestWallSpot, rightAlong, type SpotsAsk } from './wiring-wall-spots';
  */
 export function orderAlongWalls(
   ask: SpotsAsk,
-  sizes: readonly StandSize[],
+  sizes: readonly RowSize[],
   panelsOf: readonly (readonly GroundPoint[])[],
 ): readonly number[] {
   const { walls } = ask.surfaces;
@@ -25,7 +25,7 @@ export function orderAlongWalls(
   const at = sizes.map((size, i) => {
     const panels = panelsOf[i] ?? [];
     const looked = { ...ask, panelsEach: panels.length };
-    const spot = bestWallSpot(looked, middleOf(panels), size.wideM + size.sideM, []);
+    const spot = bestWallSpot(looked, middleOf(panels), size.wideM + size.sideM + size.rightM, []);
     if (spot === null) return { i, wall: walls.length, alongM: 0 };
     const wall = (walls.indexOf(spot.wall) - first + walls.length) % walls.length;
     return { i, wall, alongM: rightAlong(spot.wall) * spot.alongM };

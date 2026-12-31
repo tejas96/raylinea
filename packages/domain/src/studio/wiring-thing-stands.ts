@@ -1,17 +1,13 @@
 import type { WiringCables } from './cables';
-import type { StudioWiring, WirePlace } from './wiring';
+import type { StudioWiring, WiredBoard, WirePlace } from './wiring';
 import { batteryAt, batterySizeOf } from './wiring-battery';
-import { boardName } from './wiring-boards';
+import { boardName, dcdbOf, isDcdb, sizeOfBoard } from './wiring-boards';
 import { placeGiven, type WiredThing } from './wiring-hand-things';
-import {
-  COMBINER_CASE,
-  type PlacedThing,
-  SMALL_CASE,
-  type StandSize,
-  standSizeOf,
-} from './wiring-stand-size';
+import { type PlacedThing, SMALL_CASE, type StandSize, sizeOfModel } from './wiring-stand-size';
 
 /** Each thing of a wiring as it stands now: what it measures, and where. */
+
+type Stands = Pick<WiringCables, 'stands' | 'combinerStands' | 'dcdbs'>;
 
 /** What a thing of a wiring measures. */
 export function sizeOfThing(wiring: StudioWiring, thing: WiredThing): StandSize {
@@ -19,29 +15,37 @@ export function sizeOfThing(wiring: StudioWiring, thing: WiredThing): StandSize 
     const battery = batteryAt(wiring, thing.joins);
     return battery === null ? SMALL_CASE : batterySizeOf(battery);
   }
-  if (thing.of === 'board' && thing.board.kind === 'dc') return COMBINER_CASE;
+  if (thing.of === 'board') return sizeOfBoard(thing.board);
   if (thing.of !== 'box') return SMALL_CASE;
   const model = wiring.boxes.find(({ id }) => id === thing.box)?.model;
-  const spec = wiring.models.find(({ id }) => id === model)?.spec;
-  return spec === undefined ? SMALL_CASE : standSizeOf(spec);
+  return model === undefined ? SMALL_CASE : sizeOfModel(wiring.models, model);
+}
+
+/** Where a DCDB or a combiner stands. */
+function onPanelsSide(
+  { combinerStands, dcdbs }: Pick<WiringCables, 'combinerStands' | 'dcdbs'>,
+  board: Omit<WiredBoard, 'place'>,
+): WirePlace | null {
+  const { boxes, nth } = board;
+  const mine = isDcdb(board)
+    ? dcdbs.find(({ box }) => box === boxes[0])
+    : combinerStands.find((each) => each.box === boxes[0] && each.nth === nth);
+  return mine?.place ?? null;
 }
 
 /** Where a thing stands: a board nobody moved has the studio's own place, which is known with the cables. */
 export function placeOfThing(
   wiring: StudioWiring,
-  cables: Pick<WiringCables, 'stands' | 'combinerStands'> | null,
+  cables: Stands | null,
   thing: WiredThing,
 ): WirePlace | null {
   if (thing.of === 'box' || thing.of === 'battery') return placeGiven(wiring, thing);
   if (thing.of === 'meter') return wiring.meter ?? cables?.stands.meter ?? null;
   if (thing.of === 'joins') return wiring.joins ?? cables?.stands.meter ?? null;
   if (cables === null) return null;
-  const { kind, boxes, nth } = thing.board;
+  const { kind } = thing.board;
   const { boards, mains, company } = cables.stands;
-  if (kind === 'dc') {
-    const mine = cables.combinerStands.find((each) => each.box === boxes[0] && each.nth === nth);
-    return mine?.place ?? null;
-  }
+  if (kind === 'dc') return onPanelsSide(cables, thing.board);
   if (kind !== 'ac' && kind !== 'main') {
     return company.find((each) => each.kind === kind)?.place ?? null;
   }
@@ -50,8 +54,25 @@ export function placeOfThing(
   return all.find(({ board }) => boardName(board) === name)?.place ?? null;
 }
 
-/** All that a person placed, but one: a thing in hand may not go where one of them is. */
-export function othersPlaced(wiring: StudioWiring, but: WiredThing): readonly PlacedThing[] {
+/** Every board as the cables tell where it stands. */
+function boardsStanding({ stands, combinerStands, dcdbs }: Stands): readonly WiredThing[] {
+  return [
+    ...[...stands.boards, ...stands.mains].map(({ board }) => board),
+    ...stands.company.map(({ kind }) => ({ kind, boxes: [] })),
+    ...combinerStands.map(({ box, nth }) => ({ kind: 'dc', boxes: [box], nth }) as const),
+    ...dcdbs.map(({ box }) => dcdbOf(box)),
+  ].map((board) => ({ of: 'board', board }));
+}
+
+/**
+ * What else stands: a thing in hand may not go where one of them is. A board that nobody placed gives way to an
+ * inverter, a battery and the meter, but not to another board.
+ */
+export function othersPlaced(
+  wiring: StudioWiring,
+  cables: Stands | null,
+  but: WiredThing,
+): readonly PlacedThing[] {
   const things: readonly WiredThing[] = [
     ...wiring.boxes.map(({ id }) => ({ of: 'box', box: id }) as const),
     ...(wiring.batteries ?? []).map(({ joins }) => {
@@ -59,10 +80,14 @@ export function othersPlaced(wiring: StudioWiring, but: WiredThing): readonly Pl
     }),
     { of: 'meter' },
     { of: 'joins' },
+    ...(cables === null
+      ? (wiring.boards ?? []).map((board) => ({ of: 'board', board }) as const)
+      : boardsStanding(cables)),
   ];
   return things.flatMap((thing) => {
     if (sameThing(thing, but)) return [];
-    const place = placeGiven(wiring, thing);
+    const studios = but.of === 'board' ? placeOfThing(wiring, cables, thing) : null;
+    const place = studios ?? placeGiven(wiring, thing);
     return place === null ? [] : [{ place, size: sizeOfThing(wiring, thing) }];
   });
 }

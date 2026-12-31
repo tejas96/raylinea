@@ -18,7 +18,7 @@ function casePicked(met: WiringDrawn['things'][number] | undefined): ThingPicked
   const id = caseNameOf(met.key);
   if (met.what === 'battery') return { of: 'battery', id };
   const metered = met.what === 'meter' || met.what === 'joins';
-  return { of: metered ? 'meter' : 'board', id };
+  return metered ? { of: 'meter', id } : { of: 'board', id, called: met.what };
 }
 
 function rowPicked(row: string, rows: HouseDrawn['rows'], tables: SteelTables): ThingPicked {

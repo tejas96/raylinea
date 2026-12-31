@@ -39,13 +39,13 @@ function wrongOf(view: MoveView, facts: WiringFacts): Said | null {
 }
 
 /** What it is, for one that no sun warms: the meter, a board, the electrical panel. */
-function nameOf({ thing, count, nth }: MoveView, facts: WiringFacts): TranslatedText {
+function nameOf({ thing, board, count, nth }: MoveView, facts: WiringFacts): TranslatedText {
   const { what } = facts.words.wiring.place;
   if (thing.of === 'all') return what.all(count);
   if (thing.of === 'meter') return what.meter;
   if (thing.of === 'joins') return what.joins;
   if (thing.of === 'battery') return what.battery;
-  return thing.of === 'box' ? what.box(nth) : what.board(thing.board.kind, facts.say);
+  return board === null ? what.box(nth) : what.board(board, facts.say);
 }
 
 const isMeter = (thing: MoveView['thing']): boolean =>

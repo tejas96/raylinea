@@ -13,7 +13,7 @@ import {
   type WirePlace,
 } from './wiring';
 import { batterySizeOf } from './wiring-battery';
-import { boardName } from './wiring-boards';
+import { boardName, boardsPlaced } from './wiring-boards';
 import { placeGone } from './wiring-box-place';
 import { companyCasesOf } from './wiring-guards';
 import type { BoxId, SourceId } from './wiring-ids';
@@ -22,7 +22,7 @@ import { minus, plus } from './wiring-places';
 import { panelsOfRuns } from './wiring-runs';
 import { wiringSiteOf } from './wiring-site';
 import { type AcBoard, acBoardsOf, mainBoardsOf } from './wiring-sources';
-import { BOARD_ROOM_M, SMALL_CASE, type StandSize, standSizeOf } from './wiring-stand-size';
+import { BOARD_ROOM_M, SMALL_CASE, sizeOfModel } from './wiring-stand-size';
 import { freeStands, type StandsOn } from './wiring-stands-free';
 import { wallOfPlace } from './wiring-wall-spots';
 
@@ -46,13 +46,13 @@ export function leftOf(faceDeg: number): GroundPoint {
 }
 
 /** A place `byM` metres beside another, on the same wall, roof or ground. */
-const besideOf = (place: WirePlace, byM: number): WirePlace => ({
+export const besideOf = (place: WirePlace, byM: number): WirePlace => ({
   ...place,
   at: plus(place.at, times(leftOf(place.faceDeg), byM)),
 });
 
 /** Whether a place on a wall has that wall behind it. */
-function onItsWall(surfaces: CableSurfaces, place: WirePlace): boolean {
+export function onItsWall(surfaces: CableSurfaces, place: WirePlace): boolean {
   if (place.on === 'ground' || place.on === 'roof') return true;
   const found = wallOfPlace(surfaces, place);
   if (found === null) return false;
@@ -72,27 +72,26 @@ interface InTheWay {
 
 const small = (place: WirePlace): InTheWay => ({ place, wideM: SMALL_CASE.wideM });
 
-const sizeOf = ({ models }: Pick<StudioWiring, 'models'>, { model }: WiredBox): StandSize => {
-  const spec = models.find(({ id }) => id === model)?.spec;
-  return spec === undefined ? SMALL_CASE : standSizeOf(spec);
-};
-
-/** Each inverter, with what its cables take beside it, and each battery. */
+/** Each inverter, with what its cables take beside it, each battery, and each board that a person placed. */
 function casesOf(wiring: StudioWiring, cablesM: (box: BoxId) => number): readonly InTheWay[] {
   return [
     ...wiring.boxes.map(
       (box): InTheWay => ({
         place: box.place,
-        wideM: sizeOf(wiring, box).wideM + cablesM(box.id),
+        wideM: sizeOfModel(wiring.models, box.model).wideM + cablesM(box.id),
       }),
     ),
     ...(wiring.batteries ?? []).map(
       (battery): InTheWay => ({ place: battery.place, wideM: batterySizeOf(battery).wideM }),
     ),
+    ...boardsPlaced(wiring.boards).map(({ place, size: { wideM } }) => ({ place, wideM })),
   ];
 }
 
-/** What stands along the walls: each inverter with the cables that come down beside it, and each battery. */
+/**
+ * What stands along the walls. Each inverter has the room of its strings' cables, also where they come down at its
+ * DCDB: that finds its place after the boards.
+ */
 function inTheWay(wiring: StudioWiring): readonly InTheWay[] {
   const onBox = new Map<BoxId, number>();
   for (const { to } of wiring.strings) {
@@ -133,7 +132,7 @@ function besideBox(
   box: WiredBox,
   taken: readonly InTheWay[],
 ): WirePlace | null {
-  const { wideM, sideM } = sizeOf(wiring, box);
+  const { wideM, sideM } = sizeOfModel(wiring.models, box.model);
   const byM = (wideM + sideM + BOARD_ROOM_M) / 2;
   const places = [besideOf(box.place, byM), besideOf(box.place, -byM)];
   const clear = clearOf(
@@ -186,7 +185,7 @@ function companyStands(
 }
 
 /** Where a person put a board, if they moved it: one whose wall or roof is gone is the studio's again. */
-function movedTo(
+export function movedTo(
   { boards }: StudioWiring,
   surfaces: CableSurfaces,
   board: Omit<WiredBoard, 'place'>,
@@ -231,9 +230,7 @@ export function gridStandsOf(
   }
   const taken: InTheWay[] = [...inTheWay(wiring)];
   const nearMeter = meter === null ? null : besideMeter(surfaces, meter, towards, taken);
-  // Every place a person gave a board is taken before the studio stands the others.
   const moved = list.map(({ board }) => movedTo(wiring, surfaces, board));
-  taken.push(...moved.flatMap((place) => (place === undefined ? [] : [small(place)])));
   const byLines = linesStand({ document, surfaces }, wiring, taken);
   const ownOf = ({ board: { boxes }, from }: AcBoard): WirePlace | null => {
     if (list.length === 1 && nearMeter !== null) return nearMeter;

@@ -1,6 +1,13 @@
 import type { StudioDocument } from './document';
 import { lineIn } from './drawing-cut';
-import { equipmentBox, type Standing, TOGETHER_M, together } from './drawing-equipment';
+import {
+  dcdbPlaces,
+  equipmentBox,
+  equipmentRoom,
+  type Standing,
+  TOGETHER_M,
+  together,
+} from './drawing-equipment';
 import { wordsWide } from './drawing-letters';
 import type { DrawingMark, SheetMark, Spot } from './drawing-marks';
 import { marksOf, type Room, wordsAmid, wordsDrawn } from './drawing-pen';
@@ -16,7 +23,7 @@ import type { GroundPoint } from './ground';
 
 export interface EndsAsk {
   readonly document: Pick<StudioDocument, 'wiring'>;
-  readonly places: Pick<WiringPlaces, 'stands' | 'combiners'>;
+  readonly places: Pick<WiringPlaces, 'stands' | 'combiners' | 'dcdbs'>;
 }
 
 type Placed = { readonly at: GroundPoint } | null;
@@ -31,7 +38,7 @@ const placesOf = ({
   board: stands.boards.map(({ place }) => place),
 });
 
-/** The things that some strings end at, those that stand nearer than `nearM` under one name. */
+/** The things that some strings end at, with the DCDBs they go through, those that stand nearer than `nearM` under one name. */
 export function stringEndsOf(
   ask: EndsAsk,
   strings: readonly StringPlaced[],
@@ -43,8 +50,11 @@ export function stringEndsOf(
     const mine = new Set(strings.flatMap(({ goes }) => (goes.to === to ? [goes.at ?? 1] : [])));
     return places[to].map((each, i) => (mine.has(i + 1) ? each : null));
   };
+  const inverters = used('inverter');
+  const dcdbs = dcdbPlaces(ask.document.wiring, ask.places.dcdbs);
   return [
-    { places: used('inverter'), say: place.inverters },
+    { places: inverters, say: place.inverters },
+    { places: dcdbs.map((each, i) => (inverters[i] ? each : null)), say: place.dcdb },
     { places: used('combiner'), say: electric.line.combiners },
     { places: used('board'), say: place.acdb },
   ].flatMap((kind) => together(kind, Math.max(TOGETHER_M, nearM)));
@@ -55,13 +65,30 @@ const ON_WAY = 3.4;
 /** From the middle of a box to its name. */
 const OFF = 2.8;
 
-/** Where a name may stand: right of its box, left of it, under it, over it. */
-const nameWays = (says: string, [x, y]: Spot): readonly (readonly DrawingMark[])[] => [
-  [wordsDrawn(says, [x + OFF, y + 1.3], LETTERS)],
-  [wordsDrawn(says, [x - OFF, y + 1.3], LETTERS, { from: 'end' })],
-  [wordsAmid(says, [x, y + OFF + 1.6], LETTERS)],
-  [wordsAmid(says, [x, y - OFF - 1.6], LETTERS)],
-];
+/** The rows under a box and over it where its name may stand. */
+const ROWS = [0, 1] as const;
+const ROW_H = 4.8;
+/** The rows where the name of a thing past the window may stand. */
+const ASIDE = [0, 1, -1, 2, -2] as const;
+
+/** Where a name may stand: right of its boxes, left of them, or under or over the first, there also one row further. */
+const nameWays = (
+  says: string,
+  first: Spot,
+  others: readonly Spot[],
+): readonly (readonly DrawingMark[])[] => {
+  const [x, y] = first;
+  const all = [first, ...others];
+  const [left, right] = [Math.min(...all.map(([at]) => at)), Math.max(...all.map(([at]) => at))];
+  return [
+    [wordsDrawn(says, [right + OFF, y + 1.3], LETTERS)],
+    [wordsDrawn(says, [left - OFF, y + 1.3], LETTERS, { from: 'end' })],
+    ...ROWS.flatMap((row) => [
+      [wordsAmid(says, [x, y + OFF + 1.6 + row * ROW_H], LETTERS)],
+      [wordsAmid(says, [x, y - OFF - 1.6 - row * ROW_H], LETTERS)],
+    ]),
+  ];
+};
 
 const inRoom = ([x, y]: Spot, room: Room): boolean =>
   x >= room.x && x <= room.x + room.w && y >= room.y && y <= room.y + room.h;
@@ -85,14 +112,18 @@ export function stringEndsMarks(
 ): readonly SheetMark[] {
   const standing = stringEndsOf(ask, strings, NAMES_APART / place.k, words);
   const places = placesOf(ask);
-  // A name stands on no edge of a roof and on no cable, where there is another place for it.
+  // A name stands on no box, panel, edge of a roof or cable where there is another place for it.
   const lines = [
     ...outlines,
     ...ways.flatMap(({ line }) => line.slice(1).map((to, i) => [line[i] as Spot, to])),
   ];
+  const boxes = standing.map(({ at, others }) =>
+    [at, ...others].map(place.put).filter((spot) => inRoom(spot, window)),
+  );
+  const boxRooms = boxes.flat().map(equipmentRoom);
   const named = (spots: readonly (readonly DrawingMark[])[]): readonly DrawingMark[] => {
     const free = waysOffEdges(lines, spots).find(
-      (way) => lieIn(window, way) && clearOf(panels, way) && taken.take(way),
+      (way) => lieIn(window, way) && clearOf([...panels, ...boxRooms], way) && taken.take(way),
     );
     const [first = []] = spots;
     return free ?? [...behindWords(first), ...first];
@@ -105,13 +136,12 @@ export function stringEndsMarks(
     });
     return way === undefined ? null : (lineIn(way.line, window).at(-1)?.at(-1) ?? null);
   };
-  return standing.flatMap(({ says, at, others }): readonly SheetMark[] => {
-    const spots = [at, ...others].map(place.put).filter((spot) => inRoom(spot, window));
-    const [first] = spots;
-    if (first !== undefined)
+  return standing.flatMap(({ says, at, others }, i): readonly SheetMark[] => {
+    const [box, ...more] = boxes[i] ?? [];
+    if (box !== undefined)
       return [
-        ...marksOf('equipment', spots.map(equipmentBox)),
-        ...marksOf('name', named(nameWays(says, first))),
+        ...marksOf('equipment', [box, ...more].map(equipmentBox)),
+        ...marksOf('name', named(nameWays(says, box, more))),
       ];
     const out = leaves([at, ...others]);
     if (out === null) return [];
@@ -119,7 +149,13 @@ export function stringEndsMarks(
     const half = wordsWide(text, ON_WAY) / 2 + 1;
     const x = Math.min(Math.max(out[0], window.x + half), window.x + window.w - half);
     const y = Math.min(Math.max(out[1], window.y + 3), window.y + window.h - 3);
-    const said = [wordsAmid(text, [x, y], ON_WAY, { bold: true })];
+    // Over its cables, or in the next row where a box or a name stands there.
+    const rows = ASIDE.map((row) => [
+      wordsAmid(text, [x, y + row * ROW_H], ON_WAY, { bold: true }),
+    ]);
+    const [first = []] = rows;
+    const said =
+      rows.find((way) => lieIn(window, way) && clearOf(boxRooms, way) && taken.take(way)) ?? first;
     return marksOf('name', [...behindWords(said), ...said]);
   });
 }

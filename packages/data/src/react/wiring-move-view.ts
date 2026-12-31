@@ -3,9 +3,11 @@ import {
   type BoxId,
   type BoxLoad,
   batteryAt,
+  boardCalled,
   cableNameOf,
   FULL_SUN_HOURS,
   type InHand,
+  isDcdb,
   madeForOutside,
   placeGiven,
   type StudioWiring,
@@ -15,12 +17,19 @@ import {
 import { standsAt, type useWiringMove } from './use-wiring-move';
 import type { WiringWorks } from './use-wiring-works';
 import { takenBack, unmoved } from './wiring-move-back';
-import type { MoveView } from './wiring-parts-shown';
+import type { MoveView } from './wiring-move-shown';
 
 type Held = ReturnType<typeof useWiringMove>;
 
 type CablesOfIt = Pick<MoveView, 'metres' | 'lossPercent' | 'loses' | 'thickest'>;
 const NO_CABLES: CablesOfIt = { metres: null, lossPercent: null, loses: false, thickest: false };
+
+/** The inverter whose strings go to the thing in hand: itself, or the one of a DCDB. */
+function stringsTo(thing: InHand): BoxId | 'all' | null {
+  if (thing.of === 'all') return 'all';
+  if (thing.of === 'box') return thing.box;
+  return thing.of === 'board' && isDcdb(thing.board) ? (thing.board.boxes[0] ?? null) : null;
+}
 
 /** The metres of the cables that hang on the thing in hand, and the most any of them loses. */
 function cablesOf({ cables, worked, faults }: WiringWorks, thing: InHand): CablesOfIt {
@@ -28,8 +37,9 @@ function cablesOf({ cables, worked, faults }: WiringWorks, thing: InHand): Cable
   const most = new Set(
     faults.flatMap((each) => (each.kind === 'loses' && each.thickest ? [each.cable] : [])),
   );
-  if (thing.of === 'box' || thing.of === 'all') {
-    const mine = cables.strings.filter(({ box }) => thing.of === 'all' || box === thing.box);
+  const own = stringsTo(thing);
+  if (own !== null) {
+    const mine = cables.strings.filter(({ box }) => own === 'all' || box === own);
     const ids = new Set(mine.map(({ string }) => string));
     const works = worked.strings.filter(({ string }) => ids.has(string));
     return {
@@ -40,12 +50,12 @@ function cablesOf({ cables, worked, faults }: WiringWorks, thing: InHand): Cable
     };
   }
   if (thing.of === 'battery') {
-    const own =
+    const its =
       thing.joins === 'ac'
         ? worked.grid.find(({ cable }) => cable === 'battery:ac')
         : worked.batteries.find(({ box }) => box === thing.joins);
-    if (own === undefined) return NO_CABLES;
-    const { metres, lossPercent, state } = own;
+    if (its === undefined) return NO_CABLES;
+    const { metres, lossPercent, state } = its;
     return { metres, lossPercent, loses: state === 'loses', thickest: false };
   }
   // From the inverters to the meter, and what is lost on the longest of the ways there.
@@ -174,6 +184,7 @@ export function moveViewOf(
   const well = standsWell(works, thing, load, place, held);
   return {
     thing,
+    board: thing.of === 'board' ? boardCalled(thing.board) : null,
     nth: thing.of === 'box' && works.read.boxes.length > 1 ? (load?.nth ?? null) : null,
     count: works.read.boxes.length,
     on: place?.on ?? null,

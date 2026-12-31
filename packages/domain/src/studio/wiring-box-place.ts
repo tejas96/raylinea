@@ -110,7 +110,7 @@ interface Standing {
   readonly ring: Quad;
 }
 
-/** The things and the other inverters on one roof or on the ground. */
+/** The things, and the other cases of the wiring, on one roof or on the ground. */
 function standingOn(
   document: StudioDocument,
   roof: string | null,
@@ -128,6 +128,9 @@ function standingOn(
     .map(({ place, size }): Standing => ({ why: 'thing', ring: groundOfBox(place, size) }));
   return [...things, ...boxes];
 }
+
+/** The low panels of a roof that may meet the ground a thing keeps, of those of `lowPanels`. */
+export type PanelsNear = (roof: string, kept: Quad) => Iterable<Quad>;
 
 /** The panels of a roof that are too low for a thing to stand under them, or for a person to work before it. */
 export function lowPanels(
@@ -193,13 +196,14 @@ function onRoofRead(
   place: Extract<WirePlace, { readonly on: 'roof' }>,
   size: StandSize,
   others: readonly PlacedThing[],
+  panelsOf: PanelsNear,
 ): PlaceRead {
   const body = groundOfBox(place, size);
   if (floor.normalAt(place.at).up < STEEP_UP) return { refused: 'steep', warns: [] };
   const kept = keptGround(place, size);
   const standing = standingOn(document, floor.id, others);
   const met = standing.find(({ ring }) => meetsShape(body, ring));
-  const under = lowPanels(document, floor.id, size).some((quad) => ringsMeet(kept, quad));
+  const under = [...panelsOf(floor.id, kept)].some((quad) => ringsMeet(kept, quad));
   const rooms = document.roofs.filter(
     ({ id, corners }) => id !== floor.id && floor.keeps.includes(corners),
   );
@@ -251,8 +255,10 @@ export function placeReadOf(
   surfaces: CableSurfaces,
   thing: PlacedThing,
   others: readonly PlacedThing[],
+  /** Of who reads many places: the panels looked up once. */
+  panelsOf: PanelsNear = (roof) => lowPanels(document, roof, thing.size),
 ): PlaceRead {
-  const read = placeStands(document, surfaces, thing, others);
+  const read = placeStands(document, surfaces, thing, others, panelsOf);
   const tip = read.refused === null && read.warns.length === 0 ? tipOf(document, thing) : null;
   return tip === null ? read : { ...read, tip };
 }
@@ -263,6 +269,7 @@ function placeStands(
   surfaces: CableSurfaces,
   { place, size }: PlacedThing,
   others: readonly PlacedThing[],
+  panelsOf: PanelsNear,
 ): PlaceRead {
   if (place.on === 'wall' || place.on === 'inside') {
     return onWallRead(document, surfaces, place, size, others);
@@ -270,7 +277,7 @@ function placeStands(
   if (place.on === 'roof') {
     const floor = surfaces.floors.find(({ id }) => id === place.roof);
     if (floor === undefined) return { refused: 'narrow', warns: [] };
-    return onRoofRead(document, floor, place, size, others);
+    return onRoofRead(document, floor, place, size, others, panelsOf);
   }
   const body = groundOfBox(place, size);
   const standing = standingOn(document, null, others);

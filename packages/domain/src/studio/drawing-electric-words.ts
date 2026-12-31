@@ -132,8 +132,6 @@ export interface LineNoteWords {
   readonly lightning: string;
   readonly inside: string;
   readonly leak: string;
-  /** Where the DC box stands: the design has no place of its own for it. */
-  readonly dcBox: string;
   readonly earth: (pits: readonly ('panels' | 'inverter' | 'lightning')[]) => string;
   readonly load: string;
   readonly checked: string;

@@ -43,3 +43,7 @@ export interface WiringFigures {
   readonly mm2: (value: number) => string;
   readonly ohm: (value: number) => string;
 }
+
+/** The name of the box that a board is called by (`boardCalled`): a DCDB's own, and an AC box's for all others. */
+export const boxNamed = (called: string, { names }: Pick<WiringFigures, 'names'>): string =>
+  called === 'dcdb' ? names.dcBox : names.acBox;
