@@ -35,7 +35,7 @@ export function BuiltLine({
 }: {
   glyph: ShellGlyphName;
   title: string;
-  under: string;
+  under: string | null;
   end: ReactNode;
 }) {
   return (
@@ -43,7 +43,7 @@ export function BuiltLine({
       <ShellGlyph name={glyph} size="md" tone="secondary" />
       <span className="hg-approval-said">
         <b>{title}</b>
-        <small>{under}</small>
+        {under === null ? null : <small>{under}</small>}
       </span>
       {end}
     </>

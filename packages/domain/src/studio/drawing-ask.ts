@@ -35,6 +35,10 @@ function apartOf(
   return apart;
 }
 
+/** Where each table stood when its steel was made. */
+export const madeAtOf = ({ panels }: StudioDocument): SteelAsked['madeAt'] =>
+  new Map(panels?.rows.map(({ id, at }) => [id, at]));
+
 /** The steel as the drawings read it: with the walkways that its legs carry, and what an engineer draws. */
 function steelAskedOf(
   document: StudioDocument,
@@ -52,7 +56,7 @@ function steelAskedOf(
   const counts = walkCountsOf(walks, site, facts);
   const asked: SteelAsked = {
     ...{ made, feet, tables, cuts, joints: facts.joints, fixings: list.fixings },
-    madeAt: new Map(document.panels?.rows.map(({ id, at }) => [id, at])),
+    madeAt: madeAtOf(document),
     walkKg: walkLoadsOf(walks, counts, document, made),
     walksApartKg: apartOf(walks, counts),
     byEngineer: tablesByEngineer(made, byEngineerStanding(steel.byEngineer, document.panels)),

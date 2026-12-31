@@ -125,7 +125,7 @@ export function StudioPaperSet(props: Facts) {
     <>
       <ResultPageHead
         title={papers.title}
-        back={{ label: said.back, go: drawings.moves.closePrint }}
+        back={{ label: said.back, go: drawings.moves.toSheets }}
         words={words}
         onClose={moves.closeBom}
       />

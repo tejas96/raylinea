@@ -51,6 +51,9 @@ import { StudioBomRatesRepository } from './studio.bom-rates.repository';
 import { PlacesController, StudioController } from './studio.controller';
 import { StudioDesignHouseRepository } from './studio.design-house.repository';
 import { StudioDesignHouseService } from './studio.design-house.service';
+import { StudioDesignProgramsController } from './studio.design-programs.controller';
+import { StudioDesignProgramsRepository } from './studio.design-programs.repository';
+import { StudioDesignProgramsService } from './studio.design-programs.service';
 import { StudioDesignProposalController } from './studio.design-proposal.controller';
 import { StudioDesignProposalRepository } from './studio.design-proposal.repository';
 import { StudioDesignProposalService } from './studio.design-proposal.service';
@@ -236,6 +239,7 @@ const buildingOutlineProvider: Provider = {
     StudioDesignSignController,
     StudioDesignStageController,
     StudioDrawingsPaperController,
+    StudioDesignProgramsController,
     StudioEnergyPaperController,
     StudioBasisPaperController,
     StudioHandoverPaperController,
@@ -272,6 +276,8 @@ const buildingOutlineProvider: Provider = {
     StudioDocumentRepository,
     StudioDocumentService,
     StudioDrawingsPaperRepository,
+    StudioDesignProgramsRepository,
+    StudioDesignProgramsService,
     StudioDrawingsPaperService,
     StudioSignPapersService,
     StudioEnergyPaperRepository,

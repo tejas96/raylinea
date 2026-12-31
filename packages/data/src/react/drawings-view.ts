@@ -5,6 +5,7 @@ import type {
   DrawingReader,
   DrawingWords,
   DrawnSheet,
+  ProgramFile,
   ViewsBarred,
 } from '@raylinea/domain';
 import type { PaperOut, PaperTaker } from './bom-papers-view';
@@ -57,14 +58,25 @@ export interface DrawingsShown extends SheetsShown {
   /** What of the sheets could not be read; `canRetry`: reading it again may help, and else it comes by itself. */
   readonly unread: readonly DrawingsPart[];
   readonly canRetry: boolean;
-  /**
-   * The page that prints the papers of the design, for this reader; `awaits`: the signs that this reader's drawings
-   * wait for, as far as this device knows them. `null`: it is closed.
-   */
-  readonly print: {
-    readonly reader: DrawingReader;
-    readonly awaits: readonly DesignSignKind[];
-  } | null;
+  /** The page that stands open over the sheets; `null`: none. */
+  readonly page: PrintShown | ProgramsShown | null;
+}
+
+/** The page that prints the papers of the design. */
+export interface PrintShown {
+  readonly at: 'print';
+  readonly reader: DrawingReader;
+  /** The signs that this reader's drawings wait for, as far as this device knows them. */
+  readonly awaits: readonly DesignSignKind[];
+}
+
+/** The page of the files for other programs: which of them the design has something for. That of its drawings it always has. */
+export interface ProgramsShown {
+  readonly at: 'programs';
+  /** Anything stands in its 3D. */
+  readonly model: boolean;
+  /** `no_bars`: its steel is brackets and clamps alone. */
+  readonly steel: 'bars' | 'no_bars' | 'none';
 }
 
 export interface DrawingsScreen {
@@ -80,15 +92,19 @@ export interface DrawingsScreen {
     readonly toPrint: () => void;
     /** Picks another reader there. */
     readonly print: (reader: DrawingReader) => void;
-    readonly closePrint: () => void;
+    /** Opens the page of the files for other programs. */
+    readonly toPrograms: () => void;
+    /** From one of the two pages back to the sheets. */
+    readonly toSheets: () => void;
     /** What could not be read is read again. */
     readonly readAgain: () => void;
   };
 }
 
-/** A file beside their paper: all drawings for a CAD program, or the picture of `sheet`. */
+/** A file beside their paper: all drawings for a CAD program, the design for another one, or the picture of `sheet`. */
 export type DrawingsFile =
   | { readonly use: 'dxf' }
+  | { readonly use: ProgramFile }
   | { readonly use: 'png'; readonly sheet: Pick<DrawnSheet, 'code' | 'part' | 'pictures'> };
 
 /** Why a paper has not the 3D views of its set: this device could not keep them, or keeps none. */
@@ -98,6 +114,8 @@ export type ViewsLeftOut = 'failed' | ViewsBarred;
 export interface DrawingsFilesScreen {
   /** The sheet whose PNG was made without the picture that it has on the screen; `null`: that of none. */
   readonly unpictured: DrawingsFile | null;
+  /** The version that the last file is of; `null`: none came since the window opened. */
+  readonly version: number | null;
   /** Where the last press stands: it goes on while the page that prints them is open. */
   readonly file: PaperOut<DrawingsFile>;
   /** A press while one is out does nothing. */

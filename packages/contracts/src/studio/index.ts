@@ -3,6 +3,7 @@ export * from './basis-paper';
 export * from './bom-paper';
 export * from './bom-rates';
 export * from './design';
+export * from './design-programs';
 export * from './design-sign';
 export * from './design-stage';
 export * from './design-version';

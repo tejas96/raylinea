@@ -118,9 +118,11 @@ export const boxDropOf = (heightM: number, leastM: number): number =>
   Math.max(leastM - heightM, 0) / 2;
 
 /**
- * Bar `i`: its section across `x` (width) and `y` (height), its length along `z`. `widthM` and
- * `heightM` scale a plain box to the section's size; a true section keeps its own (1). `dropM` lets one
- * drawn thicker than its bar down by so much.
+ * Bar `i`: its section across `x` (width) and `y` (height), its length along `z`. The outline's right, where
+ * a section is open, lies toward `(to − from) × up`, as the maker says it, so `z` runs back from the
+ * bar's far end: the three ways keep their turn and its faces stay out. `widthM` and `heightM` scale a
+ * plain box to the section's size; a true section keeps its own (1). `dropM` lets one drawn thicker than
+ * its bar down by so much.
  */
 export function barMatrixOf(
   parts: SteelPartsDrawn,
@@ -136,10 +138,10 @@ export function barMatrixOf(
   const run = to.clone().sub(from);
   const long = run.length();
   basisOf(scene(bars.up, i, new Vector3()), run);
-  from.addScaledVector(up, -dropM);
+  to.addScaledVector(up, -dropM);
   return out
-    .makeBasis(side.multiplyScalar(widthM), up.multiplyScalar(heightM), way.multiplyScalar(long))
-    .setPosition(from);
+    .makeBasis(side.multiplyScalar(-widthM), up.multiplyScalar(heightM), way.multiplyScalar(-long))
+    .setPosition(to);
 }
 
 /** A small part's sides across `x`, up `y` and along `z`, m, as its family draws it. */

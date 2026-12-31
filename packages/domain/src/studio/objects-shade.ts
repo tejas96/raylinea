@@ -135,21 +135,28 @@ export interface ObjectShade {
   readonly cuts: readonly RoofCut[];
 }
 
+/** One thing's solids, by its id. */
+export interface ThingSolids {
+  readonly id: string;
+  readonly prisms: readonly ScenePrism[];
+}
+
 /** A lightning rod stands free on its roof and casts as a thing does. */
 const rodCasters = (
   document: StudioDocument,
   scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>,
   roofIndex: ReadonlyMap<string, number>,
-): readonly ScenePrism[] =>
-  (document.panels?.safety.rods ?? []).map(({ on, at, height }): ScenePrism => {
+): readonly ThingSolids[] =>
+  (document.panels?.safety.rods ?? []).map(({ id, on, at, height }) => {
     const footM = objectFootAt({ ...scene, walls: [], skins: [] }, roofIndex.get(on) ?? null, at);
-    return {
+    const prism: ScenePrism = {
       ...{ roof: OBJECT_PRISM_ROOF, part: 'body', holes: [], top: 'plain' },
       outer: rodRing(at),
       footM,
       topM: footM + height.metres,
       opacity: ROD_OPACITY,
     };
+    return { id, prisms: [prism] };
   });
 
 /** An inverter that stands on a roof or on the ground casts as its case on its stand does. */
@@ -157,11 +164,36 @@ const boxCasters = (
   document: StudioDocument,
   scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>,
   roofIndex: ReadonlyMap<string, number>,
-): readonly ScenePrism[] =>
-  boxThingsOf(document).flatMap(({ on, body }) => {
+): readonly ThingSolids[] =>
+  boxThingsOf(document).map(({ id, on, body }) => {
     const roof = on === null ? null : (roofIndex.get(on) ?? null);
-    return castersOf(body, objectFootAt({ ...scene, walls: [], skins: [] }, roof, body.at));
+    const footM = objectFootAt({ ...scene, walls: [], skins: [] }, roof, body.at);
+    return { id, prisms: castersOf(body, footM) };
   });
+
+/** Every thing as it stands, whether it casts here or not: one with an outline, or that the scan found and is no tree, as a block. */
+export function thingSolidsOf(
+  document: StudioDocument,
+  scene: Pick<RoofScene, 'prisms' | 'faces' | 'levels'>,
+): readonly ThingSolids[] {
+  const roofIndex = new Map(document.roofs.map((roof, i) => [roof.id, i]));
+  const things = objectsOf(document).map((object): ThingSolids => {
+    const roof = object.on === undefined ? null : (roofIndex.get(object.on) ?? null);
+    const footM = objectFootAt({ ...scene, walls: [], skins: [] }, roof, object.at);
+    if (object.outline === undefined && castsFromModel(object))
+      return { id: object.id, prisms: castersOf(object, footM) };
+    const block: ScenePrism = {
+      ...{ roof: OBJECT_PRISM_ROOF, part: 'body', holes: [], top: 'plain' },
+      ...{ outer: footprintOf(object), footM, topM: footM + object.height.metres },
+    };
+    return { id: object.id, prisms: [block] };
+  });
+  return [
+    ...things,
+    ...boxCasters(document, scene, roofIndex),
+    ...rodCasters(document, scene, roofIndex),
+  ];
+}
 
 /** The things' part of the one shade model, at the places `scene` was built from. */
 export function objectShadeOf(
@@ -186,7 +218,7 @@ export function objectShadeOf(
       });
     }
   }
-  prisms.push(...boxCasters(document, scene, roofIndex));
-  prisms.push(...rodCasters(document, scene, roofIndex));
+  for (const casters of [boxCasters, rodCasters])
+    prisms.push(...casters(document, scene, roofIndex).flatMap((thing) => thing.prisms));
   return { prisms, cuts };
 }

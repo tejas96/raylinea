@@ -105,6 +105,18 @@ export class FileDocumentService {
     );
   }
 
+  /** The same, where its bytes are made only for a record that has none yet: the first person who asks waits for them. */
+  async keepOnce({
+    make,
+    ...of
+  }: Omit<DocumentMade, 'bytes' | 'now'> & {
+    readonly make: () => Promise<Uint8Array>;
+  }): Promise<string> {
+    const { tenantId, subjectKind, subjectRef, copy = null } = of;
+    const kept = await this.kept(tenantId, subjectKind, subjectRef, copy);
+    return kept ?? this.keep({ ...of, bytes: await make(), now: Date.now() });
+  }
+
   /**
    * A signed address the renderer PUTs a record's document to, in its own process — for a document
    * too large to pass between workflow steps (a proposal's PDF). It is the copy's one key, so a

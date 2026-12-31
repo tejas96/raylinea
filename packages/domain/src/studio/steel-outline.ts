@@ -69,17 +69,25 @@ const angle = (h: number, b: number, t: number): OutlinePoint[] => [
   [-b / 2, h / 2],
 ];
 
-/** A Z: its top flange to the right, its foot to the left. */
-const zed = (h: number, b: number, t: number): OutlinePoint[] => [
-  [-b + t / 2, -h / 2],
-  [t / 2, -h / 2],
-  [t / 2, h / 2 - t],
-  [b - t / 2, h / 2 - t],
-  [b - t / 2, h / 2],
-  [-t / 2, h / 2],
-  [-t / 2, -h / 2 + t],
-  [-b + t / 2, -h / 2 + t],
-];
+/** A Z: its top flange to the right, its foot to the left, each with a lip `lip` long turned back. */
+function zed(h: number, b: number, t: number, lip: number): OutlinePoint[] {
+  const [x, y] = [b - t / 2, h / 2];
+  const l = Math.max(lip, t);
+  return [
+    [-x, -y],
+    [t / 2, -y],
+    [t / 2, y - t],
+    [x - t, y - t],
+    [x - t, y - l],
+    [x, y - l],
+    [x, y],
+    [-t / 2, y],
+    [-t / 2, t - y],
+    [t - x, t - y],
+    [t - x, l - y],
+    [-x, l - y],
+  ];
+}
 
 /** A top hat: a channel turned down, its brims out at the foot. */
 function hat(h: number, b: number, t: number, brim: number): OutlinePoint[] {
@@ -122,7 +130,7 @@ export function sectionOutlineOf(
     case 'angle':
       return { outer: angle(h, b, t), holes: [] };
     case 'z':
-      return { outer: zed(h, b, t), holes: [] };
+      return { outer: zed(h, b, t, lip), holes: [] };
     case 'hat':
       return { outer: hat(h, b, t, lip), holes: [] };
     default:

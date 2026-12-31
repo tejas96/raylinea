@@ -102,6 +102,8 @@ export const drawingsPaperSchema = z.object({
   pictures: z.record(z.string(), z.string().url()).optional(),
   /** Who it is for. An api that does not know readers leaves it out, and its set has every sheet. */
   reader: extensibleEnum(DRAWING_READERS).optional(),
+  /** The version that its frame says. An api of before leaves it out. */
+  version: z.number().int().positive().optional(),
   /** Why it has no 3D views where the device said it waits for them. Absent: it has them, or the design has none. */
   viewsBarred: extensibleEnum(VIEWS_BARRED).optional(),
 });

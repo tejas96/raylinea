@@ -1,0 +1,75 @@
+/* The page *CAD and 3D files* of the drawings' window (`studio-result-side.css` has the window, `studio-approval.css` its
+   rows). */
+.hg-programs {
+  display: flex;
+  flex-direction: column;
+}
+
+.hg-programs > h3 {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+}
+
+.hg-program-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-3);
+  min-block-size: var(--sp-16);
+  border-block-end: var(--hg-studio-line) solid var(--line-soft);
+}
+
+.hg-program-row > .hg-pressable.hg-approval-row {
+  flex: 1 1 100%;
+  min-block-size: var(--sp-16);
+  padding-inline: 0;
+}
+
+.hg-program-row svg {
+  flex: none;
+}
+
+/* Under its row, in line with the words of it. */
+.hg-program-row > .hg-paper-said:not(:empty) {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-inline-start: calc(var(--sp-3) + var(--sp-5));
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}
+
+.hg-program-type {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--accent-text);
+}
+
+.hg-pressable:disabled .hg-program-type {
+  color: var(--text-disabled);
+}
+
+@media (width >= 968px) {
+  .hg-side-foot.hg-programs-foot {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hg-programs-foot > .hg-paper-said {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* With no words beside it, the button stays in its place. */
+  .hg-programs-foot > .hg-side-acts {
+    margin-inline-start: auto;
+  }
+}

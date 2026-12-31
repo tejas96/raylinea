@@ -34,5 +34,10 @@ export const FILE_CONTENT_TYPES = [
   'image/vnd.dxf',
   /** A house in 3D for its customer: a glTF model, zipped. */
   'application/gzip',
+  /** A design for another program: its 3D as glTF and as COLLADA, its steel for STAAD.Pro, and all of them in one. */
+  'model/gltf-binary',
+  'model/vnd.collada+xml',
+  'application/x-staad',
+  'application/zip',
 ] as const;
 export type FileContentType = (typeof FILE_CONTENT_TYPES)[number];

@@ -70,6 +70,7 @@ export const SHELL_GLYPHS = {
   'chevrons-up-down': Lucide.ChevronsUpDownIcon,
   'circle-check': Lucide.CircleCheckIcon,
   clipboard: Lucide.ClipboardIcon,
+  'drafting-compass': Lucide.DraftingCompassIcon,
   clock: Lucide.ClockIcon,
   close: Lucide.XIcon,
   'cloud-off': Lucide.CloudOffIcon,

@@ -97,7 +97,7 @@ export interface SteelBox {
 
 /** A small part with no size of its own, and a bar with none. */
 const SMALL_M = 0.05;
-const THIN_M = 0.012;
+export const THIN_M = 0.012;
 /** A gutter or a downpipe, across. */
 const PIPE_M = 0.1;
 
@@ -121,7 +121,7 @@ function boxRound(
 const PARALLEL = 1e-5;
 
 /** The sides of a box that runs along `way`, its top looking `up` as near as that lets it. */
-function sidesAlong(way: V3, up: V3): Sides {
+export function sidesAlong(way: V3, up: V3): Sides {
   const along = unit3(way);
   const square = [up, UP, [1, 0, 0] as const]
     .map((each) => minus3(each, times3(along, dot3(each, along))))

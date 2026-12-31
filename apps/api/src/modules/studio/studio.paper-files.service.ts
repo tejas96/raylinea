@@ -191,8 +191,17 @@ export class StudioPaperFilesService {
     type: FileContentType,
     part?: string,
   ): Promise<PaperFile | null> {
-    const { design, project } = paper.content;
     const title = [await titleOf(paper), part].filter(Boolean).join(' ');
+    return this.linkAs(tenantId, paper, fileId, { type, title });
+  }
+
+  /** The same for a file that is no page of the paper: `title` says what it is. */
+  async linkAs(
+    tenantId: string,
+    { content: { design, project } }: StoredPaper,
+    fileId: string,
+    { type, title }: { readonly type: FileContentType; readonly title: string },
+  ): Promise<PaperFile | null> {
     const name = (await fileNames()).paper(title, design, project);
     const at = await this.documents.signedDownload(tenantId, fileId, name, Date.now());
     return at === null ? null : { ...at, name: fileNameOf(name, type), type };

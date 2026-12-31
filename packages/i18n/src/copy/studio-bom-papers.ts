@@ -7,7 +7,7 @@ type T = Translator['t'];
 
 /**
  * The BOM leaves its window: as an Excel, or as a paper to print or send. The drawings leave theirs with the same words:
- * as a paper, a DXF or a PNG. The papers' own words are `bom-paper.ts` and `drawings-paper.ts`.
+ * as a paper, a DXF, a PNG or a file for another program. The papers' own words are `bom-paper.ts` and `drawings-paper.ts`.
  */
 
 const PLAIN = {
@@ -42,7 +42,7 @@ const READER: Readonly<Record<BomReader, { name: MessageRef; shows: MessageRef }
   },
 };
 
-/** What a press asks for: the paper on the screen, its PDF, the BOM's Excel, or the drawings' DXF and PNG. */
+/** What a press asks for: the paper on the screen, its PDF, the BOM's Excel, the drawings' DXF and PNG, or a file for another program. */
 const DOING = {
   look: {
     making: /*i18n*/ { id: 'Making the paper' },
@@ -67,6 +67,22 @@ const DOING = {
   png: {
     making: /*i18n*/ { id: 'Making the PNG' },
     failed: /*i18n*/ { id: 'We could not save the PNG' },
+  },
+  sketchup: {
+    making: /*i18n*/ { id: 'Making the DAE' },
+    failed: /*i18n*/ { id: 'We could not save the DAE' },
+  },
+  viewer: {
+    making: /*i18n*/ { id: 'Making the GLB' },
+    failed: /*i18n*/ { id: 'We could not save the GLB' },
+  },
+  staad: {
+    making: /*i18n*/ { id: 'Making the STD' },
+    failed: /*i18n*/ { id: 'We could not save the STD' },
+  },
+  all: {
+    making: /*i18n*/ { id: 'Making the ZIP' },
+    failed: /*i18n*/ { id: 'We could not save the ZIP' },
   },
 } as const;
 

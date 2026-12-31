@@ -106,7 +106,7 @@
       },
       "app-api": {
         "dependencies": {
-          "allow": ["app-api", "contracts", "domain", "db", "env", "i18n", "config"]
+          "allow": ["app-api", "contracts", "domain", "db", "env", "i18n", "theme", "config"]
         }
       },
       "app-worker": {

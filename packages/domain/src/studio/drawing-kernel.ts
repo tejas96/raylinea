@@ -22,4 +22,9 @@ export {
   viewsAskedOf,
 } from './drawing-set';
 export { HOUSE_VIEW_PX } from './drawing-views';
+export { type ProgramAsk, programAskOf } from './program-ask';
+export { programDae } from './program-dae';
+export { programGlb } from './program-glb';
+export { programGroupsOf, programModelOf } from './program-model';
+export { programStd } from './program-std';
 export { type StepsAsk, stepsWorkedOf } from './steps-worked';

@@ -9,6 +9,8 @@ import { yearComingOf } from './design-size-of';
 import type {
   DrawingsScreen,
   DrawingsShown,
+  PrintShown,
+  ProgramsShown,
   SheetsShown,
   SheetsTab,
   SigningShown,
@@ -59,13 +61,31 @@ const signingOf = ({ at }: ResultWindow): Signing | null =>
   at?.tab === 'approval' && at.page === 'sign' ? at : null;
 
 /** The page that prints the papers of the design. Signs that are not read are not said to be missing: the server knows them. */
-function printOf(
+const printOf = (reader: DrawingReader, signed: ApprovalScreen['signed']): PrintShown => ({
+  ...{ at: 'print', reader },
+  awaits: signed === null ? [] : signsAwaited(reader, signed),
+});
+
+/** Which files the design has something for. What is still worked out counts as there: no file can be asked for yet. */
+function programsOf(ask: DrawingAsk | null): ProgramsShown {
+  if (ask === null) return { at: 'programs', model: true, steel: 'bars' };
+  const { document, steel } = ask;
+  const stands = [document.roofs, document.objects ?? [], document.panels?.rows ?? []];
+  const bars = steel === null ? null : steel.made.bars.count;
+  return {
+    ...{ at: 'programs', model: stands.some(({ length }) => length > 0) },
+    steel: bars === null ? 'none' : bars > 0 ? 'bars' : 'no_bars',
+  };
+}
+
+/** The page that stands open over the sheets. */
+function pageOf(
   open: SheetsWindowAt | null,
   signed: ApprovalScreen['signed'],
-): DrawingsShown['print'] {
-  const reader = open?.reader ?? null;
-  if (reader === null) return null;
-  return { reader, awaits: signed === null ? [] : signsAwaited(reader, signed) };
+  ask: DrawingAsk | null,
+): DrawingsShown['page'] {
+  if (open?.programs === true) return programsOf(ask);
+  return open === null || open.reader === null ? null : printOf(open.reader, signed);
 }
 
 /** Why a part has no answer: it failed, or the device is offline, and then it comes by itself. `null`: it has one. */
@@ -134,11 +154,11 @@ function yearMissing({ year }: DesignSize): Missing {
   return year.kind === 'failed' ? { retry: year.retry } : null;
 }
 
-/** Closes the sheet that stands open, else the page that prints the papers. */
+/** Closes the sheet that stands open, else the page of the papers or of the files for other programs. */
 function stepBack(over: SheetsWindowAt | Signing | null, moves: DrawingsScreen['moves']): boolean {
   if (over === null) return false;
   if (over.sheet !== null) moves.closeSheet();
-  else if (over.tab !== 'approval' && over.reader !== null) moves.closePrint();
+  else if (over.tab !== 'approval' && (over.reader !== null || over.programs)) moves.toSheets();
   else return false;
   return true;
 }
@@ -224,14 +244,14 @@ export function useDrawings(input: DrawingsInput): {
     madeBy: opened?.design.createdBy?.name ?? null,
     ...{ wiringFaults: wiringFaultsOf(wiring), stage: stage.said },
   });
-  const print = useSameData(printOf(open, input.approval.signed));
+  const page = useSameData(pageOf(open, input.approval.signed, ask));
   const sheet = over?.sheet ?? null;
   const set = useSameFields<SheetsShown>({ sheet, about, logoUrl, coming, draw });
   const signed = useSameFields<SigningShown>({
     ...{ ...set, unread: useSameData(what.filter(isSigned)) },
   });
   const shown = useSameFields<DrawingsShown>({
-    ...{ ...set, tab, views: views.shown, notes, print },
+    ...{ ...set, tab, views: views.shown, notes, page },
     ...{ unread: what, canRetry: unread.canRetry },
     wiring: wiringStandsOf(wiring),
   });
@@ -247,7 +267,8 @@ export function useDrawings(input: DrawingsInput): {
     closeSheet: () => toSheet(null),
     toPrint: () => printFor(READER_OF[tab]),
     print: printFor,
-    closePrint: () => toList(tab),
+    toPrograms: () => window.to({ tab: 'drawings', sheet: null, reader: null, programs: true }),
+    toSheets: () => toList(tab),
     readAgain: unread.retry,
   });
   const screen = useSameFields<DrawingsScreen>({

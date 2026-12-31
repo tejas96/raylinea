@@ -21,7 +21,10 @@ export interface Thing extends Pick<Stood, 'id' | 'on' | 'highM' | 'ring'> {
   readonly says: string;
 }
 
-export function thingsOf(document: StudioDocument, words: DrawingWords): readonly Thing[] {
+export function thingsOf(
+  document: StudioDocument,
+  words: Pick<DrawingWords, 'thing' | 'battery' | 'inverter'>,
+): readonly Thing[] {
   const rods = rodNumbersOf(document);
   const objects = new Map(
     objectGroupsOf(document).flatMap(({ things }) =>
