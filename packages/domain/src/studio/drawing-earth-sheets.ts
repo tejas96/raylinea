@@ -1,7 +1,6 @@
-import { MM_PER_M } from '../format/measurement';
 import type { BuildAsk } from './drawing-boxes';
 import { sheetRoofs } from './drawing-buildings';
-import { PART_ROOM, WHOLE } from './drawing-part-key';
+import { extentsMeet, PART_SCALE, partsOf, WHOLE } from './drawing-part-key';
 import type { Room } from './drawing-pen';
 import { planExtent } from './drawing-plan';
 import { type Across, acrossOf, type Extent, extentOf, scaleFor } from './drawing-view';
@@ -17,8 +16,6 @@ export const LISTS_W = 100;
 const PAD = 8;
 /** The bar of the scale and the arrow stand at the right of the plan. */
 const RIGHT_W = 30;
-/** Smaller than this no joint can be read: the first sheet shows the wires, and each part has a sheet. */
-const PART_SCALE = 400;
 
 export const windowOf = (first: boolean): Room =>
   first ? { ...WHOLE, x: WHOLE.x + LISTS_W, w: WHOLE.w - LISTS_W } : WHOLE;
@@ -96,22 +93,6 @@ function groupsOf(
   });
 }
 
-/** The parts of a reach that a sheet each can show large enough to read. */
-function partsOf({ right, up }: Extent): readonly Extent[] {
-  const pieces = ([from, to]: Extent['up'], mm: number) => {
-    const many = Math.ceil((to - from) / ((mm * PART_SCALE) / MM_PER_M));
-    const long = (to - from) / many;
-    return Array.from(
-      { length: many },
-      (_, i) => [from + long * i, from + long * (i + 1)] as const,
-    );
-  };
-  const across = pieces(right, PART_ROOM.w);
-  return pieces(up, PART_ROOM.h)
-    .reverse()
-    .flatMap((high) => across.map((wide): Extent => ({ right: wide, up: high })));
-}
-
 /** The sheets of some roofs: one, or one with their wires and one for each part with a table, a pit, a box or an LA. */
 function sheetsOf(
   { plan, upDeg }: Pick<BuildAsk, 'plan' | 'upDeg'>,
@@ -126,8 +107,7 @@ function sheetsOf(
     .filter(({ roof }) => roofs.includes(roof))
     .map(({ ring }) => extentOf(ring.map(across)));
   const shown = (part: Extent) =>
-    tables.some(({ right, up }) => meet(right, part.right) && meet(up, part.up)) ||
-    own.some((at) => outOf(part, at) === 0);
+    tables.some((table) => extentsMeet(table, part)) || own.some((at) => outOf(part, at) === 0);
   const parts = partsOf(extent).filter(shown);
   if (parts.length < 2) return whole;
   return [
@@ -135,8 +115,6 @@ function sheetsOf(
     ...parts.map((shows) => ({ group, first: false, shows }) as const),
   ];
 }
-
-const meet = (a: Extent['up'], b: Extent['up']): boolean => a[0] < b[1] && b[0] < a[1];
 
 /** Every sheet of the drawing; `marks`: where the pits, the boxes and the LAs stand. */
 export const earthSheets = (

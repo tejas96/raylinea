@@ -42,6 +42,8 @@ export const drawingFiguresOf = (
     /** A scale bar counts in whole ones of it. */
     oneM: units === 'imperial' ? METRES_PER_FOOT : 1,
     area: (squareMetres: number) => formatArea(pack, squareMetres, units, 1),
+    unit: (value: number, unit: string, digits: { readonly maximumFractionDigits: number }) =>
+      formatWithUnit(pack, value, unit, digits),
     kwp: (kw: number) => formatWithUnit(pack, kwpShown(kw), 'kWp', TENTHS),
     kw: (kw: number) => formatWithUnit(pack, kw, 'kW', HUNDREDTHS),
     kwhTenths: (kwh: number) => formatWithUnit(pack, kwh, 'kWh', TENTHS),

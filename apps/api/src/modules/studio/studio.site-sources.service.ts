@@ -10,12 +10,12 @@ import {
   skylineFromSouthBearings,
 } from '@raylinea/domain/studio-kernel';
 import { PinoLogger } from 'nestjs-pino';
-import { z } from 'zod';
 import type { LeadReader } from '../crm/crm.public';
 import { FileCacheService } from '../file/file.public';
 import { AskOnce } from './internal/ask-once';
 import { PerMinuteCap } from './internal/per-minute-cap';
 import { type HeightsAnswer, noHeights, outlinesAnswerOf } from './internal/site-data-answer';
+import { answerOf } from './internal/site-data-buildings';
 import {
   fresh,
   type KeptBuilding,
@@ -23,15 +23,13 @@ import {
   type KeptSkyShare,
   keptBuildingSchema,
   keptHeightMapOf,
-  keptHeightMapSchema,
   keptHorizonSchema,
-  keptNoMapSchema,
   keptSkyShareSchema,
   keptVersion,
   keys,
   snapped,
 } from './internal/site-data-kept';
-import { answerOf, type MapCall, SiteDataStore } from './internal/site-data-near';
+import { type MapCall, SiteDataStore } from './internal/site-data-near';
 import {
   BUILDING_OUTLINE_SOURCE,
   type BuildingOutlineSource,
@@ -187,7 +185,7 @@ export class StudioSiteSources {
     let none = false;
     for (const radiusM of new Set([call.radiusM, wideM])) {
       const key = keys.heightMap(call.at, radiusM, call.sharpest);
-      const kept = await this.store.read(key, z.union([keptNoMapSchema, keptHeightMapSchema]));
+      const kept = await this.store.mapAt(key, facts);
       if (kept === null || !fresh(kept, facts.now)) continue;
       if ('none' in kept) {
         none = true;

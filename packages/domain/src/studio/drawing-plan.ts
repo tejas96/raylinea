@@ -218,24 +218,41 @@ export function planDrawn(
   ];
 }
 
-const TAG = 3.4;
+export const TAG = 3.4;
 const LEAST = 1.7;
 
-/** A table's number in its middle, in a ring where one fits; `null` where no letter does. */
+/** The middle of a table on the sheet, moved so far along its longest side: 1 is the whole of it. */
+function alongTable(ring: readonly Spot[], along: number): Spot {
+  const { x, y, w, h } = roomOf(ring);
+  const sides = ring.map(([ax, ay], i): Spot => {
+    const [bx, by] = ring[(i + 1) % ring.length] ?? [ax, ay];
+    return [bx - ax, by - ay];
+  });
+  const [long = [0, 0]] = sides.sort((a, b) => Math.hypot(...b) - Math.hypot(...a));
+  return [x + w / 2 + long[0] * along, y + h / 2 + long[1] * along];
+}
+
+/**
+ * A table's number in its middle, or so far `along` it, in letters no larger than `most`: in a ring where
+ * one fits, and `null` where no letter does.
+ */
 export function tableTag(
   { number, ring }: TablePlaced,
   put: Pick<ViewPlace, 'put'>,
+  along = 0,
+  most = TAG,
 ): readonly DrawingMark[] | null {
-  const { x, y, w, h } = roomOf(ringOn(put, ring));
+  const on = ringOn(put, ring);
+  const { w, h } = roomOf(on);
   const says = String(number);
-  const amid: Spot = [x + w / 2, y + h / 2];
-  const ringed = Math.max(2.8, wordsWide(says, TAG) / 2 + 1);
+  const amid = alongTable(on, along);
+  const ringed = Math.max(2.8, wordsWide(says, most) / 2 + 1);
   if (Math.min(w, h) >= ringed * 2 + 0.6)
     return [
       roundDrawn({ ink: 'panel', fill: 'paper', wide: 0.3 }, amid, ringed),
-      wordsAmid(says, amid, TAG, { bold: true }),
+      wordsAmid(says, amid, most, { bold: true }),
     ];
-  const size = Math.min(TAG, h * 0.8, (w / wordsWide(says, 1)) * 0.9);
+  const size = Math.min(most, h * 0.8, (w / wordsWide(says, 1)) * 0.9);
   if (size < LEAST) return null;
   const said = [wordsAmid(says, amid, size, { bold: true })];
   return [...behindWords(said), ...said];

@@ -142,6 +142,8 @@ const WEIGHT = {
   load: /*i18n*/ { id: 'Up to {kg} on a square metre' },
   loadFrom: /*i18n*/ { id: 'Panels and steel on the roof they cover, no wind counted' },
   panelKg: /*i18n*/ { id: 'A panel with no weight on its sheet is left out' },
+  blocks: /*i18n*/ { id: 'The blocks add {kg}, up to {most} under one foot' },
+  blocksFrom: /*i18n*/ { id: 'Their concrete. It is not in the two lines above' },
   notMade: /*i18n*/ { id: 'The steel is not made yet, so its weight waits' },
   notMadeFrom: /*i18n*/ { id: 'The parts, once the steel is made' },
 } as const;
@@ -268,6 +270,8 @@ export function studioSteelEngineerWords(t: T) {
     load: (kg: string) => t(WEIGHT.load, { kg }),
     loadFrom: t(WEIGHT.loadFrom),
     panelKg: t(WEIGHT.panelKg),
+    blocks: (kg: string, most: string) => t(WEIGHT.blocks, { kg, most }),
+    blocksFrom: t(WEIGHT.blocksFrom),
     notMade: t(WEIGHT.notMade),
     notMadeFrom: t(WEIGHT.notMadeFrom),
     disclaimer: t(LIST.disclaimer),

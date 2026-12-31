@@ -24,8 +24,8 @@ import {
   heightsAnswerOf,
   noHeights,
 } from './internal/site-data-answer';
+import { boxHolds } from './internal/site-data-buildings';
 import { keys, snapped } from './internal/site-data-kept';
-import { boxHolds } from './internal/site-data-near';
 import { siteTimeZoneAt } from './internal/site-time-zone';
 import { StudioDocumentRepository } from './studio.document.repository';
 import { StudioRepository } from './studio.repository';
@@ -156,7 +156,7 @@ export class StudioSiteDataService {
     );
     const sharpest = buildings.some((building) => building?.quality === 'high');
     // One call holds the property and what stands beside it: the pin's building and every roof's
-    // ends, 50 m past them, so the first call is the one the design keeps (owner ruling).
+    // ends, 50 m past them, so the first call is the one the design keeps.
     const pinBuilding = pinBuildingOf(pin, buildings[0] ?? null);
     const groups = roofGroupsOf(
       standing.map((roof) => roof.corners),

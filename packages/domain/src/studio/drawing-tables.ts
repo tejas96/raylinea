@@ -26,6 +26,10 @@ const PAD = 3;
 const LINE = 0.3;
 const THIN = 0.15;
 
+/** The sum that a list says of its things. */
+export const summed = <T>(items: readonly T[], of: (item: T) => number): number =>
+  items.reduce((sum, item) => sum + of(item), 0);
+
 /** A part of a column: how high it is, and its marks once its place is known. */
 export interface Block {
   readonly h: number;

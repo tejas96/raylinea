@@ -7,6 +7,8 @@ import { drawingElectricWords } from './drawing-electric-words';
 import type { DrawingFigures } from './drawing-figures';
 import { NOT_SAID } from './drawing-head';
 import { drawingLayoutWords } from './drawing-layout-words';
+import { drawingLoadsWords } from './drawing-loads-words';
+import { drawingSettingWords } from './drawing-setting-words';
 import { objectKindName } from './studio-objects';
 import { roofNameWord } from './studio-roof-kinds';
 
@@ -32,6 +34,7 @@ const TITLE = {
   'G-01': /*i18n*/ { id: 'Cover and drawing list' },
   'G-02': /*i18n*/ { id: 'Site plan' },
   'G-03': /*i18n*/ { id: 'Array layout' },
+  'G-06': /*i18n*/ { id: 'Setting-out plan' },
   'E-01': /*i18n*/ { id: 'Client SLD' },
   'E-02': /*i18n*/ { id: 'Single line diagram (SLD)' },
   'E-03': /*i18n*/ { id: 'String drawing' },
@@ -40,6 +43,7 @@ const TITLE = {
   'E-06': /*i18n*/ { id: 'Lightning arrestor (LA) drawing' },
   'E-07': /*i18n*/ { id: 'Cable schedule' },
   'E-08': /*i18n*/ { id: 'Warning labels' },
+  'S-06': /*i18n*/ { id: 'Loads' },
 } as const;
 
 const SHEET = {
@@ -51,6 +55,7 @@ const SHEET = {
   legend: /*i18n*/ { id: 'Legend' },
   notes: /*i18n*/ { id: 'Notes' },
   unknown: /*i18n*/ { id: 'Not known' },
+  andMore: /*i18n*/ { id: '{names} and {count, number} more' },
   noPower: /*i18n*/ { id: 'Power not known' },
   metres: /*i18n*/ { id: 'All lengths are in metres.' },
   feet: /*i18n*/ { id: 'All lengths are in feet and inches.' },
@@ -158,6 +163,7 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     title: (code) => t(TITLE[code]),
     ...{ warns: t(SHEET.warns), madeWith: t(SHEET.madeWith), north: t(SHEET.north) },
     ...{ legend: t(SHEET.legend), notes: t(SHEET.notes), unknown: t(SHEET.unknown) },
+    andMore: (names, count) => t(SHEET.andMore, { names, count }),
     noPower: t(SHEET.noPower),
     ...{ none: NOT_SAID, status: t(SHEET.forApproval) },
     sheetOf: (nth, count) => t(SHEET.of, { nth, count }),
@@ -175,5 +181,6 @@ export function drawingWords(t: T, say: DrawingFigures): DrawingWords {
     layout: drawingLayoutWords(t, say),
     ...{ place, electric: drawingElectricWords(t, say, place.company) },
     cover: drawingCoverWords(t, say),
+    steel: { loads: drawingLoadsWords(t, say), setting: drawingSettingWords(t, say) },
   };
 }

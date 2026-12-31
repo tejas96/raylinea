@@ -12,7 +12,7 @@ export interface DrawingsShown {
   readonly logoUrl: string | null;
   /** The steps' own words of what is not done or not right. */
   readonly notes: readonly ResultNote[];
-  /** The design has no wiring, so the set has no electrical drawing. */
+  /** The design has no wiring, so the set has no drawing of it. */
   readonly noWiring: boolean;
   /** Something the sheets show is still worked out, or still asked of the place. */
   readonly coming: boolean;

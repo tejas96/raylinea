@@ -12,7 +12,6 @@ import {
   drawingAskOf,
   drawingPagesOf,
   drawingsFramed,
-  legsMadeOf,
 } from '@raylinea/domain/studio-kernel';
 import { useMemo } from 'react';
 import type { ApprovalScreen } from './approval-view';
@@ -104,10 +103,7 @@ export function useDrawings(input: DrawingsInput): {
       customer: subject.customerName,
       designer: design.createdBy?.name ?? null,
       wired: wiring.kind === 'made' ? wiring.value.wired : null,
-      legs:
-        structure.kind === 'made' && document.steel !== undefined
-          ? legsMadeOf(structure.value.steel.answer.made, document, document.steel)
-          : null,
+      steel: structure.kind === 'made' ? structure.value.steel.answer : null,
     });
   }, [isOpen, document, facts, formats, yearKwh, told, opened, structure, wiring, installer]);
   const draw = useMemo(
@@ -140,7 +136,8 @@ export function useDrawings(input: DrawingsInput): {
   });
   const shown = useSameFields<DrawingsShown>({
     ...{ sheet: open?.sheet ?? null, about, logoUrl, notes, coming, draw },
-    ...{ unread: what, canRetry: unread.canRetry, noWiring: wiring.kind === 'none' },
+    ...{ unread: what, canRetry: unread.canRetry },
+    noWiring: wiring.kind === 'none',
   });
   const to = (sheet: number | null) => window.to({ tab: 'drawings', sheet });
   const moves = useStableMoves<DrawingsScreen['moves']>({

@@ -16,8 +16,7 @@ import { z } from 'zod';
 import { bandsOf } from './geotiff-read';
 
 /**
- * What the api keeps of a place's height data for up to 30 days (part g; Solar terms
- * §21.2): Google's answers as they came — the panels step reads them later with no new call — and
+ * What the api keeps of a place's height data for up to 30 days, as Google's terms for it allow: Google's answers as they came — the panels step reads them later with no new call — and
  * the site data read from them, so a place is read once a month whoever designs there. Every kept
  * shape names the moment it was kept; one older than 30 days is never served.
  */
@@ -85,6 +84,11 @@ export const keptHeightMapSchema = z.object({
   ...keptSchema,
   /** The point the map was asked and read round: every place in it is in metres from here. */
   middle: z.object({ latitude: z.number(), longitude: z.number() }),
+  /**
+   * Its places were read in true metres. Absent from a map a release before kept, whose metres north
+   * were a round Earth's, 0.6 % too long: it is read again from its own files (`SiteDataStore.mapAt`).
+   */
+  trueMetres: z.literal(true).optional(),
   quality: z.enum(HEIGHT_DATA_QUALITIES),
   dataOn: dataOnSchema,
   /** Metres above sea level that the kept heights count from. */
@@ -104,6 +108,7 @@ export const keptPinMapSchema = z.object({ ...keptSchema, key: z.string().min(1)
 
 /** A place Google holds no height map of — kept too, so it is not asked again for 30 days. */
 export const keptNoMapSchema = z.object({ ...keptSchema, none: z.literal(true) });
+export type KeptNoMap = z.infer<typeof keptNoMapSchema>;
 
 const pointSchema = z.object({ latitude: z.number(), longitude: z.number() });
 /** Absent from an answer kept before boxes were kept: such an answer serves only its own point. */
@@ -207,6 +212,7 @@ export async function keptHeightMapOf(
     v: keptVersion,
     keptAt: now,
     middle: { latitude: call.latitude, longitude: call.longitude },
+    trueMetres: true,
     quality: answer.quality,
     dataOn: answer.dataOn,
     datumM: read.datumM,
@@ -220,4 +226,16 @@ export async function keptHeightMapOf(
       picture: answer.picture === null ? null : Buffer.from(answer.picture).toString('base64'),
     },
   };
+}
+
+/** A kept height map read again from Google's files as they are kept, for as long as it was kept. */
+export function heightMapReadAgain(kept: KeptHeightMap): Promise<KeptHeightMap | null> {
+  const { surface, buildings, picture } = kept.files;
+  const bytes = (file: string) => Buffer.from(file, 'base64');
+  const answer = {
+    ...{ quality: kept.quality, dataOn: kept.dataOn },
+    ...{ surface: bytes(surface), buildings: bytes(buildings) },
+    picture: picture === null ? null : bytes(picture),
+  };
+  return keptHeightMapOf(kept.middle, answer, kept.keptAt);
 }

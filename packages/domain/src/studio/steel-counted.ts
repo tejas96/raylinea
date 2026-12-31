@@ -32,7 +32,7 @@ export function rowsWithSteel(document: StudioDocument, steel: StudioSteel) {
 }
 
 /** Whether the maker made no part for a table: a place it only marks is none. */
-function madeNothing({ spots }: SteelMade, table: SteelRowMade): boolean {
+export function madeNothing({ spots }: SteelMade, table: SteelRowMade): boolean {
   if (table.bars[0] !== table.bars[1]) return false;
   for (let i = table.spots[0]; i < table.spots[1]; i++) {
     const kind = spotKindOf(spots.kind[i] as number);

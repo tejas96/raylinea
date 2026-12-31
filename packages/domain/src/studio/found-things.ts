@@ -22,7 +22,8 @@ const keyOf = (kind: string, { east, north }: GroundPoint, parts: number) =>
 
 /**
  * A found thing's key: the start of its kind and its place to half a metre — the same on every
- * read of the same data, and at most `OBJECT_FOUND_KEY_MAX` long anywhere within the site's reach.
+ * read of the same data by the same measure, and at most `OBJECT_FOUND_KEY_MAX` long anywhere within the
+ * site's reach.
  */
 export const foundKeyOf = (kind: ObjectKind, at: GroundPoint): string =>
   keyOf(kind.slice(0, KEY_KIND_CHARS), at, HALVES);
@@ -62,9 +63,25 @@ export function foundKeyMoved(key: string, shift: GroundPoint): string {
 const SAME_FIND_M = 0.75;
 
 /**
+ * A key kept while the studio counted metres north on a round Earth lies up to so much of its way north
+ * or south further from the pin than the find it names.
+ */
+const ROUND_EARTH_SHARE = 0.0067;
+
+/** Whether a kept key's place is the one of a find, `metres` and the old measure apart at most. */
+function namesPlace(kept: GroundPoint, find: GroundPoint, metres: number): boolean {
+  const further = (kept.north - find.north) * (find.north < 0 ? -1 : 1);
+  return (
+    Math.abs(kept.east - find.east) <= metres &&
+    further >= -metres &&
+    further <= metres + Math.abs(find.north) * ROUND_EARTH_SHARE
+  );
+}
+
+/**
  * The finds not answered yet, by the keys of those added or removed. A key counted from an earlier pin
- * may lie half a metre beside its find: it answers the find next to it, unless it is another find's
- * own key.
+ * or by the old measure may lie beside its find: it answers the find next to it, unless it is another
+ * find's own key.
  */
 export function findsLeft(
   finds: readonly FoundObject[],
@@ -77,7 +94,7 @@ export function findsLeft(
     if (exact.has(find.key)) return false;
     const read = foundKeyRead(find.key);
     return !beside.some(
-      ({ kind, at }) => read !== null && kind === read.kind && within(at, read.at, SAME_FIND_M),
+      ({ kind, at }) => read !== null && kind === read.kind && namesPlace(at, read.at, SAME_FIND_M),
     );
   });
 }

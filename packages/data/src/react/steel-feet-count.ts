@@ -1,36 +1,25 @@
 import {
   concreteKgOf,
   type FootKind,
-  MM_PER_M,
   type Roof,
   type SteelBlockFeet,
   type StudioDocument,
   steelGroundUnder,
 } from '@raylinea/domain';
-import { roofOnSlab, type SteelMade, spotCodeOf } from '@raylinea/domain/studio-kernel';
+import { castM3At, roofOnSlab, type SteelMade, spotCodeOf } from '@raylinea/domain/studio-kernel';
 
 /**
  * The feet the maker made, counted by kind: the feet's sheet and the note of the wind read this one
  * count, so neither says feet that do not stand there.
  */
 
-const BLOCK = spotCodeOf('block');
 const PLATE = spotCodeOf('plate');
-const BLOCKS: ReadonlySet<number> = new Set([BLOCK, spotCodeOf('cap')]);
-
-/** A block's concrete, in m³, from its sides in mm. */
-export const blockM3 = (mm: readonly number[]) =>
-  ((mm[0] ?? 0) * (mm[1] ?? 0) * (mm[2] ?? 0)) / MM_PER_M ** 3;
 
 /** The concrete of the foot of a kind small part `i` is, in m³ (a plate's: none); `null`: it is no such foot. */
 function footM3At(made: SteelMade, kind: FootKind, i: number): number | null {
-  const code = made.spots.kind[i] as number;
-  const foot = made.feet[made.spots.key[i] as number];
-  if (foot === undefined || foot.kind !== kind) return null;
-  if (code === PLATE) return kind === 'bolt' ? 0 : null;
-  if (!BLOCKS.has(code)) return null;
-  const long = made.spots.long[i] as number;
-  return blockM3([long > 0 ? long * MM_PER_M : foot.sizeMm[0], foot.sizeMm[1], foot.sizeMm[2]]);
+  if (made.feet[made.spots.key[i] as number]?.kind !== kind) return null;
+  if (made.spots.kind[i] === PLATE) return kind === 'bolt' ? 0 : null;
+  return castM3At(made, i);
 }
 
 /**

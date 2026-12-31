@@ -68,7 +68,11 @@ export type SteelAnswer =
 const PLANNED: ReadonlySet<KnownReady> = new Set(['pergola', 'cable', 'in_roof']);
 const planned = (ask: SteelRowAsk) => readyIn(PLANNED, ask.frame.ready);
 
-/** The steel of one ask. */
+/** The steel of one ask; an ask of no rows by name is of every row, and has the lists. */
+export function steelAnswerOf(
+  ask: Omit<SteelAsk, 'rows'> & { readonly rows?: never },
+): Extract<SteelAnswer, { scope: 'all' }>;
+export function steelAnswerOf(ask: SteelAsk): SteelAnswer;
 export function steelAnswerOf(ask: SteelAsk): SteelAnswer {
   const { document, facts, steel } = ask;
   const scene = roofSceneOf(document, facts, roofsWorked(document, facts, ask.latitude));

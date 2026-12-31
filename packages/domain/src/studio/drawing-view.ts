@@ -109,6 +109,15 @@ export interface ViewPlace {
   readonly view: (marks: readonly SheetMark[]) => DrawingView;
 }
 
+/** The way back from a sheet to the ground: the same turn, the other way round. */
+export function groundAt(upDeg: number): (at: Across) => GroundPoint {
+  const back = acrossOf(-upDeg);
+  return ({ right, up }) => {
+    const { right: east, up: north } = back({ east: right, north: up });
+    return { east, north };
+  };
+}
+
 /** An extent in the middle of a room, at a scale. */
 export function viewIn(extent: Extent, upDeg: number, scale: number, room: Room): ViewPlace {
   const k = MM_PER_M / scale;
@@ -122,13 +131,10 @@ export function viewIn(extent: Extent, upDeg: number, scale: number, room: Room)
     at[0] + (on.right - middle.right) * k,
     at[1] - (on.up - middle.up) * k,
   ];
-  // The middle's place on the ground: the same turn, the other way round.
-  const back = acrossOf(-upDeg);
-  const { right: east, up: north } = back({ east: middle.right, north: middle.up });
   return {
     ...{ scale, upDeg, k, across, spot },
     put: (point) => spot(across(point)),
-    view: (marks) => ({ scale, upDeg, at, ground: { east, north }, marks }),
+    view: (marks) => ({ scale, upDeg, at, ground: groundAt(upDeg)(middle), marks }),
   };
 }
 

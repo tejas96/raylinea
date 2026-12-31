@@ -6,10 +6,11 @@ import type { Stored } from './roof-parts';
  * sheet's top left corner. Whatever shows a sheet reads this list, so no two ever differ.
  */
 
-/** The drawings of a set, in the order they are bound. G: general; E: electrical. */
+/** The drawings of a set, in the order they are bound. G: general; E: electrical; S: structure. */
 export const DRAWING_CODES = [
-  ...(['G-01', 'G-02', 'G-03'] as const),
+  ...(['G-01', 'G-02', 'G-03', 'G-06'] as const),
   ...(['E-01', 'E-02', 'E-03', 'E-04', 'E-05', 'E-06', 'E-07', 'E-08'] as const),
+  ...(['S-06'] as const),
 ] as const;
 export type DrawingCode = (typeof DRAWING_CODES)[number];
 
@@ -102,6 +103,10 @@ export const DRAWING_PARTS = [
   /** The line round what stands in one box. */
   'board',
   'earth',
+  /** A leg, a post or a foot of the steel, from above. */
+  'leg',
+  /** A point that a surveyor sets out. */
+  'point',
   /** A string from panel to panel. */
   'string',
   /** A plate or a label that is made for the site. */

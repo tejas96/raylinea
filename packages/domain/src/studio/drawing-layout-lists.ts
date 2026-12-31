@@ -10,6 +10,7 @@ import {
   type Grid,
   notesBlock,
   pairsGrid,
+  summed,
 } from './drawing-tables';
 import { roofsNamed, type ThingNamed } from './drawing-things';
 import { type Across, offSquare, type ViewPlace } from './drawing-view';
@@ -142,9 +143,6 @@ function kindsSaid(
     return [...rows, [words.layout.tables, numbersSaid(take.map(({ number }) => number))]];
   });
 }
-
-const summed = <T>(items: readonly T[], of: (item: T) => number): number =>
-  items.reduce((sum, item) => sum + of(item), 0);
 
 /** Two halves of a tent have one number. */
 export const numbersIn = (tables: readonly TablePlaced[]): number =>
