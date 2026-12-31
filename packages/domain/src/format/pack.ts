@@ -5,15 +5,9 @@ import { type ChecklistRow, IN_DOCUMENT_CHECKLIST } from './checklist';
 import type { CalendarDate } from './holidays';
 import { IN_INSTALL_STEPS, type InstallStepRow } from './install-steps';
 import type { PackLabel } from './languages';
-import { IN_PANEL_FACTS, type PanelMarketFacts } from './panel-facts';
 import { IN_PROPOSAL_FACTS, type ProposalMarketFacts } from './proposal-facts';
-import { IN_ROOF_FACTS, type RoofMarketFacts } from './roof-facts';
-import type { SteelMarketFacts } from './steel-facts';
-import { IN_STEEL_FACTS } from './steel-facts-values';
 import { IN_UTILITIES, type UtilityDirectory } from './utility';
 import { type DisplayVocabulary, IN_VOCABULARY } from './vocabulary';
-import type { WiringMarketFacts } from './wiring-facts';
-import { IN_WIRING_FACTS } from './wiring-facts-values';
 
 /**
  * `pack.formats` — the market's format values. F1 owns these VALUES; F3 owns the
@@ -83,7 +77,7 @@ export interface FormatPack {
   readonly currencyFractionDigits: number;
   /**
    * The currency's minor unit (paise, two decimals). This is the RECONCILIATION unit —
-   * the one BOM ↔ proposal ↔ tranches ↔ payments must agree to. Never lower it to fit a screen.
+   * the one proposal ↔ tranches ↔ payments must agree to. Never lower it to fit a screen.
    */
   readonly minorUnitDigits: number;
   /** Largest rung first. An empty ladder means the market does not compact. */
@@ -138,25 +132,6 @@ export interface FormatPack {
    * is forecast.
    */
   readonly proposal: ProposalMarketFacts | null;
-  /**
-   * The height a roof stands at, in metres, until a person or the height map sets
-   * its own: the market's usual storey, `assumed`.
-   */
-  readonly storeyHeightM: number;
-  /**
-   * The size a typed roof starts at, in metres, before a person slides it: the
-   * market's usual house roof, `assumed`.
-   */
-  readonly typedRoofLengthM: number;
-  readonly typedRoofWidthM: number;
-  /** What the market's roofs usually measure, and its roof types' order. */
-  readonly roof: RoofMarketFacts;
-  /** How the market's panels stand, and what its power company and rules ask. */
-  readonly panels: PanelMarketFacts;
-  /** The steel the market's frames start from: sizes, feet, bolts and their rules. */
-  readonly steel: SteelMarketFacts;
-  /** What the market asks of the wiring: volts, cables, fuses, earth and the supply. */
-  readonly wiring: WiringMarketFacts;
 }
 
 /**
@@ -212,11 +187,4 @@ export const IN_FORMATS: FormatPack = {
   utilities: IN_UTILITIES,
   areas: IN_AREAS,
   proposal: IN_PROPOSAL_FACTS,
-  storeyHeightM: 3,
-  typedRoofLengthM: 10,
-  typedRoofWidthM: 8,
-  roof: IN_ROOF_FACTS,
-  panels: IN_PANEL_FACTS,
-  steel: IN_STEEL_FACTS,
-  wiring: IN_WIRING_FACTS,
 };

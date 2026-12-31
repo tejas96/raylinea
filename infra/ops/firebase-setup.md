@@ -27,7 +27,7 @@ The OAuth clients live in the Google Auth Platform of each Google Cloud project.
 
 | Client | Used by | Set in |
 |---|---|---|
-| Web | the web door (Google's sign-in page, redirect `/login/google`) and the Android app's token audience | `apps/studio/.env.local` `NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID` |
+| Web | the web door (Google's sign-in page, redirect `/login/google`) and the Android app's token audience | the web app's `.env.local` `NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID` |
 | iOS | the iOS app's sheet and token audience | the next phone app |
 | Android debug | Google's check of the Android package and debug signing key; never in a token | the Google Cloud console only |
 

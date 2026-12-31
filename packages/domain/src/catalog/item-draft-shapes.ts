@@ -46,6 +46,6 @@ export interface ItemFieldFailure {
   readonly issue: ItemFieldIssue;
   /** The spec path it is compared with, on an order gate. */
   readonly than?: SpecPath;
-  /** The ends a design takes, on a `range`. */
+  /** The ends a real panel stays inside, on a `range`. */
   readonly ends?: { readonly min: number; readonly max: number };
 }

@@ -3,11 +3,9 @@ import {
   LOGIN_PROVIDERS,
   MEASUREMENT_SYSTEMS,
   MEMBERSHIP_STATUSES,
-  NUMBER_ENTRIES,
   OTP_CHANNELS,
   PLATFORM_KINDS,
   ROLE_PRESETS,
-  STUDIO_HELPERS,
 } from '@raylinea/domain';
 import { sql } from 'drizzle-orm';
 import {
@@ -25,9 +23,13 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
+import { NUMBER_ENTRIES, STUDIO_HELPERS } from './studio-words';
 import { tenant, uiLanguage } from './tenant';
 
-/** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
+/**
+ * pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal), but for the
+ * 3D studio's two, whose words are `studio-words.ts`'s.
+ */
 export const measurementSystem = pgEnum('measurement_system', MEASUREMENT_SYSTEMS);
 export const rolePreset = pgEnum('role_preset', ROLE_PRESETS);
 export const membershipStatus = pgEnum('membership_status', MEMBERSHIP_STATUSES);

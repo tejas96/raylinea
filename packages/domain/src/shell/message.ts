@@ -1,5 +1,5 @@
 /**
- * A passing message on a screen — a toast, the studio's bottom bar: how much it matters, which of
+ * A passing message on a screen — a toast, a bar at the bottom: how much it matters, which of
  * several shows, and how long one that only reports stays before it goes by itself.
  */
 

@@ -4,8 +4,7 @@ import type { CalendarDate } from './holidays';
 
 /**
  * What a power company charges a home: a price for each step of a month's units, a
- * fixed charge, and the duty on both. A home's bill is read back into units with it, so a design
- * opens at the panels that cover that bill. A company with none here is read at the market's usual
+ * fixed charge, and the duty on both. A home's bill is read back into units with it. A company with none here is read at the market's usual
  * tariff, and the screen says so.
  */
 export interface HomeTariff {

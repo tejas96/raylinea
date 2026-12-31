@@ -65,16 +65,15 @@ export function fieldTextsOf(values: LeadFieldValues, minorUnitDigits: number): 
   };
 }
 
-/** The fields one edit sends, without the moment it was made. */
-/** The fields one edit sets: a person's lead edit, or the studio's Site details with its pin. */
-export type LeadFieldEdit = Partial<LeadFields>;
+/** The fields one edit sets, without the moment it was made. The 3D studio alone moves the pin. */
+export type LeadFieldEdit = Partial<Omit<LeadFields, 'sitePin'>>;
 
 /**
  * What an edit sends, as timeline texts: a bill re-scaled so `1500` and `1500.00` are one amount.
  * The service has already refused a bill finer than the currency's minor unit.
  */
 export function sentTextsOf(edit: LeadFieldEdit, minorUnitDigits: number): Partial<LeadFieldTexts> {
-  const { monthlyBill, doNotCall, area, sanctionedLoadKw, sitePin, ...plain } = edit;
+  const { monthlyBill, doNotCall, area, sanctionedLoadKw, ...plain } = edit;
   const bill =
     monthlyBill === undefined
       ? {}
@@ -97,7 +96,6 @@ export function sentTextsOf(edit: LeadFieldEdit, minorUnitDigits: number): Parti
     ...(sanctionedLoadKw === undefined
       ? {}
       : { sanctionedLoadKw: sanctionedLoadKw === null ? null : String(sanctionedLoadKw) }),
-    ...(sitePin === undefined ? {} : { sitePin: sitePin === null ? null : pinRecordText(sitePin) }),
   };
 }
 

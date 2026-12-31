@@ -1,5 +1,4 @@
 import * as Lucide from './ShellGlyph.lucide';
-import { ROOF_GLYPHS, STEEL_GLYPHS } from './ShellGlyph.shapes';
 
 /** An alert's bare mark, for a part that draws its own ring or badge: Lucide draws it only in a circle. */
 const AlertMarkIcon = Lucide.createLucideIcon({
@@ -33,19 +32,13 @@ const InverterIcon = Lucide.createLucideIcon({
  * stands for — the caller picks which shape means what.
  */
 export const SHELL_GLYPHS = {
-  ...ROOF_GLYPHS,
-  ...STEEL_GLYPHS,
   alert: AlertMarkIcon,
   'alert-circle': Lucide.CircleAlertIcon,
   'alert-triangle': Lucide.TriangleAlertIcon,
   archive: Lucide.ArchiveIcon,
   'arrow-down': Lucide.ArrowDownIcon,
-  /** Two arrows past each other: the two ends of a string change places. */
-  'arrow-left-right': Lucide.ArrowLeftRightIcon,
   'arrow-right': Lucide.ArrowRightIcon,
   'arrow-up-right': Lucide.ArrowUpRightIcon,
-  /** A pulse line: the ground shaking, on the weather's list. */
-  activity: Lucide.ActivityIcon,
   'bar-chart': Lucide.ChartColumnIcon,
   battery: Lucide.BatteryIcon,
   bell: Lucide.BellIcon,
@@ -53,12 +46,7 @@ export const SHELL_GLYPHS = {
   board: Lucide.SquareKanbanIcon,
   bold: Lucide.BoldIcon,
   bolt: Lucide.ZapIcon,
-  /** A cable between two plugs: the wiring's cable. */
-  cable: Lucide.CableIcon,
   box: Lucide.BoxIcon,
-  /** A box drawn over several things to pick them. */
-  'box-select': Lucide.SquareDashedMousePointerIcon,
-  'grid-plus': Lucide.Grid2x2PlusIcon,
   briefcase: Lucide.BriefcaseIcon,
   building: Lucide.BuildingIcon,
   calendar: Lucide.CalendarIcon,
@@ -88,20 +76,14 @@ export const SHELL_GLYPHS = {
   dot: Lucide.DotIcon,
   dots: Lucide.EllipsisIcon,
   download: Lucide.DownloadIcon,
-  /** A drop of water: a water tank's mark on the studio's plan. */
-  droplet: Lucide.DropletIcon,
   expand: Lucide.ExpandIcon,
   eye: Lucide.EyeIcon,
   'eye-off': Lucide.EyeOffIcon,
-  /** A fan: an AC or HVAC unit's mark on the studio's plan. */
-  fan: Lucide.FanIcon,
   file: Lucide.FileIcon,
   flag: Lucide.FlagIcon,
   gauge: Lucide.GaugeIcon,
   globe: Lucide.GlobeIcon,
   grid: Lucide.LayoutGridIcon,
-  /** A hammer: the steel, and the Structure step that makes it. */
-  hammer: Lucide.HammerIcon,
   heading: Lucide.HeadingIcon,
   headset: Lucide.HeadsetIcon,
   house: Lucide.HouseIcon,
@@ -118,13 +100,9 @@ export const SHELL_GLYPHS = {
   lines: Lucide.TextAlignStartIcon,
   link: Lucide.LinkIcon,
   'link-off': Lucide.UnlinkIcon,
-  /** A magnet: the studio's one drawing aid, which snaps a corner square, parallel or in line. */
-  magnet: Lucide.MagnetIcon,
   'list-bullet': Lucide.ListIcon,
   'list-number': Lucide.ListOrderedIcon,
   lock: Lucide.LockIcon,
-  /** Not locked: it can move. */
-  'lock-open': Lucide.LockOpenIcon,
   map: Lucide.MapIcon,
   megaphone: Lucide.MegaphoneIcon,
   /** A dial: the electricity meter. */
@@ -140,8 +118,6 @@ export const SHELL_GLYPHS = {
   palette: Lucide.PaletteIcon,
   pause: Lucide.PauseIcon,
   play: Lucide.PlayIcon,
-  /** A plug with a spark: the AC side of a design. */
-  'plug-zap': Lucide.PlugZapIcon,
   pencil: Lucide.PencilIcon,
   people: Lucide.UsersIcon,
   'person-standing': Lucide.PersonStandingIcon,
@@ -155,15 +131,7 @@ export const SHELL_GLYPHS = {
   redo: Lucide.Redo2Icon,
   retry: Lucide.RotateCwIcon,
   ring: Lucide.CircleIcon,
-  /** A box pulled at its corner: a size a person can change. */
-  resize: Lucide.ScalingIcon,
-  /** A plain ruler: Measure, and a note about a distance or a thickness. */
-  measure: Lucide.RulerIcon,
-  /** A dimension line: the lengths written on the parts or the roofs. */
-  sizes: Lucide.RulerDimensionLineIcon,
   rupee: Lucide.IndianRupeeIcon,
-  /** A dish on its arm: a satellite dish's mark on the studio's plan. */
-  'satellite-dish': Lucide.SatelliteDishIcon,
   scales: Lucide.ScaleIcon,
   search: Lucide.SearchIcon,
   send: Lucide.SendIcon,
@@ -172,42 +140,24 @@ export const SHELL_GLYPHS = {
   'shield-check': Lucide.ShieldCheckIcon,
   sidebar: Lucide.PanelLeftIcon,
   'sign-out': Lucide.LogOutIcon,
+  signature: Lucide.SignatureIcon,
   sliders: Lucide.SlidersHorizontalIcon,
-  snowflake: Lucide.SnowflakeIcon,
   'solar-panel': Lucide.SolarPanelIcon,
   sort: Lucide.ArrowUpDownIcon,
   spark: Lucide.SparklesIcon,
   spreadsheet: Lucide.SheetIcon,
   star: Lucide.StarIcon,
-  /** A walkway of the Structure step: its paths, its sheet. */
-  /** A walkway's rail along an edge. */
   sun: Lucide.SunIcon,
-  thermometer: Lucide.ThermometerIcon,
-  /** A whirl of wind: a storm's or a cyclone's mark. */
-  tornado: Lucide.TornadoIcon,
   trash: Lucide.TrashIcon,
-  /** A tree: a tree's, a palm's or a bush's mark on the studio's plan. */
-  tree: Lucide.TreeDeciduousIcon,
   'trend-down': Lucide.TrendingDownIcon,
   'trend-up': Lucide.TrendingUpIcon,
-  /** A turn about a middle: the same arrow as `retry`, named for the shape it is drawn as here. */
-  turn: Lucide.RotateCwIcon,
-  flip: Lucide.FlipHorizontal2Icon,
   truck: Lucide.TruckIcon,
   undo: Lucide.Undo2Icon,
-  /** A plug out of its socket: panels on no string. */
-  unplug: Lucide.UnplugIcon,
   upload: Lucide.UploadIcon,
-  /** A pole with its wires: a pole's, a light's or a tower's mark on the studio's plan. */
-  'utility-pole': Lucide.UtilityPoleIcon,
   user: Lucide.UserIcon,
   'user-minus': Lucide.UserMinusIcon,
   'user-plus': Lucide.UserPlusIcon,
   wallet: Lucide.WalletIcon,
-  /** Waves: the sea. */
-  waves: Lucide.WavesHorizontalIcon,
-  /** Moving air: a vent's or a wind turbine's mark on the studio's plan. */
-  wind: Lucide.WindIcon,
   wrench: Lucide.WrenchIcon,
 } as const;
 

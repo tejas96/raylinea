@@ -10,7 +10,7 @@ import { type BasisPoints, basisPoints } from '../money/basis-points';
 /**
  * How a rate applies to a job — what Quick mode and the money block multiply it by. A rate's name
  * is the tenant's own words; its basis is this closed set, because ₹1,450 per kW and ₹1,450 per
- * job are different businesses. `per_kg_steel` is a kg of the studio's steel:
+ * job are different businesses. `per_kg_steel` is a kg of a design's steel:
  * the basis, not the name, is how the steel price is found, so a version holds at
  * most one rate with it.
  *

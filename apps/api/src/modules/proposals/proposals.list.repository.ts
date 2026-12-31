@@ -1,7 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
   customer,
-  design,
   lead,
   project,
   proposal,
@@ -10,14 +9,9 @@ import {
   type TenantScopedDb,
   userAccount,
 } from '@raylinea/db';
-import {
-  listFilterOf,
-  PROPOSAL_STATUSES,
-  type ProposalEntryFilter,
-  type ProposalListFilter,
-} from '@raylinea/domain';
+import { listFilterOf, PROPOSAL_STATUSES, type ProposalListFilter } from '@raylinea/domain';
 import { fieldSetOf } from '@raylinea/domain/server';
-import { and, count, desc, eq, inArray, not, or, type SQL, sql } from 'drizzle-orm';
+import { and, count, desc, eq, not, or, type SQL, sql } from 'drizzle-orm';
 import { payableOnLink, versionOnLink } from '../../common/db/proposal-on-link.repository';
 import { TENANT_DB } from '../../common/db/tenant.token';
 import { type LeadReader, leadScopeWhere, memberNameOf } from '../crm/crm.public';
@@ -38,7 +32,6 @@ function underChip(filter: Exclude<ProposalListFilter, 'all'>, won: SQL): SQL | 
 }
 
 const proposalOnLead = and(eq(lead.id, proposal.leadId), eq(lead.tenantId, proposal.tenantId));
-const designOnLead = and(eq(lead.id, design.leadId), eq(lead.tenantId, design.tenantId));
 const customerOfLead = and(eq(customer.id, lead.customerId), eq(customer.tenantId, lead.tenantId));
 
 /** One proposal as a list row reads it: its lead, its customer, its creator, its deal and its latest version. */
@@ -109,16 +102,9 @@ export interface ProposalListAsk {
   readonly offset: number;
 }
 
-export interface ProposalEntriesAsk {
-  readonly filter: ProposalEntryFilter;
-  readonly limit: number;
-  readonly offset: number;
-}
-
 /**
- * The proposals list and the Proposals page: the proposals
- * of the leads the reader may see — and, on the page, each design with no proposal yet — newest
- * change first, with each chip's count over the same leads; one tenant transaction, no read per row.
+ * The proposals list: the proposals of the leads the reader may see, newest change first, with each
+ * chip's count over the same leads; one tenant transaction, no read per row.
  */
 @Injectable()
 export class ProposalsListRepository {
@@ -153,95 +139,6 @@ export class ProposalsListRepository {
       };
     });
   }
-
-  /**
-   * The page's rows: one ordered, paged union of the proposals and the designs a chip holds — a
-   * design only under `all` and `3d`, a proposal under its own chip and `all` — then each side read
-   * whole by its ids. A design reaches the reader as its lead does (`F2.M02.lead-visibility`).
-   */
-  entries(reader: LeadReader, ask: ProposalEntriesAsk) {
-    const { tenantId } = reader;
-    const inScope = leadScopeWhere(reader.scope, reader.actorId);
-    const proposalReach = and(eq(proposal.tenantId, tenantId), inScope);
-    const designReach = and(eq(design.tenantId, tenantId), inScope);
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const won = dealWon(tx);
-      const proposalsShown =
-        ask.filter === '3d'
-          ? sql`false`
-          : ask.filter === 'all'
-            ? proposalReach
-            : and(proposalReach, underChip(ask.filter, won));
-      const designsShown = ask.filter === 'all' || ask.filter === '3d' ? designReach : sql`false`;
-      const page = await tx
-        .select({
-          kind: sql<'proposal' | 'design'>`'proposal'`.as('kind'),
-          id: proposal.id,
-          updatedAt: proposal.updatedAt,
-        })
-        .from(proposal)
-        .innerJoin(lead, proposalOnLead)
-        .where(proposalsShown)
-        .unionAll(
-          tx
-            .select({
-              kind: sql<'proposal' | 'design'>`'design'`.as('kind'),
-              id: design.id,
-              updatedAt: design.updatedAt,
-            })
-            .from(design)
-            .innerJoin(lead, designOnLead)
-            .where(designsShown),
-        )
-        .orderBy(sql`updated_at desc`, sql`id desc`)
-        .limit(ask.limit)
-        .offset(ask.offset);
-      const idsOf = (kind: 'proposal' | 'design') =>
-        page.filter((entry) => entry.kind === kind).map((entry) => entry.id);
-      const proposalIds = idsOf('proposal');
-      const designIds = idsOf('design');
-      const proposals =
-        proposalIds.length === 0
-          ? []
-          : await proposalRows(tx).where(and(proposalReach, inArray(proposal.id, proposalIds)));
-      const designs =
-        designIds.length === 0
-          ? []
-          : await tx
-              .select({
-                id: design.id,
-                leadId: design.leadId,
-                ordinal: design.ordinal,
-                mount: design.mount,
-                status: design.status,
-                updatedAt: design.updatedAt,
-                updatedBy: design.updatedBy,
-                updaterName: memberNameOf(userAccount),
-                customerName: customer.name,
-                customerPhone: customer.phoneE164,
-                city: customer.city,
-              })
-              .from(design)
-              .innerJoin(lead, designOnLead)
-              .innerJoin(customer, customerOfLead)
-              .leftJoin(userAccount, eq(userAccount.id, design.updatedBy))
-              .where(and(designReach, inArray(design.id, designIds)));
-      const byStatus = await proposalGroups(tx, proposalReach, won);
-      const [designTotal] = await tx
-        .select({ n: count() })
-        .from(design)
-        .innerJoin(lead, designOnLead)
-        .where(designReach);
-      return {
-        page: page.map(({ kind, id }) => ({ kind, id })),
-        proposals: proposals.map((row) => ({ ...row, fieldSet: fieldSetOf(row.fieldSet) })),
-        designs,
-        byStatus,
-        designCount: designTotal?.n ?? 0,
-      };
-    });
-  }
 }
 
 export type ProposalListRead = Awaited<ReturnType<ProposalsListRepository['list']>>;
-export type ProposalEntriesRead = Awaited<ReturnType<ProposalsListRepository['entries']>>;

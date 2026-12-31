@@ -9,7 +9,6 @@ const priya: SessionUser = {
   phoneE164: '+919876543210',
   interfaceLanguage: 'en',
   unitPreference: 'metric',
-  studioHelpersOff: [],
   tenant: { id: TENANT_ID, roles: ['sales_executive'] },
 };
 const signedIn: SessionSnapshot = sessionAfter(CHECKING, {

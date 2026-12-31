@@ -1,9 +1,23 @@
+const STUDIO_LEFT =
+  'the design studio is its own app now; its tables stay until a release drops them ' +
+  '(packages/db/src/schema/studio-words.ts)';
+
 /**
  * pg enums that intentionally have NO contract counterpart yet, each with the reason.
  * A new pg enum that is neither mapped nor listed here FAILS — which forces a conscious
  * decision ("does this cross the wire?") instead of a silent omission.
  */
 export const NO_CONTRACT_YET: Record<string, string> = {
+  design_mount: STUDIO_LEFT,
+  design_status: STUDIO_LEFT,
+  design_picture_kind: STUDIO_LEFT,
+  design_picture_state: STUDIO_LEFT,
+  design_picture_refusal: STUDIO_LEFT,
+  design_picture_file_role: STUDIO_LEFT,
+  design_sign_kind: STUDIO_LEFT,
+  design_sign_decision: STUDIO_LEFT,
+  studio_helper: STUDIO_LEFT,
+  number_entry: STUDIO_LEFT,
   storage_provider: "where a file's bytes live is server-internal; it never crosses the wire",
   usage_metric: 'billing module not started (full metric enum seeded from the start)',
   audit_actor_type: 'audit log is server-internal; never crosses the wire',

@@ -11,7 +11,6 @@ import type {
   RolePreset,
   SessionSnapshot,
   SignInDoor,
-  StudioHelper,
 } from '@raylinea/domain';
 import type { SessionSignals } from '../transport/transport';
 import type { JoinedInvite } from './invite-join';
@@ -113,12 +112,6 @@ export interface SessionStore {
    * once and `PATCH /users/me` persists it; a refusal is held in `refusedPreferences`.
    */
   setUnitPreference(next: MeasurementSystem): Promise<boolean>;
-  /**
-   * The person turned a studio helper on or off: as `setUnitPreference`,
-   * the snapshot moves at once and `PATCH /users/me` persists it. Slider or box is the moment's
-   * pick, never the account's (`useNumberEntry`).
-   */
-  setStudioPicks(next: { readonly studioHelpersOff?: readonly StudioHelper[] }): Promise<boolean>;
 }
 
 /**

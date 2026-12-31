@@ -58,7 +58,7 @@ const PRIYA: LeadDetailFacts = {
   cameFrom: { customerId: 'customer-anil', name: 'Anil Patil' },
   visit: null,
   openTasks: [],
-  sections: { designs: 0, proposals: 0, files: 2 },
+  sections: { proposals: 0, files: 2 },
 };
 
 const NOW = Date.parse('2026-11-09T10:00:00Z');
@@ -234,7 +234,6 @@ describe('lead detail: the header and sections', () => {
     expect(view.counts).toEqual({
       timeline: null,
       site: null,
-      designs: 0,
       proposals: 0,
       tasks: 0,
       files: 2,

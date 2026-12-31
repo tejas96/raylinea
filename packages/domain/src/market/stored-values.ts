@@ -56,3 +56,8 @@ export function perLanguage<T>(value: z.ZodType<T, z.ZodTypeDef, unknown>) {
   return z.object({ ...optional, en: value });
 }
 export const packLabel = perLanguage(z.string());
+
+/** A stored value that is an object with keys, not a list or `null`. */
+export function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}

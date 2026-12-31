@@ -28,7 +28,7 @@ const SLASHES = /[\\/|:]/g;
 /** No file system takes these; and control signs, with those that turn the text after them around. */
 const REFUSED = /[<>"*?\p{Cc}\u202a-\u202e\u2066-\u2069]/gu;
 
-/** "BOM - Design 1 - Kulkarni.pdf": safe on every device, whatever the words in it are. */
+/** "Proposal 1 - Kulkarni.pdf": safe on every device, whatever the words in it are. */
 export function fileNameOf(name: string, contentType: FileContentType): string {
   const plain = name
     .replace(TYPED_ENDING, '')

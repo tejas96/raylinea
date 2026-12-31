@@ -77,11 +77,6 @@ export function turn(degrees: number, lines?: readonly number[], about?: GlyphPo
   };
 }
 
-/** Over its own middle line, to the same drawing. */
-export function flip(lines: readonly number[]): GlyphMove {
-  return { lines, frames: through(['scaleY(1)', 'scaleY(-1)']), pace: 'ambient' };
-}
-
 /** In a little, out a little, and still. */
 export function pop(lines?: readonly number[], about?: GlyphPoint, to = 1.12): GlyphMove {
   return {

@@ -5,7 +5,7 @@ import { specFieldNamed } from './specs';
 
 /**
  * What the add sheet reads of a draft beside the route's own judge: a loss typed without its minus, a
- * size no design takes, figures of one datasheet that do not agree, and which failures a change takes away.
+ * size no real panel has, figures of one datasheet that do not agree, and which failures a change takes away.
  */
 
 /** A figure as its field means it. A phone's number keys have no minus, so a loss is typed without it. */
@@ -13,7 +13,7 @@ export function specFigureMeant(path: string, typed: number): number {
   return specFieldNamed(path)?.belowZero ? lossMeant(typed) : typed;
 }
 
-/** The sides a design cannot take, each with its ends; an empty one, or one of 0, fails its own gate. */
+/** The sides no real panel has, each with its ends; an empty one, or one of 0, fails its own gate. */
 export function sideFailures({ kind, spec }: ItemDraft): readonly ItemFieldFailure[] {
   return sidesPastEnds({ ...spec, kind }).map((side) => ({
     path: `spec.${side}`,

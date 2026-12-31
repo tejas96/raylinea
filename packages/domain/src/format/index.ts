@@ -82,6 +82,7 @@ export {
   inLanguage,
   LANGUAGES,
   type LanguageFacts,
+  PAPER_LANGUAGE,
   type PackLabel,
   type PerLanguage,
   packLabel,
@@ -92,19 +93,9 @@ export {
   uiLanguageOrSource,
 } from './languages';
 export {
-  feetAndInches,
   formatArea,
-  formatFineLength,
   formatLength,
-  formatRoofHeight,
-  formatRoofLength,
-  formatRoofSlope,
-  formatSteelLength,
-  formatVolume,
   formatWithUnit,
-  LENGTH_STEP,
-  MM_PER_M,
-  metresOfFeetAndInches,
   PROCUREMENT_SYSTEM,
   resolveMeasurementSystem,
 } from './measurement';
@@ -136,7 +127,6 @@ export type {
 } from './pack';
 export { IN_FORMATS, MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
 export { PACK_WORD_KINDS, type PackWordKind, packWordOf } from './pack-words';
-export type { LoadRaiseRule, NetMeteringMarks, PanelMarketFacts } from './panel-facts';
 export {
   formatPhone,
   nationalNumber,
@@ -174,14 +164,6 @@ export {
   STATED_FIGURE_TIER,
   weakestTier,
 } from './qualified';
-export {
-  IN_ROOF_FACTS,
-  ROOF_FACTS_DEFAULT,
-  type RoofMarketFacts,
-  SETBACK_MEASURES,
-  type SetbackByEdge,
-  type SetbackMeasure,
-} from './roof-facts';
 export { canonicalJson, sameContent } from './same-content';
 export {
   type FamilyCoverage,
@@ -191,31 +173,6 @@ export {
   type ScriptStack,
   splitScriptRuns,
 } from './scripts';
-export {
-  mayReachCustomer,
-  SIGN_OFF_DECISIONS,
-  SIGN_OFF_STATES,
-  type SignOff,
-  type SignOffDecision,
-  type SignOffRecord,
-  type SignOffStateKind,
-  signOffOf,
-} from './sign-off';
-export {
-  type EdgeStripRule,
-  STEEL_FACT_GROUPS,
-  STEEL_FIXINGS,
-  type SteelBoltStart,
-  type SteelFactGroup,
-  type SteelFixing,
-  type SteelFixingSize,
-  type SteelHeightBand,
-  type SteelMarketFacts,
-  type SteelSectionFact,
-  type SteelTorqueRow,
-  type WalkwayBuild,
-  type WalkwayRule,
-} from './steel-facts';
 export { PHASE_COUNT, SUPPLY_PHASES, type SupplyPhase } from './supply-phase';
 export { packOnTenantTime } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
@@ -241,15 +198,6 @@ export {
   type StageLabel,
   stageLabel,
 } from './vocabulary';
-export { LADDER_GUARD_ISO, ladderGuardOf } from './walkway-rules';
-export {
-  type CableTable,
-  type HeightStep,
-  LOAD_COUNTED,
-  type LoadCounted,
-  type StringFacts,
-  type WiringMarketFacts,
-} from './wiring-facts';
 export {
   calendarDayAfter,
   localDate,

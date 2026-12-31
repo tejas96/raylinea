@@ -1,5 +1,10 @@
 import type { AreaRef } from '../format/areas';
 
+/** The most a site's sanctioned load holds, in kW. */
+export const SITE_LOAD_MAX_KW = 100_000;
+/** A site name is a short label a person reads on a card. */
+export const SITE_NAME_MAX = 40;
+
 /** The lead's site as its read carries it: typed once, each fact a gap while null. */
 export interface LeadSiteFacts {
   readonly address: string | null;

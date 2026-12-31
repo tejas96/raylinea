@@ -58,36 +58,6 @@ export const LAYOUT_TOUCH = {
   'nav-row-h': 44,
 } as const satisfies Partial<Record<keyof typeof LAYOUT, number>>;
 
-/**
- * The 3D studio's chrome over its canvas: its tools, the edge and gap round
- * them, the picture's thumb, the height of a tag on the picture, and its foot's note — a bar whose
- * mark, act, chips and × are pieces. Every part is drawn as small as it still reads, so the 3D
- * view keeps the screen, and smaller again on a phone; the tap area stays `touch-min`. Every studio
- * part reads these, never a size of its own.
- */
-export const STUDIO_CHROME = {
-  desk: {
-    'studio-tool': 36,
-    'studio-glyph': 18,
-    'studio-edge': 12,
-    'studio-gap': 8,
-    'studio-thumb': 28,
-    'studio-tag-h': 20,
-    'studio-bar': 32,
-    'studio-piece': 24,
-  },
-  phone: {
-    'studio-tool': 32,
-    'studio-glyph': 16,
-    'studio-edge': 8,
-    'studio-gap': 6,
-    'studio-thumb': 24,
-    'studio-tag-h': 20,
-    'studio-bar': 32,
-    'studio-piece': 24,
-  },
-} as const satisfies Record<'desk' | 'phone', Record<string, number>>;
-
 /** Corners, one per job, each rounder than the part it holds. */
 export const RADIUS = {
   /** A mark inside a mark. */

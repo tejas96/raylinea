@@ -13,16 +13,14 @@ export type {
   Clearance,
   InverterSort,
   InverterSpec,
-  LeakGuard,
   MicroInverterSpec,
   MpptWindow,
   OptimiserJob,
   OptimiserSpec,
   SmallInputs,
-  SurgeAsked,
   SurgeType,
   YesNo,
-} from '../studio/device-sheets';
+} from './device-sheets';
 export {
   BACKUP_SWITCHES,
   BATTERY_CHEMISTRIES,
@@ -31,8 +29,7 @@ export {
   OPTIMISER_JOBS,
   SURGE_TYPES,
   YES_NO,
-} from '../studio/device-sheets';
-export * from './bought-rates';
+} from './device-sheets';
 export type {
   CatalogImportAttentionReason,
   CatalogImportConflictAnswer,

@@ -16,7 +16,7 @@ import { SELECT } from './select';
 
 type T = Translator['t'];
 
-/** Who opened the add sheet: Catalog settings, or a picker in the builder or the studio. */
+/** Who opened the add sheet: Catalog settings, or a picker in the builder. */
 export type AddItemCaller = 'settings' | 'picker';
 
 /** The add sheet, chosen once (Law 11). */

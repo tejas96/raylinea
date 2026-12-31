@@ -24,7 +24,6 @@ import {
   type FileSubjectRule,
   judgeFileDeclaration,
   matchesFileSignature,
-  maxBytesOf,
   mayReadFile,
   mayUploadFile,
   type RolePreset,
@@ -33,7 +32,6 @@ import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { ContractException } from '../../common/errors/contract-exception';
-import { fileNames } from '../../common/file-names';
 import { UsageService } from '../billing/billing.public';
 import { FileRepository, type FileRow } from './file.repository';
 import { FileSubjectRegistry } from './file.subject.registry';
@@ -81,11 +79,7 @@ export class FileService {
     if (!mayUploadFile(roles, rule, subject)) {
       throw new ForbiddenException('You may not store files against this.');
     }
-    refuseUnlessAccepted(
-      judgeFileDeclaration(rule, body.contentType, body.byteSize),
-      rule,
-      body.contentType,
-    );
+    refuseUnlessAccepted(judgeFileDeclaration(rule, body.contentType, body.byteSize), rule);
     if (!(await SUBJECT_LOOKUPS[body.subjectKind](tenantId, body.subjectRef))) {
       throw new NotFoundException();
     }
@@ -132,6 +126,7 @@ export class FileService {
   ): Promise<StoredFile> {
     const row = await this.files.find(tenantId, id);
     if (row === null || row.uploadedBy !== act.actorUserId) throw new NotFoundException();
+    if (!isFileSubjectKind(row.subjectKind)) throw new NotFoundException();
     const subject = await this.subjects.answerFor(
       tenantId,
       roles,
@@ -172,18 +167,9 @@ export class FileService {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();
-    const name =
-      row.subjectKind === 'design'
-        ? await this.signedPaperName(tenantId, row)
-        : await this.files.typedNameOf(tenantId, id);
+    const name = await this.files.typedNameOf(tenantId, id);
     const link = await signedLink(this.store, row, name, now);
     return { ...link, name: savedNameOf(row, name), type: row.contentType };
-  }
-
-  /** The signed paper of a design by the sign it is of; `null` while no sign names it. */
-  private async signedPaperName(tenantId: string, row: FileRow): Promise<string | null> {
-    const kind = await this.files.signOfPaper(tenantId, row.subjectRef, row.id);
-    return kind === null ? null : (await fileNames()).signedPaper(kind);
   }
 
   /**
@@ -269,7 +255,6 @@ export class FileService {
 function refuseUnlessAccepted(
   verdict: ReturnType<typeof judgeFileDeclaration>,
   rule: FileSubjectRule,
-  contentType: FileContentType,
 ): void {
   switch (verdict) {
     case 'accepted':
@@ -277,7 +262,7 @@ function refuseUnlessAccepted(
     case 'too-large':
       throw new ContractException(
         'FILE_TOO_LARGE',
-        `This file is larger than the ${maxBytesOf(rule, contentType)}-byte limit.`,
+        `This file is larger than the ${rule.maxBytes}-byte limit.`,
         HttpStatus.UNPROCESSABLE_ENTITY,
       );
     case 'type-not-taken':

@@ -74,7 +74,7 @@ export function lockLeadInScope(
 
 /**
  * The lead of this company, locked, whoever may see it: for an act whose right is not a person's
- * scope (the customer's own, on their link), or was asked before the write began (a design's version).
+ * scope (the customer's own, on their link), or is asked once the lead is locked (a new link).
  */
 export function lockLeadOfCompany(
   tx: DbTransaction,

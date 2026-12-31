@@ -17,8 +17,6 @@ import { ProposalLinksRegistry } from './proposals.links.repository';
 import { ProposalsListRepository } from './proposals.list.repository';
 import { ProposalsListService } from './proposals.list.service';
 import { ProposalsPdfActivityRegistration } from './proposals.pdf.activities';
-import { PlaneYieldAdminRepository } from './proposals.plane-yield.admin.repository';
-import { PlaneYieldReferenceRepository } from './proposals.plane-yield.reference.repository';
 import { ProposalsPrintAdminRepository } from './proposals.print.admin.repository';
 import { ProposalsPrintService } from './proposals.print.service';
 import { ProposalsReadRepository } from './proposals.read.repository';
@@ -51,8 +49,6 @@ const energySourceProvider: Provider = {
     energySourceProvider,
     EnergyEstimateAdminRepository,
     EnergyEstimateReferenceRepository,
-    PlaneYieldAdminRepository,
-    PlaneYieldReferenceRepository,
     ProposalLinksRegistry,
     ProposalsAssembler,
     ProposalsEnergyService,
@@ -71,11 +67,6 @@ const energySourceProvider: Provider = {
     ProposalsVersionsRepository,
     ProposalsVersionsService,
   ],
-  exports: [
-    ProposalLinksRegistry,
-    ProposalsEnergyService,
-    ProposalsPrintService,
-    ProposalsVersionsService,
-  ],
+  exports: [ProposalLinksRegistry, ProposalsPrintService, ProposalsVersionsService],
 })
 export class ProposalsModule {}

@@ -10,11 +10,9 @@
     "build:workflows": "node scripts/build-workflow-bundle.mjs"
   },
   "dependencies": {
-    "@mlightcad/libredwg-web": "0.8.6",
     "@nestjs/common": "11.1.28",
     "@nestjs/core": "11.1.28",
     "@raylinea/contracts": "workspace:*",
-    "@raylinea/domain": "workspace:*",
     "@raylinea/env": "workspace:*",
     "@temporalio/worker": "1.22.0",
     "@temporalio/workflow": "1.22.0",

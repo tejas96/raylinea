@@ -79,7 +79,6 @@ export interface LeadDetailFacts {
   readonly site?: LeadSiteFacts;
   readonly openTasks: readonly LeadTaskFacts[];
   readonly sections: {
-    readonly designs: number;
     readonly proposals: number;
     readonly files: number;
   };
@@ -287,7 +286,6 @@ export function leadDetailViewOf(facts: LeadDetailFacts, moment: LeadDetailMomen
     counts: {
       timeline: null,
       site: null,
-      designs: facts.sections.designs,
       proposals: facts.sections.proposals,
       tasks: facts.openTasks.length,
       files: facts.sections.files,

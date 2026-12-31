@@ -44,24 +44,6 @@ export const queryKeys = {
    * every chip's count and the forecast at once, so every act refreshes the lists under it. The
    * one detail read is written from each act's own answer, so the builder never waits to redraw.
    */
-  /** The design studio: a lead's designs, one design, and the place search. */
-  studio: {
-    all: (tenantId: string) => ['studio', tenantId] as const,
-    leadDesigns: (tenantId: string, leadId: string) =>
-      ['studio', tenantId, 'lead', leadId] as const,
-    design: (tenantId: string, designId: string) =>
-      ['studio', tenantId, 'design', designId] as const,
-    /** A design's sky picture, or the straight-down photo in its place. */
-    skyPicture: (tenantId: string, designId: string, straightDown: boolean) =>
-      ['studio', tenantId, 'design', designId, 'sky-picture', straightDown] as const,
-    /** The two signs of a design: a sign's answer replaces them. */
-    signs: (tenantId: string, designId: string) =>
-      ['studio', tenantId, 'design', designId, 'signs'] as const,
-    /** The company's own items of the BOM. */
-    bomItems: (tenantId: string) => ['studio', tenantId, 'bom-items'] as const,
-    placeSuggestions: (tenantId: string, query: string) =>
-      ['studio', tenantId, 'places', query] as const,
-  },
   proposals: {
     all: (tenantId: string) => ['proposals', tenantId] as const,
     lists: (tenantId: string) => ['proposals', tenantId, 'list'] as const,
@@ -106,8 +88,6 @@ export const queryKeys = {
     /** A frozen version for the renderer, by the version and its grant. */
     print: (versionId: string, grant: string) => ['proposal-print', versionId, grant] as const,
   },
-  /** A design's paper for the renderer, by the paper and its grant. */
-  paperPrint: (paperId: string, grant: string) => ['paper-print', paperId, grant] as const,
   /** The owner dashboard: its own prefix — a periodic read, asked again on its target. */
   dashboards: {
     owner: (tenantId: string) => ['dashboards', tenantId, 'owner'] as const,

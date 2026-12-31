@@ -68,8 +68,8 @@ export function typicalWait(directory: UtilityDirectory, procedure: string): Uti
 }
 
 /**
- * India — the 37 states and union territories, and the DISCOMs serving them (content from the studio inventory at `Solar-App-POC`). Alphabetical, because a picker renders
- * this order and a shuffled list reads as a different control.
+ * India — the 37 states and union territories, and the DISCOMs serving them. Alphabetical, because a picker
+ * renders this order and a shuffled list reads as a different control.
  *
  * Fourteen regions carry no operator. That is the source's own state, not an omission to fill in
  * from memory: naming a DISCOM we have not verified would put an invented operator on a site

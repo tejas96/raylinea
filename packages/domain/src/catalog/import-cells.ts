@@ -14,7 +14,7 @@ import type {
   OptimiserJob,
   SurgeType,
   YesNo,
-} from '../studio/device-sheets';
+} from './device-sheets';
 import type { CatalogImportAttentionReason } from './import';
 import { brokenOrders, sidesPastEnds } from './spec-orders';
 import type { CatalogSpec } from './spec-shapes';

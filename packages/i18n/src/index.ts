@@ -14,9 +14,6 @@
 export { appFrameWords, searchPaletteWords } from './copy/app-frame';
 export { billingDenialOf, billingDenialWords } from './copy/billing-denial';
 export { billingNoticeWords } from './copy/billing-notices';
-export { bomFiguresOf } from './copy/bom-figures';
-export { type BomPaperWords, bomPaperWords, type PaperSum } from './copy/bom-paper';
-export { bomPaperOf } from './copy/bom-paper-rows';
 export { bootLabel } from './copy/boot';
 export type { AddItemCaller } from './copy/catalog-add-item';
 export { catalogAddItemWords } from './copy/catalog-add-item';
@@ -30,7 +27,6 @@ export * from './copy/crm';
 export * from './copy/customer-link-notices';
 export { boardWords, dataTableWords } from './copy/data-table';
 export * from './copy/date-picker';
-export * from './copy/design-notices';
 export { documentDefaults } from './copy/document-defaults';
 export { doorGreeting } from './copy/door-greeting';
 export { doorStoryWords } from './copy/door-story';

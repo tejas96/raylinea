@@ -1,5 +1,5 @@
 import { userAccount } from '@raylinea/db';
-import type { MeasurementSystem, NumberEntry, StudioHelper, UiLanguage } from '@raylinea/domain';
+import type { MeasurementSystem, UiLanguage } from '@raylinea/domain';
 
 /** An account as the session reads it: who the person is, and the picks that follow them. */
 export interface AccountRow {
@@ -8,8 +8,6 @@ export interface AccountRow {
   readonly name: string | null;
   readonly interfaceLanguage: UiLanguage;
   readonly unitPreference: MeasurementSystem;
-  readonly studioHelpersOff: readonly StudioHelper[];
-  readonly numberEntry: NumberEntry;
 }
 
 export function accountColumns() {
@@ -19,7 +17,5 @@ export function accountColumns() {
     name: userAccount.name,
     interfaceLanguage: userAccount.interfaceLanguage,
     unitPreference: userAccount.unitPreference,
-    studioHelpersOff: userAccount.studioHelpersOff,
-    numberEntry: userAccount.numberEntry,
   };
 }

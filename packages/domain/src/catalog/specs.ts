@@ -8,7 +8,7 @@ import type {
   MpptWindow,
   OptimiserSpec,
   SmallInputs,
-} from '../studio/device-sheets';
+} from './device-sheets';
 import {
   BACKUP_SWITCHES,
   BATTERY_CHEMISTRIES,
@@ -17,7 +17,7 @@ import {
   OPTIMISER_JOBS,
   SURGE_TYPES,
   YES_NO,
-} from '../studio/device-sheets';
+} from './device-sheets';
 import { brokenOrders } from './spec-orders';
 import type { CatalogSpec, PanelSpec, SpecPath } from './spec-shapes';
 import { type ComponentKind, PANEL_TECHNOLOGIES } from './vocabulary';

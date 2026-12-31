@@ -1,11 +1,3 @@
-import {
-  DESIGN_MOUNTS,
-  DESIGN_PICTURE_FILE_ROLES,
-  DESIGN_PICTURE_KINDS,
-  DESIGN_PICTURE_REFUSALS,
-  DESIGN_PICTURE_STATES,
-  DESIGN_STATUSES,
-} from '@raylinea/domain';
 import { sql } from 'drizzle-orm';
 import {
   type AnyPgColumn,
@@ -28,9 +20,16 @@ import { creationKeyColumns } from './creation-key';
 import { file } from './file';
 import { userAccount } from './identity';
 import { lead } from './lead';
+import {
+  DESIGN_MOUNTS,
+  DESIGN_PICTURE_FILE_ROLES,
+  DESIGN_PICTURE_KINDS,
+  DESIGN_PICTURE_REFUSALS,
+  DESIGN_PICTURE_STATES,
+  DESIGN_STATUSES,
+} from './studio-words';
 import { tenant } from './tenant';
 
-/** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
 export const designMount = pgEnum('design_mount', DESIGN_MOUNTS);
 export const designStatus = pgEnum('design_status', DESIGN_STATUSES);
 

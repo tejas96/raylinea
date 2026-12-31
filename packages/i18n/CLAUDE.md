@@ -27,7 +27,7 @@ background work), `./react` (provider and hooks).
 ## Commands
 
 ```
-pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps the studio, its app and ui
+pnpm --filter @raylinea/i18n extract | build | typecheck   # extract sweeps ui and src/copy
 ```
 
 ## Local conventions

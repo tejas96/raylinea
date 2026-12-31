@@ -13,11 +13,6 @@
   (`clearsCogsFloor`), and so does a business-identifier formatter when one is written. Its TYPES
   stay on the index, because a screen renders what the server sent. Minting the brand, reading a
   figure out of a pack and labelling a figure one is handed compute nothing and stay on the index.
-- **A third entry, `./studio-kernel` (`src/studio-kernel.ts`), holds the design studio's roof
-  geometry, its site maths** (the height map, the fit, the skyline, the sunlight), **the panel fill
-  and what a hand does to a row, the steel maker, the wiring maker with its cables, the count of the BOM,
-  what a person changes of it and each line as the thing that is bought**, and the one shape library it hides (`polygon-clipping`). Nothing
-  the index exports reaches it (dependency-cruiser `roof-kernel-has-its-own-entry`).
 
 ## Local conventions
 
@@ -55,6 +50,6 @@
   The platform's document defaults are catalog copy, passed in as `DocumentDefaults`.
 - **An amount is `MinorUnits` and a rate is `BasisPoints`** (`money/`), brands with one constructor
   each, and `money/` is the ONLY slice that rounds — `applyRate` for a fraction of an
-  amount, `amountForQuantity` for a quantity at a per-unit price — so BOM, proposal and invoice can
+  amount, `amountForQuantity` for a quantity at a per-unit price — so proposal and invoice can
   only agree. `tax/breakdown.ts` is the one tax computation and `subsidy/amount.ts` the one incentive
   computation: a module that needs either calls it and never multiplies a rate itself.

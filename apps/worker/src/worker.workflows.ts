@@ -11,6 +11,5 @@ export * from './modules/notification/notification.workflows';
 export * from './modules/outbox/outbox.workflows';
 export * from './modules/platform/platform.workflows';
 export * from './modules/reporting/reporting.workflows';
-export * from './modules/studio/studio.workflows';
 export * from './modules/team/team.workflows';
 export * from './modules/usage/usage.workflows';

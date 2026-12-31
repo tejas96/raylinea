@@ -71,7 +71,7 @@ export interface Certification {
 export interface StandardsLabels {
   /** Named on every electrical document this market produces. */
   readonly family: string;
-  /** Named in addition, on the drawings whose content demands it. The studio decides which. */
+  /** Named in addition, on the drawings whose content demands it: the 3D studio, an app of its own, decides which. */
   readonly additional: readonly string[];
 }
 
@@ -99,7 +99,7 @@ export const IN_CERTIFICATION_SCHEMES: CertificationSchemesPack = {
   /**
    * The IS/IEC family on every electrical document, with CEA named on the drawings
    * that demand it. Authored as labels and never as a ladder: which CEA requirement a given
-   * drawing carries is the studio's engineering rules data.
+   * drawing carries is engineering rules data, held by the 3D studio.
    */
   standards: { family: 'IS/IEC', additional: ['CEA'] },
 };

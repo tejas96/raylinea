@@ -4,8 +4,8 @@ import { type MinorUnits, minorUnits, sumMinorUnits } from '../money/minor-units
 import type { TaxComponentShare, TaxPack } from './pack';
 
 /**
- * The ONE tax computation. BOM, proposal, tranche schedule and platform
- * invoice all take their tax from here, so they agree to the minor unit by construction: every
+ * The ONE tax computation. Proposal, tranche schedule and platform invoice
+ * all take their tax from here, so they agree to the minor unit by construction: every
  * total is a SUM of the parts beneath it, never a second computation of the same figure.
  *
  * Scheme-neutral throughout: the component codes, the place rule and the strategy are

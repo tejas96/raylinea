@@ -46,7 +46,7 @@ export const leadFieldsSchema = z.object({
     .nullable(),
   sanctionedLoadKw: z.number().positive().max(SITE_LOAD_MAX_KW).nullable(),
   supplyPhase: z.enum(SUPPLY_PHASES).nullable(),
-  /** What the studio's Site details adds: the site's name, the roof's exact point, the operator. */
+  /** The site's name, the roof's exact point and the network operator. */
   siteName: z.string().trim().min(1).max(SITE_NAME_MAX).nullable(),
   sitePin: geoPointSchema.nullable(),
   utilityOperator: z.string().trim().min(1).max(120).nullable(),
@@ -61,7 +61,7 @@ export type LeadFields = z.infer<typeof leadFieldsSchema>;
 
 /**
  * One or more fields, and when the person set them. The pin is not one: every design's drawing
- * hangs on it, so it moves only through the studio's Site details, which moves the drawings too.
+ * hangs on it, so an edit of the lead never moves it.
  */
 export const editLeadSchema = leadFieldsSchema
   .omit({ sitePin: true })

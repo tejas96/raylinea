@@ -7,7 +7,6 @@ export {
   basisPoints,
   basisPointsOfShare,
   basisPointsToPercent,
-  PERCENT_DECIMALS,
   percentToBasisPoints,
   percentWireOf,
   type Share,

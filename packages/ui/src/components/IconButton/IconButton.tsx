@@ -13,7 +13,7 @@ const VARIANT = {
 
 const SQUARE = 'hg-icon-button size-(--hg-icon-button-size)';
 
-/** The side lands as a custom property, so a surface with its own scale (the studio) can size it. */
+/** The side lands as a custom property, so a surface with its own scale can size it. */
 type SizeVars = CSSProperties & Record<'--hg-icon-button-size', string>;
 
 const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => ({

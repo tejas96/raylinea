@@ -1,30 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import {
-  ENERGY_SOURCE_OF_RECORD,
-  type EnergyPlane,
-  type EnergySourceOfRecord,
-} from '@raylinea/contracts';
+import { ENERGY_SOURCE_OF_RECORD, type EnergySourceOfRecord } from '@raylinea/contracts';
 import {
   type AreaRef,
-  type Coordinate,
   isMonthlyFigures,
   locateArea,
   type MarketPack,
   type PerformanceFields,
 } from '@raylinea/domain';
-import {
-  builtInMonthlyYield,
-  builtInYieldTableOf,
-  newDraftYearlyKwhPerKwp,
-} from '@raylinea/domain/server';
+import { builtInMonthlyYield, builtInYieldTableOf } from '@raylinea/domain/server';
 import { PinoLogger } from 'nestjs-pino';
 import { EnergyEstimateAdminRepository } from './proposals.energy.admin.repository';
 import { EnergyEstimateReferenceRepository } from './proposals.energy.reference.repository';
-import { PlaneYieldAdminRepository } from './proposals.plane-yield.admin.repository';
-import {
-  type KeptPlane,
-  PlaneYieldReferenceRepository,
-} from './proposals.plane-yield.reference.repository';
 
 /** What a fill gives step 4: the yield for 1 kWp, where it came from and how exact its point was. */
 export type FilledYield = Pick<PerformanceFields, 'yieldPerKwp' | 'source' | 'grain'>;
@@ -32,8 +18,7 @@ export type FilledYield = Pick<PerformanceFields, 'yieldPerKwp' | 'source' | 'gr
 /**
  * Step 4's fill: the source of record for the site's
  * point — asked once per point, at 1 kWp, then kept — and, when it does not answer in time, the
- * built-in estimate with its own label, so the step always completes. The studio reads the same
- * figures: the year a new proposal would show, and what one plane of panels makes.
+ * built-in estimate with its own label, so the step always completes.
  */
 @Injectable()
 export class ProposalsEnergyService {
@@ -43,9 +28,6 @@ export class ProposalsEnergyService {
     @Inject(EnergyEstimateReferenceRepository)
     private readonly kept: EnergyEstimateReferenceRepository,
     @Inject(EnergyEstimateAdminRepository) private readonly keeper: EnergyEstimateAdminRepository,
-    @Inject(PlaneYieldReferenceRepository)
-    private readonly planes: PlaneYieldReferenceRepository,
-    @Inject(PlaneYieldAdminRepository) private readonly planeKeeper: PlaneYieldAdminRepository,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {}
 
@@ -66,27 +48,6 @@ export class ProposalsEnergyService {
     return builtIn === null
       ? null
       : { yieldPerKwp: builtIn.yieldPerKwp, source: { kind: 'estimate' }, grain: builtIn.grain };
-  }
-
-  /** What 1 kWp makes in a year after a new proposal's losses, from a yield at zero loss. */
-  yearAfterLosses(perKwp: readonly number[]): number {
-    return newDraftYearlyKwhPerKwp(perKwp);
-  }
-
-  /** The planes of a point the source answered before, newest first. */
-  keptPlanes(point: Coordinate): Promise<readonly KeptPlane[]> {
-    return this.planes.at(point);
-  }
-
-  /**
-   * One plane of a point asked of the source now, and kept; `false` where the source holds nothing for
-   * the point. Rejects when it does not answer.
-   */
-  async planeFor(point: Coordinate, plane: EnergyPlane): Promise<boolean> {
-    const answer = await this.source.planeYield(point, plane);
-    if (answer === null) return false;
-    await this.planeKeeper.keep(point, { ...answer, best: plane === 'best' }, new Date());
-    return true;
   }
 
   /** What the source of record says of a point: its kept answer, else a fresh one, else nothing. */

@@ -24,7 +24,7 @@ export const CATALOG_PROVENANCE_LABELS = [
 ] as const;
 export type CatalogProvenanceLabel = (typeof CATALOG_PROVENANCE_LABELS)[number];
 
-/** Whether a platform item can be bought now; the studio flags the last two (S5.wrong.4). */
+/** Whether a platform item can be bought now; a design flags the last two. */
 export const CATALOG_AVAILABILITY = ['available', 'out_of_stock', 'discontinued'] as const;
 export type CatalogAvailability = (typeof CATALOG_AVAILABILITY)[number];
 

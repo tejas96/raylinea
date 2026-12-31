@@ -26,20 +26,8 @@ export const uuidSchema = z.string().uuid();
 export const labelSchema = z.string().trim().min(1).max(120);
 export const lineSchema = z.string().trim().min(1).max(200);
 
-/**
- * The largest request body the api reads, in bytes: a larger one answers `PAYLOAD_TOO_LARGE`. A
- * body that grows with what a person makes (a design's document) is capped so it stays under it.
- */
+/** The largest request body the api reads, in bytes: a larger one answers `PAYLOAD_TOO_LARGE`. */
 export const REQUEST_BODY_MAX_BYTES = 2 * 1_048_576;
-
-/**
- * The mark (`metadata`) of a route whose body grows with what a person makes, or with the size of the
- * site: a big design, or a height map of some MB that its source needs seconds for, takes far longer on a
- * slow phone line than any other request, so the client waits longer before it gives up.
- */
-export const GROWING_BODY = { body: 'grows' } as const;
-export const bodyGrows = (route: { readonly metadata?: unknown }): boolean =>
-  (route.metadata as Partial<typeof GROWING_BODY> | undefined)?.body === GROWING_BODY.body;
 
 /**
  * The retry key every create route carries: the same key sent again answers with the
@@ -104,7 +92,6 @@ export const geoPointSchema = z.object({
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
 });
-export type GeoPoint = z.infer<typeof geoPointSchema>;
 
 /** A site's region and district, as the market pack names them. */
 export const areaRefSchema = z.object({

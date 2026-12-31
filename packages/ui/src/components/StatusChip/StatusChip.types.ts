@@ -22,9 +22,9 @@ export type StatusChipDensity = 'expressive' | 'functional';
 
 export interface StatusChipProps {
   /**
-   * A canonical status, or **any string** — the eight other lifecycle vocabularies (invite,
-   * membership, document checklist, payment tranche, billing, calling outcome, proposal & link,
-   * studio) pass their own values here. An unknown status takes the neutral tone; it is never
+   * A canonical status, or **any string** — the seven other lifecycle vocabularies (invite,
+   * membership, document checklist, payment tranche, billing, calling outcome, proposal &
+   * link) pass their own values here. An unknown status takes the neutral tone; it is never
    * silently re-coloured as something else.
    */
   status?: SolarStatus | string;
