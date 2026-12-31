@@ -2,8 +2,8 @@
 import type { ProjectScreen } from '@raylinea/data/react';
 import { UNDO_TOAST_MS } from '@raylinea/domain';
 import type { ProjectToastCopy } from '@raylinea/i18n';
+import { OneToast } from '@raylinea/studio/host';
 import type { FocusAfter } from '@raylinea/ui';
-import { OneToast } from './one-toast';
 
 /** An act's one line, with its *Undo* where a person's own move can be taken back (ruling 16). */
 export function ProjectToast({

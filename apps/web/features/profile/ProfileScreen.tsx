@@ -8,6 +8,7 @@ import {
   SHELL,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { openImagePicker, useImageFile } from '@raylinea/studio/host';
 import {
   AppearanceSwitch,
   NameAndPhotoEditor,
@@ -16,7 +17,6 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { useAppearance } from '../../lib/appearance';
-import { openImagePicker, useImageFile } from '../../lib/use-image-file';
 
 /**
  * Profile & preferences: every person's own page, open to every preset (the

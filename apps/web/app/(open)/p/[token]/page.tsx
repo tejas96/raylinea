@@ -1,5 +1,6 @@
+import { CustomerPageRoute, customerPageMetadata } from '@raylinea/studio/customer-link';
 import type { Metadata } from 'next';
-import { CustomerPageRoute, customerPageMetadata } from '../../../../features/customer-link';
+import { API_URL } from '../../../../lib/env';
 
 interface CustomerLinkProps {
   params: Promise<{ token: string }>;
@@ -12,7 +13,7 @@ interface CustomerLinkProps {
  */
 export async function generateMetadata({ params }: CustomerLinkProps): Promise<Metadata> {
   const { token } = await params;
-  return { ...(await customerPageMetadata(token)), referrer: 'no-referrer' };
+  return { ...(await customerPageMetadata(API_URL, token)), referrer: 'no-referrer' };
 }
 
 /**
@@ -21,5 +22,5 @@ export async function generateMetadata({ params }: CustomerLinkProps): Promise<M
  */
 export default async function CustomerLinkPage({ params }: CustomerLinkProps) {
   const { token } = await params;
-  return <CustomerPageRoute token={token} />;
+  return <CustomerPageRoute apiUrl={API_URL} token={token} />;
 }

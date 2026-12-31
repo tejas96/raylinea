@@ -1,7 +1,7 @@
 'use client';
 import type { BillingHomeAdapter } from '@raylinea/data/react';
+import { openExternal } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
-import { openExternal } from '../../../lib/open-external';
 import { BILLING_PLANS_PATH } from '../constants';
 
 /**

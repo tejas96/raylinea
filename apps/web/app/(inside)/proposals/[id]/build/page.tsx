@@ -1,4 +1,4 @@
-import { ProposalBuilderScreen } from '../../../../../features/proposal-builder';
+import { ProposalBuilderScreen } from '@raylinea/studio/proposal-builder';
 
 /**
  * Route entry for /proposals/<id>/build — routing only. A focus screen:

@@ -7,6 +7,7 @@ import {
   projectToastWords,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { OneToast } from '@raylinea/studio/host';
 import {
   HandoverPanel,
   IconButton,
@@ -16,7 +17,6 @@ import {
   useFormat,
 } from '@raylinea/ui';
 import { useRef } from 'react';
-import { OneToast } from '../../lib/one-toast';
 import { useProjectMoves } from './hooks/use-project-moves';
 
 import './project-detail.css';

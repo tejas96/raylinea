@@ -1,4 +1,4 @@
-import { ProposalTrackScreen } from '../../../../features/proposals/track';
+import { ProposalTrackScreen } from '@raylinea/studio/proposals/track';
 
 /**
  * Route entry for /proposals/<id> — routing only. `?share=1` opens its share sheet

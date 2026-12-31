@@ -1,5 +1,5 @@
+import { PrintProposalScreen } from '@raylinea/studio/customer-link/print';
 import type { Metadata } from 'next';
-import { PrintProposalScreen } from '../../../../../features/customer-link/print';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },

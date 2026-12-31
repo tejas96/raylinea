@@ -106,7 +106,7 @@
 .hg-lead-tile,
 /* One design of a lead, a card of the Designs section's grid (`LeadDesignList`). */
 .hg-lead-design,
-/* The catalog's price editor docked beside the list on desktop (`PriceEditorDock`, apps/web). */
+/* The catalog's price editor docked beside the list on desktop (`PriceEditorDock`, packages/studio). */
 .hg-catalog-dock,
 /* One card holding a list's rows (`CardRows`): the catalog's narrow list, the Team list — or, in
    the separate form, each row its own card (the list pages on the phone). */

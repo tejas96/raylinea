@@ -31,6 +31,8 @@
   the preview times `--doc-preview-scale`). A dot, a line's end or a thumb is `r-pill`.
 - Phone colours and arithmetic: `packages/theme/CLAUDE.md` Traps (anything printed reads the light
   palette).
+- What a page asks of the browser and no component draws (save a file, copy, open a tab, the leave guard)
+  is `src/web/`, exported from `@raylinea/ui/web` alone: it has no phone half.
 - **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` and
   `utils/color-contrast.ts` only bind a pack or this system's inks to domain's maths; they
   implement nothing.
@@ -60,6 +62,7 @@ src/components/<Name>/
   use-<thing>.ts      a hook only this component uses
   index.ts            the only thing outside imports
 src/primitives/       the atoms every component is built from
+src/web/              what a page asks of the browser (`@raylinea/ui/web`)
 src/utils/            shared helpers with no markup (format.ts, qr-encode.ts, brand-gradient.native.tsx …)
 ```
 

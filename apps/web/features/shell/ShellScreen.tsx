@@ -31,11 +31,11 @@ import {
   useFormat,
   Wordmark,
 } from '@raylinea/ui';
+import { LeaveGuardProvider, useGuardedMove } from '@raylinea/ui/web';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useAppearance } from '../../lib/appearance';
 import { InstantMoveProvider, useInstantMove } from '../../lib/instant-move';
-import { LeaveGuardProvider, useGuardedMove } from '../../lib/leave-guard';
 import { NotificationCentre } from '../notifications';
 import { SearchPalette, useSearchKeys } from '../search';
 import { GrievanceNote } from './components/GrievanceNote';

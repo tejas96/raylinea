@@ -1,4 +1,4 @@
-import { BrandingScreen } from '../../../../features/branding';
+import { BrandingScreen } from '@raylinea/studio/branding';
 
 /** Route entry for /more/branding — routing only; the shell is this group's layout. */
 export default function BrandingPage() {

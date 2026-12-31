@@ -2,6 +2,7 @@
 import { useLeadImportScreen } from '@raylinea/data/react';
 import { catalogImportNotes, leadImportWords } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { useSpreadsheetFile } from '@raylinea/studio/host';
 import {
   IMPORT_FILE_ACCEPT,
   IMPORT_FILE_MAX_MB,
@@ -11,7 +12,6 @@ import {
 } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { useSpreadsheetFile } from '../../lib/use-spreadsheet-file';
 import { LEAD_INBOX_PATH } from '../lead-inbox';
 import { DOOR_PATH } from '../shell';
 import { useImportAddress } from './hooks/use-import-address';

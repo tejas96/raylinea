@@ -1,5 +1,5 @@
+import { PrintEnergyScreen } from '@raylinea/studio/studio/print';
 import type { Metadata } from 'next';
-import { PrintEnergyScreen } from '../../../../../features/studio/print';
 import '@raylinea/theme/print.css';
 
 export const metadata: Metadata = {
