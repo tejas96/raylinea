@@ -7,11 +7,10 @@ import {
   type PanelRow,
   panelCorners,
   panelSizeOf,
-  pointInside,
   type Roof,
   type RoofFacts,
-  type RoofScene,
   readyOfRow,
+  rodNumbersOf,
   rowCorners,
   rowLayOf,
   type SteelWalk,
@@ -127,6 +126,7 @@ function rowsOf(input: SiteInput): WalkRow[] {
 /** What stands on each roof that a walkway keeps off: things, a person's free areas, rods. */
 function thingsOf(document: StudioDocument, sites: readonly SteelRoofSite[]): WalkThing[] {
   const rods = document.panels?.safety.rods ?? [];
+  const numbers = rodNumbersOf(document);
   const objects = new Map(objectsOf(document).map((one) => [one.id, one]));
   return sites.flatMap((site, index) => {
     const on = document.roofs[index]?.id;
@@ -149,12 +149,12 @@ function thingsOf(document: StudioDocument, sites: readonly SteelRoofSite[]): Wa
         };
       })
       .concat(
-        rods.flatMap((rod, i) =>
+        rods.flatMap((rod) =>
           rod.on === on
             ? [
                 {
                   ...{ on, ring: rodFootOf(rod.at) },
-                  is: { by: 'rod', rod: rods.length > 1 ? i + 1 : null } as const,
+                  is: { by: 'rod', rod: numbers.get(rod.id) ?? null } as const,
                 },
               ]
             : [],
@@ -265,20 +265,4 @@ export function walkSiteOf(input: SiteInput): WalkSite {
     legs: steelLegsOn(document, input.made).map((one) => one.leg),
     guards,
   };
-}
-
-/** The roof floor's height at a point: on the roof's sloped face where it lies on one, else its top. */
-export function floorUpAt(scene: RoofScene, roof: number, at: GroundPoint): number {
-  for (const face of scene.faces) {
-    if (face.roof !== roof || !pointInside(at, face.corners)) continue;
-    const [a, b, c] = face.corners;
-    if (a === undefined || b === undefined || c === undefined) continue;
-    // The face is flat in itself: its plane through three corners gives the height anywhere on it.
-    const u = { e: b.east - a.east, n: b.north - a.north, z: b.up - a.up };
-    const v = { e: c.east - a.east, n: c.north - a.north, z: c.up - a.up };
-    const normal = { e: u.n * v.z - u.z * v.n, n: u.z * v.e - u.e * v.z, z: u.e * v.n - u.n * v.e };
-    if (Math.abs(normal.z) < 1e-9) continue;
-    return a.up - (normal.e * (at.east - a.east) + normal.n * (at.north - a.north)) / normal.z;
-  }
-  return scene.levels[roof]?.topM ?? 0;
 }

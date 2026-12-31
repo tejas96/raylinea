@@ -21,6 +21,8 @@ const DRAWINGS = {
   electrical: /*i18n*/ { id: 'Electrical' },
   /** Under that name, where the design has no wiring. */
   noWiring: /*i18n*/ { id: 'They come once the panels are wired.' },
+  /** Under the electrical sheets. */
+  noLa: /*i18n*/ { id: 'No LA in this design, so no LA drawing.' },
   nth: /*i18n*/ { id: '{nth, number} of {count, number}' },
   dxf: /*i18n*/ { id: 'DXF' },
   png: /*i18n*/ { id: 'PNG' },
@@ -41,7 +43,7 @@ export function studioDrawingsWords(t: Translator['t']) {
     group: { layout: t(DRAWINGS.layout), electrical: t(DRAWINGS.electrical) } satisfies Readonly<
       Record<DrawingGroup, TranslatedText>
     >,
-    noWiring: t(DRAWINGS.noWiring),
+    missing: { wiring: t(DRAWINGS.noWiring), la: t(DRAWINGS.noLa) },
     /** The CAD file of all sheets, and the picture of one. */
     dxf: t(DRAWINGS.dxf),
     png: t(DRAWINGS.png),

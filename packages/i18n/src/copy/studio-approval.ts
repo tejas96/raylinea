@@ -166,7 +166,7 @@ const PART: Readonly<Record<DesignChangePart, MessageRef>> = {
   roofs: /*i18n*/ { id: 'Roofs' },
   objects: /*i18n*/ { id: 'Things on the roof' },
   rows: /*i18n*/ { id: 'Rows of panels' },
-  panels_round: /*i18n*/ { id: 'Panel kind, walkways and rods' },
+  panels_round: /*i18n*/ { id: 'Panel kind, walkways and LAs' },
   steel_rows: /*i18n*/ { id: 'Rows of steel' },
   walks: /*i18n*/ { id: 'Steel walkways' },
   steel_round: /*i18n*/ { id: 'Other steel' },

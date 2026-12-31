@@ -8,9 +8,8 @@ import {
   type SteelTap,
   type StudioDocument,
 } from '@raylinea/domain';
-import { type SteelTapLines, steelTapLinesOf } from '@raylinea/domain/studio-kernel';
+import { floorUpAt, type SteelTapLines, steelTapLinesOf } from '@raylinea/domain/studio-kernel';
 import type { SteelTapsDrawn } from './steel-drawn';
-import { floorUpAt } from './steel-walks-site-of';
 
 /**
  * What the 3D shows of the roofs being tapped: each drain,

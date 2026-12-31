@@ -22,7 +22,7 @@ import {
   walkUpComes,
   walkUpOf,
 } from '@raylinea/domain';
-import { floorUpAt } from './steel-walks-site-of';
+import { floorUpAt } from '@raylinea/domain/studio-kernel';
 import type { WalkDrawn, WalksDrawn } from './steel-walks-view';
 
 /**

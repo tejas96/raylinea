@@ -160,7 +160,7 @@ function lostSaid({ read, cables }: WiredAsk, words: CableWords): readonly strin
   const { lost } = cables.earth;
   return [
     ...(nths.length === 0 ? [] : [words.short(numbersSaid(nths))]),
-    ...(lost === 0 ? [] : [words.noEarth(lost)]),
+    ...(lost.length === 0 ? [] : [words.noEarth(lost.length)]),
   ];
 }
 

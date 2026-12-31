@@ -1,5 +1,6 @@
 import type { BomName } from './bom';
 import type { CompanyCase } from './cables';
+import type { BuildWords } from './drawing-build-words';
 import type { CableMarked, LinePart, MadePart } from './drawing-electric';
 import type { SafetyWords } from './drawing-safety-words';
 import type { DesignLine } from './shown-bom';
@@ -235,4 +236,5 @@ export interface ElectricWords {
   readonly cable: CableWords;
   readonly strings: StringWords;
   readonly safety: SafetyWords;
+  readonly build: BuildWords;
 }

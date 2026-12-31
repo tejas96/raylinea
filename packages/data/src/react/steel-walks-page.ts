@@ -11,9 +11,9 @@ import type {
   WalkSite,
 } from '@raylinea/domain';
 import { pointInside, walkNearestOn } from '@raylinea/domain';
+import { floorUpAt } from '@raylinea/domain/studio-kernel';
 import type { PanelsCommit } from './panels-commit';
 import type { WalksLine } from './steel-walks-line';
-import { floorUpAt } from './steel-walks-site-of';
 import type { WalksSheet } from './steel-walks-view';
 
 /**

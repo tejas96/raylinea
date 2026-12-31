@@ -1,16 +1,15 @@
+import type { BuildAsk } from './drawing-boxes';
 import { sheetRoofs } from './drawing-buildings';
 import { marksCut } from './drawing-cut';
-import type { CableMarked } from './drawing-electric';
 import { DRAWING_BODY, DRAWING_COLUMN } from './drawing-frame';
-import { HEADING_H, headingDrawn } from './drawing-heading';
+import { headingDrawn } from './drawing-heading';
 import type { DrawingSheet, SheetMark } from './drawing-marks';
 import { furtherSheets } from './drawing-more';
-import { marksOf, type Room } from './drawing-pen';
-import { guardsOn, numbersSaid, type PlanAsk, planDrawn, planExtent } from './drawing-plan';
-import type { WiringPlaces } from './drawing-read';
+import { keyDrawn, PART_ROOM, PART_WINDOW, SIDE_W, WHOLE, WHOLE_ROOM } from './drawing-part-key';
+import { marksOf } from './drawing-pen';
+import { guardsOn, numbersSaid, planDrawn, planExtent } from './drawing-plan';
 import { roomOf, roomsMeet, wordsPlaced } from './drawing-room';
 import { stringEndsMarks, stringEndsOf } from './drawing-string-ends';
-import { keyDrawn, SIDE_W } from './drawing-string-key';
 import { stringColumn } from './drawing-string-lists';
 import {
   endsMarks,
@@ -52,26 +51,6 @@ import type { WiredAsk } from './wiring-parts';
 
 /** E-03, the string drawing: each string through its panels, its two ends, and where its cables run. */
 
-export interface StringDrawingAsk {
-  readonly plan: PlanAsk;
-  readonly upDeg: number;
-  readonly places: WiringPlaces;
-  readonly wired: WiredAsk;
-  readonly cables: readonly CableMarked[];
-}
-
-const TOP = DRAWING_BODY.y + HEADING_H;
-/** As far as a plan may go. */
-const WINDOW: Room = {
-  ...{ x: DRAWING_BODY.x + 3, y: TOP, w: DRAWING_BODY.w - 3 - SIDE_W },
-  h: DRAWING_BODY.y + DRAWING_BODY.h - 3 - TOP,
-};
-/** A sheet with no key beside it goes to the edge. */
-const WHOLE: Room = { ...WINDOW, w: DRAWING_BODY.w - 6 };
-const inset = ({ x, y, w, h }: Room, by: number, down: number): Room => ({
-  ...{ x: x + by, y: y + down, w: w - by * 2, h: h - down * 2 },
-});
-
 /** The boxes that the strings go to stand on the sheet while they make its plan at most so many times smaller. */
 const SMALLER = 1.5;
 /** Past this scale only the first and the last panel of a string have a number. */
@@ -86,9 +65,6 @@ interface Drawn {
   readonly unplaced: readonly number[];
 }
 
-const PART_ROOM = inset(WINDOW, 9, 7);
-const WHOLE_ROOM = inset(WINDOW, 18, 4);
-
 /** As far as the panels of some strings reach. */
 const reachOf =
   (upDeg: number) =>
@@ -99,7 +75,7 @@ const reachOf =
 
 /** How far a sheet reaches, and at which scale. */
 function placeOf(
-  { plan, upDeg, places }: StringDrawingAsk,
+  { plan, upDeg, places }: BuildAsk,
   { roofs, strings, shows }: StringSheet,
   words: DrawingWords,
 ): { readonly place: ViewPlace; readonly extent: Extent } {
@@ -140,7 +116,7 @@ const numbersMarks = (
 /** All that a sheet draws over its roofs and panels, but for its names. */
 function stringsOver(
   { strings, optimised }: Pick<Drawn, 'strings' | 'optimised'>,
-  { wired }: StringDrawingAsk,
+  { wired }: BuildAsk,
   ways: ReturnType<typeof waysDrawn>,
   marks: PanelMarks,
   place: ViewPlace,
@@ -167,7 +143,7 @@ function stringsOver(
 }
 
 function stringSheet(
-  ask: StringDrawingAsk,
+  ask: BuildAsk,
   drawn: Drawn,
   { sheet, group }: { readonly sheet: StringSheet; readonly group: readonly number[] },
   words: DrawingWords,
@@ -175,7 +151,7 @@ function stringSheet(
   const { plan, upDeg, places, wired, cables } = ask;
   const { strings, split } = sheet;
   const { place, extent } = placeOf(ask, sheet, words);
-  const window = split ? WINDOW : WHOLE;
+  const window = split ? PART_WINDOW : WHOLE;
   const tables = plan.tables.filter(({ ring }) => roomsMeet(roomOf(ringOn(place, ring)), window));
   const roofs = split ? [...new Set([...group, ...sheet.roofs])] : sheet.roofs;
   const on = new Set(roofs);
@@ -242,10 +218,7 @@ function stringSheet(
 }
 
 /** The string drawing, on as many sheets as its strings take; none where nothing is on a string. */
-export function stringsDrawing(
-  ask: StringDrawingAsk,
-  words: DrawingWords,
-): readonly DrawingSheet[] {
+export function stringsDrawing(ask: BuildAsk, words: DrawingWords): readonly DrawingSheet[] {
   const { plan, upDeg, places, wired, cables } = ask;
   if (plan.tables.length === 0) return [];
   const spots = panelSpotsOf(plan.tables);

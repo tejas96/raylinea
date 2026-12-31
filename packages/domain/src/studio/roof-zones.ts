@@ -25,7 +25,7 @@ export interface RoofZones {
 }
 
 /** The convex hull of some points seen from above, round in one way (Andrew's monotone chain). */
-function hullOf(points: readonly P2[]): P2[] {
+export function hullOf(points: readonly P2[]): P2[] {
   const sorted = [...points].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
   const turn = (o: P2, a: P2, b: P2) =>
     (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);

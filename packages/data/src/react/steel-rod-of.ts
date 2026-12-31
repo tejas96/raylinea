@@ -8,6 +8,7 @@ import {
   type RodFloor,
   type RoofFacts,
   type RoofScene,
+  rodNumbersOf,
   rodOverOf,
   rodRoomOf,
   rowLayOf,
@@ -81,8 +82,7 @@ export function rodActsOf(
 ): SteelRodActs | null {
   if (foot?.kind !== 'rod' || document === null) return null;
   const rods = document.panels?.safety.rods ?? [];
-  const at = rods.findIndex((one) => one.id === foot.id);
-  const rod = rods[at];
+  const rod = rods.find((one) => one.id === foot.id);
   if (rod === undefined) return null;
   const rows = (document.panels?.rows ?? []).filter((row) => row.on === rod.on);
   const far = rows.flatMap((row) => {
@@ -101,7 +101,7 @@ export function rodActsOf(
     height: steelLengthIn(rod.height.metres, false, ROD_HEIGHT, ROD_SLIDE),
     fromRowM: far.length === 0 ? null : Math.min(...far),
     over: rodOverOf(over),
-    n: rods.length > 1 ? at + 1 : null,
+    n: rodNumbersOf(document).get(rod.id) ?? null,
     walk: walk === undefined ? null : walkNumberOf(walk.id),
     free: { north: north > 0, south: south < 0, east: east > 0, west: west < 0 },
   };

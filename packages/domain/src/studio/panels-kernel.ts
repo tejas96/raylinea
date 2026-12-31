@@ -34,7 +34,7 @@ export {
   standsUnderRow,
   thingRing,
 } from './panel-room-blocks';
-export { type RowSurface, rowSurfaceOf } from './panel-stand';
+export { floorUpAt, type RowSurface, rowSurfaceOf } from './panel-stand';
 export {
   leastShareOf,
   type PanelSun,

@@ -16,10 +16,10 @@ import { moveFigure, phoneWide } from './steel-view-marks';
 
 /**
  * The lightning rods in the Structure step: each on its own foot on the roof's
- * floor — never on the frame — with its earth strip across the roof to the nearest edge and down the
- * wall to the ground. The rod open at the foot stands in the studio blue, and while a finger drags it,
+ * floor — never on the frame — with its earth strips across the roof to the edges of two sides and
+ * down the walls to the ground. The rod open at the foot stands in the studio blue, and while a finger drags it,
  * where it would stand; its height is named at its top, by its number where the design has two or
- * more, and its earth wire along the strip. The rod's own mast is the Panels step's (`StudioSafety`).
+ * more, and its earth wire along the nearest strip. The rod's own mast is the Panels step's (`StudioSafety`).
  */
 
 /** Its foot: a small concrete block under the mast, this wide each way and this high. */
@@ -33,6 +33,8 @@ const ROUND = 10;
 /** The strip is drawn this wide on the screen, so it never thins away far off. */
 const STRIP_PX = 2;
 const PICKED_PX = 3;
+/** An LA's strips, the nearest edge first. */
+const WAYS = ['near', 'other'] as const;
 const untouched = () => null;
 
 type Point = readonly [number, number, number];
@@ -114,12 +116,16 @@ const wireAt = (strip: readonly Point[]): Point => {
   return [b[0], b[1], Math.max(c[2], b[2] - DOWN_WALL_M)];
 };
 
-/** A rod where a drag would put it: its foot and strip moved together, the strip's ground end too. */
+/** A rod where a drag would put it: its foot moved, with the ends of its strips there. */
 function movedOf(rod: SteelRodDrawn, part: PartPullHeld | null): SteelRodDrawn {
   if (part === null || part.facts.kind !== 'rod' || part.way === null || !rod.picked) return rod;
   const [we, wn] = part.facts.ways[part.way]?.way ?? [0, 0, 0];
   const by = (p: Point): Point => [p[0] + we * part.by, p[1] + wn * part.by, p[2]];
-  return { ...rod, foot: by(rod.foot), strip: rod.strip.map((p, i) => (i === 0 ? by(p) : p)) };
+  return {
+    ...rod,
+    foot: by(rod.foot),
+    strips: rod.strips.map((strip) => strip.map((p, i) => (i === 0 ? by(p) : p))),
+  };
 }
 
 export const StudioSteelRods = memo(function StudioSteelRods({
@@ -166,10 +172,9 @@ export const StudioSteelRods = memo(function StudioSteelRods({
   );
   return (
     <group name="steel-rods">
-      {rods.map((drawn, i) => {
+      {rods.map((drawn) => {
         const rod = movedOf(drawn, part);
         const [e, n, u] = rod.foot;
-        const number = rods.length > 1 ? i + 1 : null;
         return (
           <group key={rod.id}>
             <mesh
@@ -188,20 +193,26 @@ export const StudioSteelRods = memo(function StudioSteelRods({
                 raycast={untouched}
               />
             ) : null}
-            <Line
-              points={rod.strip.map((p) => sceneAt(p[0], p[1], p[2]))}
-              color={palette[rod.picked ? 'scene-line' : 'scene-roof-galvanised']}
-              lineWidth={rod.picked ? PICKED_PX : STRIP_PX}
-            />
+            {WAYS.map((way, i) => {
+              const strip = rod.strips[i];
+              return strip === undefined ? null : (
+                <Line
+                  key={way}
+                  points={strip.map((p) => sceneAt(p[0], p[1], p[2]))}
+                  color={palette[rod.picked ? 'scene-line' : 'scene-roof-galvanised']}
+                  lineWidth={rod.picked ? PICKED_PX : STRIP_PX}
+                />
+              );
+            })}
             {rod.picked ? (
               <RodWords
                 words={[
                   {
                     id: 'height',
                     at: [e, n, u + rod.heightM + NAME_OVER_M],
-                    text: words.mark(number, rod.heightM),
+                    text: words.mark(rod.n, rod.heightM),
                   },
-                  { id: 'wire', at: wireAt(rod.strip), text: words.wire },
+                  { id: 'wire', at: wireAt(rod.strips[0] ?? []), text: words.wire },
                 ]}
                 {...{ layer, room }}
               />

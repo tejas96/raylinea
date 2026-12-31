@@ -20,22 +20,20 @@ import { Working } from './StudioSteelTile';
 
 /** The sheets of one kind, each as it is, small, over its number and its name; a press opens it. */
 function Group({
-  group: { group, sheets },
-  words: { group: names, noWiring },
+  group: { group, sheets, missing },
+  words: { group: names, missing: why },
   logoUrl,
   toSheet,
 }: {
   group: SheetGroup;
-  words: Pick<StudioCanvasWords['drawings'], 'group' | 'noWiring'>;
+  words: Pick<StudioCanvasWords['drawings'], 'group' | 'missing'>;
   logoUrl: string | null;
   toSheet: (nth: number) => void;
 }) {
   return (
     <section className="hg-drawing-group" aria-label={names[group]}>
       <h3>{names[group]}</h3>
-      {sheets.length === 0 ? (
-        <p>{noWiring}</p>
-      ) : (
+      {sheets.length === 0 ? null : (
         <ul className="hg-drawing-tiles">
           {sheets.map(({ sheet, nth }) => (
             <li key={`${sheet.code} ${sheet.part}`}>
@@ -52,6 +50,7 @@ function Group({
           ))}
         </ul>
       )}
+      {missing === null ? null : <p>{why[missing]}</p>}
     </section>
   );
 }

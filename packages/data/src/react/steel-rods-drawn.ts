@@ -1,44 +1,44 @@
 import {
-  outlineNearest,
+  outlineTwoWays,
   type RoofScene,
+  rodNumbersOf,
   type ScreenPoint,
   type StudioDocument,
 } from '@raylinea/domain';
-import type { V3 } from '@raylinea/domain/studio-kernel';
+import { floorUpAt, type V3 } from '@raylinea/domain/studio-kernel';
 import type { SteelRodDrawn } from './steel-drawn';
 import { pxFromLine, STEEL_FINGER_PX } from './steel-pick';
-import { floorUpAt } from './steel-walks-site-of';
 import type { SteelScreenOf } from './studio-pointing';
 
 /**
  * The lightning rods as the Structure step draws them: each on its own foot on the
- * roof's floor, with its earth strip, and the one open at the foot picked in the studio blue.
+ * roof's floor, with its two earth strips, and the one open at the foot picked in the studio blue.
  */
 
-/** Each rod of the design, its foot on its roof's floor and its earth strip; the open one picked. */
+/** Each rod of the design, its foot on its roof's floor and its earth strips; the open one picked. */
 export function steelRodsOf(
   document: StudioDocument | null,
   scene: RoofScene,
   picked: string | null,
 ): readonly SteelRodDrawn[] {
   const rods = document?.panels?.safety.rods ?? [];
+  const numbers = document === null ? null : rodNumbersOf(document);
   const roofs = document?.roofs ?? [];
   return rods.flatMap((rod) => {
     const index = roofs.findIndex((roof) => roof.id === rod.on);
     const roof = roofs[index];
     if (roof === undefined) return [];
     const up = floorUpAt(scene, index, rod.at);
-    const edge = outlineNearest(roof.corners, rod.at);
-    const edgeUp = floorUpAt(scene, index, edge);
     return [
       {
         ...{ id: rod.id, on: rod.on, heightM: rod.height.metres, picked: rod.id === picked },
+        n: numbers?.get(rod.id) ?? null,
         foot: [rod.at.east, rod.at.north, up] as V3,
-        strip: [
+        strips: outlineTwoWays(roof.corners, rod.at).map((edge): readonly V3[] => [
           [rod.at.east, rod.at.north, up],
-          [edge.east, edge.north, edgeUp],
+          [edge.east, edge.north, floorUpAt(scene, index, edge)],
           [edge.east, edge.north, 0],
-        ],
+        ]),
       },
     ];
   });

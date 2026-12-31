@@ -152,6 +152,9 @@ const shape = {
       wireMm2: mm2.default(D.earth.wireMm2),
       wireWithRodMm2: mm2.default(D.earth.wireWithRodMm2),
       boxWireMostMm2: mm2.default(D.earth.boxWireMostMm2),
+      electrodeMm: z.number().positive().max(200).default(D.earth.electrodeMm),
+      electrodeLongM: z.number().min(0.5).max(30).default(D.earth.electrodeLongM),
+      testLinkM: z.number().min(0).max(10).default(D.earth.testLinkM),
       source: source(D.earth.source),
     })
     .default({}),

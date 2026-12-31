@@ -50,9 +50,9 @@ function noteFigures(
     case 'rods':
       return {
         rods: note.rods
-          .map(({ heightM, over }, i) =>
+          .map(({ n, heightM, over }) =>
             words.steel.follow.engineer.rod(
-              i + 1,
+              n,
               format.steelLength(heightM, units),
               over === null
                 ? null

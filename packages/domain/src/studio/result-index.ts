@@ -5,6 +5,7 @@
 
 export * from './bom';
 export * from './design-paper';
+export type * from './drawing-build-words';
 export type * from './drawing-electric';
 export type * from './drawing-electric-words';
 export * from './drawing-kinds';

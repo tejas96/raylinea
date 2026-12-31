@@ -1,12 +1,26 @@
 import { DRAWING_BODY } from './drawing-frame';
+import { HEADING_H } from './drawing-heading';
 import type { SheetMark, Spot } from './drawing-marks';
 import { marksOf, type Room, shapesDrawn, wordsAmid } from './drawing-pen';
 import { type PlanAsk, planExtent } from './drawing-plan';
 import { type Extent, ringOn, scaleFor, viewIn } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
 
-/** What stands beside a string plan: the arrow, the bar, and where the sheet lies. */
+/** What stands beside the plan of a part of a site: the arrow, the bar, and where the sheet lies. */
 export const SIDE_W = 44;
+const TOP = DRAWING_BODY.y + HEADING_H;
+/** As far as the plan of a part may go. */
+export const PART_WINDOW: Room = {
+  ...{ x: DRAWING_BODY.x + 3, y: TOP, w: DRAWING_BODY.w - 3 - SIDE_W },
+  h: DRAWING_BODY.y + DRAWING_BODY.h - 3 - TOP,
+};
+/** A sheet with no key beside it goes to the edge. */
+export const WHOLE: Room = { ...PART_WINDOW, w: DRAWING_BODY.w - 6 };
+const inset = ({ x, y, w, h }: Room, by: number, down: number): Room => ({
+  ...{ x: x + by, y: y + down, w: w - by * 2, h: h - down * 2 },
+});
+export const PART_ROOM = inset(PART_WINDOW, 9, 7);
+export const WHOLE_ROOM = inset(PART_WINDOW, 18, 4);
 const KEY: Room = {
   ...{ x: DRAWING_BODY.x + DRAWING_BODY.w - SIDE_W + 3, y: DRAWING_BODY.y + 44 },
   ...{ w: SIDE_W - 9, h: 34 },

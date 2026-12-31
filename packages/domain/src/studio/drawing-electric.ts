@@ -3,7 +3,9 @@ import type { CompanyCase, EarthPart } from './cables';
 import type { LeakGuard, SurgeAsked } from './device-sheets';
 import type { CablePick } from './wiring-cable-size';
 import type { SwitchPart } from './wiring-guards';
+import type { CableName } from './wiring-ids';
 import type { CableState } from './wiring-protect-grid';
+import type { Earthed } from './wiring-shapes';
 
 /** What the electrical drawings name, each by its facts: the parts on the ways of the power, and the cables. */
 
@@ -73,7 +75,13 @@ export type CableGoes =
   | { readonly from: 'board'; readonly nth: number | null; readonly at: number | null }
   /** The last way, to where solar joins; `main`: from the main ACDB. */
   | { readonly from: 'last'; readonly main: boolean }
-  | { readonly from: 'earth'; readonly part: EarthPart; readonly wires: number };
+  | {
+      readonly from: 'earth';
+      readonly part: EarthPart;
+      readonly wires: number;
+      /** The pits that they end at; none for those that end at a frame. */
+      readonly to: readonly Earthed[];
+    };
 
 /** What feeds an ACDB, or stands under the panels of a line, with its make in its own box. */
 export type MadePart = Extract<LinePart, { readonly is: 'inverter' | 'battery' | 'small' }>;
@@ -95,6 +103,8 @@ export type CableMade =
 export interface CableMarked {
   /** The number after the W. */
   readonly mark: number;
+  /** `null`: all the earth wires of one kind and one size. */
+  readonly cable: CableName | null;
   readonly goes: CableGoes;
   /** `null`: no datasheet says what it carries, or it is not made. */
   readonly made: CableMade | null;

@@ -130,7 +130,7 @@ export function lineNotes(
     ...(cables.earth.pits.length === 0
       ? []
       : [notes.earth(cables.earth.pits.map((pit) => pit.of))]),
-    ...(cables.earth.lost === 0 ? [] : [electric.cable.noEarth(cables.earth.lost)]),
+    ...(cables.earth.lost.length === 0 ? [] : [electric.cable.noEarth(cables.earth.lost.length)]),
     notes.checked,
   ];
 }

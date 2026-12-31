@@ -10,18 +10,10 @@ import {
   tightFacts,
   whereGrid,
 } from './drawing-layout-lists';
-import type { DrawingMark, DrawingSheet, SheetMark, Spot } from './drawing-marks';
+import type { DrawingSheet, SheetMark, Spot } from './drawing-marks';
 import { furtherSheets } from './drawing-more';
 import { namesDrawn } from './drawing-names';
-import {
-  boxDrawn,
-  linesDrawn,
-  marksOf,
-  type Room,
-  roundDrawn,
-  shapesDrawn,
-  wordsAmid,
-} from './drawing-pen';
+import { boxDrawn, marksOf, type Room, roundDrawn, shapesDrawn, wordsAmid } from './drawing-pen';
 import { guardRow, guardsOn, planDrawn, planExtent } from './drawing-plan';
 import {
   type Block,
@@ -36,7 +28,7 @@ import {
   stackOf,
 } from './drawing-tables';
 import { letterTag, thingsNamed } from './drawing-things';
-import { northDrawn, ringOn, scaleBar, scaleFor, viewIn } from './drawing-view';
+import { northDrawn, ringOn, scaleBar, scaleFor, startMark, viewIn } from './drawing-view';
 import type { DrawingWords } from './drawing-words';
 
 /** The array layout: every table with its place, every gap, and each thing on the roof with its height. */
@@ -53,21 +45,6 @@ const planRoom = (aside = 0): Room => ({
   w: DRAWING_BODY.w - AROUND.left - AROUND.right - SIDE_W - aside,
   h: DRAWING_BODY.h - AROUND.top - AROUND.under,
 });
-
-/** The place that the list of tables measures from. */
-const markDrawn = ([x, y]: Spot): readonly DrawingMark[] => [
-  roundDrawn({ ink: 'size', fill: 'paper', wide: 0.3 }, [x, y], 1.6),
-  linesDrawn('size', 0.3, [
-    [
-      [x - 2.8, y],
-      [x + 2.8, y],
-    ],
-    [
-      [x, y - 2.8],
-      [x, y + 2.8],
-    ],
-  ]),
-];
 
 const amid = ({ x, y, w, h }: Room): Spot => [x + w / 2, y + h / 2];
 
@@ -100,7 +77,7 @@ function layoutLegend(
         }
       : null,
     has.guards ? guardRow(layout.guard) : null,
-    { says: layout.mark, drawn: (room) => markDrawn(amid(room)) },
+    { says: layout.mark, drawn: (room) => startMark(amid(room)) },
   ];
   return legendBlock(
     legend,
@@ -179,7 +156,7 @@ function layoutSheets(
   const bar: Spot = [aside.x + aside.w, DRAWING_BODY.y + DRAWING_BODY.h - 12];
   const plan: readonly SheetMark[] = [
     ...planDrawn(ask, roofs, place, narrow.length === 0 ? [] : fields),
-    ...marksOf('start', markDrawn(place.spot(corner))),
+    ...marksOf('start', startMark(place.spot(corner))),
     ...named.marks,
   ];
   return [

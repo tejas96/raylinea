@@ -163,6 +163,9 @@ export const WIRING_FACTS_DEFAULT: WiringMarketFacts = {
     wireMm2: 6,
     wireWithRodMm2: 16,
     boxWireMostMm2: 16,
+    electrodeMm: 17,
+    electrodeLongM: 3,
+    testLinkM: 1.5,
     source: OURS,
   },
   supply: {
@@ -219,12 +222,9 @@ export const IN_WIRING_FACTS: WiringMarketFacts = {
       'MNRE, PM Surya Ghar guidelines, Annexure 3, 7.9: only where the inverter has none inside. The 100 mA is our own. An engineer confirms.',
   },
   earth: {
+    ...WIRING_FACTS_DEFAULT.earth,
     pits: 3,
-    mostOhm: 5,
-    wireMm2: 6,
-    wireWithRodMm2: 16,
-    boxWireMostMm2: 16,
-    source: MNRE_DRAFT,
+    source: `${MNRE_DRAFT} The size of the rod and the height of the test link are our own. An engineer confirms.`,
   },
   supply: {
     ...WIRING_FACTS_DEFAULT.supply,

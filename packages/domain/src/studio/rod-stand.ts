@@ -9,7 +9,7 @@ import { panelsOf } from './panels-edit';
 import type { RodFloor } from './panels-safety';
 import { movedIn, upOn } from './roof-cuts';
 import type { RoofFacts } from './roof-levels';
-import type { RoofScene } from './roof-scene';
+import type { ModelPoint, RoofScene } from './roof-scene';
 import { ROD_FOOT_HALF_M, sidesIn } from './steel-maker-site';
 
 /**
@@ -35,6 +35,39 @@ export function rodFloorOf(document: StudioDocument, facts: RoofFacts, on: strin
 
 type Drawn = Pick<RoofScene, 'faces' | 'levels'>;
 
+/** The corners of a row's panels in the model; `null` without the panel's size. */
+export function rowCornersUp(
+  document: StudioDocument,
+  scene: Drawn,
+  roof: number,
+  row: PanelRow,
+): readonly ModelPoint[] | null {
+  const kind = panelsOf(document).kinds.find((each) => each.id === row.kind);
+  const size = kind === undefined ? null : panelSizeOf(kind.spec, row.way);
+  if (size === null) return null;
+  const surface = rowSurfaceOf(scene, roof, row.at);
+  const { sides, panels } = rowModelOf(row, rowLayOf(row, size, surface.ground), surface);
+  return panels.flatMap(({ side, at }) => {
+    const lies = sides[side];
+    if (lies === undefined) return [];
+    return CORNERS.map(([right, high]) => {
+      const [along, up] = [(right * size.alongM) / 2, (high * size.upM) / 2];
+      return {
+        east: at.east + lies.along.east * along + lies.up.east * up,
+        north: at.north + lies.along.north * along + lies.up.north * up,
+        up: at.up + lies.along.up * along + lies.up.up * up,
+      };
+    });
+  });
+}
+/** From a panel's middle to its corners, in halves of its sides. */
+const CORNERS = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+] as const;
+
 /** How high a row's highest panel edge stands over the datum: none without a panel, `null` without its size. */
 function rowTopUp(
   document: StudioDocument,
@@ -42,18 +75,11 @@ function rowTopUp(
   roof: number,
   row: PanelRow,
 ): readonly (number | null)[] {
-  const kind = panelsOf(document).kinds.find((each) => each.id === row.kind);
-  const size = kind === undefined ? null : panelSizeOf(kind.spec, row.way);
-  if (size === null) return panelsIn(row) === 0 ? [] : [null];
-  const surface = rowSurfaceOf(scene, roof, row.at);
-  const { sides, panels } = rowModelOf(row, rowLayOf(row, size, surface.ground), surface);
-  // From a panel's middle to its highest corner.
-  const over = sides.map(
-    ({ along, up }) => (Math.abs(along.up) * size.alongM + Math.abs(up.up) * size.upM) / 2,
-  );
-  return panels.length === 0
-    ? []
-    : [Math.max(...panels.map(({ side, at }) => at.up + (over[side] ?? 0)))];
+  const corners = rowCornersUp(document, scene, roof, row);
+  if (corners === null) return panelsIn(row) === 0 ? [] : [null];
+  let top = Number.NEGATIVE_INFINITY;
+  for (const { up } of corners) top = Math.max(top, up);
+  return corners.length === 0 ? [] : [top];
 }
 
 /**
