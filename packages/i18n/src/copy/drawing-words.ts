@@ -47,9 +47,12 @@ const TITLE = {
   'E-07': /*i18n*/ { id: 'Cable schedule' },
   'E-08': /*i18n*/ { id: 'Warning labels' },
   'S-01': /*i18n*/ { id: 'MMS GA drawing' },
+  'S-02': /*i18n*/ { id: 'Foundation layout' },
+  'S-03': /*i18n*/ { id: 'Connection details' },
   'S-04': /*i18n*/ { id: 'Cutting list' },
   'S-05': /*i18n*/ { id: 'Fabrication drawing' },
   'S-06': /*i18n*/ { id: 'Loads' },
+  'S-07': /*i18n*/ { id: 'Assembly steps' },
 } as const;
 
 const SHEET = {

@@ -1,12 +1,13 @@
-import type { SteelBarKind, SteelBuildDoes, SteelBuildStep } from '@raylinea/domain';
+import type { SteelBuildDoes, SteelBuildStep } from './steel-build';
+import { SMALL_FEET } from './steel-faults-feet';
 import {
   barKindOf,
-  SMALL_FEET,
   type SteelMade,
   type SteelRowMade,
   type SteelSpotKind,
   spotKindOf,
-} from '@raylinea/domain/studio-kernel';
+} from './steel-maker';
+import type { SteelBarKind } from './steel-parts';
 
 /**
  * What a person does in a step of how it is built, by what each table has: rails stand on feet or across

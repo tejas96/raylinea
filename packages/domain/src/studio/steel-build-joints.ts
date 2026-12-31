@@ -1,17 +1,17 @@
+import type { SteelJoint } from './steel';
 import {
   STEEL_BUILD_JOINTS,
   STEEL_FASTENED,
   STEEL_FASTENED_STEP,
   type SteelBuildStep,
   type SteelBuildTight,
+  type SteelBuildTightens,
   type SteelFastened,
-  type SteelJoint,
-  type SteelPartLine,
-  type SteelPartName,
-  steelBoltName,
-} from '@raylinea/domain';
-import { type SteelList, sleeveSize, washerSize } from '@raylinea/domain/studio-kernel';
-import type { SteelBuildView } from './steel-views-view';
+} from './steel-build';
+import type { SteelList } from './steel-list';
+import { sleeveSize, washerSize } from './steel-list-lines';
+import type { SteelPartLine, SteelPartName } from './steel-parts';
+import { steelBoltKind, steelBoltName } from './steel-section-name';
 
 /**
  * What a step of how it is built puts on its joints: the bolts, plate washers and crush
@@ -36,7 +36,7 @@ export function fastenedAt(step: SteelBuildStep): SteelFastened | null {
 }
 
 /** The bolts, sleeves or washers a step puts in: of the joints it tightens, on the bar it puts up. */
-function heldAt<One extends { readonly joint: string; readonly holds?: SteelFastened }>(
+export function heldAt<One extends { readonly joint: string; readonly holds?: SteelFastened }>(
   list: readonly One[],
   step: SteelBuildStep,
 ): One[] {
@@ -59,7 +59,10 @@ const CLEAT_TIGHT = { leg: 'cleat_leg', rafter: 'cleat_rafter' } as const;
  * Each joint a step tightens; an anchor as it is set: a J-bolt's nut, or an anchor in the slab. A bolt
  * through a closed tube says its crush sleeve: the table's torque holds with it.
  */
-function tightensOf(list: SteelList, step: SteelBuildStep): SteelBuildView['tightens'] {
+export function tightensOf(
+  list: Pick<SteelList, 'bolts' | 'anchors'>,
+  step: SteelBuildStep,
+): readonly SteelBuildTightens[] {
   const seen = new Set<string>();
   // A leg's cleat plate takes one bolt on both its sides, or one of its own on each: then each says its side.
   const cleats = list.bolts.filter((one) => one.side !== undefined);
@@ -79,6 +82,7 @@ function tightensOf(list: SteelList, step: SteelBuildStep): SteelBuildView['tigh
       .map((one) => ({
         joint: apart && 'side' in one && one.side !== undefined ? CLEAT_TIGHT[one.side] : one.joint,
         bolt: steelBoltName(one.bolt),
+        kind: steelBoltKind(one.bolt),
         nm: one.bolt.torqueNm,
         sleeved: one.sleeved,
       }))
@@ -106,7 +110,10 @@ function jointLines<
 }
 
 /** The lines of what a step puts on its joints, as Parts names and counts them. */
-export const jointPartsOf = (list: SteelList, step: SteelBuildStep): SteelPartLine[] => [
+export const jointPartsOf = (
+  list: Pick<SteelList, 'bolts' | 'washers' | 'sleeves'>,
+  step: SteelBuildStep,
+): SteelPartLine[] => [
   ...jointLines('bolt', list.bolts, step, (one) => steelBoltName(one.bolt)),
   ...jointLines('plate_washer', list.washers, step, washerSize),
   ...jointLines('crush_sleeve', list.sleeves, step, sleeveSize),

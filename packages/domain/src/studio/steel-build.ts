@@ -125,6 +125,19 @@ export type SteelBuildTight =
   | 'rail_cross'
   | 'rail_join';
 
+/** A joint that a step tightens: its bolt, and how far. */
+export interface SteelBuildTightens {
+  readonly joint: SteelBuildTight;
+  /** As it is bought: `M12 × 30, SS 304`. */
+  readonly bolt: string;
+  /** The same at any length: `M12 SS 304`. */
+  readonly kind: string;
+  /** The torque of the pack's table; `null`: the maker's value. */
+  readonly nm: number | null;
+  /** Through a closed tube: each over its crush sleeve. */
+  readonly sleeved: boolean;
+}
+
 /**
  * What a person does in a step, where the steel under it differs: weights on mats where no block is cast,
  * short rails laid as feet, rails across

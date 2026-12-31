@@ -1,4 +1,4 @@
-import type { SteelSize } from '@raylinea/domain';
+import type { SteelSize } from './steel-frame';
 
 /**
  * A steel section's true outline, in mm about its middle: x across its width, y up its

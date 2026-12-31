@@ -1,13 +1,12 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import type { LoadsWords, Presses, StandsOn } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import type { DrawingFigures } from './drawing-figures';
+import { eachWord, type Words } from './each-word';
 import { roofMaterialWord } from './studio-roof-list';
 import { shapeWord } from './studio-sheet';
 
 type T = Translator['t'];
-type Words<Name extends string> = Readonly<Record<Name, { readonly id: string }>>;
 
 /** What the loads sheet says: the weight on each leg, each table and each roof, for the engineer. */
 
@@ -153,12 +152,6 @@ const NOTE = {
 const WHOLE = { maximumFractionDigits: 0 };
 const TENTHS = { maximumFractionDigits: 1 };
 
-/** Each word of a list of them. */
-const each = <Name extends string>(t: T, words: Words<Name>) =>
-  Object.fromEntries(
-    Object.entries<{ readonly id: string }>(words).map(([name, word]) => [name, t(word)]),
-  ) as Record<Name, TranslatedText>;
-
 export function drawingLoadsWords(t: T, say: DrawingFigures): LoadsWords {
   const { unit, length, lengthUnit, area } = say;
   const kg = (value: number) => assembled(unit(value, 'kg', TENTHS));
@@ -180,7 +173,7 @@ export function drawingLoadsWords(t: T, say: DrawingFigures): LoadsWords {
     beside: (on) => t(BESIDE[on]),
     kg,
     tables: {
-      ...{ title: t(title), heads: each(t, heads), perM2: assembled('kg/m²') },
+      ...{ title: t(title), heads: eachWord(t, heads), perM2: assembled('kg/m²') },
       over: (sum) => t(over, { sum }),
       least: (on) => t(LEAST[on]),
       most: (on) => t(MOST[on]),
@@ -200,8 +193,8 @@ export function drawingLoadsWords(t: T, say: DrawingFigures): LoadsWords {
       size: (long, wide) => t(UNDER.size, { wide: length(long), deep: lengthUnit(wide) }),
       area,
     },
-    fill: each(t, FILL),
-    place: each(t, PLACE),
+    fill: eachWord(t, FILL),
+    place: eachWord(t, PLACE),
     roof: {
       ...{ title: t(ROOF.title), kind: t(ROOF.kind), thick: t(ROOF.thick) },
       ...{ age: t(ROOF.age), ask: t(ROOF.ask) },

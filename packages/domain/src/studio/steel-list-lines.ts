@@ -195,6 +195,14 @@ function makerLines({ list }: SteelAnswered, lines: Lines) {
   for (const kit of list.kits) for (const one of kit.counts) lines.add('kit', one.name, one.n);
 }
 
+type Hanger = SteelList['fixings']['hangers'][number];
+
+/** A hanger bolt as it is bought: into resin on concrete, into wood without. */
+export const hangerPart = ({ resin }: Pick<Hanger, 'resin'>) =>
+  resin ? ('hanger_resin' as const) : ('hanger' as const);
+export const hangerSize = ({ dMm, longMm }: Pick<Hanger, 'dMm' | 'longMm'>): string =>
+  steelBoltName({ d: dMm, long: longMm });
+
 /**
  * Plates and the weld of each to its leg, the fixings of rails on a sloped roof and the seals under
  * them, hanger bolts, anchors, the casting plate, weights, bolts and what goes on them — near the sea
@@ -206,8 +214,7 @@ function listedLines({ list }: SteelAnswered, said: PartsSaid, lines: Lines) {
   const plates = list.plates.reduce((sum, plate) => sum + plate.n, 0);
   lines.add('weld', weld, plates);
   for (const one of list.fixings.lines) lines.add(one.kind, one.name, one.n);
-  for (const one of list.fixings.hangers)
-    lines.add(one.resin ? 'hanger_resin' : 'hanger', `M${one.dMm}${BY}${one.longMm}`, one.n);
+  for (const one of list.fixings.hangers) lines.add(hangerPart(one), hangerSize(one), one.n);
   lines.add('sealing_washer', null, list.fixings.washers);
   lines.add('epdm_pad', null, list.fixings.pads);
   for (const one of list.anchors)
@@ -273,17 +280,28 @@ function partLines(answer: SteelAnswered, said: PartsSaid) {
   return lines.list();
 }
 
-/** The lines of what fastens one kind of bar: its cleats, joint plates and inner sleeves. */
-export function steelFastenersOf(
-  { made, list }: SteelAnswered,
-  holds: SteelFastened,
+/** The lines of some small parts, by their part and size. */
+export function spotPartsOf(
+  made: SteelMade,
+  spots: SteelList['spots'],
+  concrete: string,
 ): readonly SteelPartLine[] {
   const lines = linesOf();
-  const own = list.spots.filter((one) => one.holds === holds);
-  // None of them is cast: no concrete is named.
-  spotLines(made, own, '', lines);
+  spotLines(made, spots, concrete, lines);
   return lines.list();
 }
+
+/** The lines of what fastens one kind of bar: its cleats, joint plates and inner sleeves. */
+export const steelFastenersOf = (
+  { made, list }: SteelAnswered,
+  holds: SteelFastened,
+): readonly SteelPartLine[] =>
+  // None of them is cast: no concrete is named.
+  spotPartsOf(
+    made,
+    list.spots.filter((one) => one.holds === holds),
+    '',
+  );
 
 const order = (part: SteelPartName) => STEEL_PART_NAMES.indexOf(part);
 

@@ -1,5 +1,8 @@
 import type { ProvenanceTier } from '../format/qualified';
+import type { JointsWords } from './drawing-joints-words';
+import type { LegsWords } from './drawing-legs-words';
 import type { CutsWords, HolesWords } from './drawing-shop-words';
+import type { StepsWords } from './drawing-steps-words';
 import type { RoofMaterial, RoofShape } from './roof-material';
 import type { UtmZone } from './site-utm';
 import type { SteelPartName } from './steel-parts';
@@ -260,4 +263,7 @@ export interface SteelWords {
   readonly section: SectionWords;
   readonly cuts: CutsWords;
   readonly holes: HolesWords;
+  readonly joints: JointsWords;
+  readonly legs: LegsWords;
+  readonly steps: StepsWords;
 }

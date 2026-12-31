@@ -7,6 +7,7 @@ import type { GroundPoint } from './ground';
 import { madeNothing } from './steel-counted';
 import type { SteelFootLoad } from './steel-feet';
 import type { SteelFoot } from './steel-frame';
+import type { SteelFixings } from './steel-list-fixings';
 import type { SteelAnswered } from './steel-list-lines';
 import { barKindOf, footAt, placeKeyOf, pointOf, spotFootKey } from './steel-maker';
 import { CONCRETE_KG_M3 } from './steel-notes';
@@ -18,6 +19,8 @@ import { walkKgAt } from './steel-walks-loads';
 export interface SteelAsked extends Pick<SteelAnswered, 'made' | 'feet' | 'tables' | 'cuts'> {
   /** How the market's joints are made: how far a hole keeps from an edge, and its washers and sleeves. */
   readonly joints: SteelJointFacts;
+  /** The screws and hanger bolts that hold rails to their roofs. */
+  readonly fixings: SteelFixings;
   /** Where each row lay when its steel was made, by its id: on the picture that a person had open. */
   readonly madeAt: ReadonlyMap<string, GroundPoint>;
   /** The kilos of the raised walkways on each leg that carries one, by the leg's bar. */

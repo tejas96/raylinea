@@ -1,6 +1,6 @@
 import type { FloatList, SpotFamilies, SpotFamily, SteelPartsDrawn } from '@raylinea/data/react';
 import { MM_PER_M } from '@raylinea/domain';
-import { CLEAT_M } from '@raylinea/domain/studio-kernel';
+import { CLEAT_M, sectionOutlineOf } from '@raylinea/domain/studio-kernel';
 import {
   Box3,
   BoxGeometry,
@@ -13,7 +13,6 @@ import {
   Vector2,
   Vector3,
 } from 'three';
-import { sectionOutlineOf } from './steel-outline';
 
 /**
  * The steel's shapes and where each one stands: one unit bar for each section, its

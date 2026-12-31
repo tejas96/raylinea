@@ -36,7 +36,7 @@ import type { SteelBarKind } from './steel-parts';
 /** A tent's top leg. */
 const TOP = legEndCode('top');
 /** An end clamp's bolt stands this far outside the panel's frame. */
-const END_CLAMP_OUT_M = 0.012;
+export const END_CLAMP_OUT_M = 0.012;
 /** A joint plate's inner bolts, each side of the joint; its outer ones stand by the plate's ends. */
 const SPLICE_IN_M = 0.04;
 /** A piece this near a joint ends there. */
@@ -133,6 +133,15 @@ function cleatHoles(piece: Piece, spot: Spot, put: Put) {
     put(on.s + DRAIN_BESIDE_M, { mm: DRAIN_MM, side: 'under', drain: true });
 }
 
+/** The holes of a joint plate or an inner sleeve along it, in metres from the joint; `mm`: how wide each is. */
+export function joinHolesOf(
+  mm: number,
+  { edgeHoles }: Pick<SteelJointFacts, 'edgeHoles'>,
+): readonly number[] {
+  const out = JOIN_PLATE_M / 2 - (edgeHoles.cut * mm) / MM_PER_M;
+  return [-out, -SPLICE_IN_M, SPLICE_IN_M, out];
+}
+
 /** A joint plate or an inner sleeve: four bolts through the two bars that end at it, the outer ones the cut edge's distance in from its ends. */
 function spliceHoles(piece: Piece, spot: Spot, put: Put) {
   const on = CARRIERS.includes(piece.kind) ? along(piece, spot.at, spot.reach) : null;
@@ -140,8 +149,7 @@ function spliceHoles(piece: Piece, spot: Spot, put: Put) {
   if (on === null || length3(on.off) > AT_END_M) return;
   if (Math.min(on.s, piece.long - on.s) > AT_END_M) return;
   const mm = boltMm(spot, 'bar_join');
-  const out = JOIN_PLATE_M / 2 - (spot.joints.edgeHoles.cut * mm) / MM_PER_M;
-  for (const d of [-out, -SPLICE_IN_M, SPLICE_IN_M, out])
+  for (const d of joinHolesOf(mm, spot.joints))
     put(on.s + d, { mm, side: 'web', ...throughOf(piece) });
 }
 

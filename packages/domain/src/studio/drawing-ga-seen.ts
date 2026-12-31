@@ -22,6 +22,7 @@ import {
   dot3,
   minus3,
   placesIn,
+  plus3,
   pointOf,
   type SteelRowMade,
   spotBoltKey,
@@ -56,6 +57,8 @@ export interface TableKind {
   readonly rows: readonly SteelRowMade[];
   /** The boxes of the first frame, each point right along its low edge, up its floor and square out of it. */
   readonly boxes: readonly SteelBox[];
+  /** A place in the maker's answer as those boxes have it. */
+  readonly put: (at: V3) => V3;
   /** What its steel is made of, from the floor up. */
   readonly members: readonly SteelMember[];
   /** Straight up, as the table has it. */
@@ -208,11 +211,9 @@ interface Alike {
 function kindOf(ask: SeenAsk, shared: Shared, { unit, numbers, frames }: Alike): TableKind {
   const { document, scene, steel } = ask;
   const { rows, placed, own, way } = unit;
+  const lead = (row: SteelRowMade) => placed.find(({ row: { id } }) => id === row.rows[0]);
   const world = [
-    ...rows.flatMap((row) => {
-      const lead = placed.find(({ row: { id } }) => id === row.rows[0]);
-      return steelBoxes(steel.made, row, shared, stepOf(steel, lead?.row));
-    }),
+    ...rows.flatMap((row) => steelBoxes(steel.made, row, shared, stepOf(steel, lead(row)?.row))),
     ...placed.flatMap((one) => panelBoxes(document, scene, one)),
   ];
   const boxes = heldUp(world.map((box) => ({ ...box, corners: cornersTo(box.corners, own) })));
@@ -224,6 +225,7 @@ function kindOf(ask: SeenAsk, shared: Shared, { unit, numbers, frames }: Alike):
     boxes.some(({ corners }) => corners.some(([, , high]) => high < -ALIKE_M));
   return {
     ...{ numbers: sorted(numbers), frames, placed, rows, boxes, members: membersOf(boxes) },
+    put: (at) => own(plus3(at, stepOf(steel, placed[0]?.row))),
     ...{ up, sloped: up[2] < LEVEL, falls, tilts: placed.map(({ tiltDeg }) => tiltDeg) },
     legs: rows.reduce((sum, { legs }) => sum + legs, 0),
     shares: rows.some(

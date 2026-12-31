@@ -49,6 +49,16 @@ msgid "“I checked the wiring of this design as it is now, on these papers.”"
 msgstr "“I checked the wiring of this design as it is now, on these papers.”"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:92
+msgid "“List”: these legs are not all the same. The list of them has each one."
+msgstr "“List”: these legs are not all the same. The list of them has each one."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:93
+msgid "“List”: these rail holders are not all the same. The list of them has each line."
+msgstr "“List”: these rail holders are not all the same. The list of them has each line."
+
+#. js-lingui-explicit-id
 #: src/copy/scope-note.ts:14
 msgid "{acts} is not yours to take."
 msgstr "{acts} is not yours to take."
@@ -271,6 +281,11 @@ msgstr "{bar} bars, {kg}"
 #: src/copy/studio-steel-legs.ts:22
 msgid "{before} and {after} between legs"
 msgstr "{before} and {after} between legs"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:105
+msgid "{bolt}, {joint}"
+msgstr "{bolt}, {joint}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:177
@@ -580,6 +595,11 @@ msgid "{count, number} new"
 msgstr "{count, number} new"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:63
+msgid "{count, number} nos, {kg} each"
+msgstr "{count, number} nos, {kg} each"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:26
 msgid "{count, number} on the roof"
 msgstr "{count, number} on the roof"
@@ -777,6 +797,11 @@ msgid "{count, plural, one {{name}, on # row} other {{name}, on # rows}}"
 msgstr "{count, plural, one {{name}, on # row} other {{name}, on # rows}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:90
+msgid "{count, plural, one {{part}: # bolt {name}} other {{part}: # bolts {name}}}, {nm}"
+msgstr "{count, plural, one {{part}: # bolt {name}} other {{part}: # bolts {name}}}, {nm}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:36
 msgid "{count, plural, one {{shown} panel, room for {fits}} other {{shown} panels, room for {fits}}}"
 msgstr "{count, plural, one {{shown} panel, room for {fits}} other {{shown} panels, room for {fits}}}"
@@ -790,6 +815,12 @@ msgstr "{count, plural, one {{stage}, # lead} other {{stage}, # leads}}"
 #: src/copy/studio-bom-money.ts:39
 msgid "{count, plural, one {{tax} missing on # item} other {{tax} missing on # items}}"
 msgstr "{count, plural, one {{tax} missing on # item} other {{tax} missing on # items}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:49
+#: src/copy/drawing-steps-words.ts:58
+msgid "{count, plural, one {# anchor {name}} other {# anchors {name}}}, {nm}"
+msgstr "{count, plural, one {# anchor {name}} other {# anchors {name}}}, {nm}"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:69
@@ -812,6 +843,11 @@ msgid "{count, plural, one {# bar of {bar}} other {# bars of {bar}}}"
 msgstr "{count, plural, one {# bar of {bar}} other {# bars of {bar}}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:99
+msgid "{count, plural, one {# bar of {mm} mm, glued {deep} mm into the slab} other {# bars of {mm} mm, glued {deep} mm into the slab}}"
+msgstr "{count, plural, one {# bar of {mm} mm, glued {deep} mm into the slab} other {# bars of {mm} mm, glued {deep} mm into the slab}}"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-shop-words.ts:19
 msgid "{count, plural, one {# bar} other {# bars}} of {length}"
 msgstr "{count, plural, one {# bar} other {# bars}} of {length}"
@@ -830,6 +866,12 @@ msgstr "{count, plural, one {# block, {kg} on the roof} other {# blocks, {kg} on
 #: src/copy/studio-steel-sizes.ts:32
 msgid "{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}"
 msgstr "{count, plural, one {# bolt {bolt}} other {# bolts {bolt}}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:52
+#: src/copy/drawing-steps-words.ts:56
+msgid "{count, plural, one {# bolt {name}} other {# bolts {name}}}, {nm}"
+msgstr "{count, plural, one {# bolt {name}} other {# bolts {name}}}, {nm}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:27
@@ -1103,6 +1145,11 @@ msgid "{count, plural, one {# item} other {# items}} · every kind · preferred 
 msgstr "{count, plural, one {# item} other {# items}} · every kind · preferred first"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:46
+msgid "{count, plural, one {# J-bolt {name}} other {# J-bolts {name}}}, {nm}"
+msgstr "{count, plural, one {# J-bolt {name}} other {# J-bolts {name}}}, {nm}"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-layout-words.ts:21
 msgid "{count, plural, one {# kind} other {# kinds}}"
 msgstr "{count, plural, one {# kind} other {# kinds}}"
@@ -1298,6 +1345,11 @@ msgid "{count, plural, one {# new enquiry on your leads} other {# new enquiries 
 msgstr "{count, plural, one {# new enquiry on your leads} other {# new enquiries on your leads}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:77
+msgid "{count, plural, one {# no.} other {# nos}}"
+msgstr "{count, plural, one {# no.} other {# nos}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-notes.ts:108
 msgid "{count, plural, one {# note waits} other {# notes wait}}"
 msgstr "{count, plural, one {# note waits} other {# notes wait}}"
@@ -1311,6 +1363,11 @@ msgstr "{count, plural, one {# note} other {# notes}}"
 #: src/copy/notifications.ts:152
 msgid "{count, plural, one {# notification} other {# notifications}}"
 msgstr "{count, plural, one {# notification} other {# notifications}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:57
+msgid "{count, plural, one {# nut M{d}} other {# nuts M{d}}}, {nm}"
+msgstr "{count, plural, one {# nut M{d}} other {# nuts M{d}}}, {nm}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-objects.ts:16
@@ -1554,6 +1611,7 @@ msgstr "{count, plural, one {# panel, {kwp} kWp} other {# panels, {kwp} kWp}}"
 #: src/copy/catalog-settings.ts:172
 #: src/copy/drawing-client-words.ts:15
 #: src/copy/drawing-line-words.ts:17
+#: src/copy/drawing-steps-words.ts:61
 #: src/copy/energy-paper.ts:18
 #: src/copy/proposal-parts.ts:34
 #: src/copy/studio-panels-many.ts:12
@@ -2014,7 +2072,7 @@ msgid "{count, plural, one {# thing cannot be reached} other {# things cannot be
 msgstr "{count, plural, one {# thing cannot be reached} other {# things cannot be reached}}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:98
+#: src/copy/drawing-words.ts:101
 msgid "{count, plural, one {# thing is} other {# things are}} not drawn, too far from the house. The nearest: {thing}."
 msgstr "{count, plural, one {# thing is} other {# things are}} not drawn, too far from the house. The nearest: {thing}."
 
@@ -2199,6 +2257,11 @@ msgstr "{count, plural, one {Change # row} other {Change # rows}}"
 #: src/copy/studio-steel-notes.ts:39
 msgid "{count, plural, one {Choose a frame for it.} other {Choose a frame for them.}}"
 msgstr "{count, plural, one {Choose a frame for it.} other {Choose a frame for them.}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:83
+msgid "{count, plural, one {Cleat plate {size}, # hole of {mm}} other {Cleat plate {size}, # holes of {mm}}}"
+msgstr "{count, plural, one {Cleat plate {size}, # hole of {mm}} other {Cleat plate {size}, # holes of {mm}}}"
 
 #. js-lingui-explicit-id
 #: src/copy/compare-grid.ts:29
@@ -2638,6 +2701,11 @@ msgid "{count, plural, one {Place # panel} other {Place # panels}}"
 msgstr "{count, plural, one {Place # panel} other {Place # panels}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:80
+msgid "{count, plural, one {Plate {size}, # hole of {mm}} other {Plate {size}, # holes of {mm}}}"
+msgstr "{count, plural, one {Plate {size}, # hole of {mm}} other {Plate {size}, # holes of {mm}}}"
+
+#. js-lingui-explicit-id
 #: src/copy/price-book.ts:44
 msgid "{count, plural, one {Price book · # version} other {Price book · # versions}}"
 msgstr "{count, plural, one {Price book · # version} other {Price book · # versions}}"
@@ -2734,6 +2802,11 @@ msgstr "{count, plural, one {Small inverters: {breaker}, {poles} poles} other {S
 #: src/copy/studio-steel-views.ts:113
 msgid "{count, plural, one {Stand # leg at its mark, then drill and set its anchors through the plate’s holes. Finger tight now.} other {Stand # legs at their marks, then drill and set their anchors through the plates’ holes. Finger tight now.}}"
 msgstr "{count, plural, one {Stand # leg at its mark, then drill and set its anchors through the plate’s holes. Finger tight now.} other {Stand # legs at their marks, then drill and set their anchors through the plates’ holes. Finger tight now.}}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:65
+msgid "{count, plural, one {Stand # leg over its J-bolts. Bring its top to its height, the nuts finger tight now.} other {Stand # legs over their J-bolts. Bring all tops in line, the nuts finger tight now.}}"
+msgstr "{count, plural, one {Stand # leg over its J-bolts. Bring its top to its height, the nuts finger tight now.} other {Stand # legs over their J-bolts. Bring all tops in line, the nuts finger tight now.}}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:110
@@ -2992,6 +3065,11 @@ msgid "{count, plural, one {Turn off the switch on the inverter.} other {Turn of
 msgstr "{count, plural, one {Turn off the switch on the inverter.} other {Turn off the switch on each inverter.}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:62
+msgid "{count, plural, one {Under each block, glue # bar of {mm} mm into the slab first, {deep} mm deep.} other {Under each block, glue # bars of {mm} mm into the slab first, {deep} mm deep.}}"
+msgstr "{count, plural, one {Under each block, glue # bar of {mm} mm into the slab first, {deep} mm deep.} other {Under each block, glue # bars of {mm} mm into the slab first, {deep} mm deep.}}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:179
 msgid "{count, plural, one {Up to +# panel} other {Up to +# panels}}"
 msgstr "{count, plural, one {Up to +# panel} other {Up to +# panels}}"
@@ -3138,11 +3216,31 @@ msgid "{count} {noun} waiting"
 msgstr "{count} {noun} waiting"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:53
+msgid "{count} {part}"
+msgstr "{count} {part}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:54
+msgid "{count} {part}, {size}"
+msgstr "{count} {part}, {size}"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:97
 #: src/copy/proposal-builder-sheets.ts:244
 #: src/copy/proposal-builder-steps.ts:126
 msgid "{count} / {max}"
 msgstr "{count} / {max}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:52
+msgid "{count} × {mark}"
+msgstr "{count} × {mark}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:51
+msgid "{count} × {mark}, {mm} mm"
+msgstr "{count} × {mark}, {mm} mm"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:86
@@ -3542,7 +3640,7 @@ msgid "{fact, select, district {The site has no district, so its code wind is no
 msgstr "{fact, select, district {The site has no district, so its code wind is not known} wind {The code wind here is not known} other {Cyclones near here are not known}}. Block feet start plain."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:111
+#: src/copy/drawing-loads-words.ts:110
 msgid "{fact}, not checked"
 msgstr "{fact}, not checked"
 
@@ -4009,7 +4107,7 @@ msgid "{gone, plural, one {# string is gone} other {# strings are gone}}"
 msgstr "{gone, plural, one {# string is gone} other {# strings are gone}}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:124
+#: src/copy/drawing-loads-words.ts:123
 msgid "{grade}, {kg}"
 msgstr "{grade}, {kg}"
 
@@ -4061,7 +4159,7 @@ msgid "{height}, typed"
 msgstr "{height}, typed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:82
+#: src/copy/drawing-words.ts:85
 msgid "{heights}, not measured"
 msgstr "{heights}, not measured"
 
@@ -4497,6 +4595,11 @@ msgid "{left} of this cycle’s {total} days remain on {date}."
 msgstr "{left} of this cycle’s {total} days remain on {date}."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:88
+msgid "{leg}, {end}"
+msgstr "{leg}, {end}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:18
 msgid "{legs, plural, one {# leg} other {# legs}}"
 msgstr "{legs, plural, one {# leg} other {# legs}}"
@@ -4624,6 +4727,11 @@ msgid "{lines, plural, one {# line to the meter} other {# lines to the meter}}, 
 msgstr "{lines, plural, one {# line to the meter} other {# lines to the meter}}, {longest, plural, one {# panel at most on one} other {# panels at most on one}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:104
+msgid "{lines}: the height of these legs, from the floor or the soil to the top of the leg."
+msgstr "{lines}: the height of these legs, from the floor or the soil to the top of the leg."
+
+#. js-lingui-explicit-id
 #: src/copy/list-join.ts:13
 msgid "{list} and {last}"
 msgstr "{list} and {last}"
@@ -4670,8 +4778,8 @@ msgstr "{low} or {high}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:31
-#: src/copy/drawing-loads-words.ts:46
-#: src/copy/drawing-steel-words.ts:15
+#: src/copy/drawing-loads-words.ts:45
+#: src/copy/drawing-steel-words.ts:18
 #: src/copy/studio-code-wind.ts:19
 #: src/copy/studio-weather.ts:146
 msgid "{low} to {high}"
@@ -4922,6 +5030,16 @@ msgstr "{mm, number} mm, {long} long"
 #: src/copy/drawing-shop-words.ts:54
 msgid "{mm} mm"
 msgstr "{mm} mm"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:105
+msgid "{mm} mm between two panels"
+msgstr "{mm} mm between two panels"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:68
+msgid "{mm} mm between two panels."
+msgstr "{mm} mm between two panels."
 
 #. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:46
@@ -5613,7 +5731,7 @@ msgid "{named}. Put it back to save your other changes."
 msgstr "{named}. Put it back to save your other changes."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:64
+#: src/copy/drawing-words.ts:67
 msgid "{names} and {count, number} more"
 msgstr "{names} and {count, number} more"
 
@@ -5633,6 +5751,8 @@ msgid "{need} + {more} extra"
 msgstr "{need} + {more} extra"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:93
+#: src/copy/drawing-steps-words.ts:59
 #: src/copy/studio-steel-engineer.ts:32
 msgid "{nm} Nm"
 msgstr "{nm} Nm"
@@ -5643,8 +5763,8 @@ msgid "{note} · saved, not printed"
 msgstr "{note} · saved, not printed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:59
-#: src/copy/studio-drawings.ts:37
+#: src/copy/drawing-words.ts:62
+#: src/copy/studio-drawings.ts:39
 msgid "{nth, number} of {count, number}"
 msgstr "{nth, number} of {count, number}"
 
@@ -5858,6 +5978,11 @@ msgstr "{ohm, number} ohm at most"
 #: src/copy/drawing-shop-words.ts:37
 msgid "{one} and {other} have the same length. Only their holes are different."
 msgstr "{one} and {other} have the same length. Only their holes are different."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:75
+msgid "{one} to {other}"
+msgstr "{one} to {other}"
 
 #. js-lingui-explicit-id
 #: src/copy/leads-list.ts:45
@@ -6125,9 +6250,34 @@ msgid "{part} {section}, {length}"
 msgstr "{part} {section}, {length}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:76
+msgid "{part} {size}"
+msgstr "{part} {size}"
+
+#. js-lingui-explicit-id
 #: src/copy/payment-messages.ts:24
 msgid "{part} of your solar project {number} is due: {amount}."
 msgstr "{part} of your solar project {number} is due: {amount}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:55
+msgid "{part}: {metres}"
+msgstr "{part}: {metres}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:97
+msgid "{part}: round holes of {mm}"
+msgstr "{part}: round holes of {mm}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:98
+msgid "{part}: slots {wide} × {long}"
+msgstr "{part}: slots {wide} × {long}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:109
+msgid "{part}: the hole is {mm} mm from its end"
+msgstr "{part}: the hole is {mm} mm from its end"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-document-cover.ts:49
@@ -6744,7 +6894,7 @@ msgid "{section}, {lengths}"
 msgstr "{section}, {lengths}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:112
+#: src/copy/drawing-loads-words.ts:111
 msgid "{shape}, {material}"
 msgstr "{shape}, {material}"
 
@@ -7087,6 +7237,26 @@ msgid "{surveyor} · {address}"
 msgstr "{surveyor} · {address}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:30
+msgid "{table}B"
+msgstr "{table}B"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:28
+msgid "{table}F"
+msgstr "{table}F"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:29
+msgid "{table}M"
+msgstr "{table}M"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:31
+msgid "{table}T"
+msgstr "{table}T"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-layout-words.ts:24
 msgid "{tables, number}, {legs, number}"
 msgstr "{tables, number}, {legs, number}"
@@ -7147,12 +7317,12 @@ msgid "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly 
 msgstr "{tenths, plural, =0 {Few hours} =5 {About half of all hours} =10 {Nearly all hours} one {About 1 hour in 10} other {About # hours in 10}}, from {way} or close beside it, at {speed}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:69
+#: src/copy/drawing-words.ts:72
 msgid "{thing} {number}"
 msgstr "{thing} {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:96
+#: src/copy/drawing-words.ts:99
 msgid "{thing}, {length} off"
 msgstr "{thing}, {length} off"
 
@@ -7590,8 +7760,8 @@ msgid "{who} declined — call, then mark lost or share again"
 msgstr "{who} declined — call, then mark lost or share again"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:85
-#: src/copy/drawing-words.ts:77
+#: src/copy/drawing-loads-words.ts:84
+#: src/copy/drawing-words.ts:80
 msgid "{wide} × {deep}"
 msgstr "{wide} × {deep}"
 
@@ -7683,7 +7853,7 @@ msgid "+ {amount} extra"
 msgstr "+ {amount} extra"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:80
+#: src/copy/drawing-words.ts:83
 msgid "+{height}"
 msgstr "+{height}"
 
@@ -7693,7 +7863,7 @@ msgid "+{kg} of steel"
 msgstr "+{kg} of steel"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:81
+#: src/copy/drawing-words.ts:84
 msgid "+{low} to +{height}"
 msgstr "+{low} to +{height}"
 
@@ -7775,6 +7945,16 @@ msgstr "12 noon"
 #: src/copy/proposal-defaults-words.ts:77
 msgid "12, Shivtirth Nagar, Kothrud, Pune 411038"
 msgstr "12, Shivtirth Nagar, Kothrud, Pune 411038"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:87
+msgid "2 holes of {mm}, one in each leg"
+msgstr "2 holes of {mm}, one in each leg"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:34
+msgid "2 persons for each panel"
+msgstr "2 persons for each panel"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-line-words.ts:57
@@ -8020,7 +8200,7 @@ msgid "A change makes version 2. This one stays as sent."
 msgstr "A change makes version 2. This one stays as sent."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:136
+#: src/copy/drawing-loads-words.ts:135
 msgid "A change of a table changes this sheet and needs a new sign."
 msgstr "A change of a table changes this sheet and needs a new sign."
 
@@ -8161,6 +8341,11 @@ msgid "A file’s place in the handover pack changed"
 msgstr "A file’s place in the handover pack changed"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:68
+msgid "A frame that comes as a kit: its other joints are in the paper of its maker."
+msgstr "A frame that comes as a kit: its other joints are in the paper of its maker."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:79
 msgid "A free path: nothing to build"
 msgstr "A free path: nothing to build"
@@ -8231,7 +8416,7 @@ msgid "A height is at most {height}."
 msgstr "A height is at most {height}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:92
+#: src/copy/drawing-words.ts:95
 msgid "A height that says “not measured” is a start value. Measure it on site."
 msgstr "A height that says “not measured” is a start value. Measure it on site."
 
@@ -8647,7 +8832,7 @@ msgid "A raised block on the slab, {above} over the soil, the plate in the dry. 
 msgstr "A raised block on the slab, {above} over the soil, the plate in the dry. No bolt goes through the garden’s waterproofing."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:132
+#: src/copy/drawing-loads-words.ts:131
 msgid "A raised walkway is in the number of each leg that carries it."
 msgstr "A raised walkway is in the number of each leg that carries it."
 
@@ -9260,7 +9445,7 @@ msgid "AC isolator"
 msgstr "AC isolator"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:88
+#: src/copy/drawing-words.ts:91
 #: src/copy/studio-bom.ts:84
 #: src/copy/studio-wiring-checks.ts:84
 #: src/copy/studio-wiring-marks.ts:23
@@ -9505,12 +9690,12 @@ msgid "Add {facts} first, then send it."
 msgstr "Add {facts} first, then send it."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:44
+#: src/copy/drawing-loads-words.ts:43
 msgid "Add {kg} for the block under it."
 msgstr "Add {kg} for the block under it."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:45
+#: src/copy/drawing-loads-words.ts:44
 msgid "Add {kg} where a block is under it."
 msgstr "Add {kg} where a block is under it."
 
@@ -10156,7 +10341,7 @@ msgid "Against invoice"
 msgstr "Against invoice"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:109
+#: src/copy/drawing-loads-words.ts:108
 msgid "Age of the house"
 msgstr "Age of the house"
 
@@ -10178,7 +10363,7 @@ msgstr "Agent turn"
 #. js-lingui-explicit-id
 #: src/copy/billing-records.ts:32
 #: src/copy/catalog-settings.ts:34
-#: src/copy/drawing-loads-words.ts:58
+#: src/copy/drawing-loads-words.ts:57
 #: src/copy/leads-list.ts:40
 #: src/copy/list-top.ts:29
 #: src/copy/price-book.ts:31
@@ -10274,7 +10459,7 @@ msgid "All languages"
 msgstr "All languages"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:67
+#: src/copy/drawing-words.ts:70
 msgid "All lengths are in feet and inches."
 msgstr "All lengths are in feet and inches."
 
@@ -10284,7 +10469,7 @@ msgid "All lengths are in metres, to the millimetre."
 msgstr "All lengths are in metres, to the millimetre."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:66
+#: src/copy/drawing-words.ts:69
 msgid "All lengths are in metres."
 msgstr "All lengths are in metres."
 
@@ -10325,7 +10510,7 @@ msgstr "All open edges"
 
 #. js-lingui-explicit-id
 #: src/copy/paper-set.ts:11
-#: src/copy/studio-drawings.ts:50
+#: src/copy/studio-drawings.ts:52
 msgid "All papers"
 msgstr "All papers"
 
@@ -10431,6 +10616,21 @@ msgid "Allocation"
 msgstr "Allocation"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:44
+msgid "Along"
+msgstr "Along"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:76
+msgid "Along and Square: from the corner to the first leg of the table. Place the others from it."
+msgstr "Along and Square: from the corner to the first leg of the table. Place the others from it."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:79
+msgid "Along and Square: from the corner to the first rail holder of the table. Place the others from it."
+msgstr "Along and Square: from the corner to the first rail holder of the table. Place the others from it."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-walks.ts:59
 msgid "Along the ridge, {length}"
 msgstr "Along the ridge, {length}"
@@ -10477,7 +10677,7 @@ msgstr "Also for you"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-electric-words.ts:81
-#: src/copy/drawing-loads-words.ts:118
+#: src/copy/drawing-loads-words.ts:117
 #: src/copy/studio-bom-card.ts:67
 #: src/copy/studio-bom-spec.ts:41
 #: src/copy/studio-steel-walks-one.ts:57
@@ -10601,6 +10801,11 @@ msgid "An engineer checks this list and signs in Result"
 msgstr "An engineer checks this list and signs in Result"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:67
+msgid "An engineer confirms each joint before the steel is made."
+msgstr "An engineer confirms each joint before the steel is made."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-notes.ts:47
 msgid "An engineer draws a frame this tall."
 msgstr "An engineer draws a frame this tall."
@@ -10646,6 +10851,11 @@ msgstr "An engineer draws their joins."
 #: src/copy/studio-steel-roofs.ts:147
 msgid "An engineer draws this frame"
 msgstr "An engineer draws this frame"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:78
+msgid "An engineer draws this joint: its legs lean."
+msgstr "An engineer draws this joint: its legs lean."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-place.ts:16
@@ -10741,6 +10951,11 @@ msgstr "An off-grid system cannot work without one."
 #: src/copy/proposal-builder-findings.ts:43
 msgid "An off-grid system needs a battery"
 msgstr "An off-grid system needs a battery"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:120
+msgid "anchor"
+msgstr "anchor"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:68
@@ -11030,7 +11245,7 @@ msgid "Archived payment terms, {count}"
 msgstr "Archived payment terms, {count}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:68
+#: src/copy/drawing-loads-words.ts:67
 msgid "Area"
 msgstr "Area"
 
@@ -11116,7 +11331,7 @@ msgid "As printed"
 msgstr "As printed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:70
+#: src/copy/drawing-words.ts:73
 msgid "As shown"
 msgstr "As shown"
 
@@ -11375,6 +11590,11 @@ msgid "Asphalt shingle"
 msgstr "Asphalt shingle"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:55
+msgid "Assembly steps"
+msgstr "Assembly steps"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-detail.ts:35
 #: src/copy/lead-inbox.ts:65
 #: src/copy/owner-dashboard.ts:51
@@ -11580,8 +11800,19 @@ msgid "Awaiting your decision"
 msgstr "Awaiting your decision"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:36
+msgid "B: back legs."
+msgstr "B: back legs."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:99
+msgid "back"
+msgstr "back"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-import.ts:14
 #: src/copy/customer-page-sheets.ts:82
+#: src/copy/drawing-legs-words.ts:50
 #: src/copy/explainer.ts:8
 #: src/copy/lead-import.ts:25
 #: src/copy/project-detail.ts:22
@@ -11697,7 +11928,7 @@ msgid "Back to the design"
 msgstr "Back to the design"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:44
+#: src/copy/studio-drawings.ts:46
 msgid "Back to the drawings"
 msgstr "Back to the drawings"
 
@@ -11746,6 +11977,11 @@ msgstr "Back to version {version}"
 #: src/copy/price-book.ts:51
 msgid "Back to versions"
 msgstr "Back to versions"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:46
+msgid "Back: {pieces}"
+msgstr "Back: {pieces}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-earth-words.ts:48
@@ -11817,6 +12053,11 @@ msgid "Bank transfer: {accountName}, account {accountNumber}, {routingLabel} {ro
 msgstr "Bank transfer: {accountName}, account {accountNumber}, {routingLabel} {routing}, {bankName}."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:69
+msgid "Bar over the legs"
+msgstr "Bar over the legs"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:47
 msgid "bare concrete"
 msgstr "bare concrete"
@@ -11832,14 +12073,39 @@ msgid "Bars"
 msgstr "Bars"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:87
+msgid "Bars of one table: table {tables}"
+msgstr "Bars of one table: table {tables}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:101
 msgid "Bars to tie the blocks"
 msgstr "Bars to tie the blocks"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:39
+msgid "Base plate"
+msgstr "Base plate"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-setting-words.ts:61
 msgid "Base plate of a post: {sizes}. What is under it comes from the soil test."
 msgstr "Base plate of a post: {sizes}. What is under it comes from the soil test."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:20
+msgid "Base plate on a column"
+msgstr "Base plate on a column"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:19
+msgid "Base plate on its block"
+msgstr "Base plate on its block"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:21
+msgid "Base plate on the slab"
+msgstr "Base plate on the slab"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:37
@@ -11866,7 +12132,7 @@ msgstr "battery"
 #: src/copy/drawing-line-list-words.ts:46
 #: src/copy/drawing-line-words.ts:40
 #: src/copy/drawing-switch-words.ts:43
-#: src/copy/drawing-words.ts:73
+#: src/copy/drawing-words.ts:76
 #: src/copy/proposal-after-versions.ts:68
 #: src/copy/proposal-builder-sheets.ts:19
 #: src/copy/proposal-builder-system.ts:84
@@ -12263,6 +12529,16 @@ msgid "Blank"
 msgstr "Blank"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:62
+msgid "Block {long} × {wide} × {high} mm"
+msgstr "Block {long} × {wide} × {high} mm"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:79
+msgid "Block {size}, {concrete} concrete"
+msgstr "Block {size}, {concrete} concrete"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:31
 msgid "Block {size}, its own {kg}"
 msgstr "Block {size}, its own {kg}"
@@ -12288,7 +12564,7 @@ msgid "blocks"
 msgstr "blocks"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:55
+#: src/copy/drawing-loads-words.ts:54
 #: src/copy/studio-panels-card.ts:107
 #: src/copy/studio-steel-feet.ts:15
 #: src/copy/studio-steel-views.ts:35
@@ -12324,6 +12600,11 @@ msgstr "Board {nth}"
 #: src/copy/rich-text.ts:10
 msgid "Bold"
 msgstr "Bold"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:118
+msgid "Bolt"
+msgstr "Bolt"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:66
@@ -12376,7 +12657,9 @@ msgid "bolts"
 msgstr "bolts"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:122
+#: src/copy/drawing-joints-words.ts:117
+#: src/copy/drawing-loads-words.ts:121
+#: src/copy/drawing-steps-words.ts:104
 #: src/copy/studio-steel-feet.ts:17
 msgid "Bolts"
 msgstr "Bolts"
@@ -12550,6 +12833,16 @@ msgid "Boxes on stands"
 msgstr "Boxes on stands"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:81
+msgid "Brac."
+msgstr "Brac."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:113
+msgid "brace"
+msgstr "brace"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:64
 msgid "Brace to leg"
 msgstr "Brace to leg"
@@ -12655,6 +12948,11 @@ msgid "Bridge pieces"
 msgstr "Bridge pieces"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:124
+msgid "Bring"
+msgstr "Bring"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:70
 msgid "Bring a string to input {input}"
 msgstr "Bring a string to input {input}"
@@ -12695,13 +12993,18 @@ msgid "Build one in about a minute."
 msgstr "Build one in about a minute."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:78
+#: src/copy/drawing-steps-words.ts:133
+msgid "Build table {tables} the same way."
+msgstr "Build table {tables} the same way."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:81
 #: src/copy/studio-roof-kinds.ts:24
 msgid "Building"
 msgstr "Building"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:79
+#: src/copy/drawing-words.ts:82
 msgid "Building {nth}"
 msgstr "Building {nth}"
 
@@ -13652,7 +13955,7 @@ msgid "Changed your mind, or it is not the same company?"
 msgstr "Changed your mind, or it is not the same company?"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:89
+#: src/copy/drawing-words.ts:92
 #: src/copy/studio-bom.ts:86
 #: src/copy/studio-wiring-marks.ts:26
 msgid "Changeover switch"
@@ -13678,6 +13981,11 @@ msgstr "Charged"
 #: src/copy/usage-page.ts:31
 msgid "Charges"
 msgstr "Charges"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:23
+msgid "Check"
+msgstr "Check"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-setting-words.ts:73
@@ -14074,6 +14382,11 @@ msgid "Claimed · worked out once the price is typed"
 msgstr "Claimed · worked out once the price is typed"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:114
+msgid "clamp"
+msgstr "clamp"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:41
 msgid "clamp place"
 msgstr "clamp place"
@@ -14198,6 +14511,21 @@ msgid "Clear them to see every lead again."
 msgstr "Clear them to see every lead again."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:41
+msgid "Cleat angle"
+msgstr "Cleat angle"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:86
+msgid "Cleat angle {size}, {mm} long"
+msgstr "Cleat angle {size}, {mm} long"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:31
+msgid "Cleat angle, laid flat"
+msgstr "Cleat angle, laid flat"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:63
 msgid "Cleat angle, rafter to purlin"
 msgstr "Cleat angle, rafter to purlin"
@@ -14208,9 +14536,20 @@ msgid "Cleat angles"
 msgstr "Cleat angles"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:30
+#: src/copy/drawing-joints-words.ts:40
+msgid "Cleat plate"
+msgstr "Cleat plate"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:62
 msgid "Cleat plate, leg to rafter"
 msgstr "Cleat plate, leg to rafter"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:62
+msgid "Cleat plate: the numbers at its sides are from the top of the plate to the middle of the hole."
+msgstr "Cleat plate: the numbers at its sides are from the top of the plate to the middle of the hole."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:138
@@ -14720,6 +15059,8 @@ msgid "computer"
 msgstr "computer"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:129
+#: src/copy/drawing-legs-words.ts:61
 #: src/copy/studio-roof-list.ts:97
 #: src/copy/studio-roof-list.ts:108
 #: src/copy/studio-steel-parts.ts:97
@@ -14733,7 +15074,7 @@ msgid "Concrete base"
 msgstr "Concrete base"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:121
+#: src/copy/drawing-loads-words.ts:120
 msgid "Concrete block"
 msgstr "Concrete block"
 
@@ -14830,6 +15171,11 @@ msgstr "Connect, rotate and disconnect the company’s own collections account"
 #: src/copy/site-details.ts:52
 msgid "Connection"
 msgstr "Connection"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:51
+msgid "Connection details"
+msgstr "Connection details"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:75
@@ -15623,7 +15969,7 @@ msgstr "Credit note number"
 #: src/copy/installer-job.ts:34
 #: src/copy/project-detail.ts:63
 #: src/copy/studio-bom-papers.ts:40
-#: src/copy/studio-drawings.ts:47
+#: src/copy/studio-drawings.ts:49
 msgid "Crew"
 msgstr "Crew"
 
@@ -15711,7 +16057,7 @@ msgstr "Custom"
 #: src/copy/drawing-line-list-words.ts:31
 #: src/copy/project-detail.ts:73
 #: src/copy/proposal-after-list.ts:26
-#: src/copy/studio-drawings.ts:45
+#: src/copy/studio-drawings.ts:47
 msgid "Customer"
 msgstr "Customer"
 
@@ -15845,7 +16191,7 @@ msgid "Cut to edge"
 msgstr "Cut to edge"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:50
+#: src/copy/drawing-words.ts:52
 msgid "Cutting list"
 msgstr "Cutting list"
 
@@ -16223,6 +16569,7 @@ msgstr "Decrease value"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-layout-words.ts:37
+#: src/copy/drawing-legs-words.ts:47
 msgid "Deep"
 msgstr "Deep"
 
@@ -16520,7 +16867,7 @@ msgstr "Discard this panel?"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:60
-#: src/copy/studio-drawings.ts:46
+#: src/copy/studio-drawings.ts:48
 msgid "DISCOM"
 msgstr "DISCOM"
 
@@ -17075,7 +17422,7 @@ msgid "Drawn by the app, sized by the engineer"
 msgstr "Drawn by the app, sized by the engineer"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:56
+#: src/copy/drawing-words.ts:59
 msgid "Drawn from the 3D design. Do not measure on the paper."
 msgstr "Drawn from the 3D design. Do not measure on the paper."
 
@@ -17188,7 +17535,7 @@ msgid "Dust"
 msgstr "Dust"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:38
+#: src/copy/studio-drawings.ts:40
 msgid "DXF"
 msgstr "DXF"
 
@@ -17203,6 +17550,11 @@ msgstr "DXF, SVG and PDF export"
 #: src/copy/studio-weather.ts:68
 msgid "E"
 msgstr "E"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:46
+msgid "Each"
+msgstr "Each"
 
 #. js-lingui-explicit-id
 #: src/copy/payment-terms.ts:48
@@ -17258,6 +17610,11 @@ msgstr "Each lead keeps its stage and owner."
 #: src/copy/studio-steel-views.ts:109
 msgid "Each leg comes with its base plate welded on: {weld}."
 msgstr "Each leg comes with its base plate welded on: {weld}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:32
+msgid "Each leg comes with its base plate welded on."
+msgstr "Each leg comes with its base plate welded on."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:178
@@ -17335,7 +17692,7 @@ msgid "Each pit"
 msgstr "Each pit"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:66
+#: src/copy/drawing-loads-words.ts:65
 msgid "Each roof"
 msgstr "Each roof"
 
@@ -17365,12 +17722,17 @@ msgid "Each string gets its own input"
 msgstr "Each string gets its own input"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:51
+#: src/copy/drawing-steps-words.ts:73
+msgid "Each table"
+msgstr "Each table"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-loads-words.ts:50
 msgid "Each table, in kg"
 msgstr "Each table, in kg"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:62
+#: src/copy/drawing-loads-words.ts:61
 msgid "Each table, in kg: see the next sheets"
 msgstr "Each table, in kg: see the next sheets"
 
@@ -17383,6 +17745,16 @@ msgstr "Each under {ohm}, inverter wire {size}"
 #: src/copy/drawing-basis-words.ts:159
 msgid "Each value stands beside its source. A value in orange is over its limit, not known, not checked, or a start value."
 msgstr "Each value stands beside its source. A value in orange is over its limit, not known, not checked, or a start value."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:84
+msgid "Each: from one leg to the next along the table. Deep: from one line of legs to the next."
+msgstr "Each: from one leg to the next along the table. Deep: from one line of legs to the next."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:87
+msgid "Each: from one rail holder to the next along the table. Deep: from one line of them to the next."
+msgstr "Each: from one rail holder to the next along the table. Deep: from one line of them to the next."
 
 #. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:172
@@ -17458,6 +17830,7 @@ msgstr "Earth wire"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:79
+#: src/copy/drawing-steps-words.ts:22
 msgid "Earthing"
 msgstr "Earthing"
 
@@ -17504,7 +17877,7 @@ msgid "Earthquake"
 msgstr "Earthquake"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:95
+#: src/copy/drawing-loads-words.ts:94
 msgid "Earthquake check"
 msgstr "Earthquake check"
 
@@ -17934,9 +18307,29 @@ msgid "Empty, because you keep this place free."
 msgstr "Empty, because you keep this place free."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:83
+msgid "End"
+msgstr "End"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:25
+msgid "End clamp"
+msgstr "End clamp"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:103
 msgid "End clamp {clamp}, bolt {bolt}"
 msgstr "End clamp {clamp}, bolt {bolt}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:108
+msgid "End clamp as high as the panel frame: look at the panel"
+msgstr "End clamp as high as the panel frame: look at the panel"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:107
+msgid "End clamp for a panel frame of {mm} mm"
+msgstr "End clamp for a panel frame of {mm} mm"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said-why.ts:21
@@ -17952,6 +18345,11 @@ msgstr "End clamps, for your panel’s frame height"
 #: src/copy/studio-roof-lines.ts:32
 msgid "End of line {number}"
 msgstr "End of line {number}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:72
+msgid "End of the roof to measure from"
+msgstr "End of the roof to measure from"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:76
@@ -17996,8 +18394,8 @@ msgstr "Energy report"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-line-list-words.ts:30
-#: src/copy/drawing-loads-words.ts:61
-#: src/copy/studio-drawings.ts:49
+#: src/copy/drawing-loads-words.ts:60
+#: src/copy/studio-drawings.ts:51
 msgid "Engineer"
 msgstr "Engineer"
 
@@ -18093,7 +18491,7 @@ msgstr "Equinox"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-equipment-words.ts:26
-#: src/copy/drawing-words.ts:84
+#: src/copy/drawing-words.ts:87
 msgid "Equipment"
 msgstr "Equipment"
 
@@ -18339,6 +18737,11 @@ msgid "Everything, including team and roles, the agent, billing and company sett
 msgstr "Everything, including team and roles, the agent, billing and company settings"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:21
+msgid "Example: table {tables}. Orange: the new part of each step"
+msgstr "Example: table {tables}. Orange: the new part of each step"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-bom-papers.ts:14
 msgid "Excel"
 msgstr "Excel"
@@ -18446,12 +18849,17 @@ msgid "Extras"
 msgstr "Extras"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:34
+msgid "F: front legs."
+msgstr "F: front legs."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-drawings.ts:8
 msgid "Fabrication"
 msgstr "Fabrication"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:51
+#: src/copy/drawing-words.ts:53
 msgid "Fabrication drawing"
 msgstr "Fabrication drawing"
 
@@ -18603,6 +19011,8 @@ msgid "Faults in Wiring: not counted"
 msgstr "Faults in Wiring: not counted"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:127
+#: src/copy/drawing-steps-words.ts:80
 #: src/copy/profile-preferences.ts:34
 #: src/copy/studio-length.ts:14
 msgid "Feet"
@@ -18968,6 +19378,11 @@ msgid "Fix the trays and their edge flashings, as their maker says."
 msgstr "Fix the trays and their edge flashings, as their maker says."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:71
+msgid "Fix what holds a rail to the roof as its maker says."
+msgstr "Fix what holds a rail to the roof as its maker says."
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:88
 msgid "Fixed string voltage"
 msgstr "Fixed string voltage"
@@ -19078,7 +19493,7 @@ msgid "For an account you already have with another company."
 msgstr "For an account you already have with another company."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:58
+#: src/copy/drawing-words.ts:61
 msgid "For approval"
 msgstr "For approval"
 
@@ -19116,6 +19531,11 @@ msgstr "for one unit"
 #: src/copy/catalog-spec-words.ts:70
 msgid "For outdoors"
 msgstr "For outdoors"
+
+#. js-lingui-explicit-id
+#: src/copy/studio-drawings.ts:30
+msgid "For the crew"
+msgstr "For the crew"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:19
@@ -19189,6 +19609,11 @@ msgid "Found. Check the pin on the map."
 msgstr "Found. Check the pin on the map."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:50
+msgid "Foundation layout"
+msgstr "Foundation layout"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:53
 msgid "Frame"
 msgstr "Frame"
@@ -19255,6 +19680,7 @@ msgid "Free space, inverter"
 msgstr "Free space, inverter"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:43
 #: src/copy/filter-panel.ts:20
 #: src/copy/plan-selection.ts:108
 #: src/copy/range-field.ts:9
@@ -19374,6 +19800,11 @@ msgid "From the accepted proposal. You do not type it."
 msgstr "From the accepted proposal. You do not type it."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:32
+msgid "From the back of the web"
+msgstr "From the back of the web"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-design-said.ts:52
 msgid "From the BOM and your company’s margin."
 msgstr "From the BOM and your company’s margin."
@@ -19471,6 +19902,11 @@ msgid "From the roof door, {length}"
 msgstr "From the roof door, {length}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:33
+msgid "From the side, the sleeve is inside"
+msgstr "From the side, the sleeve is inside"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-views-words.ts:11
 msgid "From the south-east"
 msgstr "From the south-east"
@@ -19553,7 +19989,13 @@ msgid "From, to"
 msgstr "From, to"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:97
+msgid "front"
+msgstr "front"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-equipment-words.ts:35
+#: src/copy/drawing-legs-words.ts:48
 msgid "Front"
 msgstr "Front"
 
@@ -19576,6 +20018,11 @@ msgstr "Front legs, back legs"
 #: src/copy/drawing-ga-words.ts:14
 msgid "Front view"
 msgstr "Front view"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:44
+msgid "Front: {pieces}"
+msgstr "Front: {pieces}"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:56
@@ -19764,7 +20211,7 @@ msgstr "Generation by month, highest in {month}"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-client-words.ts:20
-#: src/copy/drawing-words.ts:87
+#: src/copy/drawing-words.ts:90
 #: src/copy/studio-bom.ts:85
 #: src/copy/studio-wiring-checks.ts:83
 #: src/copy/studio-wiring-marks.ts:22
@@ -20005,7 +20452,7 @@ msgid "Go to the project board"
 msgstr "Go to the project board"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:60
+#: src/copy/studio-drawings.ts:62
 msgid "Go to the sign"
 msgstr "Go to the sign"
 
@@ -20240,6 +20687,11 @@ msgid "Grout under plates"
 msgstr "Grout under plates"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:102
+msgid "Grout under the plate"
+msgstr "Grout under the plate"
+
+#. js-lingui-explicit-id
 #: src/copy/lead-import.ts:68
 msgid "Guessed from the header — check them"
 msgstr "Guessed from the header — check them"
@@ -20273,6 +20725,11 @@ msgstr "Halted"
 #: src/copy/billing-home.ts:77
 msgid "Halted since"
 msgstr "Halted since"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:126
+msgid "Hammer drill, and a pump to clean each hole"
+msgstr "Hammer drill, and a pump to clean each hole"
 
 #. js-lingui-explicit-id
 #: src/copy/role-matrix.ts:52
@@ -20470,22 +20927,22 @@ msgid "Heat makes their life shorter"
 msgstr "Heat makes their life shorter"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:70
+#: src/copy/drawing-loads-words.ts:69
 msgid "Heaviest foot"
 msgstr "Heaviest foot"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:22
+#: src/copy/drawing-loads-words.ts:21
 msgid "Heaviest foot of each table, in kg"
 msgstr "Heaviest foot of each table, in kg"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:20
+#: src/copy/drawing-loads-words.ts:19
 msgid "Heaviest leg of each table, in kg"
 msgstr "Heaviest leg of each table, in kg"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:21
+#: src/copy/drawing-loads-words.ts:20
 msgid "Heaviest post of each table, in kg"
 msgstr "Heaviest post of each table, in kg"
 
@@ -20563,12 +21020,12 @@ msgid "Height of the map"
 msgstr "Height of the map"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:102
+#: src/copy/drawing-loads-words.ts:101
 msgid "Height of the roof"
 msgstr "Height of the roof"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:85
+#: src/copy/drawing-words.ts:88
 msgid "Height over the ground"
 msgstr "Height over the ground"
 
@@ -20789,6 +21246,7 @@ msgstr "Hide these {count}"
 #: src/copy/catalog-add-item.ts:54
 #: src/copy/drawing-earth-words.ts:139
 #: src/copy/drawing-layout-words.ts:38
+#: src/copy/drawing-legs-words.ts:52
 msgid "High"
 msgstr "High"
 
@@ -21165,6 +21623,11 @@ msgstr "How this is worked out"
 #: src/copy/proposal-builder-flow.ts:17
 msgid "How to build it"
 msgstr "How to build it"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:20
+msgid "How to build one table"
+msgstr "How to build one table"
 
 #. js-lingui-explicit-id
 #: src/copy/project-detail.ts:78
@@ -21703,6 +22166,16 @@ msgid "Industrial drawing sheets"
 msgstr "Industrial drawing sheets"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:43
+msgid "Inner sleeve"
+msgstr "Inner sleeve"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:89
+msgid "Inner sleeve {size}, {mm} long"
+msgstr "Inner sleeve {size}, {mm} long"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:52
 msgid "Inner sleeves, tube to tube"
 msgstr "Inner sleeves, tube to tube"
@@ -21938,7 +22411,7 @@ msgstr "inverter"
 #: src/copy/drawing-line-list-words.ts:54
 #: src/copy/drawing-line-words.ts:42
 #: src/copy/drawing-switch-words.ts:40
-#: src/copy/drawing-words.ts:71
+#: src/copy/drawing-words.ts:74
 #: src/copy/proposal-after-versions.ts:70
 #: src/copy/proposal-builder-sheets.ts:15
 #: src/copy/proposal-parts.ts:16
@@ -21973,7 +22446,7 @@ msgid "inverter {nth}"
 msgstr "inverter {nth}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:72
+#: src/copy/drawing-words.ts:75
 #: src/copy/studio-wiring-boxes.ts:9
 #: src/copy/studio-wiring-place.ts:12
 msgid "Inverter {nth}"
@@ -22879,6 +23352,11 @@ msgid "Its width, m"
 msgstr "Its width, m"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:119
+msgid "J-bolt nut"
+msgstr "J-bolt nut"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:63
 msgid "J-bolts"
 msgstr "J-bolts"
@@ -22902,6 +23380,16 @@ msgstr "Job"
 #: src/copy/invite-landing.ts:45
 msgid "Join {company}"
 msgstr "Join {company}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:35
+msgid "Join the frame of each panel to the next one."
+msgstr "Join the frame of each panel to the next one."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:33
+msgid "Join the pieces of a long bar first: drawing S-03."
+msgstr "Join the pieces of a long bar first: drawing S-03."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-views.ts:161
@@ -22959,6 +23447,7 @@ msgid "Joins walkway {n} at T"
 msgstr "Joins walkway {n} at T"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:119
 #: src/copy/studio-steel-row-acts.ts:64
 msgid "Joint"
 msgstr "Joint"
@@ -23182,7 +23671,7 @@ msgid "Keep the rows I changed"
 msgstr "Keep the rows I changed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:95
+#: src/copy/drawing-words.ts:98
 msgid "Keep the stairs free."
 msgstr "Keep the stairs free."
 
@@ -23284,12 +23773,12 @@ msgid "kg a m²"
 msgstr "kg a m²"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:134
+#: src/copy/drawing-loads-words.ts:133
 msgid "kg/m² of a roof: over the whole roof."
 msgstr "kg/m² of a roof: over the whole roof."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:133
+#: src/copy/drawing-loads-words.ts:132
 msgid "kg/m² of a table: all its kilos, over the ground its panels cover."
 msgstr "kg/m² of a table: all its kilos, over the ground its panels cover."
 
@@ -23303,7 +23792,7 @@ msgstr "Kilos a square metre"
 #: src/copy/catalog-import-fields.ts:14
 #: src/copy/catalog-import.ts:93
 #: src/copy/drawing-electric-words.ts:26
-#: src/copy/drawing-loads-words.ts:107
+#: src/copy/drawing-loads-words.ts:106
 #: src/copy/studio-steel-walks-one.ts:101
 msgid "Kind"
 msgstr "Kind"
@@ -23754,7 +24243,7 @@ msgid "Least between two pits"
 msgstr "Least between two pits"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:32
+#: src/copy/drawing-loads-words.ts:31
 msgid "Least foot"
 msgstr "Least foot"
 
@@ -23764,7 +24253,7 @@ msgid "Least gap beside a table"
 msgstr "Least gap beside a table"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:30
+#: src/copy/drawing-loads-words.ts:29
 msgid "Least leg"
 msgstr "Least leg"
 
@@ -23774,7 +24263,7 @@ msgid "Least long side of a panel, mm"
 msgstr "Least long side of a panel, mm"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:31
+#: src/copy/drawing-loads-words.ts:30
 msgid "Least post"
 msgstr "Least post"
 
@@ -23896,6 +24385,11 @@ msgid "leg {leg} of row {row}"
 msgstr "leg {leg} of row {row}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:109
+msgid "leg and rafter"
+msgstr "leg and rafter"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:96
 msgid "Leg plan"
 msgstr "Leg plan"
@@ -23906,7 +24400,7 @@ msgid "Leg plan of row {row}"
 msgstr "Leg plan of row {row}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:61
+#: src/copy/drawing-words.ts:64
 msgid "Legend"
 msgstr "Legend"
 
@@ -23917,6 +24411,8 @@ msgstr "legs"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-ga-words.ts:37
+#: src/copy/drawing-legs-words.ts:20
+#: src/copy/drawing-steps-words.ts:76
 #: src/copy/studio-steel-legs.ts:42
 #: src/copy/studio-steel-views.ts:38
 msgid "Legs"
@@ -23941,6 +24437,11 @@ msgstr "Legs apart"
 #: src/copy/studio-steel-sizes.ts:79
 msgid "Legs apart, at most"
 msgstr "Legs apart, at most"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:16
+msgid "Legs of each table, in metres"
+msgstr "Legs of each table, in metres"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks.ts:126
@@ -24052,6 +24553,11 @@ msgstr "level"
 #: src/copy/studio-steel-rows.ts:129
 msgid "Level"
 msgstr "Level"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:100
+msgid "Level each block first. Then stand the leg on it."
+msgstr "Level each block first. Then stand the leg on it."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer.ts:46
@@ -24435,6 +24941,11 @@ msgstr "Links {email}"
 #: src/copy/studio-steel-legs.ts:51
 msgid "Lip, mm"
 msgstr "Lip, mm"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:60
+msgid "List"
+msgstr "List"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:18
@@ -24824,7 +25335,7 @@ msgid "Loading…"
 msgstr "Loading…"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:52
+#: src/copy/drawing-words.ts:54
 msgid "Loads"
 msgstr "Loads"
 
@@ -25104,6 +25615,11 @@ msgid "Low edge"
 msgstr "Low edge"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:69
+msgid "Low edge {low}, high edge {high}"
+msgstr "Low edge {low}, high edge {high}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-checked.ts:41
 msgid "low edge {m}"
 msgstr "low edge {m}"
@@ -25175,6 +25691,11 @@ msgid "M {mag}"
 msgstr "M {mag}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:35
+msgid "M: middle legs."
+msgstr "M: middle legs."
+
+#. js-lingui-explicit-id
 #: src/copy/project-detail.ts:55
 msgid "Made at handover"
 msgstr "Made at handover"
@@ -25223,7 +25744,7 @@ msgstr "Made with {mark}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:34
-#: src/copy/drawing-words.ts:57
+#: src/copy/drawing-words.ts:60
 msgid "Made with Raylinea"
 msgstr "Made with Raylinea"
 
@@ -25427,9 +25948,20 @@ msgid "Make version {version}"
 msgstr "Make version {version}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:121
+#: src/copy/drawing-steps-words.ts:106
+msgid "Maker"
+msgstr "Maker"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:30
 msgid "Maker and system"
 msgstr "Maker and system"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:65
+msgid "Maker: turn the bolt as its maker says."
+msgstr "Maker: turn the bolt as its maker says."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-detail-parts.ts:70
@@ -25571,6 +26103,7 @@ msgstr "Margin to the edges, mm"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-shop-words.ts:24
+#: src/copy/drawing-steps-words.ts:91
 #: src/copy/studio-stairs.ts:17
 msgid "Mark"
 msgstr "Mark"
@@ -25610,6 +26143,11 @@ msgstr "Mark both ends: {marks}."
 #: src/copy/my-day.ts:33
 msgid "Mark done: {name}"
 msgstr "Mark done: {name}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:27
+msgid "Mark each place from drawing S-02."
+msgstr "Mark each place from drawing S-02."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-card.ts:142
@@ -25759,7 +26297,7 @@ msgstr "Material ordered"
 
 #. js-lingui-explicit-id
 #: src/copy/checklist.ts:16
-#: src/copy/drawing-loads-words.ts:116
+#: src/copy/drawing-loads-words.ts:115
 msgid "Materials"
 msgstr "Materials"
 
@@ -25858,6 +26396,11 @@ msgstr "Measure"
 #: src/copy/drawing-earth-words.ts:64
 msgid "Measure each pit after the build. Write the ohm on the plate."
 msgstr "Measure each pit after the build. Write the ohm on the plate."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:98
+msgid "Measure from the inside of the wall."
+msgstr "Measure from the inside of the wall."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-section-words.ts:69
@@ -26025,7 +26568,7 @@ msgid "Meter fitted"
 msgstr "Meter fitted"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:86
+#: src/copy/drawing-words.ts:89
 msgid "Meter, solar joins here"
 msgstr "Meter, solar joins here"
 
@@ -26055,14 +26598,40 @@ msgid "Micro-inverters"
 msgstr "Micro-inverters"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:49
+#: src/copy/drawing-steps-words.ts:82
+msgid "Mid"
+msgstr "Mid"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:24
+msgid "Mid clamp"
+msgstr "Mid clamp"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:98
+msgid "middle"
+msgstr "middle"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sizes.ts:56
 msgid "Middle leg"
 msgstr "Middle leg"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:67
+msgid "Middle of a leg"
+msgstr "Middle of a leg"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-stairs.ts:20
 msgid "Middle of the side"
 msgstr "Middle of the side"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:45
+msgid "Middle: {pieces}"
+msgstr "Middle: {pieces}"
 
 #. js-lingui-explicit-id
 #: src/copy/billing-home.ts:126
@@ -26117,7 +26686,9 @@ msgid "Missing: {specs}"
 msgstr "Missing: {specs}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:124
 #: src/copy/drawing-shop-words.ts:25
+#: src/copy/drawing-steps-words.ts:93
 msgid "mm"
 msgstr "mm"
 
@@ -26376,7 +26947,7 @@ msgid "Most energy"
 msgstr "Most energy"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:37
+#: src/copy/drawing-loads-words.ts:36
 msgid "Most foot"
 msgstr "Most foot"
 
@@ -26386,7 +26957,7 @@ msgid "Most in a string"
 msgstr "Most in a string"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:35
+#: src/copy/drawing-loads-words.ts:34
 msgid "Most leg"
 msgstr "Most leg"
 
@@ -26396,7 +26967,7 @@ msgid "Most long side of a panel, mm"
 msgstr "Most long side of a panel, mm"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:36
+#: src/copy/drawing-loads-words.ts:35
 msgid "Most post"
 msgstr "Most post"
 
@@ -27009,7 +27580,7 @@ msgid "My Visits Today"
 msgstr "My Visits Today"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:60
+#: src/copy/drawing-words.ts:63
 #: src/copy/house-sun.ts:24
 #: src/copy/studio-panels-row.ts:97
 #: src/copy/studio-sun.ts:40
@@ -27081,7 +27652,7 @@ msgid "Name, address and {taxLabel}"
 msgstr "Name, address and {taxLabel}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:97
+#: src/copy/drawing-loads-words.ts:96
 msgid "Name, licence no., sign, date"
 msgstr "Name, licence no., sign, date"
 
@@ -27784,6 +28355,11 @@ msgid "Next: you draw the roof."
 msgstr "Next: you draw the roof."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:120
+msgid "Nm"
+msgstr "Nm"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:37
 #: src/copy/catalog-settings.ts:149
 msgid "NMC"
@@ -28283,7 +28859,7 @@ msgid "No LA in the design"
 msgstr "No LA in the design"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:36
+#: src/copy/studio-drawings.ts:38
 msgid "No LA in this design, so no LA drawing."
 msgstr "No LA in this design, so no LA drawing."
 
@@ -28961,7 +29537,7 @@ msgid "No station within {km} has measured the air."
 msgstr "No station within {km} has measured the air."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:60
+#: src/copy/drawing-loads-words.ts:59
 #: src/copy/studio-steel-rows.ts:116
 msgid "No steel"
 msgstr "No steel"
@@ -29134,7 +29710,7 @@ msgid "No weights yet: this frame does not hold without them"
 msgstr "No weights yet: this frame does not hold without them"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:128
+#: src/copy/drawing-loads-words.ts:127
 msgid "No wind, no rain and no people are in these numbers."
 msgstr "No wind, no rain and no people are in these numbers."
 
@@ -29145,6 +29721,7 @@ msgstr "No wiring yet"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-ga-words.ts:24
+#: src/copy/drawing-legs-words.ts:42
 #: src/copy/drawing-line-list-words.ts:11
 #: src/copy/drawing-line-list-words.ts:22
 msgid "No."
@@ -29159,6 +29736,11 @@ msgstr "Nobody else in your team can change this design"
 #: src/copy/studio-approval.ts:145
 msgid "Nobody else in your team can sign. Add a design engineer in Team."
 msgstr "Nobody else in your team can sign. Add a design engineer in Team."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:29
+msgid "Nobody has set the weights yet. The paper of the frame’s maker has them."
+msgstr "Nobody has set the weights yet. The paper of the frame’s maker has them."
 
 #. js-lingui-explicit-id
 #: src/copy/roles-reference.ts:35
@@ -29296,6 +29878,12 @@ msgstr "North, m"
 #: src/copy/studio-bom-items.ts:14
 msgid "nos"
 msgstr "nos"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:125
+#: src/copy/drawing-steps-words.ts:94
+msgid "Nos"
+msgstr "Nos"
 
 #. js-lingui-explicit-id
 #: src/copy/disclosure.ts:29
@@ -29551,7 +30139,7 @@ msgid "Not drawn yet"
 msgstr "Not drawn yet"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:97
+#: src/copy/drawing-words.ts:100
 msgid "Not drawn, too far from the house: {things}."
 msgstr "Not drawn, too far from the house: {things}."
 
@@ -29701,7 +30289,7 @@ msgstr "not known"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-add-item.ts:41
-#: src/copy/drawing-words.ts:63
+#: src/copy/drawing-words.ts:66
 #: src/copy/studio-steel-engineer.ts:33
 #: src/copy/studio-steel-sheets.ts:35
 #: src/copy/studio-steel-sheets.ts:41
@@ -29741,7 +30329,7 @@ msgid "Not known yet: set it before your yes."
 msgstr "Not known yet: set it before your yes."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:110
+#: src/copy/drawing-loads-words.ts:109
 msgid "Not known: ask"
 msgstr "Not known: ask"
 
@@ -30087,6 +30675,11 @@ msgid "Not to scale. {many, plural, one {# more: see the list} other {# more: se
 msgstr "Not to scale. {many, plural, one {# more: see the list} other {# more: see the list}}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:61
+msgid "Not to scale. All lengths are in millimetres."
+msgstr "Not to scale. All lengths are in millimetres."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-shop-words.ts:71
 msgid "Not to scale. Each number is in millimetres, from the left end to the middle of the hole."
 msgstr "Not to scale. Each number is in millimetres, from the left end to the middle of the hole."
@@ -30178,7 +30771,7 @@ msgstr "Note on the payment: {note}"
 
 #. js-lingui-explicit-id
 #: src/copy/bom-paper.ts:52
-#: src/copy/drawing-words.ts:62
+#: src/copy/drawing-words.ts:65
 #: src/copy/studio-steel-engineer.ts:25
 msgid "Notes"
 msgstr "Notes"
@@ -30857,6 +31450,11 @@ msgid "on a phone"
 msgstr "on a phone"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:99
+msgid "On a sloped roof, lay the tape on the roof."
+msgstr "On a sloped roof, lay the tape on the roof."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:50
 msgid "on a tablet"
 msgstr "on a tablet"
@@ -30924,6 +31522,17 @@ msgid "On its way"
 msgstr "On its way"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:128
+#: src/copy/drawing-legs-words.ts:24
+msgid "On one leg"
+msgstr "On one leg"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:25
+msgid "On one rail holder"
+msgstr "On one rail holder"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:99
 msgid "on row {number}’s posts"
 msgstr "on row {number}’s posts"
@@ -30974,12 +31583,12 @@ msgid "On the ground: 50 cm above the highest water"
 msgstr "On the ground: 50 cm above the highest water"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:102
+#: src/copy/drawing-words.ts:105
 msgid "On the plan with no room for the name: {things} and {count, number} more."
 msgstr "On the plan with no room for the name: {things} and {count, number} more."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:101
+#: src/copy/drawing-words.ts:104
 msgid "On the plan with no room for the name: {things}."
 msgstr "On the plan with no room for the name: {things}."
 
@@ -31118,7 +31727,7 @@ msgid "One family, two records. Nothing changes until you merge."
 msgstr "One family, two records. Nothing changes until you merge."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:92
+#: src/copy/drawing-loads-words.ts:91
 msgid "One foot holds, kN"
 msgstr "One foot holds, kN"
 
@@ -31234,7 +31843,7 @@ msgstr "One of these records was merged a moment ago. Nothing changed."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-layout-words.ts:13
-#: src/copy/drawing-loads-words.ts:123
+#: src/copy/drawing-loads-words.ts:122
 #: src/copy/studio-panels-many.ts:31
 msgid "One panel"
 msgstr "One panel"
@@ -31438,6 +32047,11 @@ msgstr "Only new proposals reprice · sent ones keep theirs"
 #: src/copy/studio-panels-safety.ts:13
 msgid "Only new rows keep this width."
 msgstr "Only new rows keep this width."
+
+#. js-lingui-explicit-id
+#: src/copy/only-numbers.ts:2
+msgid "Only numbers."
+msgstr "Only numbers."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-client-words.ts:51
@@ -32051,7 +32665,7 @@ msgid "Over {plan}’s limits"
 msgstr "Over {plan}’s limits"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:59
+#: src/copy/drawing-loads-words.ts:58
 msgid "Over {sum}"
 msgstr "Over {sum}"
 
@@ -32295,6 +32909,17 @@ msgid "Paint"
 msgstr "Paint"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:66
+#: src/copy/drawing-steps-words.ts:37
+msgid "Paint each end cut on the site with zinc paint."
+msgstr "Paint each end cut on the site with zinc paint."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:129
+msgid "Paint marker"
+msgstr "Paint marker"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-sheets.ts:137
 msgid "Paint or a waterproof coat"
 msgstr "Paint or a waterproof coat"
@@ -32305,14 +32930,25 @@ msgid "Palm"
 msgstr "Palm"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:115
+msgid "panel"
+msgstr "panel"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:132
 #: src/copy/drawing-basis-words.ts:155
 #: src/copy/drawing-cover-words.ts:70
+#: src/copy/drawing-joints-words.ts:34
 #: src/copy/drawing-line-list-words.ts:38
 #: src/copy/drawing-line-list-words.ts:53
 #: src/copy/drawing-section-words.ts:45
 msgid "Panel"
 msgstr "Panel"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:26
+msgid "Panel bolt, through its own hole"
+msgstr "Panel bolt, through its own hole"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-bom.ts:94
@@ -32386,7 +33022,7 @@ msgstr "panels"
 #: src/copy/drawing-ga-words.ts:36
 #: src/copy/drawing-layout-words.ts:11
 #: src/copy/drawing-line-list-words.ts:17
-#: src/copy/drawing-loads-words.ts:53
+#: src/copy/drawing-loads-words.ts:52
 #: src/copy/proposal-after-versions.ts:69
 #: src/copy/proposal-builder-sheets.ts:105
 #: src/copy/proposal-design-said.ts:21
@@ -32428,7 +33064,7 @@ msgid "Panels and steel on the roof they cover, no wind counted"
 msgstr "Panels and steel on the roof they cover, no wind counted"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:42
+#: src/copy/drawing-loads-words.ts:41
 msgid "Panels and steel."
 msgstr "Panels and steel."
 
@@ -32468,6 +33104,11 @@ msgid "Panels keep {gap} from where two sides meet."
 msgstr "Panels keep {gap} from where two sides meet."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:148
+msgid "Panels make power as soon as the sun is up. Only an electrician joins their cables."
+msgstr "Panels make power as soon as the sun is up. Only an electrician joins their cables."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-fault-strings.ts:38
 msgid "Panels of string {string} face two ways"
 msgstr "Panels of string {string} face two ways"
@@ -32498,7 +33139,7 @@ msgid "Panels, power"
 msgstr "Panels, power"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:43
+#: src/copy/drawing-loads-words.ts:42
 msgid "Panels, steel and raised walkways."
 msgstr "Panels, steel and raised walkways."
 
@@ -32591,7 +33232,9 @@ msgstr "Parapet wall"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-ga-words.ts:25
+#: src/copy/drawing-joints-words.ts:123
 #: src/copy/drawing-line-list-words.ts:12
+#: src/copy/drawing-steps-words.ts:92
 #: src/copy/studio-steel-kits.ts:44
 #: src/copy/studio-steel-sizes.ts:73
 msgid "Part"
@@ -33761,6 +34404,11 @@ msgid "Place the pin — tap the map, or press Enter to place it at the centre"
 msgstr "Place the pin — tap the map, or press Enter to place it at the centre"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:71
+msgid "Place to measure from"
+msgstr "Place to measure from"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof.ts:82
 msgid "Placed beside Roof {number}. Drag it onto the house."
 msgstr "Placed beside Roof {number}. Drag it onto the house."
@@ -33843,9 +34491,29 @@ msgid "Plant"
 msgstr "Plant"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:110
+msgid "plate and leg"
+msgstr "plate and leg"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:111
+msgid "plate and rafter"
+msgstr "plate and rafter"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:29
+msgid "Plate, from the top"
+msgstr "Plate, from the top"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:122
+msgid "Plates to make"
+msgstr "Plates to make"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-shop-words.ts:82
-msgid "Plates and cleats are not on this drawing."
-msgstr "Plates and cleats are not on this drawing."
+msgid "Plates, cleats and their holes: drawing S-03."
+msgstr "Plates, cleats and their holes: drawing S-03."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-settings.ts:113
@@ -33910,7 +34578,7 @@ msgid "Pmax temp. coefficient"
 msgstr "Pmax temp. coefficient"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:39
+#: src/copy/studio-drawings.ts:41
 msgid "PNG"
 msgstr "PNG"
 
@@ -34051,7 +34719,7 @@ msgid "power not known"
 msgstr "power not known"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:65
+#: src/copy/drawing-words.ts:68
 msgid "Power not known"
 msgstr "Power not known"
 
@@ -34715,6 +35383,16 @@ msgid "Pune"
 msgstr "Pune"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:78
+msgid "Purl."
+msgstr "Purl."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:112
+msgid "purlin"
+msgstr "purlin"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:32
 msgid "Purlin kind not known: the fixing is the installer’s"
 msgstr "Purlin kind not known: the fixing is the installer’s"
@@ -34772,9 +35450,19 @@ msgid "Put a beam over it"
 msgstr "Put a beam over it"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:39
+msgid "Put a paint mark on each bolt that is tight."
+msgstr "Put a paint mark on each bolt that is tight."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-setting-words.ts:53
 msgid "Put a post at most {size} off its point."
 msgstr "Put a post at most {size} off its point."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:104
+msgid "Put a sleeve on the bolt inside the tube"
+msgstr "Put a sleeve on the bolt inside the tube"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-notes.ts:88
@@ -34917,6 +35605,11 @@ msgid "Quick mode used your company’s timeline, payment terms, and terms and c
 msgstr "Quick mode used your company’s timeline, payment terms, and terms and conditions."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:77
+msgid "Raft."
+msgstr "Raft."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-engineer-frames.ts:34
 msgid "rafters"
 msgstr "rafters"
@@ -34938,9 +35631,35 @@ msgid "Rafters apart"
 msgstr "Rafters apart"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:70
 #: src/copy/studio-steel-walks-one.ts:120
 msgid "Rail"
 msgstr "Rail"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:68
+msgid "Rail holder"
+msgstr "Rail holder"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:21
+msgid "Rail holders"
+msgstr "Rail holders"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:17
+msgid "Rail holders of each table, in metres"
+msgstr "Rail holders of each table, in metres"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:118
+msgid "rail joint"
+msgstr "rail joint"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:117
+msgid "rail on rail"
+msgstr "rail on rail"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rails.ts:26
@@ -34980,6 +35699,7 @@ msgid "Railing"
 msgstr "Railing"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:79
 #: src/copy/studio-steel-views.ts:43
 msgid "Rails"
 msgstr "Rails"
@@ -35018,6 +35738,11 @@ msgstr "Rails on the purlins"
 #: src/copy/studio-steel-sheets.ts:112
 msgid "Rails on the skin alone only with the panel maker’s paper."
 msgstr "Rails on the skin alone only with the panel maker’s paper."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:126
+msgid "Rails to the roof"
+msgstr "Rails to the roof"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-kits.ts:109
@@ -36176,7 +36901,7 @@ msgid "Restoring the coat round the blocks"
 msgstr "Restoring the coat round the blocks"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:96
+#: src/copy/drawing-loads-words.ts:95
 #: src/copy/studio-step-names.ts:11
 msgid "Result"
 msgstr "Result"
@@ -36371,7 +37096,8 @@ msgstr "Roles reference"
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:64
-#: src/copy/drawing-loads-words.ts:67
+#: src/copy/drawing-joints-words.ts:36
+#: src/copy/drawing-loads-words.ts:66
 #: src/copy/site-details.ts:13
 #: src/copy/studio-objects.ts:158
 #: src/copy/studio-step-names.ts:6
@@ -37468,7 +38194,7 @@ msgid "Section {letter}–{letter}"
 msgstr "Section {letter}–{letter}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:119
+#: src/copy/drawing-loads-words.ts:118
 #: src/copy/drawing-words.ts:38
 #: src/copy/proposal-template.ts:31
 msgid "Sections"
@@ -39019,12 +39745,17 @@ msgid "Skylight or polycarbonate"
 msgstr "Skylight or polycarbonate"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:35
+msgid "Slab"
+msgstr "Slab"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-taps.ts:48
 msgid "Slab joint"
 msgstr "Slab joint"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:108
+#: src/copy/drawing-loads-words.ts:107
 #: src/copy/studio-steel-sheets.ts:89
 msgid "Slab thickness"
 msgstr "Slab thickness"
@@ -39265,7 +39996,7 @@ msgid "Solar on this roof"
 msgstr "Solar on this roof"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:83
+#: src/copy/drawing-words.ts:86
 #: src/copy/proposal-builder-sheets.ts:14
 #: src/copy/proposal-parts.ts:15
 #: src/copy/studio-bom.ts:46
@@ -39322,7 +40053,7 @@ msgid "Some of what you typed is not saved yet. It is lost if you leave."
 msgstr "Some of what you typed is not saved yet. It is lost if you leave."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:61
+#: src/copy/studio-drawings.ts:63
 msgid "Some papers have no sign that counts"
 msgstr "Some papers have no sign that counts"
 
@@ -39585,6 +40316,26 @@ msgid "Specification"
 msgstr "Specification"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:127
+msgid "Spirit level, tape, chalk line"
+msgstr "Spirit level, tape, chalk line"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:116
+msgid "splice piece"
+msgstr "splice piece"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:42
+msgid "Splice piece"
+msgstr "Splice piece"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:88
+msgid "Splice piece {size}, {mm} long"
+msgstr "Splice piece {size}, {mm} long"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:51
 msgid "Splice plates"
 msgstr "Splice plates"
@@ -39620,6 +40371,7 @@ msgid "Spouse"
 msgstr "Spouse"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:45
 #: src/copy/studio-steel-legs.ts:33
 msgid "Square"
 msgstr "Square"
@@ -39658,6 +40410,16 @@ msgstr "Square to Face {number}"
 #: src/copy/studio-steel.ts:51
 msgid "Square tube"
 msgstr "Square tube"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:96
+msgid "Square washer {side} × {thick} on each slot"
+msgstr "Square washer {side} × {thick} on each slot"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:95
+msgid "Square washer {side} × {thick} under each nut"
+msgstr "Square washer {side} × {thick} under each nut"
 
 #. js-lingui-explicit-id
 #: src/copy/dedupe-sheet.ts:20
@@ -39778,6 +40540,11 @@ msgstr "Start a design for this roof. The address and the connection come from t
 #: src/copy/shell.ts:126
 msgid "Start a survey from your home"
 msgstr "Start a survey from your home"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:56
+msgid "Start at the red letter. Measure along the edge, then square from it."
+msgstr "Start at the red letter. Measure along the edge, then square from it."
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:76
@@ -39909,8 +40676,8 @@ msgstr "steel"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:54
-#: src/copy/drawing-loads-words.ts:54
-#: src/copy/drawing-loads-words.ts:117
+#: src/copy/drawing-loads-words.ts:53
+#: src/copy/drawing-loads-words.ts:116
 #: src/copy/studio-approval.ts:71
 #: src/copy/studio-bom-card.ts:66
 #: src/copy/studio-bom-money.ts:90
@@ -40211,6 +40978,11 @@ msgstr "Stop reading"
 #: src/copy/operation-progress.ts:11
 msgid "Stop watching"
 msgstr "Stop watching"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:147
+msgid "Stop when the wind is strong."
+msgstr "Stop when the wind is strong."
 
 #. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:10
@@ -40831,9 +41603,16 @@ msgid "System type"
 msgstr "System type"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:37
+msgid "T: legs under the top of a tent."
+msgstr "T: legs under the top of a tent."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-ga-words.ts:35
 #: src/copy/drawing-layout-words.ts:33
-#: src/copy/drawing-loads-words.ts:52
+#: src/copy/drawing-legs-words.ts:41
+#: src/copy/drawing-loads-words.ts:51
+#: src/copy/drawing-steps-words.ts:75
 msgid "Table"
 msgstr "Table"
 
@@ -40868,27 +41647,57 @@ msgid "Table {tables} has no steel yet, so it has no drawing."
 msgstr "Table {tables} has no steel yet, so it has no drawing."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:147
+#: src/copy/drawing-joints-words.ts:111
+msgid "Table {tables}: a joint is not on this drawing. An engineer draws it."
+msgstr "Table {tables}: a joint is not on this drawing. An engineer draws it."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:107
+msgid "Table {tables}: a leg stands past the end of the wall. Hold a line along the wall."
+msgstr "Table {tables}: a leg stands past the end of the wall. Hold a line along the wall."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-loads-words.ts:146
 msgid "Table {tables}: an engineer draws the steel, so it is not in the sums."
 msgstr "Table {tables}: an engineer draws the steel, so it is not in the sums."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:146
+#: src/copy/drawing-steps-words.ts:145
+msgid "Table {tables}: an engineer draws the steel. It is not here."
+msgstr "Table {tables}: an engineer draws the steel. It is not here."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:137
+msgid "Table {tables}: built in other steps. The next sheet has the bars. The app shows the steps: Structure, How it is built."
+msgstr "Table {tables}: built in other steps. The next sheet has the bars. The app shows the steps: Structure, How it is built."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:110
+msgid "Table {tables}: it has no legs of its own. The legs of the table beside it carry it."
+msgstr "Table {tables}: it has no legs of its own. The legs of the table beside it carry it."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-loads-words.ts:145
 msgid "Table {tables}: no steel yet, so not in the sums."
 msgstr "Table {tables}: no steel yet, so not in the sums."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:137
+#: src/copy/drawing-loads-words.ts:136
 msgid "Table {tables}: the datasheet of the panel has no weight. The numbers are without the panels."
 msgstr "Table {tables}: the datasheet of the panel has no weight. The numbers are without the panels."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:140
+#: src/copy/drawing-steps-words.ts:134
+msgid "Table {tables}: the steps are the same, but the bars are different. The next sheet has them."
+msgstr "Table {tables}: the steps are the same, but the bars are different. The next sheet has them."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-loads-words.ts:139
 msgid "Table {tables}: the weights are in the table, not in the number of a foot."
 msgstr "Table {tables}: the weights are in the table, not in the number of a foot."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:143
+#: src/copy/drawing-loads-words.ts:142
 msgid "Table {tables}: the weights on the frame are not known. They are not in the numbers."
 msgstr "Table {tables}: the weights on the frame are not known. They are not in the numbers."
 
@@ -40912,6 +41721,11 @@ msgstr "Tables"
 #: src/copy/drawing-layout-words.ts:48
 msgid "Tables in this line"
 msgstr "Tables in this line"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:59
+msgid "Tables that differ, in metres"
+msgstr "Tables that differ, in metres"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-cover-words.ts:51
@@ -40981,6 +41795,11 @@ msgid "Take it closer near the edges: the wind pulls harder there."
 msgstr "Take it closer near the edges: the wind pulls harder there."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:40
+msgid "Take one photo of the table."
+msgstr "Take one photo of the table."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-cut.ts:25
 msgid "Take out {count, number}"
 msgstr "Take out {count, number}"
@@ -41009,6 +41828,11 @@ msgstr "Take spare tiles: they break under a foot"
 #: src/copy/studio-wiring-battery.ts:39
 msgid "Take the battery away"
 msgstr "Take the battery away"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:36
+msgid "Take the green cable to its pit: drawing E-05."
+msgstr "Take the green cable to its pit: drawing E-05."
 
 #. js-lingui-explicit-id
 #: src/copy/field-override.ts:16
@@ -41861,7 +42685,7 @@ msgid "That is {cm} in each metre."
 msgstr "That is {cm} in each metre."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:84
+#: src/copy/drawing-loads-words.ts:83
 msgid "That is {load} right under it."
 msgstr "That is {load} right under it."
 
@@ -42051,17 +42875,17 @@ msgid "The 3D view cannot start on this device. Try another browser."
 msgstr "The 3D view cannot start on this device. Try another browser."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:63
+#: src/copy/studio-drawings.ts:65
 msgid "The 3D views (G-05) are not in this paper."
 msgstr "The 3D views (G-05) are not in this paper."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:64
+#: src/copy/studio-drawings.ts:66
 msgid "The 3D views (G-05) are not in this paper. A person who can change the design must print the drawings first."
 msgstr "The 3D views (G-05) are not in this paper. A person who can change the design must print the drawings first."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:67
+#: src/copy/studio-drawings.ts:69
 msgid "The 3D views (G-05) are not in this paper. New file uploads are paused for your company."
 msgstr "The 3D views (G-05) are not in this paper. New file uploads are paused for your company."
 
@@ -42131,7 +42955,7 @@ msgid "The app does not say that a value is enough. An engineer checks each one 
 msgstr "The app does not say that a value is enough. An engineer checks each one and signs."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:47
+#: src/copy/drawing-loads-words.ts:46
 msgid "The app gives the weights. It does not say “strong enough”."
 msgstr "The app gives the weights. It does not say “strong enough”."
 
@@ -42184,6 +43008,11 @@ msgstr "The bars go {depth} deep. Say how thick the slab is, to see if it takes 
 #: src/copy/studio-steel-feet.ts:66
 msgid "The bars go {depth} deep. The slab takes up to {most}."
 msgstr "The bars go {depth} deep. The slab takes up to {most}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:102
+msgid "The bars over them are not drawn here. Drawing S-01 has them."
+msgstr "The bars over them are not drawn here. Drawing S-01 has them."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-place.ts:21
@@ -42272,7 +43101,7 @@ msgid "The blocks add {kg}, up to {most} under one foot"
 msgstr "The blocks add {kg}, up to {most} under one foot"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:129
+#: src/copy/drawing-loads-words.ts:128
 msgid "The blocks are not checked against wind lift. A corner can be pulled up harder than its block weighs."
 msgstr "The blocks are not checked against wind lift. A corner can be pulled up harder than its block weighs."
 
@@ -42305,6 +43134,21 @@ msgstr "The bolt goes {depth} deep. Say how thick the slab is, to see if it take
 #: src/copy/studio-steel-feet.ts:56
 msgid "The bolt goes {depth} deep. The slab takes up to {most}."
 msgstr "The bolt goes {depth} deep. The slab takes up to {most}."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:106
+msgid "The bolt is {mm} mm outside the panel frame"
+msgstr "The bolt is {mm} mm outside the panel frame"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:28
+msgid "The BOM has how many weights, and how heavy."
+msgstr "The BOM has how many weights, and how heavy."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:142
+msgid "The BOM has the small parts that no step names."
+msgstr "The BOM has the small parts that no step names."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:191
@@ -42525,17 +43369,17 @@ msgid "The customer answered again. The value is now the one they accepted — c
 msgstr "The customer answered again. The value is now the one they accepted — check it and send."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:57
+#: src/copy/studio-drawings.ts:59
 msgid "The customer gets the drawings after both signs. The steel and the wiring need a sign."
 msgstr "The customer gets the drawings after both signs. The steel and the wiring need a sign."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:51
+#: src/copy/studio-drawings.ts:53
 msgid "The customer gets the drawings after both signs. The steel needs a sign."
 msgstr "The customer gets the drawings after both signs. The steel needs a sign."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:54
+#: src/copy/studio-drawings.ts:56
 msgid "The customer gets the drawings after both signs. The wiring needs a sign."
 msgstr "The customer gets the drawings after both signs. The wiring needs a sign."
 
@@ -42805,7 +43649,7 @@ msgid "The engineer draws the safe zone, and says how many LAs."
 msgstr "The engineer draws the safe zone, and says how many LAs."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:89
+#: src/copy/drawing-loads-words.ts:88
 msgid "The engineer fills this"
 msgstr "The engineer fills this"
 
@@ -42981,7 +43825,7 @@ msgid "The grace window closed"
 msgstr "The grace window closed"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:94
+#: src/copy/drawing-loads-words.ts:93
 msgid "The ground can carry, kN/m²"
 msgstr "The ground can carry, kN/m²"
 
@@ -43001,22 +43845,22 @@ msgid "The heat here is not known"
 msgstr "The heat here is not known"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:78
+#: src/copy/drawing-loads-words.ts:77
 msgid "The heaviest base plate: {kg} on {size}."
 msgstr "The heaviest base plate: {kg} on {size}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:74
+#: src/copy/drawing-loads-words.ts:73
 msgid "The heaviest block, with its load: {kg} on {size}."
 msgstr "The heaviest block, with its load: {kg} on {size}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:79
+#: src/copy/drawing-loads-words.ts:78
 msgid "The heaviest foot: {kg}."
 msgstr "The heaviest foot: {kg}."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:75
+#: src/copy/drawing-loads-words.ts:74
 msgid "The heaviest leg on a joined block, with its share of the block: {kg} on {size}."
 msgstr "The heaviest leg on a joined block, with its share of the block: {kg} on {size}."
 
@@ -43576,17 +44420,17 @@ msgid "the north-west"
 msgstr "the north-west"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:27
+#: src/copy/drawing-loads-words.ts:26
 msgid "The number stands beside its foot."
 msgstr "The number stands beside its foot."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:25
+#: src/copy/drawing-loads-words.ts:24
 msgid "The number stands beside its leg."
 msgstr "The number stands beside its leg."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:26
+#: src/copy/drawing-loads-words.ts:25
 msgid "The number stands beside its post."
 msgstr "The number stands beside its post."
 
@@ -43594,6 +44438,11 @@ msgstr "The number stands beside its post."
 #: src/copy/site-details.ts:62
 msgid "The only one in {state}. Picked for you."
 msgstr "The only one in {state}. Picked for you."
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:101
+msgid "The other lists are on the next sheets."
+msgstr "The other lists are on the next sheets."
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:41
@@ -43888,7 +44737,7 @@ msgid "The picture is a guide. Lengths you set are the true size."
 msgstr "The picture is a guide. Lengths you set are the true size."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:70
+#: src/copy/studio-drawings.ts:72
 msgid "The picture of the 3D is not on the saved sheet."
 msgstr "The picture of the 3D is not on the saved sheet."
 
@@ -43908,13 +44757,18 @@ msgid "The picture, the customer and three key figures"
 msgstr "The picture, the customer and three key figures"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:140
+msgid "The pictures show the right end of the table."
+msgstr "The pictures show the right end of the table."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:64
 msgid "The pin on the map"
 msgstr "The pin on the map"
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-basis-words.ts:32
-#: src/copy/drawing-loads-words.ts:101
+#: src/copy/drawing-loads-words.ts:100
 #: src/copy/studio-steel-engineer.ts:26
 msgid "The place"
 msgstr "The place"
@@ -43950,7 +44804,7 @@ msgid "The plant"
 msgstr "The plant"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:91
+#: src/copy/drawing-words.ts:94
 msgid "The plot line is not in this design. Check it on site."
 msgstr "The plot line is not in this design. Check it on site."
 
@@ -44196,12 +45050,12 @@ msgid "The ribs are wider than the bracket takes"
 msgstr "The ribs are wider than the bracket takes"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:106
+#: src/copy/drawing-loads-words.ts:105
 msgid "The roof"
 msgstr "The roof"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:93
+#: src/copy/drawing-loads-words.ts:92
 msgid "The roof can carry, kN/m²"
 msgstr "The roof can carry, kN/m²"
 
@@ -44526,7 +45380,7 @@ msgid "The signed certificate"
 msgstr "The signed certificate"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:62
+#: src/copy/studio-drawings.ts:64
 msgid "The signs could not be read."
 msgstr "The signs could not be read."
 
@@ -44711,7 +45565,7 @@ msgid "The steel maker: your engineer decides"
 msgstr "The steel maker: your engineer decides"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:34
+#: src/copy/studio-drawings.ts:36
 msgid "The steel of this design has no bar to cut."
 msgstr "The steel of this design has no bar to cut."
 
@@ -44911,7 +45765,12 @@ msgid "The top"
 msgstr "The top"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:68
+#: src/copy/drawing-joints-words.ts:103
+msgid "The top of the block is {mm} mm over the soil"
+msgstr "The top of the block is {mm} mm over the soil"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-words.ts:71
 msgid "The top of the sheet is {degrees} away from north."
 msgstr "The top of the sheet is {degrees} away from north."
 
@@ -44929,6 +45788,11 @@ msgstr "The tranches must add up to exactly 100%. Place the remainder before sav
 #: src/copy/billing-records.ts:82
 msgid "The trial ended"
 msgstr "The trial ended"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:38
+msgid "The two diagonals of the table are the same."
+msgstr "The two diagonals of the table are the same."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-rows.ts:135
@@ -45121,7 +45985,7 @@ msgid "The window has to end after it starts — {from} to {to} is not a window.
 msgstr "The window has to end after it starts — {from} to {to} is not a window."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:105
+#: src/copy/drawing-words.ts:108
 msgid "The wiring is not made. The meter and the boards have no place yet."
 msgstr "The wiring is not made. The meter and the boards have no place yet."
 
@@ -45426,12 +46290,12 @@ msgid "They are too big for this battery: they stay off."
 msgstr "They are too big for this battery: they stay off."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:32
+#: src/copy/studio-drawings.ts:34
 msgid "They come once the app makes the steel of a table."
 msgstr "They come once the app makes the steel of a table."
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:30
+#: src/copy/studio-drawings.ts:32
 msgid "They come once the panels are wired."
 msgstr "They come once the panels are wired."
 
@@ -45786,6 +46650,11 @@ msgstr "This file is too large. Add one under 2 MB."
 #: src/copy/studio-steel-rows.ts:57
 msgid "This foot"
 msgstr "This foot"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:141
+msgid "This frame comes as a kit. Read the paper of its maker too."
+msgstr "This frame comes as a kit. Read the paper of its maker too."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-said.ts:33
@@ -46196,6 +47065,11 @@ msgid "This part is fully paid, so there is nothing to waive."
 msgstr "This part is fully paid, so there is nothing to waive."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:110
+msgid "This part is of the maker of the rail. Fix it as the maker says."
+msgstr "This part is of the maker of the rail. Fix it as the maker says."
+
+#. js-lingui-explicit-id
 #: src/copy/payments-screen.ts:161
 msgid "This part was waived, so it takes no more money."
 msgstr "This part was waived, so it takes no more money."
@@ -46407,7 +47281,7 @@ msgid "This sheet"
 msgstr "This sheet"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:135
+#: src/copy/drawing-loads-words.ts:134
 msgid "This sheet goes to the engineer."
 msgstr "This sheet goes to the engineer."
 
@@ -46744,6 +47618,11 @@ msgid "Tilt"
 msgstr "Tilt"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:70
+msgid "Tilt {degrees}"
+msgstr "Tilt {degrees}"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-panels-row.ts:36
 msgid "Tilt and gaps"
 msgstr "Tilt and gaps"
@@ -47023,7 +47902,7 @@ msgid "Too many strings on the input of string {string}"
 msgstr "Too many strings on the input of string {string}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:41
+#: src/copy/drawing-loads-words.ts:40
 msgid "Too many tables for a number each. The list has the kilos."
 msgstr "Too many tables for a number each. The list has the kilos."
 
@@ -47093,8 +47972,14 @@ msgid "Took back: {items}"
 msgstr "Took back: {items}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:100
+msgid "top"
+msgstr "top"
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-earth-words.ts:140
 #: src/copy/drawing-equipment-words.ts:30
+#: src/copy/drawing-legs-words.ts:51
 #: src/copy/drawing-shop-words.ts:47
 msgid "Top"
 msgstr "Top"
@@ -47115,10 +48000,20 @@ msgid "Top view, table {tables}"
 msgstr "Top view, table {tables}"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:47
+msgid "Top: {pieces}"
+msgstr "Top: {pieces}"
+
+#. js-lingui-explicit-id
 #: src/copy/catalog-choice-words.ts:26
 #: src/copy/proposal-builder-sheets.ts:127
 msgid "TOPCon"
 msgstr "TOPCon"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:125
+msgid "Torque wrench, with sockets for {sizes}"
+msgstr "Torque wrench, with sockets for {sizes}"
 
 #. js-lingui-explicit-id
 #: src/copy/invoice-document.ts:32
@@ -47387,9 +48282,19 @@ msgid "Turn a group off to stop its push. Every notification still arrives in Ra
 msgstr "Turn a group off to stop its push. Every notification still arrives in Raylinea — Notifications keeps the record either way."
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:60
+msgid "turn as its maker says"
+msgstr "turn as its maker says"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-roof-lines.ts:33
 msgid "Turn face {number}"
 msgstr "Turn face {number}"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:94
+msgid "turn it as its maker says"
+msgstr "turn it as its maker says"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:32
@@ -47751,7 +48656,7 @@ msgid "Under its sizes for this height: {parts}"
 msgstr "Under its sizes for this height: {parts}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:83
+#: src/copy/drawing-loads-words.ts:82
 msgid "Under one foot"
 msgstr "Under one foot"
 
@@ -49077,7 +49982,7 @@ msgid "Walkway: {part}"
 msgstr "Walkway: {part}"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:56
+#: src/copy/drawing-loads-words.ts:55
 #: src/copy/studio-steel-engineer-walks.ts:14
 #: src/copy/studio-steel-parts.ts:143
 #: src/copy/studio-steel-walks.ts:15
@@ -49106,7 +50011,7 @@ msgid "Walkways on the cover"
 msgstr "Walkways on the cover"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:150
+#: src/copy/drawing-loads-words.ts:149
 msgid "Walkways that no leg carries weigh {kg} more."
 msgstr "Walkways that no leg carries weigh {kg} more."
 
@@ -49683,7 +50588,7 @@ msgstr "Weekly"
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-spec-words.ts:23
-#: src/copy/drawing-loads-words.ts:69
+#: src/copy/drawing-loads-words.ts:68
 #: src/copy/studio-panels.ts:88
 #: src/copy/studio-steel-parts.ts:125
 msgid "Weight"
@@ -49700,17 +50605,17 @@ msgid "Weight blocks"
 msgstr "Weight blocks"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:17
+#: src/copy/drawing-loads-words.ts:16
 msgid "Weight on each foot, in kg"
 msgstr "Weight on each foot, in kg"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:15
+#: src/copy/drawing-loads-words.ts:14
 msgid "Weight on each leg, in kg"
 msgstr "Weight on each leg, in kg"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:16
+#: src/copy/drawing-loads-words.ts:15
 msgid "Weight on each post, in kg"
 msgstr "Weight on each post, in kg"
 
@@ -49735,7 +50640,7 @@ msgid "Weighted by stage once proposals carry prices. Expected, not promised —
 msgstr "Weighted by stage once proposals carry prices. Expected, not promised — never added to won."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:57
+#: src/copy/drawing-loads-words.ts:56
 #: src/copy/studio-panels-card.ts:110
 msgid "Weights"
 msgstr "Weights"
@@ -49764,6 +50669,16 @@ msgstr "Welcome back"
 #: src/copy/company-signup.ts:70
 msgid "Welcome back — carry on"
 msgstr "Welcome back — carry on"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:57
+msgid "Weld the leg all round, then dip it in zinc"
+msgstr "Weld the leg all round, then dip it in zinc"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-joints-words.ts:58
+msgid "Weld the leg all round, then paint the weld with zinc paint"
+msgstr "Weld the leg all round, then paint the weld with zinc paint"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-walks-one.ts:86
@@ -50429,6 +51344,16 @@ msgid "Where each LA stands, how high, and its way to the pit"
 msgstr "Where each LA stands, how high, and its way to the pit"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:12
+msgid "Where each leg stands"
+msgstr "Where each leg stands"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-legs-words.ts:13
+msgid "Where each rail holder stands"
+msgstr "Where each rail holder stands"
+
+#. js-lingui-explicit-id
 #: src/copy/on-its-way.ts:68
 msgid "Where it came from, so you know what works"
 msgstr "Where it came from, so you know what works"
@@ -50803,12 +51728,12 @@ msgid "Wind lifts hardest at the edges"
 msgstr "Wind lifts hardest at the edges"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:91
+#: src/copy/drawing-loads-words.ts:90
 msgid "Wind lifts one foot with, kN"
 msgstr "Wind lifts one foot with, kN"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:90
+#: src/copy/drawing-loads-words.ts:89
 msgid "Wind pressure, kN/m²"
 msgstr "Wind pressure, kN/m²"
 
@@ -51077,6 +52002,11 @@ msgid "Work the installation checklist"
 msgstr "Work the installation checklist"
 
 #. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:146
+msgid "Work with a helmet and a harness, and never alone."
+msgstr "Work with a helmet and a harness, and never alone."
+
+#. js-lingui-explicit-id
 #: src/copy/house-sun.ts:26
 msgid "Worked out on the 3D model of your house and the houses near it."
 msgstr "Worked out on the 3D model of your house and the houses near it."
@@ -51152,7 +52082,7 @@ msgid "Works with these brands"
 msgstr "Works with these brands"
 
 #. js-lingui-explicit-id
-#: src/copy/studio-drawings.ts:48
+#: src/copy/studio-drawings.ts:50
 msgid "Workshop"
 msgstr "Workshop"
 
@@ -52804,7 +53734,7 @@ msgid "Z or C, angle, channel or wood: each takes its own screw or bolt."
 msgstr "Z or C, angle, channel or wood: each takes its own screw or bolt."
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-words.ts:90
+#: src/copy/drawing-words.ts:93
 #: src/copy/studio-bom.ts:87
 #: src/copy/studio-wiring-marks.ts:24
 msgid "Zero-export device"
@@ -52816,9 +53746,14 @@ msgid "zinc"
 msgstr "zinc"
 
 #. js-lingui-explicit-id
-#: src/copy/drawing-loads-words.ts:120
+#: src/copy/drawing-loads-words.ts:119
 msgid "Zinc"
 msgstr "Zinc"
+
+#. js-lingui-explicit-id
+#: src/copy/drawing-steps-words.ts:128
+msgid "Zinc paint, paint marker"
+msgstr "Zinc paint, paint marker"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:23

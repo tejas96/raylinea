@@ -154,8 +154,8 @@ function knee(
   const given = boltFor(run.ask.frame, run.ask.hand, 'rafter_purlin', placeOf(line.id));
   const toPurlin = line.to === 'purlin';
   const on = toPurlin
-    ? { under: size, held: run.sizes.purlin, slot: true }
-    : { under: barOver(run, line.id), held: size, slot: false };
+    ? { under: size, held: run.sizes.purlin, slot: true, own: 'under' as const }
+    : { under: barOver(run, line.id), held: size, slot: false, own: 'held' as const };
   const cut = run.sideways && !toPurlin ? null : cleatOf(pieces, run, given, on);
   // On a rafter its lying leg starts at the web's back: a narrow rafter has no steel where its bolt would stand.
   const seated = (angle: SteelSize) =>

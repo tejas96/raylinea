@@ -79,7 +79,7 @@ const NOTES = {
     id: 'You see the back of the web, with the top side up. A hole is on the middle line of its side. “+6” on the web is 6 mm over it. “+6” on another side is 6 mm nearer to the web.',
   },
   punch: /*i18n*/ { id: 'Punch the slots, drill the other holes. Do not burn a hole.' },
-  plates: /*i18n*/ { id: 'Plates and cleats are not on this drawing.' },
+  plates: /*i18n*/ { id: 'Plates, cleats and their holes: drawing S-03.' },
   near: /*i18n*/ {
     id: 'The holes of {names} are too near each other or an end. Ask the designer before you drill.',
   },

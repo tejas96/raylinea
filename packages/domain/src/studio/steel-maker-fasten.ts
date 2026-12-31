@@ -118,17 +118,23 @@ export function clampOn(
  * A cleat that holds a bar on another (`under`: a rafter's top, a tube wall to wall), cut from the
  * pack's angle that keeps its bolt on the held bar's middle line (`cleatAngleOf`), and its bolts: half
  * through the bar it stands on, half through the held bar (a purlin's web or a tube's sides) by the slot
- * a plate washer covers where `slot` (a purlin slides to meet the panel). `null`: no angle of the pack
- * does, and an engineer draws the joint.
+ * a plate washer covers where `slot` (a purlin slides to meet the panel). `own`: that bar has its own
+ * bolt in the cleat, as the end of a knee has, so only the bolts through the other are the cleat's.
+ * `null`: no angle of the pack does, and an engineer draws the joint.
  */
 export function cleatOf(
   pieces: SteelPieces,
   run: Pick<FrameRun, 'ask' | 'joints' | 'sections'>,
   given: SteelBolt,
-  on: { readonly under: SteelSize; readonly held: SteelSize; readonly slot: boolean },
+  on: {
+    readonly under: SteelSize;
+    readonly held: SteelSize;
+    readonly slot: boolean;
+    readonly own?: 'under' | 'held';
+  },
 ): { readonly key: SizeKey; readonly bolt: BoltKey; readonly angle: SteelSize } | null {
   const slot = on.slot ? run.ask.frame.slots.cleatMm : null;
-  return pieces.once(['bar_cleat', given, on.under, on.held, slot], () => {
+  return pieces.once(['bar_cleat', given, on.under, on.held, slot, on.own], () => {
     const angle = cleatAngleOf(on.held, { d: given.d, slot }, run.sections, run.joints);
     if (angle === null) return null;
     const cleat = flatPly(angle.t);
@@ -136,9 +142,11 @@ export function cleatOf(
     const holds: BoltPath = { plies: [cleat, plyOf(on.held, on.held.b)] };
     const held = slot === null ? holds : { ...holds, slot };
     // One path a bolt: the first half through the bar it stands on, the rest through the held bar.
-    const seated = Math.ceil(given.n / 2);
-    const paths = Array.from({ length: given.n }, (_, i) => (i < seated ? seat : held));
-    const bolt = pieces.boltKey(boltMadeOf(given, paths, given.n, run.joints));
+    const seated = on.own === 'under' ? 0 : Math.ceil(given.n / 2);
+    const holding = on.own === 'held' ? 0 : Math.max(seated === 0 ? 1 : 0, given.n >> 1);
+    const paths = Array.from({ length: seated + holding }, (_, i) => (i < seated ? seat : held));
+    const own = { ...given, n: paths.length };
+    const bolt = pieces.boltKey(boltMadeOf(own, paths, own.n, run.joints));
     return { key: pieces.sizeKey(angle), bolt, angle };
   });
 }

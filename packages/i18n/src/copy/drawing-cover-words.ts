@@ -1,8 +1,8 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import type { DrawingWords } from '@raylinea/domain';
 import type { Translator } from '../runtime';
 import { assembled } from './assembled';
 import type { DrawingFigures } from './drawing-figures';
+import { eachWord } from './each-word';
 
 type T = Translator['t'];
 
@@ -87,14 +87,6 @@ const ABOUT = {
   signs: /*i18n*/ { id: 'Danger plates' },
 } as const;
 
-const each = <Name extends string>(
-  t: T,
-  words: Readonly<Record<Name, { readonly id: string }>>,
-): Readonly<Record<Name, TranslatedText>> =>
-  Object.fromEntries(
-    Object.entries<{ readonly id: string }>(words).map(([name, word]) => [name, t(word)]),
-  ) as Record<Name, TranslatedText>;
-
 export function drawingCoverWords(t: T, say: DrawingFigures): DrawingWords['cover'] {
   const { watt, kwh, wind, celsius, place } = say;
   const range = (low: string, high: string) =>
@@ -111,8 +103,8 @@ export function drawingCoverWords(t: T, say: DrawingFigures): DrawingWords['cove
     ...{
       standard: t(COVER.standard),
       noStandards: t(COVER.noStandards),
-      about: each(t, ABOUT),
-      facts: each(t, FACT),
+      about: eachWord(t, ABOUT),
+      facts: eachWord(t, FACT),
     },
     ...{ system: t(COVER.system), company: t(COVER.company) },
     ...{ site: t(COVER.site), people: t(COVER.people) },

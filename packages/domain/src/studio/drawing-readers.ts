@@ -52,12 +52,12 @@ const SETS: Readonly<Record<DrawingReader, ReaderSet>> = {
   crew: {
     drawings: [
       ...(['G-01', 'G-03', 'G-04', VIEWS_SHEET, 'G-06', 'E-03', 'E-04', 'E-05'] as const),
-      ...(['E-06', 'E-07', 'E-08', 'S-01'] as const),
+      ...(['E-06', 'E-07', 'E-08', 'S-01', 'S-02', 'S-03', 'S-07'] as const),
     ],
     ...{ beside: ['bom'], waits: false, bom: 'crew', rates: true },
   },
   workshop: {
-    drawings: ['S-01', 'S-04', 'S-05'],
+    drawings: ['S-01', 'S-03', 'S-04', 'S-05'],
     ...{ beside: [], waits: false, bom: 'crew', rates: false },
   },
   engineer: {

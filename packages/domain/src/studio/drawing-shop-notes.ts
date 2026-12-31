@@ -1,8 +1,10 @@
 import type { SteelCoat } from '../format/steel-facts';
+import { tablesSeen } from './drawing-ga-seen';
+import type { LoadsAsk } from './drawing-loads-facts';
 import { eachOnce, type ShopSeen } from './drawing-shop';
 import type { DrawingWords } from './drawing-words';
 import { drilledByMaker } from './steel-holes';
-import { placesIn, type SteelRowMade, sizeAt } from './steel-maker';
+import { barSizeKey, placesIn, type SteelMade, type SteelRowMade, sizeAt } from './steel-maker';
 import { LYING_RAILS } from './steel-maker-kinds';
 import type { SteelBarKind } from './steel-parts';
 import type { PieceMark } from './steel-piece-marks';
@@ -57,6 +59,12 @@ export function saidOfSome<T>(
     : groups.map(([value, names]) => steel.holes.notes.of(names, says(value)));
 }
 
+/** Whether some of its bars are of steel, which takes zinc; a rail of aluminium takes none. */
+export const isZinced = (made: SteelMade): boolean =>
+  placesIn([0, made.bars.count]).some(
+    (bar) => sizeAt(made, barSizeKey(made.bars, bar))?.mat === 'steel',
+  );
+
 /** How the pieces get their zinc; a rail of aluminium takes none. */
 export function coatNotes(shop: ShopSeen, words: DrawingWords): readonly string[] {
   const { made, frames, marks } = shop;
@@ -78,7 +86,28 @@ export function coatNotes(shop: ShopSeen, words: DrawingWords): readonly string[
   );
 }
 
-type EngineerWhy = Extract<SteelNote, { kind: 'engineer' }>['why'];
+type ByEngineer = Extract<SteelNote, { kind: 'engineer' }>;
+type EngineerWhy = ByEngineer['why'];
+
+/** The tables with a joint that the maker could not make, for one of these reasons, or with no steel of its own. */
+export function tablesWaiting(
+  { steel, tables }: Pick<LoadsAsk, 'steel' | 'tables'>,
+  { made }: Pick<ShopSeen, 'made'>,
+  is: (note: ByEngineer) => boolean = () => true,
+): readonly number[] {
+  return made.rows.flatMap((row, i) => {
+    const waits =
+      steel.byEngineer.includes(i) ||
+      row.notes.some((note) => note.kind === 'engineer' && is(note));
+    return waits
+      ? tables.flatMap((table) => (row.rows.includes(table.row.id) ? [table.number] : []))
+      : [];
+  });
+}
+
+/** The tables that have no steel yet. */
+export const bareTables = (ask: Parameters<typeof tablesSeen>[0]): readonly number[] =>
+  tablesSeen(ask).bare;
 
 /** The joints that an engineer draws, and the parts that such a joint is of: nobody here knows its holes. */
 const DRAWN: Readonly<Partial<Record<EngineerWhy, readonly SteelBarKind[]>>> = {
