@@ -125,4 +125,6 @@ export {
   WrenchIcon,
   XIcon,
   ZapIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
 } from 'lucide-react';

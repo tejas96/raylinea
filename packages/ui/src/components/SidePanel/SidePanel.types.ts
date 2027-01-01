@@ -13,7 +13,6 @@ export interface SidePanelProps {
   onClose: () => void;
   closeLabel: TranslatedText;
   title: TranslatedText;
-  overline?: TranslatedText;
   subtitle?: TranslatedText;
   /** Under the head, in view while the content scrolls: a wizard's steps. */
   meta?: ReactNode;

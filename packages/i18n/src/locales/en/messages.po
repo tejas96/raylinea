@@ -13,6 +13,16 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:14
+msgid "{at} of {total}"
+msgstr "{at} of {total}"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:7
+msgid "{count, plural, one {# more photo} other {# more photos}}"
+msgstr "{count, plural, one {# more photo} other {# more photos}}"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:24
 msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# result} other {# results}}"
@@ -103,6 +113,11 @@ msgid "{share}%"
 msgstr "{share}%"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:15
+msgid "All photos"
+msgstr "All photos"
+
+#. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
 msgid "Back"
 msgstr "Back"
@@ -160,6 +175,7 @@ msgstr "Clear the signature"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
+#: src/copy/photos.ts:9
 #: src/copy/toast.ts:6
 msgid "Close"
 msgstr "Close"
@@ -269,6 +285,11 @@ msgid "Next page"
 msgstr "Next page"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:11
+msgid "Next photo"
+msgstr "Next photo"
+
+#. js-lingui-explicit-id
 #: src/copy/dropzone.ts:10
 msgid "Not added. It is bigger than {size}"
 msgstr "Not added. It is bigger than {size}"
@@ -305,6 +326,11 @@ msgid "Nothing here yet"
 msgstr "Nothing here yet"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:6
+msgid "Open {name}"
+msgstr "Open {name}"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:11
 msgid "Open the menu"
 msgstr "Open the menu"
@@ -328,6 +354,11 @@ msgstr "Previous month"
 #: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "Previous page"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:10
+msgid "Previous photo"
+msgstr "Previous photo"
 
 #. js-lingui-explicit-id
 #: src/copy/combobox.ts:12
@@ -387,6 +418,11 @@ msgid "Send {name} again"
 msgstr "Send {name} again"
 
 #. js-lingui-explicit-id
+#: src/copy/timeline.ts:8
+msgid "Show earlier"
+msgstr "Show earlier"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "Show more ({count} left)"
@@ -422,6 +458,11 @@ msgid "Take back the last line"
 msgstr "Take back the last line"
 
 #. js-lingui-explicit-id
+#: src/copy/timeline.ts:9
+msgid "The earlier ones did not come."
+msgstr "The earlier ones did not come."
+
+#. js-lingui-explicit-id
 #: src/copy/charts.ts:5
 msgid "The figures did not come"
 msgstr "The figures did not come"
@@ -442,9 +483,19 @@ msgid "The next ones did not come."
 msgstr "The next ones did not come."
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:16
+msgid "The photos did not come"
+msgstr "The photos did not come"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:28
 msgid "The search did not answer"
 msgstr "The search did not answer"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:8
+msgid "This photo did not come"
+msgstr "This photo did not come"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:22
@@ -455,6 +506,11 @@ msgstr "to move"
 #: src/copy/app-frame.ts:23
 msgid "to open"
 msgstr "to open"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:6
+msgid "Today"
+msgstr "Today"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:29
@@ -493,3 +549,23 @@ msgstr "Waiting"
 #: src/copy/data-table.ts:8
 msgid "What to do with {name}"
 msgstr "What to do with {name}"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:10
+msgid "What to do with this: {title}"
+msgstr "What to do with this: {title}"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:7
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:12
+msgid "Zoom in"
+msgstr "Zoom in"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:13
+msgid "Zoom out"
+msgstr "Zoom out"

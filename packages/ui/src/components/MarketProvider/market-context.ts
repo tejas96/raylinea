@@ -1,18 +1,14 @@
 import { createContext, useContext } from 'react';
 import type { MarketFormat } from '../../utils/format';
-import { IN_FORMAT } from '../../utils/format';
+
+export const FormatContext = createContext<MarketFormat | null>(null);
 
 /**
- * THE CONTEXT IS AUTHORED ONCE, here — two
- * contexts would mean two `useFormat()` readings with different defaults.
- *
- * The default is the INDIA PACK rather than an empty one: the product is India-first, and a
- * component used outside a provider must still render correct Indian figures rather than
- * `4,52,471.00 USD`. Supplying a pack is how a market overrides that — never editing a component.
+ * How the company's market writes a number, money, a date. No market is a default: a figure in the
+ * wrong currency looks right, so a page without a `MarketProvider` stops here.
  */
-export const FormatContext = createContext<MarketFormat>(IN_FORMAT);
-
-/** The hook every number-bearing component uses. */
 export function useFormat(): MarketFormat {
-  return useContext(FormatContext);
+  const format = useContext(FormatContext);
+  if (format === null) throw new Error('useFormat needs a MarketProvider around the app');
+  return format;
 }

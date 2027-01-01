@@ -11,7 +11,6 @@ export function SidePanel({
   onClose,
   closeLabel,
   title,
-  overline,
   subtitle,
   meta,
   footer,
@@ -33,7 +32,6 @@ export function SidePanel({
         <div className={`shrink-0 pt-4 pb-3 md:pt-6 ${EDGE}`}>
           <DialogHead
             title={<DrawerTitle>{title}</DrawerTitle>}
-            overline={overline}
             subtitle={subtitle}
             closeLabel={closeLabel}
             onClose={onClose}

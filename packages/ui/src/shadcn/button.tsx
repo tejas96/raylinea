@@ -13,9 +13,9 @@ export const buttonVariants = cva(
         default:
           'bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover active:bg-primary-pressed off:bg-control-off off:text-disabled [&_svg]:text-inherit!',
         outline:
-          'bg-control text-foreground shadow-xs inset-ring inset-ring-border hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:inset-ring-0',
+          'bg-control text-foreground shadow-xs inset-ring inset-ring-edge hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:inset-ring-0',
         control:
-          'bg-control text-foreground shadow-xs ring ring-border hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:ring-0',
+          'bg-control text-foreground shadow-xs ring ring-edge hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:ring-0',
         ghost:
           'text-muted-foreground hover:bg-accent hover:text-foreground active:bg-accent off:bg-transparent off:text-disabled',
         destructive:

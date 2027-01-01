@@ -8,7 +8,7 @@ const toggleVariants = cva(
   {
     variants: {
       shape: {
-        pill: 'min-h-chip rounded-full inset-ring-border before:-inset-y-[calc((var(--touch-min)-var(--chip-h))/2)] hover:not-aria-pressed:inset-ring-input',
+        pill: 'min-h-chip rounded-full inset-ring-edge before:-inset-y-[calc((var(--touch-min)-var(--chip-h))/2)] hover:not-aria-pressed:inset-ring-input',
         control:
           'min-h-control rounded-md inset-ring-input before:inset-y-0 hover:not-aria-pressed:bg-accent aria-pressed:inset-ring-2',
       },

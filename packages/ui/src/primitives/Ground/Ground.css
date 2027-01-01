@@ -49,6 +49,13 @@
   --rl-ground: var(--surface);
 }
 
+/* A card on a board stands on a column, which in dark is lighter than the page: one step over it, or
+   the card looks like a hole. */
+.rl-board-card {
+  --rl-ground-fill: var(--surface-raised);
+  --rl-ground: var(--surface-raised);
+}
+
 /* A page with no frame round it: the canvas. */
 :root {
   --rl-ground: var(--canvas);

@@ -3,6 +3,7 @@ import { cn } from '../../shadcn/cn';
 import { Keys } from '../../shadcn/kbd';
 import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { Button } from '../Button';
 import { IconButton } from '../IconButton/IconButton';
 import { PageTrail } from '../PageTrail/PageTrail';
 import type { AppFrameWords, TopBarProps } from './AppFrame.types';
@@ -24,7 +25,7 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
     <header className={cn('rl-top-bar sticky top-0 z-bar shrink-0', wide && 'bg-sidebar pt-2')}>
       <div
         className={cn(
-          'flex h-topbar items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4',
+          'flex h-topbar items-center gap-1 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4',
           wide && 'rounded-t-page border',
         )}
       >
@@ -50,7 +51,7 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
             aria-label={words.search}
             aria-keyshortcuts="Meta+K Control+K"
             onClick={bar.onSearch}
-            className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-start text-sm text-placeholder inset-ring inset-ring-border hover:bg-accent hover:text-foreground"
+            className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-start text-sm text-placeholder inset-ring inset-ring-edge hover:bg-accent hover:text-foreground"
           >
             <ShellGlyph name="search" size="sm" tone="current" />
             <span className="min-w-0 flex-1 truncate">{words.search}</span>
@@ -62,9 +63,28 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
           </IconButton>
         )}
         {bar.acts === undefined ? null : (
-          <div className="flex shrink-0 items-center gap-2">{bar.acts}</div>
+          <div className="flex shrink-0 items-center md:gap-2">{bar.acts}</div>
         )}
+        {bar.make === undefined ? null : <MakeNew {...bar.make} wide={wide} />}
       </div>
     </header>
+  );
+}
+
+function MakeNew({
+  label,
+  glyph,
+  onPress,
+  wide,
+}: NonNullable<TopBarProps['make']> & { wide: boolean }) {
+  const icon = <ShellGlyph name={glyph} size="sm" tone="current" />;
+  return wide ? (
+    <Button size="sm" icon={icon} onClick={onPress}>
+      {label}
+    </Button>
+  ) : (
+    <IconButton variant="dark" label={label} onClick={onPress}>
+      {icon}
+    </IconButton>
   );
 }

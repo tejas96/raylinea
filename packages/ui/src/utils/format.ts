@@ -1,5 +1,6 @@
-import { UI_SOURCE_LOCALE, type UiLanguage } from '@raylinea/contracts';
+import type { UiLanguage } from '@raylinea/contracts';
 import {
+  dayAt,
   type FormatPack,
   formatArea,
   formatClockAt,
@@ -20,7 +21,6 @@ import {
   formatTime,
   formatWeekday,
   formatWithUnit,
-  IN_FORMATS,
   type MeasurementSystem,
   type MinorUnits,
   moneySymbol,
@@ -44,7 +44,6 @@ import {
  */
 
 export type { FormatPack };
-export { IN_FORMATS };
 
 export interface MarketFormat {
   /** The bound pack, so a consumer reads `pack.phone` without a fallback. */
@@ -93,6 +92,8 @@ export interface MarketFormat {
   monthYear: (value: string | Date) => string;
   /** When an event happened, by the pack's clock and zone — `16:12`. */
   clockAt: (value: string) => string;
+  /** The company's day an instant falls on, as `YYYY-MM-DD`. */
+  dayAt: (value: string | number) => string;
   /** A file's size: `640 KB`, `2.4 MB`. */
   fileSize: (bytes: number) => string;
   /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft`. */
@@ -115,10 +116,7 @@ export interface MarketFormat {
  * Binds a market pack and the reader's language to the domain implementations. A market overrides
  * by supplying a pack; the language names a date's month and weekday and nothing else.
  */
-export function createFormat(
-  pack: FormatPack = IN_FORMATS,
-  language: UiLanguage = UI_SOURCE_LOCALE,
-): MarketFormat {
+export function createFormat(pack: FormatPack, language: UiLanguage): MarketFormat {
   return {
     pack,
     number: (value, options) => formatNumber(pack, value, options),
@@ -139,6 +137,7 @@ export function createFormat(
     timesFor: (typed, slots) => timesFor(pack, typed, slots),
     monthYear: (value) => formatMonthYear(pack, value, language),
     clockAt: (value) => formatClockAt(pack, value),
+    dayAt: (value) => dayAt(pack, value),
     fileSize: (bytes) => formatFileSize(pack, bytes),
     length: (metres, system, digits) => formatLength(pack, metres, system, digits),
     area: (squareMetres, system, digits) => formatArea(pack, squareMetres, system, digits),
@@ -149,6 +148,3 @@ export function createFormat(
     parseNumber,
   };
 }
-
-/** The shipped default — India, the one authored pack at launch. */
-export const IN_FORMAT: MarketFormat = createFormat(IN_FORMATS);

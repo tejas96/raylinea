@@ -37,7 +37,7 @@ export function BoardStrip<Stage extends string>({
           data-shown={shown.has(key)}
           onClick={() => onColumn(key)}
           className={cn(
-            'inline-flex h-control-sm cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2.5 text-sm text-muted-foreground transition-[background-color] hover:bg-accent hover:text-foreground data-[shown=true]:bg-card data-[shown=true]:text-foreground data-[shown=true]:shadow-xs data-[shown=true]:ring data-[shown=true]:ring-border',
+            'inline-flex h-control-sm cursor-pointer items-center gap-2 rounded-md border-0 bg-transparent px-2.5 text-sm text-muted-foreground transition-[background-color] hover:bg-accent hover:text-foreground data-[shown=true]:bg-card data-[shown=true]:text-foreground data-[shown=true]:shadow-xs data-[shown=true]:ring data-[shown=true]:ring-edge',
             over === key && 'outline-2 outline-ring',
           )}
         >

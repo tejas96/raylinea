@@ -158,6 +158,8 @@ export const SHELL_GLYPHS = {
   'user-plus': Lucide.UserPlusIcon,
   wallet: Lucide.WalletIcon,
   wrench: Lucide.WrenchIcon,
+  'zoom-in': Lucide.ZoomInIcon,
+  'zoom-out': Lucide.ZoomOutIcon,
 } as const;
 
 /** A glyph's name: a key of `SHELL_GLYPHS`, so a name with no drawing cannot be written. */

@@ -11,15 +11,16 @@
 
 ## The parts that exist
 
-- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`.
+- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`. Round the app: `MarketProvider`, or `useFormat` throws.
 - A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
 - When: `DatePicker`, `DateRangePicker`, `TimeField`. Files: `Dropzone`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
 - What a list is asked, over it: `FilterBar`. Its foot, with the pages: `Pagination`, which `DataTable` has.
 - What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`. A part that comes into the page and leaves it: `Unfold`.
 - The parts of one thing, one in view: `Tabs`; two looks of one list: `SegmentedControl`. Rows that open in place: `Accordion`. A way walked in order: `Stepper`.
-- Waiting, empty or failed: `ReadFrame`. A waiting box: the class `rl-skeleton`. An empty place: `EmptyScene`.
-- To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Behind an "i": `Explainer`.
+- What happened, newest first: `Timeline`. Photos: `PhotoGallery`, and `PhotoRow` for a few in a line; both open the same full window.
+- Waiting, empty or failed: `ReadFrame`. A waiting box: the class `rl-skeleton`. An empty place: `EmptyScene`. The next part of a long list: `MoreButton`.
+- To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Over the whole window: `DialogScreen` (`shadcn/dialog.tsx`). Behind an "i": `Explainer`.
 - Over time: `ColumnChart`. Side by side: `RankedBars`. One figure: `FigureTile`.
 - The logo: `Wordmark`. Why a control is off, or its name: `Tip`, which `Button`, `IconButton` and an icon-only `SegmentedControl` already have.
 - The fill that slides along a list: `Glide`. A scrolling box whose children move: `SlideBox`. A list or bubble over the page: `shadcn/float.ts`.
@@ -30,13 +31,13 @@
 - Lint stops a value typed by hand, in a part and on a screen: a colour, a size, a corner, a weight, a time, a layer (`z-50`), or one inside a class (`p-[13px]`). If a name is missing, add it to the theme.
 - A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`, `z-toast`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
 - Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`.
-- A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge.
+- A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge (`ring-edge`).
 - An icon is a name in `SHELL_GLYPHS`, drawn by `ShellGlyph`. Its move is in `GLYPH_MOVES`.
 - No router: a part takes its items and `onNavigate` from the app.
 - Arrow keys in a group: `rovingTargetOf` (`primitives/press-keys.ts`).
 - A tone is the class `rl-tone` with `data-tone`, and a message's own icon is `TONE_GLYPH`. A category colour is `rl-hue` with `data-hue`.
 - No English here: a word is a `TranslatedText` prop, or a `<Name>Words` prop built in `packages/i18n`. A fact is a `string` with a `biome-ignore` that says so.
-- A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`.
+- A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`. A row that its own menu deletes: `useFocusWhenLeaving`.
 
 ## Traps
 

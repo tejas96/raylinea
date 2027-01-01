@@ -2,16 +2,9 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { Tone } from '../../primitives/Tone/tone.types';
+import type { ListMore } from '../Button/Button.types';
 import type { MenuItem } from '../Menu/Menu.types';
 import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
-
-/** The next cards of a column, as its read stands. */
-export interface BoardMore {
-  readonly onMore: () => void;
-  readonly loading: boolean;
-  /** The last try did not come; the button then tries again. */
-  readonly failed: boolean;
-}
 
 export interface BoardColumn<Card, Stage extends string = string> {
   readonly key: Stage;
@@ -23,7 +16,7 @@ export interface BoardColumn<Card, Stage extends string = string> {
   readonly sum?: string;
   readonly cards: readonly Card[];
   /** Drawn while `cards` holds fewer than `count`. */
-  readonly more?: BoardMore;
+  readonly more?: ListMore;
 }
 
 export interface BoardWords extends ReadFrameWords {

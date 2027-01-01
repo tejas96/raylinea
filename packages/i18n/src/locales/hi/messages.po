@@ -13,6 +13,16 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:14
+msgid "{at} of {total}"
+msgstr "{total} में से {at}"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:7
+msgid "{count, plural, one {# more photo} other {# more photos}}"
+msgstr "{count, plural, one {# और फ़ोटो} other {# और फ़ोटो}}"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:24
 msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# नतीजा} other {# नतीजे}}"
@@ -103,6 +113,11 @@ msgid "{share}%"
 msgstr "{share}%"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:15
+msgid "All photos"
+msgstr "सभी फ़ोटो"
+
+#. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
 msgid "Back"
 msgstr "पीछे"
@@ -160,6 +175,7 @@ msgstr "साइन मिटाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
+#: src/copy/photos.ts:9
 #: src/copy/toast.ts:6
 msgid "Close"
 msgstr "बंद करें"
@@ -269,6 +285,11 @@ msgid "Next page"
 msgstr "अगला पेज"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:11
+msgid "Next photo"
+msgstr "अगली फ़ोटो"
+
+#. js-lingui-explicit-id
 #: src/copy/dropzone.ts:10
 msgid "Not added. It is bigger than {size}"
 msgstr "नहीं जोड़ी गई। यह {size} से बड़ी है"
@@ -305,6 +326,11 @@ msgid "Nothing here yet"
 msgstr "अभी यहाँ कुछ नहीं है"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:6
+msgid "Open {name}"
+msgstr "{name} खोलें"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:11
 msgid "Open the menu"
 msgstr "मेनू खोलें"
@@ -328,6 +354,11 @@ msgstr "पिछला महीना"
 #: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "पिछला पेज"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:10
+msgid "Previous photo"
+msgstr "पिछली फ़ोटो"
 
 #. js-lingui-explicit-id
 #: src/copy/combobox.ts:12
@@ -387,6 +418,11 @@ msgid "Send {name} again"
 msgstr "{name} फिर से भेजें"
 
 #. js-lingui-explicit-id
+#: src/copy/timeline.ts:8
+msgid "Show earlier"
+msgstr "पहले का दिखाएँ"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "और दिखाएँ ({count} बाकी)"
@@ -422,6 +458,11 @@ msgid "Take back the last line"
 msgstr "आखिरी लकीर वापस लें"
 
 #. js-lingui-explicit-id
+#: src/copy/timeline.ts:9
+msgid "The earlier ones did not come."
+msgstr "पहले वाले नहीं आए।"
+
+#. js-lingui-explicit-id
 #: src/copy/charts.ts:5
 msgid "The figures did not come"
 msgstr "आँकड़े नहीं आए"
@@ -442,9 +483,19 @@ msgid "The next ones did not come."
 msgstr "आगे वाले नहीं आए।"
 
 #. js-lingui-explicit-id
+#: src/copy/photos.ts:16
+msgid "The photos did not come"
+msgstr "फ़ोटो नहीं आईं"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:28
 msgid "The search did not answer"
 msgstr "खोज से जवाब नहीं आया"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:8
+msgid "This photo did not come"
+msgstr "यह फ़ोटो नहीं आई"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:22
@@ -455,6 +506,11 @@ msgstr "आगे-पीछे जाने के लिए"
 #: src/copy/app-frame.ts:23
 msgid "to open"
 msgstr "खोलने के लिए"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:6
+msgid "Today"
+msgstr "आज"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:29
@@ -493,3 +549,23 @@ msgstr "इंतज़ार में"
 #: src/copy/data-table.ts:8
 msgid "What to do with {name}"
 msgstr "{name} के साथ क्या करना है"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:10
+msgid "What to do with this: {title}"
+msgstr "इसके साथ क्या करना है: {title}"
+
+#. js-lingui-explicit-id
+#: src/copy/timeline.ts:7
+msgid "Yesterday"
+msgstr "कल"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:12
+msgid "Zoom in"
+msgstr "पास से देखें"
+
+#. js-lingui-explicit-id
+#: src/copy/photos.ts:13
+msgid "Zoom out"
+msgstr "दूर से देखें"

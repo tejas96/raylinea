@@ -23,6 +23,8 @@ export const COLOR_TOKENS = [
   'surface-float',
   'line-soft',
   'line-strong',
+  // The edge of a button. In light its shadow helps; a shadow is not seen in dark.
+  'line-control',
   'scrim',
   // Words.
   'text-primary',
@@ -93,6 +95,7 @@ export const LIGHT: ThemePalette = {
   'surface-float': '#FFFFFF',
   'line-soft': '#ECECEC',
   'line-strong': '#D7D7D7',
+  'line-control': '#ECECEC',
   scrim: 'rgba(5,5,5,0.22)',
   'text-primary': '#171717',
   'text-secondary': '#525252',
@@ -150,6 +153,7 @@ export const DARK: ThemePalette = {
   'surface-float': '#19191A',
   'line-soft': '#252526',
   'line-strong': '#353536',
+  'line-control': '#353536',
   scrim: 'rgba(0,0,0,0.5)',
   'text-primary': '#EBEBEB',
   'text-secondary': '#B4B4B4',
