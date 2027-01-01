@@ -1,6 +1,43 @@
-# Status of the clone
+# Status
 
 Read first, write last. Numbers only from the script.
+
+## The build (night of 1 January 2027)
+The order is `.qa/cloud/prompt.md`. Plans: `journeys/`. Briefs of each step: `journeys/briefs/`. Design: `design.md`. How a builder works: `.qa/guide.md`.
+
+| Part | State |
+|---|---|
+| 1 Door and home | 1A accounts on the server: done, reviewed, repaired. 1B rules for India, Germany, USA: done. 1C web app, door, frame: being built. 1D home, to-dos, team, company: next |
+| 2 to 7 | Plans and briefs are ready, nothing is built |
+
+### How to open it on this machine
+`bash .qa/cloud/start.sh`, then the servers of `.claude/launch.json`: api 8084, worker, web 3002.
+
+### Counts of the script before the first screen, 1 Jan 2027
+2283 claims · 2105 features in 26 modules, 68 of them left out with the owner's yes · 1189 links · 189 market ideas, 78 with a question still open · 116 lines belong to the studio.
+
+### Decisions of the lead, and why
+- **One event for each act.** Log, timeline, notices, automations, home and AI read the same event. So a link is never built twice.
+- **One task list, one language for conditions, one book of facts.** Papers, rules, messages and reports use the same names.
+- **Papers:** our own pages are printed from one page model through Chrome; official PDFs are filled, not drawn again (`pdf-lib`).
+- **Passwords, no one-time codes at our own door, no slider.** Limits on tries do that job. The portal code stays in the list and shows only when a sender is connected.
+- **Map:** OpenStreetMap, no Google. Address search from a free public server, with typing as the other way.
+- **Example data** comes as a button at the end of part 3, when there is something to fill. It is always marked as an example.
+- **The reference is closed to us.** So 478 pages are marked as known only from claims, word groups and pictures, with the owner's yes of 1 Jan 2027.
+- **Written twice in the list, built once:** log keeping (APPROVAL-4-022, SETTINGS-4-003), days a quote is good (CATALOG-4-041, PROPOSAL-4-015), proposal numbers (PROPOSAL-4-013, SETTINGS-4-048), yes to a discount (QUOTE-4-023, APPROVAL-4-003).
+- **Design:** one black button on a page, the biggest words say what to do next, orange only where a plant makes power. Two new theme names: `reading`, `sun`.
+- **Only one helper writes product code at a time.** Helpers that collect facts write only in `.qa` and run beside it.
+
+### Waits for the owner
+- **This repository is public, and `.qa` is on GitHub on this branch.** So pictures of the reference, the plans, and copies of official papers (some have a copyright, such as the German VDE forms) can be read by anyone. Say if it should be taken out again.
+- Prices outside India are our suggestion. Germany: 55, 89 and 139 euros a month; 450, 750 and 1,150 a year. USA: 59, 99 and 149 dollars a month; 490, 790 and 1,190 a year.
+- Questions for a tax adviser or lawyer: top of `facts/open-questions.md`.
+- Keys: `.qa/keys-needed.md`.
+- The access values of the WhatsApp test account were printed once into the private chat record of this session. They are in no file. You may want to renew them.
+
+---
+
+# The map, before the build (kept as it was)
 
 ## Where we are
 **Stage 1, the map, is done** (1 Jan 2027). Stage 2, the walks, has begun with HR: test data, and the first 60 lines of walk 2. Nothing is built.
