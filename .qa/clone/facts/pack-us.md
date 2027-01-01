@@ -346,13 +346,21 @@ Builder rule: `exportRule` is one of `one_for_one`, `supply_part_only`, `share_o
   "NC": {"place": "Charlotte", "year": 1446, "months": [94, 101, 120, 135, 147, 138, 144, 140, 128, 112, 101, 87]},
   "GA": {"place": "Atlanta", "year": 1402, "months": [92, 95, 118, 134, 144, 132, 134, 131, 120, 119, 96, 87]},
   "VA": {"place": "Richmond", "year": 1344, "months": [86, 95, 114, 126, 129, 137, 140, 132, 108, 107, 92, 78]},
-  "MD": {"place": "Baltimore", "year": 1392, "months": [90, 99, 123, 132, 141, 140, 149, 136, 116, 105, 85, 77]}
+  "MD": {"place": "Baltimore", "year": 1392, "months": [90, 99, 123, 132, 141, 140, 149, 136, 116, 105, 85, 77]},
+  "PA": {"place": "Philadelphia", "year": 1359, "months": [80, 98, 126, 134, 136, 139, 146, 135, 112, 104, 78, 72]},
+  "OH": {"place": "Columbus", "year": 1310, "months": [72, 78, 104, 128, 142, 143, 144, 133, 124, 100, 80, 61]},
+  "MI": {"place": "Detroit", "year": 1291, "months": [65, 84, 108, 128, 141, 144, 152, 139, 120, 92, 66, 51]},
+  "MN": {"place": "Minneapolis", "year": 1333, "months": [79, 93, 132, 129, 133, 140, 157, 137, 118, 90, 66, 59]},
+  "WA": {"place": "Seattle", "year": 1088, "months": [40, 55, 82, 116, 137, 131, 143, 142, 102, 68, 38, 33]},
+  "OR": {"place": "Portland", "year": 1128, "months": [35, 65, 87, 115, 133, 132, 155, 136, 114, 77, 45, 34]},
+  "UT": {"place": "Salt Lake City", "year": 1484, "months": [75, 92, 128, 136, 159, 166, 166, 159, 135, 118, 82, 67]},
+  "NM": {"place": "Albuquerque", "year": 1779, "months": [121, 127, 160, 171, 180, 173, 162, 155, 151, 143, 124, 112]}
 } }
 ```
 
 Mark: proven. Source: the calculator PVWatts (version 8) of the national laboratory, asked on 1 January 2027 by its API for one large town per state; weather file: NSRDB typical year. https://pvwatts.nlr.gov/ , API https://developer.nlr.gov/docs/solar/pvwatts/v8/
 
-The free demo key gives about 10 calls an hour from one place, so these states could not be asked in this session. Missing: PA, OH, MI, MN, WA, OR, UT, NM, CT, SC, HI, LA, MO, AL, AK, AR, DE, DC, ID, IN, IA, KS, KY, ME, MS, MT, NE, NH, ND, OK, RI, SD, TN, VT, WV, WI, WY.
+The free demo key gives about 10 calls an hour from one place, so these states could not be asked in this session. Missing: CT, SC, HI, LA, MO, AL, AK, AR, DE, DC, ID, IN, IA, KS, KY, ME, MS, MT, NE, NH, ND, OK, RI, SD, TN, VT, WV, WI, WY.
 
 **The laboratory has a new name and a new address.** The old host `developer.nrel.gov` did not answer on 1 January 2027; `developer.nlr.gov` did. Software with the old host in its code is broken.
 

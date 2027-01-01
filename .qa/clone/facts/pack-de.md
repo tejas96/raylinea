@@ -424,7 +424,7 @@ Usual times from order to power on are not fixed by law. Large sellers speak of 
 Builder rules:
 - The one who runs the system (the customer) owns the register entry. The installer may help but needs the customer's login or a letter of authority: make it a step with an owner, not a check mark.
 - The **start day** (Inbetriebnahme) fixes the energy pay for 20 years. It is the day the system first makes power at its place after it is ready to run, not the day of the meter. Keep it as its own field with the paper F.9.
-- Before the smart meter and control box work, the system may send out only 50 % (2 to 100 kW, part 3.1). Show it in the handover.
+- Above 2 kW and below 20 kW the system may send out only 50 % until the smart meter and control box work; from 20 to below 100 kW the 50 % stay (part 3.1). Write the limit that was set into the handover.
 
 ---
 

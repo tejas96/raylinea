@@ -301,6 +301,21 @@ Source for all rows: MNRE annual report 2025-26, 3.1.6 (f), https://cdnbbsr.s3wa
 | Bihar: 10,000 per kW, at most 20,000 | unproven | https://mercomindia.com/bihar-offers-rooftop-solar-subsidy-top-up-of-%E2%82%B910000-kw-under-pm-surya-ghar |
 | Maharashtra, Tamil Nadu: reports of state money for small users; no amount found that two sources share | open | the state energy office |
 
+**Haryana lends the rest of the price without interest** (proven for the southern company: circular D-09/2026 of 30 July 2026, https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-09.pdf ; the same scheme for the northern company not read):
+
+```json
+{ "HR": { "supplierLoan": {
+    "basis": { "pricePerKw": 55000, "customerPaysFirstPct": 10 },
+    "interestFree": { "perKw": 19500, "maxKw": 5 },
+    "examples": { "1": [5500, 30000, 19500, 0], "2": [11000, 60000, 39000, 0], "3": [16500, 78000, 58500, 12000], "4": [22000, 78000, 78000, 42000], "5": [27500, 78000, 97500, 72000] },
+    "exampleColumns": ["paid first", "national subsidy", "lent without interest", "rest paid by the customer"],
+    "paidBack": "with 24 monthly or 12 two-monthly electricity bills",
+    "who": ["home that paid its last bill in time and owes nothing on any connection", "staff of the state", "poor family 1.8 to 3 lakh a year: 10000 per kW state money and 9500 per kW lent, to 2 kW", "poor family to 1.8 lakh: 25000 per kW or 40 % of the real cost, the lower, to 2 kW"],
+    "moneyComes": "after the national subsidy came, to the customer's account" } } }
+```
+
+In the same state the cost of the net meter and the load deposit can go on the first bill after the start (circular D-10/2026 of 10 August 2026, https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-10.pdf , proven). Builder rule: this is a **kind of help the pack needs**: money lent by the supplier and paid back with the bill, beside "subsidy" and "bank loan".
+
 State money comes through the national portal too and only when all rules of the scheme are kept (guidelines, above).
 
 ---
@@ -321,10 +336,11 @@ Rates are before duty and before the monthly fuel surcharge. They are for one mo
     "GJ": { "supplier": "DGVCL, MGVCL, PGVCL, UGVCL (town)", "from": "2026-04-01", "slabs": [[50, 3.05], [100, 3.50], [250, 4.15], [null, 5.20]],
             "fixedByLoadKw": [[2, 15], [4, 25], [6, 45], [null, 70]], "fuelPerUnit": 2.45, "dutyPct": 15 },
     "RJ": { "supplier": "Jaipur, Ajmer, Jodhpur", "from": "2026-04-01", "slabs": [[50, 4.75], [150, 6.00], [500, 7.00], [null, 7.50]], "fixedByUse": [[150, 150], [300, 300], [500, 500], [null, 800]] },
-    "UP": { "supplier": "UPPCL (town)", "from": "2026-04-01", "slabs": [[150, 5.50], [300, 6.00], [null, 6.50]], "fixedPerKw": 110, "dutyPct": 5 },
+    "UP": { "supplier": "five companies under UPPCL (town)", "orderOf": "2026-07-02", "slabs": [[150, 5.50], [300, 6.00], [null, 6.50]], "fixedPerKw": 110, "village": { "slabs": [[100, 3.35], [150, 3.85], [300, 5.00], [null, 5.50]], "fixedPerKw": 90 }, "smallest": { "when": "1 kW and at most 100 units a month", "slabs": [[100, 3.00]], "fixedPerKw": 50 }, "dutyPct": 5 },
     "KA": { "supplier": "BESCOM and others", "from": "2026-04-01", "slabs": [[null, 5.80]], "fixedPerKw": 150, "surchargesPerUnit": { "pension": 0.35, "trueUp": 0.56 }, "solarRebatePerKw": 25, "dutyPct": 9 },
-    "TN": { "supplier": "TNPDCL", "from": "2025-07-01", "billEveryMonths": 2, "fixed": 0,
-            "forTwoMonths": { "to500": [[200, 0], [400, 4.70], [500, 6.30]], "above500": [[100, 0], [400, 4.70], [500, 6.30], [600, 8.40], [800, 9.45], [1000, 10.50], [null, 11.55]] } },
+    "TN": { "supplier": "TNPDCL", "from": "2026-07-01", "billEveryMonths": 2, "fixed": 0,
+            "fullRatesForTwoMonths": [[400, 5.10], [500, 6.90], [600, 9.10], [800, 10.30], [1000, 11.45], [null, 12.60]],
+            "paidByHomeForTwoMonths": { "to500": [[200, 0], [400, 4.70], [500, 6.30]], "above500": [[100, 0], [400, 4.70], [500, 6.30], [600, 8.40], [800, 9.45], [1000, 10.50], [null, 11.55]] } },
     "TS": { "supplier": "TGSPDCL, TGNPDCL", "from": "2026-04-01", "to": "2027-03-31", "byMonthlyUse": {
             "0-100": [[50, 1.95], [100, 3.10]], "101-200": [[100, 3.40], [200, 4.80]], "201+": [[200, 5.10], [300, 7.70], [400, 9.00], [800, 9.50], [null, 10.00]] }, "fixedPerKw": 10, "fixedPerKwAbove800": 50 },
     "AP": { "supplier": "APSPDCL, APCPDCL, APEPDCL", "from": "2026-04-01", "slabs": [[30, 1.90], [75, 3.00], [125, 4.50], [225, 6.00], [400, 8.75], [null, 9.75]], "fixedPerKw": 10 },
@@ -332,9 +348,9 @@ Rates are before duty and before the monthly fuel surcharge. They are for one mo
             "nonTelescopic": [[300, 6.75], [350, 7.60], [400, 7.95], [500, 8.25], [null, 9.20]],
             "fixedSingle": { "50": 50, "100": 85, "150": 105, "200": 140, "250": 160, "300": 220, "350": 240, "400": 260, "500": 285, "more": 310 },
             "fixedThree": { "50": 130, "100": 175, "150": 205, "200": 215, "250": 235, "300": 240, "350": 250, "400": 260, "500": 285, "more": 310 }, "dutyPct": 10 },
-    "MP": { "supplier": "east, west and central company", "from": "2026-04-01", "slabs": [[50, 4.71], [150, 5.67], [300, 7.05], [null, 7.24]], "fixed": "81 to 50 units, 134 to 150 units, above that 30 per 0.1 kW (15 units)", "dutyPct": 9 },
+    "MP": { "supplier": "east, west and central company", "from": "2026-04-01", "slabs": [[50, 4.71], [150, 5.67], [300, 7.05], [null, 7.24]], "fixed": "81 to 50 units, 134 to 150 units, above that 30 for each 15 units begun; village 67, 111 and 28", "smartMeterTo10kW": { "from": "09:00", "to": "17:00", "pct": -20 }, "prepaidPerUnit": -0.25, "dutyPct": 9 },
     "DL": { "supplier": "BRPL, BYPL, TPDDL, NDMC", "from": "2021-10-01", "slabs": [[200, 3.00], [400, 4.50], [800, 6.50], [1200, 7.00], [null, 8.00]], "fixedPerKwByLoad": [[2, 20], [5, 50], [15, 100], [25, 200], [null, 250]], "surchargePct": 8, "dutyPct": 5 },
-    "HR": { "supplier": "UHBVN, DHBVN", "from": "2025-04-01", "toMonthly100": [[50, 2.20], [100, 2.70]], "to5kW": [[150, 2.95], [300, 5.25], [500, 6.45], [null, 7.10]], "above5kW": [[500, 6.50], [1000, 7.15], [null, 7.50]], "fixedPerKw": "50 when the use is above 300 units, else 0" },
+    "HR": { "supplier": "UHBVN, DHBVN", "from": "2026-04-01", "to2kWAndMonthly100": [[50, 2.20], [100, 2.70]], "to5kW": [[150, 2.95], [300, 5.25], [500, 6.45], [null, 7.10]], "above5kW": [[500, 6.50], [1000, 7.15], [null, 7.50]], "fixedPerKw": { "to5kW": "50 when the use is above 300 units, else 0", "above5kW": 75 } },
     "PB": { "supplier": "PSPCL", "from": "2026-04-01", "to": "2027-03-31", "byLoadKw": { "2": [[300, 3.85], [null, 7.05]], "7": [[300, 4.25], [null, 7.05]], "20": [[300, 5.00], [null, 7.05]] }, "fixedPerKw": { "2": 50, "7": 70, "20": 100 }, "freeUnitsPerMonth": 300 }
   } }
 }
@@ -348,10 +364,12 @@ Rates are before duty and before the monthly fuel surcharge. They are for one mo
 | Telangana | search summary of the official schedule; the site asked for a login | https://www.tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf |
 | Gujarat | first slabs (3.05, 3.50, 4.15) in a search summary of the official schedule; the last slab, the fixed charge and the duty unproven | https://gercin.org/wp-content/uploads/2026/03/Tariff-Schedule-of-DGVCL-MGVCL-PGVCL-UGVCL-w.e.f.-01.04.2026.pdf (could not be opened) |
 | Karnataka | unproven (two firms agree) | https://www.vaultproptech.com/tools/bescom-bill-calculator ; the regulator: https://kerc.karnataka.gov.in/ |
-| Haryana | unproven (press of 2025, rates unchanged in 2026-27 by press) | https://www.tribuneindia.com/news/haryana/haryana-revises-power-tariffs-domestic-consumers-face-higher-rates-starting-april-1 |
+| Haryana | **proven**: circular D-06/2026 of the southern company, 13 May 2026, in force from 1 April 2026 | https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2026/SC_D_2026-06.pdf |
+| Uttar Pradesh | **proven**: order of 2 July 2026, rate schedule LMV-1, pages 417 to 422. It starts seven days after the newspaper notice; the rates did not change. Duty unproven | https://pvvnl.org/uploads/pdf_file/1783407079.pdf |
+| Madhya Pradesh | **proven**: order for 2026-27, schedule LV 1.2, pages 200 to 202, sun hours page 219 and 220. Duty unproven | https://mperc.in/uploads/petition_order_document/MPERC_Pno_140_2025_State_DISCOMs_ARR_RST__ORDER_FY_2026_27_FINAL_ORDER.pdf |
 | Punjab | unproven (a guide and a calculator agree; press confirms 3.85). An appeal against the cut is open | https://www.aaptaxlaw.com/online/punjab-bijli-bill-pspcl-naya-connection-hindi.html |
-| Rajasthan, Uttar Pradesh, Andhra Pradesh, Madhya Pradesh | unproven: **one** calculator site. Its values for Maharashtra, Kerala and Delhi are the same as the official ones, which speaks for it. For Andhra Pradesh a trade paper prints 2.19 and 3.27 for the first two slabs | https://electricbilltool-com.pages.dev/jvvnl-unit-rate-calculator (same path with uppcl, apspdcl, mppkvvcl) ; https://mercomindia.com/andhra-pradesh-retains-existing-power-tariffs-for-fy-2027 |
-| Tamil Nadu | unproven (calculator site for the rates a home pays; press for the rest): bills every two months. Full rates 4.95 to 5.10 up to 400 units and 6.65 to 6.90 from 401 to 500; the state pays 200 units free for homes up to 500 units (since 10 May 2026) and also the rise of 3.48 % of 1 July 2026. No fixed charge | https://electricbilltool-com.pages.dev/tangedco-unit-rate-calculator ; https://www.dtnext.in/news/tamilnadu/tnerc-clears-348-power-tariff-hike-but-tamil-nadu-govt-to-absorb-rs-1054-crore-burden |
+| Rajasthan, Andhra Pradesh | unproven: **one** calculator site. Its values for Maharashtra, Kerala, Delhi, Uttar Pradesh and Madhya Pradesh are the same as the official ones, which speaks for it. Rajasthan also takes a surcharge of 0.70 a unit to 100 units and 1.00 above (press). For Andhra Pradesh a trade paper prints 2.19 and 3.27 for the first two slabs | https://electricbilltool-com.pages.dev/jvvnl-unit-rate-calculator (same path with apspdcl) ; https://www.pinkcitypost.com/rajasthan-electricity-rates-unchanged-for-2026-27-ev-charging-fixed-charge-abolished/ ; https://mercomindia.com/andhra-pradesh-retains-existing-power-tariffs-for-fy-2027 |
+| Tamil Nadu | full rates **proven**: order 7 of 2026, dated 7 December 2026, in force back from 1 July 2026, page 38. What the home pays after the money of the state is **unproven** (calculator site and press): 200 units free in two months for homes up to 500 units (since 10 May 2026), and the state also pays the rise of July 2026. Bills every two months, no fixed charge | https://www.tnpdcl.org/static/tnpdcl/assets/files/tariff/2026/TO122026.pdf ; https://electricbilltool-com.pages.dev/tangedco-unit-rate-calculator ; https://www.dtnext.in/news/tamilnadu/tnerc-clears-348-power-tariff-hike-but-tamil-nadu-govt-to-absorb-rs-1054-crore-burden |
 
 Builder rules:
 - A tariff is **data with a date**, entered by the company or by an import, never in code. Each state issues a new one most years from 1 April. The last day of the present ones is 31 March 2027: warn from February on.
@@ -366,7 +384,7 @@ Builder rules:
 |---|---|---|
 | Country rule of 2023: in the sun hours (8 hours) 10 to 20 % below the normal price, in the peak 10 to 20 % above for homes and 20 % for firms; firms above 10 kW since 1 Apr 2024, all others but farms from 1 Apr 2025, at the latest with a smart meter | proven (earlier research) | https://pib.gov.in/PressReleasePage.aspx?PRID=1934673 |
 | Kerala: homes above 250 units a month are billed by time; 10 % off in the day | proven (circular above) | same as Kerala above |
-| Madhya Pradesh: 20 % off in the sun hours with a smart meter | unproven (press) | https://www.freepressjournal.in/bhopal/mp-power-tariff-hike-80-for-200-units-158-for-400-units-ev-and-smart-metre-users-update |
+| Madhya Pradesh: 20 % off the unit price from 9 to 17 h for homes to 10 kW with a smart meter; homes above 10 kW also pay 10 % more from 6 to 9 h and 17 to 22 h. So solar power used at home in these hours saves **20 % less** | proven | order for 2026-27, pages 219 and 220 (link in the table above) |
 
 ### 4.3 Energy sent out: rule by state
 
@@ -419,15 +437,19 @@ Builder rule: the "rest" (units left at the end of the settling time) is worth 2
   "UP": {"place": "Lucknow", "year": 1545, "months": [117, 120, 154, 147, 147, 128, 114, 117, 133, 133, 116, 120]},
   "KA": {"place": "Bengaluru", "year": 1517, "months": [148, 141, 159, 148, 133, 109, 112, 109, 103, 115, 119, 121]},
   "TN": {"place": "Chennai", "year": 1483, "months": [145, 141, 160, 150, 134, 117, 109, 108, 109, 110, 84, 116]},
-  "TS": {"place": "Hyderabad", "year": 1461, "months": [144, 137, 150, 130, 137, 108, 101, 101, 91, 117, 109, 136]}
+  "TS": {"place": "Hyderabad", "year": 1461, "months": [144, 137, 150, 130, 137, 108, 101, 101, 91, 117, 109, 136]},
+  "AP": {"place": "Vijayawada", "year": 1442, "months": [139, 133, 152, 142, 131, 107, 95, 99, 102, 118, 102, 121]},
+  "KL": {"place": "Kochi", "year": 1199, "months": [130, 111, 144, 131, 114, 93, 54, 52, 92, 116, 65, 98]},
+  "MP": {"place": "Bhopal", "year": 1563, "months": [149, 137, 166, 150, 149, 119, 83, 74, 117, 143, 138, 138]},
+  "DL": {"place": "New Delhi", "year": 1442, "months": [108, 116, 140, 140, 132, 114, 104, 117, 123, 128, 111, 109]},
+  "HR": {"place": "Hisar", "year": 1464, "months": [108, 114, 141, 139, 131, 112, 113, 127, 133, 128, 110, 109]},
+  "PB": {"place": "Ludhiana", "year": 1438, "months": [108, 107, 138, 136, 135, 112, 113, 121, 127, 123, 114, 106]}
 } }
 ```
 
 Mark: proven as a calculation. Source: PVWatts version 8 of the United States' national laboratory, which has weather files for India, asked on 1 January 2027 for one large town per state. https://developer.nlr.gov/docs/solar/pvwatts/v8/
 
-The free demo key gives about 10 calls an hour from one place, so these states could not be asked in this session. Missing: AP, KL, MP, DL, HR, PB.
-
-The EU tool PVGIS, which also covers India, was closed for repair on 1 January 2027. The ministry speaks of 300 units a month for 3 kW (about 1,200 a year per kW), a careful value.
+The EU tool PVGIS, which also covers India, was closed for repair on 1 January 2027. The ministry speaks of "over 300 units a month" for 3 kW (about 1,200 a year per kW), a careful value: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc2025313520001.pdf .
 
 Builder rule: dust, heat and shadow take more away in India than the 14 % used here. Show the calculated value and a careful value (minus 15 %) side by side.
 <!-- yield -->
