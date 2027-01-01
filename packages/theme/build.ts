@@ -3,6 +3,7 @@
  *   dist/tokens.css             the faces, every token in light and dark, reduced motion, the
  *                               keyframes
  *   dist/base.css               the element base
+ *   dist/breakpoints.css        the window's steps, for Tailwind's `md:` and `lg:`
  *   dist/theme.js + .d.ts       the theme object, and the tokens and contrast pairs as code
  *   dist/tokens.json            the flat `--name` → light value map
  *   dist/contrast.pairs.json    every declared pair measured in every mode
@@ -13,7 +14,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { measurePairs } from './src/contrast';
-import { lightTokenMap, renderTokensCss } from './src/emit-css';
+import { lightTokenMap, renderBreakpointsCss, renderTokensCss } from './src/emit-css';
 import { buildThemeObject, renderThemeTs } from './src/emit-theme';
 import { assertWeightsShipped, readBundledFaces } from './src/font-metrics';
 import { COLOR_TOKENS, DARK, LIGHT } from './src/tokens/colors';
@@ -77,6 +78,7 @@ function main() {
 
   writeFileSync(join(distDir, 'tokens.css'), renderTokensCss(css('keyframes.css')));
   writeFileSync(join(distDir, 'base.css'), css('base.css'));
+  writeFileSync(join(distDir, 'breakpoints.css'), renderBreakpointsCss());
   writeFileSync(join(distDir, 'tokens.json'), `${JSON.stringify(lightTokenMap(), null, 2)}\n`);
   writeFileSync(
     join(distDir, 'contrast.pairs.json'),

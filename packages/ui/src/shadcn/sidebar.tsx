@@ -54,7 +54,7 @@ export function SidebarGroupLabel({ children, id }: { children: ReactNode; id: s
 
 /** The look of a line of the menu: its icon keeps its place as the menu folds. */
 const LINE =
-  'relative flex h-nav-row w-full cursor-pointer items-center gap-2.5 overflow-hidden rounded-sm border-0 bg-transparent px-3 text-left text-sm font-normal whitespace-nowrap text-inherit no-underline select-none hover:bg-sidebar-hover hover:text-sidebar-strong aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground';
+  'relative flex h-nav-row w-full cursor-pointer items-center gap-2.5 overflow-hidden rounded-sm border-0 bg-transparent px-3 text-start text-sm font-normal whitespace-nowrap text-inherit no-underline select-none hover:bg-sidebar-hover hover:text-sidebar-strong aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground';
 
 interface SidebarLineProps {
   /** Its words in a tip, once the menu is folded and draws none. */

@@ -36,7 +36,7 @@ export function DataTableHeadCell<Key extends string>({
     >
       <Press
         className={cn(
-          'group/sort -mx-2 inline-flex h-8 max-w-[calc(100%+var(--sp-4))] cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-inherit hover:bg-accent hover:text-foreground',
+          'group/sort -mx-2 inline-flex h-control-sm max-w-[calc(100%+var(--sp-4))] cursor-pointer items-center gap-1 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-inherit hover:bg-accent hover:text-foreground',
           figure && 'flex-row-reverse',
           way !== undefined && 'text-foreground',
         )}

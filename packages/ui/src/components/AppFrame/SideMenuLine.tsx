@@ -54,7 +54,7 @@ export function SideMenuLine({ item, current, folded, lit, onNavigate }: SideMen
       {waits === undefined ? null : (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1.5 left-6.5 size-2 rounded-full bg-sidebar-accent-foreground opacity-0 ring-2 ring-sidebar transition-opacity group-data-[collapsible=icon]/sidebar:opacity-100"
+          className="pointer-events-none absolute top-1.5 start-6.5 size-2 rounded-full bg-sidebar-accent-foreground opacity-0 ring-2 ring-sidebar transition-opacity group-data-[collapsible=icon]/sidebar:opacity-100"
         />
       )}
     </li>

@@ -1,6 +1,8 @@
 /* The names shadcn's parts are written in, each pointing at one of our tokens: a colour, a size or a
-   corner changes in @raylinea/theme. Tailwind's own colours, text sizes, corners and shadows are
-   switched off first, so a class that names one of those draws nothing. Its 4 px spacing steps stay. */
+   corner changes in @raylinea/theme. Tailwind's own colours, text sizes, corners, shadows, widths and
+   window steps are switched off first, so a class that names one of those draws nothing. Its 4 px
+   spacing steps stay. */
+@import "@raylinea/theme/breakpoints.css";
 @source ".";
 
 /* Dark: the person's own choice, or the device's while they have made none. */
@@ -109,6 +111,19 @@
   --spacing-topbar: var(--header-h);
   --spacing-page: var(--screen-pad-desktop);
   --spacing-page-narrow: var(--screen-pad-narrow);
+
+  /* How wide a part that covers the page may be: `max-w-dialog`. */
+  --container-*: initial;
+  --container-dialog: var(--dialog-w);
+  --container-palette: var(--palette-w);
+  --container-panel: var(--panel-w);
+  --container-panel-wide: var(--panel-w-wide);
+
+  /* What stands over what: `z-over`. Inside one part, `z-1` to `z-3`. */
+  --z-index-bar: var(--z-bar);
+  --z-index-skip: var(--z-skip);
+  --z-index-over: var(--z-over);
+  --z-index-float: var(--z-float);
 
   /* By job, as shadcn uses them: `sm` a part inside a control or a card, `md` and `lg` a control or a
      menu's row, `xl` a card, `2xl` a dialog, `page` the page's card in the frame. */

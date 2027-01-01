@@ -19,7 +19,7 @@ export function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        'group flex h-control w-full shrink-0 cursor-pointer items-center justify-between gap-3 px-3 text-left text-field text-foreground off:cursor-not-allowed data-placeholder:not-off:text-placeholder',
+        'group flex h-control w-full shrink-0 cursor-pointer items-center justify-between gap-3 px-3 text-start text-field text-foreground off:cursor-not-allowed data-placeholder:not-off:text-placeholder',
         className,
       )}
       {...props}

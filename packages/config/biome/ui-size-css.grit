@@ -1,0 +1,30 @@
+language css
+
+// A ui stylesheet types no size. Two shapes, comments never read:
+//   · any non-zero px, rem or em in a `font-size` or a `border-*-radius`;
+//   · anywhere else, a length of 4 px or more, or any in rem. Under 4 px is a line's own width or a
+//     ring's, which no token names. A width inside @media passes: it cannot read a token.
+// Each is from @raylinea/theme: var(--fs-*), var(--r-*), var(--sp-*), var(--control-h-*). 0 and % pass.
+or {
+  CssGenericProperty() as $declaration where {
+    $declaration <: or {
+      includes "font-size",
+      includes "radius"
+    },
+    $declaration <: r"(?s)\s*(?:font-size|border(?:-[a-z]+)*-radius)\s*:.*",
+    $declaration <: r"(?s).*?(?:^|[^\w.#-])(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em)\b.*",
+    register_diagnostic(span=$declaration, message="Raw type size or radius in packages/ui — use var(--fs-<role>) or a named radius var(--r-*) from @raylinea/theme.")
+  },
+  CssRegularDimension() as $size where {
+    $size <: or {
+      includes "px",
+      includes "rem"
+    },
+    $size <: r"-?(?:(?:[4-9]|[1-9]\d+)(?:\.\d+)?px|(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)rem)",
+    not $size <: within CssMediaAtRule() ,
+    not $size <: within CssGenericProperty() as $held where {
+      $held <: r"(?s)\s*(?:font-size|border(?:-[a-z]+)*-radius)\s*:.*"
+    } ,
+    register_diagnostic(span=$size, message="Raw size in packages/ui — use var(--sp-*), var(--control-h-*) or another size from @raylinea/theme.")
+  }
+}

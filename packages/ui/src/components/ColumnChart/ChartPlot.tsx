@@ -68,7 +68,7 @@ export function ChartPlot<Key extends string>({
           <span
             key={tick}
             style={{ bottom: `${(tick / top) * 100}%` }}
-            className="relative col-start-1 row-start-1 translate-y-1/2 self-end text-right text-xs text-muted-foreground tabular-nums"
+            className="relative col-start-1 row-start-1 translate-y-1/2 self-end text-end text-xs text-muted-foreground tabular-nums"
           >
             {write.short(tick)}
           </span>
@@ -111,7 +111,7 @@ export function ChartPlot<Key extends string>({
             }}
             aria-hidden="true"
             data-read={index === at}
-            className="relative flex min-w-0 flex-1 items-end justify-center gap-0.5 rounded-xs px-px transition-[background-color] data-[read=true]:bg-accent sm:px-1"
+            className="relative flex min-w-0 flex-1 items-end justify-center gap-0.5 rounded-xs px-px transition-[background-color] data-[read=true]:bg-accent md:px-1"
           >
             {series.map(({ key }, which) => (
               <Bar

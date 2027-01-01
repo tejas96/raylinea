@@ -9,7 +9,7 @@ import { DataTableHeadCell } from './DataTableHeadCell';
 import { DataTableRow } from './DataTableRow';
 
 const WIDTH: Record<NonNullable<DataTableColumn<unknown>['width']>, string> = {
-  narrow: 'w-28',
+  narrow: 'w-32',
   middle: 'w-44',
   wide: 'w-64',
 };
@@ -50,7 +50,7 @@ export function DataTableGrid<Row, Key extends string>({
       >
         <colgroup>
           <col className="w-52 md:w-72" />
-          {columns.map(({ key, width = 'middle' }) => (
+          {columns.map(({ key, figure, width = figure ? 'narrow' : 'middle' }) => (
             <col key={key} className={WIDTH[width]} />
           ))}
           {acts === undefined ? null : <col className="w-13" />}
@@ -105,7 +105,7 @@ function WaitingRows({ columns, acts }: WaitingRowsProps) {
       </TableCell>
       {columns.map(({ key, figure }) => (
         <TableCell key={key} end={figure}>
-          <span className={cn('rl-skeleton block h-3.5', width, figure && 'ml-auto')} />
+          <span className={cn('rl-skeleton block h-3.5', width, figure && 'ms-auto')} />
         </TableCell>
       ))}
       {acts ? <TableCell pin="end" /> : null}

@@ -28,8 +28,15 @@ export const LAYOUT = {
   /** A chip, and a badge or a tag. */
   'chip-h': 28,
   'badge-h': 22,
+  /** The window's two steps: from a narrow page to a wide one, and to the one with the side menu. */
+  'bp-tablet': 768,
   'bp-desktop': 968,
   'form-max': 480,
+  /** The widest a dialog, the search, a form's panel and a panel with columns in it may be. */
+  'dialog-w': 448,
+  'palette-w': 576,
+  'panel-w': 560,
+  'panel-w-wide': 896,
   /** The least room a press takes, whatever is drawn inside it. */
   'touch-min': 36,
 } as const;
@@ -42,6 +49,9 @@ export const LAYOUT_TOUCH = {
   'touch-min': 44,
   'nav-row-h': 44,
 } as const satisfies Partial<Record<keyof typeof LAYOUT, number>>;
+
+/** What stands over what: the bar over a page, the skip link, a dialog or panel, a float it opens. */
+export const LAYER = { 'z-bar': 20, 'z-skip': 30, 'z-over': 60, 'z-float': 70 } as const;
 
 /** Corners, one per job, each rounder than the part it holds. */
 export const RADIUS = {

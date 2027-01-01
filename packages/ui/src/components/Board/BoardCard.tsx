@@ -98,7 +98,7 @@ export function BoardCard({
           {name}
         </a>
         {acts.length === 0 ? null : (
-          <span className="relative z-1 -my-2 -mr-2 shrink-0">
+          <span className="relative z-1 -my-2 -me-2 shrink-0">
             <Menu items={acts} label={actsLabel} />
           </span>
         )}

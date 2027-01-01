@@ -5,6 +5,10 @@
   overflow: visible;
 }
 
+.rl-shell-glyph[data-turns]:dir(rtl) {
+  scale: -1 1;
+}
+
 .rl-shell-glyph[data-tone="secondary"] {
   color: var(--text-secondary);
 }

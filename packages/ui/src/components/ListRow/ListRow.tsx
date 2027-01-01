@@ -6,7 +6,7 @@ export function ListRow({ icon, title, subtitle, trailing, onClick }: ListRowPro
   return (
     <Press
       data-slot="list-row"
-      className="flex min-h-touch w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-[background-color] hover:bg-accent"
+      className="flex min-h-touch w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-start transition-[background-color] hover:bg-accent"
       onClick={onClick}
     >
       <IconTile size={32}>{icon}</IconTile>

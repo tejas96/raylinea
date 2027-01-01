@@ -20,7 +20,7 @@ export function DialogContent({ className, ...props }: Styled<DialogPrimitive.Po
             data-slot="dialog-content"
             className={cn(
               OVERLAY,
-              'flex w-full max-w-md flex-col gap-4 rounded-2xl p-6',
+              'flex w-full max-w-dialog flex-col gap-4 rounded-2xl p-6',
               className,
             )}
             {...props}

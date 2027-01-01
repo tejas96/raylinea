@@ -9,6 +9,7 @@ import {
   ELEVATION_DARK,
   ELEVATION_LIGHT,
   type ElevationLevel,
+  LAYER,
   LAYOUT,
   LAYOUT_TOUCH,
   RADIUS,
@@ -78,6 +79,7 @@ function rootDeclarations(): Declarations {
     ...palette(LIGHT),
     ...type,
     ...sizes,
+    ...LAYER,
     ...elevation(ELEVATION_LIGHT),
     ...motion,
   };
@@ -130,6 +132,15 @@ export function renderTokensCss(keyframes: string): string {
     `@media (pointer:coarse){\n${block(':root', touch)}}\n`,
     keyframes,
   ].join('\n');
+}
+
+/** `dist/breakpoints.css`: a media query cannot read a custom property, so Tailwind gets the numbers. */
+export function renderBreakpointsCss(): string {
+  const steps = { md: LAYOUT['bp-tablet'], lg: LAYOUT['bp-desktop'] };
+  const lines = Object.entries(steps).map(
+    ([step, width]) => `  --breakpoint-${step}:${px(width)};`,
+  );
+  return `@theme{\n  --breakpoint-*:initial;\n${lines.join('\n')}\n}\n`;
 }
 
 /** The flat `--name` → light value map the `ui-colour-pairs` invariant reads. */

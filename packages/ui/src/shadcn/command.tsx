@@ -97,7 +97,7 @@ export function CommandItem({ className, children, ...props }: CommandItemProps)
       {...props}
       render={(row, { highlighted }) => (
         <div {...row}>
-          {highlighted ? <Glide id="command-lit" className="-z-10 rounded-md bg-accent" /> : null}
+          {highlighted ? <Glide id="command-lit" className="-z-1 rounded-md bg-accent" /> : null}
           {children}
         </div>
       )}

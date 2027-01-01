@@ -1,6 +1,6 @@
 # @raylinea/theme — every visual value, typed once
 
-- `src/tokens/` is the one source: colour, type, spacing, corners, shadow, motion.
+- `src/tokens/` is the one source: colour, type, spacing, corners, widths, layers, window steps, shadow, motion.
 - A colour name is declared once in `COLOR_TOKENS`. Light and dark must hold every name, or it does not compile.
 - A new colour pair joins `src/contrast.ts` with its lowest contrast, for light and dark.
 - Geist sets every title and every large figure (in a part: `font-heading`). Inter sets every other word. Two weights: 400 and 500.

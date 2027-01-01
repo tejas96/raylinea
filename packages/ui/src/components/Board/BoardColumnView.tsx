@@ -55,7 +55,7 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
             {format.number(count)}
           </span>
           {sum === undefined || narrow ? null : (
-            <span className="ml-auto shrink-0 font-sans text-xs font-normal text-muted-foreground tabular-nums">
+            <span className="ms-auto shrink-0 font-sans text-xs font-normal text-muted-foreground tabular-nums">
               {sum}
             </span>
           )}

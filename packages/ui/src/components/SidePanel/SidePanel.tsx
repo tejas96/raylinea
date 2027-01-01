@@ -15,6 +15,7 @@ export function SidePanel({
   subtitle,
   meta,
   footer,
+  size = 'form',
   children,
 }: SidePanelProps) {
   const wide = useSidePanelWide();
@@ -25,7 +26,10 @@ export function SidePanel({
       modal={!wide}
       disablePointerDismissal={wide}
     >
-      <DrawerContent side={wide ? 'right' : 'bottom'}>
+      <DrawerContent
+        side={wide ? 'right' : 'bottom'}
+        className={wide && size === 'wide' ? 'max-w-panel-wide' : undefined}
+      >
         <div className={`shrink-0 pt-4 pb-3 md:pt-6 ${EDGE}`}>
           <DialogHead
             title={<DrawerTitle>{title}</DrawerTitle>}

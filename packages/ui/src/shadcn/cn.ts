@@ -4,8 +4,8 @@ import { createCn } from 'cn/config';
 export type Styled<Props> = Omit<Props, 'className'> & { className?: string };
 
 /**
- * Joins classes, the later one winning where two set the same thing. It is told the sizes
- * and corners `tailwind.css` adds to Tailwind's own: without them `text-field` reads as a colour, and
+ * Joins classes, the later one winning where two set the same thing. It is told the sizes,
+ * corners, widths and layers `tailwind.css` adds to Tailwind's own: without them `text-field` reads as a colour, and
  * the next colour drops it.
  */
 export const cn = createCn({
@@ -13,6 +13,7 @@ export const cn = createCn({
     theme: {
       text: ['field'],
       radius: ['page'],
+      container: ['dialog', 'palette', 'panel', 'panel-wide'],
       spacing: [
         'control-sm',
         'control',
@@ -28,5 +29,6 @@ export const cn = createCn({
         'page-narrow',
       ],
     },
+    classGroups: { z: [{ z: ['bar', 'skip', 'over', 'float'] }] },
   },
 });

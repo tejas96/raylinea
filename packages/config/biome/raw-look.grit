@@ -1,0 +1,41 @@
+language js
+
+// A class or a style takes no look of its own, in a part or on a screen. Comments are never read:
+//   · a value typed inside a class: `p-[13px]`, `shadow-[0_0_9px_red]`, `bg-[#123456]`;
+//   · Tailwind's own time and curve: `duration-300`, `ease-in`;
+//   · a layer as a number: `z-50`, `zIndex: 50` (`z-1` to `z-9` order things inside one part);
+//   · a weight as a number: `fontWeight: 700`.
+// Each has a name in @raylinea/theme: p-3, h-control, shadow-md, bg-card, duration-(--dur-standard),
+// z-over, font-medium. A width or a calc() over tokens in a class passes.
+or {
+  or {
+    JsStringLiteralExpression(),
+    JsTemplateChunkElement(),
+    JsxString()
+  } as $text where {
+    $text <: or {
+      and { includes "-[",
+      or {
+        r"(?s).*-\[(?:[^\]\s]*[^A-Za-z0-9.#\]\s-])?-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|ms|s)(?:[^A-Za-z0-9-].*)?",
+        r"(?s).*-\[[^\]\s]*(?:#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|oklch|lab|rgba|hsla)\().*"
+      } },
+      and { or {
+        includes "duration-",
+        includes "delay-",
+        includes "ease-"
+      },
+      r"(?s)(?:.*[\s:\x22\x27\x60])?(?:(?:duration|delay)-[1-9]\d*|ease-(?:in|out|linear|in-out))(?:[\s\x22\x27\x60!].*)?" },
+      and { includes "z-",
+      r"(?s)(?:.*[\s:\x22\x27\x60])?-?z-(?:\d\d+|\[[^\]]*\])(?:[\s\x22\x27\x60!].*)?" }
+    },
+    register_diagnostic(span=$text, message="A look typed in a class — use a name from @raylinea/theme: p-3, h-control, shadow-md, bg-card, duration-(--dur-standard), z-over.")
+  },
+  JsPropertyObjectMember() as $pair where {
+    $pair <: or {
+      includes "fontWeight",
+      includes "zIndex"
+    },
+    $pair <: r"(?s)[\x22\x27]?(?:fontWeight\s*[\x22\x27]?\s*:\s*[\x22\x27]?(?:\d+|bold\w*|light\w*)|zIndex[\x22\x27]?\s*:\s*-?\d\d+)[\x22\x27]?\s*",
+    register_diagnostic(span=$pair, message="Raw weight or layer — use var(--fw-*) or var(--z-*) from @raylinea/theme.")
+  }
+}

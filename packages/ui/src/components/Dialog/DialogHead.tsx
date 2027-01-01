@@ -26,7 +26,7 @@ export function DialogHead({ title, overline, subtitle, closeLabel, onClose }: D
         {title}
         {subtitle === undefined ? null : <Text color="secondary">{subtitle}</Text>}
       </div>
-      <div className="-mr-2.5 flex h-lh items-center text-base">
+      <div className="-me-2.5 flex h-lh items-center text-base">
         <IconButton label={closeLabel} variant="ghost" onClick={onClose}>
           <ShellGlyph name="close" size="md" tone="current" />
         </IconButton>

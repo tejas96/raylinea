@@ -21,7 +21,7 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
   const keys = useSearchKeyCaps();
   return (
     // Beside the menu it is the head of the page's card, and the grey over it hides what scrolls by.
-    <header className={cn('rl-top-bar sticky top-0 z-20 shrink-0', wide && 'bg-sidebar pt-2')}>
+    <header className={cn('rl-top-bar sticky top-0 z-bar shrink-0', wide && 'bg-sidebar pt-2')}>
       <div
         className={cn(
           'flex h-topbar items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4',
@@ -50,7 +50,7 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
             aria-label={words.search}
             aria-keyshortcuts="Meta+K Control+K"
             onClick={bar.onSearch}
-            className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-left text-sm text-placeholder inset-ring inset-ring-border hover:bg-accent hover:text-foreground"
+            className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-start text-sm text-placeholder inset-ring inset-ring-border hover:bg-accent hover:text-foreground"
           >
             <ShellGlyph name="search" size="sm" tone="current" />
             <span className="min-w-0 flex-1 truncate">{words.search}</span>

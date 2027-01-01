@@ -38,7 +38,7 @@ export function DatePicker({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           className={cn(
-            'flex min-h-control w-full cursor-pointer items-center justify-between gap-3 px-3 text-left text-field text-foreground tabular-nums off:cursor-not-allowed',
+            'flex min-h-control w-full cursor-pointer items-center justify-between gap-3 px-3 text-start text-field text-foreground tabular-nums off:cursor-not-allowed',
             chosen === undefined && 'not-off:text-placeholder',
           )}
           disabled={disabled}
