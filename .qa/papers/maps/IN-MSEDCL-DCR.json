@@ -1,0 +1,307 @@
+{
+ "paper": "IN-MSEDCL-DCR",
+ "file": "files/IN/MSEDCL/Faceless-paperless-guidelines-2024-11-07.pdf",
+ "pages": [
+  9
+ ],
+ "kind": "places",
+ "stage": "declaration",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "home",
+  "society"
+ ],
+ "signers": [
+  {
+   "who": "company",
+   "page": 9,
+   "x": 387,
+   "y": 200,
+   "w": 135,
+   "h": 24
+  }
+ ],
+ "seal": [
+  {
+   "who": "company",
+   "page": 9,
+   "x": 290,
+   "y": 186,
+   "w": 90,
+   "h": 40
+  }
+ ],
+ "stampPaper": {
+  "value": 0,
+  "source": "The form says \"(On a plain Paper)\""
+ },
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "M/S … [Company Name]",
+   "fact": "company.name",
+   "page": 9,
+   "x": 202,
+   "y": 664.6,
+   "w": 190,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "installed … KW [Capacity]",
+   "fact": "system.dcKwp",
+   "page": 9,
+   "x": 114,
+   "y": 644.8,
+   "w": 57,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "for … [Consumer Name]",
+   "fact": "customer.name",
+   "page": 9,
+   "x": 85,
+   "y": 624.9,
+   "w": 279,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "at … [Address]",
+   "fact": "site.address",
+   "page": 9,
+   "x": 72,
+   "y": 604.9,
+   "w": 107,
+   "h": 17,
+   "size": 7,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "application number",
+   "fact": "connection.applicationNumber",
+   "page": 9,
+   "x": 348,
+   "y": 605.1,
+   "w": 95,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "dated … [date of application]",
+   "fact": "connection.appliedOn",
+   "page": 9,
+   "x": 97,
+   "y": 585.3,
+   "w": 178,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "under … [DISCOM Name]",
+   "fact": "connection.gridCompanyShort",
+   "page": 9,
+   "x": 72,
+   "y": 565.3,
+   "w": 115,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "PV Module Capacity:",
+   "fact": "system.moduleW",
+   "page": 9,
+   "x": 232,
+   "y": 482.5,
+   "w": 268,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "W"
+  },
+  {
+   "label": "Number of PV Modules:",
+   "fact": "system.moduleCount",
+   "page": 9,
+   "x": 250,
+   "y": 459.5,
+   "w": 250,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number"
+  },
+  {
+   "label": "Sr No of PV Module",
+   "fact": "serials.modules",
+   "page": 9,
+   "x": 232,
+   "y": 431.5,
+   "w": 298,
+   "h": 21,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if system.moduleCount <= 12"
+  },
+  {
+   "label": "Sr No of PV Module",
+   "fact": "serials.modules",
+   "page": 9,
+   "x": 232,
+   "y": 436.5,
+   "w": 298,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if system.moduleCount > 12",
+   "text": "See the signed list of serial numbers"
+  },
+  {
+   "label": "PV Module Make:",
+   "fact": "system.moduleMake",
+   "page": 9,
+   "x": 220,
+   "y": 413.5,
+   "w": 280,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Cell manufacturer’s name",
+   "fact": "system.cellMaker",
+   "page": 9,
+   "x": 255,
+   "y": 390.5,
+   "w": 245,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Cell GST invoice No",
+   "fact": "system.cellInvoiceNumber",
+   "page": 9,
+   "x": 232,
+   "y": 366.5,
+   "w": 268,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "I, …",
+   "fact": "company.signatoryName",
+   "page": 9,
+   "x": 93,
+   "y": 310.3,
+   "w": 104,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "on behalf of M/S … [Company Name]",
+   "fact": "company.name",
+   "page": 9,
+   "x": 275,
+   "y": 310.3,
+   "w": 172,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "For M/S",
+   "fact": "company.name",
+   "page": 9,
+   "x": 328,
+   "y": 171.4,
+   "w": 193,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Name:",
+   "fact": "company.signatoryName",
+   "page": 9,
+   "x": 320,
+   "y": 151.6,
+   "w": 202,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Designation:",
+   "fact": "company.signatoryRole",
+   "page": 9,
+   "x": 349,
+   "y": 131.7,
+   "w": 172,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Phone:",
+   "fact": "company.phone",
+   "page": 9,
+   "x": 322,
+   "y": 111.9,
+   "w": 199,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Email:",
+   "fact": "company.email",
+   "page": 9,
+   "x": 322,
+   "y": 91.2,
+   "w": 137,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.mahadiscom.in/ismart/media/FACELESS_PAPERLESS_GUIDELINES_07.11.24.pdf",
+ "edition": "7 November 2024",
+ "read": "2027-01-01",
+ "notes": "Page 9. The place for the address is 107 pt wide: two small lines. With more than 12 modules the list of serial numbers is a page of its own. The cell maker and the cell invoice come from the module maker’s certificate: ask the supplier."
+}

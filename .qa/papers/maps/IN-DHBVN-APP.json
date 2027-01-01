@@ -1,0 +1,253 @@
+{
+ "paper": "IN-DHBVN-APP",
+ "file": "files/IN/DHBVN/Sales-circular-D-33-2021.pdf",
+ "pages": [
+  28,
+  29
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "DHBVN",
+ "market": "IN",
+ "state": "HR",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 29,
+   "x": 360,
+   "y": 550,
+   "w": 160,
+   "h": 40
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [
+  "certificate of authorised signatory (not for homes)",
+  "papers of ownership",
+  "latest electricity bill",
+  "online payment",
+  "copy of Aadhaar card"
+ ],
+ "lastDay": "Feasibility 15 days; letter of approval 22 days (10 days up to 5 kWp)",
+ "fields": [
+  {
+   "label": "(Distribution Licensee Name)",
+   "fact": "connection.gridCompanyShort",
+   "page": 28,
+   "x": 108,
+   "y": 562.9,
+   "w": 119,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "(Name of the Division)",
+   "fact": "connection.gridDivision",
+   "page": 28,
+   "x": 108,
+   "y": 543.9,
+   "w": 119,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 28,
+   "x": 104,
+   "y": 470.0,
+   "w": 116,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name",
+   "fact": "customer.name",
+   "page": 28,
+   "x": 340,
+   "y": 400.0,
+   "w": 200,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Father’s Name",
+   "fact": "customer.fatherName",
+   "page": 28,
+   "x": 385,
+   "y": 375.0,
+   "w": 155,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address",
+   "fact": "site.address",
+   "page": 28,
+   "x": 349,
+   "y": 331,
+   "w": 190,
+   "h": 32,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Consumer No. (A/c. No.)",
+   "fact": "connection.consumerNumber",
+   "page": 28,
+   "x": 302,
+   "y": 285,
+   "w": 239,
+   "h": 26,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Category (Domestic/ Non-Domestic/ Commercial/Industrial etc. specify)",
+   "fact": "connection.category",
+   "page": 28,
+   "x": 302,
+   "y": 234,
+   "w": 239,
+   "h": 51,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Aadhaar Number",
+   "fact": "customer.idNumber",
+   "page": 28,
+   "x": 302,
+   "y": 211,
+   "w": 239,
+   "h": 23,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Telephone number",
+   "fact": "customer.phone",
+   "page": 28,
+   "x": 302,
+   "y": 188,
+   "w": 239,
+   "h": 23,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Email Address",
+   "fact": "customer.email",
+   "page": 28,
+   "x": 302,
+   "y": 165,
+   "w": 239,
+   "h": 23,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Sanctioned Load/ Contracted Demand (kW/ kVA/ HP)",
+   "fact": "connection.sanctionedLoadKw",
+   "page": 28,
+   "x": 302,
+   "y": 126,
+   "w": 239,
+   "h": 26,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 5,
+   "unit": "kW"
+  },
+  {
+   "label": "Existing Connectivity Voltage (Single Phase LT/ Three Phase LT/ Three Phase HT)",
+   "fact": "connection.supplyKind",
+   "page": 28,
+   "x": 302,
+   "y": 88,
+   "w": 239,
+   "h": 38,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5,
+   "words": {
+    "LT_SINGLE": "Single Phase LT",
+    "LT_THREE": "Three Phase LT",
+    "HT_THREE": "Three Phase HT"
+   }
+  },
+  {
+   "label": "Capacity of RTSPV system proposed to be connected (kW)",
+   "fact": "system.acKw",
+   "page": 29,
+   "x": 302,
+   "y": 668,
+   "w": 239,
+   "h": 26,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 5,
+   "unit": "kW"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 29,
+   "x": 104,
+   "y": 536.0,
+   "w": 116,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Place",
+   "fact": "paper.place",
+   "page": 29,
+   "x": 106,
+   "y": 495.0,
+   "w": 114,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2021/SC_No._D-33-2021.pdf",
+ "edition": "HERC regulations 2021, circular D-33/2021",
+ "read": "2027-01-01",
+ "notes": "Format 1 in Sales Circular D-33/2021, pages 28 and 29. The application number is given by DHBVN. The name must be the one of the service agreement; otherwise a change of tenancy comes first."
+}

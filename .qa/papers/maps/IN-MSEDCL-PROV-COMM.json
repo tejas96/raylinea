@@ -1,0 +1,172 @@
+{
+ "paper": "IN-MSEDCL-PROV-COMM",
+ "file": "files/IN/MSEDCL/Faceless-paperless-guidelines-2024-11-07.pdf",
+ "pages": [
+  7,
+  8
+ ],
+ "kind": "places",
+ "stage": "inspection",
+ "gridCompany": "MSEDCL",
+ "market": "IN",
+ "state": "MH",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 7,
+   "x": 59,
+   "y": 76,
+   "w": 150,
+   "h": 40
+  },
+  {
+   "who": "company",
+   "page": 7,
+   "x": 425,
+   "y": 76,
+   "w": 110,
+   "h": 40
+  },
+  {
+   "who": "gridCompany",
+   "page": 8,
+   "x": 59,
+   "y": 706,
+   "w": 160,
+   "h": 34
+  }
+ ],
+ "seal": [
+  {
+   "who": "company",
+   "page": 7,
+   "x": 311,
+   "y": 112,
+   "w": 90,
+   "h": 34
+  },
+  {
+   "who": "gridCompany",
+   "page": 8,
+   "x": 240,
+   "y": 650,
+   "w": 90,
+   "h": 60
+  }
+ ],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "… KWp capacity",
+   "fact": "system.dcKwp",
+   "page": 7,
+   "x": 267,
+   "y": 216.8,
+   "w": 43,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "installed at the site",
+   "fact": "site.city",
+   "page": 7,
+   "x": 485,
+   "y": 216.8,
+   "w": 48,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "District",
+   "fact": "site.district",
+   "page": 7,
+   "x": 91,
+   "y": 185,
+   "w": 120,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "installed by M/S",
+   "fact": "company.name",
+   "page": 7,
+   "x": 423,
+   "y": 185,
+   "w": 91,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "on",
+   "fact": "job.installedOn",
+   "page": 7,
+   "x": 61,
+   "y": 169.1,
+   "w": 120,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "inspected … on dt.",
+   "fact": "job.inspectedOn",
+   "page": 8,
+   "x": 67,
+   "y": 762,
+   "w": 83,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "rule": "show only if job.inspectedOn is known"
+  },
+  {
+   "label": "Signature of the agency with name",
+   "fact": "company.signatoryName",
+   "page": 7,
+   "x": 311,
+   "y": 100,
+   "w": 109,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "date",
+   "fact": "paper.date",
+   "page": 7,
+   "x": 311,
+   "y": 88,
+   "w": 109,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.mahadiscom.in/ismart/media/FACELESS_PAPERLESS_GUIDELINES_07.11.24.pdf",
+ "edition": "7 November 2024",
+ "read": "2027-01-01",
+ "notes": "Lower half of page 7 and page 8 (Proforma-A). The place for \"site\" is 48 pt wide: only the town fits, the full address stands in the upper half. Page 8 names a letter of 2022 and is filled by the MSEDCL officer.",
+ "sameSheetAs": "IN-MSEDCL-COMM"
+}

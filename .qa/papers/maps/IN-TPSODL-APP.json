@@ -1,0 +1,255 @@
+{
+ "paper": "IN-TPSODL-APP",
+ "file": "files/IN/TPSODL/Form-5-net-metering-application.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "TPSODL",
+ "market": "IN",
+ "state": "OD",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 423,
+   "y": 138,
+   "w": 140,
+   "h": 26
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Distribution Licensee",
+   "fact": "connection.gridCompanyShort",
+   "page": 1,
+   "x": 193,
+   "y": 629.6,
+   "w": 137,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "[Name of office …]",
+   "fact": "connection.gridOffice",
+   "page": 1,
+   "x": 163,
+   "y": 611.6,
+   "w": 54,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 112,
+   "y": 572.0,
+   "w": 118,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name of applicant",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 418,
+   "y": 479,
+   "w": 150,
+   "h": 25,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Address of applicant",
+   "fact": "site.address",
+   "page": 1,
+   "x": 418,
+   "y": 454,
+   "w": 150,
+   "h": 24,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Service connection number",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 418,
+   "y": 430,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Telephone number(s)",
+   "fact": "customer.phone",
+   "page": 1,
+   "x": 418,
+   "y": 405,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Email ID",
+   "fact": "customer.email",
+   "page": 1,
+   "x": 418,
+   "y": 381,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Rooftop Solar PV Project capacity (Watts)",
+   "fact": "system.dcW",
+   "page": 1,
+   "x": 418,
+   "y": 357,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 5,
+   "unit": "W"
+  },
+  {
+   "label": "Solar PV Project inverter make and type",
+   "fact": "system.inverterMakeModel",
+   "page": 1,
+   "x": 418,
+   "y": 332,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "Solar PV Project inverter has automatic isolation protection (Y/N)?",
+   "fact": "system.antiIslanding",
+   "page": 1,
+   "x": 418,
+   "y": 304,
+   "w": 150,
+   "h": 28,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "Has a Solar Generation Meter been installed(Y/N)?",
+   "fact": "system.hasGenerationMeter",
+   "page": 1,
+   "x": 418,
+   "y": 279,
+   "w": 150,
+   "h": 25,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "Expected date of commissioning of solar PV Project",
+   "fact": "job.plannedOn",
+   "page": 1,
+   "x": 418,
+   "y": 255,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "pad": 5
+  },
+  {
+   "label": "Concerned safety requirement fulfilled (Y/N)",
+   "fact": "system.safetyRulesMet",
+   "page": 1,
+   "x": 418,
+   "y": 230,
+   "w": 150,
+   "h": 24,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "Signature with Name",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 423,
+   "y": 96,
+   "w": 145,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Address",
+   "fact": "customer.address",
+   "page": 1,
+   "x": 423,
+   "y": 68,
+   "w": 145,
+   "h": 27,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.tpsouthernodisha.com/Editor_UploadedDocuments/Content/Form_5_Net_Metering_Application.pdf",
+ "edition": "OERC order 2016, amended 2018",
+ "read": "2027-01-01",
+ "notes": "The capacity is asked in watts, not in kW. Name and address of the signer stand below their labels, as there is no room beside them. Page 2 of the file is empty."
+}
