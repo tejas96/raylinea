@@ -1,20 +1,20 @@
 /* Skeleton — the one look of a part waiting for its read: a well with a band of light
-   passing over it. Any waiting box takes the class `hg-skeleton` and keeps only its own size and
-   radius; a box on a ground the well would not show on sets `--hg-skeleton-ground`. The light is a
+   passing over it. Any waiting box takes the class `rl-skeleton` and keeps only its own size and
+   radius; a box on a ground the well would not show on sets `--rl-skeleton-ground`. The light is a
    transform on its own layer, never the background moving under it, and reduced motion stills it
-   (`hg-shimmer`'s reduced keyframe). It stops when the wait ends, because the box leaves. */
+   (`rl-shimmer`'s reduced keyframe). It stops when the wait ends, because the box leaves. */
 
-.hg-skeleton {
+.rl-skeleton {
   position: relative;
   overflow: hidden;
-  background: var(--hg-skeleton-ground, var(--canvas-sunken));
+  background: var(--rl-skeleton-ground, var(--canvas-sunken));
 }
 
-.hg-skeleton::after {
+.rl-skeleton::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, transparent, var(--glass-edge), transparent);
   transform: translateX(-100%);
-  animation: hg-shimmer var(--amb-shimmer) var(--ease-standard) infinite;
+  animation: rl-shimmer var(--amb-shimmer) var(--ease-standard) infinite;
 }

@@ -77,7 +77,7 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
     ? Math.hypot(box.width, box.height) * 2
     : Math.max(box.width, box.height) * 1.6;
   const ink = document.createElement('span');
-  ink.className = 'hg-pressable-ink';
+  ink.className = 'rl-pressable-ink';
   ink.style.width = `${size}px`;
   ink.style.height = `${size}px`;
   ink.style.left = `${(bounded ? event.clientX - box.left : box.width / 2) - size / 2}px`;
@@ -85,14 +85,14 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
   let layer: HTMLElement = ink;
   if (bounded) {
     layer = document.createElement('span');
-    layer.className = 'hg-pressable-ink-clip';
+    layer.className = 'rl-pressable-ink-clip';
     layer.append(ink);
   }
   host.dataset.inking = '';
   host.append(layer);
   window.setTimeout(() => {
     layer.remove();
-    if (host.querySelector('.hg-pressable-ink') === null) host.removeAttribute('data-inking');
+    if (host.querySelector('.rl-pressable-ink') === null) host.removeAttribute('data-inking');
   }, INK_LIFE_MS);
 }
 
@@ -103,7 +103,7 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
  * SEMANTICS COME THROUGH IT, NOT AROUND IT. `accessibilityRole` and `accessibilityState` are here
  * so that a checkbox, a radio, a tab or a menu row can say what it is and which one is on WITHOUT
  * dropping to the bare element — which is how four components lost the press floor and two lost
- * their semantics. `hg-pressable` is unconditional: the class carries the floor and the focus
+ * their semantics. `rl-pressable` is unconditional: the class carries the floor and the focus
  * ring, and no role can switch either off.
  */
 export function Pressable({
@@ -127,7 +127,7 @@ export function Pressable({
       sink={sink}
       /* `button` is the element's own role — naming it again is the redundancy lint's whole point. */
       role={accessibilityRole === 'button' ? undefined : accessibilityRole}
-      className={classNames('hg-pressable', className)}
+      className={classNames('rl-pressable', className)}
       style={style}
       disabled={disabled}
       aria-label={accessibilityLabel}

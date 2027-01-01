@@ -88,11 +88,6 @@ export interface FormatPack {
   readonly phone: PhoneFormats;
   /** The market's default. A per-user preference may override it. */
   readonly measurementSystem: MeasurementSystem;
-  /**
-   * The calling codes an OTP may be SENT to, per this market's rollout.
-   * A switch, never a code change: enabling a country is a pack revision.
-   */
-  readonly otpDestinationDialCodes: readonly string[];
 }
 
 /**
@@ -133,6 +128,4 @@ export const IN_FORMATS: FormatPack = {
   phone: { dialCode: '+91', nsnGroups: [5, 5], nsnLength: 10 },
   /** Metric. */
   measurementSystem: 'metric',
-  /** `+91` by default; another country code is a pack revision, not a release. */
-  otpDestinationDialCodes: ['+91'],
 };

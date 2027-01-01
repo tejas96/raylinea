@@ -80,7 +80,7 @@ export function SearchPalette({
           ) : (
             <SearchRows query={query} waiting={waiting} onPick={onPick} />
           )}
-          <CommandStatus className="hg-spoken-only">
+          <CommandStatus className="rl-spoken-only">
             {saidOf({ failed: found.kind === 'failed', waiting, count, asked }, words)}
           </CommandStatus>
         </Command>

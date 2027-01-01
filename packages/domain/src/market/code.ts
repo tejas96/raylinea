@@ -9,7 +9,7 @@
  */
 declare const MARKET_CODE: unique symbol;
 
-/** ISO 3166-1 alpha-2, unspeakable outside this package (`CLAUDE.md` §8). */
+/** ISO 3166-1 alpha-2, unspeakable outside this package. */
 export type MarketCode = string & { readonly [MARKET_CODE]: 'market' };
 
 /** India, the one authored market at launch. */

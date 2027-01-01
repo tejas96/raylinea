@@ -13,7 +13,7 @@ export interface ButtonFigures {
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 
 /**
- * `prominent` is a screen's one main verb (Home's *Add lead*): the largest button,
+ * `prominent` is a screen's one main verb: the largest button,
  * read before anything else on the page. At most one per screen, and only on `primary`.
  */
 export type ButtonSize = 'prominent' | 'lg' | 'md' | 'sm';
@@ -71,7 +71,7 @@ export interface ButtonProps {
   expanded?: boolean;
   /**
    * What a screen reader says in place of the words, when the words alone hide a rule the person
-   * must hear ("Continue with Google. Signs you in to the same account as your mobile number.").
+   * must hear ("Save. The price on the page changes at once.").
    * It starts with the visible words, so speech control can still find the button by what it shows.
    * Sets `aria-label`.
    */

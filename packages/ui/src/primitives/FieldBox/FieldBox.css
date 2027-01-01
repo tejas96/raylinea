@@ -1,5 +1,5 @@
 /* FieldBox — the box every field draws: the card colour inside a strong hairline, the accent edge
-   and a soft accent glow on focus, so a field reads as one on every ground, in sunlight and in
+   and a soft accent glow on focus, so a field reads as one on every ground, in light and in
    dark. Each field keeps its own height, padding and layout; this owns the fill, the radius and
    the rings, so ten fields cannot draw ten different ones again. A placeholder is a hint, so it is
    --text-tertiary; on the disabled box it steps up to --text-secondary

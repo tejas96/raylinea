@@ -81,7 +81,7 @@ export function BoardCard({
         if (dragged.current && event.detail > 0) event.preventDefault();
       }}
       data-moves={moves}
-      className="hg-board-card group/card relative list-none rounded-lg p-3 data-[moves=true]:cursor-grab data-[moves=true]:active:cursor-grabbing"
+      className="rl-board-card group/card relative list-none rounded-lg p-3 data-[moves=true]:cursor-grab data-[moves=true]:active:cursor-grabbing"
     >
       <div className="flex min-w-0 items-start gap-1">
         <a

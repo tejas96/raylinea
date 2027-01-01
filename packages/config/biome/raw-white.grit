@@ -13,17 +13,7 @@ or {
       includes "--text-inverse"
     },
     $white <: r"(?s).*(?:var\(--surface(?:-card)?\)|(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--text-inverse\)).*",
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
-  },
-  JsStaticMemberExpression() as $white where {
-    $white <: includes "colors.surface",
-    $white <: r"(?s)(?:.*[^\w.$])?colors\.surface\b.*",
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
-  },
-  JsComputedMemberExpression() as $white where {
-    $white <: includes "colors[",
-    $white <: r"(?s)(?:.*[^\w.$])?colors\[.surface(?:-card)?.\]",
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
+    register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   },
   or {
     JsPropertyObjectMember(),
@@ -32,10 +22,7 @@ or {
     JsAssignmentExpression()
   } as $white where {
     $white <: includes "text-inverse",
-    or {
-      $white <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:backgroundColor|border[A-Za-z]*Color|shadowColor|fill|stroke|ink)[\x22\x27]?\s*[:=][^,;]*\bcolors\[.text-inverse.\].*",
-      $white <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:backgroundColor|boxShadow|border[A-Za-z]*|outline[A-Za-z]*|fill|stroke|ink)[\x22\x27]?\s*[:=][^,;]*var\(--text-inverse\).*"
-    },
-    register_diagnostic(span=$white, message="Raw white — a control part takes var(--hg-control-fill) or useGround().controlFill, a knob or a ring var(--hg-ground) or useGround().ground; a file that truly needs the white says why in a biome-ignore.")
+    $white <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:backgroundColor|boxShadow|border[A-Za-z]*|outline[A-Za-z]*|fill|stroke|ink)[\x22\x27]?\s*[:=][^,;]*var\(--text-inverse\).*",
+    register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   }
 }

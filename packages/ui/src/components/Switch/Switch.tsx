@@ -51,7 +51,7 @@ export function Switch({
     <label
       htmlFor={sid}
       className={cn(
-        'hg-switch inline-flex min-h-touch cursor-pointer items-center gap-3',
+        'inline-flex min-h-touch cursor-pointer items-center gap-3',
         toggleAt === 'end' && 'flex min-w-0 flex-1 flex-row-reverse justify-between',
         disabled && 'cursor-not-allowed',
         !hasError && className,
@@ -61,7 +61,6 @@ export function Switch({
     >
       <BaseSwitch
         id={sid}
-        className="hg-switch-track"
         checked={checked}
         onCheckedChange={(next) => onChange?.(next)}
         disabled={disabled}
@@ -115,14 +114,12 @@ function SwitchWords({
   /* An off switch keeps readable words: they say which setting is off. */
   const ink = 'text-foreground in-data-[disabled=true]:text-muted-foreground';
   if (description === undefined) {
-    return label !== undefined ? (
-      <span className={cn('hg-switch-label text-sm', ink, room)}>{label}</span>
-    ) : null;
+    return label !== undefined ? <span className={cn('text-sm', ink, room)}>{label}</span> : null;
   }
   return (
     <span className={cn('flex min-w-0 flex-col gap-0.5 text-start', room)}>
       {label !== undefined ? (
-        <span className={cn('hg-switch-label text-body-sm font-medium', ink)} id={titleId}>
+        <span className={cn('text-body-sm font-medium', ink)} id={titleId}>
           {label}
         </span>
       ) : null}

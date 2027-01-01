@@ -3,52 +3,52 @@
    IDENTITY, NEVER THEME. A tenant sets its logo, never the colours of the app: without a logo
    the monogram is neutral, the same for every tenant.
 
-   `--hg-tenant-mark-*` are per-instance numbers set from the `size`/`radius` props. */
+   `--rl-tenant-mark-*` are per-instance numbers set from the `size`/`radius` props. */
 
-.hg-tenant-mark {
+.rl-tenant-mark {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-3);
   min-width: 0;
 }
 
-.hg-tenant-mark-logo {
+.rl-tenant-mark-logo {
   display: block;
   flex-shrink: 0;
-  height: var(--hg-tenant-mark-size);
+  height: var(--rl-tenant-mark-size);
   width: auto;
-  max-width: var(--hg-tenant-mark-logo-max);
+  max-width: var(--rl-tenant-mark-logo-max);
   object-fit: contain;
 }
 
-.hg-tenant-mark-node {
+.rl-tenant-mark-node {
   display: flex;
   align-items: center;
   flex-shrink: 0;
 }
 
-.hg-tenant-mark-monogram {
+.rl-tenant-mark-monogram {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: var(--hg-tenant-mark-size);
-  height: var(--hg-tenant-mark-size);
-  border-radius: var(--hg-tenant-mark-radius);
+  width: var(--rl-tenant-mark-size);
+  height: var(--rl-tenant-mark-size);
+  border-radius: var(--rl-tenant-mark-radius);
   background: var(--neutral-bg);
   color: var(--neutral-text);
   font-family: var(--font-sans);
   font-weight: var(--fw-bold);
-  font-size: var(--hg-tenant-mark-type);
+  font-size: var(--rl-tenant-mark-type);
   letter-spacing: var(--tr-h2);
 }
 
-.hg-tenant-mark-text {
+.rl-tenant-mark-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.hg-tenant-mark-name {
+.rl-tenant-mark-name {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   font-weight: var(--fw-bold);
@@ -59,7 +59,7 @@
   text-overflow: ellipsis;
 }
 
-.hg-tenant-mark-meta {
+.rl-tenant-mark-meta {
   font-family: var(--font-sans);
   font-size: var(--fs-caption);
   color: var(--text-tertiary);

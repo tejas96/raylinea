@@ -101,11 +101,11 @@ function WaitingRows({ columns, acts }: WaitingRowsProps) {
     // biome-ignore lint/suspicious/noArrayIndexKey: bars of a wait, all alike
     <tr key={row}>
       <TableCell pin="start">
-        <span className={`hg-skeleton block h-3.5 ${width}`} />
+        <span className={`rl-skeleton block h-3.5 ${width}`} />
       </TableCell>
       {columns.map(({ key, figure }) => (
         <TableCell key={key} end={figure}>
-          <span className={cn('hg-skeleton block h-3.5', width, figure && 'ml-auto')} />
+          <span className={cn('rl-skeleton block h-3.5', width, figure && 'ml-auto')} />
         </TableCell>
       ))}
       {acts ? <TableCell pin="end" /> : null}

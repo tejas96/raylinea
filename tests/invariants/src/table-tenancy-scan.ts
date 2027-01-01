@@ -22,18 +22,6 @@ const GLOBAL_TABLES: Record<string, string> = {
   tenant:
     'the tenant registry itself — ARMED: RLS restricts it to the caller’s own row; a new tenant ' +
     'is written on the admin path only, because signup crosses tenancy',
-  user_account:
-    'the global platform account, keyed by phone — ARMED: RLS shows a row only to a tenant ' +
-    'that holds a membership on it; every write runs on the admin path',
-  auth_identity:
-    'a provider login linked to an account — unreachable, the admin path alone reads and ' +
-    'writes it before any session exists',
-  otp_challenge:
-    'a sign-in code keyed to a phone before any account exists — unreachable, the admin path ' +
-    'alone reads and writes it',
-  session:
-    'a device session, the refresh grant — unreachable, the admin path alone; the token every ' +
-    'call carries is verified, never looked up',
   schema_migrations: 'the migration ledger; server-internal, sha256-locked by the runner',
 };
 
@@ -57,11 +45,7 @@ const GLOBAL_READABLE_TABLES: Record<string, string> = {
  * with a written reason. An exemption is listed by its real index name in the change that lands
  * the table, never ahead of it.
  */
-const GLOBAL_UNIQUES: Record<string, string> = {
-  invitation_token_hash_key:
-    'the hash of the secret in an invite link: the landing resolves a link before any tenant is ' +
-    'known, and the secret is 32 random bytes, so no two tenants can meet on it',
-};
+const GLOBAL_UNIQUES: Record<string, string> = {};
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(`table-tenancy: ${msg}`);
@@ -186,8 +170,8 @@ export async function runTableTenancyScan(adminUrl: string) {
 
     // A GLOBAL_TABLES entry exempts a table from tenancy; it must therefore be UNREACHABLE by
     // the RLS-subject roles, or the exemption is just a hole with a comment on it. An ARMED
-    // table is exempt from this rule — `tenant` and `user_account` protect themselves, and
-    // tenancy-rls.ts proves their policies are the canonical ones.
+    // table is exempt from this rule — `tenant` protects itself, and tenancy-rls.ts proves its
+    // policy is the canonical one.
     const reachableGlobals = await sql<{ table_name: string; grantee: string }[]>`
       select c.relname as table_name, sub.rolname as grantee
       from pg_class c
@@ -224,7 +208,7 @@ export async function runTableTenancyScan(adminUrl: string) {
         -- NOT primary keys: a surrogate uuid id PK is globally unique BY DESIGN and that is
         -- correct. The target is natural-key uniques (an idempotency key, a mutation id) — the
         -- ones where tenant B is blocked by tenant A's value.
-        -- (No backticks in this template literal: one terminates the string. Cost 2 debugs.)
+        -- (No backticks in this template literal: one terminates the string.)
         and not x.indisprimary
         -- Partition children inherit their parent's keys; the parent is checked once.
         and not exists (select 1 from pg_inherits inh where inh.inhrelid = c.oid)

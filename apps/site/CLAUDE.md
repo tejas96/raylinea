@@ -5,7 +5,7 @@ It stands alone: import nothing from another app or package, not even its config
 
 ## Run and go live
 
-- `pnpm --filter @raylinea/site dev`, or the `site` launch configuration. Reuse http://localhost:3003 when it runs.
+- `pnpm --filter @raylinea/site dev`, or the `site` launch configuration.
 - The dev server does not read `Caddyfile`. To check redirects, headers and the 404 page, run the image that goes live:
 
 ```bash
@@ -28,7 +28,7 @@ pnpm --filter @raylinea/site build && docker build --tag raylinea-site apps/site
 - `app/_brand/plans.ts`: the prices. `example.ts`: the example house. The words take them as `{planFrom}`, `{exampleSize}` and so on (`i18n/words.ts`).
 - `app/_header/menu-pages.ts`: the menu's pages, and which are "Soon".
 - `app/tokens.css`: colours, sizes, spacing, corners, motion. `app/typography.css`: the fonts.
-- A step's colour is `data-tint="visit"` with `var(--tint)`. Never make a second map.
+- A step's colour is `data-tint="visit"` with `var(--tint)`.
 - `app/_brand/Logo.tsx`: the logo. Navy on light, `tone="white"` on dark, `tone="ink"` for the text's colour.
 
 ## Pages and languages
@@ -36,7 +36,7 @@ pnpm --filter @raylinea/site build && docker build --tag raylinea-site apps/site
 - One file for each page in `app/_pages/`. Both route trees, `app/(default)` (English) and `app/[locale]`, import it with the same slugs.
 - `PageShell` adds the header and the footer. `Home` has its own header. `app/global-not-found.tsx` is the 404 page.
 - A section's part, styles and logic stay together in `app/_sections/<name>/`. What two sections share goes to `app/_ui/`.
-- Links and anchors come from `routing/links.ts`. Use real links.
+- Links and anchors come from `routing/links.ts`.
 - A new language: copy `i18n/messages/en.json`, translate, set its label and direction, set `published` after a review, rebuild.
 - A page a language lacks goes into that pack's `locale.unavailable`.
 - Keep the same keys and `{placeholders}` in every language. A list is one text with one item on each line; keep its `: ` and `|`.
@@ -47,10 +47,7 @@ pnpm --filter @raylinea/site build && docker build --tag raylinea-site apps/site
 - Main buttons and prices are neutral. Orange is only for the sun and a selected handle.
 - Error text uses `destructive-foreground`; `destructive` is for icons, edges and fills.
 - Light and dark follow `next-themes`. In the hero the picture decides, not the page: a part there also takes `data-tone`.
-- An icon here is an inline `svg` in `app/_ui/icons.tsx`. Do not add Lucide.
-- Words stay on the server. Only an interactive piece is a client component.
-- Every part moves, and still works with motion off. Use a part of the site first, then Animate UI, Arc UI for ideas, then Animate UI's skill.
-- After a change you can see, look at a phone and a computer, in light and dark.
+- An icon here is an inline `svg` in `app/_ui/icons.tsx`. The website is the one place with no Lucide.
 
 ## Pictures and scenes
 

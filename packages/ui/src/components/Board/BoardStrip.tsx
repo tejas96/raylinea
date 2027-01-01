@@ -53,7 +53,7 @@ export function BoardStrip<Stage extends string>({
 /** The column's colour, as a dot in its words' ink. */
 export function ToneDot({ tone }: Pick<BoardColumn<unknown>, 'tone'>) {
   return (
-    <span aria-hidden="true" data-tone={tone} className="hg-tone inline-grid bg-transparent!">
+    <span aria-hidden="true" data-tone={tone} className="rl-tone inline-grid bg-transparent!">
       <span className="size-2 rounded-full border-4 border-solid border-current" />
     </span>
   );

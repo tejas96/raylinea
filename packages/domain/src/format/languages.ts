@@ -51,26 +51,6 @@ export const UI_LANGUAGES = Object.keys(LANGUAGES) as unknown as readonly [
 export const UI_SOURCE_LOCALE = 'en' satisfies UiLanguage;
 
 /**
- * A language as a response carries it, read by a build that may be older than the server: an
- * older client meets the language a later release added. It reads the source language —
- * the one every catalog falls back to — and the person's stored choice is untouched,
- * so the next build that knows the language shows it. Never a refusal of the whole response.
- */
-export function uiLanguageOrSource(language: string): UiLanguage {
-  return UI_LANGUAGES.find((known) => known === language) ?? UI_SOURCE_LOCALE;
-}
-
-/**
- * A language tag as a device, a browser or a request header writes it (`hi-IN`, `hi_IN`, `HI`),
- * read by its primary subtag. Null when the set does not hold it: "not offered" is a different
- * answer from English, and a caller that wants the source language says so itself.
- */
-export function uiLanguageOfTag(tag: string | undefined): UiLanguage | null {
-  const primary = tag?.trim().split(/[-_]/)[0]?.toLowerCase();
-  return UI_LANGUAGES.find((known) => known === primary) ?? null;
-}
-
-/**
  * One pack-declared label, per language.
  *
  * **English is REQUIRED and the others are not**, which is the rule in the type: a missing
@@ -87,13 +67,8 @@ export type PackLabel = PerLanguage<string>;
 
 /**
  * The one SILENT fallback, so no surface writes `value[lang] ?? value.en` for itself.
- * For a pack label, English in place of an unauthored Hindi is the ruled behaviour and needs no
- * note. A tenant's own words never come here: they are one value, shown as written.
+ * For a pack label, English in place of an unauthored Hindi is right and needs no note. A tenant's own words never come here: they are one value, shown as written.
  */
 export function inLanguage<T>(value: PerLanguage<T>, language: UiLanguage): T {
   return value[language] ?? value.en;
-}
-
-export function packLabel(label: PackLabel, language: UiLanguage): string {
-  return inLanguage(label, language);
 }

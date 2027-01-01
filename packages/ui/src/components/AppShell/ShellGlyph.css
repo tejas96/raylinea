@@ -1,38 +1,38 @@
 /* ── the shell's own glyphs ────────────────────────────────────────────────────────────── */
 
 /* An arrow may leave its box for a moment as it moves. */
-.hg-shell-glyph {
+.rl-shell-glyph {
   overflow: visible;
 }
 
-.hg-shell-glyph[data-tone="secondary"] {
+.rl-shell-glyph[data-tone="secondary"] {
   color: var(--text-secondary);
 }
 
-.hg-shell-glyph[data-tone="inverse"] {
+.rl-shell-glyph[data-tone="inverse"] {
   color: var(--text-inverse);
 }
 
-.hg-shell-glyph[data-tone="primary"] {
+.rl-shell-glyph[data-tone="primary"] {
   color: var(--text-primary);
 }
 
-.hg-shell-glyph[data-tone="accent"] {
+.rl-shell-glyph[data-tone="accent"] {
   color: var(--accent);
 }
 
-.hg-shell-glyph[data-tone="info"] {
+.rl-shell-glyph[data-tone="info"] {
   color: var(--info);
 }
 
-.hg-shell-glyph[data-tone="danger"] {
+.rl-shell-glyph[data-tone="danger"] {
   color: var(--danger-text);
 }
 
-.hg-shell-glyph[data-tone="success"] {
+.rl-shell-glyph[data-tone="success"] {
   color: var(--success-text);
 }
 
-.hg-shell-glyph[data-tone="warning"] {
+.rl-shell-glyph[data-tone="warning"] {
   color: var(--warning-text);
 }

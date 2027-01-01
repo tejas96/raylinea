@@ -19,7 +19,6 @@ const REDACTED_PATHS = [
   '*.authorization',
   '*.cookie',
   '*.email',
-  '*.otp',
   '*.password',
   '*.phone',
   '*.phone_e164',
@@ -27,7 +26,6 @@ const REDACTED_PATHS = [
   '*.refreshToken',
   '*.token',
   'req.body.email',
-  'req.body.otp',
   'req.body.password',
   'req.body.phone',
   'req.body.phone_e164',
@@ -41,31 +39,17 @@ const REDACTED_PATHS = [
 ];
 
 /**
- * Each path whose segment after the prefix IS a credential, so it never reaches a log line: the
- * invite link's token opens a stranger's invite (`landingParamsSchema`). A new credential-bearing
- * path joins by one line.
- */
-const SECRET_IN_PATH: readonly RegExp[] = [/^(\/invitations\/landing\/)[^/]+/i];
-
-/**
  * `redact` reaches STRUCTURED fields only, so `req.query.phone` is censored while the same
  * value sitting inside the raw `req.url` string is not:
  * `?phone=%2B91…` reached the log in full with `req.query.phone` already `[redacted]`.
  * The path alone is what a log reader needs; the parameters survive, redactable, in
- * `req.query`. The route parameters only repeat the path, secret segments included, so they
- * are dropped.
+ * `req.query`. The route parameters only repeat the path, so they are dropped.
  */
 function loggedRequest<R extends { url?: unknown; params?: unknown }>(
   serialized: R,
 ): Omit<R, 'params'> & { url: string } {
   const { params: _repeatsThePath, ...rest } = serialized;
-  return { ...rest, url: loggedPath(String(serialized.url ?? '')) };
-}
-
-/** The path a log line may show: no query string, and no secret segment (`SECRET_IN_PATH`). */
-function loggedPath(url: string): string {
-  const path = url.split('?')[0] ?? '';
-  return SECRET_IN_PATH.reduce((logged, secret) => logged.replace(secret, '$1[redacted]'), path);
+  return { ...rest, url: String(serialized.url ?? '').split('?')[0] ?? '' };
 }
 
 function requestSerializer(req: Parameters<typeof stdSerializers.req>[0]) {

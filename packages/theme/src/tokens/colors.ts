@@ -1,7 +1,6 @@
 /**
  * Every colour, as data, in light and dark. A name is declared once in `COLOR_TOKENS`; each palette
- * is a `Record` over it, so a palette missing a name does not compile. Field mode is a light variant
- * for sunlight: it overrides only what it must, and wins over dark while it is on.
+ * is a `Record` over it, so a palette missing a name does not compile.
  *
  * Text tokens clear WCAG AA (4.5:1) on every surface they land on; marks clear 3:1. The pairs and
  * their floors are `contrast.ts`, measured in every mode by `build.ts`.
@@ -14,16 +13,13 @@ export const COLOR_TOKENS = [
   'canvas-sunken',
   'surface',
   'surface-form',
-  'surface-alt',
   'fill',
   'fill-hover',
   // A raised control on a well: the segmented thumb. White in light; in dark a step lighter than
   // the well it rides on, which is itself lighter than the page.
   'surface-raised',
   'line-soft',
-  'line-tile',
   'line-strong',
-  'hairline',
   'scrim',
   // Words.
   'text-primary',
@@ -37,18 +33,12 @@ export const COLOR_TOKENS = [
   'on-ink',
   // The side menu (`nav.ts`).
   ...NAV_TOKENS,
-  // The logo and the app icon (`brand.ts`).
+  // The logo (`brand.ts`).
   ...LOGO_TOKENS,
-  // The brand's light (`brand.ts`).
-  'brand-green',
-  'brand-teal',
-  'brand-blue',
-  'brand-ocean',
   // The ocean accent: links, focus, selection, the primary action.
   'accent',
   'accent-hover',
   'accent-subtle',
-  'accent-text',
   'action-primary',
   'action-primary-hover',
   'action-primary-pressed',
@@ -69,32 +59,15 @@ export const COLOR_TOKENS = [
   'neutral-bg',
   'neutral-text',
   // Category hues: who or what a thing is (a person, a rate basis), never status.
-  'hue-ocean',
   'hue-ocean-bg',
   'hue-ocean-text',
-  'hue-teal',
   'hue-teal-bg',
   'hue-teal-text',
-  'hue-plum',
   'hue-plum-bg',
   'hue-plum-text',
-  // The sun on the door's sky: art, never words or status.
-  'sun',
-  // The solar-glass hero.
-  'panel',
-  'panel-deep',
-  'on-panel',
-  'on-panel-muted',
-  'panel-line',
-  // Charts: series fills, never text; every series is also named in words.
-  'chart-1',
-  'chart-2',
-  'chart-3',
-  'chart-4',
-  'chart-5',
-  'chart-6',
-  'chart-7',
-  'chart-8',
+  // Charts: the bars, what stands beside them to compare with, and the grid. Never text.
+  'chart',
+  'chart-beside',
   'chart-gridline',
 ] as const;
 
@@ -107,14 +80,11 @@ export const LIGHT: ThemePalette = {
   'canvas-sunken': '#F0F0F1',
   surface: '#FFFFFF',
   'surface-form': '#FFFFFF',
-  'surface-alt': '#FCFCFC',
   fill: '#F4F4F5',
   'fill-hover': '#EBEBED',
   'surface-raised': '#FFFFFF',
   'line-soft': '#E4E4E7',
-  'line-tile': '#EDEDEF',
   'line-strong': '#D0D0D5',
-  hairline: 'rgba(9,9,11,0.06)',
   scrim: 'rgba(9,9,11,0.45)',
   'text-primary': '#09090B',
   'text-secondary': '#52525B',
@@ -126,14 +96,9 @@ export const LIGHT: ThemePalette = {
   'on-ink': '#FAFAFA',
   ...NAV_LIGHT,
   ...LOGO_LIGHT,
-  'brand-green': '#56BD39',
-  'brand-teal': '#21998C',
-  'brand-blue': '#0078B9',
-  'brand-ocean': '#035A82',
   accent: '#006EAA',
   'accent-hover': '#005F93',
   'accent-subtle': '#E1EEF7',
-  'accent-text': '#00598A',
   'action-primary': '#006EAA',
   'action-primary-hover': '#005F93',
   'action-primary-pressed': '#00507C',
@@ -152,33 +117,18 @@ export const LIGHT: ThemePalette = {
   neutral: '#71717A',
   'neutral-bg': '#EBEBED',
   'neutral-text': '#3F3F46',
-  'hue-ocean': '#006EAA',
   'hue-ocean-bg': '#E1EEF7',
   'hue-ocean-text': '#00598A',
-  'hue-teal': '#1C8A7E',
   'hue-teal-bg': '#DDF1EE',
   'hue-teal-text': '#11655C',
-  'hue-plum': '#8A5384',
   'hue-plum-bg': '#F3E6F1',
   'hue-plum-text': '#6A3A65',
-  sun: '#F7C548',
-  panel: '#FFFFFF',
-  'panel-deep': '#EFF6F8',
-  'on-panel': '#09090B',
-  'on-panel-muted': '#52525B',
-  'panel-line': 'rgba(0,110,170,0.09)',
-  'chart-1': '#006EAA',
-  'chart-2': '#21998C',
-  'chart-3': '#3F9A45',
-  'chart-4': '#C8901E',
-  'chart-5': '#7255C2',
-  'chart-6': '#4D6177',
-  'chart-7': '#A9583A',
-  'chart-8': '#A1A1AA',
+  chart: '#006EAA',
+  'chart-beside': '#A1A1AA',
   'chart-gridline': '#EDEDEF',
 };
 
-/** A neutral charcoal with no blue cast; cards lift by tone, and the hero is the deep ocean. */
+/** A neutral charcoal with no blue cast; cards lift by tone. */
 export const DARK: ThemePalette = {
   canvas: '#0E0E10',
   /* A well (a track, a skeleton, a disabled box) is a step LIGHTER than the page in dark: one
@@ -186,14 +136,11 @@ export const DARK: ThemePalette = {
   'canvas-sunken': '#27272A',
   surface: '#18181B',
   'surface-form': '#18181B',
-  'surface-alt': '#131316',
   fill: '#212124',
   'fill-hover': '#2A2A2E',
   'surface-raised': '#34343A',
   'line-soft': '#27272A',
-  'line-tile': '#232326',
   'line-strong': '#3F3F46',
-  hairline: 'rgba(255,255,255,0.07)',
   scrim: 'rgba(0,0,0,0.62)',
   'text-primary': '#FAFAFA',
   'text-secondary': '#B0B0B8',
@@ -205,14 +152,9 @@ export const DARK: ThemePalette = {
   'on-ink': '#0E0E10',
   ...NAV_DARK,
   ...LOGO_DARK,
-  'brand-green': '#56BD39',
-  'brand-teal': '#21998C',
-  'brand-blue': '#0078B9',
-  'brand-ocean': '#035A82',
   accent: '#5BB8EC',
   'accent-hover': '#7CC7F0',
   'accent-subtle': '#10283A',
-  'accent-text': '#A6D8F4',
   'action-primary': '#5BB8EC',
   'action-primary-hover': '#7CC7F0',
   'action-primary-pressed': '#9AD4F3',
@@ -231,65 +173,15 @@ export const DARK: ThemePalette = {
   neutral: '#93939C',
   'neutral-bg': '#232326',
   'neutral-text': '#C4C4CB',
-  'hue-ocean': '#5BB8EC',
   'hue-ocean-bg': '#10283A',
   'hue-ocean-text': '#A6D8F4',
-  'hue-teal': '#4FC2B4',
   'hue-teal-bg': '#0F2B28',
   'hue-teal-text': '#8FDCD1',
-  'hue-plum': '#D49ACB',
   'hue-plum-bg': '#2E1A2C',
   'hue-plum-text': '#E7BFE0',
-  sun: '#F7C548',
-  panel: '#062B3F',
-  'panel-deep': '#03161F',
-  'on-panel': '#EEF5F4',
-  'on-panel-muted': '#A9C5CA',
-  'panel-line': 'rgba(169,197,202,0.10)',
-  'chart-1': '#5BB8EC',
-  'chart-2': '#4FC2B4',
-  'chart-3': '#7DCB6A',
-  'chart-4': '#D9B26A',
-  'chart-5': '#9D87E9',
-  'chart-6': '#9FB3C8',
-  'chart-7': '#E09A78',
-  'chart-8': '#71717A',
+  chart: '#5BB8EC',
+  'chart-beside': '#71717A',
   'chart-gridline': '#232326',
 };
 
-/**
- * Field mode: light pushed up for sunlight on a roof. Words go darker, lines go visible, the page
- * goes white so every card edge is a line, not a shade.
- */
-export const FIELD: Partial<ThemePalette> = {
-  canvas: '#FFFFFF',
-  'canvas-sunken': '#EBEBED',
-  fill: '#F0F0F2',
-  'fill-hover': '#E4E4E7',
-  'line-soft': '#6F6F78',
-  'line-tile': '#9D9DA5',
-  'line-strong': '#4C4C54',
-  hairline: 'rgba(9,9,11,0.22)',
-  'text-primary': '#000000',
-  'text-secondary': '#27272A',
-  'text-tertiary': '#35353B',
-  'text-disabled': '#90909A',
-  'mark-subtle': '#52525A',
-  accent: '#00507C',
-  'accent-hover': '#003F62',
-  'accent-text': '#003F62',
-  'action-primary': '#00507C',
-  'action-primary-hover': '#003F62',
-  'action-primary-pressed': '#00324E',
-  success: '#33833A',
-  'success-text': '#1C4F25',
-  'warning-text': '#5A3600',
-  'danger-text': '#801F11',
-  'info-text': '#1B3B5C',
-  'neutral-text': '#2C2C31',
-};
-
 export const PALETTES: Readonly<Record<ColorScheme, ThemePalette>> = { light: LIGHT, dark: DARK };
-
-/** The light palette with field mode laid over it. */
-export const FIELD_PALETTE: ThemePalette = { ...LIGHT, ...FIELD };

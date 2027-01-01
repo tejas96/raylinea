@@ -100,7 +100,7 @@ export function SegmentedControl<Value extends string>({
       role={wrapped ? 'group' : undefined}
       {...(isField ? fieldState(autoId, { label, ariaLabel, error }) : undefined)}
       className={cn(
-        'hg-segmented-control-pill relative auto-cols-fr grid-flow-col rounded-md bg-track p-0.5 inset-ring inset-ring-border',
+        'relative auto-cols-fr grid-flow-col rounded-md bg-track p-0.5 inset-ring inset-ring-border',
         fill ? 'grid' : 'inline-grid',
         error !== undefined && 'inset-ring-2 inset-ring-destructive',
         !wrapped && className,
@@ -136,11 +136,7 @@ export function SegmentedControl<Value extends string>({
   }
   return (
     <div
-      className={cn(
-        'hg-segmented-control flex flex-col gap-1.5',
-        fill ? 'items-stretch' : 'items-start',
-        className,
-      )}
+      className={cn('flex flex-col gap-1.5', fill ? 'items-stretch' : 'items-start', className)}
       style={style}
     >
       {label === undefined ? null : (
@@ -172,7 +168,7 @@ function Thumb({ at }: { at: number }) {
     <ReducedMotionConfig>
       <motion.span
         className={cn(
-          'hg-segmented-control-indicator absolute inset-y-0.5 start-0.5 w-[calc((100%-2*var(--sp-0-5))/var(--segments))] bg-raised shadow-xs ring ring-border',
+          'absolute inset-y-0.5 start-0.5 w-[calc((100%-2*var(--sp-0-5))/var(--segments))] bg-raised shadow-xs ring ring-border',
           INNER_CORNER,
         )}
         initial={false}
@@ -238,7 +234,7 @@ function Segment({
           aria-describedby={reasonId}
           aria-label={name}
           className={cn(
-            'hg-segmented-control-segment relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
+            'relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
             INNER_CORNER,
             iconOnly ? 'px-0' : 'px-3',
             active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',

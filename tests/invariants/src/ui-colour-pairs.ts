@@ -8,13 +8,11 @@ import { classColourNames, readClassColours } from './ui-class-colours';
  * declares. The theme build holds each declared pair over its floor; this holds
  * the drawn pairs to the declared set, so a pair is measured only once it is declared.
  *
- * A pair is a CSS rule, a class list (`ui-class-colours`) or a native style object that sets a
- * background and a colour together: `color` sets words, `fill` and `stroke` set marks. A colour whose background another rule or a
- * parent sets is NOT read — no static read knows where it lands — and neither are borders and
- * shadows. Ground's custom properties stand for every value `Ground.css` gives them. A value that
- * is not one colour token is a finding unless `NOT_ONE_COLOUR` names it with its reason. A native
- * colour is read only as `colors…` (the `Color` primitive) inside an innermost object literal; a lookup, a variable
- * or a shorthand is not read.
+ * A pair is a CSS rule or a class list (`ui-class-colours`) that sets a background and a colour
+ * together: `color` sets words, `fill` and `stroke` set marks. A colour whose background another
+ * rule or a parent sets is NOT read — no static read knows where it lands — and neither are borders
+ * and shadows. Ground's custom properties stand for every value `Ground.css` gives them. A value
+ * that is not one colour token is a finding unless `NOT_ONE_COLOUR` names it with its reason.
  */
 const UI_SOURCE = 'packages/ui/src';
 const GROUND_CSS = 'packages/ui/src/primitives/Ground/Ground.css';
@@ -27,14 +25,13 @@ const TOKENS = 'packages/theme/dist/tokens.json';
  * outlive its reason.
  */
 const NOT_ONE_COLOUR = new Map([
-  ['gradient-brand', 'the brand light on a line, a bar, a disc or a ring — no words sit on it'],
   [
-    'hg-icon-tile-color',
+    'rl-icon-tile-color',
     "Card's icon tile: a tone the caller picks over a wash of itself — not held, review",
   ],
 ]);
 
-const BACKGROUNDS = new Set(['background', 'background-color', 'backgroundColor']);
+const BACKGROUNDS = new Set(['background', 'background-color']);
 const COLOURS = new Set(['color', 'fill', 'stroke']);
 /** A keyword sets no colour of its own: the colour or background beneath shows through. */
 const NO_COLOUR = /^(transparent|none|inherit|currentcolor|initial|unset)$/i;
@@ -42,9 +39,6 @@ const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
 const CSS_RULE = /[^{}]+\{([^{}]*)\}/g;
 const CSS_DECLARATION = /([\w-]+)\s*:\s*([^;]+)/g;
 const CSS_TOKEN = /^var\(--([\w-]+)\)$/;
-const OBJECT_BODY = /\{([^{}]*)\}/g;
-const NATIVE_PROPERTY = /\b(color|fill|stroke|backgroundColor|background)\s*:\s*([^,\n]+)/g;
-const NATIVE_TOKEN = /\bcolors(?:\.([\w]+)|\[\s*['"]([\w-]+)['"]\s*\])/g;
 
 interface Setting {
   property: string;
@@ -76,17 +70,17 @@ function colourTokens(repo: string): Set<string> {
   );
 }
 
-/** `--hg-ground` and its siblings, each with every value `Ground.css` gives it. */
+/** `--rl-ground` and its siblings, each with every value `Ground.css` gives it. */
 function groundValues(repo: string): Map<string, string[]> {
   const css = readFileSync(join(repo, GROUND_CSS), 'utf8').replace(CSS_COMMENT, '');
   const grounds = new Map<string, string[]>();
-  for (const [, name, token] of css.matchAll(/--(hg-[\w-]+)\s*:\s*var\(--([\w-]+)\)/g)) {
+  for (const [, name, token] of css.matchAll(/--(rl-[\w-]+)\s*:\s*var\(--([\w-]+)\)/g)) {
     const values = grounds.get(name ?? '') ?? [];
     if (!values.includes(token ?? '')) values.push(token ?? '');
     grounds.set(name ?? '', values);
   }
-  if (!grounds.has('hg-ground'))
-    throw new Error(`ui-colour-pairs: ${GROUND_CSS} sets no --hg-ground`);
+  if (!grounds.has('rl-ground'))
+    throw new Error(`ui-colour-pairs: ${GROUND_CSS} sets no --rl-ground`);
   return grounds;
 }
 
@@ -125,21 +119,6 @@ function cssRules(text: string, used: Set<string>): Setting[][] {
   });
 }
 
-/** Each innermost object literal's settings that name `colors`; any other value is not read. */
-function nativeObjects(text: string, used: Set<string>): Setting[][] {
-  return [...text.matchAll(OBJECT_BODY)].map((object) => {
-    const bodyAt = (object.index ?? 0) + 1;
-    return [...(object[1] ?? '').matchAll(NATIVE_PROPERTY)]
-      .filter((property) => !namesUnmeasured(property[2] ?? '', used))
-      .map((property) => ({
-        property: property[1] ?? '',
-        tokens: [...(property[2] ?? '').matchAll(NATIVE_TOKEN)].map((m) => m[1] ?? m[2] ?? ''),
-        line: lineAt(text, bodyAt + (property.index ?? 0)),
-      }))
-      .filter((setting) => setting.tokens.length > 0);
-  });
-}
-
 /** What a drawn pair is judged against: the declared set, the colour tokens, the grounds. */
 interface Palette {
   declared: Set<string>;
@@ -160,7 +139,7 @@ function pairFinding(
   return `${where}: ${property} --${fg} on --${bg} is not a declared pair`;
 }
 
-/** One rule's or object's findings: a colour set beside no background is not a pair. */
+/** One rule's findings: a colour set beside no background is not a pair. */
 function judgeGroup(
   file: string,
   settings: Setting[],
@@ -239,9 +218,9 @@ export function findUndeclaredColourPairs(repo: string): {
       const judged = judgeClasses(file, text, names, palette);
       findings.push(...judged.findings);
       classPairs += judged.pairs;
+      continue;
     }
-    const groups = file.endsWith('.css') ? cssRules(text, used) : nativeObjects(text, used);
-    for (const settings of groups) {
+    for (const settings of cssRules(text, used)) {
       const judged = judgeGroup(file, settings, palette);
       findings.push(...judged.findings);
       pairs += judged.pairs;

@@ -14,14 +14,9 @@ import type { z } from 'zod';
 
 /**
  * Task queues are a scaling and isolation boundary, not a label: a slow job on the same
- * queue as an invite starves it. One per business area as modules land.
+ * queue as a quick one starves it. One per business area as modules land.
  */
-export const TASK_QUEUES = [
-  'raylinea-platform',
-  'raylinea-outbox',
-  'raylinea-team',
-  'raylinea-notifications',
-] as const;
+export const TASK_QUEUES = ['raylinea-platform', 'raylinea-outbox'] as const;
 export type TaskQueue = (typeof TASK_QUEUES)[number];
 
 export interface WorkflowDefinition<

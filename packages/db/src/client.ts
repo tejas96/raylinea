@@ -54,9 +54,8 @@ export async function assertRuntimeRoleIsNotPrivileged(db: Db): Promise<void> {
 }
 
 /**
- * Any transaction, on either pool. One name, so a repository never re-derives it — eight files
- * each spelled `Parameters<Parameters<Db['transaction']>[0]>[0]` by hand, which is the second
- * copy of a shape that CLAUDE.md §8 calls a defect even when every copy is correct.
+ * Any transaction, on either pool. One name, so a repository never spells
+ * `Parameters<Parameters<Db['transaction']>[0]>[0]` by hand.
  */
 export type DbTransaction = Parameters<Parameters<Db['transaction']>[0]>[0];
 
@@ -87,7 +86,7 @@ export interface TenantPool {
 
 /**
  * The one place a `TenantScopedDb` is made. The cast is the single hole a brand has, and it lives
- * inside the owning package exactly as CLAUDE.md §8 requires — everywhere else, `as TenantScopedDb`
+ * inside the owning package — everywhere else, `as TenantScopedDb`
  * is a defect.
  */
 export function tenantPool(db: Db): TenantPool {

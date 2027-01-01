@@ -34,8 +34,7 @@ services:
     # postgres by service name on the project network, so nothing needs the wider bind.
     ports: ['127.0.0.1:5544:5432']
     volumes:
-      # NAMED, never anonymous. The container this replaces used an anonymous volume, so
-      # `docker rm` lost the database with no way to rebuild it. That is the bug being fixed.
+      # NAMED, never anonymous: with an anonymous volume, `docker rm` loses the database.
       - 'raylinea-pgdata:/var/lib/postgresql/data'
       # Runs ONCE, when the data directory is empty. This is what makes the database
       # reproducible: roles and databases are provisioned from the repo, not by hand.

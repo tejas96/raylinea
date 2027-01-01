@@ -26,7 +26,7 @@ export function DataTable<Row, Key extends string>({
       isNone={isNone}
       empty={empty}
       words={words}
-      className="hg-data-table flex flex-col overflow-hidden rounded-xl"
+      className="rl-data-table flex flex-col overflow-hidden rounded-xl"
     >
       {(rows, waiting) => (
         <>

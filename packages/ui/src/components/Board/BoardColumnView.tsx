@@ -34,7 +34,7 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
       {...{ [DROP]: home ? undefined : key }}
       data-drop-state={drop}
       className={cn(
-        'hg-focus-target flex flex-col rounded-xl bg-track transition-[width,opacity] data-[drop-state=closed]:opacity-50 data-[drop-state=over]:outline-2 data-[drop-state=over]:outline-ring',
+        'rl-focus-target flex flex-col rounded-xl bg-track transition-[width,opacity] data-[drop-state=closed]:opacity-50 data-[drop-state=over]:outline-2 data-[drop-state=over]:outline-ring',
         narrow ? 'w-12' : 'w-72',
       )}
     >

@@ -2,7 +2,7 @@
 
 /* ── the region form: a mark in a tinted tile, a title, a sentence and one act, centred ── */
 
-.hg-state-region {
+.rl-state-region {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,7 +13,7 @@
   font-family: var(--font-sans);
 }
 
-.hg-state-region-mark {
+.rl-state-region-mark {
   display: grid;
   place-items: center;
   width: var(--sp-12);
@@ -22,11 +22,11 @@
   border-radius: var(--r-control);
 }
 
-/* Its tint and ink are `hg-tone`'s; a neutral mark is the quiet tertiary ink. */
-.hg-state-region-mark.hg-tone[data-tone="neutral"] {
+/* Its tint and ink are `rl-tone`'s; a neutral mark is the quiet tertiary ink. */
+.rl-state-region-mark.rl-tone[data-tone="neutral"] {
   color: var(--text-tertiary);
 }
 
-.hg-state-region-message {
+.rl-state-region-message {
   max-width: calc(var(--form-max) * 0.75);
 }

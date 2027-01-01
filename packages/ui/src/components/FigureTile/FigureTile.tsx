@@ -19,7 +19,7 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
       aria-label={label}
       aria-busy={read.kind === 'loading'}
       data-opens={open !== undefined}
-      className="hg-figure-tile hg-focus-target relative flex min-w-0 flex-col gap-2 rounded-xl p-4 transition-[background-color] data-[opens=true]:hover:bg-accent!"
+      className="rl-figure-tile rl-focus-target relative flex min-w-0 flex-col gap-2 rounded-xl p-4 transition-[background-color] data-[opens=true]:hover:bg-accent!"
     >
       <span className="flex items-center justify-between gap-2 text-body-sm text-muted-foreground">
         {open === undefined ? (
@@ -48,7 +48,7 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
         <span className="text-body-sm text-muted-foreground">{none}</span>
       ) : figure === null ? (
         <>
-          <span className="hg-skeleton my-1 block h-7 w-2/3" />
+          <span className="rl-skeleton my-1 block h-7 w-2/3" />
           <span className="block h-7" />
         </>
       ) : (
@@ -74,7 +74,7 @@ function Change({ way, good, said }: FigureChange) {
   const tone = good === undefined ? 'neutral' : good ? 'success' : 'danger';
   return (
     <span className="flex min-w-0 items-start gap-1.5 text-xs text-muted-foreground">
-      <span data-tone={tone} className="hg-tone grid shrink-0 bg-transparent!">
+      <span data-tone={tone} className="rl-tone grid shrink-0 bg-transparent!">
         <ShellGlyph name={way === 'up' ? 'trend-up' : 'trend-down'} size="sm" tone="current" />
       </span>
       {said}

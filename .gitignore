@@ -29,22 +29,11 @@ pnpm-debug.log*
 !.vscode/settings.json
 !.vscode/extensions.json
 
-# The QA seed's run output (Playwright is its runner).
-test-results/
-
 # Python bytecode.
 __pycache__/
 *.pyc
 
-# Planning-plugin working files, if that plugin is ever enabled — its briefs, specs, plans and
-# subagent scratch, under ONE root. Plugin-internal process state, not repo documentation: the
-# code and the PR carry what the repo needs to know. The line stays so that enabling it never
-# drops process scratch into the tree.
-.superpowers/
-
-# The Playwright MCP's scratch output.
-.playwright-mcp/
-
+# A draft migration, before it is reviewed and numbered.
 drizzle-draft/
 
 # Signed dev JWT for Temporal, written by `pnpm infra:token`. Twelve-hour TTL, minted from the
@@ -55,7 +44,7 @@ drizzle-draft/
 # Tools installed locally by hand (never committed).
 .tools/
 
-# Local runtime output: the session's logs (`CLAUDE.md` §6).
+# Local runtime output: the session's logs (`CLAUDE.md`).
 .qa/
 
 # The owner's private infra record: every external account, project, client id and what is still owed.

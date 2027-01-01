@@ -13,39 +13,9 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:65
-msgid "{chain} codes were invalidated in a row"
-msgstr "{chain} codes were invalidated in a row"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:24
 msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# result} other {# results}}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:19
-msgid "{count} to fix"
-msgstr "{count} to fix"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:23
-msgid "{current} of {total}, {name}"
-msgstr "{current} of {total}, {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:24
-msgid "{current} of {total}, {name}, {errors} to fix"
-msgstr "{current} of {total}, {name}, {errors} to fix"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:13
-msgid "{done} of {total}"
-msgstr "{done} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:14
-msgid "{done} of {total} {unit}"
-msgstr "{done} of {total} {unit}"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
@@ -88,44 +58,9 @@ msgid "{figure} can't be recorded — the value is out of range."
 msgstr "{figure} can't be recorded — the value is out of range."
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:16
-msgid "{flow} · Step {current} of {total}"
-msgstr "{flow} · Step {current} of {total}"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:15
 msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:42
-msgid "{left, plural, one {# try left} other {# tries left}} on this code."
-msgstr "{left, plural, one {# try left} other {# tries left}} on this code."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:15
-msgid "{message} Last tried at {time}."
-msgstr "{message} Last tried at {time}."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:16
-msgid "{n}-digit code"
-msgstr "{n}-digit code"
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:15
-msgid "{name} asks for a new invite"
-msgstr "{name} asks for a new invite"
-
-#. js-lingui-explicit-id
-#: src/copy/join-request.ts:10
-msgid "{name} asks to join"
-msgstr "{name} asks to join"
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:11
-msgid "{name} declined the invite"
-msgstr "{name} declined the invite"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:23
@@ -133,69 +68,9 @@ msgid "{name} moved to {stage}"
 msgstr "{name} moved to {stage}"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:35
-msgid "{name}, last seen {time}"
-msgstr "{name}, last seen {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:34
-msgid "{name}, live"
-msgstr "{name}, live"
-
-#. js-lingui-explicit-id
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{page} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:63
-msgid "{perWindow} codes in {windowMinutes} minutes is the limit"
-msgstr "{perWindow} codes in {windowMinutes} minutes is the limit"
-
-#. js-lingui-explicit-id
-#: src/copy/join-request.ts:11
-msgid "{phone} asked to be added to {company}."
-msgstr "{phone} asked to be added to {company}."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:32
-msgid "{pin}, draggable"
-msgstr "{pin}, draggable"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:18
-msgid "{state} · optional"
-msgstr "{state} · optional"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:46
-msgid "{tries} wrong tries use a code up"
-msgstr "{tries} wrong tries use a code up"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:44
-msgid "A code lasts {codeMinutes} minutes"
-msgstr "A code lasts {codeMinutes} minutes"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:13
-msgid "A site shows here once its address is set."
-msgstr "A site shows here once its address is set."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:58
-msgid "About code limits"
-msgstr "About code limits"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:81
-msgid "About linking your number"
-msgstr "About linking your number"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:16
-msgid "Ask your admin to restore your access, or sign in with another account."
-msgstr "Ask your admin to restore your access, or sign in with another account."
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
@@ -203,44 +78,14 @@ msgid "Back"
 msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:14
+#: src/copy/app-frame.ts:13
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:28
-msgid "Call again"
-msgstr "Call again"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:36
-msgid "Call me with the code"
-msgstr "Call me with the code"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:9
-msgid "Cancel"
-msgstr "Cancel"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:15
 msgid "Capped at the {bound} maximum."
 msgstr "Capped at the {bound} maximum."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:14
-msgid "Change language"
-msgstr "Change language"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:15
-msgid "Change number"
-msgstr "Change number"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:41
-msgid "Check the SMS, or send a new code."
-msgstr "Check the SMS, or send a new code."
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:6
@@ -259,49 +104,14 @@ msgid "Clear search"
 msgstr "Clear search"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:13
+#: src/copy/app-frame.ts:20
 msgid "Close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:13
+#: src/copy/app-frame.ts:12
 msgid "Close the menu"
 msgstr "Close the menu"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:38
-msgid "Code filled from your SMS"
-msgstr "Code filled from your SMS"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:59
-msgid "Code limits"
-msgstr "Code limits"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:70
-msgid "company setup"
-msgstr "company setup"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:79
-msgid "Confirm your mobile number"
-msgstr "Confirm your mobile number"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:72
-msgid "Continue with Google"
-msgstr "Continue with Google"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:73
-msgid "Continue with Google. Signs you in to the same account as your mobile number."
-msgstr "Continue with Google. Signs you in to the same account as your mobile number."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:18
-msgid "Couldn't load the map"
-msgstr "Couldn't load the map"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:10
@@ -316,114 +126,9 @@ msgid "Decrease value"
 msgstr "Decrease value"
 
 #. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:16
-msgid "done"
-msgstr "done"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:29
-msgid "Done"
-msgstr "Done"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:28
-msgid "Drag map to adjust"
-msgstr "Drag map to adjust"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:22
-msgid "Drop files here or tap to browse · JPG or PNG up to {size} MB"
-msgstr "Drop files here or tap to browse · JPG or PNG up to {size} MB"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:23
-msgid "Drop files here or tap to browse · PDF up to {size} MB"
-msgstr "Drop files here or tap to browse · PDF up to {size} MB"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:40
-msgid "Enter all {n} digits."
-msgstr "Enter all {n} digits."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:17
-msgid "Enter the code"
-msgstr "Enter the code"
-
-#. js-lingui-explicit-id
-#: src/copy/door-story.ts:6
-msgid "Every rooftop, from the first call to the last payment."
-msgstr "Every rooftop, from the first call to the last payment."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:35
-msgid "Get the code by call"
-msgstr "Get the code by call"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:23
-msgid "Go to home"
-msgstr "Go to home"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:22
-msgid "Go to sign in"
-msgstr "Go to sign in"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:16
+#: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "Go to the page"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:11
-msgid "Good afternoon"
-msgstr "Good afternoon"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:12
-msgid "Good evening"
-msgstr "Good evening"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:10
-msgid "Good morning"
-msgstr "Good morning"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:77
-msgid "Google sign-in did not finish"
-msgstr "Google sign-in did not finish"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:82
-msgid "How linking works"
-msgstr "How linking works"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:67
-msgid "If it keeps failing, tell your company admin."
-msgstr "If it keeps failing, tell your company admin."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:86
-msgid "If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door."
-msgstr "If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:103
-msgid "If you've signed in with Google before, it still works."
-msgstr "If you've signed in with Google before, it still works."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:37
-msgid "Imagery {date}"
-msgstr "Imagery {date}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:30
-msgid "In progress"
-msgstr "In progress"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:11
@@ -438,64 +143,24 @@ msgid "Increase value"
 msgstr "Increase value"
 
 #. js-lingui-explicit-id
-#: src/copy/connection.ts:12
-msgid "It may be your connection or ours. Try again in a moment."
-msgstr "It may be your connection or ours. Try again in a moment."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:36
-msgid "last seen {time}"
-msgstr "last seen {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/door-story.ts:7
-msgid "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
-msgstr "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:95
-msgid "Links {email}"
-msgstr "Links {email}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:11
-msgid "Loading map"
-msgstr "Loading map"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:31
-msgid "Location confirmed"
-msgstr "Location confirmed"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:9
+#: src/copy/app-frame.ts:8
 msgid "Main menu"
 msgstr "Main menu"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:10
+#: src/copy/app-frame.ts:9
 msgid "Make the menu narrow"
 msgstr "Make the menu narrow"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:11
+#: src/copy/app-frame.ts:10
 msgid "Make the menu wide"
 msgstr "Make the menu wide"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:9
-msgid "Mobile number"
-msgstr "Mobile number"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:22
 msgid "Move to {stage}"
 msgstr "Move to {stage}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:31
-msgid "Needs fixing"
-msgstr "Needs fixing"
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:7
@@ -513,89 +178,14 @@ msgid "Next page"
 msgstr "Next page"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:22
-msgid "Next step"
-msgstr "Next step"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:14
-msgid "No map imagery for this area"
-msgstr "No map imagery for this area"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:57
-msgid "No more codes for {windowMinutes} minutes"
-msgstr "No more codes for {windowMinutes} minutes"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:12
-msgid "No sites to show"
-msgstr "No sites to show"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:18
-msgid "not started"
-msgstr "not started"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:32
-msgid "Not started"
-msgstr "Not started"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:90
-msgid "Not you? Use a different Google account"
-msgstr "Not you? Use a different Google account"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
 msgid "Nothing found for “{query}”"
 msgstr "Nothing found for “{query}”"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:12
+#: src/copy/app-frame.ts:11
 msgid "Open the menu"
 msgstr "Open the menu"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:76
-msgid "Opening Google sign-in"
-msgstr "Opening Google sign-in"
-
-#. js-lingui-explicit-id
-#: src/copy/boot.ts:6
-msgid "Opening Raylinea"
-msgstr "Opening Raylinea"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:17
-msgid "Optional"
-msgstr "Optional"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:71
-msgid "or"
-msgstr "or"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:24
-msgid "Paused for"
-msgstr "Paused for"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:30
-msgid "Pin pending"
-msgstr "Pin pending"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:25
-msgid "Place the pin — tap the map, or press Enter to place it at the centre"
-msgstr "Place the pin — tap the map, or press Enter to place it at the centre"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:33
-msgid "Position"
-msgstr "Position"
 
 #. js-lingui-explicit-id
 #: src/copy/date-picker.ts:8
@@ -608,67 +198,12 @@ msgid "Previous page"
 msgstr "Previous page"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:21
-msgid "Previous step"
-msgstr "Previous step"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:14
-msgid "Progress"
-msgstr "Progress"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:83
-msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
-msgstr "Raylinea accounts are mobile numbers. Google never makes a second account."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:11
-msgid "Raylinea could not be reached"
-msgstr "Raylinea could not be reached"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:56
-msgid "Raylinea could not be reached, from your side or ours."
-msgstr "Raylinea could not be reached, from your side or ours."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:24
-msgid "Recentre — keeps this zoom"
-msgstr "Recentre — keeps this zoom"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:16
-msgid "Remove {name}"
-msgstr "Remove {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:15
-msgid "Remove photo"
-msgstr "Remove photo"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:31
-msgid "Resend code in {time}"
-msgstr "Resend code in {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:32
-msgid "Resend code, available in {seconds, plural, one {# second} other {# seconds}}"
-msgstr "Resend code, available in {seconds, plural, one {# second} other {# seconds}}"
-
-#. js-lingui-explicit-id
 #: src/copy/number-field.ts:14
 msgid "Rounded up to the {bound} minimum."
 msgstr "Rounded up to the {bound} minimum."
 
 #. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:17
-msgid "running"
-msgstr "running"
-
-#. js-lingui-explicit-id
-#: src/copy/app-frame.ts:15
+#: src/copy/app-frame.ts:14
 msgid "Search"
 msgstr "Search"
 
@@ -678,7 +213,7 @@ msgid "Search a name, a phone number or a page"
 msgstr "Search a name, a phone number or a page"
 
 #. js-lingui-explicit-id
-#: src/copy/app-frame.ts:20
+#: src/copy/app-frame.ts:19
 msgid "Search everything"
 msgstr "Search everything"
 
@@ -698,229 +233,14 @@ msgid "Select an option"
 msgstr "Select an option"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:26
-msgid "Send a new code"
-msgstr "Send a new code"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:11
-msgid "Send code"
-msgstr "Send code"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:27
-msgid "Send it again"
-msgstr "Send it again"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:94
-msgid "Send the code by SMS and link this Google login"
-msgstr "Send the code by SMS and link this Google login"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:29
-msgid "Send the SMS again"
-msgstr "Send the SMS again"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:12
-msgid "Sending the code"
-msgstr "Sending the code"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:18
-msgid "Sent by SMS to"
-msgstr "Sent by SMS to"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:24
 msgid "Show more ({count} left)"
 msgstr "Show more ({count} left)"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:7
-msgid "Sign in"
-msgstr "Sign in"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:55
-msgid "Sign in again to go on from where you were."
-msgstr "Sign in again to go on from where you were."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:19
-msgid "Sign in with another account"
-msgstr "Sign in with another account"
-
-#. js-lingui-explicit-id
-#: src/copy/company-signup.ts:2
-msgid "Sign in with this number"
-msgstr "Sign in with this number"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:100
-msgid "Sign in with this number. The code is already verified."
-msgstr "Sign in with this number. The code is already verified."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:6
-msgid "Sign out"
-msgstr "Sign out"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:89
-msgid "Signing in with Google"
-msgstr "Signing in with Google"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:104
-msgid "SMS codes are paused for {lockMinutes} minutes, so linking waits."
-msgstr "SMS codes are paused for {lockMinutes} minutes, so linking waits."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:64
-msgid "SMS codes paused for {lockMinutes} minutes"
-msgstr "SMS codes paused for {lockMinutes} minutes"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:53
-msgid "Something on our side failed"
-msgstr "Something on our side failed"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:21
 msgid "Stages"
 msgstr "Stages"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:15
-msgid "Step {current} of {total}"
-msgstr "Step {current} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:20
-msgid "Step {current} of {total}, {name}, {count} to fix"
-msgstr "Step {current} of {total}, {name}, {count} to fix"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:37
-msgid "Step {current} of {total}, {name}, done"
-msgstr "Step {current} of {total}, {name}, done"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:38
-msgid "Step {current} of {total}, {name}, in progress"
-msgstr "Step {current} of {total}, {name}, in progress"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:39
-msgid "Step {current} of {total}, {name}, needs fixing"
-msgstr "Step {current} of {total}, {name}, needs fixing"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:40
-msgid "Step {current} of {total}, {name}, not started"
-msgstr "Step {current} of {total}, {name}, not started"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:15
-msgid "Step {step} of {total}"
-msgstr "Step {step} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:13
-msgid "Steps"
-msgstr "Steps"
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:13
-msgid "Still no answer from Raylinea."
-msgstr "Still no answer from Raylinea."
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:11
-msgid "Stop watching"
-msgstr "Stop watching"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:10
-msgid "Stops the work — nothing further is computed."
-msgstr "Stops the work — nothing further is computed."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:69
-msgid "Taking you to {destination}"
-msgstr "Taking you to {destination}"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:26
-msgid "Tap to browse · JPG or PNG up to {size} MB"
-msgstr "Tap to browse · JPG or PNG up to {size} MB"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:27
-msgid "Tap to browse · PDF up to {size} MB"
-msgstr "Tap to browse · PDF up to {size} MB"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:10
-msgid "Tap to capture or upload"
-msgstr "Tap to capture or upload"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:29
-msgid "Tap to place, or drag the map"
-msgstr "Tap to place, or drag the map"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:39
-msgid "That code did not match"
-msgstr "That code did not match"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:43
-msgid "That code has expired"
-msgstr "That code has expired"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:45
-msgid "That code is used up"
-msgstr "That code is used up"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:11
-msgid "That file is over {size} MB. Retake the photo at a lower resolution or pick a smaller file."
-msgstr "That file is over {size} MB. Retake the photo at a lower resolution or pick a smaller file."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:10
-msgid "That is {typed} digits. A mobile number here has {needed}."
-msgstr "That is {typed} digits. A mobile number here has {needed}."
-
-#. js-lingui-explicit-id
-#: src/copy/connection.ts:14
-msgid "That is taking too long to answer."
-msgstr "That is taking too long to answer."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:49
-msgid "The call did not go through"
-msgstr "The call did not go through"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:47
-msgid "The code did not send"
-msgstr "The code did not send"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:98
-msgid "The code was correct for"
-msgstr "The code was correct for"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:23
-msgid "The code we checked was for"
-msgstr "The code we checked was for"
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:5
@@ -938,54 +258,9 @@ msgid "The next ones did not come."
 msgstr "The next ones did not come."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:50
-msgid "The phone network turned it away"
-msgstr "The phone network turned it away"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:28
 msgid "The search did not answer"
 msgstr "The search did not answer"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:48
-msgid "The SMS network turned it away"
-msgstr "The SMS network turned it away"
-
-#. js-lingui-explicit-id
-#: src/copy/operation-progress.ts:12
-msgid "The work keeps running on the server."
-msgstr "The work keeps running on the server."
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:16
-msgid "Their invite to {company} ran out. Send a new one from Team."
-msgstr "Their invite to {company} ran out. Send a new one from Team."
-
-#. js-lingui-explicit-id
-#: src/copy/invite-answer.ts:12
-msgid "They said the invite to {company} was not for them. The link no longer works."
-msgstr "They said the invite to {company} was not for them. The link no longer works."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:97
-msgid "This Google login cannot be linked"
-msgstr "This Google login cannot be linked"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:15
-msgid "This location has no tiles from our provider. The address and the recorded coordinates are still exact."
-msgstr "This location has no tiles from our provider. The address and the recorded coordinates are still exact."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:99
-msgid "This number is linked to another Google account"
-msgstr "This number is linked to another Google account"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:21
-msgid "This page does not exist"
-msgstr "This page does not exist"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:22
@@ -1001,19 +276,8 @@ msgstr "to open"
 #: src/copy/app-frame.ts:29
 #: src/copy/charts.ts:7
 #: src/copy/data-table.ts:11
-#: src/copy/sign-in.ts:37
 msgid "Try again"
 msgstr "Try again"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:78
-msgid "Try again, or use your number."
-msgstr "Try again, or use your number."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:8
-msgid "Try again. If it keeps failing, tell your admin what you were doing."
-msgstr "Try again. If it keeps failing, tell your admin what you were doing."
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:27
@@ -1021,141 +285,6 @@ msgid "Try fewer letters, or a phone number."
 msgstr "Try fewer letters, or a phone number."
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:14
-msgid "Uploaded photo"
-msgstr "Uploaded photo"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:9
-msgid "Uploading…"
-msgstr "Uploading…"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:91
-msgid "Use a different Google account"
-msgstr "Use a different Google account"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:92
-msgid "Use my number instead"
-msgstr "Use my number instead"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:93
-msgid "Use my number instead. Goes back to the phone step."
-msgstr "Use my number instead. Goes back to the phone step."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:25
-msgid "Verify and sign in"
-msgstr "Verify and sign in"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:96
-msgid "Verify the code, link this Google login and sign in"
-msgstr "Verify the code, link this Google login and sign in"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:22
-msgid "We call and read the code out to"
-msgstr "We call and read the code out to"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:52
-msgid "We could not place the call"
-msgstr "We could not place the call"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:51
-msgid "We could not send the code"
-msgstr "We could not send the code"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:66
-msgid "We could not sign you in"
-msgstr "We could not sign you in"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:21
-msgid "We read the code out to"
-msgstr "We read the code out to"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:20
-msgid "We tried to call"
-msgstr "We tried to call"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:19
-msgid "We tried to send by SMS to"
-msgstr "We tried to send by SMS to"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:80
-msgid "We'll link this Google login to your number."
-msgstr "We'll link this Google login to your number."
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:14
-msgid "Welcome"
-msgstr "Welcome"
-
-#. js-lingui-explicit-id
-#: src/copy/door-greeting.ts:13
-msgid "Welcome back"
-msgstr "Welcome back"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:8
 msgid "What to do with {name}"
 msgstr "What to do with {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:68
-msgid "You are in"
-msgstr "You are in"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:60
-msgid "You can ask for {perWindow} codes every {windowMinutes} minutes, and {day} a day."
-msgstr "You can ask for {perWindow} codes every {windowMinutes} minutes, and {day} a day."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:54
-msgid "You were signed out"
-msgstr "You were signed out"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:15
-msgid "Your access was removed"
-msgstr "Your access was removed"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:8
-msgid "Your mobile number is your Raylinea account."
-msgstr "Your mobile number is your Raylinea account."
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:23
-msgid "Zoom {level}"
-msgstr "Zoom {level}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:19
-msgid "Zoom in"
-msgstr "Zoom in"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:21
-msgid "Zoom in — level {level}"
-msgstr "Zoom in — level {level}"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:20
-msgid "Zoom out"
-msgstr "Zoom out"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:22
-msgid "Zoom out — level {level}"
-msgstr "Zoom out — level {level}"

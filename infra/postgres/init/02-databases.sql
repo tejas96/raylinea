@@ -15,17 +15,17 @@
 CREATE DATABASE temporal            OWNER temporal;
 CREATE DATABASE temporal_visibility OWNER temporal;
 
-GRANT CONNECT ON DATABASE :"DBNAME" TO app_runtime, app_admin, qa_readonly;
+GRANT CONNECT ON DATABASE :"DBNAME" TO app_runtime, app_admin;
 
 -- Redundant today: Postgres 15+ revoked CREATE from PUBLIC but not USAGE, so `public`'s ACL
 -- already grants it. Explicit so that a future migration revoking USAGE from PUBLIC does not
--- silently blind these three roles.
-GRANT USAGE   ON SCHEMA   public        TO app_runtime, app_admin, qa_readonly;
+-- silently blind these two roles.
+GRANT USAGE   ON SCHEMA   public        TO app_runtime, app_admin;
 
 -- LOAD-BEARING. Postgres 15+ revokes CREATE on `public` from PUBLIC and the schema is owned by
 -- `raylinea`, so without this `pnpm db:migrate` dies creating schema_migrations. This grants
 -- the migration role the ability to migrate at all; TABLE-level grants remain migration 0001's.
 GRANT CREATE ON SCHEMA public TO app_admin;
 
--- No extensions, no table grants, no default privileges. Law 9 — a migration authors each when
--- its module needs it; a table no migration has granted is invisible to qa_readonly.
+-- No extensions, no table grants, no default privileges: a migration authors each when
+-- its module needs it.

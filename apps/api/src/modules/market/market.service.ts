@@ -1,16 +1,13 @@
-import { HttpStatus, Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import type { MarketPackRead } from '@raylinea/contracts';
 import {
   type MarketPack,
   nextEnvelope,
   type PackEnvelope,
   payloadOf,
-  phoneReach,
   readStoredPack,
-  tenantReadablePayload,
 } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
-import { ContractException } from '../../common/errors/contract-exception';
 import { MarketPackAdminRepository } from './market.admin.repository';
 import { MarketPackReferenceRepository } from './market.reference.repository';
 
@@ -21,8 +18,8 @@ export interface PublishOutcome {
 }
 
 /**
- * The pack's two paths. Every decision is domain's — which keys a tenant may read, whether a
- * literal is a new revision — and this only orders the reads and the one write around them.
+ * The pack's two paths. Every decision is domain's — whether a literal is a new revision — and this
+ * only orders the reads and the one write around them.
  */
 @Injectable()
 export class MarketPackService {
@@ -38,45 +35,7 @@ export class MarketPackService {
     this.logger.setContext(MarketPackService.name);
   }
 
-  /**
-   * Every authored market's current pack, whole, for the server's own use — the market a phone
-   * resolves to, the currency a signup assigns, the template a code message uses. Never served
-   * to a tenant as is: the messaging rules ride inside.
-   */
-  async currentPacks(): Promise<MarketPack[]> {
-    const codes = await this.packs.marketCodes();
-    const envelopes = await Promise.all(codes.map((code) => this.packs.currentEnvelope(code)));
-    return envelopes
-      .filter((envelope): envelope is PackEnvelope => envelope !== null)
-      .map((envelope) => this.stored(envelope));
-  }
-
-  /** A market's current pack. A market a company holds always has one, or the deployment is broken: said loudly, never guessed. */
-  async currentPackOf(marketCode: string): Promise<MarketPack> {
-    const pack = (await this.currentPacks()).find((one) => one.market === marketCode);
-    if (pack === undefined) throw new Error(`no pack is published for market ${marketCode}`);
-    return pack;
-  }
-
-  /**
-   * The pack a phone belongs to, for a message the platform sends to it — refusing a number no
-   * market's allowlist covers, and one whose national part is not the length that market fixes
-   * (`phoneReach`). One answer for the code and the invite, so the two can never
-   * disagree about where the rail reaches, and a number no rail reaches never becomes an account.
-   */
-  async deliverablePack(phoneE164: string): Promise<MarketPack> {
-    const reach = phoneReach(await this.currentPacks(), phoneE164);
-    if (reach.kind === 'reachable') return reach.pack;
-    throw new ContractException(
-      'DOMAIN_RULE_VIOLATION',
-      reach.kind === 'wrong-length'
-        ? `That is ${reach.typed} digits. A mobile number in this market has ${reach.needed}.`
-        : 'We cannot send messages to that country yet.',
-      HttpStatus.UNPROCESSABLE_ENTITY,
-    );
-  }
-
-  /** The tenant-facing read: the envelope and the tenant-readable keys. */
+  /** One market's current pack: the envelope and its keys. */
   async current(marketCode: string): Promise<MarketPackRead | null> {
     const envelope = await this.packs.currentEnvelope(marketCode);
     if (envelope === null) return null;
@@ -86,8 +45,8 @@ export class MarketPackService {
       revision: envelope.revision,
       publishedAt: envelope.publishedAt,
       version: pack.version,
-      // The PARSED pack's keys, never the raw row's: what a tenant reads is what was validated.
-      ...tenantReadablePayload(payloadOf(pack)),
+      // The PARSED pack's keys, never the raw row's: what is served is what was validated.
+      ...payloadOf(pack),
     };
   }
 

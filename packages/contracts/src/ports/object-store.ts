@@ -1,4 +1,4 @@
-import type { FileContentType, StorageProvider } from '@raylinea/domain';
+import type { StorageProvider } from '@raylinea/domain';
 
 /**
  * The port every stored byte leaves and returns through. A request never carries a
@@ -8,7 +8,7 @@ import type { FileContentType, StorageProvider } from '@raylinea/domain';
  *
  * A store behind this port MUST refuse an upload whose length or SHA-256 differs from the signed
  * link, and MUST report the stored SHA-256 on `head`. A store that cannot is not a store this
- * suite can use: `complete` fails closed without the checksum.
+ * suite can use: an upload is confirmed only by its checksum.
  */
 export interface UploadLinkRequest {
   /** The object key, built from server ids only — never from anything a client sent. */
@@ -32,14 +32,14 @@ export interface SignedUpload {
 export interface DownloadLinkRequest {
   readonly key: string;
   /** Forced onto the response whatever type the bytes were uploaded with. */
-  readonly contentType: FileContentType;
+  readonly contentType: string;
   /** What the file is saved as, its ending included, already safe on any device. */
   readonly fileName: string;
   readonly expiresInSeconds: number;
 }
 
 export interface StoredObject {
-  /** Null when the store kept none — which `complete` treats as a mismatch, never as a pass. */
+  /** Null when the store kept none — a mismatch, never a pass. */
   readonly checksumSha256: string | null;
 }
 

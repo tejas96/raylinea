@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { FORMAT_PACK_SCHEMA } from '../format/pack-schema';
-import { MESSAGING_PACK_SCHEMA } from '../messaging/pack-schema';
 import { TAX_PACK_SCHEMA } from '../tax/pack-schema';
 import { marketCode } from './code';
 import type { PackEnvelope } from './envelope';
@@ -18,7 +17,6 @@ const PACK_SCHEMAS: {
   readonly [K in PackKey]: z.ZodType<MarketPack[K], z.ZodTypeDef, unknown>;
 } = {
   tax: TAX_PACK_SCHEMA,
-  messaging: MESSAGING_PACK_SCHEMA,
   formats: FORMAT_PACK_SCHEMA,
 };
 

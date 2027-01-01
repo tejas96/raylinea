@@ -8,9 +8,6 @@
  * (`packages/domain/CLAUDE.md`).
  */
 
-/** One calendar day on a clock with no daylight shift. */
-export const MS_PER_DAY = 24 * 60 * 60 * 1_000;
-
 /** Minutes past local midnight at this instant, on that zone's clock. */
 export function localMinutes(instant: number, timeZone: string): number {
   const parts = new Intl.DateTimeFormat('en-GB', {

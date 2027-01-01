@@ -1,1 +1,0 @@
-export { FileChip } from './FileChip';

@@ -50,7 +50,7 @@ export function SideMenuLine({ item, current, folded, lit, onNavigate }: SideMen
               >
                 {countDrawn(waits.count, format.number)}
               </span>
-              <span className="hg-spoken-only">{waits.said}</span>
+              <span className="rl-spoken-only">{waits.said}</span>
             </span>
           )}
         </a>

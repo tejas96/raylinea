@@ -3,8 +3,7 @@
    `components`, and any rule in no layer wins over a class. */
 @layer theme, base, components, utilities;
 /* Glass: what a tile, a sheet or a bar is made of — a frosted part of the page, mixed from the card
-   colour so it follows light, dark and field mode. `--glass-edge` is the 1 px light on its top
-   edge. Field mode (sunlight) turns the frost off: every edge there is a line, never a shade. */
+   colour so it follows light and dark. `--glass-edge` is the 1 px light on its top edge. */
 :root {
   /* biome-ignore lint/plugin/raw-white-css: glass — frosted from the card colour, as a tile is */
   --glass: color-mix(in srgb, var(--surface) 74%, transparent);
@@ -29,15 +28,6 @@
   /* biome-ignore lint/plugin/raw-white-css: glass — frosted from the card colour, as a tile is */
   --glass-strong: color-mix(in srgb, var(--surface) 90%, transparent);
   --glass-edge: color-mix(in srgb, var(--ink) 9%, transparent);
-}
-:root[data-field-mode="on"],
-[data-field-mode="on"] {
-  /* biome-ignore lint/plugin/raw-white-css: glass — frosted from the card colour, as a tile is */
-  --glass: var(--surface);
-  /* biome-ignore lint/plugin/raw-white-css: glass — frosted from the card colour, as a tile is */
-  --glass-strong: var(--surface);
-  --glass-edge: transparent;
-  --glass-blur: none;
 }
 html {
   background-color: var(--canvas);

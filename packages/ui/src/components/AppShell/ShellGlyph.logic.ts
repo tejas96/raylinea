@@ -13,16 +13,3 @@ export const GLYPH_SIZE: Record<ShellGlyphSize, number> = {
 
 /** Lucide's own stroke, on its 24 box, at every size: one weight across the product. */
 export const GLYPH_STROKE = 2;
-
-/**
- * The step nearest a size in px — for a part whose glyph follows its own type size; a tie goes down.
- * `nav` is the sidebar's own step, never a type size's.
- */
-export function nearestGlyphSize(px: number): ShellGlyphSize {
-  const steps = (Object.entries(GLYPH_SIZE) as [ShellGlyphSize, number][]).filter(
-    ([step]) => step !== 'nav',
-  );
-  return steps.reduce((best, step) =>
-    Math.abs(step[1] - px) < Math.abs(best[1] - px) ? step : best,
-  )[0];
-}

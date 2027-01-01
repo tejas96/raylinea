@@ -5,12 +5,13 @@ import type { I18nRuntime } from '../runtime';
 import { type LocaleChange, RaylineaI18nProvider } from './provider';
 
 /**
- * The mount follows the signed-in person's language, and a language the person chooses
+ * The mount follows the person's own language, and a language the person chooses
  * HERE is persisted through one path.
  *
- * It lives here rather than in `packages/data` because a provider is i18n's, and the SESSION is passed in
- * rather than read here because `packages/i18n` may not import `data` (allowed deps are contracts, domain and config). That boundary is why `follow` and `onChosen`
- * are props: the app asks its own `useSession()`.
+ * It lives here rather than in `packages/data` because a provider is i18n's, and the
+ * person's language is passed in rather than read here because `packages/i18n` may not import `data`
+ * (allowed deps are contracts, domain and config). That boundary is why `follow` and `onChosen` are
+ * props.
  */
 export interface LanguageFollowsUserProps {
   /** The mount's runtime, built in a `useState` initialiser — never at module scope. */

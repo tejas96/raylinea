@@ -34,20 +34,6 @@ DO $$ BEGIN
   END IF;
 END $$;
 
--- A read-only path for checking data by hand. Membership in app_user is the trap: every tenant table is RLS
--- ENABLED and FORCEd with policies written for app_user, so a read-only role with no applicable
--- policy reads ZERO ROWS FROM EVERY TENANT TABLE — and an agent reports those empty results as
--- observed values. That is a confident green proving nothing.
-DO $$ BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'qa_readonly') THEN
-    CREATE ROLE qa_readonly LOGIN PASSWORD 'qa_readonly' IN ROLE app_user;
-  END IF;
-END $$;
--- The membership also hands qa_readonly app_user's write grants, so every session it opens starts
--- read-only. A session can turn this off (`BEGIN READ WRITE`, `SET transaction_read_only`), so it is
--- a guard against a mistake, not against intent.
-ALTER ROLE qa_readonly SET default_transaction_read_only = on;
-
 -- Temporal's own owner. Name and password match infra/temporal/config/temporal.yaml, which is
 -- why that file needs no edit.
 DO $$ BEGIN

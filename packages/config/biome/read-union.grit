@@ -1,9 +1,7 @@
 // A read's states are one type, Read<T> in packages/domain/src/shell/read.ts. A private read
 // union — 'ready' beside 'loading', 'pending', 'error' or 'failed' — in a hook or a component's
 // props drifts from it and from its retry, and so does the word 'loading' outside a Read's own
-// `kind`. A design-system surface takes the read itself as `read` (SurfaceRead); the design
-// system's own state types (SurfaceState, DatePicker) are pulled
-// typings, so biome.json leaves those files out.
+// `kind`. A design-system part takes the read itself as `read`.
 or {
   TsUnionType() as $union where {
     $union <: contains TsStringLiteralType() as $ready where {

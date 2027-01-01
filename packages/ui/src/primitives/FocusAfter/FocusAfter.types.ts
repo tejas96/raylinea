@@ -15,8 +15,5 @@ export interface FocusHandle {
  */
 export type FocusAfter = RefObject<FocusHandle | null>;
 
-/** A control that does not remove itself names no target; its hook still runs, moving nothing. */
-export const NO_FOCUS_AFTER: FocusAfter = { current: null };
-
 /** Wraps a press so that, once the control has left, focus lands on its `focusAfter`. */
 export type LeavingPress = (press: () => void) => () => void;

@@ -11,7 +11,7 @@ CREATE DATABASE raylinea_test;
 \connect raylinea_test
 
 -- The same connect-level privileges 02-databases.sql grants on the application database; the
--- table grants, policies and extensions remain each migration's (Law 9).
-GRANT CONNECT ON DATABASE raylinea_test TO app_runtime, app_admin, qa_readonly;
-GRANT USAGE   ON SCHEMA   public         TO app_runtime, app_admin, qa_readonly;
+-- table grants, policies and extensions remain each migration's.
+GRANT CONNECT ON DATABASE raylinea_test TO app_runtime, app_admin;
+GRANT USAGE   ON SCHEMA   public         TO app_runtime, app_admin;
 GRANT CREATE  ON SCHEMA   public         TO app_admin;

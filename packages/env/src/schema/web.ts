@@ -1,10 +1,9 @@
 import { z } from 'zod';
-import { API_PORT_DEFAULT, googleClientIdSchema, originSchema } from './fragments';
+import { API_PORT_DEFAULT, originSchema } from './fragments';
 
 /**
  * Browser-visible configuration ONLY. Every value here is shipped to the client and is public
- * by construction — a secret in this schema is a leaked secret, which is why nothing from
- * `secretSchema` may appear.
+ * by construction — a secret in this schema is a leaked secret.
  *
  * The default lives HERE, not behind a `??` at the call site: a default there is invisible to
  * .env.example and to anyone reading the schema, and a second call site can pick a different one.
@@ -15,8 +14,6 @@ import { API_PORT_DEFAULT, googleClientIdSchema, originSchema } from './fragment
  */
 export const webEnvSchema = z.object({
   NEXT_PUBLIC_API_URL: originSchema.default(`http://localhost:${API_PORT_DEFAULT}`),
-  /** The web's Google client. Absent, the door draws no Google control — never a dead one. */
-  NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID: googleClientIdSchema.optional(),
 });
 
 export type WebEnv = z.infer<typeof webEnvSchema>;

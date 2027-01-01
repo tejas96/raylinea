@@ -96,8 +96,8 @@ function WaitingRows({ label }: Pick<RankedBarsProps, 'label'>) {
     <section aria-label={label} aria-busy="true" className="grid gap-5 py-1.5">
       {WAITING.map((width) => (
         <span key={width} className="grid gap-2">
-          <span className="hg-skeleton block h-3.5 w-1/3" />
-          <span className="hg-skeleton block h-2" style={{ width: `${width}%` }} />
+          <span className="rl-skeleton block h-3.5 w-1/3" />
+          <span className="rl-skeleton block h-2" style={{ width: `${width}%` }} />
         </span>
       ))}
     </section>

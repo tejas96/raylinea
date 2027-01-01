@@ -3,7 +3,6 @@
  * (`SearchPaletteWords`). A page's own name and its lines in the menu are its module's.
  */
 import type { Translator } from '../runtime';
-import { SHELL } from './shell';
 
 const FRAME = {
   menu: /*i18n*/ { id: 'Main menu' },
@@ -18,6 +17,7 @@ const FRAME = {
 
 const SEARCH = {
   title: /*i18n*/ { id: 'Search everything' },
+  close: /*i18n*/ { id: 'Close' },
   placeholder: /*i18n*/ { id: 'Search a name, a phone number or a page' },
   move: /*i18n*/ { id: 'to move' },
   open: /*i18n*/ { id: 'to open' },
@@ -46,7 +46,7 @@ export function searchPaletteWords(t: Translator['t']) {
   return {
     title: t(SEARCH.title),
     placeholder: t(SEARCH.placeholder),
-    close: t(SHELL.close),
+    close: t(SEARCH.close),
     move: t(SEARCH.move),
     open: t(SEARCH.open),
     count: (count: number) => t(SEARCH.count, { count }),

@@ -1,4 +1,4 @@
-import { PACK_KEYS, type PackKey, TENANT_READABLE_KEYS, type TenantReadableKey } from './keys';
+import { PACK_KEYS, type PackKey } from './keys';
 import type { MarketPack } from './pack';
 
 /**
@@ -8,7 +8,7 @@ import type { MarketPack } from './pack';
  */
 export type PackPayload = Partial<Record<PackKey, unknown>>;
 
-/** A pack's authored keys, in `PACK_KEYS` order, as the payload the store keeps. */
+/** A pack's authored keys, in `PACK_KEYS` order: what the store keeps and what a read serves. */
 export function payloadOf(pack: MarketPack): PackPayload {
   const authored = new Map<string, unknown>(Object.entries(pack));
   const payload: PackPayload = {};
@@ -16,15 +16,4 @@ export function payloadOf(pack: MarketPack): PackPayload {
     if (authored.has(key)) payload[key] = authored.get(key);
   }
   return payload;
-}
-
-/** The part of a payload a tenant-facing read may serve (`TENANT_READABLE_KEYS`). */
-export function tenantReadablePayload(
-  payload: PackPayload,
-): Partial<Record<TenantReadableKey, unknown>> {
-  const served: Partial<Record<TenantReadableKey, unknown>> = {};
-  for (const key of TENANT_READABLE_KEYS) {
-    if (Object.hasOwn(payload, key)) served[key] = payload[key];
-  }
-  return served;
 }

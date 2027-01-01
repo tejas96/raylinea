@@ -1,9 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
+import type { Tone } from '../../primitives/Tone/tone.types';
 import type { MenuItem } from '../Menu/Menu.types';
 import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
-import type { StatusTone } from '../StatusMark';
 
 /** The next cards of a column, as its read stands. */
 export interface BoardMore {
@@ -16,7 +16,7 @@ export interface BoardMore {
 export interface BoardColumn<Card, Stage extends string = string> {
   readonly key: Stage;
   readonly label: TranslatedText;
-  readonly tone: StatusTone;
+  readonly tone: Tone;
   /** Every card of the column, also those not read yet. */
   readonly count: number;
   /** The column's sum, as money is written. */

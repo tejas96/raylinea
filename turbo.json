@@ -82,11 +82,6 @@
           "allow": ["app-invariants", "contracts", "domain", "db", "env", "config"]
         }
       },
-      "app-qa-seed": {
-        "dependencies": {
-          "allow": ["app-qa-seed", "contracts", "domain", "config"]
-        }
-      },
       "env": {
         "dependencies": {
           "allow": ["env", "config"]

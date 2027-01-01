@@ -33,7 +33,7 @@ export function Checkbox({
     <label
       htmlFor={cid}
       className={cn(
-        'hg-checkbox inline-flex min-h-touch min-w-touch cursor-pointer items-center gap-2',
+        'inline-flex min-h-touch min-w-touch cursor-pointer items-center gap-2',
         labelled ? 'justify-start' : 'justify-center',
         disabled && 'cursor-not-allowed',
         className,

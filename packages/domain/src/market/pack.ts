@@ -1,5 +1,4 @@
 import { type FormatPack, IN_FORMATS } from '../format/pack';
-import { IN_MESSAGING, type MessagingPack } from '../messaging/pack';
 import { IN_TAX, type TaxPack } from '../tax/pack';
 import { IN_MARKET, type MarketCode } from './code';
 import { type PackVersion, packVersion } from './version';
@@ -7,7 +6,7 @@ import { type PackVersion, packVersion } from './version';
 /**
  * The market pack, the versioned unit of market configuration. Every market fact the product
  * renders, computes with or enforces is a value on one of its keys; nothing else is a market fact,
- * and no module keeps one of its own. A key joins with the module that needs it (Law 9).
+ * and no module keeps one of its own. A key joins with the module that needs it.
  *
  * A pack is DATA, and it is INJECTED: a caller resolves the tenant's pack and passes it in.
  * There is no registry and no default here, because a module-level lookup is the
@@ -23,8 +22,6 @@ export interface MarketPack {
   readonly formats: FormatPack;
   /** `pack.tax`: the scheme, its strategy, its registrations and its place rule. */
   readonly tax: TaxPack;
-  /** `pack.messaging`: the platform's messages to a phone, and the registration they need. */
-  readonly messaging: MessagingPack;
 }
 
 /**
@@ -36,5 +33,4 @@ export const IN_PACK: MarketPack = {
   version: packVersion(IN_MARKET, 1),
   formats: IN_FORMATS,
   tax: IN_TAX,
-  messaging: IN_MESSAGING,
 };

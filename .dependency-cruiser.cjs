@@ -1,5 +1,5 @@
 /**
- * Layer rules from CLAUDE.md, enforced as config-as-code.
+ * The layer rules, enforced as config-as-code.
  * Dependency direction: a web app → packages/data → packages/contracts → packages/domain. apps/{api,worker} skip data and reach contracts directly — data is the
  * FRONTEND SDK, and the server implements the contract rather than consuming it.
  * packages/domain is pure TS — it imports nothing from db/api/ui/react/nest.
@@ -165,7 +165,7 @@ module.exports = {
       name: 'server-no-i18n-frontend-entries',
       severity: 'error',
       comment:
-        "apps/api and apps/worker take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written. ./react is the frontend's provider and hooks, which does not belong in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
+        "a server takes @raylinea/i18n's React-free root alone. ./react is the frontend's provider and hooks, which does not belong in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
       from: { path: '^apps/(api|worker)/' },
       to: { path: '^@raylinea/i18n/react|^packages/i18n/(src|dist)/react/' },
     },
@@ -205,20 +205,6 @@ module.exports = {
         pathNot:
           '(^|/)(layout|providers|error|loading|not-found|template)\\.tsx$|(^|/)route\\.ts$|(^|/)globals\\.css$',
       },
-    },
-    {
-      name: 'web-page-sits-in-a-session-group',
-      severity: 'error',
-      comment:
-        'A page lives in one of the three session groups — (door) signed-out only, (open) ' +
-        'anyone, (inside) signed in with a company — and the group layout is its gate, mounted ' +
-        'once. A page anywhere else under app/ has no gate: a signed-out visitor would see it. ' +
-        'app/page.tsx is the redirect stub and the one page outside a group.',
-      from: {
-        path: `${WEB_APP}app/.+/page\\.tsx$`,
-        pathNot: `${WEB_APP}app/\\((door|open|inside)\\)/`,
-      },
-      to: {},
     },
     {
       name: 'web-feature-no-cross-internals',
@@ -397,7 +383,7 @@ module.exports = {
       name: 'no-test-files',
       severity: 'error',
       comment:
-        'This product is proven on the running app, so no test file is written (CLAUDE.md §3). `tests/` holds the invariants and the QA seed, and neither is a `*.test.*` or a `*.spec.*`. The rule judges the FILE, whatever it imports: dependency-cruiser selects a module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
+        'This product is proven on the running app, so no test file is written (CLAUDE.md). `tests/` holds the invariants, and none of them is a `*.test.*` or a `*.spec.*`. The rule judges the FILE, whatever it imports: dependency-cruiser selects a module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
       module: {
         path: '(^|/)__(tests|mocks)__/|\\.(test|spec)\\.[^/]*$',
         pathNot: '(^|/)(node_modules|dist|\\.next)/',
@@ -442,10 +428,9 @@ module.exports = {
      * doNotFollow vs exclude — this distinction is load-bearing, do not collapse it.
      * `exclude` deletes the module from the graph, so NO rule can ever match it;
      * `doNotFollow` keeps it as a node (rules match) but does not traverse into it.
-     * node_modules and dist were previously EXCLUDED, which silently made every
-     * npm-targeting rule (domain-purity-no-frameworks) and every rule aimed at a
-     * dist-shipping workspace package (web-no-db, contracts-lean)
-     * unable to fire — they passed because their targets were invisible, not absent.
+     * Never move node_modules or dist into `exclude`: every npm-targeting rule
+     * (domain-purity-no-frameworks) and every rule aimed at a dist-shipping workspace
+     * package (web-no-db, contracts-lean) would then pass because its target is invisible.
      */
     doNotFollow: { path: '(^|/)(node_modules|dist)/' },
     exclude: {

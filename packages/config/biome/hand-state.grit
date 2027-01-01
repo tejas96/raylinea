@@ -1,7 +1,5 @@
-// A design-system surface takes its read as `read={read}` (SurfaceRead,
-// packages/ui/src/components/UnavailableNote/UnavailableNote.types.ts), whose failed read always
-// carries its retry. A screen writes no `state` by hand: the few parts that still take one
-// (Dropzone…) draw a failed state with no retry the type can hold. An object
+// A design-system part takes its read as `read={read}` (`ReadFrame`), whose failed read always
+// carries its retry. A screen writes no `state` by hand. An object
 // (`state={{ … }}`) is another component's own prop, not a read state.
 JsxAttribute() as $attribute where {
   $attribute <: r"state=(?:[\x22\x27]|\{[^{])[\s\S]*",
