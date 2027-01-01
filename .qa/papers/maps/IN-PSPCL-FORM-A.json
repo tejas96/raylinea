@@ -1,0 +1,276 @@
+{
+ "paper": "IN-PSPCL-FORM-A",
+ "file": "files/IN/PSPCL/Commercial-circular-22-2022.pdf",
+ "pages": [
+  14
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "PSPCL",
+ "market": "IN",
+ "state": "PB",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 14,
+   "x": 402,
+   "y": 90,
+   "w": 130,
+   "h": 24
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [
+  "identity proof",
+  "agreement, lease or deed if third-party owned",
+  "proof of fee"
+ ],
+ "lastDay": "Feasibility 20 days",
+ "fields": [
+  {
+   "label": "To … PSPCL, (sub division)",
+   "fact": "connection.gridOffice",
+   "page": 14,
+   "x": 147,
+   "y": 657,
+   "w": 113,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "1. Name of Consumer/firm/…",
+   "fact": "customer.name",
+   "page": 14,
+   "x": 306,
+   "y": 582.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "2. Address/Location",
+   "fact": "site.address",
+   "page": 14,
+   "x": 306,
+   "y": 567.5,
+   "w": 234,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "3. Contact No. and E-mail ID",
+   "fact": "customer.phoneAndEmail",
+   "page": 14,
+   "x": 306,
+   "y": 551.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 i) Name of Sub-Division",
+   "fact": "connection.gridOffice",
+   "page": 14,
+   "x": 306,
+   "y": 520.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 ii) Name of consumer as per bill",
+   "fact": "customer.name",
+   "page": 14,
+   "x": 306,
+   "y": 504.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 iii) Account no.",
+   "fact": "connection.consumerNumber",
+   "page": 14,
+   "x": 306,
+   "y": 489.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 iv) Sanctioned Load/Contract Demand",
+   "fact": "connection.sanctionedLoadWithUnit",
+   "page": 14,
+   "x": 306,
+   "y": 473.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 v) Category (DS / NRS / SP / MS / BS / Indl.)",
+   "fact": "connection.category",
+   "page": 14,
+   "x": 306,
+   "y": 458.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4 vi) Connection type (single or three phase)",
+   "fact": "connection.phase",
+   "page": 14,
+   "x": 306,
+   "y": 442.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "SINGLE": "Single phase",
+    "THREE": "Three phase"
+   }
+  },
+  {
+   "label": "5 i) Type of Roof (Horizontal/slanting)",
+   "fact": "site.roofSlope",
+   "page": 14,
+   "x": 450,
+   "y": 411.5,
+   "w": 90,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "FLAT": "Horizontal",
+    "SLANTING": "Slanting"
+   }
+  },
+  {
+   "label": "5 i) Type of Roof (RCC/Shed)",
+   "fact": "site.roofKind",
+   "page": 14,
+   "x": 450,
+   "y": 400.5,
+   "w": 90,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "RCC": "RCC",
+    "SHED": "Shed"
+   }
+  },
+  {
+   "label": "5 ii) Available shadow free area … sq.ft.",
+   "fact": "site.shadowFreeAreaSqFt",
+   "page": 14,
+   "x": 361,
+   "y": 386,
+   "w": 41,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number"
+  },
+  {
+   "label": "5 iii) Proposed capacity to be installed",
+   "fact": "system.dcKwpWithUnit",
+   "page": 14,
+   "x": 306,
+   "y": 369.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "6. Whether self owned or third party owned",
+   "fact": "system.isThirdPartyOwned",
+   "page": 14,
+   "x": 306,
+   "y": 342.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "words": {
+    "NO": "Self owned",
+    "YES": "Third party owned"
+   }
+  },
+  {
+   "label": "7. Identity Proof",
+   "fact": "customer.idKind",
+   "page": 14,
+   "x": 306,
+   "y": 315.5,
+   "w": 234,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "8. Processing fee (Transaction No. with Amount & Date)",
+   "fact": "connection.feeReference",
+   "page": 14,
+   "x": 306,
+   "y": 258.5,
+   "w": 234,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.feeReference is known"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 14,
+   "x": 103,
+   "y": 92.5,
+   "w": 117,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://docs.pspcl.in/docs/cecommercial2220220509172128266.pdf",
+ "edition": "Commercial circular 22/2022",
+ "read": "2027-01-01",
+ "notes": "Form A of circular 22/2022. No lines are printed on the right: the values stand in one column. \"Horizontal/slanting\" and \"RCC/Shed\" are printed: the answer stands after the words. Form B (technical data) and Form C (approval) are filled by PSPCL: not mapped. In the online portal the same facts are typed."
+}

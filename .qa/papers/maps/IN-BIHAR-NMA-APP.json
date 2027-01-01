@@ -1,0 +1,353 @@
+{
+ "paper": "IN-BIHAR-NMA-APP",
+ "file": "files/IN/SBPDCL/Net-gross-metering-application.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "SBPDCL / NBPDCL",
+ "market": "IN",
+ "state": "BR",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 487,
+   "y": 52,
+   "w": 90,
+   "h": 24
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [
+  "electricity bill",
+  "cancelled cheque",
+  "test reports of the equipment",
+  "identity proof"
+ ],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "1. Name of applicant",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 360.0,
+   "y": 552.8,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "2. Address of the applicant",
+   "fact": "customer.address",
+   "page": 1,
+   "x": 360.0,
+   "y": 538.4,
+   "w": 173.7,
+   "h": 14.4,
+   "size": 7,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "3. Service connection number and details of the premise",
+   "fact": "connection.consumerNumberAndSiteAddress",
+   "page": 1,
+   "x": 360.0,
+   "y": 510.3,
+   "w": 173.7,
+   "h": 28.1,
+   "size": 7.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "4. Low Tension / High Tension",
+   "fact": "connection.supplyKind",
+   "page": 1,
+   "x": 360.0,
+   "y": 496.0,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "LT_SINGLE": "Low tension",
+    "LT_THREE": "Low tension",
+    "HT_THREE": "High tension"
+   }
+  },
+  {
+   "label": "5. Telephonic/mobile number(s) / E-mail ID",
+   "fact": "customer.phoneAndEmail",
+   "page": 1,
+   "x": 360.0,
+   "y": 481.8,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "6. Aadhar No",
+   "fact": "customer.aadhaar",
+   "page": 1,
+   "x": 360.0,
+   "y": 467.5,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "rule": "show only if customer.aadhaar is known"
+  },
+  {
+   "label": "7. PAN No.",
+   "fact": "customer.pan",
+   "page": 1,
+   "x": 360.0,
+   "y": 453.2,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "rule": "show only if customer.pan is known"
+  },
+  {
+   "label": "8. Option for Net metering / Gross metering",
+   "fact": "connection.metering",
+   "page": 1,
+   "x": 360.0,
+   "y": 438.9,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net billing",
+    "NET_FEED_IN": "Net feed-in",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "9. Application type (Consumer / Third Party)",
+   "fact": "system.isThirdPartyOwned",
+   "page": 1,
+   "x": 360.0,
+   "y": 424.5,
+   "w": 173.7,
+   "h": 14.4,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "NO": "Consumer",
+    "YES": "Third party"
+   }
+  },
+  {
+   "label": "10. Details of Consumer Meter, Meter No, Make",
+   "fact": "connection.meterNumberAndMake",
+   "page": 1,
+   "x": 360.0,
+   "y": 410.2,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "11. Solar PV plant capacity (kilo watts)",
+   "fact": "system.dcKwp",
+   "page": 1,
+   "x": 360.0,
+   "y": 395.9,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kWp"
+  },
+  {
+   "label": "12. Solar grid inverter make and type",
+   "fact": "system.inverterMakeModel",
+   "page": 1,
+   "x": 360.0,
+   "y": 381.7,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "13. Automatic isolation protection (Y/N)",
+   "fact": "system.antiIslanding",
+   "page": 1,
+   "x": 360.0,
+   "y": 353.6,
+   "w": 173.7,
+   "h": 28.1,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "14. Solar Generation Meter installed (Y/N)",
+   "fact": "system.hasGenerationMeter",
+   "page": 1,
+   "x": 360.0,
+   "y": 325.5,
+   "w": 173.7,
+   "h": 28.1,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Y",
+    "NO": "N"
+   }
+  },
+  {
+   "label": "15. Expected date of commissioning",
+   "fact": "job.plannedOn",
+   "page": 1,
+   "x": 360.0,
+   "y": 297.3,
+   "w": 173.7,
+   "h": 28.2,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "pad": 4
+  },
+  {
+   "label": "16. Details of Bank Account No., IFSC Code, Branch Name",
+   "fact": "customer.bankDetails",
+   "page": 1,
+   "x": 360.0,
+   "y": 269.2,
+   "w": 173.7,
+   "h": 28.1,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "rule": "show only if customer.bankDetails is known"
+  },
+  {
+   "label": "17. RTSPV already proposed/connected in kW",
+   "fact": "system.existingKw",
+   "page": 1,
+   "x": 360.0,
+   "y": 254.9,
+   "w": 173.7,
+   "h": 14.3,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kW"
+  },
+  {
+   "label": "To, AEE, Electric Supply Sub Division",
+   "fact": "connection.gridOffice",
+   "page": 1,
+   "x": 251,
+   "y": 627,
+   "w": 81,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Date (top)",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 104,
+   "y": 601.5,
+   "w": 116,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Place",
+   "fact": "paper.place",
+   "page": 1,
+   "x": 107,
+   "y": 90.5,
+   "w": 143,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 104,
+   "y": 64.5,
+   "w": 116,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Name",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 470,
+   "y": 90.5,
+   "w": 90,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.sbpdcl.co.in/frmDownloadFormsO.aspx (click \"NET & GROSS METERING APPLICATION FORM.PDF\")",
+ "edition": "BERC rules 2018",
+ "read": "2027-01-01",
+ "notes": "The same form for both companies of Bihar. Aadhaar, PAN and bank are private: fill only if the customer gave them. Line 17: write 0 when there is no plant yet. Page 2 (receipt) stays empty: the office fills it."
+}

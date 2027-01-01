@@ -1,0 +1,326 @@
+{
+ "paper": "IN-UPPCL-NMA",
+ "file": "files/IN/UPPCL/UPERC-RSPV-Regulations-2019-final.pdf",
+ "pages": [
+  20,
+  21,
+  22
+ ],
+ "kind": "blocks",
+ "stage": "net_metering_agreement",
+ "gridCompany": "UPPCL and its companies (PVVNL, MVVNL, DVVNL, PuVVNL, KESCO), NPCL",
+ "market": "IN",
+ "state": "UP",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "block": 44
+  },
+  {
+   "who": "gridCompany",
+   "block": 44
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": 2,
+ "enclosures": [],
+ "lastDay": null,
+ "language": "en",
+ "source": "https://www.uperc.org/App_File/NotifiedStatement_of_Reasons_and_RSPV_Regulations_2019Final-rar114201924054PM.rar",
+ "edition": "UPERC RSPV Regulations 2019, final",
+ "read": "2027-01-01",
+ "notes": "Annexure III (B). The official file is a scan with the initials of the commission on every page, so the words are drawn again, never the page. The words come from the draft of the same commission, which has a text layer, and were compared with the scan page by page on 1 January 2027: four places differ and follow the final text (the capacity in kW, \"Regulations/Orders\", clauses 1.1 and 2.1). Signed in two originals. No stamp value, no years and no witnesses in the text: ask the office for the stamp paper. Two later amendments of the rules carry no new form.",
+ "terms": {
+  "years": null,
+  "customerNoticeDays": 90,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 0
+ },
+ "blocks": [
+  {
+   "type": "center",
+   "text": "Annexure-III (B)",
+   "page": 20
+  },
+  {
+   "type": "title",
+   "text": "Inter connection agreement (Net Metering Arrangement)",
+   "page": 20
+  },
+  {
+   "type": "paragraph",
+   "text": "This Agreement is made and entered into at (location) {{agreement.place}} on this (date) {{agreement.signedOn|D}} day of (month) {{agreement.signedOn|MMMM}} year {{agreement.signedOn|YYYY}} between",
+   "page": 20
+  },
+  {
+   "type": "paragraph",
+   "text": "The Eligible Consumer(s) by the name of {{customer.name}} having or leasing the premises at (address) {{site.address}} as first party",
+   "page": 20
+  },
+  {
+   "type": "center",
+   "text": "AND",
+   "page": 20
+  },
+  {
+   "type": "paragraph",
+   "text": "Distribution Licensee (herein after called as Licensee) and represented by {{connection.gridOfficerRole}} (Designation of office) and having its registered office at (address) {{connection.gridCompanyAddress}} as second party of the agreement",
+   "page": 20
+  },
+  {
+   "type": "paragraph",
+   "text": "And whereas, the {{connection.gridCompany}} (Name of the Licensee) agrees to provide grid connectivity to the eligible consumer for injection of the electricity generated from his RSPV plant of capacity {{system.acKw}} kW into the power system of Licensee and as per conditions of this agreement and Regulations/Orders issued by the Uttar Pradesh Electricity Regulatory Commission.",
+   "page": 20
+  },
+  {
+   "type": "paragraph",
+   "text": "Both the parties hereby agree to as follows:",
+   "page": 20
+  },
+  {
+   "type": "heading",
+   "no": "1",
+   "text": "Eligibility",
+   "page": 20
+  },
+  {
+   "type": "clause",
+   "no": "1.1",
+   "text": "Eligibility for Net-Metering/Net- Billing arrangement has been specified in the UPERC (Rooftop Solar PV Grid Interactive System Gross / Net Metering) Regulations, 2019 (hereinafter referred to as RSPV Regulations, 2019). Eligible consumer is required to be aware, in advance, of the standards and conditions his system has to meet for being integrated into grid/distribution system.",
+   "page": 20
+  },
+  {
+   "type": "heading",
+   "no": "2",
+   "text": "Technical and Interconnection Requirements",
+   "page": 20
+  },
+  {
+   "type": "clause",
+   "no": "2.1",
+   "text": "The eligible consumer agrees that his Rooftop Solar PV generation plant and Net Metering/Net- Billing system will conform to the standards and requirements specified in these regulations and in the following Regulations and codes as amended from time to time.",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "i",
+   "text": "Central Electricity Authority (Technical Standards for connectivity of the Distributed Generating Resources) Regulations, 2013 and subsequent amendments thereof;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "ii",
+   "text": "Central Electricity Authority (Installation and Operation of Meters) Regulation 2006 and subsequent amendments thereof;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "iii",
+   "text": "Central Electricity Authority (Measures of Safety and Electricity Supply) Regulations, 2010 and subsequent amendments thereof;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "iv",
+   "text": "UPERC Electricity Grid Code, 2007 and subsequent amendments thereof;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "v",
+   "text": "UPERC (Grant of Connectivity to intra-State Transmission System) Regulations, 2010 and subsequent amendments thereof to the extent specified in the UPERC RSPV Regulations, 2019;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "vi",
+   "text": "UPERC Supply Code Regulations 2005 and subsequent amendments thereof;",
+   "page": 20
+  },
+  {
+   "type": "item",
+   "no": "vii",
+   "text": "Any other provisions applicable to the electricity consumer of the Distribution Licensee.",
+   "page": 20
+  },
+  {
+   "type": "clause",
+   "no": "2.2",
+   "text": "Eligible consumer agrees that he has installed or will install, prior to connection of Photovoltaic system to Licensee’s distribution system, an isolation device (both automatic and inbuilt within inverter and external manual relays) and agrees for the Licensee to have access to and operation of this, if required and for repair & maintenance of the distribution system.",
+   "page": 20
+  },
+  {
+   "type": "clause",
+   "no": "2.3",
+   "text": "Eligible consumer agrees that in case of a power outage on Licensee’s system, photovoltaic system will disconnect/isolate automatically and his plant will not inject power into Licensee’s distribution system.",
+   "page": 20
+  },
+  {
+   "type": "clause",
+   "no": "2.4",
+   "text": "All the equipment connected to distribution system shall be compliant with relevant International (IEEE/IEC) or Indian standards (BIS) and installations of electrical equipment must comply with Central Electricity Authority (Measures of Safety and Electricity Supply) Regulations, 2010.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "2.5",
+   "text": "Eligible consumer agrees that Licensee will specify the interface/interconnection point and metering point.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "2.6",
+   "text": "Eligible consumer and Licensee agree to comply with the relevant CEA and UPERC Regulations in respect of operation and maintenance of the plant, drawing and diagrams, site responsibility schedule, harmonics, synchronization, voltage, frequency, flicker etc.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "2.7",
+   "text": "Due to Licensee’s obligation to maintain a safe and reliable distribution system, eligible consumer agrees that if it is determined by the Licensee that eligible consumer’s photovoltaic system either causes damage to and/or produces adverse effects affecting other consumers or Licensee’s assets, eligible consumer will have to disconnect photovoltaic system immediately from the distribution system upon direction from the Licensee and correct the problem at his own expense prior to a reconnection.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "3",
+   "text": "Clearances and Approvals",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "3.1",
+   "text": "The eligible consumer agrees to obtain all the necessary approvals and clearances (environmental and grid connection related) before connecting the photovoltaic system to the distribution system.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "4",
+   "text": "Access and Disconnection",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "4.1",
+   "text": "Licensee shall have access to metering equipment and disconnecting means of the solar photovoltaic system, both automatic and manual, at all times.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "4.2",
+   "text": "In emergency or outage situation, where there is no access to the disconnecting means, both automatic and manual, such as a switch or breaker, Licensee may disconnect service to the premises of the eligible consumer.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "5",
+   "text": "Liabilities",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "5.1",
+   "text": "Eligible consumer and Licensee will indemnify each other for damages or adverse effects from either party’s negligence or intentional misconduct in the connection and operation of photovoltaic system or Licensee’s distribution system.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "5.2",
+   "text": "Licensee and eligible consumer will not be liable to each other for any loss of profits or revenues, business interruption losses, loss of contract or loss of goodwill, or for indirect, consequential, incidental or special damages, including, but not limited to, punitive or exemplary damages, whether any of the said liability, loss or damages arise in contract, or otherwise.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "5.3",
+   "text": "Licensee shall not be liable for delivery or realization by eligible consumer for any fiscal or other incentive provided by the Central/State Government beyond the scope specified by the Commission in its relevant Order",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "5.4",
+   "text": "The Licensee may consider the quantum of electricity generation from the Rooftop Solar PV system towards RPO.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "6",
+   "text": "Commercial Settlement",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "6.1",
+   "text": "All the commercial settlement under this agreement shall follow the RSPV Regulations, 2019 issued by the UPERC.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "7",
+   "text": "Connection Costs",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "7.1",
+   "text": "The eligible consumer shall bear all costs related to setting up of photovoltaic system including metering and interconnection costs. The eligible consumer agrees to pay the actual cost of modifications and upgrades to the service line required to connect photovoltaic system to the grid in case it is required.",
+   "page": 21
+  },
+  {
+   "type": "heading",
+   "no": "8",
+   "text": "Termination",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "8.1",
+   "text": "The eligible consumer can terminate agreement at any time by providing Licensee with 90 days prior notice.",
+   "page": 21
+  },
+  {
+   "type": "clause",
+   "no": "8.2",
+   "text": "Licensee has the right to terminate Agreement on 30 days prior written notice, if eligible consumer commits breach of any of the term of this Agreement and does not remedy the breach within 30 days of receiving written notice from Licensee of the breach.",
+   "page": 22
+  },
+  {
+   "type": "clause",
+   "no": "8.3",
+   "text": "Eligible consumer shall upon termination of this Agreement, disconnect the photovoltaic system from Licensee’s distribution system in a timely manner and to Licensee’s satisfaction.",
+   "page": 22
+  },
+  {
+   "type": "paragraph",
+   "text": "In witness, whereof, Mr. {{customer.name}} for and on behalf of (Eligible consumer) and Mr. {{connection.gridOfficerName}} for and on behalf of (Licensee) sign this agreement in two originals.",
+   "page": 22
+  },
+  {
+   "type": "signatures",
+   "columns": [
+    {
+     "who": "customer",
+     "text": "Eligible Consumer",
+     "lines": [
+      "Name {{customer.name}}",
+      "Address {{customer.address}}",
+      "Service connection No. {{connection.consumerNumber}}"
+     ]
+    },
+    {
+     "who": "gridCompany",
+     "text": "Distribution Licensee",
+     "lines": [
+      "Name {{connection.gridOfficerName}}",
+      "Designation {{connection.gridOfficerRole}}",
+      "Office Address {{connection.gridOffice}}"
+     ]
+    }
+   ],
+   "page": 22
+  }
+ ]
+}

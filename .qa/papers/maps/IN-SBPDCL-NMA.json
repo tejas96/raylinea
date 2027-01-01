@@ -1,0 +1,224 @@
+{
+ "paper": "IN-SBPDCL-NMA",
+ "file": "files/IN/SBPDCL/Net-gross-metering-agreement.pdf",
+ "pages": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "kind": "places",
+ "stage": "net_metering_agreement",
+ "gridCompany": "SBPDCL",
+ "market": "IN",
+ "state": "BR",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 4,
+   "x": 112,
+   "y": 88,
+   "w": 170,
+   "h": 30
+  },
+  {
+   "who": "gridCompany",
+   "page": 4,
+   "x": 340,
+   "y": 88,
+   "w": 170,
+   "h": 30
+  }
+ ],
+ "seal": [],
+ "stampPaper": {
+  "value": null,
+  "kind": "as the law of Bihar asks",
+  "text": "Space for Stamp paper of value Rs…"
+ },
+ "copies": 2,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "Stamp paper of value Rs",
+   "fact": "agreement.stampValue",
+   "page": 1,
+   "x": 366,
+   "y": 768,
+   "w": 60,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "rule": "show only if agreement.stampValue is known"
+  },
+  {
+   "label": "at (location)",
+   "fact": "agreement.place",
+   "page": 1,
+   "x": 411,
+   "y": 587,
+   "w": 40,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "on this (date)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 95,
+   "y": 571,
+   "w": 52,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "day of (month)",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 236,
+   "y": 571,
+   "w": 70,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "MMMM"
+  },
+  {
+   "label": "year",
+   "fact": "agreement.signedOn",
+   "page": 1,
+   "x": 329,
+   "y": 571,
+   "w": 76,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "by the name of",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 286,
+   "y": 556,
+   "w": 147,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "premises at (address)",
+   "fact": "site.address",
+   "page": 1,
+   "x": 140,
+   "y": 540,
+   "w": 204,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "represented by",
+   "fact": "connection.gridOfficerName",
+   "page": 1,
+   "x": 279,
+   "y": 508,
+   "w": 58,
+   "h": 8.4,
+   "size": 7,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.gridOfficerName is known"
+  },
+  {
+   "label": "(designation of officer)",
+   "fact": "connection.gridOfficerRole",
+   "page": 1,
+   "x": 340,
+   "y": 508,
+   "w": 113,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.gridOfficerRole is known"
+  },
+  {
+   "label": "System of capacity … kilowatts-peak",
+   "fact": "system.dcKwp",
+   "page": 1,
+   "x": 311,
+   "y": 460,
+   "w": 88,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "In witness, wherein, Mr",
+   "fact": "customer.name",
+   "page": 4,
+   "x": 265,
+   "y": 186.5,
+   "w": 201,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "for and on behalf of … (First Party)",
+   "fact": "customer.name",
+   "page": 4,
+   "x": 224,
+   "y": 170.7,
+   "w": 178,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "and Mr … for and on behalf of South Bihar Power Distribution",
+   "fact": "connection.gridOfficerName",
+   "page": 4,
+   "x": 146,
+   "y": 154.8,
+   "w": 118,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "rule": "show only if connection.gridOfficerName is known"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.sbpdcl.co.in/frmDownloadFormsO.aspx (click \"NET AND GROSS METE AGREEMENT .PDF\")",
+ "edition": "BERC rules 2018",
+ "read": "2027-01-01",
+ "notes": "The top of page 1 is left free for the stamp paper. Ask the office for its value: the form leaves it open. No term of years is printed; notice follows the Bihar Electricity Supply Code. The form prints no place for signatures: the red frames are our proposal under the last words. Only for the South: the name is printed.",
+ "terms": {
+  "years": null,
+  "customerNoticeDays": null,
+  "gridCompanyNoticeDays": null,
+  "witnesses": 0
+ }
+}

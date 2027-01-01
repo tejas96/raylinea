@@ -1,0 +1,313 @@
+{
+ "paper": "IN-TPCODL-DCR",
+ "file": "files/IN/TPCODL/Declaration-DCR.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "declaration",
+ "gridCompany": "TPCODL",
+ "market": "IN",
+ "state": "OD",
+ "projectTypes": [
+  "home",
+  "society"
+ ],
+ "signers": [
+  {
+   "who": "company",
+   "page": 1,
+   "x": 400,
+   "y": 158,
+   "w": 140,
+   "h": 30
+  }
+ ],
+ "seal": [
+  {
+   "who": "company",
+   "page": 1,
+   "x": 300,
+   "y": 140,
+   "w": 90,
+   "h": 56
+  }
+ ],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "M/S … [Company Name]",
+   "fact": "company.name",
+   "page": 1,
+   "x": 225,
+   "y": 645.9,
+   "w": 198,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "installed … KW [Capacity]",
+   "fact": "system.dcKwp",
+   "page": 1,
+   "x": 122,
+   "y": 630,
+   "w": 60,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "for … [Consumer Name]",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 86,
+   "y": 614.2,
+   "w": 291,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "at … [Address]",
+   "fact": "site.address",
+   "page": 1,
+   "x": 84,
+   "y": 598.4,
+   "w": 302,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "sanction number",
+   "fact": "connection.sanctionNumber",
+   "page": 1,
+   "x": 108,
+   "y": 582.5,
+   "w": 99,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "dated … [sanction date]",
+   "fact": "connection.sanctionedOn",
+   "page": 1,
+   "x": 234,
+   "y": 582.5,
+   "w": 186,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "issued by … [DISCOM Name]",
+   "fact": "connection.gridCompanyShort",
+   "page": 1,
+   "x": 84,
+   "y": 566.7,
+   "w": 120,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "1. PV Module Capacity",
+   "fact": "system.moduleW",
+   "page": 1,
+   "x": 213,
+   "y": 487.5,
+   "w": 327,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "unit": "W"
+  },
+  {
+   "label": "2. Number of PV Modules",
+   "fact": "system.moduleCount",
+   "page": 1,
+   "x": 227,
+   "y": 471.5,
+   "w": 313,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number"
+  },
+  {
+   "label": "3. Sr No of PV Module",
+   "fact": "serials.modules",
+   "page": 1,
+   "x": 211,
+   "y": 455.5,
+   "w": 329,
+   "h": 9.0,
+   "size": 7.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4. PV Module Make",
+   "fact": "system.moduleMake",
+   "page": 1,
+   "x": 201,
+   "y": 439.5,
+   "w": 339,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "5. Purchase Order Number",
+   "fact": "purchase.orderNumber",
+   "page": 1,
+   "x": 233,
+   "y": 424.5,
+   "w": 307,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "6. Purchase Order Date",
+   "fact": "purchase.orderedOn",
+   "page": 1,
+   "x": 221,
+   "y": 408.5,
+   "w": 319,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "7. Cell manufacturer’s name",
+   "fact": "system.cellMaker",
+   "page": 1,
+   "x": 237,
+   "y": 392.5,
+   "w": 303,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "8. Cell GST invoice No",
+   "fact": "system.cellInvoiceNumber",
+   "page": 1,
+   "x": 213,
+   "y": 376.5,
+   "w": 327,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "I, …",
+   "fact": "company.signatoryName",
+   "page": 1,
+   "x": 119,
+   "y": 296.6,
+   "w": 108,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "on behalf of M/S … [Company Name]",
+   "fact": "company.name",
+   "page": 1,
+   "x": 309,
+   "y": 296.6,
+   "w": 180,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "For M/S",
+   "fact": "company.name",
+   "page": 1,
+   "x": 345,
+   "y": 121.6,
+   "w": 195,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Name",
+   "fact": "company.signatoryName",
+   "page": 1,
+   "x": 334,
+   "y": 105.7,
+   "w": 206,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Designation",
+   "fact": "company.signatoryRole",
+   "page": 1,
+   "x": 364,
+   "y": 89.9,
+   "w": 176,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Phone",
+   "fact": "company.phone",
+   "page": 1,
+   "x": 337,
+   "y": 74,
+   "w": 203,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Email",
+   "fact": "company.email",
+   "page": 1,
+   "x": 337,
+   "y": 58.2,
+   "w": 203,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.tpcentralodisha.com/Editor_UploadedDocuments/Content/5._Declaration_for_DCR_(1).pdf",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "On plain paper, signed by the installer with the seal. One line for the serial numbers: about eight fit, more go on a list (\"serials.modules\"). Name the capacity in kWp. Say this only if the cells are really Indian: a wrong word costs the subsidy."
+}

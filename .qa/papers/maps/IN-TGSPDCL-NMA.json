@@ -1,0 +1,284 @@
+{
+ "paper": "IN-TGSPDCL-NMA",
+ "file": "files/IN/TGSPDCL/Net-metering-guidelines-2016.pdf",
+ "pages": [
+  18,
+  19,
+  20,
+  21,
+  22
+ ],
+ "kind": "places",
+ "stage": "net_metering_agreement",
+ "gridCompany": "TGSPDCL",
+ "market": "IN",
+ "state": "TS",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 22,
+   "x": 72,
+   "y": 214,
+   "w": 190,
+   "h": 24
+  },
+  {
+   "who": "gridCompany",
+   "page": 22,
+   "x": 338,
+   "y": 214,
+   "w": 180,
+   "h": 24
+  },
+  {
+   "who": "witness",
+   "page": 22,
+   "x": 131,
+   "y": 116,
+   "w": 150,
+   "h": 20
+  },
+  {
+   "who": "witness",
+   "page": 22,
+   "x": 390,
+   "y": 116,
+   "w": 130,
+   "h": 20
+  }
+ ],
+ "seal": [
+  {
+   "who": "gridCompany",
+   "page": 22,
+   "x": 470,
+   "y": 152,
+   "w": 70,
+   "h": 52
+  }
+ ],
+ "stampPaper": {
+  "value": 200,
+  "kind": "non-judicial",
+  "text": "on non-judicial stamp paper worth Rs.200/-"
+ },
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "on this … (day)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 446,
+   "y": 682,
+   "w": 34,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "DD"
+  },
+  {
+   "label": "of … (month)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 72,
+   "y": 666,
+   "w": 61,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "MMMM"
+  },
+  {
+   "label": "… (year)",
+   "fact": "agreement.signedOn",
+   "page": 18,
+   "x": 174,
+   "y": 666,
+   "w": 50,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "format": "YYYY"
+  },
+  {
+   "label": "between M/s / Mr. / Mrs.",
+   "fact": "customer.name",
+   "page": 18,
+   "x": 97,
+   "y": 650,
+   "w": 137,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "S/o / D/o / W/o.",
+   "fact": "customer.relativeName",
+   "page": 18,
+   "x": 343,
+   "y": 650,
+   "w": 114,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "at Sy.No./D.No",
+   "fact": "site.houseNumber",
+   "page": 18,
+   "x": 277,
+   "y": 537,
+   "w": 38,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Street",
+   "fact": "site.street",
+   "page": 18,
+   "x": 354,
+   "y": 537,
+   "w": 50,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "… (V) village",
+   "fact": "site.village",
+   "page": 18,
+   "x": 411,
+   "y": 537,
+   "w": 66,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "… (M) mandal",
+   "fact": "site.mandal",
+   "page": 18,
+   "x": 90,
+   "y": 521,
+   "w": 60,
+   "h": 9.6,
+   "size": 8,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Service Connection No.",
+   "fact": "connection.consumerNumber",
+   "page": 18,
+   "x": 397,
+   "y": 521,
+   "w": 59,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "capacity … kilowatts",
+   "fact": "system.acKw",
+   "page": 18,
+   "x": 72,
+   "y": 424,
+   "w": 39,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kW"
+  },
+  {
+   "label": "at … (Voltage level)",
+   "fact": "connection.supplyVoltageWithUnit",
+   "page": 18,
+   "x": 352,
+   "y": 424,
+   "w": 49,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "text"
+  },
+  {
+   "label": "Consumer: Date",
+   "fact": "agreement.signedOn",
+   "page": 22,
+   "x": 104,
+   "y": 183.5,
+   "w": 126,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  },
+  {
+   "label": "Discom: Date",
+   "fact": "agreement.signedOn",
+   "page": 22,
+   "x": 364,
+   "y": 170.5,
+   "w": 136,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "rule": "show only if connection.gridOfficerName is known"
+  },
+  {
+   "label": "Witness: Name & Address",
+   "fact": "agreement.witness1NameAndAddress",
+   "page": 22,
+   "x": 168,
+   "y": 96.5,
+   "w": 157,
+   "h": 9,
+   "size": 7.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Witness: Date",
+   "fact": "agreement.signedOn",
+   "page": 22,
+   "x": 104,
+   "y": 76.5,
+   "w": 126,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date",
+   "rule": "show only if agreement.witness1NameAndAddress is known"
+  }
+ ],
+ "language": "en",
+ "source": "https://tgredco.telangana.gov.in/PDFs/Solar_Energy/Solar_Rooftop_Net_metering_Guidelines.pdf",
+ "edition": "Regulation 6 of 2016 (older than the rules of 15 November 2025)",
+ "read": "2027-01-01",
+ "notes": "Annexure III. On Rs 200 stamp paper: the first page is printed on it or the stamp paper is bound in front, ask the office. The notice is \"one month\" on both sides; the map says 30 days. \"S/o / D/o / W/o\" wants the name of father, mother or husband. One witness of each side; the witness of the company is found there. The paper names the rules of 2016; the site of TGNPDCL speaks of new rules of 15 November 2025 (seen only in a search result): ask the company if the form is still taken.",
+ "terms": {
+  "years": 25,
+  "customerNoticeDays": 30,
+  "gridCompanyNoticeDays": 30,
+  "witnesses": 2
+ }
+}

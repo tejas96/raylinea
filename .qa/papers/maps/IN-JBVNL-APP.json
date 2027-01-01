@@ -1,0 +1,229 @@
+{
+ "paper": "IN-JBVNL-APP",
+ "file": "files/IN/JBVNL/Net-metering-solar-PV-rooftop.pdf",
+ "pages": [
+  6
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "JBVNL",
+ "market": "IN",
+ "state": "JH",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 6,
+   "x": 259,
+   "y": 280,
+   "w": 240,
+   "h": 26
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": null,
+ "enclosures": [],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "1. Name Full Address of Consumer / Applicant",
+   "fact": "customer.nameAndAddress",
+   "page": 6,
+   "x": 298.9,
+   "y": 668.6,
+   "w": 222.6,
+   "h": 33.8,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "2. Consumer No. (CA.NO.)",
+   "fact": "connection.consumerNumber",
+   "page": 6,
+   "x": 298.9,
+   "y": 634.8,
+   "w": 222.6,
+   "h": 33.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "3. Category",
+   "fact": "connection.category",
+   "page": 6,
+   "x": 410.1,
+   "y": 584.2,
+   "w": 111.4,
+   "h": 50.6,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "4. Telephone: Mob",
+   "fact": "customer.phone",
+   "page": 6,
+   "x": 440.1,
+   "y": 567.2,
+   "w": 81.4,
+   "h": 17.0,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 2
+  },
+  {
+   "label": "5. E-mail address",
+   "fact": "customer.email",
+   "page": 6,
+   "x": 298.9,
+   "y": 550.0,
+   "w": 222.6,
+   "h": 17.2,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "6. Sanctioned Load",
+   "fact": "connection.sanctionedLoadKw",
+   "page": 6,
+   "x": 298.9,
+   "y": 532.8,
+   "w": 222.6,
+   "h": 17.2,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kW"
+  },
+  {
+   "label": "7. Capacity of Rooftop Solar PV System proposed",
+   "fact": "system.dcKwp",
+   "page": 6,
+   "x": 410.1,
+   "y": 499.0,
+   "w": 111.4,
+   "h": 33.8,
+   "size": 9,
+   "align": "start",
+   "kind": "number",
+   "pad": 4,
+   "unit": "kWp"
+  },
+  {
+   "label": "8. ToD billing system",
+   "fact": "connection.isTimeOfDay",
+   "page": 6,
+   "x": 458.1,
+   "y": 465.2,
+   "w": 63.4,
+   "h": 33.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "9. Accelerated depreciation",
+   "fact": "system.usesDepreciation",
+   "page": 6,
+   "x": 458.1,
+   "y": 414.6,
+   "w": 63.4,
+   "h": 50.6,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "YES": "Yes",
+    "NO": "No"
+   }
+  },
+  {
+   "label": "10. Type of system",
+   "fact": "connection.metering",
+   "page": 6,
+   "x": 410.1,
+   "y": 397.4,
+   "w": 111.4,
+   "h": 17.2,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "NET_METERING": "Net metering",
+    "NET_BILLING": "Net billing",
+    "NET_FEED_IN": "Net feed-in",
+    "GROSS_METERING": "Gross metering"
+   }
+  },
+  {
+   "label": "11. Location and address",
+   "fact": "site.address",
+   "page": 6,
+   "x": 410.1,
+   "y": 363.6,
+   "w": 111.4,
+   "h": 33.8,
+   "size": 8,
+   "align": "start",
+   "kind": "text",
+   "pad": 4
+  },
+  {
+   "label": "12. Preferred mode of Communication",
+   "fact": "customer.contactMode",
+   "page": 6,
+   "x": 410.1,
+   "y": 329.8,
+   "w": 111.4,
+   "h": 33.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 4,
+   "words": {
+    "EMAIL": "Electronic",
+    "POST": "Post",
+    "BY_HAND": "By hand"
+   }
+  },
+  {
+   "label": "Place",
+   "fact": "paper.place",
+   "page": 6,
+   "x": 111,
+   "y": 265.5,
+   "w": 139,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  }
+ ],
+ "language": "en",
+ "source": "https://www.jbvnl.co.in/upload/Net-Metering_Solar_PV_Rooftop.docx",
+ "edition": "not stated",
+ "read": "2027-01-01",
+ "notes": "Annexure I, made from the official Word file with LibreOffice, words untouched. Its title \"Annexure-I\" falls on the page before, and the heading of the receipt of JBVNL stands at the foot of this page. \"Yes/No\" is printed: the answer stands after it. There is no line for a date. Fee Rs 250 up to 50 kW.",
+ "sourceFile": "files/IN/JBVNL/Net-metering-solar-PV-rooftop.docx"
+}

@@ -1,0 +1,234 @@
+{
+ "paper": "IN-UPCL-NMA-APP",
+ "file": "files/IN/UPCL/UREDA-NOC-application-and-affidavit.pdf",
+ "pages": [
+  1
+ ],
+ "kind": "places",
+ "stage": "net_meter_application",
+ "gridCompany": "UPCL",
+ "market": "IN",
+ "state": "UK",
+ "projectTypes": [
+  "home",
+  "society",
+  "business"
+ ],
+ "signers": [
+  {
+   "who": "customer",
+   "page": 1,
+   "x": 116,
+   "y": 111,
+   "w": 170,
+   "h": 26
+  }
+ ],
+ "seal": [],
+ "stampPaper": null,
+ "copies": 2,
+ "enclosures": [
+  "electricity bill",
+  "photo ID",
+  "notarised affidavit (IN-UPCL-AFFIDAVIT)"
+ ],
+ "lastDay": null,
+ "fields": [
+  {
+   "label": "1. Proposed Capacity",
+   "fact": "system.dcKwp",
+   "page": 1,
+   "x": 400,
+   "y": 527.5,
+   "w": 90,
+   "h": 10.8,
+   "size": 9,
+   "align": "center",
+   "kind": "number",
+   "unit": "kWp"
+  },
+  {
+   "label": "2. Name of the applicant",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 338,
+   "y": 499,
+   "w": 234,
+   "h": 27,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "2. Address for correspondence",
+   "fact": "customer.address",
+   "page": 1,
+   "x": 343,
+   "y": 486.5,
+   "w": 225,
+   "h": 10.2,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "2. Contact Details, (i) Land line, (ii) Mobile No",
+   "fact": "customer.phone",
+   "page": 1,
+   "x": 343,
+   "y": 445.5,
+   "w": 225,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "2. E-mail ID",
+   "fact": "customer.email",
+   "page": 1,
+   "x": 343,
+   "y": 431.5,
+   "w": 225,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "3. Installation firm: Name",
+   "fact": "company.name",
+   "page": 1,
+   "x": 343,
+   "y": 389.5,
+   "w": 225,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "3. Installation firm: Address",
+   "fact": "company.address",
+   "page": 1,
+   "x": 338,
+   "y": 358,
+   "w": 234,
+   "h": 26,
+   "size": 8.5,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "3. Installation firm: Contact",
+   "fact": "company.phone",
+   "page": 1,
+   "x": 343,
+   "y": 333.5,
+   "w": 225,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "3. Installation firm: E-mail ID",
+   "fact": "company.email",
+   "page": 1,
+   "x": 343,
+   "y": 320.0,
+   "w": 225,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "4. Proposed project location",
+   "fact": "site.address",
+   "page": 1,
+   "x": 338,
+   "y": 264,
+   "w": 234,
+   "h": 54,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "5. Electricity Connection No",
+   "fact": "connection.consumerNumber",
+   "page": 1,
+   "x": 338,
+   "y": 250,
+   "w": 234,
+   "h": 14,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "6. Contract load as sanctioned by UPCL",
+   "fact": "connection.sanctionedLoadWithUnit",
+   "page": 1,
+   "x": 338,
+   "y": 236,
+   "w": 234,
+   "h": 14,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5
+  },
+  {
+   "label": "7. Project model (CAPAX/RESCO)",
+   "fact": "system.isThirdPartyOwned",
+   "page": 1,
+   "x": 338,
+   "y": 222,
+   "w": 234,
+   "h": 14,
+   "size": 9,
+   "align": "start",
+   "kind": "text",
+   "pad": 5,
+   "words": {
+    "NO": "CAPEX",
+    "YES": "RESCO"
+   }
+  },
+  {
+   "label": "Name of Applicant",
+   "fact": "customer.name",
+   "page": 1,
+   "x": 156,
+   "y": 100.5,
+   "w": 174,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "text"
+  },
+  {
+   "label": "Date",
+   "fact": "paper.date",
+   "page": 1,
+   "x": 96,
+   "y": 86.5,
+   "w": 104,
+   "h": 10.8,
+   "size": 9,
+   "align": "start",
+   "kind": "date"
+  }
+ ],
+ "language": "en",
+ "source": "https://cdnbbsr.s3waas.gov.in/s373f490f3f868edbcd80b5d3f7cedc403/uploads/2025/01/202501281748662562.pdf",
+ "edition": "UERC order of 01/11/2017; on the site of UREDA since January 2025",
+ "read": "2027-01-01",
+ "notes": "Two copies. The values of row 2 and 3 stand beside their printed words; no lines divide the cell. \"CAPAX\" is the spelling of the form."
+}
