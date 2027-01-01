@@ -517,9 +517,6 @@ importers:
       '@raylinea/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@raylinea/domain':
-        specifier: workspace:*
-        version: link:../../packages/domain
       '@types/node':
         specifier: 22.20.1
         version: 22.20.1

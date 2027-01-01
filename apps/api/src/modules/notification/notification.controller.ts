@@ -13,7 +13,7 @@ export class NotificationController {
   constructor(@Inject(NotificationService) private readonly notifications: NotificationService) {}
 
   @TsRestHandler(notificationContract)
-  // `member`, not a capability: these are the reader's OWN records.
+  // `member`, not `owner`: these are the reader's OWN records.
   @RouteAccessMap(notificationContract, {
     inbox: 'member',
     unreadCount: 'member',

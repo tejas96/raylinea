@@ -18,7 +18,7 @@ import { openRequestDeadline } from './deadline';
 export interface SessionSignals {
   /** The refresh was REFUSED (401): whoever held this session no longer has one, and why. */
   onSessionLost(loss: SessionLoss): void;
-  /** The refresh RENEWED the token, which may carry new roles: the person is read again. */
+  /** The refresh RENEWED the token, which may carry a company joined elsewhere: the person is read again. */
   onSessionRenewed(): void;
   /** False once the session is known to be gone, so a doomed refresh is not attempted again. */
   couldHoldSession(): boolean;

@@ -9,7 +9,6 @@ import {
   notificationTypeSchema,
   otpChannelSchema,
   platformKindSchema,
-  rolePresetSchema,
   subjectKindSchema,
   uiLanguageSchema,
 } from '@raylinea/contracts';
@@ -34,7 +33,6 @@ const MAPPED: Record<string, { options: readonly string[]; contract: string }> =
     options: measurementSystemSchema.options,
     contract: 'measurementSystemSchema',
   },
-  role_preset: { options: rolePresetSchema.options, contract: 'rolePresetSchema' },
   membership_status: {
     options: membershipStatusSchema.options,
     contract: 'membershipStatusSchema',

@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The notice a company's EPC Owner reads when someone signing up asks to be added to it.
+ * The notice a company's owner reads when someone signing up asks to be added to it.
  * The api renders it in the OWNER's language when the request arrives and stores it as
  * written, so these words are the record's, never re-translated on read.
  */

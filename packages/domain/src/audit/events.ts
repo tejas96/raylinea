@@ -1,5 +1,3 @@
-import type { RolePreset } from '../authz/roles';
-
 /**
  * What the append-only log records. The vocabulary is CLOSED to acts a person answers for — no
  * analytics event is ever a value here — and it GROWS with the slice that performs the act (Law 9):
@@ -10,7 +8,6 @@ export const AUDIT_EVENT_TYPES = [
   'auth.signed_in',
   'auth.signed_out',
   'auth.signed_out_everywhere',
-  'team.roles_changed',
   'team.member_deactivated',
   'team.invite_sent',
   'team.invite_revoked',
@@ -25,12 +22,3 @@ export type AuditEventType = (typeof AUDIT_EVENT_TYPES)[number];
  */
 export const AUDIT_ACTOR_KINDS = ['tenant_user', 'platform_staff'] as const;
 export type AuditActorKind = (typeof AUDIT_ACTOR_KINDS)[number];
-
-/**
- * The presets a person held before and after a role change. An act that changes nothing beyond what
- * its own event name says carries null.
- */
-export interface AuditRoleSetChange {
-  readonly from: readonly RolePreset[];
-  readonly to: readonly RolePreset[];
-}

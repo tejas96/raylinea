@@ -1,1 +1,6 @@
-export { MEMBERSHIP_STATUSES, type MembershipStatus } from './membership';
+export {
+  type DeactivationVerdict,
+  judgeDeactivation,
+  MEMBERSHIP_STATUSES,
+  type MembershipStatus,
+} from './membership';

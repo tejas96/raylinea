@@ -3,5 +3,4 @@ export {
   AUDIT_EVENT_TYPES,
   type AuditActorKind,
   type AuditEventType,
-  type AuditRoleSetChange,
 } from './events';

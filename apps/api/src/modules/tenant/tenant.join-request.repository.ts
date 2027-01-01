@@ -20,9 +20,8 @@ export class JoinRequestRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * One `join_requested` to each active EPC Owner who does not already hold this asker's request,
-   * in that owner's language. An owner who holds one is skipped, so
-   * asking again writes nothing.
+   * One `join_requested` to the company's owner, in the owner's language. An owner who already
+   * holds this asker's request is skipped, so asking again writes nothing.
    */
   async notifyOwners(
     tenantId: string,

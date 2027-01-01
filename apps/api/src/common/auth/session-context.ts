@@ -1,5 +1,5 @@
 import { UnauthorizedException } from '@nestjs/common';
-import type { ResolvedSession, RoleSet, SessionProjection } from '@raylinea/contracts';
+import type { Membership, ResolvedSession, SessionProjection } from '@raylinea/contracts';
 import type { Request } from 'express';
 
 /**
@@ -25,25 +25,24 @@ export function sessionOf(req: Request): SessionProjection {
 }
 
 /**
- * The company this session acts under. The guard admits a `member` or capability route only with
- * a membership, so an absent one is a broken guard rather than a request to answer: it throws
- * loudly instead of inventing a status the route never declared.
+ * The membership this request acts under. The guard admits a `member` or `owner` route only with
+ * one, so an absent one is a broken guard rather than a request to answer: it throws loudly instead
+ * of inventing a status the route never declared.
  */
-export function tenantIdOf(req: Request): string {
+function membershipOf(req: Request): Membership {
   const membership = sessionOf(req).membership;
-  if (membership === null) throw new Error('the guard admitted a capability route with no company');
-  return membership.tenantId;
+  if (membership === null) throw new Error('the guard admitted a company route with no company');
+  return membership;
 }
 
-/**
- * The presets this session holds in that company. Same shape as `tenantIdOf` and for the same
- * reason: the guard admits a `member` route only with a membership, so an absent one is a broken
- * guard rather than a request to answer, and a handler is left no status to invent.
- */
-export function rolesOf(req: Request): RoleSet {
-  const membership = sessionOf(req).membership;
-  if (membership === null) throw new Error('the guard admitted a member route with no company');
-  return membership.roles;
+/** The company this session acts under. */
+export function tenantIdOf(req: Request): string {
+  return membershipOf(req).tenantId;
+}
+
+/** Whether the person asking owns that company. */
+export function isOwnerOf(req: Request): boolean {
+  return membershipOf(req).isOwner;
 }
 
 /** The session row's id — for a sign-out and for binding a new company to this device. */

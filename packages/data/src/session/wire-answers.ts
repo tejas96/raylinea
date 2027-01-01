@@ -59,6 +59,6 @@ export function userOf(projection: SessionProjection): SessionUser {
     tenant:
       projection.membership === null
         ? null
-        : { id: projection.membership.tenantId, roles: projection.membership.roles },
+        : { id: projection.membership.tenantId, isOwner: projection.membership.isOwner },
   };
 }

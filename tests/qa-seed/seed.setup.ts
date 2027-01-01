@@ -7,7 +7,7 @@ import { QA_COMPANIES, type QaCompany, type QaPerson } from './qa-accounts';
 /**
  * The QA companies (`qa-accounts.ts`), made through the api as people make them: the owner signs up
  * and invites each member, and each member signs in and accepts from the link the invite message
- * carries. Run again, it adds what is missing and puts back roles a QA row changed. Runs with the
+ * carries. Run again, it adds what is missing. Runs with the
  * worker and Temporal up — the invite message is the worker's step — on the test database.
  */
 const LINK = /\/invite\/([A-Za-z0-9_-]{43})\b/;
@@ -25,9 +25,6 @@ for (const qa of QA_COMPANIES) {
       });
       return { context, session: await signIn(context, person.phoneE164, code) };
     };
-    // A roles change ends that person's sessions, so the owner signs in after theirs is put back.
-    const second = await as(qa.members[0] ?? qa.owner);
-    await putBack(second, qa.owner, qa);
     const owner = await as(qa.owner);
     if (owner.session.membership === null) await signUp(owner.context, qa);
     const roster = await rosterOf(owner.context);
@@ -46,8 +43,7 @@ for (const qa of QA_COMPANIES) {
       expect(accepted.status(), `${member.name} accepts`).toBe(200);
       await joining.context.dispose();
     }
-    for (const member of qa.members) await putBack(owner, member, qa);
-    await Promise.all([owner.context.dispose(), second.context.dispose()]);
+    await owner.context.dispose();
   });
 }
 
@@ -89,7 +85,7 @@ async function rosterOf(context: APIRequestContext): Promise<Map<string, Member>
 async function invite(context: APIRequestContext, member: QaPerson): Promise<void> {
   const send = () =>
     context.post('/invitations', {
-      data: { inviteeName: member.name, phoneE164: member.phoneE164, roles: member.roles },
+      data: { inviteeName: member.name, phoneE164: member.phoneE164 },
     });
   const sent = await send();
   if (sent.status() === 201) return;
@@ -108,30 +104,6 @@ async function withdrawOpenInvite(context: APIRequestContext, member: QaPerson):
   const revoked = await context.post(`/invitations/${open?.id}/revoke`);
   expect(revoked.status(), `${member.name}'s open invite is withdrawn`).toBe(200);
 }
-
-/**
- * A seeded person's roles as `qa-accounts.ts` gives them, put back by `by`. The owner's own come
- * first, from the second owner, since an owner never edits their own EPC Owner (`OWN_ADMIN`) and an
- * owner who lost it can read and change nothing else. A second owner who has not joined yet (a
- * company's first run) has nothing to put back.
- */
-async function putBack(
-  by: { context: APIRequestContext; session: SessionProjection },
-  person: QaPerson,
-  qa: QaCompany,
-): Promise<void> {
-  if (by.session.membership === null) return;
-  const row = (await rosterOf(by.context)).get(person.phoneE164);
-  expect(row?.status, `${person.name} is active in ${qa.companyName}`).toBe('active');
-  if (row === undefined || sameSet(row.roles, person.roles)) return;
-  const put = await by.context.put(`/tenants/me/members/${row.membershipId}/roles`, {
-    data: { roles: person.roles },
-  });
-  expect(put.status(), `${person.name}'s roles put back`).toBe(200);
-}
-
-const sameSet = (a: readonly string[], b: readonly string[]) =>
-  a.length === b.length && a.every((role) => b.includes(role));
 
 /** The newest invite link the api's message delivery wrote for this number at or after `since`. */
 async function linkSentTo(phoneE164: string, since: number): Promise<string> {

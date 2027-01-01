@@ -30,7 +30,7 @@ export class InvitationAnswersAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
-  /** The wrong person got the invite: it is voided, and the company's EPC Owners are told. */
+  /** The wrong person got the invite: it is voided, and the company's owner is told. */
   async decline(tokenHash: string, now: number, wordsIn: WordsIn): Promise<DeclineOutcome> {
     return this.db.transaction(async (tx) => {
       const row = await lockedByToken(tx, tokenHash);
@@ -48,9 +48,8 @@ export class InvitationAnswersAdminRepository {
   }
 
   /**
-   * The link ran out: the one-tap ask, stamped once. It tells the person who sent the invite while
-   * they are still one of the company's EPC Owners — only an owner can send a new one — and every
-   * active EPC Owner otherwise, the recipient of last resort, so the ask never reaches nobody.
+   * The link ran out: the one-tap ask, stamped once. It tells the company's owner, the one person
+   * who can send a new invite.
    */
   async requestReinvite(
     tokenHash: string,
@@ -67,13 +66,7 @@ export class InvitationAnswersAdminRepository {
         .set({ reinviteRequestedAt: new Date(now) })
         .where(eq(invitation.id, row.id));
       const owners = await activeOwnersOf(tx, row.tenantId);
-      const inviter = owners.filter((owner) => owner.userId === row.inviterUserId);
-      await recordNotificationsTo(
-        tx,
-        inviter.length > 0 ? inviter : owners,
-        aboutThe(row, 'reinvite_requested', now),
-        wordsIn,
-      );
+      await recordNotificationsTo(tx, owners, aboutThe(row, 'reinvite_requested', now), wordsIn);
       return { outcome: 'done' };
     });
   }

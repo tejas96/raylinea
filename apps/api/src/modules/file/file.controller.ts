@@ -3,7 +3,7 @@ import { fileContract } from '@raylinea/contracts';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
-import { actOf, rolesOf, tenantIdOf } from '../../common/auth/session-context';
+import { actOf, isOwnerOf, tenantIdOf } from '../../common/auth/session-context';
 import { FileService } from './file.service';
 
 @Controller()
@@ -23,15 +23,15 @@ export class FileController {
     return tsRestHandler(fileContract, {
       declare: async ({ body, headers }) => ({
         status: 201,
-        body: await this.files.declare(tenantIdOf(req), rolesOf(req), body, headers, actOf(req)),
+        body: await this.files.declare(tenantIdOf(req), isOwnerOf(req), body, headers, actOf(req)),
       }),
       complete: async ({ params }) => ({
         status: 200,
-        body: await this.files.complete(tenantIdOf(req), rolesOf(req), params.id, actOf(req)),
+        body: await this.files.complete(tenantIdOf(req), isOwnerOf(req), params.id, actOf(req)),
       }),
       downloadUrl: async ({ params }) => ({
         status: 200,
-        body: await this.files.downloadUrl(tenantIdOf(req), rolesOf(req), params.id, Date.now()),
+        body: await this.files.downloadUrl(tenantIdOf(req), isOwnerOf(req), params.id, Date.now()),
       }),
     });
   }

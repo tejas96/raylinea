@@ -1,3 +1,6 @@
+POST /auth/otp/verify removed the required property `membership/roles` from the response with the `200` status
+GET /auth/session removed the required property `oneOf[subschema #1]/membership/roles` from the response with the `200` status
+POST /auth/sign-in/{provider} removed the required property `membership/roles` from the response with the `200` status
 POST /billing/cancel api path removed without deprecation
 POST /billing/checkout api path removed without deprecation
 GET /billing/documents api path removed without deprecation
@@ -98,6 +101,11 @@ POST /files removed the enum value `project` of the request property `subjectKin
 POST /files removed the enum value `proposal_version` of the request property `subjectKind`
 POST /files removed the enum value `tenant` of the request property `subjectKind`
 POST /files removed the enum value `text/csv` of the request property `contentType`
+GET /invitations removed the required property `items/items/roles` from the response with the `200` status
+POST /invitations removed the required property `roles` from the response with the `201` status
+GET /invitations/landing/{token} removed the required property `roles` from the response with the `200` status
+POST /invitations/landing/{token}/accept removed the required property `membership/roles` from the response with the `200` status
+POST /invitations/{id}/revoke removed the required property `roles` from the response with the `200` status
 GET /lead-assignees api path removed without deprecation
 POST /lead-imports api path removed without deprecation
 GET /lead-imports/{id} api path removed without deprecation
@@ -247,8 +255,13 @@ PATCH /studio/steel-frames/{id} api path removed without deprecation
 PATCH /tasks/{id} api path removed without deprecation
 POST /tasks/{id}/done api path removed without deprecation
 POST /tasks/{id}/reopen api path removed without deprecation
+POST /tenants removed the required property `membership/roles` from the response with the `201` status
 GET /tenants/me removed the required property `segment` from the response with the `200` status
 GET /tenants/me removed the required property `typicalSystemKwp` from the response with the `200` status
+GET /tenants/me/audit-log removed the required property `items/items/changePayload` from the response with the `200` status
+GET /tenants/me/members removed the required property `items/items/roles` from the response with the `200` status
+POST /tenants/me/members/{membershipId}/deactivate removed the required property `roles` from the response with the `200` status
+PUT /tenants/me/members/{membershipId}/roles api path removed without deprecation
 GET /tenants/me/membership api path removed without deprecation
 PATCH /tenants/me/membership api path removed without deprecation
 GET /tenants/me/owners api path removed without deprecation

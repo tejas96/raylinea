@@ -1,13 +1,7 @@
 import { AUDIT_ACTOR_KINDS, AUDIT_EVENT_TYPES, SUBJECT_KINDS } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
-import {
-  extensibleEnum,
-  paginated,
-  paginationQuerySchema,
-  rolePresetSchema,
-  uuidSchema,
-} from './common';
+import { extensibleEnum, paginated, paginationQuerySchema, uuidSchema } from './common';
 import { unauthenticatedEnvelope } from './error';
 
 const c = initContract();
@@ -24,16 +18,6 @@ export type AuditEventType = z.infer<typeof auditEventTypeSchema>;
 /** Who acted — a tenant's own person, or platform staff reading that tenant. */
 export const auditActorKindSchema = z.enum(AUDIT_ACTOR_KINDS);
 export type AuditActorKind = z.infer<typeof auditActorKindSchema>;
-
-/**
- * The change one entry records: the presets a person held before and after a role change. An act
- * that changes nothing beyond what its own event name says carries null.
- */
-export const auditRoleSetChangeSchema = z.object({
-  from: z.array(rolePresetSchema),
-  to: z.array(rolePresetSchema),
-});
-export type AuditRoleSetChange = z.infer<typeof auditRoleSetChangeSchema>;
 
 /**
  * One line of the tenant's own append-only record: who, what, when — and whether the
@@ -54,7 +38,6 @@ export const auditLogEntrySchema = z.object({
   /** Grows as modules land their subjects; the same fallback rule as `eventType`. */
   subjectKind: extensibleEnum(SUBJECT_KINDS),
   subjectRef: uuidSchema,
-  changePayload: auditRoleSetChangeSchema.nullable(),
 });
 export type AuditLogEntry = z.infer<typeof auditLogEntrySchema>;
 

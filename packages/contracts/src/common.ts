@@ -5,7 +5,6 @@ import {
   MEMBERSHIP_STATUSES,
   OTP_CHANNELS,
   PLATFORM_KINDS,
-  ROLE_PRESETS,
   SUBJECT_KINDS,
 } from '@raylinea/domain';
 import { z } from 'zod';
@@ -41,7 +40,7 @@ export type CreateHeaders = z.infer<typeof createHeadersSchema>;
  * it read takes any string, the set the api takes now as its spec `enum`, and the api refuses
  * anything else; a consumer rendering one of these keeps a fallback for a value it does not know,
  * never a `Record` that must be total. A
- * FIXED set — the twelve presets, a membership's status — stays a closed enum: growing one IS a
+ * FIXED set, such as a membership's status, stays a closed enum: growing one IS a
  * product release.
  */
 export function extensibleEnum<const K extends readonly [string, ...string[]]>(
@@ -68,26 +67,6 @@ export const currencyCodeSchema = z.string().length(3);
 /** Per-USER measurement preference — `MEASUREMENT_SYSTEMS` in domain, derived here, mirrored as a pgEnum (invariant `enum-parity`). */
 export const measurementSystemSchema = z.enum(MEASUREMENT_SYSTEMS);
 export type MeasurementSystem = z.infer<typeof measurementSystemSchema>;
-
-/**
- * The TWELVE preset roles.
- *
- * Built from `ROLE_PRESETS` in `@raylinea/domain`, never restated: domain is the bottom
- * layer, so the list is written once and this enum is derived. `z.enum` needs a non-empty
- * literal tuple, which the `as const` tuple already is.
- *
- * OR across held roles is `@raylinea/domain`'s (`can`) — policy, not wire shape.
- */
-export const rolePresetSchema = z.enum(ROLE_PRESETS);
-export type RolePreset = z.infer<typeof rolePresetSchema>;
-
-/**
- * The presets a person holds — at least one, always: a person with no role signs in and
- * sees nothing, so the invite, the role-set write and the session projection all refuse the
- * empty set through this ONE schema. Ending access is a deactivation, never an empty set.
- */
-export const roleSetSchema = z.array(rolePresetSchema).min(1);
-export type RoleSet = z.infer<typeof roleSetSchema>;
 
 /** A person's state inside ONE company — on the membership, never on the account. */
 export const membershipStatusSchema = z.enum(MEMBERSHIP_STATUSES);

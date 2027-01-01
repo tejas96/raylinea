@@ -8,7 +8,7 @@ import { extensibleEnum } from './common';
  * **The set itself is authored in `packages/domain`** (`format/languages.ts`): a pack
  * declares its display labels per language, domain owns the pack, and domain imports
  * nothing in the workspace — so the tuple has to sit below this package and this one derives from
- * it, exactly as it does for `ROLE_PRESETS`. Re-exported here so `packages/i18n`, the apps and the
+ * it. Re-exported here so `packages/i18n`, the apps and the
  * enum-parity invariant keep one import site; moving the authorship moved no consumer.
  *
  * This file still exists rather than folding into `common.ts` because its consumers are not all

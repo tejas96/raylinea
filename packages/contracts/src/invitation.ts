@@ -7,7 +7,6 @@ import {
   paginated,
   paginationQuerySchema,
   phoneE164Schema,
-  roleSetSchema,
   uuidSchema,
 } from './common';
 import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelope } from './error';
@@ -27,22 +26,20 @@ export type InvitationStatus = z.infer<typeof invitationStatusSchema>;
 const inviteeNameSchema = z.string().trim().min(1).max(120);
 
 /**
- * The invite: a name, a phone and the presets the person will hold — at least one
- * (`roleSetSchema`). Nothing else is asked; the person adds their own photo on first run.
+ * The invite: a name and a phone. Nothing else is asked; the person adds their own photo on first
+ * run.
  */
 export const createInvitationSchema = z.object({
   inviteeName: inviteeNameSchema,
   phoneE164: phoneE164Schema,
-  roles: roleSetSchema,
 });
 export type CreateInvitation = z.infer<typeof createInvitationSchema>;
 
-/** One invitation as the Team screen lists it: who was asked, for what, and where it stands. */
+/** One invitation as the Team screen lists it: who was asked, and where it stands. */
 export const invitationSchema = z.object({
   id: uuidSchema,
   inviteeName: inviteeNameSchema,
   phoneE164: phoneE164Schema,
-  roles: roleSetSchema,
   status: invitationStatusSchema,
   /** A `user_account` id; attribution survives the inviter's deactivation. */
   inviterUserId: uuidSchema,
@@ -53,15 +50,14 @@ export const invitationSchema = z.object({
 export type Invitation = z.infer<typeof invitationSchema>;
 
 /**
- * What the invited person sees on the landing: who invited them, to which company,
- * the phone the invite is keyed to, and the role names. Only a live or an expired invitation
+ * What the invited person sees on the landing: who invited them, to which company, and
+ * the phone the invite is keyed to. Only a live or an expired invitation
  * lands; every other state answers not-found. No id, no tenant: the link's token is the key.
  */
 export const invitationLandingSchema = z.object({
   inviterName: z.string(),
   companyName: z.string(),
   phoneE164: phoneE164Schema,
-  roles: roleSetSchema,
   status: invitationStatusSchema.extract(['pending', 'expired']),
 });
 export type InvitationLanding = z.infer<typeof invitationLandingSchema>;
@@ -102,7 +98,7 @@ export const invitationContract = c.router({
     headers: createHeadersSchema,
     body: createInvitationSchema,
     summary:
-      'Invite a person by name and phone with the presets they will hold — the message leaves on the platform rail once the invite is stored',
+      'Invite a person by name and phone — the message leaves on the platform rail once the invite is stored',
     responses: {
       201: invitationSchema,
       401: unauthenticated,
@@ -153,7 +149,7 @@ export const invitationContract = c.router({
     pathParams: landingParamsSchema,
     body: c.noBody(),
     summary:
-      'Join: the membership and its roles in one transaction, on the session the invite’s own phone opened',
+      'Join: the membership in one transaction, on the session the invite’s own phone opened',
     responses: {
       200: sessionProjectionSchema,
       401: unauthenticated,

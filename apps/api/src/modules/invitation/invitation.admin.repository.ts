@@ -3,13 +3,11 @@ import {
   type Db,
   type DbTransaction,
   invitation,
-  invitationRole,
-  membershipRole,
   tenant,
   tenantMembership,
   userAccount,
 } from '@raylinea/db';
-import { type InvitationStatus, invitationStatus, type RolePreset } from '@raylinea/domain';
+import { type InvitationStatus, invitationStatus } from '@raylinea/domain';
 import { and, eq, isNull } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import { memberAct, recordAuditEntry } from '../audit/audit.public';
@@ -22,7 +20,6 @@ export interface LandingRow {
   readonly companyName: string;
   readonly inviteeName: string;
   readonly phoneE164: string;
-  readonly roles: readonly RolePreset[];
   readonly status: InvitationStatus;
   readonly expiresAt: Date;
 }
@@ -64,13 +61,7 @@ export class InvitationAdminRepository {
       .innerJoin(userAccount, eq(userAccount.id, invitation.inviterUserId))
       .where(eq(invitation.tokenHash, tokenHash))
       .limit(1);
-    if (!row) return null;
-    const carried = await this.db
-      .select({ rolePreset: invitationRole.rolePreset })
-      .from(invitationRole)
-      .where(eq(invitationRole.invitationId, row.id))
-      .orderBy(invitationRole.rolePreset);
-    return { ...row, roles: carried.map((r) => r.rolePreset) };
+    return row ?? null;
   }
 
   /** The join: one transaction, never a half-joined state. */
@@ -81,7 +72,7 @@ export class InvitationAdminRepository {
 
 /**
  * The join as one step on the caller's transaction: a failure anywhere after it rolls every row it
- * wrote back — the membership, its roles, the invitation's flip, the name and the entry — and the
+ * wrote back — the membership, the invitation's flip, the name and the entry — and the
  * invitation still lands.
  */
 async function acceptInvitation(
@@ -108,32 +99,15 @@ async function acceptInvitation(
     .limit(1);
   if (existing) return { outcome: 'already-member' };
   const at = new Date(input.now);
-  const [membership] = await tx
-    .insert(tenantMembership)
-    .values({
-      tenantId: row.tenantId,
-      userAccountId: input.userId,
-      status: 'active',
-      lastActiveAt: at,
-      authorizationVersion: 0,
-      createdAt: at,
-    })
-    .returning({ id: tenantMembership.id });
-  if (!membership) throw new Error('tenant_membership insert returned no row');
-  const carried = await tx
-    .select({ rolePreset: invitationRole.rolePreset })
-    .from(invitationRole)
-    .where(eq(invitationRole.invitationId, row.id));
-  // The contract refuses an empty set before anything sends; a row without one is a
-  // broken store, not a person to admit with nothing.
-  if (carried.length === 0) throw new Error('an invitation carries at least one preset');
-  await tx.insert(membershipRole).values(
-    carried.map(({ rolePreset }) => ({
-      tenantId: row.tenantId,
-      membershipId: membership.id,
-      rolePreset,
-    })),
-  );
+  await tx.insert(tenantMembership).values({
+    tenantId: row.tenantId,
+    userAccountId: input.userId,
+    status: 'active',
+    isOwner: false,
+    lastActiveAt: at,
+    authorizationVersion: 0,
+    createdAt: at,
+  });
   await tx
     .update(invitation)
     .set({ status: 'accepted', acceptedAt: at })
@@ -162,7 +136,6 @@ export async function lockedByToken(tx: DbTransaction, tokenHash: string) {
       id: invitation.id,
       tenantId: invitation.tenantId,
       inviteeName: invitation.inviteeName,
-      inviterUserId: invitation.inviterUserId,
       phoneE164: invitation.inviteePhoneE164,
       status: invitation.status,
       expiresAt: invitation.expiresAt,

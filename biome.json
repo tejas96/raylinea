@@ -293,18 +293,6 @@
       "includes": ["**/apps/*/features/**/*.{ts,tsx}"]
     },
     {
-      "path": "./packages/config/biome/role-literal.grit",
-      "includes": [
-        "**/apps/**/*.{ts,tsx}",
-        "**/packages/**/*.{ts,tsx}",
-        "!**/packages/domain/**",
-        "!**/packages/contracts/**",
-        "!**/node_modules/**",
-        "!**/dist/**",
-        "!**/.next/**"
-      ]
-    },
-    {
       "path": "./packages/config/biome/app-sql.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",

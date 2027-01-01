@@ -67,7 +67,7 @@ export interface DoorFrameProps {
   column?: DoorColumn;
   /**
    * The frame is the window's height and never scrolls: the task takes the room left under the
-   * identity, and a part of it that holds more than fits scrolls itself (the role card's rows, whose head and heading stay). On a screen shorter than
+   * identity, and a part of it that holds more than fits scrolls itself. On a screen shorter than
    * 560 px the column scrolls whole, as it does when this is omitted.
    */
   bounded?: boolean;

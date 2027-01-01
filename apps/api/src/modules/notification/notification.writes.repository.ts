@@ -1,16 +1,5 @@
-import {
-  type DbTransaction,
-  membershipRole,
-  notification,
-  tenantMembership,
-  userAccount,
-} from '@raylinea/db';
-import {
-  FOUNDER_ROLE,
-  type NotificationType,
-  type SubjectKind,
-  type UiLanguage,
-} from '@raylinea/domain';
+import { type DbTransaction, notification, tenantMembership, userAccount } from '@raylinea/db';
+import type { NotificationType, SubjectKind, UiLanguage } from '@raylinea/domain';
 import { and, eq } from 'drizzle-orm';
 import type { NoticeWords } from './notification.words';
 
@@ -52,9 +41,9 @@ export async function recordNotificationsTo(
 }
 
 /**
- * The company's active EPC Owners. Either pool's transaction will do, so the tenant is named in the
- * query itself — under the admin pool it is the only thing keeping one company's notice out of
- * another's.
+ * The company's active owner, as a list of recipients. Either pool's transaction will do, so the
+ * tenant is named in the query itself — under the admin pool it is the only thing keeping one
+ * company's notice out of another's.
  */
 export async function activeOwnersOf(
   tx: DbTransaction,
@@ -62,13 +51,12 @@ export async function activeOwnersOf(
 ): Promise<NoticeRecipient[]> {
   return tx
     .select({ userId: userAccount.id, language: userAccount.interfaceLanguage })
-    .from(membershipRole)
-    .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))
+    .from(tenantMembership)
     .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
     .where(
       and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(membershipRole.rolePreset, FOUNDER_ROLE),
+        eq(tenantMembership.tenantId, tenantId),
+        eq(tenantMembership.isOwner, true),
         eq(tenantMembership.status, 'active'),
       ),
     );

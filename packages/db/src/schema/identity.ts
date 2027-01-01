@@ -4,9 +4,10 @@ import {
   MEMBERSHIP_STATUSES,
   OTP_CHANNELS,
   PLATFORM_KINDS,
-  ROLE_PRESETS,
 } from '@raylinea/domain';
+import { sql } from 'drizzle-orm';
 import {
+  boolean,
   index,
   integer,
   pgEnum,
@@ -23,7 +24,6 @@ import { tenant, uiLanguage } from './tenant';
 
 /** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
 export const measurementSystem = pgEnum('measurement_system', MEASUREMENT_SYSTEMS);
-export const rolePreset = pgEnum('role_preset', ROLE_PRESETS);
 export const membershipStatus = pgEnum('membership_status', MEMBERSHIP_STATUSES);
 export const platformKind = pgEnum('platform_kind', PLATFORM_KINDS);
 export const otpChannel = pgEnum('otp_channel', OTP_CHANNELS);
@@ -137,8 +137,8 @@ export const session = pgTable(
 );
 
 /**
- * A person inside ONE company: the membership their roles stack on. The
- * signup owner membership is written here; the invite-accept membership when the invite is accepted.
+ * A person inside ONE company: the owner's row is written with the company, every other
+ * when its invite is accepted.
  * `authorization_version` is bumped by every change to what the person may do, so a token is
  * compared, never trusted for its remaining life. Tenant-scoped, all four always.
  */
@@ -155,12 +155,16 @@ export const tenantMembership = pgTable(
       .notNull()
       .references(() => userAccount.id),
     status: membershipStatus('status').notNull(),
+    /** The person who made the company: they alone manage its people and read its log. */
+    isOwner: boolean('is_owner').notNull(),
     lastActiveAt: instant('last_active_at'),
     authorizationVersion: integer('authorization_version').notNull(),
     createdAt: instant('created_at').notNull(),
   },
   (table) => [
     uniqueIndex('tenant_membership_tenant_user_key').on(table.tenantId, table.userAccountId),
+    /** One owner per company. */
+    uniqueIndex('tenant_membership_one_owner_key').on(table.tenantId).where(sql`${table.isOwner}`),
     /** The Team screen and every picker that excludes the deactivated. */
     index('tenant_membership_tenant_status_active_idx').on(
       table.tenantId,
@@ -169,38 +173,5 @@ export const tenantMembership = pgTable(
     ),
     /** An account's memberships, read on the admin path when a session is resolved. */
     index('tenant_membership_user_account_idx').on(table.userAccountId),
-  ],
-);
-
-/**
- * One preset stacked onto one membership: a person's grants OR across
- * their rows, and stacking is the only way to widen access. Rows are replaced only through the
- * guarded role-set transition, which judges the lock-out guard rails inside the same transaction, and that
- * path holds INSERT and DELETE under the policy. Tenant-scoped, all four always.
- */
-export const membershipRole = pgTable(
-  'membership_role',
-  {
-    id: uuid('id')
-      .primaryKey()
-      .$defaultFn(() => uuidv7()),
-    tenantId: uuid('tenant_id')
-      .notNull()
-      .references(() => tenant.id),
-    membershipId: uuid('membership_id')
-      .notNull()
-      .references(() => tenantMembership.id),
-    rolePreset: rolePreset('role_preset').notNull(),
-  },
-  (table) => [
-    uniqueIndex('membership_role_tenant_membership_preset_key').on(
-      table.tenantId,
-      table.membershipId,
-      table.rolePreset,
-    ),
-    /** Holder counts per preset, including zero — the guards' question. */
-    index('membership_role_tenant_preset_idx').on(table.tenantId, table.rolePreset),
-    /** The per-action permission check: every preset one membership holds. */
-    index('membership_role_membership_idx').on(table.membershipId),
   ],
 );
