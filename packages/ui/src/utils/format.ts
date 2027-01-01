@@ -6,7 +6,9 @@ import {
   formatCompact,
   formatCompactMoney,
   formatDate,
+  formatDateRange,
   formatDayMonth,
+  formatFileSize,
   formatLength,
   formatMinorUnits,
   formatMinorUnitsPlainly,
@@ -26,6 +28,8 @@ import {
   type Numberish,
   type NumberOptions,
   parseNumber,
+  type TimeSlots,
+  timesFor,
   weekdayNames,
 } from '@raylinea/domain';
 
@@ -81,10 +85,16 @@ export interface MarketFormat {
   dayMonth: (value: string | number) => string;
   /** A date in the pack's style and zone, its month in the reader's words — `12 मार्च 2026`. */
   date: (value: string | Date) => string;
+  /** Two days and all between them, what they share said once: `1–31 Mar 2026`. */
+  dateRange: (from: string, to: string) => string;
+  /** The times a person can mean by what they typed, the likeliest first, as `HH:mm`. */
+  timesFor: (typed: string, slots: TimeSlots) => readonly string[];
   /** A calendar heading, its month in the reader's words — `March 2026`. */
   monthYear: (value: string | Date) => string;
   /** When an event happened, by the pack's clock and zone — `16:12`. */
   clockAt: (value: string) => string;
+  /** A file's size: `640 KB`, `2.4 MB`. */
+  fileSize: (bytes: number) => string;
   /** A length held in metres, in the reader's system, to `digits` places (one by default) — `10 m`, `20 ft`. */
   length: (metres: number, system: MeasurementSystem, digits?: number) => string;
   /** An area held in square metres, whole unless `digits` asks for more: `66 m²`, `706 sq ft`. */
@@ -125,8 +135,11 @@ export function createFormat(
     time: (hhmm) => formatTime(pack, hhmm),
     dayMonth: (value) => formatDayMonth(pack, value, language),
     date: (value) => formatDate(pack, value, language),
+    dateRange: (from, to) => formatDateRange(pack, from, to, language),
+    timesFor: (typed, slots) => timesFor(pack, typed, slots),
     monthYear: (value) => formatMonthYear(pack, value, language),
     clockAt: (value) => formatClockAt(pack, value),
+    fileSize: (bytes) => formatFileSize(pack, bytes),
     length: (metres, system, digits) => formatLength(pack, metres, system, digits),
     area: (squareMetres, system, digits) => formatArea(pack, squareMetres, system, digits),
     weekday: (value) => formatWeekday(pack, value, language),

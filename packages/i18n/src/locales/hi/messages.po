@@ -73,6 +73,21 @@ msgid "{from}–{to} of {total}"
 msgstr "{total} में से {from}–{to}"
 
 #. js-lingui-explicit-id
+#: src/copy/dropzone.ts:8
+msgid "{kinds}, up to {size} each"
+msgstr "{kinds}, हर फ़ाइल {size} तक"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:7
+msgid "{most, plural, one {Choose a file} other {Choose files}}"
+msgstr "{most, plural, one {फ़ाइल चुनें} other {फ़ाइलें चुनें}}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:5
+msgid "{most, plural, one {Drag a file here} other {Drag files here}}"
+msgstr "{most, plural, one {फ़ाइल यहाँ खींचकर लाएँ} other {फ़ाइलें यहाँ खींचकर लाएँ}}"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:25
 msgid "{name} moved to {stage}"
 msgstr "{name} — अब {stage} में"
@@ -81,6 +96,11 @@ msgstr "{name} — अब {stage} में"
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{total} में से {page}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:15
+msgid "{share}%"
+msgstr "{share}%"
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
@@ -104,9 +124,19 @@ msgid "Check your internet, then try again. Nothing is lost."
 msgstr "अपना इंटरनेट देखें, फिर से कोशिश करें। कुछ भी नहीं खोया है।"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:14
+#: src/copy/date-picker.ts:15
 msgid "Choose a date"
 msgstr "तारीख चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/date-picker.ts:20
+msgid "Choose the first day"
+msgstr "पहला दिन चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/date-picker.ts:21
+msgid "Choose the last day"
+msgstr "आखिरी दिन चुनें"
 
 #. js-lingui-explicit-id
 #: src/copy/filter-bar.ts:8
@@ -117,6 +147,16 @@ msgstr "फ़िल्टर हटाएँ"
 #: src/copy/search-field.ts:6
 msgid "Clear search"
 msgstr "खोज साफ़ करें"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:6
+msgid "Clear the choice"
+msgstr "चुना हुआ हटाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:11
+msgid "Clear the signature"
+msgstr "साइन मिटाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
@@ -147,9 +187,24 @@ msgid "Done"
 msgstr "पूरा हुआ"
 
 #. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:6
+msgid "Draw it"
+msgstr "हाथ से करें"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:9
+msgid "Full name"
+msgstr "पूरा नाम"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "पेज पर जाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:5
+msgid "How to sign"
+msgstr "साइन कैसे करें"
 
 #. js-lingui-explicit-id
 #: src/copy/stepper.ts:6
@@ -167,6 +222,11 @@ msgstr "{name} बढ़ाएँ"
 #: src/copy/slider.ts:11
 msgid "Increase value"
 msgstr "मान बढ़ाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:6
+msgid "Let go to add"
+msgstr "जोड़ने के लिए छोड़ दें"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:8
@@ -199,7 +259,7 @@ msgid "Next"
 msgstr "आगे"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:9
+#: src/copy/date-picker.ts:10
 msgid "Next month"
 msgstr "अगला महीना"
 
@@ -209,14 +269,40 @@ msgid "Next page"
 msgstr "अगला पेज"
 
 #. js-lingui-explicit-id
+#: src/copy/dropzone.ts:10
+msgid "Not added. It is bigger than {size}"
+msgstr "नहीं जोड़ी गई। यह {size} से बड़ी है"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:11
+msgid "Not added. There is room for {files, plural, one {# file} other {# files}}"
+msgstr "नहीं जोड़ी गई। यहाँ {files, plural, one {# फ़ाइल} other {# फ़ाइलें}} तक की जगह है"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:9
+msgid "Not added. Use {kinds}"
+msgstr "नहीं जोड़ी गई। {kinds} फ़ाइल चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:12
+msgid "Not signed yet"
+msgstr "अभी साइन नहीं हुआ"
+
+#. js-lingui-explicit-id
 #: src/copy/stepper.ts:7
 msgid "Not started"
 msgstr "शुरू नहीं हुआ"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
+#: src/copy/combobox.ts:8
 msgid "Nothing found for “{query}”"
 msgstr "“{query}” के लिए कुछ नहीं मिला"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:7
+msgid "Nothing here yet"
+msgstr "अभी यहाँ कुछ नहीं है"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:11
@@ -234,7 +320,7 @@ msgid "Pages"
 msgstr "पेज"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:8
+#: src/copy/date-picker.ts:9
 msgid "Previous month"
 msgstr "पिछला महीना"
 
@@ -242,6 +328,12 @@ msgstr "पिछला महीना"
 #: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "पिछला पेज"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:12
+#: src/copy/dropzone.ts:18
+msgid "Remove {name}"
+msgstr "{name} हटाएँ"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:14
@@ -265,13 +357,19 @@ msgstr "सब कुछ खोजें"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:25
+#: src/copy/combobox.ts:9
 msgid "Searching"
 msgstr "खोजा जा रहा है"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:13
+#: src/copy/date-picker.ts:14
 msgid "Select a date"
 msgstr "तारीख चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:5
+msgid "Select a time"
+msgstr "समय चुनें"
 
 #. js-lingui-explicit-id
 #: src/copy/select.ts:3
@@ -279,14 +377,49 @@ msgid "Select an option"
 msgstr "कोई विकल्प चुनें"
 
 #. js-lingui-explicit-id
+#: src/copy/date-picker.ts:19
+msgid "Select dates"
+msgstr "तारीखें चुनें"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:17
+msgid "Send {name} again"
+msgstr "{name} फिर से भेजें"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "और दिखाएँ ({count} बाकी)"
 
 #. js-lingui-explicit-id
+#: src/copy/combobox.ts:5
+msgid "Show the list"
+msgstr "सूची दिखाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:6
+msgid "Show the times"
+msgstr "समय की सूची दिखाएँ"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:8
+msgid "Sign here"
+msgstr "यहाँ साइन करें"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:13
+msgid "Signed"
+msgstr "साइन हो गया"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:23
 msgid "Stages"
 msgstr "चरण"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:10
+msgid "Take back the last line"
+msgstr "आखिरी लकीर वापस लें"
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:5
@@ -297,6 +430,11 @@ msgstr "आँकड़े नहीं आए"
 #: src/copy/data-table.ts:9
 msgid "The list did not come"
 msgstr "सूची नहीं आई"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:10
+msgid "The list did not load"
+msgstr "सूची लोड नहीं हुई"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:27
@@ -321,6 +459,7 @@ msgstr "खोलने के लिए"
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:29
 #: src/copy/charts.ts:7
+#: src/copy/combobox.ts:11
 #: src/copy/data-table.ts:11
 msgid "Try again"
 msgstr "फिर से कोशिश करें"
@@ -329,6 +468,26 @@ msgstr "फिर से कोशिश करें"
 #: src/copy/app-frame.ts:27
 msgid "Try fewer letters, or a phone number."
 msgstr "कम अक्षर या फ़ोन नंबर लिखकर देखें।"
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:7
+msgid "Type a time from {from} to {to}"
+msgstr "{from} से {to} के बीच का समय लिखें"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:7
+msgid "Type it"
+msgstr "नाम लिखें"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:16
+msgid "Uploaded"
+msgstr "अपलोड हो गई"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:14
+msgid "Waiting"
+msgstr "इंतज़ार में"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:8

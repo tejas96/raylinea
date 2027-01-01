@@ -11,6 +11,7 @@
 export {
   formatClockAt,
   formatDate,
+  formatDateRange,
   formatDayMonth,
   formatMonthYear,
   formatTime,
@@ -20,6 +21,7 @@ export {
 } from './datetime';
 export { westernDigits } from './digits';
 export { FIGURE_SLOT } from './figure-slot';
+export { formatFileSize } from './file-size';
 export {
   inLanguage,
   LANGUAGES,
@@ -73,4 +75,5 @@ export {
 } from './scripts';
 export { packOnTenantTime } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
+export { type TimeSlots, timesFor } from './typed-time';
 export { localMinutes } from './zone';

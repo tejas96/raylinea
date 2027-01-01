@@ -24,6 +24,7 @@ const NAME_YEAR = 2021;
 /** `2021-08-01` is a Sunday, which makes the weekday walk arithmetic instead of a lookup table. */
 const SUNDAY = Date.UTC(2021, 7, 1);
 const DAY_MS = 86_400_000;
+const FULL_DATE = { day: 'numeric', month: 'short', year: 'numeric' } as const;
 const HHMM = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 
 /**
@@ -78,12 +79,34 @@ export function formatDate(
   value: string | Date | number,
   language: UiLanguage,
 ): string {
-  const said = withReaderMonth(pack, language, value, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
+  const said = withReaderMonth(pack, language, value, FULL_DATE);
   return said ?? (typeof value === 'string' ? value : '');
+}
+
+/**
+ * `2026-03-01`, `2026-03-31` → `1–31 Mar 2026`: what both ends share is said once, the way the pack's
+ * locale shortens it, each month in the reader's words.
+ */
+export function formatDateRange(
+  pack: FormatPack,
+  from: string,
+  to: string,
+  language: UiLanguage,
+): string {
+  const [start, end] = [toEpoch(from), toEpoch(to)];
+  if (start === null || end === null) return '';
+  const zoned = { ...FULL_DATE, timeZone: zoneOf(pack, from) };
+  const names = new Intl.DateTimeFormat(namesLocale(pack, language), zoned)
+    .formatRangeToParts(start, end)
+    .filter((part) => part.type === 'month');
+  return new Intl.DateTimeFormat(pack.locale, zoned)
+    .formatRangeToParts(start, end)
+    .map((part) =>
+      part.type === 'month'
+        ? ((names.find((name) => name.source === part.source) ?? names[0])?.value ?? part.value)
+        : part.value,
+    )
+    .join('');
 }
 
 /** `2026-08-30` → `30 Aug`: a date close enough that its year goes without saying. */

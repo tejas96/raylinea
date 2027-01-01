@@ -179,6 +179,11 @@
   padding-block: calc((var(--control-h-sm) - 1lh) / 2);
 }
 
+/* The same for a row of its own: one line of words stands in the middle of a press, and two grow it down. */
+@utility py-in-touch {
+  padding-block: calc((var(--touch-min) - 1lh) / 2);
+}
+
 /* The shade beside a column that stays, where others slid under it: at its end, or at its start. */
 @utility shade-start {
   background-image: linear-gradient(

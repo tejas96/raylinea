@@ -15,3 +15,10 @@ export const FLOAT_LIST =
 /** One row of a float. Its fill is what Animate UI glides to the next row. */
 export const FLOAT_ROW =
   'relative flex min-h-touch cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm outline-none select-none data-highlighted:bg-accent off:cursor-not-allowed off:text-muted-foreground off:data-highlighted:bg-transparent';
+
+/** A field's own list: as wide as its field, and eight rows tall before it scrolls. */
+export const FLOAT_CHOICES =
+  'max-h-[min(var(--available-height),calc(var(--touch-min)*8))] min-w-(--anchor-width)';
+
+/** One choice of a field's list, its tick at the end. */
+export const FLOAT_CHOICE = 'justify-between gap-3 text-field data-selected:font-medium';
