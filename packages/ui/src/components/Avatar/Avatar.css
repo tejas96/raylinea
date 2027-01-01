@@ -13,5 +13,5 @@
   color: var(--hue-plum-text);
 }
 .rl-hue[data-hue] {
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
 }

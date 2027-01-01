@@ -27,7 +27,7 @@ export function ConfirmDialog({
           <DialogDescription>
             {lead === undefined ? null : (
               <>
-                <strong className="font-semibold text-foreground">{lead}</strong>{' '}
+                <strong className="font-medium text-foreground">{lead}</strong>{' '}
               </>
             )}
             {body}

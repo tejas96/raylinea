@@ -8,7 +8,7 @@ export const Drawer = DrawerPrimitive.Root;
 interface DrawerContentProps extends Styled<DrawerPrimitive.Popup.Props> {
   /**
    * `right`: a card beside a page that stays in use. `bottom`: a sheet over a dimmed page. `left`: the
-   * side menu over a dimmed page.
+   * side menu over a dimmed page. Where words run from right to left, the two sides change places.
    */
   side: 'right' | 'bottom' | 'left';
 }
@@ -17,10 +17,15 @@ interface DrawerContentProps extends Styled<DrawerPrimitive.Popup.Props> {
 const SIDE = {
   right: {
     place: 'pointer-events-none justify-end p-2',
-    shape: 'max-w-4xl rounded-2xl [--closed-transform:translateX(calc(100%+--spacing(2)))]',
+    shape:
+      'max-w-panel rounded-2xl [--closed-transform:translateX(calc(100%+--spacing(2)))] rtl:[--closed-transform:translateX(calc(-100%---spacing(2)))]',
   },
   bottom: { place: 'items-end', shape: 'max-h-11/12 rounded-t-2xl' },
-  left: { place: 'justify-start', shape: 'max-w-sidebar [--closed-transform:translateX(-100%)]' },
+  left: {
+    place: 'justify-start',
+    shape:
+      'max-w-sidebar [--closed-transform:translateX(-100%)] rtl:[--closed-transform:translateX(100%)]',
+  },
 } as const;
 
 export function DrawerContent({ side, className, children, ...props }: DrawerContentProps) {

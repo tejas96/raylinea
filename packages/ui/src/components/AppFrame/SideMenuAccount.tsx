@@ -13,10 +13,10 @@ export function SideMenuAccount({ account }: { account: Account }) {
       label={label}
       align="start"
       trigger={(opener) => (
-        <SidebarButton {...opener} className="h-12 gap-2.5 px-1">
+        <SidebarButton {...opener} className="h-12 gap-2.5 px-1.5">
           <Avatar name={name} hue={hue} />
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-sidebar-accent-foreground">{name}</span>
+            <span className="truncate font-medium text-sidebar-strong">{name}</span>
             <span className="truncate text-xs font-normal text-sidebar-quiet">{line}</span>
           </span>
           <span className="shrink-0 pe-2">

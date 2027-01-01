@@ -5,8 +5,8 @@
 export const DURATION = {
   /** Opacity alone, and the one duration reduced motion keeps: a fade carries nothing travelling. */
   fade: 120,
-  standard: 220,
-  emphasised: 320,
+  standard: 180,
+  emphasised: 280,
   ambient: 500,
   data: 850,
   /** An empty place's line drawing settling in (`EmptyScene`): slow enough to be seen, once. */
@@ -28,14 +28,13 @@ export const REDUCED_DURATION: Readonly<Record<keyof typeof DURATION, number>> =
 
 /** Cubic-bezier control points. */
 export const EASING = {
-  standard: [0.2, 0, 0, 1],
+  standard: [0.22, 1, 0.36, 1],
   enter: [0.16, 1, 0.3, 1],
-  'out-quint': [0.22, 1, 0.36, 1],
   'in-out': [0.65, 0, 0.35, 1],
 } as const;
 
-/** How far a pressed control sinks: a button to `scale`, an icon control further, to `iconScale`. */
-export const PRESS = { scale: 0.97, iconScale: 0.94 } as const;
+/** How far a pressed control sinks. */
+export const PRESS_SCALE = 0.97;
 
 /** A hover's name tip waits this long, so a pointer passing over never flashes one. */
 export const TIP_DELAY_MS = 350;

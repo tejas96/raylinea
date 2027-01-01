@@ -59,7 +59,7 @@ function Row({ row: { key, name }, share, said, open }: RowProps) {
   return (
     <li
       data-opens={open !== undefined}
-      className="relative grid gap-1.5 rounded-md px-2 py-1.5 text-body-sm transition-[background-color] data-[opens=true]:hover:bg-accent"
+      className="relative grid gap-1.5 rounded-md px-2 py-1.5 text-sm transition-[background-color] data-[opens=true]:hover:bg-accent"
     >
       <span className="flex items-baseline justify-between gap-3">
         {open === undefined ? (
@@ -84,7 +84,7 @@ function Row({ row: { key, name }, share, said, open }: RowProps) {
           initial={calm ? false : { width: '0%' }}
           animate={{ width }}
           transition={calm ? { duration: 0 } : spring.progress}
-          className="block rounded-r-2xs bg-chart"
+          className="block rounded-e-2xs bg-chart"
         />
       </span>
     </li>

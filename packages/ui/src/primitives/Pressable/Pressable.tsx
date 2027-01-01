@@ -115,7 +115,6 @@ export function Pressable({
   accessibilityRole = 'button',
   accessibilityState,
   ripple = 'bounded',
-  sink = 'control',
   focusGroup,
   className,
   style,
@@ -124,7 +123,6 @@ export function Pressable({
   const inks = ripple !== 'none' && !reduced;
   return (
     <Press
-      sink={sink}
       /* `button` is the element's own role — naming it again is the redundancy lint's whole point. */
       role={accessibilityRole === 'button' ? undefined : accessibilityRole}
       className={classNames('rl-pressable', className)}

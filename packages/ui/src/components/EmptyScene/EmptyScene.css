@@ -5,8 +5,8 @@
 
 .rl-empty-scene {
   display: block;
-  width: 120px;
-  height: 96px;
+  width: calc(var(--sp-6) * 5);
+  aspect-ratio: 5 / 4;
   overflow: visible;
   color: var(--text-tertiary);
   fill: none;
@@ -17,8 +17,7 @@
 }
 
 .rl-empty-scene[data-size="compact"] {
-  width: 60px;
-  height: 48px;
+  width: calc(var(--sp-6) * 2.5);
   /* Half the box draws half the line: twice the units keep it 1.5 on screen. */
   stroke-width: 3;
 }

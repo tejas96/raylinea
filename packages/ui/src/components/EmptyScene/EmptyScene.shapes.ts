@@ -31,7 +31,7 @@ interface PaceMotion {
 
 export const PACES: Readonly<Record<ScenePace, PaceMotion>> = {
   rise: { from: { x: 0, y: 8 }, duration: 'data', easing: 'enter' },
-  drop: { from: { x: 0, y: -24 }, duration: 'scene', easing: 'out-quint' },
+  drop: { from: { x: 0, y: -24 }, duration: 'scene', easing: 'standard' },
   glide: { from: { x: 28, y: 10 }, duration: 'scene', easing: 'enter' },
 };
 

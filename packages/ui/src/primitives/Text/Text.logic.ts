@@ -30,13 +30,11 @@ const DISPLAY_VARIANTS: ReadonlySet<TextVariant> = new Set([
   'hero',
   'figure',
   'display',
-  'h1',
-  'h2',
-  'h3',
-  'h4',
+  'title',
+  'heading',
 ]);
 
-/** A title or a hero figure: set in the display face, Geist, whose stack has its own runs. */
+/** A title or a large figure: in the display face, Geist, whose stack has its own runs. */
 export function isDisplay(variant: TextVariant): boolean {
   return DISPLAY_VARIANTS.has(variant);
 }
@@ -76,7 +74,7 @@ export function lineHeightFor(
   drawnAt: DrawnAt = {},
 ): number | undefined {
   const floor = scriptFloorFor(variant, children, drawnAt.fontSize);
-  const drawn = drawnAt.lineHeight ?? roleOf(variant).lineHeight ?? 0;
+  const drawn = drawnAt.lineHeight ?? roleOf(variant).lineHeight;
   return lineBoxRaisedTo(floor, drawn);
 }
 
@@ -113,22 +111,10 @@ const FIELD_ROLES = {
   },
 } as const;
 
-/**
- * The overline names no line height of its own in the design system, so it is drawn at the body's,
- * which `body` sets for the whole page (`--lh-body`): the same ratio, on its own size.
- */
-const BODY = theme.type.roles.body;
-const onBodyLeading = (fontSize: number) =>
-  Math.round(((fontSize * BODY.lineHeight) / BODY.fontSize) * 10) / 10;
-
 /** The size and line box a variant draws at. */
-export function roleOf(variant: TextVariant): { fontSize: number; lineHeight?: number } {
+export function roleOf(variant: TextVariant): { fontSize: number; lineHeight: number } {
   if (variant === 'field-label' || variant === 'field-value' || variant === 'field-helper') {
     return FIELD_ROLES[variant];
-  }
-  if (variant === 'overline') {
-    const { fontSize } = theme.type.roles.overline;
-    return { fontSize, lineHeight: onBodyLeading(fontSize) };
   }
   return theme.type.roles[variant];
 }

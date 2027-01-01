@@ -1,6 +1,6 @@
 import type { ShellGlyphProps } from './AppShell.types';
 import { SHELL_GLYPHS } from './ShellGlyph.icons';
-import { GLYPH_SIZE, GLYPH_STROKE } from './ShellGlyph.logic';
+import { GLYPH_SIZE, GLYPH_STROKE, GLYPH_TURNS } from './ShellGlyph.logic';
 import { useGlyphMotion } from './use-glyph-motion';
 
 /**
@@ -27,6 +27,7 @@ export function ShellGlyph({
       {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
       className="rl-shell-glyph"
       data-size={size}
+      data-turns={GLYPH_TURNS.has(name) ? '' : undefined}
       data-tone={ink === undefined ? tone : undefined}
       style={ink === undefined ? undefined : { color: ink }}
     />

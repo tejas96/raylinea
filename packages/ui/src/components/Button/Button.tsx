@@ -50,7 +50,7 @@ export function Button({
   children,
   figures,
   variant = 'primary',
-  size = 'lg',
+  size = 'md',
   disabled = false,
   disabledReason,
   loading,

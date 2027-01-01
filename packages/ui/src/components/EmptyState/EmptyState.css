@@ -1,8 +1,7 @@
 /* EmptyState — the empty/error state, centred on a page and at the start in a list: an icon tile or
    a scene, a headline, an encouraging description and one primary action. Never leave a screen blank.
 
-   The icon well takes the control fill, flat — the well on the page, white in a tile — the opposite
-   of what holds it, as every control on the page is. */
+   The icon well takes the control fill inside a hairline, as every control on the page does. */
 
 .rl-empty-state {
   display: flex;
@@ -26,7 +25,7 @@
   position: relative;
   width: var(--sp-12);
   height: var(--sp-12);
-  border-radius: var(--r-card);
+  border-radius: var(--r-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,14 +36,13 @@
   color: var(--text-tertiary);
 }
 
-/* The title in the display face, as every title is. */
 .rl-empty-state-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-figure);
-  line-height: var(--lh-figure);
-  font-weight: var(--fw-display);
-  letter-spacing: var(--tr-figure);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-heading);
   color: var(--text-primary);
   text-wrap: balance;
 }
@@ -52,8 +50,8 @@
 .rl-empty-state-description {
   margin: 0;
   max-width: calc(var(--form-max) * 0.75);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body-sm);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--text-secondary);
   text-wrap: pretty;
 }

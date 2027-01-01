@@ -1,25 +1,21 @@
 import type { ReactNode } from 'react';
 
 /**
- * The type scale. `hero`, `display`, `figure` and `h1` to `h4` are set in Geist, the display face:
- * `hero` the one figure a screen is about, `figure` its secondary numbers, `display` the title of a
- * page that is one task, `h1` a list page's title, then a panel's, a section's and a card's. `overline` is the 11px/600/uppercase/0.08em signature —
- * the one sanctioned appearance below the 12px floor. The three `field-` variants are a field's label, typed value and helper
- * or error line, at the field sizes (`--fs-field-*`).
+ * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
+ * `display` the title of a page that is one task, `title` a page's title, `heading` a panel's, a
+ * dialog's, a section's and a card's. In Inter: `body`, `label` and `caption`. The three
+ * `field-` variants are a field's label, typed value and helper or error line, at the field sizes
+ * (`--fs-field-*`).
  */
 export type TextVariant =
   | 'hero'
   | 'figure'
   | 'display'
-  | 'h1'
-  | 'h2'
-  | 'h3'
-  | 'h4'
-  | 'body-lg'
+  | 'title'
+  | 'heading'
   | 'body'
-  | 'body-sm'
+  | 'label'
   | 'caption'
-  | 'overline'
   | 'field-label'
   | 'field-value'
   | 'field-helper';
@@ -76,6 +72,6 @@ export interface TextProps {
    * Sets a two-line clamp.
    */
   twoLines?: boolean;
-  /** The variant at the bold weight — a name that must stand out in a line of its own size. */
-  bold?: boolean;
+  /** The variant at the medium weight — a name that must stand out in a line of its own size. */
+  strong?: boolean;
 }

@@ -2,6 +2,7 @@ import { LayoutGroup } from 'motion/react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { SlideBox } from '../../primitives/SlideBox';
 import { useReducedMotion } from '../../primitives/use-reduced-motion';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
 import { dropStateOf, moveItems } from './Board.logic';
 import type { BoardColumn, BoardProps, BoardWords } from './Board.types';
@@ -115,7 +116,12 @@ function BoardColumns<Card, Stage extends string>({
                     name={name}
                     href={hrefOf(card)}
                     acts={[
-                      ...moveItems(columns, to, words, (key) => move(card, key, true)),
+                      ...moveItems(columns, to, words, (key) => move(card, key, true)).map(
+                        (act) => ({
+                          ...act,
+                          icon: <ShellGlyph name="arrow-right" size="sm" />,
+                        }),
+                      ),
                       ...(acts?.(card) ?? []),
                     ]}
                     actsLabel={words.acts(name)}

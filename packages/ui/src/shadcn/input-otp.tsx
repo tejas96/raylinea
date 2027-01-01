@@ -50,7 +50,7 @@ function InputOTPSlot({
     <div
       data-slot="input-otp-slot"
       data-active={isActive}
-      className="relative flex h-12 min-w-0 flex-1 items-center justify-center text-lg font-semibold text-foreground tabular-nums"
+      className="relative flex h-12 min-w-0 flex-1 items-center justify-center text-lg font-medium text-foreground tabular-nums"
       {...fieldBox({ focused: isActive, tone, disabled, density: 'expressive' })}
     >
       {char}

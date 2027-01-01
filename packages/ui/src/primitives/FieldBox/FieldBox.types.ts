@@ -1,5 +1,5 @@
 /**
- * The one box every field draws: the card colour inside a strong hairline. Each field keeps its own
+ * The one box every field draws: its own quiet fill inside a strong hairline. Each field keeps its own
  * size and layout and hands its state here; the fill, the radius and the rings are decided once.
  */
 export type FieldBoxDensity = 'expressive' | 'functional';

@@ -23,7 +23,7 @@ interface WebSegmentedControlProps<Value extends string> extends SegmentedContro
 }
 
 /** The thumb's corner: the track's, less the track's inset. */
-const INNER_CORNER = 'rounded-[calc(var(--r-control)-var(--sp-0-5))]';
+const INNER_CORNER = 'rounded-[calc(var(--r-control)-var(--sp-1))]';
 
 /** What a field says of itself: its name, and its error where it has one. */
 function fieldState(
@@ -100,7 +100,7 @@ export function SegmentedControl<Value extends string>({
       role={wrapped ? 'group' : undefined}
       {...(isField ? fieldState(autoId, { label, ariaLabel, error }) : undefined)}
       className={cn(
-        'relative auto-cols-fr grid-flow-col rounded-md bg-track p-0.5 inset-ring inset-ring-border',
+        'relative auto-cols-fr grid-flow-col rounded-md bg-track p-1 inset-ring inset-ring-border',
         fill ? 'grid' : 'inline-grid',
         error !== undefined && 'inset-ring-2 inset-ring-destructive',
         !wrapped && className,
@@ -140,7 +140,7 @@ export function SegmentedControl<Value extends string>({
       style={style}
     >
       {label === undefined ? null : (
-        <span id={`${autoId}-lbl`} className="text-xs leading-5 font-medium text-muted-foreground">
+        <span id={`${autoId}-lbl`} className="text-sm font-medium text-muted-foreground">
           {label}
         </span>
       )}
@@ -168,7 +168,7 @@ function Thumb({ at }: { at: number }) {
     <ReducedMotionConfig>
       <motion.span
         className={cn(
-          'absolute inset-y-0.5 start-0.5 w-[calc((100%-2*var(--sp-0-5))/var(--segments))] bg-raised shadow-xs ring ring-border',
+          'absolute inset-y-1 start-1 w-[calc((100%-2*var(--sp-1))/var(--segments))] bg-raised shadow-xs ring ring-border',
           INNER_CORNER,
         )}
         initial={false}
@@ -234,10 +234,10 @@ function Segment({
           aria-describedby={reasonId}
           aria-label={name}
           className={cn(
-            'relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
+            'relative z-1 -my-1 inline-flex h-control min-w-touch cursor-pointer items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
             INNER_CORNER,
             iconOnly ? 'px-0' : 'px-3',
-            active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+            active ? 'text-chosen' : 'text-muted-foreground hover:text-foreground',
             off && 'hover:text-muted-foreground',
           )}
         >
@@ -262,7 +262,7 @@ function SegmentFace({
   return (
     <>
       {option.glyph === undefined ? null : (
-        <ShellGlyph name={option.glyph} size="md" tone={active ? 'primary' : 'secondary'} />
+        <ShellGlyph name={option.glyph} size="sm" tone={active ? 'accent' : 'secondary'} />
       )}
       {iconOnly ? null : option.label}
       {option.count === undefined ? null : <span className="tabular-nums">{option.count}</span>}

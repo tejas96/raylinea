@@ -1,17 +1,22 @@
 language css
 
-// The raw white in a stylesheet: var(--surface) / var(--surface-card), and var(--text-inverse) as a
-// background, fill, stroke, shadow, border or outline value. Both report on the whole declaration,
-// so one biome-ignore above the property covers a value that runs over several lines.
+// The raw white in a stylesheet: var(--surface) / var(--surface-card) / var(--surface-float), and
+// var(--text-inverse), var(--on-action) or var(--on-danger) as a background, fill, stroke, shadow,
+// border or outline value. Both report on the whole declaration, so one biome-ignore above the
+// property covers a value that runs over several lines.
 or {
   CssGenericProperty() as $white where {
     $white <: includes "--surface",
-    $white <: r"(?s).*var\(--surface(?:-card)?\).*",
+    $white <: r"(?s).*var\(--surface(?:-card|-float)?\).*",
     register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   },
   CssGenericProperty() as $white where {
-    $white <: includes "--text-inverse",
-    $white <: r"(?s).*(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--text-inverse\).*",
+    $white <: or {
+      includes "--text-inverse",
+      includes "--on-action",
+      includes "--on-danger"
+    },
+    $white <: r"(?s).*(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--(?:text-inverse|on-action|on-danger)\).*",
     register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   }
 }

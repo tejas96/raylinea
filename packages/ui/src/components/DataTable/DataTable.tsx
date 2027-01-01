@@ -44,8 +44,8 @@ function Pager({ pager, words }: { pager: DataTablePager; words: DataTableWords 
   const { page, totalCount, onPage } = pager;
   const { from, to, last } = pageRange(pager);
   return (
-    <div className="flex h-13 shrink-0 items-center justify-end gap-1 border-0 border-t border-solid border-border px-3">
-      <span role="status" className="flex-1 ps-2 text-body-sm text-muted-foreground tabular-nums">
+    <div className="flex h-12 shrink-0 items-center justify-end gap-1 border-0 border-t border-solid border-border px-3">
+      <span role="status" className="flex-1 ps-2 text-sm text-muted-foreground tabular-nums">
         {words.range(from, to, totalCount)}
       </span>
       <IconButton

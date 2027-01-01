@@ -44,7 +44,7 @@ export function SearchPalette({
       <DialogContent
         aria-label={words.title}
         initialFocus={field}
-        className="h-[min(calc(var(--sp-12)*11),calc(100dvh-var(--sp-16)*2))] max-w-xl gap-0 overflow-hidden p-0"
+        className="h-[min(calc(var(--sp-12)*11),calc(100dvh-var(--sp-16)*2))] max-w-palette gap-0 overflow-hidden p-0"
       >
         <Command value={query} onValueChange={onQuery} groups={groups} nameOf={nameOf}>
           <div className="flex h-14 shrink-0 items-center gap-3 border-0 border-b border-solid border-border ps-5 pe-3">

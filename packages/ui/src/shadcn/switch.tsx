@@ -9,14 +9,14 @@ export function Switch({ className, ...props }: SwitchProps) {
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        'inline-flex h-6 w-10 shrink-0 cursor-pointer items-center justify-start rounded-full bg-input p-0.5 transition-[background-color,box-shadow] aria-invalid:inset-ring-2 aria-invalid:inset-ring-destructive data-checked:justify-end data-checked:bg-primary off:cursor-not-allowed off:bg-control-off',
+        'inline-flex h-6 w-10.5 shrink-0 cursor-pointer items-center justify-start rounded-full bg-input p-0.75 transition-[background-color,box-shadow] aria-invalid:inset-ring-2 aria-invalid:inset-ring-destructive data-checked:justify-end data-checked:bg-primary off:cursor-not-allowed off:bg-control-off',
         className,
       )}
       {...props}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="block size-5 rounded-full bg-card shadow-md transition-colors data-checked:bg-primary-foreground dark:data-unchecked:bg-foreground off:bg-disabled off:shadow-none"
+        className="block size-4.5 rounded-full bg-card shadow-md transition-colors data-checked:bg-primary-foreground dark:data-unchecked:bg-foreground off:bg-disabled off:shadow-none"
       />
     </SwitchPrimitive.Root>
   );

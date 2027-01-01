@@ -1,0 +1,13 @@
+language css
+
+// A stylesheet types no weight and no layer: `font-weight: 700`, `z-index: 50`. Each has a name in
+// @raylinea/theme: var(--fw-medium), var(--z-over). A single digit orders things inside one part, and
+// passes. Comments are never read.
+CssGenericProperty() as $declaration where {
+  $declaration <: or {
+    includes "font-weight",
+    includes "z-index"
+  },
+  $declaration <: r"(?s)\s*(?:font-weight\s*:\s*(?:\d+|bold\w*|light\w*)|z-index\s*:\s*-?\d\d+)\b.*",
+  register_diagnostic(span=$declaration, message="Raw weight or layer — use var(--fw-*) or var(--z-*) from @raylinea/theme.")
+}

@@ -2,10 +2,10 @@
 //   · a non-zero length (px, rem, em, pt) in a string, a template, JSX text — 0, %, vw and vh pass;
 //   · a non-zero number on a size key: `width: 12`, `width={12}`, `size = 24`;
 //   · a Tailwind size class in a class string (className, class, clsx, classNames, cn).
-// A px value equal to a breakpoint passes inside a matchMedia() call or an @media string. The one
-// breakpoint a string may name is --bp-desktop: 968px, read from packages/theme/src/tokens/layout.ts
+// A px value equal to a breakpoint passes inside a matchMedia() call or an @media string. The two
+// a string may name are --bp-tablet: 768px and --bp-desktop: 968px, read from packages/theme/src/tokens/layout.ts
 // (Grit cannot read a file). The second length regex spells the px length
-// as every number but 968, so a new --bp-* token that a string names must be carved out of it the same way.
+// as every number but those two, so a new --bp-* token that a string names must be carved out of it the same way.
 // Each regex sits behind `includes` checks that are cheaper and never narrower.
 or {
   or {
@@ -24,7 +24,7 @@ or {
         },
         $text <: r"(?s)(?:.*[^\w.#-])?-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|pt)\b.*",
         or {
-          $text <: r"(?s)(?:.*[^\w.#-])?(?:-(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|pt)|(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:rem|em|pt)|(?:\d*\.\d*[1-9]\d*|0*(?:[1-9]\d?|[1-9]\d{3,}|[1-8]\d\d|9[0-57-9]\d|96[0-79])(?:\.0+)?)px)\b.*",
+          $text <: r"(?s)(?:.*[^\w.#-])?(?:-(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:px|rem|em|pt)|(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:rem|em|pt)|(?:\d*\.\d*[1-9]\d*|0*(?:[1-9]\d?|[1-9]\d{3,}|[1-68]\d\d|[79][0-57-9]\d|[79]6[0-79])(?:\.0+)?)px)\b.*",
           and {
             not $text <: includes "@media",
             not $text <: within JsCallExpression(callee=or {

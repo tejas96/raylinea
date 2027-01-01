@@ -37,9 +37,9 @@
   background: var(--neutral-bg);
   color: var(--neutral-text);
   font-family: var(--font-sans);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   font-size: var(--rl-tenant-mark-type);
-  letter-spacing: var(--tr-h2);
+  letter-spacing: var(--tr-body);
 }
 
 .rl-tenant-mark-text {
@@ -51,8 +51,8 @@
 .rl-tenant-mark-name {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tr-h2);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-body);
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;

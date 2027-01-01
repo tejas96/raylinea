@@ -4,13 +4,13 @@ import type { ShellGlyphName } from './ShellGlyph.icons';
 
 export type { ShellGlyphName };
 
-/** The size ladder: 12 · 14 · 16 · 18 · 20 · 24 · 32 (`GLYPH_SIZE`). */
-export type ShellGlyphSize = 'xs' | 'dense' | 'sm' | 'nav' | 'md' | 'lg' | 'xl';
+/** The size ladder: 12 · 14 · 16 · 20 · 24 · 32 (`GLYPH_SIZE`). */
+export type ShellGlyphSize = 'xs' | 'dense' | 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ShellGlyphProps {
   name: ShellGlyphName;
   /**
-   * `lg` (24) on a state's mark, `md` (20) in a menu or a field, `nav` (18) on a sidebar row, `sm` (16) in a row act's `Button`,
+   * `lg` (24) on a state's mark, `md` (20) on a round button, `sm` (16) in a menu, a side menu line or a `Button`,
    * `dense` (14) beside small words (a chip, a badge, a meta line, a checkbox's tick), `xs` (12) in
    * a dot or a tiny mark, `xl` (32) on a full-screen state. The stroke is the same at every size.
    */

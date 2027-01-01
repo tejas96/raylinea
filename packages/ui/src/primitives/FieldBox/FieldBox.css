@@ -1,5 +1,5 @@
-/* FieldBox — the box every field draws: the card colour inside a strong hairline, the accent edge
-   and a soft accent glow on focus, so a field reads as one on every ground, in light and in
+/* FieldBox — the box every field draws: its own quiet fill inside a strong hairline, the focus ring's
+   edge and a soft glow of it on focus, so a field reads as one on every ground, in light and in
    dark. Each field keeps its own height, padding and layout; this owns the fill, the radius and
    the rings, so ten fields cannot draw ten different ones again. A placeholder is a hint, so it is
    --text-tertiary; on the disabled box it steps up to --text-secondary
@@ -26,7 +26,7 @@
   box-shadow: inset 0 0 0 1.5px var(--danger);
 }
 
-/* Focus is the accent edge and a 3 px accent halo at a fifth. The edge is an inset ring,
+/* Focus is the focus ring's blue as the edge, and as a 3 px halo at a fifth. The edge is an inset ring,
    as the verdict is — it moves nothing, and on the white page an outer ring's --surface gap would
    vanish. One edge, so focus wins it while the caret is in, even in
    error (focus is never removed); the error's words stay under the field and the danger ring
@@ -34,8 +34,8 @@
 [data-field-box][data-fb-focused],
 [data-field-box][data-fb-focused][data-fb-tone="error"] {
   box-shadow:
-    inset 0 0 0 1px var(--accent),
-    0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+    inset 0 0 0 1px var(--focus-ring),
+    0 0 0 3px color-mix(in srgb, var(--focus-ring) 20%, transparent);
 }
 
 /* Disabled sinks the well and keeps the value readable — a locked number that looked empty would

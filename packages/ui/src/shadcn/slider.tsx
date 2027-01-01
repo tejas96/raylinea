@@ -102,7 +102,7 @@ export function SliderBase({
                 aria-valuetext={said}
                 onKeyUp={onRest}
                 onBlur={onRest}
-                className="size-5 rounded-full bg-card shadow-md inset-ring-2 inset-ring-primary transition-[inset-inline-start,box-shadow] group-data-[pressing=true]/slider:transition-[box-shadow] hover:ring-4 hover:ring-ring/25 has-focus-visible:ring-4 has-focus-visible:ring-ring/40 data-pressed:ring-4 data-pressed:ring-ring/25 off:inset-ring-disabled off:shadow-none"
+                className="size-5 rounded-full bg-card shadow-md inset-ring-2 inset-ring-primary transition-[inset-inline-start,box-shadow] group-data-[pressing=true]/slider:transition-[box-shadow] hover:ring-4 hover:ring-chosen/15 has-focus-visible:ring-4 has-focus-visible:ring-ring/40 data-pressed:ring-4 data-pressed:ring-chosen/15 off:inset-ring-disabled off:shadow-none"
               />
             ))}
           </SliderPrimitive.Track>

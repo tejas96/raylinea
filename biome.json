@@ -166,6 +166,33 @@
       ]
     },
     {
+      "path": "./packages/config/biome/raw-look.grit",
+      "includes": [
+        "**/apps/*/app/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/*/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/*/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
+        "!**/apps/site/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.next/**"
+      ]
+    },
+    {
+      "path": "./packages/config/biome/raw-look-css.grit",
+      "includes": [
+        "**/apps/*/app/**/*.{css}",
+        "**/apps/*/features/**/*.{css}",
+        "**/apps/*/lib/**/*.{css}",
+        "**/packages/theme/src/**/*.{css}",
+        "**/packages/ui/src/**/*.{css}",
+        "!**/apps/site/**",
+        "!**/node_modules/**",
+        "!**/dist/**",
+        "!**/.next/**"
+      ]
+    },
+    {
       "path": "./packages/config/biome/spoken-only-css.grit",
       "includes": [
         "**/apps/*/app/**/*.{css}",
@@ -311,11 +338,11 @@
       ]
     },
     {
-      "path": "./packages/config/biome/ui-type-radius.grit",
+      "path": "./packages/config/biome/ui-size.grit",
       "includes": ["**/packages/ui/src/**/*.{ts,tsx}", "!**/node_modules/**", "!**/dist/**"]
     },
     {
-      "path": "./packages/config/biome/ui-type-radius-css.grit",
+      "path": "./packages/config/biome/ui-size-css.grit",
       "includes": ["**/packages/ui/src/**/*.{css}", "!**/node_modules/**", "!**/dist/**"]
     },
     {

@@ -1,13 +1,20 @@
-/* Skeleton — the one look of a part waiting for its read: a well with a band of light
-   passing over it. Any waiting box takes the class `rl-skeleton` and keeps only its own size and
-   radius; a box on a ground the well would not show on sets `--rl-skeleton-ground`. The light is a
+/* Skeleton — the one look of a part waiting for its read: a grey box with a band of
+   light passing over it. Any waiting box takes the class `rl-skeleton` and brings its size, and its
+   corner if it has one; a box on a ground the grey would not show on sets `--rl-skeleton-ground`. The light is a
    transform on its own layer, never the background moving under it, and reduced motion stills it
    (`rl-shimmer`'s reduced keyframe). It stops when the wait ends, because the box leaves. */
 
 .rl-skeleton {
   position: relative;
   overflow: hidden;
-  background: var(--rl-skeleton-ground, var(--canvas-sunken));
+  background: var(--rl-skeleton-ground, var(--fill-hover));
+}
+
+/* In a layer, so a box that sets its own corner with a class wins. */
+@layer components {
+  .rl-skeleton {
+    border-radius: var(--r-sm);
+  }
 }
 
 .rl-skeleton::after {

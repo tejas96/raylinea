@@ -4,11 +4,12 @@
  * from `tokens/`.
  */
 
-import { COLOR_TOKENS, type ColorToken, DARK, LIGHT, type ThemePalette } from './tokens/colors';
+import { COLOR_TOKENS, DARK, LIGHT, type ThemePalette } from './tokens/colors';
 import {
   ELEVATION_DARK,
   ELEVATION_LIGHT,
   type ElevationLevel,
+  LAYER,
   LAYOUT,
   LAYOUT_TOUCH,
   RADIUS,
@@ -26,12 +27,6 @@ import {
 } from './tokens/typography';
 
 type Declarations = Readonly<Record<string, string | number>>;
-
-const ALIASES: Readonly<Record<string, ColorToken>> = {
-  'focus-ring': 'accent',
-  link: 'accent',
-  'link-hover': 'accent-hover',
-};
 
 const px = (n: number): string => (n === 0 ? '0' : `${n}px`);
 const stack = (families: readonly string[]): string =>
@@ -80,12 +75,11 @@ function rootDeclarations(): Declarations {
   for (const [k, v] of Object.entries(AMBIENT)) motion[`amb-${k}`] = `${v}ms`;
   for (const [k, v] of Object.entries(EASING)) motion[`ease-${k}`] = cssEasing(v);
 
-  const aliases = Object.fromEntries(Object.entries(ALIASES).map(([a, t]) => [a, `var(--${t})`]));
   return {
     ...palette(LIGHT),
-    ...aliases,
     ...type,
     ...sizes,
+    ...LAYER,
     ...elevation(ELEVATION_LIGHT),
     ...motion,
   };
@@ -138,6 +132,15 @@ export function renderTokensCss(keyframes: string): string {
     `@media (pointer:coarse){\n${block(':root', touch)}}\n`,
     keyframes,
   ].join('\n');
+}
+
+/** `dist/breakpoints.css`: a media query cannot read a custom property, so Tailwind gets the numbers. */
+export function renderBreakpointsCss(): string {
+  const steps = { md: LAYOUT['bp-tablet'], lg: LAYOUT['bp-desktop'] };
+  const lines = Object.entries(steps).map(
+    ([step, width]) => `  --breakpoint-${step}:${px(width)};`,
+  );
+  return `@theme{\n  --breakpoint-*:initial;\n${lines.join('\n')}\n}\n`;
 }
 
 /** The flat `--name` → light value map the `ui-colour-pairs` invariant reads. */

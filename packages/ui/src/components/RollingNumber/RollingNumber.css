@@ -8,6 +8,9 @@
 .rl-rolling-figure {
   font-variant-numeric: tabular-nums lining-nums;
   white-space: nowrap;
+  /* A number reads from left to right in every language, and each digit here is a box of its own. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .rl-rolling-digit {

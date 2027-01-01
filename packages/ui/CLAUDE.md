@@ -19,8 +19,11 @@
 
 ## Rules
 
-- Sizes and corners come from the theme: control `control-h-*` and `r-control`, row in a menu `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, badge `r-sm`. A press is at least `touch-min`, which grows under a finger.
-- A field's box is `FieldBox`. Every other control, and every tile, takes its fill from `Ground` (`--rl-control-fill`).
+- Sizes and corners come from the theme: control `control-h-*` and `r-control`, a side menu's line `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, a badge is a pill. A press is at least `touch-min`, which grows under a finger.
+- Lint stops a value typed by hand, in a part and on a screen: a colour, a size, a corner, a weight, a time, a layer (`z-50`), or one inside a class (`p-[13px]`). If a name is missing, add it to the theme.
+- A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
+- Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`.
+- A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge.
 - An icon is a name in `SHELL_GLYPHS`, drawn by `ShellGlyph`. Its move is in `GLYPH_MOVES`.
 - No router: a part takes its items and `onNavigate` from the app.
 - Arrow keys in a group: `rovingTargetOf` (`primitives/press-keys.ts`).
@@ -30,8 +33,8 @@
 
 ## Traps
 
-- A new text size or spacing name also joins `shadcn/cn.ts`, or the next colour class drops it with no error.
-- A new surface that holds controls, or a new tile, joins the list in `Ground.css`, or its controls are white on white.
+- A new text size, spacing, corner, width or layer name also joins `shadcn/cn.ts`, or the next colour class drops it with no error.
+- A new surface or a new tile joins the list in `Ground.css`, or a tint on it takes the page's colour.
 - Before you rename an `rl-` class, search the apps' CSS: nothing fails when one breaks.
 - A Lucide upgrade can change the lines of an icon, and `GLYPH_MOVES` then moves the wrong one. Look at each changed icon.
 - `Press` writes the button's `transform`. Place a button by `translate` and `rotate`, or on a holder.

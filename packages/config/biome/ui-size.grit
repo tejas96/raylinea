@@ -1,0 +1,23 @@
+language js
+
+// A ui part types no size. Two shapes, comments never read:
+//   · a font size or a corner in any style object: `fontSize: 14`, `borderRadius: 9`,
+//     `borderTopLeftRadius: 2.5`;
+//   · in a JSX `style`, a non-zero number (or a px or rem string) on any size key: `padding: 13`.
+// Every one is from @raylinea/theme. 0 passes, and so does a value worked out from tokens. A size in
+// a class string is raw-look.grit's.
+or {
+  JsPropertyObjectMember() as $pair where {
+    $pair <: or {
+      includes "fontSize",
+      includes "Radius"
+    },
+    $pair <: r"(?s)[\x22\x27]?(?:fontSize|border\w*Radius)[\x22\x27]?\s*:\s*-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:[^\w.%].*)?",
+    register_diagnostic(span=$pair, message="Raw type size or radius in packages/ui — use theme.type.roles[…] or theme.radius[…] from @raylinea/theme.")
+  },
+  JsPropertyObjectMember() as $pair where {
+    $pair <: within JsxAttribute(name="style") ,
+    $pair <: r"(?s)[\x22\x27]?(?:width|height|gap|rowGap|columnGap|padding\w*|margin\w*|top|left|right|bottom|inset\w*|lineHeight|letterSpacing|border\w*Width|minWidth|maxWidth|minHeight|maxHeight|flexBasis)[\x22\x27]?\s*:\s*[\x22\x27]?-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:(?:px|rem)\b.*|\s*)",
+    register_diagnostic(span=$pair, message="Raw size in packages/ui — use a class (p-3, h-control) or var(--sp-*) from @raylinea/theme.")
+  }
+}

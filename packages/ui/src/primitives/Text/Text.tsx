@@ -8,15 +8,11 @@ const DEFAULT_ELEMENT: Record<TextVariant, TextElement> = {
   hero: 'p',
   figure: 'p',
   display: 'h1',
-  h1: 'h1',
-  h2: 'h2',
-  h3: 'h3',
-  h4: 'h4',
-  'body-lg': 'p',
+  title: 'h1',
+  heading: 'h2',
   body: 'p',
-  'body-sm': 'p',
+  label: 'span',
   caption: 'p',
-  overline: 'p',
   'field-label': 'span',
   'field-value': 'span',
   'field-helper': 'p',
@@ -45,7 +41,7 @@ export function Text({
   live,
   oneLine,
   twoLines,
-  bold,
+  strong,
   as,
   className,
   spokenOnly,
@@ -67,7 +63,7 @@ export function Text({
       data-align={align}
       data-one-line={oneLine === true ? 'true' : undefined}
       data-two-lines={twoLines === true ? 'true' : undefined}
-      data-bold={bold === true ? 'true' : undefined}
+      data-strong={strong === true ? 'true' : undefined}
       lang={lang}
       role={live === true ? 'alert' : undefined}
       style={lineHeight === undefined ? undefined : { lineHeight: `${lineHeight}px` }}

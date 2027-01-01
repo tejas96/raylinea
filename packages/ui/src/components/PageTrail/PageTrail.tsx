@@ -49,7 +49,7 @@ export function PageTrail({
                 <Pressable className="rl-page-trail-crumb" onPress={crumb.onOpen}>
                   {crumb.label}
                 </Pressable>
-                <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
+                <ShellGlyph name="chevron-right" size="dense" ink="var(--text-tertiary)" />
               </li>
             ))}
             <li>

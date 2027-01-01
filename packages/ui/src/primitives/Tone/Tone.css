@@ -2,7 +2,7 @@
    badge, a mark in a tile) takes the class `rl-tone` beside its `data-tone` and
    writes no pair of its own; a part whose tone reads differently overrides only that tone. The ink
    is the tone's -text partner, the only semantic colour allowed to set words (packages/theme
-   colors); the accent stays plain, measuring 4.65:1 on --accent-subtle unaided. */
+   colors); the accent sets its own words. */
 
 .rl-tone[data-tone="neutral"] {
   color: var(--neutral-text);

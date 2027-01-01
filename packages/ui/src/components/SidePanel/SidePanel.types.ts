@@ -19,5 +19,7 @@ export interface SidePanelProps {
   meta?: ReactNode;
   /** The acts, in view at the panel's end. */
   footer?: ReactNode;
+  /** `wide` for columns, a table or a wizard. A form of one column keeps the narrow one. */
+  size?: 'form' | 'wide';
   children: ReactNode;
 }

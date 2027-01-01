@@ -15,5 +15,5 @@ export interface RollingNumberProps {
   /** The type role the figure is set in. Default `body`. */
   readonly variant?: TextVariant;
   readonly color?: TextColor;
-  readonly bold?: boolean;
+  readonly strong?: boolean;
 }

@@ -1,40 +1,37 @@
 /**
- * The side menu, dark in every mode: its ground and edge, a line's words at rest, a group's name, the
- * line under the pointer, and the line in view with the bar at its start. Joined to the palettes in
- * `colors.ts`.
+ * The side menu, and the grey it and the page's card stand on: its short lines, a line's words at rest,
+ * a group's name, the company's name and the line under the pointer. The line in view is the main
+ * colour's (`main-colour.ts`). Joined to the palettes in `colors.ts`.
  */
 export const NAV_TOKENS = [
   'nav',
   'nav-line',
   'on-nav',
   'on-nav-quiet',
+  'on-nav-strong',
   'nav-hover',
-  'nav-active',
-  'on-nav-active',
-  'nav-active-mark',
+  // A company's own logo is drawn for paper, so its tile is white in the dark too.
+  'nav-logo-tile',
 ] as const;
 
 type NavPalette = Readonly<Record<(typeof NAV_TOKENS)[number], string>>;
 
 export const NAV_LIGHT: NavPalette = {
-  nav: '#101012',
-  'nav-line': '#27272A',
-  'on-nav': '#B4B4BB',
-  'on-nav-quiet': '#8E8E97',
-  'nav-hover': '#1C1C1F',
-  'nav-active': '#28282C',
-  'on-nav-active': '#FAFAFA',
-  'nav-active-mark': '#FAFAFA',
+  nav: '#F7F7F7',
+  'nav-line': '#ECECEC',
+  'on-nav': '#525252',
+  'on-nav-quiet': '#696969',
+  'on-nav-strong': '#171717',
+  'nav-hover': '#EFEFEF',
+  'nav-logo-tile': '#FFFFFF',
 };
 
-/** Deeper than the dark page, so the menu still stands apart from it. */
 export const NAV_DARK: NavPalette = {
-  nav: '#070708',
-  'nav-line': '#232326',
-  'on-nav': '#B0B0B8',
-  'on-nav-quiet': '#8E8E97',
-  'nav-hover': '#18181B',
-  'nav-active': '#27272A',
-  'on-nav-active': '#FAFAFA',
-  'nav-active-mark': '#FAFAFA',
+  nav: '#0E0E0F',
+  'nav-line': '#252526',
+  'on-nav': '#B4B4B4',
+  'on-nav-quiet': '#959595',
+  'on-nav-strong': '#EBEBEB',
+  'nav-hover': '#19191A',
+  'nav-logo-tile': '#FFFFFF',
 };

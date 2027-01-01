@@ -51,12 +51,12 @@ function SearchRow({ hit, query }: { hit: SearchHit; query: string }) {
       <span className="min-w-0 flex-1 truncate font-medium">
         {before}
         {match === '' ? null : (
-          <mark className="bg-transparent text-primary underline underline-offset-3">{match}</mark>
+          <mark className="bg-transparent text-chosen underline underline-offset-3">{match}</mark>
         )}
         {after}
       </span>
       {hit.about === undefined ? null : (
-        <span className="max-w-1/2 shrink-0 truncate text-body-sm text-muted-foreground">
+        <span className="max-w-1/2 shrink-0 truncate text-sm text-muted-foreground">
           {hit.about}
         </span>
       )}

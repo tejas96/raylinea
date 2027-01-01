@@ -27,7 +27,7 @@ export function ExplainerPage({
         <AnimatePresence mode="popLayout" initial={false} custom={last.forward}>
           <motion.p
             key={at}
-            className="m-0 pt-1.5 text-body-sm text-pretty text-muted-foreground"
+            className="m-0 pt-1.5 text-sm text-pretty text-muted-foreground"
             custom={last.forward}
             variants={PAGE}
             initial="enter"

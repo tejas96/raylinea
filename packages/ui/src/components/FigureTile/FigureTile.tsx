@@ -21,7 +21,7 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
       data-opens={open !== undefined}
       className="rl-figure-tile rl-focus-target relative flex min-w-0 flex-col gap-2 rounded-xl p-4 transition-[background-color] data-[opens=true]:hover:bg-accent!"
     >
-      <span className="flex items-center justify-between gap-2 text-body-sm text-muted-foreground">
+      <span className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
         {open === undefined ? (
           label
         ) : (
@@ -37,18 +37,18 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
             {label}
           </a>
         )}
-        <ShellGlyph name={glyph} size="nav" tone="current" />
+        <ShellGlyph name={glyph} size="sm" tone="current" />
       </span>
       {read.kind === 'failed' ? (
-        <span className="relative z-1 flex flex-wrap items-center justify-between gap-2 text-body-sm text-muted-foreground">
+        <span className="relative z-1 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
           {words.failed}
           <RetryButton label={words.retry} onRetry={read.retry} focusAfter={tile} size="sm" />
         </span>
       ) : read.kind === 'empty' ? (
-        <span className="text-body-sm text-muted-foreground">{none}</span>
+        <span className="text-sm text-muted-foreground">{none}</span>
       ) : figure === null ? (
         <>
-          <span className="rl-skeleton my-1 block h-7 w-2/3" />
+          <span className="rl-skeleton my-0.5 block h-7 w-2/3" />
           <span className="block h-7" />
         </>
       ) : (
@@ -61,7 +61,7 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
 function FigureBody({ value, change, past }: Figure) {
   return (
     <>
-      <RollingNumber key={value} value={value} variant="h2" />
+      <RollingNumber key={value} value={value} variant="figure" />
       <span className="flex min-h-7 items-end justify-between gap-3">
         {change === undefined ? <span /> : <Change {...change} />}
         {past === undefined ? null : <PastBars past={past} />}

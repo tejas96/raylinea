@@ -37,22 +37,22 @@
   border-radius: var(--r-md);
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body-sm);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   overflow-wrap: anywhere;
 }
 
 .rl-page-trail-crumb:hover {
   color: var(--text-primary);
-  background: var(--rl-control-fill);
+  background: var(--fill);
 }
 
 .rl-page-trail-here {
   padding-inline: var(--sp-2);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body-sm);
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   font-weight: var(--fw-medium);
   overflow-wrap: anywhere;
 }

@@ -28,21 +28,16 @@ export function StateRegion({
         <EmptyScene name={scene} />
       )}
       {title === undefined || title === null ? null : (
-        <Text variant="h4" as="div" align="center">
+        <Text variant="heading" as="div" align="center">
           {title}
         </Text>
       )}
       {message === undefined || message === null ? null : (
-        <Text
-          variant="body-sm"
-          color="secondary"
-          align="center"
-          className="rl-state-region-message"
-        >
+        <Text color="secondary" align="center" className="rl-state-region-message">
           {message}
         </Text>
       )}
-      {action}
+      {action ? <div className="rl-state-region-action">{action}</div> : null}
     </div>
   );
 }

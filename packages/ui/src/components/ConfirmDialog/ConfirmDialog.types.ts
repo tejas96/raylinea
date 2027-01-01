@@ -8,7 +8,7 @@ export interface ConfirmDialogProps {
   open: boolean;
   /** The question. */
   title: TranslatedText;
-  /** Said first and in bold: what is true now. */
+  /** Said first, in the medium weight: what is true now. */
   lead?: TranslatedText;
   /** What is lost. */
   body: TranslatedText;

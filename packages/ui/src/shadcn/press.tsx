@@ -3,11 +3,8 @@ import {
   type ButtonProps as AnimatedButtonProps,
 } from '@animate-ui/react/primitives/buttons/button';
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
-import { PRESS } from '@raylinea/theme';
+import { PRESS_SCALE } from '@raylinea/theme';
 import type { ReactNode } from 'react';
-import type { PressableSink } from '../primitives/Pressable/Pressable.types';
-
-const SINK: Record<PressableSink, number> = { control: PRESS.scale, icon: PRESS.iconScale };
 
 /** What `Press` decides for itself, so no caller moves a press another way. */
 type Decided = 'asChild' | 'initial' | 'whileHover' | 'whileTap' | 'hoverScale' | 'tapScale';
@@ -17,8 +14,6 @@ export type PressProps = Omit<
   Decided | 'children'
 > & {
   children?: ReactNode;
-  /** An `icon` is smaller, so it sinks further. */
-  sink?: PressableSink;
 };
 
 /** Off, at work, or the opener of a layer, which is placed by measuring it. */
@@ -33,7 +28,7 @@ const staysStill = (props: PressProps): boolean =>
  * transform at rest. The library's own resting `scale(1)` would make every button the box its fixed
  * children are placed by.
  */
-export function Press({ sink = 'control', ...props }: PressProps) {
+export function Press(props: PressProps) {
   const calm = useShouldReduceMotion();
   return (
     <AnimatedButton
@@ -41,7 +36,7 @@ export function Press({ sink = 'control', ...props }: PressProps) {
       {...props}
       initial={undefined}
       whileHover={undefined}
-      whileTap={calm || staysStill(props) ? undefined : { scale: SINK[sink] }}
+      whileTap={calm || staysStill(props) ? undefined : { scale: PRESS_SCALE }}
     />
   );
 }

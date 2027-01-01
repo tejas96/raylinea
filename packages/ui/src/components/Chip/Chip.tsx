@@ -5,7 +5,7 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { isCategoryHue } from '../Avatar/Avatar.logic';
 import type { BadgeProps, ChipProps } from './Chip.types';
 
-/** A small choice among others, or a small act. The chosen one has an ink outline, on the fill it had. */
+/** A small choice among others, or a small act. The chosen one has the main colour's edge, on its tint. */
 export function Chip({ children, active, onClick, pick = false, glyph }: ChipProps) {
   return (
     <Toggle
@@ -23,12 +23,6 @@ export function Chip({ children, active, onClick, pick = false, glyph }: ChipPro
 
 /** A small tinted label. A hue takes the avatar's own mix (`rl-hue`), so a label and a face match. */
 export function Badge({ children, tone = 'neutral' }: BadgeProps) {
-  if (tone === 'neutral')
-    return (
-      <BaseBadge className="bg-control text-muted-foreground inset-ring inset-ring-border">
-        {children}
-      </BaseBadge>
-    );
   if (isCategoryHue(tone))
     return (
       <BaseBadge className="rl-hue" data-hue={tone}>
