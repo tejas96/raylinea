@@ -1,6 +1,6 @@
 import { cn } from '../../shadcn/cn';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { Photo } from './PhotoGallery.types';
 
 /** When it was taken and by whom, or what is wrong with it. `whole`, in its window, says all of it. */

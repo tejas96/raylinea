@@ -1,6 +1,7 @@
 import type { UiLanguage } from '@raylinea/contracts';
 import {
   dayAt,
+  directionOf,
   type FormatPack,
   formatArea,
   formatClockAt,
@@ -113,37 +114,52 @@ export interface MarketFormat {
 }
 
 /**
+ * A figure reads from left to right in every language. In a line that runs the other way it is held
+ * apart by two unseen marks, or `96 kWp` turns round to `kWp 96`.
+ */
+const heldApart = (figure: string) => `\u2066${figure}\u2069`;
+const asItIs = (figure: string) => figure;
+
+/**
  * Binds a market pack and the reader's language to the domain implementations. A market overrides
- * by supplying a pack; the language names a date's month and weekday and nothing else.
+ * by supplying a pack; the language names a date's month and weekday, and says which way a line runs.
+ *
+ * What goes into an input is not taken from here but from the domain, since a hidden mark there would
+ * be typed over: only a phone's national number (`nsn`) comes bare.
  */
 export function createFormat(pack: FormatPack, language: UiLanguage): MarketFormat {
+  const figure = directionOf(language) === 'rtl' ? heldApart : asItIs;
   return {
     pack,
-    number: (value, options) => formatNumber(pack, value, options),
-    withUnit: (value, unit, options) => formatWithUnit(pack, value, unit, options),
-    money: (value, options) => formatMoney(pack, value, { digits: options?.fractionDigits }),
-    amount: (value) => formatMinorUnits(pack, value),
-    amountPlain: (value, beside) => formatMinorUnitsPlainly(pack, value, beside),
-    moneyPlain: (value, beside) => formatMoneyPlainly(pack, value, beside),
+    number: (value, options) => figure(formatNumber(pack, value, options)),
+    withUnit: (value, unit, options) => figure(formatWithUnit(pack, value, unit, options)),
+    money: (value, options) =>
+      figure(formatMoney(pack, value, { digits: options?.fractionDigits })),
+    amount: (value) => figure(formatMinorUnits(pack, value)),
+    amountPlain: (value, beside) => figure(formatMinorUnitsPlainly(pack, value, beside)),
+    moneyPlain: (value, beside) => figure(formatMoneyPlainly(pack, value, beside)),
     currencySymbol: moneySymbol(pack),
     symbolPosition: pack.symbolPosition,
-    compact: (value) => formatCompact(pack, value),
-    compactMoney: (value) => formatCompactMoney(pack, value),
-    phone: (value, options) => formatPhone(pack, value, { nationalOnly: options?.nsn }),
-    time: (hhmm) => formatTime(pack, hhmm),
+    compact: (value) => figure(formatCompact(pack, value)),
+    compactMoney: (value) => figure(formatCompactMoney(pack, value)),
+    phone: (value, options) =>
+      options?.nsn === true
+        ? formatPhone(pack, value, { nationalOnly: true })
+        : figure(formatPhone(pack, value)),
+    time: (hhmm) => figure(formatTime(pack, hhmm)),
     dayMonth: (value) => formatDayMonth(pack, value, language),
     date: (value) => formatDate(pack, value, language),
     dateRange: (from, to) => formatDateRange(pack, from, to, language),
     timesFor: (typed, slots) => timesFor(pack, typed, slots),
     monthYear: (value) => formatMonthYear(pack, value, language),
-    clockAt: (value) => formatClockAt(pack, value),
+    clockAt: (value) => figure(formatClockAt(pack, value)),
     dayAt: (value) => dayAt(pack, value),
-    fileSize: (bytes) => formatFileSize(pack, bytes),
-    length: (metres, system, digits) => formatLength(pack, metres, system, digits),
-    area: (squareMetres, system, digits) => formatArea(pack, squareMetres, system, digits),
+    fileSize: (bytes) => figure(formatFileSize(pack, bytes)),
+    length: (metres, system, digits) => figure(formatLength(pack, metres, system, digits)),
+    area: (squareMetres, system, digits) => figure(formatArea(pack, squareMetres, system, digits)),
     weekday: (value) => formatWeekday(pack, value, language),
     firstDayOfWeek: pack.firstDayOfWeek,
-    monthNames: (style) => monthNames(pack, language, style),
+    monthNames: (style) => monthNames(language, style),
     weekdayNames: (style) => weekdayNames(pack, language, style),
     parseNumber,
   };

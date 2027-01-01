@@ -43,8 +43,8 @@ export interface TaxRegistrationType {
    */
   readonly pattern: string;
   /**
-   * The format in words, per language — what a refusal explains a malformed value against. The
-   * example inside it is the scheme's own shape and stays untranslated.
+   * The format in words — what a refusal explains a malformed value against. The example inside it
+   * is the scheme's own shape and stays untranslated.
    */
   readonly format: PackLabel;
 }
@@ -73,11 +73,7 @@ export const IN_TAX: TaxPack = {
        * only; the check character is the registry's to verify.
        */
       pattern: '^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$',
-      format: {
-        en: '15 characters · like 27ABCDE1234F1Z5',
-        hi: '15 अक्षर · जैसे 27ABCDE1234F1Z5',
-        mr: '15 अक्षरे · जसे 27ABCDE1234F1Z5',
-      },
+      format: { en: '15 characters · like 27ABCDE1234F1Z5' },
     },
   ],
   /** Intra-state: CGST and SGST in halves. Inter-state: IGST. */

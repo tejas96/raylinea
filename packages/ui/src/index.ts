@@ -28,8 +28,8 @@ export * from './components/FigureTile';
 export * from './components/FilterBar';
 export * from './components/IconButton';
 export * from './components/Input';
+export * from './components/LanguageProvider';
 export * from './components/ListRow';
-export * from './components/MarketProvider';
 export * from './components/Menu';
 export * from './components/NumberField';
 export * from './components/OtpInput';
@@ -67,5 +67,5 @@ export { Text } from './primitives/Text';
 export { TipProvider } from './primitives/Tip';
 export { useOwnWidth } from './primitives/use-own-width';
 export { useReducedMotion } from './primitives/use-reduced-motion';
-/* The market's formats; `MarketProvider` hands them out. */
+/* The market's formats; `useFormat` hands them out. */
 export * from './utils/format';

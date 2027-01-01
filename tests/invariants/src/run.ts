@@ -33,7 +33,7 @@ async function main() {
   runVocabularyCopies(REPO_ROOT); // static — no package copies an owner's vocabulary
   runDockerfileUnprivileged(REPO_ROOT); // static — every server image drops root
   runEnvExampleComplete(REPO_ROOT); // static — .env.example names every schema variable
-  await runLanguageFonts(REPO_ROOT); // static — reads the BUILT i18n and theme packages
+  await runLanguageFonts(REPO_ROOT); // static — reads the word files and the BUILT theme package
   runBiomePluginScopes(REPO_ROOT); // static — every lint plugin covers a place that exists
   runUiColourPairs(REPO_ROOT); // static — every colour ui sets on a background is a declared pair
   const url = env.DATABASE_ADMIN_URL ?? env.DATABASE_URL;

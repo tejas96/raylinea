@@ -4,7 +4,7 @@ import type { FocusHandle } from '../../primitives/FocusAfter';
 
 /**
  * A phone number, entered and shown. The dial code and the digit grouping come from the
- * market pack (`MarketProvider`) — never from a caller and never from a literal, which is
+ * market pack (`useFormat`) — never from a caller and never from a literal, which is
  * how one number ends up formatted two ways on two screens.
  *
  * `value` and `onChange` are always **E.164** (`contracts/common.ts` `phoneE164Schema`), the only

@@ -38,7 +38,6 @@ export function DataTableGrid<Row, Key extends string>({
   onOpen,
   sorting,
   acts,
-  words,
 }: DataTableGridProps<Row, Key>) {
   return (
     <Slide from={`${page} ${sorting?.by?.key} ${sorting?.by?.way}`}>
@@ -81,7 +80,6 @@ export function DataTableGrid<Row, Key extends string>({
                 columns={columns}
                 onOpen={onOpen}
                 acts={acts}
-                words={words}
               />
             ))
           )}

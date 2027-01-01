@@ -1,9 +1,11 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { useRef } from 'react';
 import { useFocusRequest } from '../../primitives/use-focus-request';
 import { Button } from '../../shadcn/button';
 import { cn } from '../../shadcn/cn';
 import { SliderBase } from '../../shadcn/slider';
+import { stepNames } from '../../utils/step-names';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
 import type { SliderProps } from './Slider.types';
@@ -27,7 +29,6 @@ export function Slider({
   step = 1,
   label,
   labelSpokenOnly = false,
-  words,
   mark,
   ticks,
   nudge = 'tick',
@@ -36,6 +37,7 @@ export function Slider({
   disabled = false,
   focusRequest,
 }: SliderProps) {
+  const names = stepNames(useT(), label);
   const input = useRef<HTMLInputElement>(null);
   useFocusRequest(input, focusRequest);
   const slide = useSlide({ value, onInput, onCommit, onEnd });
@@ -81,7 +83,7 @@ export function Slider({
           steppers ? 'grid-cols-[auto_minmax(0,1fr)_auto]' : 'grid-cols-1',
         )}
       >
-        {steppers ? <Stepper {...stepper(-1)} glyph="minus" label={words.decrease(label)} /> : null}
+        {steppers ? <Stepper {...stepper(-1)} glyph="minus" label={names.less} /> : null}
         <SliderBase
           value={slide.shown}
           {...{ min, max, step, disabled }}
@@ -102,22 +104,22 @@ export function Slider({
               {marked === null ? null : (
                 <span
                   data-slot="slider-mark"
-                  className="absolute h-4 w-0.5 -translate-x-1/2 rounded-full bg-muted-foreground"
-                  style={{ left: `${marked}%` }}
+                  className="absolute h-4 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-muted-foreground"
+                  style={{ insetInlineStart: `${marked}%` }}
                 />
               )}
               {onTrack.map(({ tick, percent }) => (
                 <span
                   key={tick.value}
                   data-slot="slider-tick"
-                  className="absolute h-2 w-px -translate-x-1/2 bg-placeholder"
-                  style={{ left: `${percent}%` }}
+                  className="absolute h-2 w-px -translate-x-1/2 rtl:translate-x-1/2 bg-placeholder"
+                  style={{ insetInlineStart: `${percent}%` }}
                 />
               ))}
             </>
           }
         />
-        {steppers ? <Stepper {...stepper(1)} glyph="plus" label={words.increase(label)} /> : null}
+        {steppers ? <Stepper {...stepper(1)} glyph="plus" label={names.more} /> : null}
         {named.length === 0 ? null : <SliderTicks named={named} beside={steppers} />}
       </div>
     </div>

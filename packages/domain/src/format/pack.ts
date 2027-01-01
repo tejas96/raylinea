@@ -8,9 +8,9 @@ import type { PackLabel } from './languages';
  * The split is the point: a module that needs a market fact names this key and reads it here,
  * so "no market fact is ever a module-level constant" holds mechanically.
  *
- * **The shape is FLAT because `packages/ui`'s `MarketProvider` takes it flat:** `id`, `locale`,
- * `currency`, `currencyFractionDigits`, `clock` and `taxIdLabel` are its prop names. Grouping them
- * into sub-objects here would mean the provider and this package each declaring their own pack.
+ * **The shape is FLAT because `packages/ui`'s `useFormat` and every stored pack read it flat:** `id`,
+ * `locale`, `currency`, `currencyFractionDigits`, `clock`, `taxIdLabel`. Grouping them into sub-objects
+ * here would mean a second shape of the same pack.
  *
  * A pack is DATA. Nothing here reads a clock, an environment or a request — the tenant's own
  * values (its timezone above all) are substituted by the caller that resolves the pack.
@@ -43,18 +43,35 @@ export interface PhoneFormats {
 export const MEASUREMENT_SYSTEMS = ['metric', 'imperial'] as const;
 export type MeasurementSystem = (typeof MEASUREMENT_SYSTEMS)[number];
 
+/** How a market writes a date: the order and the marks round `{day}`, `{month}` and `{year}`. */
+export interface DatePatterns {
+  /** `12 Mar 2026` */
+  readonly full: string;
+  /** `12 Mar`: the year goes without saying. Where `full` holds this text, a range says the year once. */
+  readonly dayMonth: string;
+  /** `March 2026` */
+  readonly monthYear: string;
+}
+
+/** The order most of the world writes, and what a pack stored before it named its own is read with. */
+export const DAY_FIRST: DatePatterns = {
+  full: '{day} {month} {year}',
+  dayMonth: '{day} {month}',
+  monthYear: '{month} {year}',
+};
+
 export interface FormatPack {
   /** The market's code (`market/code.ts`), never a label. */
   readonly id: MarketCode;
-  /** The market's name in each language — what a default names it by (*Default for India*). */
+  /** The market's name — what a default names it by (*Default for India*). */
   readonly name: PackLabel;
   /**
-   * The market's GROUPING and date ORDER locale — never the reader's; a date's names are
-   * the reader's (`datetime.ts`). `withLatinDigits` is not decoration: it pins Latin digits
-   * at the Intl call itself, so a pack authored with a Devanagari-defaulting tag
-   * still renders `4,52,471`.
+   * The market's GROUPING locale — never the reader's. `withLatinDigits` is not decoration: it
+   * pins Latin digits at the Intl call itself, so a pack authored with a Devanagari-defaulting
+   * tag still renders `4,52,471`.
    */
   readonly locale: string;
+  readonly datePatterns: DatePatterns;
   /** ISO 4217. One currency per tenant, server-assigned from its market. */
   readonly currency: string;
   /** The symbol the market writes. `null` asks Intl for the locale's — "INR" is the last resort. */
@@ -104,9 +121,10 @@ export function withLatinDigits(tag: string): string {
  */
 export const IN_FORMATS: FormatPack = {
   id: IN_MARKET,
-  name: { en: 'India', hi: 'भारत', mr: 'भारत' },
+  name: { en: 'India' },
   /** `en-IN` groups `4,52,471`; the `latn` pin keeps Latin digits whatever tag a pack is authored with. */
   locale: withLatinDigits('en-IN'),
+  datePatterns: DAY_FIRST,
   currency: 'INR',
   currencySymbol: '₹',
   symbolPosition: 'before',

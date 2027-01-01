@@ -1,5 +1,4 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { NumberFieldWords } from '../NumberField/NumberField.types';
 
 /** One end of a range: its box, and what it reports. */
 export interface RangeEnd {
@@ -32,6 +31,4 @@ export interface RangeFieldProps {
   unit?: string;
   hint?: TranslatedText;
   disabled?: boolean;
-  /** The boxes' own words: `numberFieldWords`. */
-  words: NumberFieldWords;
 }

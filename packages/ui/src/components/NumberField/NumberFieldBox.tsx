@@ -1,13 +1,15 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { type KeyboardEvent, useEffect, useRef } from 'react';
 import { useFocusRequest } from '../../primitives/use-focus-request';
 import { Button } from '../../shadcn/button';
 import { cn } from '../../shadcn/cn';
 import { InputAddon, InputBox, InputControl } from '../../shadcn/input';
+import { stepNames } from '../../utils/step-names';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { NumberDraftState } from './NumberField.state';
-import type { NumberFieldProps, NumberFieldWords } from './NumberField.types';
+import type { NumberFieldProps } from './NumberField.types';
 
 /** Enter commits, Escape cancels, and the arrows nudge only where a nudge is the grammar. */
 function onNumberKey(
@@ -42,7 +44,6 @@ interface NumberFieldBoxProps
   /** A refusal or an error rings the box. */
   danger: boolean;
   describedBy?: string;
-  words: Pick<NumberFieldWords, 'decrease' | 'increase'>;
 }
 
 /** The control itself: the − and the +, the figure, and its unit or its currency. */
@@ -60,7 +61,6 @@ export function NumberFieldBox({
   currency,
   describedBy,
   focusRequest,
-  words,
 }: NumberFieldBoxProps) {
   const control = useRef<HTMLInputElement>(null);
   useFocusRequest(control, focusRequest);
@@ -69,7 +69,7 @@ export function NumberFieldBox({
     if (focusRequest !== undefined && focusRequest !== 0 && !startedTyped)
       control.current?.select();
   }, [focusRequest, startedTyped]);
-  const name = label ?? ariaLabel;
+  const names = stepNames(useT(), label ?? ariaLabel);
   return (
     <InputBox
       focused={draft.focus}
@@ -82,7 +82,7 @@ export function NumberFieldBox({
       {steppers ? (
         <NudgeButton
           glyph="minus"
-          label={words.decrease(name)}
+          label={names.less}
           disabled={disabled}
           onPress={() => draft.nudge(-1)}
         />
@@ -91,7 +91,8 @@ export function NumberFieldBox({
       <InputControl
         ref={control}
         id={id}
-        className={cn(steppers && 'text-center')}
+        dir="ltr"
+        className={cn(steppers && 'text-center rtl:text-center')}
         inputMode={signed ? 'text' : 'decimal'}
         value={draft.draft}
         disabled={disabled}
@@ -108,7 +109,7 @@ export function NumberFieldBox({
       {steppers ? (
         <NudgeButton
           glyph="plus"
-          label={words.increase(name)}
+          label={names.more}
           disabled={disabled}
           onPress={() => draft.nudge(1)}
         />

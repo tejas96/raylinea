@@ -24,23 +24,6 @@ export interface SearchFound {
   readonly groups: readonly SearchHitGroup[];
 }
 
-export interface SearchPaletteWords {
-  /** The search's spoken name. */
-  readonly title: TranslatedText;
-  /** What can be found: "Search customers, projects and pages". */
-  readonly placeholder: TranslatedText;
-  readonly close: TranslatedText;
-  /** What the keys do, at the foot. */
-  readonly move: TranslatedText;
-  readonly open: TranslatedText;
-  readonly count: (count: number) => TranslatedText;
-  readonly waiting: TranslatedText;
-  readonly none: (query: string) => TranslatedText;
-  readonly noneHint: TranslatedText;
-  readonly failed: TranslatedText;
-  readonly retry: TranslatedText;
-}
-
 /**
  * **The one search over everything**, opened from the bar or by Ctrl or Cmd with K. With no words yet
  * its groups are what the person opened last, then what they can do; never a row they may not use.
@@ -56,5 +39,4 @@ export interface SearchPaletteProps {
    */
   readonly found: Read<SearchFound>;
   readonly onPick: (hit: SearchHit) => void;
-  readonly words: SearchPaletteWords;
 }

@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { useEffect } from 'react';
 import { Pagination } from '../Pagination/Pagination';
 import { pageBack } from '../Pagination/Pagination.logic';
@@ -10,9 +11,9 @@ export function DataTable<Row, Key extends string>({
   rows: read,
   pager,
   empty,
-  words,
   ...grid
 }: DataTableProps<Row, Key>) {
+  const t = useT();
   const back = pageBack(pager);
   const onPage = pager?.onPage;
   useEffect(() => {
@@ -24,16 +25,15 @@ export function DataTable<Row, Key extends string>({
       read={back === null || read.kind === 'failed' ? read : { kind: 'loading' }}
       isNone={isNone}
       empty={empty}
-      words={words}
+      failed={t('list.failed')}
       className="rl-data-table flex flex-col overflow-hidden rounded-xl"
     >
       {(rows, waiting) => (
         <>
-          <DataTableGrid {...grid} words={words} rows={rows} waiting={waiting} page={pager?.page} />
+          <DataTableGrid {...grid} rows={rows} waiting={waiting} page={pager?.page} />
           {pager === undefined ? null : (
             <Pagination
               pager={pager}
-              words={words}
               className="shrink-0 border-0 border-t border-solid border-border ps-5 pe-3"
             />
           )}

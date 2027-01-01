@@ -59,7 +59,7 @@
       },
       "ui": {
         "dependencies": {
-          "allow": ["ui", "contracts", "domain", "theme", "config"]
+          "allow": ["ui", "contracts", "domain", "i18n", "theme", "config"]
         }
       },
       "app-site": {
@@ -74,7 +74,7 @@
       },
       "app-worker": {
         "dependencies": {
-          "allow": ["app-worker", "contracts", "domain", "db", "env", "config"]
+          "allow": ["app-worker", "contracts", "domain", "db", "env", "i18n", "config"]
         }
       },
       "app-invariants": {

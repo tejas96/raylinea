@@ -1,25 +1,29 @@
-import { LANGUAGES, type LanguageFacts, UI_LANGUAGES, UI_SOURCE_LOCALE } from '@raylinea/domain';
+import {
+  isUiLanguage,
+  LANGUAGES,
+  type LanguageFacts,
+  UI_LANGUAGES,
+  UI_SOURCE_LOCALE,
+  type UiLanguage,
+} from '@raylinea/domain';
 import { z } from 'zod';
 
+export type { UiLanguage };
 /**
- * UI language identity — the wire and validation half of the set.
- *
- * **The set itself is authored in `packages/domain`** (`format/languages.ts`): a pack
- * declares its display labels per language, domain owns the pack, and domain imports
- * nothing in the workspace — so the tuple has to sit below this package and this one derives from
- * it. Re-exported here so `packages/i18n`, the apps and the
- * enum-parity invariant keep one import site; moving the authorship moved no consumer.
- *
- * This file still exists rather than folding into `common.ts` because its consumers are not all
- * contracts: `packages/i18n` derives its catalog loaders and its Lingui CLI
- * configuration from these exports, and a `lingui.config.js` reaching into a grab-bag of
- * pagination schemas to find a locale list is how a second list gets written instead.
+ * UI language identity. The set is authored in `packages/domain` (`format/languages.ts`) and re-exported
+ * here, so the apps keep one import site.
  *
  * Per-USER, not per-tenant. Distinct from the tenant's MARKET, which decides currency
  * grouping and tax scheme — a Marathi-reading user in an Indian tenant still
  * sees INR in lakh/crore grouping. Never derive one from the other.
  */
-export { LANGUAGES, type LanguageFacts, UI_LANGUAGES, UI_SOURCE_LOCALE };
+export { isUiLanguage, LANGUAGES, type LanguageFacts, UI_LANGUAGES, UI_SOURCE_LOCALE };
 
-export const uiLanguageSchema = z.enum(UI_LANGUAGES);
-export type UiLanguage = z.infer<typeof uiLanguageSchema>;
+/**
+ * A language in a REQUEST. On the wire it is text, so a new language changes no API file and no column;
+ * the server refuses a code that is not in the set. An ANSWER holds plain `z.string()`: an older app can
+ * meet a language it does not know, and asks `isUiLanguage`.
+ */
+export const uiLanguageSchema = z
+  .string()
+  .refine(isUiLanguage, { message: 'not a language of the product' });

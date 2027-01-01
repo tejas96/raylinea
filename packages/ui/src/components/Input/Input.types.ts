@@ -77,7 +77,10 @@ export type InputType =
   | 'coordinate'
   | 'handle';
 
-/** The kinds a device must take exactly as typed: no capital first letter, no autocorrect. */
+/**
+ * The kinds a device must take exactly as typed: no capital first letter, no autocorrect, and written
+ * from left to right in every language.
+ */
 export const EXACT_INPUT: ReadonlySet<InputType> = new Set([
   'email',
   'password',

@@ -22,7 +22,6 @@ interface WebNumberFieldProps extends NumberFieldProps {
  */
 export function NumberField(props: WebNumberFieldProps) {
   const {
-    words,
     focusRequest,
     label,
     labelSpokenOnly = false,
@@ -66,7 +65,6 @@ export function NumberField(props: WebNumberFieldProps) {
         unit={unit}
         currency={currency}
         focusRequest={focusRequest}
-        words={words}
         describedBy={note === null ? undefined : `${id}-note`}
       />
       {note === null ? null : <NumberFieldNote id={`${id}-note`} note={note} />}

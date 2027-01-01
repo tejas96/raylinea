@@ -6,7 +6,7 @@ import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { cn } from '../../shadcn/cn';
 import { FieldLabel, FieldMessage } from '../../shadcn/field';
 import { InputAddon, InputBox, InputControl } from '../../shadcn/input';
-import { useFormat } from '../MarketProvider';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { PhoneFieldProps } from './PhoneField.types';
 
 interface WebPhoneFieldProps extends PhoneFieldProps {
@@ -60,6 +60,8 @@ export function PhoneField({
     <div className={cn('min-w-0', className)} style={style}>
       <FieldLabel htmlFor={fieldId}>{label}</FieldLabel>
       <InputBox
+        // A number with its code is written from left to right in every language.
+        dir="ltr"
         focused={focused}
         tone={error === undefined ? 'none' : 'error'}
         disabled={disabled}

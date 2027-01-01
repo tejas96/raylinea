@@ -2,32 +2,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 
 export type NumberFieldCommits = 'on-leave' | 'as-typed';
 
-/** What a refusal names: the figure typed, whether it is money, and the bounds it broke. */
-export interface NumberRefusalFacts {
-  readonly figure: string;
-  readonly money: boolean;
-  readonly min?: string;
-  readonly max?: string;
-}
-
-/**
- * Every word the field says on its own, in the reader's language (`packages/i18n`'s
- * `numberFieldWords`). Required: the field holds no word of its own. A bound arrives as the field
- * prints it — the figure and its unit, "0.3 m".
- */
-export interface NumberFieldWords {
-  /** The − button's name — *Decrease {name}*, or *Decrease value* when the field has no name. */
-  decrease: (name: string | undefined) => TranslatedText;
-  /** The + button's name — *Increase {name}*, or *Increase value*. */
-  increase: (name: string | undefined) => TranslatedText;
-  /** A clamp up to the floor — *Rounded up to the 0.3 m minimum.* */
-  roundedUp: (bound: string) => TranslatedText;
-  /** A clamp down to the ceiling — *Capped at the 50 m maximum.* */
-  capped: (bound: string) => TranslatedText;
-  /** The constraint a refusal states — *12 can't be recorded — the amount has to be 1 or more.* */
-  refused: (facts: NumberRefusalFacts) => TranslatedText;
-}
-
 /**
  * Number entry. Commits once on blur or Enter; empty or invalid never commits (the last good value
  * is restored). Escape cancels the edit.
@@ -40,8 +14,6 @@ export interface NumberFieldWords {
  * **Money mode is `currency` plus `outOfRange="refuse"`**, and it also drops the steppers.
  */
 export interface NumberFieldProps {
-  /** Every word the field says on its own — see `NumberFieldWords`. */
-  words: NumberFieldWords;
   /**
    * Each new number moves focus into the field — the caller's way to land a person on the first
    * field a refused form names. The figure it holds is picked with it, so what is typed takes its

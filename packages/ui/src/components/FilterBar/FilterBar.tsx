@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { useRef } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter';
 import { Button } from '../../shadcn/button';
@@ -8,7 +9,8 @@ import type { FilterBarProps } from './FilterBar.types';
 import { FilterButton } from './FilterButton';
 
 /** The letters first, then the questions; what does not fit goes on a second line. */
-export function FilterBar({ label, search, filters, onClear, words }: FilterBarProps) {
+export function FilterBar({ label, search, filters, onClear }: FilterBarProps) {
+  const t = useT();
   const field = useRef<FocusHandle>(null);
   const bar = useRef<HTMLFieldSetElement>(null);
   const clear = () => {
@@ -29,16 +31,15 @@ export function FilterBar({ label, search, filters, onClear, words }: FilterBarP
           onChange={search.onChange}
           onClear={() => search.onChange('')}
           placeholder={search.placeholder}
-          clearLabel={search.clearLabel}
           className="w-full md:w-72"
         />
       )}
       {filters.map((filter) => (
-        <FilterButton key={filter.key} filter={filter} words={words} />
+        <FilterButton key={filter.key} filter={filter} />
       ))}
       <Pop show={isAsked(filters, search)} className="inline-flex">
         <Button variant="ghost" className="px-3" onClick={clear}>
-          {words.clear}
+          {t('filter.clear')}
         </Button>
       </Pop>
     </fieldset>

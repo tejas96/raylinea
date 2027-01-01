@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { cn } from '../../shadcn/cn';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
 import { ChartPlot } from './ChartPlot';
@@ -10,11 +11,11 @@ const WAITING = [40, 62, 34, 78, 55, 70, 46, 88, 60, 74, 52, 66];
 export function ColumnChart<Key extends string>({
   columns: read,
   empty,
-  words,
   ...chart
 }: ColumnChartProps<Key>) {
+  const t = useT();
   return (
-    <ReadFrame read={read} isNone={isNone} empty={empty} words={words}>
+    <ReadFrame read={read} isNone={isNone} empty={empty} failed={t('chart.failed')}>
       {(columns, waiting) =>
         columns === null ? (
           <WaitingChart label={chart.label} series={chart.series} />

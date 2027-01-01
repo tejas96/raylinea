@@ -10,7 +10,7 @@
     "**/dist/**",
     "**/.next/**",
     "**/*.d.ts",
-    "packages/i18n/src/locales/**"
+    "packages/i18n/src/made/**"
   ],
   "format": ["typescript", "tsx"]
 }

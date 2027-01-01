@@ -12,7 +12,6 @@
       "!**/.next",
       "!**/node_modules",
       "!packages/contracts/openapi",
-      "!packages/i18n/src/locales/**/messages.ts",
       "!apps/site/app/_sections/hero/**/measured"
     ]
   },
@@ -46,9 +45,7 @@
           "options": {
             "paths": {
               "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-              "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-              "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-              "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations."
+              "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only."
             }
           }
         },
@@ -270,17 +267,6 @@
     {
       "path": "./packages/config/biome/copy-prop-type.grit",
       "includes": ["**/packages/ui/src/components/**/*.ts", "**/packages/ui/src/primitives/**/*.ts"]
-    },
-    {
-      "path": "./packages/config/biome/inline-message.grit",
-      "includes": [
-        "**/apps/**/*.{ts,tsx}",
-        "**/packages/ui/src/**/*.{ts,tsx}",
-        "**/packages/data/src/**/*.{ts,tsx}",
-        "!**/apps/site/**",
-        "!**/node_modules/**",
-        "!**/.next/**"
-      ]
     },
     {
       "path": "./packages/config/biome/query-state.grit",
@@ -526,6 +512,7 @@
       "includes": [
         "packages/theme/build.ts",
         "packages/db/src/migrate.ts",
+        "packages/i18n/tool/**",
         "tests/invariants/**",
         "**/*.config.{js,ts,mjs,cjs}",
         "**/scripts/**"
@@ -621,8 +608,6 @@
                   "fs": "A service reads no file of its own. Its identity — the signed token and the mTLS certificates — is read by @raylinea/env/server, the one reader both services use. Use 'node:fs' inside @raylinea/env, never a bare specifier.",
                   "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@raylinea/db": {
                     "importNames": ["createDb"],
                     "message": "A repository is given a DOOR, not a pool: the tenant handle is the only way to a tenant row. Building a second pool with createDb walks around the tenant handle and around the one holder with a shutdown hook, so a command that opens one never exits. Ask for TENANT_DB, REFERENCE_DB or ADMIN_DB. The two places that legitimately open a pool carry a biome-ignore at the call site naming why — it folds in HERE rather than into an override of its own, because an override REPLACES this rule's config for the files it matches and would switch the two bans above off."
@@ -649,8 +634,6 @@
                   },
                   "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList and the rest): a list is never a hand-wired useInfiniteQuery."
                 }
               }
@@ -686,9 +669,7 @@
               "options": {
                 "paths": {
                   "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
-                  "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations."
+                  "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only."
                 },
                 "patterns": [
                   {

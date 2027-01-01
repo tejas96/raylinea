@@ -22,6 +22,7 @@ import {
   FIELD_TYPE,
   FIELD_VALUE_TOUCH,
   FONT_STACKS,
+  TIGHT_SCRIPTS,
   TYPE_ROLES,
   WEIGHTS,
 } from './tokens/typography';
@@ -112,6 +113,12 @@ const reducedMotion = Object.fromEntries(
   Object.entries(REDUCED_DURATION).map(([k, v]) => [`dur-${k}`, `${v}ms`]),
 );
 
+/** No letter spacing in a script whose letters join. */
+const untracked = block(
+  `:root[data-script]${TIGHT_SCRIPTS.map((script) => `:not([data-script="${script}"])`).join('')}`,
+  Object.fromEntries(Object.keys(TYPE_ROLES).map((role) => [`tr-${role}`, 0])),
+);
+
 /** Under a finger: 44 px controls and presses, and field words a phone browser does not zoom into. */
 const touch: Declarations = {
   ...Object.fromEntries(Object.entries(LAYOUT_TOUCH).map(([k, v]) => [k, px(v)])),
@@ -125,6 +132,7 @@ export function renderTokensCss(keyframes: string): string {
   return [
     fontFaces(),
     block(':root', rootDeclarations()).replace('{\n', '{\n  color-scheme:light;\n'),
+    untracked,
     `@media (prefers-color-scheme:dark){\n${dark(':root:not([data-theme="light"])')}}\n`,
     dark(':root[data-theme="dark"]'),
     `@media print{\n${block(':root,:root[data-theme="dark"],:root:not([data-theme="light"])', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n')}}\n`,

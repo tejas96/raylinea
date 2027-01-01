@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence } from 'motion/react';
 import { type RefObject, useId, useRef, useState } from 'react';
 import { type FocusAfter, type FocusHandle, useFocusAfter } from '../../primitives/FocusAfter';
@@ -7,7 +8,7 @@ import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import { Unfold } from '../../shadcn/unfold';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button/Button';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import { type Refusal, sortFiles } from './Dropzone.logic';
 import type { DropzoneProps } from './Dropzone.types';
 import { FileRow } from './FileRow';
@@ -21,7 +22,6 @@ interface Refused {
 
 export function Dropzone({
   label,
-  words,
   limits,
   files,
   onAdd,
@@ -29,6 +29,7 @@ export function Dropzone({
   disabled = false,
   error,
 }: DropzoneProps) {
+  const t = useT();
   const format = useFormat();
   const id = useId();
   const part = useRef<HTMLDivElement>(null);
@@ -45,10 +46,10 @@ export function Dropzone({
   };
   const { over, zone } = useFileDrag(add, disabled);
   const most = format.fileSize(limits.bytes);
-  const reason: Record<Refusal, () => ReturnType<typeof words.tooBig>> = {
-    kind: () => words.wrongKind(limits.kinds),
-    size: () => words.tooBig(most),
-    count: () => words.tooMany(limits.files),
+  const reason: Record<Refusal, () => TranslatedText> = {
+    kind: () => t('files.wrongKind', { kinds: limits.kinds }),
+    size: () => t('files.tooBig', { size: most }),
+    count: () => t('files.tooMany', { files: limits.files }),
   };
   const open = files.length < limits.files;
   return (
@@ -87,15 +88,15 @@ export function Dropzone({
                     disabled ? 'text-muted-foreground' : 'text-foreground',
                   )}
                 >
-                  {over ? words.letGo : words.drop(limits.files)}
+                  {over ? t('files.letGo') : t('files.drop', { most: limits.files })}
                 </span>
                 <span className="text-xs text-pretty text-muted-foreground">
-                  {words.takes(limits.kinds, most)}
+                  {t('files.takes', { kinds: limits.kinds, size: most })}
                 </span>
               </span>
               <ChooseButton
                 button={choose}
-                label={words.choose(limits.files)}
+                label={t('files.choose', { most: limits.files })}
                 disabled={disabled}
                 onPress={() => input.current?.click()}
                 focusAfter={part}
@@ -122,7 +123,6 @@ export function Dropzone({
             <FileRow
               key={key}
               file={file}
-              words={words}
               locked={disabled}
               onRemove={() => onRemove(key)}
               focusAfter={open ? choose : part}
@@ -136,7 +136,6 @@ export function Dropzone({
                 size: file.size,
                 progress: { state: 'failed', error: reason[why]() },
               }}
-              words={words}
               locked={false}
               onRemove={() => setRefused((rows) => rows.filter((row) => row.key !== key))}
               focusAfter={open ? choose : part}

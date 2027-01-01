@@ -2,7 +2,6 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 /** One photo of a site. Its two addresses may change at each read: a signed one runs out. */
 export interface Photo {
@@ -23,24 +22,6 @@ export interface Photo {
   readonly problem?: TranslatedText;
 }
 
-/** The words of a photo and of the window it opens in: `photoWords`. */
-export interface PhotoWords {
-  readonly open: (name: string) => TranslatedText;
-  /** The photos that had no room in a row: *3 more photos*. */
-  readonly more: (count: number) => TranslatedText;
-  readonly broken: TranslatedText;
-  readonly close: TranslatedText;
-  readonly previous: TranslatedText;
-  readonly next: TranslatedText;
-  readonly zoomIn: TranslatedText;
-  readonly zoomOut: TranslatedText;
-  /** *3 of 7*, beside what the photo shows. */
-  readonly place: (at: number, count: number) => TranslatedText;
-  /** The row of small copies under the photo. */
-  readonly all: TranslatedText;
-  readonly acts: (name: string) => TranslatedText;
-}
-
 /** What can be done with one photo: download it, take it away. */
 export type PhotoActs = (photo: Photo) => MenuItem[];
 
@@ -54,7 +35,6 @@ export interface PhotoGalleryProps {
   readonly acts?: PhotoActs;
   /** In place of the photos when there are none: an `EmptyState`. */
   readonly empty: ReactNode;
-  readonly words: PhotoWords & ReadFrameWords;
 }
 
 /** **A few photos inside something else**: an entry of a `Timeline`, a check of a visit. */
@@ -62,5 +42,4 @@ export interface PhotoRowProps {
   readonly label: TranslatedText;
   readonly photos: readonly Photo[];
   readonly acts?: PhotoActs;
-  readonly words: PhotoWords;
 }

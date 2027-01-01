@@ -1,7 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ShellGlyphName } from '../AppShell/ShellGlyph.icons';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 export interface FigureChange {
   readonly way: 'up' | 'down';
@@ -27,5 +26,4 @@ export interface FigureTileProps {
   /** What stands there while there is nothing to count yet. */
   readonly none: TranslatedText;
   readonly open?: { readonly href: string; readonly onOpen: () => void };
-  readonly words: Pick<ReadFrameWords, 'failed' | 'retry'>;
 }

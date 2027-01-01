@@ -1,16 +1,16 @@
+import { useT } from '@raylinea/i18n/react';
 import { useRef } from 'react';
 import { type FocusAfter, useFocusWhenLeaving } from '../../primitives/FocusAfter';
 import { isPlainPress } from '../../primitives/plain-press';
 import { cn } from '../../shadcn/cn';
 import { Unfold } from '../../shadcn/unfold';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import { Menu } from '../Menu/Menu';
-import type { TimelineEntry, TimelineWords } from './Timeline.types';
+import type { TimelineEntry } from './Timeline.types';
 
 interface TimelineRowProps {
   entry: TimelineEntry;
-  words: TimelineWords;
   /** The hour has a column of its own, before the mark. */
   apart: boolean;
   /** The day's last: the wire ends at it. */
@@ -20,7 +20,8 @@ interface TimelineRowProps {
 }
 
 /** One entry: when, its mark on the day's wire, and what happened. */
-export function TimelineRow({ entry, words, apart, last, focusAfter }: TimelineRowProps) {
+export function TimelineRow({ entry, apart, last, focusAfter }: TimelineRowProps) {
+  const t = useT();
   const row = useRef<HTMLDivElement>(null);
   useFocusWhenLeaving(row, focusAfter);
   const format = useFormat();
@@ -55,7 +56,7 @@ export function TimelineRow({ entry, words, apart, last, focusAfter }: TimelineR
             </div>
             {acts === undefined || acts.length === 0 ? null : (
               <span className="-my-1 shrink-0">
-                <Menu items={acts} label={words.acts(title)} />
+                <Menu items={acts} label={t('timeline.acts', { title })} />
               </span>
             )}
           </div>

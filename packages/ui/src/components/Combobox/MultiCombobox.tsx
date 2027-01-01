@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { cn } from '../../shadcn/cn';
 import {
   Combobox as BaseCombobox,
@@ -21,7 +22,8 @@ export function MultiCombobox({
   disabled = false,
   ...shared
 }: MultiComboboxProps) {
-  const { words, add } = shared;
+  const t = useT();
+  const { add } = shared;
   const { id, root, box, field, list, note } = useComboboxField({ ...shared, disabled });
   return (
     <div className="min-w-0">
@@ -41,7 +43,7 @@ export function MultiCombobox({
             {value.map((option) => (
               <ComboboxChip
                 key={option.value}
-                removeLabel={disabled ? undefined : words.remove(option.label)}
+                removeLabel={disabled ? undefined : t('common.remove', { name: option.label })}
               >
                 {option.label}
               </ComboboxChip>
@@ -61,7 +63,7 @@ export function MultiCombobox({
             </span>
           </ComboboxChips>
           <span className="inline-flex h-control shrink-0 items-center">
-            <ComboboxOpener aria-label={words.open} />
+            <ComboboxOpener aria-label={t('combobox.open')} />
           </span>
         </ComboboxBox>
         <ComboboxRows {...list} />

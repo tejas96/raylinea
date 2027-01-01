@@ -18,8 +18,8 @@ export interface SelectProps {
   /** Strings or {value,label,disabled} objects. */
   options: (SelectOption | string)[];
   label?: TranslatedText;
-  /** The trigger's words while nothing is picked. Required — an empty trigger says nothing. */
-  placeholder: TranslatedText;
+  /** The trigger's words while nothing is picked, where *Select an option* says too little. */
+  placeholder?: TranslatedText;
   density?: SelectDensity;
   disabled?: boolean;
   helper?: TranslatedText;

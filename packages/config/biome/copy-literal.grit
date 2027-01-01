@@ -1,4 +1,4 @@
-// Words in packages/ui are the caller's, which only packages/i18n mints, so a part's markup types
+// A word comes from packages/i18n, through `useT()` or from the caller, so a part's markup types
 // none: no literal or template literal in aria-label, title or
 // placeholder, and no quoted word in braces between tags ({'Save'}, {`Step ${n}`}) — bare text
 // between tags is Biome's noJsxLiterals. A symbol with no letter (→, ·) is not a word.
@@ -10,7 +10,7 @@ or {
       includes "placeholder"
     },
     $attr <: r"(?s)^(?:aria-label|title|placeholder)\s*=\s*(?:[\x22\x27]|\{\s*[\x22\x27\x60]).*",
-    register_diagnostic(span=$attr, message="Words typed into a component reach a Hindi or Marathi reader in English — take them as a TranslatedText prop from @raylinea/i18n.")
+    register_diagnostic(span=$attr, message="Words typed into a part stay English in every language — add them to packages/i18n/words/en.json and read them with useT().")
   },
   JsxExpressionChild() as $child where {
     $child <: or {
@@ -20,6 +20,6 @@ or {
       contains JsTemplateChunkElement() as $chunk where { $chunk <: r"(?s).*[A-Za-z].*" }
     },
     $child <: r"(?s)^\{\s*[\x22\x27\x60].*",
-    register_diagnostic(span=$child, message="Words typed into a component reach a Hindi or Marathi reader in English — take them as a TranslatedText prop from @raylinea/i18n.")
+    register_diagnostic(span=$child, message="Words typed into a part stay English in every language — add them to packages/i18n/words/en.json and read them with useT().")
   }
 }

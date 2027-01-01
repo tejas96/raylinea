@@ -72,7 +72,7 @@ export function SidebarLink({ tip, children }: SidebarLineProps) {
         // A link, though the part's own type is a button.
         render={children}
       />
-      <TooltipContent side="right" sideOffset={16} aria-hidden="true">
+      <TooltipContent side="inline-end" sideOffset={16} aria-hidden="true">
         {tip}
       </TooltipContent>
     </Tooltip>

@@ -24,11 +24,15 @@ export { westernDigits } from './digits';
 export { FIGURE_SLOT } from './figure-slot';
 export { formatFileSize } from './file-size';
 export {
-  inLanguage,
+  directionOf,
+  isUiLanguage,
   LANGUAGES,
   type LanguageFacts,
+  LIVE_LANGUAGES,
+  matchLanguage,
   type PackLabel,
-  type PerLanguage,
+  type Script,
+  scriptOf,
   UI_LANGUAGES,
   UI_SOURCE_LOCALE,
   type UiLanguage,
@@ -55,6 +59,7 @@ export {
 } from './number';
 export type {
   CompactStep,
+  DatePatterns,
   FormatPack,
   MeasurementSystem,
   PhoneFormats,

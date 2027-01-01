@@ -1,4 +1,5 @@
 import { spring, useShouldReduceMotion } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import { useRef } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
@@ -9,7 +10,8 @@ import { RetryButton } from '../Button/RetryButton';
 import { RollingNumber } from '../RollingNumber/RollingNumber';
 import type { Figure, FigureChange, FigureTileProps } from './FigureTile.types';
 
-export function FigureTile({ label, glyph, figure: read, none, open, words }: FigureTileProps) {
+export function FigureTile({ label, glyph, figure: read, none, open }: FigureTileProps) {
+  const t = useT();
   const tile = useRef<HTMLElement>(null);
   const figure = useLastReady(read);
   return (
@@ -41,8 +43,8 @@ export function FigureTile({ label, glyph, figure: read, none, open, words }: Fi
       </span>
       {read.kind === 'failed' ? (
         <span className="relative z-1 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
-          {words.failed}
-          <RetryButton label={words.retry} onRetry={read.retry} focusAfter={tile} size="sm" />
+          {t('chart.failed')}
+          <RetryButton onRetry={read.retry} focusAfter={tile} size="sm" />
         </span>
       ) : read.kind === 'empty' ? (
         <span className="text-sm text-muted-foreground">{none}</span>

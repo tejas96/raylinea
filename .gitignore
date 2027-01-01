@@ -10,6 +10,9 @@ out/
 .turbo/
 *.tsbuildinfo
 
+# What `pnpm words` makes from packages/i18n/words.
+packages/i18n/src/made/
+
 # Env — secrets never committed; .env.example documents every var
 .env
 .env.local

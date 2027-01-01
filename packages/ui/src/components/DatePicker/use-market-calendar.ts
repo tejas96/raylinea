@@ -1,4 +1,5 @@
-import { useFormat } from '../MarketProvider/market-context';
+import { useT } from '@raylinea/i18n/react';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { CalendarProps } from './DatePicker.types';
 import { dayOf, isoOf } from './iso-day';
 
@@ -6,11 +7,8 @@ import { dayOf, isoOf } from './iso-day';
 const WEEK = [0, 1, 2, 3, 4, 5, 6] as const;
 
 /** What every calendar takes from the market and its field: names, the week's first day, its two ends. */
-export function useMarketCalendar({
-  words,
-  min,
-  max,
-}: Pick<CalendarProps, 'words' | 'min' | 'max'>) {
+export function useMarketCalendar({ min, max }: Pick<CalendarProps, 'min' | 'max'>) {
+  const t = useT();
   const format = useFormat();
   const [first, last] = [dayOf(min), dayOf(max)];
   // The market counts from Monday as 1 to Sunday as 7.
@@ -31,8 +29,8 @@ export function useMarketCalendar({
       formatWeekdayName: named(format.weekdayNames('narrow')),
     },
     labels: {
-      labelPrevious: () => words.previousMonth,
-      labelNext: () => words.nextMonth,
+      labelPrevious: () => t('date.previousMonth'),
+      labelNext: () => t('date.nextMonth'),
       labelGrid: heading,
       labelWeekday: named(format.weekdayNames('long')),
       labelDayButton: (day: Date) => format.date(isoOf(day)),

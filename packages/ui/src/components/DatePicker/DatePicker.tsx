@@ -1,7 +1,8 @@
+import { useT } from '@raylinea/i18n/react';
 import { useId, useRef, useState } from 'react';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import { Popover, PopoverContent } from '../../shadcn/popover';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import { Calendar } from './Calendar';
 import type { DatePickerProps } from './DatePicker.types';
 import { DateTrigger, dayInHand } from './DateTrigger';
@@ -11,7 +12,6 @@ import { DateTrigger, dayInHand } from './DateTrigger';
  * 2026" in one, that market's own order and language in another. A date chosen closes it.
  */
 export function DatePicker({
-  words,
   value,
   onChange,
   min,
@@ -21,6 +21,7 @@ export function DatePicker({
   helper,
   error,
 }: DatePickerProps) {
+  const t = useT();
   const mkt = useFormat();
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -37,7 +38,7 @@ export function DatePicker({
         <DateTrigger
           id={id}
           shown={chosen === undefined ? null : mkt.date(chosen)}
-          placeholder={words.selectDate}
+          placeholder={t('date.select')}
           labelled={label !== undefined}
           noted={(error ?? helper) !== undefined}
           wrong={error !== undefined}
@@ -45,12 +46,12 @@ export function DatePicker({
         />
         <PopoverContent
           align="start"
-          aria-label={label ?? words.chooseDate}
+          aria-label={label ?? t('date.choose')}
           initialFocus={() => dayInHand(calendar.current)}
         >
           <div ref={calendar} className="p-3">
             <Calendar
-              {...{ words, value, min, max }}
+              {...{ value, min, max }}
               onChange={(next) => {
                 onChange(next);
                 setOpen(false);

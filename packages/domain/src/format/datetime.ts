@@ -1,22 +1,20 @@
 import type { UiLanguage } from './languages';
-import type { FormatPack } from './pack';
+import { type FormatPack, withLatinDigits } from './pack';
 import { localMinutes } from './zone';
 
 /**
  * The ONE date and time implementation. No surface composes a date string,
  * and no surface renders a user-facing time in any zone but the tenant's.
  *
- * **Two facts a reader usually gets wrong here.**
+ * `03/04` is two different days in two markets and looks correct in both, so the ORDER is the market's
+ * pattern (`pack.datePatterns`). The reader's language gives the month's and the weekday's NAME and
+ * nothing else: `12 Mar 2026` reads `12 मार्च 2026` in Marathi.
  *
- * `03/04` is two different days in two markets and looks correct in both, so the FIELD ORDER is
- * pack data. The month and weekday NAMES are the reader's words: `12 Mar 2026` reads
- * `12 मार्च 2026` in Marathi. Only the names move — the order, the punctuation and the digits stay
- * the pack's, which is why a date is never formatted in the reader's locale whole: Marathi's own
- * pattern would print `12 मार्च, २०२६`.
+ * A name is asked for ALONE, in the Gregorian calendar. Asked for beside a day, the iPhone's engine
+ * gives half a word in some languages (`thg` for March in Vietnamese), and Japanese gives `3`.
  *
  * `timeZone` is passed to every Intl call on purpose. Omit it and the value renders in the
- * DEVICE's zone, which is the bug the rule names: an 09:00 slot read as 03:30 by a person whose
- * device is abroad.
+ * DEVICE's zone: an 09:00 slot read as 03:30 by a person whose device is abroad.
  */
 
 /** Reference dates for NAMES ONLY, read in UTC so no zone can shift them by a day. */
@@ -24,8 +22,10 @@ const NAME_YEAR = 2021;
 /** `2021-08-01` is a Sunday, which makes the weekday walk arithmetic instead of a lookup table. */
 const SUNDAY = Date.UTC(2021, 7, 1);
 const DAY_MS = 86_400_000;
-const FULL_DATE = { day: 'numeric', month: 'short', year: 'numeric' } as const;
 const HHMM = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+const HAS_LETTER = /\p{L}/u;
+/** Between two days of a range that share nothing but the line: a thin space each side. */
+const TO = '\u2009–\u2009';
 
 /**
  * Epoch milliseconds, or `null` for anything unparseable.
@@ -47,30 +47,54 @@ function zoneOf(pack: FormatPack, value: string | Date | number): string {
   return typeof value === 'string' && BARE_DAY.test(value) ? 'UTC' : pack.timeZone;
 }
 
-/** The reader's words in the market's region — `hi-IN` — so English keeps the market's `Sept`. */
-function namesLocale(pack: FormatPack, language: UiLanguage): string {
-  return `${language}-${pack.id}`;
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+/** One formatter of a locale and its options, made once: making one costs far more than using it. */
+function dateFormatOf(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = JSON.stringify([locale, options]);
+  const made = formatters.get(key) ?? new Intl.DateTimeFormat(locale, options);
+  formatters.set(key, made);
+  return made;
 }
 
-/** A date in the pack's order, punctuation and digits, its month in the reader's words. */
-function withReaderMonth(
-  pack: FormatPack,
+type NameStyle = 'long' | 'short' | 'narrow';
+
+/** One name in the reader's language: a month's or a weekday's, and nothing round it. */
+function nameOf(
   language: UiLanguage,
-  value: string | Date | number,
-  options: Intl.DateTimeFormatOptions,
-): string | null {
-  const epoch = toEpoch(value);
-  if (epoch === null) return null;
-  const zoned = { ...options, timeZone: zoneOf(pack, value) };
-  const names = new Intl.DateTimeFormat(namesLocale(pack, language), zoned).formatToParts(epoch);
-  return new Intl.DateTimeFormat(pack.locale, zoned)
-    .formatToParts(epoch)
-    .map((part) =>
-      part.type === 'month'
-        ? (names.find((name) => name.type === 'month')?.value ?? part.value)
-        : part.value,
-    )
-    .join('');
+  asked: { month: NameStyle } | { weekday: NameStyle },
+  epoch: number,
+): string {
+  const locale = `${language}-u-ca-gregory-nu-latn`;
+  return dateFormatOf(locale, { ...asked, timeZone: 'UTC' }).format(epoch);
+}
+
+/** A month's name, `month` from 1. Where the short name is only a number (Lithuanian `03`), the long one. */
+function monthName(language: UiLanguage, month: number, style: NameStyle): string {
+  const epoch = Date.UTC(NAME_YEAR, month - 1, 15);
+  const name = nameOf(language, { month: style }, epoch);
+  return HAS_LETTER.test(name) ? name : nameOf(language, { month: 'long' }, epoch);
+}
+
+interface Day {
+  readonly year: number;
+  readonly month: number;
+  /** As it is printed: one day, or the two ends of a range. */
+  readonly day: string;
+}
+
+function dayOf(pack: FormatPack, value: string | Date | number): Day | null {
+  const [year, month, day] = dayAt(pack, value).split('-').map(Number);
+  if (year === undefined || month === undefined || day === undefined) return null;
+  return { year, month, day: String(day) };
+}
+
+/** A market's pattern with its parts put in. */
+function written(pattern: string, day: Day, language: UiLanguage, style: NameStyle): string {
+  return pattern
+    .replace('{day}', day.day)
+    .replace('{year}', String(day.year))
+    .replace('{month}', () => monthName(language, day.month, style));
 }
 
 /** `2026-03-12` → `12 Mar 2026` under the IN pack, on the tenant's zone. */
@@ -79,34 +103,30 @@ export function formatDate(
   value: string | Date | number,
   language: UiLanguage,
 ): string {
-  const said = withReaderMonth(pack, language, value, FULL_DATE);
-  return said ?? (typeof value === 'string' ? value : '');
+  const day = dayOf(pack, value);
+  if (day === null) return typeof value === 'string' ? value : '';
+  return written(pack.datePatterns.full, day, language, 'short');
 }
 
-/**
- * `2026-03-01`, `2026-03-31` → `1–31 Mar 2026`: what both ends share is said once, the way the pack's
- * locale shortens it, each month in the reader's words.
- */
+/** `2026-03-01`, `2026-03-31` → `1–31 Mar 2026`: what both ends share is said once. */
 export function formatDateRange(
   pack: FormatPack,
   from: string,
   to: string,
   language: UiLanguage,
 ): string {
-  const [start, end] = [toEpoch(from), toEpoch(to)];
+  const [start, end] = [dayOf(pack, from), dayOf(pack, to)];
   if (start === null || end === null) return '';
-  const zoned = { ...FULL_DATE, timeZone: zoneOf(pack, from) };
-  const names = new Intl.DateTimeFormat(namesLocale(pack, language), zoned)
-    .formatRangeToParts(start, end)
-    .filter((part) => part.type === 'month');
-  return new Intl.DateTimeFormat(pack.locale, zoned)
-    .formatRangeToParts(start, end)
-    .map((part) =>
-      part.type === 'month'
-        ? ((names.find((name) => name.source === part.source) ?? names[0])?.value ?? part.value)
-        : part.value,
-    )
-    .join('');
+  const { full, dayMonth } = pack.datePatterns;
+  const say = (pattern: string, day: Day) => written(pattern, day, language, 'short');
+  const sameMonth = start.year === end.year && start.month === end.month;
+  if (sameMonth && start.day === end.day) return say(full, start);
+  if (sameMonth) return say(full, { ...end, day: `${start.day}–${end.day}` });
+  if (start.year !== end.year || !full.includes(dayMonth)) {
+    return `${say(full, start)}${TO}${say(full, end)}`;
+  }
+  const both = `${say(dayMonth, start)}${TO}${say(dayMonth, end)}`;
+  return say(full.split(dayMonth).join('{day}'), { ...end, day: both });
 }
 
 /** `2026-08-30` → `30 Aug`: a date close enough that its year goes without saying. */
@@ -115,24 +135,19 @@ export function formatDayMonth(
   value: string | number,
   language: UiLanguage,
 ): string {
-  return withReaderMonth(pack, language, value, { day: 'numeric', month: 'short' }) ?? '';
+  const day = dayOf(pack, value);
+  return day === null ? '' : written(pack.datePatterns.dayMonth, day, language, 'short');
 }
 
-/**
- * `2026-08-17` → `Monday`, the day's name in the reader's words, on the tenant's zone. A name alone
- * has no order to keep, so it is formatted whole.
- */
+/** `2026-08-17` → `Monday`, the day's name in the reader's words, on the tenant's zone. */
 export function formatWeekday(
   pack: FormatPack,
   value: string | number,
   language: UiLanguage,
 ): string {
-  const epoch = toEpoch(value);
-  if (epoch === null) return '';
-  return new Intl.DateTimeFormat(namesLocale(pack, language), {
-    weekday: 'long',
-    timeZone: zoneOf(pack, value),
-  }).format(epoch);
+  const day = dayOf(pack, value);
+  if (day === null) return '';
+  return nameOf(language, { weekday: 'long' }, Date.UTC(day.year, day.month - 1, Number(day.day)));
 }
 
 /**
@@ -148,11 +163,11 @@ export function formatClockAt(pack: FormatPack, value: string | number): string 
 }
 
 /** The company's day an instant falls on, as `YYYY-MM-DD`; a bare day is its own. */
-export function dayAt(pack: FormatPack, value: string | number): string {
+export function dayAt(pack: FormatPack, value: string | Date | number): string {
   const epoch = toEpoch(value);
   if (epoch === null) return '';
   // Sweden writes a day as ISO does.
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: zoneOf(pack, value) }).format(epoch);
+  return dateFormatOf(withLatinDigits('sv-SE'), { timeZone: zoneOf(pack, value) }).format(epoch);
 }
 
 /** A calendar's own heading — `March 2026`. */
@@ -161,7 +176,8 @@ export function formatMonthYear(
   value: string | Date | number,
   language: UiLanguage,
 ): string {
-  return withReaderMonth(pack, language, value, { month: 'long', year: 'numeric' }) ?? '';
+  const day = dayOf(pack, value);
+  return day === null ? '' : written(pack.datePatterns.monthYear, day, language, 'long');
 }
 
 /**
@@ -181,31 +197,19 @@ export function formatTime(pack: FormatPack, hhmm: string): string {
 }
 
 /** 12 month names in calendar order — `long` for a heading, `short` for a compact strip. */
-export function monthNames(
-  pack: FormatPack,
-  language: UiLanguage,
-  style: 'long' | 'short' | 'narrow' = 'long',
-): string[] {
-  const format = new Intl.DateTimeFormat(namesLocale(pack, language), {
-    month: style,
-    timeZone: 'UTC',
-  });
-  return Array.from({ length: 12 }, (_, month) => format.format(Date.UTC(NAME_YEAR, month, 15)));
+export function monthNames(language: UiLanguage, style: NameStyle = 'long'): string[] {
+  return Array.from({ length: 12 }, (_, month) => monthName(language, month + 1, style));
 }
 
 /** 7 weekday names STARTING AT THIS MARKET'S FIRST DAY — a grid's column order, not Monday's. */
 export function weekdayNames(
   pack: FormatPack,
   language: UiLanguage,
-  style: 'narrow' | 'short' | 'long' = 'narrow',
+  style: NameStyle = 'narrow',
 ): string[] {
-  const format = new Intl.DateTimeFormat(namesLocale(pack, language), {
-    weekday: style,
-    timeZone: 'UTC',
-  });
   /* 7 (Sunday) → 0, 1 (Monday) → 1: the ISO number mapped onto the reference walk. */
   const start = pack.firstDayOfWeek % 7;
   return Array.from({ length: 7 }, (_, offset) =>
-    format.format(SUNDAY + (start + offset) * DAY_MS),
+    nameOf(language, { weekday: style }, SUNDAY + (start + offset) * DAY_MS),
   );
 }

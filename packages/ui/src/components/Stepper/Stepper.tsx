@@ -1,3 +1,6 @@
+import type { TranslatedText } from '@raylinea/contracts';
+import type { WordName } from '@raylinea/i18n';
+import { useT } from '@raylinea/i18n/react';
 import type { ReactNode } from 'react';
 import { useFocusAfter } from '../../primitives/FocusAfter';
 import { useOwnWidth } from '../../primitives/use-own-width';
@@ -7,8 +10,16 @@ import { runsDown, type StepStand, standsOf } from './Stepper.logic';
 import type { StepperBack, StepperProps, StepperStep } from './Stepper.types';
 import { StepWire } from './StepWire';
 
+/** How a step stands, said after its name: what is drawn by its mark alone. */
+const SAID = {
+  done: 'stepper.done',
+  now: 'stepper.now',
+  later: 'stepper.later',
+} as const satisfies Record<StepStand, WordName>;
+
 /** It runs along the page, and down it where the words do not fit on one line. */
-export function Stepper<Key extends string>({ label, steps, at, back, words }: StepperProps<Key>) {
+export function Stepper<Key extends string>({ label, steps, at, back }: StepperProps<Key>) {
+  const t = useT();
   const [box, width] = useOwnWidth();
   const stands = standsOf(steps, at);
   const down = width !== null && runsDown(width, steps.length);
@@ -33,7 +44,7 @@ export function Stepper<Key extends string>({ label, steps, at, back, words }: S
               <StepWords
                 step={step}
                 stand={stand}
-                said={words[stand]}
+                said={t(SAID[stand])}
                 back={
                   stand === 'done' && back
                     ? { ...back, onStep: () => back.onStep(step.key) }
@@ -52,7 +63,7 @@ export function Stepper<Key extends string>({ label, steps, at, back, words }: S
 interface StepWordsProps {
   step: StepperStep;
   stand: StepStand;
-  said: StepperProps['words']['done'];
+  said: TranslatedText;
   back: StepperBack | undefined;
   className: string;
 }

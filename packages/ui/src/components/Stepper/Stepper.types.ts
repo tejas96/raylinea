@@ -8,13 +8,6 @@ export interface StepperStep<Key extends string = string> {
   readonly fact?: string;
 }
 
-export interface StepperWords {
-  /** How each step stands, said after its name: what is drawn by its mark alone. */
-  readonly done: TranslatedText;
-  readonly now: TranslatedText;
-  readonly later: TranslatedText;
-}
-
 /** The step gone back to is pressed no more, so the keyboard goes to what that step asks. */
 export interface StepperBack<Key extends string = string> {
   readonly onStep: (key: Key) => void;
@@ -33,5 +26,4 @@ export interface StepperProps<Key extends string = string> {
   readonly at: Key | null;
   /** The way back to a step that is done. Without it nothing is pressed. */
   readonly back?: StepperBack<Key>;
-  readonly words: StepperWords;
 }

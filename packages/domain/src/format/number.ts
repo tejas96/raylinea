@@ -61,7 +61,11 @@ const DEFAULT_MAX_FRACTION_DIGITS = 1;
  * default let `{ minimumFractionDigits: 2 }` produce min 2 / max 1, and `Intl` throws
  * `RangeError` on that — a formatter that throws mid-render blanks the screen it was called on.
  */
-export function formatNumber(pack: FormatPack, value: Numberish, options?: NumberOptions): string {
+export function formatNumber(
+  pack: Pick<FormatPack, 'locale'>,
+  value: Numberish,
+  options?: NumberOptions,
+): string {
   if (!isRenderableNumber(value)) return '';
   const minimumFractionDigits = options?.minimumFractionDigits;
   const maximumFractionDigits =

@@ -6,8 +6,7 @@ import { marketPackContract } from './market';
 export * from './common';
 export * from './error';
 export * from './health';
-// UI language identity: its own file because non-contract consumers (packages/i18n, the
-// Lingui CLI config) read it.
+// The languages a person can choose.
 export * from './locale';
 // The market pack read: the envelope and its keys.
 export * from './market';

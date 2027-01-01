@@ -1,3 +1,5 @@
+import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { LayoutGroup } from 'motion/react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { SlideBox } from '../../primitives/SlideBox';
@@ -5,7 +7,7 @@ import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
 import { dropStateOf, moveItems } from './Board.logic';
-import type { BoardColumn, BoardProps, BoardWords } from './Board.types';
+import type { BoardColumn, BoardProps } from './Board.types';
 import { BoardCard } from './BoardCard';
 import { BoardColumnView } from './BoardColumnView';
 import { BoardStrip } from './BoardStrip';
@@ -15,16 +17,16 @@ import { HEAD, useShownColumns } from './use-shown-columns';
 export function Board<Card, Stage extends string>({
   columns: read,
   empty,
-  words,
   ...board
 }: BoardProps<Card, Stage>) {
+  const t = useT();
   return (
-    <ReadFrame read={read} isNone={isNone} empty={empty} words={words}>
+    <ReadFrame read={read} isNone={isNone} empty={empty} failed={t('list.failed')}>
       {(columns) =>
         columns === null ? (
           <WaitingBoard label={board.label} />
         ) : (
-          <BoardColumns {...board} columns={columns} words={words} />
+          <BoardColumns {...board} columns={columns} />
         )
       }
     </ReadFrame>
@@ -51,8 +53,8 @@ function BoardColumns<Card, Stage extends string>({
   movesOf,
   onMove,
   acts,
-  words,
 }: BoardColumnsProps<Card, Stage>) {
+  const t = useT();
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const calm = useReducedMotion();
@@ -67,7 +69,7 @@ function BoardColumns<Card, Stage extends string>({
   const [strip, setStrip] = useState(false);
   const cut = shown !== null && shown.size < columns.length;
   if (hand.drag === null && strip !== cut) setStrip(cut);
-  const { ask, said } = useMoved(box, columns, keyOf, nameOf, words);
+  const { ask, said } = useMoved(box, columns, keyOf, nameOf);
 
   const move = (card: Card, to: Stage, byKeys: boolean) => {
     ask({ card: keyOf(card), to, byKeys });
@@ -78,7 +80,7 @@ function BoardColumns<Card, Stage extends string>({
     <LayoutGroup id={id}>
       {shown === null || !strip ? null : (
         <BoardStrip
-          label={words.columns}
+          label={t('board.columns')}
           columns={columns}
           shown={shown}
           over={hand.drag?.over ?? null}
@@ -104,7 +106,6 @@ function BoardColumns<Card, Stage extends string>({
               column={column}
               drop={dropStateOf(hand.drag, column.key, column.key === home)}
               home={column.key === home}
-              words={words}
             >
               {column.cards.map((card) => {
                 const to = movesOf(card);
@@ -116,15 +117,13 @@ function BoardColumns<Card, Stage extends string>({
                     name={name}
                     href={hrefOf(card)}
                     acts={[
-                      ...moveItems(columns, to, words, (key) => move(card, key, true)).map(
-                        (act) => ({
-                          ...act,
-                          icon: <ShellGlyph name="arrow-right" size="sm" />,
-                        }),
-                      ),
+                      ...moveItems(columns, to, t, (key) => move(card, key, true)).map((act) => ({
+                        ...act,
+                        icon: <ShellGlyph name="arrow-right" size="sm" />,
+                      })),
                       ...(acts?.(card) ?? []),
                     ]}
-                    actsLabel={words.acts(name)}
+                    actsLabel={t('list.acts', { name })}
                     moves={to.length > 0}
                     onOpen={() => onOpen(card)}
                     onDragStart={(point) => hand.start(keyOf(card), to, point)}
@@ -165,22 +164,22 @@ function useMoved<Card>(
   columns: readonly BoardColumn<Card>[],
   keyOf: (card: Card) => string,
   nameOf: (card: Card) => string,
-  words: BoardWords,
 ) {
+  const t = useT();
   const [asked, ask] = useState<Asked | null>(null);
-  const [said, say] = useState<ReturnType<BoardWords['moved']> | null>(null);
+  const [said, say] = useState<TranslatedText | null>(null);
   useEffect(() => {
     if (asked === null) return;
     const column = columns.find(({ key }) => key === asked.to);
     const card = column?.cards.find((each) => keyOf(each) === asked.card);
     if (column === undefined || card === undefined) return;
-    say(words.moved(nameOf(card), column.label));
+    say(t('board.moved', { name: nameOf(card), stage: column.label }));
     ask(null);
     if (!asked.byKeys || !isFocusLost()) return;
     box.current
       ?.querySelector<HTMLElement>(`[data-board-card="${CSS.escape(asked.card)}"]`)
       ?.focus();
-  }, [asked, columns, keyOf, nameOf, words, box]);
+  }, [asked, columns, keyOf, nameOf, t, box]);
   return { ask, said };
 }
 

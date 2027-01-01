@@ -1,24 +1,34 @@
-# @raylinea/i18n — every word, in English, Hindi and Marathi
+# @raylinea/i18n — every word the product says
 
 ## Where files go
 
-- `src/copy/<area>.ts`: every word a user sees. Plain data, no React, no JSX.
-- `src/locales/<lang>/messages.po`: the translations. `messages.ts` is built from it and committed; never edit it.
-- `.` has no React: `createI18nRuntime` for an app, `createTranslator` for the api. `./react` has the provider and the hooks.
+- `words/<code>.json`: one file for each language, by area and name (`list.failed`). `en.json` is the source.
+- `tool/`: checks the files and makes `src/made/` from them. That folder is git-ignored, and each build makes it.
+- `.` has no React: a server takes `createTranslator(language, market)`. `./react`: `useT`, `useRich`, `useReader`.
+- A web app's provider is `LanguageProvider` of `@raylinea/ui`, which puts the language on the page too.
 
 ## Commands
 
-- `pnpm --filter @raylinea/i18n extract | build | typecheck`
-- `pnpm check:catalogs`: finds a line with no translation.
+- `pnpm words`: after each change to a word file. It tidies the files and lists what is missing, old or not used.
+- `pnpm words checked <language|all> <name…>`: the English changed, and the old translation is still right.
+- `pnpm check:words`: what CI runs. A missing translation never stops a build; a wrong one does: it cannot be read, has a value the English has not, or lost one.
 
-## Local conventions
+## A word
 
-- **THE CONVENTION: `t(COPY.key, values)` with a descriptor from `src/copy/`.** Pass the descriptor, never its `.id`. The id is the English text.
-- Store a message's id and its data, never a translated text.
-- An app mounts `LanguageFollowsUser` once. A screen changes the language with `setLocale`.
-- Make one instance for each mount and each request, never one for the module: the server shares a module between visitors.
+- `t('list.failed')`, `t('board.more', { count })`. A wrong name or a missing value does not compile.
+- Write the name in full. One put together in code reads as not used.
+- One line, one meaning. Never join two lines, or a line and a plural, in code: word order changes with the language.
+- A count is `{count, plural, one {# file} other {# files}}` and goes in as a number. Money, a unit, a date or a time goes in as text, from the market's format.
+- Bold or a link inside a line: a tag in the text, and `useRich()`.
+- Translate what the person reads, never their own data. Store a word's name and its values, never its text.
+- `list.failed@phone` is another line for a phone. The tool checks it, and no app reads it yet.
+- The tool writes `from`, the English that each translation was made from. Never write it by hand.
+- A market's label (`market.…`) has its English in the market pack. Its translation is here.
 
 ## A new language
 
-1. Add it to `LANGUAGES` in `packages/domain/src/format/languages.ts`, build, and add each loader the typecheck names.
-2. Extract, translate every line, and add a font when no bundled one draws the script.
+1. One line in `LANGUAGES` (`packages/domain/src/format/languages.ts`), as `draft`.
+2. One file, `words/<code>.json`. What it does not have shows in English.
+3. Turn `draft` to `live`, and every reader can choose it.
+
+Nothing else changes. If something else must, that is a bug in the system: fix it there.

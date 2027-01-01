@@ -1,4 +1,5 @@
 import { spring, useShouldReduceMotion, useTempoTransition } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import type { MouseEvent } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
@@ -6,10 +7,9 @@ import { TableCell } from '../../shadcn/table';
 import { Menu } from '../Menu/Menu';
 import type { DataTableProps } from './DataTable.types';
 
-type DataTableRowProps<Row> = Pick<
-  DataTableProps<Row>,
-  'name' | 'columns' | 'onOpen' | 'acts' | 'words'
-> & { row: Row };
+type DataTableRowProps<Row> = Pick<DataTableProps<Row>, 'name' | 'columns' | 'onOpen' | 'acts'> & {
+  row: Row;
+};
 
 /** A press on something of its own inside the row, or the end of a mark over its words, opens nothing. */
 function isRowPress(event: MouseEvent<HTMLTableRowElement>): boolean {
@@ -18,14 +18,8 @@ function isRowPress(event: MouseEvent<HTMLTableRowElement>): boolean {
 }
 
 /** One record. A new order slides it to its new place. */
-export function DataTableRow<Row>({
-  row,
-  name,
-  columns,
-  onOpen,
-  acts,
-  words,
-}: DataTableRowProps<Row>) {
+export function DataTableRow<Row>({ row, name, columns, onOpen, acts }: DataTableRowProps<Row>) {
+  const t = useT();
   const calm = useShouldReduceMotion();
   const slide = useTempoTransition(spring.reflow);
   const said = name.of(row);
@@ -65,7 +59,7 @@ export function DataTableRow<Row>({
       ))}
       {acts === undefined ? null : (
         <TableCell pin="end" className="px-1 text-center">
-          <Menu items={acts(row)} label={words.acts(said)} />
+          <Menu items={acts(row)} label={t('list.acts', { name: said })} />
         </TableCell>
       )}
     </motion.tr>

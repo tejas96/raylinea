@@ -1,14 +1,13 @@
+import { useT } from '@raylinea/i18n/react';
 import { type FocusAfter, useFocusAfter } from '../../primitives/FocusAfter';
 import { Pop } from '../../shadcn/pop';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { IconButton } from '../IconButton/IconButton';
-import type { SignaturePadWords } from './SignaturePad.types';
 
 interface InkActsProps {
   show: boolean;
   /** Where the keyboard goes once the last line is gone, and these with it. */
   pad: FocusAfter;
-  words: SignaturePadWords;
   onUndo: () => void;
   onClear: () => void;
 }
@@ -22,14 +21,15 @@ export function InkActs({ show, ...acts }: InkActsProps) {
   );
 }
 
-function Acts({ pad, words, onUndo, onClear }: Omit<InkActsProps, 'show'>) {
+function Acts({ pad, onUndo, onClear }: Omit<InkActsProps, 'show'>) {
+  const t = useT();
   const leaving = useFocusAfter(pad);
   return (
     <>
-      <IconButton variant="ghost" size={32} label={words.undo} onClick={leaving(onUndo)}>
+      <IconButton variant="ghost" size={32} label={t('signature.undo')} onClick={leaving(onUndo)}>
         <ShellGlyph name="undo" size="sm" tone="current" />
       </IconButton>
-      <IconButton variant="ghost" size={32} label={words.clear} onClick={leaving(onClear)}>
+      <IconButton variant="ghost" size={32} label={t('signature.clear')} onClick={leaving(onClear)}>
         <ShellGlyph name="trash" size="sm" tone="current" />
       </IconButton>
     </>

@@ -1,7 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 /** One thing that is counted, by its own name. */
 export interface ChartSeries<Key extends string> {
@@ -46,5 +45,4 @@ export interface ColumnChartProps<Key extends string> {
   /** It counts whole things, so no line stands between two of them. */
   readonly whole?: boolean;
   readonly empty: ReactNode;
-  readonly words: ReadFrameWords;
 }

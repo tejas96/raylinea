@@ -1,10 +1,10 @@
 import { spring, useShouldReduceMotion, useTempoTransition } from '@animate-ui/react/utils/motion';
+import type { TranslatedText } from '@raylinea/contracts';
 import { motion, type PanInfo, useDragControls } from 'motion/react';
 import { type PointerEvent, type ReactNode, useRef } from 'react';
 import { isPlainPress } from '../../primitives/plain-press';
 import { Menu } from '../Menu/Menu';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { BoardWords } from './Board.types';
 
 interface BoardCardProps {
   /** The card's own key, by which it slides from the column it left to the one it stands in. */
@@ -13,7 +13,7 @@ interface BoardCardProps {
   href: string;
   children: ReactNode;
   acts: MenuItem[];
-  actsLabel: ReturnType<BoardWords['acts']>;
+  actsLabel: TranslatedText;
   /** Whether it may move at all; one that may not stays where it is under a drag. */
   moves: boolean;
   onOpen: () => void;

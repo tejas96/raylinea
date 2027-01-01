@@ -9,7 +9,6 @@ const EDGE = 'px-4 md:px-6';
 export function SidePanel({
   open,
   onClose,
-  closeLabel,
   title,
   subtitle,
   meta,
@@ -33,7 +32,6 @@ export function SidePanel({
           <DialogHead
             title={<DrawerTitle>{title}</DrawerTitle>}
             subtitle={subtitle}
-            closeLabel={closeLabel}
             onClose={onClose}
           />
         </div>

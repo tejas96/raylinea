@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { cn } from '../../shadcn/cn';
 import { Keys } from '../../shadcn/kbd';
 import { Press } from '../../shadcn/press';
@@ -6,7 +7,7 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button';
 import { IconButton } from '../IconButton/IconButton';
 import { PageTrail } from '../PageTrail/PageTrail';
-import type { AppFrameWords, TopBarProps } from './AppFrame.types';
+import type { TopBarProps } from './AppFrame.types';
 import { useSearchKeyCaps } from './use-search-key-caps';
 
 interface TopBarOwnProps {
@@ -14,11 +15,11 @@ interface TopBarOwnProps {
   /** The menu's button: beside the page's name on every width, so it never moves. */
   menu: { label: TranslatedText; open: boolean; onPress: () => void };
   wide: boolean;
-  words: AppFrameWords;
 }
 
 /** The bar over a page: the menu's button, where the page stands, the search, and the acts of every page. */
-export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
+export function TopBar({ bar, menu, wide }: TopBarOwnProps) {
+  const t = useT();
   const keys = useSearchKeyCaps();
   return (
     // Beside the menu it is the head of the page's card, and the grey over it hides what scrolls by.
@@ -42,23 +43,23 @@ export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
             oneLine
             trail={bar.trail}
             here={bar.here}
-            label={words.trail}
+            label={t('frame.trail')}
             narrow={!wide && bar.trail.length > 0}
           />
         </div>
         {wide ? (
           <Press
-            aria-label={words.search}
+            aria-label={t('frame.search')}
             aria-keyshortcuts="Meta+K Control+K"
             onClick={bar.onSearch}
             className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-start text-sm text-placeholder inset-ring inset-ring-edge hover:bg-accent hover:text-foreground"
           >
             <ShellGlyph name="search" size="sm" tone="current" />
-            <span className="min-w-0 flex-1 truncate">{words.search}</span>
+            <span className="min-w-0 flex-1 truncate">{t('frame.search')}</span>
             <Keys of={keys} />
           </Press>
         ) : (
-          <IconButton variant="ghost" label={words.search} onClick={bar.onSearch}>
+          <IconButton variant="ghost" label={t('frame.search')} onClick={bar.onSearch}>
             <ShellGlyph name="search" size="sm" tone="current" />
           </IconButton>
         )}

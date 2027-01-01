@@ -15,27 +15,30 @@ type InputOTPProps = Omit<
  */
 export function InputOTP({ tone, className, disabled, readOnly, ...props }: InputOTPProps) {
   return (
-    <OTPInput
-      data-slot="input-otp"
-      className={cn('outline-none! disabled:cursor-not-allowed', className)}
-      containerClassName="flex w-full items-center gap-2"
-      disabled={disabled}
-      readOnly={readOnly}
-      {...props}
-      render={({ slots }) =>
-        slots.map((slot, index) => (
-          <InputOTPSlot
-            // biome-ignore lint/suspicious/noArrayIndexKey: a box is its place in the code
-            key={index}
-            {...slot}
-            // A read-only code shows no caret.
-            hasFakeCaret={slot.hasFakeCaret && readOnly !== true}
-            tone={tone}
-            disabled={disabled}
-          />
-        ))
-      }
-    />
+    // A code is read from left to right in every language.
+    <div dir="ltr">
+      <OTPInput
+        data-slot="input-otp"
+        className={cn('outline-none! disabled:cursor-not-allowed', className)}
+        containerClassName="flex w-full items-center gap-2"
+        disabled={disabled}
+        readOnly={readOnly}
+        {...props}
+        render={({ slots }) =>
+          slots.map((slot, index) => (
+            <InputOTPSlot
+              // biome-ignore lint/suspicious/noArrayIndexKey: a box is its place in the code
+              key={index}
+              {...slot}
+              // A read-only code shows no caret.
+              hasFakeCaret={slot.hasFakeCaret && readOnly !== true}
+              tone={tone}
+              disabled={disabled}
+            />
+          ))
+        }
+      />
+    </div>
   );
 }
 

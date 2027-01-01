@@ -1,8 +1,9 @@
+import { useT } from '@raylinea/i18n/react';
 import { type ReactNode, useRef } from 'react';
 import { cn } from '../../shadcn/cn';
 import { MoreButton } from '../Button/MoreButton';
-import { useFormat } from '../MarketProvider';
-import type { BoardColumn, BoardWords } from './Board.types';
+import { useFormat } from '../LanguageProvider/use-format';
+import type { BoardColumn } from './Board.types';
 import { ToneDot } from './BoardStrip';
 import { DROP } from './use-board-drag';
 import { HEAD } from './use-shown-columns';
@@ -14,12 +15,12 @@ interface BoardColumnViewProps {
   drop: 'open' | 'over' | 'closed' | undefined;
   /** The card in hand stands here, so it cannot be let go here. */
   home: boolean;
-  words: BoardWords;
   children: ReactNode;
 }
 
 /** One stage. With no card it is a narrow strip, and it opens under a card that may come in. */
-export function BoardColumnView({ id, column, drop, home, words, children }: BoardColumnViewProps) {
+export function BoardColumnView({ id, column, drop, home, children }: BoardColumnViewProps) {
+  const t = useT();
   const format = useFormat();
   const frame = useRef<HTMLElement>(null);
   const { key, label, tone, count, sum, cards, more } = column;
@@ -65,9 +66,8 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
         <div className="p-2 pt-0">
           <MoreButton
             more={more}
-            label={words.more(left)}
-            failedLabel={words.moreFailed}
-            retryLabel={words.retry}
+            label={t('board.more', { count: left })}
+            failedLabel={t('board.moreFailed')}
             focusAfter={frame}
           />
         </div>

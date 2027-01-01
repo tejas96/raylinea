@@ -1,6 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { readFigure, westernDigits } from '@raylinea/domain';
+import { formatNumber, readFigure, westernDigits } from '@raylinea/domain';
+import type { Translate } from '@raylinea/i18n';
 import type { MarketFormat } from '../../utils/format';
+
 /**
  * NumberField's commit rules, once.
  *
@@ -11,19 +13,19 @@ import type { MarketFormat } from '../../utils/format';
  * that happened, and a clamp puts a figure into a ledger that nobody typed.
  */
 
-import type { NumberFieldWords, OutOfRangeMode } from './NumberField.types';
+import type { OutOfRangeMode } from './NumberField.types';
 
 /**
  * A money figure while its field rests: whole rupees grouped as the market writes them, paise kept
  * — to the minor unit — wherever the figure has them, so the field never reads a rounded amount.
  * No symbol: the field's adornment carries it (`CurrencyMark`), and a second read "₹ | ₹14,900".
  */
-export function restingMoney(
-  format: Pick<MarketFormat, 'number' | 'pack'>,
-  figure: number,
-): string {
+export function restingMoney(format: Pick<MarketFormat, 'pack'>, figure: number): string {
   const digits = Number.isInteger(figure) ? 0 : format.pack.minorUnitDigits;
-  return format.number(figure, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return formatNumber(format.pack, figure, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
 }
 
 /**
@@ -43,15 +45,33 @@ export function formatBound(value: number, currency: boolean, unit?: string): st
   return unit === '°' ? `${value}°` : `${value}\u00a0${unit}`;
 }
 
+/** The constraint a refusal states, by the bounds the field has. An amount and any other value differ. */
+const REFUSED = {
+  amount: {
+    between: 'number.amountBetween',
+    atLeast: 'number.amountAtLeast',
+    atMost: 'number.amountAtMost',
+    outOfRange: 'number.amountOutOfRange',
+  },
+  value: {
+    between: 'number.valueBetween',
+    atLeast: 'number.valueAtLeast',
+    atMost: 'number.valueAtMost',
+    outOfRange: 'number.valueOutOfRange',
+  },
+} as const;
+
 /** "12 can't be recorded — the amount has to be 1 or more": the component owns the constraint and stops there. */
-function refusalOf(n: number, input: NumberCommitInput): TranslatedText {
-  const { currency, unit, min, max } = input;
-  return input.words.refused({
-    figure: formatBound(n, currency, unit),
-    money: currency,
-    ...(min === undefined ? {} : { min: formatBound(min, currency, unit) }),
-    ...(max === undefined ? {} : { max: formatBound(max, currency, unit) }),
-  });
+function refusalOf(n: number, { t, currency, unit, min, max }: NumberCommitInput): TranslatedText {
+  const said = REFUSED[currency ? 'amount' : 'value'];
+  const shown = (bound: number) => formatBound(bound, currency, unit);
+  const figure = shown(n);
+  if (min !== undefined && max !== undefined) {
+    return t(said.between, { figure, min: shown(min), max: shown(max) });
+  }
+  if (min !== undefined) return t(said.atLeast, { figure, min: shown(min) });
+  if (max !== undefined) return t(said.atMost, { figure, max: shown(max) });
+  return t(said.outOfRange, { figure });
 }
 
 export type NumberCommit =
@@ -71,7 +91,7 @@ export interface NumberCommitInput {
   outOfRange: OutOfRangeMode;
   /** `NumberFieldProps.readAs`. */
   readAs?: (typed: number) => number;
-  words: Pick<NumberFieldWords, 'roundedUp' | 'capped' | 'refused'>;
+  t: Translate;
 }
 
 function correctionFor(
@@ -79,8 +99,8 @@ function correctionFor(
   kind: 'min' | 'max',
   input: NumberCommitInput,
 ): TranslatedText {
-  const shown = formatBound(bound, input.currency, input.unit);
-  return kind === 'min' ? input.words.roundedUp(shown) : input.words.capped(shown);
+  const shown = { bound: formatBound(bound, input.currency, input.unit) };
+  return input.t(kind === 'min' ? 'number.roundedUp' : 'number.capped', shown);
 }
 
 /**

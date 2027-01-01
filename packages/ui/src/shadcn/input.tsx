@@ -29,12 +29,15 @@ export function InputBox({
  * The input in an `InputBox`. It is as tall as the box, and it runs under the box's own padding at an
  * end where nothing stands beside it, so a press anywhere in the box lands in it.
  */
-export function InputControl({ className, ...props }: ComponentProps<'input'>) {
+export function InputControl({ className, dir, ...props }: ComponentProps<'input'>) {
   return (
     <input
       data-slot="input"
+      dir={dir}
       className={cn(
         'w-full min-w-0 flex-1 self-stretch rounded-md bg-transparent p-0 text-field text-foreground tabular-nums outline-none! first:-ms-2.5 first:ps-2.5 last:-me-2.5 last:pe-2.5 off:cursor-not-allowed',
+        // What every language writes from left to right still stands at the start of the box.
+        dir === 'ltr' && 'rtl:text-end',
         className,
       )}
       {...props}

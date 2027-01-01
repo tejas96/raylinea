@@ -1,3 +1,5 @@
+import type { Translate } from '@raylinea/i18n';
+import { useT } from '@raylinea/i18n/react';
 import { type ReactNode, useRef } from 'react';
 import { useLastReady } from '../../primitives/use-last-ready';
 import { useOverlay } from '../../primitives/use-overlay';
@@ -9,12 +11,7 @@ import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { RetryButton } from '../Button/RetryButton';
 import { IconButton } from '../IconButton/IconButton';
 import { StateRegion } from '../StateBody/StateRegion';
-import type {
-  SearchHit,
-  SearchHitGroup,
-  SearchPaletteProps,
-  SearchPaletteWords,
-} from './SearchPalette.types';
+import type { SearchHit, SearchHitGroup, SearchPaletteProps } from './SearchPalette.types';
 import { SearchRows } from './SearchRows';
 
 const MOVE = ['↑', '↓'];
@@ -30,8 +27,8 @@ export function SearchPalette({
   onQuery,
   found,
   onPick,
-  words,
 }: SearchPaletteProps) {
+  const t = useT();
   const field = useRef<HTMLInputElement>(null);
   const last = useLastReady(found);
   const groups = last?.groups ?? NONE;
@@ -42,7 +39,7 @@ export function SearchPalette({
   return (
     <Dialog {...useOverlay(open, onClose)}>
       <DialogContent
-        aria-label={words.title}
+        aria-label={t('search.title')}
         initialFocus={field}
         className="h-[min(calc(var(--sp-12)*11),calc(100dvh-var(--sp-16)*2))] max-w-palette gap-0 overflow-hidden p-0"
       >
@@ -53,12 +50,12 @@ export function SearchPalette({
             </span>
             <CommandInput
               ref={field}
-              aria-label={words.title}
-              placeholder={words.placeholder}
+              aria-label={t('search.title')}
+              placeholder={t('search.placeholder')}
               autoComplete="off"
               spellCheck={false}
             />
-            <IconButton variant="ghost" label={words.close} onClick={onClose}>
+            <IconButton variant="ghost" label={t('common.close')} onClick={onClose}>
               <ShellGlyph name="close" size="sm" tone="current" />
             </IconButton>
           </div>
@@ -67,24 +64,26 @@ export function SearchPalette({
               <StateRegion
                 tone="warning"
                 glyph="search"
-                title={words.failed}
-                action={
-                  <RetryButton label={words.retry} onRetry={found.retry} focusAfter={field} />
-                }
+                title={t('search.failed')}
+                action={<RetryButton onRetry={found.retry} focusAfter={field} />}
               />
             </Middle>
           ) : count === 0 && !waiting && asked !== '' ? (
             <Middle>
-              <StateRegion glyph="search" title={words.none(asked)} message={words.noneHint} />
+              <StateRegion
+                glyph="search"
+                title={t('common.nothingFound', { query: asked })}
+                message={t('search.noneHint')}
+              />
             </Middle>
           ) : (
             <SearchRows query={query} waiting={waiting} onPick={onPick} />
           )}
           <CommandStatus className="rl-spoken-only">
-            {saidOf({ failed: found.kind === 'failed', waiting, count, asked }, words)}
+            {saidOf({ failed: found.kind === 'failed', waiting, count, asked }, t)}
           </CommandStatus>
         </Command>
-        <Foot words={words} />
+        <Foot />
       </DialogContent>
     </Dialog>
   );
@@ -98,12 +97,12 @@ function saidOf(
     count,
     asked,
   }: { failed: boolean; waiting: boolean; count: number; asked: string },
-  words: SearchPaletteWords,
+  t: Translate,
 ) {
-  if (failed) return words.failed;
-  if (waiting) return words.waiting;
-  if (count > 0) return words.count(count);
-  return asked === '' ? null : words.none(asked);
+  if (failed) return t('search.failed');
+  if (waiting) return t('common.searching');
+  if (count > 0) return t('search.count', { count });
+  return asked === '' ? null : t('common.nothingFound', { query: asked });
 }
 
 function Middle({ children }: { children: ReactNode }) {
@@ -111,7 +110,8 @@ function Middle({ children }: { children: ReactNode }) {
 }
 
 /** What the keys do. A finger has none, so a window under a finger does not draw it. */
-function Foot({ words }: { words: SearchPaletteWords }) {
+function Foot() {
+  const t = useT();
   return (
     <div
       aria-hidden="true"
@@ -119,11 +119,11 @@ function Foot({ words }: { words: SearchPaletteWords }) {
     >
       <span className="flex items-center gap-1.5">
         <Keys of={MOVE} />
-        {words.move}
+        {t('search.move')}
       </span>
       <span className="flex items-center gap-1.5">
         <Keys of={OPEN} />
-        {words.open}
+        {t('search.open')}
       </span>
     </div>
   );

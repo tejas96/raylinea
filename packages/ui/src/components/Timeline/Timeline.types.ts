@@ -5,7 +5,6 @@ import type { ShellGlyphName } from '../AppShell/AppShell.types';
 import type { ListMore } from '../Button/Button.types';
 import type { ISODate } from '../DatePicker/DatePicker.types';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 /** What an entry is about, where a person can open it. */
 export interface TimelineLink {
@@ -32,15 +31,6 @@ export interface TimelineEntry {
   readonly acts?: MenuItem[];
 }
 
-/** The part's own words: `timelineWords`. */
-export interface TimelineWords extends ReadFrameWords {
-  readonly today: TranslatedText;
-  readonly yesterday: TranslatedText;
-  readonly earlier: TranslatedText;
-  readonly earlierFailed: TranslatedText;
-  readonly acts: (title: string) => TranslatedText;
-}
-
 /**
  * **What happened, the newest first, day by day**: on a project, with a customer. A new entry unfolds
  * at its place. What is still to come is a list of work, or a calendar.
@@ -56,5 +46,4 @@ export interface TimelineProps {
   readonly earlier?: ListMore;
   /** In place of the entries when there are none: an `EmptyState`. */
   readonly empty: ReactNode;
-  readonly words: TimelineWords;
 }

@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import type { CSSProperties } from 'react';
 import { useId, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
@@ -40,6 +41,7 @@ export function Select({
   className,
   style,
 }: WebSelectProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const noteId = useId();
   const items = options.map((option) =>
@@ -77,7 +79,7 @@ export function Select({
             if (!open && event.key.length === 1 && event.key !== ' ') event.preventBaseUIHandler();
           }}
         >
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder ?? t('select.placeholder')} />
         </SelectTrigger>
         <SelectContent>
           {items.map((item) => (

@@ -1,4 +1,5 @@
 import { spring, useShouldReduceMotion } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import { isPlainPress } from '../../primitives/plain-press';
 import { cn } from '../../shadcn/cn';
@@ -8,9 +9,10 @@ import type { RankedBarsProps, RankedRow } from './RankedBars.types';
 /** How wide the bars of a wait are, %. */
 const WAITING = [90, 64, 48, 30];
 
-export function RankedBars({ label, rows: read, write, open, empty, words }: RankedBarsProps) {
+export function RankedBars({ label, rows: read, write, open, empty }: RankedBarsProps) {
+  const t = useT();
   return (
-    <ReadFrame read={read} isNone={isNone} empty={empty} words={words}>
+    <ReadFrame read={read} isNone={isNone} empty={empty} failed={t('chart.failed')}>
       {(rows, waiting) =>
         rows === null ? (
           <WaitingRows label={label} />
