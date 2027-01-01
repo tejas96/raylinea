@@ -12,7 +12,7 @@ type NoticeOf = (translate: Translator['t'], invitee: string, company: string) =
 
 /**
  * The invited person's two answers on the landing: the decline
- * tells the company's EPC Owners, and the ask on a run-out link tells whoever sent it. The words
+ * and the ask on a run-out link each tell the company's owner. The words
  * are rendered in every language before the write.
  */
 @Injectable()

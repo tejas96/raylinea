@@ -1,5 +1,5 @@
-import { AUDIT_ACTOR_KINDS, AUDIT_EVENT_TYPES, type AuditRoleSetChange } from '@raylinea/domain';
-import { boolean, index, jsonb, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { AUDIT_ACTOR_KINDS, AUDIT_EVENT_TYPES } from '@raylinea/domain';
+import { boolean, index, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { subjectKind } from './subject';
 import { tenant } from './tenant';
@@ -40,8 +40,6 @@ export const auditLogEntry = pgTable(
     blocked: boolean('blocked').notNull(),
     subjectKind: subjectKind('subject_kind').notNull(),
     subjectRef: uuid('subject_ref').notNull(),
-    /** Old → new. Null when the event name is the whole change. */
-    changePayload: jsonb('change_payload').$type<AuditRoleSetChange>(),
   },
   (table) => [
     /** The listing, newest first. */

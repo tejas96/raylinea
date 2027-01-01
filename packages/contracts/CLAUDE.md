@@ -2,12 +2,11 @@
 
 ## What lives here / what must never live here
 
-- Role and language enums are DERIVED from `@raylinea/domain`, never authored here. The session
+- The language enum is DERIVED from `@raylinea/domain`, never authored here. The session
   projection is `session.ts`; its port is `ports/session.ts`.
 - `session.ts` is the one place Raylinea's identity tables meet the identity library's. A guard,
   repository or screen reads the session projection and never imports a provider type.
-- NEVER: an implementation, a NestJS import, a fetch client, or a role list (`ROLE_PRESETS` and
-  the capability matrix are `@raylinea/domain`).
+- NEVER: an implementation, a NestJS import, or a fetch client.
 
 ## Where files go
 

@@ -1,5 +1,3 @@
-import { ROLE_PRESETS, type RolePreset } from '@raylinea/domain';
-
 /**
  * The QA companies live QA signs in as, one per use: each owner owns exactly one company, so a
  * sign-in always lands in it, and every name is unique, so no two people read alike. Every number is
@@ -8,36 +6,32 @@ import { ROLE_PRESETS, type RolePreset } from '@raylinea/domain';
  * `seed.setup.ts` makes them through the api — sign-up, invite, accept — and is safe to run
  * again.
  */
-/* By place in the presets' order, never by spelling: a role name is the permission model's to write. */
-const [OWNER, , SALES, SURVEY, DESIGN, , , INSTALL] = ROLE_PRESETS;
-
 export interface QaPerson {
   readonly name: string;
   readonly phoneE164: string;
-  readonly roles: readonly [RolePreset, ...RolePreset[]];
 }
 
 export interface QaCompany {
   readonly surface: 'web' | 'api' | 'api-second';
   readonly companyName: string;
   readonly owner: QaPerson;
-  /** Joined by invite: a second EPC Owner, a three-preset member and a Sales Executive. */
+  /** Joined by invite. */
   readonly members: readonly QaPerson[];
 }
 
-/** The owner first, then the second owner, the three-preset member and the Sales Executive. */
+/** The owner first, then the three members. */
 type FourPhones = readonly [string, string, string, string];
 
 const company = (surface: QaCompany['surface'], label: string, phones: FourPhones): QaCompany => {
-  const [owner, secondOwner, vikram, isha] = phones;
+  const [owner, asha, vikram, isha] = phones;
   return {
     surface,
     companyName: `QA ${label}`,
-    owner: { name: `Owner ${label}`, phoneE164: owner, roles: [OWNER] },
+    owner: { name: `Owner ${label}`, phoneE164: owner },
     members: [
-      { name: `Second Owner ${label}`, phoneE164: secondOwner, roles: [OWNER] },
-      { name: `Vikram ${label}`, phoneE164: vikram, roles: [SURVEY, DESIGN, INSTALL] },
-      { name: `Isha ${label}`, phoneE164: isha, roles: [SALES] },
+      { name: `Asha ${label}`, phoneE164: asha },
+      { name: `Vikram ${label}`, phoneE164: vikram },
+      { name: `Isha ${label}`, phoneE164: isha },
     ],
   };
 };

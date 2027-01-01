@@ -68,7 +68,7 @@ export const COLOR_TOKENS = [
   'neutral',
   'neutral-bg',
   'neutral-text',
-  // Category hues: who or what a thing is (a person, a role kind, a rate basis), never status.
+  // Category hues: who or what a thing is (a person, a rate basis), never status.
   'hue-ocean',
   'hue-ocean-bg',
   'hue-ocean-text',

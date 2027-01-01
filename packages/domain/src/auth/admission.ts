@@ -3,9 +3,9 @@ import { isSessionLive, type SessionLife } from './session-policy';
 
 /**
  * Whether a token's claims are still true of the membership they were minted from.
- * A token is compared, never trusted for its remaining life: every change
- * to what a person may do — a role granted or removed, a deactivation — bumps the membership's
- * `authorizationVersion`, and a token carrying the previous number is refused on its next call.
+ * A token is compared, never trusted for its remaining life: every change to what a person may do,
+ * a deactivation first of all, bumps the membership's `authorizationVersion`, and a token carrying
+ * the previous number is refused on its next call.
  */
 export interface TokenClaims {
   readonly authorizationVersion: number;

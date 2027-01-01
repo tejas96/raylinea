@@ -1,12 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { AuditLogEntry, Paginated } from '@raylinea/contracts';
 import { auditLogEntry, type DbTransaction, type TenantPool } from '@raylinea/db';
-import type {
-  AuditActorKind,
-  AuditEventType,
-  AuditRoleSetChange,
-  SubjectKind,
-} from '@raylinea/domain';
+import type { AuditActorKind, AuditEventType, SubjectKind } from '@raylinea/domain';
 import { count, desc, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
@@ -26,10 +21,9 @@ export interface AuditEntryToWrite {
   readonly blocked: boolean;
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
-  readonly changePayload: AuditRoleSetChange | null;
 }
 
-/** A member's act as the log records it. The event name says the whole change, so no payload rides with it. */
+/** A member's act as the log records it; the event name says the whole change. */
 export function memberAct(
   eventType: AuditEventType,
   tenantId: string,
@@ -45,7 +39,6 @@ export function memberAct(
     blocked: false,
     subjectKind: subject.kind,
     subjectRef: subject.ref,
-    changePayload: null,
   };
 }
 
@@ -85,7 +78,6 @@ export class AuditRepository {
           blocked: auditLogEntry.blocked,
           subjectKind: auditLogEntry.subjectKind,
           subjectRef: auditLogEntry.subjectRef,
-          changePayload: auditLogEntry.changePayload,
         })
         .from(auditLogEntry)
         .where(where)
@@ -96,18 +88,9 @@ export class AuditRepository {
         .offset(page.offset);
       const [total] = await tx.select({ n: count() }).from(auditLogEntry).where(where);
       return {
-        items: rows.map((row) => ({
-          ...row,
-          occurredAt: row.occurredAt.toISOString(),
-          changePayload: toChangePayload(row.changePayload),
-        })),
+        items: rows.map((row) => ({ ...row, occurredAt: row.occurredAt.toISOString() })),
         totalCount: total?.n ?? 0,
       };
     });
   }
-}
-
-/** The stored envelope as the wire declares it: domain holds the lists readonly, the body does not. */
-function toChangePayload(stored: AuditRoleSetChange | null): AuditLogEntry['changePayload'] {
-  return stored === null ? null : { from: [...stored.from], to: [...stored.to] };
 }

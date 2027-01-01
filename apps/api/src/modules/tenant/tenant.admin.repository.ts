@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, membershipRole, tenant, tenantMembership, userAccount } from '@raylinea/db';
-import { FOUNDER_ROLE, type UiLanguage } from '@raylinea/domain';
+import { type Db, tenant, tenantMembership, userAccount } from '@raylinea/db';
+import type { UiLanguage } from '@raylinea/domain';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
 import { ADMIN_DB } from '../../common/db/admin.token';
@@ -18,8 +18,8 @@ export interface TenantRow {
 
 /**
  * The two writes that cross tenancy by nature, so they ride the admin pool: company signup —
- * the tenant, the owner membership and the owner role in ONE transaction, so the signer is EPC
- * Owner from the first moment — and the likely-existing-workspace read a
+ * the tenant and the owner's membership in ONE transaction, so the signer owns the company from the
+ * first moment — and the likely-existing-workspace read a
  * signup steers on before it has a tenant to be scoped by.
  */
 /** What the steer can meaningfully show; a match beyond this changes no decision. */
@@ -74,21 +74,15 @@ export class TenantAdminRepository {
         })
         .returning(tenantColumns());
       if (!created) throw new Error('tenant insert returned no row');
-      const [membership] = await tx
-        .insert(tenantMembership)
-        .values({
-          tenantId: created.id,
-          userAccountId: input.ownerUserId,
-          status: 'active',
-          lastActiveAt: now,
-          authorizationVersion: 0,
-          createdAt: now,
-        })
-        .returning({ id: tenantMembership.id });
-      if (!membership) throw new Error('tenant_membership insert returned no row');
-      await tx
-        .insert(membershipRole)
-        .values({ tenantId: created.id, membershipId: membership.id, rolePreset: FOUNDER_ROLE });
+      await tx.insert(tenantMembership).values({
+        tenantId: created.id,
+        userAccountId: input.ownerUserId,
+        status: 'active',
+        isOwner: true,
+        lastActiveAt: now,
+        authorizationVersion: 0,
+        createdAt: now,
+      });
       // The signer's name is a signup fact; it lands on the account with the company.
       // Only when it differs: an unchanged name taking the row lock would hold it for the rest
       // of this transaction, and every signup by the same person would queue behind it.

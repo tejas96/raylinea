@@ -26,8 +26,8 @@ export interface SideMenuGroup {
 /** The person at the menu's foot, and what their line opens. */
 export interface SideMenuAccount {
   readonly name: string;
-  /** What they are in the company, or the address they signed in with. */
-  // biome-ignore lint/plugin/copy-prop-type: a fact — a role's name or an email address
+  /** The company they are in, or the address they signed in with. */
+  // biome-ignore lint/plugin/copy-prop-type: a fact — a company's name or an email address
   readonly line: string;
   readonly hue: CategoryHue;
   readonly acts: MenuItem[];

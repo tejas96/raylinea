@@ -2,8 +2,6 @@
 
 ## What lives here / what must never live here
 
-- `src/authz/` is the whole permission model (presets, capability matrix, OR across held roles). It
-  takes ROLES in and never reads a session, tenant or request.
 - Rules, catalogs and market config arrive as INJECTED parameters. A module-level global is the
   specific anti-pattern this package exists to prevent.
 - This package has no clock: a duration is authored in its own unit, and the caller turns it into a
@@ -13,7 +11,6 @@
 
 - Reducers are `(state, event) => state` — total and synchronous; the reducer owns the decision,
   `packages/data`'s hook its timers and I/O.
-- Capability rows live in `authz/capabilities.ts`. Write every cell; never add a default.
 - Keep `format/pack.ts` flat: the design system's `MarketProvider` reads its fields as they stand.
 - **A market fact is a value on `MarketPack` (`market/pack.ts`), never a constant.** One that belongs to
   a key that exists goes INSIDE that key: its `pack.ts`, its `pack-schema.ts` and each market's values.

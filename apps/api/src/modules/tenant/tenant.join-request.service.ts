@@ -10,8 +10,8 @@ import { JoinRequestRepository } from './tenant.join-request.repository';
 /**
  * The join request: someone signing up asks the company they typed to add them. The
  * company is matched again here from the typed name and city — never taken from the caller — and
- * the oldest match is the one the steer named. The request is a notice to each of its active EPC
- * Owners and nothing else; the invite the owner then sends is the answer.
+ * the oldest match is the one the steer named. The request is a notice to its owner
+ * and nothing else; the invite the owner then sends is the answer.
  */
 @Injectable()
 export class JoinRequestService {

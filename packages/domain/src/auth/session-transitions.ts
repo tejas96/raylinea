@@ -16,8 +16,8 @@ export type SessionEvent =
   /** The transport's refresh was refused, and the server named why. */
   | { readonly kind: 'lost'; readonly loss: SessionLoss }
   /**
-   * The person signed in was read again — their name was saved, or their presets changed: by
-   * another device, or by an owner, met when the token renews. An answer about another person, sent
+   * The person signed in was read again — their name was saved, or their token renewed, which
+   * is when a change made on another device is met. An answer about another person, sent
    * under the cookies of the one before, is stale and moves nothing.
    */
   | { readonly kind: 'reread'; readonly user: SessionUser };

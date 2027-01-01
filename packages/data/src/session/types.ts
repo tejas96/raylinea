@@ -50,8 +50,7 @@ export interface SessionStore {
    */
   retryBoot(): Promise<boolean>;
   /**
-   * Reads the signed-in person again — a write refused 403 means their presets changed on another
-   * device. No answer changes nothing.
+   * Reads the signed-in person again. No answer changes nothing.
    */
   rereadUser(): Promise<void>;
   /** The person chose the account their number already has: it signs in. */
@@ -59,8 +58,8 @@ export interface SessionStore {
   /** The person wants another number: the held account's session ends and the door is clear again. */
   leaveKnownAccount(): Promise<void>;
   /**
-   * Company signup's last step: the tenant, the owner membership and the owner role in
-   * one server transaction, after which this session acts under the new company. Rejects with the
+   * Company signup's last step: the tenant and the owner's membership in one server
+   * transaction, after which this session acts under the new company. Rejects with the
    * `DataError` the wire answered: nothing is created on a refusal, but after no answer the company
    * may exist — the same retry key then answers with it.
    */

@@ -1,4 +1,3 @@
-import type { RolePreset } from '../authz/roles';
 import type { UiLanguage } from '../format/languages';
 import type { MeasurementSystem } from '../format/pack';
 import type { OtpVerifyOutcome } from './login-state';
@@ -28,7 +27,7 @@ export interface SessionUser {
   /** The person's own measurement preference, seeded from the market at signup. */
   unitPreference: MeasurementSystem;
   /** Null until a company exists — the signup that resumes at the company step. */
-  tenant: { id: string; roles: readonly RolePreset[] } | null;
+  tenant: { id: string; isOwner: boolean } | null;
 }
 
 /**

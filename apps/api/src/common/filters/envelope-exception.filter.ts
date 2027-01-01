@@ -98,7 +98,7 @@ function envelopeFor(exception: unknown): Envelope {
   const status = exception.getStatus();
   if (exception instanceof ContractException) {
     // The route's contract declares this exact literal — never overwrite it with the generic
-    // base code for the status (e.g. LAST_OWNER must not become CONFLICT).
+    // base code for the status (e.g. LAST_OWNER must not become DOMAIN_RULE_VIOLATION).
     return {
       status,
       code: exception.code,

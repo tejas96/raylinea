@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { measurementSystemSchema, roleSetSchema, uuidSchema } from './common';
+import { measurementSystemSchema, uuidSchema } from './common';
 import { uiLanguageResponseSchema } from './locale';
 
 /**
@@ -7,7 +7,7 @@ import { uiLanguageResponseSchema } from './locale';
  * sees, and the reason replacing or upgrading the identity provider changes none of them.
  *
  * It is deliberately NOT the provider's session. Raylinea owns user_account, sessions,
- * tenants, memberships and roles; a wrapped identity library owns only its own tables. This
+ * tenants and memberships; a wrapped identity library owns only its own tables. This
  * type is where the two are joined, once, at the boundary — so a provider upgrade is a
  * mapping change in one adapter rather than a sweep through every handler.
  */
@@ -43,11 +43,11 @@ export type Actor = z.infer<typeof actorSchema>;
  */
 export const membershipSchema = z.object({
   tenantId: uuidSchema,
-  /** Every preset held in THIS tenant. Stacking is the design; OR is the check. */
-  roles: roleSetSchema,
+  /** The person who made THIS company: they alone manage its people and read its log. */
+  isOwner: z.boolean(),
   /**
-   * Bumped whenever anything that changes what this person may do changes — a role granted or
-   * removed, membership suspended, tenant switched, session revoked.
+   * Bumped whenever anything that changes what this person may do changes, a deactivation first of
+   * all.
    *
    * It exists so a cached or token-carried claim can be REJECTED rather than trusted for its
    * remaining lifetime. Without it, "revocation takes effect within ten minutes" is a hope

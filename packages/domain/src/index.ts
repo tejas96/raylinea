@@ -14,7 +14,6 @@
 
 export * from './audit';
 export * from './auth';
-export * from './authz';
 export * from './files';
 export * from './format';
 export * from './market';

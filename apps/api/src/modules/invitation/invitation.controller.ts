@@ -17,12 +17,12 @@ export class InvitationController {
   ) {}
 
   @TsRestHandler(invitationContract)
-  // The tenant side is the team administrator's; the landing side is the
+  // The tenant side is the owner's; the landing side is the
   // invited person's, who holds no session until they verify — the link's secret is the key.
   @RouteAccessMap(invitationContract, {
-    create: { capability: 'onboarding.manage_team' },
-    list: { capability: 'onboarding.manage_team' },
-    revoke: { capability: 'onboarding.manage_team' },
+    create: 'owner',
+    list: 'owner',
+    revoke: 'owner',
     landing: 'public',
     accept: 'session',
     decline: 'public',

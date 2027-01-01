@@ -55,7 +55,7 @@ curl localhost:8084/health                               # liveness · /health/r
   hands the event id to `OutboxDispatcher.dispatchNow` after the commit; the sweep starts any it
   missed.
 - Each controller has a `RouteAccessMap` entry for every route (`public` / `session-cookie` /
-  `session` / `member` / `{ capability }`); read the session with `sessionOf(req)`.
+  `session` / `member` / `owner`); read the session with `sessionOf(req)`.
 - In development the sign-in code and the invite link are written to the api log
   (`Message for +91…`). The invite's text leaves from the worker's `inviteMessage` run after the
   send commits, so its line appears only while the `worker` launch configuration and Temporal run.

@@ -25,7 +25,6 @@ import {
   matchesFileSignature,
   mayReadFile,
   mayUploadFile,
-  type RolePreset,
 } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
@@ -55,13 +54,13 @@ export class FileService {
 
   async declare(
     tenantId: string,
-    roles: readonly RolePreset[],
+    isOwner: boolean,
     body: DeclareFile,
     headers: CreateHeaders,
     act: Act,
   ): Promise<DeclaredFile> {
     const rule = FILE_SUBJECT_RULES[body.subjectKind];
-    if (!mayUploadFile(roles, rule, isTheCaller(body.subjectRef, act))) {
+    if (!mayUploadFile(isOwner, rule, isTheCaller(body.subjectRef, act))) {
       throw new ForbiddenException('You may not store files against this.');
     }
     refuseUnlessAccepted(judgeFileDeclaration(rule, body.contentType, body.byteSize), rule);
@@ -96,15 +95,10 @@ export class FileService {
    * Makes a file readable once the store holds exactly what was declared. Only its uploader, still
    * permitted, confirms it; confirming again answers the same file and asks the store nothing.
    */
-  async complete(
-    tenantId: string,
-    roles: readonly RolePreset[],
-    id: string,
-    act: Act,
-  ): Promise<StoredFile> {
+  async complete(tenantId: string, isOwner: boolean, id: string, act: Act): Promise<StoredFile> {
     const row = await this.files.find(tenantId, id);
     if (row === null || row.uploadedBy !== act.actorUserId) throw new NotFoundException();
-    if (!mayUploadFile(roles, ruleOf(row.subjectKind), isTheCaller(row.subjectRef, act))) {
+    if (!mayUploadFile(isOwner, ruleOf(row.subjectKind), isTheCaller(row.subjectRef, act))) {
       throw new ForbiddenException('You may no longer store files against this.');
     }
     if (row.uploadedAt !== null) return toWire(row);
@@ -114,13 +108,13 @@ export class FileService {
 
   async downloadUrl(
     tenantId: string,
-    roles: readonly RolePreset[],
+    isOwner: boolean,
     id: string,
     now: number,
   ): Promise<FileDownload> {
     const row = await this.files.find(tenantId, id);
     if (row === null) throw new NotFoundException();
-    if (!mayReadFile(roles, ruleOf(row.subjectKind))) {
+    if (!mayReadFile(isOwner, ruleOf(row.subjectKind))) {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();

@@ -20,11 +20,10 @@ export class TenantController {
   @RouteAccessMap(tenantContract, {
     create: 'session',
     me: 'member',
-    members: { capability: 'onboarding.manage_team' },
+    members: 'owner',
     similar: 'session',
     joinRequest: 'session',
-    assignRoles: { capability: 'onboarding.manage_team' },
-    deactivateMember: { capability: 'onboarding.manage_team' },
+    deactivateMember: 'owner',
   })
   handler(@Req() req: Request) {
     const res = responseOf(req);
@@ -56,15 +55,6 @@ export class TenantController {
       joinRequest: async ({ body }) => ({
         status: 200,
         body: await this.joins.request(sessionOf(req), body, new Date()),
-      }),
-      assignRoles: async ({ params, body }) => ({
-        status: 200,
-        body: await this.tenants.assignRoles(
-          tenantIdOf(req),
-          params.membershipId,
-          body,
-          actOf(req),
-        ),
       }),
       deactivateMember: async ({ params }) => ({
         status: 200,

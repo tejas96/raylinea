@@ -8,8 +8,6 @@ import {
   paginated,
   paginationQuerySchema,
   phoneE164Schema,
-  rolePresetSchema,
-  roleSetSchema,
   uuidSchema,
 } from './common';
 import { baseError, errorEnvelope, IDEMPOTENCY_KEY_REUSED, unauthenticatedEnvelope } from './error';
@@ -45,34 +43,24 @@ export const tenantSchema = z.object({
 });
 export type Tenant = z.infer<typeof tenantSchema>;
 
-/** One row of the roster: who, what they hold, and whether they are still with us. */
+/** One row of the roster: who, whether they own the company, and whether they are still with us. */
 export const memberSchema = z.object({
   membershipId: uuidSchema,
   userId: uuidSchema,
   name: z.string(),
   phoneE164: phoneE164Schema,
-  roles: z.array(rolePresetSchema),
+  isOwner: z.boolean(),
   status: membershipStatusSchema,
   lastActiveAt: z.string().datetime().nullable(),
 });
 export type Member = z.infer<typeof memberSchema>;
 
 /**
- * The presets a person will hold after the write — the whole set, old → new, never a
- * delta. At least one (`roleSetSchema`).
+ * The refusal only a deactivation raises. `LAST_OWNER`: the change would leave the company without
+ * its owner, and so without anyone who can manage its people. A route code, so the wire carries the
+ * reason and the screen the words.
  */
-export const assignRolesSchema = z.object({ roles: roleSetSchema });
-export type AssignRoles = z.infer<typeof assignRolesSchema>;
-
-/**
- * The refusals only the tenant's guarded transitions raise. `LAST_OWNER`: the change
- * would leave the company without an EPC Owner — and so without anyone who can manage the team,
- * which in this matrix is the same person. `OWN_ADMIN`: an owner would take away their own admin
- * rights, which only another owner may do — a role write only, so deactivation declares
- * `LAST_OWNER` alone. A route code, so the wire carries the reason and the screen the words.
- */
-export const tenantErrorCodes = ['LAST_OWNER', 'OWN_ADMIN'] as const;
-export const tenantErrorCodeSchema = z.enum(tenantErrorCodes);
+export const tenantErrorCodeSchema = z.enum(['LAST_OWNER']);
 export type TenantErrorCode = z.infer<typeof tenantErrorCodeSchema>;
 
 const memberParamsSchema = z.object({ membershipId: uuidSchema });
@@ -116,7 +104,7 @@ export const tenantContract = c.router({
     headers: createHeadersSchema,
     body: createTenantSchema,
     summary:
-      'Company signup — the tenant, the owner membership and the owner role in one transaction; the same retry key answers with the same company',
+      'Company signup — the tenant and the owner’s membership in one transaction; the same retry key answers with the same company',
     responses: {
       201: sessionProjectionSchema,
       401: unauthenticated,
@@ -138,30 +126,11 @@ export const tenantContract = c.router({
     method: 'GET',
     path: '/tenants/me/members',
     query: paginationQuerySchema,
-    summary:
-      'The roster: presets held, status and last-active, for the Team screen — read by whoever manages the team',
+    summary: 'The roster: status and last-active, for the Team screen — read by the owner',
     responses: {
       200: paginated(memberSchema),
       401: unauthenticated,
       404: notFound,
-    },
-  },
-  assignRoles: {
-    method: 'PUT',
-    path: '/tenants/me/members/:membershipId/roles',
-    pathParams: memberParamsSchema,
-    body: assignRolesSchema,
-    summary:
-      'Replace the presets a person holds, old → new — refused when it would remove the last EPC Owner, or the caller’s own',
-    responses: {
-      200: memberSchema,
-      401: unauthenticated,
-      404: notFound,
-      /** Not active: a deactivated person keeps their presets as history, an invited one has not joined. */
-      409: errorEnvelope(baseError('CONFLICT')),
-      /** Open-ended: the guard rails grow (`OWN_ADMIN` joined later), and an app built before a
-          code reads it as any other refusal. */
-      422: errorEnvelope(extensibleEnum(tenantErrorCodes)),
     },
   },
   deactivateMember: {
@@ -169,14 +138,13 @@ export const tenantContract = c.router({
     path: '/tenants/me/members/:membershipId/deactivate',
     pathParams: memberParamsSchema,
     body: c.noBody(),
-    summary:
-      'End a person’s access — deactivated, never deleted; refused when they are the last EPC Owner',
+    summary: 'End a person’s access — deactivated, never deleted; refused for the owner',
     responses: {
       200: memberSchema,
       401: unauthenticated,
       404: notFound,
       409: errorEnvelope(baseError('CONFLICT')),
-      422: errorEnvelope(tenantErrorCodeSchema.extract(['LAST_OWNER'])),
+      422: errorEnvelope(tenantErrorCodeSchema),
     },
   },
   similar: {
@@ -195,7 +163,7 @@ export const tenantContract = c.router({
     path: '/tenants/join-requests',
     body: joinRequestSchema,
     summary:
-      'Ask the oldest company with this exact name and city to add me — a notice to each of its EPC Owners; a repeat sends nothing new',
+      'Ask the oldest company with this exact name and city to add me — a notice to its owner; a repeat sends nothing new',
     responses: {
       200: requestedCompanySchema,
       401: unauthenticated,

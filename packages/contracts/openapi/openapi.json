@@ -51,7 +51,6 @@
                               "auth.signed_in",
                               "auth.signed_out",
                               "auth.signed_out_everywhere",
-                              "team.roles_changed",
                               "team.member_deactivated",
                               "team.invite_sent",
                               "team.invite_revoked",
@@ -87,56 +86,6 @@
                           "subjectRef": {
                             "type": "string",
                             "format": "uuid"
-                          },
-                          "changePayload": {
-                            "type": "object",
-                            "properties": {
-                              "from": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string",
-                                  "enum": [
-                                    "epc_owner",
-                                    "sales_manager",
-                                    "sales_executive",
-                                    "survey_engineer",
-                                    "design_engineer",
-                                    "project_manager",
-                                    "field_technician",
-                                    "installation_team_member",
-                                    "hr_admin",
-                                    "finance",
-                                    "operations",
-                                    "marketing"
-                                  ]
-                                }
-                              },
-                              "to": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string",
-                                  "enum": [
-                                    "epc_owner",
-                                    "sales_manager",
-                                    "sales_executive",
-                                    "survey_engineer",
-                                    "design_engineer",
-                                    "project_manager",
-                                    "field_technician",
-                                    "installation_team_member",
-                                    "hr_admin",
-                                    "finance",
-                                    "operations",
-                                    "marketing"
-                                  ]
-                                }
-                              }
-                            },
-                            "required": [
-                              "from",
-                              "to"
-                            ],
-                            "nullable": true
                           }
                         },
                         "required": [
@@ -147,8 +96,7 @@
                           "occurredAt",
                           "blocked",
                           "subjectKind",
-                          "subjectRef",
-                          "changePayload"
+                          "subjectRef"
                         ]
                       }
                     },
@@ -874,26 +822,8 @@
                           "type": "string",
                           "format": "uuid"
                         },
-                        "roles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "epc_owner",
-                              "sales_manager",
-                              "sales_executive",
-                              "survey_engineer",
-                              "design_engineer",
-                              "project_manager",
-                              "field_technician",
-                              "installation_team_member",
-                              "hr_admin",
-                              "finance",
-                              "operations",
-                              "marketing"
-                            ]
-                          },
-                          "minItems": 1
+                        "isOwner": {
+                          "type": "boolean"
                         },
                         "authorizationVersion": {
                           "type": "integer",
@@ -902,7 +832,7 @@
                       },
                       "required": [
                         "tenantId",
-                        "roles",
+                        "isOwner",
                         "authorizationVersion"
                       ],
                       "nullable": true
@@ -1392,26 +1322,8 @@
                           "type": "string",
                           "format": "uuid"
                         },
-                        "roles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "epc_owner",
-                              "sales_manager",
-                              "sales_executive",
-                              "survey_engineer",
-                              "design_engineer",
-                              "project_manager",
-                              "field_technician",
-                              "installation_team_member",
-                              "hr_admin",
-                              "finance",
-                              "operations",
-                              "marketing"
-                            ]
-                          },
-                          "minItems": 1
+                        "isOwner": {
+                          "type": "boolean"
                         },
                         "authorizationVersion": {
                           "type": "integer",
@@ -1420,7 +1332,7 @@
                       },
                       "required": [
                         "tenantId",
-                        "roles",
+                        "isOwner",
                         "authorizationVersion"
                       ],
                       "nullable": true
@@ -2703,26 +2615,8 @@
                               "type": "string",
                               "format": "uuid"
                             },
-                            "roles": {
-                              "type": "array",
-                              "items": {
-                                "type": "string",
-                                "enum": [
-                                  "epc_owner",
-                                  "sales_manager",
-                                  "sales_executive",
-                                  "survey_engineer",
-                                  "design_engineer",
-                                  "project_manager",
-                                  "field_technician",
-                                  "installation_team_member",
-                                  "hr_admin",
-                                  "finance",
-                                  "operations",
-                                  "marketing"
-                                ]
-                              },
-                              "minItems": 1
+                            "isOwner": {
+                              "type": "boolean"
                             },
                             "authorizationVersion": {
                               "type": "integer",
@@ -2731,7 +2625,7 @@
                           },
                           "required": [
                             "tenantId",
-                            "roles",
+                            "isOwner",
                             "authorizationVersion"
                           ],
                           "nullable": true
@@ -4810,7 +4704,7 @@
     },
     "/invitations": {
       "post": {
-        "summary": "Invite a person by name and phone with the presets they will hold — the message leaves on the platform rail once the invite is stored",
+        "summary": "Invite a person by name and phone — the message leaves on the platform rail once the invite is stored",
         "tags": [
           "invitation"
         ],
@@ -4839,33 +4733,11 @@
                   "phoneE164": {
                     "type": "string",
                     "pattern": "^\\+[1-9]\\d{6,14}$"
-                  },
-                  "roles": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "enum": [
-                        "epc_owner",
-                        "sales_manager",
-                        "sales_executive",
-                        "survey_engineer",
-                        "design_engineer",
-                        "project_manager",
-                        "field_technician",
-                        "installation_team_member",
-                        "hr_admin",
-                        "finance",
-                        "operations",
-                        "marketing"
-                      ]
-                    },
-                    "minItems": 1
                   }
                 },
                 "required": [
                   "inviteeName",
-                  "phoneE164",
-                  "roles"
+                  "phoneE164"
                 ]
               }
             }
@@ -4891,27 +4763,6 @@
                     "phoneE164": {
                       "type": "string",
                       "pattern": "^\\+[1-9]\\d{6,14}$"
-                    },
-                    "roles": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "epc_owner",
-                          "sales_manager",
-                          "sales_executive",
-                          "survey_engineer",
-                          "design_engineer",
-                          "project_manager",
-                          "field_technician",
-                          "installation_team_member",
-                          "hr_admin",
-                          "finance",
-                          "operations",
-                          "marketing"
-                        ]
-                      },
-                      "minItems": 1
                     },
                     "status": {
                       "type": "string",
@@ -4940,7 +4791,6 @@
                     "id",
                     "inviteeName",
                     "phoneE164",
-                    "roles",
                     "status",
                     "inviterUserId",
                     "sentAt",
@@ -5406,27 +5256,6 @@
                             "type": "string",
                             "pattern": "^\\+[1-9]\\d{6,14}$"
                           },
-                          "roles": {
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "enum": [
-                                "epc_owner",
-                                "sales_manager",
-                                "sales_executive",
-                                "survey_engineer",
-                                "design_engineer",
-                                "project_manager",
-                                "field_technician",
-                                "installation_team_member",
-                                "hr_admin",
-                                "finance",
-                                "operations",
-                                "marketing"
-                              ]
-                            },
-                            "minItems": 1
-                          },
                           "status": {
                             "type": "string",
                             "enum": [
@@ -5454,7 +5283,6 @@
                           "id",
                           "inviteeName",
                           "phoneE164",
-                          "roles",
                           "status",
                           "inviterUserId",
                           "sentAt",
@@ -5737,27 +5565,6 @@
                       "type": "string",
                       "pattern": "^\\+[1-9]\\d{6,14}$"
                     },
-                    "roles": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "epc_owner",
-                          "sales_manager",
-                          "sales_executive",
-                          "survey_engineer",
-                          "design_engineer",
-                          "project_manager",
-                          "field_technician",
-                          "installation_team_member",
-                          "hr_admin",
-                          "finance",
-                          "operations",
-                          "marketing"
-                        ]
-                      },
-                      "minItems": 1
-                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -5785,7 +5592,6 @@
                     "id",
                     "inviteeName",
                     "phoneE164",
-                    "roles",
                     "status",
                     "inviterUserId",
                     "sentAt",
@@ -6164,27 +5970,6 @@
                       "type": "string",
                       "pattern": "^\\+[1-9]\\d{6,14}$"
                     },
-                    "roles": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "epc_owner",
-                          "sales_manager",
-                          "sales_executive",
-                          "survey_engineer",
-                          "design_engineer",
-                          "project_manager",
-                          "field_technician",
-                          "installation_team_member",
-                          "hr_admin",
-                          "finance",
-                          "operations",
-                          "marketing"
-                        ]
-                      },
-                      "minItems": 1
-                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -6197,7 +5982,6 @@
                     "inviterName",
                     "companyName",
                     "phoneE164",
-                    "roles",
                     "status"
                   ]
                 }
@@ -6429,7 +6213,7 @@
     },
     "/invitations/landing/{token}/accept": {
       "post": {
-        "summary": "Join: the membership and its roles in one transaction, on the session the invite’s own phone opened",
+        "summary": "Join: the membership in one transaction, on the session the invite’s own phone opened",
         "tags": [
           "invitation"
         ],
@@ -6496,26 +6280,8 @@
                           "type": "string",
                           "format": "uuid"
                         },
-                        "roles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "epc_owner",
-                              "sales_manager",
-                              "sales_executive",
-                              "survey_engineer",
-                              "design_engineer",
-                              "project_manager",
-                              "field_technician",
-                              "installation_team_member",
-                              "hr_admin",
-                              "finance",
-                              "operations",
-                              "marketing"
-                            ]
-                          },
-                          "minItems": 1
+                        "isOwner": {
+                          "type": "boolean"
                         },
                         "authorizationVersion": {
                           "type": "integer",
@@ -6524,7 +6290,7 @@
                       },
                       "required": [
                         "tenantId",
-                        "roles",
+                        "isOwner",
                         "authorizationVersion"
                       ],
                       "nullable": true
@@ -9024,7 +8790,7 @@
     },
     "/tenants": {
       "post": {
-        "summary": "Company signup — the tenant, the owner membership and the owner role in one transaction; the same retry key answers with the same company",
+        "summary": "Company signup — the tenant and the owner’s membership in one transaction; the same retry key answers with the same company",
         "tags": [
           "tenant"
         ],
@@ -9122,26 +8888,8 @@
                           "type": "string",
                           "format": "uuid"
                         },
-                        "roles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "epc_owner",
-                              "sales_manager",
-                              "sales_executive",
-                              "survey_engineer",
-                              "design_engineer",
-                              "project_manager",
-                              "field_technician",
-                              "installation_team_member",
-                              "hr_admin",
-                              "finance",
-                              "operations",
-                              "marketing"
-                            ]
-                          },
-                          "minItems": 1
+                        "isOwner": {
+                          "type": "boolean"
                         },
                         "authorizationVersion": {
                           "type": "integer",
@@ -9150,7 +8898,7 @@
                       },
                       "required": [
                         "tenantId",
-                        "roles",
+                        "isOwner",
                         "authorizationVersion"
                       ],
                       "nullable": true
@@ -9808,7 +9556,7 @@
     },
     "/tenants/me/members": {
       "get": {
-        "summary": "The roster: presets held, status and last-active, for the Team screen — read by whoever manages the team",
+        "summary": "The roster: status and last-active, for the Team screen — read by the owner",
         "tags": [
           "tenant"
         ],
@@ -9861,25 +9609,8 @@
                             "type": "string",
                             "pattern": "^\\+[1-9]\\d{6,14}$"
                           },
-                          "roles": {
-                            "type": "array",
-                            "items": {
-                              "type": "string",
-                              "enum": [
-                                "epc_owner",
-                                "sales_manager",
-                                "sales_executive",
-                                "survey_engineer",
-                                "design_engineer",
-                                "project_manager",
-                                "field_technician",
-                                "installation_team_member",
-                                "hr_admin",
-                                "finance",
-                                "operations",
-                                "marketing"
-                              ]
-                            }
+                          "isOwner": {
+                            "type": "boolean"
                           },
                           "status": {
                             "type": "string",
@@ -9900,7 +9631,7 @@
                           "userId",
                           "name",
                           "phoneE164",
-                          "roles",
+                          "isOwner",
                           "status",
                           "lastActiveAt"
                         ]
@@ -10198,522 +9929,9 @@
         }
       }
     },
-    "/tenants/me/members/{membershipId}/roles": {
-      "put": {
-        "summary": "Replace the presets a person holds, old → new — refused when it would remove the last EPC Owner, or the caller’s own",
-        "tags": [
-          "tenant"
-        ],
-        "parameters": [
-          {
-            "name": "membershipId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "description": "Body",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "roles": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "enum": [
-                        "epc_owner",
-                        "sales_manager",
-                        "sales_executive",
-                        "survey_engineer",
-                        "design_engineer",
-                        "project_manager",
-                        "field_technician",
-                        "installation_team_member",
-                        "hr_admin",
-                        "finance",
-                        "operations",
-                        "marketing"
-                      ]
-                    },
-                    "minItems": 1
-                  }
-                },
-                "required": [
-                  "roles"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "membershipId": {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    "userId": {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "phoneE164": {
-                      "type": "string",
-                      "pattern": "^\\+[1-9]\\d{6,14}$"
-                    },
-                    "roles": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "epc_owner",
-                          "sales_manager",
-                          "sales_executive",
-                          "survey_engineer",
-                          "design_engineer",
-                          "project_manager",
-                          "field_technician",
-                          "installation_team_member",
-                          "hr_admin",
-                          "finance",
-                          "operations",
-                          "marketing"
-                        ]
-                      }
-                    },
-                    "status": {
-                      "type": "string",
-                      "enum": [
-                        "invited",
-                        "active",
-                        "deactivated"
-                      ]
-                    },
-                    "lastActiveAt": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": true
-                    }
-                  },
-                  "required": [
-                    "membershipId",
-                    "userId",
-                    "name",
-                    "phoneE164",
-                    "roles",
-                    "status",
-                    "lastActiveAt"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "400",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "VALIDATION_FAILED"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "401",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "x-extensible-enum": [
-                            "UNAUTHENTICATED",
-                            "NO_CREDENTIAL"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "403",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "FORBIDDEN"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "404",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "NOT_FOUND"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "409",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "CONFLICT"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "422",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "x-extensible-enum": [
-                            "LAST_OWNER",
-                            "OWN_ADMIN"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "500",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "object",
-                      "properties": {
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "INTERNAL"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "path": {
-                                "type": "string"
-                              },
-                              "issue": {
-                                "type": "string"
-                              }
-                            },
-                            "required": [
-                              "path",
-                              "issue"
-                            ]
-                          }
-                        },
-                        "requestId": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message",
-                        "requestId"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/tenants/me/members/{membershipId}/deactivate": {
       "post": {
-        "summary": "End a person’s access — deactivated, never deleted; refused when they are the last EPC Owner",
+        "summary": "End a person’s access — deactivated, never deleted; refused for the owner",
         "tags": [
           "tenant"
         ],
@@ -10751,25 +9969,8 @@
                       "type": "string",
                       "pattern": "^\\+[1-9]\\d{6,14}$"
                     },
-                    "roles": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "epc_owner",
-                          "sales_manager",
-                          "sales_executive",
-                          "survey_engineer",
-                          "design_engineer",
-                          "project_manager",
-                          "field_technician",
-                          "installation_team_member",
-                          "hr_admin",
-                          "finance",
-                          "operations",
-                          "marketing"
-                        ]
-                      }
+                    "isOwner": {
+                      "type": "boolean"
                     },
                     "status": {
                       "type": "string",
@@ -10790,7 +9991,7 @@
                     "userId",
                     "name",
                     "phoneE164",
-                    "roles",
+                    "isOwner",
                     "status",
                     "lastActiveAt"
                   ]
@@ -11484,7 +10685,7 @@
     },
     "/tenants/join-requests": {
       "post": {
-        "summary": "Ask the oldest company with this exact name and city to add me — a notice to each of its EPC Owners; a repeat sends nothing new",
+        "summary": "Ask the oldest company with this exact name and city to add me — a notice to its owner; a repeat sends nothing new",
         "tags": [
           "tenant"
         ],

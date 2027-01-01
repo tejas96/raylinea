@@ -17,7 +17,7 @@ export interface ChipProps {
 }
 
 /**
- * A state's tone, or one of the three hues that label a KIND (a role, a category) and never a state.
+ * A state's tone, or one of the three hues that label a KIND (a category) and never a state.
  */
 export type BadgeTone =
   | 'neutral'

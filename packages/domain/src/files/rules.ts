@@ -1,6 +1,3 @@
-import type { Capability } from '../authz/capabilities';
-import { can } from '../authz/policy';
-import type { RolePreset } from '../authz/roles';
 import type { SubjectKind } from '../subject/kinds';
 import type { FileContentType } from './vocabulary';
 
@@ -30,9 +27,9 @@ export const FILE_STORE_ATTEMPTS = 2;
  * without saying who may read its files.
  */
 export interface FileSubjectRule {
-  /** A capability, or `self`: only the person the subject is may store against it. */
-  readonly upload: Capability | 'self';
-  readonly read: Capability | 'member';
+  /** The company's owner, or `self`: only the person the subject is may store against it. */
+  readonly upload: 'owner' | 'self';
+  readonly read: 'owner' | 'member';
   readonly maxBytes: number;
   readonly contentTypes: readonly FileContentType[];
 }
@@ -46,7 +43,7 @@ export type FileSubjectKind = (typeof FILE_SUBJECT_KINDS)[number];
 
 export const FILE_SUBJECT_RULES: Readonly<Record<FileSubjectKind, FileSubjectRule>> = {
   /**
-   * A person's photo in this company: stored by that person alone, whatever they hold,
+   * A person's photo in this company: stored by that person alone
    * and seen by everyone they work with. Its ref is their user id.
    */
   user_account: {
@@ -69,16 +66,16 @@ export function judgeFileDeclaration(
   return 'accepted';
 }
 
-/** A `self` kind needs no capability, only that the subject is the caller. */
+/** A `self` kind is stored by the person it is about, the owner included only for their own. */
 export function mayUploadFile(
-  roles: readonly RolePreset[],
+  isOwner: boolean,
   rule: FileSubjectRule,
   subjectIsCaller: boolean,
 ): boolean {
-  return rule.upload === 'self' ? subjectIsCaller : can(roles, rule.upload);
+  return rule.upload === 'self' ? subjectIsCaller : isOwner;
 }
 
 /** `member` reads for anyone the session guard already admitted into the company. */
-export function mayReadFile(roles: readonly RolePreset[], rule: FileSubjectRule): boolean {
-  return rule.read === 'member' || can(roles, rule.read);
+export function mayReadFile(isOwner: boolean, rule: FileSubjectRule): boolean {
+  return rule.read === 'member' || isOwner;
 }

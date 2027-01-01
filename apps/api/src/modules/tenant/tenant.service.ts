@@ -6,7 +6,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import {
-  type AssignRoles,
   type CreateHeaders,
   type CreateTenant,
   type Member,
@@ -23,11 +22,10 @@ import { ContractException } from '../../common/errors/contract-exception';
 import { AuthService } from '../auth/auth.public';
 import { MarketPackService } from '../market/market.public';
 import { TenantAdminRepository, type TenantRow } from './tenant.admin.repository';
-import type { MemberRow } from './tenant.members.repository';
-import { TenantRepository, type TransitionOutcome } from './tenant.repository';
+import { type DeactivateOutcome, type MemberRow, TenantRepository } from './tenant.repository';
 
 /**
- * Company signup, the tenant reads and role administration. The
+ * Company signup, the tenant reads and the end of a person's access. The
  * server assigns market and currency from the owner's phone and the market's pack;
  * nothing about the company beyond the three signup fields is stored here.
  */
@@ -94,18 +92,6 @@ export class TenantService {
     return rows.map((row) => ({ tenantId: row.id, companyName: row.companyName, city: row.city }));
   }
 
-  /** The presets a person holds, replaced as a whole and guarded. */
-  async assignRoles(
-    tenantId: string,
-    membershipId: string,
-    body: AssignRoles,
-    act: Act,
-  ): Promise<Member> {
-    return toMember(
-      admitted(await this.scoped.assignRoles(tenantId, membershipId, body.roles, act)),
-    );
-  }
-
   /** Deactivated, never deleted: the row flips, then every session under this company ends. */
   async deactivateMember(tenantId: string, membershipId: string, act: Act): Promise<Member> {
     const member = admitted(await this.scoped.deactivate(tenantId, membershipId, act));
@@ -116,8 +102,8 @@ export class TenantService {
   }
 }
 
-/** The row a transition produced, or its refusal as the contract declares it. */
-function admitted(result: TransitionOutcome): MemberRow {
+/** The row a deactivation left, or its refusal as the contract declares it. */
+function admitted(result: DeactivateOutcome): MemberRow {
   switch (result.outcome) {
     case 'done':
       return result.member;
@@ -128,13 +114,7 @@ function admitted(result: TransitionOutcome): MemberRow {
     case 'last-owner':
       throw new ContractException(
         'LAST_OWNER',
-        'This person is the only EPC Owner. A company always keeps at least one EPC Owner and one person who can manage the team.',
-        HttpStatus.UNPROCESSABLE_ENTITY,
-      );
-    case 'own-admin':
-      throw new ContractException(
-        'OWN_ADMIN',
-        "You can't remove your own EPC Owner — another EPC Owner can.",
+        'This person owns the company. A company always keeps its owner.',
         HttpStatus.UNPROCESSABLE_ENTITY,
       );
   }
@@ -158,7 +138,7 @@ function toMember(row: MemberRow): Member {
     userId: row.userId,
     name: row.name ?? '',
     phoneE164: row.phoneE164,
-    roles: [...row.roles],
+    isOwner: row.isOwner,
     status: row.status,
     lastActiveAt: row.lastActiveAt?.toISOString() ?? null,
   };

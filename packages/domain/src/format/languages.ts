@@ -5,7 +5,7 @@
  * pack (the pack declares it, which makes a label change a data update rather than a release),
  * so `packages/domain` must be able to name a language — and this package imports nothing in the
  * workspace, so it cannot reach the contract's `UiLanguage`. Contracts derives `z.enum` from this
- * tuple the way it already does for `ROLE_PRESETS`, and re-exports it, so no consumer moved.
+ * tuple and re-exports it, so no consumer moved.
  *
  * Per-USER, not per-tenant, and distinct from the tenant's MARKET: a Marathi-reading user
  * in an Indian tenant still reads INR in lakh/crore grouping. Never derive one from the other.
