@@ -20,12 +20,14 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - `Subjects`: how another module reads your record's name, and whether the actor may see it. To-dos, files and histories ask it.
 - `SearchSources`: the search box. `OpenWork`: what is handed over when a person leaves.
 - `makeTask` (`modules/task/task.public.ts`): a to-do that a rule writes, once for each `sourceKey`.
-- `hangFile` (`modules/file/file.public.ts`): ties an uploaded file to your record. `nextNumber` (`common/db/number-series.repository.ts`): the next number of a paper, without a gap.
+- `hangFile` (`modules/file/file.public.ts`): ties an uploaded file to your record.
+- `FactSources` (`common/facts`): what is known of your record, for conditions, prices and templates. The names are lines in `packages/domain/src/facts/`; `GET /facts/…` shows them, without those of a right the reader lacks.
+- `NumberService.giver` (`modules/number/number.public.ts`): the next number of a paper, without a gap. Ask for it before the transaction, call it inside, before you lock a row. Your table has a unique key of company, kind and number.
 
 ## Commands
 
 - `pnpm --filter @raylinea/api dev | build | typecheck`
-- `pnpm --filter @raylinea/api pack:publish`: stores the market pack as its next revision.
+- `pnpm --filter @raylinea/api pack:publish`: stores each market's pack as its next revision.
 - `curl localhost:8084/health`: alive. `/health/ready`: ready.
 
 ## Local conventions

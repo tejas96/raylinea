@@ -50,6 +50,8 @@ const marketSchema = z.object({
   currencyCode: currencyCodeSchema,
   dialCode: z.string(),
   timeZone: z.string(),
+  /** The languages its people are offered first, the usual one on top. */
+  languages: z.array(z.string()),
 });
 export type Market = z.infer<typeof marketSchema>;
 

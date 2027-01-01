@@ -1,11 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { companyProfile, type Db, membership, role, session, tenant, uuidv7 } from '@raylinea/db';
-import { isTypedName, LOG_DAYS_START, type MarketPack } from '@raylinea/domain';
+import {
+  companyProfile,
+  type Db,
+  membership,
+  numberFormat,
+  numberSeries,
+  role,
+  session,
+  tenant,
+  uuidv7,
+} from '@raylinea/db';
+import { addressIn, isTypedName, LOG_DAYS_START, type MarketPack } from '@raylinea/domain';
 import { and, eq, isNotNull, lte, sql } from 'drizzle-orm';
 import type { EventActor, RequestTrace } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
-import { hasNumbers } from '../../common/db/number-series.repository';
+import { hasNumbers, lockNumbers } from '../../common/db/number-series.repository';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
 import type { Person } from '../auth/auth.public';
@@ -105,13 +115,11 @@ export class CompanyAdminRepository {
   }
 
   /** `null` once a paper has a number: its amounts and its tax are of the old market. */
-  async changeMarket(
-    actor: EventActor,
-    { market, formats }: MarketPack,
-  ): Promise<readonly string[] | null> {
+  async changeMarket(actor: EventActor, pack: MarketPack): Promise<readonly string[] | null> {
     const { companyId } = actor;
+    const { market, formats } = pack;
     return this.db.transaction(async (tx) => {
-      // The first number of a series waits for this lock, so none is given in between.
+      await lockNumbers(tx, companyId);
       const [before] = await tx.select().from(tenant).where(eq(tenant.id, companyId)).for('update');
       if (before === undefined || (await hasNumbers(tx, companyId))) return null;
       if (before.marketCode === market) return [];
@@ -119,13 +127,24 @@ export class CompanyAdminRepository {
         .update(tenant)
         .set({ marketCode: market, currencyCode: formats.currency })
         .where(eq(tenant.id, companyId));
+      // None is given yet, and a format can break the new market's rule for an invoice.
+      await tx.delete(numberFormat).where(eq(numberFormat.tenantId, companyId));
+      await tx.delete(numberSeries).where(eq(numberSeries.tenantId, companyId));
+      const [own] = await tx
+        .select({ address: companyProfile.address })
+        .from(companyProfile)
+        .where(eq(companyProfile.tenantId, companyId))
+        .for('update');
       const [profile] = await tx
         .update(companyProfile)
         .set({
           timeZone: formats.timeZone,
           measurementSystem: formats.measurementSystem,
-          // A number of the old market's tax office means nothing in the new one.
+          // A number of the old market's offices means nothing in the new one, and nor does its money year.
           taxRegistrations: {},
+          companyNumbers: {},
+          moneyYearStartMonth: null,
+          address: addressIn(pack.address, own?.address ?? {}),
           version: sql`${companyProfile.version} + 1`,
           updatedAt: new Date(),
           updatedBy: actor.memberId,

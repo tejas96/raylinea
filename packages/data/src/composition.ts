@@ -2,8 +2,10 @@ import { type AuthRepository, createAuthRepository } from './auth/repository';
 import { createApiClient } from './client/client';
 import { type CompanyRepository, createCompanyRepository } from './company/repository';
 import { createEventRepository, type EventRepository } from './event/repository';
+import { createFactRepository, type FactRepository } from './fact/repository';
 import { createFileRepository, type FileRepository } from './file/repository';
 import { createMarketRepository, type MarketRepository } from './market/repository';
+import { createNumberRepository, type NumberRepository } from './number/repository';
 import { createProfileRepository, type ProfileRepository } from './profile/repository';
 import { createRoleRepository, type RoleRepository } from './role/repository';
 import { createSearchRepository, type SearchRepository } from './search/repository';
@@ -16,8 +18,10 @@ export interface Repositories {
   auth: AuthRepository;
   company: CompanyRepository;
   event: EventRepository;
+  fact: FactRepository;
   file: FileRepository;
   market: MarketRepository;
+  number: NumberRepository;
   profile: ProfileRepository;
   role: RoleRepository;
   search: SearchRepository;
@@ -36,8 +40,10 @@ export function createRepositoryRegistry(config: TransportConfig): Repositories 
     auth: createAuthRepository(api),
     company: createCompanyRepository(api),
     event: createEventRepository(api),
+    fact: createFactRepository(api),
     file: createFileRepository(api),
     market: createMarketRepository(api),
+    number: createNumberRepository(api),
     profile: createProfileRepository(api),
     role: createRoleRepository(api),
     search: createSearchRepository(api),

@@ -96,6 +96,8 @@ function dayOf(pack: FormatPack, value: string | Date | number): Day | null {
 function written(pattern: string, day: Day, language: UiLanguage, style: NameStyle): string {
   return pattern
     .replace('{day}', day.day)
+    .replace('{dd}', day.day.padStart(2, '0'))
+    .replace('{mm}', String(day.month).padStart(2, '0'))
     .replace('{year}', String(day.year))
     .replace('{month}', () => monthName(language, day.month, style));
 }
@@ -111,6 +113,23 @@ export function formatDate(
   return written(pack.datePatterns.full, day, language, 'short');
 }
 
+/** `2026-03-12` → `12 March 2026`, as a paper says it. */
+export function formatLongDate(
+  pack: FormatPack,
+  value: string | Date | number,
+  language: UiLanguage,
+): string {
+  const day = dayOf(pack, value);
+  return day === null ? '' : written(pack.datePatterns.long, day, language, 'long');
+}
+
+/** The part of a day-first pattern that says the day, `{dd}.` in `{dd}.{mm}.{year}`, or `null`. */
+function dayAlone(pattern: string): string | null {
+  const day = pattern.search(/\{(?:day|dd)\}/);
+  const month = pattern.search(/\{(?:month|mm)\}/);
+  return day < month ? pattern.slice(0, month).trimEnd() : null;
+}
+
 /** `2026-03-01`, `2026-03-31` → `1–31 Mar 2026`: what both ends share is said once. */
 export function formatDateRange(
   pack: FormatPack,
@@ -124,6 +143,8 @@ export function formatDateRange(
   const say = (pattern: string, day: Day) => written(pattern, day, language, 'short');
   const sameMonth = start.year === end.year && start.month === end.month;
   if (sameMonth && start.day === end.day) return say(full, start);
+  const first = dayAlone(full);
+  if (sameMonth && first !== null) return `${say(first, start)}–${say(full, end)}`;
   if (sameMonth) return say(full, { ...end, day: `${start.day}–${end.day}` });
   if (start.year !== end.year || !full.includes(dayMonth)) {
     return `${say(full, start)}${TO}${say(full, end)}`;

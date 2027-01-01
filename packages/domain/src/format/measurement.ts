@@ -43,7 +43,7 @@ const SQUARE_FEET_PER_SQUARE_METRE = 1 / (METRES_PER_FOOT * METRES_PER_FOOT);
 export function formatArea(
   pack: FormatPack,
   squareMetres: number,
-  system: MeasurementSystem,
+  system: MeasurementSystem = pack.measurementSystem,
   digits = 0,
 ): string {
   if (system === 'imperial') {
@@ -53,4 +53,16 @@ export function formatArea(
     return `${feet}${NBSP}sq${NBSP}ft`;
   }
   return `${formatNumber(pack, squareMetres, { maximumFractionDigits: digits })}${NBSP}m²`;
+}
+
+/** A temperature held in degrees Celsius, in the reader's system: `21 °C`, `70 °F`. */
+export function formatTemperature(
+  pack: FormatPack,
+  celsius: number,
+  system: MeasurementSystem = pack.measurementSystem,
+  digits = 0,
+): string {
+  const isImperial = system === 'imperial';
+  const value = isImperial ? celsius * 1.8 + 32 : celsius;
+  return formatWithUnit(pack, value, isImperial ? '°F' : '°C', { maximumFractionDigits: digits });
 }

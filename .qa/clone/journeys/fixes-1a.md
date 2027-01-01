@@ -12,3 +12,8 @@ All eight are accepted. Paths under `apps/api/src/`.
 8. **`role.manage` can un-hide pages of the own role.** `role.service.ts`. Refuse to give back a page that is hidden from the actor.
 
 Look for the same pattern elsewhere before you close each one.
+
+Two small ones from my own look at step 1B:
+
+9. **English in Germany prints "31. March 2027".** The long date mixes the German dot with an English month. In English it is "31 March 2027".
+10. **Left out of the packs:** the base rate for late interest (Germany 2.02 % since 1 January 2027) and the fee for the seller on UPI. Both come with the invoice step (4A): facts sections 2 and 8.

@@ -2,10 +2,13 @@
 
 - No framework, storage, network, environment or clock. Rules, catalogs and market values come in as parameters, never as a module global.
 - **A market fact is a value on `MarketPack` (`market/pack.ts`), never a constant.**
-- A fact of a key that exists goes into that key: its `pack.ts`, its `pack-schema.ts` and each market's values.
+- A fact of a key that exists goes into that key: its `pack.ts`, its `pack-schema.ts` and each market's values (`packs/<code>/<key>.ts`).
+- **Each value has a line in `packs/<code>/sources.ts`**: where it was read and when, or why it is `unproven`. `factsToConfirm` lists those.
+- A new market is a folder in `packs/`, its line in `ALL_PACKS` and its code in `market/code.ts`, then `pack:publish`. Its labels are English in the pack, and their translations words (`packLabels`).
 - A new key comes with the module that needs it: its folder beside `format/`, its property on `MarketPack`, its name in `PACK_KEYS`.
-- A stored pack is older than the code: a new field or a new key gets a `.default()`, or every stored pack is refused and the app stops.
+- A stored pack is older than the code: a new field gets a `.default()`, a new key `orStart` (`market/stored-values.ts`), or every stored pack is refused and the app stops.
 - Keep `format/pack.ts` flat: `useFormat` of `packages/ui` and every stored pack read its fields as they are.
-- A catalogue is a list of permanent names, and each module adds its lines: rights and pages (`rights/`), events (`events/<area>-events.ts`), notices (`notices/`), file kinds (`files/kinds.ts`). Each line has a word in `packages/i18n`.
+- A catalogue is a list of permanent names, and each module adds its lines: rights and pages (`rights/`), events (`events/<area>-events.ts`), notices (`notices/`), file kinds (`files/kinds.ts`), facts (`facts/<area>-facts.ts`), kinds of numbered papers (`numbers/kinds.ts`). Each line has a word in `packages/i18n`.
 - A new language is one line in `LANGUAGES` (`format/languages.ts`) and its word file (`packages/i18n/CLAUDE.md`).
+- A rule that a company writes is a `Condition` (`conditions/`). It is stored as data and can be newer than the code: an unknown fact or test answers `cannotTell`, and never `yes`. Check one with `conditionProblems` before it is saved.
 - An amount is `MinorUnits`, a rate is `BasisPoints`. Only `money/` rounds: `applyRate` and `amountForQuantity`.

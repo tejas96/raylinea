@@ -17,6 +17,7 @@ import { meSchema } from './person';
 
 const c = initContract();
 
+const MONTHS = 12;
 const PART_NAME_MAX = 40;
 const PART_MAX = 200;
 const EMAIL_MAX = 254;
@@ -35,6 +36,8 @@ export const companyProfileSchema = z.object({
   logoFileId: uuidSchema.nullable(),
   address: packValuesSchema,
   taxRegistrations: packValuesSchema,
+  /** Its other official numbers. One that is a person's own shows its last signs to who may not edit. */
+  companyNumbers: packValuesSchema,
   phoneE164: z.string().nullable(),
   email: z.string().nullable(),
   website: z.string().nullable(),
@@ -43,6 +46,8 @@ export const companyProfileSchema = z.object({
   /** How many devices a person may stay signed in on; `null` for any number. */
   deviceLimit: z.number().int().nullable(),
   logDays: z.number().int(),
+  /** The month its money year opens in: the market's, until the company sets another one. */
+  moneyYearStartMonth: z.number().int(),
   marketCode: marketCodeSchema,
   currencyCode: currencyCodeSchema,
   /** Whether the country may still change: until the first paper has a number. */
@@ -64,6 +69,7 @@ export const companyChangeSchema = z.object({
   logoFileId: uuidSchema.nullable().optional(),
   address: packValuesSchema.optional(),
   taxRegistrations: packValuesSchema.optional(),
+  companyNumbers: packValuesSchema.optional(),
   phoneE164: phoneE164Schema.nullable().optional(),
   email: z.string().trim().email().max(EMAIL_MAX).nullable().optional(),
   website: z.string().trim().url().max(WEBSITE_MAX).nullable().optional(),
@@ -71,6 +77,8 @@ export const companyChangeSchema = z.object({
   measurementSystem: z.enum(MEASUREMENT_SYSTEMS).optional(),
   deviceLimit: z.number().int().min(1).max(DEVICE_LIMIT_MAX).nullable().optional(),
   logDays: z.number().int().min(LOG_DAYS_MIN).max(LOG_DAYS_MAX).optional(),
+  /** `null` takes the market's again. */
+  moneyYearStartMonth: z.number().int().min(1).max(MONTHS).nullable().optional(),
 });
 export type CompanyChange = z.infer<typeof companyChangeSchema>;
 

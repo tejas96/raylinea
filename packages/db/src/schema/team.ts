@@ -34,6 +34,11 @@ export const companyProfile = pgTable(
     taxRegistrations: jsonb('tax_registrations')
       .$type<Readonly<Record<string, string>>>()
       .notNull(),
+    /** Number type of the market's `identity` to its value. */
+    companyNumbers: jsonb('company_numbers')
+      .$type<Readonly<Record<string, string>>>()
+      .notNull()
+      .default({}),
     phoneE164: text('phone_e164'),
     email: text('email'),
     website: text('website'),
@@ -41,6 +46,8 @@ export const companyProfile = pgTable(
     measurementSystem: text('measurement_system').$type<MeasurementSystem>().notNull(),
     deviceLimit: integer('device_limit'),
     logDays: integer('log_days').notNull(),
+    /** `null` while the market's own money year counts. */
+    moneyYearStartMonth: integer('money_year_start_month'),
     deleteAfter: at('delete_after'),
     version: integer('version').notNull(),
     updatedAt: at('updated_at').notNull(),

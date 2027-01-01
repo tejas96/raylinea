@@ -1,0 +1,57 @@
+import type { PackLabel } from '../format/languages';
+import type { AddressPack, AddressPart } from './pack';
+
+/** An address as it is stored: a value for each part that was given. */
+export type Address = Readonly<Record<string, string>>;
+
+export type AddressProblem =
+  | { readonly part: string; readonly reason: 'unknownPart' | 'unknownRegion' }
+  | { readonly part: string; readonly reason: 'malformed'; readonly format: PackLabel };
+
+function problemOf(pack: AddressPack, name: string, value: string): AddressProblem | null {
+  const part = pack.parts.find((each) => each.name === name);
+  if (part === undefined) return { part: name, reason: 'unknownPart' };
+  if (part.kind === 'region') {
+    const isKnown = pack.regions.some(({ code }) => code === value);
+    return isKnown ? null : { part: name, reason: 'unknownRegion' };
+  }
+  if (part.pattern === null || new RegExp(part.pattern).test(value)) return null;
+  return { part: name, reason: 'malformed', format: part.format ?? part.label };
+}
+
+/** What is wrong with the given parts. A part that is missing is not wrong: a form saves as it goes. */
+export function addressProblems(pack: AddressPack, address: Address): readonly AddressProblem[] {
+  return Object.entries(address).flatMap(([name, value]) => problemOf(pack, name, value) ?? []);
+}
+
+/** The required parts that are not there, for a paper that needs the whole address. */
+export function missingAddressParts(pack: AddressPack, address: Address): readonly AddressPart[] {
+  return pack.parts.filter(({ name, isRequired }) => isRequired && (address[name] ?? '') === '');
+}
+
+/** The parts that also mean something in another market's form, for a company that changes its country. */
+export function addressIn(pack: AddressPack, address: Address): Address {
+  return Object.fromEntries(
+    Object.entries(address).filter(([name, value]) => problemOf(pack, name, value) === null),
+  );
+}
+
+const TOKEN = /([^{}]*)\{(\w+)\}/g;
+
+function printedLine(line: string, readPart: (name: string) => string): string {
+  let printed = '';
+  for (const [, before = '', name = ''] of line.matchAll(TOKEN)) {
+    const value = readPart(name);
+    if (value !== '') printed += printed === '' ? value : `${before}${value}`;
+  }
+  return printed;
+}
+
+/** The address as the post of the country wants it, line by line, without the empty ones. */
+export function addressLines(pack: AddressPack, address: Address): readonly string[] {
+  const readPart = (name: string) => {
+    if (name !== 'regionName') return address[name] ?? '';
+    return pack.regions.find(({ code }) => code === address.region)?.name ?? '';
+  };
+  return pack.printed.map((line) => printedLine(line, readPart)).filter((line) => line !== '');
+}

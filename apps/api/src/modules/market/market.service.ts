@@ -68,6 +68,7 @@ export class MarketPackService {
           currencyCode: formats.currency,
           dialCode: formats.phone.dialCode,
           timeZone: formats.timeZone,
+          languages: [...formats.languages],
         };
       })
       .sort((a, b) => (a.name < b.name ? -1 : 1));

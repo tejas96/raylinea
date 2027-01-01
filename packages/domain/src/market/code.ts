@@ -12,11 +12,12 @@ declare const MARKET_CODE: unique symbol;
 /** ISO 3166-1 alpha-2, unspeakable outside this package. */
 export type MarketCode = string & { readonly [MARKET_CODE]: 'market' };
 
-/** India, the one authored market at launch. */
 export const IN_MARKET = 'IN' as MarketCode;
+export const DE_MARKET = 'DE' as MarketCode;
+export const US_MARKET = 'US' as MarketCode;
 
 /** Every authored market. A stored row may name no other code. */
-const AUTHORED_MARKETS: readonly MarketCode[] = [IN_MARKET];
+const AUTHORED_MARKETS: readonly MarketCode[] = [IN_MARKET, DE_MARKET, US_MARKET];
 
 /**
  * Re-mints the brand from a code read off a stored row, or throws. The constructor is the only

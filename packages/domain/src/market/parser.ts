@@ -1,10 +1,17 @@
 import { z } from 'zod';
+import { ADDRESS_PACK_SCHEMA } from '../address/pack-schema';
+import { CHANNELS_PACK_SCHEMA } from '../channels/pack-schema';
+import { COMPANY_PACK_SCHEMA } from '../company/pack-schema';
 import { FORMAT_PACK_SCHEMA } from '../format/pack-schema';
+import { IDENTITY_PACK_SCHEMA } from '../identity/pack-schema';
+import { PAYMENTS_PACK_SCHEMA } from '../payments/pack-schema';
 import { TAX_PACK_SCHEMA } from '../tax/pack-schema';
+import { TERMS_PACK_SCHEMA } from '../terms/pack-schema';
 import { marketCode } from './code';
 import type { PackEnvelope } from './envelope';
 import type { PackKey } from './keys';
 import type { MarketPack } from './pack';
+import { SOURCES_SCHEMA } from './sources';
 import { isRecord } from './stored-values';
 import { packVersion } from './version';
 
@@ -18,6 +25,13 @@ const PACK_SCHEMAS: {
 } = {
   tax: TAX_PACK_SCHEMA,
   formats: FORMAT_PACK_SCHEMA,
+  address: ADDRESS_PACK_SCHEMA,
+  identity: IDENTITY_PACK_SCHEMA,
+  terms: TERMS_PACK_SCHEMA,
+  channels: CHANNELS_PACK_SCHEMA,
+  payments: PAYMENTS_PACK_SCHEMA,
+  company: COMPANY_PACK_SCHEMA,
+  sources: SOURCES_SCHEMA,
 };
 
 /** One thing wrong with a stored pack: which key, where inside it, and what was found there. */

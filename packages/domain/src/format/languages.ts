@@ -65,6 +65,7 @@ export const LANGUAGES = {
   en: { name: 'English', script: 'Latn', status: 'live' },
   hi: { name: 'हिन्दी', script: 'Deva', status: 'live' },
   mr: { name: 'मराठी', script: 'Deva', status: 'live' },
+  de: { name: 'Deutsch', script: 'Latn', status: 'live' },
 } as const satisfies Readonly<Record<string, LanguageFacts>>;
 
 export type UiLanguage = keyof typeof LANGUAGES;

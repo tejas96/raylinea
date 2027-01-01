@@ -2,6 +2,7 @@ import * as event from './event';
 import * as file from './file';
 import * as link from './link';
 import * as market from './market';
+import * as number from './number';
 import * as outbox from './outbox';
 import * as person from './person';
 import * as task from './task';
@@ -23,6 +24,7 @@ export const schema = {
   ...file,
   ...task,
   ...link,
+  ...number,
 };
 
 export { companyRowColumns } from './company-row';
@@ -31,6 +33,7 @@ export * from './event';
 export * from './file';
 export * from './link';
 export * from './market';
+export * from './number';
 export * from './outbox';
 export * from './person';
 export * from './task';

@@ -1,0 +1,76 @@
+import { readingOf } from '../../market/sources';
+
+const { proven, unproven } = readingOf('2027-01-01');
+
+const LAW = 'https://www.gesetze-im-internet.de';
+const POST = 'https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/deuEn.pdf';
+
+export const DE_SOURCES = [
+  proven('address.parts', POST),
+  unproven(
+    'address.regions',
+    null,
+    'Codes of the statistics office and ISO 3166-2, from common use.',
+  ),
+  proven('formats.phone.nsnLength', 'https://www.bundesnetzagentur.de/865780'),
+  proven(
+    'formats.phone.nsnMax',
+    'https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/_DL/Nummernplan_nummernraum.pdf',
+  ),
+  unproven(
+    'formats.phone.areaCode',
+    null,
+    'Eastern codes of four and five digits are not told apart. Load the official list.',
+  ),
+  proven('tax.rates.solarZero', `${LAW}/ustg_1980/__12.html`),
+  proven('tax.rates.standard', `${LAW}/ustg_1980/__12.html`),
+  proven(
+    'tax.registrationTypes.DE_TAX',
+    'https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf',
+  ),
+  proven(
+    'tax.registrationTypes.DE_VAT',
+    'https://download.elster.de/download/schnittstellen/Pruefung_der_Steuer_und_Steueridentifikatsnummer.pdf',
+    'The sum is printed there for the tax number of a person; the VAT number uses the same one.',
+  ),
+  proven('tax.fiscalYearStartMonth', `${LAW}/estg/__4a.html`),
+  proven(
+    'identity.companyNumbers.DE_WID',
+    'https://www.bzst.de/DE/Unternehmen/Identifikationsnummern/Wirtschafts-Identifikationsnummer/wirtschaftsidentifikationsnummer_node.html',
+  ),
+  unproven('identity.companyNumbers.DE_REGISTER', null, 'The shape in common use.'),
+  unproven(
+    'identity.personalPapers',
+    `${LAW}/pauswg/__20.html`,
+    'Read in a search result only. We keep no copy of an identity card.',
+  ),
+  proven('channels.adverts', `${LAW}/uwg_2004/__7.html`),
+  unproven('channels.adverts.whatsapp', null, 'Open: WhatsApp in a company. Ask a data officer.'),
+  proven('channels.proofMonths', `${LAW}/uwg_2004/__7a.html`),
+  proven(
+    'channels.yesFadesAfterMonths',
+    'https://datenschutzkonferenz-online.de/media/oh/OH-Werbung_Februar%202022_final.pdf',
+    'Advice of the data offices, not law.',
+  ),
+  proven('channels.recordingNeeds', `${LAW}/stgb/__201.html`),
+  unproven('channels.advertHours', null, 'No law names them: a start value.'),
+  unproven('channels.serviceHours', null, 'No law names them: a start value.'),
+  proven('payments.surcharge', `${LAW}/bgb/__270a.html`),
+  unproven(
+    'payments.payCode',
+    'https://europeanpaymentscouncil.eu/sites/default/files/kb/file/2022-09/EPC069-12%20v3.0%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT_0.pdf',
+    'Read in a search result only.',
+  ),
+  unproven(
+    'payments.cash.most',
+    'https://www.springlex.eu/en/packages/aml/amlr-regulation/article-80/',
+    'A copy of the regulation, from July 2027.',
+  ),
+  proven('company.keepTimes', `${LAW}/ao_1977/__147.html`),
+  proven('company.keepTimes.invoice', `${LAW}/ustg_1980/__14b.html`),
+  unproven(
+    'company.withdrawal',
+    `${LAW}/bgb/__355.html`,
+    'A lawyer should confirm it for a contract made at home.',
+  ),
+];

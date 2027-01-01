@@ -1,5 +1,5 @@
 import { asciiDigits } from './digits';
-import type { FormatPack } from './pack';
+import type { FormatPack, PhoneFormats } from './pack';
 
 /**
  * Phone DISPLAY, from the market's spec, and the one reading of a typed or imported number
@@ -12,21 +12,25 @@ import type { FormatPack } from './pack';
 const NON_DIGIT = /\D/g;
 
 /**
- * Splits a national number into the market's groups. Digits beyond the declared groups stay in
- * the last one, so a number longer than the market expects renders whole and wrong rather than
- * short and plausible.
+ * Splits a national number into the market's groups, each after its own mark, or its area code from the
+ * rest. Digits beyond the declared groups stay in the last one, so a number longer than the market
+ * expects renders whole and wrong rather than short and plausible.
  */
-function groupNationalNumber(digits: string, groups: readonly number[]): string {
-  if (groups.length === 0) return digits;
-  const parts: string[] = [];
+function groupNationalNumber(digits: string, phone: PhoneFormats): string {
+  const { nsnGroups, nsnMarks, areaCode } = phone;
+  const area = areaCode === null ? undefined : new RegExp(`^(?:${areaCode})`).exec(digits)?.[0];
+  if (area !== undefined) return `${area} ${digits.slice(area.length)}`.trimEnd();
+  if (nsnGroups.length === 0) return digits;
+  let written = '';
   let at = 0;
-  for (const size of groups.slice(0, -1)) {
+  for (const [index, size] of nsnGroups.entries()) {
     if (at >= digits.length) break;
-    parts.push(digits.slice(at, at + size));
+    const isLast = index === nsnGroups.length - 1;
+    written += nsnMarks[index] ?? (index === 0 ? '' : ' ');
+    written += digits.slice(at, isLast ? undefined : at + size);
     at += size;
   }
-  if (at < digits.length) parts.push(digits.slice(at));
-  return parts.join(' ');
+  return written;
 }
 
 /**
@@ -52,7 +56,11 @@ function nationalNumber(pack: FormatPack, value: string): string {
 export function phoneFieldE164Of(pack: FormatPack, typed: string): string {
   const whole = phoneE164Of(pack, typed);
   if (whole !== null) return whole;
-  const entered = nationalNumber(pack, typed);
+  const digits = asciiDigits(typed).replace(NON_DIGIT, '');
+  const code = pack.phone.dialCode.replace(NON_DIGIT, '');
+  /* Another country's number, or this one's code half typed: nothing may be put before it. */
+  if (typed.trim().startsWith('+') && !digits.startsWith(code)) return `+${digits}`;
+  const entered = nationalNumber(pack, asciiDigits(typed));
   return entered.length === 0 ? '' : `${pack.phone.dialCode}${entered}`;
 }
 
@@ -78,12 +86,12 @@ export function formatPhone(pack: FormatPack, value: string, options?: PhoneOpti
   const digits = raw.replace(NON_DIGIT, '');
   const national = nationalNumber(pack, raw);
   const carriesCode = national.length !== digits.length;
-  if (options?.nationalOnly === true) return groupNationalNumber(national, pack.phone.nsnGroups);
+  if (raw.startsWith('+') && !carriesCode) return raw;
+  if (options?.nationalOnly === true) return groupNationalNumber(national, pack.phone);
   if (carriesCode) {
-    return `${pack.phone.dialCode} ${groupNationalNumber(national, pack.phone.nsnGroups)}`;
+    return `${pack.phone.dialCode} ${groupNationalNumber(national, pack.phone)}`;
   }
-  if (raw.startsWith('+')) return raw;
-  return groupNationalNumber(digits, pack.phone.nsnGroups);
+  return groupNationalNumber(digits, pack.phone);
 }
 
 /** The shape `phoneE164Schema` holds after its `+`: a non-zero first digit, seven to fifteen in all. */
@@ -100,11 +108,19 @@ export function internationalDigitsOf(typed: string): string | null {
 }
 
 /**
- * Whether the digits typed before a national number are only dialling prefixes: zeros (a trunk `0`)
- * and this market's own calling code, in any of the ways people write them — `0`, `91`, `091`, `910`.
+ * The national number in digits written the national way: without the zeros dialled before it, and without
+ * the market's own calling code where the digits are too many for a national number (`91 98450 27746`).
  */
-function onlyDiallingPrefix(prefix: string, code: string): boolean {
-  return new RegExp(`^0*(?:${code})?0*$`).test(prefix);
+function nationalDigitsOf(digits: string, phone: PhoneFormats): string {
+  const code = phone.dialCode.replace(NON_DIGIT, '');
+  const bare = digits.replace(/^0+/, '');
+  const hasCode = bare.length > phone.nsnLength && bare.startsWith(code);
+  return hasCode ? bare.slice(code.length).replace(/^0+/, '') : bare;
+}
+
+function isNational(digits: string, { nsnMin, nsnMax, pattern }: PhoneFormats): boolean {
+  if (digits.length < nsnMin || digits.length > nsnMax) return false;
+  return pattern === null || new RegExp(pattern).test(digits);
 }
 
 /**
@@ -113,24 +129,32 @@ function onlyDiallingPrefix(prefix: string, code: string): boolean {
  * `+91 (0) 98450 27746`, `0091 9845027746` and `९८४५० २७७४६` all read `+919845027746`. A number
  * written with `+` or `00` and another market's code is kept whole when it has an international
  * number's shape. `null` when the text is not a number this market can store: too few digits, too
- * many, or digits before the national number that are no dialling prefix.
+ * many, or none that the market gives out.
  */
 export function phoneE164Of(pack: FormatPack, raw: string): string | null {
+  const { phone } = pack;
   const typed = asciiDigits(raw);
-  const code = pack.phone.dialCode.replace(NON_DIGIT, '');
-  const { nsnLength } = pack.phone;
+  const code = phone.dialCode.replace(NON_DIGIT, '');
   const international = internationalDigitsOf(typed);
-  if (international !== null) {
-    if (!international.startsWith(code)) {
-      return INTERNATIONAL_DIGITS.test(international) ? `+${international}` : null;
-    }
-    /* `+91 (0) 98450 27746`: the trunk zero some write after the code is no digit of the number. */
-    const national = international.slice(code.length).replace(/^0+/, '');
-    return national.length === nsnLength ? `${pack.phone.dialCode}${national}` : null;
+  if (international !== null && !international.startsWith(code)) {
+    return INTERNATIONAL_DIGITS.test(international) ? `+${international}` : null;
   }
-  const digits = typed.replace(NON_DIGIT, '');
-  if (digits.length < nsnLength) return null;
-  const national = digits.slice(digits.length - nsnLength);
-  const prefix = digits.slice(0, digits.length - nsnLength);
-  return onlyDiallingPrefix(prefix, code) ? `${pack.phone.dialCode}${national}` : null;
+  /* `+91 (0) 98450 27746`: the trunk zero some write after the code is no digit of the number. */
+  const national =
+    international === null
+      ? nationalDigitsOf(typed.replace(NON_DIGIT, ''), phone)
+      : international.slice(code.length).replace(/^0+/, '');
+  return isNational(national, phone) ? `${phone.dialCode}${national}` : null;
+}
+
+/** Whether a stored number can be one: of this market's shape, or of another country. */
+export function isPhone(pack: FormatPack, e164: string): boolean {
+  return phoneE164Of(pack, e164) === e164;
+}
+
+/** Whether a stored number of this market takes a text; `null` where that cannot be told from it. */
+export function isMobile(pack: FormatPack, e164: string): boolean | null {
+  const { dialCode, mobile } = pack.phone;
+  if (mobile === null || !e164.startsWith(dialCode)) return null;
+  return new RegExp(mobile).test(e164.slice(dialCode.length));
 }

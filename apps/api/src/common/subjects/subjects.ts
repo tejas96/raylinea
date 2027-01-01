@@ -17,6 +17,8 @@ export interface Subject {
   readonly customerId?: string | null;
   readonly leadId?: string | null;
   readonly projectId?: string | null;
+  /** The member it is about, or is given to. */
+  readonly memberId?: string | null;
 }
 
 export interface SubjectReader {

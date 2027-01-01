@@ -1,7 +1,7 @@
 # Open questions of markets.jsonl
 
-Written 1 January 2027. 101 of the 189 ideas hold an open question, some for more than one market: 130 lines below.
-**35 answered** with an official source · **12 answered, unproven** (press, a firm, common knowledge) · **83 stay open**, each with the reason, a safe default and who can answer.
+Written 1 January 2027. 102 of the 189 ideas hold an open question, some for more than one market: 132 lines below.
+**35 answered** with an official source · **12 answered, unproven** (press, a firm, common knowledge) · **85 stay open**, each with the reason, a safe default and who can answer.
 "Refused today" or "did not answer today" = the official page did not open on 1 January 2027; the link is the place to check.
 
 ## The ones that matter most
@@ -63,6 +63,8 @@ Written 1 January 2027. 101 of the 189 ideas hold an open question, some for mor
 | M-HR-4-014 | IN | ESI sick money: days and rate | **answered, unproven** | 70 % of the wage for up to 91 days a year; from common knowledge, the page did not answer today | https://www.esic.gov.in/information-benefits |
 | M-HR-4-016 | DE | Rate for overtime | **stays open** | The law on hours names none; contract or trade agreement says it, often time off. Field per company, no default | the company's contract; trade body |
 | M-HR-4-017 | US | California: must breaks be recorded? | **stays open** | Not read at the source. Record start and end of the meal break: safe and cheap | labour office; lawyer |
+| M-HR-4-026 | IN | May the app follow a worker's place all day? | **stays open** | Not read in a law: one point at check-in and check-out for the job is the safe way, a trail all day is not settled. Default: one point, no trail | lawyer for data protection in India |
+| M-HR-4-026 | US | Texas: may the app follow a worker's place? | **stays open** | Nothing read at the source. Default: one point at check-in and check-out, told before, no trail, on own phones only with a yes | lawyer in Texas |
 | M-HR-4-018 | DE | Days for a sick child | **answered** | 15 days per child and parent held for 2024 to 2026 only. **Since 1 January 2027 the old rule is back: 10 days per child and parent, 20 for a single parent, at most 25 and 50 a year.** The health insurer pays. No longer time was found | end of the 15 days: https://www.bundesgesundheitsministerium.de/themen/praevention/kindergesundheit/faq-kinderkrankengeld ; 2027 values: a health insurer, https://www.dak.de/dak/ihr-anliegen/krankmeldung-und-krankengeld/kinderkrankengeld/kinderkrankengeld-anspruch-dauer_5454 (search summary) |
 | M-HR-4-018 | US | California's own kinds of leave; Texas | **stays open** | California has more kinds, paid and unpaid; not read. Texas: none found | labour office of the state; pay company |
 | M-HR-4-019 | DE | Does a solar installer count as building work? | **stays open** | Matters for the written contract on paper, the ID card note and the instant report. The list of building firms (for another purpose, winter pay) names roofers as building and leaves out electric installers, so it hangs on what the firm mostly does. Default: treat as building work, the stricter way | customs (Zoll) or the trade body; https://www.gesetze-im-internet.de/baubetrv_1980/__1.html and __2.html |

@@ -6,6 +6,7 @@ import { foundOne } from '../../common/db/found-one';
 import { nextVersion, refuseStale } from '../../common/db/versions';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
+import { FactSources } from '../../common/facts/fact-sources';
 import { NoticeRules } from '../../common/notices/notice-rules';
 import { SearchSources } from '../../common/search/search-sources';
 import { Subjects } from '../../common/subjects/subjects';
@@ -17,6 +18,7 @@ import {
   SessionsAdminRepository,
 } from '../auth/auth.public';
 import { lockRole, readyRole, refuseBeyond, roleLabel } from '../role/role.public';
+import { memberFacts, personFacts } from './team.facts';
 import {
   changeMember,
   findMembers,
@@ -38,6 +40,7 @@ export class TeamService implements OnModuleInit {
     @Inject(PasswordsService) private readonly passwords: PasswordsService,
     @Inject(OpenWork) private readonly openWork: OpenWork,
     @Inject(Subjects) private readonly subjects: Subjects,
+    @Inject(FactSources) private readonly facts: FactSources,
     @Inject(SearchSources) private readonly search: SearchSources,
     @Inject(NoticeRules) private readonly notices: NoticeRules,
   ) {}
@@ -49,8 +52,11 @@ export class TeamService implements OnModuleInit {
         (await readMembers(tx, actor, ids)).map(({ member }) => ({
           id: member.id,
           label: member.name,
+          memberId: member.id,
         })),
     });
+    this.facts.register({ name: 'person', read: personFacts });
+    this.facts.register({ name: 'member', read: memberFacts });
     this.search.register({
       name: 'member',
       find: async (tx, actor, text, limit) =>

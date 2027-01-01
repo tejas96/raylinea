@@ -1,5 +1,5 @@
-import { IN_MARKET, type MarketCode } from '../market/code';
-import type { PackLabel } from './languages';
+import type { MarketCode } from '../market/code';
+import type { PackLabel, UiLanguage } from './languages';
 
 /**
  * `pack.formats` — the market's format values. The single rendering implementation that consumes
@@ -30,10 +30,24 @@ export interface CompactStep {
 export interface PhoneFormats {
   /** The market's calling code. Storage and transport stay E.164; this is display. */
   readonly dialCode: string;
-  /** Digit grouping of the national number — India reads `98450 27746`. */
+  /** Digit grouping of the national number — India reads `98450 27746`. Empty where no grouping fits all. */
   readonly nsnGroups: readonly number[];
-  /** National-number length, the shape a caller validates against before it dials or sends. */
+  /** What stands before each group: `(`, `) ` and `-` in `(415) 555-0132`. Empty for a space between them. */
+  readonly nsnMarks: readonly string[];
+  /** The usual length of a national number, the longest where there are several. */
   readonly nsnLength: number;
+  readonly nsnMin: number;
+  readonly nsnMax: number;
+  /** RegExp source of a national number as the market gives them out, or `null` for any of the right length. */
+  readonly pattern: string | null;
+  /** RegExp source of the ones that take a text, or `null` where the number does not tell. */
+  readonly mobile: string | null;
+  /** RegExp source of the area code at the start, where groups are not fixed: what follows it stands alone. */
+  readonly areaCode: string | null;
+  /** What is dialled before a national number inside the country: `0`. Never stored. */
+  readonly trunkPrefix: string;
+  /** A number as people write it, for an empty box. */
+  readonly placeholder: string;
 }
 
 /**
@@ -43,7 +57,10 @@ export interface PhoneFormats {
 export const MEASUREMENT_SYSTEMS = ['metric', 'imperial'] as const;
 export type MeasurementSystem = (typeof MEASUREMENT_SYSTEMS)[number];
 
-/** How a market writes a date: the order and the marks round `{day}`, `{month}` and `{year}`. */
+/**
+ * How a market writes a date: the order and the marks round `{day}`, `{month}` and `{year}`. `{month}` is
+ * the name; `{dd}` and `{mm}` are two digits.
+ */
 export interface DatePatterns {
   /** `12 Mar 2026` */
   readonly full: string;
@@ -51,6 +68,8 @@ export interface DatePatterns {
   readonly dayMonth: string;
   /** `March 2026` */
   readonly monthYear: string;
+  /** `12 March 2026`, with the month's whole name: for papers. */
+  readonly long: string;
 }
 
 /** The order most of the world writes, and what a pack stored before it named its own is read with. */
@@ -58,6 +77,7 @@ export const DAY_FIRST: DatePatterns = {
   full: '{day} {month} {year}',
   dayMonth: '{day} {month}',
   monthYear: '{month} {year}',
+  long: '{day} {month} {year}',
 };
 
 export interface FormatPack {
@@ -71,6 +91,8 @@ export interface FormatPack {
    * tag still renders `4,52,471`.
    */
   readonly locale: string;
+  /** The languages people of this market are offered first, the usual one on top. */
+  readonly languages: readonly UiLanguage[];
   readonly datePatterns: DatePatterns;
   /** ISO 4217. One currency per tenant, server-assigned from its market. */
   readonly currency: string;
@@ -115,35 +137,3 @@ export interface FormatPack {
 export function withLatinDigits(tag: string): string {
   return `${tag}-u-nu-latn`;
 }
-
-/**
- * India — the one authored pack at launch. Every value below is a fixed ruling.
- */
-export const IN_FORMATS: FormatPack = {
-  id: IN_MARKET,
-  name: { en: 'India' },
-  /** `en-IN` groups `4,52,471`; the `latn` pin keeps Latin digits whatever tag a pack is authored with. */
-  locale: withLatinDigits('en-IN'),
-  datePatterns: DAY_FIRST,
-  currency: 'INR',
-  currencySymbol: '₹',
-  symbolPosition: 'before',
-  currencyFractionDigits: 0,
-  /** Paise. */
-  minorUnitDigits: 2,
-  /** `₹92L`, `₹1.4 Cr`. The source names no thousands rung, so the ladder starts at lakh. */
-  compactSteps: [
-    { from: 1e7, divisor: 1e7, suffix: ' Cr' },
-    { from: 1e5, divisor: 1e5, suffix: 'L' },
-  ],
-  clock: '24h',
-  /** A DEFAULT; the tenant's own zone replaces it. */
-  timeZone: 'Asia/Kolkata',
-  /** CLDR territory IN. Declared rather than probed, so the shipped answer is readable. */
-  firstDayOfWeek: 7,
-  taxIdLabel: 'GSTIN',
-  /** `+91`, E.164 identity, 10-digit national number read in two groups of five. */
-  phone: { dialCode: '+91', nsnGroups: [5, 5], nsnLength: 10 },
-  /** Metric. */
-  measurementSystem: 'metric',
-};

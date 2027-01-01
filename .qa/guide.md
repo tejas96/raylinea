@@ -38,8 +38,8 @@ Short: what works (seen in the running app or by a real request), what does not,
 4. **Api:** `apps/api/src/modules/<area>/`, registered in `app.module.ts`; the controller has a `RouteAccessMap`.
 5. **Read and write** through `CompanyDb`; lists with `listClauses`; versions with `refuseStale`/`nextVersion`; one-of-a-kind values with `unlessTaken` (all in `common/db/`).
 6. **Each change:** `recordEvent(tx, actor, …)` in the same transaction, with `changesBetween`. A money field's name ends in `Amount`.
-7. **Registries in `onModuleInit`:** `Subjects`, `SearchSources`, `NoticeRules`, `EventListeners`, `ClockJobs`, `OpenWork`. Example: `modules/task/task.links.ts`. The worker needs no change.
-8. **Ready helpers:** `makeTask` (`task.public.ts`), `hangFile` (`file.public.ts`), `nextNumber` (`common/db/number-series.repository.ts`), share links (`common/share-links/`).
+7. **Registries in `onModuleInit`:** `Subjects`, `SearchSources`, `NoticeRules`, `EventListeners`, `ClockJobs`, `OpenWork`, `FactSources` (names in `packages/domain/src/facts/`). Example: `modules/task/task.links.ts`. The worker needs no change.
+8. **Ready helpers:** `makeTask` (`task.public.ts`), `hangFile` (`file.public.ts`), `NumberService.giver` (`modules/number/number.public.ts`: ask before the transaction, call inside), share links (`common/share-links/`).
 9. **Words:** `event.*`, `field.*`, `notice.*`, `right.*` in `packages/i18n/words/en.json`, then `pnpm words`.
 10. **Data:** `packages/data/src/<area>/repository.ts` with `answerOf`, a line in `composition.ts`, hooks in `src/react/<area>.ts` with `useCompanyRead`/`useCompanyList`/`useCompanyFeed`/`useWrite`. After a write everything of the company is read again.
 

@@ -13,14 +13,23 @@
  */
 
 export * from './account';
+export * from './address';
+export * from './channels';
 export * from './company';
+export * from './conditions';
 export * from './events';
+export * from './facts';
 export * from './files';
 export * from './format';
+export * from './identity';
 export * from './market';
 export * from './money';
 export * from './notices';
+export * from './numbers';
+export * from './packs';
+export * from './payments';
 export * from './rights';
 export * from './shell';
 export * from './tasks';
 export * from './tax';
+export * from './terms';

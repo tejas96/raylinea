@@ -14,6 +14,7 @@ export {
   formatDate,
   formatDateRange,
   formatDayMonth,
+  formatLongDate,
   formatMonthYear,
   formatTime,
   formatWeekday,
@@ -39,7 +40,7 @@ export {
   UI_SOURCE_LOCALE,
   type UiLanguage,
 } from './languages';
-export { formatArea, formatLength, formatWithUnit } from './measurement';
+export { formatArea, formatLength, formatTemperature, formatWithUnit } from './measurement';
 export {
   formatCompactMoney,
   formatMinorUnits,
@@ -51,12 +52,14 @@ export {
 } from './money';
 
 export {
+  decimalMarkOf,
   formatCompact,
   formatNumber,
+  formatPercent,
   isRenderableNumber,
   type Numberish,
   type NumberOptions,
-  parseNumber,
+  readAmount,
   readFigure,
 } from './number';
 export type {
@@ -66,9 +69,11 @@ export type {
   MeasurementSystem,
   PhoneFormats,
 } from './pack';
-export { IN_FORMATS, MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
+export { MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
 export {
   formatPhone,
+  isMobile,
+  isPhone,
   type PhoneOptions,
   phoneFieldE164Of,
 } from './phone';

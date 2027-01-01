@@ -1,34 +1,24 @@
 import { numberSeries } from '@raylinea/db';
 import { and, eq, gt, sql } from 'drizzle-orm';
-import type { AnyTx, CompanyTx } from './company-db';
+import type { AnyTx } from './company-db';
 
 /**
- * The next number of a kind of paper, from 1 in each period. It waits for another one being given, and
- * a paper that is not written after all gives its number back with the transaction: no gap, no double.
+ * Held until the transaction ends. A number given, a change of a format or of the next number, and a change
+ * of the country wait for each other, so that no number comes twice and none is left out. Take it before
+ * any row, or two of them wait for each other for ever.
  */
-export async function nextNumber(
-  tx: CompanyTx,
-  companyId: string,
-  series: { readonly kind: string; readonly period: string },
-): Promise<number> {
-  const [row] = await tx
-    .insert(numberSeries)
-    .values({ tenantId: companyId, ...series, lastNumber: 1 })
-    .onConflictDoUpdate({
-      target: [numberSeries.tenantId, numberSeries.kind, numberSeries.period],
-      set: { lastNumber: sql`${numberSeries.lastNumber} + 1` },
-    })
-    .returning({ number: numberSeries.lastNumber });
-  if (row === undefined) throw new Error('a number series gave no number');
-  return row.number;
+export async function lockNumbers(tx: AnyTx, companyId: string): Promise<void> {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`numbers:${companyId}`}, 0))`,
+  );
 }
 
-/** Whether the company has given any paper a number. */
+/** Whether the company has given any paper a number: its country is fixed from then on. */
 export async function hasNumbers(tx: AnyTx, companyId: string): Promise<boolean> {
   const given = await tx
     .select({ kind: numberSeries.kind })
     .from(numberSeries)
-    .where(and(eq(numberSeries.tenantId, companyId), gt(numberSeries.lastNumber, 0)))
+    .where(and(eq(numberSeries.tenantId, companyId), gt(numberSeries.givenNumber, 0)))
     .limit(1);
   return given.length > 0;
 }

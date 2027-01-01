@@ -8,10 +8,12 @@ import { TemporalModule } from './common/temporal/temporal.module';
 import { AuthModule } from './modules/auth/auth.public';
 import { CompanyModule } from './modules/company/company.public';
 import { EventModule } from './modules/event/event.public';
+import { FactModule } from './modules/fact/fact.public';
 import { FileModule } from './modules/file/file.public';
 import { HealthModule } from './modules/health/health.public';
 import { MarketModule } from './modules/market/market.public';
 import { NoticeModule } from './modules/notice/notice.public';
+import { NumberModule } from './modules/number/number.public';
 import { ProfileModule } from './modules/profile/profile.public';
 import { RoleModule } from './modules/role/role.public';
 import { SearchModule } from './modules/search/search.public';
@@ -38,6 +40,8 @@ import { TeamModule } from './modules/team/team.public';
     NoticeModule,
     TaskModule,
     SearchModule,
+    FactModule,
+    NumberModule,
   ],
 })
 export class AppModule {}

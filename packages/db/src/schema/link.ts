@@ -1,31 +1,7 @@
-import {
-  index,
-  integer,
-  pgTable,
-  primaryKey,
-  text,
-  timestamp,
-  uniqueIndex,
-  uuid,
-} from 'drizzle-orm/pg-core';
+import { index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { companyRowColumns } from './company-row';
-import { tenant } from './tenant';
 
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
-
-/** The last number given, for each kind of paper and each period that counts from one again. */
-export const numberSeries = pgTable(
-  'number_series',
-  {
-    tenantId: uuid('tenant_id')
-      .notNull()
-      .references(() => tenant.id),
-    kind: text('kind').notNull(),
-    period: text('period').notNull(),
-    lastNumber: integer('last_number').notNull(),
-  },
-  (table) => [primaryKey({ columns: [table.tenantId, table.kind, table.period] })],
-);
 
 /** A secret address for a customer; only its hash is stored. */
 export const shareLink = pgTable(

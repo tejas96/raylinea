@@ -15,6 +15,7 @@ export const COMPANY_EVENTS = {
   'company.created': { action: 'create', subject: 'company' },
   'company.changed': { action: 'update', subject: 'company' },
   'company.marketChanged': { action: 'update', subject: 'company' },
+  'company.numbersChanged': { action: 'update', subject: 'company' },
   'company.downloadAsked': { action: 'export', subject: 'company' },
   'company.downloadReady': { action: 'export', subject: 'company' },
   'company.deletionAsked': { action: 'delete', subject: 'company' },

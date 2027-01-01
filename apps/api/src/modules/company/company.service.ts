@@ -1,11 +1,10 @@
-import { HttpStatus, Inject, Injectable, type OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { CompanyChange, CompanyProfile } from '@raylinea/contracts';
 import {
   changesBetween,
-  checkTaxRegistration,
   DELETION_WAIT_MS,
-  isTimeZone,
   isTypedName,
+  type MarketPack,
   type PlainValue,
 } from '@raylinea/domain';
 import type { Actor, SignedIn } from '../../common/auth/actor';
@@ -13,32 +12,20 @@ import { ClockJobs } from '../../common/clock/clock-jobs';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { hasNumbers } from '../../common/db/number-series.repository';
 import { memberNames, nextVersion, refuseStale } from '../../common/db/versions';
-import { ContractException } from '../../common/errors/contract-exception';
 import { refuse } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
+import { FactSources } from '../../common/facts/fact-sources';
 import { NoticeRules } from '../../common/notices/notice-rules';
 import { Subjects } from '../../common/subjects/subjects';
 import { AccountsAdminRepository, readProfile, SessionsAdminRepository } from '../auth/auth.public';
 import { FileService, hangFile } from '../file/file.public';
 import { MarketPackService } from '../market/market.public';
 import { CompanyAdminRepository } from './company.admin.repository';
+import { companyFacts } from './company.facts';
 import { activeMemberIds, changeProfile, lockProfile, type ProfileRow } from './company.repository';
+import { loggedChanges, shownNumbers, storedFields } from './company.rules';
 
 const DAY_LENGTH = 10;
-
-/** What a person sent, without the lines left empty. */
-function filled(values: Readonly<Record<string, string>>): Record<string, string> {
-  return Object.fromEntries(Object.entries(values).filter(([, value]) => value !== ''));
-}
-
-function wrongField(path: string, issue: string): never {
-  throw new ContractException(
-    'VALIDATION_FAILED',
-    'Some fields need attention.',
-    HttpStatus.BAD_REQUEST,
-    [{ path, issue }],
-  );
-}
 
 @Injectable()
 export class CompanyService implements OnModuleInit {
@@ -53,6 +40,7 @@ export class CompanyService implements OnModuleInit {
     @Inject(Subjects) private readonly subjects: Subjects,
     @Inject(ClockJobs) private readonly clock: ClockJobs,
     @Inject(NoticeRules) private readonly notices: NoticeRules,
+    @Inject(FactSources) private readonly facts: FactSources,
   ) {}
 
   onModuleInit(): void {
@@ -63,6 +51,7 @@ export class CompanyService implements OnModuleInit {
           ? [{ id: companyId, label: (await readProfile(tx, companyId)).brandName }]
           : [],
     });
+    this.facts.register({ name: 'company', read: companyFacts });
     this.notices.register({
       name: 'company.deletionAsked',
       kind: 'company.deletionAsked',
@@ -90,25 +79,18 @@ export class CompanyService implements OnModuleInit {
     await this.sessions.enter(signedIn.sessionId, made.companyId);
   }
 
-  read(actor: Actor): Promise<CompanyProfile> {
+  async read(actor: Actor): Promise<CompanyProfile> {
+    const pack = await this.packOf(actor.marketCode);
     return this.db.read(actor.companyId, async (tx) =>
-      this.wire(tx, actor, await readProfile(tx, actor.companyId)),
+      this.wire(tx, actor, pack, await readProfile(tx, actor.companyId)),
     );
   }
 
   async change(actor: Actor, sent: CompanyChange): Promise<CompanyProfile> {
     const { companyId } = actor;
     const { version, ...fields } = sent;
-    const values = {
-      ...fields,
-      ...(fields.address === undefined ? {} : { address: filled(fields.address) }),
-      ...(fields.taxRegistrations === undefined
-        ? {}
-        : { taxRegistrations: await this.registrations(actor, fields.taxRegistrations) }),
-    };
-    if (values.timeZone !== undefined && !isTimeZone(values.timeZone)) {
-      return wrongField('timeZone', 'is not a time zone');
-    }
+    const pack = await this.packOf(actor.marketCode);
+    const values = storedFields(pack, fields);
     return this.db.write(companyId, async (tx) => {
       const before = await lockProfile(tx, companyId);
       await refuseStale(tx, companyId, before, version);
@@ -121,7 +103,7 @@ export class CompanyService implements OnModuleInit {
         before as unknown as Record<string, PlainValue>,
         values as Record<string, PlainValue | undefined>,
       );
-      if (Object.keys(changes).length === 0) return this.wire(tx, actor, before);
+      if (Object.keys(changes).length === 0) return this.wire(tx, actor, pack, before);
       const after = await changeProfile(tx, companyId, {
         ...values,
         ...nextVersion(before, actor),
@@ -129,9 +111,9 @@ export class CompanyService implements OnModuleInit {
       await recordEvent(tx, actor, {
         type: 'company.changed',
         subject: { id: companyId, label: after.brandName },
-        changes,
+        changes: loggedChanges(pack, changes),
       });
-      return this.wire(tx, actor, after);
+      return this.wire(tx, actor, pack, after);
     });
   }
 
@@ -188,18 +170,13 @@ export class CompanyService implements OnModuleInit {
     return market?.pack ?? refuse('MARKET_UNKNOWN', 'The product does not work there yet.');
   }
 
-  /** Each number as the market's own tax office writes it. */
-  private async registrations(actor: Actor, sent: Readonly<Record<string, string>>) {
-    const pack = await this.packOf(actor.marketCode);
-    const given = filled(sent);
-    for (const [type, value] of Object.entries(given)) {
-      const checked = checkTaxRegistration(pack.tax, type, value);
-      if (!checked.ok) wrongField(`taxRegistrations.${type}`, checked.reason);
-    }
-    return given;
-  }
-
-  private async wire(tx: CompanyTx, actor: Actor, row: ProfileRow): Promise<CompanyProfile> {
+  private async wire(
+    tx: CompanyTx,
+    actor: Actor,
+    pack: MarketPack,
+    row: ProfileRow,
+  ): Promise<CompanyProfile> {
+    const maySeeAll = actor.rights.has('company.edit');
     const names = await memberNames(tx, actor.companyId, [row.updatedBy]);
     return {
       id: actor.companyId,
@@ -210,6 +187,7 @@ export class CompanyService implements OnModuleInit {
       logoFileId: row.logoFileId,
       address: row.address,
       taxRegistrations: row.taxRegistrations,
+      companyNumbers: maySeeAll ? row.companyNumbers : shownNumbers(pack, row.companyNumbers),
       phoneE164: row.phoneE164,
       email: row.email,
       website: row.website,
@@ -217,6 +195,7 @@ export class CompanyService implements OnModuleInit {
       measurementSystem: row.measurementSystem,
       deviceLimit: row.deviceLimit,
       logDays: row.logDays,
+      moneyYearStartMonth: row.moneyYearStartMonth ?? pack.tax.fiscalYearStartMonth,
       marketCode: actor.marketCode,
       currencyCode: actor.currencyCode,
       canChangeMarket: !(await hasNumbers(tx, actor.companyId)),

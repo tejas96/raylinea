@@ -7,12 +7,14 @@ import type { StoredEvent } from '../../common/db/stored-event';
 import { memberNames, nextVersion } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
 import { EventListeners } from '../../common/events/event-listeners';
+import { FactSources } from '../../common/facts/fact-sources';
 import { NoticeRules } from '../../common/notices/notice-rules';
 import { SearchSources } from '../../common/search/search-sources';
 import { Subjects } from '../../common/subjects/subjects';
 import { OpenWork } from '../../common/work/open-work';
 import { readProfile } from '../auth/auth.public';
 import { TaskAdminRepository } from './task.admin.repository';
+import { taskFacts } from './task.facts';
 import {
   changeTask,
   countOpenOf,
@@ -38,6 +40,7 @@ export class TaskLinks implements OnModuleInit {
     @Inject(SearchSources) private readonly search: SearchSources,
     @Inject(Subjects) private readonly subjects: Subjects,
     @Inject(OpenWork) private readonly openWork: OpenWork,
+    @Inject(FactSources) private readonly facts: FactSources,
   ) {}
 
   onModuleInit(): void {
@@ -45,8 +48,13 @@ export class TaskLinks implements OnModuleInit {
     this.subjects.register({
       name: 'task',
       read: async (tx, actor, ids) =>
-        (await readTasks(tx, actor, ids)).map((row) => ({ ...row, label: row.title })),
+        (await readTasks(tx, actor, ids)).map((row) => ({
+          ...row,
+          label: row.title,
+          memberId: row.assigneeId,
+        })),
     });
+    this.facts.register({ name: 'task', read: taskFacts });
     this.search.register({
       name: 'task',
       find: async (tx, actor, text, limit) => {

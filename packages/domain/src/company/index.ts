@@ -1,4 +1,6 @@
 /** The company's own settings: their limits, and the check of the name that confirms a deletion. */
+export type { CompanyPack, KeepTime, PaperNumberRule, WithdrawalRule } from './pack';
+
 export const COMPANY_NAME_MAX = 120;
 export const COMPANY_ABOUT_MAX = 1_000;
 export const DEVICE_LIMIT_MAX = 50;

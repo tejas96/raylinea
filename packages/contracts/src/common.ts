@@ -40,9 +40,7 @@ export function extensibleEnum<const K extends readonly [string, ...string[]]>(
 }
 
 /** E.164 — the only phone shape stored or transported. */
-export const phoneE164Schema = z
-  .string()
-  .regex(/^\+[1-9]\d{6,14}$/, 'must be E.164, e.g. +919876543210');
+export const phoneE164Schema = z.string().regex(/^\+[1-9]\d{6,14}$/, 'must be E.164');
 
 const ISO_DAY = /^(19|20|21)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 

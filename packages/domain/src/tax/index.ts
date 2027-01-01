@@ -1,11 +1,12 @@
-/** `pack.tax` and the registration check that reads it. The India instance is `IN_TAX`. */
+/** `pack.tax`: the scheme, its rates and the numbers by which an office knows a company. */
 export {
-  IN_TAX,
   type PlaceOfSupplyRule,
+  type RegionTax,
   TAX_STRATEGIES,
   type TaxComponentShare,
+  type TaxMix,
   type TaxPack,
-  type TaxRegistrationType,
+  type TaxRate,
   type TaxStrategy,
 } from './pack';
-export { checkTaxRegistration, type TaxRegistrationCheck } from './registration';
+export { taxMixOn, taxRateOn } from './rates';
