@@ -74,6 +74,7 @@ export function ProposalTrackScreen({ route }: Props) {
             )
           }
           shown={pages}
+          hasLeads
           crewMessageDue={screen.crewMessageDue}
           pending={null}
           failure={null}

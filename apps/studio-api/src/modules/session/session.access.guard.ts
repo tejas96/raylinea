@@ -16,6 +16,7 @@ import {
 } from '@raylinea/server/auth/access';
 import { studioSessionOf } from '@raylinea/server/auth/session-context';
 import type { Request } from 'express';
+import { PAUSED_REFUSAL } from './session.resolver.service';
 
 const keysOf = (...routes: readonly { readonly method: string; readonly path: string }[]) =>
   new Set(routes.map(({ method, path }) => routeKey(method, path)));
@@ -39,8 +40,8 @@ const LOOKS = keysOf(
   studio.deals.design,
 );
 
-/** What an editor still does in a paused company: the cost is only read, and a turn is given back. */
-const WHILE_PAUSED = keysOf(studio.bomRates.cost, studio.studio.giveEditTurn);
+/** What an editor still asks in a paused company: our own cost, which is only read. */
+const COST = keysOf(studio.bomRates.cost);
 
 /** The log tells the prices and the costs of every deal: for an editor who sees all deals. */
 const LOG = keysOf(studio.audit.entries);
@@ -69,11 +70,7 @@ export class AccessGuard implements CanActivate {
     }
     if (req.method === 'GET' || LOOKS.has(key)) return true;
     if (access !== 'editor') throw new ForbiddenException('You can look here, but not change it.');
-    if (paused && !WHILE_PAUSED.has(key)) {
-      throw new ForbiddenException(
-        'This company is paused. You can look and download, but not change anything.',
-      );
-    }
+    if (paused && !COST.has(key)) throw new ForbiddenException(PAUSED_REFUSAL);
     return true;
   }
 }

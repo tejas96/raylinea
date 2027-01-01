@@ -1,0 +1,142 @@
+'use client';
+import { Pressable } from '@raylinea/ui';
+import { useEffect, useRef, useState, useTransition } from 'react';
+import { openDeal, sendCompany } from './actions';
+import { TEST_DEALS, TEST_PEOPLE, type TestDeal, type TestPerson } from './cards';
+import { LEND_ANSWERS, type LendAnswer, useLending } from './hooks/use-lending';
+import './test-product.css';
+
+/** The pages a product opens by address. */
+const PAGES = [
+  '/proposals',
+  '/settings/branding',
+  '/settings/catalog',
+  '/settings/payment-terms',
+  '/settings/proposal-templates',
+] as const;
+
+interface Choice<T extends string> {
+  readonly label: string;
+  readonly value: T;
+  readonly options: readonly { readonly value: T; readonly name: string }[];
+  readonly onChange: (value: T) => void;
+}
+
+/** The words of this page are for a developer and in English alone, so it has no button of the product. */
+function Act({ name, chosen, onPress }: { name: string; chosen?: boolean; onPress: () => void }) {
+  return (
+    <Pressable className="tp-act" accessibilityState={{ selected: chosen }} onPress={onPress}>
+      {name}
+    </Pressable>
+  );
+}
+
+/** One question of the page: the answer that stands is the filled button. */
+function Pick<T extends string>({ label, value, options, onChange }: Choice<T>) {
+  return (
+    <div className="tp-row">
+      {label}
+      {options.map((option) => (
+        <Act
+          key={option.value}
+          chosen={option.value === value}
+          name={option.name}
+          onPress={() => onChange(option.value)}
+        />
+      ))}
+    </div>
+  );
+}
+
+const YES_NO = [
+  { value: 'no', name: 'No' },
+  { value: 'yes', name: 'Yes' },
+] as const;
+type YesNo = (typeof YES_NO)[number]['value'];
+
+/**
+ * A bare product, for a developer: it sends its cards, lends a token and shows the studio in a frame.
+ * It is opened at `127.0.0.1`, and the frame at `localhost`: two websites, as with a real product.
+ */
+export function TestProductScreen() {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [studio, setStudio] = useState<string | null>(null);
+  const [person, setPerson] = useState<TestPerson>('editor');
+  const [deal, setDeal] = useState<TestDeal>('deal-1');
+  const [answer, setAnswer] = useState<LendAnswer>('token');
+  const [paused, setPaused] = useState<YesNo>('no');
+  const [moved, setMoved] = useState<YesNo>('no');
+  const choices = { paused: paused === 'yes', moved: moved === 'yes' };
+  /* `visit` makes the same address a new page: a person who changed asks for their own token. */
+  const [shown, setShown] = useState<{ path: string; visit: number } | null>(null);
+  const [failure, setFailure] = useState<string | null>(null);
+  const [busy, start] = useTransition();
+  useEffect(() => {
+    const { protocol, port } = window.location;
+    setStudio(`${protocol}//localhost:${port}`);
+  }, []);
+  useLending(frame, studio ?? '', person, answer);
+
+  const show = (pathOf: () => Promise<string>) =>
+    start(async () => {
+      try {
+        const path = await pathOf();
+        setShown((last) => ({ path, visit: (last?.visit ?? 0) + 1 }));
+        setFailure(null);
+      } catch (error) {
+        setFailure(error instanceof Error ? error.message : String(error));
+      }
+    });
+  const openPage = (path: string) =>
+    show(async () => {
+      await sendCompany(choices);
+      return path;
+    });
+
+  return (
+    <main className="tp-page">
+      <div className="tp-rows">
+        <Pick
+          label="Person"
+          value={person}
+          options={TEST_PEOPLE.map(({ ref, name }) => ({ value: ref, name }))}
+          onChange={setPerson}
+        />
+        <Pick
+          label="Customer"
+          value={deal}
+          options={TEST_DEALS.map(({ ref, name }) => ({ value: ref, name }))}
+          onChange={setDeal}
+        />
+        <Pick
+          label="Token answer"
+          value={answer}
+          options={LEND_ANSWERS.map((value) => ({ value, name: value }))}
+          onChange={setAnswer}
+        />
+        <Pick label="Company paused" value={paused} options={YES_NO} onChange={setPaused} />
+        <Pick label="Site moved" value={moved} options={YES_NO} onChange={setMoved} />
+        <div className="tp-row">
+          Open
+          <Act name="The design" onPress={() => show(() => openDeal(deal, choices))} />
+          {PAGES.map((path) => (
+            <Act key={path} name={path} onPress={() => openPage(path)} />
+          ))}
+          {busy ? 'Sending…' : null}
+        </div>
+        {failure === null ? null : <p role="alert">{failure}</p>}
+      </div>
+      {studio === null || shown === null ? null : (
+        <iframe
+          key={shown.visit}
+          ref={frame}
+          title="Studio"
+          src={`${studio}${shown.path}`}
+          referrerPolicy="origin"
+          allow="clipboard-write; fullscreen; geolocation; web-share"
+          className="tp-frame"
+        />
+      )}
+    </main>
+  );
+}

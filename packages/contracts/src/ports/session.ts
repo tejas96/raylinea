@@ -21,6 +21,8 @@ export interface ResolvedSession {
   readonly session: SessionProjection | StudioSession;
   /** What they may do in the company they act under; `null` while they have none. */
   readonly rights: Rights | null;
+  /** What a person reads who may not do this, where the app says it in its own words. */
+  readonly refusal?: string;
   /**
    * The session row's id — what a sign-out revokes and a company signup binds. Never a secret.
    * `null` where no row stands behind it: the product signs its person in and out.

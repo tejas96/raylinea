@@ -21,6 +21,8 @@ const READER = {
   },
   failedTitle: /*i18n*/ { id: 'The document did not open' },
   failedMessage: /*i18n*/ { id: 'The customer’s link still works. Try again.' },
+  emptyTitle: /*i18n*/ { id: 'No pages yet' },
+  emptyMessage: /*i18n*/ { id: 'This draft has no price. Its pages come with the price.' },
   retry: /*i18n*/ { id: 'Try again' },
 } as const;
 
@@ -45,6 +47,8 @@ export function proposalReaderWords(
     pagesUnread: (count: number) => t(READER.pagesUnread, { count }),
     failedTitle: t(READER.failedTitle),
     failedMessage: t(READER.failedMessage),
+    emptyTitle: t(READER.emptyTitle),
+    emptyMessage: t(READER.emptyMessage),
     retry: t(READER.retry),
   };
 }

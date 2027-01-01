@@ -74,6 +74,11 @@ export interface ProposalTrackProps {
   readonly shown: ProposalReaderDocument | null;
   /** The cover page, drawn by the caller (`ScaledProposalPage`) at the width `coverWidth` names. */
   readonly cover?: ReactNode;
+  /**
+   * This app has the customer's lead and the project: *Confirm won*, *Open the project* and the open
+   * task lead there. Without them those are not offered, and *Call* only to a number that may be dialled.
+   */
+  readonly hasLeads: boolean;
   /** The evening-before installation message is due on the project. */
   readonly crewMessageDue: boolean;
   /** The act that is out: every act is inert until it answers. */

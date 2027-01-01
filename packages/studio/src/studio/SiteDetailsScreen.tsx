@@ -7,6 +7,7 @@ import {
 import { type siteDetailsPageWords, siteDetailsWords, studioCanvasWords } from '@raylinea/i18n';
 import { useI18n, useTranslate } from '@raylinea/i18n/react';
 import {
+  type FocusAfter,
   LeadDetailStates,
   LeaveConfirm,
   SiteDetails,
@@ -17,6 +18,7 @@ import {
 import { useGuardedMove, useLeaveGuard } from '@raylinea/ui/web';
 import { type ReactNode, useEffect } from 'react';
 import { useStudioHost } from '../host/studio-host';
+import { MovedPlaceAnswer } from './components/MovedPlace';
 import { sitePinTilesOf } from './components/SitePinTiles';
 import { SITE_DETAILS_WIDE_FROM } from './constants';
 import { StudioPageHead } from './StudioPageHead';
@@ -142,6 +144,7 @@ export function SiteDetailsScreen({
           shown={read.value}
           wide={wide}
           head={head}
+          page={room}
           onCancel={cancel}
         />
       ) : (
@@ -175,6 +178,7 @@ function SiteDetailsForm({
   shown,
   wide,
   head,
+  page: focusAfter,
   onCancel,
 }: {
   screen: SiteDetailsView;
@@ -182,6 +186,8 @@ function SiteDetailsForm({
   wide: boolean;
   /** The page's head, drawn on the form's own column. */
   head: ReactNode;
+  /** The page's frame: where focus goes when a part of the head leaves. */
+  page: FocusAfter;
   onCancel: () => void;
 }) {
   const t = useTranslate();
@@ -190,7 +196,19 @@ function SiteDetailsForm({
   return (
     <SiteDetails
       room={wide ? 'wide' : 'narrow'}
-      head={head}
+      head={
+        <>
+          {head}
+          {shown.placeMoved ? (
+            <MovedPlaceAnswer
+              saving={screen.saving}
+              onUse={screen.acts.toNewPlace}
+              onKeep={screen.acts.keepPlace}
+              focusAfter={focusAfter}
+            />
+          ) : null}
+        </>
+      }
       form={shown.form}
       areas={shown.areas}
       districts={shown.districts}

@@ -3,6 +3,7 @@ import { useOwnerDashboard, useShell } from '@raylinea/data/react';
 import { MY_DAY_PRESET } from '@raylinea/domain';
 import { ownerDashboardCsv, ownerDashboardWords } from '@raylinea/i18n';
 import { useTranslate } from '@raylinea/i18n/react';
+import { proposalPath } from '@raylinea/studio/host';
 import { type NeedOpen, OwnerDashboard, percentOfBasisPoints, useFormat } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useRef } from 'react';
@@ -13,7 +14,6 @@ import {
   leadPath,
   projectPath,
   projectPaymentsPath,
-  proposalPath,
 } from '../constants';
 
 /**

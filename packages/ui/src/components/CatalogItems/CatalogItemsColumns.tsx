@@ -10,6 +10,7 @@ interface ColumnFacts {
   words: CatalogItemsWords;
   schemes: readonly string[];
   administers: boolean;
+  seesPrices: boolean;
   /** The catalog's money (`useCatalogFormats().money`): paise kept, the column's prices in one form. */
   money: (amount: string) => string;
 }
@@ -35,7 +36,7 @@ function WideSub({
   row,
   words,
   administers,
-}: { row: CatalogRow } & Omit<ColumnFacts, 'schemes' | 'money'>) {
+}: { row: CatalogRow } & Omit<ColumnFacts, 'schemes' | 'seesPrices' | 'money'>) {
   return (
     <>
       <span>{row.specLine}</span>
@@ -70,9 +71,31 @@ function WideSub({
   );
 }
 
+/** What an item costs, and which layer says so. */
+function priceColumns({ words, money }: ColumnFacts): DataTableColumn<CatalogRow>[] {
+  return [
+    {
+      key: 'price',
+      label: words.effectivePrice,
+      numeric: true,
+      render: (row) => priceOf(row, money),
+      gap: noPrice(words),
+    },
+    {
+      key: 'priceFrom',
+      label: words.priceComesFrom,
+      render: (row) => (
+        <Text as="span" variant="caption" color="secondary">
+          {row.priceFrom}
+        </Text>
+      ),
+    },
+  ];
+}
+
 /** The 1536 table: Item (kind tile, name, its line) · Compliance · Effective price · Price comes from. */
 export function wideColumns(facts: ColumnFacts): DataTableColumn<CatalogRow>[] {
-  const { words, schemes, money } = facts;
+  const { words, schemes } = facts;
   const compliance: DataTableColumn<CatalogRow>[] =
     schemes.length === 0
       ? []
@@ -111,21 +134,6 @@ export function wideColumns(facts: ColumnFacts): DataTableColumn<CatalogRow>[] {
       ),
     },
     ...compliance,
-    {
-      key: 'price',
-      label: words.effectivePrice,
-      numeric: true,
-      render: (row) => priceOf(row, money),
-      gap: noPrice(words),
-    },
-    {
-      key: 'priceFrom',
-      label: words.priceComesFrom,
-      render: (row) => (
-        <Text as="span" variant="caption" color="secondary">
-          {row.priceFrom}
-        </Text>
-      ),
-    },
+    ...(facts.seesPrices ? priceColumns(facts) : []),
   ];
 }

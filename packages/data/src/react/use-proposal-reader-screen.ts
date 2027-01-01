@@ -29,9 +29,9 @@ export interface ProposalReaderScreen {
   getPdf(): void;
   /**
    * The read as the reader draws it: the document turned into its pages by the app (its words are
-   * the app's), still out while that is — a draft with no price typed has no pages to draw yet.
+   * the app's), still out while that is; empty for a draft with no price typed, which has no pages.
    */
-  drawn<Pages>(pages: Pages | null): Exclude<Read<Pages>, { readonly kind: 'empty' }>;
+  drawn<Pages>(pages: Pages | null): Read<Pages>;
 }
 
 /**
@@ -55,6 +55,7 @@ export function useProposalReaderScreen(
     read,
     drawn: (pages) => {
       if (read.kind !== 'ready') return read;
+      if (read.value.money === null) return { kind: 'empty' };
       return pages === null ? { kind: 'loading' } : { kind: 'ready', value: pages };
     },
     version,

@@ -7,7 +7,7 @@ import {
 import type { SessionLoss, UiLanguage } from '@raylinea/domain';
 import { type ApiFetcher, type ApiFetcherArgs, tsRestFetchApi } from '@ts-rest/core';
 import { ZodError } from 'zod';
-import { InvalidResponseError, RequestCancelledError } from '../errors/errors';
+import { InvalidResponseError, NetworkError, RequestCancelledError } from '../errors/errors';
 import { type BorrowedToken, renewedBorrowed } from './borrowed';
 import { openRequestDeadline } from './deadline';
 import {
@@ -18,7 +18,7 @@ import {
 } from './refusals';
 import type { TokenStorage } from './storage';
 
-export type { BorrowedToken } from './borrowed';
+export type { BorrowedToken, Lent } from './borrowed';
 export type { BlockedSignals, UpgradeSignals } from './refusals';
 
 type HeadersWithSetCookie = Headers & { getSetCookie?: () => string[] };
@@ -168,8 +168,9 @@ async function sendRequest(
   if (config.mode === 'server') Object.assign(headers, forwardedHeaders(config.headers));
   else headers[ACCEPT_LANGUAGE_HEADER] = config.language();
   if (config.mode === 'borrowed') {
-    const token = await config.token.current();
-    if (token !== null) headers.authorization = `Bearer ${token}`;
+    const lent = await config.token.current();
+    if (lent.kind === 'not-now') throw new NetworkError();
+    if (lent.kind === 'token') headers.authorization = `Bearer ${lent.token}`;
   }
   if (config.mode === 'mobile') {
     const cookie = await config.storage.get();

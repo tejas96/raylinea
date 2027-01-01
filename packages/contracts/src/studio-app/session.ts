@@ -32,7 +32,17 @@ export type StudioSession = z.infer<typeof studioSessionSchema>;
 export const studioClaimsSchema = z.object({ sub: uuidSchema, tenantId: uuidSchema });
 export type StudioClaims = z.infer<typeof studioClaimsSchema>;
 
+/** The websites that may show the studio's pages inside them: those of every product that connects. */
+export const frameOriginsSchema = z.object({ origins: z.array(z.string()) });
+
 export const studioSessionContract = c.router({
+  frameOrigins: {
+    method: 'GET',
+    path: '/frame-origins',
+    summary:
+      'The websites that may show the studio, which every page of it already names to the browser',
+    responses: { 200: frameOriginsSchema },
+  },
   session: {
     method: 'GET',
     path: '/auth/session',

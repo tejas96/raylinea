@@ -1,6 +1,9 @@
 'use client';
-import { type BrandingScreen as Branding, useBrandingScreen } from '@raylinea/data/react';
-import { SETTINGS_SEGMENT } from '@raylinea/domain';
+import {
+  type BrandingScreen as Branding,
+  useBrandingScreen,
+  useLookOnly,
+} from '@raylinea/data/react';
 import {
   brandingPageWords,
   brandingWords,
@@ -45,9 +48,10 @@ function BrandingIn({ screen }: { screen: Branding }) {
   const { t } = useI18n();
   const { pack, date } = useFormat();
   const router = useRouter();
-  const { paths } = useStudioHost();
+  const { product } = useStudioHost();
   const guarded = useGuardedMove();
   const { page } = screen;
+  const atRest = useLookOnly() !== null;
   const chooseLogoFile = useImageFile(page.chooseLogo);
   useLeaveGuard(page.changed, screen.leave.ask);
   /* One page element through a failed read and the page that follows it: *Try again* leaves with
@@ -92,6 +96,7 @@ function BrandingIn({ screen }: { screen: Branding }) {
         preview={screen.preview}
         onPreview={screen.choosePreview}
         part={screen.part}
+        atRest={atRest}
         onPart={screen.choosePart}
         document={facts}
         unsaved={page.changed}
@@ -102,8 +107,8 @@ function BrandingIn({ screen }: { screen: Branding }) {
         onColour={(value) => page.edit({ kind: 'colour', value })}
         letterheadFields={{ ...page.fields, ...fieldErrors }}
         onOpenFullSize={screen.openFullSize}
-        onOpenProfile={() =>
-          guarded(() => router.push(paths.settingsRow(SETTINGS_SEGMENT.company_profile)))
+        onOpenProfile={
+          product === null ? null : () => guarded(() => router.push(product.companyProfile))
         }
         {...(page.changed
           ? { act: { saving: page.saving, onSave: page.save, onDiscard: page.discard } }

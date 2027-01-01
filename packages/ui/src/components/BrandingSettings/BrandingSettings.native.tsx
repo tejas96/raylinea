@@ -3,6 +3,7 @@ import { BRANDING_PARTS } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { AtRest } from '../../primitives/AtRest/AtRest.native';
 import { colors } from '../../primitives/Color/colors';
 import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
@@ -18,7 +19,7 @@ import { BrandingStage } from './BrandingStage.native';
 
 /**
  * Branding in the phone's one column, inside the shell's scrolling page:
- * the standing line under the bar's title, a failed save said once, the stage the customers get,
+ * the standing line under the page's title, a failed save said once, the stage the customers get,
  * the editor's one part with the way to the business profile, and the line that sent proposals
  * keep their branding. A phone whose shell holds the act bar passes no `act`; given one, it ends
  * the page.
@@ -35,11 +36,7 @@ export function BrandingSettings(props: BrandingSettingsProps) {
         <View style={styles.head}>
           {title === undefined ? null : <Text variant="h2">{title}</Text>}
           {standing === undefined ? null : (
-            <Text
-              variant="caption"
-              color="secondary"
-              style={title === undefined ? styles.underBarTitle : undefined}
-            >
+            <Text variant="caption" color="secondary">
               {standing}
             </Text>
           )}
@@ -112,19 +109,23 @@ function Editor(props: BrandingSettingsProps) {
         }}
         style={styles.fullWidth}
       />
-      <BrandingPart {...props} />
-      <View>
-        <View style={styles.hairline} />
-        <ListRow
-          icon={<ShellGlyph name="building" size="md" tone="secondary" />}
-          title={words.profileRow}
-          subtitle={words.profileRowFrom}
-          trailing={<ShellGlyph name="chevron-right" size="md" />}
-          onClick={onOpenProfile}
-          density="functional"
-          style={styles.flushRow}
-        />
-      </View>
+      <AtRest resting={props.atRest === true}>
+        <BrandingPart {...props} />
+      </AtRest>
+      {onOpenProfile === null ? null : (
+        <View>
+          <View style={styles.hairline} />
+          <ListRow
+            icon={<ShellGlyph name="building" size="md" tone="secondary" />}
+            title={words.profileRow}
+            subtitle={words.profileRowFrom}
+            trailing={<ShellGlyph name="chevron-right" size="md" />}
+            onClick={onOpenProfile}
+            density="functional"
+            style={styles.flushRow}
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -134,8 +135,6 @@ const styles = StyleSheet.create({
   page: { gap: theme.spacing['sp-4'] },
   /** A title over its standing line, `sp-1` apart. */
   head: { gap: theme.spacing['sp-1'] },
-  /** Under the bar's title: past the back control and its gap (`sp-10` + `sp-4`). */
-  underBarTitle: { marginLeft: theme.spacing['sp-10'] + theme.spacing['sp-4'] },
   /** The switch, the part and the profile row, `sp-4` apart. */
   editor: { gap: theme.spacing['sp-4'] },
   fullWidth: { alignSelf: 'stretch' },

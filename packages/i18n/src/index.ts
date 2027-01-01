@@ -91,7 +91,7 @@ export { knownNumberWords, requestSentWords } from './copy/company-signup-off-fl
 export { companyStepWords } from './copy/company-signup-step';
 export * from './copy/compare-grid';
 export * from './copy/compliance-floor';
-export { CONNECTION, connectionWords } from './copy/connection';
+export { CONNECTION, connectionWords, studioDoorWords } from './copy/connection';
 export { AGENT_CALL_CORRELATION, agentCallCorrelation } from './copy/correlation';
 export * from './copy/crm';
 export * from './copy/customer-link-notices';

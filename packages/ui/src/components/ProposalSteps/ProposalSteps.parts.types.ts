@@ -20,7 +20,6 @@ import type {
   ProposalSavingsBlockProps,
   ProposalSplitBlockProps,
 } from '../ProposalBlocks/ProposalBlocks.types';
-import type { RichTextValue } from '../RichText/RichText.types';
 import type {
   BankField,
   CoverChoice,
@@ -39,7 +38,6 @@ import type {
   PaymentStepWords,
   PerformanceStepWords,
   SystemStepWords,
-  TermsStepWords,
   TimelineStepWords,
   TrackRecordStepWords,
 } from './ProposalSteps.words.types';
@@ -231,23 +229,6 @@ export interface ComponentsStepView {
   readonly parts: Omit<ProposalPartsBlockProps, 'mode'>;
   /** The parts' last save: a section the server refused — a fourth brand — says why here. */
   readonly saves?: FieldSaves<'components'>;
-}
-
-export interface TermsStepView {
-  readonly step: 'terms';
-  readonly words: TermsStepWords;
-  readonly terms: RichTextValue;
-  readonly onChange: (terms: RichTextValue) => void;
-  readonly onCommit: (terms: RichTextValue) => void;
-  readonly maxLength?: number;
-  /** For a holder of the settings right alone: makes these the company's default terms. */
-  readonly onSaveAsDefault?: () => void;
-  readonly savingDefault?: boolean;
-  /** The terms on screen are the company's default now: the last *Save as company default* landed. */
-  readonly defaultSaved?: boolean;
-  /** Why the last *Save as company default* did not land, said at its button. */
-  readonly defaultFailure?: TranslatedText;
-  readonly saves?: FieldSaves<'terms'>;
 }
 
 /** One region a site may sit in, with its districts — the market pack's. */

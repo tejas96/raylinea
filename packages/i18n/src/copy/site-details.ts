@@ -185,6 +185,29 @@ export function siteDetailsWords(
   };
 }
 
+const MOVED_PLACE = {
+  title: /*i18n*/ { id: 'This site has a new place' },
+  line: /*i18n*/ {
+    id: 'It was moved in the app you came from. Your drawing is still at the old place.',
+  },
+  openSite: /*i18n*/ { id: 'Site details' },
+  later: /*i18n*/ { id: 'Later' },
+  use: /*i18n*/ { id: 'Go to the new place' },
+  keep: /*i18n*/ { id: 'Stay at this place' },
+} as const;
+
+/** The product moved a site that a person already drew on. */
+export function movedPlaceWords(t: T) {
+  return {
+    title: t(MOVED_PLACE.title),
+    line: t(MOVED_PLACE.line),
+    openSite: t(MOVED_PLACE.openSite),
+    later: t(MOVED_PLACE.later),
+    use: t(MOVED_PLACE.use),
+    keep: t(MOVED_PLACE.keep),
+  };
+}
+
 const DESIGN = {
   named: /*i18n*/ { id: 'Design {number}' },
   holdingTitle: /*i18n*/ { id: 'The studio opens here' },

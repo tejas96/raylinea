@@ -5,18 +5,17 @@ import type {
   LeadFiles,
   LeadProposalsMoves,
 } from '@raylinea/data/react';
+import {
+  designPath,
+  designSitePath,
+  proposalBuilderPath,
+  proposalPath,
+} from '@raylinea/studio/host';
 import { saveFile } from '@raylinea/ui/web';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useInsertionEffect, useRef } from 'react';
 import { pickLeadFile } from '../../../lib/pick-file';
-import {
-  designPath,
-  designSitePath,
-  leadPath,
-  projectPath,
-  proposalBuilderPath,
-  proposalPath,
-} from '../../shell';
+import { leadPath, projectPath } from '../../shell';
 import { LEADS_PATH, mergePath, referralPath } from '../constants';
 
 /** The web's own moves off Lead Detail: the router, the dialler, the clipboard and the file chooser. */

@@ -138,6 +138,7 @@ export interface PickLeadSheetProps {
   readonly pendingId: string | null;
   readonly failure: TranslatedText | null;
   readonly onPick: (leadId: string) => void;
-  readonly onNewCustomer: () => void;
+  /** *A new customer*; `null` where customers are added in another app. */
+  readonly onNewCustomer: (() => void) | null;
   readonly focusAfter: FocusAfter;
 }

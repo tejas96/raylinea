@@ -38,6 +38,7 @@
 @import "./components/AppRail/RailAccount.css";
 @import "./components/AppShell/AppShell.css";
 @import "./components/AppShell/MobileTopBar.css";
+@import "./components/AppShell/ShellPage.css";
 @import "./components/AppShell/ShellGlyph.css";
 @import "./components/AssignPicker/AssignPicker.css";
 @import "./components/AssignRoles/AssignRoles.css";

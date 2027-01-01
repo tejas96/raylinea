@@ -15,7 +15,7 @@ import type { PaymentTermsCardView, PaymentTermsListProps } from './PaymentTerms
 
 /**
  * The Payment terms page in the phone's one column, inside the shell's
- * scrolling page: the saved line under the bar's title, the head, a card per template that shows
+ * scrolling page: the saved line under the page's title, the head, a card per template that shows
  * its split, and the closing line. The archived view swaps in the archived cards (m20-n8).
  */
 export function PaymentTermsList(props: PaymentTermsListProps) {
@@ -25,10 +25,7 @@ export function PaymentTermsList(props: PaymentTermsListProps) {
   const head = useRef<View>(null);
   return (
     <View style={styles.page}>
-      <View
-        ref={head}
-        style={[styles.head, title === undefined ? styles.underBarTitle : styles.titled]}
-      >
+      <View ref={head} style={[styles.head, title === undefined ? undefined : styles.titled]}>
         {title === undefined ? null : <Text variant="h2">{title}</Text>}
         {read.kind === 'ready' && props.savedLine !== undefined ? (
           <Text variant="caption" color="secondary">
@@ -86,7 +83,7 @@ function ListBody({ head, ...props }: PaymentTermsListProps & { head: RefObject<
             >
               {words.archivedShown(props.archivedCount)}
             </Button>
-            {props.archived ? null : (
+            {props.archived || props.atRest === true ? null : (
               <IconButton label={words.addTerms} size={36} variant="surface" onClick={props.onAdd}>
                 <ShellGlyph name="plus" size="sm" />
               </IconButton>
@@ -117,10 +114,11 @@ function TermsCard({
   card,
   words,
   archived,
+  atRest = false,
   onOpen,
   onRestore,
 }: PaymentTermsListProps & { card: PaymentTermsCardView }) {
-  const opens = !archived;
+  const opens = !archived && !atRest;
   return (
     <Card
       surface="raised"
@@ -137,9 +135,8 @@ function TermsCard({
                 {card.name}
               </Text>
             </View>
-            {opens ? (
-              <ShellGlyph name="chevron-right" size="md" tone="secondary" />
-            ) : (
+            {opens ? <ShellGlyph name="chevron-right" size="md" tone="secondary" /> : null}
+            {archived && !atRest ? (
               <Button
                 variant="secondary"
                 size="sm"
@@ -149,7 +146,7 @@ function TermsCard({
               >
                 {words.restore}
               </Button>
-            )}
+            ) : null}
           </View>
           {card.isDefault || card.platformStandard ? (
             <View style={styles.marks}>
@@ -186,8 +183,6 @@ const styles = StyleSheet.create({
   page: { gap: theme.spacing['sp-4'] },
   head: { gap: theme.spacing['sp-0-5'] },
   titled: { gap: theme.spacing['sp-1'] },
-  /** Under the bar's title: past the back control and its gap (`sp-10` + `sp-4`). */
-  underBarTitle: { marginLeft: theme.spacing['sp-10'] + theme.spacing['sp-4'] },
   grow: { flex: 1, minWidth: 0 },
   terms: { gap: theme.spacing['sp-3'] },
   termsHead: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing['sp-3'] },

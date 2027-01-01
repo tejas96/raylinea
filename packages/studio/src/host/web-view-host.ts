@@ -15,6 +15,7 @@ import {
   webViewStepSchema,
 } from '@raylinea/contracts';
 import type { BorrowedToken } from '@raylinea/data';
+import { lentBy } from './lent-token';
 
 /** How long the page waits for the phone to lend a token before it reads as signed out. */
 const LEND_WAIT_MS = 10_000;
@@ -176,37 +177,16 @@ export function fileToPhone(
   });
 }
 
-/**
- * The sign-in the phone lends this page: its short-lived API token, asked for when the page
- * starts and again when it lapses, kept in memory alone — never stored and never in the address.
- * A phone that does not answer leaves the page signed out.
- */
+/** The sign-in the phone lends this page. A phone that does not answer leaves the page signed out. */
 export function tokenFromPhone(): BorrowedToken {
-  let token: string | null | undefined;
-  let pending: Promise<string | null> | null = null;
-  let settle: ((lent: string | null) => void) | null = null;
-  hear(webViewLendSchema, (lent) => {
-    token = lent.token;
-    settle?.(token);
-  });
-  const asked = (): Promise<string | null> => {
-    pending ??= new Promise<string | null>((resolve) => {
-      const wait = setTimeout(() => settle?.(null), LEND_WAIT_MS);
-      settle = (lent) => {
-        clearTimeout(wait);
-        pending = null;
-        settle = null;
-        resolve(lent);
-      };
-      ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'token-needed' });
-    });
-    return pending;
-  };
-  return {
-    current: () => (token === undefined ? asked() : Promise.resolve(token)),
-    renew: () => {
-      token = undefined;
-      return asked();
+  return lentBy({
+    ask: () => ask({ v: WEB_VIEW_BRIDGE_VERSION, kind: 'token-needed' }),
+    hear: (onLent) => {
+      hear(webViewLendSchema, ({ token }) =>
+        onLent(token === null ? { kind: 'signed-out' } : { kind: 'token', token }),
+      );
     },
-  };
+    waitMs: LEND_WAIT_MS,
+    silence: { kind: 'signed-out' },
+  });
 }

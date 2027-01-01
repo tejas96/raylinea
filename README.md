@@ -52,6 +52,7 @@ authoritative doc for that layer; this table is only the index.
 | `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
 | `apps/worker` | The product's worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
 | `apps/studio-api` | The separate studio's own server: the shared studio code, with a product's cards in place of the CRM | [apps/studio-api/CLAUDE.md](apps/studio-api/CLAUDE.md) |
+| `apps/studio-web` | The separate studio's own pages: thin routes over `packages/studio`, a lent sign-in, and a test page that plays a product | [apps/studio-web/CLAUDE.md](apps/studio-web/CLAUDE.md) |
 | `apps/studio-worker` | The separate studio's own worker, in its own Temporal namespace | [apps/studio-worker/CLAUDE.md](apps/studio-worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
 | `packages/data` | Frontend SDK — the **only** data path for web + mobile: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
@@ -141,6 +142,7 @@ pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a 
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
 pnpm --filter @raylinea/studio-api dev # the separate studio's own server, http://localhost:8085
 pnpm --filter @raylinea/studio-worker dev # the separate studio's own worker
+pnpm --filter @raylinea/studio-web dev # the separate studio's own pages, http://localhost:3004 · its test page: http://127.0.0.1:3004/test
 # Local Temporal stack — decisions, runbooks and proofs: infra/temporal/README.md
 pnpm infra:up
 ```
@@ -172,6 +174,7 @@ chasing one down — not as an invitation to change it.
 | App | Port | Where it's set |
 |---|---|---|
 | `apps/api` | `8084` | `packages/env/src/schema/api.ts` (`API_PORT`, default `8084`) |
+| `apps/studio-web` | `3004` | `apps/studio-web/package.json` (`next dev/start --port 3004`) |
 | `apps/studio-api` | `8085` | `.env.studio.local` (`API_PORT`) |
 | `apps/web` | `3002` | `apps/web/package.json` (`next dev/start --port 3002`) |
 | `apps/site` | `3003` | `apps/site/package.json` (`next dev --port 3003`) |
@@ -199,7 +202,7 @@ var from the wrong place; lint fails naming exactly where.
    a default (a missing secret must fail loudly at startup, not silently ship a dev key).
 2. Add it to `.env.example` with a comment.
 3. Nothing else. `pnpm --filter @raylinea/env build` regenerates the typed loader; every
-   consumer (`apps/api`, `apps/studio-api`, `apps/worker`, `apps/studio-worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
+   consumer (`apps/api`, `apps/studio-api`, `apps/worker`, `apps/studio-worker`, `apps/web` and `apps/studio-web` via their `lib/env.ts`, `apps/mobile`
    via `apps/mobile/src/env.ts`, `tests/invariants`) picks it up automatically next time it
    imports `@raylinea/env/*`. **Rebuild `packages/env` (`pnpm turbo build` is safe and
    sufficient) whenever you touch its schema** — consumers resolve it through `dist/`, so a

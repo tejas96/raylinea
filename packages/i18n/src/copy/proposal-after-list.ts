@@ -228,6 +228,9 @@ const PICK = {
   hint: /*i18n*/ {
     id: 'A copy brings every step filled. The customer’s name, phone and address come from the lead you pick.',
   },
+  hintNew: /*i18n*/ {
+    id: 'Is the customer not here? Add them in the app you came from. Then they are in this list.',
+  },
   none: /*i18n*/ { id: 'No lead matches.' },
   loading: /*i18n*/ { id: 'Loading your leads' },
   failedTitle: /*i18n*/ { id: 'Your leads did not load' },
@@ -236,17 +239,17 @@ const PICK = {
   copied: /*i18n*/ { id: 'Copied for {name}. Every step is filled.' },
 } as const;
 
-/** `PickLeadSheet`'s words. */
-export function pickLeadWords(t: T) {
+/** `PickLeadSheet`'s words, for a copy or, in the separate studio, for a new proposal. */
+export function pickLeadWords(t: T, copying: boolean) {
   return {
-    title: t(PICK.title),
+    title: t(copying ? PICK.title : WHO.title),
     close: t(PICK.close),
     searchLabel: t(PICK.searchLabel),
     searchPlaceholder: t(PICK.searchPlaceholder),
     clearSearch: t(PICK.clearSearch),
     newCustomer: t(PICK.newCustomer),
     newCustomerLine: t(PICK.newCustomerLine),
-    hint: t(PICK.hint),
+    hint: t(copying ? PICK.hint : PICK.hintNew),
     none: t(PICK.none),
     loading: t(PICK.loading),
     failedTitle: t(PICK.failedTitle),

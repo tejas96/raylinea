@@ -120,7 +120,7 @@ export function useCatalogItemsPanel(
       preferredFirst: view.sort === 'preferred',
       schemes: facts.schemes,
       administers: facts.administers,
-      owners: facts.owners?.names ?? [],
+      owners: facts.inStudio ? null : (facts.owners?.names ?? []),
       release: facts.release,
       teaches: facts.teaches,
       archivedCount: facts.archivedCount,

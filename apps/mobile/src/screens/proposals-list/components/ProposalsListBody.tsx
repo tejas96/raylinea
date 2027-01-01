@@ -1,7 +1,7 @@
 import type { ProposalRow } from '@raylinea/contracts';
 import type { ProposalListScreen } from '@raylinea/data/react';
 import {
-  pickLeadLine,
+  pickLeadRow,
   pickLeadWords,
   proposalActFailureWords,
   proposalListPageWords,
@@ -46,8 +46,6 @@ export function ProposalsListBody({
     waitingValue: waiting?.value ?? '0',
   });
   const { leads } = flow.picker;
-  const named = (lead: { name: string | null; phoneE164: string }) =>
-    lead.name ?? format.phone(lead.phoneE164);
   return (
     <View style={styles.page}>
       <LargeTitle
@@ -93,18 +91,14 @@ export function ProposalsListBody({
       <PickLeadSheet
         open={flow.stage === 'pick'}
         onClose={flow.close}
-        words={pickLeadWords(t)}
+        words={pickLeadWords(t, true)}
         query={flow.picker.query}
         onQuery={flow.picker.setQuery}
         leads={
           leads.kind === 'ready'
             ? {
                 ...leads,
-                value: leads.value.map((lead) => ({
-                  id: lead.id,
-                  name: named(lead),
-                  line: pickLeadLine({ city: lead.city, phone: format.phone(lead.phoneE164) }),
-                })),
+                value: leads.value.map((lead) => pickLeadRow(lead, format.phone)),
               }
             : leads
         }

@@ -4,7 +4,7 @@ import { Pressable } from '../../primitives/Pressable';
 import { Text } from '../../primitives/Text';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { Button } from '../Button';
-import { FailedRead } from '../EmptyState';
+import { EmptyState, FailedRead } from '../EmptyState';
 import { IconButton } from '../IconButton';
 import { LoadingBars } from '../LoadingBars';
 import { ScaledProposalPage } from '../ProposalPages';
@@ -183,6 +183,9 @@ export function ProposalReader(props: ProposalReaderProps) {
         focusAfter={props.focusAfter}
       />
     );
+  }
+  if (read.kind === 'empty') {
+    return <EmptyState scene="settle" title={words.emptyTitle} description={words.emptyMessage} />;
   }
   const ready: Ready = { ...props, document: read.value };
   return (

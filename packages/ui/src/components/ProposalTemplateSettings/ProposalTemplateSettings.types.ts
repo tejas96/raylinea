@@ -194,6 +194,8 @@ export interface ProposalTemplateSettingsProps {
   readonly read: Read<unknown>;
   readonly part: DefaultsPartName;
   onPart(part: DefaultsPartName): void;
+  /** The person may look and not change: the part in view rests, the steps and the page beside it do not. */
+  readonly atRest?: boolean;
   /** The page's breadcrumb — a `PageTrail` (*Settings › Proposal defaults*). */
   readonly trail: ReactNode;
   /** *Saved and in force · …*, or *Not saved yet* while a change is held. */

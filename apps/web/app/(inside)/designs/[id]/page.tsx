@@ -1,6 +1,6 @@
+import { SITE_DETAILS_FROM_PROPOSALS } from '@raylinea/studio/host';
 import { DesignScreen } from '@raylinea/studio/studio';
 import type { Viewport } from 'next';
-import { SITE_DETAILS_FROM_PROPOSALS } from '../../../../features/shell';
 
 /**
  * The studio is a map: a pinch zooms the map, never the page, so the bars and buttons over it keep

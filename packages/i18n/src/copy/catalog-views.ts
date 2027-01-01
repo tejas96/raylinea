@@ -194,7 +194,7 @@ export function catalogItemsViewOf(
         : { label: input.release.label, since: formats.date(input.release.publishedAt) },
       input.administers,
     ),
-    viewOnly: input.administers ? null : catalogViewOnly(t, input.owners),
+    viewOnly: input.administers || input.owners === null ? null : catalogViewOnly(t, input.owners),
     teaching: input.teaches ? t(CATALOG_SETTINGS.teaching, { count: input.wholeCount }) : null,
     archivedCaption:
       input.archivedCount > 0 && !input.archivedFilter && !input.teaches

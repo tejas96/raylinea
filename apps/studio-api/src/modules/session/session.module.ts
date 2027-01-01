@@ -2,6 +2,7 @@ import { Global, Module } from '@nestjs/common';
 import { SESSION_RESOLVER } from '@raylinea/contracts';
 import { StudioSessionController } from './session.controller';
 import { StudioPersonRepository } from './session.person.repository';
+import { ProductOriginsAdminRepository } from './session.product-origins.admin.repository';
 import { StudioSessionResolver } from './session.resolver.service';
 import { StudioTokenService } from './session.token.service';
 
@@ -12,6 +13,7 @@ import { StudioTokenService } from './session.token.service';
   providers: [
     StudioTokenService,
     StudioPersonRepository,
+    ProductOriginsAdminRepository,
     { provide: SESSION_RESOLVER, useClass: StudioSessionResolver },
   ],
   exports: [SESSION_RESOLVER, StudioTokenService],

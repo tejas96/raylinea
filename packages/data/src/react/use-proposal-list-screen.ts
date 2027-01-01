@@ -19,7 +19,8 @@ export interface ProposalListMoves {
 export interface ProposalListScreen {
   /**
    * The reader may open the list: a proposal is seen with its lead (`F2.M02.lead-visibility`), so
-   * whoever is offered Leads or Proposals may; anyone else meets the page that does not exist.
+   * whoever is offered Leads or Proposals may, as may each person of the separate studio; anyone else
+   * meets the page that does not exist.
    */
   readonly allowed: boolean;
   /** The rows in, with the chips' counts — what `ProposalList` draws. */
@@ -56,7 +57,10 @@ export function useProposalListScreen(moves: ProposalListMoves): ProposalListScr
   const flow = useNewProposalFlow(moves);
   const { head } = list;
   return {
-    allowed: offersDoor(shell, 'proposals') || offersDoor(shell, 'leads'),
+    allowed:
+      user?.tenant?.studio !== undefined ||
+      offersDoor(shell, 'proposals') ||
+      offersDoor(shell, 'leads'),
     read: wholeRead(list.read, head, list.totalCount),
     filter: list.filter,
     setFilter: list.setFilter,

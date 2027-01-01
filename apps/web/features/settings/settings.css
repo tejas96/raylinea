@@ -11,7 +11,7 @@
     display: flex;
     align-items: flex-start;
     gap: var(--sp-8);
-    /* The shell page's own frame (`shell.css`), so a settings title sits where Home's does. */
+    /* The shell page's own frame (`ShellPage.css`), so a settings title sits where Home's does. */
     padding: var(--sp-8) var(--screen-pad-desktop) var(--sp-12);
   }
 

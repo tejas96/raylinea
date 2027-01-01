@@ -10,6 +10,10 @@ import type { CatalogSource, ComponentKind, PanelTechnology } from './vocabulary
 export const CATALOG_SORTS = ['preferred', 'name', 'price', 'recent'] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
+/** The orders a person is offered: who sees no prices is not offered the two that tell of them. */
+export const catalogSortsFor = (seesPrices: boolean): readonly CatalogSort[] =>
+  seesPrices ? CATALOG_SORTS : ['preferred', 'name'];
+
 /** Which catalog an item lives in: the platform's, or the tenant's own. */
 export type CatalogItemSource = Extract<CatalogSource, 'platform_item' | 'own_item'>;
 
@@ -210,7 +214,8 @@ export interface CatalogItemsListed<Item> {
   readonly preferredFirst: boolean;
   readonly schemes: readonly string[];
   readonly administers: boolean;
-  readonly owners: readonly string[];
+  /** Whose acts these are; `null` where the page around the list says why the person only looks. */
+  readonly owners: readonly string[] | null;
   readonly release: { readonly label: string; readonly publishedAt: string } | null;
   readonly teaches: boolean;
   readonly archivedCount: number;

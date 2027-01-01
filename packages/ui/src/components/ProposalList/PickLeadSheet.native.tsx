@@ -68,20 +68,22 @@ export function PickLeadSheet(props: PickLeadSheetProps) {
           <SearchField {...frame.search} />
           <View>
             <Leads {...props} />
-            <Pressable disabled={out} onPress={props.onNewCustomer}>
-              <View style={styles.row}>
-                <HueTile glyph="plus" hue="ocean" size={40} />
-                <View style={styles.grow}>
-                  <Text variant="body" bold>
-                    {words.newCustomer}
-                  </Text>
-                  <Text variant="body-sm" color="secondary">
-                    {words.newCustomerLine}
-                  </Text>
+            {props.onNewCustomer === null ? null : (
+              <Pressable disabled={out} onPress={props.onNewCustomer}>
+                <View style={styles.row}>
+                  <HueTile glyph="plus" hue="ocean" size={40} />
+                  <View style={styles.grow}>
+                    <Text variant="body" bold>
+                      {words.newCustomer}
+                    </Text>
+                    <Text variant="body-sm" color="secondary">
+                      {words.newCustomerLine}
+                    </Text>
+                  </View>
+                  <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
                 </View>
-                <ShellGlyph name="chevron-right" size="sm" tone="secondary" />
-              </View>
-            </Pressable>
+              </Pressable>
+            )}
           </View>
           {failure === null ? null : (
             <Text variant="body-sm" color="danger" live>

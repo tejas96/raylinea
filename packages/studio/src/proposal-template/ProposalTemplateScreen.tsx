@@ -1,10 +1,11 @@
 'use client';
 import {
   type ProposalTemplateScreen as ProposalDefaults,
+  useLookOnly,
   useProposalTemplateScreen,
 } from '@raylinea/data/react';
-import { SETTINGS_SEGMENT } from '@raylinea/domain';
 import {
+  destinationLabel,
   documentDefaults,
   proposalBuilderLabels,
   proposalDefaultsCovers,
@@ -69,8 +70,9 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
   const { t } = useI18n();
   const { pack, date } = useFormat();
   const router = useRouter();
-  const { paths } = useStudioHost();
+  const { paths, product } = useStudioHost();
   const guarded = useGuardedMove();
+  const atRest = useLookOnly() !== null;
   const { page, overlays, held, plans, coverPhoto } = screen;
   /* A change held on the page, or in the plan editor opened over it: the ask that owns it answers. */
   const planChanged = plans.page.editor?.changed ?? false;
@@ -84,8 +86,10 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
 
   const words = proposalDefaultsWords(t);
   const shell = proposalTemplateWords(t);
-  const toSettings = () => guarded(() => router.push(paths.settings));
-  const toBranding = () => guarded(() => router.push(paths.settingsRow(SETTINGS_SEGMENT.branding)));
+  /* Without a settings page here the way back is the proposals, which these defaults are for. */
+  const back = product?.settings ?? paths.proposals;
+  const goBack = () => guarded(() => router.push(back));
+  const toBranding = () => guarded(() => router.push(paths.branding));
   const refusal = templateFieldRefusals(t, page.refusals).termsError;
 
   return (
@@ -97,9 +101,15 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
         read={page.read}
         part={screen.part}
         onPart={screen.choosePart}
+        atRest={atRest}
         trail={
           <PageTrail
-            trail={[{ label: words.settings, onOpen: toSettings }]}
+            trail={[
+              {
+                label: product === null ? destinationLabel(t, 'proposals') : words.settings,
+                onOpen: goBack,
+              },
+            ]}
             here={words.title}
             label={words.trail}
           />
@@ -143,7 +153,7 @@ function DefaultsPage({ screen }: { screen: ProposalDefaults }) {
         {...(held
           ? { act: { saving: page.saving, onSave: screen.save, onDiscard: page.discard } }
           : {})}
-        onDone={toSettings}
+        onDone={goBack}
         previewOpen={overlays.previewOpen}
         onPreview={overlays.setPreview}
         titleRef={title}

@@ -84,7 +84,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
 - **Their data and machines:** never write the database directly (only the disposable
   `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
   — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
-  — except an `api`, `web`, `worker`, `studio-api` or `studio-worker` started from `.claude/launch.json`, stopped as
+  — except an `api`, `web`, `worker`, `studio-api`, `studio-worker` or `studio-web` started from `.claude/launch.json`, stopped as
   `tests/qa-seed/CLAUDE.md` *Running the app for QA* says.
 
 Everything else is decided in the session, with one reason written in the plan. Schema or API work

@@ -13,6 +13,7 @@ import { colors } from '../../primitives/Color/colors';
 import { Text } from '../../primitives/Text/Text.native';
 import { ShellGlyph } from '../AppShell/ShellGlyph.native';
 import { Button } from '../Button/Button.native';
+import { EmptyState } from '../EmptyState/EmptyState.native';
 import { FailedRead } from '../EmptyState/FailedRead.native';
 import { IconButton } from '../IconButton/IconButton.native';
 import { LoadingBars } from '../LoadingBars/LoadingBars.native';
@@ -76,6 +77,9 @@ export function ProposalReader(props: ProposalReaderProps) {
         focusAfter={props.focusAfter}
       />
     );
+  }
+  if (read.kind === 'empty') {
+    return <EmptyState scene="settle" title={words.emptyTitle} description={words.emptyMessage} />;
   }
   const ready: Ready = { ...props, document: read.value };
   const { document } = ready;

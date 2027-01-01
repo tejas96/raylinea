@@ -60,7 +60,7 @@ export function RichText({
   const m = measure(value);
   const hasLogo = m.hasLogo;
   /* Left by a press that unmounts the editor before it blurs: the last value it handed up. */
-  useCommitOnUnmount(focus, () => onCommit?.(value));
+  useCommitOnUnmount(focus && !disabled, () => onCommit?.(value));
 
   /* The DOM is written from the value only when the value came from OUTSIDE (a template load, a
      reset). Rewriting it on our own serialisation would move the caret on every keystroke. */
@@ -207,6 +207,7 @@ export function RichText({
             }}
             onBlur={() => {
               setFocus(false);
+              if (disabled) return;
               const next = push();
               onCommit?.(next ?? value);
             }}

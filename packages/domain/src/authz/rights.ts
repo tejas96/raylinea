@@ -52,17 +52,28 @@ const VIEWER_READS: readonly Capability[] = [
   'customer_link.mint_customer_link',
 ];
 
-/**
- * The rights of a person of a connected product. Without `seesAll` they reach the deals that they
- * hold or that the product named them on.
- */
-export function rightsOfAccess(access: StudioAccess, seesAll: boolean): Rights {
+/** What an editor of a paused company still reads, our own cost with it. They change nothing. */
+const PAUSED_READS: readonly Capability[] = [...VIEWER_READS, 'onboarding.manage_catalog'];
+
+/** What a product says of one of its people: what they do, which deals they find, and if the company is paused. */
+export interface StudioStanding {
+  readonly access: StudioAccess;
+  /** False: only the deals that they hold or that the product named them on. */
+  readonly seesAll: boolean;
+  /** The company has not paid its product: everybody in it looks and downloads. */
+  readonly paused: boolean;
+}
+
+/** The rights of a person of a connected product. */
+export function rightsOfAccess({ access, seesAll, paused }: StudioStanding): Rights {
   const reach: LeadScope = seesAll
     ? { kind: 'all' }
     : { kind: 'reaches', reaches: ['owned_by_me'] };
+  const changes = access === 'editor' && !paused;
+  const reads = access === 'editor' ? PAUSED_READS : VIEWER_READS;
   return {
-    held: new Set(access === 'editor' ? EDITOR_ACTS : VIEWER_READS),
-    outright: new Set(access === 'editor' ? EDITOR_ACTS : []),
+    held: new Set(changes ? EDITOR_ACTS : reads),
+    outright: new Set(changes ? EDITOR_ACTS : []),
     signsAsOwnWork: false,
     leads: reach,
     designs: reach,

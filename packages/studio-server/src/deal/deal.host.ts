@@ -4,6 +4,7 @@ import type {
   DealStanding,
   DeviceClass,
   ProposalAnswer,
+  Rights,
   ShareChannel,
 } from '@raylinea/domain';
 import type { Reader } from '@raylinea/server/auth/reader';
@@ -144,6 +145,9 @@ export interface AskTaken {
 export interface DealHost {
   /** Where its deals and contacts are, for the queries that join them. */
   readonly tables: DealTables;
+
+  /** Whether *New proposal* on the list is for this person: where it makes a deal first, they must be able to. */
+  startsFromList(rights: Rights): boolean;
 
   /** The deal, held, where the reader may see it; `null` answers 404. */
   hold(tx: Tx, reader: Reader, dealId: string): Promise<HeldDeal | null>;

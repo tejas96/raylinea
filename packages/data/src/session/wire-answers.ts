@@ -1,10 +1,16 @@
-import type { PlatformKind, ProviderSignIn, SessionProjection } from '@raylinea/contracts';
+import type {
+  PlatformKind,
+  ProviderSignIn,
+  SessionProjection,
+  StudioSession,
+} from '@raylinea/contracts';
 import {
   type GoogleOutcome,
   type GoogleToken,
   type OtpRequestOutcome,
   type OtpVerifyOutcome,
   type SessionUser,
+  type StudioStanding,
   uiLanguageOrSource,
 } from '@raylinea/domain';
 import { ApiError } from '../errors/errors';
@@ -49,18 +55,28 @@ export function googleSignInBody(
   };
 }
 
-export function userOf(projection: SessionProjection): SessionUser {
+/** The company a person acts in, and what they are in it: our roles, or what a connected product says of them. */
+function tenantOf(membership: SessionProjection['membership'] | StudioSession['membership']) {
+  if (membership === null) return null;
+  if ('roles' in membership) return { id: membership.tenantId, roles: membership.roles };
+  const { tenantId, access, seesAll, paused } = membership;
+  // A word this build does not know changes nothing: the person looks.
+  const studio: StudioStanding = {
+    access: access === 'editor' ? 'editor' : 'viewer',
+    seesAll,
+    paused,
+  };
+  return { id: tenantId, roles: [], studio };
+}
+
+export function userOf({ actor, membership }: SessionProjection | StudioSession): SessionUser {
   return {
-    id: projection.actor.userId,
-    name: projection.actor.displayName,
-    phoneE164: projection.actor.phoneE164,
-    interfaceLanguage: uiLanguageOrSource(projection.actor.interfaceLanguage),
-    unitPreference: projection.actor.unitPreference,
-    studioHelpersOff: projection.actor.studioHelpersOff,
-    // A way to set numbers this build does not know reads as the slider.
-    tenant:
-      projection.membership === null
-        ? null
-        : { id: projection.membership.tenantId, roles: projection.membership.roles },
+    id: actor.userId,
+    name: actor.displayName,
+    phoneE164: actor.phoneE164 ?? '',
+    interfaceLanguage: uiLanguageOrSource(actor.interfaceLanguage),
+    unitPreference: actor.unitPreference,
+    studioHelpersOff: actor.studioHelpersOff,
+    tenant: tenantOf(membership),
   };
 }

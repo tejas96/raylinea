@@ -1,8 +1,8 @@
 import {
-  CATALOG_SORTS,
   COMPONENT_KINDS,
   type ComponentKind,
   catalogFiltersOn,
+  catalogSortsFor,
 } from '@raylinea/domain';
 import { useState } from 'react';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
@@ -24,6 +24,7 @@ type ControlProps = Pick<
   | 'onFilter'
   | 'sort'
   | 'onSort'
+  | 'seesPrices'
   | 'schemes'
   | 'kindCounts'
 > & {
@@ -47,6 +48,7 @@ const _isKind = (value: string): value is ComponentKind =>
  */
 export function CatalogItemsControls(props: ControlProps) {
   const { words, filter, onFilter, sort, wide } = props;
+  const sorts = catalogSortsFor(props.seesPrices);
   const chips = catalogKindChips(words, filter, props.kindCounts);
   const [filtering, setFiltering] = useState(false);
   const body = catalogFilterBodyOf(props, !wide);
@@ -76,10 +78,10 @@ export function CatalogItemsControls(props: ControlProps) {
             align="end"
             width={220}
             onSelect={(key) => {
-              const next = CATALOG_SORTS.find((each) => each === key);
+              const next = sorts.find((each) => each === key);
               if (next !== undefined) props.onSort(next);
             }}
-            items={CATALOG_SORTS.map((each) => ({
+            items={sorts.map((each) => ({
               key: each,
               label: words.sorts[each],
               selected: each === sort,

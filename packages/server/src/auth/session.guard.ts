@@ -73,11 +73,11 @@ export class SessionGuard implements CanActivate {
     attachSession(req, resolved);
     if (access === 'session') return true;
 
-    const { rights } = resolved;
+    const { rights, refusal = 'Your roles do not grant this.' } = resolved;
     if (rights === null) throw new ForbiddenException('This needs a company.');
     if (access === 'member') return true;
     if (!may(rights, access.capability)) {
-      throw new ForbiddenException('Your roles do not grant this.');
+      throw new ForbiddenException(refusal);
     }
     return true;
   }

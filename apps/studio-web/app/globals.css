@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/*
+ * Every visual value comes from @raylinea/theme, imported in layout.tsx in load-bearing order:
+ *   @raylinea/theme/tokens.css → @raylinea/theme/base.css → @raylinea/ui/styles.css → globals.css
+ * The page's ground, its glow, light and dark are the theme's (`base.css`, `tokens.css`).
+ * Nothing is written here.
+ */

@@ -86,6 +86,9 @@ export const portSchema = z.coerce.number().int().min(1).max(65535).default(8080
  */
 export const API_PORT_DEFAULT = 8084;
 
+/** The separate studio's server, as its own server and its pages both read it. */
+export const STUDIO_API_PORT_DEFAULT = 8085;
+
 /**
  * The port apps/web serves on when nothing says otherwise: the api's default web origin and the
  * phone's two platform fallbacks for the pages it shows in a web view are one fact.

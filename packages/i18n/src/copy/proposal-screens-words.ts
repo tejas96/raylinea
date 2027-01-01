@@ -89,9 +89,23 @@ export function proposalPageHeadWords(
   };
 }
 
-/** A lead as the copy picker lists it: where it is and its number — facts, joined. */
-export function pickLeadLine(facts: { readonly city: string | null; readonly phone: string }) {
-  return factsLine([facts.city, facts.phone]);
+/** A customer that a proposal can start on. The separate studio tells the site's name and no number. */
+interface PickLead {
+  readonly id: string;
+  readonly name: string | null;
+  readonly siteName: string | null;
+  readonly city: string | null;
+  readonly phoneE164: string | null;
+}
+
+/** One as the picker lists it: its name, else its number, and where it is — facts, joined. */
+export function pickLeadRow(lead: PickLead, phoneOf: (e164: string) => string) {
+  const phone = lead.phoneE164 === null ? null : phoneOf(lead.phoneE164);
+  return {
+    id: lead.id,
+    name: lead.name ?? phone ?? '',
+    line: factsLine([lead.siteName, lead.city, phone]),
+  };
 }
 
 const SAID = {

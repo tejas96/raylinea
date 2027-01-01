@@ -1,12 +1,12 @@
 'use client';
-import type { LeadSummary, ProposalRow } from '@raylinea/contracts';
+import type { ProposalRow } from '@raylinea/contracts';
 import type { DealSegment, Read } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useInsertionEffect, useLayoutEffect, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
 import type { ProposalActFailure } from './proposal-cache';
-import { readOf } from './read';
+import { type PickableLead, usePickableLeads } from './use-pickable-leads';
 import { useProposalStart } from './use-proposal-start';
 import { type ProposalStartSheetState, useProposalStartSheet } from './use-proposal-start-sheet';
 import { useTenantId } from './use-tenant-id';
@@ -18,8 +18,8 @@ export interface NewProposalMoves {
 }
 
 /**
- * What stands over the list: quick add for a new customer, the picker a copy starts from, or the
- * start sheet on the lead the capture gave.
+ * What stands over the list: quick add for a new customer, the picker of a copy and of the separate
+ * studio's *New proposal*, or the start sheet on the lead that either gave.
  */
 export type NewProposalStage = 'capture' | 'pick' | 'start';
 
@@ -27,7 +27,10 @@ export interface NewProposalFlow {
   readonly stage: NewProposalStage | null;
   /** The proposal being copied for another lead; `null` on a plain New proposal. */
   readonly copyOf: ProposalRow | null;
-  /** *New proposal*: quick add opens first, so every proposal hangs on a lead. */
+  /**
+   * *New proposal*: quick add opens first, so every proposal hangs on a lead. In the separate studio a
+   * customer comes from the product, so the picker opens.
+   */
   openNew(): void;
   /** *Copy for another lead*: the picker opens first. */
   openCopy(row: ProposalRow): void;
@@ -37,12 +40,12 @@ export interface NewProposalFlow {
     readonly query: string;
     setQuery(query: string): void;
     /** The reader's leads, newest first, narrowed by the query. */
-    readonly leads: Read<readonly LeadSummary[]>;
+    readonly leads: Read<readonly PickableLead[]>;
     /** The lead whose proposal is being started. */
     readonly pendingId: string | null;
     pick(leadId: string): void;
-    /** *A new customer*: the capture, with the copy still in hand. */
-    newCustomer(): void;
+    /** *A new customer*: the capture, with the copy still in hand; `null` in the separate studio. */
+    readonly newCustomer: (() => void) | null;
   };
   /**
    * The lead quick add saved, or the existing lead it was pointed at. A plain New proposal opens
@@ -61,8 +64,6 @@ export interface NewProposalFlow {
   readonly failure: ProposalActFailure | null;
 }
 
-const PICKER_PAGE = 20;
-
 /**
  * *New proposal* and *Copy for another lead* on the proposals list: a
  * lead first — captured, or picked — then start-or-resume on it, and the builder opens on what the
@@ -79,21 +80,16 @@ export function useNewProposalFlow(moves: NewProposalMoves): NewProposalFlow {
   const [captured, setCaptured] = useState<{
     readonly leadId: string;
     readonly segment: DealSegment | null;
+    /** Known from the picker; a lead just captured is read for it. */
+    readonly name: string | null;
   } | null>(null);
+  const picked = usePickableLeads(query, stage === 'pick');
   const capturedLead = useQuery({
     queryKey: queryKeys.crm.lead(tenantId, captured?.leadId ?? ''),
     queryFn: ({ signal }) => repositories.leads.detail(captured?.leadId ?? '', signal),
-    enabled: tenantId !== '' && captured !== null,
+    enabled: tenantId !== '' && captured !== null && !picked.fromProduct,
   });
   const segment = capturedLead.data?.lead.segment ?? captured?.segment ?? null;
-  const q = query.trim();
-  const ask = { limit: PICKER_PAGE, page: 1, ...(q === '' ? {} : { q }) };
-  const leads = useQuery({
-    queryKey: queryKeys.crm.leads(tenantId, ask),
-    queryFn: ({ signal }) => repositories.leads.list(ask, signal),
-    enabled: tenantId !== '' && stage === 'pick',
-    select: (list) => list.items,
-  });
   const latestMoves = useRef(moves);
   useLayoutEffect(() => {
     latestMoves.current = moves;
@@ -124,9 +120,9 @@ export function useNewProposalFlow(moves: NewProposalMoves): NewProposalFlow {
     latestMoves.current.toBuilder(started.proposal.id);
   }, [started]);
 
-  const startOn = (leadId: string, kind: DealSegment | null) => {
+  const startOn = (leadId: string, kind: DealSegment | null, name: string | null = null) => {
     if (copyOf === null) {
-      setCaptured({ leadId, segment: kind });
+      setCaptured({ leadId, segment: kind, name });
       setStage('start');
       sheet.show();
       return;
@@ -138,14 +134,14 @@ export function useNewProposalFlow(moves: NewProposalMoves): NewProposalFlow {
       copyOf: copyOf.id,
     });
   };
-  const rows = leads.data;
   return {
     stage,
     copyOf,
     openNew: () => {
       start.clear();
       setCopyOf(null);
-      setStage('capture');
+      setQuery('');
+      setStage(picked.fromProduct ? 'pick' : 'capture');
     },
     openCopy: (row) => {
       start.clear();
@@ -163,10 +159,13 @@ export function useNewProposalFlow(moves: NewProposalMoves): NewProposalFlow {
     picker: {
       query,
       setQuery,
-      leads: readOf(leads),
+      leads: picked.read,
       pendingId: start.starting ? pendingId : null,
-      pick: (leadId) => startOn(leadId, rows?.find((lead) => lead.id === leadId)?.segment ?? null),
-      newCustomer: () => setStage('capture'),
+      pick: (leadId) => {
+        const lead = picked.rows.find((one) => one.id === leadId);
+        startOn(leadId, lead?.segment ?? null, lead?.name ?? null);
+      },
+      newCustomer: picked.fromProduct ? null : () => setStage('capture'),
     },
     startOn,
     start: {
@@ -179,7 +178,7 @@ export function useNewProposalFlow(moves: NewProposalMoves): NewProposalFlow {
         setCaptured(null);
       },
     },
-    customerName: capturedLead.data?.lead.name ?? null,
+    customerName: capturedLead.data?.lead.name ?? captured?.name ?? null,
     customerSegment: segment,
     starting: start.starting,
     failure: start.failure,

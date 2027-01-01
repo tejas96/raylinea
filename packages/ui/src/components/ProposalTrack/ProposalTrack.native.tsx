@@ -26,8 +26,8 @@ import type { ProposalTrackProps, TrackAct } from './ProposalTrack.types';
 
 type Ready = ProposalTrackProps & { readonly detail: ProposalDetail };
 
-function Acts({ detail, words, pending, failure, onAct }: Ready) {
-  const acts = trackActsOf(detail);
+function Acts({ detail, hasLeads, words, pending, failure, onAct }: Ready) {
+  const acts = trackActsOf(detail, hasLeads);
   if (acts.main === null) return null;
   const button = (act: TrackAct, variant: 'primary' | 'secondary') => (
     <Button

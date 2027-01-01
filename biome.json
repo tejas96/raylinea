@@ -19,6 +19,7 @@
       "!**/*.pbxproj",
       "!packages/ui/src/components/LottieMoment/moments",
       "!apps/web/public/studio/draco",
+      "!apps/studio-web/public/studio",
       "!apps/site/app/_sections/hero/**/measured"
     ]
   },
@@ -104,6 +105,7 @@
       "includes": [
         "**/apps/mobile/**/*.{ts,tsx}",
         "**/apps/web/**/*.{ts,tsx}",
+        "**/apps/studio-web/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/primitives/use-reduced-motion.ts",
@@ -131,9 +133,12 @@
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/app/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/features/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/theme/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
         "!**/packages/ui/src/components/BrandColorField/brand-swatches.ts",
@@ -151,9 +156,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
+        "**/apps/studio-web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/apps/studio-web/features/**/*.{css}",
         "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio-web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/node_modules/**",
@@ -169,9 +177,12 @@
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/app/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/features/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -185,9 +196,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
+        "**/apps/studio-web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/apps/studio-web/features/**/*.{css}",
         "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio-web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/node_modules/**",
@@ -202,9 +216,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
+        "**/apps/studio-web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/apps/studio-web/features/**/*.{css}",
         "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio-web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
         "!**/packages/ui/src/primitives/Text/Text.css",
@@ -219,6 +236,7 @@
       "path": "./packages/config/biome/open-tab-in-one-place.grit",
       "includes": [
         "**/apps/web/**/*.{ts,tsx}",
+        "**/apps/studio-web/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/web/open-external.ts",
@@ -376,6 +394,7 @@
       "path": "./packages/config/biome/render-ref-write.grit",
       "includes": [
         "**/apps/web/**/*.{ts,tsx}",
+        "**/apps/studio-web/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/apps/mobile/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.ts",
@@ -386,6 +405,7 @@
       "path": "./packages/config/biome/screen-assembly.grit",
       "includes": [
         "**/apps/web/features/**/*.{ts,tsx}",
+        "**/apps/studio-web/features/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/apps/mobile/src/screens/**/*.{ts,tsx}"
       ]
@@ -408,8 +428,11 @@
       "includes": [
         "**/apps/*/src/**/*.{ts,tsx}",
         "**/apps/web/app/**/*.{ts,tsx}",
+        "**/apps/studio-web/app/**/*.{ts,tsx}",
         "**/apps/web/features/**/*.{ts,tsx}",
+        "**/apps/studio-web/features/**/*.{ts,tsx}",
         "**/apps/web/lib/**/*.{ts,tsx}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx}",
         "**/packages/*/src/**/*.{ts,tsx}",
         "!**/packages/db/**",
         "!**/apps/api/src/modules/billing/usage.repository.ts",
@@ -478,9 +501,12 @@
         "**/apps/mobile/src/**/*.{ts,tsx,mts}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/app/**/*.{ts,tsx,mts}",
         "**/apps/web/features/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/features/**/*.{ts,tsx,mts}",
         "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "**/apps/web/lib/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.next/**",
@@ -513,9 +539,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
+        "**/apps/studio-web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/apps/studio-web/features/**/*.{css}",
         "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio-web/lib/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.next/**",
@@ -529,9 +558,12 @@
         "**/apps/mobile/src/**/*.{ts,tsx,mts}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/app/**/*.{ts,tsx,mts}",
         "**/apps/web/features/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/features/**/*.{ts,tsx,mts}",
         "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "**/apps/web/lib/**/*.{ts,tsx,mts}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx,mts}",
         "**/packages/ui/src/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -550,10 +582,14 @@
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio-web/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/web/features/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio-web/features/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/web/lib/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/packages/*/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/web/next.config.ts",
+        "**/apps/studio-web/next.config.ts",
         "!**/packages/i18n/src/locales/*/messages.ts",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -571,8 +607,11 @@
         "**/apps/studio-worker/src/**/*.{css}",
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
+        "**/apps/studio-web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/apps/studio-web/features/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
+        "**/apps/studio-web/lib/**/*.{css}",
         "**/packages/*/src/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -590,8 +629,11 @@
         "**/apps/studio-worker/src/**/*.{json}",
         "**/apps/mobile/src/**/*.{json}",
         "**/apps/web/app/**/*.{json}",
+        "**/apps/studio-web/app/**/*.{json}",
         "**/apps/web/features/**/*.{json}",
+        "**/apps/studio-web/features/**/*.{json}",
         "**/apps/web/lib/**/*.{json}",
+        "**/apps/studio-web/lib/**/*.{json}",
         "**/packages/*/src/**/*.{json}",
         "**/apps/mobile/app.json",
         "!**/node_modules/**",
@@ -606,9 +648,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.{ts,tsx}",
         "**/apps/web/app/**/*.{ts,tsx}",
+        "**/apps/studio-web/app/**/*.{ts,tsx}",
         "**/apps/web/features/**/*.{ts,tsx}",
+        "**/apps/studio-web/features/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/apps/web/lib/**/*.{ts,tsx}",
+        "**/apps/studio-web/lib/**/*.{ts,tsx}",
         "**/packages/theme/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/apps/mobile/App.tsx",
@@ -626,9 +671,12 @@
       "includes": [
         "**/apps/mobile/src/**/*.css",
         "**/apps/web/app/**/*.css",
+        "**/apps/studio-web/app/**/*.css",
         "**/apps/web/features/**/*.css",
+        "**/apps/studio-web/features/**/*.css",
         "**/packages/studio/src/**/*.css",
         "**/apps/web/lib/**/*.css",
+        "**/apps/studio-web/lib/**/*.css",
         "**/packages/theme/src/**/*.css",
         "**/packages/ui/src/**/*.css",
         "!**/node_modules/**",
@@ -850,6 +898,8 @@
       "includes": [
         "packages/env/src/server.ts",
         "apps/web/lib/env.ts",
+        "apps/studio-web/lib/env.ts",
+        "apps/studio-web/lib/test-product.ts",
         "vitest.config.mts",
         "tests/qa-seed/playwright.config.ts"
       ],
@@ -865,7 +915,7 @@
       }
     },
     {
-      "includes": ["apps/web/app/**/page.tsx"],
+      "includes": ["apps/web/app/**/page.tsx", "apps/studio-web/app/**/page.tsx"],
       "linter": {
         "rules": {
           "complexity": {
@@ -933,7 +983,9 @@
     {
       "includes": [
         "apps/web/app/**",
+        "apps/studio-web/app/**",
         "apps/web/features/**",
+        "apps/studio-web/features/**",
         "packages/studio/src/**",
         "!packages/studio/src/{host,lib}/**"
       ],
@@ -1030,6 +1082,7 @@
     {
       "includes": [
         "apps/web/**",
+        "apps/studio-web/**",
         "packages/studio/src/**",
         "apps/mobile/**",
         "!apps/mobile/src/screens/**"

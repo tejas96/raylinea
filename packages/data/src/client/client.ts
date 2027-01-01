@@ -1,4 +1,4 @@
-import { apiContract } from '@raylinea/contracts';
+import { apiContract, studioAppContract } from '@raylinea/contracts';
 import {
   type ApiFetcher,
   type InitClientArgs,
@@ -7,7 +7,7 @@ import {
 } from '@ts-rest/core';
 
 /**
- * THE typed client. `initClient` is called exactly ONCE in this repository — the
+ * THE typed client, one for each of the two contracts. `initClient` is called in this file alone — the
  * dependency-cruiser rule `apps-never-touch-the-wire` fails the build if an app reaches for
  * @ts-rest directly. This is @ts-rest/core, NOT @ts-rest/react-query: a framework-free core
  * client is what lets the React Query layer be replaced without touching a repository.
@@ -31,12 +31,25 @@ interface ClientArgs extends InitClientArgs {
 
 export type ApiClient = InitClientReturn<typeof apiContract, ClientArgs>;
 
-export function createApiClient(baseUrl: string, api: ApiFetcher): ApiClient {
-  return initClient(apiContract, {
-    baseUrl,
-    baseHeaders: {},
-    api,
-    throwOnUnknownStatus: true,
-    validateResponse: true,
-  });
-}
+/** What only the separate studio's own server has: its cards, its deals, and its people as it says them. */
+const studioOwn = {
+  cards: studioAppContract.cards,
+  deals: studioAppContract.deals,
+  session: studioAppContract.session,
+  user: studioAppContract.user,
+};
+export type StudioClient = InitClientReturn<typeof studioOwn, ClientArgs>;
+
+const argsOf = (baseUrl: string, api: ApiFetcher): ClientArgs => ({
+  baseUrl,
+  baseHeaders: {},
+  api,
+  throwOnUnknownStatus: true,
+  validateResponse: true,
+});
+
+export const createApiClient = (baseUrl: string, api: ApiFetcher): ApiClient =>
+  initClient(apiContract, argsOf(baseUrl, api));
+
+export const createStudioClient = (baseUrl: string, api: ApiFetcher): StudioClient =>
+  initClient(studioOwn, argsOf(baseUrl, api));

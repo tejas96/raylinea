@@ -16,6 +16,7 @@ import { useLeaveGuard } from '@raylinea/ui/web';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { keptChange, keptStep } from '../host/kept-for';
 import { inPhoneWebView, leaveToPhone, siteToPhone } from '../host/web-view-host';
+import { MovedPlaceAsk } from './components/MovedPlace';
 import { StudioCanvas } from './components/StudioCanvas';
 import { StudioMoving } from './components/StudioMoving';
 import { livesIn3d, SITE_DETAILS_WIDE_FROM } from './constants';
@@ -244,6 +245,7 @@ function DesignStudio({ designId, fromProposals = false, asked = null }: Props) 
           onSite={detail.canEdit ? ways.toSite : null}
         />
       </StudioMoving>
+      <MovedPlaceAsk detail={detail} onSite={ways.toSite} />
       <LeaveConfirm
         open={leave.asking}
         title={page.leaveTitle}

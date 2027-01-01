@@ -1,6 +1,6 @@
 import { catalogFiltersOn } from '@raylinea/domain';
 import { theme } from '@raylinea/theme';
-import { useRef, useState } from 'react';
+import { type RefObject, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import { glassTileSurface } from '../../primitives/Ground/Ground.native';
@@ -18,7 +18,7 @@ import { LoadingBars } from '../LoadingBars/LoadingBars.native';
 import { SearchField } from '../SearchField/SearchField.native';
 import { CatalogItemList } from './CatalogItemList.native';
 import { catalogFilterBodyOf, catalogKindChips, catalogKindsChosen } from './CatalogItems.logic';
-import type { CatalogItemsProps, CatalogPaging } from './CatalogItems.types';
+import type { CatalogItemsProps, CatalogPaging, CatalogStrip } from './CatalogItems.types';
 import { ListEntries } from './CatalogItemsFoot.native';
 import { CatalogStripBar } from './CatalogStrip.native';
 
@@ -61,11 +61,7 @@ export function CatalogItems(props: CatalogItemsProps) {
   const chips = catalogKindChips(words, filter, props.kindCounts);
   return (
     <View ref={panel} style={styles.panel}>
-      {loading ? (
-        <LoadingBars label={words.loadingRelease} bars={['row']} />
-      ) : (
-        <CatalogStripBar strip={strip} focusRef={stripTitle} />
-      )}
+      {strip === null ? null : <Strip strip={strip} props={props} focusRef={stripTitle} />}
       {loading || props.viewOnly === null ? null : (
         <Banner kind="info" density="functional" title={props.viewOnly} />
       )}
@@ -120,6 +116,22 @@ export function CatalogItems(props: CatalogItemsProps) {
       />
     </View>
   );
+}
+
+/** The release strip, or its bar while it is out. */
+function Strip({
+  strip,
+  props,
+  focusRef,
+}: {
+  strip: CatalogStrip;
+  props: CatalogItemsProps;
+  focusRef: RefObject<View | null>;
+}) {
+  if (props.read.kind === 'loading') {
+    return <LoadingBars label={props.words.loadingRelease} bars={['row']} />;
+  }
+  return <CatalogStripBar strip={strip} focusRef={focusRef} />;
 }
 
 /** The list's region name over the six placeholder cards; the fixed words stay. */

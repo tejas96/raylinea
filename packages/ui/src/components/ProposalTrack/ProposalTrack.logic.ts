@@ -15,16 +15,19 @@ export interface TrackActs {
  * Confirm won, Open the project. A reader who may not share is offered no share; a proposal that
  * was replaced or withdrawn offers nothing. While sharing is refused (`shareBlockedBy`)
  * no share is offered: a reader who may edit is offered the new version that corrects it instead.
- * A newer version generated while the link serves an older one is offered to share first.
+ * A newer version generated while the link serves an older one is offered to share first. An act that
+ * opens the lead or the project is offered only where the app has them (`hasLeads`).
  */
 export function trackActsOf(
-  detail: Pick<ProposalDetail, 'standing' | 'rights' | 'shareBlockedBy' | 'versions'>,
+  detail: Pick<ProposalDetail, 'standing' | 'rights' | 'shareBlockedBy' | 'versions' | 'lead'>,
+  hasLeads: boolean,
 ): TrackActs {
   const blocked = detail.shareBlockedBy !== null;
   const correct: TrackAct | null = blocked && detail.rights.edit ? 'new_version' : null;
   const share = (act: TrackAct): TrackAct | null =>
     blocked ? correct : detail.rights.share ? act : null;
   const none: TrackActs = { main: null, second: null };
+  const onLead = (act: TrackAct): TrackActs => (hasLeads ? { main: act, second: null } : none);
   if (versionAwaitingShare(detail.standing, detail.versions) !== null) {
     return { main: share('share_ready'), second: null };
   }
@@ -37,17 +40,22 @@ export function trackActsOf(
       return { main: share('share_again'), second: null };
     case 'opened':
     case 'declined':
-      return { main: 'call', second: share('share_again') };
+      return hasLeads || mayDial(detail.lead)
+        ? { main: 'call', second: share('share_again') }
+        : { main: share('share_again'), second: null };
     case 'negotiating':
       return detail.rights.edit ? { main: 'new_version', second: null } : none;
     case 'accepted':
-      return { main: 'confirm_won', second: null };
+      return onLead('confirm_won');
     case 'won':
-      return { main: 'open_project', second: null };
+      return onLead('open_project');
     default:
       return none;
   }
 }
+
+const mayDial = ({ canDial, customerPhoneE164 }: ProposalDetail['lead']): boolean =>
+  canDial === true && customerPhoneE164 !== null;
 
 export const TRACK_ACT_GLYPH: Record<TrackAct, ShellGlyphName> = {
   continue: 'pencil',
@@ -85,17 +93,20 @@ export interface TrackRow {
 }
 
 /**
- * The rows under the hero, in order: the open task first, the thank-you on an accepted proposal,
+ * The rows under the hero, in order: the open task first, the thank-you on an accepted proposal
+ * for one who may send,
  * the installation message when it is due, then the version, the links and the document.
  */
 export function trackRowsOf(
-  detail: Pick<ProposalDetail, 'standing' | 'followUp'>,
-  crewMessageDue: boolean,
+  detail: Pick<ProposalDetail, 'standing' | 'followUp' | 'rights'>,
+  { crewMessageDue, hasLeads }: Pick<ProposalTrackProps, 'crewMessageDue' | 'hasLeads'>,
 ): readonly TrackRow[] {
   const urgent = detail.standing === 'accepted' || detail.standing === 'declined';
   return [
-    { kind: 'follow_up', glyph: 'flag', hue: urgent ? 'warning' : 'ocean' },
-    ...(detail.standing === 'accepted'
+    ...(hasLeads
+      ? [{ kind: 'follow_up', glyph: 'flag', hue: urgent ? 'warning' : 'ocean' } as const]
+      : []),
+    ...(detail.standing === 'accepted' && detail.rights.share
       ? [{ kind: 'thank', glyph: 'chat', hue: 'ocean' } as const]
       : []),
     ...(crewMessageDue ? [{ kind: 'crew', glyph: 'truck', hue: 'warning' } as const] : []),
@@ -120,7 +131,7 @@ export function trackRowViewsOf(props: ProposalTrackProps, detail: ProposalDetai
     shown === null
       ? null
       : proposalSheetsOf(shown.snapshot.pages, shown.snapshot.fields).length + shown.pagesUnread;
-  return trackRowsOf(detail, props.crewMessageDue).map((row) => {
+  return trackRowsOf(detail, props).map((row) => {
     const text = props.words.row(row.kind, detail, sheets);
     return {
       key: row.kind,

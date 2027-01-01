@@ -31,11 +31,15 @@ export class CardPeople implements CompanyPeople, OnModuleInit {
         ),
       )
       .where(and(eq(personCard.tenantId, tenantId), eq(personCard.userAccountId, userId)));
-    return row === undefined ? null : rightsOfAccess(row.access, row.seesAll);
+    return row === undefined ? null : rightsOfAccess({ ...row, paused: false });
   }
 
   holds(capability: Capability): SQL {
-    return isOneOf(STUDIO_ACCESS.filter((access) => may(rightsOfAccess(access, true), capability)));
+    return isOneOf(
+      STUDIO_ACCESS.filter((access) =>
+        may(rightsOfAccess({ access, seesAll: true, paused: false }), capability),
+      ),
+    );
   }
 
   /** The product keeps its owner to itself: each editor answers for the company here. */

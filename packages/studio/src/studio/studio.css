@@ -10,7 +10,7 @@
   margin-inline: auto;
 }
 
-/* The form's bar stands above what the shell floats at the page's foot (`shell.css`). */
+/* The form's bar stands above what the shell floats at the page's foot (`ShellPage.css`). */
 .hg-studio-page {
   --hg-site-bar-bottom: var(--hg-shell-foot-clear);
 }

@@ -27,3 +27,31 @@ export function connectionWords(translate: Translator['t']) {
       translate(CONNECTION.lastTried, { message, time }),
   };
 }
+
+const STUDIO_DOOR = {
+  closedTitle: /*i18n*/ { id: 'Open it again from your app' },
+  closedLine: /*i18n*/ {
+    id: 'This page opens from the app your company uses. Go back there and open it again. Your saved work is safe.',
+  },
+  endedTitle: /*i18n*/ { id: 'You cannot open this now' },
+  endedLine: /*i18n*/ {
+    id: 'Your access has ended. Ask the person who runs your company’s app.',
+  },
+  paused: /*i18n*/ {
+    id: 'Your company is paused. You can look and download. You cannot change anything.',
+  },
+  lookOnly: /*i18n*/ { id: 'You can look here. An editor can change this page.' },
+  toProposals: /*i18n*/ { id: 'Back to proposals' },
+} as const;
+
+/** What the separate studio says at its door, on an address it does not have, and over a page that this person may not change. */
+export function studioDoorWords(translate: Translator['t']) {
+  return {
+    /** Nobody is signed in: a product opens every page, so the way in is there. */
+    closed: { title: translate(STUDIO_DOOR.closedTitle), line: translate(STUDIO_DOOR.closedLine) },
+    ended: { title: translate(STUDIO_DOOR.endedTitle), line: translate(STUDIO_DOOR.endedLine) },
+    paused: translate(STUDIO_DOOR.paused),
+    lookOnly: translate(STUDIO_DOOR.lookOnly),
+    toProposals: translate(STUDIO_DOOR.toProposals),
+  };
+}

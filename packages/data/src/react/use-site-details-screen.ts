@@ -1,31 +1,25 @@
 'use client';
-import type { DesignDetail } from '@raylinea/contracts';
 import {
   type Coordinate,
   type DesignMount,
   type FormatPack,
-  pinFixed,
-  pinText,
-  type Read,
   readCoordinatePair,
   type SiteForm,
   type SiteFormEvent,
   type SiteLocationMode,
   type SiteSeen,
   type SupplyPhase,
-  sitePinMoved,
   siteSaveOf,
   type UiLanguage,
 } from '@raylinea/domain';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useInsertionEffect, useRef, useState } from 'react';
 import { queryKeys } from '../cache/keys';
-import { isGone } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
-import { recordReadOf } from './read';
-import { type SiteLists, siteListsOf } from './site-lists';
+import { type SiteDetailsRead, siteDetailsReadOf } from './site-details-read';
 import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
+import { useMovedPlaceAnswer } from './use-moved-place';
 import { usePointGiven } from './use-point-given';
 import {
   type RoofsOffSiteAsk,
@@ -35,37 +29,16 @@ import {
 } from './use-roofs-off-site';
 import { useSiteForm } from './use-site-form';
 import { type SiteMapHeld, useSiteMapLoad } from './use-site-map-load';
-import { type SitePlaceSearchState, useSitePlaceSearch } from './use-site-place-search';
+import { useSitePlaceSearch } from './use-site-place-search';
 import { useTenantId } from './use-tenant-id';
 
+export type { SiteDetailsRead, SiteDetailsShown } from './site-details-read';
 export type { SitePlaceSearchState } from './use-site-place-search';
 
 /** Where Site details leads once the design starts. */
 export interface SiteDetailsMoves {
   toDesign(designId: string): void;
 }
-
-export interface SiteDetailsShown extends SiteLists {
-  /** The design as read: who it is for, and whether the reader may change it. */
-  readonly detail: DesignDetail;
-  readonly form: SiteForm;
-  readonly search: SitePlaceSearchState;
-  /** The pin as one line, or `null` while none stands. */
-  readonly pin: string | null;
-  readonly pinMoved: boolean;
-  /**
-   * The design had its place when the form opened: the form changes a started design's site, its
-   * save goes back to the design, and so does Cancel.
-   */
-  readonly started: boolean;
-  /** The pin stands where the design keeps what is drawn, on its house (`pinFixed`). */
-  readonly drawingStays: boolean;
-}
-
-/** The design read — never empty — or `unavailable` where nothing is there for this reader (`isGone`). */
-export type SiteDetailsRead =
-  | Exclude<Read<SiteDetailsShown>, { readonly kind: 'empty' }>
-  | { readonly kind: 'unavailable' };
 
 export interface SiteDetailsScreen {
   readonly read: SiteDetailsRead;
@@ -84,6 +57,10 @@ export interface SiteDetailsScreen {
     /** The map came to rest: its centre is the pin. */
     movePin(point: Coordinate): void;
     putBack(): void;
+    /** The pin goes to the place the product sent; the person looks, then saves. */
+    toNewPlace(): void;
+    /** The site stays where it is, which is saved at once. */
+    keepPlace(): void;
     area(code: string): void;
     district(district: string): void;
     operator(operator: string): void;
@@ -107,6 +84,8 @@ export interface SiteDetailsScreen {
 type SiteSaveBody = NonNullable<ReturnType<typeof siteSaveOf>> & {
   readonly seen: SiteSeen;
   readonly removeRoofs?: true;
+  /** The place the product moved the site to, where the person answered it. */
+  readonly answersMove?: Coordinate;
 };
 
 /**
@@ -141,6 +120,7 @@ export function useSiteDetailsScreen(
   /** The form as it was sent, and the design whose save has landed and whose page is still to open. */
   const sent = useRef<SiteForm | null>(null);
   const [savedFor, setSavedFor] = useState<string | null>(null);
+  const moved = useMovedPlaceAnswer(query.data?.subject.movedPin);
   const leave = useLeaveAsk(held.discard);
   const toDesign = useRef(moves.toDesign);
   useInsertionEffect(() => {
@@ -192,7 +172,8 @@ export function useSiteDetailsScreen(
     const body = form === null ? null : siteSaveOf(form);
     if (form === null || body === null || seen === null) return;
     sent.current = form;
-    await save.run({ ...body, seen });
+    const answersMove = moved.answered();
+    await save.run({ ...body, seen, ...(answersMove === null ? {} : { answersMove }) });
   });
   // A save that ends with a refused map move behind it: the map rests where it was left, off the pin.
   const saving = start.pending || save.pending;
@@ -215,7 +196,10 @@ export function useSiteDetailsScreen(
   };
 
   return {
-    read: readOf(query, held.form, search.state, formats, language, started === true),
+    read: siteDetailsReadOf(query, held.form, search.state, formats, language, {
+      started: started === true,
+      placeMoved: moved.waits,
+    }),
     acts: {
       name: (name) => typed({ kind: 'name-typed', name }),
       mount: (mount) => typed({ kind: 'mount-picked', mount }),
@@ -241,6 +225,14 @@ export function useSiteDetailsScreen(
         else typed({ kind: 'pin-moved', point: to });
       },
       putBack: () => typed({ kind: 'pin-reset' }),
+      toNewPlace: () => {
+        const place = moved.answer();
+        if (place !== null) point.given({ kind: 'coordinates-pasted', point: place });
+      },
+      keepPlace: () => {
+        moved.answer();
+        void start.run(undefined);
+      },
       area: (code) => typed({ kind: 'area-picked', area: code }),
       district: (district) => typed({ kind: 'district-picked', district }),
       operator: (operator) => typed({ kind: 'operator-picked', operator }),
@@ -254,35 +246,5 @@ export function useSiteDetailsScreen(
     changed: held.changed,
     leave,
     roofsOffSite: roofsOffSite.ask,
-  };
-}
-
-/** The screen's read: the design's own, with the form over it once the first read opened one. */
-function readOf(
-  query: Parameters<typeof recordReadOf<DesignDetail>>[0],
-  form: SiteForm | null,
-  search: SitePlaceSearchState,
-  formats: FormatPack,
-  language: UiLanguage,
-  started: boolean,
-): SiteDetailsRead {
-  /* Gone wins over a design already shown: a lead moved away leaves nothing this reader may see. */
-  if (isGone(query.error)) return { kind: 'unavailable' };
-  const answer = recordReadOf(query);
-  if (answer.kind !== 'ready') return answer;
-  if (form === null) return { kind: 'loading' };
-  const { pin: kept } = answer.value.site;
-  return {
-    kind: 'ready',
-    value: {
-      detail: answer.value,
-      form,
-      ...siteListsOf(form.area?.area ?? null, formats, language),
-      search,
-      pin: form.pin === null ? null : pinText(form.pin),
-      pinMoved: sitePinMoved(form),
-      started,
-      drawingStays: kept !== null && form.pin !== null && pinFixed(kept, form.pin),
-    },
   };
 }

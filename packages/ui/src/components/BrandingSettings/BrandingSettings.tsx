@@ -1,3 +1,4 @@
+import { AtRest } from '../../primitives/AtRest/AtRest';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import { focusAfterWithin } from '../../primitives/FocusAfter/focus-after-within';
 import { Text } from '../../primitives/Text/Text';
@@ -132,7 +133,9 @@ function EditorBody(props: BrandingSettingsProps & { wide: boolean }) {
   return (
     <>
       <BrandingPartSwitch {...props} />
-      <BrandingPart {...props} />
+      <AtRest resting={props.atRest === true}>
+        <BrandingPart {...props} />
+      </AtRest>
       <BrandingProfile {...props} />
     </>
   );

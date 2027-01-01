@@ -81,8 +81,9 @@ body::before {
   z-index: -1;
   inset: 0 0 auto;
   /* Never taller than the page: on a short window a taller grid would make the page scroll, and a
-     menu opened at its foot would scroll it away. */
-  height: min(420px, 100%);
+     menu opened at its foot would scroll it away. Laid back, its near edge falls up to 1.7 times as
+     low as its height (420px ends at 711px), so it takes no more than 59% of the page. */
+  height: min(420px, 59%);
   pointer-events: none;
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
