@@ -13,13 +13,16 @@
 
 export { appFrameWords, searchPaletteWords } from './copy/app-frame';
 export * from './copy/charts';
-export { boardWords, dataTableWords } from './copy/data-table';
+export { boardWords, dataTableWords, paginationWords } from './copy/data-table';
 export * from './copy/date-picker';
 export { explainerPagerWords } from './copy/explainer';
+export { filterBarWords } from './copy/filter-bar';
 export * from './copy/number-field';
 export * from './copy/search-field';
 export * from './copy/select';
 export * from './copy/slider';
+export { stepperWords } from './copy/stepper';
+export { toastWords } from './copy/toast';
 export { loadCatalog } from './languages';
 export type { I18nRuntime, Translator } from './runtime';
 export { createI18nRuntime, createTranslator, packWords } from './runtime';

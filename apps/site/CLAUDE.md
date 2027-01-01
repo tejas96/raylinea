@@ -3,6 +3,8 @@
 13 pages in three languages, built to plain files. No login, api, database or environment file.
 It stands alone: import nothing from another app or package, not even its config.
 
+**Load the `frontend-design` skill before any edit to a page, a style or its words** (root `CLAUDE.md`, "The design"). Here `app/tokens.css` and `app/typography.css` lead on the look.
+
 ## Run and go live
 
 - `pnpm --filter @raylinea/site dev`, or the `site` launch configuration.

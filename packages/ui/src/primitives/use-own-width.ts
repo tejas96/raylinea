@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useRef, useState } from 'react';
+import { type RefObject, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * The width of an element's own room, measured — never the window's: beside the settings list or a
@@ -11,7 +11,8 @@ export function useOwnWidth<T extends HTMLElement = HTMLDivElement>(): readonly 
 ] {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState<number | null>(null);
-  useEffect(() => {
+  // Before the first paint, so a part is never drawn at a width it does not have.
+  useLayoutEffect(() => {
     const element = ref.current;
     if (element === null || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(([entry]) => {

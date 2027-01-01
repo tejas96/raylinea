@@ -15,7 +15,7 @@ export function Pop({
 }: {
   show: boolean;
   className?: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const pop = useTempoTransition(spring.pop);
   const leave = useTempoTransition(transition.popOut);

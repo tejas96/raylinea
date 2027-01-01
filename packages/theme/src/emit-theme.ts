@@ -4,7 +4,7 @@
  */
 
 import type { BundledFace } from './font-metrics';
-import { DURATION, EASING, TIP_DELAY_MS } from './tokens/motion';
+import { DURATION, EASING, TIP_DELAY_MS, TOAST_STAY_MS } from './tokens/motion';
 import { FIELD_TYPE, TYPE_ROLES } from './tokens/typography';
 
 function roles() {
@@ -33,7 +33,12 @@ export function buildThemeObject(scriptStacks: { sans: BundledFace[]; display: B
       roles: roles(),
       field: FIELD_TYPE,
     },
-    motion: { durations: DURATION, easings: EASING, tipDelayMs: TIP_DELAY_MS },
+    motion: {
+      durations: DURATION,
+      easings: EASING,
+      tipDelayMs: TIP_DELAY_MS,
+      toastStayMs: TOAST_STAY_MS,
+    },
   };
 }
 

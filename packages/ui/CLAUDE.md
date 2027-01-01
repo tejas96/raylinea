@@ -1,5 +1,7 @@
 # @raylinea/ui — the parts every screen is made of
 
+**Load the `frontend-design` skill before any edit here** (root `CLAUDE.md`, "The design").
+
 ## Where files go
 
 - `src/shadcn/`: shadcn's parts on Base UI, moved by Animate UI, and `cn`.
@@ -11,6 +13,9 @@
 
 - The frame round a page: `AppFrame`. Search over everything: `SearchPalette`.
 - A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
+- What a list is asked, over it: `FilterBar`. Its foot, with the pages: `Pagination`, which `DataTable` has.
+- What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`.
+- The parts of one thing, one in view: `Tabs`; two looks of one list: `SegmentedControl`. Rows that open in place: `Accordion`. A way walked in order: `Stepper`.
 - Waiting, empty or failed: `ReadFrame`. A waiting box: the class `rl-skeleton`. An empty place: `EmptyScene`.
 - To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Behind an "i": `Explainer`.
 - Over time: `ColumnChart`. Side by side: `RankedBars`. One figure: `FigureTile`.
@@ -21,13 +26,13 @@
 
 - Sizes and corners come from the theme: control `control-h-*` and `r-control`, a side menu's line `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, a badge is a pill. A press is at least `touch-min`, which grows under a finger.
 - Lint stops a value typed by hand, in a part and on a screen: a colour, a size, a corner, a weight, a time, a layer (`z-50`), or one inside a class (`p-[13px]`). If a name is missing, add it to the theme.
-- A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
+- A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`, `z-toast`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
 - Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`.
 - A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge.
 - An icon is a name in `SHELL_GLYPHS`, drawn by `ShellGlyph`. Its move is in `GLYPH_MOVES`.
 - No router: a part takes its items and `onNavigate` from the app.
 - Arrow keys in a group: `rovingTargetOf` (`primitives/press-keys.ts`).
-- A tone is the class `rl-tone` with `data-tone`. A category colour is `rl-hue` with `data-hue`.
+- A tone is the class `rl-tone` with `data-tone`, and a message's own icon is `TONE_GLYPH`. A category colour is `rl-hue` with `data-hue`.
 - No English here: a word is a `TranslatedText` prop, or a `<Name>Words` prop built in `packages/i18n`. A fact is a `string` with a `biome-ignore` that says so.
 - A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`.
 
@@ -40,6 +45,7 @@
 - `Press` writes the button's `transform`. Place a button by `translate` and `rotate`, or on a holder.
 - Animate UI's own button rests at `scale(1)`, which breaks fixed children. Use `Press`.
 - A float is drawn on the page's root: style it by its own classes, and let an "outside" check pass `.rl-float`.
+- The line under a tab is a copy of the tab with `data-active` and no `aria-selected`: write the chosen look with `data-active:`.
 - Inside a native `<dialog>` a float opens behind it: wrap the controls in `FloatHost` with the dialog's ref.
 - `Button`'s `ref` is only a focus handle. Open a menu from it through `opener`.
 - A plain CSS rule beats the Tailwind classes, hover and off looks too. End it with `:not(:disabled, [aria-disabled="true"])`.

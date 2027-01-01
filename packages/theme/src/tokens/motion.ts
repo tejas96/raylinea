@@ -39,6 +39,9 @@ export const PRESS_SCALE = 0.97;
 /** A hover's name tip waits this long, so a pointer passing over never flashes one. */
 export const TIP_DELAY_MS = 350;
 
+/** How long a toast stays: one that only tells, and one with an act to take. One that needs an answer stays. */
+export const TOAST_STAY_MS = { told: 5000, act: 10000 } as const;
+
 /** An easing's four points as CSS and the Web Animations API write them: the one formatter. */
 export function cssEasing(points: readonly number[]): string {
   return `cubic-bezier(${points.join(',')})`;

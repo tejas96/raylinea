@@ -18,6 +18,11 @@ msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# result} other {# results}}"
 
 #. js-lingui-explicit-id
+#: src/copy/filter-bar.ts:10
+msgid "{count} chosen"
+msgstr "{count} chosen"
+
+#. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
 msgid "{figure} can't be recorded — the amount can't be more than {max}."
 msgstr "{figure} can't be recorded — the amount can't be more than {max}."
@@ -58,12 +63,17 @@ msgid "{figure} can't be recorded — the value is out of range."
 msgstr "{figure} can't be recorded — the value is out of range."
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:15
+#: src/copy/filter-bar.ts:9
+msgid "{filter}: {answers}"
+msgstr "{filter}: {answers}"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:17
 msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} of {total}"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:23
+#: src/copy/data-table.ts:25
 msgid "{name} moved to {stage}"
 msgstr "{name} moved to {stage}"
 
@@ -99,12 +109,18 @@ msgid "Choose a date"
 msgstr "Choose a date"
 
 #. js-lingui-explicit-id
+#: src/copy/filter-bar.ts:8
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#. js-lingui-explicit-id
 #: src/copy/search-field.ts:6
 msgid "Clear search"
 msgstr "Clear search"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
+#: src/copy/toast.ts:6
 msgid "Close"
 msgstr "Close"
 
@@ -126,9 +142,19 @@ msgid "Decrease value"
 msgstr "Decrease value"
 
 #. js-lingui-explicit-id
+#: src/copy/stepper.ts:5
+msgid "Done"
+msgstr "Done"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "Go to the page"
+
+#. js-lingui-explicit-id
+#: src/copy/stepper.ts:6
+msgid "In progress"
+msgstr "In progress"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:11
@@ -158,7 +184,12 @@ msgid "Make the menu wide"
 msgstr "Make the menu wide"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:22
+#: src/copy/toast.ts:5
+msgid "Messages"
+msgstr "Messages"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:24
 msgid "Move to {stage}"
 msgstr "Move to {stage}"
 
@@ -173,9 +204,14 @@ msgid "Next month"
 msgstr "Next month"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:17
+#: src/copy/data-table.ts:19
 msgid "Next page"
 msgstr "Next page"
+
+#. js-lingui-explicit-id
+#: src/copy/stepper.ts:7
+msgid "Not started"
+msgstr "Not started"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
@@ -188,12 +224,22 @@ msgid "Open the menu"
 msgstr "Open the menu"
 
 #. js-lingui-explicit-id
+#: src/copy/data-table.ts:16
+msgid "Page {page}"
+msgstr "Page {page}"
+
+#. js-lingui-explicit-id
+#: src/copy/data-table.ts:15
+msgid "Pages"
+msgstr "Pages"
+
+#. js-lingui-explicit-id
 #: src/copy/date-picker.ts:8
 msgid "Previous month"
 msgstr "Previous month"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:16
+#: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "Previous page"
 
@@ -233,12 +279,12 @@ msgid "Select an option"
 msgstr "Select an option"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:24
+#: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "Show more ({count} left)"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:21
+#: src/copy/data-table.ts:23
 msgid "Stages"
 msgstr "Stages"
 
@@ -253,7 +299,7 @@ msgid "The list did not come"
 msgstr "The list did not come"
 
 #. js-lingui-explicit-id
-#: src/copy/data-table.ts:25
+#: src/copy/data-table.ts:27
 msgid "The next ones did not come."
 msgstr "The next ones did not come."
 

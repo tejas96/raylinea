@@ -1,0 +1,97 @@
+import { motion } from 'motion/react';
+import { useId } from 'react';
+import { useOwnWidth } from '../../primitives/use-own-width';
+import { cn } from '../../shadcn/cn';
+import { Glide } from '../../shadcn/glide';
+import { Press } from '../../shadcn/press';
+import { ShellGlyph } from '../AppShell/ShellGlyph';
+import { IconButton } from '../IconButton/IconButton';
+import { useFormat } from '../MarketProvider';
+import { lastPage, pageRange, pageSlots, showsNumbers } from './Pagination.logic';
+import type { PaginationProps } from './Pagination.types';
+
+/** What is in view at the start, the pages at the end. A narrow row keeps the two arrows alone. */
+export function Pagination({ pager, words, className }: PaginationProps & { className?: string }) {
+  const [row, width] = useOwnWidth();
+  const { page, totalCount, onPage } = pager;
+  const { from, to } = pageRange(pager);
+  const last = lastPage(pager);
+  return (
+    <div ref={row} className={cn('flex min-h-12 items-center justify-end gap-4', className)}>
+      <span role="status" className="min-w-0 flex-1 text-sm text-muted-foreground tabular-nums">
+        {words.range(from, to, totalCount)}
+      </span>
+      {last === 1 ? null : (
+        // The fill is measured from the row, or a page with fewer records would throw it across.
+        <motion.nav
+          layout="position"
+          layoutRoot
+          aria-label={words.pages}
+          className="flex shrink-0 items-center gap-0.5"
+        >
+          <IconButton
+            variant="ghost"
+            label={words.previousPage}
+            disabled={page <= 1}
+            onClick={() => onPage(page - 1)}
+          >
+            <ShellGlyph name="chevron-left" size="sm" tone="current" />
+          </IconButton>
+          {width !== null && showsNumbers(width) ? (
+            <Numbers page={page} last={last} onPage={onPage} say={words.page} />
+          ) : null}
+          <IconButton
+            variant="ghost"
+            label={words.nextPage}
+            disabled={page >= last}
+            onClick={() => onPage(page + 1)}
+          >
+            <ShellGlyph name="chevron-right" size="sm" tone="current" />
+          </IconButton>
+        </motion.nav>
+      )}
+    </div>
+  );
+}
+
+interface NumbersProps {
+  page: number;
+  last: number;
+  onPage: PaginationProps['pager']['onPage'];
+  say: PaginationProps['words']['page'];
+}
+
+function Numbers({ page, last, onPage, say }: NumbersProps) {
+  const format = useFormat();
+  const lit = useId();
+  return (
+    <ul className="m-0 flex list-none items-center gap-0.5 p-0">
+      {pageSlots(page, last).map(({ key, page: at }) => (
+        <li key={key} className="relative grid h-touch min-w-touch place-items-center text-sm">
+          {at === null ? (
+            <span className="inline-flex text-placeholder">
+              <ShellGlyph name="dots" size="dense" tone="current" />
+            </span>
+          ) : (
+            <>
+              {at === page ? <Glide id={lit} className="rounded-md bg-accent" /> : null}
+              <Press
+                aria-label={say(at)}
+                aria-current={at === page ? 'page' : undefined}
+                className={cn(
+                  'relative size-full cursor-pointer rounded-md bg-transparent px-1.5 tabular-nums transition-colors',
+                  at === page
+                    ? 'font-medium text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+                onClick={() => onPage(at)}
+              >
+                {format.number(at)}
+              </Press>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

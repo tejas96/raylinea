@@ -15,6 +15,10 @@ Only what the code cannot tell you is here. How to do the work well is your judg
 
 ## The design
 
+- **Every front-end task uses Anthropic's `frontend-design` skill. No exception.** Load `frontend-design:frontend-design` before the first edit of a page, a part, a style, a motion or a word on a screen: new work, a change, a fix or a review.
+- Follow all of it: plan, check the plan against the task, build, then judge your own pictures of the running screen and take away what is not needed. A helper that does front-end work loads it too.
+- The skill leads on layout, order, words and restraint. This file and `@raylinea/theme` lead on colours, fonts, sizes, corners and motion, and win where the two differ.
+- If the skill is not there, stop the front-end work and tell the owner.
 - Every part is animated, and calm for a person who asks for less motion. Every screen works in every language, in light and dark.
 - An `llms.txt` is a library's short index for you.
 - Parts: [shadcn/ui](https://ui.shadcn.com/docs/components) ([llms.txt](https://ui.shadcn.com/llms.txt)) on [Base UI](https://base-ui.com/react/overview/quick-start) ([llms.txt](https://base-ui.com/llms.txt)). Only for a part it lacks: [coss ui](https://coss.com/ui/docs) ([llms.txt](https://coss.com/ui/llms.txt)).
