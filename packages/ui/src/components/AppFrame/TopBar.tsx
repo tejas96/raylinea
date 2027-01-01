@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { cn } from '../../shadcn/cn';
 import { Keys } from '../../shadcn/kbd';
 import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
@@ -19,43 +20,51 @@ interface TopBarOwnProps {
 export function TopBar({ bar, menu, wide, words }: TopBarOwnProps) {
   const keys = useSearchKeyCaps();
   return (
-    <header className="rl-top-bar sticky top-0 z-20 flex h-topbar shrink-0 items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4">
-      <IconButton
-        variant="ghost"
-        label={menu.label}
-        onClick={menu.onPress}
-        opener={{ 'aria-expanded': menu.open }}
+    // Beside the menu it is the head of the page's card, and the grey over it hides what scrolls by.
+    <header className={cn('rl-top-bar sticky top-0 z-20 shrink-0', wide && 'bg-sidebar pt-2')}>
+      <div
+        className={cn(
+          'flex h-topbar items-center gap-2 border-0 border-b border-solid border-border bg-card px-3 md:gap-3 md:px-4',
+          wide && 'rounded-t-page border',
+        )}
       >
-        <ShellGlyph name="sidebar" size="nav" tone="current" />
-      </IconButton>
-      <div className="min-w-0 flex-1">
-        <PageTrail
-          oneLine
-          trail={bar.trail}
-          here={bar.here}
-          label={words.trail}
-          narrow={!wide && bar.trail.length > 0}
-        />
-      </div>
-      {wide ? (
-        <Press
-          aria-label={words.search}
-          aria-keyshortcuts="Meta+K Control+K"
-          onClick={bar.onSearch}
-          className="flex h-control w-64 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-muted px-3 text-left text-sm text-placeholder hover:bg-accent hover:text-foreground"
+        <IconButton
+          variant="ghost"
+          label={menu.label}
+          onClick={menu.onPress}
+          opener={{ 'aria-expanded': menu.open }}
         >
-          <ShellGlyph name="search" size="sm" tone="current" />
-          <span className="min-w-0 flex-1 truncate">{words.search}</span>
-          <Keys of={keys} />
-        </Press>
-      ) : (
-        <IconButton variant="ghost" label={words.search} onClick={bar.onSearch}>
-          <ShellGlyph name="search" size="nav" tone="current" />
+          <ShellGlyph name="sidebar" size="sm" tone="current" />
         </IconButton>
-      )}
-      {bar.acts === undefined ? null : (
-        <div className="flex shrink-0 items-center gap-2">{bar.acts}</div>
-      )}
+        <div className="min-w-0 flex-1">
+          <PageTrail
+            oneLine
+            trail={bar.trail}
+            here={bar.here}
+            label={words.trail}
+            narrow={!wide && bar.trail.length > 0}
+          />
+        </div>
+        {wide ? (
+          <Press
+            aria-label={words.search}
+            aria-keyshortcuts="Meta+K Control+K"
+            onClick={bar.onSearch}
+            className="flex h-control-sm w-56 shrink cursor-pointer items-center gap-2 rounded-md border-0 bg-background px-3 text-left text-sm text-placeholder inset-ring inset-ring-border hover:bg-accent hover:text-foreground"
+          >
+            <ShellGlyph name="search" size="sm" tone="current" />
+            <span className="min-w-0 flex-1 truncate">{words.search}</span>
+            <Keys of={keys} />
+          </Press>
+        ) : (
+          <IconButton variant="ghost" label={words.search} onClick={bar.onSearch}>
+            <ShellGlyph name="search" size="sm" tone="current" />
+          </IconButton>
+        )}
+        {bar.acts === undefined ? null : (
+          <div className="flex shrink-0 items-center gap-2">{bar.acts}</div>
+        )}
+      </div>
     </header>
   );
 }

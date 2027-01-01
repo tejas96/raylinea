@@ -30,3 +30,7 @@
 .rl-state-region-message {
   max-width: calc(var(--form-max) * 0.75);
 }
+
+.rl-state-region-action {
+  margin-top: var(--sp-4);
+}

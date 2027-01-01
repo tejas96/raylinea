@@ -4,7 +4,7 @@ import { Press, type PressProps } from './press';
 
 const toggleVariants = cva(
   // The `before` is the room a finger takes round a toggle drawn smaller than that.
-  'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 bg-control px-3 text-body-sm font-medium whitespace-nowrap text-foreground inset-ring transition-[background-color,box-shadow] select-none before:absolute before:inset-x-0 aria-pressed:inset-ring-foreground',
+  'relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 bg-control px-3 text-sm font-medium whitespace-nowrap text-foreground inset-ring transition-[background-color,box-shadow] select-none before:absolute before:inset-x-0 aria-pressed:bg-chosen-soft aria-pressed:inset-ring-chosen',
   {
     variants: {
       shape: {

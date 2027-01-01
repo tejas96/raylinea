@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from './cn';
 
 /** The words over a field; every field's stand the same way from its box. */
-export const FIELD_LABEL = 'mb-1.5 block text-xs leading-5 font-medium text-muted-foreground';
+export const FIELD_LABEL = 'mb-1.5 block text-sm font-medium text-muted-foreground';
 
 /** A field's name over its box, or only said, where the row or the column draws it already. */
 export function FieldLabel({

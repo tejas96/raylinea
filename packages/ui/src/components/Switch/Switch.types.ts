@@ -13,8 +13,8 @@ export interface SwitchProps {
    */
   onChange?: (checked: boolean) => void;
   /**
-   * The switch's name. With a `description` it is set as the row's TITLE — body-sm at the medium
-   * weight over the description — and without one it keeps the body size.
+   * The switch's name. With a `description` it is set as the row's TITLE, at the medium
+   * weight over the description — and without one it keeps the regular weight.
    */
   label?: TranslatedText;
   /**

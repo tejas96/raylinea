@@ -47,7 +47,7 @@ export function DataTableRow<Row>({
           <a
             href={name.href(row)}
             data-cut=""
-            className="min-w-0 truncate rounded-xs text-body-sm font-medium text-foreground no-underline hover:underline"
+            className="min-w-0 truncate rounded-xs text-sm font-medium text-foreground no-underline hover:underline"
             onClick={(event) => {
               if (!isPlainPress(event)) return;
               event.preventDefault();

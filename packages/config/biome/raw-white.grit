@@ -1,5 +1,6 @@
-// The raw white — `--surface` in any spelling the theme gives it, and `--text-inverse` where it
-// paints a surface, a ring, an edge or a glyph's `ink` — is named only where a reason says so.
+// The raw white — `--surface` in any spelling the theme gives it, and `--text-inverse`, `--on-action` or
+// `--on-danger` where it paints a surface, a ring, an edge or a glyph's `ink` — is named only where a
+// reason says so.
 // Each regex sits behind `includes` checks that are cheaper and never narrower.
 or {
   or {
@@ -10,9 +11,11 @@ or {
   } as $white where {
     $white <: or {
       includes "--surface",
-      includes "--text-inverse"
+      includes "--text-inverse",
+      includes "--on-action",
+      includes "--on-danger"
     },
-    $white <: r"(?s).*(?:var\(--surface(?:-card)?\)|(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--text-inverse\)).*",
+    $white <: r"(?s).*(?:var\(--surface(?:-card|-float)?\)|(?:background(?:-color)?|fill|stroke|box-shadow|border(?:-[a-z]+)*|outline(?:-color)?) *:[^;]*var\(--(?:text-inverse|on-action|on-danger)\)).*",
     register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   },
   or {
@@ -21,8 +24,12 @@ or {
     JsVariableDeclarator(),
     JsAssignmentExpression()
   } as $white where {
-    $white <: includes "text-inverse",
-    $white <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:backgroundColor|boxShadow|border[A-Za-z]*|outline[A-Za-z]*|fill|stroke|ink)[\x22\x27]?\s*[:=][^,;]*var\(--text-inverse\).*",
+    $white <: or {
+      includes "text-inverse",
+      includes "on-action",
+      includes "on-danger"
+    },
+    $white <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:backgroundColor|boxShadow|border[A-Za-z]*|outline[A-Za-z]*|fill|stroke|ink)[\x22\x27]?\s*[:=][^,;]*var\(--(?:text-inverse|on-action|on-danger)\).*",
     register_diagnostic(span=$white, message="Raw white — a control part takes var(--rl-control-fill), a knob or a ring var(--rl-ground); a file that truly needs the white says why in a biome-ignore.")
   }
 }

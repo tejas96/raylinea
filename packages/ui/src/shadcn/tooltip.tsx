@@ -31,7 +31,7 @@ export function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            'max-w-[min(var(--available-width),calc(var(--sp-12)*6))] rounded-sm bg-ink px-2.5 py-1.5 text-xs font-medium text-pretty text-ink-foreground shadow-md',
+            'max-w-[min(var(--available-width),calc(var(--sp-12)*5))] rounded-md bg-ink px-3 py-2 text-xs text-pretty text-ink-foreground shadow-md',
             className,
           )}
           {...props}

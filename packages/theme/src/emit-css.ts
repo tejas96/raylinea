@@ -4,7 +4,7 @@
  * from `tokens/`.
  */
 
-import { COLOR_TOKENS, type ColorToken, DARK, LIGHT, type ThemePalette } from './tokens/colors';
+import { COLOR_TOKENS, DARK, LIGHT, type ThemePalette } from './tokens/colors';
 import {
   ELEVATION_DARK,
   ELEVATION_LIGHT,
@@ -26,12 +26,6 @@ import {
 } from './tokens/typography';
 
 type Declarations = Readonly<Record<string, string | number>>;
-
-const ALIASES: Readonly<Record<string, ColorToken>> = {
-  'focus-ring': 'accent',
-  link: 'accent',
-  'link-hover': 'accent-hover',
-};
 
 const px = (n: number): string => (n === 0 ? '0' : `${n}px`);
 const stack = (families: readonly string[]): string =>
@@ -80,10 +74,8 @@ function rootDeclarations(): Declarations {
   for (const [k, v] of Object.entries(AMBIENT)) motion[`amb-${k}`] = `${v}ms`;
   for (const [k, v] of Object.entries(EASING)) motion[`ease-${k}`] = cssEasing(v);
 
-  const aliases = Object.fromEntries(Object.entries(ALIASES).map(([a, t]) => [a, `var(--${t})`]));
   return {
     ...palette(LIGHT),
-    ...aliases,
     ...type,
     ...sizes,
     ...elevation(ELEVATION_LIGHT),

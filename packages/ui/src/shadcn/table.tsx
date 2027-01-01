@@ -11,7 +11,7 @@ export function Table({ className, ...props }: ComponentProps<'table'>) {
     <table
       data-slot="table"
       className={cn(
-        'w-full table-fixed border-separate border-spacing-0 text-left text-body-sm text-foreground',
+        'w-full table-fixed border-separate border-spacing-0 text-left text-sm text-foreground',
         className,
       )}
       {...props}
@@ -46,7 +46,7 @@ export function TableHead({
       data-slot="table-head"
       scope="col"
       className={cn(
-        'sticky top-0 z-2 h-10 border-0 border-b border-solid border-border bg-card px-3 text-xs font-medium text-muted-foreground first:ps-5',
+        'sticky top-0 z-2 h-10 border-0 border-b border-solid border-border bg-card px-4 text-xs font-normal text-muted-foreground first:ps-5',
         end && 'text-right',
         pin && [PINNED[pin], 'z-3'],
         className,
@@ -68,7 +68,7 @@ export function TableCell({
     <Cell
       data-slot="table-cell"
       className={cn(
-        'h-13 truncate border-0 border-b border-solid border-border bg-card px-3 py-0 text-left font-normal transition-[background-color] group-hover/row:bg-accent group-last/row:border-b-0 first:ps-5',
+        'h-12 truncate border-0 border-b border-solid border-border bg-card px-4 py-0 text-left font-normal transition-[background-color] group-hover/row:bg-accent group-last/row:border-b-0 first:ps-5',
         end && 'text-right tabular-nums',
         pin && [PINNED[pin], 'overflow-visible'],
         className,

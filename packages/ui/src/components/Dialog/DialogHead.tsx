@@ -19,16 +19,12 @@ export function DialogHead({ title, overline, subtitle, closeLabel, onClose }: D
     <div className="flex items-start gap-3">
       <div className="min-w-0 flex-1">
         {overline === undefined ? null : (
-          <Text variant="overline" color="tertiary">
+          <Text variant="caption" color="tertiary">
             {overline}
           </Text>
         )}
         {title}
-        {subtitle === undefined ? null : (
-          <Text variant="body-sm" color="secondary">
-            {subtitle}
-          </Text>
-        )}
+        {subtitle === undefined ? null : <Text color="secondary">{subtitle}</Text>}
       </div>
       <div className="-mr-2.5 flex h-lh items-center text-base">
         <IconButton label={closeLabel} variant="ghost" onClick={onClose}>

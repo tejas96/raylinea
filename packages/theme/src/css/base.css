@@ -42,6 +42,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
   color: var(--text-primary);
   background-color: var(--canvas);
   -webkit-font-smoothing: antialiased;
@@ -66,7 +67,7 @@ body {
   outline-offset: 2px;
 }
 ::selection {
-  background: var(--accent-subtle);
+  background: color-mix(in srgb, var(--focus-ring) 22%, transparent);
   color: var(--text-primary);
 }
 ::placeholder {

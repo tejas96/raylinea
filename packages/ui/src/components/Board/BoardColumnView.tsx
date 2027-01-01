@@ -45,7 +45,7 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
         <h3
           id={id}
           className={cn(
-            'm-0 flex items-center gap-2 text-body-sm font-medium whitespace-nowrap',
+            'm-0 flex items-center gap-2 text-sm font-medium whitespace-nowrap',
             narrow && '[writing-mode:vertical-rl]',
           )}
         >

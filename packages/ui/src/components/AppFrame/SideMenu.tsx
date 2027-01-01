@@ -18,7 +18,8 @@ type SideMenuBodyProps = SideMenuProps & {
 };
 
 /** A company's logo is drawn for paper, so it stands on a light tile, never past its edge. */
-const LOGO = 'grid place-items-center overflow-hidden rounded-md bg-sidebar-mark p-1';
+const LOGO =
+  'grid place-items-center overflow-hidden rounded-sm bg-sidebar-logo-tile p-1 ring ring-sidebar-border';
 const LOGO_SIZE: CSSProperties & Record<'--rl-tenant-mark-logo-max', string> = {
   '--rl-tenant-mark-logo-max': '100%',
 };
@@ -55,20 +56,20 @@ export function SideMenu({
       aria-label={label}
       className="flex min-h-0 flex-1 flex-col"
     >
-      <div className="flex h-topbar shrink-0 items-center px-3">
+      <div className="mt-2 flex h-topbar shrink-0 items-center px-2">
         <span
           data-sidebar="menu-button"
-          className="flex min-w-0 flex-1 items-center gap-3 px-1 font-medium text-sidebar-accent-foreground"
+          className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5 font-medium text-sidebar-strong"
         >
           <span
             data-slot="avatar"
             aria-hidden="true"
-            className={cn('size-8 shrink-0', company.logo !== undefined && LOGO)}
+            className={cn('size-7 shrink-0', company.logo !== undefined && LOGO)}
           >
             <TenantMark
               name={company.name}
               logo={company.logo}
-              size={company.logo === undefined ? 32 : 24}
+              size={company.logo === undefined ? 28 : 20}
               showName={false}
               style={LOGO_SIZE}
             />
@@ -81,13 +82,13 @@ export function SideMenu({
             className="size-nav-row shrink-0 justify-center px-0"
             onClick={close.onPress}
           >
-            <ShellGlyph name="close" size="nav" tone="current" />
+            <ShellGlyph name="close" size="sm" tone="current" />
           </SidebarButton>
         )}
       </div>
       <motion.div
         layoutScroll
-        className="flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto overscroll-contain px-3 pt-2 pb-3 [scrollbar-width:thin]"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain px-2 pt-1 pb-3 [scrollbar-width:thin]"
       >
         {groups.map(({ key, label: name, items }) => (
           <div key={key}>
@@ -103,7 +104,7 @@ export function SideMenu({
           </div>
         ))}
       </motion.div>
-      <div className="flex shrink-0 flex-col gap-2 border-0 border-t border-solid border-sidebar-border px-3 py-3">
+      <div className="flex shrink-0 flex-col gap-2 p-2">
         {foot.length === 0 ? null : (
           <ul className="m-0 flex list-none flex-col gap-0.5 p-0">{lines(foot)}</ul>
         )}

@@ -17,7 +17,7 @@ import { lightTokenMap, renderTokensCss } from './src/emit-css';
 import { buildThemeObject, renderThemeTs } from './src/emit-theme';
 import { assertWeightsShipped, readBundledFaces } from './src/font-metrics';
 import { COLOR_TOKENS, DARK, LIGHT } from './src/tokens/colors';
-import { BUNDLED_FACES, DISPLAY_WEIGHTS, FONT_STACKS, WEIGHTS } from './src/tokens/typography';
+import { BUNDLED_FACES, FONT_STACKS, WEIGHTS } from './src/tokens/typography';
 
 const pkgDir = dirname(fileURLToPath(import.meta.url));
 const srcDir = join(pkgDir, 'src');
@@ -85,7 +85,7 @@ function main() {
 
   const theme = buildThemeObject({
     sans: scriptStack(FONT_STACKS.sans, Object.values(WEIGHTS)),
-    display: scriptStack(FONT_STACKS.display, DISPLAY_WEIGHTS),
+    display: scriptStack(FONT_STACKS.display, [WEIGHTS.medium]),
   });
   copyTokenSources();
   writeFileSync(join(distDir, 'theme.ts'), renderThemeTs(theme));

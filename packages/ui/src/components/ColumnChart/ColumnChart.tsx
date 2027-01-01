@@ -42,7 +42,7 @@ function Legend({ series }: Pick<ColumnChartProps<string>, 'series'>) {
   return (
     <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
       {series.map(({ key, label }, at) => (
-        <li key={key} className="flex items-center gap-2 text-body-sm text-muted-foreground">
+        <li key={key} className="flex items-center gap-2 text-sm text-muted-foreground">
           <span aria-hidden="true" className={cn('size-3 rounded-2xs', SERIES_FILL[at])} />
           {label}
         </li>

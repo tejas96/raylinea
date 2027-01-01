@@ -62,16 +62,13 @@ export function Slider({
     <div data-slot="slider-field" className="min-w-0">
       {label === undefined || labelSpokenOnly ? null : (
         <div data-slot="slider-head" className="mb-1.5 flex items-baseline justify-between gap-3">
-          <span
-            data-slot="slider-label"
-            className="text-xs leading-5 font-medium text-muted-foreground"
-          >
+          <span data-slot="slider-label" className="text-sm font-medium text-muted-foreground">
             {label}
           </span>
           <span
             data-slot="slider-value"
             data-disabled={disabled ? '' : undefined}
-            className="text-sm font-semibold text-foreground tabular-nums off:text-disabled"
+            className="text-sm font-medium text-foreground tabular-nums off:text-disabled"
           >
             {shown}
           </span>

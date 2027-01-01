@@ -53,11 +53,6 @@ export interface PressableAccessibilityState {
  */
 export type PressableRipple = 'bounded' | 'borderless' | 'none';
 
-/**
- * How far a press sinks the target (`PRESS` in @raylinea/theme): an `icon` further than a `control`.
- */
-export type PressableSink = 'control' | 'icon';
-
 export interface PressableProps {
   children?: ReactNode;
   onPress?: () => void;
@@ -84,8 +79,6 @@ export interface PressableProps {
   accessibilityState?: PressableAccessibilityState;
   /** The ink a touch leaves (`PressableRipple`). Default `bounded`. */
   ripple?: PressableRipple;
-  /** How far a press sinks it (`PressableSink`). Default `control`. */
-  sink?: PressableSink;
   /**
    * One option of a radio group: the group is ONE tab stop — the chosen option, else the first —
    * and the arrows move between its options (WAI-ARIA radio group).

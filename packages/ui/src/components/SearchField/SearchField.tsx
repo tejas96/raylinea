@@ -62,7 +62,6 @@ export function SearchField({
       />
       <Pop show={clearAct !== null} className="-me-3 inline-flex self-stretch">
         <Press
-          sink="icon"
           className="group grid min-w-touch cursor-pointer place-items-center rounded-md px-2 text-muted-foreground hover:text-foreground"
           aria-label={clearAct?.label}
           onClick={() => {

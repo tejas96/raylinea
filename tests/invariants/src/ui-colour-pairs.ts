@@ -60,7 +60,7 @@ function declaredPairs(repo: string): Set<string> {
   return new Set(pairs.map(({ fg, bg }) => `${fg} on ${bg}`));
 }
 
-/** Each token whose value is one hex colour — the theme build writes every alias resolved. */
+/** Each token whose value is one hex colour. */
 function colourTokens(repo: string): Set<string> {
   const tokens = readJson(repo, TOKENS) as Record<string, unknown>;
   return new Set(

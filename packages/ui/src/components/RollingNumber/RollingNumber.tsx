@@ -8,7 +8,7 @@ import type { RollingNumberProps } from './RollingNumber.types';
  * figure first comes into view (`RollingNumber.css`). Until then, and ever after, the settled figure
  * is what shows, so the page is complete at rest and a figure below the fold rolls for its reader.
  */
-export function RollingNumber({ value, variant = 'body', color, bold }: RollingNumberProps) {
+export function RollingNumber({ value, variant = 'body', color, strong }: RollingNumberProps) {
   const figure = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const element = figure.current;
@@ -22,7 +22,7 @@ export function RollingNumber({ value, variant = 'body', color, bold }: RollingN
     return () => watch.disconnect();
   }, []);
   return (
-    <Text as="span" variant={variant} color={color} bold={bold}>
+    <Text as="span" variant={variant} color={color} strong={strong}>
       <span className="rl-spoken-only">{value}</span>
       <span ref={figure} className="rl-rolling-figure" aria-hidden="true">
         {figureParts(value).map((part, index) =>

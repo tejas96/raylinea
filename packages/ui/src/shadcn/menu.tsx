@@ -81,7 +81,7 @@ export function MenuRadioItem({
 /** The tick's room, empty on a row that is an act among a set. */
 export function MenuTickColumn({ children }: { children?: ReactNode }) {
   return (
-    <span className="grid size-4 shrink-0 place-items-center text-primary" aria-hidden="true">
+    <span className="grid size-4 shrink-0 place-items-center text-chosen" aria-hidden="true">
       {children}
     </span>
   );

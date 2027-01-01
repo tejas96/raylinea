@@ -53,7 +53,7 @@ export function CommandInput({ className, ...props }: Styled<Autocomplete.Input.
     <Autocomplete.Input
       data-slot="command-input"
       className={cn(
-        'h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-sans text-body-lg text-ellipsis text-foreground outline-none! placeholder:text-placeholder',
+        'h-full min-w-0 flex-1 border-0 bg-transparent p-0 font-sans text-field text-ellipsis text-foreground outline-none! placeholder:text-placeholder',
         className,
       )}
       {...props}

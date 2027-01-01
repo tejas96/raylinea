@@ -1,6 +1,5 @@
 /** Spacing, layout, radius and elevation. Every px value a component sets comes from here. */
 export const SPACING = {
-  'sp-0-5': 2,
   'sp-1': 4,
   'sp-2': 8,
   'sp-3': 12,
@@ -18,14 +17,14 @@ export const LAYOUT = {
   'screen-pad-narrow': 20,
   'screen-pad-desktop': 32,
   /** The side menu open, and folded to its icons; one of its rows; the bar over a page. */
-  'sidebar-w': 240,
-  'sidebar-w-folded': 64,
-  'nav-row-h': 36,
-  'header-h': 64,
+  'sidebar-w': 248,
+  'sidebar-w-folded': 56,
+  'nav-row-h': 32,
+  'header-h': 56,
   /** The three heights of whatever a person presses or types in: a button, a field, a select. */
   'control-h-sm': 32,
-  'control-h-md': 36,
-  'control-h-lg': 40,
+  'control-h-md': 38,
+  'control-h-lg': 42,
   /** A chip, and a badge or a tag. */
   'chip-h': 28,
   'badge-h': 22,
@@ -49,17 +48,19 @@ export const RADIUS = {
   /** A mark inside a mark. */
   'r-2xs': 4,
   /** A checkbox, a key's cap. */
-  'r-xs': 6,
-  /** A badge, a tag, a status. */
+  'r-xs': 5,
+  /** A small press with no box of its own: a link, a back. */
   'r-sm': 8,
-  /** A part inside a control or a card: a list's option, a glyph's tile; and a tip. */
+  /** A part inside a control or a card: a side menu's line, a day, a glyph's tile. */
   'r-md': 10,
-  /** Every control a person presses or types in. */
+  /** The page's own card, in the frame. */
+  'r-page': 12,
+  /** Every control a person presses or types in, a menu's option, a tip. */
   'r-control': 14,
   /** A card, a table, and a float that opens from a control. */
-  'r-card': 16,
+  'r-card': 20,
   /** What covers the page: a dialog, a sheet. */
-  'r-panel': 20,
+  'r-panel': 24,
 } as const;
 
 export interface Shadow {
@@ -72,46 +73,31 @@ export interface Shadow {
   readonly opacity: number;
 }
 
-export type ElevationLevel = 'e1' | 'e2' | 'e3' | 'e4' | 'e5';
+/** At rest (a button, the page's card), lifted (a thumb, a tip), and over the page (a menu, a dialog). */
+export type ElevationLevel = 'e1' | 'e2' | 'e3';
 
-const ink = [9, 9, 11] as const;
 const black = [0, 0, 0] as const;
+const white = [255, 255, 255] as const;
 
-/**
- * Light: a hairline holds a part's edge, and a shadow only says how far it floats — a control or a
- * card barely (`e1`), a part over the picture (`e2`, `e3`), a menu (`e4`), a dialog (`e5`).
- */
+/** Light: a hairline holds a part's edge, and a shadow only says how far it floats. */
 export const ELEVATION_LIGHT: Readonly<Record<ElevationLevel, readonly Shadow[]>> = {
-  e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: ink, opacity: 0.05 }],
+  e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: black, opacity: 0.04 }],
   e2: [
-    { x: 0, y: 1, blur: 3, spread: 0, rgb: ink, opacity: 0.08 },
-    { x: 0, y: 4, blur: 12, spread: -4, rgb: ink, opacity: 0.1 },
+    { x: 0, y: 8, blur: 24, spread: -8, rgb: black, opacity: 0.1 },
+    { x: 0, y: 1, blur: 3, spread: 0, rgb: black, opacity: 0.035 },
   ],
   e3: [
-    { x: 0, y: 2, blur: 4, spread: -1, rgb: ink, opacity: 0.07 },
-    { x: 0, y: 10, blur: 24, spread: -8, rgb: ink, opacity: 0.16 },
-  ],
-  e4: [
-    { x: 0, y: 4, blur: 8, spread: -2, rgb: ink, opacity: 0.07 },
-    { x: 0, y: 16, blur: 32, spread: -8, rgb: ink, opacity: 0.18 },
-  ],
-  e5: [
-    { x: 0, y: 8, blur: 16, spread: -4, rgb: ink, opacity: 0.08 },
-    { x: 0, y: 24, blur: 56, spread: -12, rgb: ink, opacity: 0.26 },
+    { x: 0, y: 16, blur: 36, spread: -10, rgb: black, opacity: 0.16 },
+    { x: 0, y: 2, blur: 6, spread: -2, rgb: black, opacity: 0.05 },
   ],
 };
 
-/** Dark: surfaces lift by tone, so shadows are deeper and black. */
+/** Dark: surfaces lift by tone, so shadows are deeper, and what floats has a faint light edge. */
 export const ELEVATION_DARK: Readonly<Record<ElevationLevel, readonly Shadow[]>> = {
-  e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: black, opacity: 0.4 }],
-  e2: [
-    { x: 0, y: 1, blur: 3, spread: 0, rgb: black, opacity: 0.4 },
-    { x: 0, y: 4, blur: 12, spread: -4, rgb: black, opacity: 0.5 },
-  ],
+  e1: [{ x: 0, y: 1, blur: 2, spread: 0, rgb: black, opacity: 0.24 }],
+  e2: [{ x: 0, y: 10, blur: 28, spread: -8, rgb: black, opacity: 0.45 }],
   e3: [
-    { x: 0, y: 2, blur: 4, spread: -1, rgb: black, opacity: 0.4 },
-    { x: 0, y: 10, blur: 24, spread: -8, rgb: black, opacity: 0.6 },
+    { x: 0, y: 18, blur: 44, spread: -10, rgb: black, opacity: 0.6 },
+    { x: 0, y: 0, blur: 0, spread: 1, rgb: white, opacity: 0.04 },
   ],
-  e4: [{ x: 0, y: 16, blur: 32, spread: -8, rgb: black, opacity: 0.7 }],
-  e5: [{ x: 0, y: 24, blur: 56, spread: -12, rgb: black, opacity: 0.8 }],
 };

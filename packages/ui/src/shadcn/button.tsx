@@ -6,26 +6,26 @@ import { Press, type PressProps } from './press';
 import { Spinner } from './spinner';
 
 export const buttonVariants = cva(
-  'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap no-underline transition-[color,background-color,box-shadow] select-none off:cursor-not-allowed off:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 off:[&_svg]:text-inherit!',
+  'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-normal tracking-normal whitespace-nowrap no-underline transition-[color,background-color,box-shadow] select-none off:cursor-not-allowed off:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 off:[&_svg]:text-inherit!',
   {
     variants: {
       variant: {
         default:
           'bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover active:bg-primary-pressed off:bg-control-off off:text-disabled [&_svg]:text-inherit!',
         outline:
-          'bg-card text-foreground shadow-xs inset-ring inset-ring-input hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:inset-ring-0',
+          'bg-control text-foreground shadow-xs inset-ring inset-ring-border hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:inset-ring-0',
         control:
-          'bg-control text-foreground shadow-xs ring ring-border hover:bg-accent active:bg-accent off:bg-control-off off:text-disabled off:ring-0',
+          'bg-control text-foreground shadow-xs ring ring-border hover:bg-muted active:bg-accent off:bg-control-off off:text-disabled off:ring-0',
         ghost:
           'text-muted-foreground hover:bg-accent hover:text-foreground active:bg-accent off:bg-transparent off:text-disabled',
         destructive:
-          'bg-destructive text-primary-foreground hover:bg-destructive-hover off:bg-control-off off:text-disabled [&_svg]:text-inherit!',
+          'bg-danger text-danger-foreground shadow-xs hover:bg-danger-hover off:bg-control-off off:text-disabled [&_svg]:text-inherit!',
       },
       size: {
-        sm: 'h-(--button-h) gap-1.5 rounded-sm px-3 text-body-sm [--button-h:var(--control-h-sm)]',
+        sm: 'h-(--button-h) gap-1.5 px-3 text-sm [--button-h:var(--control-h-sm)]',
         default: 'h-(--button-h) px-4 text-sm [--button-h:var(--control-h-md)]',
         lg: 'h-(--button-h) px-5 text-sm [--button-h:var(--control-h-lg)]',
-        xl: 'h-(--button-h) px-6 text-body-lg [--button-h:var(--sp-12)]',
+        xl: 'h-(--button-h) px-6 text-base [--button-h:var(--sp-12)]',
         icon: 'size-control min-h-touch min-w-touch shrink-0 p-0',
       },
     },
@@ -33,7 +33,7 @@ export const buttonVariants = cva(
   },
 );
 
-export type ButtonProps = Omit<PressProps, 'sink'> &
+export type ButtonProps = PressProps &
   VariantProps<typeof buttonVariants> & {
     /**
      * Its act is out: a spinner comes over the words, which keep their room, so the button does not
@@ -46,7 +46,6 @@ export function Button({ className, variant, size, busy, children, ...props }: B
   return (
     <Press
       data-slot="button"
-      sink={size === 'icon' ? 'icon' : 'control'}
       className={cn(buttonVariants({ variant, size }), className)}
       aria-busy={busy}
       {...props}

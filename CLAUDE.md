@@ -20,7 +20,7 @@ Only what the code cannot tell you is here. How to do the work well is your judg
 - Parts: [shadcn/ui](https://ui.shadcn.com/docs/components) ([llms.txt](https://ui.shadcn.com/llms.txt)) on [Base UI](https://base-ui.com/react/overview/quick-start) ([llms.txt](https://base-ui.com/llms.txt)). Only for a part it lacks: [coss ui](https://coss.com/ui/docs) ([llms.txt](https://coss.com/ui/llms.txt)).
 - Motion: [Animate UI](https://animate-ui.com/docs) ([llms.txt](https://animate-ui.com/llms.txt)). For a part it lacks: [its skill](https://github.com/imskyleen/animate-ui/tree/main/skills/animate-ui).
 - Icons: [Lucide](https://lucide.dev/icons) only, in one ink, [animated](https://animate-ui.com/docs/icons).
-- Looks: ideas from [Arc UI](https://uiarc.dev) ([llms.txt](https://uiarc.dev/llms.txt)) and [Collect UI](https://collectui.com/designs), in our sizes and colours.
+- Looks: the fonts, sizes and colours of [Arc UI](https://uiarc.dev) ([llms.txt](https://uiarc.dev/llms.txt)). More ideas: [Collect UI](https://collectui.com/designs).
 - Install no other UI, motion or icon library, except [`input-otp`](https://input-otp.rodz.dev) and [`react-day-picker`](https://daypicker.dev).
 
 ## How we work

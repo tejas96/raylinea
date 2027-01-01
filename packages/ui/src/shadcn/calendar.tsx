@@ -76,11 +76,10 @@ function Day({
   return (
     <Press
       ref={ref}
-      sink="icon"
       className={cn(
-        'relative grid size-touch cursor-pointer place-items-center rounded-sm text-body-sm text-foreground tabular-nums transition-colors hover:not-off:bg-accent off:cursor-not-allowed off:text-disabled',
-        modifiers.today && 'font-semibold inset-ring inset-ring-input',
-        modifiers.selected && 'font-semibold text-primary-foreground',
+        'relative grid size-touch cursor-pointer place-items-center rounded-sm text-sm text-foreground tabular-nums transition-colors hover:not-off:bg-accent off:cursor-not-allowed off:text-disabled',
+        modifiers.today && 'font-medium inset-ring inset-ring-input',
+        modifiers.selected && 'font-medium text-primary-foreground',
         className,
       )}
       {...pressed(props)}
@@ -118,7 +117,7 @@ export function Calendar({ className, ...props }: ComponentProps<typeof DayPicke
         months: 'relative',
         nav: 'absolute inset-x-0 top-0 flex justify-between',
         month_caption: 'flex h-touch items-center justify-center',
-        caption_label: 'text-sm font-semibold text-foreground select-none',
+        caption_label: 'text-sm font-medium text-foreground select-none',
         month: 'overflow-x-clip',
         month_grid: 'mt-1 border-separate border-spacing-0.5',
         weekday: 'h-6 p-0 text-center text-xs font-medium text-muted-foreground select-none',

@@ -119,7 +119,7 @@ function SwitchWords({
   return (
     <span className={cn('flex min-w-0 flex-col gap-0.5 text-start', room)}>
       {label !== undefined ? (
-        <span className={cn('text-body-sm font-medium', ink)} id={titleId}>
+        <span className={cn('text-sm font-medium', ink)} id={titleId}>
           {label}
         </span>
       ) : null}

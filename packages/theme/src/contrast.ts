@@ -40,10 +40,12 @@ const TEXT_BACKGROUNDS = [
   'fill',
   'fill-hover',
   'surface-raised',
+  'surface-float',
 ] as const satisfies readonly ColorToken[];
 const SEMANTIC = ['success', 'warning', 'danger', 'info', 'neutral'] as const;
 const MARK_BACKGROUNDS = [
   'surface',
+  'surface-form',
   'canvas',
   'canvas-sunken',
   'fill',
@@ -62,7 +64,7 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     role: `secondary text on --${bg}`,
     floor: 4.5,
   })),
-  ...(['surface', 'canvas', 'fill'] as const).map((bg) => ({
+  ...(['surface', 'surface-form', 'surface-float', 'canvas', 'fill'] as const).map((bg) => ({
     fg: 'text-tertiary' as const,
     bg,
     role: `meta text and placeholders on --${bg}`,
@@ -89,11 +91,18 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 1,
     restriction: 'WCAG 1.4.3 exempts inactive controls; never words a user must read',
   },
-  { fg: 'text-inverse', bg: 'action-primary', role: 'the primary button label', floor: 4.5 },
-  { fg: 'text-inverse', bg: 'action-primary-hover', role: 'a hovered primary label', floor: 4.5 },
-  { fg: 'text-inverse', bg: 'action-primary-pressed', role: 'a pressed primary label', floor: 4.5 },
+  { fg: 'on-action', bg: 'action-primary', role: 'the primary button label', floor: 4.5 },
+  { fg: 'on-action', bg: 'action-primary-hover', role: 'a hovered primary label', floor: 4.5 },
+  { fg: 'on-action', bg: 'action-primary-pressed', role: 'a pressed primary label', floor: 4.5 },
+  { fg: 'on-danger', bg: 'action-danger', role: 'a destructive button label', floor: 4.5 },
+  { fg: 'on-danger', bg: 'action-danger-hover', role: 'a hovered destructive label', floor: 4.5 },
+  ...(['surface', 'surface-float', 'canvas'] as const).map((bg) => ({
+    fg: 'action-primary' as const,
+    bg,
+    role: `a switch, a tick's box or a slider that is on, on --${bg} (non-text)`,
+    floor: 3,
+  })),
   { fg: 'text-inverse', bg: 'accent', role: 'a label on an accent control fill', floor: 4.5 },
-  { fg: 'text-inverse', bg: 'accent-hover', role: 'a label on a hovered accent', floor: 4.5 },
   { fg: 'on-ink', bg: 'ink', role: 'a tooltip', floor: 7 },
   { fg: 'logo-ink', bg: 'surface', role: "the logo's line and name on a card", floor: 4.5 },
   { fg: 'logo-ink', bg: 'canvas', role: "the logo's line and name on the page", floor: 4.5 },
@@ -106,27 +115,41 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
   })),
   { fg: 'on-nav', bg: 'nav', role: "a side menu line's words", floor: 7 },
   { fg: 'on-nav-quiet', bg: 'nav', role: "a side menu group's name", floor: 4.5 },
-  { fg: 'on-nav-active', bg: 'nav', role: "the company's name on the side menu", floor: 7 },
-  { fg: 'on-nav-active', bg: 'nav-hover', role: 'the side menu line under the pointer', floor: 7 },
+  { fg: 'on-nav-quiet', bg: 'nav-hover', role: 'what waits, under the pointer', floor: 4.5 },
+  { fg: 'on-nav-strong', bg: 'nav', role: "the company's name on the side menu", floor: 7 },
+  { fg: 'on-nav-strong', bg: 'nav-hover', role: 'the side menu line under the pointer', floor: 7 },
   { fg: 'on-nav-active', bg: 'nav-active', role: 'the side menu line in view', floor: 7 },
-  {
-    fg: 'nav-active-mark',
-    bg: 'nav-active',
-    role: 'the bar of the side menu line in view (non-text)',
+  { fg: 'on-nav-active', bg: 'nav-hover', role: 'the line in view, under the pointer', floor: 7 },
+  { fg: 'on-nav-active', bg: 'nav', role: 'what waits, on the folded menu (non-text)', floor: 3 },
+  ...(['surface', 'canvas', 'surface-float', 'surface-raised', 'fill-hover'] as const).map(
+    (bg) => ({
+      fg: 'accent' as const,
+      bg,
+      role: `the words and the tick of what is chosen on --${bg}`,
+      floor: 4.5,
+    }),
+  ),
+  ...(['surface', 'canvas', 'surface-float'] as const).flatMap((bg) => [
+    { fg: 'link' as const, bg, role: `a link on --${bg}`, floor: 4.5 },
+    { fg: 'link-hover' as const, bg, role: `a hovered link on --${bg}`, floor: 4.5 },
+  ]),
+  ...(
+    [
+      'surface',
+      'surface-form',
+      'surface-float',
+      'canvas',
+      'canvas-sunken',
+      'fill-hover',
+      'nav',
+    ] as const
+  ).map((bg) => ({
+    fg: 'focus-ring' as const,
+    bg,
+    role: `the focus ring on --${bg} (non-text)`,
     floor: 3,
-  },
-  { fg: 'accent', bg: 'surface', role: 'links, focus and selection on a card', floor: 4.5 },
-  { fg: 'accent', bg: 'canvas', role: 'links on the page', floor: 4.5 },
-  { fg: 'accent', bg: 'canvas-sunken', role: 'a focus ring in a well (non-text)', floor: 3 },
-  { fg: 'accent', bg: 'fill', role: "a field's focus ring on its fill (non-text)", floor: 3 },
-  {
-    fg: 'accent',
-    bg: 'fill-hover',
-    role: 'a selected ring under the pointer (non-text)',
-    floor: 3,
-  },
-  { fg: 'accent-hover', bg: 'surface', role: 'a hovered link on a card', floor: 4.5 },
-  { fg: 'accent', bg: 'accent-subtle', role: 'a selected mark on the accent tint', floor: 3 },
+  })),
+  { fg: 'accent', bg: 'accent-subtle', role: 'accent words on the accent tint', floor: 4.5 },
   {
     fg: 'text-primary',
     bg: 'accent-subtle',
@@ -134,9 +157,21 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     floor: 4.5,
   },
   { fg: 'text-secondary', bg: 'neutral-bg', role: 'quiet words on the neutral tint', floor: 4.5 },
-  { fg: 'text-inverse', bg: 'danger-text', role: 'a destructive button label', floor: 4.5 },
   { fg: 'text-inverse', bg: 'text-primary', role: 'words on the ink fill', floor: 4.5 },
-  { fg: 'line-strong', bg: 'surface', role: "a field's resting outline (non-text)", floor: 1.4 },
+  ...(['surface', 'surface-form'] as const).map((bg) => ({
+    fg: 'line-strong' as const,
+    bg,
+    role: `a field's or a box's resting outline on --${bg} (non-text)`,
+    floor: 1.4,
+  })),
+  ...(['chart', 'chart-beside'] as const).flatMap((fg) =>
+    (['surface', 'fill-hover', 'ink'] as const).map((bg) => ({
+      fg,
+      bg,
+      role: `a chart's column or its key on --${bg} (non-text)`,
+      floor: 3,
+    })),
+  ),
   ...(['success', 'warning-text', 'danger'] as const).map((s) => ({
     fg: 'text-inverse' as const,
     bg: s,
@@ -153,6 +188,12 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     },
     { fg: `${s}-text` as const, bg: 'surface' as const, role: `${s} words on a card`, floor: 4.5 },
     { fg: `${s}-text` as const, bg: 'canvas' as const, role: `${s} words on the page`, floor: 4.5 },
+    {
+      fg: `${s}-text` as const,
+      bg: 'surface-float' as const,
+      role: `${s} words in a menu or a dialog`,
+      floor: 4.5,
+    },
     { fg: s, bg: `${s}-bg` as const, role: `${s} mark on its own tint (a chip's dot)`, floor: 3 },
     ...MARK_BACKGROUNDS.map((bg) => ({
       fg: s,

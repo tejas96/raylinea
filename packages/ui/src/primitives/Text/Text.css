@@ -1,6 +1,5 @@
-/* Text — the type scale. Values are typography tokens only. 12px is the floor; the overline
-   (11px/600/uppercase/0.08em) is the one sanctioned exception. Titles and hero figures are set in
-   the display face, Geist; every other word and number is Inter. */
+/* Text — the type scale. Values are typography tokens only. Inter draws every word and number; only
+   the three large roles are set in Geist, the display face. */
 
 .rl-text {
   margin: 0;
@@ -10,10 +9,9 @@
 
 .rl-text[data-variant="hero"],
 .rl-text[data-variant="figure"],
-.rl-text[data-variant="display"],
-.rl-text[data-variant="h1"] {
+.rl-text[data-variant="display"] {
   font-family: var(--font-display);
-  font-weight: var(--fw-display);
+  font-weight: var(--fw-medium);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -35,57 +33,37 @@
   letter-spacing: var(--tr-display);
 }
 
-.rl-text[data-variant="h1"] {
-  font-size: var(--fs-h1);
-  line-height: var(--lh-h1);
-  letter-spacing: var(--tr-h1);
+.rl-text[data-variant="title"] {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-title);
+  font-weight: var(--fw-medium);
 }
 
-.rl-text[data-variant="h2"],
-.rl-text[data-variant="h3"],
-.rl-text[data-variant="h4"] {
-  font-family: var(--font-display);
-}
-
-.rl-text[data-variant="h2"] {
-  font-size: var(--fs-h2);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--tr-h2);
-  font-weight: var(--fw-semibold);
-}
-
-.rl-text[data-variant="h3"] {
-  font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  letter-spacing: var(--tr-h3);
-  font-weight: var(--fw-semibold);
-}
-
-.rl-text[data-variant="h4"] {
-  font-size: var(--fs-h4);
-  line-height: var(--lh-h4);
-  letter-spacing: var(--tr-h4);
-  font-weight: var(--fw-semibold);
-}
-
-.rl-text[data-variant="body-lg"] {
-  font-size: var(--fs-body-lg);
-  line-height: var(--lh-body-lg);
+.rl-text[data-variant="heading"] {
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tr-heading);
+  font-weight: var(--fw-medium);
 }
 
 .rl-text[data-variant="body"] {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
 }
 
-.rl-text[data-variant="body-sm"] {
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body-sm);
+.rl-text[data-variant="label"] {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  font-weight: var(--fw-medium);
 }
 
 .rl-text[data-variant="caption"] {
   font-size: var(--fs-caption);
   line-height: var(--lh-caption);
+  letter-spacing: var(--tr-caption);
 }
 
 .rl-text[data-variant="field-label"] {
@@ -98,20 +76,13 @@
 .rl-text[data-variant="field-value"] {
   font-size: var(--fs-field-value);
   line-height: var(--lh-body);
+  letter-spacing: var(--tr-body);
 }
 
 .rl-text[data-variant="field-helper"] {
   font-size: var(--fs-field-helper);
   line-height: var(--lh-caption);
-}
-
-.rl-text[data-variant="overline"] {
-  font-size: var(--fs-overline);
-  /* The overline names no line height of its own: like every board, the body's. */
-  line-height: var(--lh-body);
-  letter-spacing: var(--tr-overline);
-  font-weight: var(--fw-semibold);
-  text-transform: uppercase;
+  letter-spacing: var(--tr-caption);
 }
 
 .rl-text[data-color="primary"] {
@@ -172,8 +143,8 @@
   line-clamp: 2;
 }
 
-.rl-text[data-bold="true"] {
-  font-weight: var(--fw-bold);
+.rl-text[data-strong="true"] {
+  font-weight: var(--fw-medium);
 }
 
 /* Words for a screen reader alone — hidden from the eye, kept in the accessibility tree. The one

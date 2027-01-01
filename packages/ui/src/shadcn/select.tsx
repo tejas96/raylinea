@@ -76,7 +76,7 @@ export function SelectItem({ className, children, ...props }: Styled<SelectPrimi
       {...props}
     >
       {children}
-      <SelectPrimitive.ItemIndicator className="grid shrink-0 place-items-center text-primary">
+      <SelectPrimitive.ItemIndicator className="grid shrink-0 place-items-center text-chosen">
         <ShellGlyph name="check" size="sm" tone="current" still />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>

@@ -1,4 +1,4 @@
-/** A float: the card colour, its hairline and its shadow. `rl-float` is its ground (`primitives/Ground`). */
+/** A float: a step over the card colour, its hairline and its shadow. `rl-float` is its ground (`primitives/Ground`). */
 export const FLOAT =
   'rl-float rounded-xl bg-popover text-popover-foreground shadow-xl ring ring-border outline-none';
 
@@ -14,4 +14,4 @@ export const FLOAT_LIST =
 
 /** One row of a float. Its fill is what Animate UI glides to the next row. */
 export const FLOAT_ROW =
-  'relative flex min-h-touch cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none data-highlighted:bg-accent off:cursor-not-allowed off:text-muted-foreground off:data-highlighted:bg-transparent';
+  'relative flex min-h-touch cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm outline-none select-none data-highlighted:bg-accent off:cursor-not-allowed off:text-muted-foreground off:data-highlighted:bg-transparent';

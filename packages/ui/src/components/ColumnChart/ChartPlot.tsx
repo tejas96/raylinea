@@ -148,7 +148,7 @@ export function ChartPlot<Key extends string>({
                   {series.length === 1 ? null : (
                     <span className={cn('h-0.5 w-3 rounded-full', SERIES_FILL[which])} />
                   )}
-                  <span className="font-semibold tabular-nums">{write.full(read.values[key])}</span>
+                  <span className="font-medium tabular-nums">{write.full(read.values[key])}</span>
                   {series.length === 1 ? null : name}
                 </span>
               ))}

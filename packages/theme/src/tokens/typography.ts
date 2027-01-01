@@ -1,5 +1,6 @@
 /**
- * Two faces: Geist for every title and hero figure, Inter for every other word and number. Neither
+ * Two faces: Inter for every word and number, titles too, and Geist only for what is set large: a
+ * hero figure, a tile's figure and the title of a page that is one task. Neither
  * carries Devanagari, so both stacks name Noto Sans Devanagari, and Hindi and Marathi read as
  * designed. Each face closes the other's stack for the letters and symbols it lacks (Inter draws no
  * → or ≥, Geist no Greek). A browser falls back per character.
@@ -59,17 +60,8 @@ export const BUNDLED_FACES = [
   web: readonly { file: string; unicodeRange?: string }[];
 }[];
 
-/** `display` is a page title's and a hero figure's weight; a card's title takes `semibold`. */
-export const WEIGHTS = {
-  regular: 400,
-  medium: 500,
-  semibold: 600,
-  bold: 700,
-  display: 500,
-} as const;
-
-/** The weights the display face sets: a title and a hero figure never go lighter or heavier. */
-export const DISPLAY_WEIGHTS = [500, 600] as const;
+/** Two weights: `medium` is a title, a label and a name, `regular` every other word. */
+export const WEIGHTS = { regular: 400, medium: 500 } as const;
 
 export interface TypeRole {
   readonly size: number;
@@ -79,33 +71,26 @@ export interface TypeRole {
 }
 
 /**
- * The type scale. `hero` is the one figure a screen is about, `figure` its secondary numbers;
- * `display` the title of a page that is one task, `h1` a list page's title, `h2` a panel's, `h3` a
- * section's, `h4` a card's; `body` a value, an option and a table's cell, `body-sm` the text around
- * them, `caption` the line under a thing; `label` a field's label. Line heights leave room for
- * matras and conjuncts.
+ * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
+ * `display` the title of a page that is one task. In Inter: `title` a page's title, `heading` a
+ * panel's, a dialog's, a section's and a card's, `body` every line, option and table cell, `label` a
+ * name over a thing, `caption` the small line under it. Every line leaves room for matras and conjuncts.
  */
 export const TYPE_ROLES = {
-  hero: { size: 32, lineHeight: 40, tracking: -0.02 },
-  figure: { size: 22, lineHeight: 28, tracking: -0.01 },
-  display: { size: 28, lineHeight: 36, tracking: -0.02 },
-  h1: { size: 22, lineHeight: 28, tracking: -0.01 },
-  h2: { size: 20, lineHeight: 28, tracking: -0.01 },
-  h3: { size: 16, lineHeight: 24, tracking: 0 },
-  h4: { size: 15, lineHeight: 22, tracking: 0 },
-  'body-lg': { size: 15, lineHeight: 24, tracking: 0 },
-  body: { size: 14, lineHeight: 20, tracking: 0 },
-  'body-sm': { size: 13, lineHeight: 20, tracking: 0 },
+  hero: { size: 32, lineHeight: 40, tracking: -0.03 },
+  figure: { size: 24, lineHeight: 32, tracking: -0.03 },
+  display: { size: 24, lineHeight: 32, tracking: -0.03 },
+  title: { size: 20, lineHeight: 26, tracking: -0.02 },
+  heading: { size: 15, lineHeight: 20, tracking: -0.01 },
+  body: { size: 13, lineHeight: 19, tracking: -0.005 },
+  label: { size: 13, lineHeight: 18, tracking: -0.005 },
   caption: { size: 12, lineHeight: 16, tracking: 0 },
-  label: { size: 12, lineHeight: 16, tracking: 0 },
-  overline: { size: 11, lineHeight: 16, tracking: 0.08 },
-  button: { size: 14, lineHeight: 20, tracking: 0 },
 } as const satisfies Record<string, TypeRole>;
 
 export type TypeRoleName = keyof typeof TYPE_ROLES;
 
 /** The three sizes every field shares: its label, its value, its helper or error line. */
-export const FIELD_TYPE = { label: 12, value: 14, helper: 12 } as const;
+export const FIELD_TYPE = { label: 13, value: 13, helper: 12 } as const;
 
 /**
  * A field's value under a touch pointer on the web: a phone browser zooms the page into any field
