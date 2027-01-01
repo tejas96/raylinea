@@ -13,7 +13,7 @@ import {
   userAccount,
 } from '@raylinea/db';
 import type { CalendarDate, ProjectStage, SystemType } from '@raylinea/domain';
-import { companyOwner, memberNameOf } from '@raylinea/server/db/members.repository';
+import { companyOwner, loginPhoneOf, memberNameOf } from '@raylinea/server/db/members.repository';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { versionById } from '@raylinea/studio-server/proposals';
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
@@ -269,7 +269,7 @@ export async function crewLeadOf(
     .select({
       userId: projectCrewMember.userId,
       name: memberNameOf(userAccount),
-      phoneE164: userAccount.phoneE164,
+      phoneE164: loginPhoneOf(userAccount),
     })
     .from(projectCrewMember)
     .innerJoin(userAccount, eq(userAccount.id, projectCrewMember.userId))

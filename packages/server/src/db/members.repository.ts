@@ -1,5 +1,10 @@
 import type { MemberRef } from '@raylinea/contracts';
-import { type DbTransaction, membershipRole, tenantMembership, userAccount } from '@raylinea/db';
+import {
+  type DbTransaction,
+  membershipRole,
+  tenantMembership,
+  userAccount,
+} from '@raylinea/db/studio';
 import {
   type Capability,
   can,
@@ -20,15 +25,30 @@ import { type AnyColumn, and, asc, eq, inArray, type SQL, sql } from 'drizzle-or
 export function memberNameOf(account: {
   name: AnyColumn;
   phoneE164: AnyColumn;
+  contactPhoneE164: AnyColumn;
 }): SQL<string | null> {
-  return sql<string | null>`coalesce(${account.name}, ${account.phoneE164})`;
+  return sql<
+    string | null
+  >`coalesce(${account.name}, ${account.phoneE164}, ${account.contactPhoneE164})`;
 }
+
+/**
+ * The phone an account signs in with. Each account of the product has one; a person in the studio's
+ * own database may not, so studio code reads `shownPhone`'s answers instead.
+ */
+export const loginPhoneOf = (account: { phoneE164: AnyColumn }): SQL<string> =>
+  sql<string>`${account.phoneE164}`;
+
+/** The phone a person is reached on: the one they sign in with, else the one that is only shown. */
+const shownPhone = sql<
+  string | null
+>`coalesce(${userAccount.phoneE164}, ${userAccount.contactPhoneE164})`;
 
 /** An active member of the company as a task or a visit names them, with what they hold. */
 export interface ActiveMember {
   readonly userId: string;
   readonly name: string | null;
-  readonly phoneE164: string;
+  readonly phoneE164: string | null;
   readonly rights: Rights;
 }
 
@@ -44,7 +64,7 @@ export async function activeMemberOf(
   const rows = await tx
     .select({
       name: userAccount.name,
-      phoneE164: userAccount.phoneE164,
+      phoneE164: shownPhone,
       role: membershipRole.rolePreset,
     })
     .from(membershipRole)
@@ -67,7 +87,7 @@ export async function activeMemberOf(
   };
 }
 
-/** An account joined in full always has a number, so its name never reads null here. */
+/** An account joined in full always has a name or a number, so its name never reads null here. */
 export const memberName = sql<string>`${memberNameOf(userAccount)}`;
 
 /**
@@ -137,7 +157,7 @@ export interface NamedPerson {
 
 export async function personNamed(tx: DbTransaction, userId: string): Promise<NamedPerson> {
   const [row] = await tx
-    .select({ name: memberNameOf(userAccount), phoneE164: userAccount.phoneE164 })
+    .select({ name: memberNameOf(userAccount), phoneE164: shownPhone })
     .from(userAccount)
     .where(eq(userAccount.id, userId));
   return { userId, name: row?.name ?? '', phoneE164: row?.phoneE164 ?? null };
@@ -155,7 +175,7 @@ export async function companyOwner(
     .select({
       userId: userAccount.id,
       name: memberNameOf(userAccount),
-      phoneE164: userAccount.phoneE164,
+      phoneE164: shownPhone,
     })
     .from(membershipRole)
     .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))

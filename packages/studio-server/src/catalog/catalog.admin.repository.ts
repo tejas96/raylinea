@@ -6,7 +6,7 @@ import {
   type Db,
   type DbTransaction,
   uuidv7,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { PlatformCatalogItem } from '@raylinea/domain';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { inArray, sql } from 'drizzle-orm';

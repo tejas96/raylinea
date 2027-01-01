@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { TenantPool } from '@raylinea/db';
+import type { TenantPool } from '@raylinea/db/studio';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { type StageDrawn, stageDrawnIn } from './studio.design-stage.repository';

@@ -18,7 +18,7 @@ import {
   type UiLanguage,
 } from '@raylinea/domain';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
-import { activeOwnersOf } from '@raylinea/server/db/members.repository';
+import { activeOwnersOf, loginPhoneOf } from '@raylinea/server/db/members.repository';
 import { and, eq, gte, inArray, isNotNull, isNull, max, ne, type SQL, sql } from 'drizzle-orm';
 import type { NoticeWords } from '../notification/notification.public';
 import { type NoticeToEach, recordNotificationsTo } from '../notification/notification.public';
@@ -233,7 +233,7 @@ async function phonesOf(
 ): Promise<{ phoneE164: string; language: UiLanguage }[]> {
   if (owners.length === 0) return [];
   const rows = await tx
-    .select({ id: userAccount.id, phoneE164: userAccount.phoneE164 })
+    .select({ id: userAccount.id, phoneE164: loginPhoneOf(userAccount) })
     .from(userAccount)
     .where(
       inArray(

@@ -4,7 +4,7 @@ import {
   catalogImportRow,
   type TenantPool,
   type TenantScopedDb,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   CatalogImportCells,
   CatalogImportConflictAnswer,

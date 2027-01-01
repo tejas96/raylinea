@@ -21,7 +21,7 @@ import {
   type DesignPaperEnvelope,
   designPaper,
   type TenantPool,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, inArray } from 'drizzle-orm';

@@ -14,8 +14,8 @@ The studio works for any product that keeps deals. It reads a deal through `deal
 (`dealRows()` joined with `itsDeal`, `dealInReach`, `dealOfReader`), and locks it, saves it and says
 what happened through `dealHost()`, on its own transaction. The host
 (`apps/api/src/modules/crm/crm.deal-host.repository.ts` today) writes its tasks, history and notices.
-The studio asks for rights (`may`, `mayFully`), never for a role. `studio-side-knows-no-host` and two
-Biome plugins hold this.
+The studio asks for rights (`may`, `mayFully`), never for a role. `studio-side-knows-no-host`,
+`studio-side-reads-no-host-table` and the Biome plugin `rights-not-roles` hold this.
 
 ## What an app must give it
 

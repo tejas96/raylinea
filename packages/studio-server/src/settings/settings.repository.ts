@@ -7,15 +7,13 @@ import {
   type TenantScopedDb,
   taxRegistration,
   tenant,
-  tenantHoliday,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   BankDetailsTyped,
   BrandingSettings,
   CoverPicture,
   TaxRegistration,
   TenantFacts,
-  TenantHoliday,
   TenantSettings,
 } from '@raylinea/domain';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
@@ -85,7 +83,6 @@ export class SettingsRepository {
           proposalTemplate: await storedProposalTemplate(tx, tenantId),
           timelineTemplate: await storedTimelineTemplate(tx, tenantId),
           trancheTemplates: await trancheTemplatesOf(tx, tenantId),
-          holidays: await holidaysOf(tx, tenantId),
         },
         coverPicture: await storedCoverPicture(tx, tenantId),
         bankDetailsTyped,
@@ -133,40 +130,6 @@ export class SettingsRepository {
         ),
       );
       return registrationsOf(tx, tenantId);
-    });
-  }
-
-  /** The tenant's additions replaced whole; the pack's own days are never here to remove. */
-  async replaceHolidays(
-    tenantId: string,
-    holidays: readonly TenantHoliday[],
-    act: Act,
-  ): Promise<readonly TenantHoliday[]> {
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const stored = await holidaysOf(tx, tenantId);
-      if (sameSet(stored, holidays, (one) => one.date)) return stored;
-      const kept = holidays.map((holiday) => holiday.date);
-      await tx
-        .delete(tenantHoliday)
-        .where(
-          kept.length === 0
-            ? eq(tenantHoliday.tenantId, tenantId)
-            : and(eq(tenantHoliday.tenantId, tenantId), notInArray(tenantHoliday.date, kept)),
-        );
-      for (const holiday of holidays) {
-        await tx
-          .insert(tenantHoliday)
-          .values({ tenantId, ...holiday, createdAt: new Date(act.now) })
-          .onConflictDoUpdate({
-            target: [tenantHoliday.tenantId, tenantHoliday.date],
-            set: { label: holiday.label },
-          });
-      }
-      await recordAuditEntry(
-        tx,
-        memberAct('settings.holidays_changed', tenantId, { kind: 'tenant', ref: tenantId }, act),
-      );
-      return holidaysOf(tx, tenantId);
     });
   }
 }
@@ -229,14 +192,6 @@ async function registrationsOf(
     .from(taxRegistration)
     .where(eq(taxRegistration.tenantId, tenantId))
     .orderBy(asc(taxRegistration.registrationType));
-}
-
-async function holidaysOf(tx: TenantScopedDb, tenantId: string): Promise<readonly TenantHoliday[]> {
-  return tx
-    .select({ date: tenantHoliday.date, label: tenantHoliday.label })
-    .from(tenantHoliday)
-    .where(eq(tenantHoliday.tenantId, tenantId))
-    .orderBy(asc(tenantHoliday.date));
 }
 
 /**

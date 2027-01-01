@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { EnergyStartWire } from '@raylinea/contracts';
-import { energyStart, type TenantPool } from '@raylinea/db';
+import { energyStart, type TenantPool } from '@raylinea/db/studio';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';

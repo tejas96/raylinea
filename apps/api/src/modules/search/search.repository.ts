@@ -17,7 +17,7 @@ import {
   visibilityIn,
 } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
-import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { loginPhoneOf, memberNameOf } from '@raylinea/server/db/members.repository';
 import { prefixQueryOf } from '@raylinea/server/db/prefix-query';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, count, desc, eq, exists, isNull, type SQL, sql } from 'drizzle-orm';
@@ -268,7 +268,7 @@ async function peopleFound(
   );
   const name = memberNameOf(userAccount);
   const rows = await tx
-    .select({ userId: userAccount.id, name, phoneE164: userAccount.phoneE164 })
+    .select({ userId: userAccount.id, name, phoneE164: loginPhoneOf(userAccount) })
     .from(tenantMembership)
     .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
     .where(where)

@@ -1,4 +1,4 @@
-import { proposal, proposalVersion } from '@raylinea/db';
+import { proposal, proposalVersion } from '@raylinea/db/studio';
 import { sql } from 'drizzle-orm';
 
 /*

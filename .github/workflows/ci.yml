@@ -127,11 +127,11 @@ jobs:
           # Scoped to *.sql to match what the runner actually locks: migrate.ts reads
           # `readdirSync(...).filter(f => f.endsWith('.sql'))` and hashes only those.
           # Every .sql file is covered; nothing is exempted.
-          if ! git diff --diff-filter=MDR --no-renames --quiet origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql'; then
+          if ! git diff --diff-filter=MDR --no-renames --quiet origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql' 'packages/db/studio-migrations/*.sql'; then
             echo "::error::An APPLIED migration was modified, deleted or RENAMED. Migrations are"
             echo "::error::append-only and sha256-locked by the runner — editing one makes"
             echo "::error::the db migrate step refuse to run. Add a new file instead."
-            git diff --diff-filter=MDR --no-renames --name-only origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql'
+            git diff --diff-filter=MDR --no-renames --name-only origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql' 'packages/db/studio-migrations/*.sql'
             exit 1
           fi
           echo "migrations append-only: OK"
@@ -151,7 +151,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Cluster roles and schema grants (infra/postgres/init)
         # Roles are CLUSTER objects and infra owns them; the service container runs no init SQL,
-        # so this is what a local `pnpm infra:up` does on first boot — the SAME two files, as the
+        # so this is what a local `pnpm infra:up` does on first boot — the SAME files, as the
         # container's superuser, which nothing after this step uses. It must precede migrate:
         # 0001's GRANT names app_user, 02 gives app_admin CREATE on public, and the invariants
         # query every role by name.
@@ -160,6 +160,7 @@ jobs:
         run: &cluster-roles |
           psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -f infra/postgres/init/01-roles.sql
           psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -f infra/postgres/init/02-databases.sql
+          psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -f infra/postgres/init/04-studio-test-database.sql
       - name: Apply migrations (CI database)
         # Must run before pnpm check:all so the invariants have tables to inspect.
         run: pnpm --filter @raylinea/db migrate
@@ -188,6 +189,16 @@ jobs:
         # `main`/`types`, which point at dist/ — so before anything is built the edge does not
         # exist and every rule aimed at a dist-shipping package reports clean.
         run: pnpm check:all
+      - name: The studio's own database (packages/db/studio-migrations)
+        # After the gate, which builds the packages the invariants import. Its tables have their own
+        # history, so they get their own run: a table, column, index or enum value added in one folder
+        # alone fails here or in the gate.
+        env:
+          DATABASE_URL: postgres://app_runtime:app_runtime@localhost:5432/raylinea_test_studio
+          DATABASE_ADMIN_URL: postgres://app_admin:app_admin@localhost:5432/raylinea_test_studio
+        run: |
+          pnpm --filter @raylinea/db migrate:studio
+          pnpm --filter @raylinea/invariants test
       # No splash-colour gate: `SplashCanvas.colorset` is kept equal to `--canvas` by hand (its
       # `$comment` says so). Never gate on `pnpm --filter <pkg> build` for a package that can be deleted: pnpm
       # exits 0 on an unmatched filter, so the step regenerates nothing, `git status` is clean,

@@ -3,7 +3,7 @@ import {
   trancheTemplate,
   trancheTemplateLine,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   basisPoints,
   isTrancheDueStage,

@@ -1,4 +1,9 @@
-import { acceptanceRecord, type DbTransaction, proposal, proposalVersion } from '@raylinea/db';
+import {
+  acceptanceRecord,
+  type DbTransaction,
+  proposal,
+  proposalVersion,
+} from '@raylinea/db/studio';
 import {
   forecastStageOf,
   type LeadStage,

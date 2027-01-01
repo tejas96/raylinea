@@ -5,7 +5,7 @@ import {
   studioDocumentSchema,
   type VersionDrawing,
 } from '@raylinea/contracts';
-import { type DbTransaction, designSign, designVersion, userAccount } from '@raylinea/db';
+import { type DbTransaction, designSign, designVersion, userAccount } from '@raylinea/db/studio';
 import type { DesignSignKind, RoofFacts } from '@raylinea/domain';
 import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';

@@ -1,11 +1,11 @@
-import { schema as dbSchema } from '@raylinea/db';
-import { getTableColumns, getTableName, is, SQL, Table } from 'drizzle-orm';
+import { getTableColumns, getTableName, is, SQL, type Table } from 'drizzle-orm';
 import { getTableConfig, type PgTable } from 'drizzle-orm/pg-core';
+import { modelOfDatabase } from './which-database';
 
 /**
  * Drizzle model ↔ migrated database parity.
  *
- * Migrations are hand-written SQL (packages/db/migrations/*.sql). `packages/db/src/schema/` is
+ * Migrations are hand-written SQL (packages/db/migrations/*.sql, and studio-migrations/ for the studio's database). `packages/db/src/schema/` is
  * a SECOND, hand-maintained description of the same tables — the one the application actually
  * queries through. Nothing else compares them: a column added in SQL and not in the model, or
  * the reverse, typechecks, lints, passes boundaries and passes every other invariant.
@@ -46,7 +46,8 @@ type ModelKey = { name: string; indexConfig?: { order?: string; nulls?: string }
  * Columns the code has let go of and the database still holds: an update ships in two releases
  * (`CLAUDE.md` §8), and the query builder names each column of the model in every insert, so the
  * model forgets a column one release before its migration drops it. The release of before still
- * writes it, so it is nullable. Each line goes in the change that drops its column.
+ * writes it, so it is nullable. Each line goes in the change that drops its column. The studio's own
+ * database never had them.
  */
 const LEAVING_COLUMNS: ReadonlySet<string> = new Set([
   'callback_request.lead_id',
@@ -127,17 +128,18 @@ function compareLeavingColumns(
   table: string,
   modelCols: ReadonlySet<string>,
   liveCols: ReadonlyMap<string, boolean>,
+  leavingHere: ReadonlySet<string>,
   problems: string[],
 ): void {
   for (const [name, nullable] of liveCols) {
     if (modelCols.has(name)) continue;
-    if (!LEAVING_COLUMNS.has(`${table}.${name}`)) {
+    if (!leavingHere.has(`${table}.${name}`)) {
       problems.push(`${table}.${name} is in the database but not in the Drizzle model`);
     } else if (!nullable) {
       problems.push(`${table}.${name} is leaving, and a row without it is refused`);
     }
   }
-  for (const leaving of LEAVING_COLUMNS) {
+  for (const leaving of leavingHere) {
     const [of, name = ''] = leaving.split('.');
     if (of === table && (!liveCols.has(name) || modelCols.has(name))) {
       problems.push(`${leaving} is listed as leaving, and it has left or is still in use`);
@@ -150,6 +152,7 @@ function compareTableColumns(
   table: string,
   exported: Table,
   liveCols: Map<string, boolean>,
+  leavingHere: ReadonlySet<string>,
   problems: string[],
 ): void {
   for (const [, col] of Object.entries(getTableColumns(exported))) {
@@ -171,7 +174,7 @@ function compareTableColumns(
   const modelCols = new Set(
     Object.values(getTableColumns(exported)).map((c) => (c as { name: string }).name),
   );
-  compareLeavingColumns(table, modelCols, liveCols, problems);
+  compareLeavingColumns(table, modelCols, liveCols, leavingHere, problems);
 }
 
 export async function runSchemaParity(adminUrl: string) {
@@ -225,7 +228,8 @@ export async function runSchemaParity(adminUrl: string) {
 
     const problems: string[] = [];
     let indexCount = 0;
-    const modelled: Table[] = Object.values(dbSchema).filter((exported) => is(exported, Table));
+    const { name, tables: modelled } = await modelOfDatabase(sql);
+    const leavingHere = name === 'product' ? LEAVING_COLUMNS : new Set<string>();
     for (const exported of modelled) {
       const table = getTableName(exported);
       const liveCols = liveByTable.get(table);
@@ -233,7 +237,7 @@ export async function runSchemaParity(adminUrl: string) {
         problems.push(`table "${table}" is in the Drizzle model but not in the database`);
         continue;
       }
-      compareTableColumns(table, exported, liveCols, problems);
+      compareTableColumns(table, exported, liveCols, leavingHere, problems);
       const model = modelIndexes(table, exported);
       indexCount += model.size;
       compareTableIndexes(table, model, liveIndexesByTable.get(table) ?? new Map(), problems);
@@ -266,7 +270,7 @@ export async function runSchemaParity(adminUrl: string) {
       return;
     }
     console.log(
-      `schema parity OK — ${modelled.length} Drizzle tables and ${indexCount} indexes match the migrated ` +
+      `schema parity OK (${name}) — ${modelled.length} Drizzle tables and ${indexCount} indexes match the migrated ` +
         'database (tables and indexes both ways; column names + nullability; index method, key ' +
         'columns with direction and nulls order, uniqueness, predicate presence; types, operator ' +
         'classes and predicate text are out of scope)',

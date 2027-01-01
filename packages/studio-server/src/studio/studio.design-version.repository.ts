@@ -7,7 +7,7 @@ import {
   type SiteWeatherWire,
   studioDocumentSchema,
 } from '@raylinea/contracts';
-import { type DbTransaction, design, designDocument, designVersion } from '@raylinea/db';
+import { type DbTransaction, design, designDocument, designVersion } from '@raylinea/db/studio';
 import { canonicalJson, type RoofFacts, type SiteSeen, sameSiteSeen } from '@raylinea/domain';
 import { type DrawnDesign, designJobOf, drawnOf, drawnText } from '@raylinea/domain/server';
 import type { Act } from '@raylinea/server/auth/session-context';

@@ -41,7 +41,8 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
 
 /**
  * The global platform account, keyed by the verified phone: one account whatever
- * door it enters, never deleted. It carries no status — that is the membership's — and no
+ * door it enters, never deleted. In the studio's own database a person comes from another product and
+ * may have no login phone. It carries no status — that is the membership's — and no
  * `tenant_id`. ARMED: RLS with one SELECT policy, the row visible to a session whose tenant
  * holds a membership on it, so the roster and every picker read names under RLS; every write
  * runs on the admin path.
@@ -50,7 +51,10 @@ export const userAccount = pgTable('user_account', {
   id: uuid('id')
     .primaryKey()
     .$defaultFn(() => uuidv7()),
-  phoneE164: text('phone_e164').notNull().unique(),
+  /** The login. Every account that signs in by a code has one. */
+  phoneE164: text('phone_e164').unique(),
+  /** A phone that is only shown, where there is no login phone: two people may share it. */
+  contactPhoneE164: text('contact_phone_e164'),
   /** Null until the person types a name — at signup, or on the invited first run. */
   name: text('name'),
   interfaceLanguage: uiLanguage('interface_language').notNull(),

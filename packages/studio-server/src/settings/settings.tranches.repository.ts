@@ -5,7 +5,7 @@ import {
   type TenantScopedDb,
   trancheTemplate,
   trancheTemplateLine,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { TrancheTemplate, TrancheTemplateContent } from '@raylinea/domain';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

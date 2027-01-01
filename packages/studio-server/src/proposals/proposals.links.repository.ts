@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { DbTransaction } from '@raylinea/db';
+import type { DbTransaction } from '@raylinea/db/studio';
 import type { DealRef } from '../deal/deal.public';
 
 /** What sharing asks of the customer-link module: the customer's own link on a deal. */

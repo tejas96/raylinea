@@ -1,5 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
-import { assertRuntimeRoleIsNotPrivileged, type Db } from '@raylinea/db';
+import { assertRuntimeRoleIsNotPrivileged, type Db } from '@raylinea/db/studio';
 import { REFERENCE_DB } from './reference.token';
 
 /**

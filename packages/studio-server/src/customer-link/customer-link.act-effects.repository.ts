@@ -1,4 +1,4 @@
-import { customerLink, type DbTransaction } from '@raylinea/db';
+import { customerLink, type DbTransaction } from '@raylinea/db/studio';
 import { LINK_CEILINGS, type ProposalActRefusal } from '@raylinea/domain';
 import { recordAuditEntry } from '@raylinea/server/audit';
 import { and, eq } from 'drizzle-orm';

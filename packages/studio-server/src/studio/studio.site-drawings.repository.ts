@@ -1,5 +1,5 @@
 import { studioDocumentSchema } from '@raylinea/contracts';
-import { type DbTransaction, design, designDocument } from '@raylinea/db';
+import { type DbTransaction, design, designDocument } from '@raylinea/db/studio';
 import { type Coordinate, drawingsAfterPinMove } from '@raylinea/domain';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { sitePinOf } from '@raylinea/server/wire-parts';

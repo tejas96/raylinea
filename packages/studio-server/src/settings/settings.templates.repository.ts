@@ -6,7 +6,7 @@ import {
   type TenantScopedDb,
   timelineTemplate,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   CoverPicture,
   StoredProposalTemplate,

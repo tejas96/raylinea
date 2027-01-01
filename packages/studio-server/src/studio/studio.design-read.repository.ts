@@ -1,4 +1,4 @@
-import { type DbTransaction, design, designSignAsk } from '@raylinea/db';
+import { type DbTransaction, design, designSignAsk } from '@raylinea/db/studio';
 import { type Capability, mayFully } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { and, eq, or, type SQL, sql } from 'drizzle-orm';

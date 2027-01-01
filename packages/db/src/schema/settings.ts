@@ -64,6 +64,10 @@ export const businessProfile = pgTable(
     postalCode: text('postal_code'),
     /** The stored file that is the logo; the api takes only the company's own confirmed image. */
     logoFileId: uuid('logo_file_id').references(() => file.id),
+    /** How a customer reaches the company itself; empty leaves the line out of a paper. */
+    phoneE164: text('phone_e164'),
+    email: text('email'),
+    website: text('website'),
     /** The four bank facts under market-neutral names; financial (sensitive-data register). */
     bankDetails: jsonb('bank_details').$type<BankDetails>(),
     /** One to three bank facts typed and not yet bank details; financial (sensitive-data register). */

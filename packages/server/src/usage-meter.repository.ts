@@ -1,5 +1,5 @@
 import { usageRecordWorkflow } from '@raylinea/contracts/workflows';
-import type { TenantScopedDb } from '@raylinea/db';
+import type { TenantScopedDb } from '@raylinea/db/studio';
 import { uuidv7 } from '@raylinea/db/uuid';
 import type { BilledLedgerMeter, CostLine, SubjectKind } from '@raylinea/domain';
 import { recordOutboxEvent } from './temporal/outbox.repository';

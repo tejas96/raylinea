@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import postgres from 'postgres';
 
 /**
- * Append-only migration runner. Applies packages/db/migrations/*.sql in filename order,
+ * Append-only migration runner. Applies one folder's *.sql in filename order — `migrations/` for the
+ * product's database, `studio-migrations/` for the studio's —
  * records filename + sha256 in schema_migrations, and REFUSES to run if an applied
  * file's hash changed — never edit an applied migration; add a new one (packages/db/CLAUDE.md).
  *
@@ -53,8 +54,14 @@ function statementsOf(body: string): string[] {
   return body.split(STATEMENT_BREAKPOINT).filter((statement) => statement.trim() !== '');
 }
 
+/** The two histories. A folder run on the other's database stops at its first CREATE, with nothing applied. */
+const FOLDERS = ['migrations', 'studio-migrations'] as const;
+type Folder = (typeof FOLDERS)[number];
+const isFolder = (given: string | undefined): given is Folder =>
+  FOLDERS.some((folder) => folder === given);
+
 /**
- * Apply every pending migration against `url`.
+ * Apply every pending migration of `folder` against `url`.
  *
  * The URL is a PARAMETER, not an environment read. packages/db is a library: a library that
  * reads the environment cannot be pointed at a second database, cannot be exercised, and drags
@@ -62,8 +69,8 @@ function statementsOf(body: string): string[] {
  * touched, and it reads argv — so this package needs no env access at all and is off the Biome
  * noProcessEnv allowlist.
  */
-export async function runMigrations(url: string) {
-  const migrationsDir = join(__dirname, '..', 'migrations');
+export async function runMigrations(folder: Folder, url: string) {
+  const migrationsDir = join(__dirname, '..', folder);
   const files = readdirSync(migrationsDir)
     .filter((f) => f.endsWith('.sql'))
     .sort();
@@ -158,11 +165,11 @@ export async function runMigrations(url: string) {
 // env→argv translation in one visible place instead of inside the library. The script already
 // passes that URL, so a second argument is refused: a URL typed after the command would be
 // ignored and the shell's database migrated in its place.
-const [cliUrl, ...extraArguments] = process.argv.slice(2);
-if (!cliUrl || extraArguments.length > 0) {
+const [cliFolder, cliUrl, ...extraArguments] = process.argv.slice(2);
+if (!isFolder(cliFolder) || !cliUrl || extraArguments.length > 0) {
   console.error(
-    'usage: migrate <postgres-url>\n' +
-      'Run it via `pnpm db:migrate`, which passes DATABASE_ADMIN_URL (falling back to ' +
+    `usage: migrate <${FOLDERS.join('|')}> <postgres-url>\n` +
+      'Run it via `pnpm db:migrate`, or `pnpm --filter @raylinea/db migrate:studio`, which pass DATABASE_ADMIN_URL (falling back to ' +
       'DATABASE_URL) from the shell. A URL typed after the command is never used, so it is refused.',
   );
   process.exit(1);
@@ -173,8 +180,8 @@ if (!URL.canParse(cliUrl)) {
   process.exit(1);
 }
 const target = new URL(cliUrl);
-console.log(`migrate → database ${target.pathname.slice(1)} on ${target.host}`);
-runMigrations(cliUrl).catch((err) => {
+console.log(`${cliFolder} → database ${target.pathname.slice(1)} on ${target.host}`);
+runMigrations(cliFolder, cliUrl).catch((err) => {
   console.error(err);
   process.exit(1);
 });

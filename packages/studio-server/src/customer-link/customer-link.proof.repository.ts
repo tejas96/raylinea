@@ -1,4 +1,4 @@
-import { acceptanceRecord, customerLink, type DbTransaction } from '@raylinea/db';
+import { acceptanceRecord, customerLink, type DbTransaction } from '@raylinea/db/studio';
 import { and, eq } from 'drizzle-orm';
 import { dealContact, dealContactRows } from '../deal/deal.public';
 

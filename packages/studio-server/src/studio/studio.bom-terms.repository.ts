@@ -1,4 +1,10 @@
-import { bomRate, design, designBomRate, type TenantScopedDb, userAccount } from '@raylinea/db';
+import {
+  bomRate,
+  design,
+  designBomRate,
+  type TenantScopedDb,
+  userAccount,
+} from '@raylinea/db/studio';
 import {
   type BoughtThing,
   boughtKeyOf,

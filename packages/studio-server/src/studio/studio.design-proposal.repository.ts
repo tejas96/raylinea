@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { DbTransaction, TenantPool } from '@raylinea/db';
+import type { DbTransaction, TenantPool } from '@raylinea/db/studio';
 import type { RoofFacts } from '@raylinea/domain';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import type { DesignCompared } from '../proposals/proposals.public';

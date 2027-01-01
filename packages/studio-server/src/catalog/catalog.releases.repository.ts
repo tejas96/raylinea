@@ -6,7 +6,7 @@ import {
   type TenantScopedDb,
   tenantCatalogItem,
   tenantCatalogOverride,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { type CatalogReleaseSnapshot, changeKindOf, minorUnitsOfDecimal } from '@raylinea/domain';
 import { readReleaseSnapshot } from '@raylinea/domain/server';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';

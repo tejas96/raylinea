@@ -6,7 +6,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   tenantCatalogItem,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   CatalogReleaseSnapshot,
   ComponentKind,

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import type { TenantPool } from '@raylinea/db';
+import type { TenantPool } from '@raylinea/db/studio';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { meterUsage } from '@raylinea/server/usage-meter.repository';
 

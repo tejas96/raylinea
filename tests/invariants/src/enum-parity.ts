@@ -44,12 +44,14 @@ import {
 import { usageRecordWorkflow } from '@raylinea/contracts/workflows';
 import { RETIRED_LEDGER_METERS, SCHEDULED_PLAN_CHANGES } from '@raylinea/domain';
 import postgres from 'postgres';
+import { assert, checkedValues, checkMappedPair } from './enum-pair';
 import { CRM_ENUMS } from './enum-parity-crm';
 import { PAYMENT_ENUMS } from './enum-parity-payments';
 import { PROJECT_ENUMS } from './enum-parity-projects';
 import { PROPOSAL_ENUMS } from './enum-parity-proposals';
 import { STUDIO_ENUMS } from './enum-parity-studio';
 import { NO_CONTRACT_YET } from './enum-parity-unmapped';
+import { expectedIn, modelOfDatabase } from './which-database';
 
 /**
  * Enum parity invariant — closes the highest-risk drift in the repo.
@@ -203,53 +205,6 @@ const CHECKED: Record<string, { options: readonly string[]; contract: string }> 
   },
 };
 
-/** The quoted literals of a CHECK as Postgres prints it back (`'text/csv'::text`). */
-function checkedValues(definition: string): string[] {
-  return [...definition.matchAll(/'((?:[^']|'')*)'/g)].map(([, value = '']) =>
-    value.replace(/''/g, "'"),
-  );
-}
-
-/**
- * Deliberately one-directional. A contract enum with no pg counterpart is NOT a failure:
- * under Law 9 its table lands with its owning module (provenanceTier and workflowStatus are
- * wire-only today). The migration that stores a new enum pairs it with its contract.
- */
-
-function assert(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new Error(`enum-parity: ${msg}`);
-}
-
-/**
- * One mapped pair's value-for-value comparison, split out so the caller stays a flat loop.
- * Order-insensitive: pgEnum sort order and z.enum declaration order are both arbitrary, so
- * only the SET matters.
- */
-function checkMappedPair(
-  typname: string,
-  options: readonly string[],
-  contract: string,
-  dbEnums: Map<string, string[]>,
-  problems: string[],
-): void {
-  const dbValues = dbEnums.get(typname);
-  if (!dbValues) {
-    problems.push(`"${typname}" is missing from the database, but ${contract} expects it`);
-    return;
-  }
-  const inDb = [...dbValues].sort();
-  const inContract = [...options].sort();
-  const onlyDb = inDb.filter((v) => !inContract.includes(v));
-  const onlyContract = inContract.filter((v) => !inDb.includes(v));
-  if (onlyDb.length || onlyContract.length) {
-    problems.push(
-      `${typname} ↔ ${contract} DRIFT` +
-        (onlyDb.length ? `\n      only in database: ${onlyDb.join(', ')}` : '') +
-        (onlyContract.length ? `\n      only in contract: ${onlyContract.join(', ')}` : ''),
-    );
-  }
-}
-
 export async function runEnumParity(adminUrl: string) {
   const sql = postgres(adminUrl, { max: 1, onnotice: () => {} });
   try {
@@ -290,9 +245,13 @@ export async function runEnumParity(adminUrl: string) {
     }
 
     const problems: string[] = [];
+    // The studio's database holds the studio's vocabularies alone; the product's holds them all.
+    const model = await modelOfDatabase(sql);
+    const mapped = expectedIn(model, model.enums, MAPPED);
+    const checked = expectedIn(model, model.checks, CHECKED);
 
     // Every mapped pair must match value-for-value.
-    for (const [typname, { options, contract }] of Object.entries(MAPPED)) {
+    for (const [typname, { options, contract }] of mapped) {
       checkMappedPair(typname, options, contract, dbEnums, problems);
     }
 
@@ -302,7 +261,7 @@ export async function runEnumParity(adminUrl: string) {
       from pg_constraint
       where contype = 'c' and conname in ${sql(Object.keys(CHECKED))}`;
     const dbChecks = new Map(checks.map((c) => [c.conname, checkedValues(c.definition)]));
-    for (const [conname, { options, contract }] of Object.entries(CHECKED)) {
+    for (const [conname, { options, contract }] of checked) {
       checkMappedPair(conname, options, contract, dbChecks, problems);
     }
 
@@ -326,8 +285,8 @@ export async function runEnumParity(adminUrl: string) {
 
     const excused = Object.keys(NO_CONTRACT_YET).filter((t) => dbEnums.has(t)).length;
     console.log(
-      `enum parity OK — ${Object.keys(MAPPED).length} contract-backed enums and ` +
-        `${Object.keys(CHECKED).length} CHECK-held vocabularies match, ` +
+      `enum parity OK — ${mapped.length} contract-backed enums and ` +
+        `${checked.length} CHECK-held vocabularies match, ` +
         `${excused} intentionally contract-free`,
     );
   } finally {

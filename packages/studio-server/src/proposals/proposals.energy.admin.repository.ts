@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, energyEstimate } from '@raylinea/db';
+import { type Db, energyEstimate } from '@raylinea/db/studio';
 import type { Coordinate, EnergyDatabase, MonthlyFigures } from '@raylinea/domain';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { TenantPool } from '@raylinea/db';
+import type { TenantPool } from '@raylinea/db/studio';
 import { COMPONENT_KINDS, type ReleaseChangeKind } from '@raylinea/domain';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { type NamedItem, namedItems, type ReleaseLine } from './catalog.release-reads.repository';

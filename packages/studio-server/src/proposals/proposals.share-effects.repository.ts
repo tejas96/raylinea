@@ -1,4 +1,4 @@
-import { type DbTransaction, proposal } from '@raylinea/db';
+import { type DbTransaction, proposal } from '@raylinea/db/studio';
 import { PROPOSAL_STATUSES_ON_A_LINK, type ProposalStatusFacts } from '@raylinea/domain';
 import { proposalNumberOf } from '@raylinea/domain/server';
 import type { Act } from '@raylinea/server/auth/session-context';

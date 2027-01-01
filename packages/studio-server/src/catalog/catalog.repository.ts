@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { OwnCatalogItemWrite } from '@raylinea/contracts';
-import { type TenantPool, type TenantScopedDb, tenantCatalogItem } from '@raylinea/db';
+import { type TenantPool, type TenantScopedDb, tenantCatalogItem } from '@raylinea/db/studio';
 import { specKeeping } from '@raylinea/domain';
 import { recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

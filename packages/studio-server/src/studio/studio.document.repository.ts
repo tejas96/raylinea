@@ -6,7 +6,7 @@ import {
   designDocument,
   type TenantPool,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   type DesignActRefusal,
   EMPTY_STUDIO_DOCUMENT,

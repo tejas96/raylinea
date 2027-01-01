@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { acceptanceRecord, type DbTransaction, linkEvent, type TenantPool } from '@raylinea/db';
+import {
+  acceptanceRecord,
+  type DbTransaction,
+  linkEvent,
+  type TenantPool,
+} from '@raylinea/db/studio';
 import {
   type DeviceClass,
   type LinkEventType,

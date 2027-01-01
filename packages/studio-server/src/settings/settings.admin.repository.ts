@@ -7,7 +7,7 @@ import {
   tenant,
   trancheTemplate,
   trancheTemplateLine,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   type BankDetails,
   type BankDetailsTyped,

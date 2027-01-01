@@ -1,5 +1,5 @@
 import { type CompliantShades, compliantShades } from '../branding/compliant-shades';
-import { type CalendarDate, holidaysInForce } from '../format/holidays';
+import type { CalendarDate } from '../format/holidays';
 import { UI_SOURCE_LOCALE, type UiLanguage } from '../format/languages';
 import type { FormatPack } from '../format/pack';
 import type { BasisPoints } from '../money/basis-points';
@@ -130,7 +130,6 @@ export interface TenantSettings {
   readonly proposalTemplate: StoredProposalTemplate | null;
   readonly timelineTemplate: StoredTimelineTemplate | null;
   readonly trancheTemplates: readonly TrancheTemplate[];
-  readonly holidays: readonly TenantHoliday[];
 }
 
 /** The facts on `tenant` itself: the signup facts, the two declarations, the locale pair. */
@@ -172,7 +171,7 @@ export interface EffectiveSettings {
   readonly proposalTemplate: Resolved<ProposalTemplateSettings>;
   readonly timelineTemplate: Resolved<TimelineTemplateSettings>;
   readonly defaultTrancheTemplate: Resolved<TrancheTemplateInForce>;
-  /** The days in force: the pack's floor plus the tenant's additions, sorted. */
+  /** The market's own days. No document reads a holiday; installed apps refuse an answer without them. */
   readonly holidays: Resolved<readonly CalendarDate[]>;
   readonly locale: Resolved<LocaleInForce>;
 }
@@ -260,19 +259,6 @@ function trancheTemplateInForce(
   };
 }
 
-function holidaysResolved(
-  formats: FormatPack,
-  holidays: readonly TenantHoliday[],
-): Resolved<readonly CalendarDate[]> {
-  return {
-    source: holidays.length === 0 ? 'platform' : 'tenant',
-    value: holidaysInForce(
-      formats.holidayCalendar,
-      holidays.map((holiday) => holiday.date),
-    ),
-  };
-}
-
 function localeInForce(formats: FormatPack, tenant: TenantFacts): Resolved<LocaleInForce> {
   const platform =
     tenant.defaultLanguage === UI_SOURCE_LOCALE && tenant.timezone === formats.timeZone;
@@ -308,7 +294,7 @@ export function resolveEffectiveSettings(input: EffectiveSettingsInput): Effecti
       { phases: defaults.phases },
     ),
     defaultTrancheTemplate: trancheTemplateInForce(settings.trancheTemplates, defaults),
-    holidays: holidaysResolved(formats, settings.holidays),
+    holidays: { source: 'platform', value: formats.holidayCalendar },
     locale: localeInForce(formats, tenant),
   };
 }

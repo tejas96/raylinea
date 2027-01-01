@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { SteelFrameSigned } from '@raylinea/contracts';
-import { type DbTransaction, steelFrame, type TenantPool } from '@raylinea/db';
+import { type DbTransaction, steelFrame, type TenantPool } from '@raylinea/db/studio';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';

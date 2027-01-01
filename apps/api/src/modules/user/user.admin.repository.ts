@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { type Db, userAccount } from '@raylinea/db';
 import type { MeasurementSystem, NumberEntry, StudioHelper, UiLanguage } from '@raylinea/domain';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
+import { loginPhoneOf } from '@raylinea/server/db/members.repository';
 import { eq } from 'drizzle-orm';
 
 export interface ProfileRow {
@@ -55,7 +56,7 @@ export class UserAdminRepository {
 function profileColumns() {
   return {
     id: userAccount.id,
-    phoneE164: userAccount.phoneE164,
+    phoneE164: loginPhoneOf(userAccount),
     name: userAccount.name,
     interfaceLanguage: userAccount.interfaceLanguage,
     unitPreference: userAccount.unitPreference,

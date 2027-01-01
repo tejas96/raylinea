@@ -21,6 +21,7 @@ import { type Reader } from '@raylinea/server/auth/reader';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
 import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { loginPhoneOf } from '@raylinea/server/db/members.repository';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, isNull } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
@@ -132,7 +133,7 @@ async function factsOf(
       defaultLanguage: tenant.defaultLanguage,
       timeZone: tenant.timezone,
       senderName: sender.name,
-      senderPhone: sender.phoneE164,
+      senderPhone: loginPhoneOf(sender),
     })
     .from(lead)
     .innerJoin(customer, leadCustomerJoin)
@@ -177,7 +178,7 @@ async function visitOf(
       scheduledAt: leadVisitBooking.scheduledAt,
       address: leadVisitBooking.address,
       surveyorName: surveyor.name,
-      surveyorPhone: surveyor.phoneE164,
+      surveyorPhone: loginPhoneOf(surveyor),
     })
     .from(leadVisitBooking)
     .innerJoin(surveyor, eq(surveyor.id, leadVisitBooking.surveyorUserId))

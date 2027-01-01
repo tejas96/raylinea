@@ -4,7 +4,7 @@ import {
   type TenantScopedDb,
   tenantCatalogItem,
   tenantCatalogOverride,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { AuditEventType, ComponentKind } from '@raylinea/domain';
 import { type AuditEntryToWrite, memberAct } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

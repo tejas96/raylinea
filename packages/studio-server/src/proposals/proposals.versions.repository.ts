@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { proposal, proposalVersion, type TenantPool } from '@raylinea/db';
+import { proposal, proposalVersion, type TenantPool } from '@raylinea/db/studio';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
 import { deal, dealHost, dealRows, itsDeal, type ReadyNotice } from '../deal/deal.public';

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { CustomerLink, CustomerLinks, MintLink } from '@raylinea/contracts';
-import { customerLink, type DbTransaction, linkToken, type TenantPool } from '@raylinea/db';
+import { customerLink, type DbTransaction, linkToken, type TenantPool } from '@raylinea/db/studio';
 import { may } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import type { Act } from '@raylinea/server/auth/session-context';

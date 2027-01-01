@@ -52,11 +52,12 @@ pnpm infra:down    # stop, keep the data
 pnpm infra:reset   # down -v — destroys the volume
 ```
 
-**One Postgres container, four databases** (owner ruling 2026-08-27; the fourth 2026-10-05).
+**One Postgres container, five databases** (owner ruling 2026-08-27; the fourth 2026-10-05).
 `raylinea-pg-local` on port `5544` holds `raylinea_dev` (the owner's development data) and
 `raylinea_test` (live QA with its seeded QA companies, the local api tests
 and the invariants — disposable, but reseed the QA companies after a reset), both on the
-Drizzle migrations, plus `temporal` and `temporal_visibility` (owned by `temporal-sql-tool`). Two
+Drizzle migrations, `raylinea_test_studio` (the studio's own tables, from
+`packages/db/studio-migrations`; disposable), plus `temporal` and `temporal_visibility` (owned by `temporal-sql-tool`). Two
 migration tools, separate databases, so neither can reach the other's tables — and the tenancy
 invariant scans the one database its URL names, because `pg_class` is per-database.
 
@@ -67,6 +68,15 @@ with the test-database prefix (`CLAUDE.md` §5):
 ```bash
 docker exec raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS raylinea_test WITH (FORCE)' && docker exec -i raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -f - < infra/postgres/init/03-test-database.sql
 ```
+
+`raylinea_test_studio` is rebuilt the same way, with its own name and `04-studio-test-database.sql`. Its
+URLs are the test ones with `_studio` behind them, so after the test-database prefix:
+
+```bash
+DATABASE_URL="${DATABASE_URL}_studio" DATABASE_ADMIN_URL="${DATABASE_ADMIN_URL}_studio" pnpm --filter @raylinea/db migrate:studio
+```
+
+The invariants run on it with the same two values in front.
 
 Roles and databases are provisioned by `infra/postgres/init/*.sql`, which Postgres runs once on
 an empty volume. Nothing is created by hand any more. Put these in `.env.local`:
@@ -83,10 +93,11 @@ database holds no market pack, so before the first sign-in there run
 `pnpm --filter @raylinea/api pack:publish` (it reads `.env.local` itself). `vitest.config.mts`
 collects `apps/api/tests` only while both lines name `raylinea_test`, and skips them with a
 warning otherwise. A volume created before
-`03-test-database.sql` existed receives the database once:
+`03-test-database.sql` or `04-studio-test-database.sql` existed receives each database once:
 
 ```
 docker exec -i raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -f - < infra/postgres/init/03-test-database.sql
+docker exec -i raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -f - < infra/postgres/init/04-studio-test-database.sql
 ```
 
 The four `TEMPORAL_TLS_*`/`TEMPORAL_AUTH_TOKEN_FILE` values ship as `/ABSOLUTE/PATH/TO/…`

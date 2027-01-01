@@ -1,5 +1,5 @@
 import type { StartProposal } from '@raylinea/contracts';
-import { type DbTransaction, proposal, userAccount } from '@raylinea/db';
+import { type DbTransaction, proposal, userAccount } from '@raylinea/db/studio';
 import type {
   DealSegment,
   MinorUnits,

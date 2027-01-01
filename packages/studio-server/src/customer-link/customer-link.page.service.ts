@@ -140,7 +140,8 @@ export class CustomerLinkPageService {
         shades: branding.shades,
       },
       person:
-        visit.person === null
+        // The page names a person to call: one with no number is not named.
+        visit.person === null || visit.person.phoneE164 === null
           ? null
           : { name: visit.person.name, phoneE164: visit.person.phoneE164 },
     };
