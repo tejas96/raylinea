@@ -8,7 +8,7 @@ import { ApiError } from '../errors/errors';
 import { useAction } from './action';
 import { useRepositories } from './context';
 import { recordReadOf } from './read';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { useTenantId } from './use-tenant-id';
 
 /** The UPI ID and shown name as the owner is typing them. */
@@ -43,8 +43,8 @@ export function useCollectionsSettings(): CollectionsSettingsScreen {
   const repositories = useRepositories();
   const queryClient = useQueryClient();
   const tenantId = useTenantId();
-  const { user } = useSession();
-  const allowed = opensSettingsRow(user?.tenant?.roles ?? [], 'collections');
+  const rights = useRights();
+  const allowed = opensSettingsRow(rights, 'collections');
   const [typed, setTyped] = useState<CollectionsDraft | null>(null);
   const key = queryKeys.settings.collections(tenantId);
   const settings = useQuery({

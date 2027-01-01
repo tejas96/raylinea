@@ -1,9 +1,9 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { searchContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { readerOf } from '@raylinea/server/auth/reader';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { readerOf } from '../crm/crm.public';
 import { SearchService } from './search.service';
 
 /**

@@ -2,9 +2,11 @@ import type { SearchResults } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, proposal } from '@raylinea/db';
 import { type SearchQuery as AskedQuery, proposalStandingOf } from '@raylinea/domain';
 import { proposalNumberOf } from '@raylinea/domain/server';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { dealRows, itsDeal } from '@raylinea/studio-server/deal';
+import { dealWon } from '@raylinea/studio-server/proposals';
 import { and, count, desc, eq, inArray, or, type SQL, sql } from 'drizzle-orm';
-import { type LeadReader, leadCustomerJoin, leadScopeWhere } from '../crm/crm.public';
-import { dealWon } from '../proposals/proposals.public';
+import { leadCustomerJoin, leadScopeWhere } from '../crm/crm.public';
 
 type ProposalHits = NonNullable<SearchResults['proposals']>;
 
@@ -28,7 +30,7 @@ function numbersAsked(asked: AskedQuery): readonly number[] {
  */
 export async function proposalsFound(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   asked: AskedQuery,
   customers: { readonly where: SQL; readonly rank: SQL } | null,
   limit: number,
@@ -44,7 +46,6 @@ export async function proposalsFound(
     leadScopeWhere(reader.scope, reader.actorId),
     found,
   );
-  const won = dealWon(tx);
   const rows = await tx
     .select({
       id: proposal.id,
@@ -55,11 +56,12 @@ export async function proposalsFound(
       latestVersion: proposal.latestVersion,
       openedAt: proposal.openedAt,
       answer: proposal.answer,
-      won: sql<boolean>`${won}`,
+      won: sql<boolean>`${dealWon}`,
     })
     .from(proposal)
-    .innerJoin(lead, and(eq(lead.id, proposal.leadId), eq(lead.tenantId, proposal.tenantId)))
+    .innerJoin(lead, and(eq(lead.id, proposal.dealId), eq(lead.tenantId, proposal.tenantId)))
     .innerJoin(customer, leadCustomerJoin)
+    .innerJoin(dealRows(), itsDeal(proposal))
     .where(where)
     .orderBy(
       // Its own number named is the surest match; then the customer's rank; then the newest.
@@ -72,7 +74,7 @@ export async function proposalsFound(
   const [total] = await tx
     .select({ n: count() })
     .from(proposal)
-    .innerJoin(lead, and(eq(lead.id, proposal.leadId), eq(lead.tenantId, proposal.tenantId)))
+    .innerJoin(lead, and(eq(lead.id, proposal.dealId), eq(lead.tenantId, proposal.tenantId)))
     .innerJoin(customer, leadCustomerJoin)
     .where(where);
   return {

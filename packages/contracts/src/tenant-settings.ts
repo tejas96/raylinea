@@ -117,7 +117,10 @@ export const effectiveSettingsSchema = z.object({
   /** The days in force: the pack's floor plus the tenant's additions, sorted. */
   holidays: resolved(z.array(calendarDateSchema)),
   locale: resolved(localeSchema),
-  /** The skipped facts still owed their one prompt-point. */
+  /**
+   * Always empty: `onboardingContract` answers them. No app reads it here, but an app already
+   * installed refuses an answer without the field.
+   */
   pendingPromptPoints: z.array(promptPointFactSchema),
 });
 export type EffectiveSettings = z.infer<typeof effectiveSettingsSchema>;
@@ -138,7 +141,8 @@ export type TenantSettingsErrorCode = z.infer<typeof tenantSettingsErrorCodeSche
 
 const guarded = { 401: unauthenticatedEnvelope } as const;
 
-export const tenantSettingsContract = c.router({
+/** What the company's documents read: the studio serves these. */
+export const documentSettingsContract = c.router({
   effective: {
     method: 'GET',
     path: '/settings/effective',
@@ -182,19 +186,6 @@ export const tenantSettingsContract = c.router({
         ]),
       ),
     },
-  },
-  quietHours: {
-    method: 'GET',
-    path: '/settings/quiet-hours',
-    summary: "The hours staff are not pushed — this company's, or the market's default",
-    responses: { 200: resolved(quietHoursSchema), ...guarded },
-  },
-  saveQuietHours: {
-    method: 'PUT',
-    path: '/settings/quiet-hours',
-    body: quietHoursSchema.strict(),
-    summary: 'Set this company’s own quiet window — the record always lands either way',
-    responses: { 200: resolved(quietHoursSchema), ...guarded },
   },
   branding: {
     method: 'GET',
@@ -243,7 +234,6 @@ export const tenantSettingsContract = c.router({
     responses: { 200: timelineTemplateReadSchema, ...guarded },
   },
   ...trancheTemplateRoutes,
-  ...collectionsSettingsRoutes,
   holidays: {
     method: 'GET',
     path: '/settings/holidays',
@@ -257,4 +247,28 @@ export const tenantSettingsContract = c.router({
     summary: 'Replace the tenant’s additions; the pack’s days stay in force whatever is sent',
     responses: { 200: holidaysSchema, ...guarded },
   },
+});
+
+/** The company's settings that no document reads: the product around the studio serves these. */
+export const companySettingsContract = c.router({
+  quietHours: {
+    method: 'GET',
+    path: '/settings/quiet-hours',
+    summary: "The hours staff are not pushed — this company's, or the market's default",
+    responses: { 200: resolved(quietHoursSchema), ...guarded },
+  },
+  saveQuietHours: {
+    method: 'PUT',
+    path: '/settings/quiet-hours',
+    body: quietHoursSchema.strict(),
+    summary: 'Set this company’s own quiet window — the record always lands either way',
+    responses: { 200: resolved(quietHoursSchema), ...guarded },
+  },
+  ...collectionsSettingsRoutes,
+});
+
+/** Every settings route, as a client calls them. */
+export const tenantSettingsContract = c.router({
+  ...documentSettingsContract,
+  ...companySettingsContract,
 });

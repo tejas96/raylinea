@@ -6,9 +6,7 @@ import {
   type SessionResolver,
 } from '@raylinea/contracts';
 import { UI_SOURCE_LOCALE, type UiLanguage, uiLanguageOfTag } from '@raylinea/domain';
-import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
-import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
 import {
   carriesCredential,
   clearAuthCookies,
@@ -17,10 +15,12 @@ import {
   SESSION_COOKIE,
   setSessionCookie,
   setTokenCookie,
-} from '../../common/auth/cookies';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { sessionIdOf, sessionOf } from '../../common/auth/session-context';
-import { ContractException } from '../../common/errors/contract-exception';
+} from '@raylinea/server/auth/cookies';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { sessionIdOf, sessionOf } from '@raylinea/server/auth/session-context';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
+import type { Request } from 'express';
 import { AuthService } from './auth.service';
 import { OtpService } from './internal/otp.service';
 

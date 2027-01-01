@@ -2,12 +2,12 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { DedupeMatchWire, LeadImportResult, LeadImportVerdict } from '@raylinea/contracts';
 import { activity, leadImport, leadImportRow, type TenantPool } from '@raylinea/db';
 import type { CatalogImportState, LeadImportCells, LeadImportProblem } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { inBatches } from '@raylinea/server/db/in-batches';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, type SQL, sql } from 'drizzle-orm';
-import { inBatches } from '../../common/db/in-batches';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { lockedLeadImport } from './crm.lead-import.repository';
 import { currentHoldersOf, sheetFactsOfCustomers } from './crm.sheet-facts.repository';
-import type { LeadReader } from './internal/reader';
 
 /** One row as the preview pass judged it, its number matched against the company, ready to store. */
 export interface StagedLeadImportRow {
@@ -171,7 +171,7 @@ export class CrmLeadImportRowsRepository {
    * once for the page, never per row.
    */
   async page(
-    reader: LeadReader,
+    reader: Reader,
     jobId: string,
     page: {
       readonly verdict: LeadImportVerdict | undefined;

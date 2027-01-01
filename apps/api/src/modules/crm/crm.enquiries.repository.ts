@@ -7,25 +7,25 @@ import type {
   OwnerRequestSent,
 } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, type TenantPool } from '@raylinea/db';
-import type { UiLanguage } from '@raylinea/domain';
+import type { TenantQuietHours, UiLanguage } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { phoneMatchOf } from './crm.customers.repository';
-import { leadCustomerJoin, leadOwner, memberNameOf } from './crm.lead-columns.repository';
+import { leadCustomerJoin, leadOwner } from './crm.lead-columns.repository';
 import { findLeadInScope, loadLeadDetail } from './crm.lead-detail.repository';
 import { leadReadableBy } from './crm.scope.repository';
 import { activityMadeWith, recordActivity } from './crm.timeline.repository';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** What the capture typed, logged on the existing lead. */
 export interface EnquiryInput {
@@ -88,11 +88,11 @@ export class CrmEnquiriesRepository {
    * and nothing the sheet did not already show.
    */
   async logEnquiry(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     input: EnquiryInput,
     notice: EnquiryNotice,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
   ): Promise<Noticed<EnquiryOutcome>> {
@@ -128,7 +128,7 @@ export class CrmEnquiriesRepository {
    * facts — and when the request was made.
    */
   async askOwner(
-    reader: LeadReader,
+    reader: Reader,
     asker: MemberRef,
     leadId: string,
     input: EnquiryInput,
@@ -170,7 +170,7 @@ export class CrmEnquiriesRepository {
  */
 async function leadTheSheetShowed(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
   phoneE164: string,
 ) {

@@ -13,9 +13,9 @@ import {
   type SubscriptionClock,
   trialEndsAtFor,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gte, isNull, lte, type SQL, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
-import { ADMIN_DB } from '../../common/db/admin.token';
 import { recomputeEntitlements } from './entitlement.admin.repository';
 
 /** One subscription as the timers read it: who owns it, and what the clock needs. */

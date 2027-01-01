@@ -16,10 +16,10 @@ import {
   sessionExpiresAt,
   type UiLanguage,
 } from '@raylinea/domain';
-import { hashSecret, randomSecret } from '../../common/auth/secrets';
-import { ContractException } from '../../common/errors/contract-exception';
+import { hashSecret, randomSecret } from '@raylinea/server/auth/secrets';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { MarketPackService } from '@raylinea/server/market';
 import { OtpUsageService } from '../billing/billing.public';
-import { MarketPackService } from '../market/market.public';
 import type { AccountRow } from './internal/account.admin.repository';
 import { AuthAdminRepository } from './internal/auth.admin.repository';
 import {

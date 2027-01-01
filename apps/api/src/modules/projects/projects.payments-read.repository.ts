@@ -15,9 +15,9 @@ import {
   type ProjectStage,
   referenceKeyOf,
 } from '@raylinea/domain';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, isNull, ne, type SQL, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from '../crm/crm.public';
 import type { ProjectReader } from './internal/reader';
 import { type EarlierPlanFacts, earlierPlansOf } from './projects.earlier-plans.repository';
 import { type PartFacts, partFactsOf } from './projects.money.repository';

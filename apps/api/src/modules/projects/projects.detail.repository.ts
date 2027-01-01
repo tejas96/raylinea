@@ -12,9 +12,9 @@ import {
   seesOnlyTheJob,
 } from '@raylinea/domain';
 import { projectNumberOf, proposalNumberOf } from '@raylinea/domain/server';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { memberNameOf } from '../crm/crm.public';
 import { isMoneyDue, moneyFormatOf } from './internal/money';
 import type { ProjectReader } from './internal/reader';
 import { askFieldsOf, asksOf } from './internal/standing';

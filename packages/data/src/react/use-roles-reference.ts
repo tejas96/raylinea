@@ -9,7 +9,7 @@ import {
   type UiLanguage,
 } from '@raylinea/domain';
 import { useMemo } from 'react';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { useTeam } from './use-team';
 
 type Holdings = Readonly<Record<RolePreset, RoleHolding>>;
@@ -25,12 +25,12 @@ export interface RolesReference {
 }
 
 export function useRolesReference(language: UiLanguage): RolesReference {
-  const { user } = useSession();
+  const rights = useRights();
   const team = useTeam(language);
   const holders = useMemo(() => roleHolders(team.roster), [team.roster]);
   const read = mapRead(team.read, () => holders);
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'roles'),
+    allowed: opensSettingsRow(rights, 'roles'),
     read,
     holdings: read.kind === 'ready' ? read.value : null,
   };

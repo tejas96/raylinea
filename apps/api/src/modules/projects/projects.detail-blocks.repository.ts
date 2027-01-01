@@ -9,9 +9,10 @@ import {
   projectStageTransition,
   userAccount,
 } from '@raylinea/db';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { leadFilesOf, memberNameOf } from '../crm/crm.public';
+import { leadFilesOf } from '../crm/crm.public';
 
 const person = alias(userAccount, 'project_person');
 

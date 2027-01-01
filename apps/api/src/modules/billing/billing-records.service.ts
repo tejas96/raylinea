@@ -8,7 +8,7 @@ import type {
 } from '@raylinea/contracts';
 import { billingStandingOf, upcomingNotice } from '@raylinea/domain';
 import { invoiceTotals } from '@raylinea/domain/server';
-import { MarketPackService } from '../market/market.public';
+import { MarketPackService } from '@raylinea/server/market';
 import { BillingHomeRepository } from './billing-home.repository';
 import { BillingRecordsRepository, type PageWindow } from './billing-records.repository';
 import { decimalOf } from './internal/billing-sale';

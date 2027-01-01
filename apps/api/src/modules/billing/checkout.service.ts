@@ -14,9 +14,9 @@ import {
   reactivationPageExpiresAt,
   tierBand,
 } from '@raylinea/domain';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { ContractException } from '../../common/errors/contract-exception';
-import { MarketPackService } from '../market/market.public';
 import { ChargeService } from './charge.service';
 import {
   CheckoutAdminRepository,

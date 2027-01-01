@@ -16,15 +16,19 @@ import {
   monthOf,
 } from '@raylinea/domain';
 import { createTranslator, paymentRecordedNotice, paymentReversedNotice } from '@raylinea/i18n';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey } from '../../common/creation-key';
-import { ContractException, refusalWithFacts } from '../../common/errors/contract-exception';
-import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey } from '@raylinea/server/creation-key';
+import { ContractException, refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { OutboxDispatcher } from '@raylinea/server/temporal/outbox.dispatcher';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import {
+  CollectionsSettingsService,
+  QuietHoursService,
+} from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsCollectionsService, SettingsService } from '../settings/settings.public';
 import { moneyDueOf } from './internal/money-due';
 import { languageOfCustomer, paymentsViewOf } from './internal/payments-view';
 import type { ProjectReader } from './internal/reader';
@@ -47,7 +51,8 @@ export class ProjectsPaymentsService {
     @Inject(ProjectsPaymentsRepository) private readonly writes: ProjectsPaymentsRepository,
     @Inject(ProjectsPaymentWordsService) private readonly words: ProjectsPaymentWordsService,
     @Inject(SettingsService) private readonly settings: SettingsService,
-    @Inject(SettingsCollectionsService) private readonly collections: SettingsCollectionsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
+    @Inject(CollectionsSettingsService) private readonly collections: CollectionsSettingsService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(OutboxDispatcher) private readonly dispatcher: OutboxDispatcher,
   ) {}
@@ -84,7 +89,7 @@ export class ProjectsPaymentsService {
     now: number,
   ): Promise<MoneyDue> {
     const pack = await this.settings.packOf(reader.tenantId);
-    const { timezone } = await this.settings.quietHoursOf(reader.tenantId);
+    const { timezone } = await this.quiet.of(reader.tenantId);
     const today = localDate(now, timezone);
     const owing = await this.reads.owing(reader, monthOf(today));
     const canRemind = can(reader.roles, 'payments.send_request_message');

@@ -1,7 +1,7 @@
 import { Controller, Inject, NotFoundException } from '@nestjs/common';
 import { pricingContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
-import { RouteAccessMap } from '../../common/auth/access';
 import { PricingService } from './pricing.service';
 
 /**

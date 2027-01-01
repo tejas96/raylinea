@@ -22,21 +22,21 @@ import {
   PROPOSAL_TASK_PROVENANCES,
 } from '@raylinea/domain';
 import { projectNumberOf } from '@raylinea/domain/server';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey } from '@raylinea/server/creation-key';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { lockCounter, nextNumber } from '@raylinea/server/db/tenant-counter.repository';
+import type { AcceptedVersion } from '@raylinea/studio-server/proposals';
 import { and, count, eq, notInArray } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey } from '../../common/creation-key';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { lockCounter, nextNumber } from '../../common/db/tenant-counter.repository';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import {
   closeTasksRaisedBy,
-  type LeadReader,
   lockLeadInScope,
   personOf,
   recordActivity,
   recordLeadMoves,
 } from '../crm/crm.public';
-import type { AcceptedVersion } from '../proposals/proposals.public';
 import { noticePartsNowDue, type PaymentNoticeWords } from './projects.payment-notices.repository';
 import { allHold, customerNameOf } from './projects.people.repository';
 import { startSchedule, startScheduleFrom } from './projects.schedule.repository';
@@ -81,7 +81,7 @@ export class ProjectsWonRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   markWon(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: MarkWon,
     pack: MarketPack,

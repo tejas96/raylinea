@@ -3,9 +3,10 @@ import type { LeadImportRowsQuery, LeadImportRowWire, Paginated } from '@rayline
 import type { LeadImportStepInput, LeadImportStepResult } from '@raylinea/contracts/workflows';
 import { hasImportPreview, mappedRows } from '@raylinea/domain';
 import { judgeLeadImportRows } from '@raylinea/domain/server';
-import { stepCannotSucceed } from '../../common/temporal/temporal.activity-host';
-import { FileService, readSheetRows } from '../file/file.public';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { FileService, readSheetRows } from '@raylinea/server/file';
+import { stepCannotSucceed } from '@raylinea/server/temporal/temporal.activity-host';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmLeadImportRepository } from './crm.lead-import.repository';
 import { CrmLeadImportService, stepResult } from './crm.lead-import.service';
 import {
@@ -13,7 +14,6 @@ import {
   type StagedLeadImportRow,
 } from './crm.lead-import-rows.repository';
 import { LEAD_SPREADSHEET, leadImportRowWire } from './internal/lead-import-wire';
-import type { LeadReader } from './internal/reader';
 
 /**
  * The lead import's preview: the pass that turns the mapped sheet into judged
@@ -76,7 +76,7 @@ export class CrmLeadImportPreviewService {
 
   /** A page of the preview, or of the report once run, by sheet row. */
   async page(
-    reader: LeadReader,
+    reader: Reader,
     id: string,
     query: LeadImportRowsQuery,
   ): Promise<Paginated<LeadImportRowWire>> {

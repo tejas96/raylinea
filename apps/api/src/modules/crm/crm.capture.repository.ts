@@ -9,12 +9,14 @@ import {
   type TenantPool,
 } from '@raylinea/db';
 import type { MessagingWindow } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import { takeOnCapture } from './crm.capture-own.repository';
 import {
   currentLeadOf,
@@ -27,8 +29,6 @@ import { loadLeadDetail } from './crm.lead-detail.repository';
 import { type MadeLead, writeNewLead } from './crm.new-lead.repository';
 import { raiseFirstCallBack } from './crm.raised-tasks.repository';
 import { recordActivity } from './crm.timeline.repository';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** What a quick add typed, its number already pack-normalised. */
 export interface CaptureInput {
@@ -71,7 +71,7 @@ export class CrmCaptureRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /** The live check: what the number belongs to, as this reader's sheet shows it. */
-  async match(reader: LeadReader, phoneE164: string): Promise<DedupeMatchWire | null> {
+  async match(reader: Reader, phoneE164: string): Promise<DedupeMatchWire | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
       const match = await phoneMatchOf(tx, reader, phoneE164);
       return match?.facts ?? null;
@@ -85,9 +85,9 @@ export class CrmCaptureRepository {
    * calling window gets its first call-back, due at the window's next opening.
    */
   async create(
-    reader: LeadReader,
+    reader: Reader,
     input: CaptureInput,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
     callBackWindow: MessagingWindow,
@@ -130,7 +130,7 @@ async function leadMadeWith(tx: DbTransaction, tenantId: string, key: CreationKe
  */
 async function judgeCapture(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   input: CaptureInput,
 ): Promise<
   | { readonly outcome: 'save'; readonly keptBeside: KeptBeside | null }
@@ -157,9 +157,9 @@ async function judgeCapture(
 
 async function detailOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
-  money: LeadMoney,
+  money: TenantMoney,
 ): Promise<LeadDetail> {
   const detail = await loadLeadDetail(tx, reader, leadId, money);
   if (detail === null) throw new Error(`lead ${leadId} vanished inside its own transaction`);
@@ -172,7 +172,7 @@ async function detailOf(
  */
 async function writeCapture(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   input: CaptureInput,
   act: Act,
   key: CreationKey | null,
@@ -252,7 +252,7 @@ async function nameOf(
  */
 async function keepBoth(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   made: MadeLead,
   input: CaptureInput,
   kept: KeptBeside,

@@ -6,15 +6,15 @@ import {
   type MarkWon,
   projectActsContract,
 } from '@raylinea/contracts';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { ContractException, refusalWithFacts } from '../../common/errors/contract-exception';
-import { EntitlementBlockedException } from '../../common/errors/entitlement-blocked';
-import { minorUnitsOnField } from '../../common/errors/minor-units-on-field';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { ContractException, refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { EntitlementBlockedException } from '@raylinea/server/errors/entitlement-blocked';
+import { minorUnitsOnField } from '@raylinea/server/errors/minor-units-on-field';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { EntitlementService } from '../billing/billing.public';
-import type { LeadReader } from '../crm/crm.public';
 import { NotificationPushService } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { ProjectsPaymentWordsService } from './projects.payment-words.service';
 import { ProjectsWonRepository } from './projects.won.repository';
 
@@ -36,7 +36,7 @@ export class ProjectsWonService {
   ) {}
 
   async markWon(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: MarkWon,
     headers: CreateHeaders,

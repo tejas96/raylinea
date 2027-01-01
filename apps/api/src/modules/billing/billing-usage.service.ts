@@ -20,6 +20,7 @@ import {
   type UsageStep,
 } from '@raylinea/domain';
 import { overageAddOns, sumMinorUnits } from '@raylinea/domain/server';
+import type { ProposalAllowance } from '@raylinea/server/plan-limits';
 import { BillingHomeRepository } from './billing-home.repository';
 import { BillingHomeService, standingWire } from './billing-home.service';
 import { EntitlementService } from './entitlement.service';
@@ -44,13 +45,6 @@ const SIGNALLED: ReadonlySet<string> = new Set(CAP_HELD_STEPS);
  * `EntitlementService.limitsOf` — and extra charges worked out by `overageAddOns`, the function
  * the overage sweep bills by, so the screen and the next invoice cannot differ.
  */
-/** This cycle's proposal limit and the window it counts in. */
-export interface ProposalAllowance {
-  readonly limit: number | null;
-  readonly from: Date;
-  readonly resetsAt: Date;
-}
-
 @Injectable()
 export class BillingUsageService {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).

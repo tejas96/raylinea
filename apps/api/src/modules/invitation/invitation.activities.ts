@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import { type InviteMessageActivities, inviteMessageWorkflow } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { InvitationMessageService } from './invitation.message.service';
 
 /**

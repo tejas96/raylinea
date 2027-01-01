@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { MyPhoto, UpdateUserProfile, UserProfile } from '@raylinea/contracts';
-import type { Act } from '../../common/auth/session-context';
-import { FileService } from '../file/file.public';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { FileService } from '@raylinea/server/file';
 import { UserAdminRepository } from './user.admin.repository';
 import { UserPhotoRepository } from './user.photo.repository';
 

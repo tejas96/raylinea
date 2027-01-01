@@ -13,10 +13,10 @@ import {
   userAccount,
 } from '@raylinea/db';
 import type { CalendarDate, ProjectStage, SystemType } from '@raylinea/domain';
+import { companyOwner, memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { versionById } from '@raylinea/studio-server/proposals';
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from '../crm/crm.public';
-import { companyOwner, versionById } from '../proposals/proposals.public';
 import { receiptFilesOf, standingPaymentsOf } from './projects.customer-receipts.repository';
 import { type PartFacts, partFactsOf } from './projects.money.repository';
 import { type EntryFacts, entriesOf } from './projects.payments-read.repository';

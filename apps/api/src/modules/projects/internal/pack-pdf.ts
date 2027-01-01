@@ -1,5 +1,5 @@
+import { addPages, type PdfPart } from '@raylinea/server/pdf-pages';
 import { PDFDocument } from 'pdf-lib';
-import { addPages, type PdfPart } from '../../../common/pdf-pages';
 
 /** The pack made: its bytes — null when no part gave a page — and how many parts were left out. */
 export interface PackMade {

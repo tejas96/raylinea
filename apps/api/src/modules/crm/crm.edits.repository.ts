@@ -2,9 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { LeadDetail } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, type TenantPool } from '@raylinea/db';
 import { isClosed, minorUnitsOfDecimal, roundPin } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { leadCustomerJoin } from './crm.lead-columns.repository';
 import { loadLeadDetail } from './crm.lead-detail.repository';
 import { lockLeadInScope } from './crm.lead-lock.repository';
@@ -17,8 +19,6 @@ import {
   type LeadFieldEdit,
   sentTextsOf,
 } from './internal/field-changes';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 export type LeadEditOutcome =
   | { readonly outcome: 'done'; readonly detail: LeadDetail }
@@ -42,11 +42,11 @@ export class CrmEditsRepository {
    * the calls, but a closed lead's facts wait for a reopen.
    */
   async edit(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     edit: LeadFieldEdit,
     capturedAt: Date,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
   ): Promise<LeadEditOutcome> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx): Promise<LeadEditOutcome> => {
@@ -69,11 +69,11 @@ export class CrmEditsRepository {
  */
 export async function applyLeadEdit(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
   edit: LeadFieldEdit,
   capturedAt: Date,
-  money: LeadMoney,
+  money: TenantMoney,
   act: Act,
 ): Promise<boolean> {
   const { tenantId } = reader;
@@ -138,7 +138,7 @@ async function applyToLead(
   leadId: string,
   edit: LeadFieldEdit,
   changed: Changed,
-  money: LeadMoney,
+  money: TenantMoney,
 ): Promise<void> {
   const set = {
     ...(changed.has('segment') && { segment: edit.segment ?? null }),

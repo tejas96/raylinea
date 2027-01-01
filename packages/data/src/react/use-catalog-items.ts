@@ -7,8 +7,8 @@ import {
   type CatalogSort,
   type ComponentKind,
   catalogTeaches,
-  holdsOutright,
   mapRead,
+  mayFully,
   type Read,
 } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
@@ -23,6 +23,7 @@ import { useCatalogKindCounts } from './use-catalog-kind-counts';
 import { ownersRead } from './use-owners';
 import { usePagedList } from './use-paged-list';
 import { usePaginatedList } from './use-paginated-list';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
@@ -193,9 +194,10 @@ export function catalogCountRead(
 export function useCatalogFacts(): CatalogFacts {
   const repositories = useRepositories();
   const { user } = useSession();
+  const rights = useRights();
   const tenantId = user?.tenant?.id ?? '';
   const reading = tenantId !== '';
-  const administers = holdsOutright(user?.tenant?.roles ?? [], 'onboarding.manage_catalog');
+  const administers = mayFully(rights, 'onboarding.manage_catalog');
   const company = useQuery(companyRead(repositories, tenantId, reading));
   const marketCode = company.data?.marketCode;
   const pack = useQuery({

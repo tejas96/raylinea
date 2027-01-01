@@ -1,14 +1,14 @@
-import { Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import {
   IDENTITY_PROVIDERS,
   type IdentityProviders,
   MESSAGE_DELIVERY,
   SESSION_RESOLVER,
 } from '@raylinea/contracts';
+import { ENV } from '@raylinea/server/env';
+import { MarketModule } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { ENV } from '../../config/env';
 import { BillingModule } from '../billing/billing.public';
-import { MarketModule } from '../market/market.public';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { AuthAdminRepository } from './internal/auth.admin.repository';
@@ -26,7 +26,11 @@ import { TokenService } from './internal/token.service';
  * depends on, and `MESSAGE_DELIVERY` — the platform rail the code and the invite leave through —
  * bound to the development adapter until the SMS adapter lands, and exported so the invite
  * module sends through the same rail — and `IDENTITY_PROVIDERS`, each sign-in provider's token check and client ids.
+ *
+ * Global: the customer link asks `SESSION_RESOLVER` one question (is this visitor of the company?)
+ * from a package that may not import this module.
  */
+@Global()
 @Module({
   imports: [MarketModule, BillingModule],
   controllers: [AuthController],

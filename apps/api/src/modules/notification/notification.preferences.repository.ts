@@ -6,8 +6,8 @@ import {
   tenantMembership,
 } from '@raylinea/db';
 import type { NotificationTypeGroup, RolePreset } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /** One stored mute, exactly as the table holds it. The RULE that reads it lives in the service. */
 export interface StoredPreference {

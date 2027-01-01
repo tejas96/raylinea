@@ -1,12 +1,12 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { leadLifecycleContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { readerOf } from '@raylinea/server/auth/reader';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { actOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { actOf } from '../../common/auth/session-context';
 import { CrmLifecycleService } from './crm.lifecycle.service';
-import { readerOf } from './internal/reader';
 
 const STATE_CHANGES = { capability: 'crm.lead_state_changes' } as const;
 

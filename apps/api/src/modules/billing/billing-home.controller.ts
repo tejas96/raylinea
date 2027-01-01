@@ -1,9 +1,9 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { billingHomeContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { tenantIdOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { tenantIdOf } from '../../common/auth/session-context';
 import { BillingHomeService } from './billing-home.service';
 
 @Controller()

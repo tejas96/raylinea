@@ -1,0 +1,72 @@
+{
+  "name": "@raylinea/studio-server",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The server side of the 3D design studio and its proposals. An app mounts its modules and fills the deal door.",
+  "exports": {
+    "./catalog": {
+      "types": "./dist/catalog/catalog.public.d.ts",
+      "default": "./dist/catalog/catalog.public.js"
+    },
+    "./customer-link": {
+      "types": "./dist/customer-link/customer-link.public.d.ts",
+      "default": "./dist/customer-link/customer-link.public.js"
+    },
+    "./deal": {
+      "types": "./dist/deal/deal.public.d.ts",
+      "default": "./dist/deal/deal.public.js"
+    },
+    "./proposals": {
+      "types": "./dist/proposals/proposals.public.d.ts",
+      "default": "./dist/proposals/proposals.public.js"
+    },
+    "./saved-parts": {
+      "types": "./dist/saved-parts/saved-parts.public.d.ts",
+      "default": "./dist/saved-parts/saved-parts.public.js"
+    },
+    "./settings": {
+      "types": "./dist/settings/settings.public.d.ts",
+      "default": "./dist/settings/settings.public.js"
+    },
+    "./studio": {
+      "types": "./dist/studio/studio.public.d.ts",
+      "default": "./dist/studio/studio.public.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.1.28",
+    "@nestjs/core": "11.1.28",
+    "@nestjs/platform-express": "11.1.28",
+    "@raylinea/contracts": "workspace:*",
+    "@raylinea/db": "workspace:*",
+    "@raylinea/domain": "workspace:*",
+    "@raylinea/i18n": "workspace:*",
+    "@raylinea/server": "workspace:*",
+    "@raylinea/theme": "workspace:*",
+    "@ts-rest/core": "3.52.1",
+    "@ts-rest/nest": "3.52.1",
+    "drizzle-orm": "0.44.7",
+    "exceljs": "4.4.0",
+    "express": "5.2.1",
+    "geo-tz": "8.1.11",
+    "geotiff": "3.0.5",
+    "nestjs-pino": "4.6.1",
+    "pdf-lib": "1.17.1",
+    "pino": "9.14.0",
+    "pino-http": "11.0.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "undici": "6.29.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.1",
+    "typescript": "5.8.3"
+  }
+}

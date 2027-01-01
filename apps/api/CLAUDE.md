@@ -7,15 +7,14 @@ repository. Never a hand-rolled `@Get`/`@Post` outside a contract.
 
 ```
 src/app.ts · main.ts   createApp() is the ONE boot path; main.ts listens
-src/config/env.ts      the app's typed env
-src/common/            plumbing 2+ modules need: auth/ (guard, route-access and route-billing maps,
-                       cookies, session, the print page's grant), db/ (the pools), temporal/, filters/, errors/, request-id.ts, logging.ts,
-                       creation-key.ts, client-version.ts, file-names.ts
-                       (what a saved file is called), pdf-pages.ts (puts a file behind the pages of a PDF)
 src/modules/<m>/       <m>.module|public|controller|service|repository.ts · internal/
 src/scripts/<verb>-<noun>.ts   boots the app context, calls the service of each thing it does, holds no logic, exits
                                · `redact-credentials.ts`: the scripts' shared helper, not a command
 ```
+
+The plumbing under the modules (session, database doors, Temporal, errors, files, audit, market) is
+`packages/server`; the studio, its proposals, the catalog and the settings that documents read are `packages/studio-server`.
+The conventions below hold in both.
 
 `internal/` holds what only the module's own service uses. A file Biome's 300-line cap stops
 splits by subarea in the same folder: `settings.templates.service.ts`.
@@ -40,15 +39,15 @@ curl localhost:8084/health                               # liveness · /health/r
   `body.phone`): clients feed it straight to `applyServerErrors`. A query, header or param path
   is prefixed with its source only when the bare name would be ambiguous.
 - **A handler never returns the shared 400, 403 or 500:** its area router does not carry them, so
-  it throws them, and the envelope filter (`common/filters/declared-statuses.ts`) answers any
+  it throws them, and the envelope filter (`@raylinea/server/filters/declared-statuses`) answers any
   status the route does not declare as an opaque `INTERNAL`, naming the route in the log.
-- `x-request-id` is assigned only in `common/request-id.ts`; name the header with
+- `x-request-id` is assigned only in `@raylinea/server/request-id`; name the header with
   `REQUEST_ID_HEADER` from `@raylinea/contracts`, never the literal.
-- A redaction path is added only in `common/logging.ts`. Errors serialise through an ALLOWLIST
+- A redaction path is added only in `@raylinea/server/logging`. Errors serialise through an ALLOWLIST
   (never turn it into a denylist), and the logged URL drops its query string, because `redact`
   reaches structured fields only.
 - **A create route** takes `createHeadersSchema` (`@raylinea/contracts`) and resolves its retry
-  through `creationKeyOf` (`common/creation-key.ts`), so the same idempotency key returns the first
+  through `creationKeyOf` (`@raylinea/server/creation-key`), so the same idempotency key returns the first
   answer. Three kinds of row take no key: one that is unique by its own content (`design_paper`), where
   the same content returns the first row; a line of a log whose newest line decides (`design_sign`,
   `design_sign_ask`, `design_stage`), where the body names the newest line the person saw; and one that its parent holds

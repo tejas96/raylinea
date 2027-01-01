@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { type SessionClaims, sessionClaimsSchema } from '@raylinea/contracts';
 import { apiTokenExpiresAt } from '@raylinea/domain';
+import { ENV } from '@raylinea/server/env';
 import { jwtVerify, SignJWT } from 'jose';
-import { ENV } from '../../../config/env';
 
 const ALGORITHM = 'HS256';
 const MS_PER_SECOND = 1_000;

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { creditNote, subscriptionInvoice, type TenantPool } from '@raylinea/db';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 export interface BillingPdf {
   readonly kind: 'invoice' | 'creditNote';

@@ -23,6 +23,9 @@ const MISPLACED_TEST = [
   '\\.spec\\.[^/]*$',
 ].join('|');
 
+/* Where server code lives: the two Nest apps and the two packages they stand on. */
+const SERVER_CODE = '^(apps/(api|worker)|packages/(server|studio-server))/src/';
+
 module.exports = {
   forbidden: [
     {
@@ -84,21 +87,35 @@ module.exports = {
       },
     },
     {
-      name: 'studio-ties-to-no-new-module',
+      name: 'studio-side-knows-no-host',
       severity: 'error',
       comment:
-        'The box of `studio-knows-no-host`, in the servers: what only a host knows (who may reach ' +
-        'a design, its company’s settings and catalog, its files, its proposal) the studio asks of ' +
-        'these modules alone. A module that needs the studio reads `studio.public.ts`; ' +
-        'the studio never learns its name. The list only gets shorter.',
-      from: { path: '^apps/(api|worker)/src/modules/studio/' },
-      to: {
-        path: '^apps/(api|worker)/src/modules/',
-        pathNot: [
-          '^apps/[^/]+/src/modules/studio/',
-          '^apps/api/src/modules/(audit|billing|catalog|crm|file|notification|proposals|settings)/[^/]+\\.public\\.ts$',
-        ],
+        'packages/studio-server works for any product that keeps deals, and packages/server under it ' +
+        'for any server. What the studio reads, saves and tells of a deal goes through ' +
+        'deal/deal.host.ts, which the product fills (crm.deal-host.repository.ts today); what it asks ' +
+        'of a plan goes through PLAN_LIMITS. So neither package imports an app, and the base knows no ' +
+        'studio. Both match forms, as web-no-db.',
+      from: { path: '^packages/(server|studio-server)/' },
+      to: { path: '^apps/|^@raylinea/(api|worker|web|mobile|site)($|/)' },
+    },
+    {
+      name: 'server-base-knows-no-studio',
+      severity: 'error',
+      comment:
+        'packages/server is the base that packages/studio-server stands on, never the other way.',
+      from: { path: '^packages/server/' },
+      to: { path: '^@raylinea/studio-server|^packages/studio-server/' },
+    },
+    {
+      name: 'frontends-import-no-server',
+      severity: 'error',
+      comment:
+        'The two server packages hold database doors and secrets. Nothing a browser or a phone ' +
+        'bundles may import them. Both match forms, as web-no-db.',
+      from: {
+        path: '^(apps/(web|mobile|site)|packages/(ui|studio|forms|i18n|theme|contracts|data|env|domain|db))/',
       },
+      to: { path: '^@raylinea/(server|studio-server)($|/)|^packages/(server|studio-server)/' },
     },
     {
       name: 'studio-knows-no-app',
@@ -281,8 +298,8 @@ module.exports = {
       name: 'server-no-i18n-frontend-entries',
       severity: 'error',
       comment:
-        "apps/api and apps/worker take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written. ./react is the frontend's provider and hooks, ./rn installs Hermes globals; neither belongs in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
-      from: { path: '^apps/(api|worker)/' },
+        "apps/api, apps/worker and the two server packages take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written. ./react is the frontend's provider and hooks, ./rn installs Hermes globals; neither belongs in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
+      from: { path: '^(apps/(api|worker)|packages/(server|studio-server))/' },
       to: { path: '^@raylinea/i18n/(react|rn)|^packages/i18n/(src|dist)/(react|rn)/' },
     },
     {
@@ -426,7 +443,7 @@ module.exports = {
       severity: 'error',
       comment:
         'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) a `./print` one (`src/print.ts`, the web print parts) and a `./web` one (`src/web.ts`, what a page asks of the browser), so the three are permitted alongside index. @raylinea/i18n declares `.`, `./react` and `./rn` — `./rn` is separate because importing it installs global Intl polyfills that must never enter a web bundle. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
-      from: { path: '^(apps|packages/studio)/' },
+      from: { path: '^(apps|packages/(studio|server|studio-server))/' },
       to: {
         path: [
           '^packages/ui/src/(?!index|print\\.ts$|web\\.ts$|styles\\.css$)',
@@ -447,10 +464,10 @@ module.exports = {
       name: 'db-access-in-repositories-only',
       severity: 'error',
       comment:
-        'packages/db is importable ONLY by *.repository.ts (+ common/db, scripts). Services take repositories by DI and never see a tx or a table. This is what makes "every query path is tenant-scoped" a lint result instead of a hope.',
+        'packages/db is importable ONLY by *.repository.ts (+ packages/server/src/db, scripts). Services take repositories by DI and never see a tx or a table. This is what makes "every query path is tenant-scoped" a lint result instead of a hope.',
       from: {
-        path: '^apps/(api|worker)/src/',
-        pathNot: '(\\.repository\\.ts$|^apps/[^/]+/src/common/db/|^apps/[^/]+/src/scripts/)',
+        path: SERVER_CODE,
+        pathNot: '(\\.repository\\.ts$|^packages/server/src/db/|^apps/[^/]+/src/scripts/)',
       },
       // `@raylinea/db/uuid` is exempt: uuidv7 is a pure randomBytes helper with no
       // connection, so importing it is not database access.
@@ -461,8 +478,8 @@ module.exports = {
       severity: 'error',
       comment: 'the ORM itself is fenced with the same boundary as packages/db.',
       from: {
-        path: '^apps/(api|worker)/src/',
-        pathNot: '(\\.repository\\.ts$|^apps/[^/]+/src/common/db/|^apps/[^/]+/src/scripts/)',
+        path: SERVER_CODE,
+        pathNot: '(\\.repository\\.ts$|^packages/server/src/db/|^apps/[^/]+/src/scripts/)',
       },
       to: { dependencyTypes: ['npm'], path: '(^|/)node_modules/drizzle-orm/' },
     },
@@ -470,23 +487,23 @@ module.exports = {
       name: 'admin-pool-fenced',
       severity: 'error',
       comment:
-        'the cross-tenant ADMIN pool bypasses RLS — only *.admin.repository.ts and common/db itself may reach it. Inert until migration step 4 creates common/db/; landed now so the fence exists BEFORE the code does.',
+        'the cross-tenant ADMIN pool bypasses RLS — only *.admin.repository.ts and packages/server/src/db itself may reach it. Both match forms, as web-no-db.',
       from: {
-        path: '^apps/',
-        pathNot: '(\\.admin\\.repository\\.ts$|^apps/[^/]+/src/common/db/)',
+        path: SERVER_CODE,
+        pathNot: '(\\.admin\\.repository\\.ts$|^packages/server/src/db/)',
       },
-      to: { path: '^apps/[^/]+/src/common/db/admin' },
+      to: { path: '^@raylinea/server/db/admin|^packages/server/(src|dist)/db/admin' },
     },
     {
       name: 'reference-pool-fenced',
       severity: 'error',
       comment:
-        'the REFERENCE pool is the RLS-subject pool with no tenant pinned — correct for the tables no tenant owns (the market pack) and for nothing else. Only *.reference.repository.ts and common/db itself may reach it, so an unpinned read is always in a file whose name declares it, never a stray query inside a repository that is otherwise tenant-scoped.',
+        'the REFERENCE pool is the RLS-subject pool with no tenant pinned — correct for the tables no tenant owns (the market pack) and for nothing else. Only *.reference.repository.ts and packages/server/src/db itself may reach it, so an unpinned read is always in a file whose name declares it, never a stray query inside a repository that is otherwise tenant-scoped.',
       from: {
-        path: '^apps/',
-        pathNot: '(\\.reference\\.repository\\.ts$|^apps/[^/]+/src/common/db/)',
+        path: SERVER_CODE,
+        pathNot: '(\\.reference\\.repository\\.ts$|^packages/server/src/db/)',
       },
-      to: { path: '^apps/[^/]+/src/common/db/reference' },
+      to: { path: '^@raylinea/server/db/reference|^packages/server/(src|dist)/db/reference' },
     },
     {
       name: 'api-module-boundary',
@@ -500,12 +517,27 @@ module.exports = {
       },
     },
     {
+      name: 'server-package-module-boundary',
+      severity: 'error',
+      comment:
+        'api-module-boundary for the modules that live in the two server packages: one reaches ' +
+        'another only through its <module>.public.ts.',
+      from: { path: '^packages/(server/src/(?:audit|file|market)|studio-server/src/[^/]+)/' },
+      to: {
+        path: '^packages/(server/src/(audit|file|market)|studio-server/src/[^/]+)/',
+        pathNot: '(^packages/$1/|\\.public\\.ts$)',
+      },
+    },
+    {
       name: 'common-imports-no-modules',
       severity: 'error',
       comment:
-        'common/ is framework plumbing beneath the modules — it may never import one. A guard that needs module behaviour depends on a PORT (token + interface in contracts) that the module implements.',
-      from: { path: '^apps/(api|worker)/src/common/' },
-      to: { path: '^apps/[^/]+/src/modules/' },
+        'packages/server outside its three modules, and the common/ of the worker, is framework plumbing beneath the modules — it may never import one. A guard that needs module behaviour depends on a PORT (token + interface in contracts) that the module implements.',
+      from: {
+        path: '^(apps/(api|worker)/src/common|packages/server/src)/',
+        pathNot: '^packages/server/src/(audit|file|market)/',
+      },
+      to: { path: '^(apps/[^/]+/src/modules|packages/server/src/(audit|file|market))/' },
     },
     {
       name: 'workflows-are-deterministic',
@@ -522,8 +554,8 @@ module.exports = {
       to: {
         path: [
           '(^|/)node_modules/(@nestjs|drizzle-orm|axios|node-fetch|undici|got|ky|pino)/',
-          '^(packages/(db|env|data|ui|theme)|apps/[^/]+/src/(config|common))/',
-          '^@raylinea/(db|env|data|ui|theme)',
+          '^(packages/(db|env|data|ui|theme|server|studio-server)|apps/[^/]+/src/(config|common))/',
+          '^@raylinea/(db|env|data|ui|theme|server|studio-server)',
           '\\.activities\\.ts$',
         ].join('|'),
       },
@@ -543,17 +575,19 @@ module.exports = {
       name: 'temporal-client-fenced',
       severity: 'error',
       comment:
-        'The Temporal SDK is constructed in ONE place per app — apps/api/src/common/temporal ' +
+        'The Temporal SDK is constructed in ONE place per app — packages/server/src/temporal ' +
         'and apps/worker/src/common/temporal. A feature module injects the gateway or the ' +
         'worker host; it never opens its own connection. Same shape as bullmq-fenced, and the ' +
         'same reason: a second connection is a second identity, a second reconnection policy ' +
         'and a second thing to shut down. Workflow and activity files are exempt for @temporalio ' +
         'PACKAGES they legitimately use (workflow/activity), which this pattern does not match.',
       from: {
-        path: '^apps/(api|worker)/src/',
-        pathNot: '^apps/[^/]+/src/common/temporal/',
+        path: SERVER_CODE,
+        pathNot: '^(apps/[^/]+/src/common|packages/server/src)/temporal/',
       },
-      to: { path: '(^|/)node_modules/@temporalio/(client|worker)/' },
+      to: {
+        path: '(^|/)node_modules/@temporalio/(client|worker)/|^@temporalio/(client|worker)($|/)',
+      },
     },
     {
       name: 'no-bullmq',
@@ -566,7 +600,7 @@ module.exports = {
         'that matters — someone re-adding it — would have cruised clean. This matches BOTH the ' +
         'resolved path and the bare specifier, with no dependencyTypes filter, for exactly ' +
         'that reason. The compatibility `@raylinea/contracts/jobs` export is GONE (Track 9).',
-      from: { path: '^apps/' },
+      from: { path: '^(apps|packages)/' },
       to: {
         path: '(^|/)node_modules/(bullmq|@nestjs/bullmq)/|^(bullmq|@nestjs/bullmq)($|/)',
       },

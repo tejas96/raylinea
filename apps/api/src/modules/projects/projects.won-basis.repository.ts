@@ -15,11 +15,17 @@ import {
   type ScheduleTerm,
   type WonBasis,
 } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type AcceptanceProof, acceptanceProofOf } from '@raylinea/studio-server/customer-link';
+import {
+  type AcceptedVersion,
+  siblingProposalOf,
+  versionById,
+  wonBasisOfLead,
+} from '@raylinea/studio-server/proposals';
 import { and, asc, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { findLeadInScope, type LeadReader, siblingProposalOf } from '../crm/crm.public';
-import { type AcceptanceProof, acceptanceProofOf } from '../customer-link/customer-link.public';
-import { type AcceptedVersion, versionById, wonBasisOfLead } from '../proposals/proposals.public';
+import { findLeadInScope } from '../crm/crm.public';
 
 /*
  * What Mark won takes from a lead's proposal: the accepted version's value
@@ -199,7 +205,7 @@ export class ProjectsWonBasisRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /** The basis of a lead the reader may see; `null` answers 404. */
-  wonBasis(reader: LeadReader, leadId: string): Promise<WonBasisFacts | null> {
+  wonBasis(reader: Reader, leadId: string): Promise<WonBasisFacts | null> {
     const { tenantId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const found = await findLeadInScope(tx, reader, leadId);
@@ -211,7 +217,9 @@ export class ProjectsWonBasisRepository {
         acceptance:
           accepted === null ? null : await acceptanceProofOf(tx, tenantId, accepted.versionId),
         defaultTerms: await defaultTermsOf(tx, tenantId),
-        sibling: await siblingProposalOf(tx, tenantId, { leadId, customerId: found.customerId }),
+        sibling: await siblingProposalOf(tx, {
+          ...{ tenantId, id: leadId, customerId: found.customerId },
+        }),
       };
     });
   }

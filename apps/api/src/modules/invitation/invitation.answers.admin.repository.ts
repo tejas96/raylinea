@@ -1,14 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, invitation } from '@raylinea/db';
-import { invitationStatus, type UiLanguage } from '@raylinea/domain';
+import { invitationStatus, type TenantQuietHours, type UiLanguage } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
+import { activeOwnersOf } from '@raylinea/server/db/members.repository';
 import { eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
-import {
-  activeOwnersOf,
-  type NoticeWords,
-  recordNotificationsTo,
-  type TenantQuietHours,
-} from '../notification/notification.public';
+import { type NoticeWords, recordNotificationsTo } from '../notification/notification.public';
 import { lifeOf, lockedByToken } from './invitation.admin.repository';
 
 /** The notice an answer raises: its words in each language, and when its push may go. */

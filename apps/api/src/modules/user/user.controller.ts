@@ -1,10 +1,10 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { userContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { actOf, sessionOf, tenantIdOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { actOf, sessionOf, tenantIdOf } from '../../common/auth/session-context';
 import { UserService } from './user.service';
 
 @Controller()

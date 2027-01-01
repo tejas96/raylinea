@@ -27,9 +27,9 @@ import {
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
+import { deal } from './deal';
 import { designVersion } from './design-version';
 import { userAccount } from './identity';
-import { lead } from './lead';
 import { tenant } from './tenant';
 
 /** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
@@ -51,7 +51,7 @@ const tenantId = () =>
 const person = (name: string) => uuid(name).references(() => userAccount.id);
 
 /**
- * The one commercial document on a lead. Its eleven-step field set is ONE value
+ * The one commercial document on a deal. Its eleven-step field set is ONE value
  * (`field_set`) — components, payment parts and timeline included — edited on `revision`, which
  * every commit carries back and a stale one is refused on. The status moves by acts,
  * never by edits. The number comes from the company's counter at the first Generate and is null
@@ -63,7 +63,7 @@ const person = (name: string) => uuid(name).references(() => userAccount.id);
  * job (`lead.last_activity_at`'s rule). `counted_at` is when it used one of the plan's proposals: at
  * its first Generate, never at draft creation.
  *
- * A lead holds one draft that was never generated. Starting carries its retry key; a design's *Make proposal*
+ * A deal holds one draft that was never generated. Starting carries its retry key; a design's *Make proposal*
  * finds that one draft instead.
  * Tenant-scoped, all four always: SELECT, INSERT, UPDATE for `app_user`, and DELETE for
  * a draft nobody was ever shown — discarded before its first Generate.
@@ -73,9 +73,9 @@ export const proposal = pgTable(
   {
     id: id(),
     tenantId: tenantId(),
-    leadId: uuid('lead_id')
+    dealId: uuid('deal_id')
       .notNull()
-      .references(() => lead.id),
+      .references(() => deal.id),
     number: integer('number'),
     status: proposalStatus('status').notNull(),
     quickMode: boolean('quick_mode').notNull(),
@@ -107,7 +107,7 @@ export const proposal = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    index('proposal_tenant_lead_idx').on(table.tenantId, table.leadId),
+    index('proposal_tenant_deal_idx').on(table.tenantId, table.dealId),
     /** The proposal of a design, and the designs that have none yet. */
     index('proposal_tenant_design_version_idx')
       .on(table.tenantId, table.designVersionId)
@@ -123,8 +123,8 @@ export const proposal = pgTable(
     uniqueIndex('proposal_tenant_number_key')
       .on(table.tenantId, table.number)
       .where(sql`${table.number} is not null`),
-    uniqueIndex('proposal_one_draft_per_lead_key')
-      .on(table.tenantId, table.leadId)
+    uniqueIndex('proposal_one_draft_per_deal_key')
+      .on(table.tenantId, table.dealId)
       .where(sql`${table.status} = 'draft' and ${table.latestVersion} is null`),
     uniqueIndex('proposal_tenant_creation_key')
       .on(table.tenantId, table.creationKey)

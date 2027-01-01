@@ -1,9 +1,9 @@
 'use client';
 import {
   byEngineerStanding,
-  can,
   type FormatPack,
   type GroundPoint,
+  may,
   type RoofFacts,
   readyOfRow,
   rowsRaised,
@@ -32,7 +32,7 @@ import type { SteelViewDrawn, SteelViewsScreen } from './steel-views-view';
 import { steelWalkPartsOf } from './steel-walk-parts-of';
 import { steelWalkStartOf } from './steel-walk-start';
 import type { WalkCounted } from './steel-walks-view';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { useSteelCost } from './use-steel-cost';
 import type { StepSteels } from './use-steel-made';
 
@@ -83,8 +83,8 @@ export function useSteelViews(input: {
   }, [kind]);
 
   // Whoever the price route admits sees the price, by the route's own rule: finance's view-only too.
-  const roles = useSession().user?.tenant?.roles;
-  const prices = useMemo(() => can(roles ?? [], 'onboarding.manage_catalog'), [roles]);
+  const rights = useRights();
+  const prices = useMemo(() => may(rights, 'onboarding.manage_catalog'), [rights]);
   const { weld } = formats.steel;
   const said = useMemo(() => partsSaidOf(formats.steel, input.seaKm), [formats, input.seaKm]);
   const byEngineer = document?.steel?.byEngineer;

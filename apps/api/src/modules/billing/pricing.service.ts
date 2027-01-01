@@ -7,7 +7,7 @@ import {
   publicPricing,
 } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
-import { MarketPackService } from '../market/market.public';
+import { MarketPackService } from '@raylinea/server/market';
 
 /**
  * The public price list: domain's `publicPricing` of the market's current pack,

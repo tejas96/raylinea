@@ -42,12 +42,6 @@ importers:
 
   apps/api:
     dependencies:
-      '@aws-sdk/client-s3':
-        specifier: 3.1141.0
-        version: 3.1141.0
-      '@aws-sdk/s3-request-presigner':
-        specifier: 3.1141.0
-        version: 3.1141.0
       '@nestjs/common':
         specifier: 11.1.28
         version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -66,21 +60,15 @@ importers:
       '@raylinea/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@raylinea/env':
-        specifier: workspace:*
-        version: link:../../packages/env
       '@raylinea/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
-      '@raylinea/theme':
+      '@raylinea/server':
         specifier: workspace:*
-        version: link:../../packages/theme
-      '@temporalio/client':
-        specifier: 1.22.0
-        version: 1.22.0
-      '@temporalio/worker':
-        specifier: 1.22.0
-        version: 1.22.0(esbuild@0.28.1)
+        version: link:../../packages/server
+      '@raylinea/studio-server':
+        specifier: workspace:*
+        version: link:../../packages/studio-server
       '@ts-rest/core':
         specifier: 3.52.1
         version: 3.52.1(@types/node@22.20.1)(zod@3.25.76)
@@ -90,18 +78,9 @@ importers:
       drizzle-orm:
         specifier: 0.44.7
         version: 0.44.7(@types/pg@8.20.0)(kysely@0.29.4)(pg@8.22.0)(postgres@3.4.9)
-      exceljs:
-        specifier: 4.4.0
-        version: 4.4.0
       express:
         specifier: 5.2.1
         version: 5.2.1
-      geo-tz:
-        specifier: 8.1.11
-        version: 8.1.11
-      geotiff:
-        specifier: 3.0.5
-        version: 3.0.5
       google-auth-library:
         specifier: 11.1.0
         version: 11.1.0
@@ -126,28 +105,55 @@ importers:
       rxjs:
         specifier: 7.8.2
         version: 7.8.2
-      undici:
-        specifier: 6.29.2
-        version: 6.29.2
       zod:
         specifier: 3.25.76
         version: 3.25.76
     devDependencies:
+      '@aws-sdk/client-s3':
+        specifier: 3.1141.0
+        version: 3.1141.0
+      '@aws-sdk/s3-request-presigner':
+        specifier: 3.1141.0
+        version: 3.1141.0
       '@raylinea/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../../packages/env
+      '@raylinea/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@temporalio/client':
+        specifier: 1.22.0
+        version: 1.22.0
+      '@temporalio/worker':
+        specifier: 1.22.0
+        version: 1.22.0(esbuild@0.28.1)
       '@types/express':
         specifier: 5.0.6
         version: 5.0.6
       '@types/node':
         specifier: 22.20.1
         version: 22.20.1
+      exceljs:
+        specifier: 4.4.0
+        version: 4.4.0
+      geo-tz:
+        specifier: 8.1.11
+        version: 8.1.11
+      geotiff:
+        specifier: 3.0.5
+        version: 3.0.5
       tsx:
         specifier: 4.23.1
         version: 4.23.1
       typescript:
         specifier: 5.8.3
         version: 5.8.3
+      undici:
+        specifier: 6.29.2
+        version: 6.29.2
       vitest:
         specifier: 5.0.0
         version: 5.0.0(@types/node@22.20.1)(@vitest/coverage-v8@5.0.0)(happy-dom@20.14.6)(vite@8.2.2(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)(yaml@2.9.0))
@@ -687,6 +693,94 @@ importers:
         specifier: 5.8.3
         version: 5.8.3
 
+  packages/server:
+    dependencies:
+      '@aws-sdk/client-s3':
+        specifier: 3.1141.0
+        version: 3.1141.0
+      '@aws-sdk/s3-request-presigner':
+        specifier: 3.1141.0
+        version: 3.1141.0
+      '@nestjs/common':
+        specifier: 11.1.28
+        version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.28)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/platform-express':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@raylinea/db':
+        specifier: workspace:*
+        version: link:../db
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@raylinea/env':
+        specifier: workspace:*
+        version: link:../env
+      '@raylinea/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@temporalio/client':
+        specifier: 1.22.0
+        version: 1.22.0
+      '@temporalio/worker':
+        specifier: 1.22.0
+        version: 1.22.0(esbuild@0.28.1)
+      '@ts-rest/core':
+        specifier: 3.52.1
+        version: 3.52.1(@types/node@22.20.1)(zod@3.25.76)
+      '@ts-rest/nest':
+        specifier: 3.52.1
+        version: 3.52.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)(@ts-rest/core@3.52.1(@types/node@22.20.1)(zod@3.25.76))(rxjs@7.8.2)(zod@3.25.76)
+      drizzle-orm:
+        specifier: 0.44.7
+        version: 0.44.7(@types/pg@8.20.0)(kysely@0.29.4)(pg@8.22.0)(postgres@3.4.9)
+      exceljs:
+        specifier: 4.4.0
+        version: 4.4.0
+      express:
+        specifier: 5.2.1
+        version: 5.2.1
+      nestjs-pino:
+        specifier: 4.6.1
+        version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
+      pdf-lib:
+        specifier: 1.17.1
+        version: 1.17.1
+      pino:
+        specifier: 9.14.0
+        version: 9.14.0
+      pino-http:
+        specifier: 11.0.0
+        version: 11.0.0
+      reflect-metadata:
+        specifier: 0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: 7.8.2
+        version: 7.8.2
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/express':
+        specifier: 5.0.6
+        version: 5.0.6
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
   packages/studio:
     dependencies:
       '@raylinea/contracts':
@@ -753,6 +847,94 @@ importers:
       react-dom:
         specifier: 19.2.3
         version: 19.2.3(react@19.2.3)
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
+  packages/studio-server:
+    dependencies:
+      '@nestjs/common':
+        specifier: 11.1.28
+        version: 11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@11.1.28)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/platform-express':
+        specifier: 11.1.28
+        version: 11.1.28(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@raylinea/db':
+        specifier: workspace:*
+        version: link:../db
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@raylinea/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@raylinea/server':
+        specifier: workspace:*
+        version: link:../server
+      '@raylinea/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@ts-rest/core':
+        specifier: 3.52.1
+        version: 3.52.1(@types/node@22.20.1)(zod@3.25.76)
+      '@ts-rest/nest':
+        specifier: 3.52.1
+        version: 3.52.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.1.28)(@ts-rest/core@3.52.1(@types/node@22.20.1)(zod@3.25.76))(rxjs@7.8.2)(zod@3.25.76)
+      drizzle-orm:
+        specifier: 0.44.7
+        version: 0.44.7(@types/pg@8.20.0)(kysely@0.29.4)(pg@8.22.0)(postgres@3.4.9)
+      exceljs:
+        specifier: 4.4.0
+        version: 4.4.0
+      express:
+        specifier: 5.2.1
+        version: 5.2.1
+      geo-tz:
+        specifier: 8.1.11
+        version: 8.1.11
+      geotiff:
+        specifier: 3.0.5
+        version: 3.0.5
+      nestjs-pino:
+        specifier: 4.6.1
+        version: 4.6.1(@nestjs/common@11.1.28(reflect-metadata@0.2.2)(rxjs@7.8.2))(pino-http@11.0.0)(pino@9.14.0)(rxjs@7.8.2)
+      pdf-lib:
+        specifier: 1.17.1
+        version: 1.17.1
+      pino:
+        specifier: 9.14.0
+        version: 9.14.0
+      pino-http:
+        specifier: 11.0.0
+        version: 11.0.0
+      reflect-metadata:
+        specifier: 0.2.2
+        version: 0.2.2
+      rxjs:
+        specifier: 7.8.2
+        version: 7.8.2
+      undici:
+        specifier: 6.29.2
+        version: 6.29.2
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/express':
+        specifier: 5.0.6
+        version: 5.0.6
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
       typescript:
         specifier: 5.8.3
         version: 5.8.3
@@ -3637,6 +3819,9 @@ packages:
   '@smithy/core@3.35.0':
     resolution: {integrity: sha512-zRMhfkByhT2snNdr1si24vJitU6Cr9ix2MikUfWmkAgp4jrNP0GcKSP5YvwQ+TlI8AZXER5QOGJn3JsVtSD9/A==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.5.2':
     resolution: {integrity: sha512-A9uSdn72ozbRUSit0eib0TW7nXuNPlaeM0zcGkJ+nE6tFcSDbnmtwoxbTCFBukVQcszDAyvsd7+rTduPTXpygg==}
@@ -13224,7 +13409,7 @@ snapshots:
     dependencies:
       '@babel/parser': 7.29.7
       '@babel/types': 7.29.7
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   makeerror@1.0.12:
     dependencies:
@@ -14649,7 +14834,7 @@ snapshots:
   source-map-loader@5.0.0(webpack@5.109.2(@swc/core@1.16.1)(esbuild@0.28.1)):
     dependencies:
       iconv-lite: 0.6.3
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
       webpack: 5.109.2(@swc/core@1.16.1)(esbuild@0.28.1)
 
   source-map-support@0.5.21:

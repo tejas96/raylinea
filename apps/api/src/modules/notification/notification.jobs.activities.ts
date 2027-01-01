@@ -7,7 +7,7 @@ import {
   notificationHorizonPurgeWorkflow,
   notificationPushDrainWorkflow,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { NotificationHorizonService } from './notification.horizon.service';
 import { NotificationPushService } from './notification.push.service';
 

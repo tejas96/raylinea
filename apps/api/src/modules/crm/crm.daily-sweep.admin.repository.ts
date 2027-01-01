@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { crmDailySweep, type Db, tenant } from '@raylinea/db';
 import { CRM_WAKE_TIME, clockTimeHhmm } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, notExists, sql } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
  * The companies the CRM's 09:00 sweep owes a run, on the ADMIN pool: the

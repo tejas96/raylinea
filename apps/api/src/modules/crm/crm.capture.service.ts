@@ -18,23 +18,24 @@ import {
 } from '@raylinea/contracts';
 import { callBackWindowOf, can, type FormatPack, formatPhone, phoneE164Of } from '@raylinea/domain';
 import { leadEnquiryNotice } from '@raylinea/i18n';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { refusalWithFacts } from '../../common/errors/contract-exception';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { type CaptureInput, CrmCaptureRepository } from './crm.capture.repository';
 import {
   CrmEnquiriesRepository,
   type EnquiryInput,
   type EnquiryNotice,
 } from './crm.enquiries.repository';
-import { moneyOf } from './internal/lead-wire';
 import { marketPhoneOf } from './internal/market-phone';
-import type { LeadReader } from './internal/reader';
 
 const notFound = () => new NotFoundException('No such lead or customer.');
 
@@ -61,19 +62,20 @@ export class CrmCaptureService {
     @Inject(CrmCaptureRepository) private readonly captures: CrmCaptureRepository,
     @Inject(CrmEnquiriesRepository) private readonly enquiries: CrmEnquiriesRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
   ) {}
 
   /** A number no market spelling makes whole belongs to nobody yet. */
-  async match(reader: LeadReader, typed: string): Promise<CustomerMatch> {
+  async match(reader: Reader, typed: string): Promise<CustomerMatch> {
     const { formats } = await this.settings.packOf(reader.tenantId);
     const phone = phoneE164Of(formats, typed);
     return { match: phone === null ? null : await this.captures.match(reader, phone) };
   }
 
   async create(
-    reader: LeadReader,
+    reader: Reader,
     body: CreateLead,
     headers: CreateHeaders,
     act: Act,
@@ -110,7 +112,7 @@ export class CrmCaptureService {
    * stands, or only which and when for a lead outside the reader's scope.
    */
   async logEnquiry(
-    reader: LeadReader,
+    reader: Reader,
     askerName: string,
     leadId: string,
     body: LogEnquiry,
@@ -138,7 +140,7 @@ export class CrmCaptureService {
 
   /** Open existing outside the reader's scope: an enquiry naming them, to the owner. */
   async askOwner(
-    reader: LeadReader,
+    reader: Reader,
     askerName: string,
     leadId: string,
     body: OwnerRequest,
@@ -183,7 +185,7 @@ export class CrmCaptureService {
       wordsIn: await renderedInEveryLanguage((translate) =>
         leadEnquiryNotice(translate, { name, asker, asked }),
       ),
-      quietHours: await this.settings.quietHoursOf(tenantId),
+      quietHours: await this.quiet.of(tenantId),
     };
   }
 }

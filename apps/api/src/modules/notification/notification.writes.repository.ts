@@ -1,16 +1,9 @@
+import { type DbTransaction, notification } from '@raylinea/db';
 import {
-  type DbTransaction,
-  membershipRole,
-  notification,
-  tenantMembership,
-  userAccount,
-} from '@raylinea/db';
-import {
-  FOUNDER_ROLE,
   type NotificationType,
   pushDueAt,
-  type QuietWindow,
   type SubjectKind,
+  type TenantQuietHours,
   type UiLanguage,
 } from '@raylinea/domain';
 import { and, eq, isNull } from 'drizzle-orm';
@@ -31,12 +24,6 @@ export interface NotificationToWrite {
   readonly body: string;
   readonly language: UiLanguage;
   readonly emittedAt: Date;
-}
-
-/** The tenant's own clock, which decides when a push may sound. */
-export interface TenantQuietHours {
-  readonly window: QuietWindow;
-  readonly timezone: string;
 }
 
 /**
@@ -105,29 +92,6 @@ export async function recordNotificationsTo(
     );
   }
   return ids;
-}
-
-/**
- * The `epc_owner` recipient rule: the company's active EPC Owners. Either pool's
- * transaction will do, so the tenant is named in the query itself — under the admin pool it is the
- * only thing keeping one company's notice out of another's.
- */
-export async function activeOwnersOf(
-  tx: DbTransaction,
-  tenantId: string,
-): Promise<NoticeRecipient[]> {
-  return tx
-    .select({ userId: userAccount.id, language: userAccount.interfaceLanguage })
-    .from(membershipRole)
-    .innerJoin(tenantMembership, eq(tenantMembership.id, membershipRole.membershipId))
-    .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
-    .where(
-      and(
-        eq(membershipRole.tenantId, tenantId),
-        eq(membershipRole.rolePreset, FOUNDER_ROLE),
-        eq(tenantMembership.status, 'active'),
-      ),
-    );
 }
 
 /**

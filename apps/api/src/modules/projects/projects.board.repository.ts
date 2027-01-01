@@ -24,6 +24,8 @@ import {
   type ProjectStage,
 } from '@raylinea/domain';
 import { projectNumberOf } from '@raylinea/domain/server';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import {
   and,
   asc,
@@ -40,8 +42,6 @@ import {
   or,
   sql,
 } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from '../crm/crm.public';
 import { isMoneyDue, moneyFormatOf } from './internal/money';
 import type { ProjectReader } from './internal/reader';
 import { askFieldsOf, asksOf } from './internal/standing';

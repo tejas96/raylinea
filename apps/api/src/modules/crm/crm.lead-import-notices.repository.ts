@@ -1,5 +1,5 @@
 import { activity, customer, type DbTransaction, lead, leadImportRow } from '@raylinea/db';
-import { leadScopeOf, type UiLanguage } from '@raylinea/domain';
+import { leadScopeOf, type TenantQuietHours, type UiLanguage } from '@raylinea/domain';
 import { and, eq, inArray, isNotNull, min, sql } from 'drizzle-orm';
 import {
   type MayRead,
@@ -7,7 +7,6 @@ import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { leadCustomerJoin } from './crm.lead-columns.repository';
 import { ofImport } from './crm.lead-import-rows.repository';

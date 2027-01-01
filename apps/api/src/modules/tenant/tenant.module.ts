@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
+import { MarketModule } from '@raylinea/server/market';
 import { AuthModule } from '../auth/auth.public';
-import { MarketModule } from '../market/market.public';
+import { CompanySettingsModule } from '../company-settings/company-settings.public';
 import { NotificationModule } from '../notification/notification.public';
-import { SettingsModule } from '../settings/settings.public';
 import { TenantAdminRepository } from './tenant.admin.repository';
 import { TenantController } from './tenant.controller';
 import { JoinRequestRepository } from './tenant.join-request.repository';
@@ -13,7 +13,7 @@ import { TenantRepository } from './tenant.repository';
 import { TenantService } from './tenant.service';
 
 @Module({
-  imports: [AuthModule, MarketModule, NotificationModule, SettingsModule],
+  imports: [AuthModule, MarketModule, NotificationModule, CompanySettingsModule],
   controllers: [TenantController],
   providers: [
     TenantService,

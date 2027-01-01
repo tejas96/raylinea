@@ -17,9 +17,11 @@ import {
   snooze,
   wakeNow,
 } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { refusalWithFacts } from '../../common/errors/contract-exception';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import {
   blockWrongNumber,
   CrmLifecycleRepository,
@@ -28,8 +30,6 @@ import {
   nextStepAfterReopen,
   wakeDayMoved,
 } from './crm.lifecycle.repository';
-import { moneyOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /**
  * The lead's life after capture: each act is domain's
@@ -45,12 +45,12 @@ export class CrmLifecycleService {
   ) {}
 
   /** *Mark qualified*: the six answers inform, a person decides. */
-  markQualified(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
+  markQualified(reader: Reader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead) => markQualified(lead) });
   }
 
   /** Snooze to a date after today; the lead wakes at 09:00 tenant time that day. */
-  snooze(reader: LeadReader, leadId: string, body: SnoozeLead, act: Act) {
+  snooze(reader: Reader, leadId: string, body: SnoozeLead, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead, context) => snooze(lead, body.wakeOn, context.today),
       follows: wakeDayMoved(body.wakeOn),
@@ -58,12 +58,12 @@ export class CrmLifecycleService {
   }
 
   /** *Wake up now*: back to its stage at once, with no task raised for the waker. */
-  wake(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
+  wake(reader: Reader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead) => wakeNow(lead) });
   }
 
   /** Disqualify with one of the six; a wrong number blocks every dial. */
-  disqualify(reader: LeadReader, leadId: string, body: DisqualifyLead, act: Act) {
+  disqualify(reader: Reader, leadId: string, body: DisqualifyLead, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead, context) => disqualify(lead, body.reason, context),
       ...(body.reason === 'wrong_number' && { follows: blockWrongNumber }),
@@ -74,7 +74,7 @@ export class CrmLifecycleService {
    * Mark lost with one of the seven reasons: the lead's open tasks are
    * cancelled, so a reopen months later brings back none of them, and the loss is audited.
    */
-  lost(reader: LeadReader, leadId: string, body: MarkLost, act: Act) {
+  lost(reader: Reader, leadId: string, body: MarkLost, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead, context) =>
         markLost(lead, { reason: body.reason, resurfaceOn: body.resurfaceOn ?? null }, context),
@@ -83,12 +83,12 @@ export class CrmLifecycleService {
   }
 
   /** Junk: out of every queue, found by search alone, never deleted. */
-  junk(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
+  junk(reader: Reader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, { decide: (lead, context) => junk(lead, context) });
   }
 
   /** Reopen: back at its stage, the close kept, the reopen counted. */
-  reopen(reader: LeadReader, leadId: string, body: LeadAct, act: Act) {
+  reopen(reader: Reader, leadId: string, body: LeadAct, act: Act) {
     return this.run(reader, leadId, body, act, {
       decide: (lead) => reopen(lead),
       follows: nextStepAfterReopen,
@@ -96,7 +96,7 @@ export class CrmLifecycleService {
   }
 
   private async run(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: LeadAct,
     act: Act,

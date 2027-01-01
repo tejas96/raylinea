@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, type DbTransaction, otpChallenge } from '@raylinea/db';
 import type { OtpChannel } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, desc, eq, gt, isNull } from 'drizzle-orm';
-import { ADMIN_DB } from '../../../common/db/admin.token';
 
 /** One challenge as the store holds it. */
 export interface ChallengeRow {

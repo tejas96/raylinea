@@ -9,24 +9,20 @@ import {
   task,
   userAccount,
 } from '@raylinea/db';
-import { isClosedState, type LeadLifecycleState } from '@raylinea/domain';
+import { type LeadLifecycleState } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { memberRefOf, sitePinOf, type TenantMoney } from '@raylinea/server/wire-parts';
+import { dealProposalsOf } from '@raylinea/studio-server/proposals';
 import { and, asc, count, eq, max } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { customerRecordOf } from './crm.customer-record.repository';
-import {
-  leadCustomerJoin,
-  leadOwner,
-  leadSummaryColumns,
-  memberNameOf,
-} from './crm.lead-columns.repository';
+import { leadCustomerJoin, leadOwner, leadSummaryColumns } from './crm.lead-columns.repository';
 import { designCountOf } from './crm.lead-designs.repository';
 import { projectOf } from './crm.lead-project.repository';
-import { leadProposalsOf } from './crm.lead-proposals.repository';
 import { visitOf } from './crm.lead-visit.repository';
 import { leadScopeWhere } from './crm.scope.repository';
-import { type LeadMoney, leadSummaryOf, memberRefOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
-import { sitePinOf } from './internal/site-pin';
+import { leadSummaryOf } from './internal/lead-wire';
 
 /*
  * One lead as Lead Detail shows it, read on the caller's transaction so a write and the
@@ -46,7 +42,7 @@ export interface ScopedLead {
  */
 export async function findLeadInScope(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
 ): Promise<ScopedLead | null> {
   const [found] = await tx
@@ -74,9 +70,9 @@ const assignee = alias(userAccount, 'task_assignee');
  */
 export async function loadLeadDetail(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
-  money: LeadMoney,
+  money: TenantMoney,
 ): Promise<LeadDetail | null> {
   const { tenantId } = reader;
   const [row] = await tx
@@ -120,17 +116,7 @@ export async function loadLeadDetail(
   const record = await customerRecordOf(tx, reader, row.customerId);
   if (record === null) throw new Error(`lead ${leadId} names a customer its company lacks`);
   const area = row.siteArea === null ? null : { area: row.siteArea, district: row.siteDistrict };
-  const proposals = await leadProposalsOf(
-    tx,
-    reader,
-    {
-      leadId,
-      customerId: row.customerId,
-      closed: isClosedState(row.state),
-      deal: { siteAddress: row.siteAddress, area },
-    },
-    money,
-  );
+  const proposals = await dealProposalsOf(tx, reader, leadId, money);
   return {
     currencyCode: money.currencyCode,
     lead: leadSummaryOf(row, money),
@@ -228,8 +214,10 @@ async function cameFromOf(
   return referredByName === null ? null : { customerId: null, name: referredByName };
 }
 
-/** The lead's open tasks, soonest due first; overdue is the screen's to derive (`tasks/overdue.ts`). */
-/** The lead's open tasks, soonest due first — Lead Detail's list, and where a proposal finds its follow-up. */
+/**
+ * The lead's open tasks, soonest due first — Lead Detail's list, and where a proposal finds its
+ * follow-up; overdue is the screen's to derive (`tasks/overdue.ts`).
+ */
 export async function openTasksOf(
   tx: DbTransaction,
   tenantId: string,

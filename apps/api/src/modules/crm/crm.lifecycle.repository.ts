@@ -8,13 +8,18 @@ import {
   type LeadActRefusal,
   type LeadActResult,
   type LeadLifecycle,
+  PROPOSAL_TASK_PROVENANCES,
   REOPENED_FOLLOW_UP_AFTER_MS,
   TASK_KINDS,
 } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { activeMemberOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
+import { withdrawOfClosedDeal } from '@raylinea/studio-server/proposals';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import {
   detailAfterAct,
   type LockedLead,
@@ -22,12 +27,8 @@ import {
   personOf,
   todayOf,
 } from './crm.lead-lock.repository';
-import { withdrawProposalsOfClosedLead } from './crm.lead-proposals.repository';
-import { activeMemberOf } from './crm.member-roles.repository';
-import { cancelOpenTasks, raiseTask } from './crm.raised-tasks.repository';
+import { cancelOpenTasks, closeTasksRaisedBy, raiseTask } from './crm.raised-tasks.repository';
 import { recordActivity, recordLeadMoves } from './crm.timeline.repository';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** One lifecycle act: domain's decision on the locked lead, and what follows a decision it allows. */
 export interface LeadActPlan {
@@ -52,11 +53,11 @@ export class CrmLifecycleRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async act(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     plan: LeadActPlan,
     capturedAt: Date,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
   ): Promise<LeadActOutcome> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
@@ -70,12 +71,33 @@ export class CrmLifecycleRepository {
       // A lead that closes takes its proposals off the customer's link, and its open
       // tasks — kept as history — so no one is reminded to work a lead that is out.
       if (isClosed(result.next) && !isClosed(locked.lifecycle)) {
-        await withdrawProposalsOfClosedLead(tx, locked, capturedAt);
+        await proposalsOffTheLink(tx, locked, capturedAt);
         await cancelOpenTasks(tx, locked.tenantId, [locked.leadId], TASK_KINDS);
       }
       return { outcome: 'done', detail: await detailAfterAct(tx, reader, leadId, money) };
     });
   }
+}
+
+/**
+ * A lead marked lost, disqualified or junk takes its proposals off the customer's link: each one
+ * says so on the timeline, and the tasks they raised are done.
+ */
+async function proposalsOffTheLink(
+  tx: DbTransaction,
+  { tenantId, customerId, leadId }: LockedLead,
+  capturedAt: Date,
+): Promise<void> {
+  const taken = await withdrawOfClosedDeal(tx, { tenantId, id: leadId });
+  for (const one of taken) {
+    await recordActivity(tx, {
+      ...{ tenantId, customerId, leadId, kind: 'proposal_withdrawn' as const },
+      body: { ...one, cause: 'lead_closed' },
+      actor: { kind: 'system' },
+      capturedAt,
+    });
+  }
+  if (taken.length > 0) await closeTasksRaisedBy(tx, tenantId, leadId, PROPOSAL_TASK_PROVENANCES);
 }
 
 /** Call tasks are dials; a number no one may dial has none left open. */

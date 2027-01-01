@@ -1,10 +1,10 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { myDayContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { readerOf } from '@raylinea/server/auth/reader';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
 import { CrmMyDayService } from './crm.my-day.service';
-import { readerOf } from './internal/reader';
 
 /**
  * My Day: every member reads their own tasks through their lead scope — a preset

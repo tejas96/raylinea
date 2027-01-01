@@ -1,12 +1,12 @@
 import { HttpStatus, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { EditLead, LeadDetail } from '@raylinea/contracts';
 import { minorUnitsOfDecimal } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { ContractException } from '../../common/errors/contract-exception';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmEditsRepository } from './crm.edits.repository';
-import { moneyOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /**
  * Lead edits: each field saves alone as it is answered, per-field last writer
@@ -20,7 +20,7 @@ export class CrmEditsService {
     @Inject(SettingsService) private readonly settings: SettingsService,
   ) {}
 
-  async edit(reader: LeadReader, leadId: string, body: EditLead, act: Act): Promise<LeadDetail> {
+  async edit(reader: Reader, leadId: string, body: EditLead, act: Act): Promise<LeadDetail> {
     const money = moneyOf((await this.settings.packOf(reader.tenantId)).formats);
     if (body.monthlyBill != null) refuseFinerThanCurrency(body.monthlyBill, money.minorUnitDigits);
     const { capturedAt, ...fields } = body;

@@ -17,8 +17,8 @@ import {
   type MinorUnits,
   type SuccessEffect,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 import { clearOpenNotices } from './billing-notice.admin.repository';
 import {
   applySuccess,

@@ -1,11 +1,14 @@
 import { customer, type DbTransaction, lead } from '@raylinea/db';
-import { type UiLanguage, UNASSIGNED_ESCALATES_AFTER_MS } from '@raylinea/domain';
+import {
+  type TenantQuietHours,
+  type UiLanguage,
+  UNASSIGNED_ESCALATES_AFTER_MS,
+} from '@raylinea/domain';
 import { and, asc, eq, isNull, lt, type SQL } from 'drizzle-orm';
 import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { leadCustomerJoin } from './crm.lead-columns.repository';
 import { awaitingTriage, leadReadableBy } from './crm.scope.repository';

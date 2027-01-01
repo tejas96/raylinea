@@ -4,7 +4,7 @@ import {
   type InvoiceDocumentActivities,
   invoiceDocumentWorkflow,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { InvoiceDocumentService } from './invoice-document.service';
 
 /**

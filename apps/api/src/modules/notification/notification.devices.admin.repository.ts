@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, pushDevice } from '@raylinea/db';
 import type { PushPlatform } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { eq, inArray } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
  * The handsets a person is pushed on.

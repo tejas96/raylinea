@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { BILLING_GATEWAY, type BillingGateway } from '@raylinea/contracts';
 import { collectionRoute, type MarketPack, tierBand } from '@raylinea/domain';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { MarketPackService } from '../market/market.public';
 import { ChargeService } from './charge.service';
 import { BillingAlerts } from './internal/billing-alerts';
 import { cycleEnd } from './internal/cycle-end';

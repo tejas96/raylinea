@@ -4,7 +4,7 @@ import {
   type BillingNoticesActivities,
   billingNoticesWorkflow,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { BillingNoticeService } from './billing-notice.service';
 
 /** How often the sweep runs: the longest a due notice waits to be told. */

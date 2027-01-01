@@ -1,6 +1,6 @@
 import { type ProjectScope, projectScopeOf, type RolePreset } from '@raylinea/domain';
+import { rolesOf, sessionOf, tenantIdOf } from '@raylinea/server/auth/session-context';
 import type { Request } from 'express';
-import { rolesOf, sessionOf, tenantIdOf } from '../../../common/auth/session-context';
 
 /**
  * Who reads or acts on projects: the company, the person, their presets and the projects those

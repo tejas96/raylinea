@@ -16,16 +16,12 @@ import {
   type SearchMatch,
   visibilityIn,
 } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { prefixQueryOf } from '@raylinea/server/db/prefix-query';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, count, desc, eq, exists, isNull, type SQL, sql } from 'drizzle-orm';
-import { prefixQueryOf } from '../../common/db/prefix-query';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import {
-  type LeadReader,
-  leadCustomerJoin,
-  leadOwner,
-  leadScopeWhere,
-  memberNameOf,
-} from '../crm/crm.public';
+import { leadCustomerJoin, leadOwner, leadScopeWhere } from '../crm/crm.public';
 import { proposalsFound } from './search.proposals.repository';
 
 /** The groups this module reads itself; the catalog's is the catalog module's own read. */
@@ -131,7 +127,7 @@ export class SearchRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
-  async records(reader: LeadReader, asked: AskedQuery, limit: number): Promise<RecordGroups> {
+  async records(reader: Reader, asked: AskedQuery, limit: number): Promise<RecordGroups> {
     const match = customerMatchOf(reader.tenantId, asked);
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => ({
       leads: match === null ? noHits : await leadsFound(tx, reader, asked, match, limit),
@@ -152,7 +148,7 @@ type CustomerMatch = NonNullable<ReturnType<typeof customerMatchOf>>;
 
 /** The customer match a proposal is found by: the query's other words where it names one. */
 function proposalMatchOf(
-  reader: LeadReader,
+  reader: Reader,
   asked: AskedQuery,
   match: CustomerMatch | null,
 ): CustomerMatch | null {
@@ -162,7 +158,7 @@ function proposalMatchOf(
 
 async function leadsFound(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   asked: AskedQuery,
   match: CustomerMatch,
   limit: number,
@@ -201,7 +197,7 @@ async function leadsFound(
 
 async function customersFound(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   asked: AskedQuery,
   match: CustomerMatch,
   limit: number,
@@ -247,7 +243,7 @@ async function customersFound(
  */
 async function peopleFound(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   asked: AskedQuery,
   limit: number,
 ): Promise<RecordGroups['people']> {

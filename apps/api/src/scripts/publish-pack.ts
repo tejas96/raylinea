@@ -1,14 +1,14 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { IN_PACK } from '@raylinea/domain';
-import { AppModule } from '../app.module';
-import { PlanPriceService } from '../modules/billing/billing.public';
+import { MarketPackService, type PublishOutcome } from '@raylinea/server/market';
 import {
   CatalogPlatformService,
   IN_PLATFORM_ITEMS,
   type PlatformPublishOutcome,
-} from '../modules/catalog/catalog.public';
-import { MarketPackService, type PublishOutcome } from '../modules/market/market.public';
+} from '@raylinea/studio-server/catalog';
+import { AppModule } from '../app.module';
+import { PlanPriceService } from '../modules/billing/billing.public';
 import { redactCredentials } from './redact-credentials';
 
 /**

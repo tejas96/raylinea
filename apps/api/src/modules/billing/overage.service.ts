@@ -13,8 +13,8 @@ import {
   UnbillableMeter,
 } from '@raylinea/domain';
 import { addOnVerdict, overageAddOns, platformSaleTotal } from '@raylinea/domain/server';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { MarketPackService } from '../market/market.public';
 import { EntitlementService } from './entitlement.service';
 import { BillingAlerts } from './internal/billing-alerts';
 import { monthlyWindowsOf } from './internal/renewal-moments';

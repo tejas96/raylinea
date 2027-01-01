@@ -163,7 +163,7 @@ async function latestGeneratedOf(
         eq(proposalVersion.tenantId, proposal.tenantId),
       ),
     )
-    .where(and(eq(proposal.tenantId, tenantId), eq(proposal.leadId, leadId)))
+    .where(and(eq(proposal.tenantId, tenantId), eq(proposal.dealId, leadId)))
     .orderBy(desc(proposalVersion.generatedAt), desc(proposal.id))
     .limit(1);
   return found?.id ?? null;

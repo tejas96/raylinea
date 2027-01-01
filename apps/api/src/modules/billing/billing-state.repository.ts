@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { subscription, type TenantPool } from '@raylinea/db';
 import type { SubscriptionClock } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { desc, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /**
  * The read the billing gate makes on a mutation whose row can pause: the company's newest

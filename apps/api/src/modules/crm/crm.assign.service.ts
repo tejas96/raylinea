@@ -10,17 +10,18 @@ import {
 } from '@raylinea/contracts';
 import { type FormatPack, formatPhone } from '@raylinea/domain';
 import { leadAssignedNotice } from '@raylinea/i18n';
-import type { Act } from '../../common/auth/session-context';
-import { ContractException, refusalWithFacts } from '../../common/errors/contract-exception';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { ContractException, refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { CrmAssignRepository } from './crm.assign.repository';
 import type { AssignNotice } from './crm.assignment.repository';
-import { moneyOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 const assigneeUnavailable = () =>
   new ContractException(
@@ -41,6 +42,7 @@ export class CrmAssignService {
   constructor(
     @Inject(CrmAssignRepository) private readonly assigns: CrmAssignRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
   ) {}
 
@@ -49,7 +51,7 @@ export class CrmAssignService {
   }
 
   async assign(
-    reader: LeadReader,
+    reader: Reader,
     assignerName: string,
     leadId: string,
     body: AssignLead,
@@ -83,7 +85,7 @@ export class CrmAssignService {
   }
 
   async bulkAssign(
-    reader: LeadReader,
+    reader: Reader,
     assignerName: string,
     body: BulkAssign,
     act: Act,
@@ -121,7 +123,7 @@ export class CrmAssignService {
               : { assigner, name: given.name ?? formatPhone(formats, given.phoneE164) },
           ),
         ),
-      quietHours: await this.settings.quietHoursOf(tenantId),
+      quietHours: await this.quiet.of(tenantId),
     };
   }
 }

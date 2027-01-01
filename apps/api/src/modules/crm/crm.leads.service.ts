@@ -7,12 +7,12 @@ import type {
   PaginationQuery,
 } from '@raylinea/contracts';
 import { searchQueryOf } from '@raylinea/domain';
-import { minorUnitsOnField } from '../../common/errors/minor-units-on-field';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { minorUnitsOnField } from '@raylinea/server/errors/minor-units-on-field';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmLeadsRepository, type LeadListFilters } from './crm.leads.repository';
-import { moneyOf } from './internal/lead-wire';
 import { pageOf } from './internal/page';
-import type { LeadReader } from './internal/reader';
 
 /**
  * A bill bound typed in the tenant's currency, as minor units — refused on the field when it is
@@ -31,7 +31,7 @@ export class CrmLeadsService {
     @Inject(SettingsService) private readonly settings: SettingsService,
   ) {}
 
-  async list(reader: LeadReader, query: LeadListQuery): Promise<LeadList> {
+  async list(reader: Reader, query: LeadListQuery): Promise<LeadList> {
     const { formats } = await this.settings.packOf(reader.tenantId);
     const money = moneyOf(formats);
     const asked = query.q === undefined ? null : searchQueryOf(formats, query.q);
@@ -54,13 +54,13 @@ export class CrmLeadsService {
     return { ...page, currencyCode: money.currencyCode };
   }
 
-  async inbox(reader: LeadReader, query: PaginationQuery, now: number): Promise<LeadInbox> {
+  async inbox(reader: Reader, query: PaginationQuery, now: number): Promise<LeadInbox> {
     const money = moneyOf((await this.settings.packOf(reader.tenantId)).formats);
     const inbox = await this.leads.inbox(reader, pageOf(query), money, now);
     return { ...inbox, currencyCode: money.currencyCode };
   }
 
-  async detail(reader: LeadReader, leadId: string): Promise<LeadDetail> {
+  async detail(reader: Reader, leadId: string): Promise<LeadDetail> {
     const money = moneyOf((await this.settings.packOf(reader.tenantId)).formats);
     const detail = await this.leads.detail(reader, leadId, money);
     if (detail === null) throw new NotFoundException('No such lead.');

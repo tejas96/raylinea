@@ -22,8 +22,8 @@ import {
   type OverageAddOn,
   type Tier,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 import { atNoGateway } from './overage-invoicing.admin.repository';
 
 /** One closed period waiting to be reckoned: the payment that paid for it, and its span. */

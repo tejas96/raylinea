@@ -17,17 +17,17 @@ import {
   localMinutes,
   type UiLanguage,
 } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, isNull } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { leadCustomerJoin } from './crm.lead-columns.repository';
 import { personOf } from './crm.lead-lock.repository';
 import { leadScopeWhere } from './crm.scope.repository';
 import { activityMadeWith, recordActivity } from './crm.timeline.repository';
-import type { LeadReader } from './internal/reader';
 
 /** Which message, for which visit, and when the person's device composed it. */
 export interface MessageRequest {
@@ -75,7 +75,7 @@ export class CrmMessagesRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async compose(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     request: MessageRequest,
     act: Act,
@@ -118,7 +118,7 @@ async function sentBefore(tx: DbTransaction, tenantId: string, key: CreationKey)
  */
 async function factsOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
   request: MessageRequest,
   senderId: string,

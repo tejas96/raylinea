@@ -2,7 +2,7 @@
 import { opensSettingsRow } from '@raylinea/domain';
 import { useState } from 'react';
 import { type CatalogFacts, useCatalogFacts } from './use-catalog-items';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 
 /** Catalog settings' two panels: *Items*, the resolved catalog, and *Rates*, the price book. */
 export type CatalogPanel = 'items' | 'rates';
@@ -26,11 +26,11 @@ export interface CatalogSettingsScreen {
 }
 
 export function useCatalogSettingsScreen(): CatalogSettingsScreen {
-  const { user } = useSession();
+  const rights = useRights();
   const facts = useCatalogFacts();
   const [panel, setPanel] = useState<CatalogPanel>('items');
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'catalog'),
+    allowed: opensSettingsRow(rights, 'catalog'),
     facts,
     panel,
     switchable: facts.read.kind !== 'failed',

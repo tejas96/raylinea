@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { SearchQuery, SearchResults } from '@raylinea/contracts';
 import { type SearchQuery as AskedQuery, rankSearchHits, searchQueryOf } from '@raylinea/domain';
-import { CatalogService } from '../catalog/catalog.public';
-import type { LeadReader } from '../crm/crm.public';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { CatalogService } from '@raylinea/studio-server/catalog';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { noHits, SearchRepository } from './search.repository';
 
 const NOTHING_ASKED: SearchResults = {
@@ -29,7 +29,7 @@ export class SearchService {
     @Inject(CatalogService) private readonly catalog: CatalogService,
   ) {}
 
-  async search(reader: LeadReader, query: SearchQuery, now: number): Promise<SearchResults> {
+  async search(reader: Reader, query: SearchQuery, now: number): Promise<SearchResults> {
     const { formats } = await this.settings.packOf(reader.tenantId);
     const asked = searchQueryOf(formats, query.q);
     // Punctuation alone asks nothing; the catalog's list would read it as no filter at all.
@@ -43,14 +43,14 @@ export class SearchService {
 
   /** The catalog's own list, narrowed by the same text, its first rows ranked as every group's. */
   private async catalogItems(
-    reader: LeadReader,
+    reader: Reader,
     query: SearchQuery,
     asked: AskedQuery,
     now: number,
   ): Promise<SearchResults['catalog']> {
     const page = await this.catalog.list(
       reader.tenantId,
-      [...reader.roles],
+      reader.rights,
       { q: query.q, limit: query.limit, page: 1 },
       now,
     );

@@ -21,10 +21,11 @@ import {
 } from '@raylinea/domain';
 import { minorUnitsToDecimal, receiptNumberOf } from '@raylinea/domain/server';
 import { createTranslator, type Translator } from '@raylinea/i18n';
+import { FileDocumentService } from '@raylinea/server/file';
+import { fileNames } from '@raylinea/server/file-names';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import type { z } from 'zod';
-import { fileNames } from '../../common/file-names';
-import { FileDocumentService } from '../file/file.public';
-import { SettingsCollectionsService, SettingsService } from '../settings/settings.public';
+import { CollectionsSettingsService } from '../company-settings/company-settings.public';
 import { duePartOf, moneyFormatOf, type StoodPart, stoodPartsOf } from './internal/money';
 import { languageOfCustomer, payInstrumentOf } from './internal/payments-view';
 import { receiptTextOf } from './internal/receipt-text';
@@ -52,7 +53,7 @@ export class ProjectsCustomerService {
   constructor(
     @Inject(ProjectsCustomerRepository) private readonly projects: ProjectsCustomerRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
-    @Inject(SettingsCollectionsService) private readonly collections: SettingsCollectionsService,
+    @Inject(CollectionsSettingsService) private readonly collections: CollectionsSettingsService,
     @Inject(FileDocumentService) private readonly documents: FileDocumentService,
   ) {}
 
@@ -222,7 +223,7 @@ export function installationOf(
 function paymentsOf(
   facts: CustomerProjectFacts,
   pack: MarketPack,
-  payTo: Awaited<ReturnType<SettingsCollectionsService['payTo']>>,
+  payTo: Awaited<ReturnType<CollectionsSettingsService['payTo']>>,
   words: { readonly t: Translator['t']; readonly language: UiLanguage; readonly company: string },
 ): CustomerProgress['payments'] {
   const format = moneyFormatOf(pack.formats, facts.timeZone);

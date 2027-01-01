@@ -16,10 +16,11 @@ import {
   mergeDifferences,
   planMerge,
 } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, isNull, ne, or } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import { customerRecordOf } from './crm.customer-record.repository';
 import { currentLeadOf } from './crm.customers.repository';
 import {
@@ -29,7 +30,6 @@ import {
   mergePairOf,
 } from './crm.merge-pair.repository';
 import { recordActivity } from './crm.timeline.repository';
-import type { LeadReader } from './internal/reader';
 
 /** What a merge came to: done, or the reason it did not run. */
 export type MergeOutcome =
@@ -67,7 +67,7 @@ export class CrmMergeRepository {
 
   /** What a merge would ask and move, or why it cannot run; `null` when either is not found. */
   async preview(
-    reader: LeadReader,
+    reader: Reader,
     pair: { readonly survivorId: string; readonly loserId: string },
   ): Promise<MergePreview | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
@@ -90,7 +90,7 @@ export class CrmMergeRepository {
     });
   }
 
-  async merge(reader: LeadReader, input: MergeCustomers, act: Act): Promise<MergeOutcome> {
+  async merge(reader: Reader, input: MergeCustomers, act: Act): Promise<MergeOutcome> {
     return this.db.withTenantTransaction(reader.tenantId, (tx) =>
       mergeCustomers(tx, reader, input, act),
     );
@@ -104,7 +104,7 @@ export class CrmMergeRepository {
  */
 export async function mergeCustomers(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   input: MergeCustomers,
   act: Act,
 ): Promise<MergeOutcome> {

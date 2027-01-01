@@ -22,11 +22,9 @@ import {
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
-import { contact } from './customer';
+import { deal } from './deal';
 import { userAccount } from './identity';
-import { lead } from './lead';
 import { proposal, proposalVersion } from './proposal';
-import { task } from './task';
 import { tenant } from './tenant';
 
 /** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
@@ -47,6 +45,10 @@ const tenantId = () =>
   uuid('tenant_id')
     .notNull()
     .references(() => tenant.id);
+const dealId = () =>
+  uuid('deal_id')
+    .notNull()
+    .references(() => deal.id);
 const person = (name: string) => uuid(name).references(() => userAccount.id);
 const linkId = () =>
   uuid('link_id')
@@ -55,7 +57,7 @@ const linkId = () =>
 
 /**
  * One named link to a deal: the customer's own, minted by the first share,
- * or one a person named for another contact. It holds a lead and nothing else of the
+ * or one a person named for another contact. It holds a deal and nothing else of the
  * deal — the phase is read from the deal's state on every open, never stored — and no expiry: a
  * view scope is permanent until revoked. Its address is a `link_token`'s; a link may
  * have several, each individually revocable.
@@ -68,11 +70,9 @@ export const customerLink = pgTable(
   {
     id: id(),
     tenantId: tenantId(),
-    leadId: uuid('lead_id')
-      .notNull()
-      .references(() => lead.id),
-    /** Who it was minted for; null names no contact — the customer's own, or someone the record does not hold. */
-    contactId: uuid('contact_id').references(() => contact.id),
+    dealId: dealId(),
+    /** Who it was minted for, by the host's id; null names no contact — the customer's own, or someone the record does not hold. */
+    contactId: uuid('contact_id'),
     /** The customer's own link, minted by the first share; a later share reuses only this one. */
     forCustomer: boolean('for_customer').notNull().default(false),
     label: text('label').notNull(),
@@ -85,12 +85,12 @@ export const customerLink = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    index('customer_link_tenant_lead_idx').on(table.tenantId, table.leadId),
+    index('customer_link_tenant_deal_idx').on(table.tenantId, table.dealId),
     uniqueIndex('customer_link_one_per_contact_key')
-      .on(table.tenantId, table.leadId, table.contactId)
+      .on(table.tenantId, table.dealId, table.contactId)
       .where(sql`${table.status} = 'active' and ${table.contactId} is not null`),
     uniqueIndex('customer_link_one_for_the_customer_key')
-      .on(table.tenantId, table.leadId)
+      .on(table.tenantId, table.dealId)
       .where(sql`${table.status} = 'active' and ${table.forCustomer}`),
     uniqueIndex('customer_link_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
@@ -196,7 +196,7 @@ export const acceptanceRecord = pgTable(
       .notNull()
       .references(() => linkToken.id),
     /** The link's own contact at that moment; absent exactly where the link's is. */
-    contactId: uuid('contact_id').references(() => contact.id),
+    contactId: uuid('contact_id'),
     proposalId: uuid('proposal_id')
       .notNull()
       .references(() => proposal.id),
@@ -220,7 +220,8 @@ export const acceptanceRecord = pgTable(
 /**
  * A question the customer asked on their link: their words, untouched, and the
  * phase they asked in. Stored is received — the page shows it so for the life of the link; the
- * reply is a call, so no answer is ever stored. `task_id` is the call task it raised.
+ * reply is a call, so no answer is ever stored. `task_id` is the call task it raised, by
+ * the host's id.
  *
  * Tenant-scoped, all four always, and APPEND-ONLY: SELECT and INSERT alone for `app_user`.
  */
@@ -230,13 +231,11 @@ export const customerQuestion = pgTable(
     id: id(),
     tenantId: tenantId(),
     linkId: linkId(),
-    leadId: uuid('lead_id')
-      .notNull()
-      .references(() => lead.id),
+    dealId: dealId(),
     phase: linkPhase('phase').notNull(),
     questionText: text('question_text').notNull(),
     askedAt: instant('asked_at').notNull(),
-    taskId: uuid('task_id').references(() => task.id),
+    taskId: uuid('task_id'),
   },
   (table) => [
     index('customer_question_tenant_link_idx').on(table.tenantId, table.linkId, table.askedAt),
@@ -256,14 +255,12 @@ export const callbackRequest = pgTable(
     id: id(),
     tenantId: tenantId(),
     linkId: linkId(),
-    leadId: uuid('lead_id')
-      .notNull()
-      .references(() => lead.id),
+    dealId: dealId(),
     phase: linkPhase('phase').notNull(),
     requestedAt: instant('requested_at').notNull(),
     namedAt: instant('named_at'),
     dueAt: instant('due_at').notNull(),
-    taskId: uuid('task_id').references(() => task.id),
+    taskId: uuid('task_id'),
   },
   (table) => [
     index('callback_request_tenant_link_idx').on(table.tenantId, table.linkId, table.requestedAt),

@@ -15,7 +15,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { type AssignRolesEditor, type RolesRemovalNotes, useAssignRoles } from './use-assign-roles';
 import { type DeactivateReassign, useDeactivateReassign } from './use-deactivate-reassign';
 import { type Invite, useInvite } from './use-invite';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { useShell } from './use-shell';
 import { type Team, useTeam } from './use-team';
 import { type TeamActs, useTeamActs } from './use-team-acts';
@@ -97,7 +97,7 @@ export function useTeamScreen(
   pack: FormatPack,
   notes: TeamScreenNotes,
 ): TeamScreen {
-  const { user } = useSession();
+  const rights = useRights();
   const shell = useShell();
   const team = useTeam(language);
   /* The confirm's act sends the move, which reads the confirm it belongs to: a ref joins the two. */
@@ -117,7 +117,7 @@ export function useTeamScreen(
   const roles = useTeamRoles(team, notes);
   const invite = useTeamInvite(team, pack, notes);
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'team'),
+    allowed: opensSettingsRow(rights, 'team'),
     team,
     company: shell.companyName ?? '',
     list: team.read.kind === 'ready' ? team.read.value : null,

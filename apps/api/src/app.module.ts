@@ -1,31 +1,36 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { AuditModule } from '@raylinea/server/audit';
+import { SessionGuard } from '@raylinea/server/auth/session.guard';
+import { CommonModule } from '@raylinea/server/common.module';
+import { FileModule } from '@raylinea/server/file';
+import { pinoHttpOptions } from '@raylinea/server/logging';
+import { MarketModule } from '@raylinea/server/market';
+import { TemporalModule } from '@raylinea/server/temporal/temporal.module';
+import { CatalogModule } from '@raylinea/studio-server/catalog';
+import { CustomerLinkModule } from '@raylinea/studio-server/customer-link';
+import { ProposalsModule } from '@raylinea/studio-server/proposals';
+import { SavedPartsModule } from '@raylinea/studio-server/saved-parts';
+import { SettingsModule } from '@raylinea/studio-server/settings';
+import { StudioModule } from '@raylinea/studio-server/studio';
 import { TsRestModule } from '@ts-rest/nest';
 import { LoggerModule } from 'nestjs-pino';
-import { SessionGuard } from './common/auth/session.guard';
-import { CommonModule } from './common/common.module';
-import { pinoHttpOptions } from './common/logging';
-import { TemporalModule } from './common/temporal/temporal.module';
-import { AuditModule } from './modules/audit/audit.public';
 import { AuthModule } from './modules/auth/auth.public';
-import { BillingModule, BillingStateGuard } from './modules/billing/billing.public';
+import {
+  BillingModule,
+  BillingStateGuard,
+  PlanLimitsModule,
+} from './modules/billing/billing.public';
 import { BillingNoticeModule } from './modules/billing/billing-notice.public';
 import { InvoiceDocumentModule } from './modules/billing/invoice-document.public';
-import { CatalogModule } from './modules/catalog/catalog.public';
+import { CompanySettingsModule } from './modules/company-settings/company-settings.public';
 import { CrmModule } from './modules/crm/crm.public';
-import { CustomerLinkModule } from './modules/customer-link/customer-link.public';
 import { DashboardsModule } from './modules/dashboards/dashboards.public';
-import { FileModule } from './modules/file/file.public';
 import { HealthModule } from './modules/health/health.public';
 import { InvitationModule } from './modules/invitation/invitation.public';
-import { MarketModule } from './modules/market/market.public';
 import { NotificationModule } from './modules/notification/notification.public';
 import { ProjectsModule } from './modules/projects/projects.public';
-import { ProposalsModule } from './modules/proposals/proposals.public';
-import { SavedPartsModule } from './modules/saved-parts/saved-parts.public';
 import { SearchModule } from './modules/search/search.public';
-import { SettingsModule } from './modules/settings/settings.public';
-import { StudioModule } from './modules/studio/studio.public';
 import { TenantModule } from './modules/tenant/tenant.public';
 import { UserModule } from './modules/user/user.public';
 
@@ -36,7 +41,7 @@ import { UserModule } from './modules/user/user.public';
  * today; the rest land with their slices: survey, agent, admin.
  *
  * The deny-by-default guard is bound HERE, as APP_GUARD, because this is the one module that
- * imports both `common/` (the guard) and the auth module (the `SessionResolver` it depends on);
+ * imports both `@raylinea/server` (the guard) and the auth module (the `SessionResolver` it depends on);
  * declared in CommonModule it would fail at boot in that module's injector.
  */
 @Module({
@@ -50,12 +55,14 @@ import { UserModule } from './modules/user/user.public';
     AuthModule,
     AuditModule,
     BillingModule,
+    PlanLimitsModule,
     BillingNoticeModule,
     InvoiceDocumentModule,
     TenantModule,
     UserModule,
     InvitationModule,
     SettingsModule,
+    CompanySettingsModule,
     NotificationModule,
     FileModule,
     CatalogModule,

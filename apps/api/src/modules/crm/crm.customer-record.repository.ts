@@ -8,10 +8,10 @@ import {
   lead,
   referral,
 } from '@raylinea/db';
+import { type Reader } from '@raylinea/server/auth/reader';
 import { and, asc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { leadScopeWhere } from './crm.scope.repository';
-import type { LeadReader } from './internal/reader';
 
 /*
  * A customer as their record shows it and the contacts it lists — each other
@@ -26,7 +26,7 @@ import type { LeadReader } from './internal/reader';
  */
 export async function customerNamesInScope(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   customerIds: readonly string[],
 ): Promise<ReadonlyMap<string, string | null>> {
   if (customerIds.length === 0) return new Map();
@@ -85,7 +85,7 @@ const referredCustomer = alias(customer, 'referred_customer');
  */
 export async function customerRecordOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   customerId: string,
 ): Promise<Customer | null> {
   const { tenantId } = reader;

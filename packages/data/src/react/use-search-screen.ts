@@ -22,6 +22,7 @@ import { useAction } from './action';
 import { useRepositories } from './context';
 import { leadActFailureOf } from './lead-detail-cache';
 import { readOf } from './read';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { useSettled } from './use-settled';
 
@@ -57,6 +58,7 @@ interface Answer {
 
 export function useSearchScreen({ pack }: { readonly pack: FormatPack }): SearchScreen {
   const { user, chosenHome } = useSession();
+  const rights = useRights();
   const repositories = useRepositories();
   const queryClient = useQueryClient();
   const tenantId = user?.tenant?.id ?? '';
@@ -113,8 +115,8 @@ export function useSearchScreen({ pack }: { readonly pack: FormatPack }): Search
       readerId: user?.id ?? null,
       opens: {
         leadsList: offersDoor(shell, 'leads'),
-        team: opensSettingsRow(roles, 'team'),
-        catalog: opensSettingsRow(roles, 'catalog'),
+        team: opensSettingsRow(rights, 'team'),
+        catalog: opensSettingsRow(rights, 'catalog'),
       },
       canReopen: can(roles, 'crm.lead_state_changes'),
       reopens,

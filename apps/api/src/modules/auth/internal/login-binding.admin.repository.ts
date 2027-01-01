@@ -7,8 +7,8 @@ import {
   userAccount,
 } from '@raylinea/db';
 import type { LoginBindOutcome, LoginProvider } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../../common/db/admin.token';
 import { type AccountRow, accountColumns } from './account.admin.repository';
 import { OtpAdminRepository } from './otp.admin.repository';
 

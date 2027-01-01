@@ -1,11 +1,3 @@
-import { advanceStage } from '../crm/lifecycle';
-import {
-  isClosed,
-  type LeadLifecycle,
-  type LeadTransition,
-  stateMove,
-} from '../crm/lifecycle-model';
-import type { LeadStage, TaskProvenance } from '../crm/vocabulary';
 import { type Freshness, issueBlockedBy } from '../format/freshness';
 import type { ProposalAnswer, ProposalStatus } from './vocabulary';
 
@@ -51,62 +43,50 @@ export const PROPOSAL_ACT_REFUSALS = [
 ] as const;
 export type ProposalActRefusal = (typeof PROPOSAL_ACT_REFUSALS)[number];
 
-interface LeadEffect {
-  readonly lead: LeadLifecycle;
-  readonly transitions: readonly LeadTransition[];
+/** What an act on a proposal reads of its deal: a closed or a won one takes few of them. */
+export interface DealStanding {
+  /** Lost, disqualified or junk, until a reopen. */
+  readonly closed: boolean;
+  readonly won: boolean;
 }
 
+interface Refused {
+  readonly kind: 'refused';
+  readonly refusal: ProposalActRefusal;
+}
+
+/** An act's answer: the proposal after it, or why it was refused, with nothing changed. */
 export type ProposalActResult =
+  | { readonly kind: 'moved'; readonly next: ProposalStatusFacts }
+  | Refused;
+
+export type ProposalShareResult =
   | {
       readonly kind: 'moved';
       readonly next: ProposalStatusFacts;
-      /** The lead after the act and every move it made, in order; empty when nothing moved. */
-      readonly lead: LeadEffect;
-      /** The task the act raises on the lead's owner; `null` for none. */
-      readonly raisesTask: TaskProvenance | null;
-      /** The open proposal follow-up closes: the customer answered. */
-      readonly closesFollowUp: boolean;
-      /** A newer proposal went live: every other live proposal on the lead turns superseded. */
-      readonly supersedesOthers: boolean;
+      /** A newer version went out: every other live proposal on the deal turns superseded. */
+      readonly goesLive: boolean;
+      /** The customer has not answered the version they now hold, so someone follows it up. */
+      readonly awaitsAnswer: boolean;
     }
-  | { readonly kind: 'refused'; readonly refusal: ProposalActRefusal };
+  | Refused;
 
-function refused(refusal: ProposalActRefusal): ProposalActResult {
+function refused(refusal: ProposalActRefusal): Refused {
   return { kind: 'refused', refusal };
 }
 
 /**
- * What an act on a proposal does to its lead: a parked lead wakes, since the
- * act is activity on it, and the stage moves forward to `to` where it is not already there or past —
- * reaching it already is success, never a refusal, and the funnel never runs back.
- */
-function leadAfter(lead: LeadLifecycle, to: LeadStage | null): LeadEffect {
-  const parked = lead.state === 'snoozed' || lead.state === 'dormant';
-  const woken: LeadEffect = parked
-    ? {
-        lead: { ...lead, state: null, wakeOn: null },
-        transitions: stateMove(lead, null, 'automation'),
-      }
-    : { lead, transitions: [] };
-  if (to === null) return woken;
-  const advanced = advanceStage(woken.lead, to, 'automation');
-  if (advanced.kind !== 'moved') return woken;
-  return { lead: advanced.next, transitions: [...woken.transitions, ...advanced.transitions] };
-}
-
-/**
  * *Share*: the person's mark that the latest version went out. A newer version
- * than the link serves goes live — the status reads `shared`, answering opens on it, and the lead
- * reads `proposal` — and a version already live is simply shared again. Each share raises the
- * follow-up, so a second one moves its date — except a share again of a version the customer
- * already answered: nobody chases an answer.
+ * than the link serves goes live — the status reads `shared` and answering opens on it — and a
+ * version already live is simply shared again. Each share awaits an answer, except a share again of
+ * a version the customer already answered: nobody chases an answer.
  */
 export function shareProposal(
   proposal: ProposalStatusFacts,
-  lead: LeadLifecycle,
-): ProposalActResult {
+  deal: Pick<DealStanding, 'closed'>,
+): ProposalShareResult {
   if (proposal.latestVersion === null) return refused('not_generated');
-  if (isClosed(lead)) return refused('lead_closed');
+  if (deal.closed) return refused('lead_closed');
   const goesLive = proposal.latestVersion !== proposal.sharedVersion;
   const dead = proposal.status === 'withdrawn' || proposal.status === 'superseded';
   if (!goesLive && dead) return refused('nothing_new_to_share');
@@ -115,45 +95,16 @@ export function shareProposal(
     next: goesLive
       ? { ...proposal, status: 'shared', sharedVersion: proposal.latestVersion, answer: null }
       : proposal,
-    lead: leadAfter(lead, 'proposal'),
-    raisesTask: goesLive || proposal.answer === null ? 'proposal_shared' : null,
-    closesFollowUp: false,
-    supersedesOthers: goesLive,
+    goesLive,
+    awaitsAnswer: goesLive || proposal.answer === null,
   };
 }
 
-const AFTER_ANSWER: Readonly<
-  Record<
-    ProposalAnswer,
-    {
-      readonly status: ProposalStatus;
-      readonly leadStage: LeadStage | null;
-      readonly raisesTask: TaskProvenance | null;
-      readonly closesFollowUp: boolean;
-    }
-  >
-> = {
-  /** An Accept never makes the lead won — a person's Mark won does. */
-  accept: {
-    status: 'accepted',
-    leadStage: null,
-    raisesTask: 'proposal_accepted',
-    closesFollowUp: true,
-  },
+const AFTER_ANSWER: Readonly<Record<ProposalAnswer, ProposalStatus>> = {
+  accept: 'accepted',
   /** The proposal stays shared while the rep prepares a new version. */
-  negotiate: {
-    status: 'shared',
-    leadStage: 'negotiating',
-    raisesTask: null,
-    closesFollowUp: false,
-  },
-  /** A decline never marks the lead lost: a person gives the reason. */
-  decline: {
-    status: 'declined',
-    leadStage: null,
-    raisesTask: 'proposal_declined',
-    closesFollowUp: true,
-  },
+  negotiate: 'shared',
+  decline: 'declined',
 };
 
 /**
@@ -164,7 +115,7 @@ const AFTER_ANSWER: Readonly<
  */
 export function answerProposal(
   proposal: ProposalStatusFacts,
-  lead: LeadLifecycle,
+  deal: DealStanding,
   answer: ProposalAnswer,
   version: number,
   /** The served version's figures as they stand now — what Share also reads. */
@@ -174,22 +125,14 @@ export function answerProposal(
   if (proposal.status === 'withdrawn' || proposal.status === 'superseded') {
     return refused('not_active');
   }
-  if (isClosed(lead)) return refused('lead_closed');
-  if (lead.stage === 'won') return refused('deal_won');
+  if (deal.closed) return refused('lead_closed');
+  if (deal.won) return refused('deal_won');
   if (version !== proposal.sharedVersion) return refused('version_not_current');
   if (proposal.answer !== null) return refused('already_answered');
   if (answer === 'accept' && issueBlockedBy(figures) !== null) {
     return refused('figures_not_current');
   }
-  const after = AFTER_ANSWER[answer];
-  return {
-    kind: 'moved',
-    next: { ...proposal, status: after.status, answer },
-    lead: leadAfter(lead, after.leadStage),
-    raisesTask: after.raisesTask,
-    closesFollowUp: after.closesFollowUp,
-    supersedesOthers: false,
-  };
+  return { kind: 'moved', next: { ...proposal, status: AFTER_ANSWER[answer], answer } };
 }
 
 /** The statuses of a proposal the customer's link is serving: shared, and answered or not. */
@@ -233,25 +176,18 @@ export function liveOnItsLead(status: ProposalStatus, won: boolean): boolean {
 /**
  * A person withdraws their proposal: any generated proposal that is not already
  * withdrawn or superseded, on a deal not yet won — a won deal's project runs on its proposal.
- * Nothing withdraws by itself, and the lead does not move.
+ * Nothing withdraws by itself, and the deal does not move.
  */
 export function withdrawProposal(
   proposal: ProposalStatusFacts,
-  lead: LeadLifecycle,
+  deal: Pick<DealStanding, 'won'>,
 ): ProposalActResult {
   if (proposal.latestVersion === null) return refused('not_generated');
-  if (lead.stage === 'won') return refused('deal_won');
+  if (deal.won) return refused('deal_won');
   if (proposal.status === 'withdrawn' || proposal.status === 'superseded') {
     return refused('not_active');
   }
-  return {
-    kind: 'moved',
-    next: { ...proposal, status: 'withdrawn' },
-    lead: { lead, transitions: [] },
-    raisesTask: null,
-    closesFollowUp: true,
-    supersedesOthers: false,
-  };
+  return { kind: 'moved', next: { ...proposal, status: 'withdrawn' } };
 }
 
 /** What Mark won may take from a proposal. */

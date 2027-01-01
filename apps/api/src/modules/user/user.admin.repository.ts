@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, userAccount } from '@raylinea/db';
 import type { MeasurementSystem, NumberEntry, StudioHelper, UiLanguage } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 export interface ProfileRow {
   readonly id: string;

@@ -1,5 +1,5 @@
 import type { Capability } from '../authz/capabilities';
-import { can } from '../authz/policy';
+import { may, type Rights, rightsOfRoles } from '../authz/rights';
 import type { RolePreset } from '../authz/roles';
 
 /**
@@ -29,7 +29,7 @@ export type SettingsRow = (typeof SETTINGS_ROWS)[number];
 /**
  * Where each row sits and what opens it: the matrix's own capability (the list
  * never offers a screen the role cannot open), or none for a screen every signed-in person has.
- * A limited grant opens the row (`can`), as it opens the screen.
+ * A limited grant opens the row (`may`), as it opens the screen.
  */
 const SETTINGS_ROW_RULE: Record<SettingsRow, { group: SettingsGroup; opens: Capability | null }> = {
   profile: { group: 'you', opens: null },
@@ -101,10 +101,10 @@ export interface SettingsListView<Words extends string = string> {
   readonly groups: readonly SettingsListGroup<Words>[];
 }
 
-/** Whether the held presets open this row — a row every person has, or one the matrix grants. */
-export function opensSettingsRow(roles: readonly RolePreset[], row: SettingsRow): boolean {
+/** Whether these rights open this row — a row every person has, or one the matrix grants. */
+export function opensSettingsRow(rights: Rights, row: SettingsRow): boolean {
   const { opens } = SETTINGS_ROW_RULE[row];
-  return opens === null || can(roles, opens);
+  return opens === null || may(rights, opens);
 }
 
 /**
@@ -112,9 +112,10 @@ export function opensSettingsRow(roles: readonly RolePreset[], row: SettingsRow)
  * group with none left out. A role's rows follow the matrix, never a table of their own.
  */
 export function settingsRowsFor(roles: readonly RolePreset[]): readonly SettingsGroupRows[] {
+  const rights = rightsOfRoles(roles);
   return SETTINGS_GROUPS.flatMap((group) => {
     const rows = SETTINGS_ROWS.filter(
-      (row) => SETTINGS_ROW_RULE[row].group === group && opensSettingsRow(roles, row),
+      (row) => SETTINGS_ROW_RULE[row].group === group && opensSettingsRow(rights, row),
     );
     return rows.length === 0 ? [] : [{ group, rows }];
   });

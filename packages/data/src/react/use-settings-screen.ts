@@ -9,6 +9,7 @@ import {
   shellViewFor,
   type WorkDestination,
 } from '@raylinea/domain';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 
 /**
@@ -40,6 +41,7 @@ export interface SettingsScreen {
 
 export function useSettingsScreen(): SettingsScreen {
   const { user, chosenHome } = useSession();
+  const rights = useRights();
   const roles = user?.tenant?.roles ?? [];
   return {
     personName: user?.name ?? '',
@@ -48,7 +50,7 @@ export function useSettingsScreen(): SettingsScreen {
     firstBeside: firstSettingsPageBeside(roles),
     openedRow: (segment) => {
       const row = settingsRowOfSegment(segment);
-      return row !== null && opensSettingsRow(roles, row) ? row : null;
+      return row !== null && opensSettingsRow(rights, row) ? row : null;
     },
   };
 }

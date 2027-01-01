@@ -195,6 +195,7 @@ export type {
 } from './lifecycle-model';
 export { isClosed, isClosedState, LEAD_ACT_REFUSALS } from './lifecycle-model';
 export { flagDormant, snooze, wake, wakeNow, wokenByCustomer } from './lifecycle-parking';
+export { leadAfterProposal, type ProposalNews } from './lifecycle-proposal';
 export type {
   MergeCustomer,
   MergedPrimary,

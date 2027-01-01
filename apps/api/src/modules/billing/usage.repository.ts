@@ -9,8 +9,8 @@ import {
   userAccount,
 } from '@raylinea/db';
 import { isBilledMeter, type LedgerMeter } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, desc, eq, gte, inArray, lt, notInArray, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /** A half-open window of instants, `[from, to)`. */
 export interface UsageWindow {

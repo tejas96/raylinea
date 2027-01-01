@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { billingCheckout, type Db, subscription, subscriptionInvoice } from '@raylinea/db';
 import { type CollectionKind, MS_PER_DAY, PAST_DUE_GRACE_DAYS } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gt, inArray, isNotNull, isNull, type SQL } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** One thing the gateway collects on: a subscription or payment link, and how. */
 export interface CollectedRef {

@@ -1,9 +1,9 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
-import { lead, type TenantPool } from '@raylinea/db';
+import { lead, leadFile, type TenantPool } from '@raylinea/db';
 import { can, leadScopeOf } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { FileSubjectRegistry } from '@raylinea/server/file';
 import { and, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { FileSubjectRegistry } from '../file/file.public';
 import { leadScopeWhere } from './crm.scope.repository';
 
 /**
@@ -35,5 +35,14 @@ export class CrmFileSubjects implements OnModuleInit {
         return found !== undefined;
       });
     });
+    this.registry.registerNamer('lead', (tenantId, _leadId, fileId) =>
+      this.db.withTenantTransaction(tenantId, async (tx) => {
+        const [listed] = await tx
+          .select({ name: leadFile.name })
+          .from(leadFile)
+          .where(and(eq(leadFile.tenantId, tenantId), eq(leadFile.fileId, fileId)));
+        return listed?.name ?? null;
+      }),
+    );
   }
 }

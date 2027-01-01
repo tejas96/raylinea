@@ -9,9 +9,9 @@ import {
   refusalToRecord,
 } from '@raylinea/domain';
 import { receiptNumberOf } from '@raylinea/domain/server';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey } from '@raylinea/server/creation-key';
 import { and, eq, sql } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey } from '../../common/creation-key';
 import { type StoodPart, stoodPartsOf } from './internal/money';
 import type { ProjectReader } from './internal/reader';
 import type { LockedProject } from './projects.lock.repository';

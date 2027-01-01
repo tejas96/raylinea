@@ -8,14 +8,15 @@ import {
 import { PROJECT_ACT_REFUSED, type ProjectDetail, projectActsContract } from '@raylinea/contracts';
 import { type Capability, can, type FormatPack, packLabel, stageLabel } from '@raylinea/domain';
 import { projectMovedNotice } from '@raylinea/i18n';
-import type { Act } from '../../common/auth/session-context';
-import { refusalWithFacts } from '../../common/errors/contract-exception';
-import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { OutboxDispatcher } from '@raylinea/server/temporal/outbox.dispatcher';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguageWith,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import type { ProjectReader } from './internal/reader';
 import type { ActContext, ProjectStep } from './projects.act-kit.repository';
 import { ProjectsActsRepository } from './projects.acts.repository';
@@ -37,6 +38,7 @@ export class ProjectsActsService {
   constructor(
     @Inject(ProjectsActsRepository) private readonly acts: ProjectsActsRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(OutboxDispatcher) private readonly dispatcher: OutboxDispatcher,
     @Inject(ProjectsPaymentWordsService) private readonly paymentWords: ProjectsPaymentWordsService,
@@ -109,7 +111,7 @@ export class ProjectsActsService {
                 : why,
           });
         }),
-      quietHours: await this.settings.quietHoursOf(tenantId),
+      quietHours: await this.quiet.of(tenantId),
       payments: await this.paymentWords.wordsOf(tenantId),
     };
   }

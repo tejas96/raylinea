@@ -1,11 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type DbTransaction, project, projectTranche, type TenantPool } from '@raylinea/db';
 import { mayPutVersionInForce } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { versionById } from '@raylinea/studio-server/proposals';
 import { and, eq, inArray } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 import { recordActivity } from '../crm/crm.public';
-import { versionById } from '../proposals/proposals.public';
 import type { ProjectReader } from './internal/reader';
 import type { ActContext, StepOutcome } from './projects.act-kit.repository';
 import { done, forbidden, refusedWith } from './projects.act-kit.repository';

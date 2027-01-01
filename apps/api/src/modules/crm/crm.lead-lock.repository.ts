@@ -1,8 +1,10 @@
 import type { LeadDetail } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, tenant } from '@raylinea/db';
 import { type CalendarDate, type LeadLifecycle, localDate } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, asc, eq, inArray, type SQL } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
 import { loadLeadDetail } from './crm.lead-detail.repository';
 import { leadScopeWhere } from './crm.scope.repository';
 import {
@@ -11,8 +13,6 @@ import {
   type MovedLead,
 } from './crm.timeline.repository';
 import { type LeadLifecycleRow, lifecycleOf } from './internal/lead-lifecycle';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /*
  * The lead an act works on: LOCKED for the rest of the caller's transaction,
@@ -66,7 +66,7 @@ export async function lockLeads(
 /** The lead in this company and the reader's scope, locked; `null` answers 404. */
 export function lockLeadInScope(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
 ): Promise<LockedLead | null> {
   return lockedLead(tx, reader.tenantId, leadId, leadScopeWhere(reader.scope, reader.actorId));
@@ -148,9 +148,9 @@ export function personOf(act: Act): ActivityActorRef {
 /** The lead as the act left it, read on the act's own transaction for its answer. */
 export async function detailAfterAct(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadId: string,
-  money: LeadMoney,
+  money: TenantMoney,
 ): Promise<LeadDetail> {
   const detail = await loadLeadDetail(tx, reader, leadId, money);
   if (detail === null) throw new Error(`lead ${leadId} vanished inside its own transaction`);

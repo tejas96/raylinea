@@ -19,12 +19,12 @@ import {
   sameImportMapping,
   takesImportMapping,
 } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { ContractException } from '../../common/errors/contract-exception';
-import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
-import { stepCannotSucceed } from '../../common/temporal/temporal.activity-host';
-import { FileService, readSpreadsheet } from '../file/file.public';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { FileService, readSpreadsheet } from '@raylinea/server/file';
+import { OutboxDispatcher } from '@raylinea/server/temporal/outbox.dispatcher';
+import { stepCannotSucceed } from '@raylinea/server/temporal/temporal.activity-host';
 import { CrmLeadImportRepository, type LeadImportJob } from './crm.lead-import.repository';
 import { CrmLeadImportRowsRepository } from './crm.lead-import-rows.repository';
 import { LEAD_SPREADSHEET, leadImportWire, MAPPING_FIELD_OF } from './internal/lead-import-wire';

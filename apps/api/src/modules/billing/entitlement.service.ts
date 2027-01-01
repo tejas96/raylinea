@@ -7,8 +7,8 @@ import {
   limitOf,
   type MarketPack,
 } from '@raylinea/domain';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { MarketPackService } from '../market/market.public';
 import { EntitlementAdminRepository, type LimitsFor } from './entitlement.admin.repository';
 import { EntitlementRepository } from './entitlement.repository';
 import {

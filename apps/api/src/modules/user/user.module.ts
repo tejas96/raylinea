@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { FileModule } from '../file/file.public';
+import { FileModule } from '@raylinea/server/file';
 import { UserAdminRepository } from './user.admin.repository';
 import { UserController } from './user.controller';
 import { UserPhotoRepository } from './user.photo.repository';

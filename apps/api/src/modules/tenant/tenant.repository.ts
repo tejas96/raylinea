@@ -17,10 +17,10 @@ import {
   type MembershipStatus,
   type RolePreset,
 } from '@raylinea/domain';
+import { recordAuditEntry } from '@raylinea/server/audit';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, desc, eq, sql } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { recordAuditEntry } from '../audit/audit.public';
 import { type TenantRow, tenantColumns } from './tenant.admin.repository';
 import { type MemberRow, memberQuery, withRoles } from './tenant.members.repository';
 

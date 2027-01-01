@@ -57,7 +57,9 @@ authoritative doc for that layer; this table is only the index.
 | `packages/domain` | Pure, isomorphic domain logic (formatters, policy, invariants) — bottom of the graph | [packages/domain/CLAUDE.md](packages/domain/CLAUDE.md) |
 | `packages/env` | The **only** package allowed to read a raw environment source | [packages/env/CLAUDE.md](packages/env/CLAUDE.md) |
 | `packages/i18n` | One Lingui catalog (EN/HI/MR) shared by web + mobile | [packages/i18n/CLAUDE.md](packages/i18n/CLAUDE.md) |
+| `packages/server` | What every Nest server stands on: session, database doors, errors, workflow steps, files, audit, market packs | [packages/server/CLAUDE.md](packages/server/CLAUDE.md) |
 | `packages/studio` | The 3D design studio and the proposal flow — the web screens an app mounts, with no app in them | [packages/studio/CLAUDE.md](packages/studio/CLAUDE.md) |
+| `packages/studio-server` | The server side of the studio and its proposals — the modules an app mounts, with no app in them | [packages/studio-server/CLAUDE.md](packages/studio-server/CLAUDE.md) |
 | `packages/theme` | Tokens, semantic layer and the RN theme object — GENERATED from the live design system, never hand-edited | — |
 | `packages/ui` | The design system, BOTH platforms: one folder per component as `<Name>.tsx` (web) + `<Name>.native.tsx` (RN) over one shared `<Name>.types.ts` | — |
 | `tests/invariants` | Cross-cutting invariant checks (tenancy, enum parity, schema parity, format rendering) against real state | [tests/invariants/CLAUDE.md](tests/invariants/CLAUDE.md) |
@@ -181,7 +183,7 @@ The production server's ports are in `infra/server/compose.yaml`. Only the publi
 **`@raylinea/env` (`packages/env`) is the only package in this repo allowed to read a raw
 `process.env`.** This is enforced by Biome's `noProcessEnv` rule, whose override in `biome.json`
 names the few allowed paths, and by Turborepo's `boundaries` tags (the `env` tag is only
-importable from the `app` tag) — both run in `pnpm lint`, so you cannot accidentally read an env
+importable from the `app`, `server` and `studio-server` tags) — both run in `pnpm lint`, so you cannot accidentally read an env
 var from the wrong place; lint fails naming exactly where.
 
 **To add or change a variable:**

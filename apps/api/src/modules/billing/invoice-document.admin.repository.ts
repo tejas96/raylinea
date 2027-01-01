@@ -22,8 +22,8 @@ import {
   type Tier,
   type UiLanguage,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, isNull } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** What one line sells: the plan on its cycle, or one overage add-on at its fixed rate. */
 export type DocumentLineSells =

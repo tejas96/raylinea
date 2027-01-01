@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { LeadFile } from '@raylinea/contracts';
 import { type DbTransaction, file, leadFile, type TenantPool, userAccount } from '@raylinea/db';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, isNotNull } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from './crm.lead-columns.repository';
 import { findLeadInScope } from './crm.lead-detail.repository';
 import { lockLeadInScope } from './crm.lead-lock.repository';
-import type { LeadReader } from './internal/reader';
 
 /** A file put on the lead: its stored file and the name the team reads it by. */
 export interface LeadFileAttach {
@@ -35,7 +35,7 @@ export class CrmLeadFilesRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /** The lead's files; `null` when the lead is not one the reader may see. */
-  async list(reader: LeadReader, leadId: string): Promise<LeadFile[] | null> {
+  async list(reader: Reader, leadId: string): Promise<LeadFile[] | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
       if ((await findLeadInScope(tx, reader, leadId)) === null) return null;
       return leadFilesOf(tx, reader.tenantId, leadId);
@@ -44,7 +44,7 @@ export class CrmLeadFilesRepository {
 
   /** A stored file put on the lead; the same file again adds no second row. */
   async attach(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     attach: LeadFileAttach,
     act: Act,

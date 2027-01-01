@@ -17,8 +17,8 @@ import {
   platformSaleTotal,
   sumMinorUnits,
 } from '@raylinea/domain/server';
+import { recordOutboxEvent } from '@raylinea/server/temporal/outbox.repository';
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { recordOutboxEvent } from '../../common/temporal/outbox.repository';
 import {
   type CollectedAddOn,
   markInvoiced,

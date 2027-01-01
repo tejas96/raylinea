@@ -34,6 +34,7 @@ import { useRepositories } from './context';
 import { pageRead } from './page-read';
 import { readOf } from './read';
 import { type ChosenPicture, useCompanyLogo } from './use-company-logo';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 
 /** The company profile in one of its lives, as both screens consume it (Law 11). */
@@ -105,6 +106,7 @@ export function useCompanyProfile(
   { onSaved }: { onSaved?: () => void } = {},
 ): CompanyProfileStep {
   const { user, putOffSetup } = useSession();
+  const rights = useRights();
   const repositories = useRepositories();
   const queryClient = useQueryClient();
   const tenantId = user?.tenant?.id ?? '';
@@ -223,7 +225,7 @@ export function useCompanyProfile(
     change(({ values, open }) => ({ values: next(values), open }));
   return {
     life,
-    allowed: life === 'setup' || opensSettingsRow(user?.tenant?.roles ?? [], 'company_profile'),
+    allowed: life === 'setup' || opensSettingsRow(rights, 'company_profile'),
     read,
     saveFailed: save.failure !== null,
     values: held?.values ?? COMPANY_PROFILE_UNREAD.values,

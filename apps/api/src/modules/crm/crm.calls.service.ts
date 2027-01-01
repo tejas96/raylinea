@@ -7,12 +7,12 @@ import {
   leadCallsContract,
 } from '@raylinea/contracts';
 import { callBackWindowOf } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmCallsRepository, type LeadWorkOutcome } from './crm.calls.repository';
-import { moneyOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /**
  * Calls and notes on a lead: the attempt log and its one retry,
@@ -29,7 +29,7 @@ export class CrmCallsService {
   ) {}
 
   async logCall(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: LogCall,
     headers: CreateHeaders,
@@ -50,7 +50,7 @@ export class CrmCallsService {
   }
 
   async addNote(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: AddNote,
     headers: CreateHeaders,

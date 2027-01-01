@@ -1,5 +1,5 @@
 import type { IdentityProvider, IdentityVerdict } from '@raylinea/contracts';
-import { ENV } from '../../../config/env';
+import { ENV } from '@raylinea/server/env';
 
 /** A token the double accepts: `test-google:<subject>`, or `test-google:<subject>:<nonce>`. */
 export const TEST_GOOGLE_TOKEN_PREFIX = 'test-google:';

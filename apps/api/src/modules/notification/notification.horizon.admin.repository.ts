@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, notification } from '@raylinea/db';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { inArray, lt } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /**
  * The centre's horizon, enforced on the rows themselves: every company's notices
