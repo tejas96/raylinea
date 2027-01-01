@@ -311,7 +311,6 @@
         "!**/*.repository.ts",
         "!**/apps/*/src/common/db/**",
         "!**/apps/*/src/scripts/**",
-        "!**/apps/*/tests/**",
         "!**/node_modules/**",
         "!**/dist/**",
         "!**/.next/**"
@@ -538,7 +537,6 @@
       "includes": [
         "packages/env/src/server.ts",
         "apps/*/lib/env.ts",
-        "vitest.config.mts",
         "tests/qa-seed/playwright.config.ts"
       ],
       "linter": {

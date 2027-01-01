@@ -49,8 +49,8 @@ persistence:
         password: "temporal"
         # A budget PER SERVICE, not per cluster: each of the five services in
         # TEMPORAL_SERVICES opens its own pool to each store, so Temporal can hold
-        # 5 × (this + visibility's) = 40. Raised past that, Temporal and the api's tests
-        # together exhaust Postgres's 100 connections and the tests fail with 53300.
+        # 5 × (this + visibility's) = 40. Raised past that, Temporal and the api's own
+        # pools can exhaust Postgres's 100 connections, and the api fails with 53300.
         maxConns: 6
         maxIdleConns: 6
         maxConnLifetime: "1h"

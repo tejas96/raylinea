@@ -14,7 +14,6 @@ export type {
 } from './google-sign-in';
 export type { InvitationLife, InvitationStatus } from './invitation-policy';
 export {
-  INVITATION_EXPIRY_DAYS,
   INVITATION_STATUSES,
   INVITATIONS_PER_TENANT_PER_DAY,
   invitationExpiresAt,
@@ -28,7 +27,6 @@ export type { InviteJoinOutcome, InviteJoinResult } from './invite-join';
 export { landingFor, type SessionLanding } from './landing';
 export type {
   LoginBindingFacts,
-  LoginBindingRoad,
   LoginBindOutcome,
   LoginProvider,
 } from './login-binding';
@@ -87,7 +85,6 @@ export {
   OTP_REQUEST_WINDOW_MINUTES,
   OTP_REQUESTS_PER_DAY,
   OTP_REQUESTS_PER_WINDOW,
-  otpExpiresAt,
   otpHistorySince,
   otpLockedUntil,
   otpRequestDecision,

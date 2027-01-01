@@ -15,7 +15,6 @@ export {
 } from './basis-points';
 
 export {
-  AMOUNT_WHOLE_DIGITS_MAX,
   amountFitsWire,
   type MinorUnits,
   minorUnits,

@@ -16,8 +16,8 @@ export type PackVersion = string & { readonly [PACK_VERSION]: 'pack' };
 
 /**
  * `revision` is the pack's ordinal: 1 is the first published revision. Anything else is an
- * authoring error and is thrown rather than smoothed over. A pack literal throws at import time
- * in the first test run; a stored row throws at read time, before anything reads it.
+ * authoring error and is thrown rather than smoothed over. A pack literal throws at import time;
+ * a stored row throws at read time, before anything reads it.
  */
 export function packVersion(market: MarketCode, revision: number): PackVersion {
   if (!Number.isInteger(revision) || revision < 1) {

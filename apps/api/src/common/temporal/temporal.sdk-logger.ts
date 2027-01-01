@@ -20,7 +20,7 @@ const LINE_LEVEL: Record<LogLevel, LineLevel> = {
  * `error`; it is written as `err` so the error ALLOWLIST serialises it, not every property a
  * driver hangs on it (a failed query's parameters).
  */
-export function temporalLoggerWritingTo(writer: LogLineWriter): DefaultLogger {
+function temporalLoggerWritingTo(writer: LogLineWriter): DefaultLogger {
   return new DefaultLogger('INFO', ({ level, message, meta }) => {
     const { error, ...fields } = meta ?? {};
     writer[LINE_LEVEL[level]](error === undefined ? fields : { ...fields, err: error }, message);

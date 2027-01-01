@@ -131,7 +131,7 @@ jobs:
         # pnpm check:all = build → lint (Biome and its plugins, dependency-cruiser, sherif, turbo
         # boundaries) → typecheck → check:dupes → check:openapi (spec freshness, then no breaking
         # change against origin/main) → check:catalogs
-        # → test (invariants, with this job's database). No unit test runs (CLAUDE.md §3).
+        # → test (invariants, with this job's database).
         # BUILD FIRST: dependency-cruiser resolves a workspace import through the target's
         # `main`/`types`, which point at dist/ — so before anything is built the edge does not
         # exist and every rule aimed at a dist-shipping package reports clean.

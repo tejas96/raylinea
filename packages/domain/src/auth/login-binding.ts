@@ -19,7 +19,7 @@ export type LoginProvider = (typeof LOGIN_PROVIDERS)[number];
  * after the code matched — the front door never says which number holds which login before the
  * phone is proven.
  */
-export type LoginBindingRoad = 'session' | 'linked-elsewhere' | 'not-linked' | 'bind';
+type LoginBindingRoad = 'session' | 'linked-elsewhere' | 'not-linked' | 'bind';
 
 export interface LoginBindingFacts {
   /** The phone of the account this login is linked to, or null when it is linked to none. */

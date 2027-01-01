@@ -55,7 +55,7 @@ const SECRET_IN_PATH: readonly RegExp[] = [/^(\/invitations\/landing\/)[^/]+/i];
  * `req.query`. The route parameters only repeat the path, secret segments included, so they
  * are dropped.
  */
-export function loggedRequest<R extends { url?: unknown; params?: unknown }>(
+function loggedRequest<R extends { url?: unknown; params?: unknown }>(
   serialized: R,
 ): Omit<R, 'params'> & { url: string } {
   const { params: _repeatsThePath, ...rest } = serialized;
@@ -63,7 +63,7 @@ export function loggedRequest<R extends { url?: unknown; params?: unknown }>(
 }
 
 /** The path a log line may show: no query string, and no secret segment (`SECRET_IN_PATH`). */
-export function loggedPath(url: string): string {
+function loggedPath(url: string): string {
   const path = url.split('?')[0] ?? '';
   return SECRET_IN_PATH.reduce((logged, secret) => logged.replace(secret, '$1[redacted]'), path);
 }

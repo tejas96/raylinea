@@ -19,7 +19,7 @@ export const fileSubjectKindSchema = z.enum(FILE_SUBJECT_KINDS);
  * same digest the store verifies but never string-equals the one it reports back, so `complete`
  * would refuse the right bytes forever.
  */
-export const checksumSha256Schema = z.string().regex(/^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/);
+const checksumSha256Schema = z.string().regex(/^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$/);
 
 /**
  * One stored file as a client sees it. No field names the store, the bucket or

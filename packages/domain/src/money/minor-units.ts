@@ -16,7 +16,7 @@ export type MinorUnits = number & { readonly [MINOR_UNITS]: 'money' };
  * it and a form refuses a larger figure before it sends. Raise it and an amount at three fraction
  * digits can pass the safe-integer range of `minorUnits`, which then throws instead of refusing.
  */
-export const AMOUNT_WHOLE_DIGITS_MAX = 12;
+const AMOUNT_WHOLE_DIGITS_MAX = 12;
 
 /** Whether a typed major-unit figure fits the wire's whole digits — a form asks before it sends. */
 export function amountFitsWire(figure: number): boolean {

@@ -9,7 +9,6 @@ export { FILE_SIGNATURE_BYTES, matchesFileSignature } from './file-signature';
 export type { FileDeclarationVerdict, FileSubjectKind, FileSubjectRule } from './rules';
 export {
   FILE_DOWNLOAD_LINK_SECONDS,
-  FILE_MAX_BYTES,
   FILE_STORE_ATTEMPTS,
   FILE_STORE_CONNECT_MS,
   FILE_STORE_REQUEST_MS,

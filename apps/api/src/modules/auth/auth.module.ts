@@ -12,7 +12,6 @@ import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { AuthAdminRepository } from './internal/auth.admin.repository';
 import { JoseGoogleIdentity } from './internal/google-identity.jose';
-import { TestGoogleIdentity } from './internal/google-identity.test-double';
 import { LoginBindingAdminRepository } from './internal/login-binding.admin.repository';
 import { DevelopmentMessageDelivery } from './internal/message-delivery.development';
 import { OtpAdminRepository } from './internal/otp.admin.repository';
@@ -38,13 +37,8 @@ import { TokenService } from './internal/token.service';
     TokenService,
     {
       provide: IDENTITY_PROVIDERS,
-      // The api's own suites cannot hold a real Google login, so under test they sign in through
-      // the double — which refuses to be built anywhere else.
       useFactory: (): IdentityProviders => ({
-        google: {
-          checker: ENV.NODE_ENV === 'test' ? new TestGoogleIdentity() : new JoseGoogleIdentity(),
-          audiences: ENV.GOOGLE_CLIENT_IDS,
-        },
+        google: { checker: new JoseGoogleIdentity(), audiences: ENV.GOOGLE_CLIENT_IDS },
       }),
     },
     {

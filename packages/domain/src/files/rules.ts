@@ -9,7 +9,7 @@ import type { FileContentType } from './vocabulary';
  * under. A kind whose files are naturally larger (a phone photograph) is shrunk on the device
  * before it is declared, never let past it.
  */
-export const FILE_MAX_BYTES = 2_000_000;
+const FILE_MAX_BYTES = 2_000_000;
 
 /** How long an upload link works: one slow mobile upload. */
 export const FILE_UPLOAD_LINK_SECONDS = 15 * 60;

@@ -71,7 +71,7 @@ const apiEnvObject = z.object({
   /**
    * The object store every file's bytes live in, reached through the S3 API that
    * every vendor the suite uses speaks — so a vendor move is these values, never code. All or
-   * none: absent in development binds the in-memory store — declares succeed, and no client can
+   * none: absent in development binds a store that holds nothing — declares succeed, and no client can
    * reach the link to upload — and production refuses to boot without one (the file module owns that refusal, since `PROVIDER` is domain's vocabulary).
    * The endpoint is the address a CLIENT uploads to, so it must be reachable from a browser.
    */
