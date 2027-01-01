@@ -16,7 +16,7 @@
     background-color var(--dur-standard) var(--ease-standard);
 }
 @media (hover: hover) {
-  [data-field-box]:not([data-fb-disabled]):not([data-fb-focused]):hover {
+  [data-field-box]:not([data-fb-disabled], [data-fb-focused], [data-fb-tone="error"]):hover {
     box-shadow: inset 0 0 0 1px var(--mark-subtle);
   }
 }

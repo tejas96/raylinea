@@ -13,15 +13,19 @@
 
 export { appFrameWords, searchPaletteWords } from './copy/app-frame';
 export * from './copy/charts';
+export { comboboxWords } from './copy/combobox';
 export { boardWords, dataTableWords, paginationWords } from './copy/data-table';
 export * from './copy/date-picker';
+export { dropzoneWords } from './copy/dropzone';
 export { explainerPagerWords } from './copy/explainer';
 export { filterBarWords } from './copy/filter-bar';
 export * from './copy/number-field';
 export * from './copy/search-field';
 export * from './copy/select';
+export { signaturePadWords } from './copy/signature-pad';
 export * from './copy/slider';
 export { stepperWords } from './copy/stepper';
+export { timeFieldWords } from './copy/time-field';
 export { toastWords } from './copy/toast';
 export { loadCatalog } from './languages';
 export type { I18nRuntime, Translator } from './runtime';

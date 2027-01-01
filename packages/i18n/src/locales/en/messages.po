@@ -73,6 +73,21 @@ msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} of {total}"
 
 #. js-lingui-explicit-id
+#: src/copy/dropzone.ts:8
+msgid "{kinds}, up to {size} each"
+msgstr "{kinds}, up to {size} each"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:7
+msgid "{most, plural, one {Choose a file} other {Choose files}}"
+msgstr "{most, plural, one {Choose a file} other {Choose files}}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:5
+msgid "{most, plural, one {Drag a file here} other {Drag files here}}"
+msgstr "{most, plural, one {Drag a file here} other {Drag files here}}"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:25
 msgid "{name} moved to {stage}"
 msgstr "{name} moved to {stage}"
@@ -81,6 +96,11 @@ msgstr "{name} moved to {stage}"
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{page} of {total}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:15
+msgid "{share}%"
+msgstr "{share}%"
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:8
@@ -104,9 +124,19 @@ msgid "Check your internet, then try again. Nothing is lost."
 msgstr "Check your internet, then try again. Nothing is lost."
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:14
+#: src/copy/date-picker.ts:15
 msgid "Choose a date"
 msgstr "Choose a date"
+
+#. js-lingui-explicit-id
+#: src/copy/date-picker.ts:20
+msgid "Choose the first day"
+msgstr "Choose the first day"
+
+#. js-lingui-explicit-id
+#: src/copy/date-picker.ts:21
+msgid "Choose the last day"
+msgstr "Choose the last day"
 
 #. js-lingui-explicit-id
 #: src/copy/filter-bar.ts:8
@@ -117,6 +147,16 @@ msgstr "Clear filters"
 #: src/copy/search-field.ts:6
 msgid "Clear search"
 msgstr "Clear search"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:6
+msgid "Clear the choice"
+msgstr "Clear the choice"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:11
+msgid "Clear the signature"
+msgstr "Clear the signature"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:20
@@ -147,9 +187,24 @@ msgid "Done"
 msgstr "Done"
 
 #. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:6
+msgid "Draw it"
+msgstr "Draw it"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:9
+msgid "Full name"
+msgstr "Full name"
+
+#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:15
 msgid "Go to the page"
 msgstr "Go to the page"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:5
+msgid "How to sign"
+msgstr "How to sign"
 
 #. js-lingui-explicit-id
 #: src/copy/stepper.ts:6
@@ -167,6 +222,11 @@ msgstr "Increase {name}"
 #: src/copy/slider.ts:11
 msgid "Increase value"
 msgstr "Increase value"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:6
+msgid "Let go to add"
+msgstr "Let go to add"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:8
@@ -199,7 +259,7 @@ msgid "Next"
 msgstr "Next"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:9
+#: src/copy/date-picker.ts:10
 msgid "Next month"
 msgstr "Next month"
 
@@ -209,14 +269,40 @@ msgid "Next page"
 msgstr "Next page"
 
 #. js-lingui-explicit-id
+#: src/copy/dropzone.ts:10
+msgid "Not added. It is bigger than {size}"
+msgstr "Not added. It is bigger than {size}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:11
+msgid "Not added. There is room for {files, plural, one {# file} other {# files}}"
+msgstr "Not added. There is room for {files, plural, one {# file} other {# files}}"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:9
+msgid "Not added. Use {kinds}"
+msgstr "Not added. Use {kinds}"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:12
+msgid "Not signed yet"
+msgstr "Not signed yet"
+
+#. js-lingui-explicit-id
 #: src/copy/stepper.ts:7
 msgid "Not started"
 msgstr "Not started"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
+#: src/copy/combobox.ts:8
 msgid "Nothing found for “{query}”"
 msgstr "Nothing found for “{query}”"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:7
+msgid "Nothing here yet"
+msgstr "Nothing here yet"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:11
@@ -234,7 +320,7 @@ msgid "Pages"
 msgstr "Pages"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:8
+#: src/copy/date-picker.ts:9
 msgid "Previous month"
 msgstr "Previous month"
 
@@ -242,6 +328,12 @@ msgstr "Previous month"
 #: src/copy/data-table.ts:18
 msgid "Previous page"
 msgstr "Previous page"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:12
+#: src/copy/dropzone.ts:18
+msgid "Remove {name}"
+msgstr "Remove {name}"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:14
@@ -265,13 +357,19 @@ msgstr "Search everything"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:25
+#: src/copy/combobox.ts:9
 msgid "Searching"
 msgstr "Searching"
 
 #. js-lingui-explicit-id
-#: src/copy/date-picker.ts:13
+#: src/copy/date-picker.ts:14
 msgid "Select a date"
 msgstr "Select a date"
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:5
+msgid "Select a time"
+msgstr "Select a time"
 
 #. js-lingui-explicit-id
 #: src/copy/select.ts:3
@@ -279,14 +377,49 @@ msgid "Select an option"
 msgstr "Select an option"
 
 #. js-lingui-explicit-id
+#: src/copy/date-picker.ts:19
+msgid "Select dates"
+msgstr "Select dates"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:17
+msgid "Send {name} again"
+msgstr "Send {name} again"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:26
 msgid "Show more ({count} left)"
 msgstr "Show more ({count} left)"
 
 #. js-lingui-explicit-id
+#: src/copy/combobox.ts:5
+msgid "Show the list"
+msgstr "Show the list"
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:6
+msgid "Show the times"
+msgstr "Show the times"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:8
+msgid "Sign here"
+msgstr "Sign here"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:13
+msgid "Signed"
+msgstr "Signed"
+
+#. js-lingui-explicit-id
 #: src/copy/data-table.ts:23
 msgid "Stages"
 msgstr "Stages"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:10
+msgid "Take back the last line"
+msgstr "Take back the last line"
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:5
@@ -297,6 +430,11 @@ msgstr "The figures did not come"
 #: src/copy/data-table.ts:9
 msgid "The list did not come"
 msgstr "The list did not come"
+
+#. js-lingui-explicit-id
+#: src/copy/combobox.ts:10
+msgid "The list did not load"
+msgstr "The list did not load"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:27
@@ -321,6 +459,7 @@ msgstr "to open"
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:29
 #: src/copy/charts.ts:7
+#: src/copy/combobox.ts:11
 #: src/copy/data-table.ts:11
 msgid "Try again"
 msgstr "Try again"
@@ -329,6 +468,26 @@ msgstr "Try again"
 #: src/copy/app-frame.ts:27
 msgid "Try fewer letters, or a phone number."
 msgstr "Try fewer letters, or a phone number."
+
+#. js-lingui-explicit-id
+#: src/copy/time-field.ts:7
+msgid "Type a time from {from} to {to}"
+msgstr "Type a time from {from} to {to}"
+
+#. js-lingui-explicit-id
+#: src/copy/signature-pad.ts:7
+msgid "Type it"
+msgstr "Type it"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:16
+msgid "Uploaded"
+msgstr "Uploaded"
+
+#. js-lingui-explicit-id
+#: src/copy/dropzone.ts:14
+msgid "Waiting"
+msgstr "Waiting"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:8

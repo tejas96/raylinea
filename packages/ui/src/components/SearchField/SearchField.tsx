@@ -1,9 +1,8 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter';
+import { ClearPress } from '../../shadcn/clear-press';
 import { InputBox, InputControl } from '../../shadcn/input';
-import { Pop } from '../../shadcn/pop';
-import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { clearActOf } from './SearchField.logic';
 import type { SearchFieldProps } from './SearchField.types';
@@ -60,21 +59,15 @@ export function SearchField({
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
       />
-      <Pop show={clearAct !== null} className="-me-3 inline-flex self-stretch">
-        <Press
-          className="group grid min-w-touch cursor-pointer place-items-center rounded-md px-2 text-muted-foreground hover:text-foreground"
-          aria-label={clearAct?.label}
-          onClick={() => {
-            clearAct?.clear();
-            // Now, not once the press has left: it holds the focus while it pops out.
-            input.current?.focus({ preventScroll: true });
-          }}
-        >
-          <span className="grid size-5 place-items-center rounded-sm bg-muted transition-colors group-hover:bg-accent">
-            <ShellGlyph name="close" size="dense" tone="current" />
-          </span>
-        </Press>
-      </Pop>
+      <ClearPress
+        label={clearAct?.label}
+        className="-me-3"
+        onPress={() => {
+          clearAct?.clear();
+          // Now, not once the press has left: it holds the focus while it pops out.
+          input.current?.focus({ preventScroll: true });
+        }}
+      />
     </InputBox>
   );
 }

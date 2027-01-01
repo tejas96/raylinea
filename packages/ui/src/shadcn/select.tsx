@@ -2,7 +2,15 @@ import { Select as SelectPrimitive } from '@animate-ui/react/primitives/base-ui/
 import { ShellGlyph } from '../components/AppShell/ShellGlyph';
 import { useFloatHost } from '../primitives/FloatHost';
 import { cn, type Styled } from './cn';
-import { FLOAT, FLOAT_EDGE, FLOAT_LIST, FLOAT_PLACE, FLOAT_ROW } from './float';
+import {
+  FLOAT,
+  FLOAT_CHOICE,
+  FLOAT_CHOICES,
+  FLOAT_EDGE,
+  FLOAT_LIST,
+  FLOAT_PLACE,
+  FLOAT_ROW,
+} from './float';
 
 /** Base UI's select, moved by Animate UI: the list grows out of its field and the value rolls over. */
 export const Select = SelectPrimitive.Root;
@@ -49,12 +57,7 @@ export function SelectContent({
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
-          className={cn(
-            FLOAT,
-            FLOAT_LIST,
-            'max-h-[min(var(--available-height),calc(var(--touch-min)*8))] min-w-(--anchor-width)',
-            className,
-          )}
+          className={cn(FLOAT, FLOAT_LIST, FLOAT_CHOICES, className)}
           {...props}
         >
           <SelectPrimitive.List>{children}</SelectPrimitive.List>
@@ -68,11 +71,7 @@ export function SelectItem({ className, children, ...props }: Styled<SelectPrimi
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn(
-        FLOAT_ROW,
-        'justify-between gap-3 text-field data-selected:font-medium',
-        className,
-      )}
+      className={cn(FLOAT_ROW, FLOAT_CHOICE, className)}
       {...props}
     >
       {children}

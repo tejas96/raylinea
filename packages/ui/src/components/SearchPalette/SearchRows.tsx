@@ -6,7 +6,7 @@ import {
   CommandList,
 } from '../../shadcn/command';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { matchOf } from './SearchPalette.logic';
+import { FoundName } from './FoundName';
 import type { SearchHit, SearchHitGroup } from './SearchPalette.types';
 
 interface SearchRowsProps {
@@ -42,18 +42,13 @@ export function SearchRows({ query, waiting, onPick }: SearchRowsProps) {
 }
 
 function SearchRow({ hit, query }: { hit: SearchHit; query: string }) {
-  const [before, match, after] = matchOf(hit.label, query);
   return (
     <>
       <span className="grid size-8 shrink-0 place-items-center rounded-sm bg-card text-muted-foreground ring ring-border">
         <ShellGlyph name={hit.glyph} size="sm" tone="current" />
       </span>
       <span className="min-w-0 flex-1 truncate font-medium">
-        {before}
-        {match === '' ? null : (
-          <mark className="bg-transparent text-chosen underline underline-offset-3">{match}</mark>
-        )}
-        {after}
+        <FoundName name={hit.label} query={query} />
       </span>
       {hit.about === undefined ? null : (
         <span className="max-w-1/2 shrink-0 truncate text-sm text-muted-foreground">

@@ -13,8 +13,10 @@
 
 - The frame round a page: `AppFrame`. Search over everything: `SearchPalette`.
 - A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
+- To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
+- When: `DatePicker`, `DateRangePicker`, `TimeField`. Files: `Dropzone`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
 - What a list is asked, over it: `FilterBar`. Its foot, with the pages: `Pagination`, which `DataTable` has.
-- What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`.
+- What was just done: `useToast` (one `ToastHost` round the app). What stands until it is settled: `Banner`. How far a thing has come: `Progress`. A part that comes into the page and leaves it: `Unfold`.
 - The parts of one thing, one in view: `Tabs`; two looks of one list: `SegmentedControl`. Rows that open in place: `Accordion`. A way walked in order: `Stepper`.
 - Waiting, empty or failed: `ReadFrame`. A waiting box: the class `rl-skeleton`. An empty place: `EmptyScene`.
 - To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Behind an "i": `Explainer`.

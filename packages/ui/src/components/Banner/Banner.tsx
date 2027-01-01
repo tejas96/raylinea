@@ -1,51 +1,24 @@
-import {
-  blur,
-  ReducedMotionConfig,
-  transition,
-  useShouldReduceMotion,
-  useTempoTransition,
-} from '@animate-ui/react/utils/motion';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 import { useFocusAfter } from '../../primitives/FocusAfter';
+import { Unfold } from '../../shadcn/unfold';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { TONE_GLYPH } from '../AppShell/tone-glyph';
 import { IconButton } from '../IconButton/IconButton';
 import type { BannerDismiss, BannerProps } from './Banner.types';
 
-const SHUT = { height: 0, opacity: 0, filter: blur.disclosure };
-/** At rest no `filter` is left: it would hold a fixed part in the act to the banner, not the window. */
-const OPEN = {
-  height: 'auto',
-  opacity: 1,
-  filter: 'blur(0px)',
-  transitionEnd: { filter: 'none' },
-};
-
 /** It unfolds and pushes the page down, and folds the same way. */
 export function Banner({ open = true, ...face }: BannerProps) {
-  const calm = useShouldReduceMotion();
-  const unfold = useTempoTransition(transition.disclosure);
   return (
-    <ReducedMotionConfig>
-      {/* There before its words, or they are not read out as they come. Empty, it takes no gap. */}
-      <div role={face.tone === 'danger' ? 'alert' : 'status'} className="empty:absolute">
-        <AnimatePresence initial={false}>
-          {open ? (
-            <motion.div
-              key="banner"
-              className="overflow-hidden"
-              initial={SHUT}
-              animate={OPEN}
-              exit={SHUT}
-              // Calm, the room is there at once and the words only fade in.
-              transition={calm ? { ...unfold, height: { duration: 0 } } : unfold}
-            >
-              <BannerFace {...face} />
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
-      </div>
-    </ReducedMotionConfig>
+    // There before its words, or they are not read out as they come. Empty, it takes no gap.
+    <div role={face.tone === 'danger' ? 'alert' : 'status'} className="empty:absolute">
+      <AnimatePresence initial={false}>
+        {open ? (
+          <Unfold key="banner">
+            <BannerFace {...face} />
+          </Unfold>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }
 

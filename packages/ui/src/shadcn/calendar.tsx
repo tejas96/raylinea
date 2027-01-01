@@ -69,6 +69,8 @@ function Day({
 }: ComponentProps<typeof DayButtonPart>) {
   const ref = useRef<HTMLButtonElement>(null);
   const pop = useTempoTransition(spring.pop);
+  // Between the two ends of a range the band says it.
+  const filled = modifiers.selected && !modifiers.range_middle;
   // The arrow keys move the calendar's own focus, and the day in hand takes the page's.
   useEffect(() => {
     if (modifiers.focused) ref.current?.focus();
@@ -79,12 +81,12 @@ function Day({
       className={cn(
         'relative grid size-touch cursor-pointer place-items-center rounded-sm text-sm text-foreground tabular-nums transition-colors hover:not-off:bg-accent off:cursor-not-allowed off:text-disabled',
         modifiers.today && 'font-medium inset-ring inset-ring-input',
-        modifiers.selected && 'font-medium text-primary-foreground',
+        filled && 'font-medium text-primary-foreground off:text-primary-foreground',
         className,
       )}
       {...pressed(props)}
     >
-      {modifiers.selected ? (
+      {filled ? (
         <ReducedMotionConfig>
           <motion.span
             className="absolute inset-0 rounded-sm bg-primary"
@@ -108,20 +110,38 @@ const PARTS = {
   DayButton: Day,
 };
 
+/** The tint behind a range. It covers the gap between two days, and rounds off at a week's ends. A cell
+ * of another month has no day to stand behind. */
+const BAND =
+  'before:absolute before:inset-y-0 before:bg-muted before:transition-colors first:before:rounded-s-sm last:before:rounded-e-sm data-hidden:before:hidden';
+const BAND_CLASSES = {
+  range_start: cn(BAND, 'before:start-1/2 before:-end-px'),
+  range_middle: cn(BAND, 'before:-inset-x-px'),
+  range_end: cn(BAND, 'before:-start-px before:end-1/2'),
+};
+
 /** shadcn's calendar on React DayPicker: its days are one tab stop, walked by the arrow keys. */
-export function Calendar({ className, ...props }: ComponentProps<typeof DayPicker>) {
+export function Calendar({
+  className,
+  band = false,
+  ...props
+}: ComponentProps<typeof DayPicker> & {
+  /** A range of two days or more, joined by its band. */
+  band?: boolean;
+}) {
   return (
     <DayPicker
       className={cn('mx-auto w-fit', className)}
       classNames={{
-        months: 'relative',
+        months: 'relative flex gap-5',
         nav: 'absolute inset-x-0 top-0 flex justify-between',
         month_caption: 'flex h-touch items-center justify-center',
         caption_label: 'text-sm font-medium text-foreground select-none',
         month: 'overflow-x-clip',
         month_grid: 'mt-1 border-separate border-spacing-0.5',
         weekday: 'h-6 p-0 text-center text-xs font-medium text-muted-foreground select-none',
-        day: 'p-0',
+        day: 'relative p-0',
+        ...(band ? BAND_CLASSES : {}),
       }}
       components={PARTS}
       {...props}
