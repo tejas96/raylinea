@@ -2,10 +2,10 @@
 import { useFirstRunProfile } from '@raylinea/data/react';
 import { firstRunProfileWords } from '@raylinea/i18n';
 import { useLanguageChoice, useTranslate } from '@raylinea/i18n/react';
+import { openImagePicker, useImageFile } from '@raylinea/studio/host';
 import { DoorLanguage, FirstRunProfile } from '@raylinea/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { openImagePicker, useImageFile } from '../../lib/use-image-file';
 import { HOME_ROUTE, WELCOME_ROLE_ROUTE } from '../auth';
 
 /**

@@ -12,6 +12,7 @@ import {
   provenanceWords,
 } from '@raylinea/i18n';
 import { LanguageFollowsUser, type LocaleChange, useI18n } from '@raylinea/i18n/react';
+import { inPhoneWebView, tokenFromPhone } from '@raylinea/studio/host';
 import {
   DisclosureWordsProvider,
   MarketProvider,
@@ -21,7 +22,6 @@ import {
 import { type ReactNode, useCallback, useState } from 'react';
 import { BillingDenialHost } from '../features/billing';
 import { API_URL } from '../lib/env';
-import { inPhoneWebView, tokenFromPhone } from '../lib/web-view-host';
 
 /**
  * App-wide providers: the shared data layer (transport, repositories, session) plus the

@@ -1,0 +1,297 @@
+/* The Objects step: its + list, the picked thing's bar at the foot, its sheet, Rows. */
+
+/* From the left column a panel opens to the right of its button, growing up from its foot. */
+.hg-studio-tools[data-side="left"] .hg-studio-view-panel[data-at="beside"] {
+  inset-inline: calc(100% + var(--sp-2)) auto;
+}
+
+.hg-studio-object-kinds[data-at="beside"] {
+  inline-size: calc(var(--sp-24) * 4);
+}
+
+.hg-studio-object-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  padding-block-start: var(--sp-1);
+}
+
+.hg-studio-object-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  border-radius: var(--r-md);
+  border: var(--hg-studio-line) solid transparent;
+  color: var(--text-primary);
+  text-align: center;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+/* A finger leaves no hover behind: the type tile that takes the pressed tile's place stays clear. */
+@media (hover: hover) {
+  .hg-studio-object-tile:hover {
+    background: var(--fill);
+  }
+}
+
+.hg-studio-object-tile:focus-visible {
+  border-color: var(--focus-ring);
+}
+
+.hg-studio-object-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+.hg-studio-object-name {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* The picked thing's one small bar, and the job pills of the step: the name, then every act. */
+.hg-studio-object-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+  /* The placing pill is a <fieldset>, the native group: these undo its own box. */
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A slim pill's × and its worded act each keep a 44 px target the other never covers: the act,
+   drawn later, would win the overlap, and a finger on × would place the thing it meant to drop. */
+.hg-studio-object-bar:not([data-acts], [data-rows]) {
+  gap: max(var(--sp-1), calc(var(--touch-min) - (var(--studio-tool) + var(--studio-bar)) / 2));
+}
+
+.hg-studio-object-bar-name {
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+.hg-studio-object-bar-size {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* A tank's Stands on, over its numbers: the choice across the sheet, a row as the others are. */
+.hg-studio-object-type {
+  padding: var(--sp-1) var(--sp-1) var(--sp-3);
+  box-shadow: inset 0 calc(-1 * var(--hg-studio-line)) 0 var(--line-soft);
+}
+
+/* The + list's type question (a water tank's): its words over the three types. */
+.hg-studio-object-ask {
+  margin: 0;
+  padding-inline: var(--sp-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hg-studio-object-switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-1);
+}
+
+/* What the picked thing takes of the sun (frame 14): the last line of its bar, under the acts. */
+.hg-studio-object-sun {
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+/* The Objects layer over the map (owner 2026-12-05): each thing's tag in the top view, the picked
+   thing's turn knob and its bar beside it, each stood on its point by the scene every frame. Over
+   the roofs' own marks, and under every tool, pill and sheet: those come later in the page, so a
+   thing the map carries under one never draws over its words. */
+.hg-studio-objects-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hg-studio-object-tag,
+.hg-studio-object-knob,
+.hg-studio-object-size,
+.hg-studio-object-float {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.hg-studio-objects-layer [data-hidden="true"] {
+  visibility: hidden;
+}
+
+/* A thing's tag: its kind's picture, white, on the thing's own glass (`StudioObjectsFlat`) — no
+   chip of its own (owner 2026-12-09); a soft shade keeps it read where the thing is smaller. */
+.hg-studio-object-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--sp-6);
+  block-size: var(--sp-6);
+  color: var(--scene-mark);
+  filter: drop-shadow(
+    0 var(--hg-studio-line) var(--sp-0-5) color-mix(in srgb, var(--scene-shade) 70%, transparent)
+  );
+}
+
+/* The turn knob, in the picked blue: a drag on it turns the thing (the map under it takes the press). */
+.hg-studio-object-knob {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--sp-8);
+  block-size: var(--sp-8);
+  border: var(--hg-studio-line) solid var(--scene-line);
+  border-radius: var(--r-pill);
+  background: var(--scene-mark);
+  color: var(--scene-line);
+}
+
+/* A size handle at the picked thing's corner (the POC's): a small square in the plan's line; a
+   press near it takes it (`objects-size-handles.ts`), however small it is drawn. */
+.hg-studio-object-size {
+  inline-size: var(--sp-3);
+  block-size: var(--sp-3);
+  border: var(--hg-studio-line) solid var(--scene-line);
+  background: var(--scene-mark);
+}
+
+/* The picked thing's bar beside it: glass, and its presses its own. */
+.hg-studio-object-float {
+  max-inline-size: calc(100% - 2 * var(--sp-2));
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-1);
+  border-radius: var(--r-pill);
+  pointer-events: auto;
+}
+
+/* Two lines are a rounded card, not a pill. */
+.hg-studio-object-float:has(> .hg-studio-object-bar + .hg-studio-object-sun) {
+  border-radius: var(--r-lg);
+}
+
+/* On a phone a pill or the sheet at the foot stands alone there: the tools step aside until it goes
+   (a picked thing's bar stands beside the thing, so they stay); the + list leaves the top of the
+   model in view. */
+@media (width < 968px) {
+  .hg-studio:has(.hg-studio-object-sheet) .hg-studio-bar:not([data-kind="note"]) {
+    visibility: hidden;
+  }
+
+  .hg-studio-object-kinds[data-at="foot"] {
+    max-block-size: calc(100dvh * 0.55);
+  }
+
+  .hg-studio:has(.hg-studio-bar .hg-studio-object-bar, .hg-studio-object-sheet) .hg-studio-tools {
+    visibility: hidden;
+  }
+
+  /* On a phone the acts wrap, and the name and size take a row of their own above them. */
+  .hg-studio-object-bar[data-acts] {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* The pill's width is the foot's middle column: the bar and its holder shrink to it and wrap. */
+  .hg-studio-bar[data-kind="pill"]:has(.hg-studio-object-bar[data-acts]) .hg-studio-bar-acts,
+  .hg-studio-bar[data-kind="pill"] .hg-studio-bar-acts > .hg-studio-object-bar[data-acts] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  /* Beside the thing, its name over its acts: a rounded card, not a pill. */
+  .hg-studio-object-float {
+    border-radius: var(--r-lg);
+  }
+
+  .hg-studio-object-bar[data-acts] .hg-studio-object-bar-name {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--sp-2);
+  }
+}
+
+/* In the panel's scrolling column the tabs and the grid keep their own height. */
+.hg-studio-object-kinds > * {
+  flex-shrink: 0;
+}
+
+/* The gap box has Set alone in its last row: at the row's end, as in the roof's length box. */
+.hg-studio-object-gap-row {
+  justify-content: flex-end;
+}
+
+/* The picked thing's sheet is the roof's (`studio-sheet.css`), wider on a desktop: its numbers
+   stand two to a line, as the POC's Size sheet keeps them all in sight. */
+.hg-studio .hg-studio-object-sheet {
+  inline-size: min(100%, calc(var(--sp-24) * 7.5));
+}
+
+.hg-studio-object-numbers,
+.hg-studio-object-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--sp-4);
+}
+
+.hg-studio-object-sheet[data-room="desktop"]
+  :is(.hg-studio-object-numbers, .hg-studio-object-choices) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Its two switches side by side too, so Settings shows whole. */
+.hg-studio-object-sheet[data-room="desktop"] .hg-studio-object-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-4);
+}
+
+/* Where the thing stands, and Make it a roof under it with its engineer's note. */
+.hg-studio-object-stands {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-1);
+  box-shadow: inset 0 var(--hg-studio-line) 0 var(--line-soft);
+}
+
+.hg-studio-object-stands-line,
+.hg-studio-object-stands-why {
+  margin: 0;
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+}

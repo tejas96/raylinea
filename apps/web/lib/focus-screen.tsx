@@ -1,8 +1,8 @@
 'use client';
+import { LeaveGuardProvider } from '@raylinea/ui/web';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { InstantMoveProvider } from './instant-move';
-import { LeaveGuardProvider } from './leave-guard';
 
 /**
  * The inside pages that are FOCUS screens (the studio's): one job, drawn with no

@@ -1,4 +1,5 @@
-import { SiteMapScreen } from '../../../../features/studio/site-map';
+import { SiteMapScreen } from '@raylinea/studio/studio/site-map';
+import { GOOGLE_MAPS_KEY } from '../../../../lib/env';
 
 /**
  * Route entry for /embed/site-map — routing only. In the open group: the phone app's web view has
@@ -11,5 +12,5 @@ export default async function SiteMapPage({
   searchParams: Promise<{ whole?: string }>;
 }) {
   const { whole } = await searchParams;
-  return <SiteMapScreen whole={whole === '1'} />;
+  return <SiteMapScreen mapsKey={GOOGLE_MAPS_KEY} whole={whole === '1'} />;
 }

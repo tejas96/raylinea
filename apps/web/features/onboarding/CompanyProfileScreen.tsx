@@ -3,10 +3,10 @@ import { useCompanyProfile } from '@raylinea/data/react';
 import type { CompanyProfileLife } from '@raylinea/domain';
 import { COMPANY_PROFILE, companyProfileStepWords, toastHostWords } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { useImageFile } from '@raylinea/studio/host';
 import { CompanyProfile, ToastHost, useFormat, useToasts } from '@raylinea/ui';
 import { notFound } from 'next/navigation';
 import { useRef } from 'react';
-import { useImageFile } from '../../lib/use-image-file';
 
 /**
  * The company profile on the web: the third setup step, drawn by the inside

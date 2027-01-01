@@ -1,4 +1,4 @@
-import { ProposalVersionsScreen } from '../../../../../features/proposals/versions';
+import { ProposalVersionsScreen } from '@raylinea/studio/proposals/versions';
 
 /** Route entry for /proposals/<id>/versions — routing only. */
 export default async function ProposalVersionsPage({

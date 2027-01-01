@@ -1,7 +1,7 @@
 'use client';
+import { useGuardedMove } from '@raylinea/ui/web';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
-import { useGuardedMove } from './leave-guard';
 
 interface Move {
   readonly from: string;

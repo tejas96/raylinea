@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./print": "./src/print.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./web": "./src/web.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.native.json"

@@ -7,7 +7,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
-  transpilePackages: ['@raylinea/ui', '@raylinea/theme'],
+  transpilePackages: ['@raylinea/ui', '@raylinea/theme', '@raylinea/studio'],
 };
 
 export default nextConfig;

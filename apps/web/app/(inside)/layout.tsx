@@ -9,6 +9,7 @@ import {
   SetupWhatYouSellScreen,
 } from '../../features/onboarding';
 import { ShellScreen } from '../../features/shell';
+import { StudioHostMount } from '../../features/studio';
 import { FocusOrShell } from '../../lib/focus-screen';
 
 /**
@@ -28,9 +29,11 @@ export default function InsideLayout({ children }: { children: ReactNode }) {
         'ready-step': <SetupReadyScreen />,
       }}
     >
-      <FocusOrShell shell={<ShellScreen strip={<ShellBillingStrip />}>{children}</ShellScreen>}>
-        {children}
-      </FocusOrShell>
+      <StudioHostMount>
+        <FocusOrShell shell={<ShellScreen strip={<ShellBillingStrip />}>{children}</ShellScreen>}>
+          {children}
+        </FocusOrShell>
+      </StudioHostMount>
     </SessionGate>
   );
 }

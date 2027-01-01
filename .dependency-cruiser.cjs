@@ -87,19 +87,62 @@ module.exports = {
       name: 'studio-ties-to-no-new-module',
       severity: 'error',
       comment:
-        'The box of `studio-knows-no-host`, in the runtimes: what only a host knows (who may reach ' +
+        'The box of `studio-knows-no-host`, in the servers: what only a host knows (who may reach ' +
         'a design, its company’s settings and catalog, its files, its proposal) the studio asks of ' +
-        'these modules and features alone. A module that needs the studio reads `studio.public.ts`; ' +
+        'these modules alone. A module that needs the studio reads `studio.public.ts`; ' +
         'the studio never learns its name. The list only gets shorter.',
-      from: { path: '^apps/((api|worker)/src/modules|web/features)/studio/' },
+      from: { path: '^apps/(api|worker)/src/modules/studio/' },
       to: {
-        path: '^apps/((api|worker)/src/modules|web/features)/',
+        path: '^apps/(api|worker)/src/modules/',
         pathNot: [
-          '^apps/[^/]+/(src/modules|features)/studio/',
-          '^apps/web/features/(shell|catalog-settings)/index\\.ts$',
+          '^apps/[^/]+/src/modules/studio/',
           '^apps/api/src/modules/(audit|billing|catalog|crm|file|notification|proposals|settings)/[^/]+\\.public\\.ts$',
         ],
       },
+    },
+    {
+      name: 'studio-knows-no-app',
+      severity: 'error',
+      comment:
+        'packages/studio is screens that more than one app mounts. What a screen needs of the app ' +
+        'around it — an address, the map key — arrives through StudioHost ' +
+        '(packages/studio/src/host/studio-host.tsx). An import of an app, of its environment or of ' +
+        'the database would tie it to one app again. Both match forms, as web-no-db.',
+      from: { path: '^packages/studio/' },
+      to: { path: '^apps/|^@raylinea/(env|db)($|/)|^packages/(env|db)/' },
+    },
+    {
+      name: 'studio-area-no-cross-internals',
+      severity: 'error',
+      comment:
+        'One area of packages/studio reaches another only through its index barrel; what all of ' +
+        'them share is in lib/ and host/.',
+      from: { path: '^packages/studio/src/([^/]+)/' },
+      to: {
+        path: '^packages/studio/src/[^/]+/.+',
+        pathNot: '^packages/studio/src/($1/|(lib|host)/|[^/]+/index\\.ts$)',
+      },
+    },
+    {
+      name: 'studio-ties-to-no-new-area',
+      severity: 'error',
+      comment:
+        'The design studio asks the catalog alone of the other areas of packages/studio. The list ' +
+        'only gets shorter.',
+      from: { path: '^packages/studio/src/studio/' },
+      to: {
+        path: '^packages/studio/src/',
+        pathNot: '^packages/studio/src/((studio|lib|host)/|catalog-settings/index\\.ts$)',
+      },
+    },
+    {
+      name: 'studio-shared-below-areas',
+      severity: 'error',
+      comment:
+        'lib/ and host/ of packages/studio know no area: an app page that needs only host/, as the ' +
+        'sign-in, would load the 3D with it.',
+      from: { path: '^packages/studio/src/(lib|host)/' },
+      to: { path: '^packages/studio/src/', pathNot: '^packages/studio/src/(lib|host)/' },
     },
     {
       name: 'contracts-lean',
@@ -160,7 +203,7 @@ module.exports = {
       severity: 'error',
       comment:
         'Screens reach the network through @raylinea/data and nothing else. One screen calling the ts-rest client or an auth client directly "just this once" is how a layered data architecture erodes — so it is a build failure, not a review note. initClient is called exactly ONCE in this repository, in packages/data/src/client/client.ts.',
-      from: { path: '^apps/(web|mobile)/' },
+      from: { path: '^(apps/(web|mobile)|packages/studio)/' },
       /*
        * BOTH forms on purpose. These packages are no longer in either app's manifest, so an
        * import resolves to nothing and appears in the graph as the bare specifier — that is
@@ -177,7 +220,7 @@ module.exports = {
       severity: 'error',
       comment:
         'Screens build form state through @raylinea/forms and nothing else. A screen importing react-hook-form directly re-opens per-screen form wiring — the drift the package exists to end. Both match forms for the same reason as apps-never-touch-the-wire.',
-      from: { path: '^apps/(web|mobile)/' },
+      from: { path: '^(apps/(web|mobile)|packages/studio)/' },
       to: {
         path: '(^|/)node_modules/(react-hook-form|@hookform)/|^(react-hook-form($|/)|@hookform/)',
       },
@@ -328,7 +371,9 @@ module.exports = {
       severity: 'error',
       comment:
         'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. apps/api and apps/worker are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
-      from: { path: '^(apps/(web|mobile)|packages/(ui|forms|i18n|theme|contracts|data|env))/' },
+      from: {
+        path: '^(apps/(web|mobile)|packages/(ui|studio|forms|i18n|theme|contracts|data|env))/',
+      },
       // Same two-form match as `web-no-db`: the bare specifier before a build, the dist path after.
       to: { path: '^@raylinea/domain/server|^packages/domain/(src|dist)/server\\.' },
     },
@@ -358,7 +403,7 @@ module.exports = {
         'client files this rule once anchored were deleted (better-auth is ' +
         'banned outright by apps-never-touch-the-wire, not exempt).',
       from: {
-        path: '^apps/(web|mobile)/',
+        path: '^(apps/(web|mobile)|packages/studio)/',
       },
       to: {
         // NO dependencyTypes filter, exactly like apps-never-touch-the-wire. None of these
@@ -380,11 +425,11 @@ module.exports = {
       name: 'package-index-only',
       severity: 'error',
       comment:
-        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) and a `./print` one (`src/print.ts`, the web print parts), so both are permitted alongside index. @raylinea/i18n declares `.`, `./react` and `./rn` — `./rn` is separate because importing it installs global Intl polyfills that must never enter a web bundle. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
-      from: { path: '^apps/' },
+        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) a `./print` one (`src/print.ts`, the web print parts) and a `./web` one (`src/web.ts`, what a page asks of the browser), so the three are permitted alongside index. @raylinea/i18n declares `.`, `./react` and `./rn` — `./rn` is separate because importing it installs global Intl polyfills that must never enter a web bundle. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
+      from: { path: '^(apps|packages/studio)/' },
       to: {
         path: [
-          '^packages/ui/src/(?!index|print\\.ts$|styles\\.css$)',
+          '^packages/ui/src/(?!index|print\\.ts$|web\\.ts$|styles\\.css$)',
           '^packages/(theme|db|domain|adapters)/src/(?!index|styles\\.css$)',
           '^packages/contracts/src/(?!index|workflows/index)',
           '^packages/data/src/(?!index|react/index|react/studio\\.ts$|server/index)',

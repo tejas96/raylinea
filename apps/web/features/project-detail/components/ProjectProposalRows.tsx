@@ -8,11 +8,10 @@ import {
   shareToastWords,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { OneToast } from '@raylinea/studio/host';
 import { type FocusAfter, ProjectProposalSection } from '@raylinea/ui';
+import { copyText, openExternal } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
-import { copyText } from '../../../lib/copy-text';
-import { OneToast } from '../../../lib/one-toast';
-import { openExternal } from '../../../lib/open-external';
 import { proposalVersionsPath } from '../../shell';
 
 /**

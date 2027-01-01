@@ -3,11 +3,10 @@ import { useInstallerJobs } from '@raylinea/data/react';
 import { installerJobWords, projectPackWords, projectToastWords } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
 import { InstallerJob, installerJobActsOf, useFormat } from '@raylinea/ui';
+import { openDirections, saveFile } from '@raylinea/ui/web';
 import { useRef } from 'react';
-import { openDirections } from '../../../lib/open-external';
 import { pickProjectFile } from '../../../lib/pick-file';
 import { ProjectToast } from '../../../lib/project-toast';
-import { saveFile } from '../../../lib/save-file';
 
 /**
  * The installer's job on their home: today's job, how to get in, the steps

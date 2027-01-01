@@ -3,9 +3,9 @@ import { type FilePlace, type ProjectScreen, useShell } from '@raylinea/data/rea
 import { SETTINGS_SEGMENT, type ShellDoor, type StandingDestination } from '@raylinea/domain';
 import { projectRemindLine } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
+import { saveFile } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
 import { pickProjectFile } from '../../../lib/pick-file';
-import { saveFile } from '../../../lib/save-file';
 import { HOME_ROUTE } from '../../auth';
 import {
   DOOR_PATH,

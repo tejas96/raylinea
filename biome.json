@@ -104,6 +104,7 @@
       "includes": [
         "**/apps/mobile/**/*.{ts,tsx}",
         "**/apps/web/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "!**/packages/ui/src/primitives/use-reduced-motion.ts",
         "!**/packages/ui/src/primitives/use-reduced-motion.native.ts",
@@ -131,6 +132,7 @@
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/theme/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
@@ -150,6 +152,7 @@
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
@@ -167,6 +170,7 @@
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/features/**/*.{ts,tsx,mts,cts,jsx}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts,cts,jsx}",
         "**/apps/web/lib/**/*.{ts,tsx,mts,cts,jsx}",
         "**/packages/ui/src/**/*.{ts,tsx,mts,cts,jsx}",
         "!**/node_modules/**",
@@ -182,6 +186,7 @@
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
@@ -198,6 +203,7 @@
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
         "**/packages/theme/src/**/*.{css}",
         "**/packages/ui/src/**/*.{css}",
@@ -213,8 +219,9 @@
       "path": "./packages/config/biome/open-tab-in-one-place.grit",
       "includes": [
         "**/apps/web/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
-        "!**/apps/web/lib/open-external.ts",
+        "!**/packages/ui/src/web/open-external.ts",
         "!**/node_modules/**",
         "!**/.next/**"
       ]
@@ -234,6 +241,7 @@
       "path": "./packages/config/biome/app-vocabulary.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "!**/*.d.ts",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -310,6 +318,7 @@
       "path": "./packages/config/biome/inline-message.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.{ts,tsx}",
         "!**/apps/site/**",
@@ -343,6 +352,7 @@
       "path": "./packages/config/biome/hand-state.grit",
       "includes": [
         "**/apps/**/*.tsx",
+        "**/packages/studio/src/**/*.tsx",
         "!**/node_modules/**",
         "!**/.next/**",
         "!**/ios/**",
@@ -353,6 +363,7 @@
       "path": "./packages/config/biome/render-ref-write.grit",
       "includes": [
         "**/apps/web/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/apps/mobile/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.ts",
         "**/packages/ui/src/**/*.{ts,tsx}"
@@ -360,7 +371,11 @@
     },
     {
       "path": "./packages/config/biome/screen-assembly.grit",
-      "includes": ["**/apps/web/features/**/*.{ts,tsx}", "**/apps/mobile/src/screens/**/*.{ts,tsx}"]
+      "includes": [
+        "**/apps/web/features/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
+        "**/apps/mobile/src/screens/**/*.{ts,tsx}"
+      ]
     },
     {
       "path": "./packages/config/biome/entitlement-blocked-literal.grit",
@@ -401,6 +416,7 @@
       "path": "./packages/config/biome/app-sql.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "!**/*.repository.ts",
         "!**/apps/*/src/common/db/**",
         "!**/apps/*/src/scripts/**",
@@ -419,6 +435,7 @@
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts}",
         "**/apps/web/features/**/*.{ts,tsx,mts}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "**/apps/web/lib/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -438,14 +455,14 @@
     {
       "path": "./packages/config/biome/studio-scale.grit",
       "includes": [
-        "**/apps/web/features/studio/**/*.{ts,tsx}",
+        "**/packages/studio/src/studio/**/*.{ts,tsx}",
         "!**/node_modules/**",
         "!**/.next/**"
       ]
     },
     {
       "path": "./packages/config/biome/studio-scale-css.grit",
-      "includes": ["**/apps/web/features/studio/**/*.css", "!**/node_modules/**", "!**/.next/**"]
+      "includes": ["**/packages/studio/src/studio/**/*.css", "!**/node_modules/**", "!**/.next/**"]
     },
     {
       "path": "./packages/config/biome/screen-size-css.grit",
@@ -453,6 +470,7 @@
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
         "**/apps/web/features/**/*.{css}",
+        "**/packages/studio/src/**/*.{css}",
         "**/apps/web/lib/**/*.{css}",
         "!**/node_modules/**",
         "!**/dist/**",
@@ -468,6 +486,7 @@
         "**/apps/mobile/App.tsx",
         "**/apps/web/app/**/*.{ts,tsx,mts}",
         "**/apps/web/features/**/*.{ts,tsx,mts}",
+        "**/packages/studio/src/**/*.{ts,tsx,mts}",
         "**/apps/web/lib/**/*.{ts,tsx,mts}",
         "**/packages/ui/src/**/*.{ts,tsx,mts}",
         "!**/node_modules/**",
@@ -538,6 +557,7 @@
         "**/apps/mobile/src/**/*.{ts,tsx}",
         "**/apps/web/app/**/*.{ts,tsx}",
         "**/apps/web/features/**/*.{ts,tsx}",
+        "**/packages/studio/src/**/*.{ts,tsx}",
         "**/apps/web/lib/**/*.{ts,tsx}",
         "**/packages/theme/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
@@ -557,6 +577,7 @@
         "**/apps/mobile/src/**/*.css",
         "**/apps/web/app/**/*.css",
         "**/apps/web/features/**/*.css",
+        "**/packages/studio/src/**/*.css",
         "**/apps/web/lib/**/*.css",
         "**/packages/theme/src/**/*.css",
         "**/packages/ui/src/**/*.css",
@@ -692,7 +713,12 @@
       }
     },
     {
-      "includes": ["apps/**/*.ts", "apps/**/*.tsx"],
+      "includes": [
+        "apps/**/*.ts",
+        "apps/**/*.tsx",
+        "packages/studio/src/**/*.ts",
+        "packages/studio/src/**/*.tsx"
+      ],
       "linter": {
         "rules": {
           "style": {
@@ -844,7 +870,12 @@
       }
     },
     {
-      "includes": ["apps/web/app/**", "apps/web/features/**"],
+      "includes": [
+        "apps/web/app/**",
+        "apps/web/features/**",
+        "packages/studio/src/**",
+        "!packages/studio/src/{host,lib}/**"
+      ],
       "linter": {
         "rules": {
           "style": {
@@ -927,7 +958,12 @@
       }
     },
     {
-      "includes": ["apps/web/**", "apps/mobile/**", "!apps/mobile/src/screens/**"],
+      "includes": [
+        "apps/web/**",
+        "packages/studio/src/**",
+        "apps/mobile/**",
+        "!apps/mobile/src/screens/**"
+      ],
       "linter": {
         "rules": {
           "style": {

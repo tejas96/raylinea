@@ -1,8 +1,8 @@
 'use client';
 import type { PaymentsScreen } from '@raylinea/data/react';
 import type { paymentsPageWords } from '@raylinea/i18n';
+import { OneToast } from '@raylinea/studio/host';
 import type { FocusAfter } from '@raylinea/ui';
-import { OneToast } from '../../../lib/one-toast';
 
 /**
  * A money act's one line, with its one act where it has one (`paymentsPageWords`' `line`). Nothing

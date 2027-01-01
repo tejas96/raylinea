@@ -1,5 +1,5 @@
+import { PrintPaperScreen } from '@raylinea/studio/studio/print';
 import type { Metadata } from 'next';
-import { PrintPaperScreen } from '../../../../../features/studio/print';
 import '@raylinea/theme/print.css';
 
 export const metadata: Metadata = {

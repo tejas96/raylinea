@@ -387,45 +387,27 @@ importers:
       '@raylinea/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@raylinea/studio':
+        specifier: workspace:*
+        version: link:../../packages/studio
       '@raylinea/theme':
         specifier: workspace:*
         version: link:../../packages/theme
       '@raylinea/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@react-three/drei':
-        specifier: 10.7.9
-        version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.29.7)(@react-native-community/cli@20.1.0(typescript@5.8.3))(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(three@0.187.0))(@types/react@19.2.17)(@types/three@0.187.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.187.0)
-      '@react-three/fiber':
-        specifier: 9.8.2
-        version: 9.8.2(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.29.7)(@react-native-community/cli@20.1.0(typescript@5.8.3))(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(three@0.187.0)
       '@tanstack/react-query':
         specifier: 5.101.4
         version: 5.101.4(react@19.2.3)
-      camera-controls:
-        specifier: 3.1.2
-        version: 3.1.2(three@0.187.0)
-      exifr:
-        specifier: 7.1.3
-        version: 7.1.3
-      geotiff:
-        specifier: 3.0.5
-        version: 3.0.5
       next:
         specifier: 15.5.31
         version: 15.5.31(@babel/core@7.29.7)(@playwright/test@1.62.1)(@types/node@22.20.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      pdfjs-dist:
-        specifier: 6.5.438
-        version: 6.5.438
       react:
         specifier: 19.2.3
         version: 19.2.3
       react-dom:
         specifier: 19.2.3
         version: 19.2.3(react@19.2.3)
-      three:
-        specifier: 0.187.0
-        version: 0.187.0
     devDependencies:
       '@raylinea/config':
         specifier: workspace:*
@@ -442,9 +424,6 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
-      '@types/three':
-        specifier: 0.187.0
-        version: 0.187.0
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -704,6 +683,76 @@ importers:
       react:
         specifier: 19.2.3
         version: 19.2.3
+      typescript:
+        specifier: 5.8.3
+        version: 5.8.3
+
+  packages/studio:
+    dependencies:
+      '@raylinea/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@raylinea/data':
+        specifier: workspace:*
+        version: link:../data
+      '@raylinea/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@raylinea/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@raylinea/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@raylinea/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@react-three/drei':
+        specifier: 10.7.9
+        version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.29.7)(@react-native-community/cli@20.1.0(typescript@5.8.3))(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(three@0.187.0))(@types/react@19.2.17)(@types/three@0.187.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.187.0)
+      '@react-three/fiber':
+        specifier: 9.8.2
+        version: 9.8.2(@types/react@19.2.17)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.29.7)(@react-native-community/cli@20.1.0(typescript@5.8.3))(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)(three@0.187.0)
+      camera-controls:
+        specifier: 3.1.2
+        version: 3.1.2(three@0.187.0)
+      exifr:
+        specifier: 7.1.3
+        version: 7.1.3
+      geotiff:
+        specifier: 3.0.5
+        version: 3.0.5
+      pdfjs-dist:
+        specifier: 6.5.438
+        version: 6.5.438
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@raylinea/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: 22.20.1
+        version: 22.20.1
+      '@types/react':
+        specifier: 19.2.17
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.17)
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      next:
+        specifier: 15.5.31
+        version: 15.5.31(@babel/core@7.29.7)(@playwright/test@1.62.1)(@types/node@22.20.1)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      react-dom:
+        specifier: 19.2.3
+        version: 19.2.3(react@19.2.3)
       typescript:
         specifier: 5.8.3
         version: 5.8.3
@@ -10663,9 +10712,9 @@ snapshots:
       three-stdlib: 2.36.1(three@0.187.0)
       troika-three-text: 0.52.5(three@0.187.0)
       tunnel-rat: 0.1.2(@types/react@19.2.17)(react@19.2.3)
-      use-sync-external-store: 1.6.0(react@19.2.3)
+      use-sync-external-store: 1.7.0(react@19.2.3)
       utility-types: 3.11.0
-      zustand: 5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.6.0(react@19.2.3))
+      zustand: 5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.7.0(react@19.2.3))
     optionalDependencies:
       react-dom: 19.2.3(react@19.2.3)
     transitivePeerDependencies:
@@ -10685,8 +10734,8 @@ snapshots:
       scheduler: 0.28.0
       suspend-react: 0.1.3(react@19.2.3)
       three: 0.187.0
-      use-sync-external-store: 1.6.0(react@19.2.3)
-      zustand: 5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.6.0(react@19.2.3))
+      use-sync-external-store: 1.7.0(react@19.2.3)
+      zustand: 5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.7.0(react@19.2.3))
     optionalDependencies:
       react-dom: 19.2.3(react@19.2.3)
       react-native: 0.86.0(@babel/core@7.29.7)(@react-native-community/cli@20.1.0(typescript@5.8.3))(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3)
@@ -15208,13 +15257,13 @@ snapshots:
 
   zustand@4.5.7(@types/react@19.2.17)(react@19.2.3):
     dependencies:
-      use-sync-external-store: 1.6.0(react@19.2.3)
+      use-sync-external-store: 1.7.0(react@19.2.3)
     optionalDependencies:
       '@types/react': 19.2.17
       react: 19.2.3
 
-  zustand@5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.6.0(react@19.2.3)):
+  zustand@5.1.0(@types/react@19.2.17)(react@19.2.3)(use-sync-external-store@1.7.0(react@19.2.3)):
     optionalDependencies:
       '@types/react': 19.2.17
       react: 19.2.3
-      use-sync-external-store: 1.6.0(react@19.2.3)
+      use-sync-external-store: 1.7.0(react@19.2.3)
