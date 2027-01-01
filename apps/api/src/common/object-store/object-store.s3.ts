@@ -1,6 +1,8 @@
 import {
+  DeleteObjectCommand,
   GetObjectCommand,
   HeadObjectCommand,
+  ListObjectsV2Command,
   NotFound,
   PutObjectCommand,
   S3Client,
@@ -99,7 +101,7 @@ export class S3ObjectStore implements ObjectStore {
       Bucket: this.bucket,
       Key: request.key,
       ResponseContentType: request.contentType,
-      ResponseContentDisposition: `attachment; filename="${request.fileName}"`,
+      ResponseContentDisposition: savedAs(request.fileName),
     });
     return getSignedUrl(this.client, command, { expiresIn: request.expiresInSeconds });
   }
@@ -123,7 +125,45 @@ export class S3ObjectStore implements ObjectStore {
     if (stored.Body === undefined) return new Uint8Array();
     return stored.Body.transformToByteArray();
   }
+
+  async put(request: Parameters<ObjectStore['put']>[0]): Promise<void> {
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: request.key,
+        Body: request.bytes,
+        ContentType: request.contentType,
+        ChecksumAlgorithm: 'SHA256',
+        ChecksumSHA256: request.checksumSha256,
+      }),
+    );
+  }
+
+  /** One by one: the call that deletes many at once needs a checksum that not every store takes. */
+  async removeAll(prefix: string): Promise<void> {
+    let more = true;
+    while (more) {
+      const page = await this.client.send(
+        new ListObjectsV2Command({ Bucket: this.bucket, Prefix: prefix }),
+      );
+      const keys = (page.Contents ?? []).flatMap(({ Key }) => (Key === undefined ? [] : [Key]));
+      await Promise.all(
+        keys.map((Key) => this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key }))),
+      );
+      more = page.IsTruncated === true && keys.length > 0;
+    }
+  }
 }
+
+/** The name twice: in plain letters for an old program, and whole for every other. */
+function savedAs(fileName: string): string {
+  const plain = fileName.replace(/[^\w .-]/g, '_');
+  const whole = encodeURIComponent(fileName).replace(/['()*]/g, (sign) => `%${hexOf(sign)}`);
+  return `attachment; filename="${plain}"; filename*=UTF-8''${whole}`;
+}
+
+const HEX = 16;
+const hexOf = (sign: string) => sign.charCodeAt(0).toString(HEX).toUpperCase();
 
 /** HEAD carries no body, so a missing object is told by its status, never by a message. */
 function isAbsent(error: unknown): boolean {

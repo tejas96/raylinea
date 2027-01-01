@@ -5,8 +5,18 @@ import { CommonModule } from './common/common.module';
 import { pinoHttpOptions } from './common/logging';
 import { ObjectStoreModule } from './common/object-store/object-store.module';
 import { TemporalModule } from './common/temporal/temporal.module';
+import { AuthModule } from './modules/auth/auth.public';
+import { CompanyModule } from './modules/company/company.public';
+import { EventModule } from './modules/event/event.public';
+import { FileModule } from './modules/file/file.public';
 import { HealthModule } from './modules/health/health.public';
 import { MarketModule } from './modules/market/market.public';
+import { NoticeModule } from './modules/notice/notice.public';
+import { ProfileModule } from './modules/profile/profile.public';
+import { RoleModule } from './modules/role/role.public';
+import { SearchModule } from './modules/search/search.public';
+import { TaskModule } from './modules/task/task.public';
+import { TeamModule } from './modules/team/team.public';
 
 /** Modular monolith root: one Nest module per bounded context (apps/api/CLAUDE.md). */
 @Module({
@@ -18,6 +28,16 @@ import { MarketModule } from './modules/market/market.public';
     ObjectStoreModule,
     HealthModule,
     MarketModule,
+    AuthModule,
+    CompanyModule,
+    TeamModule,
+    RoleModule,
+    ProfileModule,
+    FileModule,
+    EventModule,
+    NoticeModule,
+    TaskModule,
+    SearchModule,
   ],
 })
 export class AppModule {}

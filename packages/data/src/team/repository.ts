@@ -1,0 +1,47 @@
+import type { InviteRequest, teamContract } from '@raylinea/contracts';
+import type { ClientInferRequest } from '@ts-rest/core';
+import { answerOf } from '../client/answer';
+import type { ApiClient } from '../client/client';
+import { type ListState, listQueryOf } from '../client/filters';
+
+type Sent = ClientInferRequest<typeof teamContract>;
+
+export interface TeamListState extends ListState {
+  readonly sort?: 'name' | 'joinedAt' | 'lastSeenAt';
+  readonly state: 'on' | 'off' | 'all';
+}
+
+/** The people of the company and their invites. */
+export function createTeamRepository({ team }: ApiClient) {
+  return {
+    list: (state: TeamListState, signal?: AbortSignal) =>
+      answerOf(team.list({ query: listQueryOf(state), fetchOptions: { signal } }), 200),
+    read: (id: string, signal?: AbortSignal) =>
+      answerOf(team.read({ params: { id }, fetchOptions: { signal } }), 200),
+    giveRole: ({ id, ...body }: { id: string } & Sent['giveRole']['body']) =>
+      answerOf(team.giveRole({ params: { id }, body }), 200),
+    work: async (id: string, signal?: AbortSignal) =>
+      (await answerOf(team.work({ params: { id }, fetchOptions: { signal } }), 200)).items,
+    switchOff: ({ id, ...body }: { id: string } & Sent['switchOff']['body']) =>
+      answerOf(team.switchOff({ params: { id }, body }), 200),
+    switchOn: (id: string) => answerOf(team.switchOn({ params: { id } }), 200),
+    makeResetLink: (id: string) => answerOf(team.makeResetLink({ params: { id } }), 200),
+    devices: async (id: string, signal?: AbortSignal) =>
+      (await answerOf(team.devices({ params: { id }, fetchOptions: { signal } }), 200)).items,
+    signOut: (id: string) => answerOf(team.signOut({ params: { id } }), 204),
+    signOutDevice: ({ id, deviceId }: { id: string; deviceId: string }) =>
+      answerOf(team.signOutDevice({ params: { id, deviceId } }), 204),
+    handOverOwnership: (body: Sent['handOverOwnership']['body']) =>
+      answerOf(team.handOverOwnership({ body }), 200),
+    invitations: async (signal?: AbortSignal) =>
+      (await answerOf(team.invitations({ fetchOptions: { signal } }), 200)).items,
+    invite: (body: InviteRequest) => answerOf(team.invite({ body }), 200),
+    renewInvitation: (id: string) => answerOf(team.renewInvitation({ params: { id } }), 200),
+    revokeInvitation: (id: string) => answerOf(team.revokeInvitation({ params: { id } }), 204),
+    readInvitation: (token: string, signal?: AbortSignal) =>
+      answerOf(team.readInvitation({ body: { token }, fetchOptions: { signal } }), 200),
+    acceptInvitation: (body: Sent['acceptInvitation']['body']) =>
+      answerOf(team.acceptInvitation({ body }), 200),
+  };
+}
+export type TeamRepository = ReturnType<typeof createTeamRepository>;

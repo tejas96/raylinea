@@ -1,0 +1,39 @@
+/** What an event did, for the log's filter. */
+export const EVENT_ACTIONS = [
+  'create',
+  'update',
+  'delete',
+  'signIn',
+  'export',
+  'approve',
+  'reject',
+  'refuse',
+  'assistant',
+  'other',
+] as const;
+export type EventAction = (typeof EVENT_ACTIONS)[number];
+
+/** What a record can be about: the kind of an event's, a task's, a file's or a notice's subject. */
+export const SUBJECT_KINDS = [
+  'company',
+  'member',
+  'role',
+  'invitation',
+  'session',
+  'file',
+  'task',
+  'customer',
+  'site',
+  'lead',
+  'quote',
+  'proposal',
+  'project',
+] as const;
+export type SubjectKind = (typeof SUBJECT_KINDS)[number];
+
+export interface EventLine {
+  readonly action: EventAction;
+  readonly subject: SubjectKind;
+  /** Whether an automation may begin with it. */
+  readonly starts?: true;
+}

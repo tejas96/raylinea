@@ -1,0 +1,26 @@
+/** The event spine's vocabulary: what can happen, to what, and how a change is written down. */
+export {
+  ALL_EVENT_TYPES,
+  EVENT_AREAS,
+  EVENT_TYPES,
+  type EventType,
+  eventAreaOf,
+  eventLineOf,
+  eventTypesOf,
+  isEventType,
+} from './catalogue';
+export {
+  changesBetween,
+  type EventChanges,
+  type EventFacts,
+  type PlainValue,
+  secretNameIn,
+  type ValueChange,
+} from './changes';
+export {
+  EVENT_ACTIONS,
+  type EventAction,
+  type EventLine,
+  SUBJECT_KINDS,
+  type SubjectKind,
+} from './line';

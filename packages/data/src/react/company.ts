@@ -1,0 +1,52 @@
+'use client';
+import type { CompanyDownload, CompanyProfile } from '@raylinea/contracts';
+import type { Read } from '@raylinea/domain';
+import { useCompanyRead } from './company-read';
+import { useRepositories } from './context';
+import { useEntry, useWrite } from './write';
+
+const DOWNLOAD_ASK_MS = 3_000;
+
+export function useCompany(): Read<CompanyProfile> {
+  const { company } = useRepositories();
+  return useCompanyRead(['company'], company.read);
+}
+
+/** Makes a company and enters it. */
+export function useCreateCompany() {
+  const { company } = useRepositories();
+  return useEntry(company.create);
+}
+
+export function useChangeCompany() {
+  const { company } = useRepositories();
+  return useWrite(company.change);
+}
+
+export function useChangeMarket() {
+  const { company } = useRepositories();
+  return useWrite(company.changeMarket);
+}
+
+/** Asks by itself while the file is being made. */
+export function useCompanyDownload(): Read<CompanyDownload> {
+  const { company } = useRepositories();
+  return useCompanyRead(['company', 'download'], company.download, {
+    every: (download) => (download?.state === 'running' ? DOWNLOAD_ASK_MS : false),
+  });
+}
+
+export function useAskDownload() {
+  const { company } = useRepositories();
+  return useWrite((_: undefined) => company.askDownload());
+}
+
+export function useDeleteCompany() {
+  const { company } = useRepositories();
+  return useWrite(company.askDeletion);
+}
+
+export function useKeepCompany() {
+  const { company } = useRepositories();
+  return useWrite((_: undefined) => company.cancelDeletion());
+}

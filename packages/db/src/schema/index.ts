@@ -1,5 +1,11 @@
+import * as event from './event';
+import * as file from './file';
+import * as link from './link';
 import * as market from './market';
 import * as outbox from './outbox';
+import * as person from './person';
+import * as task from './task';
+import * as team from './team';
 import * as tenant from './tenant';
 
 /**
@@ -11,9 +17,22 @@ export const schema = {
   ...market,
   ...tenant,
   ...outbox,
+  ...person,
+  ...team,
+  ...event,
+  ...file,
+  ...task,
+  ...link,
 };
 
+export { companyRowColumns } from './company-row';
 export { creationKeyColumns } from './creation-key';
+export * from './event';
+export * from './file';
+export * from './link';
 export * from './market';
 export * from './outbox';
+export * from './person';
+export * from './task';
+export * from './team';
 export * from './tenant';

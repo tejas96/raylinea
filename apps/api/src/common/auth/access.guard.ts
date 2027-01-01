@@ -1,40 +1,88 @@
 import {
   type CanActivate,
   type ExecutionContext,
+  HttpStatus,
   Inject,
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
+import { CompanyDb } from '../db/company-db';
+import { ContractException } from '../errors/contract-exception';
+import { recordEvent } from '../events/event.repository';
 import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } from './access';
+import { type Actor, attachSignedIn } from './actor';
+import { SessionReader } from './session-reader';
+
+/** The name of what the actor lacks, or `null` when the route is open to them. */
+function lacking(access: RouteAccess, actor: Actor): string | null {
+  if (access === 'member') return null;
+  if (access === 'owner') return actor.isOwner ? null : 'owner';
+  if (typeof access === 'string') {
+    return actor.rights.has(access as never) ? null : access;
+  }
+  if (actor.hiddenPages.has(access.page)) return `page.${access.page}`;
+  return access.right === undefined ? null : lacking(access.right, actor);
+}
 
 /**
- * The ONE deny-by-default guard. Every route's access is read from the map its controller declared;
- * a route with no entry is denied. Sign-in adds its own accesses here, and with them the company id
- * every read and write is pinned to: it comes from the session, never from the client.
+ * The ONE deny-by-default guard. Every route's access is read from the map its controller declared; a
+ * route with no entry is denied. The company every read and write is pinned to comes from the session
+ * it finds here, never from the client.
  */
 @Injectable()
 export class AccessGuard implements CanActivate {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
-  constructor(@Inject(Reflector) private readonly reflector: Reflector) {}
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(
+    @Inject(Reflector) private readonly reflector: Reflector,
+    @Inject(SessionReader) private readonly sessions: SessionReader,
+    @Inject(CompanyDb) private readonly db: CompanyDb,
+  ) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<Request>();
     const declared = this.reflector.get<Map<string, RouteAccess> | undefined>(
       ROUTE_ACCESS,
       context.getHandler(),
     );
-    if (accessOf(declared, req) === 'public') return true;
-    /*
-     * The message names the KEY that was looked up, because there are two ways to land here and they
-     * need opposite fixes: a route that really declares nothing, or a route whose declaration is
-     * keyed on the CONTRACT path while the lookup uses the EXPRESS one.
-     */
-    const attempted = matchedRouteKey(req) ?? routeKey(req.method, '?');
-    throw new UnauthorizedException(
-      `This route declares no access for ${attempted}. Either it declares none, or its ` +
-        'declared path and its served path have diverged.',
+    const access = accessOf(declared, req);
+    if (access === undefined) {
+      /*
+       * The message names the KEY that was looked up, because there are two ways to land here and they
+       * need opposite fixes: a route that really declares nothing, or a route whose declaration is
+       * keyed on the CONTRACT path while the lookup uses the EXPRESS one.
+       */
+      const attempted = matchedRouteKey(req) ?? routeKey(req.method, '?');
+      throw new UnauthorizedException(
+        `This route declares no access for ${attempted}. Either it declares none, or its ` +
+          'declared path and its served path have diverged.',
+      );
+    }
+    const signedIn = await this.sessions.read(req);
+    if (signedIn !== null) attachSignedIn(req, signedIn);
+    if (access === 'public') return true;
+    if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
+    if (access === 'signed-in') return true;
+    // 403 and not 401: the person is signed in, and belongs to no company (now).
+    if (signedIn.actor === null) throw refusal('This needs a company.', 'company');
+    await this.refuseLacking(access, signedIn.actor, matchedRouteKey(req) ?? '');
+    return true;
+  }
+
+  private async refuseLacking(access: RouteAccess, actor: Actor, route: string): Promise<void> {
+    const right = lacking(access, actor);
+    if (right === null) return;
+    await this.db.write(actor.companyId, (tx) =>
+      recordEvent(tx, actor, {
+        type: 'auth.refused',
+        subject: { id: actor.memberId, label: actor.name },
+        facts: { route, right },
+      }),
     );
+    throw refusal('Your role does not allow this.', right);
   }
 }
+
+const refusal = (message: string, right: string) =>
+  new ContractException('FORBIDDEN', message, HttpStatus.FORBIDDEN, undefined, { right });

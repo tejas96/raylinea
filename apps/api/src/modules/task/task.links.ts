@@ -1,0 +1,161 @@
+import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
+import { dayAt, type EventFacts, taskRemindAt } from '@raylinea/domain';
+import { type EventActor, systemActor } from '../../common/auth/actor';
+import { ClockJobs } from '../../common/clock/clock-jobs';
+import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
+import type { StoredEvent } from '../../common/db/stored-event';
+import { memberNames, nextVersion } from '../../common/db/versions';
+import { recordEvent } from '../../common/events/event.repository';
+import { EventListeners } from '../../common/events/event-listeners';
+import { NoticeRules } from '../../common/notices/notice-rules';
+import { SearchSources } from '../../common/search/search-sources';
+import { Subjects } from '../../common/subjects/subjects';
+import { OpenWork } from '../../common/work/open-work';
+import { readProfile } from '../auth/auth.public';
+import { TaskAdminRepository } from './task.admin.repository';
+import {
+  changeTask,
+  countOpenOf,
+  findTasks,
+  lockOpenOf,
+  lockWithDay,
+  readTasks,
+  takeDue,
+} from './task.repository';
+
+const idOf = (fact: EventFacts[string] | undefined) => (typeof fact === 'string' ? fact : null);
+
+/** Everything that ties to-dos to the rest: the bell, the clock, the search, a person who leaves. */
+@Injectable()
+export class TaskLinks implements OnModuleInit {
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(
+    @Inject(CompanyDb) private readonly db: CompanyDb,
+    @Inject(TaskAdminRepository) private readonly all: TaskAdminRepository,
+    @Inject(ClockJobs) private readonly clock: ClockJobs,
+    @Inject(EventListeners) private readonly listeners: EventListeners,
+    @Inject(NoticeRules) private readonly notices: NoticeRules,
+    @Inject(SearchSources) private readonly search: SearchSources,
+    @Inject(Subjects) private readonly subjects: Subjects,
+    @Inject(OpenWork) private readonly openWork: OpenWork,
+  ) {}
+
+  onModuleInit(): void {
+    this.registerNotices();
+    this.subjects.register({
+      name: 'task',
+      read: async (tx, actor, ids) =>
+        (await readTasks(tx, actor, ids)).map((row) => ({ ...row, label: row.title })),
+    });
+    this.search.register({
+      name: 'task',
+      find: async (tx, actor, text, limit) => {
+        if (!actor.rights.has('task.use') || actor.hiddenPages.has('tasks')) return [];
+        return (await findTasks(tx, actor, text, limit)).map(({ id, title, dueOn }) => ({
+          kind: 'task',
+          id,
+          label: title,
+          detail: dueOn,
+        }));
+      },
+    });
+    this.openWork.register({
+      name: 'task',
+      count: countOpenOf,
+      handOver: (tx, actor, fromId, toId) => this.handOver(tx, actor, fromId, toId),
+    });
+    this.clock.register({
+      name: 'task.remind',
+      every: 'minute',
+      due: (now) => this.all.withDue(now),
+      run: (companyId, now) => this.remind(companyId, now),
+    });
+    this.listeners.register({
+      name: 'task.followClock',
+      types: ['company.changed', 'company.marketChanged'],
+      handle: (event) => this.followClock(event),
+    });
+  }
+
+  private registerNotices(): void {
+    this.notices.register({
+      name: 'task.given',
+      kind: 'task.given',
+      types: ['task.created', 'task.changed'],
+      to: async ({ type, changes, facts }) =>
+        type === 'task.created' || changes.assignee !== undefined ? [idOf(facts.assigneeId)] : [],
+    });
+    this.notices.register({
+      name: 'task.due',
+      kind: 'task.due',
+      types: ['task.due'],
+      to: async ({ facts }) => [idOf(facts.assigneeId)],
+    });
+    this.notices.register({
+      name: 'task.teamDue',
+      kind: 'task.teamDue',
+      types: ['task.due'],
+      to: async ({ facts }) => [idOf(facts.giverId)],
+    });
+    this.notices.register({
+      name: 'task.done',
+      kind: 'task.done',
+      types: ['task.done'],
+      to: async ({ facts }) => [idOf(facts.giverId)],
+    });
+  }
+
+  private remind(companyId: string, now: Date): Promise<void> {
+    return this.db.write(companyId, async (tx) => {
+      for (const row of await takeDue(tx, companyId, now)) {
+        await recordEvent(tx, systemActor(companyId), {
+          type: 'task.due',
+          subject: { id: row.id, label: row.title },
+          customerId: row.customerId,
+          leadId: row.leadId,
+          projectId: row.projectId,
+          facts: { assigneeId: row.assigneeId, giverId: row.giverId },
+        });
+      }
+    });
+  }
+
+  private async handOver(
+    tx: CompanyTx,
+    actor: EventActor,
+    fromId: string,
+    toId: string,
+  ): Promise<void> {
+    const { companyId } = actor;
+    const names = await memberNames(tx, companyId, [fromId, toId]);
+    for (const row of await lockOpenOf(tx, companyId, fromId)) {
+      await changeTask(tx, companyId, row.id, { assigneeId: toId, ...nextVersion(row, actor) });
+      await recordEvent(tx, actor, {
+        type: 'task.changed',
+        subject: { id: row.id, label: row.title },
+        customerId: row.customerId,
+        leadId: row.leadId,
+        projectId: row.projectId,
+        changes: {
+          assignee: { from: names.get(fromId) ?? null, to: names.get(toId) ?? null },
+        },
+        facts: { assigneeId: toId },
+      });
+    }
+  }
+
+  /** Nine o'clock is another moment after a move to another time zone. */
+  private async followClock({ tenantId: companyId, type, changes }: StoredEvent): Promise<void> {
+    if (type === 'company.changed' && changes.timeZone === undefined) return;
+    await this.db.write(companyId, async (tx) => {
+      const { timeZone } = await readProfile(tx, companyId);
+      const now = Date.now();
+      for (const row of await lockWithDay(tx, companyId, dayAt({ timeZone }, now))) {
+        const at = taskRemindAt(row, { timeZone }, now);
+        if (row.remindedAt === null && at !== null) {
+          await changeTask(tx, companyId, row.id, { remindAt: new Date(at) });
+        }
+      }
+    });
+  }
+}

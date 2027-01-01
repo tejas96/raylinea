@@ -2,26 +2,63 @@ import { Global, Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerErrorInterceptor } from 'nestjs-pino';
 import { AccessGuard } from './auth/access.guard';
+import { SessionAdminRepository } from './auth/session.admin.repository';
+import { SessionReader } from './auth/session-reader';
+import { TryLimit } from './auth/tries';
+import { TriesAdminRepository } from './auth/tries.admin.repository';
+import { ClockActivityRegistration } from './clock/clock.activities';
+import { ClockJobs } from './clock/clock-jobs';
 import { CreationReplies } from './creation-key';
+import { CompanyDb } from './db/company-db';
 import { dbProviders, dbProviderTokens } from './db/db.providers';
+import { EventActivityRegistration } from './events/event.activities';
+import { EventListeners } from './events/event-listeners';
 import { EnvelopeExceptionFilter } from './filters/envelope-exception.filter';
+import { MAILER } from './mail/mail.port';
+import { mailProvider } from './mail/mail.providers';
+import { NoticeRules } from './notices/notice-rules';
+import { SearchSources } from './search/search-sources';
+import { ShareLinkAdminRepository } from './share-links/share-link.admin.repository';
+import { ShareLinks } from './share-links/share-links';
+import { Subjects } from './subjects/subjects';
+import { OpenWork } from './work/open-work';
+
+/** The lists a module adds its own lines to when it starts, so that no module edits another. */
+const registries = [EventListeners, ClockJobs, NoticeRules, SearchSources, Subjects, OpenWork];
 
 /**
- * Cross-cutting plumbing, registered DECLARATIVELY — `main.ts` is bootstrap only, so a
- * filter/interceptor can inject dependencies and nothing is wired imperatively behind
- * Nest's back.
+ * Cross-cutting providers, registered DECLARATIVELY: the guard here covers every future controller
+ * without that module knowing it exists. Global: every repository needs the pools.
  */
 @Global()
 @Module({
   providers: [
     ...dbProviders,
+    ...registries,
+    CompanyDb,
     CreationReplies,
+    SessionAdminRepository,
+    SessionReader,
+    TriesAdminRepository,
+    TryLimit,
+    ShareLinkAdminRepository,
+    ShareLinks,
+    EventActivityRegistration,
+    ClockActivityRegistration,
+    mailProvider,
     { provide: APP_GUARD, useClass: AccessGuard },
     { provide: APP_FILTER, useClass: EnvelopeExceptionFilter },
     { provide: APP_INTERCEPTOR, useClass: LoggerErrorInterceptor },
   ],
-  // Repositories across every module inject the pools; nothing else should. A create route answers a
-  // retried send through `CreationReplies`.
-  exports: [...dbProviderTokens, CreationReplies],
+  exports: [
+    ...dbProviderTokens,
+    ...registries,
+    CompanyDb,
+    CreationReplies,
+    SessionReader,
+    TryLimit,
+    ShareLinks,
+    MAILER,
+  ],
 })
 export class CommonModule {}

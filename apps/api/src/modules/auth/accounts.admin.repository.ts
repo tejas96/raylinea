@@ -1,0 +1,142 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { companyProfile, type Db, membership, passwordReset, person, role } from '@raylinea/db';
+import type { Login, UiLanguage } from '@raylinea/domain';
+import { and, desc, eq, gt, isNull, ne, or } from 'drizzle-orm';
+import { ADMIN_DB } from '../../common/db/admin.token';
+import type { AnyTx } from '../../common/db/company-db';
+
+export type Person = typeof person.$inferSelect;
+
+export interface NewPerson {
+  readonly name: string;
+  readonly email: string | null;
+  readonly phoneE164: string | null;
+  readonly passwordHash: string;
+  readonly language: UiLanguage;
+}
+
+/** `null` when somebody has the address or the number already. For a transaction that does more. */
+export async function insertPerson(db: Db | AnyTx, values: NewPerson): Promise<Person | null> {
+  const now = new Date();
+  const [row] = await db
+    .insert(person)
+    .values({ ...values, look: 'device', menuLook: 'page', createdAt: now, passwordChangedAt: now })
+    .onConflictDoNothing()
+    .returning();
+  return row ?? null;
+}
+
+/** Logins. They belong to no company, so they are read and written on the admin path alone. */
+@Injectable()
+export class AccountsAdminRepository {
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
+
+  async byLogin({ kind, value }: Login): Promise<Person | null> {
+    const column = kind === 'email' ? person.email : person.phoneE164;
+    const [row] = await this.db
+      .select()
+      .from(person)
+      .where(and(eq(column, value), isNull(person.deletedAt)));
+    return row ?? null;
+  }
+
+  async byId(personId: string): Promise<Person | null> {
+    const [row] = await this.db
+      .select()
+      .from(person)
+      .where(and(eq(person.id, personId), isNull(person.deletedAt)));
+    return row ?? null;
+  }
+
+  /** Whether another account has one of the two. */
+  async isTaken(
+    login: { readonly email: string | null; readonly phoneE164: string | null },
+    exceptId?: string,
+  ): Promise<boolean> {
+    const same = or(
+      login.email === null ? undefined : eq(person.email, login.email),
+      login.phoneE164 === null ? undefined : eq(person.phoneE164, login.phoneE164),
+    );
+    if (same === undefined) return false;
+    const rows = await this.db
+      .select({ id: person.id })
+      .from(person)
+      .where(and(same, exceptId === undefined ? undefined : ne(person.id, exceptId)))
+      .limit(1);
+    return rows.length > 0;
+  }
+
+  create(values: NewPerson): Promise<Person | null> {
+    return insertPerson(this.db, values);
+  }
+
+  async change(personId: string, values: Partial<Omit<Person, 'id'>>): Promise<Person | null> {
+    const [row] = await this.db
+      .update(person)
+      .set(values)
+      .where(and(eq(person.id, personId), isNull(person.deletedAt)))
+      .returning();
+    return row ?? null;
+  }
+
+  async setPassword(personId: string, passwordHash: string): Promise<void> {
+    await this.change(personId, { passwordHash, passwordChangedAt: new Date() });
+    // A link that was asked for before the change must not undo it.
+    await this.db.delete(passwordReset).where(eq(passwordReset.personId, personId));
+  }
+
+  /** The companies a person may enter, the last used first. */
+  async companiesOf(personId: string) {
+    return this.db
+      .select({
+        id: membership.tenantId,
+        memberId: membership.id,
+        isOwner: membership.isOwner,
+        name: companyProfile.brandName,
+        deviceLimit: companyProfile.deviceLimit,
+        role: { id: role.id, name: role.name, preset: role.preset },
+      })
+      .from(membership)
+      .innerJoin(companyProfile, eq(companyProfile.tenantId, membership.tenantId))
+      .innerJoin(role, and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)))
+      .where(and(eq(membership.personId, personId), isNull(membership.offAt)))
+      .orderBy(desc(membership.lastSeenAt), desc(membership.id));
+  }
+
+  /** Only the newest link works. */
+  async addReset(personId: string, tokenHash: string, expiresAt: Date): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));
+      await tx
+        .insert(passwordReset)
+        .values({ personId, tokenHash, createdAt: new Date(), expiresAt });
+    });
+  }
+
+  async isResetOpen(tokenHash: string): Promise<boolean> {
+    const rows = await this.db
+      .select({ id: passwordReset.id })
+      .from(passwordReset)
+      .where(this.openReset(tokenHash));
+    return rows.length > 0;
+  }
+
+  /** Uses the link up, once: of two at the same moment only one gets the person. */
+  async useReset(tokenHash: string): Promise<string | null> {
+    const [row] = await this.db
+      .update(passwordReset)
+      .set({ usedAt: new Date() })
+      .where(this.openReset(tokenHash))
+      .returning({ personId: passwordReset.personId });
+    return row?.personId ?? null;
+  }
+
+  private openReset(tokenHash: string) {
+    return and(
+      eq(passwordReset.tokenHash, tokenHash),
+      isNull(passwordReset.usedAt),
+      gt(passwordReset.expiresAt, new Date()),
+    );
+  }
+}

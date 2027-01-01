@@ -1,5 +1,5 @@
 import { HttpException, type HttpStatus } from '@nestjs/common';
-import type { ErrorDetail } from '@raylinea/contracts';
+import type { ErrorDetail, ErrorFacts } from '@raylinea/contracts';
 
 /**
  * Throw this whenever the route's contract declares a code that is NOT one of the base
@@ -21,6 +21,8 @@ export class ContractException extends HttpException {
     status: HttpStatus | number,
     /** Field-addressable, the schema field path — what a refusal explains per field. */
     readonly details?: ErrorDetail[],
+    /** What the words of the refusal need: who changed it, how long to wait. */
+    readonly facts?: ErrorFacts,
   ) {
     super(message, status);
   }

@@ -23,7 +23,10 @@ interface RequestDeadline {
  * `release()` is unconditional: an un-cleared timer outlives its call, and a listener
  * left on a long-lived caller signal accumulates one entry per request.
  */
-export function openRequestDeadline(callerSignal: AbortSignal | null | undefined): RequestDeadline {
+export function openRequestDeadline(
+  callerSignal: AbortSignal | null | undefined,
+  timeoutMs = TIMEOUT_MS,
+): RequestDeadline {
   const controller = new AbortController();
   let abortedBy: 'caller' | 'timeout' | undefined;
   const cancelFromCaller = () => {
@@ -34,7 +37,7 @@ export function openRequestDeadline(callerSignal: AbortSignal | null | undefined
   const timer = setTimeout(() => {
     abortedBy = 'timeout';
     controller.abort();
-  }, TIMEOUT_MS);
+  }, timeoutMs);
 
   return {
     signal: controller.signal,

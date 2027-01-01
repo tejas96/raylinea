@@ -1,6 +1,7 @@
 import { PACK_KEYS, type PackKey } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
+import { currencyCodeSchema } from './common';
 import { baseError, errorEnvelope } from './error';
 
 const c = initContract();
@@ -41,7 +42,24 @@ export const marketPackReadSchema = z
   .strict();
 export type MarketPackRead = z.infer<typeof marketPackReadSchema>;
 
+/** A country a company can be opened in: what the choice shows before its pack is read. */
+const marketSchema = z.object({
+  marketCode: marketCodeSchema,
+  /** In English; the reader's word is `market.<code>.name`. */
+  name: z.string(),
+  currencyCode: currencyCodeSchema,
+  dialCode: z.string(),
+  timeZone: z.string(),
+});
+export type Market = z.infer<typeof marketSchema>;
+
 export const marketPackContract = c.router({
+  list: {
+    method: 'GET',
+    path: '/market-packs',
+    summary: 'The countries the product works in',
+    responses: { 200: z.object({ items: z.array(marketSchema) }) },
+  },
   current: {
     method: 'GET',
     path: '/market-packs/:marketCode',

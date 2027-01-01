@@ -42,8 +42,11 @@ function toEpoch(value: string | Date | number): number | null {
 /** A day with no time of its own — `2026-03-12`. */
 const BARE_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
+/** All that a day needs of a pack. */
+export type Zoned = Pick<FormatPack, 'timeZone'>;
+
 /** The zone a value is written in: the tenant's; a bare day's is the one it is read in, so it stays itself. */
-function zoneOf(pack: FormatPack, value: string | Date | number): string {
+function zoneOf(pack: Zoned, value: string | Date | number): string {
   return typeof value === 'string' && BARE_DAY.test(value) ? 'UTC' : pack.timeZone;
 }
 
@@ -163,7 +166,7 @@ export function formatClockAt(pack: FormatPack, value: string | number): string 
 }
 
 /** The company's day an instant falls on, as `YYYY-MM-DD`; a bare day is its own. */
-export function dayAt(pack: FormatPack, value: string | Date | number): string {
+export function dayAt(pack: Zoned, value: string | Date | number): string {
   const epoch = toEpoch(value);
   if (epoch === null) return '';
   // Sweden writes a day as ISO does.

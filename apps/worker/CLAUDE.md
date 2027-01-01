@@ -9,6 +9,7 @@ No HTTP. Temporal itself is in `infra/temporal/`.
 - `<area>.public.ts`: what the root composes. It asserts that the names match.
 - `<area>.activities.ts` and `<area>.activities.types.ts`: the side effects, only when they run here.
 - The examples: `modules/platform/` when the steps run here, `modules/outbox/` when they run in the api.
+- `modules/business-event/` runs the listeners of an event, `modules/clock/` the jobs of the clock. A new listener or clock job is a line in the api, never a workflow here.
 
 ## Rules
 

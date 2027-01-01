@@ -39,17 +39,42 @@ const REDACTED_PATHS = [
 ];
 
 /**
+ * The query values that a log line keeps. A list is searched and filtered by a name or a number of a
+ * person, under any field, so every other value is written as its name alone.
+ */
+const LOGGED_QUERY_KEYS: ReadonlySet<string> = new Set([
+  'direction',
+  'limit',
+  'page',
+  'sort',
+  'view',
+]);
+
+function loggedQuery(query: unknown): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(query ?? {}).map(([key, value]) => [
+      key,
+      LOGGED_QUERY_KEYS.has(key) ? value : '[redacted]',
+    ]),
+  );
+}
+
+/**
  * `redact` reaches STRUCTURED fields only, so `req.query.phone` is censored while the same
  * value sitting inside the raw `req.url` string is not:
  * `?phone=%2B91…` reached the log in full with `req.query.phone` already `[redacted]`.
- * The path alone is what a log reader needs; the parameters survive, redactable, in
+ * The path alone is what a log reader needs; the names of the parameters survive in
  * `req.query`. The route parameters only repeat the path, so they are dropped.
  */
-function loggedRequest<R extends { url?: unknown; params?: unknown }>(
+function loggedRequest<R extends { url?: unknown; params?: unknown; query?: unknown }>(
   serialized: R,
-): Omit<R, 'params'> & { url: string } {
-  const { params: _repeatsThePath, ...rest } = serialized;
-  return { ...rest, url: String(serialized.url ?? '').split('?')[0] ?? '' };
+): Omit<R, 'params' | 'query'> & { url: string; query: Record<string, unknown> } {
+  const { params: _repeatsThePath, query, ...rest } = serialized;
+  return {
+    ...rest,
+    query: loggedQuery(query),
+    url: String(serialized.url ?? '').split('?')[0] ?? '',
+  };
 }
 
 function requestSerializer(req: Parameters<typeof stdSerializers.req>[0]) {

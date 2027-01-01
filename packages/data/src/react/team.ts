@@ -1,0 +1,85 @@
+'use client';
+import type { Device, Invitation, Member, Paginated } from '@raylinea/contracts';
+import type { Read } from '@raylinea/domain';
+import { useQuery } from '@tanstack/react-query';
+import type { TeamListState, TeamRepository } from '../team/repository';
+import { useCompanyList, useCompanyRead } from './company-read';
+import { useRepositories } from './context';
+import { readOf } from './read';
+import { useEntry, useMeWrite, useWrite } from './write';
+
+export function useTeam(state: TeamListState): Read<Paginated<Member>> {
+  const { team } = useRepositories();
+  return useCompanyList(['member'], state, team.list);
+}
+
+export function useMember(id: string): Read<Member> {
+  const { team } = useRepositories();
+  return useCompanyRead(['member', id], (signal) => team.read(id, signal));
+}
+
+/** The open work of a person, for the question who takes it over. */
+export function useOpenWork(id: string) {
+  const { team } = useRepositories();
+  return useCompanyRead(['member', id, 'work'], (signal) => team.work(id, signal));
+}
+
+export function useMemberDevices(id: string): Read<readonly Device[]> {
+  const { team } = useRepositories();
+  return useCompanyRead(['member', id, 'device'], (signal) => team.devices(id, signal), {
+    isEmpty: (devices) => devices.length === 0,
+  });
+}
+
+/** What an admin does for a person. */
+export function useMemberActs() {
+  const { team } = useRepositories();
+  return {
+    giveRole: useWrite(team.giveRole),
+    switchOff: useWrite(team.switchOff),
+    switchOn: useWrite(team.switchOn),
+    makeResetLink: useWrite(team.makeResetLink),
+    signOut: useWrite(team.signOut),
+    signOutDevice: useWrite(team.signOutDevice, { key: ({ deviceId }) => deviceId }),
+  };
+}
+
+export function useHandOverOwnership() {
+  const { team } = useRepositories();
+  return useMeWrite(team.handOverOwnership);
+}
+
+export function useInvitations(): Read<readonly Invitation[]> {
+  const { team } = useRepositories();
+  return useCompanyRead(['invitation'], team.invitations, {
+    isEmpty: (invitations) => invitations.length === 0,
+  });
+}
+
+export function useInvitationActs() {
+  const { team } = useRepositories();
+  const key = (id: string) => id;
+  return {
+    invite: useWrite(team.invite),
+    renew: useWrite(team.renewInvitation, { key }),
+    revoke: useWrite(team.revokeInvitation, { key }),
+  };
+}
+
+/** The page behind an invite link. It is asked anew for a person who just signed in. */
+export function useInvitationLink(
+  token: string,
+  personId: string | null,
+): Read<Awaited<ReturnType<TeamRepository['readInvitation']>>> {
+  const { team } = useRepositories();
+  const query = useQuery({
+    queryKey: ['link', 'invite', token, personId],
+    queryFn: ({ signal }) => team.readInvitation(token, signal),
+  });
+  return readOf(query);
+}
+
+export function useAcceptInvitation() {
+  const { team } = useRepositories();
+  return useEntry(team.acceptInvitation);
+}

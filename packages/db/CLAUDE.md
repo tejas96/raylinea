@@ -23,10 +23,11 @@ docker exec raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=
 
 ## Tables
 
-- **A company's table needs all four:** a `tenant_id`, an index that starts with it, an RLS policy for `app_user`, and explicit grants.
-- The policy reads `nullif(current_setting('app.tenant_id', true), '')::uuid`. Without the `nullif` it throws.
+- **A company's table:** a column `tenant_id uuid NOT NULL`, an index that starts with it, then one line: `SELECT arm_company_table('lead');`. It adds the link to `tenant`, the key `(tenant_id, id)`, row security and the grants.
+- A link to another table of the company: `SELECT link_company_rows('lead', 'owner_id', 'membership');`. It cannot point at another company's row. Write no `REFERENCES` by hand.
+- Both make links that can wait for the end of a transaction: that is how a company is erased whole.
 - A table with no company is listed, with its reason, in `tests/invariants/src/table-tenancy-scan.ts`.
-- A table that is only added to has no UPDATE, DELETE or TRUNCATE grant, and joins `tests/invariants/src/append-only-ledgers.ts`.
+- A table that is only added to: `SELECT arm_ledger_table('event');`, and its name in `tests/invariants/src/append-only-ledgers.ts`.
 - Ids are UUIDv7 made in the app. A raw SQL insert must bring its own.
 - A `jsonb` column can hold an older shape: type only its key names and ids, and let `domain` parse the whole.
 - A repository gets `tenantPool(db)`. Take `TenantScopedDb` for a company's own read, `DbTransaction` where either pool will do.

@@ -31,4 +31,12 @@ export class AbsentObjectStore implements ObjectStore {
   async readFirstBytes(): Promise<Uint8Array> {
     return new Uint8Array();
   }
+
+  async put(): Promise<void> {
+    throw new Error('No object store configured: nothing can be stored.');
+  }
+
+  async removeAll(): Promise<void> {
+    // There is nothing to remove.
+  }
 }

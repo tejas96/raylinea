@@ -7,6 +7,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { json, urlencoded } from 'express';
 import { Logger, PinoLogger } from 'nestjs-pino';
 import { AppModule } from './app.module';
+import { refuseForeignWrites } from './common/auth/origin';
 import { assertTenancyPrecondition } from './common/db/tenancy-precondition';
 import { assignRequestId, REQUEST_ID_HEADER } from './common/request-id';
 import { trustProxyHops } from './common/trusted-proxy';
@@ -47,6 +48,8 @@ export async function createApp(): Promise<INestApplication> {
     credentials: true,
     exposedHeaders: [REQUEST_ID_HEADER],
   });
+  // After CORS, so that our own page can read the refusal too.
+  app.use(refuseForeignWrites);
   app.use(json({ limit: REQUEST_BODY_MAX_BYTES }));
   app.use(urlencoded({ extended: true, limit: REQUEST_BODY_MAX_BYTES }));
   app.use((error: unknown, req: Request, res: Response, next: NextFunction) => {

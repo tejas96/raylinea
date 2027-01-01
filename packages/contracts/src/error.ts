@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { extensibleEnum } from './common';
 
 /**
  * Canonical error contract: every non-2xx body is
@@ -36,6 +37,9 @@ export const errorDetailSchema = z.object({
 });
 export type ErrorDetail = z.infer<typeof errorDetailSchema>;
 
+export const errorFactsSchema = z.record(z.union([z.string(), z.number()]));
+export type ErrorFacts = z.infer<typeof errorFactsSchema>;
+
 /**
  * A single BASE code for a route's envelope, checked against the platform list — a typo does not
  * compile. A route-specific code has no list to check against and stays a `z.literal`.
@@ -54,10 +58,33 @@ export function errorEnvelope<C extends z.ZodTypeAny>(code: C) {
       code,
       message: z.string(),
       details: z.array(errorDetailSchema).optional(),
+      /** What the words of the refusal need: who changed it, how long to wait, which right. */
+      facts: errorFactsSchema.optional(),
       requestId: z.string(),
     }),
   });
 }
+
+/**
+ * The envelope of a route's own codes for one status. The set may grow: a reader keeps a fallback for a
+ * code it does not know. Usage: `409: refusal('CONFLICT', 'LOGIN_TAKEN')`.
+ */
+export function refusal(...codes: readonly [string, ...string[]]) {
+  return errorEnvelope(extensibleEnum(codes));
+}
+
+/** What every route behind the door can answer beside its own. */
+export const signedInRefusals = { 401: errorEnvelope(baseError('UNAUTHENTICATED')) } as const;
+/** The same for a route on one record, which can be gone or another company's. */
+export const recordRefusals = {
+  ...signedInRefusals,
+  404: errorEnvelope(baseError('NOT_FOUND')),
+} as const;
+/** The same for a change of one record: somebody else can have changed it first (`facts.changedBy`). */
+export const changeRefusals = {
+  ...recordRefusals,
+  409: refusal('CONFLICT'),
+} as const;
 
 /**
  * Envelope with the code left open. Clients that only need the human-safe `message` parse

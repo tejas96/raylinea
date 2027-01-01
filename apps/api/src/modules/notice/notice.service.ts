@@ -1,0 +1,106 @@
+import { Inject, Injectable, type OnApplicationBootstrap } from '@nestjs/common';
+import type { Notice, Paginated, PaginationQuery } from '@raylinea/contracts';
+import { isNoticeWanted } from '@raylinea/domain';
+import type { Actor } from '../../common/auth/actor';
+import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
+import type { StoredEvent } from '../../common/db/stored-event';
+import { EventListeners } from '../../common/events/event-listeners';
+import { NoticeRules } from '../../common/notices/notice-rules';
+import {
+  addNotices,
+  countUnread,
+  listNotices,
+  markAllRead,
+  markRead,
+  type NoticeRow,
+  readReaders,
+} from './notice.repository';
+
+/** The bell. Which event puts a line in whose is the rule of the event's own module. */
+@Injectable()
+export class NoticeService implements OnApplicationBootstrap {
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(
+    @Inject(CompanyDb) private readonly db: CompanyDb,
+    @Inject(NoticeRules) private readonly rules: NoticeRules,
+    @Inject(EventListeners) private readonly listeners: EventListeners,
+  ) {}
+
+  /** After every module registered its rules, so that the listener hears each of their events. */
+  onApplicationBootstrap(): void {
+    this.listeners.register({
+      name: 'notice.write',
+      types: this.rules.types(),
+      handle: (event) => this.write(event),
+    });
+  }
+
+  list(
+    actor: Actor,
+    query: PaginationQuery & { readonly only: 'all' | 'unread' },
+  ): Promise<Paginated<Notice>> {
+    return this.db.read(actor.companyId, async (tx) => {
+      const { rows, totalCount } = await listNotices(tx, actor, query);
+      return { items: rows.map(wireOf), totalCount };
+    });
+  }
+
+  unread(actor: Actor): Promise<number> {
+    return this.db.read(actor.companyId, (tx) => countUnread(tx, actor));
+  }
+
+  markRead(actor: Actor, id: string): Promise<number> {
+    return this.db.write(actor.companyId, async (tx) => {
+      await markRead(tx, actor, id);
+      return countUnread(tx, actor);
+    });
+  }
+
+  async markAllRead(actor: Actor): Promise<void> {
+    await this.db.write(actor.companyId, (tx) => markAllRead(tx, actor));
+  }
+
+  private write(event: StoredEvent): Promise<void> {
+    return this.db.write(event.tenantId, async (tx) => {
+      for (const rule of this.rules.of(event.type)) {
+        const readers = await this.readersOf(tx, event, await rule.to(event, tx));
+        await addNotices(
+          tx,
+          readers
+            .filter(({ muted }) => isNoticeWanted(rule.kind, muted))
+            .map(({ id }) => ({
+              tenantId: event.tenantId,
+              membershipId: id,
+              eventId: event.id,
+              kind: rule.kind,
+              subjectKind: event.subjectKind,
+              subjectId: event.subjectId,
+              subjectLabel: event.subjectLabel,
+              actorName: event.actingName ?? event.actorName,
+              facts: { ...event.facts, ...rule.facts?.(event) },
+              createdAt: event.at,
+            })),
+        );
+      }
+    });
+  }
+
+  /** Nobody hears of what they did themselves, also not when they did it as somebody else. */
+  private async readersOf(tx: CompanyTx, event: StoredEvent, ids: readonly (string | null)[]) {
+    const did = event.actingId ?? event.actorId;
+    const wanted = new Set(ids.filter((id) => id !== null && id !== did) as string[]);
+    return wanted.size === 0 ? [] : readReaders(tx, event.tenantId, [...wanted]);
+  }
+}
+
+function wireOf(row: NoticeRow): Notice {
+  return {
+    id: row.id,
+    kind: row.kind,
+    subject: { kind: row.subjectKind, id: row.subjectId, label: row.subjectLabel },
+    actorName: row.actorName,
+    facts: row.facts,
+    at: row.createdAt.toISOString(),
+    isRead: row.readAt !== null,
+  };
+}

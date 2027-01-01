@@ -30,3 +30,18 @@ Playwright and Chromium are there: `require('playwright')` works in any folder, 
 
 ## Your last answer
 Short: what works (seen in the running app or by a real request), what does not, files that matter, what the next helper must know. Say plainly what you did not check.
+
+## How a new module plugs in (from step 1A)
+1. **Names:** one line each in `packages/domain/src/rights/catalogue.ts` (and `pages.ts`, `roles.ts`), `events/<area>-events.ts` + `events/catalogue.ts`, `notices/index.ts`, `files/kinds.ts`.
+2. **Table:** a migration with `SELECT arm_company_table('lead');` (or `arm_ledger_table`) and `SELECT link_company_rows('lead','owner_id','membership');`, plus `packages/db/src/schema/<area>.ts`.
+3. **Contract:** `packages/contracts/src/<area>.ts` with `listQuerySchema`, `daySchema`, `recordRefusals`/`changeRefusals`, `refusal('CODE')`; mount it in `index.ts`, then run `openapi`. A collection under a prefix has `path: ''`, not `'/'`.
+4. **Api:** `apps/api/src/modules/<area>/`, registered in `app.module.ts`; the controller has a `RouteAccessMap`.
+5. **Read and write** through `CompanyDb`; lists with `listClauses`; versions with `refuseStale`/`nextVersion`; one-of-a-kind values with `unlessTaken` (all in `common/db/`).
+6. **Each change:** `recordEvent(tx, actor, …)` in the same transaction, with `changesBetween`. A money field's name ends in `Amount`.
+7. **Registries in `onModuleInit`:** `Subjects`, `SearchSources`, `NoticeRules`, `EventListeners`, `ClockJobs`, `OpenWork`. Example: `modules/task/task.links.ts`. The worker needs no change.
+8. **Ready helpers:** `makeTask` (`task.public.ts`), `hangFile` (`file.public.ts`), `nextNumber` (`common/db/number-series.repository.ts`), share links (`common/share-links/`).
+9. **Words:** `event.*`, `field.*`, `notice.*`, `right.*` in `packages/i18n/words/en.json`, then `pnpm words`.
+10. **Data:** `packages/data/src/<area>/repository.ts` with `answerOf`, a line in `composition.ts`, hooks in `src/react/<area>.ts` with `useCompanyRead`/`useCompanyList`/`useCompanyFeed`/`useWrite`. After a write everything of the company is read again.
+
+The download of a company and its erasure walk all tables with `tenant_id`: a new table is in both without work.
+Never print the values of `.env.local` (no `cat`, no `grep` without `-o` of the name): your output is kept.

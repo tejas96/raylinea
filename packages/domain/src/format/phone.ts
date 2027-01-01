@@ -115,7 +115,7 @@ function onlyDiallingPrefix(prefix: string, code: string): boolean {
  * number's shape. `null` when the text is not a number this market can store: too few digits, too
  * many, or digits before the national number that are no dialling prefix.
  */
-function phoneE164Of(pack: FormatPack, raw: string): string | null {
+export function phoneE164Of(pack: FormatPack, raw: string): string | null {
   const typed = asciiDigits(raw);
   const code = pack.phone.dialCode.replace(NON_DIGIT, '');
   const { nsnLength } = pack.phone;

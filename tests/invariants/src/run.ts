@@ -1,6 +1,7 @@
 import { loadInvariantsEnv } from '@raylinea/env/server';
 import { runBiomePluginScopes } from './biome-plugin-scopes';
 import { runBrandRegistry } from './brand-registry';
+import { runCompanyLinks } from './company-links';
 import { runDockerfileUnprivileged } from './dockerfile-unprivileged';
 import { runEnumParity } from './enum-parity';
 import { runEnvExampleComplete } from './env-example-complete';
@@ -16,7 +17,7 @@ import { runUiColourPairs } from './ui-colour-pairs';
 import { runVocabularyCopies } from './vocabulary-copies';
 
 /**
- * The invariant runner. Sets: tenancy (live), table scoping (live), enum parity (live),
+ * The invariant runner. Sets: tenancy (live), table scoping (live), company links (live), enum parity (live),
  * schema parity (live), tenant-pin (live, and static over its call sites), tenant-id-on-the-wire
  * (static), format rendering (static), brand-registry (static), and the static repo
  * checks: vocabulary-copies, dockerfile-unprivileged, env-example-complete, language-fonts,
@@ -89,6 +90,7 @@ async function main() {
   }
   await runTenancyInvariants(url);
   await runTableTenancyScan(url);
+  await runCompanyLinks(url);
   await runEnumParity(url);
   await runSchemaParity(url);
   await runTenantPin(url);

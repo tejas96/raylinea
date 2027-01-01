@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { businessEventWorkflow } from './business-event';
 import { platformHealthcheckWorkflow } from './platform';
 import { defineWorkflow, type WorkflowDefinition, type WorkflowResult } from './registry';
 
@@ -43,7 +44,10 @@ export interface OutboxActivities {
  * of these inputs must still parse every payload already stored, or it ships as expand, then
  * contract (`CLAUDE.md`).
  */
-const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [platformHealthcheckWorkflow];
+const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [
+  platformHealthcheckWorkflow,
+  businessEventWorkflow,
+];
 
 export const OUTBOX_WORKFLOW_NAMES: readonly string[] = OUTBOX_WORKFLOWS.map(
   (definition) => definition.name,

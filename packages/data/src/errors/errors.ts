@@ -1,5 +1,5 @@
-import { type ErrorDetail, openErrorEnvelopeSchema } from '@raylinea/contracts';
-import type { TransportFailure } from '@raylinea/domain';
+import { type ErrorDetail, type ErrorFacts, openErrorEnvelopeSchema } from '@raylinea/contracts';
+import type { FileRefusal, TransportFailure } from '@raylinea/domain';
 import { ResponseValidationError, UnknownStatusError } from '@ts-rest/core';
 import { ZodError } from 'zod';
 
@@ -8,6 +8,7 @@ export type ApiErrorDetail = ErrorDetail;
 interface EnvelopeFields {
   code?: string;
   details?: readonly ErrorDetail[];
+  facts?: ErrorFacts;
   requestId?: string;
 }
 
@@ -37,6 +38,8 @@ export class ApiError extends DataError {
    */
   readonly code: string;
   readonly details?: readonly ApiErrorDetail[];
+  /** What the words of this code need: the seconds to wait, who changed it, the right that is missing. */
+  readonly facts: ErrorFacts;
   readonly requestId?: string;
 
   constructor(status: number, message: string, envelope?: EnvelopeFields) {
@@ -45,6 +48,7 @@ export class ApiError extends DataError {
     this.status = status;
     this.code = envelope?.code ?? 'UNKNOWN';
     this.details = envelope?.details;
+    this.facts = envelope?.facts ?? {};
     this.requestId = envelope?.requestId;
   }
 }
@@ -77,6 +81,14 @@ export class InvalidResponseError extends DataError {
   }
 }
 
+/** A file that cannot be one of its kind, found out before it was sent. */
+export class FileRefusedError extends DataError {
+  constructor(readonly refusal: FileRefusal) {
+    super('This file cannot be used here.', false, null);
+    this.name = 'FileRefusedError';
+  }
+}
+
 /** Named separately so a caller can branch on "signed out" without matching on 401. */
 export class UnauthorizedError extends ApiError {
   constructor(message: string, envelope?: EnvelopeFields) {
@@ -97,6 +109,7 @@ export function toApiError(res: { status: number; body: unknown }): ApiError {
     ? {
         code: parsed.data.error.code,
         details: parsed.data.error.details,
+        facts: parsed.data.error.facts,
         requestId: parsed.data.error.requestId,
       }
     : undefined;

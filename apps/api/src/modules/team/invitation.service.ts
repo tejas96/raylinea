@@ -1,0 +1,277 @@
+import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
+import type { Invitation, InviteRequest, SentInvitation } from '@raylinea/contracts';
+import { emailOf, INVITE_LINK_LIFE_MS, type UiLanguage } from '@raylinea/domain';
+import { createTranslator } from '@raylinea/i18n';
+import type { Actor, RequestTrace, SignedIn } from '../../common/auth/actor';
+import { systemActor } from '../../common/auth/actor';
+import { hashPassword } from '../../common/auth/passwords';
+import { hashSecret, randomSecret } from '../../common/auth/secrets';
+import { ClockJobs } from '../../common/clock/clock-jobs';
+import { CompanyDb } from '../../common/db/company-db';
+import { refuse, refuseConflict, refuseOver } from '../../common/errors/refuse';
+import { recordEvent } from '../../common/events/event.repository';
+import { MAILER, type Mailer } from '../../common/mail/mail.port';
+import { NoticeRules } from '../../common/notices/notice-rules';
+import { webLink } from '../../common/web-links';
+import {
+  AccountsAdminRepository,
+  type NewPerson,
+  type Person,
+  readProfile,
+  SessionsAdminRepository,
+  SessionsService,
+} from '../auth/auth.public';
+import { lockRole, refuseBeyond, roleLabel } from '../role/role.public';
+import { InvitationAdminRepository } from './invitation.admin.repository';
+import {
+  addInvitation,
+  changeInvitation,
+  type InvitationRow,
+  isMember,
+  listInvitations,
+  lockInvitation,
+  takeExpired,
+} from './invitation.repository';
+
+export interface Accept {
+  readonly token: string;
+  readonly name?: string;
+  readonly password?: string;
+  readonly language?: UiLanguage;
+}
+
+const idOf = (fact: unknown) => (typeof fact === 'string' ? fact : null);
+
+/** The links that bring people in. */
+@Injectable()
+export class InvitationService implements OnModuleInit {
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(
+    @Inject(CompanyDb) private readonly db: CompanyDb,
+    @Inject(InvitationAdminRepository) private readonly invites: InvitationAdminRepository,
+    @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
+    @Inject(SessionsAdminRepository) private readonly sessions: SessionsAdminRepository,
+    @Inject(SessionsService) private readonly opener: SessionsService,
+    @Inject(MAILER) private readonly mailer: Mailer,
+    @Inject(NoticeRules) private readonly notices: NoticeRules,
+    @Inject(ClockJobs) private readonly clock: ClockJobs,
+  ) {}
+
+  onModuleInit(): void {
+    this.notices.register({
+      name: 'team.joined',
+      kind: 'team.joined',
+      types: ['team.joined'],
+      to: async ({ facts }) => [idOf(facts.invitedById)],
+    });
+    this.notices.register({
+      name: 'team.inviteExpired',
+      kind: 'team.inviteExpired',
+      types: ['team.inviteExpired'],
+      to: async ({ facts }) => [idOf(facts.invitedById)],
+    });
+    this.clock.register({
+      name: 'team.expireInvites',
+      every: 'hour',
+      due: (now) => this.invites.withExpired(now),
+      run: (companyId, now) =>
+        this.db.write(companyId, async (tx) => {
+          for (const { id, name, invitedBy } of await takeExpired(tx, companyId, now)) {
+            await recordEvent(tx, systemActor(companyId), {
+              type: 'team.inviteExpired',
+              subject: { id, label: name },
+              facts: { invitedById: invitedBy },
+            });
+          }
+        }),
+    });
+  }
+
+  list(actor: Actor): Promise<Invitation[]> {
+    return this.db.read(actor.companyId, async (tx) =>
+      (await listInvitations(tx, actor.companyId)).map(wireOf),
+    );
+  }
+
+  async invite(actor: Actor, sent: InviteRequest): Promise<SentInvitation> {
+    const { companyId } = actor;
+    const contact = {
+      email: sent.email === undefined ? null : emailOf(sent.email),
+      phoneE164: sent.phoneE164 ?? null,
+    };
+    if (contact.email === null && contact.phoneE164 === null) {
+      return refuse('NO_ADDRESS', 'An invite needs an email address or a mobile number.');
+    }
+    const secret = randomSecret();
+    const row = await this.db.write(companyId, async (tx) => {
+      const role = await lockRole(tx, companyId, sent.roleId);
+      if (role.preset === 'owner') return refuse('OWNER_STAYS', 'A company has one owner.');
+      refuseBeyond(actor, role.rights);
+      if (await isMember(tx, companyId, contact)) {
+        return refuseConflict('ALREADY_MEMBER', 'This person is in the company already.');
+      }
+      const id = await addInvitation(tx, {
+        tenantId: companyId,
+        name: sent.name,
+        ...contact,
+        roleId: role.id,
+        invitedBy: actor.memberId,
+        createdAt: new Date(),
+        ...freshLink(secret),
+      });
+      await recordEvent(tx, actor, {
+        type: 'team.invited',
+        subject: { id, label: sent.name },
+        facts: { role: roleLabel(role) },
+      });
+      return lockInvitation(tx, companyId, id);
+    });
+    return this.send(actor, row, secret);
+  }
+
+  async renew(actor: Actor, id: string): Promise<SentInvitation> {
+    const { companyId } = actor;
+    const secret = randomSecret();
+    const row = await this.db.write(companyId, async (tx) => {
+      const before = await lockInvitation(tx, companyId, id);
+      refuseBeyond(actor, before.role.rights);
+      await changeInvitation(tx, companyId, id, { ...freshLink(secret), expiryToldAt: null });
+      await recordEvent(tx, actor, {
+        type: 'team.inviteRenewed',
+        subject: { id, label: before.invitation.name },
+      });
+      return lockInvitation(tx, companyId, id);
+    });
+    return this.send(actor, row, secret);
+  }
+
+  revoke(actor: Actor, id: string): Promise<void> {
+    const { companyId } = actor;
+    return this.db.write(companyId, async (tx) => {
+      const { invitation } = await lockInvitation(tx, companyId, id);
+      await changeInvitation(tx, companyId, id, { revokedAt: new Date() });
+      await recordEvent(tx, actor, {
+        type: 'team.inviteRevoked',
+        subject: { id, label: invitation.name },
+      });
+    });
+  }
+
+  /** What the page of the link shows, and what the visitor has to do there. */
+  async open(token: string, signedIn: SignedIn | null) {
+    const found = await this.invites.byToken(hashSecret(token), new Date());
+    if (found === null) return refuseOver();
+    const { invitation, role, companyName, invitedByName } = found;
+    const hasAccount = await this.accounts.isTaken(invitation);
+    const withoutSession = hasAccount ? ('signIn' as const) : ('choosePassword' as const);
+    return {
+      companyName,
+      invitedByName,
+      name: invitation.name,
+      email: invitation.email,
+      phoneE164: invitation.phoneE164,
+      role: { id: role.id, name: role.name, preset: role.preset },
+      next: signedIn === null ? withoutSession : ('join' as const),
+    };
+  }
+
+  /** The secret of a new session, or `null` for a person whose session goes on in the company. */
+  async accept(
+    sent: Accept,
+    signedIn: SignedIn | null,
+    trace: RequestTrace,
+  ): Promise<string | null> {
+    const tokenHash = hashSecret(sent.token);
+    const found = await this.invites.byToken(tokenHash, new Date());
+    if (found === null) return refuseOver();
+    const joiner =
+      signedIn === null
+        ? await this.newcomer(sent, found.invitation)
+        : await this.accounts.byId(signedIn.personId);
+    if (joiner === null) return refuseOver();
+    const accepted = await this.invites.accept(tokenHash, joiner, trace);
+    if (accepted === 'over') return refuseOver();
+    if (accepted === 'taken') return refuseTaken();
+    this.db.start(accepted.outboxIds);
+    if (signedIn !== null) {
+      await this.sessions.enter(signedIn.sessionId, accepted.companyId);
+      return null;
+    }
+    return (await this.opener.open(accepted.personId, trace)).secret;
+  }
+
+  private async newcomer(
+    { name, password, language }: Accept,
+    invitation: InvitationRow['invitation'],
+  ): Promise<Person | NewPerson> {
+    const { email, phoneE164 } = invitation;
+    if (await this.accounts.isTaken(invitation)) return refuseTaken();
+    if (password === undefined) return refuse('PASSWORD_MISSING', 'Choose a password first.');
+    return {
+      name: name ?? invitation.name,
+      email,
+      phoneE164,
+      passwordHash: await hashPassword(password),
+      language: language ?? 'en',
+    };
+  }
+
+  private async send(actor: Actor, row: InvitationRow, secret: string): Promise<SentInvitation> {
+    const link = webLink('invite', secret);
+    return {
+      invitation: wireOf(row),
+      secret: {
+        link,
+        expiresAt: row.invitation.expiresAt.toISOString(),
+        isMailed: await this.mail(actor, row.invitation, link),
+      },
+    };
+  }
+
+  /** In the language of who invites: the other person's is not known yet. */
+  private async mail(
+    actor: Actor,
+    { email, name }: InvitationRow['invitation'],
+    link: string,
+  ): Promise<boolean> {
+    if (email === null || !this.mailer.isSet) return false;
+    const { brandName: company } = await this.db.read(actor.companyId, (tx) =>
+      readProfile(tx, actor.companyId),
+    );
+    const { t, ...written } = await createTranslator(actor.language, null);
+    return this.mailer.send({
+      to: email,
+      subject: t('mail.inviteSubject', { company }),
+      lines: [t('mail.hello', { name }), t('mail.inviteText', { inviter: actor.name, company })],
+      link: { label: t('mail.inviteButton', { company }), url: link },
+      written,
+    });
+  }
+}
+
+function freshLink(secret: string) {
+  const now = new Date();
+  return {
+    tokenHash: hashSecret(secret),
+    renewedAt: now,
+    expiresAt: new Date(now.getTime() + INVITE_LINK_LIFE_MS),
+  };
+}
+
+function refuseTaken(): never {
+  return refuseConflict('LOGIN_TAKEN', 'There is an account already. Sign in to join.');
+}
+
+function wireOf({ invitation, role, invitedByName }: InvitationRow): Invitation {
+  return {
+    id: invitation.id,
+    name: invitation.name,
+    email: invitation.email,
+    phoneE164: invitation.phoneE164,
+    role: { id: role.id, name: role.name, preset: role.preset },
+    invitedByName,
+    sentAt: invitation.renewedAt.toISOString(),
+    expiresAt: invitation.expiresAt.toISOString(),
+    isExpired: invitation.expiresAt.getTime() <= Date.now(),
+  };
+}

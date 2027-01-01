@@ -33,7 +33,7 @@ export interface DownloadLinkRequest {
   readonly key: string;
   /** Forced onto the response whatever type the bytes were uploaded with. */
   readonly contentType: string;
-  /** What the file is saved as, its ending included, already safe on any device. */
+  /** What the file is saved as, its ending included: any text, which the adapter makes safe. */
   readonly fileName: string;
   readonly expiresInSeconds: number;
 }
@@ -53,6 +53,15 @@ export interface ObjectStore {
   head(key: string): Promise<StoredObject | null>;
   /** The first `count` bytes, or fewer when the object is shorter. */
   readFirstBytes(key: string, count: number): Promise<Uint8Array>;
+  /** Stores what the api itself made: a download, a paper. */
+  put(request: {
+    readonly key: string;
+    readonly bytes: Uint8Array;
+    readonly contentType: string;
+    readonly checksumSha256: string;
+  }): Promise<void>;
+  /** Deletes every object whose key starts with the prefix. */
+  removeAll(prefix: string): Promise<void>;
 }
 
 /** A `symbol` on purpose: a string DI token collides silently across modules. */

@@ -1,0 +1,136 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { type Db, membership, passwordReset, person, role, session } from '@raylinea/db';
+import type { EventChanges } from '@raylinea/domain';
+import { and, eq, isNotNull, isNull, lte } from 'drizzle-orm';
+import { type EventActor, type RequestTrace, systemActor } from '../../common/auth/actor';
+import { ADMIN_DB } from '../../common/db/admin.token';
+import { nextVersion } from '../../common/db/versions';
+import { recordEvent } from '../../common/events/event.repository';
+import { outboxIdsOf } from '../../common/temporal/outbox.repository';
+
+interface Details {
+  readonly name?: string;
+  readonly email?: string | null;
+  readonly phoneE164?: string | null;
+}
+
+/** A person's own line stands in each of their companies, so a change goes through all of them. */
+@Injectable()
+export class ProfileAdminRepository {
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
+
+  async changeDetails(
+    personId: string,
+    details: Details,
+    changes: EventChanges,
+    trace: RequestTrace,
+  ): Promise<readonly string[]> {
+    return this.db.transaction(async (tx) => {
+      await tx.update(person).set(details).where(eq(person.id, personId));
+      const seats = await tx
+        .select({ member: membership, role })
+        .from(membership)
+        .innerJoin(
+          role,
+          and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)),
+        )
+        .where(eq(membership.personId, personId))
+        .orderBy(membership.id)
+        .for('update', { of: membership });
+      for (const seat of seats) {
+        const { id, tenantId, name } = seat.member;
+        const actor: EventActor = {
+          kind: 'person',
+          companyId: tenantId,
+          memberId: id,
+          name: details.name ?? name,
+          roleName: seat.role.name ?? seat.role.preset,
+          acting: null,
+          trace,
+        };
+        await tx
+          .update(membership)
+          .set({ ...details, ...nextVersion(seat.member, actor) })
+          .where(eq(membership.id, id));
+        await recordEvent(tx, actor, {
+          type: 'team.detailsChanged',
+          subject: { id, label: details.name ?? name },
+          changes,
+        });
+      }
+      return outboxIdsOf(tx);
+    });
+  }
+
+  async dueForDeletion(now: Date): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: person.id })
+      .from(person)
+      .where(
+        and(isNotNull(person.deleteAfter), lte(person.deleteAfter, now), isNull(person.deletedAt)),
+      );
+    return rows.map(({ id }) => id);
+  }
+
+  /**
+   * Ends a login: nothing of it is left but the name on what the person did in a company. Somebody who
+   * owns a company by now keeps the login, or nobody could open that company. Returns the photos to
+   * remove from the store.
+   */
+  async erase(personId: string, now: Date): Promise<{ companyId: string; photoFileId: string }[]> {
+    return this.db.transaction(async (tx) => {
+      const [found] = await tx.select().from(person).where(eq(person.id, personId)).for('update');
+      if (found?.deleteAfter == null || found.deleteAfter > now) return [];
+      const members = await tx
+        .select()
+        .from(membership)
+        .where(eq(membership.personId, personId))
+        .orderBy(membership.id)
+        .for('update');
+      if (members.some(({ isOwner }) => isOwner)) return [];
+      for (const member of members) {
+        await tx
+          .update(membership)
+          .set({
+            email: null,
+            phoneE164: null,
+            photoFileId: null,
+            offAt: member.offAt ?? now,
+            version: member.version + 1,
+            updatedAt: now,
+            updatedBy: null,
+          })
+          .where(eq(membership.id, member.id));
+        if (member.offAt !== null) continue;
+        await recordEvent(tx, systemActor(member.tenantId), {
+          type: 'team.switchedOff',
+          subject: { id: member.id, label: member.name },
+          facts: { handedTo: null },
+        });
+      }
+      await tx.delete(session).where(eq(session.personId, personId));
+      await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));
+      await tx
+        .update(person)
+        .set({
+          name: '',
+          email: null,
+          phoneE164: null,
+          passwordHash: null,
+          deleteAfter: null,
+          deletedAt: now,
+        })
+        .where(eq(person.id, personId));
+      return members.flatMap(({ tenantId, photoFileId }) =>
+        photoFileId === null ? [] : [{ companyId: tenantId, photoFileId }],
+      );
+    });
+  }
+
+  /** Sessions and links whose time is over. */
+  async clearOver(now: Date): Promise<void> {
+    await this.db.delete(session).where(lte(session.expiresAt, now));
+    await this.db.delete(passwordReset).where(lte(passwordReset.expiresAt, now));
+  }
+}

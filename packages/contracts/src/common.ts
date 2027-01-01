@@ -44,6 +44,19 @@ export const phoneE164Schema = z
   .string()
   .regex(/^\+[1-9]\d{6,14}$/, 'must be E.164, e.g. +919876543210');
 
+const ISO_DAY = /^(19|20|21)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
+/** `Date` rolls the 31st of February over into March. Anything that is no day at all is no day here too. */
+function isInCalendar(day: string): boolean {
+  const at = new Date(`${day}T00:00:00Z`);
+  return !Number.isNaN(at.getTime()) && at.toISOString().startsWith(day);
+}
+
+/** A day as `2027-03-31`, and one that the calendar has. */
+export const daySchema = z.string().regex(ISO_DAY).refine(isInCalendar, {
+  message: 'There is no such day.',
+});
+
 /** ISO 4217 — the tenant's one currency, server-assigned from its market's pack. */
 export const currencyCodeSchema = z.string().length(3);
 

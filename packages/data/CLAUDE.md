@@ -1,7 +1,9 @@
 # @raylinea/data — the only way a screen reaches the api
 
 - `.` has no framework. `./react` is the React Query adapter.
-- A new repository is one edit: `createRepositoryRegistry` in `src/composition.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
+- A new area is `src/<area>/repository.ts` (one line for each route: `answerOf(api.task.read({ … }), 200)`), its line in `src/composition.ts`, and `src/react/<area>.ts`, exported by `src/react/index.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
+- A hook reads with `useCompanyRead`, `useCompanyList` (pages, with `useListState`) or `useCompanyFeed` (grows downwards). They key by company and person and wait for both.
+- A hook writes with `useWrite`. After it **everything of the company is read again**: never keep a list of keys. `useMeWrite` takes over an answered `Me`; `useEntry` also drops what was read before, for another person or company.
 - Every failure leaves as a `DataError`. A screen never sees a `ZodError` or a ts-rest class.
 - Retry is `DataError.retryable`: network, timeout and 5xx, at most twice, reads only. A write never retries.
 

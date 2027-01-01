@@ -1,0 +1,127 @@
+import {
+  ALL_NOTICE_KINDS,
+  ALL_PAGES,
+  ALL_RIGHTS,
+  LOOKS,
+  MEASUREMENT_SYSTEMS,
+  MENU_LOOKS,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  PERSON_NAME_MAX,
+  ROLE_PRESETS,
+} from '@raylinea/domain';
+import { z } from 'zod';
+import { currencyCodeSchema, extensibleEnum, uuidSchema } from './common';
+import { marketCodeSchema } from './market';
+
+/** The shapes that sign-in, the team and the profile share. */
+
+const LOGIN_MAX = 254;
+
+/** A list that holds at least one name, as `z.enum` and `extensibleEnum` ask for it. */
+export const namesOf = <N extends string>(names: readonly N[]) => names as readonly [N, ...N[]];
+
+export const personNameSchema = z.string().trim().min(1).max(PERSON_NAME_MAX);
+export const passwordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
+/** A password that is checked, not chosen: an old short one must still reach the check. */
+export const typedPasswordSchema = z.string().min(1).max(PASSWORD_MAX);
+
+/** One field takes both. `marketCode` is the country the page shows beside a number. */
+export const loginFieldsSchema = z.object({
+  login: z.string().trim().min(1).max(LOGIN_MAX),
+  marketCode: marketCodeSchema.optional(),
+});
+
+export const roleNameSchema = z.object({
+  id: uuidSchema,
+  /** `null` on a ready role: the reader's own word for `preset`. */
+  name: z.string().nullable(),
+  preset: extensibleEnum(ROLE_PRESETS),
+});
+export type RoleName = z.infer<typeof roleNameSchema>;
+
+/** A member as another record names them. */
+export const memberFaceSchema = z.object({
+  id: uuidSchema,
+  name: z.string(),
+  photoFileId: uuidSchema.nullable(),
+});
+export type MemberFace = z.infer<typeof memberFaceSchema>;
+
+/** Who signed in, where, and what they may do there. The frame of the app is drawn from this alone. */
+export const meSchema = z.object({
+  person: z.object({
+    id: uuidSchema,
+    name: z.string(),
+    email: z.string().nullable(),
+    phoneE164: z.string().nullable(),
+    language: z.string(),
+    look: extensibleEnum(LOOKS),
+    menuLook: extensibleEnum(MENU_LOOKS),
+    /** `null` follows the company. */
+    measurementSystem: extensibleEnum(MEASUREMENT_SYSTEMS).nullable(),
+    /** Set while a deletion of the account waits. */
+    deletesAt: z.string().datetime().nullable(),
+  }),
+  /** Every company the person may enter now. */
+  companies: z.array(
+    z.object({ id: uuidSchema, name: z.string(), role: roleNameSchema, isCurrent: z.boolean() }),
+  ),
+  /** `null` until the person makes a company or accepts an invite. */
+  member: z
+    .object({
+      id: uuidSchema,
+      name: z.string(),
+      role: roleNameSchema,
+      isOwner: z.boolean(),
+      rights: z.array(extensibleEnum(namesOf(ALL_RIGHTS))),
+      hiddenPages: z.array(extensibleEnum(namesOf(ALL_PAGES))),
+      mutedNotices: z.array(extensibleEnum(namesOf(ALL_NOTICE_KINDS))),
+      photoFileId: uuidSchema.nullable(),
+    })
+    .nullable(),
+  company: z
+    .object({
+      id: uuidSchema,
+      name: z.string(),
+      colour: z.string().nullable(),
+      logoFileId: uuidSchema.nullable(),
+      marketCode: marketCodeSchema,
+      /** The published revision of the market's pack: another one means read the pack again. */
+      packRevision: z.number().int(),
+      currencyCode: currencyCodeSchema,
+      timeZone: z.string(),
+      measurementSystem: extensibleEnum(MEASUREMENT_SYSTEMS),
+      deletesAt: z.string().datetime().nullable(),
+    })
+    .nullable(),
+  /** The name of the person who works as `member`, while somebody does. */
+  actingName: z.string().nullable(),
+  /** What this installation can do: without a mail service every link is copied by hand. */
+  services: z.object({ mail: z.boolean(), files: z.boolean() }),
+});
+export type Me = z.infer<typeof meSchema>;
+
+export const deviceSchema = z.object({
+  id: uuidSchema,
+  /** The browser and the system as the device names them. */
+  device: z.string(),
+  address: z.string().nullable(),
+  signedInAt: z.string().datetime(),
+  lastSeenAt: z.string().datetime(),
+  isThis: z.boolean(),
+});
+export type Device = z.infer<typeof deviceSchema>;
+
+/** A one-time link that a person can send by any means. */
+export const secretLinkSchema = z.object({
+  link: z.string().url(),
+  expiresAt: z.string().datetime(),
+  /** Whether a mail with it went out. */
+  isMailed: z.boolean(),
+});
+export type SecretLink = z.infer<typeof secretLinkSchema>;
+
+export const LINK_TOKEN_MAX = 100;
+/** The secret part of a link. Always in a body: an address is written to logs. */
+export const linkTokenSchema = z.string().min(1).max(LINK_TOKEN_MAX);

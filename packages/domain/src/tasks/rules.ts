@@ -1,0 +1,103 @@
+import type { Zoned } from '../format/datetime';
+import { dayAfter, instantOf } from '../format/instant';
+import type { Right } from '../rights';
+
+export const TASK_TITLE_MAX = 150;
+export const TASK_NOTE_MAX = 4_000;
+export const TASK_COMMENT_MAX = 2_000;
+
+/** Where a to-do stands on the list, in the order the list shows. */
+export const TASK_SECTIONS = ['late', 'today', 'tomorrow', 'later', 'noDate', 'done'] as const;
+export type TaskSection = (typeof TASK_SECTIONS)[number];
+
+/** Whose to-dos a list shows. */
+export const TASK_VIEWS = ['mine', 'given', 'team'] as const;
+export type TaskView = (typeof TASK_VIEWS)[number];
+
+export interface TaskDue {
+  /** `YYYY-MM-DD`, a day of the company. */
+  readonly dueOn: string | null;
+  /** `HH:MM` on the company's clock. */
+  readonly dueTime: string | null;
+}
+
+const MORNING = '09:00';
+const HOUR_MINUTES = 60;
+
+function minutesOf(time: string): number {
+  const [hours = 0, minutes = 0] = time.split(':').map(Number);
+  return hours * HOUR_MINUTES + minutes;
+}
+
+/** The instant a to-do is due: its time, or the morning of its day. `null` without a day. */
+export function taskDueAt({ dueOn, dueTime }: TaskDue, zoned: Zoned): number | null {
+  return dueOn === null ? null : instantOf(zoned, dueOn, minutesOf(dueTime ?? MORNING));
+}
+
+/** When to remind: at the due time, or not at all for a time that is over already. */
+export function taskRemindAt(due: TaskDue, zoned: Zoned, now: number): number | null {
+  const at = taskDueAt(due, zoned);
+  return at === null || at <= now ? null : at;
+}
+
+/** `today` is the company's day. */
+export function taskSection(
+  task: { readonly dueOn: string | null; readonly isDone: boolean },
+  today: string,
+): TaskSection {
+  if (task.isDone) return 'done';
+  if (task.dueOn === null) return 'noDate';
+  if (task.dueOn < today) return 'late';
+  if (task.dueOn === today) return 'today';
+  return task.dueOn === dayAfter(today, 1) ? 'tomorrow' : 'later';
+}
+
+/** The days a section holds, both ends included, for a list that is read by section. */
+export function taskSectionDays(
+  section: TaskSection,
+  today: string,
+): { readonly from: string | null; readonly to: string | null } {
+  const tomorrow = dayAfter(today, 1);
+  switch (section) {
+    case 'late':
+      return { from: null, to: dayAfter(today, -1) };
+    case 'today':
+      return { from: today, to: today };
+    case 'tomorrow':
+      return { from: tomorrow, to: tomorrow };
+    case 'later':
+      return { from: dayAfter(today, 2), to: null };
+    case 'noDate':
+    case 'done':
+      return { from: null, to: null };
+  }
+}
+
+interface TaskPeople {
+  /** The member who does it. */
+  readonly assigneeId: string;
+  /** The member who gave it; `null` for one the product made. */
+  readonly giverId: string | null;
+}
+
+interface TaskActor {
+  readonly memberId: string;
+  readonly rights: ReadonlySet<Right>;
+}
+
+const isOwn = (actor: TaskActor, task: TaskPeople) =>
+  task.assigneeId === actor.memberId || task.giverId === actor.memberId;
+
+export function maySeeTask(actor: TaskActor, task: TaskPeople): boolean {
+  return isOwn(actor, task) || actor.rights.has('task.seeTeam');
+}
+
+/** Change, move, finish, reopen and delete: the person it is for, the giver, and who manages to-dos. */
+export function mayChangeTask(actor: TaskActor, task: TaskPeople): boolean {
+  return isOwn(actor, task) || actor.rights.has('task.manage');
+}
+
+/** Everybody may take a to-do on themselves; for somebody else it needs the right. */
+export function mayGiveTaskTo(actor: TaskActor, assigneeId: string): boolean {
+  return assigneeId === actor.memberId || actor.rights.has('task.give');
+}

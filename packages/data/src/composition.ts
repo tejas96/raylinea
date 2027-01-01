@@ -1,10 +1,28 @@
+import { type AuthRepository, createAuthRepository } from './auth/repository';
 import { createApiClient } from './client/client';
+import { type CompanyRepository, createCompanyRepository } from './company/repository';
+import { createEventRepository, type EventRepository } from './event/repository';
+import { createFileRepository, type FileRepository } from './file/repository';
 import { createMarketRepository, type MarketRepository } from './market/repository';
+import { createProfileRepository, type ProfileRepository } from './profile/repository';
+import { createRoleRepository, type RoleRepository } from './role/repository';
+import { createSearchRepository, type SearchRepository } from './search/repository';
+import { createTaskRepository, type TaskRepository } from './task/repository';
+import { createTeamRepository, type TeamRepository } from './team/repository';
 import { createTransport, type TransportConfig } from './transport/transport';
 
 /** Every repository an app can reach. One entry per contract router. */
 export interface Repositories {
+  auth: AuthRepository;
+  company: CompanyRepository;
+  event: EventRepository;
+  file: FileRepository;
   market: MarketRepository;
+  profile: ProfileRepository;
+  role: RoleRepository;
+  search: SearchRepository;
+  task: TaskRepository;
+  team: TeamRepository;
 }
 
 /**
@@ -15,6 +33,15 @@ export interface Repositories {
 export function createRepositoryRegistry(config: TransportConfig): Repositories {
   const api = createApiClient(config.baseUrl, createTransport(config));
   return {
+    auth: createAuthRepository(api),
+    company: createCompanyRepository(api),
+    event: createEventRepository(api),
+    file: createFileRepository(api),
     market: createMarketRepository(api),
+    profile: createProfileRepository(api),
+    role: createRoleRepository(api),
+    search: createSearchRepository(api),
+    task: createTaskRepository(api),
+    team: createTeamRepository(api),
   };
 }

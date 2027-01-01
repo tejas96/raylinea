@@ -1,0 +1,111 @@
+import { Inject, Injectable } from '@nestjs/common';
+import {
+  isUiLanguage,
+  mayActAs,
+  permissionsOf,
+  SESSION_LIFE_MS,
+  SESSION_MARK_EVERY_MS,
+  UI_SOURCE_LOCALE,
+  type UiLanguage,
+} from '@raylinea/domain';
+import type { Request } from 'express';
+import { type Actor, type RequestTrace, type SignedIn, traceOf } from './actor';
+import { sessionSecretOf } from './cookies';
+import { hashSecret } from './secrets';
+import { type OpenSession, SessionAdminRepository } from './session.admin.repository';
+
+type Member = NonNullable<OpenSession['member']>;
+type Role = NonNullable<OpenSession['role']>;
+type Company = NonNullable<OpenSession['company']>;
+
+interface Seat {
+  readonly member: Member;
+  readonly role: Role;
+}
+
+function seatOf(member: Member | null, role: Role | null): Seat | null {
+  return member === null || role === null ? null : { member, role };
+}
+
+/** The teammate as whom the person works, while the rules still let them. */
+function actingSeat(own: Seat, row: OpenSession): Seat | null {
+  const seat = seatOf(row.actingMember, row.actingRole);
+  if (seat === null) return null;
+  const mine = permissionsOf(own.role, own.member.isOwner);
+  const theirs = permissionsOf(seat.role, seat.member.isOwner);
+  return mayActAs(mine.rights, { isOwner: seat.member.isOwner, rights: theirs.rights })
+    ? seat
+    : null;
+}
+
+function actorIn(
+  company: Company & { readonly timeZone: string },
+  own: Seat,
+  acting: Seat | null,
+  language: UiLanguage,
+  trace: RequestTrace,
+): Actor {
+  const { member, role } = acting ?? own;
+  return {
+    kind: 'person',
+    companyId: company.id,
+    memberId: member.id,
+    name: member.name,
+    role: { id: role.id, name: role.name, preset: role.preset },
+    roleName: role.name ?? role.preset,
+    acting: acting === null ? null : { memberId: own.member.id, name: own.member.name },
+    trace,
+    isOwner: member.isOwner,
+    ...permissionsOf(role, member.isOwner),
+    language,
+    marketCode: company.marketCode,
+    currencyCode: company.currencyCode,
+    timeZone: company.timeZone,
+  };
+}
+
+/** Who sends a request, read from its session cookie. */
+@Injectable()
+export class SessionReader {
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
+  constructor(@Inject(SessionAdminRepository) private readonly sessions: SessionAdminRepository) {}
+
+  async read(req: Request): Promise<SignedIn | null> {
+    const secret = sessionSecretOf(req);
+    return secret === null ? null : this.readSecret(secret, traceOf(req));
+  }
+
+  /** The same for a session that was opened in this request and has no cookie yet. */
+  async readSecret(secret: string, trace: RequestTrace): Promise<SignedIn | null> {
+    const now = new Date();
+    const row = await this.sessions.open(hashSecret(secret), now);
+    if (row === null) return null;
+    await this.keepAlive(row, now);
+    const own = seatOf(row.member, row.role);
+    const language = isUiLanguage(row.person.language) ? row.person.language : UI_SOURCE_LOCALE;
+    return {
+      personId: row.person.id,
+      personName: row.person.name,
+      language,
+      sessionId: row.session.id,
+      trace,
+      ownMemberId: own?.member.id ?? null,
+      actor:
+        own === null || row.company === null
+          ? null
+          : actorIn(
+              { ...row.company, timeZone: row.timeZone ?? 'UTC' },
+              own,
+              actingSeat(own, row),
+              language,
+              trace,
+            ),
+    };
+  }
+
+  private async keepAlive(row: OpenSession, now: Date): Promise<void> {
+    if (now.getTime() - row.session.lastSeenAt.getTime() < SESSION_MARK_EVERY_MS) return;
+    const expiresAt = new Date(now.getTime() + SESSION_LIFE_MS);
+    await this.sessions.markSeen(row.session.id, row.member?.id ?? null, now, expiresAt);
+  }
+}

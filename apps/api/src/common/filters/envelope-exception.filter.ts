@@ -5,7 +5,12 @@ import {
   HttpException,
   Inject,
 } from '@nestjs/common';
-import { type ErrorDetail, genericErrorCodeByStatus, httpStatusFor } from '@raylinea/contracts';
+import {
+  type ErrorDetail,
+  type ErrorFacts,
+  genericErrorCodeByStatus,
+  httpStatusFor,
+} from '@raylinea/contracts';
 import {
   RequestValidationError,
   ResponseValidationError as TsRestResponseValidationError,
@@ -23,6 +28,7 @@ interface Envelope {
   code: string;
   message: string;
   details?: ErrorDetail[];
+  facts?: ErrorFacts;
 }
 
 /**
@@ -104,6 +110,7 @@ function envelopeFor(exception: unknown): Envelope {
       code: exception.code,
       message: httpExceptionMessage(exception),
       details: exception.details,
+      facts: exception.facts,
     };
   }
   const code = genericErrorCodeByStatus[status];
@@ -136,7 +143,7 @@ function safeErrorLog(exception: unknown, requestId: string): Record<string, unk
 
 /**
  * Maps everything escaping a controller to the canonical envelope
- * `{ error: { code, message, details?, requestId } }`. A
+ * `{ error: { code, message, details?, facts?, requestId } }`. A
  * `ContractException` carries its own code; an unknown error is opaque INTERNAL — never a stack
  * trace or SQL.
  */
@@ -157,7 +164,7 @@ export class EnvelopeExceptionFilter implements ExceptionFilter {
     // ts-rest checks only what a handler RETURNS, so a thrown status meets its contract here or
     // nowhere.
     const undeclaredOn = routeNotDeclaring(req, thrown.status);
-    const { status, code, message, details } =
+    const { status, code, message, details, facts } =
       undeclaredOn === undefined ? thrown : OPAQUE_INTERNAL;
     if (status >= SERVER_ERROR_STATUS) {
       // The client sees opaque INTERNAL; the log keeps the truth, under the same request id.
@@ -168,6 +175,6 @@ export class EnvelopeExceptionFilter implements ExceptionFilter {
         'Request failed internally',
       );
     }
-    res.status(status).json({ error: { code, message, details, requestId } });
+    res.status(status).json({ error: { code, message, details, facts, requestId } });
   }
 }

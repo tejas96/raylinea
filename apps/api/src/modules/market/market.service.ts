@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { MarketPackRead } from '@raylinea/contracts';
+import type { Market, MarketPackRead } from '@raylinea/contracts';
 import {
   type MarketPack,
   nextEnvelope,
@@ -48,6 +48,29 @@ export class MarketPackService {
       // The PARSED pack's keys, never the raw row's: what is served is what was validated.
       ...payloadOf(pack),
     };
+  }
+
+  /** The same as typed values, for a rule of another module. */
+  async packOf(marketCode: string): Promise<{ pack: MarketPack; revision: number } | null> {
+    const envelope = await this.packs.currentEnvelope(marketCode);
+    return envelope === null ? null : { pack: this.stored(envelope), revision: envelope.revision };
+  }
+
+  /** Every country with a published pack, by its English name. */
+  async list(): Promise<Market[]> {
+    const envelopes = await this.packs.currentEnvelopes();
+    return envelopes
+      .map((envelope) => {
+        const { market, formats } = this.stored(envelope);
+        return {
+          marketCode: market,
+          name: formats.name.en,
+          currencyCode: formats.currency,
+          dialCode: formats.phone.dialCode,
+          timeZone: formats.timeZone,
+        };
+      })
+      .sort((a, b) => (a.name < b.name ? -1 : 1));
   }
 
   /**

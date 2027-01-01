@@ -1,0 +1,74 @@
+import { file } from '@raylinea/db';
+import type { FileKind, SubjectKind } from '@raylinea/domain';
+import { and, eq, inArray, isNotNull } from 'drizzle-orm';
+import type { CompanyTx } from '../../common/db/company-db';
+import { refuse } from '../../common/errors/refuse';
+
+export type FileRow = typeof file.$inferSelect;
+
+export async function addFile(
+  tx: CompanyTx,
+  row: typeof file.$inferInsert,
+): Promise<FileRow | null> {
+  const [added] = await tx.insert(file).values(row).onConflictDoNothing().returning();
+  return added ?? null;
+}
+
+export async function readFiles(
+  tx: CompanyTx,
+  companyId: string,
+  ids: readonly string[],
+): Promise<FileRow[]> {
+  return tx
+    .select()
+    .from(file)
+    .where(and(eq(file.tenantId, companyId), inArray(file.id, [...ids])));
+}
+
+export async function markUploaded(tx: CompanyTx, companyId: string, id: string): Promise<void> {
+  await tx
+    .update(file)
+    .set({ uploadedAt: new Date() })
+    .where(and(eq(file.tenantId, companyId), eq(file.id, id)));
+}
+
+export async function deleteFile(tx: CompanyTx, companyId: string, id: string): Promise<void> {
+  await tx.delete(file).where(and(eq(file.tenantId, companyId), eq(file.id, id)));
+}
+
+/**
+ * Hangs an uploaded file on a record, and refuses one that is not there, is of another kind or hangs on
+ * another record already. Whoever may see the record may open the file from then on.
+ */
+export async function hangFile(
+  tx: CompanyTx,
+  companyId: string,
+  use: {
+    readonly fileId: string;
+    readonly kind: FileKind;
+    readonly subject: { readonly kind: SubjectKind; readonly id: string };
+  },
+): Promise<FileRow> {
+  const { fileId, kind, subject } = use;
+  const [row] = await tx
+    .select()
+    .from(file)
+    .where(
+      and(
+        eq(file.tenantId, companyId),
+        eq(file.id, fileId),
+        eq(file.kind, kind),
+        isNotNull(file.uploadedAt),
+      ),
+    )
+    .for('update');
+  const isFree =
+    row !== undefined &&
+    (row.subjectId === null || (row.subjectId === subject.id && row.subjectKind === subject.kind));
+  if (!isFree) return refuse('FILE_UNUSABLE', 'This file cannot be used here.');
+  await tx
+    .update(file)
+    .set({ subjectKind: subject.kind, subjectId: subject.id })
+    .where(and(eq(file.tenantId, companyId), eq(file.id, fileId)));
+  return row;
+}

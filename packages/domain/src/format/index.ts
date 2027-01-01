@@ -19,10 +19,12 @@ export {
   formatWeekday,
   monthNames,
   weekdayNames,
+  type Zoned,
 } from './datetime';
 export { westernDigits } from './digits';
 export { FIGURE_SLOT } from './figure-slot';
 export { formatFileSize } from './file-size';
+export { dayAfter, instantOf } from './instant';
 export {
   directionOf,
   isUiLanguage,
@@ -79,7 +81,7 @@ export {
   type ScriptStack,
   splitScriptRuns,
 } from './scripts';
-export { packOnTenantTime } from './tenant-pack';
+export { isTimeZone, packOnTenantTime } from './tenant-pack';
 export { TRANSPORT_FAILURES, type TransportFailure } from './transport-failure';
 export { type TimeSlots, timesFor } from './typed-time';
 export { localMinutes } from './zone';

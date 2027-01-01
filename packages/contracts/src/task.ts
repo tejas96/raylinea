@@ -1,0 +1,180 @@
+import {
+  SUBJECT_KINDS,
+  TASK_COMMENT_MAX,
+  TASK_NOTE_MAX,
+  TASK_SECTIONS,
+  TASK_TITLE_MAX,
+  TASK_VIEWS,
+} from '@raylinea/domain';
+import { initContract } from '@ts-rest/core';
+import { z } from 'zod';
+import { createHeadersSchema, daySchema, extensibleEnum, paginated, uuidSchema } from './common';
+import {
+  changeRefusals,
+  IDEMPOTENCY_KEY_REUSED,
+  recordRefusals,
+  refusal,
+  signedInRefusals,
+} from './error';
+import { listQuerySchema } from './list';
+import { memberFaceSchema } from './person';
+
+const c = initContract();
+const byId = z.object({ id: uuidSchema });
+
+const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const titleSchema = z.string().trim().min(1).max(TASK_TITLE_MAX);
+const noteSchema = z.string().trim().max(TASK_NOTE_MAX);
+
+/** What a to-do is about. */
+const subjectSchema = z.object({ kind: z.enum(SUBJECT_KINDS), id: uuidSchema });
+
+export const taskSchema = z.object({
+  id: uuidSchema,
+  title: z.string(),
+  note: z.string().nullable(),
+  assignee: memberFaceSchema,
+  /** `null` for one that the product made. */
+  giver: memberFaceSchema.nullable(),
+  dueOn: z.string().nullable(),
+  dueTime: z.string().nullable(),
+  section: extensibleEnum(TASK_SECTIONS),
+  /** `label` is `null` when the reader may not see the record. */
+  subject: z
+    .object({ kind: extensibleEnum(SUBJECT_KINDS), id: uuidSchema, label: z.string().nullable() })
+    .nullable(),
+  doneAt: z.string().datetime().nullable(),
+  doneByName: z.string().nullable(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime(),
+  updatedByName: z.string().nullable(),
+  version: z.number().int(),
+  mayChange: z.boolean(),
+});
+export type Task = z.infer<typeof taskSchema>;
+
+const newTaskSchema = z.object({
+  title: titleSchema,
+  note: noteSchema.nullable().optional(),
+  /** Without one, the person who writes it. */
+  assigneeId: uuidSchema.optional(),
+  dueOn: daySchema.nullable().optional(),
+  dueTime: timeSchema.nullable().optional(),
+  subject: subjectSchema.nullable().optional(),
+});
+export type NewTask = z.infer<typeof newTaskSchema>;
+
+const taskChangeSchema = newTaskSchema.partial().extend({ version: z.number().int() });
+export type TaskChange = z.infer<typeof taskChangeSchema>;
+
+const scopeSchema = z.object({
+  view: z.enum(TASK_VIEWS).default('mine'),
+  subjectKind: z.enum(SUBJECT_KINDS).optional(),
+  subjectId: uuidSchema.optional(),
+  assigneeId: uuidSchema.optional(),
+});
+
+const refusedTask = refusal(
+  'MAY_NOT_GIVE',
+  'NOT_ACTIVE',
+  'SUBJECT_UNKNOWN',
+  'TIME_WITHOUT_DAY',
+  IDEMPOTENCY_KEY_REUSED,
+);
+
+const countsSchema = z.object({
+  late: z.number().int(),
+  today: z.number().int(),
+  tomorrow: z.number().int(),
+  later: z.number().int(),
+  noDate: z.number().int(),
+  done: z.number().int(),
+});
+export type TaskCounts = z.infer<typeof countsSchema>;
+
+export const taskContract = c.router(
+  {
+    list: {
+      method: 'GET',
+      path: '',
+      query: listQuerySchema(['dueOn', 'createdAt', 'title'])
+        .merge(scopeSchema)
+        .extend({
+          section: z.enum(TASK_SECTIONS).optional(),
+        }),
+      summary: 'To-dos of one view: mine, given by me, or the team’s',
+      responses: { 200: paginated(taskSchema), ...signedInRefusals },
+    },
+    counts: {
+      method: 'GET',
+      path: '/counts',
+      query: scopeSchema,
+      summary: 'How many stand in each section of a view',
+      responses: { 200: countsSchema, ...signedInRefusals },
+    },
+    read: {
+      method: 'GET',
+      path: '/:id',
+      pathParams: byId,
+      summary: 'One to-do',
+      responses: { 200: taskSchema, ...recordRefusals },
+    },
+    create: {
+      method: 'POST',
+      path: '',
+      headers: createHeadersSchema,
+      body: newTaskSchema,
+      summary: 'Write a to-do',
+      responses: { 201: taskSchema, ...signedInRefusals, 422: refusedTask },
+    },
+    change: {
+      method: 'PATCH',
+      path: '/:id',
+      pathParams: byId,
+      body: taskChangeSchema,
+      summary: 'Change a to-do',
+      responses: { 200: taskSchema, ...changeRefusals, 422: refusedTask },
+    },
+    move: {
+      method: 'PUT',
+      path: '/:id/day',
+      pathParams: byId,
+      body: z.object({ dueOn: daySchema.nullable() }),
+      summary: 'Move a to-do to another day; its time of day stays',
+      responses: { 200: taskSchema, ...recordRefusals },
+    },
+    finish: {
+      method: 'POST',
+      path: '/:id/done',
+      pathParams: byId,
+      body: c.noBody(),
+      summary: 'Tick a to-do off',
+      responses: { 200: taskSchema, ...recordRefusals },
+    },
+    reopen: {
+      method: 'DELETE',
+      path: '/:id/done',
+      pathParams: byId,
+      body: c.noBody(),
+      summary: 'Open a finished to-do again',
+      responses: { 200: taskSchema, ...recordRefusals },
+    },
+    remove: {
+      method: 'DELETE',
+      path: '/:id',
+      pathParams: byId,
+      body: c.noBody(),
+      summary: 'Delete a to-do',
+      responses: { 204: c.noBody(), ...recordRefusals },
+    },
+    comment: {
+      method: 'POST',
+      path: '/:id/comments',
+      pathParams: byId,
+      body: z.object({ text: z.string().trim().min(1).max(TASK_COMMENT_MAX) }),
+      summary: 'Write a comment; it stands in the history of the to-do',
+      responses: { 204: c.noBody(), ...recordRefusals },
+    },
+  },
+  { pathPrefix: '/tasks' },
+);

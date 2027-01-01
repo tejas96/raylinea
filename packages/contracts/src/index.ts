@@ -1,17 +1,40 @@
 import { initContract } from '@ts-rest/core';
+import { authContract } from './auth';
+import { companyContract } from './company';
 import { sharedRefusals } from './error';
+import { eventContract, noticeContract } from './event';
+import { fileContract } from './file';
 import { healthContract } from './health';
 import { marketPackContract } from './market';
+import { profileContract } from './profile';
+import { roleContract } from './role';
+import { searchContract } from './search';
+import { taskContract } from './task';
+import { teamContract } from './team';
 
+// Sign-in, the company, its people and their rights.
+export * from './auth';
 export * from './common';
+export * from './company';
 export * from './error';
+// What happened, and who is told.
+export * from './event';
+export * from './file';
 export * from './health';
+// What every list of records takes.
+export * from './list';
 // The languages a person can choose.
 export * from './locale';
 // The market pack read: the envelope and its keys.
 export * from './market';
+export * from './person';
 // Where a stored file's bytes go.
 export * from './ports/object-store';
+export * from './profile';
+export * from './role';
+export * from './search';
+export * from './task';
+export * from './team';
 // Words the product says, minted only by packages/i18n.
 export type { TranslatedText } from './translated-text';
 
@@ -26,6 +49,16 @@ export const apiContract = c.router(
   {
     health: healthContract,
     marketPack: marketPackContract,
+    auth: authContract,
+    company: companyContract,
+    team: teamContract,
+    role: roleContract,
+    profile: profileContract,
+    file: fileContract,
+    event: eventContract,
+    notice: noticeContract,
+    task: taskContract,
+    search: searchContract,
   },
   { strictStatusCodes: true, commonResponses: sharedRefusals },
 );
