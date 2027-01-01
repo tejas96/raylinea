@@ -13,6 +13,13 @@ say "git: full history and the base branch"
 git fetch -q origin main chore/frontend-cleanup '+refs/heads/build/*:refs/remotes/origin/build/*'
 git fetch -q origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/chore/frontend-cleanup:refs/remotes/origin/chore/frontend-cleanup'
 
+say "paths of the Mac"
+# The owner can paste the whole .env.local of the Mac into the cloud environment. A variable of the
+# environment wins over the file, so the folder names of the Mac must lead to this checkout.
+MAC=/Volumes/works-space/raylinea-redesign
+[ -e "$MAC" ] || { $SUDO mkdir -p "$(dirname "$MAC")" && $SUDO ln -s "$ROOT" "$MAC"; }
+ls -ld "$MAC"
+
 say "node 22 and pnpm"
 if [ "$(node -v 2>/dev/null | cut -d. -f1)" != v22 ]; then
   export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
@@ -57,7 +64,7 @@ put() { # put <name> <value>
   [ -n "$2" ] || { echo "  $1: not set"; return; }
   grep -v "^$1=" .env.local > .env.local.tmp; printf '%s=%s\n' "$1" "$2" >> .env.local.tmp; mv .env.local.tmp .env.local; echo "  $1: set"
 }
-put ANTHROPIC_API_KEY "${RAYLINEA_ANTHROPIC_API_KEY:-}"
+put ANTHROPIC_API_KEY "${RAYLINEA_ANTHROPIC_API_KEY:-${ANTHROPIC_API_KEY:-}}"
 for k in BILLING_GATEWAY_KEY_ID BILLING_GATEWAY_KEY_SECRET BILLING_GATEWAY_WEBHOOK_SECRET WHATSAPP_ACCESS_TOKEN \
   WHATSAPP_PHONE_NUMBER_ID WHATSAPP_BUSINESS_ACCOUNT_ID WHATSAPP_API_VERSION WHATSAPP_WEBHOOK_VERIFY_TOKEN WHATSAPP_TEST_NUMBERS; do
   put "$k" "${!k:-}"
