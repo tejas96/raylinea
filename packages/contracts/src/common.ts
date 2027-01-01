@@ -25,7 +25,6 @@ export const REQUEST_BODY_MAX_BYTES = 2 * 1_048_576;
  * The retry key every create route carries: the same key sent again answers with the
  * record the first send made, never a second one. OPTIONAL, because an app in the field sends
  * none until it updates, and a request without one is applied exactly as before.
- * `tests/create-retry-key.test.ts` fails for a route that answers 201 without it.
  */
 export const IDEMPOTENCY_KEY_HEADER = 'idempotency-key' as const;
 export const createHeadersSchema = z.object({ [IDEMPOTENCY_KEY_HEADER]: uuidSchema.optional() });

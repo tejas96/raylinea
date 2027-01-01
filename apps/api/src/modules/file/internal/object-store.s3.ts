@@ -17,7 +17,7 @@ import type {
 } from '@raylinea/contracts';
 import type { StorageProvider } from '@raylinea/domain';
 
-export interface S3StoreSettings {
+interface S3StoreSettings {
   readonly provider: StorageProvider;
   readonly endpoint: string;
   readonly region: string;

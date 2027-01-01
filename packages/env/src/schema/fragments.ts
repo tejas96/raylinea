@@ -49,7 +49,7 @@ export const API_PORT_DEFAULT = 8084;
 export const WEB_PORT_DEFAULT = 3002;
 
 /** Node's conventional lifecycle switch. */
-export const nodeEnvSchema = z.enum(['development', 'test', 'production']).default('development');
+export const nodeEnvSchema = z.enum(['development', 'production']).default('development');
 
 /**
  * Temporal. Shared by apps/api (which STARTS workflows) and apps/worker (which

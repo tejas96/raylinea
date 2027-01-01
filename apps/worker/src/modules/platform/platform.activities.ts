@@ -15,6 +15,8 @@ import type { PlatformActivities } from './platform.activities.types';
  */
 const REMEMBERED_KEYS = 1024;
 
+const applied = new Map<string, { key: string; at: string }>();
+
 /**
  * Activities hold every side effect. Temporal RETRIES them, so each one must be idempotent:
  * a retry that double-applies is the defect the whole retry model rests on not having.
@@ -26,34 +28,25 @@ const REMEMBERED_KEYS = 1024;
  * **The store is in memory, and that is a stated limit.** This proves the retry/idempotency SHAPE
  * and not durable idempotency across a process restart. The first product activity replaces the map
  * with its table.
- *
- * The bound is a PARAMETER so the eviction edge can be proven at a store of two rather than by
- * writing a thousand keys, and so no two cases share one process-wide map.
  */
-export function createPlatformActivities(remembered: number): PlatformActivities {
-  const applied = new Map<string, { key: string; at: string }>();
+export const platformActivities: PlatformActivities = {
+  async recordHeartbeat(eventId, beat) {
+    const key = `${eventId}#${beat}`;
+    const existing = applied.get(key);
+    if (existing) return existing;
 
-  return {
-    async recordHeartbeat(eventId, beat) {
-      const key = `${eventId}#${beat}`;
-      const existing = applied.get(key);
-      if (existing) return existing;
+    // Drop the oldest keys until there is room for this one. A Map yields keys in INSERTION
+    // order, so the first it offers is the oldest — and the oldest is the key a retry is
+    // least likely to ask for. Deleting a key the iterator has already handed over is safe.
+    for (const oldest of applied.keys()) {
+      if (applied.size < REMEMBERED_KEYS) break;
+      applied.delete(oldest);
+    }
 
-      // Drop the oldest keys until there is room for this one. A Map yields keys in INSERTION
-      // order, so the first it offers is the oldest — and the oldest is the key a retry is
-      // least likely to ask for. Deleting a key the iterator has already handed over is safe.
-      for (const oldest of applied.keys()) {
-        if (applied.size < remembered) break;
-        applied.delete(oldest);
-      }
-
-      // `new Date()` is legal HERE and illegal in the workflow: an activity runs once per
-      // attempt and its result is recorded in history, so the value is fixed on replay.
-      const value = { key, at: new Date().toISOString() };
-      applied.set(key, value);
-      return value;
-    },
-  };
-}
-
-export const platformActivities = createPlatformActivities(REMEMBERED_KEYS);
+    // `new Date()` is legal HERE and illegal in the workflow: an activity runs once per
+    // attempt and its result is recorded in history, so the value is fixed on replay.
+    const value = { key, at: new Date().toISOString() };
+    applied.set(key, value);
+    return value;
+  },
+};

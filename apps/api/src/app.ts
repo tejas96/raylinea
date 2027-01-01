@@ -30,9 +30,7 @@ function isPayloadTooLarge(error: unknown): error is Error {
 /**
  * The application, wired exactly as production serves it and NOT yet listening: the request id,
  * CORS, the body limits and the oversized-body answer, the shutdown
- * hooks, and the boot-time tenancy precondition. `main.ts` calls this and listens on the configured port; a test calls
- * this and listens on port 0 — so what a test drives IS the app a person meets, with nothing
- * registered in one caller that the other never sees.
+ * hooks, and the boot-time tenancy precondition. `main.ts` calls this and listens on the configured port.
  */
 export async function createApp(): Promise<INestApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {

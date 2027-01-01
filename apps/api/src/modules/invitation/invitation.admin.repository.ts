@@ -80,11 +80,11 @@ export class InvitationAdminRepository {
 }
 
 /**
- * The join as one step on the caller's transaction, exported so its atomicity can be PROVEN: a
- * failure anywhere after it rolls every row it wrote back — the membership, its roles, the
- * invitation's flip, the name and the entry — and the invitation still lands.
+ * The join as one step on the caller's transaction: a failure anywhere after it rolls every row it
+ * wrote back — the membership, its roles, the invitation's flip, the name and the entry — and the
+ * invitation still lands.
  */
-export async function acceptInvitation(
+async function acceptInvitation(
   tx: DbTransaction,
   input: { tokenHash: string; userId: string; now: number },
 ): Promise<AcceptOutcome> {

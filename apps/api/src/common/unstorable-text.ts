@@ -8,7 +8,7 @@ const NUL = '\u0000';
  * The schema-field path of every string under `value` that holds a NUL, as `details[]` names it.
  * Bytes are no text, so they are never walked.
  */
-export function nulPaths(value: unknown, path: readonly string[] = []): string[] {
+function nulPaths(value: unknown, path: readonly string[] = []): string[] {
   if (typeof value === 'string') return value.includes(NUL) ? [path.join('.')] : [];
   if (value === null || typeof value !== 'object' || ArrayBuffer.isView(value)) return [];
   return Object.entries(value).flatMap(([key, inner]) => nulPaths(inner, [...path, key]));

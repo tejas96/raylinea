@@ -17,7 +17,7 @@ class KeysUnreachable extends Error {}
  * "refused" would send them round the linking flow for nothing.
  */
 export class JoseGoogleIdentity implements IdentityProvider {
-  constructor(private readonly keys: JWTVerifyGetKey = createRemoteJWKSet(GOOGLE_KEYS_URL)) {}
+  private readonly keys: JWTVerifyGetKey = createRemoteJWKSet(GOOGLE_KEYS_URL);
 
   async verify(
     idToken: string,

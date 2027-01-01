@@ -18,7 +18,7 @@ export const INVITATION_STATUSES = [
 export type InvitationStatus = (typeof INVITATION_STATUSES)[number];
 
 /** An invitation lives seven days from the send; the Team screen derives its expiry from this. */
-export const INVITATION_EXPIRY_DAYS = 7;
+const INVITATION_EXPIRY_DAYS = 7;
 /** Invite sends are capped per tenant per day. */
 export const INVITATIONS_PER_TENANT_PER_DAY = 50;
 

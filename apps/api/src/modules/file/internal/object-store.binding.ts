@@ -7,7 +7,7 @@ import {
   type StorageProvider,
 } from '@raylinea/domain';
 import type { ApiEnv } from '../../../config/env';
-import { MemoryObjectStore } from './object-store.memory';
+import { AbsentObjectStore } from './object-store.absent';
 import { S3ObjectStore } from './object-store.s3';
 
 type StoreEnv = Pick<
@@ -23,24 +23,19 @@ type StoreEnv = Pick<
 >;
 
 /**
- * The store a boot binds, decided from its settings alone. Under TEST it is always the memory
- * store, settings or not: a developer's `.env.local` points at a real bucket, and a suite that
- * picked it up would write into it on every run. In development with no store configured it is
- * the memory store too, said in the log, so the api still boots on a machine without one.
- *
- * Production takes the opposite fallback: a store that forgets every file on restart is worse
- * than none, so a missing store, an unknown provider and the development `local` one all stop the
- * boot with the reason.
+ * The store a boot binds, decided from its settings alone. In development with no store configured
+ * it is the absent one, said in the log, so the api still boots on a machine without one. In
+ * production a missing store and the development `local` one stop the boot with the reason; an
+ * unknown provider stops it everywhere.
  */
 export function objectStoreFor(env: StoreEnv, warn: (message: string) => void): ObjectStore {
-  if (env.NODE_ENV === 'test') return new MemoryObjectStore();
   const provider = env.OBJECT_STORE_PROVIDER;
   if (provider === undefined) {
     if (env.NODE_ENV === 'production') {
       throw new Error('No object store configured. Set every OBJECT_STORE_ variable.');
     }
-    warn('No object store configured: files are held in memory and no client can upload them.');
-    return new MemoryObjectStore();
+    warn('No object store configured: nothing is stored and no client can upload a file.');
+    return new AbsentObjectStore();
   }
   if (!isStorageProvider(provider)) {
     throw new Error(

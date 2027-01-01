@@ -48,7 +48,7 @@ const RECONNECT_AFTER_MS = 15_000;
  *
  * One activities-only Temporal worker per registered queue — no workflow bundle, so it never polls
  * a workflow task. A module registers its queue at init; `main.ts` calls `start()` once the server
- * listens. A test or a `src/scripts/` command never calls it, so it never polls: a process on
+ * listens. A `src/scripts/` command never calls it, so it never polls: a process on
  * `raylinea_test` taking the dev api's steps would run them against the wrong database.
  *
  * Started in the background and reconnected while Temporal is unreachable, so an outage never

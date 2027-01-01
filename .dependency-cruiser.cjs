@@ -10,18 +10,6 @@
  * for ones the importer does not declare — a pattern covering only one form is inert in
  * exactly the case it exists to catch.
  */
-/* The packages a unit test may live in, from the one file that states the corpus — so this rule
- * cannot fence a different set than the runner collects or the guard admits. */
-const UNIT_TEST_PACKAGES = require('./packages/config/unit-test-packages.json').packages;
-if (UNIT_TEST_PACKAGES.length === 0) throw new Error('unit-test-packages.json names no package');
-/* A test file outside the one place for its kind: anything under a `__tests__` or `__mocks__`
- * folder; a `*.test.*` outside a listed package's `tests/`; any `*.spec.*`. */
-const MISPLACED_TEST = [
-  '(^|/)__(tests|mocks)__/',
-  `^(?!(${UNIT_TEST_PACKAGES.join('|')})/tests/).*\\.test\\.[^/]*$`,
-  '\\.spec\\.[^/]*$',
-].join('|');
-
 /* A web app of the product: any app but the two servers and the website, which has its own rules.
  * Its folders are app/ (routes), features/ (screens) and lib/ (what the app itself needs). */
 const WEB_APP = '^apps/(?!api/|worker/|site/)[^/]+/';
@@ -406,12 +394,12 @@ module.exports = {
       to: { path: '(^|/)node_modules/@temporalio/(client|worker)/' },
     },
     {
-      name: 'no-tests-outside-the-tests-tree',
+      name: 'no-test-files',
       severity: 'error',
       comment:
-        'One name, one place. A unit test is `*.test.*` under `<package>/tests/` of a package named in packages/config/unit-test-packages.json — anywhere else it is testing a layer this repo proves by running, or sitting inside src/ where the package build compiles it into dist/. Nothing runs a `*.spec.*`, so none may exist. `__tests__/` and `__mocks__/` are conventions this repo does not use. The rule judges the FILE, whatever it imports: a dependency-cruiser rule selects every module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
+        'This product is proven on the running app, so no test file is written (CLAUDE.md §3). `tests/` holds the invariants and the QA seed, and neither is a `*.test.*` or a `*.spec.*`. The rule judges the FILE, whatever it imports: dependency-cruiser selects a module on a path by its dependents count, and "fewer than 100" is every test file, which nothing imports.',
       module: {
-        path: MISPLACED_TEST,
+        path: '(^|/)__(tests|mocks)__/|\\.(test|spec)\\.[^/]*$',
         pathNot: '(^|/)(node_modules|dist|\\.next)/',
         numberOfDependentsLessThan: 100,
       },

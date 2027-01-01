@@ -62,11 +62,9 @@ export type {
 export { IN_FORMATS, MEASUREMENT_SYSTEMS, withLatinDigits } from './pack';
 export {
   formatPhone,
-  nationalNumber,
   type PhoneDigitsMismatch,
   type PhoneOptions,
   phoneDigitsMismatch,
-  phoneE164Of,
   phoneFieldE164Of,
 } from './phone';
 

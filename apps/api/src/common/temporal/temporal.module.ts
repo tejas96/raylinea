@@ -26,7 +26,7 @@ class TemporalShutdown implements OnApplicationShutdown {
  * provider — `main.ts` stays bootstrap only.
  *
  * The connection is built ONCE per process, on first use — not at boot: reads
- * keep being served while Temporal is unreachable, and a test that starts no workflow needs none.
+ * keep being served while Temporal is unreachable, and a script that starts no workflow needs none.
  * It is a long-lived gRPC channel with its own reconnection: building one per request would open
  * a TLS handshake per call and make Temporal's own backpressure invisible.
  *

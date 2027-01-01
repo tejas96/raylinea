@@ -10,8 +10,6 @@
     "build": "turbo run build --concurrency=50%",
     "typecheck": "turbo run typecheck --concurrency=50%",
     "test": "turbo run test --concurrency=50%",
-    "test:unit": "vitest run --coverage",
-    "test:watch": "vitest",
     "lint": "biome check --error-on-warnings --max-diagnostics=none . && dependency-cruiser --config .dependency-cruiser.cjs apps packages tests && sherif && turbo boundaries",
     "lint:fix": "biome check --write .",
     "precommit": "biome check --error-on-warnings --no-errors-on-unmatched --staged . && gitleaks git --pre-commit --staged --config .gitleaks.toml --redact --no-banner --exit-code 1 && turbo typecheck --concurrency=50%",
@@ -32,13 +30,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.5",
-    "@vitest/coverage-v8": "5.0.0",
     "dependency-cruiser": "16.10.4",
     "jscpd": "4.0.5",
     "sherif": "1.13.0",
     "simple-git-hooks": "2.13.1",
     "turbo": "2.10.7",
-    "typescript": "5.8.3",
-    "vitest": "5.0.0"
+    "typescript": "5.8.3"
   }
 }

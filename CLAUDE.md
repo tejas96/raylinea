@@ -56,8 +56,7 @@ Code comments name these ids and this file's section numbers; never renumber one
   into it, never `main`. #576 is merged when the whole new app is done.
 - `main` is the live product. When a change there touches what is still here, merge `origin/main` and push
   that merge commit itself: a squashed PR would bring the same conflicts back. The studio stays out.
-- **Proof is the running app**, never a mock. No tests are written or run; the old ones stay
-  untouched.
+- **Proof is the running app**, never a mock. No tests are written.
 - Before a PR: `/pr-review-toolkit:review-pr code errors types comments`, `pnpm check` and the static
   invariants. It is complete when CI is green with no `SKIP ` line. Never weaken a check to pass it.
 - A change that makes a `CLAUDE.md`, a config or `.env.example` wrong fixes it in the same commit.

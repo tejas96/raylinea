@@ -138,7 +138,7 @@ export class OtpService {
 }
 
 /** The phone's recent traffic as the policy reads it, from rows newest first. */
-export function toHistory(rows: readonly ChallengeRow[]): OtpHistory {
+function toHistory(rows: readonly ChallengeRow[]): OtpHistory {
   let consecutiveInvalidations = 0;
   let lastInvalidatedAt: number | null = null;
   for (const row of rows) {
@@ -181,7 +181,7 @@ function randomCode(): string {
 }
 
 /** Keyed on the server secret, so a leaked table cannot be brute-forced offline. */
-export function hashCode(phoneE164: string, code: string): string {
+function hashCode(phoneE164: string, code: string): string {
   return createHmac('sha256', ENV.AUTH_TOKEN_SECRET).update(`${phoneE164}:${code}`).digest('hex');
 }
 
