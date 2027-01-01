@@ -460,3 +460,139 @@ Builder rules:
 Builder rules:
 - The product card of an inverter and a battery has the field "ZEREZ number". Without it the grid request is not complete: warn in the design, not on the roof.
 - Show no "approved list" and no origin field to a German company.
+
+---
+
+## 7. Pay (2027)
+
+### 7.1 Mode: hand over, do not work out
+
+Only a program tested for the health insurers may send the reports, so the app **collects** (hours, leave, sick days, extras, expenses, changes of a person) and hands over to the tax adviser or a payroll program. The values below are for checks and for the cost of an hour, not for a payslip.
+
+```json
+{
+  "pay": {
+    "mode": "hand_over", "targets": ["DATEV text file", "CSV"],
+    "minimumWage": [ { "from": "2026-01-01", "eur": 13.90 }, { "from": "2027-01-01", "eur": 14.60 } ],
+    "tradeMinimum": { "roofer_helper": 14.96, "roofer_trained": 17.10, "electrical": { "eur": 15.49, "unproven": true } },
+    "miniJob": { "eurPerMonth": 633, "from": "2027-01-01" },
+    "social": [
+      { "id": "pension", "pct": 18.6, "ceilingMonth": 8850, "split": "half" },
+      { "id": "unemployment", "pct": 2.6, "ceilingMonth": 8850, "split": "half" },
+      { "id": "health", "pct": 14.6, "extraPctAverage": 2.9, "ceilingMonth": 6375, "split": "half" },
+      { "id": "care", "pct": 3.6, "childlessExtraWorkerPct": 0.9, "ceilingMonth": 6375, "split": "half; Saxony other" },
+      { "id": "accident", "pct": null, "payer": "employer", "by": "risk class of the trade insurer" }
+    ],
+    "yearLeave": { "daysOn6DayWeek": 24, "daysOn5DayWeek": 20, "fullAfterMonths": 6, "halfDaysRoundUp": true },
+    "sickPayWeeks": 6, "sickPayAfterWeeksInJob": 4,
+    "hours": { "day": 8, "dayMaxWithBalance": 10, "restHours": 11, "breaks": [[6, 30], [9, 45]] }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| Minimum wage **14.60 €** since 1 January 2027, mini job to **633 €** a month on the average of the year | proven | https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-2391010 |
+| Roofers: 14.96 helper, 17.10 trained | proven (earlier research; check the first day of each value) | https://www.gesetze-im-internet.de/tvmindestlohndachd_13/BJNR14D0B0025.html |
+| Electrical trade 15.49 (one union page says 14.90) | unproven | https://lohn-info.de/mindestlohn_elektrohandwerk.html |
+| Ceilings 2027: 8,850 € pension and unemployment, 6,375 € health and care | proven | https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/newsletter-verbraucherschutz/beitragsbemessungsgrenzen-2027-2454638 |
+| Care 3.6 %, 0.9 % more for people without children, less from the second child under 25 on | proven (a health insurer) | https://www.tk.de/firmenkunden/versicherung/jahreswechsel/jw-beitraee-und-rechengroessen/pv-beitrag-2027-2148006 |
+| Leave: 24 days on a 6-day week; to 31 March only for a good reason; it is lost only when the employer told the worker in time | proven (law); the duty to tell by court, from a firm's page | BUrlG, https://www.gesetze-im-internet.de/burlg/BJNR000020963.html |
+| Hours: 8 a day, 10 with balance, 11 hours of rest, breaks of 30 and 45 minutes | proven | ArbZG, https://www.gesetze-im-internet.de/arbzg/BJNR117100994.html |
+| Start, end and length for all staff; building work within 7 days, kept 2 years. A new law on digital records is planned, not in force | proven | § 17 MiLoG, https://www.gesetze-im-internet.de/milog/__17.html |
+| Notice of a job end only on paper with a real signature | proven | § 623 BGB, https://www.gesetze-im-internet.de/bgb/__623.html |
+| A works council must agree to tools that can watch people (check-in, place, lists of best sellers) | proven | § 87 BetrVG, https://www.gesetze-im-internet.de/betrvg/__87.html |
+| Which trade minimum counts for a solar installer (roofer, electrician, building) | **open** | tax adviser or the trade body |
+
+### 7.2 Holidays 2027
+
+In all Länder: 1 January, 26 March, 29 March, 1 May, 6 May, 17 May, 3 October, 25 and 26 December.
+
+```json
+{
+  "holidays": { "2027": { "DE": ["01-01", "03-26", "03-29", "05-01", "05-06", "05-17", "10-03", "12-25", "12-26"],
+    "extra": {
+      "BW": ["01-06", "05-27", "11-01"], "BY": ["01-06", "05-27", "11-01"], "BE": ["03-08"], "BB": ["03-28", "05-16", "10-31"], "HB": ["10-31"], "HH": ["10-31"],
+      "HE": ["05-27"], "MV": ["03-08", "10-31"], "NI": ["10-31"], "NW": ["05-27", "11-01"], "RP": ["05-27", "11-01"], "SL": ["05-27", "08-15", "11-01"],
+      "SN": ["10-31", "11-17"], "ST": ["01-06", "10-31"], "SH": ["10-31"], "TH": ["09-20", "10-31"]
+    },
+    "byTown": { "BY": ["08-15 in mostly Catholic towns", "08-08 in Augsburg"], "SN": ["05-27 in some towns"], "TH": ["05-27 in some towns"] } } }
+}
+```
+
+Mark: **unproven**. Moving days worked out from Easter 2027 (28 March); the list by Land from common knowledge, not read in the 16 holiday laws. Check once against the laws before use.
+
+Builder rules:
+- A mini job limit is an average of the year: the app adds up the months and warns before the limit, and the value changes each time the minimum wage does.
+- Never show one person's check-in place or sales rank by default. Each such function is off until the company says the works council agreed or there is none.
+
+---
+
+## 8. Payments, lead places, messages
+
+### 8.1 Payments
+
+```json
+{
+  "payments": {
+    "ways": [
+      { "id": "transfer", "needs": ["IBAN", "name on the account"], "code": "EPC QR, version 002" },
+      { "id": "direct_debit", "needs": ["signed mandate", "creditor id"], "backWeeks": 8 },
+      { "id": "card" }, { "id": "online_wallet" }, { "id": "loan", "note": "the bank pays the customer" }, { "id": "cash" }
+    ],
+    "account": { "fields": ["name", "IBAN"], "iban": "^DE[0-9]{20}$", "check": "mod 97" },
+    "extraFeeForWayToPay": false,
+    "cash": { "maxEurFrom": { "2027-07-10": 10000 }, "note": "EU rule, also linked parts" },
+    "late": { "baseRate": [ { "from": "2026-07-01", "pct": 1.52 }, { "from": "2027-01-01", "pct": 2.02 } ], "addConsumer": 5, "addCompany": 9, "companyFlatEur": 40, "byItselfAfterDays": 30, "consumerOnlyIfToldOnInvoice": true }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| **Base rate 2.02 % since 1 January 2027** (1.52 before): late interest 7.02 % for a consumer, 11.02 % between companies | proven | https://www.bundesbank.de/de/presse/pressemitteilungen/bekanntgabe-des-basiszinssatzes-zum-1-januar-2027-anpassung-auf-2-02--1019710 ; § 288 BGB, https://www.gesetze-im-internet.de/bgb/__288.html |
+| Late by itself 30 days after due day and invoice; a consumer only when the invoice says so | proven | § 286 BGB, https://www.gesetze-im-internet.de/bgb/__286.html |
+| No extra price for a SEPA transfer, SEPA debit or consumer card | proven | § 270a BGB, https://www.gesetze-im-internet.de/bgb/__270a.html |
+| Since 9 October 2025 the payer's bank compares name and IBAN before a transfer | search summary (trade body) | https://www.ihk.de/darmstadt/servicemarken/news/service/neuerungen-im-sepa-ueberweisungsverkehr-6718556 |
+| EU limit of 10,000 € in cash from 10 July 2027 | search summary (copy of the regulation 2024/1624, article 80) | https://www.springlex.eu/en/packages/aml/amlr-regulation/article-80/ |
+| QR code for a transfer | search summary (standard) | https://europeanpaymentscouncil.eu/sites/default/files/kb/file/2022-09/EPC069-12%20v3.0%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20an%20SCT_0.pdf |
+| Direct debit can be taken back for 8 weeks | from common knowledge, unproven | https://www.bundesbank.de/ |
+
+Builder rule: the name on the invoice must be **letter for letter** the name on the bank account, else the payer sees a warning. Ask for it in the set-up.
+
+### 8.2 Lead places
+
+Own site, call, referral, trade fair, bought leads from a portal, energy adviser, housing firm. Bought leads: the yes must name **our** company, and the first message says where the data came from (part 8.3).
+
+### 8.3 Messages
+
+```json
+{
+  "channels": {
+    "order": ["mail", "phone", "letter", "whatsapp"],
+    "advert": { "callConsumer": "express yes", "callCompany": "yes that one may assume", "mail": "express yes, or own customer with the same kind of goods", "sms": "express yes", "whatsapp": "express yes", "letter": "allowed until a no" },
+    "proofYears": 5, "proofFrom": "the yes and each use", "askAgainAfterYearsUnused": 2,
+    "recordCall": "yes of all sides before the start",
+    "dataNotice": { "own": "at the time of asking", "bought": "first message, at most 1 month" }, "answerMonths": 1
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| Advert call to a consumer only after an express yes, also to an old customer; mail and text the same, with one way out for own customers | proven | § 7 UWG, https://www.gesetze-im-internet.de/uwg_2004/__7.html |
+| Proof of the yes to calls is kept 5 years from the yes and from each use | proven | § 7a UWG, https://www.gesetze-im-internet.de/uwg_2004/__7a.html |
+| Fines up to 300,000 €; on 12 January 2026 the head of a solar company got 41,398.50 € | proven (earlier research) | https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260126_UEW.html |
+| A yes not used for 2 years should be asked again | proven (advice of the data offices, not law) | https://datenschutzkonferenz-online.de/media/oh/OH-Werbung_Februar%202022_final.pdf |
+| To record a call without the right is a crime | proven | § 201 StGB, https://www.gesetze-im-internet.de/stgb/__201.html |
+| Fixed hours for advert calls | none found in the law | company value |
+| WhatsApp in a company and data protection | **open** | data protection officer |
+
+---
+
+## 9. Notes for the builder
+
+1. **Energy pay from 2027 waits for the EU.** Until the Commission says yes, a start from 1 January 2027 on can have the right but no money. Show the savings of own use first, and the pay as "after approval".
+2. Values that change twice a year: base rate (1 January, 1 July), energy pay (by the steps of the law). Values that change yearly: wages, social insurance, levies, grid fees.
+3. Hand over pay and the yearly books to the tax adviser (DATEV); do not build a payslip.
+4. Before first use a lawyer should confirm: withdrawal notice for a contract at home, the text on silence as acceptance, WhatsApp; a tax adviser: part 2 (0 % and what counts as a part of the system).

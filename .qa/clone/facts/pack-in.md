@@ -546,3 +546,155 @@ Builder rules:
 - "ALMM" and "DCR" are **two different marks**. A List II panel can hold a cell made here from a foreign wafer, and a listed model is not a DCR certificate. Two fields on the product, two checks on the project.
 - The check runs on the **planned start day**, not on the day of the quote. A quote of December with panels without listed cells can be wrong in January: recheck open jobs when a rule version starts.
 - Lists are data with a revision and a date, loaded by import. An entry can leave the list: keep the revision that was used on the job.
+
+---
+
+## 7. Pay (financial year 2026-27, April to March)
+
+### 7.1 Schemes and tax on salary
+
+```json
+{
+  "pay": {
+    "mode": "worked_out_here",
+    "schemes": [
+      { "id": "pf", "workerPct": 12, "employerPct": 12, "employerSplit": { "pensionPct": 8.33, "restToFund": true }, "ceilingByDate": [ { "to": "2026-09-16", "inr": 15000 }, { "from": "2026-09-17", "inr": 25000 } ], "due": "15th of the next month" },
+      { "id": "esi", "workerPct": 0.75, "employerPct": 3.25, "ceiling": 21000, "ceilingDisability": 25000, "due": "15th of the next month" }
+    ],
+    "salaryTax": {
+      "default": "new",
+      "new": { "slabs": [[400000, 0], [800000, 5], [1200000, 10], [1600000, 15], [2000000, 20], [2400000, 25], [null, 30]], "standardDeduction": 75000, "rebate": { "toIncome": 1200000, "max": 60000 }, "cessPct": 4 },
+      "monthly": "tax of the year divided by the months left",
+      "statements": { "form": "138", "due": ["07-31", "10-31", "01-31", "05-31"] }, "yearPaper": "130"
+    },
+    "bonus": { "who": "wage to 21000 a month, 30 days worked in the year", "countOn": "7000 or the lowest wage, the higher one", "minPct": 8.33, "maxPct": 20 },
+    "gratuity": { "formula": "last wage x 15 / 26 x years", "afterYears": 5, "afterYearsFixedTerm": 1, "cap": 2000000, "payWithinDays": 30 },
+    "lastPayWorkingDays": 2, "monthlyPayBy": 7,
+    "overtime": { "factor": 2, "maxHoursPerQuarter": 144, "needsYes": true }, "hours": { "day": 8, "week": 48 },
+    "yearLeave": { "daysWorkedForOneDay": 20, "afterDaysWorked": 180, "carry": 30 },
+    "nationalHolidays": ["01-26", "08-15", "10-02"]
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| **PF wage ceiling 25,000 since 17 Sep 2026** (15,000 before). Workers between the two now must be in. September 2026 has two values | proven | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111 |
+| PF 12 % and 12 %, of it 8.33 % to the pension, at most on the ceiling | proven (pension part: same release) | same |
+| ESI 0.75 % and 3.25 %; ceiling 21,000, 25,000 with a disability; set again under the new code on 20 Nov 2026 without a change. 30,000 is only a proposal | unproven (law publisher, S.O. 6339(E)) | https://www.scconline.com/blog/post/2026/11/23/esi-wage-ceiling-social-security-code-2026/ |
+| Slabs of the new regime, no tax to 12 lakh, 75,000 off for staff | proven for 2025-26 | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2098406 ; https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1 |
+| Same slabs in 2026-27 (the budget of Feb 2026 changed none) | unproven (many papers agree) | https://www.moneylife.in/article/budget-202627-no-change-in-incometax-slabs-fm-offers-compliance-relief-for-individuals/79540.html |
+| **New law since 1 April 2026:** Income-tax Act 2025. Slabs in section 202 (was 115BAC), rebate in section 156 (was 87A), year name "tax year 2026-27". Salary statement is Form 138 (was 24Q), year paper Form 130 (was 16) | forms proven (earlier research); section numbers unproven (firms) | https://www.incometaxindia.gov.in/documents/d/guest/form-138-faqs (refused today) |
+| Bonus: who earns to 21,000; counted on 7,000 or the lowest wage (notices of 25 Aug 2026) | unproven (law publisher) | https://www.scconline.com/blog/post/2026/08/26/bonus-rules-under-code-on-wages-eligibility-calculation/ |
+| Gratuity: 15/26 of the last monthly wage for each year, after 5 years, after 1 year for a fixed term, cap 20 lakh | unproven (press; the code itself not opened) | https://www.businesstoday.in/personal-finance/news/story/new-labour-codes-2025-who-will-now-qualify-for-gratuity-after-one-year-of-service-instead-of-five-503630-2025-11-25 |
+| Leaving: wages within 2 working days. Monthly wages by the 7th | proven (earlier research) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2193095 |
+| 8 hours a day, 48 a week, overtime twice the pay | proven (earlier research) | https://www.pib.gov.in/FactsheetDetails.aspx?Id=150475 |
+| 144 hours of overtime a quarter; leave 1 day for 20 worked, after 180 days | unproven (law firm on the central rules; states have own rules) | https://acuitylaw.co.in/md/faqs/faqs-on-the-occupational-safety-health-and-working-conditions-code-2020-and-the-occupational-safety-health-and-working-conditions-central-rules-2026/ |
+| **"Wage" is a defined word** in the new codes: what is left out (rent, travel and so on) may be at most half of the pay; what is above counts as wage | unproven (from common knowledge; the law text, Code on Wages 2019, section 2, was not opened) | https://labour.gov.in/ |
+
+### 7.2 Professional tax by state
+
+All **unproven**: two firms' pages of 2026; where they differ both values stand. Top in all states: 2,500 INR a year for one person (article 276 of the constitution). The state of the **work place** counts.
+
+```json
+{
+  "pay": { "professionalTax": {
+    "MH": { "every": "month", "men": [[7500, 0], [10000, 175], [null, 200]], "women": [[25000, 0], [null, 200]], "february": 300 },
+    "KA": { "every": "month", "slabs": [[24999, 0], [null, 200]], "february": 300 },
+    "GJ": { "every": "month", "slabs": [[12000, 0], [null, 200]] },
+    "TS": { "every": "month", "slabs": [[15000, 0], [20000, 150], [null, 200]] },
+    "AP": { "every": "month", "slabs": [[15000, 0], [20000, 150], [null, 200]] },
+    "MP": { "every": "month", "slabs": [[18750, 0], [25000, 125], [33333, 167], [null, 208]], "lastMonth": 212 },
+    "TN": { "every": "half_year", "note": "set by each town; Chennai in one source", "slabs": [[21000, 0], [30000, 180], [45000, 425], [60000, 930], [75000, 1025], [null, 1250]] },
+    "KL": { "every": "half_year", "note": "set by each town", "slabs": null },
+    "WB": { "every": "month", "slabs": null },
+    "none": ["DL", "HR", "UP", "RJ", "UK", "HP", "JK", "LA", "CH", "AR", "GA", "OD"]
+  } }
+}
+```
+
+- Differences: Gujarat (one page still shows 80 and 150 for pay from 6,000), Tamil Nadu (135 / 315 / 690 in one page), West Bengal (two tables), Karnataka (one page shows 150 from 25,001 to 41,666). **Ask the tax adviser of the company before the first run.**
+- **Odisha** ended the tax on 1 April 2026. **Karnataka** starts at 25,000 since 1 April 2025 with 300 in February.
+- **Punjab** has its own "development tax" of 200 a month (from common knowledge, not found at a source): open.
+- Other states with the tax: AS, BR, JH, ML, TR, SK, CG, PY. Values not collected.
+
+Builder rules:
+- Every value has a first and last day. A run of a past month takes the values of that month.
+- The company can change each rate and says who confirmed it. The run shows the source and the date of the value beside the number.
+- "PF on the full wage" or "PF on the ceiling" is a choice of the company for each person; the ceiling change of September 2026 makes old settings of 1,800 INR wrong (now 3,000).
+
+---
+
+## 8. Payments, lead places, messages
+
+### 8.1 Payments
+
+```json
+{
+  "payments": {
+    "ways": [
+      { "id": "upi", "needs": ["payee id"], "code": "upi://pay?pa=&pn=&am=&cu=INR&tn=", "daily": 100000, "fee": { "from": "2026-10-15", "aboveInr": 2000, "pct": 0.4, "maxInr": 300, "payer": "seller", "mayPassOn": false } },
+      { "id": "imps" }, { "id": "neft" }, { "id": "rtgs", "minInr": 200000 }, { "id": "cheque", "needs": ["cheque number", "bank", "date"] }, { "id": "card" }, { "id": "loan", "payer": "bank" }, { "id": "cash" }
+    ],
+    "account": { "fields": ["name", "account number", "IFSC"], "ifsc": "^[A-Z]{4}0[A-Z0-9]{6}$" },
+    "cash": { "receiveBelowInr": 200000, "per": ["person and day", "sale", "event"], "costAboveInrPerDayNotCounted": 10000 },
+    "late": { "small_supplier": { "maxDays": 45, "interest": "3 x bank rate, each month on top" } }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| **UPI is no longer free for the seller:** since 15 Oct 2026 0.4 % on payments above 2,000 INR, at most 300 INR (from 75,000). Free: small sellers to 1 lakh a month (one paper). The customer pays nothing | unproven (many papers agree; the notice of 14 Sep and the circular of 15 Sep 2026 were not found) | https://www.moneylife.in/article/upi-charges-on-transactions-over-2000-from-15th-october-what-new-mdr-framework-means-for-consumers-and-merchants/81663.html ; https://www.policyedge.in/p/india-sets-04-upi-merchant-fee-above-2000 |
+| UPI to a shop: 1 lakh a day as the rule, more for some checked trades | search summary (state radio) | https://www.newsonair.gov.in/npci-announces-new-upi-p2m-transaction-limit-to-take-effect-september-15 |
+| IFSC: 4 letters, a 0, 6 signs | search summary | https://www.rbi.org.in/scripts/faqview.aspx?id=60 |
+| RTGS from 2 lakh up | from common knowledge, unproven | https://www.rbi.org.in/ |
+| Cash of 2 lakh or more from one person a day, for one sale or one event is forbidden; the penalty is the same sum. New number: section 186 (was 269ST) | search summary of the tax office | https://www.incometaxindia.gov.in/w/section-186-41 |
+| Cash above 10,000 a day to one person is no cost for tax. New number: section 36(4) (was 40A(3)) | unproven (firm) | https://calcguru.in/cash-transaction-limits-269st-40a3-penalty/ |
+
+Builder rules:
+- A UPI payment of 1,80,000 costs the seller 300. Book the fee as an own cost line; the receipt of the customer shows the full sum.
+- Refuse a cash receipt that brings the **day, the sale or the event** to 2 lakh, also in parts.
+
+### 8.2 Lead places
+
+Own site, call, walk-in, referral, channel partner, chat, social media form, trade portal, national portal of the scheme (the customer picks the seller there). No law on a licence for home sellers of solar was found. Partners get a fee with tax kept back (part 2 and the rules on commission).
+
+### 8.3 Messages
+
+```json
+{
+  "channels": {
+    "order": ["whatsapp", "sms", "call", "mail"],
+    "register": { "sms": "sender name and each text with the phone company (DLT)", "advertCallsFrom": "140", "serviceCallsFrom": "1600", "machineCalls": "told to the phone company before" },
+    "advertHours": { "from": "10:00", "to": "21:00" },
+    "enquiryWindowDays": 7, "enquiryForm": "in writing or digital, kept as proof",
+    "askAgainAfterStopDays": 90,
+    "whatsapp": { "needYes": true, "freeWindowHours": 24, "after": "approved texts only" },
+    "dataLaw": { "mainDutiesFrom": "2027-05-13", "answerDays": 90 }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| **An enquiry allows adverts by phone and text for 7 days only** (change of 18 Sep 2026), and the enquiry must be in writing or digital and kept | proven | TRAI release 119 of 2026, https://www.trai.gov.in/sites/default/files/2026-09/PR_No119of2026.pdf ; rule text to Nov 2026: https://trai.gov.in/sites/default/files/2026-11/CR_10112026.pdf |
+| 3 different complaints in 10 days are enough for action when the phone company's own system also marks the sender (else 5) | proven | same release |
+| Calls made by software must be told before, else they are spam | proven | same release |
+| Old permissions count only when they can be proved and are put into the register | proven | same release |
+| Adverts only from 10 to 21 unless the person opened other hours; after a stop ask again only after 90 days | proven (earlier research, rule text) | rule text above |
+| Data law: main duties from about 13 May 2027, answer to a request in at most 90 days | proven (rules of Nov 2025) | https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf |
+| WhatsApp: a yes that names the company; outside 24 hours only approved texts | proven (rules of the platform) | https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in |
+
+Builder rules:
+- A new lead has a clock of 7 days for adverts by phone and text. On day 7 the app asks for a real yes; after that only news about an order that runs.
+- Keep for each yes: person, channel, purpose, words shown, day, place, proof.
+
+---
+
+## 9. Notes for the builder
+
+1. All market values above are data with `from`, `to`, `source`, `readOn`, `unproven`. A value marked unproven is shown to the company with a "please check" line and can be changed by it.
+2. Three end dates meet on **31 March 2027**: the home scheme, the state tariffs and the financial year. Plan a pack version for 1 April 2027.
+3. The laws have new names and numbers since 1 April 2026 (Income-tax Act 2025) and 21 November 2025 (labour codes). Print the new ones on papers of periods after these days and the old ones on older periods.
+4. Before first use by a real company a tax adviser should confirm: part 2 (70/30 and the battery), 7.2 (professional tax), and 8.1 (UPI fee).

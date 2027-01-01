@@ -378,7 +378,7 @@ Use the grid area of the post code, not the state. 1 lb = 0.45359237 kg.
 {
   "process": { "home": {
     "default": [
-      { "key": "contract", "who": "both", "withdrawDays": { "signedAtHome": 3 } },
+      { "key": "contract", "who": "both", "cancelBusinessDays": { "signedAtHome": 3, "TX": 5 } },
       { "key": "site_survey", "who": "installer" },
       { "key": "design_and_stamp", "who": "installer", "note": "an engineer's stamp where the town asks" },
       { "key": "interconnection_request", "who": "installer, in the customer's name", "papers": ["one-line drawing", "site plan", "data sheets"] },
@@ -452,3 +452,146 @@ Builder rules:
 - "FEOC" matters only when a **company** owns the system and claims the credit: a firm that buys, or a leasing company behind a home. For a home that pays cash the field is off.
 - The share is counted per project and per year of the begin of the work, with signed papers of the makers. Store: maker, share or safe-harbor table used, paper, signer, date. Never let the app say "compliant": it says "share by the papers: 47 %, needed: 45 %".
 - The electric code in force is a fact of the **town**, with an edition and a date, not of the country.
+
+---
+
+## 7. Pay (2027)
+
+### 7.1 Mode: hand over, with the federal values for checks
+
+The app collects hours, kinds of hours and extras, and hands over to a payroll company. States and cities add own taxes, so a full payslip is not made here.
+
+```json
+{
+  "pay": {
+    "mode": "hand_over", "targets": ["link to a payroll company", "CSV with earnings codes"],
+    "federal": {
+      "socialSecurity": { "workerPct": 6.2, "employerPct": 6.2, "yearCeiling": 192300 },
+      "medicare": { "workerPct": 1.45, "employerPct": 1.45, "extraWorkerPctAbove": { "usd": 200000, "pct": 0.9 } },
+      "futa": { "employerPct": 6.0, "creditUpToPct": 5.4, "base": 7000 },
+      "withholding": {
+        "form": "W-4 (2020 or later), Step 2 box not ticked", "table": "annual percentage method, standard schedule",
+        "jobAdjustment": { "marriedJoint": 12900, "other": 8600 },
+        "marriedJoint": [[0, 0], [20300, 10], [45900, 12], [124350, 22], [238550, 24], [436950, 32], [549400, 35], [813950, 37]],
+        "single": [[0, 0], [8000, 10], [20800, 12], [60025, 22], [117125, 24], [216325, 32], [272550, 35], [669375, 37]],
+        "headOfHousehold": [[0, 0], [16325, 10], [34575, 12], [85975, 22], [125425, 24], [224625, 32], [280875, 35], [677675, 37]]
+      },
+      "overtime": { "afterHoursPerWeek": 40, "factor": 1.5 },
+      "contractorPaper": { "form": "1099-NEC", "fromUsd": { "2026": 2000, "2027": 2100 } }
+    },
+    "byState": {
+      "CA": { "minimumWage": 17.40, "overtime": [ { "afterDay": 8, "factor": 1.5 }, { "afterDay": 12, "factor": 2 }, { "afterWeek": 40, "factor": 1.5 }, { "seventhDay": true, "factor": 1.5 } ], "disabilityWorkerPct": 1.4, "unemploymentBase": 7000, "lastPay": { "fired": "same moment", "left": "72 hours" }, "sickHoursPerYear": 40 },
+      "TX": { "incomeTax": false, "lastPay": { "fired": "6 days", "left": "next pay day" }, "workersCompensation": "the company may go without" }
+    },
+    "federalHolidays2027": ["01-01", "01-18", "02-15", "05-31", "06-18", "07-05", "09-06", "10-11", "11-11", "11-25", "12-24", "12-31"]
+  }
+}
+```
+
+The brackets read: [wage of the year from, percent above it]. The adjusted year wage is the pay of the period times the periods, less the job adjustment (only when the Step 2 box is not ticked), less other amounts of the W-4.
+
+| Fact | Mark | Source |
+|---|---|---|
+| Social Security to **192,300 $** in 2027, Medicare, extra 0.9 % above 200,000 $ | proven | Publication 15 (2027), https://www.irs.gov/pub/irs-pdf/p15.pdf |
+| Withholding tables 2027, 12,900 $ and 8,600 $ | proven | Publication 15-T (2027), https://www.irs.gov/pub/irs-pdf/p15t.pdf |
+| FUTA 6.0 % on the first 7,000 $, credit to 5.4 % (less in states that owe the federal fund, California among them in past years) | proven (rate, credit); states for 2026 open | https://www.irs.gov/taxtopics/tc759 |
+| **Paper for contractors only from 2,000 $ (paid in 2026) and 2,100 $ (paid in 2027)**; it was 600 $ | proven | Publication 15 (2027), "What's new" |
+| Overtime: federal above 40 hours a week 1.5 times | proven (earlier research) | https://www.dol.gov/agencies/whd/flsa |
+| California: overtime by day, last pay, sick hours, 17.40 $ an hour since 1 January 2027 (cities higher) | proven (earlier research) | https://www.dir.ca.gov/dlse/FAQ_Overtime.htm ; https://www.dir.ca.gov/dlse/faq_paydays.htm ; https://www.dir.ca.gov/DLSE/LCO-Letter-to-Employers-New-Laws-2027.pdf |
+| California: disability 1.4 % from the worker on all wages, unemployment base 7,000 $ | proven (earlier research) | https://edd.ca.gov/en/Payroll_taxes/Rates_and_Withholding/ |
+| Federal holidays 2027: 4 July is a Sunday (Monday off), 19 June a Saturday and 25 December a Saturday (Friday off). Private firms need not give them | proven (days to July read; later ones worked out by the same rule) | https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/ |
+| Part of overtime pay is free of federal income tax for the worker to 2028 (the worker claims it in the return; the year form W-2 shows the amount) | proven that it is in Publication 15; details not read | Publication 15 (2027) |
+| A business project of 1 MW AC or more that wants the 30 % credit needs prevailing wage and apprentice hours, with records | proven (earlier research) | https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements |
+| Lowest wages and sick leave of the other states | not collected | https://www.dol.gov/agencies/whd/minimum-wage/state (refused today) |
+
+Builder rules:
+- Overtime is a rule list per state: by day, by week, by seventh day. Work out the hour **kinds**, not the money, and hand them over.
+- Ask the contractor for form W-9 before the first payment. Add up by calendar year of **payment**, and use the limit of that year.
+
+---
+
+## 8. Payments, lead places, messages
+
+### 8.1 Payments
+
+```json
+{
+  "payments": {
+    "ways": [
+      { "id": "check", "needs": ["check number"] },
+      { "id": "ach", "needs": ["routing number", "account number", "kind of account", "written permission for a debit"] },
+      { "id": "card" }, { "id": "wire" }, { "id": "lender", "note": "pays by milestone, may keep a dealer fee" }, { "id": "owner_company", "note": "lease or power contract" }, { "id": "cash" }
+    ],
+    "account": { "routing": "^[0-9]{9}$", "check": "weights 3-7-1, sum divisible by 10" },
+    "code": null,
+    "cardFee": { "default": "by state", "NY": "to the cost, full card price shown", "CA": "no added fee, a discount for cash is the safe way" },
+    "cashReport": { "aboveUsd": 10000, "form": "8300", "days": 15, "customerLetterBy": "01-31" }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| More than 10,000 $ in cash in one or linked payments goes on form 8300 within 15 days, letter to the customer by 31 January | search summary of the tax office | https://www.irs.gov/instructions/i8300 |
+| Check of the routing number | unproven (no page of the bank body found) | https://commons.apache.org/validator/apidocs/org/apache/commons/validator/routines/checkdigit/ABANumberCheckDigit.html |
+| New York: card price only up to the cost, and the full card price is shown | search summary | https://www.governor.ny.gov/news/governor-hochul-announces-new-law-clarify-disclosure-credit-card-surcharges-goes-effect-sunday |
+| California: a price holds all fees that must be paid (since 1 July 2024) | search summary | https://oag.ca.gov/system/files/attachments/press-docs/SB%20478%20FAQ%20%28B%29.pdf |
+| First payment to a home contractor, trust account, lien notices | see part 2 and open-questions.md | |
+
+### 8.2 Lead places and the right to sell
+
+Own site, door to door, referral, bought leads, store stand, portal. Selling at the door brings a right to cancel (3 business days by the federal rule; states can give more).
+
+```json
+{
+  "channels": { "sellerRegister": { "byState": {
+    "TX": { "who": ["solar retailer", "each salesperson"], "office": "TDLR", "from": "2026-09-01", "cancelBusinessDays": 5,
+            "contractMust": ["install by a licensed electrical contractor, name and number", "who gets permit and utility approval", "a linked loan ends when the contract is cancelled", "right to cancel"] },
+    "CA": { "who": ["contractor", "home improvement salesperson"], "office": "CSLB" }
+  } } }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| **Texas: since 1 September 2026 each home solar seller and each salesperson needs a state registration.** The customer may cancel until the **fifth business day** after signing | proven | https://www.tdlr.texas.gov/media/pdf/RSR-at-a-glance.pdf ; Occupations Code 1806, https://statutes.capitol.texas.gov/Docs/OC/pdf/OC.1806.pdf |
+| People employed by a licensed electrical contractor are mostly free of it | search summary | https://capitol.texas.gov/tlodocs/89R/analysis/html/SB01036F.htm |
+| California: a home improvement salesperson is registered with the licence board | from common knowledge, unproven | https://www.cslb.ca.gov/ |
+
+### 8.3 Messages
+
+```json
+{
+  "channels": {
+    "order": ["sms", "mail", "call"],
+    "advert": { "callOrTextByMachine": "written yes with signature (electronic counts), number in it, not a condition of buying", "mail": "no yes needed, a way out is a must" },
+    "hours": { "default": ["08:00", "21:00"], "clock": "place of the customer", "byState": { "TX": { "monSat": ["09:00", "21:00"], "sun": ["12:00", "21:00"] } } },
+    "stopWords": ["stop", "quit", "end", "revoke", "opt out", "cancel", "unsubscribe"], "stopWithinBusinessDays": 10,
+    "doNotCall": { "list": "national", "maxAgeDays": 31, "ownListYears": 5, "enquiryMonths": 3, "purchaseMonths": 18 },
+    "mail": { "stopWithinBusinessDays": 10, "linkWorksDays": 30, "streetAddress": true, "finePerMailUsd": 53088 },
+    "textRegister": "brand and campaign with the carriers' register (10DLC)",
+    "whatsappAdverts": false,
+    "recordCall": { "default": "one side knows", "CA": "all sides agree" }
+  }
+}
+```
+
+| Fact | Mark | Source |
+|---|---|---|
+| Written yes for adverts by dialling machine or recorded voice; hours 8 to 21; list not older than 31 days; stop within 10 business days; own list 5 years | proven | 47 CFR 64.1200, https://www.law.cornell.edu/cfr/text/47/64.1200 |
+| **Since 25 November 2026** the company may name fixed ways to stop; a stop to an advert covers all adverts of that company, a stop to an order message only that kind | unproven for the day (law firm); the rule itself is in the federal register | https://public-inspection.federalregister.gov/2026-21821.pdf ; https://www.nelsonmullins.com/insights/alerts/fcc-download/all/fcc-adopts-overhaul-of-tcpa-consent-revocation-rules-revoke-all-narrowed-exclusive-opt-out-methods-permitted-and-fraud-alert-exemption-expanded |
+| Mail: way out, street address, 10 business days, up to 53,088 $ for each wrong mail | proven | https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business |
+| Texts from a normal number need brand and campaign in the carriers' register | unproven (seller of text services) | https://www.twilio.com/docs/messaging/compliance/a2p-10dlc.md |
+| WhatsApp does not deliver adverts to US numbers | proven (rules of the platform) | https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/ |
+| California: all sides must agree to a recording | proven (copy of the law) | https://california.public.law/codes/ca_penal_code_section_632.7 |
+
+Builder rule: the rule follows the **customer's** place, not the company's. A Texas company that calls a Californian follows California on recording and the Pacific clock.
+
+---
+
+## 9. Notes for the builder
+
+1. The pack is `default` + `byState`; towns and utilities are data under the state. A function without a value for the state says "not checked for this state" and does not guess.
+2. Remove the 25D home credit from every calculation for work finished after 31 December 2025. A screen that still shows "30 % back" to a home buyer is wrong and can be a false promise in a sale.
+3. In Texas the contract needs the licence number of the electrical contractor, the text on the linked loan and five business days to cancel; in California the state's guide and the licence number. Keep the contract text per state.
+4. Before first use a lawyer of the state should confirm: contract text, right to cancel, lien notices, call and text rules; a tax adviser: sales tax on panels, 48E for a leased home system, foreign-entity papers.
