@@ -1,13 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, userAccount } from '@raylinea/db';
+import { type Db, userAccount } from '@raylinea/db/studio';
 import type { MeasurementSystem, NumberEntry, StudioHelper, UiLanguage } from '@raylinea/domain';
-import { ADMIN_DB } from '@raylinea/server/db/admin.token';
-import { loginPhoneOf } from '@raylinea/server/db/members.repository';
 import { eq } from 'drizzle-orm';
+import { ADMIN_DB } from '../db/admin.token';
+import { shownPhone } from '../db/members.repository';
 
 export interface ProfileRow {
   readonly id: string;
-  readonly phoneE164: string;
+  /** `null` only where a product sent a person with none. */
+  readonly phoneE164: string | null;
   readonly name: string | null;
   readonly interfaceLanguage: UiLanguage;
   readonly unitPreference: MeasurementSystem;
@@ -21,7 +22,7 @@ export interface ProfileRow {
  * own row — there is no way to name another account.
  */
 @Injectable()
-export class UserAdminRepository {
+export class ProfileAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
@@ -56,7 +57,7 @@ export class UserAdminRepository {
 function profileColumns() {
   return {
     id: userAccount.id,
-    phoneE164: loginPhoneOf(userAccount),
+    phoneE164: shownPhone,
     name: userAccount.name,
     interfaceLanguage: userAccount.interfaceLanguage,
     unitPreference: userAccount.unitPreference,

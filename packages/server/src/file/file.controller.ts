@@ -3,8 +3,9 @@ import { fileContract } from '@raylinea/contracts';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../auth/access';
+import { readerOf } from '../auth/reader';
 import { RouteBillingMap } from '../auth/route-billing';
-import { actOf, rolesOf, tenantIdOf } from '../auth/session-context';
+import { actOf } from '../auth/session-context';
 import { FileService } from './file.service';
 
 @Controller()
@@ -25,21 +26,15 @@ export class FileController {
     return tsRestHandler(fileContract, {
       declare: async ({ body, headers }) => ({
         status: 201,
-        body: await this.files.declare(tenantIdOf(req), rolesOf(req), body, headers, actOf(req)),
+        body: await this.files.declare(readerOf(req), body, headers, actOf(req)),
       }),
       complete: async ({ params }) => ({
         status: 200,
-        body: await this.files.complete(tenantIdOf(req), rolesOf(req), params.id, actOf(req)),
+        body: await this.files.complete(readerOf(req), params.id, actOf(req)),
       }),
       downloadUrl: async ({ params }) => ({
         status: 200,
-        body: await this.files.downloadUrl(
-          tenantIdOf(req),
-          rolesOf(req),
-          params.id,
-          Date.now(),
-          actOf(req),
-        ),
+        body: await this.files.downloadUrl(readerOf(req), params.id, Date.now()),
       }),
     });
   }

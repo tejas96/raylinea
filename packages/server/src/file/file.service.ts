@@ -27,9 +27,9 @@ import {
   maxBytesOf,
   mayReadFile,
   mayUploadFile,
-  type RolePreset,
 } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
+import type { Reader } from '../auth/reader';
 import type { Act } from '../auth/session-context';
 import { CreationReplies, creationKeyOf } from '../creation-key';
 import { ContractException } from '../errors/contract-exception';
@@ -66,23 +66,21 @@ export class FileService {
   }
 
   async declare(
-    tenantId: string,
-    roles: readonly RolePreset[],
+    reader: Reader,
     body: DeclareFile,
     headers: CreateHeaders,
     act: Act,
   ): Promise<DeclaredFile> {
+    const { tenantId } = reader;
     const rule = FILE_SUBJECT_RULES[body.subjectKind];
     const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
+      reader,
       body.subjectKind,
       body.subjectRef,
-      act,
       'upload',
       null,
     );
-    if (!mayUploadFile(roles, rule, subject)) {
+    if (!mayUploadFile(reader.rights, rule, subject)) {
       throw new ForbiddenException('You may not store files against this.');
     }
     refuseUnlessAccepted(
@@ -128,24 +126,18 @@ export class FileService {
    * Makes a file readable once the store holds exactly what was declared. Only its uploader, still
    * permitted, confirms it; confirming again answers the same file and asks the store nothing.
    */
-  async complete(
-    tenantId: string,
-    roles: readonly RolePreset[],
-    id: string,
-    act: Act,
-  ): Promise<StoredFile> {
+  async complete(reader: Reader, id: string, act: Act): Promise<StoredFile> {
+    const { tenantId } = reader;
     const row = await this.files.find(tenantId, id);
     if (row === null || row.uploadedBy !== act.actorUserId) throw new NotFoundException();
     const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
+      reader,
       row.subjectKind,
       row.subjectRef,
-      act,
       'upload',
       null,
     );
-    if (!mayUploadFile(roles, ruleOf(row.subjectKind), subject)) {
+    if (!mayUploadFile(reader.rights, ruleOf(row.subjectKind), subject)) {
       throw new ForbiddenException('You may no longer store files against this.');
     }
     if (row.uploadedAt !== null) return toWire(row);
@@ -153,26 +145,19 @@ export class FileService {
     return toWire(await this.files.markUploaded(tenantId, id, act.now));
   }
 
-  async downloadUrl(
-    tenantId: string,
-    roles: readonly RolePreset[],
-    id: string,
-    now: number,
-    reader: Pick<Act, 'actorUserId'>,
-  ): Promise<NamedDownload> {
+  async downloadUrl(reader: Reader, id: string, now: number): Promise<NamedDownload> {
+    const { tenantId } = reader;
     const row = await this.files.find(tenantId, id);
     // A document the platform made is served by its own record's route, never this one.
     if (row === null || !isFileSubjectKind(row.subjectKind)) throw new NotFoundException();
     const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
+      reader,
       row.subjectKind,
       row.subjectRef,
-      reader,
       'read',
       row.id,
     );
-    if (!mayReadFile(roles, ruleOf(row.subjectKind), subject)) {
+    if (!mayReadFile(reader.rights, ruleOf(row.subjectKind), subject)) {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();
@@ -200,7 +185,7 @@ export class FileService {
     act: Act,
   ): Promise<StoredFile> {
     const stored = await this.confirmed(tenantId, id, kind);
-    if (!isTheCaller(stored.subjectRef, act)) throw new NotFoundException();
+    if (!isTheCaller(stored.subjectRef, act.actorUserId)) throw new NotFoundException();
     return stored;
   }
 

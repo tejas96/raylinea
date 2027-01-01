@@ -46,11 +46,12 @@ authoritative doc for that layer; this table is only the index.
 
 | Path | What it is | Commands doc |
 |---|---|---|
-| `apps/api` | NestJS modular monolith — the only tenant-facing HTTP surface | [apps/api/CLAUDE.md](apps/api/CLAUDE.md) |
+| `apps/api` | NestJS modular monolith — the product's only tenant-facing HTTP surface | [apps/api/CLAUDE.md](apps/api/CLAUDE.md) |
 | `apps/web` | Next.js App Router — pure frontend/BFF, no domain logic | [apps/web/CLAUDE.md](apps/web/CLAUDE.md) |
 | `apps/site` | Standalone public Next.js website with its own design and no backend | [apps/site/CLAUDE.md](apps/site/CLAUDE.md) |
 | `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
 | `apps/worker` | The product's worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
+| `apps/studio-api` | The separate studio's own server: the shared studio code, with a product's cards in place of the CRM | [apps/studio-api/CLAUDE.md](apps/studio-api/CLAUDE.md) |
 | `apps/studio-worker` | The separate studio's own worker, in its own Temporal namespace | [apps/studio-worker/CLAUDE.md](apps/studio-worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
 | `packages/data` | Frontend SDK — the **only** data path for web + mobile: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
@@ -138,6 +139,7 @@ pnpm --filter @raylinea/site dev       # Public website, http://localhost:3003
 pnpm --filter @raylinea/mobile start   # Metro bundler (default port 8081)
 pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a simulator
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
+pnpm --filter @raylinea/studio-api dev # the separate studio's own server, http://localhost:8085
 pnpm --filter @raylinea/studio-worker dev # the separate studio's own worker
 # Local Temporal stack — decisions, runbooks and proofs: infra/temporal/README.md
 pnpm infra:up
@@ -148,9 +150,9 @@ Or from inside the app's own directory, plain `pnpm dev`/`pnpm start` works the 
 **A server never kills what is already on its port.** A running Raylinea server is reused as it
 is. A launch configuration that finds its port busy refuses to start and says so — it never kills
 the listener and never moves to another port (`next dev` would otherwise drift to 3003). A stale or
-foreign listener on 3002, 8084 or 8081 is freed on purpose, by you, with the `clean-dev-ports`
+foreign listener on 3002, 3004, 8084, 8085 or 8081 is freed on purpose, by you, with the `clean-dev-ports`
 launch configuration in `.claude/launch.json` — the one command allowed to stop them. The launch
-configurations write their output to `.qa/api.log`, `.qa/web.log` and `.qa/metro.log`; each start
+configurations write their output to `.qa/<name>.log`, as `.qa/api.log` and `.qa/web.log`; each start
 begins its file again.
 
 `apps/web`'s dev-server port is a **literal** in `apps/web/package.json` (`next dev --port
@@ -170,6 +172,7 @@ chasing one down — not as an invitation to change it.
 | App | Port | Where it's set |
 |---|---|---|
 | `apps/api` | `8084` | `packages/env/src/schema/api.ts` (`API_PORT`, default `8084`) |
+| `apps/studio-api` | `8085` | `.env.studio.local` (`API_PORT`) |
 | `apps/web` | `3002` | `apps/web/package.json` (`next dev/start --port 3002`) |
 | `apps/site` | `3003` | `apps/site/package.json` (`next dev --port 3003`) |
 | `apps/mobile` | `8081` | Metro's default, through the React Native CLI |
@@ -196,7 +199,7 @@ var from the wrong place; lint fails naming exactly where.
    a default (a missing secret must fail loudly at startup, not silently ship a dev key).
 2. Add it to `.env.example` with a comment.
 3. Nothing else. `pnpm --filter @raylinea/env build` regenerates the typed loader; every
-   consumer (`apps/api`, `apps/worker`, `apps/studio-worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
+   consumer (`apps/api`, `apps/studio-api`, `apps/worker`, `apps/studio-worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
    via `apps/mobile/src/env.ts`, `tests/invariants`) picks it up automatically next time it
    imports `@raylinea/env/*`. **Rebuild `packages/env` (`pnpm turbo build` is safe and
    sufficient) whenever you touch its schema** — consumers resolve it through `dist/`, so a

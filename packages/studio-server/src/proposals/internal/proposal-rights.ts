@@ -9,11 +9,11 @@ export function proposalRightsOf(rights: Rights): ProposalDetail['rights'] {
     edit: may(rights, 'proposals.create_edit_proposals'),
     share: may(rights, 'proposals.send_proposals'),
     seesCost: may(rights, 'onboarding.manage_catalog'),
-    writesCompanyFacts: may(rights, 'onboarding.manage_tenant_settings'),
+    writesCompanyFacts: mayFully(rights, 'onboarding.manage_tenant_settings'),
     addsParts: managesParts || may(rights, 'onboarding.add_own_catalog_items'),
     managesParts,
-    mintsLinks: may(rights, 'customer_link.mint_customer_link'),
-    revokesLinks: may(rights, 'customer_link.revoke_customer_link'),
+    mintsLinks: mayFully(rights, 'customer_link.mint_customer_link'),
+    revokesLinks: mayFully(rights, 'customer_link.revoke_customer_link'),
     managesBilling: may(rights, 'billing.manage_billing'),
   };
 }

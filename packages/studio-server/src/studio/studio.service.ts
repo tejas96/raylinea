@@ -1,9 +1,10 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import {
   type CreateDesign,
   type CreateHeaders,
   type DesignDetail,
   type DesignSet,
+  type OpenedDesign,
   type SaveSite,
   studioContract,
 } from '@raylinea/contracts';
@@ -78,6 +79,21 @@ export class StudioService {
         throw refusedAct(outcome.refusal);
       default:
         return this.detail(reader, this.replies.rowOf(outcome, route, reader.tenantId));
+    }
+  }
+
+  /** The deal's newest design; the first one is made where `mayMake`. */
+  async open(reader: Reader, dealId: string, mayMake: boolean, act: Act): Promise<OpenedDesign> {
+    const outcome = await this.writes.open(reader, dealId, mayMake, act);
+    switch (outcome.outcome) {
+      case 'not-found':
+        throw new NotFoundException('No such deal.');
+      case 'not-yours-to-make':
+        throw new ForbiddenException('This deal has no design yet.');
+      case 'refused':
+        throw refusedAct(outcome.refusal);
+      case 'opened':
+        return { designId: outcome.designId, made: outcome.made };
     }
   }
 

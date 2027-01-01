@@ -4,7 +4,7 @@ import { type Capability, type LeadScope, may } from '@raylinea/domain';
 import type { Reader } from '@raylinea/server/auth/reader';
 import { activeMemberOf } from '@raylinea/server/db/members.repository';
 import { memberRefOf } from '@raylinea/server/wire-parts';
-import { and, asc, eq, getViewSelectedFields, type SQL } from 'drizzle-orm';
+import { and, asc, eq, getViewSelectedFields, isNull, type SQL } from 'drizzle-orm';
 import { type DealRef, dealHost } from './deal.host';
 import { deal, dealContact, rowsFrom } from './deal.rows.repository';
 
@@ -62,7 +62,13 @@ export function contactsOfCustomer(
   return tx
     .select({ id: dealContact.id, name: dealContact.name })
     .from(dealContactRows())
-    .where(and(eq(dealContact.tenantId, tenantId), eq(dealContact.customerId, customerId)))
+    .where(
+      and(
+        eq(dealContact.tenantId, tenantId),
+        eq(dealContact.customerId, customerId),
+        isNull(dealContact.removedAt),
+      ),
+    )
     .orderBy(asc(dealContact.name), asc(dealContact.id));
 }
 

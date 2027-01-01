@@ -7,7 +7,7 @@ Makes the companies and people in `qa-accounts.ts` that live QA signs in as, thr
 
 The session runs the app on `raylinea_test` this way.
 
-1. Stop an `api`, `web` or `worker` started from `.claude/launch.json` by its preview id. A worker
+1. Stop an `api`, `web`, `worker`, `studio-api` or `studio-worker` started from `.claude/launch.json` by its preview id. A worker
    on `raylinea_dev` — a `pgrep -f 'src/main.ts|dist/main.js'` pid whose
    `lsof -a -p <pid> -d cwd -Fn` cwd is `apps/worker`, as the `worker` launch configuration
    checks; it has no port — would take the seed's workflow work into the owner's data; one

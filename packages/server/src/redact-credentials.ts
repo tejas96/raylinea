@@ -6,8 +6,7 @@
  * Every script here that prints a failure runs it over the text first.
  *
  * Its own file, importing NOTHING: a script boots the application context, so importing one to
- * reach a helper inside it runs the environment check and exits the process. A test that reached
- * for this through `publish-pack.ts` died exactly that way in the clean room.
+ * reach a helper inside it runs the environment check and exits the process.
  *
  * The password runs to the LAST `@` before the path, not the first: a password holding an `@` is
  * legal in a driver's own message, and stopping at the first one leaves the rest of it on screen,

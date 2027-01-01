@@ -26,7 +26,7 @@ import { visitsContract } from './crm/visits';
 import { customerLinksContract } from './customer-link/links';
 import { customerLinkPublicContract } from './customer-link/public';
 import { dashboardsContract } from './dashboards';
-import { sharedRefusals } from './error';
+import { ROOT_OPTIONS } from './error';
 import { fileContract } from './file';
 import { healthContract } from './health';
 import { invitationContract } from './invitation';
@@ -163,6 +163,8 @@ export * from './proposals/vocabulary';
 export * from './search';
 export * from './session';
 export * from './studio';
+// The separate studio's own server: a product's cards, its people's token, and every route there.
+export * from './studio-app';
 // The tenant: signup, the tenant facts, the roster, the request-to-join steer.
 export * from './tenant';
 // Tenant settings: every setting's one home, and the resolved read.
@@ -175,9 +177,6 @@ export type { TranslatedText } from './translated-text';
 export * from './user';
 
 const c = initContract();
-
-/** Every route answers in the declared statuses only, and carries the shared 400, 403 and 500. */
-const ROOT_OPTIONS = { strictStatusCodes: true, commonResponses: sharedRefusals } as const;
 
 /*
  * The root is built in two halves, each under the size the compiler will write out as one type:

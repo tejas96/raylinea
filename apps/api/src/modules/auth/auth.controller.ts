@@ -17,7 +17,7 @@ import {
   setTokenCookie,
 } from '@raylinea/server/auth/cookies';
 import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
-import { sessionIdOf, sessionOf } from '@raylinea/server/auth/session-context';
+import { productSession, sessionIdOf, sessionOf } from '@raylinea/server/auth/session-context';
 import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
@@ -128,7 +128,7 @@ export class AuthController {
       },
       session: async () => {
         const resolved = await this.sessions.resolve(req);
-        if (resolved !== null) return { status: 200, body: resolved.session };
+        if (resolved !== null) return { status: 200, body: productSession(resolved.session) };
         if (carriesCredential(req)) throw new UnauthorizedException('Sign in to continue.');
         return { status: 200, body: { signedIn: false as const } };
       },

@@ -21,14 +21,14 @@ import type { VersionRow } from './proposals.track.repository';
  */
 
 /** Where the proposal stands as a person reads it (`proposalStandingOf`). */
-export function standingOf(facts: Pick<ProposalFacts, 'proposal' | 'project'>) {
+export function standingOf(facts: Pick<ProposalFacts, 'proposal' | 'won'>) {
   const { proposal } = facts;
   return proposalStandingOf({
     status: proposal.status,
     generated: proposal.latestVersion !== null,
     opened: proposal.openedAt !== null,
     changeAsked: proposal.answer === 'negotiate',
-    won: facts.project !== null,
+    won: facts.won !== null,
   });
 }
 
@@ -76,7 +76,7 @@ export function versionSummaries(facts: ProposalFacts, digits: number): Proposal
         (proposal.status === 'shared' ||
           proposal.status === 'accepted' ||
           proposal.status === 'declined'),
-      inForce: facts.project !== null && facts.project.proposalVersionId === row.id,
+      inForce: facts.won?.proposalVersionId === row.id,
     };
   });
 }

@@ -1,7 +1,7 @@
 import { Module, type Provider } from '@nestjs/common';
 import { PUSH_DELIVERY } from '@raylinea/contracts';
-import { ENV } from '@raylinea/server/env';
 import { PinoLogger } from 'nestjs-pino';
+import { ENV } from '../../env';
 import { DevelopmentPushDelivery } from './internal/push-delivery.development';
 import { FcmPushDelivery } from './internal/push-delivery.fcm';
 import { NotificationController } from './notification.controller';

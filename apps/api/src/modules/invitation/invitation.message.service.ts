@@ -6,9 +6,9 @@ import type {
 } from '@raylinea/contracts/workflows';
 import { inviteLandingPath, platformMessage } from '@raylinea/domain';
 import { keyedSecret } from '@raylinea/server/auth/secrets';
-import { ENV } from '@raylinea/server/env';
 import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
+import { ENV } from '../../env';
 import { InvitationRepository } from './invitation.repository';
 
 /**

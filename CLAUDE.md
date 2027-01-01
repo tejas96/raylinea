@@ -84,7 +84,7 @@ delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --for
 - **Their data and machines:** never write the database directly (only the disposable
   `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
   — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
-  — except an `api`, `web` or `worker` started from `.claude/launch.json`, stopped as
+  — except an `api`, `web`, `worker`, `studio-api` or `studio-worker` started from `.claude/launch.json`, stopped as
   `tests/qa-seed/CLAUDE.md` *Running the app for QA* says.
 
 Everything else is decided in the session, with one reason written in the plan. Schema or API work
@@ -113,9 +113,10 @@ The invariants and the QA seed refuse `raylinea_dev`. An invariant that SKIPs (n
 database) or reports VACUOUS (empty schema) has not passed. Never weaken a check to make a change
 pass. One session at a time uses the test database, the ports, `.qa/` and `.env.local`.
 
-**Ports are dedicated:** web 3002 · site 3003 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
-Temporal 7233. Reuse a healthy Raylinea service; free a foreign listener
-only through the `clean-dev-ports` launch configuration, never by port or process name.
+**Ports are dedicated:** web 3002 · site 3003 · the separate studio's web 3004 · api 8084 · the separate
+studio's server 8085 · Metro 8081 · Postgres 5544 · object store 9000 · Temporal 7233. Reuse a healthy
+Raylinea service; free a foreign listener only through the `clean-dev-ports` launch configuration,
+never by port or process name.
 
 ## 6. Where everything lives
 

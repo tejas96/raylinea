@@ -10,7 +10,7 @@ import {
 } from '@raylinea/server/db/members.repository';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
-import { type DealHost, dealHost } from '../deal/deal.public';
+import { dealHost, type WonDeal } from '../deal/deal.public';
 import {
   type DealRecord,
   dealOf,
@@ -41,7 +41,7 @@ export interface ProposalFacts {
   readonly accepted: ReadonlyMap<number, Date>;
   readonly evidence: LinkEvidence;
   readonly links: { readonly count: number; readonly labels: string[] };
-  readonly project: Awaited<ReturnType<DealHost['projectOf']>>;
+  readonly won: WonDeal | null;
   /** What somebody has to do next about this deal's proposal. */
   readonly followUp: Task | null;
 }
@@ -83,7 +83,7 @@ export class ProposalsReadRepository {
         accepted: new Map(accepted.map((row) => [row.version, row.acceptedAt])),
         evidence: await linkEvidenceOf(tx, tenantId, found),
         links: await linksOfDeal(tx, tenantId, found.dealId),
-        project: await dealHost().projectOf(tx, tenantId, found.dealId),
+        won: await dealHost().wonOf(tx, tenantId, found.dealId),
         followUp: await dealHost().followUpOf(tx, tenantId, found.dealId),
       };
     });

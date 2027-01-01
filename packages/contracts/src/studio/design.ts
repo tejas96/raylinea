@@ -5,6 +5,7 @@ import {
   capturedAtSchema,
   currencyCodeSchema,
   extensibleEnum,
+  geoPointSchema,
   memberRefSchema,
   phoneE164Schema,
   uuidSchema,
@@ -78,6 +79,11 @@ export const designSubjectSchema = z.object({
   marksFirst: z.array(z.string()).optional(),
   /** The size past which the incentive grows no more, in kW. */
   incentiveCapKw: z.number().positive().optional(),
+  /** What the power company knows the site by: a set of its papers starts with them. Absent where the host was told none. */
+  consumerNumber: z.string().optional(),
+  applicationNumber: z.string().optional(),
+  /** The host moved the site here after a roof was drawn. The drawing stands until a person moves it, or keeps it. */
+  movedPin: geoPointSchema.optional(),
 });
 export type DesignSubjectWire = z.infer<typeof designSubjectSchema>;
 

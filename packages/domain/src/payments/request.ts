@@ -35,14 +35,14 @@ export type RequestChat = (typeof REQUEST_CHATS)[number];
 /**
  * The pay request opened in the customer's own chat with the message already typed — the person
  * still presses send, so the product claims no delivery. Null where the market names no
- * chat app: the person shares or copies it instead.
+ * chat app or the customer has no number: the person shares or copies it instead.
  */
 export function chatRequestUri(
   chat: RequestChat | null,
-  phoneE164: string,
+  phoneE164: string | null,
   message: string,
 ): string | null {
-  if (chat === null) return null;
+  if (chat === null || phoneE164 === null) return null;
   return `https://wa.me/${phoneE164.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 }
 

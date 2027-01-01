@@ -12,8 +12,8 @@ export class AuditController {
   constructor(@Inject(AuditService) private readonly audit: AuditService) {}
 
   @TsRestHandler(auditContract)
-  // The rule gives the log to "a tenant administrator", and in this matrix exactly one preset is
-  // that administrator — the row it already holds. No matrix row is coined for a read.
+  // The log is for "a tenant administrator", and in Raylinea's matrix exactly one preset holds this
+  // row. The separate studio gives the row to more people, and its own guard keeps the log narrower.
   @RouteAccessMap(auditContract, {
     entries: { capability: 'onboarding.manage_tenant_settings' },
   })

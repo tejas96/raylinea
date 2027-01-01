@@ -4,6 +4,7 @@ import { AuditModule } from '@raylinea/server/audit';
 import { SessionGuard } from '@raylinea/server/auth/session.guard';
 import { CommonModule } from '@raylinea/server/common.module';
 import { FileModule } from '@raylinea/server/file';
+import { healthModule } from '@raylinea/server/health';
 import { pinoHttpOptions } from '@raylinea/server/logging';
 import { MarketModule } from '@raylinea/server/market';
 import { TemporalModule } from '@raylinea/server/temporal/temporal.module';
@@ -26,7 +27,6 @@ import { InvoiceDocumentModule } from './modules/billing/invoice-document.public
 import { CompanySettingsModule } from './modules/company-settings/company-settings.public';
 import { CrmModule } from './modules/crm/crm.public';
 import { DashboardsModule } from './modules/dashboards/dashboards.public';
-import { HealthModule } from './modules/health/health.public';
 import { InvitationModule } from './modules/invitation/invitation.public';
 import { NotificationModule } from './modules/notification/notification.public';
 import { ProjectsModule } from './modules/projects/projects.public';
@@ -50,7 +50,7 @@ import { UserModule } from './modules/user/user.public';
     TsRestModule.register({ isGlobal: true, validateResponses: true }),
     CommonModule,
     TemporalModule,
-    HealthModule,
+    healthModule('raylinea-api'),
     MarketModule,
     AuthModule,
     AuditModule,

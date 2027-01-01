@@ -28,6 +28,46 @@ export interface Rights {
  * everything in it, a viewer looks and downloads.
  */
 export const STUDIO_ACCESS = ['editor', 'viewer'] as const;
+export type StudioAccess = (typeof STUDIO_ACCESS)[number];
+
+/** All that there is to do in the studio, and an editor does it. */
+const EDITOR_ACTS: readonly Capability[] = [
+  'studio.create_edit_designs',
+  'studio.approve_designs',
+  'proposals.create_edit_proposals',
+  'proposals.send_proposals',
+  'customer_link.mint_customer_link',
+  'customer_link.revoke_customer_link',
+  'onboarding.manage_catalog',
+  'onboarding.add_own_catalog_items',
+  'onboarding.manage_tenant_settings',
+];
+
+/**
+ * What a viewer reads beside the designs and the proposals: the settings of the papers, and whether
+ * the customer opened the link. Our own cost is behind `manage_catalog`, so a viewer never sees it.
+ */
+const VIEWER_READS: readonly Capability[] = [
+  'onboarding.manage_tenant_settings',
+  'customer_link.mint_customer_link',
+];
+
+/**
+ * The rights of a person of a connected product. Without `seesAll` they reach the deals that they
+ * hold or that the product named them on.
+ */
+export function rightsOfAccess(access: StudioAccess, seesAll: boolean): Rights {
+  const reach: LeadScope = seesAll
+    ? { kind: 'all' }
+    : { kind: 'reaches', reaches: ['owned_by_me'] };
+  return {
+    held: new Set(access === 'editor' ? EDITOR_ACTS : VIEWER_READS),
+    outright: new Set(access === 'editor' ? EDITOR_ACTS : []),
+    signsAsOwnWork: false,
+    leads: reach,
+    designs: reach,
+  };
+}
 
 /** The rights that Raylinea's own roles give. */
 export function rightsOfRoles(roles: readonly RolePreset[]): Rights {

@@ -47,6 +47,15 @@
       "port": 8084
     },
     {
+      "name": "studio-api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "lsof -ti tcp:8085 -sTCP:LISTEN >/dev/null && { echo 'port 8085 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio-api.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; pnpm infra:token && exec pnpm --filter @raylinea/studio-api dev"
+      ],
+      "port": 8085
+    },
+    {
       "name": "mobile-metro",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
@@ -76,7 +85,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "root=$(git rev-parse --show-toplevel); for port in 3002 8084 8081; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: Raylinea's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
+        "root=$(git rev-parse --show-toplevel); for port in 3002 3004 8084 8085 8081; do pids=$(lsof -ti tcp:$port -sTCP:LISTEN); [ -z \"$pids\" ] && { echo \"port $port: free\"; continue; }; for pid in $pids; do cwd=$(lsof -a -p $pid -d cwd -Fn | sed -n 's/^n//p'); case \"$cwd/\" in \"$root\"/*) echo \"port $port: Raylinea's own server (pid $pid) — reuse it, or stop it through its preview or ask the owner\";; *) echo \"port $port: stopping foreign pid $pid ($cwd)\"; kill $pid;; esac; done; done"
       ]
     },
     {

@@ -1,6 +1,6 @@
 import { UnauthorizedException } from '@nestjs/common';
-import type { ResolvedSession, RoleSet, SessionProjection } from '@raylinea/contracts';
-import { type Rights, rightsOfRoles } from '@raylinea/domain';
+import type { ResolvedSession, SessionProjection, StudioSession } from '@raylinea/contracts';
+import type { Rights, RolePreset } from '@raylinea/domain';
 import type { Request } from 'express';
 
 /**
@@ -20,10 +20,27 @@ function resolvedOf(req: Request): ResolvedSession {
   return resolved;
 }
 
-/** The projection the guard resolved. A handler on a public route must not call this. */
-export function sessionOf(req: Request): SessionProjection {
+/** The session the guard resolved. A handler on a public route must not call this. */
+export function sessionOf(req: Request): ResolvedSession['session'] {
   return resolvedOf(req).session;
 }
+
+/** The session as a person of Raylinea has it. A person of a connected product never gets this far. */
+export function productSession(session: ResolvedSession['session']): SessionProjection {
+  if (isStudioSession(session)) throw new Error('a studio session reached a route of Raylinea');
+  return session;
+}
+export const productSessionOf = (req: Request): SessionProjection => productSession(sessionOf(req));
+
+/** The session as a person of a connected product has it, in the separate studio's own server. */
+export function studioSessionOf(req: Request): StudioSession {
+  const session = sessionOf(req);
+  if (!isStudioSession(session)) throw new Error('a session of Raylinea reached the studio');
+  return session;
+}
+
+const isStudioSession = (session: ResolvedSession['session']): session is StudioSession =>
+  session.membership !== null && 'access' in session.membership;
 
 /**
  * The company this session acts under. The guard admits a `member` or capability route only with
@@ -37,24 +54,29 @@ export function tenantIdOf(req: Request): string {
 }
 
 /**
- * The presets this session holds in that company. Same shape as `tenantIdOf` and for the same
- * reason: the guard admits a `member` route only with a membership, so an absent one is a broken
- * guard rather than a request to answer, and a handler is left no status to invent.
+ * Raylinea's presets that this session holds in that company; none for a person of a connected
+ * product, who has no role. Throws with no company, as `tenantIdOf` does.
  */
-export function rolesOf(req: Request): RoleSet {
-  const membership = sessionOf(req).membership;
-  if (membership === null) throw new Error('the guard admitted a member route with no company');
-  return membership.roles;
+export function rolesOf(req: Request): readonly RolePreset[] {
+  const { session } = resolvedOf(req);
+  if (session.membership === null) {
+    throw new Error('the guard admitted a member route with no company');
+  }
+  return 'roles' in session.membership ? session.membership.roles : [];
 }
 
-/** What this session may do in that company: the presets of `rolesOf`, said with no role. */
+/** What this session may do in that company. Throws with no company, as `tenantIdOf` does. */
 export function rightsOf(req: Request): Rights {
-  return rightsOfRoles(rolesOf(req));
+  const { rights } = resolvedOf(req);
+  if (rights === null) throw new Error('the guard admitted a member route with no company');
+  return rights;
 }
 
 /** The session row's id — for a sign-out and for binding a new company to this device. */
 export function sessionIdOf(req: Request): string {
-  return resolvedOf(req).sessionId;
+  const { sessionId } = resolvedOf(req);
+  if (sessionId === null) throw new Error('a session with no row reached a route that needs one');
+  return sessionId;
 }
 
 /** Who asked for a change and when — what the audit entry the change writes is recorded under. */

@@ -16,6 +16,7 @@ export {
   type PersonsAct,
   type ReadyNotice,
   type ToSend,
+  type WonDeal,
 } from './deal.host';
 export { DealModule } from './deal.module';
 export {

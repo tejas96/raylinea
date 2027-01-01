@@ -395,6 +395,7 @@
       "includes": [
         "**/apps/api/src/**/*.ts",
         "**/apps/worker/src/**/*.ts",
+        "**/apps/studio-api/src/**/*.ts",
         "**/apps/studio-worker/src/**/*.ts",
         "**/packages/server/src/**/*.ts",
         "**/packages/studio-server/src/**/*.ts",
@@ -412,7 +413,8 @@
         "**/packages/*/src/**/*.{ts,tsx}",
         "!**/packages/db/**",
         "!**/apps/api/src/modules/billing/usage.repository.ts",
-        "!**/apps/api/src/modules/billing/usage.admin.repository.ts"
+        "!**/apps/api/src/modules/billing/usage.admin.repository.ts",
+        "!**/packages/server/src/usage-ledger.admin.repository.ts"
       ]
     },
     {
@@ -543,6 +545,7 @@
       "includes": [
         "**/apps/api/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+        "**/apps/studio-api/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/studio-worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/mobile/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
         "**/apps/mobile/App.tsx",
@@ -564,6 +567,7 @@
       "includes": [
         "**/apps/api/src/**/*.{css}",
         "**/apps/worker/src/**/*.{css}",
+        "**/apps/studio-api/src/**/*.{css}",
         "**/apps/studio-worker/src/**/*.{css}",
         "**/apps/mobile/src/**/*.{css}",
         "**/apps/web/app/**/*.{css}",
@@ -582,6 +586,7 @@
       "includes": [
         "**/apps/api/src/**/*.{json}",
         "**/apps/worker/src/**/*.{json}",
+        "**/apps/studio-api/src/**/*.{json}",
         "**/apps/studio-worker/src/**/*.{json}",
         "**/apps/mobile/src/**/*.{json}",
         "**/apps/web/app/**/*.{json}",
@@ -801,6 +806,7 @@
       "includes": [
         "apps/api/**",
         "apps/worker/**",
+        "apps/studio-api/**",
         "apps/studio-worker/**",
         "packages/server/**",
         "packages/studio-server/**",
@@ -982,6 +988,7 @@
       "includes": [
         "apps/api/src/**",
         "apps/worker/src/**",
+        "apps/studio-api/src/**",
         "apps/studio-worker/src/**",
         "packages/server/src/**",
         "packages/studio-server/src/**",

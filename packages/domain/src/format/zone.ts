@@ -104,3 +104,13 @@ export function localInstant(
 export function calendarDayAfter(date: CalendarDate, days: number): CalendarDate {
   return localDate(Date.parse(`${date}T00:00:00Z`) + days * MS_PER_DAY, 'UTC');
 }
+
+/** Whether the name is an IANA time zone that this machine knows. */
+export function isTimeZone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: name });
+    return true;
+  } catch {
+    return false;
+  }
+}

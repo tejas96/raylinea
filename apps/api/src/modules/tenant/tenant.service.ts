@@ -7,22 +7,17 @@ import {
 } from '@nestjs/common';
 import {
   type AssignRoles,
-  type CoachMarks,
   type CreateHeaders,
   type CreateTenant,
   type Member,
-  type MyMembership,
   type Paginated,
   type PaginationQuery,
   type SessionProjection,
-  type Tenant,
-  type TenantOwners,
   tenantContract,
 } from '@raylinea/contracts';
 import {
   bookEntitlements,
   marketOfPhone,
-  ROLE_CARD_OWNERS_SHOWN,
   UI_SOURCE_LOCALE,
   uiLanguageOrSource,
 } from '@raylinea/domain';
@@ -32,10 +27,8 @@ import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { MarketPackService } from '@raylinea/server/market';
 import { documentDefaultsIn } from '@raylinea/studio-server/settings';
 import { AuthService } from '../auth/auth.public';
-import { TenantAdminRepository, type TenantRow } from './tenant.admin.repository';
+import { TenantAdminRepository } from './tenant.admin.repository';
 import type { MemberRow } from './tenant.members.repository';
-import { MyMembershipRepository } from './tenant.my-membership.repository';
-import { TenantOwnersRepository } from './tenant.owners.repository';
 import { TenantRepository, type TransitionOutcome } from './tenant.repository';
 
 /**
@@ -49,8 +42,6 @@ export class TenantService {
   constructor(
     @Inject(TenantAdminRepository) private readonly crossTenant: TenantAdminRepository,
     @Inject(TenantRepository) private readonly scoped: TenantRepository,
-    @Inject(MyMembershipRepository) private readonly mine: MyMembershipRepository,
-    @Inject(TenantOwnersRepository) private readonly ownersRead: TenantOwnersRepository,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(AuthService) private readonly auth: AuthService,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
@@ -91,48 +82,6 @@ export class TenantService {
     // A replay adopts the SAME company again and mints a fresh token: no token is ever stored.
     const created = this.replies.rowOf(keyed, route, null);
     return this.auth.adoptTenant(sessionId, session.actor.userId, created.id, now);
-  }
-
-  async me(tenantId: string): Promise<Tenant | null> {
-    const row = await this.scoped.me(tenantId);
-    return row === null ? null : toTenant(row);
-  }
-
-  /** My own membership's first-run count and who last set my roles. */
-  async myMembership(tenantId: string, userId: string): Promise<MyMembership> {
-    const row = await this.mine.read(tenantId, userId);
-    if (row === null) throw new NotFoundException('You are not on this team.');
-    return {
-      coachMarksDismissed: row.coachMarksDismissed,
-      rolesSetBy: row.rolesSetByName === null ? null : { name: row.rolesSetByName },
-    };
-  }
-
-  /** The company's EPC Owners by name, the first two and a count. */
-  async owners(tenantId: string): Promise<TenantOwners> {
-    const { names, total } = await this.ownersRead.owners(tenantId, ROLE_CARD_OWNERS_SHOWN);
-    return { owners: names.map((name) => ({ name })), more: total - names.length };
-  }
-
-  /** Raises my first-run count; a count below the stored one is refused, never applied. */
-  async updateMyMembership(
-    tenantId: string,
-    userId: string,
-    body: CoachMarks,
-  ): Promise<CoachMarks> {
-    const written = await this.mine.passCoachMarks(tenantId, userId, body.coachMarksDismissed);
-    switch (written.outcome) {
-      case 'done':
-        return { coachMarksDismissed: written.count };
-      case 'not-found':
-        throw new NotFoundException('You are not on this team.');
-      case 'lower':
-        throw new ContractException(
-          'DOMAIN_RULE_VIOLATION',
-          `You have already passed ${written.count} of the first-run tips; a passed tip stays passed.`,
-          HttpStatus.UNPROCESSABLE_ENTITY,
-        );
-    }
   }
 
   async members(tenantId: string, query: PaginationQuery): Promise<Paginated<Member>> {
@@ -192,20 +141,6 @@ function admitted(result: TransitionOutcome): MemberRow {
         HttpStatus.UNPROCESSABLE_ENTITY,
       );
   }
-}
-
-function toTenant(row: TenantRow): Tenant {
-  return {
-    id: row.id,
-    companyName: row.companyName,
-    city: row.city,
-    marketCode: row.marketCode,
-    currencyCode: row.currencyCode,
-    defaultLanguage: row.defaultLanguage,
-    timezone: row.timezone,
-    segment: row.segment,
-    typicalSystemKwp: row.typicalSystemKwp === null ? null : Number(row.typicalSystemKwp),
-  };
 }
 
 function toMember(row: MemberRow): Member {

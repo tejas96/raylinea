@@ -1,5 +1,4 @@
 import {
-  CONNECTION_NUMBER_MAX,
   DESIGN_SIGN_KINDS,
   DRAWING_CODES,
   DRAWING_READERS,
@@ -16,6 +15,7 @@ import {
   errorEnvelopeWithFacts,
   unauthenticatedEnvelope,
 } from '../error';
+import { connectionNumberSchema } from './connection-number';
 import { designParamsSchema } from './design';
 import { designLookedAt } from './design-version';
 import { drawingPageSchema, drawnSheetSchema } from './drawing-sheets';
@@ -43,8 +43,6 @@ const c = initContract();
 /** The sheets that a sign names, as they were signed, with no frame. */
 export const signedSheetsSchema = z.object({ sheets: z.array(drawingPageSchema) });
 export type SignedSheets = z.infer<typeof signedSheetsSchema>;
-
-const connectionNumberSchema = z.string().trim().min(1).max(CONNECTION_NUMBER_MAX).nullable();
 
 export const drawingsPaperWriteSchema = z
   .object({

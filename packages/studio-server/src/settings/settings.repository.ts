@@ -39,6 +39,8 @@ export interface TenantSettingsRead {
   readonly coverPicture: CoverPicture | null;
   readonly settings: TenantSettings;
   readonly bankDetailsTyped: BankDetailsTyped | null;
+  /** The company's own number; no screen sets it, a product's card does. */
+  readonly companyPhone: string | null;
 }
 
 /**
@@ -62,13 +64,19 @@ export class SettingsRepository {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const own = await tenantRead(tx, tenantId);
       if (own === null) return null;
-      const [{ bankDetailsTyped, ...profile } = { bankDetailsTyped: null }] = await tx
+      const [
+        { bankDetailsTyped, companyPhone, ...profile } = {
+          bankDetailsTyped: null,
+          companyPhone: null,
+        },
+      ] = await tx
         .select({
           address: businessProfile.address,
           postalCode: businessProfile.postalCode,
           logoFileId: businessProfile.logoFileId,
           bankDetails: businessProfile.bankDetails,
           bankDetailsTyped: businessProfile.bankDetailsTyped,
+          companyPhone: businessProfile.phoneE164,
         })
         .from(businessProfile)
         .where(eq(businessProfile.tenantId, tenantId))
@@ -86,6 +94,7 @@ export class SettingsRepository {
         },
         coverPicture: await storedCoverPicture(tx, tenantId),
         bankDetailsTyped,
+        companyPhone,
       };
     });
   }

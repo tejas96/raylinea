@@ -209,7 +209,7 @@ export class StudioWeatherService {
    * ended with its table still not loaded — a finished run Temporal still holds, after the database
    * was rebuilt — is logged too, as its id starts again only once Temporal forgets the run.
    */
-  private load(workflow: TableLoad, stillMissing: () => Promise<boolean>): void {
+  private load(workflow: TableLoad, isLoaded: () => Promise<boolean>): void {
     if (this.loading.has(workflow.name)) return;
     const last = this.loadStartedAt.get(workflow.name) ?? 0;
     if (Date.now() - last < LOAD_AGAIN_MS) return;
@@ -219,7 +219,7 @@ export class StudioWeatherService {
       .start(workflow, {})
       .then((handle) => this.temporal.result(workflow, handle.workflowId))
       .then(async ({ rows }) => {
-        if (await stillMissing()) {
+        if (!(await isLoaded())) {
           this.logger.warn(
             { workflow: workflow.name, rows },
             'a weather table load ended, yet the table is not loaded',

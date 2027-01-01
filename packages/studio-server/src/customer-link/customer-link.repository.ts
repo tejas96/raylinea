@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { CustomerLink, CustomerLinks, MintLink } from '@raylinea/contracts';
 import { customerLink, type DbTransaction, linkToken, type TenantPool } from '@raylinea/db/studio';
-import { may } from '@raylinea/domain';
+import { mayFully } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
@@ -60,8 +60,8 @@ export class CustomerLinkRepository {
         links: await linksOfDeal(tx, tenantId, dealId),
         contacts: await contactsOfCustomer(tx, tenantId, deal.customerId),
         acts: {
-          mint: may(reader.rights, 'customer_link.mint_customer_link'),
-          revoke: may(reader.rights, 'customer_link.revoke_customer_link'),
+          mint: mayFully(reader.rights, 'customer_link.mint_customer_link'),
+          revoke: mayFully(reader.rights, 'customer_link.revoke_customer_link'),
         },
       };
     });

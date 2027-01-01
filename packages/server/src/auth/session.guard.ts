@@ -8,7 +8,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { httpStatusFor, SESSION_RESOLVER, type SessionResolver } from '@raylinea/contracts';
-import { can } from '@raylinea/domain';
+import { may } from '@raylinea/domain';
 import type { Request } from 'express';
 import { ContractException } from '../errors/contract-exception';
 import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } from './access';
@@ -73,10 +73,10 @@ export class SessionGuard implements CanActivate {
     attachSession(req, resolved);
     if (access === 'session') return true;
 
-    const membership = resolved.session.membership;
-    if (membership === null) throw new ForbiddenException('This needs a company.');
+    const { rights } = resolved;
+    if (rights === null) throw new ForbiddenException('This needs a company.');
     if (access === 'member') return true;
-    if (!can(membership.roles, access.capability)) {
+    if (!may(rights, access.capability)) {
       throw new ForbiddenException('Your roles do not grant this.');
     }
     return true;

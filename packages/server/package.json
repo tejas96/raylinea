@@ -8,16 +8,26 @@
       "types": "./dist/audit/audit.public.d.ts",
       "default": "./dist/audit/audit.public.js"
     },
+    "./company": {
+      "types": "./dist/company/company.public.d.ts",
+      "default": "./dist/company/company.public.js"
+    },
     "./file": {
       "types": "./dist/file/file.public.d.ts",
       "default": "./dist/file/file.public.js"
+    },
+    "./health": {
+      "types": "./dist/health/health.public.d.ts",
+      "default": "./dist/health/health.public.js"
     },
     "./market": {
       "types": "./dist/market/market.public.d.ts",
       "default": "./dist/market/market.public.js"
     },
     "./audit/*": null,
+    "./company/*": null,
     "./file/*": null,
+    "./health/*": null,
     "./market/*": null,
     "./*": {
       "types": "./dist/*.d.ts",

@@ -1,5 +1,11 @@
 import type { LeadFields, Task } from '@raylinea/contracts';
-import type { DealStanding, DeviceClass, ProposalAnswer, ShareChannel } from '@raylinea/domain';
+import type {
+  Coordinate,
+  DealStanding,
+  DeviceClass,
+  ProposalAnswer,
+  ShareChannel,
+} from '@raylinea/domain';
 import type { Reader } from '@raylinea/server/auth/reader';
 import type { Act } from '@raylinea/server/auth/session-context';
 import type { TenantMoney } from '@raylinea/server/wire-parts';
@@ -69,6 +75,8 @@ export interface CustomerNews {
 /** An act as the device sent it: who, when the server applied it, and when they did it. */
 export interface PersonsAct extends Act {
   readonly capturedAt: Date;
+  /** The moved place that the person was shown and answered: a host that asks about one asks no more. */
+  readonly answersMove?: Coordinate | undefined;
 }
 
 /** What a notice says, in facts: the host has the words. */
@@ -118,6 +126,14 @@ export interface ReadyNotice {
 /** What the host still sends once the act is saved (`sendAfterSave`). */
 export type ToSend = readonly string[];
 
+/** A won deal as a proposal reads it. */
+export interface WonDeal {
+  /** The version it was won with, where the host was told. */
+  readonly proposalVersionId: string | null;
+  /** The project it became; `null` where the host keeps no projects. */
+  readonly project: { readonly id: string; readonly number: number } | null;
+}
+
 /** An act that the host keeps open until somebody answers it. */
 export interface AskTaken {
   /** What the host calls it, for `openAsks`; `null` where nobody is there to take it. */
@@ -133,16 +149,8 @@ export interface DealHost {
   hold(tx: Tx, reader: Reader, dealId: string): Promise<HeldDeal | null>;
   /** The deal of this company, held, whoever may see it: the act's right is not the reader's reach. */
   holdOfCompany(tx: Tx, tenantId: string, dealId: string): Promise<HeldDeal | null>;
-  /** The project that a won deal became. */
-  projectOf(
-    tx: Tx,
-    tenantId: string,
-    dealId: string,
-  ): Promise<{
-    readonly id: string;
-    readonly number: number;
-    readonly proposalVersionId: string | null;
-  } | null>;
+  /** What the deal was won with; `null` until it is won. */
+  wonOf(tx: Tx, tenantId: string, dealId: string): Promise<WonDeal | null>;
   /** What somebody has to do next about the deal's proposal. */
   followUpOf(tx: Tx, tenantId: string, dealId: string): Promise<Task | null>;
   /** Which of these asks of a customer nobody has answered yet. */

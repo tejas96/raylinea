@@ -6,12 +6,12 @@ import {
   STORAGE_PROVIDERS,
   type StorageProvider,
 } from '@raylinea/domain';
-import type { ApiEnv } from '../../env';
+import type { ServerEnv } from '../../env';
 import { MemoryObjectStore } from './object-store.memory';
 import { S3ObjectStore } from './object-store.s3';
 
 type StoreEnv = Pick<
-  ApiEnv,
+  ServerEnv,
   | 'NODE_ENV'
   | 'OBJECT_STORE_PROVIDER'
   | 'OBJECT_STORE_ENDPOINT'

@@ -188,6 +188,9 @@ export const sharedRefusals = {
   500: errorEnvelope(baseError('INTERNAL')),
 } as const;
 
+/** Every route answers in the declared statuses only, and carries the shared 400, 403 and 500. */
+export const ROOT_OPTIONS = { strictStatusCodes: true, commonResponses: sharedRefusals } as const;
+
 /**
  * HTTP mapping (apps/api/CLAUDE.md — binding):
  * 400 VALIDATION_FAILED · 401 UNAUTHENTICATED / NO_CREDENTIAL · 403 FORBIDDEN / ENTITLEMENT_BLOCKED ·

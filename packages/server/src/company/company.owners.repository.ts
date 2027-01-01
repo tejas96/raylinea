@@ -1,16 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { membershipRole, type TenantPool, tenantMembership, userAccount } from '@raylinea/db';
-import { FOUNDER_ROLE } from '@raylinea/domain';
-import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantPool, tenantMembership, userAccount } from '@raylinea/db/studio';
 import { and, asc, eq, isNotNull, sql } from 'drizzle-orm';
+import { companyPeople } from '../db/company-people';
+import { TENANT_DB } from '../db/tenant.token';
 
 /**
- * The company's active EPC Owners by name, for any member: names only,
- * never a phone. One index-backed read (`membership_role_tenant_preset_idx`); the window count
+ * The company's active owners by name, for any member: names only, never a phone. The window count
  * runs over the same `where` before the limit, so the total can never drift from the names.
  */
 @Injectable()
-export class TenantOwnersRepository {
+export class CompanyOwnersRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
@@ -21,19 +20,12 @@ export class TenantOwnersRepository {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const rows = await tx
         .select({ name: userAccount.name, total: sql<number>`count(*) over ()`.mapWith(Number) })
-        .from(membershipRole)
-        .innerJoin(
-          tenantMembership,
-          and(
-            eq(tenantMembership.id, membershipRole.membershipId),
-            eq(tenantMembership.tenantId, membershipRole.tenantId),
-          ),
-        )
+        .from(tenantMembership)
         .innerJoin(userAccount, eq(userAccount.id, tenantMembership.userAccountId))
         .where(
           and(
-            eq(membershipRole.tenantId, tenantId),
-            eq(membershipRole.rolePreset, FOUNDER_ROLE),
+            eq(tenantMembership.tenantId, tenantId),
+            companyPeople().isOwner(),
             eq(tenantMembership.status, 'active'),
             isNotNull(userAccount.name),
           ),

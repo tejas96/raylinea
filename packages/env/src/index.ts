@@ -13,6 +13,8 @@ export { type ApiEnv, apiEnvSchema } from './schema/api';
 export * from './schema/fragments';
 export { type InvariantsEnv, invariantsEnvSchema } from './schema/invariants';
 export { type MobileEnv, mobileEnvSchema } from './schema/mobile';
+export { type ServerEnv, serverEnvSchema } from './schema/server';
+export { type StudioApiEnv, studioApiEnvSchema } from './schema/studio-api';
 export { type WebEnv, webEnvSchema } from './schema/web';
 export {
   type StudioWorkerEnv,

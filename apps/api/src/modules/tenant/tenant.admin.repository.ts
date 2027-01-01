@@ -6,6 +6,7 @@ import {
   type TrancheTemplateDefault,
   type UiLanguage,
 } from '@raylinea/domain';
+import { type TenantRow, tenantColumns } from '@raylinea/server/company';
 import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
@@ -13,18 +14,6 @@ import { seedTenantSettings } from '@raylinea/studio-server/settings';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import { startTrial } from '../billing/billing.public';
 import { seedCompanySettings } from '../company-settings/company-settings.public';
-
-export interface TenantRow {
-  readonly id: string;
-  readonly companyName: string;
-  readonly city: string;
-  readonly marketCode: string;
-  readonly currencyCode: string;
-  readonly defaultLanguage: UiLanguage;
-  readonly timezone: string;
-  readonly segment: 'residential' | 'ci' | 'both' | null;
-  readonly typicalSystemKwp: string | null;
-}
 
 /**
  * The two writes that cross tenancy by nature, so they ride the admin pool: company signup —
@@ -149,18 +138,4 @@ export class TenantAdminRepository {
       .orderBy(asc(tenant.createdAt), asc(tenant.id))
       .limit(SIMILAR_TENANT_CEILING);
   }
-}
-
-export function tenantColumns() {
-  return {
-    id: tenant.id,
-    companyName: tenant.companyName,
-    city: tenant.city,
-    marketCode: tenant.marketCode,
-    currencyCode: tenant.currencyCode,
-    defaultLanguage: tenant.defaultLanguage,
-    timezone: tenant.timezone,
-    segment: tenant.segment,
-    typicalSystemKwp: tenant.typicalSystemKwp,
-  };
 }

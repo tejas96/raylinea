@@ -11,6 +11,7 @@ import {
   type TenantScopedDb,
 } from '@raylinea/db';
 import { basisPoints, type MinorUnits, minorUnits, type StoredInvoiceLine } from '@raylinea/domain';
+import { holdingPattern } from '@raylinea/server/db/like-pattern';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, desc, eq, ilike, inArray, type SQL, sql } from 'drizzle-orm';
 
@@ -193,7 +194,7 @@ export class BillingRecordsRepository {
 
 /** A number holding the search, as typed: `%` and `_` match themselves. */
 function numberHolds(column: Parameters<typeof ilike>[0], q: string): SQL {
-  return ilike(column, `%${q.replace(/[\\%_]/g, (character) => `\\${character}`)}%`);
+  return ilike(column, holdingPattern(q));
 }
 
 /**

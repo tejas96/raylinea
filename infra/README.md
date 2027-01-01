@@ -110,8 +110,8 @@ sed -i '' "s|/ABSOLUTE/PATH/TO|$PWD|g" .env.local   # GNU sed: drop the ''
 ```
 
 **One object store**. `raylinea-object-store-local` is RustFS on loopback port
-`9000`, speaking the S3 API the api's one storage adapter speaks; `object-store-bucket` creates the
-`raylinea-files-local` bucket and exits. `.env.example`'s `OBJECT_STORE_*` block holds the matching
+`9000`, speaking the S3 API the servers' one storage adapter speaks; `object-store-bucket` creates
+`raylinea-files-local` for the product and `raylinea-studio-files-local` for the separate studio, and exits. `.env.example`'s `OBJECT_STORE_*` block holds the matching
 local values. Without them the api keeps files in memory and no client can upload one.
 
 Redis is not started. `REDIS_URL` is declared in `.env.example` but no service reads it

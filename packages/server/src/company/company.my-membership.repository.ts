@@ -1,7 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type TenantPool, type TenantScopedDb, tenantMembership, userAccount } from '@raylinea/db';
-import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import {
+  type TenantPool,
+  type TenantScopedDb,
+  tenantMembership,
+  userAccount,
+} from '@raylinea/db/studio';
 import { and, eq, lte } from 'drizzle-orm';
+import { TENANT_DB } from '../db/tenant.token';
 
 /** My own membership as the shell and the role card read it. */
 export interface MyMembershipRow {

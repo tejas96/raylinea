@@ -6,6 +6,7 @@ import {
   type UsageRecordActivities,
 } from '@raylinea/contracts/workflows';
 import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
+import { UsageLedgerAdminRepository } from '@raylinea/server/usage-ledger.admin.repository';
 import { UsageService } from './usage.service';
 
 /** Storage is a nightly gauge. */
@@ -22,11 +23,12 @@ export class UsageActivityRegistration implements OnModuleInit {
   constructor(
     @Inject(TemporalActivityHost) private readonly host: TemporalActivityHost,
     @Inject(UsageService) private readonly usage: UsageService,
+    @Inject(UsageLedgerAdminRepository) private readonly ledger: UsageLedgerAdminRepository,
   ) {}
 
   onModuleInit(): void {
     const steps: UsageRecordActivities & StorageGaugeActivities = {
-      recordUsageEvent: (event) => this.usage.record(event, Date.now()),
+      recordUsageEvent: (event) => this.ledger.record(event, Date.now()),
       weighStoragePage: ({ after, runStartedAt }) =>
         this.usage.weighStoragePage(after, Date.parse(runStartedAt)),
     };

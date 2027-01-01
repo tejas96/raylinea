@@ -1,8 +1,9 @@
 import { Module, type Provider } from '@nestjs/common';
 import { BILLING_GATEWAY } from '@raylinea/contracts';
-import { ENV } from '@raylinea/server/env';
 import { MarketModule } from '@raylinea/server/market';
+import { UsageLedgerAdminRepository } from '@raylinea/server/usage-ledger.admin.repository';
 import { PinoLogger } from 'nestjs-pino';
+import { ENV } from '../../env';
 import { BillingActivityRegistration } from './billing.activities';
 import { BillingAdminRepository } from './billing.admin.repository';
 import { BillingController } from './billing.controller';
@@ -154,6 +155,7 @@ const billingGatewayProvider: Provider = {
     UsageService,
     UsageRepository,
     UsageAdminRepository,
+    UsageLedgerAdminRepository,
   ],
   exports: [
     BillingService,

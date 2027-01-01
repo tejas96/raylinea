@@ -1,6 +1,7 @@
-import { SITE_LOAD_MAX_KW, SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
+import { SITE_NAME_MAX, SUPPLY_PHASES } from '@raylinea/domain';
 import { z } from 'zod';
 import { areaRefSchema, capturedAtSchema, extensibleEnum, geoPointSchema } from '../common';
+import { sanctionedLoadSchema } from './site-load';
 import { designMountSchema } from './vocabulary';
 
 /**
@@ -49,7 +50,7 @@ export const saveSiteSchema = z
     area: areaRefSchema.nullable(),
     utilityOperator: z.string().trim().min(1).max(120).nullable(),
     supplyPhase: z.enum(SUPPLY_PHASES).nullable(),
-    sanctionedLoadKw: z.number().positive().max(SITE_LOAD_MAX_KW).nullable(),
+    sanctionedLoadKw: sanctionedLoadSchema.nullable(),
     /** Where the panels go. The design's own fact: one site can carry a roof and a ground design. */
     mount: designMountSchema,
     /**
@@ -63,6 +64,11 @@ export const saveSiteSchema = z
      * whose save is taken as before.
      */
     seen: siteSeenSchema.optional(),
+    /**
+     * The moved place (`movedPin`) that the person was shown and answered with this save: the host asks
+     * about it no more. Without it, a place that moved while the form was open still waits.
+     */
+    answersMove: geoPointSchema.optional(),
     capturedAt: capturedAtSchema,
   })
   .strict();

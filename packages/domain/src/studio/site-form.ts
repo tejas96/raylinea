@@ -27,6 +27,8 @@ export { districtFromPlace } from './site-form-region';
 const NO_FIGURE = /[^0-9.,\s-]/g;
 /** The most a site's sanctioned load holds, in kW. */
 export const SITE_LOAD_MAX_KW = 100_000;
+/** The smallest load: it is kept with two decimals, so a smaller one would be kept as none. */
+export const SITE_LOAD_MIN_KW = 0.01;
 
 /** A load as it is typed: what a figure is written with, and nothing else; it is read at the save. */
 export const siteLoadTyped = (typed: string): string => westernDigits(typed).replace(NO_FIGURE, '');
@@ -189,7 +191,7 @@ export function sitePinMoved(form: SiteForm): boolean {
 export function siteLoadOf(typed: string): number | null | 'fault' {
   if (typed.trim() === '') return null;
   const load = readFigure(typed);
-  return load !== null && load > 0 && load <= SITE_LOAD_MAX_KW ? load : 'fault';
+  return load !== null && load >= SITE_LOAD_MIN_KW && load <= SITE_LOAD_MAX_KW ? load : 'fault';
 }
 
 const typedOrNone = (text: string): string | null => (text.trim() === '' ? null : text.trim());

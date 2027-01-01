@@ -319,5 +319,6 @@ const buildingOutlineProvider: Provider = {
     StudioWritesRepository,
     weatherSourcesProvider,
   ],
+  exports: [StudioService],
 })
 export class StudioModule {}

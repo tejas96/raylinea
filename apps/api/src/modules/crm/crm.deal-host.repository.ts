@@ -64,10 +64,10 @@ export class CrmDealHost implements DealHost, OnModuleInit {
   holdOfCompany: DealHost['holdOfCompany'] = async (tx, tenantId, dealId) =>
     heldOf(await lockLeadOfCompany(tx, tenantId, dealId));
 
-  projectOf: DealHost['projectOf'] = async (tx, tenantId, dealId) => {
+  wonOf: DealHost['wonOf'] = async (tx, tenantId, dealId) => {
     const { id, number, proposalVersionId } = project;
     const [won] = await tx
-      .select({ id, number, proposalVersionId })
+      .select({ project: { id, number }, proposalVersionId })
       .from(project)
       .where(and(eq(project.tenantId, tenantId), eq(project.leadId, dealId)));
     return won ?? null;

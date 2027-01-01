@@ -18,6 +18,7 @@ import type {
   ImportNamedItem,
 } from '@raylinea/domain';
 import { inBatches } from '@raylinea/server/db/in-batches';
+import { holdingPattern } from '@raylinea/server/db/like-pattern';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm';
 import { namesOnPage, type RepeatedRow } from './catalog.import-row-names.repository';
@@ -244,7 +245,7 @@ function pricedItemOf(row: StoredRow): RatedItem | null {
  * `%`, `_` and `\` taken as written; never a key name, so *rate* finds no row for its column.
  */
 function cellsHold(search: string): SQL {
-  const pattern = `%${search.replace(/[\\%_]/g, (character) => `\\${character}`)}%`;
+  const pattern = holdingPattern(search);
   return sql`exists (select 1 from jsonb_each_text(${catalogImportRow.cells} || ${catalogImportRow.fix}) as cell
     where cell.value ilike ${pattern})`;
 }

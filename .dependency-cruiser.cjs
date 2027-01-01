@@ -1,7 +1,7 @@
 /**
  * Layer rules from CLAUDE.md, enforced as config-as-code.
  * Dependency direction: apps/{web,mobile} → packages/data → packages/contracts →
- * packages/domain. apps/{api,worker,studio-worker} skip data and reach contracts directly — data is the
+ * packages/domain. apps/{api,studio-api,worker,studio-worker} skip data and reach contracts directly — data is the
  * FRONTEND SDK, and the server implements the contract rather than consuming it.
  * packages/domain is pure TS — it imports nothing from db/api/ui/react/nest.
  * Do not weaken these rules; a needed new edge is a conscious decision + commit note.
@@ -24,7 +24,8 @@ const MISPLACED_TEST = [
 ].join('|');
 
 /* Where server code lives: the Nest apps and the packages they stand on. */
-const SERVER_CODE = '^(apps/(api|worker|studio-worker)|packages/(server|studio-server|jobs))/src/';
+const SERVER_CODE =
+  '^(apps/(api|studio-api|worker|studio-worker)|packages/(server|studio-server|jobs))/src/';
 
 module.exports = {
   forbidden: [
@@ -97,7 +98,7 @@ module.exports = {
         'worker. So none of the three imports an app, and the base knows no studio. Both match forms, ' +
         'as web-no-db.',
       from: { path: '^packages/(server|studio-server|jobs)/' },
-      to: { path: '^apps/|^@raylinea/(api|worker|studio-worker|web|mobile|site)($|/)' },
+      to: { path: '^apps/|^@raylinea/(api|studio-api|worker|studio-worker|web|mobile|site)($|/)' },
     },
     {
       name: 'server-base-knows-no-studio',
@@ -303,7 +304,7 @@ module.exports = {
       comment:
         "the server apps and the server packages take @raylinea/i18n's React-free root alone — a notification's words rendered when it is written. ./react is the frontend's provider and hooks, ./rn installs Hermes globals; neither belongs in a server. Both forms, as web-no-db: the specifier and the on-disk path.",
       from: {
-        path: '^(apps/(api|worker|studio-worker)|packages/(server|studio-server|jobs))/',
+        path: '^(apps/(api|studio-api|worker|studio-worker)|packages/(server|studio-server|jobs))/',
       },
       to: { path: '^@raylinea/i18n/(react|rn)|^packages/i18n/(src|dist)/(react|rn)/' },
     },
@@ -392,7 +393,7 @@ module.exports = {
       name: 'devices-never-compute-money',
       severity: 'error',
       comment:
-        'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. apps/api and apps/worker are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
+        'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. the server apps are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
       from: {
         path: '^(apps/(web|mobile)|packages/(ui|studio|forms|i18n|theme|contracts|data|env))/',
       },
@@ -523,7 +524,7 @@ module.exports = {
       severity: 'error',
       comment:
         'a module reaches another module ONLY through its <module>.public.ts — never a service class. This is the one-change-one-file property: a service signature change cannot ripple across modules because the caller only ever saw the public surface.',
-      from: { path: '^apps/(api|worker)/src/modules/([^/]+)/' },
+      from: { path: '^apps/(api|studio-api|worker)/src/modules/([^/]+)/' },
       to: {
         path: '^apps/[^/]+/src/modules/',
         pathNot: '(^apps/[^/]+/src/modules/$2/|\\.public\\.ts$)',
@@ -536,10 +537,10 @@ module.exports = {
         'api-module-boundary for the modules that live in the server packages: one reaches ' +
         'another only through its <module>.public.ts.',
       from: {
-        path: '^packages/(server/src/(?:audit|file|market)|studio-server/src/[^/]+|jobs/src/(?!temporal/)[^/]+)/',
+        path: '^packages/(server/src/(?:audit|company|file|health|market)|studio-server/src/[^/]+|jobs/src/(?!temporal/)[^/]+)/',
       },
       to: {
-        path: '^packages/(server/src/(audit|file|market)|studio-server/src/[^/]+|jobs/src/(?!temporal/)[^/]+)/',
+        path: '^packages/(server/src/(audit|company|file|health|market)|studio-server/src/[^/]+|jobs/src/(?!temporal/)[^/]+)/',
         pathNot: '(^packages/$1/|\\.public\\.ts$)',
       },
     },
@@ -547,13 +548,13 @@ module.exports = {
       name: 'common-imports-no-modules',
       severity: 'error',
       comment:
-        'packages/server outside its three modules, and the temporal/ of packages/jobs, is framework plumbing beneath the modules — it may never import one. A guard that needs module behaviour depends on a PORT (token + interface in contracts) that the module implements.',
+        'packages/server outside its five modules, and the temporal/ of packages/jobs, is framework plumbing beneath the modules — it may never import one. A guard that needs module behaviour depends on a PORT (token + interface in contracts) that the module implements.',
       from: {
         path: '^packages/(server/src|jobs/src/temporal)/',
-        pathNot: '^packages/server/src/(audit|file|market)/',
+        pathNot: '^packages/server/src/(audit|company|file|health|market)/',
       },
       to: {
-        path: '^(apps/[^/]+/src/modules|packages/(server/src/(audit|file|market)|jobs/src/(?!temporal/)[^/]+))/',
+        path: '^(apps/[^/]+/src/modules|packages/(server/src/(audit|company|file|health|market)|jobs/src/(?!temporal/)[^/]+))/',
       },
     },
     {

@@ -1,4 +1,4 @@
-# @raylinea/api — NestJS modular monolith, the only tenant-facing HTTP surface
+# @raylinea/api — NestJS modular monolith, the product's only tenant-facing HTTP surface
 
 Controllers implement ts-rest contracts and hold no business logic: controller → service →
 repository. Never a hand-rolled `@Get`/`@Post` outside a contract.
@@ -9,7 +9,7 @@ repository. Never a hand-rolled `@Get`/`@Post` outside a contract.
 src/app.ts · main.ts   createApp() is the ONE boot path; main.ts listens
 src/modules/<m>/       <m>.module|public|controller|service|repository.ts · internal/
 src/scripts/<verb>-<noun>.ts   boots the app context, calls the service of each thing it does, holds no logic, exits
-                               · `redact-credentials.ts`: the scripts' shared helper, not a command
+                               (`@raylinea/server/run-command` boots and exits for it)
 ```
 
 The plumbing under the modules (session, database doors, Temporal, errors, files, audit, market) is
