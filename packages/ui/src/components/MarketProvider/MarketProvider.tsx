@@ -1,24 +1,13 @@
 import { useMemo } from 'react';
-import { createFormat, IN_FORMATS } from '../../utils/format';
+import { createFormat } from '../../utils/format';
 import type { MarketProviderProps } from './MarketProvider.types';
-import { FormatContext, useFormat } from './market-context';
+import { FormatContext } from './market-context';
 
 /**
- * The one place a market's number, currency, clock, compact AND DATE rules are supplied.
- * Wrap the app once; every component that renders a figure or a date reads
- * from it. A market overrides by supplying a pack here, never by editing a component.
- *
- * It renders no markup of its own.
+ * The one place a market's number, money, clock and date rules come in. Wrap the app once: each
+ * part that writes a figure or a date reads them with `useFormat`.
  */
-export function MarketProvider({ pack, language, format, children }: MarketProviderProps) {
-  const value = useMemo(() => format ?? createFormat(pack, language), [pack, language, format]);
-  return <FormatContext.Provider value={value}>{children}</FormatContext.Provider>;
+export function MarketProvider({ pack, language, children }: MarketProviderProps) {
+  const format = useMemo(() => createFormat(pack, language), [pack, language]);
+  return <FormatContext.Provider value={format}>{children}</FormatContext.Provider>;
 }
-
-/* The namespace form the design system declares — `MarketProvider.useFormat()` reaches the same
-   hook as the named export, so a consumer holding only the component still finds the format. */
-MarketProvider.useFormat = useFormat;
-MarketProvider.createFormat = createFormat;
-MarketProvider.IN_FORMATS = IN_FORMATS;
-
-export { useFormat };

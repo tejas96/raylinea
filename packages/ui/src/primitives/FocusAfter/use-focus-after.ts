@@ -1,4 +1,5 @@
-import { useEffect, useInsertionEffect, useRef } from 'react';
+import { useIsPresent } from 'motion/react';
+import { type RefObject, useEffect, useInsertionEffect, useLayoutEffect, useRef } from 'react';
 import type { FocusAfter, LeavingPress } from './FocusAfter.types';
 
 /** What the focus falls on when a control leaves a dialog or a panel, which keep it inside. */
@@ -36,4 +37,24 @@ export function useFocusAfter(focusAfter: FocusAfter): LeavingPress {
     pressed.current = true;
     press();
   };
+}
+
+/**
+ * For a part the app can take away with the focus in it, a row by its own menu: the focus goes to
+ * `focusAfter` as the part starts to leave — Motion makes a leaving part inert, so once it is gone
+ * the focus is lost. It stands right inside an `AnimatePresence`; the last of a list goes at once.
+ */
+export function useFocusWhenLeaving(
+  part: RefObject<HTMLElement | null>,
+  focusAfter: FocusAfter,
+): void {
+  const here = useIsPresent();
+  useLayoutEffect(() => {
+    const element = part.current;
+    const holds = () => element?.contains(document.activeElement) === true;
+    if (!here && holds()) focusAfter.current?.focus({ preventScroll: true });
+    return () => {
+      if (holds()) landFocusOn(focusAfter);
+    };
+  }, [here, part, focusAfter]);
 }

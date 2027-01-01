@@ -98,3 +98,11 @@ export interface RetryButtonProps {
   /** Default `md`; a whole panel's failure draws it at `lg`, a quiet card's at `sm`. */
   size?: ButtonSize;
 }
+
+/** The next part of a list, as its read stands. */
+export interface ListMore {
+  readonly onMore: () => void;
+  readonly loading: boolean;
+  /** The last try did not come; the button then tries again. */
+  readonly failed: boolean;
+}

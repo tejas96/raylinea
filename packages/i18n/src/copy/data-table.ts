@@ -29,7 +29,8 @@ const BOARD = {
 
 type Count = (count: number) => string;
 
-function listWords(t: Translator['t']) {
+/** What any list of records says: its acts, and a read that failed. */
+export function listWords(t: Translator['t']) {
   return {
     acts: (name: string) => t(LIST.acts, { name }),
     failed: t(LIST.failed),

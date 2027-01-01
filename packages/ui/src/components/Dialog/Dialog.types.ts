@@ -8,6 +8,5 @@ export interface DialogProps {
   onClose: () => void;
   closeLabel: TranslatedText;
   title: TranslatedText;
-  overline?: TranslatedText;
   children: ReactNode;
 }

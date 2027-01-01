@@ -147,6 +147,14 @@ export function formatClockAt(pack: FormatPack, value: string | number): string 
   return formatTime(pack, hhmm);
 }
 
+/** The company's day an instant falls on, as `YYYY-MM-DD`; a bare day is its own. */
+export function dayAt(pack: FormatPack, value: string | number): string {
+  const epoch = toEpoch(value);
+  if (epoch === null) return '';
+  // Sweden writes a day as ISO does.
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: zoneOf(pack, value) }).format(epoch);
+}
+
 /** A calendar's own heading — `March 2026`. */
 export function formatMonthYear(
   pack: FormatPack,

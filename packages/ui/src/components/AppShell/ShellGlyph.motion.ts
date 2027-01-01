@@ -140,4 +140,6 @@ export const GLYPH_MOVES: Readonly<Record<ShellGlyphName, readonly GlyphMove[]>>
   'user-plus': [turn(90, [2, 3], [19, 11])],
   wallet: [hop()],
   wrench: [swing([4.5, 19.5], -14)],
+  'zoom-in': [pop()],
+  'zoom-out': [pop(undefined, undefined, 0.94)],
 };

@@ -52,8 +52,14 @@ export interface TopBarProps {
   readonly trail: readonly PageCrumb[];
   readonly here: string;
   readonly onSearch: () => void;
-  /** The acts every page has: what to make new, what is new. */
+  /** The small acts every page has, as icon buttons: what is new. */
   readonly acts?: ReactNode;
+  /** The one thing to make new. A narrow bar keeps its icon alone, so the page's name has room. */
+  readonly make?: {
+    readonly label: TranslatedText;
+    readonly glyph: ShellGlyphName;
+    readonly onPress: () => void;
+  };
 }
 
 export interface AppFrameWords {

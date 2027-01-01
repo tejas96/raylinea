@@ -1,5 +1,8 @@
 import { AlertDialog as AlertDialogPrimitive } from '@animate-ui/react/primitives/base-ui/alert-dialog';
 import { Dialog as DialogPrimitive } from '@animate-ui/react/primitives/base-ui/dialog';
+import { transition, useTempoTransition } from '@animate-ui/react/utils/motion';
+import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { motion } from 'motion/react';
 import type { ComponentProps } from 'react';
 import { cn, type Styled } from './cn';
 import { OVERLAY, OVERLAY_PLACE, OVERLAY_TITLE, SCRIM } from './overlay';
@@ -27,6 +30,33 @@ export function DialogContent({ className, ...props }: Styled<DialogPrimitive.Po
           />
         </div>
       </DialogPrimitive.Viewport>
+    </DialogPrimitive.Portal>
+  );
+}
+
+/**
+ * A dialog that takes the whole window, for one thing to look at. It only fades: Animate UI tips a
+ * dialog as it comes, and what it holds here is as big as the page.
+ */
+export function DialogScreen({ className, ...props }: Styled<BaseDialog.Popup.Props>) {
+  const fade = useTempoTransition(transition.overlay);
+  return (
+    <DialogPrimitive.Portal>
+      <BaseDialog.Popup
+        data-slot="dialog-content"
+        className={cn('fixed inset-0 z-over', OVERLAY, 'shadow-none ring-0', className)}
+        {...props}
+        render={
+          <motion.div
+            // Base UI hides a closed one at once; this one fades first.
+            hidden={false}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={fade}
+          />
+        }
+      />
     </DialogPrimitive.Portal>
   );
 }

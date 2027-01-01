@@ -1,9 +1,8 @@
 import { type ReactNode, useRef } from 'react';
-import { type FocusAfter, useFocusAfter } from '../../primitives/FocusAfter';
 import { cn } from '../../shadcn/cn';
-import { Button } from '../Button';
+import { MoreButton } from '../Button/MoreButton';
 import { useFormat } from '../MarketProvider';
-import type { BoardColumn, BoardMore, BoardWords } from './Board.types';
+import type { BoardColumn, BoardWords } from './Board.types';
 import { ToneDot } from './BoardStrip';
 import { DROP } from './use-board-drag';
 import { HEAD } from './use-shown-columns';
@@ -63,29 +62,16 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
       </div>
       <ul className="m-0 flex flex-col gap-2 p-2 pt-0">{children}</ul>
       {left <= 0 || more === undefined ? null : (
-        <MoreCards {...more} left={left} words={words} focusAfter={frame} />
+        <div className="p-2 pt-0">
+          <MoreButton
+            more={more}
+            label={words.more(left)}
+            failedLabel={words.moreFailed}
+            retryLabel={words.retry}
+            focusAfter={frame}
+          />
+        </div>
       )}
     </section>
-  );
-}
-
-interface MoreCardsProps extends BoardMore {
-  left: number;
-  words: BoardWords;
-  focusAfter: FocusAfter;
-}
-
-/** The way to the cards not read yet. It leaves with the last of them. */
-function MoreCards({ onMore, loading, failed, left, words, focusAfter }: MoreCardsProps) {
-  const leaving = useFocusAfter(focusAfter);
-  return (
-    <div className="grid gap-1 p-2 pt-0">
-      <span role="status" className="px-1 text-xs text-muted-foreground empty:hidden">
-        {failed && !loading ? words.moreFailed : null}
-      </span>
-      <Button variant="ghost" size="sm" fullWidth loading={loading} onClick={leaving(onMore)}>
-        {failed ? words.retry : words.more(left)}
-      </Button>
-    </div>
   );
 }

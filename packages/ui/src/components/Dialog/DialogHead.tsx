@@ -7,22 +7,16 @@ import { IconButton } from '../IconButton/IconButton';
 interface DialogHeadProps {
   /** The layer's own title part, so its words name the layer. */
   title: ReactNode;
-  overline: TranslatedText | undefined;
   subtitle?: TranslatedText | undefined;
   closeLabel: TranslatedText;
   onClose: () => void;
 }
 
 /** The head of a dialog and of a side panel: what it is, and the close on its first line. */
-export function DialogHead({ title, overline, subtitle, closeLabel, onClose }: DialogHeadProps) {
+export function DialogHead({ title, subtitle, closeLabel, onClose }: DialogHeadProps) {
   return (
     <div className="flex items-start gap-3">
       <div className="min-w-0 flex-1">
-        {overline === undefined ? null : (
-          <Text variant="caption" color="tertiary">
-            {overline}
-          </Text>
-        )}
         {title}
         {subtitle === undefined ? null : <Text color="secondary">{subtitle}</Text>}
       </div>

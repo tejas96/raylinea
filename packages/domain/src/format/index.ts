@@ -9,6 +9,7 @@
  */
 
 export {
+  dayAt,
   formatClockAt,
   formatDate,
   formatDateRange,

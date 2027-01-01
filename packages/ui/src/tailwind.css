@@ -49,6 +49,7 @@
   --color-info: var(--info-text);
   --color-border: var(--line-soft);
   --color-input: var(--line-strong);
+  --color-edge: var(--line-control);
   --color-input-hover: var(--mark-subtle);
   --color-ring: var(--focus-ring);
   /* The words, the tick and the edge of what is chosen, and its tint. */
