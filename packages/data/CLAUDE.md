@@ -1,34 +1,19 @@
-# @raylinea/data — the frontend SDK, the ONLY data path for the frontends
+# @raylinea/data — the only way a screen reaches the api
 
-## What lives here / what must never live here
-
-- NEVER: UI, navigation or business logic (that is `@raylinea/domain`); `baseUrl` is passed in.
-  Entries: `.` (framework-free), `./react` (React Query adapter).
-
-## Local conventions
-
-- **Repositories are interfaces with factories, and their types are INFERRED from the contract,**
-  never hand-written. That is what makes a data-source swap one change for every app.
-- **A new repository is one edit**: add it to `createRepositoryRegistry` (`src/composition.ts`);
-  apps construct only through `createDataLayer`.
-- **Every failure leaves this package as a `DataError`.** A repository normalises in its own
-  `catch`; raw `ZodError`s and ts-rest classes never reach a screen.
-- **Retry is `DataError.retryable`, not a count**, set where the failure is classified:
-  network, timeout and 5xx yes (max 2, reads only); cancellation and a declared 4xx no. Mutations
-  never retry. Never re-add a bare `retry: N`.
-- **Read methods take an `AbortSignal` and forward it.** A repository that ignores it makes
-  cancellation a lie all the way up.
-- **`session/store.ts` is the one session store**: a `subscribe`/`getSnapshot`
-  store read via `useSyncExternalStore`. It never holds a credential (the transport carries the
-  cookies), and every move goes through domain's `sessionAfter`, which the store only calls.
+- `.` has no framework. `./react` is the React Query adapter. No UI, navigation or business logic.
+- A repository is an interface with a factory. Its types are inferred from the contract, never written by hand.
+- A new repository is one edit: `createRepositoryRegistry` in `src/composition.ts`. An app builds only through `createDataLayer`, and passes `baseUrl`.
+- Every failure leaves as a `DataError`. A screen never sees a `ZodError` or a ts-rest class.
+- Retry is `DataError.retryable`: network, timeout and 5xx, at most twice, reads only. Never a bare `retry: N`. A write never retries.
+- A read takes an `AbortSignal` and passes it on.
+- `session/store.ts` is the one session store. It holds no credential, and domain's `sessionAfter` decides every move.
 
 ## Done means
 
-Consumed by a frontend; transport, error and retry behaviour checked on the running app
-(malformed body, unknown status, non-envelope, timeout, cancellation, refused connection).
+- Checked on a running app with a bad body, an unknown status, a timeout, a cancel and a refused connection.
 
 ## Traps
 
-- ts-rest runs client response validation INSIDE the fetcher, so a contract mismatch reaches the transport's own `catch` as a raw `ZodError` that looks exactly like a failed request, and classified as network it becomes retryable → the transport rethrows `ZodError` untouched.
-- `lib: ["ES2023", "DOM"]` in this package's tsconfig is load-bearing: without DOM, `Headers` is unknown and ts-rest's `FetchOptions` collapses to `never`, typing every fetch option `undefined` → keep the lib entry.
-- A browser slows or stops the timers of a hidden tab → a countdown or elapsed time is wall-clock timestamp maths, never an interval decrement.
+- A body that breaks the contract is a raw `ZodError` inside the fetcher. The transport throws it on untouched, or it looks like a network failure and retries.
+- Keep `DOM` in this package's `lib`. Without it every fetch option becomes `undefined`, with no error.
+- A browser slows the timers of a hidden tab: count a wait from the clock, never by steps.

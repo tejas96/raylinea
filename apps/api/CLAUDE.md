@@ -1,79 +1,49 @@
-# @raylinea/api — NestJS modular monolith, the only tenant-facing HTTP surface
+# @raylinea/api — NestJS, the only HTTP surface for companies
 
-Controllers implement ts-rest contracts and hold no business logic: controller → service →
-repository. Never a hand-rolled `@Get`/`@Post` outside a contract.
+Controller → service → repository. A controller implements a ts-rest contract and holds no business logic.
 
-## Folder shape
+## Where files go
 
-```
-src/app.ts · main.ts   createApp() is the ONE boot path; main.ts listens
-src/config/env.ts      the app's typed env
-src/common/            plumbing 2+ modules need: auth/ (guard, route-access map, cookies, session),
-                       db/ (the pools), temporal/ (the outbox and the gateway), filters/, errors/,
-                       request-id.ts, logging.ts, creation-key.ts, trusted-proxy.ts
-src/modules/<m>/       <m>.module|public|controller|service|repository.ts · internal/
-src/scripts/<verb>-<noun>.ts   boots the app context, calls the service of each thing it does, holds no logic, exits
-                               · `redact-credentials.ts`: the scripts' shared helper, not a command
-```
-
-`internal/` holds what only the module's own service uses. A file Biome's 300-line cap stops
-splits by subarea in the same folder: `invitation.answers.service.ts`.
+- `src/app.ts`: `createApp()` is the one boot path. `src/config/env.ts`: the typed env.
+- `src/common/`: plumbing that two or more modules need.
+- `src/modules/<m>/`: `<m>.module|public|controller|service|repository.ts`. `internal/` holds what only its own service uses.
+- A file over 300 lines splits by subarea in the same folder: `invitation.answers.service.ts`.
+- `src/scripts/<verb>-<noun>.ts`: boots the app, calls a service, exits. Never a repository, no logic.
 
 ## Commands
 
-```
-pnpm --filter @raylinea/api dev | build | typecheck     # dev = tsx watch, API_PORT 8084
-pnpm --filter @raylinea/api pack:publish                # the typed pack as its market's next revision
-curl localhost:8084/health                               # liveness · /health/ready = readiness
-```
+- `pnpm --filter @raylinea/api dev | build | typecheck`
+- `pnpm --filter @raylinea/api pack:publish`: stores the market pack as its next revision.
+- `curl localhost:8084/health`: alive. `/health/ready`: ready.
 
 ## Local conventions
 
-- A `src/scripts/` command calls a service, never a repository.
-- **The audit module is a leaf:** other modules' repositories import `recordAuditEntry` from it.
-  An entry records ids; whoever renders a name resolves it on the read side.
-- **Tenancy is three layers:** the guard (session claims) → the repository filter (tenantId from
-  context, never from client input) → RLS. Another tenant's row answers 404, never 403.
-- **A body `details[]` path is the SCHEMA FIELD path** (`phone`, `profile.age` — never
-  `body.phone`), so a form can show it at the field. A query, header or param path is prefixed with
-  its source only when the bare name would be ambiguous.
-- **A handler never returns the shared 400, 403 or 500:** its area router does not carry them, so
-  it throws them, and the envelope filter (`common/filters/declared-statuses.ts`) answers any
-  status the route does not declare as an opaque `INTERNAL`, naming the route in the log.
-- `x-request-id` is assigned only in `common/request-id.ts`; name the header with
-  `REQUEST_ID_HEADER` from `@raylinea/contracts`, never the literal.
-- A redaction path is added only in `common/logging.ts`. Errors serialise through an ALLOWLIST
-  (never turn it into a denylist), and the logged URL drops its query string, because `redact`
-  reaches structured fields only.
-- **A create route** takes `createHeadersSchema` (`@raylinea/contracts`) and resolves its retry
-  through `creationKeyOf` (`common/creation-key.ts`), so the same idempotency key returns the first
-  answer. A row that is unique by its own content takes no key: the same content returns the first row.
-- **An audited `PUT` or `PATCH` sent again with what is stored** writes, records and moves nothing.
-- **Start workflows through `TemporalGateway`** with the contract from
-  `@raylinea/contracts/workflows`. The durable handoff is an outbox row in the SAME transaction:
-  the repository calls `recordOutboxEvent(tx, …)` inside its tenant transaction, and the service
-  hands the event id to `OutboxDispatcher.dispatchNow` after the commit; the sweep starts any it
-  missed.
-- Each controller has a `RouteAccessMap` entry for every route (`public` / `session-cookie` /
-  `session` / `member` / `owner`); read the session with `sessionOf(req)`.
-- In development the sign-in code and the invite link are written to the api log
-  (`Message for +91…`). The invite's text leaves from the worker's `inviteMessage` run after the
-  send commits, so its line appears only while the `worker` launch configuration and Temporal run.
-- List endpoints: `orderBy(<sort key>, id)` — the id a unique tiebreak in the same direction —,
-  `limit` and `page` from `paginationQuerySchema` (the service derives the offset), `totalCount`
-  counted with the SAME `where` — never a divergent count query.
+- Never write a route outside a contract.
+- Every route has an entry in its controller's `RouteAccessMap`: `public`, `session-cookie`, `session`, `member` or `owner`. Read the session with `sessionOf(req)`.
+- Tenancy has three layers: the guard, the repository filter, RLS. The tenant id comes from the session, never from the client.
+- Another company's row answers 404, never 403.
+- Throw the shared 400, 403 and 500; never return them. A status the route does not declare leaves as an opaque `INTERNAL`.
+- A `details[]` path is the schema field (`phone`), never `body.phone`.
+- A route's own error code: throw `ContractException` with that code and an explicit `HttpStatus`, or the wrong code ships with no error.
+- A list orders by its sort key, then `id` in the same direction. It takes `paginationQuerySchema` and counts `totalCount` with the same `where`.
+- A create route takes `createHeadersSchema` and answers a retry through `creationKeyOf`. A row unique by its content needs no key.
+- An audited `PUT` or `PATCH` that changes nothing writes and records nothing.
+- Write the log entry with `recordAuditEntry` in the same transaction. It holds ids, never names. The audit module imports no other module.
+- A background job starts from an outbox row: `recordOutboxEvent(tx, …)` in the same transaction, then `OutboxDispatcher.dispatchNow` after the commit.
+- Start a workflow only through `TemporalGateway`, with its contract from `@raylinea/contracts/workflows`.
+- `x-request-id` is set only in `common/request-id.ts`. Name it with `REQUEST_ID_HEADER`.
+- Add a redaction path only in `common/logging.ts`. Errors are logged through an allowlist; never make it a denylist.
+- In development the sign-in code and the invite link are in the api log (`Message for +91…`). The invite's line needs the worker and Temporal.
 
 ## Done means
 
-Contract implemented AND checked against the running api · the FAILURE paths driven, not read:
-a malformed request returns field-addressable `details[]`, a contract-violating response returns
-opaque INTERNAL, and the response's request id matches the log with no PII.
+- The route is checked on the running api, its failures too: a bad request names its field, and a broken response answers an opaque `INTERNAL`.
+- The response's request id is in the log, with no personal data.
 
 ## Traps
 
-- `app_user` holds SELECT on `tenant` and a `FOR SELECT` policy, so an UPDATE to a tenant column neither errors nor happens: RLS matches no row and `returning()` comes back empty, which reads like "nothing to change", and a column-level GRANT does not fix it → a tenant-editable setting gets its own tenant-scoped table with a `FOR ALL` policy; the `tenant` row keeps the founding facts.
-- `pnpm dev` runs tsx (esbuild), which emits no decorator metadata, so an implicit constructor parameter fails at boot while `tsc` stays green → explicit `@Inject(Token)` on EVERY parameter (`Reflector`, class providers and factory-built classes included), then boot it once (`curl localhost:8084/health`) before believing a service works.
-- A route declaring a NON-base error code silently ships the wrong code: the envelope filter maps the status back to a code, and both sides compile → throw `ContractException` with that literal code AND an explicit `HttpStatus`.
-- A local database left behind on migrations or on the market pack answers every new sign-in and every real number's code with an opaque `INTERNAL` (`RangeError: the stored IN pack … is malformed`), which reads like a bug in the screen → after pulling, run `pnpm db:migrate`, then `pnpm --filter @raylinea/api pack:publish`, on `raylinea_test` with the test-database prefix (`CLAUDE.md` §5); `raylinea_dev` is the owner's — tell them it lags.
-- Two writes that take the same rows' locks in opposite orders deadlock, and the database kills one as an opaque 500 that no sequential test sees → a write that locks rows of two tables takes the tables in one fixed order, each in id order, and reads what it acts on after the lock.
-- A condition on another table inside a `FOR UPDATE` statement is checked against the snapshot taken BEFORE the lock wait, so after a race it cannot see the winner's new row → lock first, then read the scope in a separate statement.
+- `dev` runs tsx, which emits no decorator metadata: put `@Inject(Token)` on every constructor parameter, then boot once. `tsc` does not see a missing one.
+- `app_user` cannot change the `tenant` row: the update answers empty, with no error. A setting a company edits gets its own table with a `FOR ALL` policy.
+- An opaque `INTERNAL` at every sign-in means an old local database: run `pnpm db:migrate`, then `pack:publish`, on `raylinea_test` (`CLAUDE.md` §5). If `raylinea_dev` lags, tell the owner.
+- Two writes that lock the same rows in opposite orders deadlock: lock the tables in one fixed order, each in id order, and read after the lock.
+- A `FOR UPDATE` checks its other tables as they were before the wait: lock first, then read them in a second statement.

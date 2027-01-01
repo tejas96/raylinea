@@ -1,124 +1,58 @@
-# @raylinea/ui — the web component package
+# @raylinea/ui — the parts every screen is made of
 
-## What lives here / what must never live here
+## Where files go
 
-- **`src/shadcn/` — the base of every control**: shadcn's part, on Base UI where it has one (the
-  calendar is on React DayPicker, the code field on `input-otp`), moved by Animate UI's.
-  `src/components/<Name>` puts our contract, words and rules on it and is what the apps use;
-  nothing outside this package imports `src/shadcn/`. A style outside reaches a part by its `data-slot`,
-  or by the `hg-` class an earlier part keeps: search the apps' CSS before renaming one, as nothing
-  fails. A part not yet built on it still has its own
-  CSS file, which goes when the part moves. A button sinks under a
-  press only through `Press` (`shadcn/press.tsx`), never by a rule of its own.
-- **A class is a name from `src/tailwind.css`**, which maps shadcn's names to our tokens and
-  switches Tailwind's own colours, text sizes, corners and shadows off; its 4 px spacing steps stay.
-  Never a raw value in a class; a `calc` of tokens is fine. A new text size or spacing name also joins
-  `shadcn/cn.ts`, or `cn` takes the text size for a colour and keeps two heights at once.
-- `src/primitives/` — the atoms every component is built from. **Every field draws its box through
-  `FieldBox`** — the card colour inside a strong hairline, the accent edge and glow on focus,
-  decided there once; a field that paints its own background, shadow or ring is drift. **Every
-  other control takes its fill from `Ground`** — the opposite of what holds it:
-  `var(--hg-control-fill)`. On the page (the canvas) a
-  control is the card colour; inside a card or tile it is `--fill`. A surface that holds controls
-  joins `Ground.css`'s list. **A tile is
-  drawn only by `Ground`**: the card colour, a hairline and the faintest shadow. Its class joins the
-  tiles' list in `Ground.css`; a tile keeps only its radius, padding and ring states, and nothing on
-  it lifts under the pointer. A page's large title is `LargeTitle`; a moment
-  that matters is `LottieMoment`; a place with nothing in it is `EmptyScene`'s grey line drawing.
-- **One part per job, never a copy.** A list's or a chart's read — waiting, none, failed, and the last value
-  kept while the next is out — is `ReadFrame` (a roomy surface's centred form `StateRegion`); a waiting box is the class
-  `hg-skeleton` (`primitives/Skeleton`); a tone's tint and
-  ink is the class `hg-tone` beside `data-tone` (`primitives/Tone`), never a map of a component's own; an overline is
-  `Text variant="overline"`, or the class `hg-overline` on an element that cannot be a Text; a
-  control's undrawn words, and why it is off, are a `Tip`, which `Button`, `IconButton` and an icon-only
-  `SegmentedControl` carry already; a list or a bubble over the page is a float
-  (`shadcn/float.ts`); a share
-  of a whole round a centre is `ProgressRing`, in a row `SegmentBar`; a list row with a mark is `ListRow`. A type size is a
-  screen role (`TYPE_ROLES`), the nearest one that does the same job.
-- **A size and a corner are the theme's** (`LAYOUT`, `RADIUS`): a control's height is `control-h-*` and
-  its corner `r-control`, a row inside a control or a menu `r-md`, a card or a menu `r-card`, a sheet
-  or a dialog `r-panel`; a badge is `r-sm`. Round (`r-pill`) is only a chip that is not a `pick`, a count, an avatar,
-  a dot, a line's end and a thumb. A press takes at least `touch-min`, which grows under a finger
-  (`LAYOUT_TOUCH`), so an offset round a press is a `calc` from it, never a number.
-- **NEVER product logic, policy or money maths** (that is domain). `utils/format.ts` only binds a pack
-  to domain's maths; it implements nothing.
-- **Navigation chrome is drawn here; routing is not.** No router import: a component takes its
-  items and an onNavigate from the app.
-- **What stands round a page is `AppFrame`**: the side menu, the bar with the page's trail, and the
-  page. A page draws no menu, bar or search of its own; the one search over everything is
-  `SearchPalette`. The fill that slides from line to line of a list is `Glide` (`shadcn/glide.tsx`).
-- **Records of one kind are a `DataTable`; by stage, a `Board`.** They are two views of one list, so a
-  module gives both the same reads and words. A person's face is `Avatar`. A box that scrolls, and whose
-  children slide to new places in it, is `SlideBox` (`primitives/SlideBox.tsx`), or they also slide when
-  something above it comes or goes.
-- **Figures over time are a `ColumnChart`, things beside each other `RankedBars`, one figure a
-  `FigureTile`.** Bars only, on one scale from zero, in one ink with one quiet ink beside it; a colour
-  never says what a name does not.
-- **What opens over the page, besides a menu or a list, is one of these**: a `Dialog` to read or to
-  choose; a `ConfirmDialog` before something is lost; a `SidePanel` for a form beside the page that
-  opened it; an `Explainer` behind an information control. Never a per-screen one. A part mounted only while it is open stands under
-  `AnimatePresence`, or it leaves with no motion.
+- `src/shadcn/`: shadcn's parts on Base UI, moved by Animate UI, and `cn`. Nothing outside this package imports it.
+- `src/components/<Name>/`: our part on top of it. This is what the apps use, through its `index.ts`.
+- `<Name>.types.ts`: the one prop contract (Law 7). `<Name>.tsx`: the part. `<Name>.logic.ts`: what is not markup.
+- `<Name>.css`: only for a part not yet built on `src/shadcn`. It goes when the part moves.
+- `src/primitives/`: the atoms. `src/tailwind.css`: the class names. `src/utils/`: helpers with no markup.
+- Make no other kind of folder.
 
-## Folder shape — a closed set; never invent a folder
+## Which part to use (one part per job, never a copy)
 
-```
-src/components/<Name>/
-  <Name>.types.ts     THE shared prop contract — the component implements it (Law 7)
-  <Name>.tsx          the component
-  <Name>.css          web styles, of a part not yet built on src/shadcn
-  <Name>.logic.ts     anything that is not markup — kept beside it, or handed to the app
-                      through the index
-  <Part>.tsx          a sub-part of <Name>, kept beside it
-  <Name>.<concern>.ts a pure helper split from .logic.ts (.words.ts, .shapes.ts …)
-  <helper>.ts         a pure helper named for what it does (slider-math.ts, dropzone-copy.ts)
-  moments/            LottieMoment's JSON files
-  <Name>.parts.types.ts  the inner parts' contracts, only when <Name>.types.ts would pass 300 lines
-  use-<thing>.ts      a hook only this component uses
-  index.ts            the only thing outside imports
-src/shadcn/           the base parts and `cn`
-src/tailwind.css      the class names, each a token
-src/primitives/       the atoms every component is built from
-src/utils/            shared helpers with no markup (format.ts)
-```
+- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`. A page draws no menu, bar or search of its own.
+- A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
+- Waiting, empty or failed: `ReadFrame`. A waiting box: the class `hg-skeleton`. An empty place: `EmptyScene`.
+- To read or choose: `Dialog`. Before something is lost: `ConfirmDialog`. A form beside the page: `SidePanel`. Behind an "i": `Explainer`.
+- Over time: `ColumnChart`. Side by side: `RankedBars`. One figure: `FigureTile`. A share: `ProgressRing`, in a row `SegmentBar`. Bars only, in one ink, from zero.
+- A page's large title: `LargeTitle`. A big moment: `LottieMoment`. Why a control is off, or its name: `Tip`, which `Button`, `IconButton` and an icon-only `SegmentedControl` already have.
+- The fill that slides along a list: `Glide`. A scrolling box whose children move: `SlideBox`. A list or bubble over the page: `shadcn/float.ts`.
 
-## Local conventions
+## Rules
 
-- **An icon is Lucide's, drawn only by name with `ShellGlyph`**: `SHELL_GLYPHS`
-  (`AppShell/ShellGlyph.icons.ts`) maps each name to a Lucide icon, one name per meaning, reused
-  before a new one joins; the two Lucide lacks (`alert`'s bare mark, `inverter`) are drawn there in
-  its style, and so is `check`, whose line must start at the short arm. Size is a `ShellGlyphSize`
-  step (12 · 14 · 16 · 18 · 20 · 24 · 32; 18, `nav`, is the side menu row's), the stroke Lucide's 2
-  at every size; colour is `tone`, `current` (the holder's) or a chosen `ink`.
-- **An icon moves by itself**: once, as the pointer, a finger or the keyboard comes to the button, row
-  or tab that holds it, and a tick as it appears (`AppShell/use-glyph-motion.ts`). A holder adds
-  nothing; a press laid empty over a row stands for the row. A new icon gets its line in
-  `GLYPH_MOVES` (`ShellGlyph.motion.ts`), made of the moves in `ShellGlyph.moves.ts`: what the thing
-  drawn does, from rest to rest (a line that is drawn starts unseen). `still` is only for one its
-  holder moves already.
-- **No English lives here**: every copy prop takes `TranslatedText` with no default,
-  and words a component says itself — a counter, an announcement, an error line — arrive as a
-  `<Name>Words` prop built in `packages/i18n/src/copy/`. A fact keeps `string` with a
-  `biome-ignore` that names it.
-- **A control that removes itself takes a required `focusAfter`** (`primitives/FocusAfter/`) and
-  wraps its press with `useFocusAfter`; a part its component outlives (a mark, a toast, a clear)
-  wraps its closing press with `closingPress`. A component that draws its own retry passes its own
-  frame (`tabIndex={-1}`, class `hg-focus-target`), which stays while it reloads.
+- A class is a name from `src/tailwind.css`, never a raw value. A `calc` of tokens is fine. A new text size or spacing name also joins `shadcn/cn.ts`.
+- Sizes and corners come from the theme: control `control-h-*` and `r-control`, row in a menu `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, badge `r-sm`.
+- Round (`r-pill`) is only for a chip that is not a `pick`, a count, a face, a dot, a line's end and a thumb.
+- A press is at least `touch-min`, which grows under a finger.
+- A text size is a screen role from `TYPE_ROLES`.
+- Every field draws its box with `FieldBox`. Every other control takes its fill from `Ground` (`--hg-control-fill`).
+- A new surface that holds controls joins the list in `Ground.css`, or its controls are white on white.
+- A tile is drawn only by `Ground`. Its class joins the list in `Ground.css`, and it does not lift under the pointer.
+- A tone is the class `hg-tone` with `data-tone`. A category colour is `hg-hue` with `data-hue`. Never mix one by hand.
+- A button sinks only through `Press` (`shadcn/press.tsx`).
+- No product logic, no money maths, no router. A part takes its items and `onNavigate` from the app.
+- No English here: a word is a `TranslatedText` prop, or a `<Name>Words` prop built in `packages/i18n`. A fact is a `string` with a `biome-ignore` that says so.
+- An icon is drawn only by name with `ShellGlyph`. `SHELL_GLYPHS` holds the names: use one before you add one.
+- A new icon gets its move in `GLYPH_MOVES`: what the real thing does, from rest to rest. The button that holds it adds nothing.
+- A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`, or `closingPress`.
+- A part that is mounted only while open stands under `AnimatePresence`.
+- Before you rename an `hg-` class, search the apps' CSS: nothing fails when one breaks.
 
 ## Traps
 
-- `GLYPH_MOVES` names a line by its place in Lucide's drawing, so a Lucide upgrade that redraws an icon moves the wrong line, and nothing fails → after an upgrade, look at each icon whose `node` changed.
-- `Press` writes the element's own `transform` and leaves `none` there, so a button placed by a `transform` rule jumps at its first press and stays → place it by `translate` and `rotate`, or on a holder.
-- Animate UI's own button rests at `transform: scale(1)`, which makes every button the box its fixed children are placed by → press through `Press`, which rests at none.
-- A float is drawn on the page's root, so a rule scoped to a screen never reaches it, and a press or the focus in it is outside the part that opened it → style it by its own classes, and let an "outside" check pass `.hg-float` by.
-- A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref.
-- `Button`'s `ref` is a focus handle, not the element, so a menu or a bubble that opens from it by `ref` stands in the window's corner → hand it the layer's props through `opener`.
-- Classes sit in Tailwind's layer, and the CSS files here and an app's own sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
-- The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function.
-- On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
-- A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).
-- A category wash with its words (a hue tile, a kind badge, a face) mixed by hand is a pair `ui-colour-pairs` cannot measure and a colour dark mode cannot follow → take the token pair: `hg-hue` with `data-hue` (`Avatar.css`).
-- An ask stands beside the panel it covers, not inside it, so Android's Back still reaches the panel under it, which then closes or asks again → open and close a layer through `useOverlay`, where the top one answers.
-- A focus handle that returns what it calls (a timer id, `focus()`'s result) becomes an effect's cleanup when a caller writes `useEffect(() => ref.focus())`, and React crashes the page on unmount → a focus handle returns nothing.
-- `backdrop-filter`, a `transform` or a `filter` on a host — even for the length of an entrance animation — makes it the box every `position: fixed` part inside it is placed by, so the part moves with it (a dialog, a panel and a float do not: they are drawn on the page's root) → put the blur on a `::before` layer, and animate the host by opacity only.
-- A hand-written arrow-key walk in a one-tab-stop group (radios, tabs, chips) is too short for jscpd to catch, and five copies had drifted on Home, End and disabled options → walk the keys through `rovingTargetOf` (`primitives/press-keys.ts`); a `Pressable` option joins the group through `focusGroup`.
-- A press that unmounts a field's step (Next, Back or ✕ in a form of steps) leaves before the field blurs, so a field that commits on blur drops its edit even outside a form → hold it with `useCommitOnUnmount` (`primitives/use-commit-on-unmount.ts`), as `NumberField` does.
+- A Lucide upgrade can change the lines of an icon, and `GLYPH_MOVES` then moves the wrong one. Look at each changed icon.
+- `Press` writes the button's `transform`. Place a button by `translate` and `rotate`, or on a holder.
+- Animate UI's own button rests at `scale(1)`, which breaks fixed children. Use `Press`.
+- A float is drawn on the page's root: style it by its own classes, and let an "outside" check pass `.hg-float`.
+- Inside a native `<dialog>` a float opens behind it: wrap the controls in `FloatHost` with the dialog's ref.
+- `Button`'s `ref` is only a focus handle. Open a menu from it through `opener`.
+- A plain CSS rule beats the Tailwind classes, hover and off looks too. End it with `:not(:disabled, [aria-disabled="true"])`.
+- The word checks do not read a `.ts` helper: build a counter or a plural in `packages/i18n`.
+- A field that reports on blur loses its edit when the same press closes the form. Commit as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
+- A step that unmounts its field loses the edit too: hold it with `useCommitOnUnmount`.
+- Size a part from its own room (`@container`, `cqw`), never from the window: a side panel takes part of the page.
+- Open and close a layer through `useOverlay`, or Back closes the one under it.
+- A focus handle returns nothing, or React takes its answer for a cleanup and crashes.
+- A `transform`, `filter` or `backdrop-filter` on a host moves every `position: fixed` part in it. Put the blur on `::before` and animate by opacity.
+- Arrow keys in a group go through `rovingTargetOf` (`primitives/press-keys.ts`), never a copy.

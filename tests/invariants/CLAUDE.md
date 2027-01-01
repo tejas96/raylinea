@@ -1,29 +1,8 @@
-# @raylinea/invariants — the executable proof layer
+# @raylinea/invariants — the checks that prove the rules
 
-## What lives here / what must never live here
-
-- The invariant set is the `run…` calls in `src/run.ts`; each lives in its own file in `src/`.
-- Never a fixture factory, a mock, or a helper library. An invariant that needs scaffolding to be
-  readable is testing the wrong thing. The shared files are those another check imports; a new
-  static invariant reads the tree through `repo-files.ts`.
-- A new repo-scanning invariant is a pure `find…(repo)` returning findings plus a `run…(repo)` that
-  throws them, and it refuses an empty scan.
-
-## Commands
-
-```
-pnpm --filter @raylinea/invariants test
-pnpm turbo test
-```
-
-## Local conventions
-
-- A check that needs no database goes above the `DATABASE_URL` early return in `run.ts`, so it
-  never skips.
-- Db checks target the EXISTING local container. Never create a container or clone a database.
-
-## Traps
-
-- **A violation planted in a workspace package proves nothing until that package is REBUILT:**
-  this package imports `@raylinea/domain` from its `dist/`, so `--filter … test` after editing
-  `src/` reports the old result — a false green. Run it through `pnpm turbo test`.
+- `src/run.ts` runs every check. Each check is one file in `src/`.
+- No fixture factory, no mock, no helper library.
+- A check that scans the repository is a pure `find…(repo)` and a `run…(repo)` that throws. It reads files through `repo-files.ts` and refuses an empty scan.
+- A check that needs no database goes above the `DATABASE_URL` return in `run.ts`, so it never skips.
+- A database check uses the container that exists. Never make a container or copy a database.
+- Run all: `pnpm turbo test`. It rebuilds first; without that, a check reads the old `dist/` and passes falsely.
