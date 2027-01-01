@@ -1,16 +1,11 @@
 import {
   type creditNoteDocumentWorkflow,
-  DOCUMENT_RENDER_QUEUE,
-  type designPaperWorkflow,
-  type designSheetWorkflow,
-  handoverPackWorkflow,
+  type handoverPackWorkflow,
   invoiceDocumentWorkflow,
   type paymentReceiptWorkflow,
-  type proposalDocumentWorkflow,
 } from '@raylinea/contracts/workflows';
-import type { TemporalWorkerRegistration } from '../../common/temporal/temporal.tokens';
+import type { TemporalWorkerRegistration } from '@raylinea/jobs';
 import * as bundledWorkflows from '../../worker.workflows';
-import { documentRenderActivities } from './documents.activities';
 import * as documentsWorkflows from './documents.workflows';
 
 /** The name check — `platform.public.ts` says why a rename must fail to compile. */
@@ -18,10 +13,7 @@ type DocumentWorkflowName =
   | typeof invoiceDocumentWorkflow.name
   | typeof creditNoteDocumentWorkflow.name
   | typeof handoverPackWorkflow.name
-  | typeof paymentReceiptWorkflow.name
-  | typeof proposalDocumentWorkflow.name
-  | typeof designPaperWorkflow.name
-  | typeof designSheetWorkflow.name;
+  | typeof paymentReceiptWorkflow.name;
 documentsWorkflows satisfies Record<DocumentWorkflowName, unknown>;
 // And the bundle's one entry re-exports it: an area left out there starts, then fails every task.
 bundledWorkflows satisfies Record<DocumentWorkflowName, unknown>;
@@ -31,23 +23,7 @@ export const invoiceDocumentWorkerRegistration: TemporalWorkerRegistration = {
   taskQueue: invoiceDocumentWorkflow.taskQueue,
 };
 
-/**
- * A project's handover pack, a payment's receipt and a proposal version's PDF: their steps run in
- * the api, beside the project's files, its ledger and the version, on this one queue.
+/*
+ * A project's handover pack and a payment's receipt have no registration here: their queue is the
+ * proposal PDF's, which `@raylinea/jobs` registers, and a second one would be a second worker polling it.
  */
-export const handoverPackWorkerRegistration: TemporalWorkerRegistration = {
-  taskQueue: handoverPackWorkflow.taskQueue,
-};
-
-/**
- * Renders one machine runs at once: each holds a Chromium page of
- * 300–500 MB, beside every billing workflow this process also runs.
- */
-const RENDERS_AT_ONCE = 2;
-
-/** The renderer's queue: only this process polls it, since only its image carries Chromium. */
-export const documentRenderWorkerRegistration: TemporalWorkerRegistration = {
-  taskQueue: DOCUMENT_RENDER_QUEUE,
-  activities: documentRenderActivities,
-  maxConcurrentActivities: RENDERS_AT_ONCE,
-};

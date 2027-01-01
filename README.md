@@ -50,13 +50,15 @@ authoritative doc for that layer; this table is only the index.
 | `apps/web` | Next.js App Router — pure frontend/BFF, no domain logic | [apps/web/CLAUDE.md](apps/web/CLAUDE.md) |
 | `apps/site` | Standalone public Next.js website with its own design and no backend | [apps/site/CLAUDE.md](apps/site/CLAUDE.md) |
 | `apps/mobile` | Bare React Native (iOS + Android), no Expo — field-first app | [apps/mobile/CLAUDE.md](apps/mobile/CLAUDE.md) |
-| `apps/worker` | NestJS standalone worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
+| `apps/worker` | The product's worker — durable orchestration (Temporal) + heavy compute | [apps/worker/CLAUDE.md](apps/worker/CLAUDE.md) |
+| `apps/studio-worker` | The separate studio's own worker, in its own Temporal namespace | [apps/studio-worker/CLAUDE.md](apps/studio-worker/CLAUDE.md) |
 | `packages/contracts` | ts-rest + Zod API contracts — the single source of truth for the API surface | [packages/contracts/CLAUDE.md](packages/contracts/CLAUDE.md) |
 | `packages/data` | Frontend SDK — the **only** data path for web + mobile: transport, ts-rest client, repositories, session, React Query adapter | [packages/data/CLAUDE.md](packages/data/CLAUDE.md) |
 | `packages/db` | Drizzle schema + append-only SQL migrations + RLS/tenancy — `0001` is the market pack; the identity spine follows | [packages/db/CLAUDE.md](packages/db/CLAUDE.md) |
 | `packages/domain` | Pure, isomorphic domain logic (formatters, policy, invariants) — bottom of the graph | [packages/domain/CLAUDE.md](packages/domain/CLAUDE.md) |
 | `packages/env` | The **only** package allowed to read a raw environment source | [packages/env/CLAUDE.md](packages/env/CLAUDE.md) |
 | `packages/i18n` | One Lingui catalog (EN/HI/MR) shared by web + mobile | [packages/i18n/CLAUDE.md](packages/i18n/CLAUDE.md) |
+| `packages/jobs` | The studio's background work, and how a worker app starts — both workers run it | [packages/jobs/CLAUDE.md](packages/jobs/CLAUDE.md) |
 | `packages/server` | What every Nest server stands on: session, database doors, errors, workflow steps, files, audit, market packs | [packages/server/CLAUDE.md](packages/server/CLAUDE.md) |
 | `packages/studio` | The 3D design studio and the proposal flow — the web screens an app mounts, with no app in them | [packages/studio/CLAUDE.md](packages/studio/CLAUDE.md) |
 | `packages/studio-server` | The server side of the studio and its proposals — the modules an app mounts, with no app in them | [packages/studio-server/CLAUDE.md](packages/studio-server/CLAUDE.md) |
@@ -136,6 +138,7 @@ pnpm --filter @raylinea/site dev       # Public website, http://localhost:3003
 pnpm --filter @raylinea/mobile start   # Metro bundler (default port 8081)
 pnpm --filter @raylinea/mobile ios     # or: android — builds + launches on a simulator
 pnpm --filter @raylinea/worker dev     # NestJS worker, no HTTP surface
+pnpm --filter @raylinea/studio-worker dev # the separate studio's own worker
 # Local Temporal stack — decisions, runbooks and proofs: infra/temporal/README.md
 pnpm infra:up
 ```
@@ -193,7 +196,7 @@ var from the wrong place; lint fails naming exactly where.
    a default (a missing secret must fail loudly at startup, not silently ship a dev key).
 2. Add it to `.env.example` with a comment.
 3. Nothing else. `pnpm --filter @raylinea/env build` regenerates the typed loader; every
-   consumer (`apps/api`, `apps/worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
+   consumer (`apps/api`, `apps/worker`, `apps/studio-worker`, `apps/web` via `apps/web/lib/env.ts`, `apps/mobile`
    via `apps/mobile/src/env.ts`, `tests/invariants`) picks it up automatically next time it
    imports `@raylinea/env/*`. **Rebuild `packages/env` (`pnpm turbo build` is safe and
    sufficient) whenever you touch its schema** — consumers resolve it through `dist/`, so a

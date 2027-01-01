@@ -14,4 +14,10 @@ export * from './schema/fragments';
 export { type InvariantsEnv, invariantsEnvSchema } from './schema/invariants';
 export { type MobileEnv, mobileEnvSchema } from './schema/mobile';
 export { type WebEnv, webEnvSchema } from './schema/web';
-export { type WorkerEnv, workerEnvSchema } from './schema/worker';
+export {
+  type StudioWorkerEnv,
+  studioWorkerEnvSchema,
+  type TemporalWorkerEnv,
+  type WorkerEnv,
+  workerEnvSchema,
+} from './schema/worker';

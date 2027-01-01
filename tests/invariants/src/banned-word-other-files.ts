@@ -20,6 +20,7 @@ const SKIPPED_FOLDERS: ReadonlySet<string> = new Set(['node_modules', 'dist', '.
 const WORD_DIRS = [
   'apps/api/src',
   'apps/worker/src',
+  'apps/studio-worker/src',
   'apps/mobile/src',
   'apps/mobile/App.tsx',
   'apps/web/app',
@@ -29,6 +30,7 @@ const WORD_DIRS = [
   'packages/db/studio-migrations',
   'packages/server/src',
   'packages/studio-server/src',
+  'packages/jobs/src',
 ];
 const WORD_FILES = [
   'apps/mobile/app.json',

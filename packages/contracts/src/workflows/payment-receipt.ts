@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { RenderedDocument } from './invoice-document';
+import { proposalDocumentWorkflow } from './proposal-document';
 import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
@@ -13,7 +14,8 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  */
 export const paymentReceiptWorkflow = defineWorkflow({
   name: 'paymentReceipt',
-  taskQueue: 'raylinea-projects',
+  // The queue `@raylinea/jobs` registers for a proposal's PDF.
+  taskQueue: proposalDocumentWorkflow.taskQueue,
   input: z.object({
     tenantId: z.string().uuid(),
     entryId: z.string().uuid(),
