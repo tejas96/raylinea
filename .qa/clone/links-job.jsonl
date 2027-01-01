@@ -1,0 +1,158 @@
+{"id":"L-JOB-001","does":"AUTOMATION-4-002","changes":"PORTAL-4-020","how":"the stage or payment update also shows in the customer's latest updates, e.g. \"Payment received\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-002","does":"AUTOMATION-4-047","changes":"PROJECT-4-046","how":"the project shows \"Needs a look\": days in the stage and who has to act","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-003","does":"PLATFORM-4-073","changes":"PROJECT-1-005","how":"synced photos appear in the files of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-004","does":"PLATFORM-4-073","changes":"SCHEDULE-4-019","how":"the job card shows the synced entries and progress","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-005","does":"SUBSIDY-4-001","changes":"SUBSIDY-4-027","how":"a file with fails stands in the attention list with the count","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-006","does":"SUBSIDY-4-001","changes":"PROJECT-4-046","how":"the project shows the failed checks with \"fix\" jumps","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-007","does":"SUBSIDY-4-017","changes":"MONEY-4-001","how":"the second programme is a payer of the job with its amount, apart from the main one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-008","does":"SUBSIDY-4-017","changes":"PORTAL-4-098","how":"the customer sees the regional incentive and its state apart","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-009","does":"SUBSIDY-4-028","changes":"SUBSIDY-4-027","how":"the file shows \"sent back\" with reason and fix-by date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-010","does":"SUBSIDY-4-028","changes":"TODO-4-016","how":"a task to fix it, due on the fix-by date, on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-011","does":"SUBSIDY-4-029","changes":"SUBSIDY-4-027","how":"open case with kind and reply due date in the attention list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-012","does":"SUBSIDY-4-029","changes":"PROJECT-4-046","how":"the project shows the open case","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-013","does":"SUBSIDY-4-031","changes":"PROJECT-4-069","how":"a snag per defect, due two days before the deadline, needing an after-fix photo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-014","does":"SUBSIDY-4-031","changes":"TODO-4-016","how":"the snag is a task of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-015","does":"SUBSIDY-4-032","changes":"SUBSIDY-4-034","how":"the \"not registered\" flag leaves projects of that grid company once active","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-016","does":"SUBSIDY-4-032","changes":"SUBSIDY-4-026","how":"company health shows the registration and its validity date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-017","does":"SUBSIDY-4-033","changes":"SUBSIDY-4-027","how":"the registration or guarantee stands there with days left, at 30 and 7 days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-018","does":"SUBSIDY-4-038","changes":"SUBSIDY-4-036","how":"matched projects show the official status of the import","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-019","does":"SUBSIDY-4-038","changes":"PROJECT-4-007","how":"cards move forward to the mapped stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-020","does":"SUBSIDY-4-040","changes":"PROJECT-4-007","how":"the next import puts the project card in the mapped stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-021","does":"SUBSIDY-4-040","changes":"SUBSIDY-4-027","how":"sent-back and archived files are marked for attention","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-022","does":"SUBSIDY-4-042","changes":"LEAD-4-023","how":"a won lead appears with name, mobile and size","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-023","does":"SUBSIDY-4-042","changes":"PROJECT-4-007","how":"a project card appears on the board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-024","does":"SUBSIDY-4-046","changes":"SCHEDULE-4-012","how":"planning the blocked work warns until the grid company allows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-025","does":"SUBSIDY-4-046","changes":"PROJECT-4-035","how":"the project says the grid company has to act, with days counted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-026","does":"SUBSIDY-4-047","changes":"TODO-4-016","how":"a task with the legal deadline for the owner or company","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-027","does":"SUBSIDY-4-047","changes":"PROJECT-4-086","how":"the registration number stands in the handover pack","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-028","does":"TODO-4-020","changes":"TODO-4-023","how":"projects that start later get the changed list; running ones are offered it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-029","does":"TODO-4-023","changes":"TODO-4-016","how":"the project's tasks appear with person and due day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-030","does":"TODO-4-023","changes":"TODO-4-029","how":"each stage shows its tasks and what blocks it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-031","does":"TODO-4-025","changes":"TODO-4-029","how":"the task shows done \"by system\" with the proof, and the stage count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-032","does":"TODO-4-025","changes":"TODO-4-024","how":"tasks that waited for it become free","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-033","does":"TODO-4-026","changes":"TODO-4-016","how":"matching projects get the rule's tasks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-034","does":"TODO-4-028","changes":"TODO-4-029","how":"the task shows \"may not be needed\" with remove and keep","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-035","does":"APPROVAL-4-023","changes":"STOCK-1-101","how":"the order shows \"waits for approval\", then approved or sent back with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-036","does":"APPROVAL-4-023","changes":"APPROVAL-4-001","how":"it waits there with supplier, total and project; the menu count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-037","does":"PROJECT-1-006","changes":"PROJECT-4-007","how":"the card moves to installation","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-038","does":"PROJECT-1-006","changes":"SCHEDULE-4-004","how":"the installation stands in work that waits for a day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-039","does":"PROJECT-4-001","changes":"MONEY-4-002","how":"payment plan with the steps and amounts from the accepted price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-040","does":"PROJECT-4-001","changes":"PARTNER-4-008","how":"the partner's commission appears","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-041","does":"PROJECT-4-001","changes":"TODO-4-023","how":"the task list of this kind of job is added","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-042","does":"PROJECT-4-005","changes":"PROJECT-4-007","how":"cards appear in the stage named in the sheet","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-043","does":"PROJECT-4-005","changes":"PROJECT-4-006","how":"imported projects send no messages and start no tasks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-044","does":"PROJECT-4-010","changes":"SCHEDULE-4-001","how":"the job of the project shows in that crew's row","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-045","does":"PROJECT-4-010","changes":"SCHEDULE-4-016","how":"the job appears in the crew's own list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-046","does":"PROJECT-4-011","changes":"MONEY-4-003","how":"a payment step tied to the stage becomes due","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-047","does":"PROJECT-4-011","changes":"PROJECT-4-030","how":"the customer gets the stage message if it is switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-048","does":"PROJECT-4-023","changes":"PROJECT-4-007","how":"boards and columns change; projects of a deleted board stand on the fitting one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-049","does":"PROJECT-4-024","changes":"PROJECT-4-007","how":"projects of removed own stages show in the built-in stage before","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-050","does":"PROJECT-4-025","changes":"PROJECT-4-007","how":"columns show the new names, colours and order","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-051","does":"PROJECT-4-025","changes":"PROJECT-4-036","how":"late marks follow the new days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-052","does":"PROJECT-4-026","changes":"PROJECT-4-007","how":"a new column on the board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-053","does":"PROJECT-4-026","changes":"PROJECT-4-034","how":"the project page lists the new stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-054","does":"PROJECT-4-027","changes":"PROJECT-4-007","how":"the ready stage is a new column after the chosen one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-055","does":"PROJECT-4-028","changes":"PROJECT-4-034","how":"the project overview line shows the phases","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-056","does":"PROJECT-4-028","changes":"PLATFORM-4-032","how":"home groups projects by these phases","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-057","does":"PROJECT-4-029","changes":"PROJECT-4-036","how":"late marks use the new usual days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-058","does":"PROJECT-4-029","changes":"MONEY-4-003","how":"the linked payment step becomes due at this stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-059","does":"PROJECT-4-030","changes":"PORTAL-4-085","how":"the customer is told, or not, when the project enters the stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-060","does":"PROJECT-4-036","changes":"PROJECT-4-007","how":"the card and table row are marked late with the days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-061","does":"PROJECT-4-036","changes":"PLATFORM-4-034","how":"home lists it as stuck work","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-062","does":"PROJECT-4-038","changes":"PROJECT-4-046","how":"the project head shows the limit and date, red with what happens next once passed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-063","does":"PROJECT-4-038","changes":"TODO-4-016","how":"a task for the project manager with the limit date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-064","does":"PROJECT-4-049","changes":"MONEY-4-003","how":"a payment step tied to the stage becomes due","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-065","does":"PROJECT-4-049","changes":"PROJECT-4-030","how":"the customer gets the stage message if it is switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-066","does":"PROJECT-4-055","changes":"PORTAL-4-105","how":"the count of opens of the link is shown","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-067","does":"PROJECT-4-056","changes":"PROJECT-4-057","how":"the review request carries this link","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-068","does":"PROJECT-4-058","changes":"PROJECT-1-005","how":"attached files stand in the files of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-069","does":"PROJECT-4-060","changes":"PROJECT-1-005","how":"files of a deleted note stay under documents","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-070","does":"PROJECT-4-062","changes":"STOCK-1-047","how":"the dispatch form lists these parts and quantities","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-071","does":"PROJECT-4-062","changes":"STOCK-1-076","how":"the quantities count as needed in the buying plan","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-072","does":"PROJECT-4-064","changes":"STOCK-1-047","how":"deliveries are checked against the approved version, with who is editing a draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-073","does":"PROJECT-4-064","changes":"STOCK-1-076","how":"the buying plan uses the approved quantities","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-074","does":"PROJECT-4-065","changes":"SCHEDULE-4-004","how":"the installation stands in work that waits for a day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-075","does":"PROJECT-4-066","changes":"SUBSIDY-4-008","how":"the missing-paper check drops what was uploaded","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-076","does":"PROJECT-4-066","changes":"TODO-4-025","how":"a task whose proof is this paper or photo closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-077","does":"PROJECT-4-070","changes":"SCHEDULE-4-001","how":"a defect repair job on the crew calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-078","does":"PROJECT-4-070","changes":"PROJECT-4-069","how":"the defect shows the planned visit and is offered to close when the job is done","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-079","does":"PROJECT-4-072","changes":"SERVICE-4-001","how":"free maintenance visits are planned from this date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-080","does":"PROJECT-4-072","changes":"SERVICE-4-008","how":"warranty records start with the handover date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-081","does":"PROJECT-4-073","changes":"PROJECT-4-107","how":"each paper made appears with state draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-082","does":"PROJECT-4-075","changes":"PROJECT-4-107","how":"the paper state becomes signed, \"signed copy on file\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-083","does":"PROJECT-4-075","changes":"TODO-4-025","how":"the task waiting for this signed paper closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-084","does":"PROJECT-4-091","changes":"PROJECT-4-071","how":"the sign-off is ticked in ready for handover, with name and date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-085","does":"PROJECT-4-093","changes":"STOCK-4-002","how":"taken and returned count in the material balance of the job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-086","does":"PROJECT-4-094","changes":"PROJECT-4-092","how":"the next site list starts from this standard, scaled per kW","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-087","does":"PROJECT-4-096","changes":"PROJECT-4-046","how":"new projects check the changed points; running ones are offered","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-088","does":"PROJECT-4-096","changes":"PROJECT-4-071","how":"must points block or count at handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-089","does":"PROJECT-4-098","changes":"PROJECT-4-097","how":"the template stands in the paper library","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-090","does":"PROJECT-4-100","changes":"PROJECT-4-073","how":"new papers use the published version; made ones keep theirs and offer the newer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-091","does":"PROJECT-4-104","changes":"PROJECT-4-046","how":"failed checks show on the project with a link to fix","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-092","does":"PROJECT-4-105","changes":"PROJECT-1-005","how":"the pack PDF is filed under the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-093","does":"PROJECT-4-106","changes":"TODO-4-016","how":"one task for the right person to check and send the draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-094","does":"PROJECT-4-106","changes":"PROJECT-4-107","how":"the draft stands in the paper list of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-095","does":"PROJECT-4-107","changes":"PROJECT-4-108","how":"the paper moves to its state with days waiting","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-096","does":"PROJECT-4-107","changes":"TODO-4-016","how":"sent back opens a task with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-097","does":"PROJECT-4-109","changes":"PROJECT-4-107","how":"the paper becomes signed, with name and time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-098","does":"PROJECT-4-113","changes":"SUBSIDY-4-027","how":"open item with who must act and last day to answer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-099","does":"PROJECT-4-113","changes":"TODO-4-016","how":"a task dated on the last day to answer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-100","does":"STOCK-2-006","changes":"STOCK-1-037","how":"a new company sees Main store in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-101","does":"STOCK-2-034","changes":"STOCK-1-004","how":"stock of the warehouse goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-102","does":"STOCK-2-034","changes":"PROJECT-1-001","how":"the item shows as sent outside the list, with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-103","does":"STOCK-2-039","changes":"STOCK-1-004","how":"less in one warehouse, more in the other; the total stays","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-104","does":"STOCK-2-039","changes":"STOCK-1-022","how":"movements moved out and moved in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-105","does":"STOCK-2-040","changes":"STOCK-1-004","how":"the quantity and value of the item change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-106","does":"STOCK-2-040","changes":"STOCK-1-022","how":"a correction with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-107","does":"STOCK-2-085","changes":"PROJECT-1-001","how":"received goods count as sent and at the site","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-108","does":"STOCK-2-085","changes":"STOCK-1-119","how":"a receipt at the site; warehouse stock stays the same","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-109","does":"STOCK-2-086","changes":"ACCOUNTS-4-011","how":"the supplier bill has no sales tax on the lines covered, and the certificate is named","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-110","does":"STOCK-2-086","changes":"PROJECT-1-003","how":"material cost of the project is without that tax","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-111","does":"STOCK-4-003","changes":"STOCK-1-004","how":"free stock falls by the held quantity","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-112","does":"STOCK-4-003","changes":"STOCK-1-076","how":"reserved quantity no longer counts as short","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-113","does":"STOCK-4-004","changes":"SCHEDULE-4-012","how":"the job shows the material shortage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-114","does":"STOCK-4-004","changes":"TODO-4-016","how":"a task for the store keeper to order, cleared when covered","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-115","does":"STOCK-4-005","changes":"STOCK-1-004","how":"stock goes down when sent back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-116","does":"STOCK-4-005","changes":"ACCOUNTS-4-012","how":"a credit from the supplier lowers what is left to pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-117","does":"STOCK-4-006","changes":"STOCK-1-004","how":"items, stock and minimums appear in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-118","does":"STOCK-4-006","changes":"STOCK-1-105","how":"imported suppliers appear in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-119","does":"STOCK-4-008","changes":"SERVICE-4-008","how":"a warranty record for each serial with its end date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-120","does":"STOCK-4-008","changes":"PORTAL-4-033","how":"the customer sees the parts and warranties","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-121","does":"SETTINGS-4-032","changes":"AUTOMATION-4-019","how":"a to-do step can reach only people who have to-dos","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-122","does":"SURVEY-4-002","changes":"SCHEDULE-4-001","how":"the visit stands on the crew calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-123","does":"SURVEY-4-002","changes":"LEAD-4-027","how":"the lead moves to survey scheduled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-124","does":"SURVEY-4-003","changes":"SCHEDULE-4-001","how":"a deleted survey leaves the calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-125","does":"SURVEY-4-004","changes":"SURVEY-4-001","how":"the survey stands in the list, also started offline once synced","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-126","does":"SURVEY-4-025","changes":"LEAD-4-021","how":"photos of papers stand with the customer's papers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-127","does":"SURVEY-4-025","changes":"PROJECT-4-068","how":"stamped photos are ready for the inspection pack","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-128","does":"SURVEY-4-028","changes":"LEAD-4-021","how":"the signed survey is kept as a paper of the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-129","does":"SURVEY-4-029","changes":"LEAD-4-027","how":"the lead moves to survey done","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-130","does":"SURVEY-4-029","changes":"SURVEY-4-030","how":"design, quote and material list read roof and connection facts with their source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-131","does":"SURVEY-4-030","changes":"QUOTE-4-020","how":"the parts list takes cable lengths and roof facts from the survey","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-132","does":"SURVEY-4-030","changes":"PROJECT-4-063","how":"material list lines show survey as the source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-133","does":"SURVEY-4-035","changes":"SURVEY-4-033","how":"a survey cannot start outside the radius","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-134","does":"SURVEY-4-036","changes":"SURVEY-4-037","how":"the lead shows \"made but not opened\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-135","does":"SURVEY-4-036","changes":"INBOX-4-004","how":"the link goes out by the send box in the customer's language","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-136","does":"SURVEY-4-038","changes":"SURVEY-4-044","how":"the old link says it no longer works; the new one opens the form","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-137","does":"SURVEY-4-038","changes":"SURVEY-4-037","how":"the state starts again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-138","does":"SURVEY-4-040","changes":"SURVEY-4-039","how":"the pin appears as the site place","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-139","does":"SURVEY-4-041","changes":"SURVEY-4-039","how":"photos and bill appear with facts read from the bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-140","does":"SURVEY-4-041","changes":"LEAD-4-021","how":"they stand in the papers of the lead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-141","does":"SCHEDULE-4-003","changes":"SCHEDULE-4-016","how":"the crew's job list shows the new day or drops the job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-142","does":"SCHEDULE-4-003","changes":"SCHEDULE-4-015","how":"the customer can be told the new day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-143","does":"SCHEDULE-4-010","changes":"SCHEDULE-4-001","how":"the job on the calendar takes the colour of its state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-144","does":"SCHEDULE-4-010","changes":"SCHEDULE-4-042","how":"the project's job list shows the state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-145","does":"SCHEDULE-4-011","changes":"SCHEDULE-4-001","how":"the job shows on day and crew and the day's load rises","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-146","does":"SCHEDULE-4-011","changes":"SCHEDULE-4-042","how":"the job stands in the project's jobs","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-147","does":"SCHEDULE-4-013","changes":"SCHEDULE-4-004","how":"the work waits for a new day, with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-148","does":"SCHEDULE-4-013","changes":"SCHEDULE-4-001","how":"the day's load falls and the job shows held or cancelled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-149","does":"SCHEDULE-4-014","changes":"SCHEDULE-4-010","how":"the job state becomes sent out","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-150","does":"SCHEDULE-4-017","changes":"SCHEDULE-4-010","how":"the job becomes in progress on the calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-151","does":"SCHEDULE-4-017","changes":"HR-4-009","how":"the day shows as checked in, if switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-152","does":"SCHEDULE-4-018","changes":"PROJECT-4-071","how":"handover checks count the finished job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-153","does":"SCHEDULE-4-018","changes":"TODO-4-025","how":"the task tied to this job card closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-154","does":"SCHEDULE-4-026","changes":"PROJECT-4-071","how":"customer signature is ticked for handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-155","does":"SCHEDULE-4-027","changes":"PROJECT-4-069","how":"one defect per failed point with photo and crew","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-156","does":"SCHEDULE-4-027","changes":"PROJECT-4-071","how":"open defects show before handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-157","does":"SCHEDULE-4-028","changes":"PROJECT-1-002","how":"serials from the roof are on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-158","does":"SCHEDULE-4-028","changes":"PROJECT-4-053","how":"the installation record shows readings, photos and dates with the job as source","when":"not tried","tried":"","built":null,"checked":null}
