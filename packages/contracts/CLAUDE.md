@@ -1,57 +1,33 @@
-# @raylinea/contracts — ts-rest + Zod 3, the API review surface
-
-## What lives here / what must never live here
-
-- The language enum is DERIVED from `@raylinea/domain`, never authored here. The session
-  projection is `session.ts`; its port is `ports/session.ts`.
-- `session.ts` is the one place Raylinea's identity tables meet the identity library's. A guard,
-  repository or screen reads the session projection and never imports a provider type.
-- NEVER: an implementation, a NestJS import, or a fetch client.
+# @raylinea/contracts — the API contract: ts-rest and Zod 3
 
 ## Where files go
 
-```
-src/<area>.ts or src/<area>/  one router per feature area (a folder when the area has
-                              several), mounted in src/index.ts — or an area's shared schemas
-                              when it has no routes (locale.ts, session.ts)
-src/common.ts               shared sets and schemas
-src/error.ts                the canonical error envelope
-src/workflows/              Temporal workflow message schemas — the ./workflows subpath
-src/ports/<capability>.ts   a provider port interface and its DI token; its implementation
-                            lives with its consumer, never here
-src/scripts/                the OpenAPI emitter run by the openapi script
-openapi/openapi.json        emitted, committed, checked by `pnpm check:openapi` — never hand-edited
-```
+- `src/<area>.ts`, or a folder when the area has several: one router per area, mounted in `src/index.ts`.
+- `src/common.ts`: shared sets and schemas. `src/error.ts`: the error envelope. `src/session.ts`: who is signed in.
+- `src/workflows/`: the messages of background jobs. `src/ports/`: a provider's interface and its DI token.
+- `openapi/openapi.json` is emitted by `pnpm check:openapi`. Never edit it by hand.
+- No implementation, no NestJS import, no fetch client here.
 
 ## Rules
 
-- **Every closed business set is ONE `z.enum`**, with its inferred type exported from the index;
-  consumers import the type. A status or variant map is `Record<TheEnum, …>`, so a new value fails
-  to compile.
-- **A set that GROWS with the slices (Law 9) — audit events, notification types — is
-  `extensibleEnum(...)` where a RESPONSE carries it**, its reader keeps a fallback, and the closed
-  `z.enum` stays beside it for writes and the pgEnum mirror. A FIXED set stays closed on both sides.
-- Every route declares its error union via `errorEnvelope(z.enum([...]))`; codes are UPPER_SNAKE.
-  The shared 400, 403 and 500 reach every route from `sharedRefusals`; a route's own entry for one
-  of those statuses REPLACES the shared one, so it names the shared code beside its own.
-- Workflow payloads carry `tenantId`, though no HTTP body or query ever does: a durable workflow
-  has no session to derive it from.
-- Money crosses the wire as a decimal string scaled to the currency's minor unit, never a float;
-  a money-bearing payload carries `currencyCode` at document level.
-- **A protocol constant a SCREEN needs lives in `@raylinea/domain`** and a contract IMPORTS it —
-  domain is the bottom layer. Two things that are NOT that: a MARKET fact (calling code,
-  national-number grouping and length) belongs to `pack.formats`; and a WIRE fact no screen ever
-  sees belongs HERE, because contracts is the wire truth and domain is business truth.
-- Pagination is offset + `totalCount`; a cursor-based route is a decision `.ops/redesign.md` records.
+- A closed set is one `z.enum` with its type exported. A map over it is a `Record`, so a new value does not compile until it is handled.
+- A set that grows with the modules (Law 9) is `extensibleEnum(...)` in a response, and its reader keeps a fallback. The closed `z.enum` stays for writes and the database.
+- Every route declares its errors with `errorEnvelope(z.enum([...]))`, in UPPER_SNAKE.
+- A route's own entry for 400, 403 or 500 replaces the shared one: name the shared code beside it.
+- The tenant id is never in a request's body or query. Only a workflow message carries it.
+- Money is a decimal string in the currency's minor unit, never a float, with `currencyCode` beside it.
+- A constant that a screen needs lives in `domain`. A market fact lives in the market pack. A fact only the wire knows lives here.
+- Languages come from `domain`. A guard, repository or screen never imports an identity provider's type.
+- A list is offset plus `totalCount`. Another way is a decision for `.ops/redesign.md`.
 
 ## Done means
 
-The change builds, OpenAPI emits, AND the consuming app slice ships against it in the same change
-— a contract-only merge only on the owner's word.
+- It builds, `pnpm check:openapi` passes, and the code that uses it is in the same PR.
 
 ## Traps
 
-- A new BASE error code that no route's union names is invisible to the emitted OpenAPI, so "spec unchanged" is not evidence that nothing happened → add it to `baseErrorCodes` by hand; `HTTP_STATUS_BY_CODE` (`src/error.ts`) then fails to compile until the code is there.
-- Zod 3 runs a `.refine` even after an earlier check on the same string failed, so a refine that can THROW on malformed input (`toISOString()` on an invalid date, `JSON.parse`) turns a 400 into an opaque 500 → guard the refine so it returns false instead of throwing.
-- `oasdiff` (in `pnpm check:openapi`), at the version CI pins, fails a value added to a response enum, a response property made nullable, and a request bound (`max`, `min`, a new required field); a request rule that refuses what the base accepted is breaking wherever it is held → a response set that grows is `extensibleEnum`; grow a response with a NEW property; a break is a versioned route the PR names, or on the owner's yes its exact findings as lines of `openapi/accepted-breaks.txt`, which the next change to that file empties once the break is on `main`.
-- Every name in `src/workflows/` is permanent once a durable history exists: a type name is written into history, a task queue is what a running worker polls, a workflow id is an outbox dedupe key → choose each once; renaming one later is a migration, not a rename.
+- Add a new base error code to `baseErrorCodes` by hand: the OpenAPI file does not show a missing one.
+- A `.refine` also runs on a value that already failed. Make it return false, never throw, or a 400 becomes a 500.
+- `check:openapi` refuses a new value in a response enum, a response field that can be null, and a stricter request. Add a new field instead.
+- A break the owner allows goes into `openapi/accepted-breaks.txt`. Once it is on `main`, the next change empties the file.
+- A name in `src/workflows/` is permanent: a renamed workflow, queue or id loses the jobs that run.
