@@ -122,14 +122,20 @@
    "place": "Shop 3, Testnagar",
    "demandKw": 4,
    "name": "Asha Testperson",
-   "sharePercent": 60
+   "sharePercent": 60,
+   "gridOffice": "Testnagar",
+   "category": "LT I (B)",
+   "voltage": "230 V"
   },
   {
    "number": "000000000125",
    "place": "Shop 4, Testnagar",
    "demandKw": 3,
    "name": "Bina Sampleperson",
-   "sharePercent": 40
+   "sharePercent": 40,
+   "gridOffice": "Testnagar",
+   "category": "LT I (B)",
+   "voltage": "230 V"
   }
  ],
  "system.inverterMakeModelKw": "Sample Inverter, SI-3K-TEST, 3 kW",
@@ -294,5 +300,10 @@
  "connection.deliveryPoint": "LT meter at the ground floor",
  "agreement.gridWitness1Name": "Om Sampleja",
  "agreement.gridWitness2Name": "Uma Testwala",
- "site.ownership": "OWNER"
+ "site.ownership": "OWNER",
+ "connection.groupApplicant": "LEAD_CONSUMER",
+ "connection.groupName": "Sample Society group",
+ "document.groupConsent": "consent.pdf",
+ "connection.groupDemandKw": 7,
+ "system.exceedsGroupDemand": "NO"
 }

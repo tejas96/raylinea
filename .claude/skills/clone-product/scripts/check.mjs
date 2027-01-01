@@ -99,7 +99,10 @@ const known = {
 {
   let past = '';
   try {
-    past = execFileSync('git', ['-C', folder, 'log', '-p', '--format=', '--', '*.jsonl'], {
+    // Only the files that hold lines: a fact file (`facts/library.jsonl`) has ids of its own.
+    const own = ['pages', 'claims', 'links', 'markets'].map((f) => `${f}.jsonl`);
+    const where = [...own, 'features/*.jsonl'];
+    past = execFileSync('git', ['-C', folder, 'log', '-p', '--format=', '--', ...where], {
       encoding: 'utf8',
       maxBuffer: 1 << 30,
       stdio: ['ignore', 'pipe', 'ignore'],
