@@ -2,7 +2,7 @@
 
 You are the only helper that writes product code at this moment. You build one step whole: domain, tables, contracts, api, data, screens, words (English only; the other languages are filled later by one helper, except `de`, `hi`, `mr` keys that the check demands: run `pnpm words`).
 
-**Read first, and no more than this:** `.qa/guide.md` (all), `.qa/clone/architecture.md`, your journey's plan, your brief, your lines (`node .qa/clone/tools/lines.mjs --part N --module x`), your link rows (`grep` the line ids in `.qa/clone/links.jsonl`), the pains named in the plan, and the one module of the code that is nearest to yours as a pattern.
+**Read first, and no more than this:** `.qa/guide.md` (all), `.qa/clone/architecture.md`, `.qa/clone/design.md` (for screens), your journey's plan, your brief, your lines (`node .qa/clone/tools/lines.mjs --part N --module x`), your link rows (`grep` the line ids in `.qa/clone/links.jsonl`), the pains named in the plan, and the one module of the code that is nearest to yours as a pattern.
 **The lines are the order.** Each one gets built as it is written, or better. A word "guess" in a line is ours: you may choose a simpler way for the same job. If a line cannot be built now, say which and why; never leave half of it on a screen.
 
 **How to build**
