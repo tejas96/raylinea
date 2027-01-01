@@ -13,11 +13,11 @@ export type CatalogPanel = 'items' | 'rates';
  * each time it is shown.
  */
 export interface CatalogSettingsScreen {
-  /** The person's presets open the Catalog row; the web answers not found without. */
+  /** The person's presets open the Catalog row, or they are in the separate studio, where a viewer reads the items; the web answers not found without. */
   readonly allowed: boolean;
   readonly facts: CatalogFacts;
   readonly panel: CatalogPanel;
-  /** A page that did not load is its error alone (s-error-load): nothing to switch between. */
+  /** Nothing to switch between: a page that did not load is its error alone (s-error-load), and who sees no prices has no *Rates*. */
   readonly switchable: boolean;
   /** The *Items* figure once the page's facts are in; none while they are out or failed. */
   readonly itemsCount: number | undefined;
@@ -30,10 +30,10 @@ export function useCatalogSettingsScreen(): CatalogSettingsScreen {
   const facts = useCatalogFacts();
   const [panel, setPanel] = useState<CatalogPanel>('items');
   return {
-    allowed: opensSettingsRow(rights, 'catalog'),
+    allowed: facts.inStudio || opensSettingsRow(rights, 'catalog'),
     facts,
     panel,
-    switchable: facts.read.kind !== 'failed',
+    switchable: facts.seesPrices && facts.read.kind !== 'failed',
     itemsCount: facts.read.kind === 'ready' ? facts.allCount : undefined,
     choosePanel: (value) => setPanel(value === 'rates' ? 'rates' : 'items'),
   };

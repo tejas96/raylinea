@@ -1,6 +1,7 @@
 import { theme } from '@raylinea/theme';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { AtRest } from '../../primitives/AtRest/AtRest.native';
 import { colors } from '../../primitives/Color/colors.native';
 import { FieldCommitsProvider } from '../../primitives/FieldCommits';
 import { Pressable } from '../../primitives/Pressable/Pressable.native';
@@ -63,7 +64,12 @@ function Editor(props: ProposalTemplateSettingsProps) {
         />
       );
     case 'terms':
-      return <TermsStep view={{ ...props.terms, step: 'terms' }} shared={shared} />;
+      return (
+        <TermsStep
+          view={{ ...props.terms, step: 'terms', atRest: props.atRest === true }}
+          shared={shared}
+        />
+      );
     case 'bank':
       return <BankStep view={{ ...props.bank, step: 'bank' }} wide={false} shared={shared} />;
   }
@@ -159,7 +165,9 @@ function Body(props: ProposalTemplateSettingsProps) {
   return (
     <View style={stepLayout.column}>
       <Peek props={props} sample={sample} />
-      <Editor {...props} />
+      <AtRest resting={props.atRest === true}>
+        <Editor {...props} />
+      </AtRest>
       <HeldAct {...props} />
     </View>
   );

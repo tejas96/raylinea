@@ -146,7 +146,9 @@ export type {
   SessionStatus,
   SessionUser,
   SignInDoor,
+  TokenRefusal,
 } from './session';
+export { TOKEN_REFUSALS } from './session';
 export type { PlatformKind, SessionLife } from './session-policy';
 export {
   API_TOKEN_MINUTES,

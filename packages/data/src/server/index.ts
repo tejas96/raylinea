@@ -69,3 +69,9 @@ export async function readCustomerPage(
       : { kind: 'unread' };
   }
 }
+
+export {
+  createProductCalls,
+  type ProductCalls,
+  readFrameOrigins,
+} from '../studio-app/product-calls';

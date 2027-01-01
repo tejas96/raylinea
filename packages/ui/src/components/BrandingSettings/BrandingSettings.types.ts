@@ -123,8 +123,11 @@ export interface BrandingSettingsProps {
   readonly colour: string | null;
   onColour(hex: string): void;
   readonly letterheadFields: BrandingLetterheadFields;
+  /** The person may look and not change: the part in view rests, its switch does not. */
+  readonly atRest?: boolean;
   onOpenFullSize(): void;
-  onOpenProfile(): void;
+  /** The company's own details, on their page; `null` where another app holds that page. */
+  readonly onOpenProfile: (() => void) | null;
   /**
    * The act bar while a change is held. At width it is the editor card's foot; below it, the page's
    * sticky foot. A phone whose shell holds the bar in the pill's place passes none and draws

@@ -26,11 +26,11 @@ import type {
   PaymentStepView,
   PerformanceStepView,
   SystemStepView,
-  TermsStepView,
   TimelineStepView,
   TrackRecordStepView,
 } from './ProposalSteps.parts.types';
 import type { CoverChoice, DesignCardView, ProposalStepView } from './ProposalSteps.types';
+import type { TermsStepView } from './TermsStep.types';
 
 /**
  * What a step's view is joined from (`step-view.ts`): its model — what the pair's `packages/data`

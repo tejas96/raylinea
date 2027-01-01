@@ -1,10 +1,10 @@
-import type { MyPhoto, UpdateUserProfile, UserProfile } from '@raylinea/contracts';
+import type { MyPhoto, StudioProfile, UpdateUserProfile, UserProfile } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
 /** The account's profile write, and my photo in the company I act under. */
 export interface UserRepository {
-  updateMe(patch: UpdateUserProfile): Promise<UserProfile>;
+  updateMe(patch: UpdateUserProfile): Promise<UserProfile | StudioProfile>;
   /** My photo in this company: its file, or `null` for my initials. */
   myPhoto(signal?: AbortSignal): Promise<MyPhoto>;
   /** Points my photo at a stored file of mine, or clears it with `null`. */

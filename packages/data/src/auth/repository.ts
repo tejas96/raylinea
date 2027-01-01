@@ -5,6 +5,7 @@ import type {
   PlatformKind,
   ProviderSignIn,
   SessionProjection,
+  StudioSession,
 } from '@raylinea/contracts';
 import type { ApiClient } from '../client/client';
 import { normalizeClientError, toApiError } from '../errors/errors';
@@ -20,7 +21,7 @@ export interface AuthRepository {
   /** The provider door: a linked login's session, or a refusal naming the phone step. */
   signInWithProvider(provider: LoginProvider, input: ProviderSignIn): Promise<SessionProjection>;
   /** The session the cookies hold, or `null` for a visitor carrying none. */
-  session(signal?: AbortSignal): Promise<SessionProjection | null>;
+  session(signal?: AbortSignal): Promise<SessionProjection | StudioSession | null>;
   signOut(): Promise<void>;
   signOutEverywhere(): Promise<void>;
 }

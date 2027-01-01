@@ -30,7 +30,9 @@ export type DataLayerConfig = {
       storePlatform: StorePlatform;
       borrowed?: undefined;
     }
-  | { storage?: undefined; borrowed?: BorrowedToken }
+  | { storage?: undefined; borrowed?: BorrowedToken; studio?: undefined }
+  /** The separate studio's page, in a product's: its person is always lent. */
+  | { storage?: undefined; borrowed: BorrowedToken; studio: true }
 );
 
 export interface DataLayer {
@@ -68,6 +70,7 @@ function cookieIn(jar: string | null, name: string): string | null {
  */
 export function createDataLayer(config: DataLayerConfig): DataLayer {
   const { baseUrl, language, storage, heldWork, borrowed } = config;
+  const studio = !config.storage && config.studio === true;
   /*
    * The transport is built INSIDE the registry, and the store is built from the registry's
    * repositories — so the two cannot be handed to each other directly. This relay is the knot:
@@ -105,11 +108,15 @@ export function createDataLayer(config: DataLayerConfig): DataLayer {
           mode: 'borrowed',
           token: {
             current: borrowed.current,
-            renew: () => {
+            renew: async () => {
               for (const listener of askedListeners) listener();
-              return borrowed.renew();
+              const lent = await borrowed.renew();
+              // The product may have changed what its person may do: they are read again.
+              if (studio && lent.kind === 'token') signals.onSessionRenewed();
+              return lent;
             },
           },
+          studio,
           session: signals,
           language,
           blocked: blocked.signals,

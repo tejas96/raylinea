@@ -25,6 +25,7 @@ import {
 } from '@raylinea/ui';
 import { useEffect, useInsertionEffect, useRef } from 'react';
 import { OneToast } from '../../host/one-toast';
+import { useStudioHost } from '../../host/studio-host';
 import { PROPOSAL_WIDE_FROM } from '../shared/constants';
 import { ProposalPageHead } from '../shared/ProposalPageHead';
 import { useProposalFormats } from '../shared/use-proposal-formats';
@@ -52,6 +53,7 @@ export function ProposalTrackScreen({
   const { t, locale, format, formats } = useProposalFormats();
   const said = proposalScreenSaid(t);
   const moves = useProposalMoves();
+  const { product } = useStudioHost();
   const screen = useProposalTrackScreen(proposalId, trackMovesOf(moves));
   useShareOnArrival(share, proposalId, screen, moves);
   const [room, width] = useOwnWidth<HTMLDivElement>();
@@ -122,6 +124,7 @@ export function ProposalTrackScreen({
           )
         }
         shown={pages}
+        hasLeads={product !== null}
         crewMessageDue={screen.crewMessageDue}
         pending={null}
         failure={null}
@@ -141,7 +144,9 @@ export function ProposalTrackScreen({
           onClose={screen.close}
           words={sheetWords(kind)}
           message={screen.message}
-          notices={kind === 'share' ? shareNoticesOf(t, taxName, detail, screen) : []}
+          notices={
+            kind === 'share' ? shareNoticesOf(t, taxName, detail, screen, product !== null) : []
+          }
           pending={screen.sheet === kind ? screen.pending : null}
           failure={screen.sheet === kind ? proposalActFailureWords(t, screen.failure) : null}
           onShare={screen.share}
@@ -183,6 +188,7 @@ function shareNoticesOf(
   taxName: string | null,
   detail: Detail | null,
   screen: TrackView,
+  hasProfile: boolean,
 ): readonly MessageSheetNotice[] {
   const notices: MessageSheetNotice[] = [];
   if (screen.designBehind !== null) {
@@ -193,17 +199,18 @@ function shareNoticesOf(
     });
   }
   if (screen.withoutTaxNumber && detail !== null && taxName !== null) {
-    notices.push(taxNumberNoticeOf(t, taxName, detail, screen));
+    notices.push(taxNumberNoticeOf(t, taxName, detail, screen, hasProfile));
   }
   return notices;
 }
 
-/** The first send with no tax number: who may add it is offered *Add it*. */
+/** The first send with no tax number: who may add it is offered *Add it*, where the app has that page. */
 function taxNumberNoticeOf(
   t: T,
   taxName: string,
   detail: Detail,
   screen: TrackView,
+  hasProfile: boolean,
 ): MessageSheetNotice {
   const mayAdd = detail.rights.writesCompanyFacts;
   const notice = taxNumberNoticeWords(t, {
@@ -215,7 +222,7 @@ function taxNumberNoticeOf(
     glyph: 'shield-check',
     title: notice.title,
     line: notice.line,
-    ...(mayAdd ? { act: { label: notice.add, onPress: screen.addTaxNumber } } : {}),
+    ...(mayAdd && hasProfile ? { act: { label: notice.add, onPress: screen.addTaxNumber } } : {}),
   };
 }
 

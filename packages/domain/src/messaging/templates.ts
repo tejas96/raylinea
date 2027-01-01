@@ -37,17 +37,19 @@ const VALUE = '';
 const MARKERS = /[]/g;
 /** One or more gaps with the spaces and tabs around them. */
 const GAP_RUN = /[ \t]*(?:[ \t]*)+/g;
+/** A comma whose last fact is not there: the sentence or the line ends before the comma. */
+const COMMA_TO_NOTHING = /,[ \t]*(?:[ \t]*)+(?=[.!?;:।॥]|\r?\n|$)/g;
 /** What may follow a gap with no space before it: Latin and Devanagari stops, or a line end. */
 const CLOSES_UP = /^(?:[.,!?;:।॥]|\r?\n|$)/;
 
 /**
- * Fills each placeholder from `values`. A placeholder with no value — absent, empty or only
- * spaces — is left out and named in `omitted`, and ONLY the gap it leaves is closed: no space
- * before a stop or a line end, none at the start of a line, one between two words. The template's
- * other text and every supplied value are kept exactly as given. The template is read ONCE: a
- * value is never read as a template, and closing a gap never joins two pieces of text into a new
- * placeholder. The customer never reads a raw `<date>` ("every variable resolved or
- * safely omitted").
+ * Fills each placeholder from `values`. A placeholder with no value — absent, empty or only spaces
+ * — is left out and named in `omitted`, and ONLY the gap it leaves is closed: no space before a
+ * stop or a line end, none at the start of a line, one between two words, and no comma at an
+ * end that the gap emptied. The template's other text and every supplied value are kept exactly as
+ * given. The template is read ONCE: a value is never read as a template, and closing a gap never
+ * joins two pieces of text into a new placeholder. The customer never reads a raw `<date>` ("every
+ * variable resolved or safely omitted").
  */
 export function composeMessage(
   template: string,
@@ -75,9 +77,10 @@ function valueFor(values: Readonly<Record<string, string | undefined>>, name: st
 }
 
 function closeGaps(text: string): string {
-  return text.replace(GAP_RUN, (run: string, offset: number) => {
-    const before = text.slice(0, offset);
-    const after = text.slice(offset + run.length);
+  const ended = text.replace(COMMA_TO_NOTHING, '');
+  return ended.replace(GAP_RUN, (run: string, offset: number) => {
+    const before = ended.slice(0, offset);
+    const after = ended.slice(offset + run.length);
     if (CLOSES_UP.test(after) || before === '' || before.endsWith('\n')) return '';
     return /[ \t]/.test(run) ? ' ' : '';
   });

@@ -98,7 +98,9 @@ module.exports = {
         'worker. So none of the three imports an app, and the base knows no studio. Both match forms, ' +
         'as web-no-db.',
       from: { path: '^packages/(server|studio-server|jobs)/' },
-      to: { path: '^apps/|^@raylinea/(api|studio-api|worker|studio-worker|web|mobile|site)($|/)' },
+      to: {
+        path: '^apps/|^@raylinea/(api|studio-api|worker|studio-worker|web|studio-web|mobile|site)($|/)',
+      },
     },
     {
       name: 'server-base-knows-no-studio',
@@ -115,7 +117,7 @@ module.exports = {
         'The server packages hold database doors, secrets and a browser engine. Nothing a browser or a phone ' +
         'bundles may import them. Both match forms, as web-no-db.',
       from: {
-        path: '^(apps/(web|mobile|site)|packages/(ui|studio|forms|i18n|theme|contracts|data|env|domain|db))/',
+        path: '^(apps/(web|studio-web|mobile|site)|packages/(ui|studio|forms|i18n|theme|contracts|data|env|domain|db))/',
       },
       to: {
         path: '^@raylinea/(server|studio-server|jobs)($|/)|^packages/(server|studio-server|jobs)/',
@@ -223,8 +225,8 @@ module.exports = {
       name: 'apps-never-touch-the-wire',
       severity: 'error',
       comment:
-        'Screens reach the network through @raylinea/data and nothing else. One screen calling the ts-rest client or an auth client directly "just this once" is how a layered data architecture erodes — so it is a build failure, not a review note. initClient is called exactly ONCE in this repository, in packages/data/src/client/client.ts.',
-      from: { path: '^(apps/(web|mobile)|packages/studio)/' },
+        'Screens reach the network through @raylinea/data and nothing else. One screen calling the ts-rest client or an auth client directly "just this once" is how a layered data architecture erodes — so it is a build failure, not a review note. initClient is called in packages/data/src/client/client.ts alone.',
+      from: { path: '^(apps/(web|studio-web|mobile)|packages/studio)/' },
       /*
        * BOTH forms on purpose. These packages are no longer in either app's manifest, so an
        * import resolves to nothing and appears in the graph as the bare specifier — that is
@@ -241,7 +243,7 @@ module.exports = {
       severity: 'error',
       comment:
         'Screens build form state through @raylinea/forms and nothing else. A screen importing react-hook-form directly re-opens per-screen form wiring — the drift the package exists to end. Both match forms for the same reason as apps-never-touch-the-wire.',
-      from: { path: '^(apps/(web|mobile)|packages/studio)/' },
+      from: { path: '^(apps/(web|studio-web|mobile)|packages/studio)/' },
       to: {
         path: '(^|/)node_modules/(react-hook-form|@hookform)/|^(react-hook-form($|/)|@hookform/)',
       },
@@ -285,8 +287,9 @@ module.exports = {
     {
       name: 'web-no-db',
       severity: 'error',
-      comment: 'apps/web is frontend only — no direct db access, everything through contracts',
-      from: { path: '^apps/web/' },
+      comment:
+        'apps/web and apps/studio-web are frontend only — no direct db access, everything through contracts',
+      from: { path: '^apps/(?:studio-)?web/' },
       /*
        * BOTH the bare workspace specifier and the on-disk path. apps/web does not declare
        * @raylinea/db, so an import of it CANNOT resolve and sits in the graph as the
@@ -312,7 +315,7 @@ module.exports = {
       name: 'web-app-imports-feature-barrel-only',
       severity: 'error',
       comment:
-        'apps/web/app is ROUTING ONLY. A page may import a feature through its ' +
+        'apps/web/app, and apps/studio-web/app with it, is ROUTING ONLY. A page may import a feature through its ' +
         'index barrel, or through a SCREEN barrel one level down — never a deep path into the ' +
         'feature. A deep import re-creates the scattering the feature folder exists to remove, ' +
         'and makes the barrel a lie. The screen barrel is not a loophole, it is required: a ' +
@@ -321,12 +324,12 @@ module.exports = {
         'instead of 102 kB), and no tree-shaking removes it. Two levels only — ' +
         '`<feature>/index` and `<feature>/<screen>/index`; `<screen>/components/index` and ' +
         'anything deeper stay internal.',
-      from: { path: '^apps/web/app/' },
+      from: { path: '^apps/(?:studio-)?web/app/' },
       to: {
-        path: '^apps/web/features/([^/]+)/.+',
+        path: '^apps/(?:studio-)?web/features/([^/]+)/.+',
         // Alternation, NOT `([^/]+/)?index` — a `+` nested inside a `?` is star-height 2 and
         // dependency-cruiser's safe-regex check refuses to run the whole ruleset over it.
-        pathNot: '^apps/web/features/[^/]+/(index|[^/]+/index)\\.(ts|tsx)$',
+        pathNot: '^apps/(?:studio-)?web/features/[^/]+/(index|[^/]+/index)\\.(ts|tsx)$',
       },
     },
     {
@@ -341,9 +344,9 @@ module.exports = {
         'app/login/page.tsx) before this repo had a mechanism to stop it re-forming. This rule ' +
         'is that mechanism: app/ may import from app/ ONLY the Next.js reserved files that ' +
         'legitimately live there.',
-      from: { path: '^apps/web/app/' },
+      from: { path: '^apps/(?:studio-)?web/app/' },
       to: {
-        path: '^apps/web/app/',
+        path: '^apps/(?:studio-)?web/app/',
         pathNot:
           '(^|/)(layout|providers|error|loading|not-found|template)\\.tsx$|(^|/)route\\.ts$|(^|/)globals\\.css$',
       },
@@ -357,8 +360,8 @@ module.exports = {
         'once. A page anywhere else under app/ has no gate: a signed-out visitor would see it. ' +
         'app/page.tsx is the redirect stub and the one page outside a group.',
       from: {
-        path: '^apps/web/app/.+/page\\.tsx$',
-        pathNot: '^apps/web/app/\\((door|open|inside)\\)/',
+        path: '^apps/(?:studio-)?web/app/.+/page\\.tsx$',
+        pathNot: '^apps/(?:studio-)?web/app/\\((door|open|inside)\\)/',
       },
       to: {},
     },
@@ -374,10 +377,11 @@ module.exports = {
       // is the shape that silently matches nothing — a rule on a renamed package dies of exactly
       // that class of reason, so verify this one fires (Step 3a) rather than
       // assuming it does.
-      from: { path: '^apps/web/features/([^/]+)/' },
+      from: { path: '^apps/(?:studio-)?web/features/([^/]+)/' },
       to: {
-        path: '^apps/web/features/[^/]+/.+',
-        pathNot: '^(apps/web/features/$1/|apps/web/features/[^/]+/index\\.(ts|tsx)$)',
+        path: '^apps/(?:studio-)?web/features/[^/]+/.+',
+        pathNot:
+          '^(apps/(?:studio-)?web/features/$1/|apps/(?:studio-)?web/features/[^/]+/index\\.(ts|tsx)$)',
       },
     },
     {
@@ -395,7 +399,7 @@ module.exports = {
       comment:
         'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a phone or a browser bundles may import it — the two apps and every shared package they carry, WHOLE: data/server is what a Next server component in apps/web imports, so a server half of a shared package is still a device path. the server apps are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
       from: {
-        path: '^(apps/(web|mobile)|packages/(ui|studio|forms|i18n|theme|contracts|data|env))/',
+        path: '^(apps/(web|studio-web|mobile)|packages/(ui|studio|forms|i18n|theme|contracts|data|env))/',
       },
       // Same two-form match as `web-no-db`: the bare specifier before a build, the dist path after.
       to: { path: '^@raylinea/domain/server|^packages/domain/(src|dist)/server\\.' },
@@ -426,7 +430,7 @@ module.exports = {
         'client files this rule once anchored were deleted (better-auth is ' +
         'banned outright by apps-never-touch-the-wire, not exempt).',
       from: {
-        path: '^(apps/(web|mobile)|packages/studio)/',
+        path: '^(apps/(web|studio-web|mobile)|packages/studio)/',
       },
       to: {
         // NO dependencyTypes filter, exactly like apps-never-touch-the-wire. None of these
@@ -666,8 +670,8 @@ module.exports = {
       name: 'web-no-env-server',
       severity: 'error',
       comment:
-        "apps/web reads its environment only through lib/env.ts; @raylinea/env/server is Node's reader and would put the server's variables in a browser bundle. Both forms, as web-no-db: the specifier and the on-disk path.",
-      from: { path: '^apps/web/' },
+        "apps/web and apps/studio-web read their environment only through lib/; @raylinea/env/server is Node's reader and would put the server's variables in a browser bundle. Both forms, as web-no-db: the specifier and the on-disk path.",
+      from: { path: '^apps/(?:studio-)?web/' },
       to: { path: '^@raylinea/env/server|^packages/env/(src|dist)/server' },
     },
     {

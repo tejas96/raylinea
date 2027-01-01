@@ -8,6 +8,7 @@ import {
   type ComponentKind,
   catalogTeaches,
   mapRead,
+  may,
   mayFully,
   type Read,
 } from '@raylinea/domain';
@@ -146,6 +147,8 @@ export function useCatalogChanged(enabled: boolean) {
 export interface CatalogFacts {
   /** Every administration act is offered (`F2.M01.manage-catalog` outright). */
   readonly administers: boolean;
+  /** The prices and the releases are read (`F2.M01.manage-catalog`, also with a limit); else the items alone. */
+  readonly seesPrices: boolean;
   /** The market's declared schemes; empty draws no compliance column and no scheme filter. */
   readonly schemes: readonly string[];
   readonly release: { readonly label: string; readonly publishedAt: string } | null;
@@ -157,7 +160,9 @@ export interface CatalogFacts {
   readonly changedCount: number;
   /** Each kind's item count, hidden ones included — the kind chips'; `null` while one is out. */
   readonly kindCounts: Readonly<Record<ComponentKind, number>> | null;
+  /** `null` while it is out, and in the separate studio, whose own line says why a person only looks. */
   readonly owners: { readonly names: readonly string[]; readonly more: number } | null;
+  readonly inStudio: boolean;
   /**
    * The facts' reads as one: still out until each is in, failed — with the retry that asks each
    * failed one again — once any failed. The owners line counts only when it fails: it is read
@@ -198,6 +203,8 @@ export function useCatalogFacts(): CatalogFacts {
   const tenantId = user?.tenant?.id ?? '';
   const reading = tenantId !== '';
   const administers = mayFully(rights, 'onboarding.manage_catalog');
+  const seesPrices = may(rights, 'onboarding.manage_catalog');
+  const inStudio = user?.tenant?.studio !== undefined;
   const company = useQuery(companyRead(repositories, tenantId, reading));
   const marketCode = company.data?.marketCode;
   const pack = useQuery({
@@ -208,21 +215,21 @@ export function useCatalogFacts(): CatalogFacts {
   const releases = useQuery({
     queryKey: queryKeys.catalog.releases(tenantId),
     queryFn: ({ signal }) => repositories.catalog.releases({ page: 1, limit: 1 }, signal),
-    enabled: reading,
+    enabled: reading && seesPrices,
   });
   const counted = (of: keyof typeof COUNT_ASKS) =>
     catalogCountRead(repositories, tenantId, of, reading);
   const archived = useQuery(counted('archived'));
   const changed = useQuery(counted('changed'));
   const all = useQuery(counted('all'));
-  const owners = useQuery(ownersRead(repositories, tenantId, reading && !administers));
+  const owners = useQuery(ownersRead(repositories, tenantId, reading && !administers && !inStudio));
   const kindCounts = useCatalogKindCounts(tenantId, reading);
 
   const ownersLine = readOf(owners);
   const read = allReads([
     readOf(company),
     readOf(pack),
-    readOf(releases),
+    seesPrices ? readOf(releases) : READY,
     readOf(archived),
     readOf(changed),
     readOf(all),
@@ -235,12 +242,15 @@ export function useCatalogFacts(): CatalogFacts {
   const latest = releases.data?.items[0];
   return {
     administers,
+    seesPrices,
     schemes,
     release: latest ? { label: latest.label, publishedAt: latest.publishedAt } : null,
-    teaches: catalogTeaches({
-      releases: releases.data?.totalCount ?? 0,
-      changedItems: changed.data ?? 0,
-    }),
+    teaches:
+      seesPrices &&
+      catalogTeaches({
+        releases: releases.data?.totalCount ?? 0,
+        changedItems: changed.data ?? 0,
+      }),
     archivedCount: archived.data ?? 0,
     allCount: all.data ?? 0,
     changedCount: changed.data ?? 0,
@@ -248,6 +258,7 @@ export function useCatalogFacts(): CatalogFacts {
     owners: owners.data
       ? { names: owners.data.owners.map((owner) => owner.name), more: owners.data.more }
       : null,
+    inStudio,
     read,
   };
 }

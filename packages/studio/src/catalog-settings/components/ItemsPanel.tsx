@@ -50,8 +50,10 @@ export function ItemsPanel({
     added: (item) => toasts.push(catalogItemAddedToast(t, `${item.brand} ${item.model}`)),
   });
   const { view, overlays, acts, onItem } = panel;
-  /* From the desktop width the editor is docked beside the list; below it, a sheet over it. */
-  const docked = useDesktopShell() === true;
+  /* From the desktop width the editor is docked beside the list; below it, a sheet over it. In the
+     separate studio it stands only for a person whose tap opens an item. */
+  const desktop = useDesktopShell() === true;
+  const docked = desktop && (facts.administers || !facts.inStudio);
   const priceSaved = (name: string) =>
     toasts.push({
       tone: 'success',
@@ -79,14 +81,18 @@ export function ItemsPanel({
           <CatalogItems
             words={shown.words}
             read={panel.read}
-            strip={{
-              ...shown.strip,
-              figures,
-              /* *Publish* is hidden while the add panel lies over the list. */
-              action: panel.adding ? null : shown.strip.action,
-              onLink: overlays.openReleases,
-              onAction: overlays.openPublish,
-            }}
+            strip={
+              facts.seesPrices
+                ? {
+                    ...shown.strip,
+                    figures,
+                    /* *Publish* is hidden while the add panel lies over the list. */
+                    action: panel.adding ? null : shown.strip.action,
+                    onLink: overlays.openReleases,
+                    onAction: overlays.openPublish,
+                  }
+                : null
+            }
             viewOnly={shown.viewOnly}
             teaching={shown.teaching}
             query={view.q}
@@ -95,6 +101,7 @@ export function ItemsPanel({
             onFilter={(filter) => panel.change({ filter })}
             sort={view.sort}
             onSort={(sort) => panel.change({ sort })}
+            seesPrices={facts.seesPrices}
             schemes={facts.schemes}
             rows={shown.rows}
             kindCounts={facts.kindCounts}

@@ -34,6 +34,11 @@ msgid "“{words}” Asked {when}."
 msgstr "“{words}” Asked {when}."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:49
+msgid "“{words}” Call them, or share it again."
+msgstr "“{words}” Call them, or share it again."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:62
 msgid "“{words}” Call them, then mark lost or share again."
 msgstr "“{words}” Call them, then mark lost or share again."
@@ -266,6 +271,11 @@ msgstr "{bank} · {account} · {routing}"
 #: src/copy/proposal-template.ts:56
 msgid "{bank} · from Business profile"
 msgstr "{bank} · from Business profile"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:102
+msgid "{bank} · from the app your company uses"
+msgstr "{bank} · from the app your company uses"
 
 #. js-lingui-explicit-id
 #: src/copy/company-profile.ts:66
@@ -3532,7 +3542,7 @@ msgid "{day} {month}"
 msgstr "{day} {month}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:196
+#: src/copy/proposal-screens-words.ts:210
 msgid "{day}, {time}"
 msgstr "{day}, {time}"
 
@@ -5385,7 +5395,7 @@ msgid "{name} accepted proposal {number}"
 msgstr "{name} accepted proposal {number}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:53
+#: src/copy/proposal-after-won.ts:57
 msgid "{name} accepted version {version}"
 msgstr "{name} accepted version {version}"
 
@@ -5535,7 +5545,7 @@ msgid "{name} in {roof}"
 msgstr "{name} in {roof}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:263
+#: src/copy/proposal-after-list.ts:266
 msgid "{name} is already a lead"
 msgstr "{name} is already a lead"
 
@@ -7070,7 +7080,7 @@ msgid "{share} of the district has {wind}."
 msgstr "{share} of the district has {wind}."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:66
+#: src/copy/proposal-after-won.ts:70
 msgid "{share}%"
 msgstr "{share}%"
 
@@ -7886,7 +7896,7 @@ msgid "{weight} kg per kW"
 msgstr "{weight} kg per kW"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:55
+#: src/copy/proposal-after-won.ts:59
 msgid "{when} · from the link named {label}"
 msgstr "{when} · from the link named {label}"
 
@@ -8506,6 +8516,11 @@ msgid "A company cannot collect a tax it is not registered for. Add the number i
 msgstr "A company cannot collect a tax it is not registered for. Add the number in Business profile when you have it."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:83
+msgid "A company cannot collect a tax it is not registered for. Add the number in the app your company uses."
+msgstr "A company cannot collect a tax it is not registered for. Add the number in the app your company uses."
+
+#. js-lingui-explicit-id
 #: src/copy/company-signup.ts:150
 msgid "A company name is needed — it goes on every proposal you send."
 msgstr "A company name is needed — it goes on every proposal you send."
@@ -8516,6 +8531,11 @@ msgid "a concrete vault: no sheet holds a short rail"
 msgstr "a concrete vault: no sheet holds a short rail"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:27
+msgid "A copy brings every step filled, with {name}’s own details."
+msgstr "A copy brings every step filled, with {name}’s own details."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-flow.ts:31
 msgid "A copy brings every step filled. {name}’s details come from this lead."
 msgstr "A copy brings every step filled. {name}’s details come from this lead."
@@ -8524,6 +8544,11 @@ msgstr "A copy brings every step filled. {name}’s details come from this lead.
 #: src/copy/proposal-after-list.ts:228
 msgid "A copy brings every step filled. The customer’s name, phone and address come from the lead you pick."
 msgstr "A copy brings every step filled. The customer’s name, phone and address come from the lead you pick."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:31
+msgid "A copy brings every step filled. The name, phone and address come from the customer you pick."
+msgstr "A copy brings every step filled. The name, phone and address come from the customer you pick."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-messages.ts:30
@@ -9869,6 +9894,11 @@ msgid "Accepted"
 msgstr "Accepted"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:48
+msgid "Accepted {when}"
+msgstr "Accepted {when}"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:75
 msgid "Accepted {when} · confirm won"
 msgstr "Accepted {when} · confirm won"
@@ -9877,6 +9907,16 @@ msgstr "Accepted {when} · confirm won"
 #: src/copy/proposal-after-versions.ts:38
 msgid "Accepted {when} · kept exactly as sent"
 msgstr "Accepted {when} · kept exactly as sent"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:44
+msgid "Accepted {when}, from the link named {label}."
+msgstr "Accepted {when}, from the link named {label}."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:47
+msgid "Accepted {when}."
+msgstr "Accepted {when}."
 
 #. js-lingui-explicit-id
 #: src/copy/customer-page-proposal.ts:66
@@ -9991,7 +10031,7 @@ msgid "Add"
 msgstr "Add"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:233
+#: src/copy/proposal-screens-words.ts:247
 msgid "Add {facts} first, then send it."
 msgstr "Add {facts} first, then send it."
 
@@ -10281,6 +10321,16 @@ msgstr "Add inverter"
 #: src/copy/studio-steel-walks.ts:94
 msgid "Add it"
 msgstr "Add it"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:89
+msgid "Add it in the app your company uses. Then it prints on this and every proposal."
+msgstr "Add it in the app your company uses. Then it prints on this and every proposal."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:86
+msgid "Add it in the app your company uses. You can still send."
+msgstr "Add it in the app your company uses. You can still send."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-messages.ts:41
@@ -11351,6 +11401,16 @@ msgid "another customer"
 msgstr "another customer"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:110
+msgid "Another deal of this customer has a proposal draft."
+msgstr "Another deal of this customer has a proposal draft."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:107
+msgid "Another deal of this customer has proposal {number}."
+msgstr "Another deal of this customer has proposal {number}."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring-strings.ts:27
 msgid "Another inverter"
 msgstr "Another inverter"
@@ -11367,13 +11427,13 @@ msgstr "Another kind"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-lead.ts:41
-#: src/copy/proposal-after-won.ts:70
+#: src/copy/proposal-after-won.ts:74
 msgid "Another lead of this customer has a proposal draft."
 msgstr "Another lead of this customer has a proposal draft."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-lead.ts:40
-#: src/copy/proposal-after-won.ts:69
+#: src/copy/proposal-after-won.ts:73
 msgid "Another lead of this customer has proposal {number}."
 msgstr "Another lead of this customer has proposal {number}."
 
@@ -12269,7 +12329,11 @@ msgid "Back to Panels"
 msgstr "Back to Panels"
 
 #. js-lingui-explicit-id
+#: src/copy/connection.ts:44
 #: src/copy/proposal-screens-words.ts:40
+#: src/studio-words.ts:9
+#: src/studio-words.ts:10
+#: src/studio-words.ts:11
 msgid "Back to proposals"
 msgstr "Back to proposals"
 
@@ -12310,7 +12374,7 @@ msgid "Back to the joint’s bolts"
 msgstr "Back to the joint’s bolts"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:193
+#: src/copy/site-details.ts:216
 msgid "Back to the lead"
 msgstr "Back to the lead"
 
@@ -13736,7 +13800,7 @@ msgid "Call {name}"
 msgstr "Call {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:67
+#: src/copy/proposal-after-won.ts:71
 msgid "Call {name} on {phone} first. A person confirms a win, not a tap."
 msgstr "Call {name} on {phone} first. A person confirms a win, not a tap."
 
@@ -13778,9 +13842,14 @@ msgid "Call the customer"
 msgstr "Call the customer"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:68
+#: src/copy/proposal-after-won.ts:72
 msgid "Call the customer first. A person confirms a win, not a tap."
 msgstr "Call the customer first. A person confirms a win, not a tap."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:52
+msgid "Call them, or share it again."
+msgstr "Call them, or share it again."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-track.ts:63
@@ -14338,7 +14407,7 @@ msgstr "changed just now"
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-frame.ts:67
 #: src/copy/proposal-builder-steps.ts:21
-#: src/copy/proposal-screens-words.ts:148
+#: src/copy/proposal-screens-words.ts:162
 msgid "Changed on another device — reload"
 msgstr "Changed on another device — reload"
 
@@ -14451,7 +14520,7 @@ msgstr "Check that the battery port of the inverter takes {size}"
 #: src/copy/projects.ts:28
 #: src/copy/proposal-after-links.ts:37
 #: src/copy/proposal-after-list.ts:55
-#: src/copy/proposal-after-list.ts:234
+#: src/copy/proposal-after-list.ts:237
 #: src/copy/proposal-after-messages.ts:38
 #: src/copy/proposal-after-versions.ts:54
 #: src/copy/site-details.ts:90
@@ -15708,7 +15777,7 @@ msgid "Copied — rename it if your variant differs."
 msgstr "Copied — rename it if your variant differs."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:236
+#: src/copy/proposal-after-list.ts:239
 msgid "Copied for {name}. Every step is filled."
 msgstr "Copied for {name}. Every step is filled."
 
@@ -17137,7 +17206,7 @@ msgstr "Design {amount} + {wastage} wastage"
 #: src/copy/design-notices.ts:9
 #: src/copy/file-names.ts:13
 #: src/copy/lead-designs.ts:24
-#: src/copy/site-details.ts:189
+#: src/copy/site-details.ts:212
 msgid "Design {number}"
 msgstr "Design {number}"
 
@@ -19690,7 +19759,7 @@ msgstr "Filters, {count} active"
 
 #. js-lingui-explicit-id
 #: src/copy/project-sheets.ts:23
-#: src/copy/proposal-after-won.ts:62
+#: src/copy/proposal-after-won.ts:66
 msgid "Final value"
 msgstr "Final value"
 
@@ -20336,9 +20405,21 @@ msgid "From the {way}"
 msgstr "From the {way}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:63
+#: src/copy/proposal-after-won.ts:67
 msgid "From the accepted proposal. You do not type it."
 msgstr "From the accepted proposal. You do not type it."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:76
+#: src/studio-words.ts:100
+#: src/studio-words.ts:101
+msgid "From the app your company uses"
+msgstr "From the app your company uses"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:73
+msgid "From the app your company uses. Change it there; every new proposal follows."
+msgstr "From the app your company uses. Change it there; every new proposal follows."
 
 #. js-lingui-explicit-id
 #: src/copy/drawing-joints-words.ts:32
@@ -20364,6 +20445,11 @@ msgstr "From the coldest night, {low}, to steel in the summer sun, {sun}: the ho
 #: src/copy/proposal-builder-steps.ts:64
 msgid "From the company profile. Only {owner} can change it."
 msgstr "From the company profile. Only {owner} can change it."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:34
+msgid "From the customer’s details"
+msgstr "From the customer’s details"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-energy.ts:103
@@ -20950,7 +21036,7 @@ msgstr "Go to finance"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:67
-#: src/copy/site-details.ts:196
+#: src/copy/site-details.ts:219
 msgid "Go to home"
 msgstr "Go to home"
 
@@ -21011,6 +21097,11 @@ msgstr "Go to the dashboard"
 #: src/copy/role-card.ts:81
 msgid "Go to the design queue"
 msgstr "Go to the design queue"
+
+#. js-lingui-explicit-id
+#: src/copy/site-details.ts:195
+msgid "Go to the new place"
+msgstr "Go to the new place"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:76
@@ -21917,7 +22008,7 @@ msgstr "Holidays this year"
 
 #. js-lingui-explicit-id
 #: src/copy/shell.ts:93
-#: src/copy/site-details.ts:195
+#: src/copy/site-details.ts:218
 msgid "Home"
 msgstr "Home"
 
@@ -22572,6 +22663,11 @@ msgstr "In Catalog, Rates: per kg of steel"
 #: src/copy/price-book.ts:49
 msgid "In force"
 msgstr "In force"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:97
+msgid "In force · kept exactly as sent"
+msgstr "In force · kept exactly as sent"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-versions.ts:41
@@ -23262,6 +23358,11 @@ msgid "IP rating"
 msgstr "IP rating"
 
 #. js-lingui-explicit-id
+#: src/copy/proposal-after-list.ts:231
+msgid "Is the customer not here? Add them in the app you came from. Then they are in this list."
+msgstr "Is the customer not here? Add them in the app you came from. Then they are in this list."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:153
 msgid "Is the house on a hill or a ridge?"
 msgstr "Is the house on a hill or a ridge?"
@@ -23734,6 +23835,11 @@ msgstr "It was {amount}"
 #: src/copy/studio-proposal.ts:60
 msgid "It was just changed. Look at it, then try again."
 msgstr "It was just changed. Look at it, then try again."
+
+#. js-lingui-explicit-id
+#: src/copy/site-details.ts:190
+msgid "It was moved in the app you came from. Your drawing is still at the old place."
+msgstr "It was moved in the app you came from. Your drawing is still at the old place."
 
 #. js-lingui-explicit-id
 #: src/copy/catalog-import-notes.ts:12
@@ -24736,6 +24842,7 @@ msgstr "Late"
 
 #. js-lingui-explicit-id
 #: src/copy/crm-vocabulary.ts:93
+#: src/copy/site-details.ts:194
 msgid "Later"
 msgstr "Later"
 
@@ -24891,7 +24998,7 @@ msgstr "Lead-acid"
 #: src/copy/leads-list.ts:28
 #: src/copy/search.ts:64
 #: src/copy/shell.ts:94
-#: src/copy/site-details.ts:194
+#: src/copy/site-details.ts:217
 msgid "Leads"
 msgstr "Leads"
 
@@ -25051,6 +25158,11 @@ msgstr "Left out, as the company has not added them: {facts}. {owner} can add th
 #: src/copy/proposal-builder-flow.ts:80
 msgid "Left out, as the company has not added them: {facts}. Add them in Business profile."
 msgstr "Left out, as the company has not added them: {facts}. Add them in Business profile."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:79
+msgid "Left out, as the company has not added them: {facts}. Add them in the app your company uses."
+msgstr "Left out, as the company has not added them: {facts}. Add them in the app your company uses."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-parts.ts:132
@@ -25957,6 +26069,11 @@ msgid "Loading your company profile"
 msgstr "Loading your company profile"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:71
+msgid "Loading your customers"
+msgstr "Loading your customers"
+
+#. js-lingui-explicit-id
 #: src/copy/my-day.ts:46
 msgid "Loading your day"
 msgstr "Loading your day"
@@ -25973,7 +26090,7 @@ msgstr "Loading your job"
 
 #. js-lingui-explicit-id
 #: src/copy/leads-list.ts:29
-#: src/copy/proposal-after-list.ts:232
+#: src/copy/proposal-after-list.ts:235
 msgid "Loading your leads"
 msgstr "Loading your leads"
 
@@ -29194,7 +29311,7 @@ msgid "No 3D scan here. Your heights stay."
 msgstr "No 3D scan here. Your heights stay."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:60
+#: src/copy/proposal-after-won.ts:64
 msgid "No accepted proposal"
 msgstr "No accepted proposal"
 
@@ -29405,6 +29522,11 @@ msgstr "No crack, no brown spot, no loose clamp."
 #: src/copy/project-detail.ts:64
 msgid "No crew yet — it is picked at Dispatched"
 msgstr "No crew yet — it is picked at Dispatched"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:70
+msgid "No customer matches."
+msgstr "No customer matches."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-weather.ts:80
@@ -29648,7 +29770,7 @@ msgid "No LA is as high as: {names}. Lightning can hit there first."
 msgstr "No LA is as high as: {names}. Lightning can hit there first."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:231
+#: src/copy/proposal-after-list.ts:234
 msgid "No lead matches."
 msgstr "No lead matches."
 
@@ -29853,6 +29975,11 @@ msgstr "No owner yet"
 #: src/copy/lead-detail.ts:34
 msgid "No owner yet. Give the lead to someone"
 msgstr "No owner yet. Give the lead to someone"
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-after-won.ts:24
+msgid "No pages yet"
+msgstr "No pages yet"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-many.ts:27
@@ -30527,6 +30654,11 @@ msgid "Nobody else in your team can sign. Add a design engineer in Team."
 msgstr "Nobody else in your team can sign. Add a design engineer in Team."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:113
+msgid "Nobody else in your team can sign. Add an editor in the app your company uses."
+msgstr "Nobody else in your team can sign. Add an editor in the app your company uses."
+
+#. js-lingui-explicit-id
 #: src/copy/drawing-steps-words.ts:29
 msgid "Nobody has set the weights yet. The paper of the frame’s maker has them."
 msgstr "Nobody has set the weights yet. The paper of the frame’s maker has them."
@@ -30710,6 +30842,11 @@ msgid "not added yet · from Business profile"
 msgstr "not added yet · from Business profile"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:103
+msgid "not added yet · from the app your company uses"
+msgstr "not added yet · from the app your company uses"
+
+#. js-lingui-explicit-id
 #: src/copy/studio-programs.ts:24
 msgid "Not all signed"
 msgstr "Not all signed"
@@ -30818,7 +30955,7 @@ msgstr "Not contacted yet"
 #. js-lingui-explicit-id
 #: src/copy/customer-page-phases.ts:92
 #: src/copy/proposal-after-links.ts:45
-#: src/copy/proposal-screens-words.ts:101
+#: src/copy/proposal-screens-words.ts:115
 msgid "Not copied. Copy it by hand."
 msgstr "Not copied. Copy it by hand."
 
@@ -30838,7 +30975,7 @@ msgid "Not declared"
 msgstr "Not declared"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:130
+#: src/copy/proposal-screens-words.ts:144
 msgid "Not discarded. This proposal has a version: withdraw it instead."
 msgstr "Not discarded. This proposal has a version: withdraw it instead."
 
@@ -30848,12 +30985,12 @@ msgid "Not done — {company} must keep one EPC Owner"
 msgstr "Not done — {company} must keep one EPC Owner"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:127
+#: src/copy/proposal-screens-words.ts:141
 msgid "Not done. A newer version is on the customer’s link."
 msgstr "Not done. A newer version is on the customer’s link."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:118
+#: src/copy/proposal-screens-words.ts:132
 msgid "Not done. Generate the proposal first."
 msgstr "Not done. Generate the proposal first."
 
@@ -30873,27 +31010,27 @@ msgid "Not done. Pick one of the reasons."
 msgstr "Not done. Pick one of the reasons."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:123
+#: src/copy/proposal-screens-words.ts:137
 msgid "Not done. Share the proposal first: the first share makes its link."
 msgstr "Not done. Share the proposal first: the first share makes its link."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:141
+#: src/copy/proposal-screens-words.ts:155
 msgid "Not done. That version is already in force, or a newer one is."
 msgstr "Not done. That version is already in force, or a newer one is."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:140
+#: src/copy/proposal-screens-words.ts:154
 msgid "Not done. That version is not on this proposal."
 msgstr "Not done. That version is not on this proposal."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:126
+#: src/copy/proposal-screens-words.ts:140
 msgid "Not done. The customer already answered this version."
 msgstr "Not done. The customer already answered this version."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:128
+#: src/copy/proposal-screens-words.ts:142
 msgid "Not done. The deal is already won."
 msgstr "Not done. The deal is already won."
 
@@ -30908,7 +31045,7 @@ msgid "Not done. The lead is closed. Reopen it first."
 msgstr "Not done. The lead is closed. Reopen it first."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:119
+#: src/copy/proposal-screens-words.ts:133
 msgid "Not done. The lead is closed. Reopen the lead to make a proposal."
 msgstr "Not done. The lead is closed. Reopen the lead to make a proposal."
 
@@ -30923,9 +31060,14 @@ msgid "Not done. The lead is not postponed."
 msgstr "Not done. The lead is not postponed."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:147
+#: src/copy/proposal-screens-words.ts:161
 msgid "Not done. The proposal does not allow it now."
 msgstr "Not done. The proposal does not allow it now."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:21
+msgid "Not done. This deal is closed, so it takes no proposal."
+msgstr "Not done. This deal is closed, so it takes no proposal."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-act-failure.ts:25
@@ -30933,7 +31075,7 @@ msgid "Not done. This lead is already won — it is a project now."
 msgstr "Not done. This lead is already won — it is a project now."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:129
+#: src/copy/proposal-screens-words.ts:143
 msgid "Not done. This proposal was withdrawn or replaced already."
 msgstr "Not done. This proposal was withdrawn or replaced already."
 
@@ -31405,12 +31547,12 @@ msgid "Not set"
 msgstr "Not set"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:133
+#: src/copy/proposal-screens-words.ts:147
 msgid "Not shared. Its figures are no longer current. Generate it again, then share."
 msgstr "Not shared. Its figures are no longer current. Generate it again, then share."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:120
+#: src/copy/proposal-screens-words.ts:134
 msgid "Not shared. This proposal is no longer active. Generate a new version first."
 msgstr "Not shared. This proposal is no longer active. Generate a new version first."
 
@@ -31734,6 +31876,11 @@ msgstr "Nothing in your catalog works without a meter"
 #: src/copy/proposal-after-lead.ts:123
 msgid "Nothing is deleted. It stays in the lead’s history."
 msgstr "Nothing is deleted. It stays in the lead’s history."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:41
+msgid "Nothing is deleted. You can still open it here."
+msgstr "Nothing is deleted. You can still open it here."
 
 #. js-lingui-explicit-id
 #: src/copy/lead-import.ts:53
@@ -33040,6 +33187,11 @@ msgstr "Open full size"
 #: src/copy/proposal-after-lead.ts:42
 msgid "Open it"
 msgstr "Open it"
+
+#. js-lingui-explicit-id
+#: src/copy/connection.ts:32
+msgid "Open it again from your app"
+msgstr "Open it again from your app"
 
 #. js-lingui-explicit-id
 #: src/copy/list-top.ts:36
@@ -34496,12 +34648,12 @@ msgid "Payment plan"
 msgstr "Payment plan"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:65
+#: src/copy/proposal-after-won.ts:69
 msgid "Payment plan · your company’s default"
 msgstr "Payment plan · your company’s default"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:64
+#: src/copy/proposal-after-won.ts:68
 msgid "Payment plan for the project"
 msgstr "Payment plan for the project"
 
@@ -36202,7 +36354,7 @@ msgid "Proposal withdrawn"
 msgstr "Proposal withdrawn"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:102
+#: src/copy/proposal-screens-words.ts:116
 msgid "Proposal withdrawn. Its link now says it is no longer active."
 msgstr "Proposal withdrawn. Its link now says it is no longer active."
 
@@ -36214,7 +36366,7 @@ msgstr "Proposal withdrawn. Its link now says it is no longer active."
 #: src/copy/search.ts:66
 #: src/copy/shell.ts:95
 #: src/copy/shell.ts:111
-#: src/copy/site-details.ts:197
+#: src/copy/site-details.ts:220
 msgid "Proposals"
 msgstr "Proposals"
 
@@ -38499,7 +38651,7 @@ msgid "running"
 msgstr "running"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:221
+#: src/copy/proposal-screens-words.ts:235
 msgid "Runs on version {version} of {number}"
 msgstr "Runs on version {version} of {number}"
 
@@ -38652,7 +38804,7 @@ msgid "Save all"
 msgstr "Save all"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:261
+#: src/copy/proposal-after-list.ts:264
 msgid "Save and build the proposal"
 msgstr "Save and build the proposal"
 
@@ -38883,6 +39035,16 @@ msgstr "Saved to your parts for next time"
 #: src/copy/proposal-builder-sheets.ts:202
 msgid "Saved to your parts. The next proposal offers it."
 msgstr "Saved to your parts. The next proposal offers it."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:35
+msgid "Saved with this customer, so nobody asks {name} again."
+msgstr "Saved with this customer, so nobody asks {name} again."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:38
+msgid "Saved with this customer."
+msgstr "Saved with this customer."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:192
@@ -39155,6 +39317,11 @@ msgstr "Search rates"
 #: src/copy/catalog-settings.ts:31
 msgid "Search the catalog"
 msgstr "Search the catalog"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:69
+msgid "Search your customers"
+msgstr "Search your customers"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:223
@@ -39535,7 +39702,7 @@ msgid "Send the code by SMS and link this Google login"
 msgstr "Send the code by SMS and link this Google login"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:231
+#: src/copy/proposal-screens-words.ts:245
 msgid "Send the customer who is coming, when and for how long."
 msgstr "Send the customer who is coming, when and for how long."
 
@@ -39730,7 +39897,7 @@ msgid "Set the location first."
 msgstr "Set the location first."
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:191
+#: src/copy/site-details.ts:214
 msgid "Set the location of the site first."
 msgstr "Set the location of the site first."
 
@@ -40584,7 +40751,8 @@ msgstr "Site address"
 
 #. js-lingui-explicit-id
 #: src/copy/site-details.ts:9
-#: src/copy/site-details.ts:192
+#: src/copy/site-details.ts:193
+#: src/copy/site-details.ts:215
 #: src/copy/studio-weather.ts:89
 msgid "Site details"
 msgstr "Site details"
@@ -41594,6 +41762,11 @@ msgid "Start here: {mm} high"
 msgstr "Start here: {mm} high"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:66
+msgid "Start one with New proposal."
+msgstr "Start one with New proposal."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-steel.ts:68
 msgid "Start sizes: {code}, which names no wind speed. {wind} Your engineer checks it and signs before you build."
 msgstr "Start sizes: {code}, which names no wind speed. {wind} Your engineer checks it and signs before you build."
@@ -41680,6 +41853,11 @@ msgstr "Status"
 #: src/copy/on-its-way.ts:41
 msgid "Status, documents and money for every installation."
 msgstr "Status, documents and money for every installation."
+
+#. js-lingui-explicit-id
+#: src/copy/site-details.ts:196
+msgid "Stay at this place"
+msgstr "Stay at this place"
 
 #. js-lingui-explicit-id
 #: src/copy/customer-merge.ts:32
@@ -44429,7 +44607,7 @@ msgid "The count starts again with the next month of the plan."
 msgstr "The count starts again with the next month of the plan."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:237
+#: src/copy/proposal-screens-words.ts:251
 msgid "the crew"
 msgstr "the crew"
 
@@ -44444,7 +44622,7 @@ msgid "The crew built from version {version}, given to it on {day}."
 msgstr "The crew built from version {version}, given to it on {day}."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:236
+#: src/copy/proposal-screens-words.ts:250
 msgid "the crew lead"
 msgstr "the crew lead"
 
@@ -44471,7 +44649,7 @@ msgid "The customer"
 msgstr "The customer"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:54
+#: src/copy/proposal-after-won.ts:58
 msgid "The customer accepted version {version}"
 msgstr "The customer accepted version {version}"
 
@@ -44496,9 +44674,19 @@ msgid "The customer gets the drawings after both signs. The wiring needs a sign.
 msgstr "The customer gets the drawings after both signs. The wiring needs a sign."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:57
+#: src/copy/proposal-after-won.ts:61
 msgid "The customer has not answered the newest version. Type the value you agreed on the call."
 msgstr "The customer has not answered the newest version. Type the value you agreed on the call."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:53
+msgid "The customer is won with this proposal."
+msgstr "The customer is won with this proposal."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:94
+msgid "The customer pays in these parts."
+msgstr "The customer pays in these parts."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-sheets.ts:269
@@ -44551,7 +44739,7 @@ msgid "The day you promise the customer, and what their link and message tell th
 msgstr "The day you promise the customer, and what their link and message tell them about it."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:235
+#: src/copy/proposal-screens-words.ts:249
 msgid "the days on site"
 msgstr "the days on site"
 
@@ -45174,12 +45362,12 @@ msgstr "The installation message"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-track-rows.ts:61
-#: src/copy/proposal-screens-words.ts:230
+#: src/copy/proposal-screens-words.ts:244
 msgid "The installation message is due"
 msgstr "The installation message is due"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:232
+#: src/copy/proposal-screens-words.ts:246
 msgid "The installation message needs the day’s facts"
 msgstr "The installation message needs the day’s facts"
 
@@ -45868,7 +46056,7 @@ msgid "The PDF could not open. Try again."
 msgstr "The PDF could not open. Try again."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:100
+#: src/copy/proposal-screens-words.ts:114
 msgid "The PDF did not open. The customer’s link still works."
 msgstr "The PDF did not open. The customer’s link still works."
 
@@ -45885,7 +46073,7 @@ msgstr "The PDF is ready. Press Send."
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-ready-words.ts:14
-#: src/copy/proposal-screens-words.ts:99
+#: src/copy/proposal-screens-words.ts:113
 msgid "The PDF is still being made. Try again in a moment."
 msgstr "The PDF is still being made. Try again in a moment."
 
@@ -46104,7 +46292,7 @@ msgid "The price and the payment plan came from this proposal. Nobody typed them
 msgstr "The price and the payment plan came from this proposal. Nobody typed them again."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:222
+#: src/copy/proposal-screens-words.ts:236
 msgid "The price and the payment plan the customer accepted"
 msgstr "The price and the payment plan the customer accepted"
 
@@ -46635,6 +46823,16 @@ msgid "The site has no place on the map, so the sun is not drawn."
 msgstr "The site has no place on the map, so the sun is not drawn."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:62
+msgid "The site has no sanctioned load"
+msgstr "The site has no sanctioned load"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:63
+msgid "The site has no supply phase"
+msgstr "The site has no supply phase"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-findings.ts:63
 msgid "The site’s state"
 msgstr "The site’s state"
@@ -46770,7 +46968,7 @@ msgid "The stairs end outside the roof."
 msgstr "The stairs end outside the roof."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:234
+#: src/copy/proposal-screens-words.ts:248
 msgid "the start time"
 msgstr "the start time"
 
@@ -46890,7 +47088,7 @@ msgid "The stubs’ size is not said: {stub} to start"
 msgstr "The stubs’ size is not said: {stub} to start"
 
 #. js-lingui-explicit-id
-#: src/copy/site-details.ts:190
+#: src/copy/site-details.ts:213
 msgid "The studio opens here"
 msgstr "The studio opens here"
 
@@ -47060,7 +47258,7 @@ msgid "The upper slope is steeper than the lower one."
 msgstr "The upper slope is steeper than the lower one."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:227
+#: src/copy/proposal-screens-words.ts:241
 msgid "The value was typed and the plan is the company’s default terms."
 msgstr "The value was typed and the plan is the company’s default terms."
 
@@ -47746,7 +47944,7 @@ msgid "This also changes the {length} side."
 msgstr "This also changes the {length} side."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:262
+#: src/copy/proposal-after-list.ts:265
 msgid "This also makes a lead, so nothing is typed twice."
 msgstr "This also makes a lead, so nothing is typed twice."
 
@@ -47831,6 +48029,21 @@ msgid "This customer has a draft proposal with no design."
 msgstr "This customer has a draft proposal with no design."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:60
+msgid "This customer moved to {name}"
+msgstr "This customer moved to {name}"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:56
+msgid "This customer moved to {person}"
+msgstr "This customer moved to {person}"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:61
+msgid "This customer moved to someone else"
+msgstr "This customer moved to someone else"
+
+#. js-lingui-explicit-id
 #: src/copy/plan-selection.ts:109
 #: src/copy/usage-page.ts:85
 msgid "This cycle"
@@ -47845,6 +48058,26 @@ msgstr "This day has not come yet. Pick another day."
 #: src/copy/project-detail.ts:42
 msgid "This deal claims no subsidy"
 msgstr "This deal claims no subsidy"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:106
+msgid "This deal is closed"
+msgstr "This deal is closed"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:18
+msgid "This deal is closed, so it takes no proposal."
+msgstr "This deal is closed, so it takes no proposal."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:15
+msgid "This deal is closed. Changes are not saved."
+msgstr "This deal is closed. Changes are not saved."
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:12
+msgid "This deal is closed. Its designs cannot change."
+msgstr "This deal is closed. Its designs cannot change."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-proposal.ts:66
@@ -47872,6 +48105,11 @@ msgid "This design is full. Remove a thing to add another."
 msgstr "This design is full. Remove a thing to add another."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:24
+msgid "This design is full. Remove something before you add more."
+msgstr "This design is full. Remove something before you add more."
+
+#. js-lingui-explicit-id
 #: src/copy/site-details.ts:87
 msgid "This design is not here"
 msgstr "This design is not here"
@@ -47890,6 +48128,11 @@ msgstr "This device shows Sunlight on your roofs only"
 #: src/copy/studio-steel-frames.ts:60
 msgid "This did not save. Try again."
 msgstr "This did not save. Try again."
+
+#. js-lingui-explicit-id
+#: src/copy/proposal-after-won.ts:25
+msgid "This draft has no price. Its pages come with the price."
+msgstr "This draft has no price. Its pages come with the price."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-panels-safety.ts:21
@@ -48144,7 +48387,7 @@ msgid "This lead is no longer in your scope, or was removed."
 msgstr "This lead is no longer in your scope, or was removed."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:149
+#: src/copy/proposal-screens-words.ts:163
 msgid "This lead moved to {name}"
 msgstr "This lead moved to {name}"
 
@@ -48154,7 +48397,7 @@ msgid "This lead moved to {person}"
 msgstr "This lead moved to {person}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:150
+#: src/copy/proposal-screens-words.ts:164
 msgid "This lead moved to someone else"
 msgstr "This lead moved to someone else"
 
@@ -48184,7 +48427,7 @@ msgid "This limit"
 msgstr "This limit"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:151
+#: src/copy/proposal-screens-words.ts:165
 msgid "This link is off already."
 msgstr "This link is off already."
 
@@ -48269,7 +48512,7 @@ msgid "This number already has an invite waiting"
 msgstr "This number already has an invite waiting"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:264
+#: src/copy/proposal-after-list.ts:267
 msgid "This number is already a lead"
 msgstr "This number is already a lead"
 
@@ -48310,6 +48553,11 @@ msgid "This one is kept exactly as it was sent."
 msgstr "This one is kept exactly as it was sent."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:93
+msgid "This opens WhatsApp. You pick the chat and send."
+msgstr "This opens WhatsApp. You pick the chat and send."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-messages.ts:27
 msgid "This opens WhatsApp. You pick the chat and send. A call to the customer is then put on your My Day for 2 days later."
 msgstr "This opens WhatsApp. You pick the chat and send. A call to the customer is then put on your My Day for 2 days later."
@@ -48323,6 +48571,11 @@ msgstr "This page does not exist"
 #: src/copy/studio-after-build.ts:51
 msgid "This page needs the internet"
 msgstr "This page needs the internet"
+
+#. js-lingui-explicit-id
+#: src/copy/connection.ts:33
+msgid "This page opens from the app your company uses. Go back there and open it again. Your saved work is safe."
+msgstr "This page opens from the app your company uses. Go back there and open it again. Your saved work is safe."
 
 #. js-lingui-explicit-id
 #: src/copy/studio-wiring-check-small.ts:27
@@ -48599,6 +48852,11 @@ msgstr "This side is from a photo."
 #: src/copy/studio-panels-place.ts:31
 msgid "This side is off. It gets {percent} % of the sun of the best side."
 msgstr "This side is off. It gets {percent} % of the sun of the best side."
+
+#. js-lingui-explicit-id
+#: src/copy/site-details.ts:189
+msgid "This site has a new place"
+msgstr "This site has a new place"
 
 #. js-lingui-explicit-id
 #: src/copy/studio-steel-feet.ts:29
@@ -49105,7 +49363,7 @@ msgid "Today, {from}–{to}"
 msgstr "Today, {from}–{to}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:195
+#: src/copy/proposal-screens-words.ts:209
 #: src/copy/team.ts:58
 msgid "Today, {time}"
 msgstr "Today, {time}"
@@ -49490,11 +49748,11 @@ msgstr "Try a part of the invoice number."
 #: src/copy/proposal-after-in-force.ts:37
 #: src/copy/proposal-after-links.ts:38
 #: src/copy/proposal-after-list.ts:56
-#: src/copy/proposal-after-list.ts:235
+#: src/copy/proposal-after-list.ts:238
 #: src/copy/proposal-after-messages.ts:39
 #: src/copy/proposal-after-track.ts:37
 #: src/copy/proposal-after-versions.ts:55
-#: src/copy/proposal-after-won.ts:24
+#: src/copy/proposal-after-won.ts:26
 #: src/copy/proposal-builder-steps.ts:25
 #: src/copy/proposal-defaults-words.ts:59
 #: src/copy/proposal-template.ts:65
@@ -50447,10 +50705,15 @@ msgid "Use {length}"
 msgstr "Use {length}"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:265
+#: src/copy/proposal-after-list.ts:268
 #: src/copy/studio-roof-list.ts:62
 msgid "Use {name}"
 msgstr "Use {name}"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:64
+msgid "Use {number} for another customer"
+msgstr "Use {number} for another customer"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:42
@@ -50672,6 +50935,11 @@ msgid "Use this design?"
 msgstr "Use this design?"
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:65
+msgid "Use this draft for another customer"
+msgstr "Use this draft for another customer"
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-after-list.ts:43
 msgid "Use this draft for another lead"
 msgstr "Use this draft for another lead"
@@ -50682,7 +50950,7 @@ msgid "Use this frame"
 msgstr "Use this frame"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:266
+#: src/copy/proposal-after-list.ts:269
 msgid "Use this lead"
 msgstr "Use this lead"
 
@@ -50870,7 +51138,7 @@ msgid "Version"
 msgstr "Version"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:56
+#: src/copy/proposal-after-won.ts:60
 msgid "Version {accepted} accepted, version {newer} not answered"
 msgstr "Version {accepted} accepted, version {newer} not answered"
 
@@ -50931,12 +51199,12 @@ msgid "Version {version} did not print after two tries. The customer’s page st
 msgstr "Version {version} did not print after two tries. The customer’s page still shows every figure. Ask for the PDF again to try once more."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:223
+#: src/copy/proposal-screens-words.ts:237
 msgid "Version {version} is newer and not in force. Open the versions to put it in force."
 msgstr "Version {version} is newer and not in force. Open the versions to put it in force."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:98
+#: src/copy/proposal-screens-words.ts:112
 msgid "Version {version} is now in force on the project"
 msgstr "Version {version} is now in force on the project"
 
@@ -52992,7 +53260,7 @@ msgstr "Who gets it"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-after-links.ts:111
-#: src/copy/proposal-after-list.ts:260
+#: src/copy/proposal-after-list.ts:263
 msgid "Who is it for?"
 msgstr "Who is it for?"
 
@@ -53425,7 +53693,7 @@ msgid "Won so far"
 msgstr "Won so far"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-screens-words.ts:226
+#: src/copy/proposal-screens-words.ts:240
 msgid "Won without an accepted proposal"
 msgstr "Won without an accepted proposal"
 
@@ -53843,6 +54111,11 @@ msgid "You can look around. Only the designer can line it up."
 msgstr "You can look around. Only the designer can line it up."
 
 #. js-lingui-explicit-id
+#: src/copy/connection.ts:43
+msgid "You can look here. An editor can change this page."
+msgstr "You can look here. An editor can change this page."
+
+#. js-lingui-explicit-id
 #: src/copy/studio-wiring.ts:56
 msgid "You can look, not change"
 msgstr "You can look, not change"
@@ -53884,7 +54157,7 @@ msgid "You can still call us later."
 msgstr "You can still call us later."
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-won.ts:61
+#: src/copy/proposal-after-won.ts:65
 msgid "You can still mark won. The project will say so."
 msgstr "You can still mark won. The project will say so."
 
@@ -53902,6 +54175,11 @@ msgstr "You can view this design. You cannot change it."
 #: src/copy/api-error.ts:59
 msgid "You can't remove your own EPC Owner — another EPC Owner can."
 msgstr "You can't remove your own EPC Owner — another EPC Owner can."
+
+#. js-lingui-explicit-id
+#: src/copy/connection.ts:36
+msgid "You cannot open this now"
+msgstr "You cannot open this now"
 
 #. js-lingui-explicit-id
 #: src/copy/proposal-builder-performance.ts:33
@@ -54150,6 +54428,11 @@ msgid "Your {size} kW solar proposal"
 msgstr "Your {size} kW solar proposal"
 
 #. js-lingui-explicit-id
+#: src/copy/connection.ts:37
+msgid "Your access has ended. Ask the person who runs your company’s app."
+msgstr "Your access has ended. Ask the person who runs your company’s app."
+
+#. js-lingui-explicit-id
 #: src/copy/shell.ts:55
 msgid "Your access to {company} was removed"
 msgstr "Your access to {company} was removed"
@@ -54304,6 +54587,11 @@ msgid "Your company has reached its invite limit for the last 24 hours."
 msgstr "Your company has reached its invite limit for the last 24 hours."
 
 #. js-lingui-explicit-id
+#: src/copy/connection.ts:40
+msgid "Your company is paused. You can look and download. You cannot change anything."
+msgstr "Your company is paused. You can look and download. You cannot change anything."
+
+#. js-lingui-explicit-id
 #: src/copy/setup-ready.ts:23
 msgid "Your company is set up."
 msgstr "Your company is set up."
@@ -54367,6 +54655,11 @@ msgstr "Your current account"
 #: src/copy/payment-terms.ts:46
 msgid "Your customer sees this when you save"
 msgstr "Your customer sees this when you save"
+
+#. js-lingui-explicit-id
+#: src/studio-words.ts:72
+msgid "Your customers did not load"
+msgstr "Your customers did not load"
 
 #. js-lingui-explicit-id
 #: src/copy/role-card.ts:89
@@ -54629,6 +54922,11 @@ msgid "Your last change is not saved yet. Try again when it is."
 msgstr "Your last change is not saved yet. Try again when it is."
 
 #. js-lingui-explicit-id
+#: src/studio-words.ts:57
+msgid "Your last change was not saved. The draft stays with the customer, for {person}."
+msgstr "Your last change was not saved. The draft stays with the customer, for {person}."
+
+#. js-lingui-explicit-id
 #: src/copy/proposal-builder-steps.ts:27
 msgid "Your last change was not saved. The draft stays with the lead, for {person}."
 msgstr "Your last change was not saved. The draft stays with the lead, for {person}."
@@ -54644,7 +54942,7 @@ msgid "Your leads at a glance"
 msgstr "Your leads at a glance"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-after-list.ts:233
+#: src/copy/proposal-after-list.ts:236
 msgid "Your leads did not load"
 msgstr "Your leads did not load"
 

@@ -19,6 +19,7 @@ import {
 import { minorUnitsToDecimal, proposalNumberOf } from '@raylinea/domain/server';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { memberRefOf } from '@raylinea/server/wire-parts';
+import { dealHost } from '../deal/deal.public';
 import { SettingsService } from '../settings/settings.public';
 import { ProposalDesignsRegistry } from './proposals.designs.registry';
 import {
@@ -151,9 +152,8 @@ function headOf(
       closed: countOf('closed'),
     },
     waitingValue: minorUnitsToDecimal(minorUnits(waiting), digits),
-    // *New proposal* starts with a new deal: offered only to who can save one.
     canStart:
-      may(reader.rights, 'crm.add_edit_leads') &&
+      dealHost().startsFromList(reader.rights) &&
       may(reader.rights, 'proposals.create_edit_proposals'),
   };
 }

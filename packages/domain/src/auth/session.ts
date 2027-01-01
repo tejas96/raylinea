@@ -1,3 +1,4 @@
+import type { StudioStanding } from '../authz/rights';
 import type { RolePreset } from '../authz/roles';
 import type { UiLanguage } from '../format/languages';
 import type { MeasurementSystem } from '../format/pack';
@@ -41,6 +42,7 @@ export type SessionPhase = 'booting' | 'signedOut' | 'signedIn';
 export interface SessionUser {
   id: string;
   name: string;
+  /** Empty for a person of a connected product that sent no phone. */
   phoneE164: string;
   /** The person's own interface language — what the i18n provider follows. */
   interfaceLanguage: UiLanguage;
@@ -52,7 +54,12 @@ export interface SessionUser {
    */
   studioHelpersOff: readonly string[];
   /** Null until a company exists — the signup that resumes at the company step. */
-  tenant: { id: string; roles: readonly RolePreset[] } | null;
+  tenant: {
+    id: string;
+    roles: readonly RolePreset[];
+    /** Said of a person of a connected product, who holds no role of ours. */
+    studio?: StudioStanding;
+  } | null;
 }
 
 /**
@@ -81,6 +88,13 @@ export type SignInDoor = 'sign-in' | 'signup';
 export interface KnownAccount {
   readonly next: SessionUser;
 }
+
+/**
+ * Why an app that lends a page its sign-in lends none. `not-now` ends nothing: the page waits, as it
+ * does with no internet.
+ */
+export const TOKEN_REFUSALS = ['signed-out', 'no-right', 'not-now'] as const;
+export type TokenRefusal = (typeof TOKEN_REFUSALS)[number];
 
 /**
  * Why the server stopped a session this device held. The SERVER names it — only it

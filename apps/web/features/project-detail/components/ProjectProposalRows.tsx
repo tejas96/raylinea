@@ -8,11 +8,10 @@ import {
   shareToastWords,
 } from '@raylinea/i18n';
 import { useI18n } from '@raylinea/i18n/react';
-import { OneToast } from '@raylinea/studio/host';
+import { OneToast, proposalVersionsPath } from '@raylinea/studio/host';
 import { type FocusAfter, ProjectProposalSection } from '@raylinea/ui';
 import { copyText, openExternal } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
-import { proposalVersionsPath } from '../../shell';
 
 /**
  * What a project says of its proposal on the web, drawn by the shared

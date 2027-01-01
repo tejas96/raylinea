@@ -94,6 +94,23 @@
           ]
         }
       },
+      "app-studio-web": {
+        "dependencies": {
+          "allow": [
+            "app-studio-web",
+            "contracts",
+            "data",
+            "domain",
+            "env",
+            "forms",
+            "i18n",
+            "studio",
+            "theme",
+            "ui",
+            "config"
+          ]
+        }
+      },
       "app-mobile": {
         "dependencies": {
           "allow": [

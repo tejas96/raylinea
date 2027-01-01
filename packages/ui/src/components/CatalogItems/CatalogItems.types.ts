@@ -28,7 +28,8 @@ export interface CatalogItemsProps {
    * load failure with *Try again*, nothing else drawn.
    */
   read: Read<unknown>;
-  strip: CatalogStrip;
+  /** `null` for a person who reads no releases. */
+  strip: CatalogStrip | null;
   /** The one info line naming whose acts these are; `null` for a person who administers. */
   viewOnly: TranslatedText | null;
   /** The first-day card's sentence; `null` once the tenant has something of its own. */
@@ -39,6 +40,8 @@ export interface CatalogItemsProps {
   onFilter: (filter: CatalogFilter) => void;
   sort: CatalogSort;
   onSort: (sort: CatalogSort) => void;
+  /** Without it the list names no price: no price column, and no order by one. */
+  seesPrices: boolean;
   /** The market's declared schemes; empty draws no compliance column, badge, gap or scheme filter. */
   schemes: readonly string[];
   rows: readonly CatalogRow[];

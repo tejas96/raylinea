@@ -1,0 +1,36 @@
+/* A developer's page: rows of plain buttons, and the studio in the rest of the window. */
+.tp-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.tp-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  padding: var(--sp-3);
+}
+
+.tp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.tp-act {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  background: var(--fill);
+}
+
+.tp-act[aria-pressed="true"] {
+  background: var(--text-primary);
+  color: var(--canvas);
+}
+
+.tp-frame {
+  flex: 1;
+  width: 100%;
+}

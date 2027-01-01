@@ -83,6 +83,7 @@ export function ItemsPanel({
           onFilter={(filter) => panel.change({ filter })}
           sort={view.sort}
           onSort={(sort) => panel.change({ sort })}
+          seesPrices={facts.seesPrices}
           schemes={facts.schemes}
           rows={shown.rows}
           kindCounts={facts.kindCounts}

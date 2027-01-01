@@ -24,6 +24,9 @@ export interface ProposalReaderWords {
   readonly failedTitle: TranslatedText;
   readonly failedMessage: TranslatedText;
   readonly retry: TranslatedText;
+  /** A draft with no price has no page yet. */
+  readonly emptyTitle: TranslatedText;
+  readonly emptyMessage: TranslatedText;
 }
 
 /** What the reader draws: one version's frozen snapshot, and the words its pages say. */
@@ -45,7 +48,7 @@ export type ProposalReaderAct = 'new_version' | 'pdf' | 'share';
  * with New version and Share. Desktop: the acts, a column of thumbnails and the pages beside it.
  */
 export interface ProposalReaderProps {
-  readonly read: Exclude<Read<ProposalReaderDocument>, { readonly kind: 'empty' }>;
+  readonly read: Read<ProposalReaderDocument>;
   readonly words: ProposalReaderWords;
   /** `wide` draws the thumbnail column and the acts in a row; `narrow` the pill and the dock. */
   readonly room: 'wide' | 'narrow';

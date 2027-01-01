@@ -2,7 +2,7 @@
 import { type ProposalListScreen as ListView, useProposalListScreen } from '@raylinea/data/react';
 import type { DealSegment } from '@raylinea/domain';
 import {
-  pickLeadLine,
+  pickLeadRow,
   pickLeadWords,
   proposalActFailureWords,
   proposalListPageWords,
@@ -45,8 +45,8 @@ interface NewCustomerProps {
 export function ProposalListScreen({
   NewCustomer,
 }: {
-  /** The app's own form for a customer it does not know yet. */
-  NewCustomer: ComponentType<NewCustomerProps>;
+  /** The app's own form for a customer it does not know yet; none in the separate studio. */
+  NewCustomer?: ComponentType<NewCustomerProps>;
 }) {
   const { t, format, formats } = useProposalFormats();
   const router = useRouter();
@@ -96,7 +96,7 @@ export function ProposalListScreen({
         loadingMore={screen.loadingMore}
         focusAfter={room}
       />
-      {flow.stage === 'capture' ? (
+      {flow.stage === 'capture' && NewCustomer !== undefined ? (
         <NewCustomer
           onLeft={flow.close}
           onLead={flow.startOn}
@@ -116,7 +116,7 @@ export function ProposalListScreen({
       <PickLeadSheet
         open={flow.stage === 'pick'}
         onClose={flow.close}
-        words={pickLeadWords(t)}
+        words={pickLeadWords(t, flow.copyOf !== null)}
         query={flow.picker.query}
         onQuery={flow.picker.setQuery}
         leads={pickRowsOf(flow, format.phone)}
@@ -130,16 +130,9 @@ export function ProposalListScreen({
   );
 }
 
-/** A lead the copy can start on, as the picker lists it: its name, else its number, and where it is. */
+/** The customers a proposal can start on, as the picker lists them. */
 function pickRowsOf(flow: ListView['flow'], phone: (e164: string) => string) {
   const { leads } = flow.picker;
   if (leads.kind !== 'ready') return leads;
-  return {
-    ...leads,
-    value: leads.value.map((lead) => ({
-      id: lead.id,
-      name: lead.name ?? phone(lead.phoneE164),
-      line: pickLeadLine({ city: lead.city, phone: phone(lead.phoneE164) }),
-    })),
-  };
+  return { ...leads, value: leads.value.map((lead) => pickLeadRow(lead, phone)) };
 }

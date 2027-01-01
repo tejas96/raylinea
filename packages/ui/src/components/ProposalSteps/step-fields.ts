@@ -78,6 +78,7 @@ export function termsField(view: TermsStepView): RichTextProps {
     value: view.terms,
     onChange: view.onChange,
     onCommit: view.onCommit,
+    disabled: view.atRest === true,
     minHeight: 190,
     marksOnly: true,
     countOnTop: true,

@@ -221,6 +221,8 @@ export const queryKeys = {
     /** The live number check: under the prefix, so a capture asks again. */
     match: (tenantId: string, phoneE164: string) => ['crm', tenantId, 'match', phoneE164] as const,
     leads: (tenantId: string, ask: unknown) => ['crm', tenantId, 'leads', ask] as const,
+    /** The deals a proposal can start on, as its picker lists them. */
+    startable: (tenantId: string, ask: unknown) => ['crm', tenantId, 'startable', ask] as const,
     /** My Day: under the prefix, so every CRM write asks again. */
     myDay: (tenantId: string) => ['crm', tenantId, 'my-day'] as const,
     inbox: (tenantId: string, ask: unknown) => ['crm', tenantId, 'inbox', ask] as const,

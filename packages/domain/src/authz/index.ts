@@ -33,7 +33,7 @@ export {
   roleReference,
   visibilityScope,
 } from './reference';
-export type { Rights, StudioAccess } from './rights';
+export type { Rights, StudioAccess, StudioStanding } from './rights';
 export { may, mayFully, rightsOfAccess, rightsOfRoles, STUDIO_ACCESS } from './rights';
 export type { RoleCard, RoleCardDecider, RoleCardLineKey, RoleCardNames } from './role-card';
 export {

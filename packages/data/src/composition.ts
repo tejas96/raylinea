@@ -10,7 +10,7 @@ import {
   createCatalogImportRepository,
 } from './catalog/import-repository';
 import { type CatalogRepository, createCatalogRepository } from './catalog/repository';
-import { createApiClient } from './client/client';
+import { createApiClient, createStudioClient } from './client/client';
 import { type ActivitiesRepository, createActivitiesRepository } from './crm/activities-repository';
 import { createLeadAssignRepository, type LeadAssignRepository } from './crm/assign-repository';
 import { createLeadCallsRepository, type LeadCallsRepository } from './crm/calls-repository';
@@ -71,6 +71,11 @@ import {
 import { createSearchRepository, type SearchRepository } from './search/repository';
 import { createSettingsRepository, type SettingsRepository } from './settings/repository';
 import { createStudioRepositories, type StudioRepositories } from './studio/studio-repositories';
+import {
+  createStudioDealsRepository,
+  type StudioDealsRepository,
+} from './studio-app/deals-repository';
+import { studioPersonCalls } from './studio-app/person-calls';
 import { createTenantRepository, type TenantRepository } from './tenant/repository';
 import type { TokenStorage } from './transport/storage';
 import {
@@ -127,6 +132,8 @@ export interface Repositories extends StudioRepositories {
   customerLinks: CustomerLinksRepository;
   /** The customer's own side of a link: signed-out, the token its whole authority. */
   customerLinkPublic: CustomerLinkPublicRepository;
+  /** The deals of the separate studio; `null` in Raylinea, where a deal is a lead. */
+  studioDeals: StudioDealsRepository | null;
 }
 
 type RepositoryRegistryConfig = { baseUrl: string } & (
@@ -143,6 +150,8 @@ type RepositoryRegistryConfig = { baseUrl: string } & (
   | {
       mode: 'borrowed';
       token: BorrowedToken;
+      /** The page is the separate studio's, and so is its server. */
+      studio: boolean;
       session: SessionSignals;
       language: ReaderLanguage;
       blocked: BlockedSignals;
@@ -188,10 +197,17 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
               blocked: config.blocked,
             });
   const api = createApiClient(config.baseUrl, transport);
+  const auth = createAuthRepository(api);
+  const user = createUserRepository(api);
+  const studio =
+    config.mode === 'borrowed' && config.studio
+      ? { api: createStudioClient(config.baseUrl, transport), token: config.token }
+      : null;
+  const own = studio === null ? null : studioPersonCalls(studio.api, studio.token);
   return {
     audit: createAuditRepository(api),
     notification: createNotificationRepository(api),
-    auth: createAuthRepository(api),
+    auth: own === null ? auth : { ...auth, session: own.session },
     catalog: createCatalogRepository(api),
     catalogImport: createCatalogImportRepository(api),
     file: createFileRepository(api),
@@ -206,7 +222,7 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     search: createSearchRepository(api),
     settings: createSettingsRepository(api),
     tenant: createTenantRepository(api),
-    user: createUserRepository(api),
+    user: own === null ? user : { ...user, updateMe: own.updateMe },
     activities: createActivitiesRepository(api),
     contacts: createContactsRepository(api),
     customerMerge: createCustomerMergeRepository(api),
@@ -230,5 +246,6 @@ export function createRepositoryRegistry(config: RepositoryRegistryConfig): Repo
     ...createStudioRepositories(api),
     customerLinks: createCustomerLinksRepository(api),
     customerLinkPublic: createCustomerLinkPublicRepository(api),
+    studioDeals: studio === null ? null : createStudioDealsRepository(studio.api),
   };
 }

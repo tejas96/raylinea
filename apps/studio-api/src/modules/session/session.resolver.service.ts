@@ -5,6 +5,10 @@ import type { Request } from 'express';
 import { StudioPersonRepository } from './session.person.repository';
 import { StudioTokenService } from './session.token.service';
 
+/** What anybody of a paused company reads when they change something. */
+export const PAUSED_REFUSAL =
+  'This company is paused. You can look and download, but not change anything.';
+
 const BEARER = 'Bearer ';
 
 /** The bearer of a request. No cookie: the studio shows inside another website, where a cookie is refused. */
@@ -34,6 +38,11 @@ export class StudioSessionResolver implements SessionResolver {
       membership: { tenantId, access, seesAll, paused },
       expiry: { expiresAt, lastForegroundActivityAt: null },
     };
-    return { session, rights: rightsOfAccess(access, seesAll), sessionId: null };
+    return {
+      session,
+      rights: rightsOfAccess({ access, seesAll, paused }),
+      refusal: paused ? PAUSED_REFUSAL : 'Only an editor can do this.',
+      sessionId: null,
+    };
   }
 }

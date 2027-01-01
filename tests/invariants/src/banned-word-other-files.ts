@@ -25,8 +25,11 @@ const WORD_DIRS = [
   'apps/mobile/src',
   'apps/mobile/App.tsx',
   'apps/web/app',
+  'apps/studio-web/app',
   'apps/web/features',
+  'apps/studio-web/features',
   'apps/web/lib',
+  'apps/studio-web/lib',
   'packages/db/migrations',
   'packages/db/studio-migrations',
   'packages/server/src',
@@ -38,6 +41,7 @@ const WORD_FILES = [
   'apps/mobile/ios/RaylineaMobile/Info.plist',
   'apps/mobile/android/app/src/main/res/values/strings.xml',
   'apps/web/next.config.ts',
+  'apps/studio-web/next.config.ts',
 ];
 
 const blankComments: Record<string, (text: string) => string> = {

@@ -14,6 +14,7 @@ import {
   withLatinDigits,
 } from '@raylinea/domain';
 import { loadCatalog, SOURCE_CATALOG } from './languages';
+import { studioWords } from './studio-words';
 
 /** A sentence as a copy module authors it: the id IS the English source text — THE CONVENTION. */
 export interface MessageRef {
@@ -61,6 +62,9 @@ export async function createTranslator(locale: UiLanguage): Promise<Translator> 
   activate(i18n, locale, await loadCatalog(locale));
   return translatorFor(i18n, locale);
 }
+
+/** Whose app reads the catalog: Raylinea's, or the separate studio, which has no leads (`studio-words.ts`). */
+type WordsFor = 'raylinea' | 'studio';
 
 /** The live, switchable runtime one app mount owns. The React provider wraps this. */
 export interface I18nRuntime {
@@ -120,16 +124,21 @@ function translatorFor(i18n: I18n, locale: UiLanguage): Translator {
  * English rather than a flash of raw keys or a warning storm. Switching to another language
  * is the async path, because that catalog has to be fetched.
  */
-export function createI18nRuntime(initial: UiLanguage = UI_SOURCE_LOCALE): I18nRuntime {
+export function createI18nRuntime(
+  initial: UiLanguage = UI_SOURCE_LOCALE,
+  app: WordsFor = 'raylinea',
+): I18nRuntime {
   const i18n = setupI18n();
-  activate(i18n, SOURCE_CATALOG.locale, SOURCE_CATALOG.messages);
+  const use = (locale: UiLanguage, messages: Messages) =>
+    activate(i18n, locale, app === 'studio' ? studioWords(messages) : messages);
+  use(SOURCE_CATALOG.locale, SOURCE_CATALOG.messages);
   let current = SOURCE_CATALOG.locale;
   let asked = current;
   if (initial !== SOURCE_CATALOG.locale) {
     // Fire-and-forget: the caller gets a usable runtime now and the requested language
     // arrives a tick later. The provider re-renders on Lingui's change event.
     void loadCatalog(initial).then((messages) => {
-      activate(i18n, initial, messages);
+      use(initial, messages);
       current = initial;
     });
   }
@@ -145,7 +154,7 @@ export function createI18nRuntime(initial: UiLanguage = UI_SOURCE_LOCALE): I18nR
       // A catalog takes time to load, and a later switch may have been asked for meanwhile — the
       // mount following a person who just signed in. The last language asked for wins.
       if (asked !== next) return;
-      activate(i18n, next, messages);
+      use(next, messages);
       current = next;
     },
     t: (message, values) => wordsOf(i18n, message, values),

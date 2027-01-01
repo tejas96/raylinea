@@ -14,8 +14,10 @@
   min-width: 0;
 }
 
-/* The page's own head, on the form's measure. */
+/* The page's own head, on the form's measure, and what it asks under it. */
 .hg-site-head {
+  display: grid;
+  gap: var(--sp-4);
   width: 100%;
   max-width: var(--hg-site-measure);
   margin-inline: auto;

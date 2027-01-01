@@ -3,6 +3,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import {
   type PaymentTermsPage,
   type PaymentTermsScreen as PaymentTermsScreenView,
+  useLookOnly,
   usePaymentTermsScreen,
 } from '@raylinea/data/react';
 import {
@@ -60,6 +61,7 @@ function PaymentTermsIn({ screen }: { screen: PaymentTermsScreenView }) {
   const { t } = useI18n();
   const format = useFormat();
   const { page } = screen;
+  const atRest = useLookOnly() !== null;
   const [room, width] = useOwnWidth<HTMLDivElement>();
   const wide = width !== null && width >= TERMS_WIDE_FROM;
   const editor = page.editor;
@@ -79,6 +81,7 @@ function PaymentTermsIn({ screen }: { screen: PaymentTermsScreenView }) {
         archivedCount={page.cards.archived.length}
         cards={termsCardsOf(screen.cards, editor?.draft.id ?? null, context)}
         columns={wide ? 2 : 1}
+        atRest={atRest}
         onOpen={screen.openCard}
         onAdd={screen.add}
         onToggleArchived={screen.toggleArchived}

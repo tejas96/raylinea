@@ -1,5 +1,4 @@
 'use client';
-import { SETTINGS_SEGMENT } from '@raylinea/domain';
 import { copyText, openExternal, saveFile } from '@raylinea/ui/web';
 import { useRouter } from 'next/navigation';
 import { useStudioHost } from '../../host/studio-host';
@@ -11,7 +10,11 @@ import { useStudioHost } from '../../host/studio-host';
  */
 export function useProposalMoves() {
   const router = useRouter();
-  const { paths } = useStudioHost();
+  const { paths, product } = useStudioHost();
+  /** To a page of the product around; its act is not offered where there is none. */
+  const toProduct = (path: string | undefined) => {
+    if (path !== undefined) router.push(path);
+  };
   const copy = copyText;
   return {
     toList: () => router.push(paths.proposals),
@@ -22,15 +25,15 @@ export function useProposalMoves() {
       router.push(paths.proposalDocument(proposalId, version)),
     toVersions: (proposalId: string) => router.push(paths.proposalVersions(proposalId)),
     toLinks: (proposalId: string) => router.push(paths.proposalLinks(proposalId)),
-    toLead: (leadId: string) => router.push(paths.lead(leadId)),
+    toLead: (leadId: string) => toProduct(product?.lead(leadId)),
     /** The lead's page, whose dialler answers a customer who may not be dialled from here. */
-    callLead: (leadId: string) => router.push(paths.lead(leadId)),
+    callLead: (leadId: string) => toProduct(product?.lead(leadId)),
     /** Hands the number to the device's dialler — a `tel:` link, as Lead Detail's *Call*. */
     dial: (phoneE164: string) => window.location.assign(`tel:${phoneE164}`),
-    toLeadWon: (leadId: string) => router.push(paths.leadWon(leadId)),
-    toProject: (projectId: string) => router.push(paths.project(projectId)),
+    toLeadWon: (leadId: string) => toProduct(product?.leadWon(leadId)),
+    toProject: (projectId: string) => toProduct(product?.project(projectId)),
     toDesign: (designId: string) => router.push(paths.designResult(designId)),
-    toTaxNumber: () => router.push(paths.settingsRow(SETTINGS_SEGMENT.company_profile)),
+    toTaxNumber: () => toProduct(product?.companyProfile),
     /**
      * The chat opens with the words typed. The view model hands over only a message with a chat
      * address: where the market names none, it copies the words itself (`chatOrCopy`).

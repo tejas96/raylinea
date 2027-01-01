@@ -56,6 +56,15 @@
       "port": 8085
     },
     {
+      "name": "studio-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "lsof -ti tcp:3004 -sTCP:LISTEN >/dev/null && { echo 'port 3004 is busy: reuse that server, or free it with clean-dev-ports'; exit 1; }; log=\"$(git rev-parse --show-toplevel)/.qa/studio-web.log\"; mkdir -p \"${log%/*}\"; exec > >(tee \"$log\") 2>&1; exec pnpm --filter @raylinea/studio-web dev"
+      ],
+      "port": 3004
+    },
+    {
       "name": "mobile-metro",
       "runtimeExecutable": "bash",
       "runtimeArgs": [

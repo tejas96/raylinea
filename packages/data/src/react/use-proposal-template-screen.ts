@@ -185,7 +185,7 @@ export function useProposalTemplateScreen(
       said,
       {
         incentiveScheme,
-        preparedBy: { name: user?.name ?? '', phoneE164: user?.phoneE164 ?? null },
+        preparedBy: { name: user?.name ?? '', phoneE164: user?.phoneE164 || null },
         language: user?.interfaceLanguage ?? UI_SOURCE_LOCALE,
       },
       defaults.terms,

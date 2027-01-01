@@ -1,5 +1,5 @@
+import { SITE_DETAILS_FROM_PROPOSALS } from '@raylinea/studio/host';
 import { SiteDetailsScreen } from '@raylinea/studio/studio';
-import { SITE_DETAILS_FROM_PROPOSALS } from '../../../../../features/shell';
 
 /**
  * Route entry for /designs/<id>/site — routing only: the Site details a design starts

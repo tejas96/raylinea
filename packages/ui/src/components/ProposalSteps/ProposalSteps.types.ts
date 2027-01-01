@@ -10,15 +10,16 @@ import type {
   PaymentStepView,
   PerformanceStepView,
   SystemStepView,
-  TermsStepView,
   TimelineStepView,
   TrackRecordStepView,
 } from './ProposalSteps.parts.types';
 import type { FieldMarks, StepNotice } from './ProposalSteps.shared.types';
 import type { ProposalStepWords } from './ProposalSteps.words.types';
+import type { TermsStepView } from './TermsStep.types';
 
 export type * from './ProposalSteps.parts.types';
 export type * from './ProposalSteps.shared.types';
+export type * from './TermsStep.types';
 
 /**
  * The builder's eleven steps, drawn from one view per

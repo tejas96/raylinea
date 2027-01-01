@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import { type DbTransaction, project, task } from '@raylinea/db';
-import { isClosed, type NotificationType, PROPOSAL_TASK_PROVENANCES } from '@raylinea/domain';
+import { isClosed, may, type NotificationType, PROPOSAL_TASK_PROVENANCES } from '@raylinea/domain';
 import {
   customerLinkNotice,
   designReturnedNotice,
@@ -57,6 +57,9 @@ export class CrmDealHost implements DealHost, OnModuleInit {
   onModuleInit(): void {
     attachDealHost(this);
   }
+
+  /** *New proposal* saves a lead first. */
+  startsFromList: DealHost['startsFromList'] = (rights) => may(rights, 'crm.add_edit_leads');
 
   hold: DealHost['hold'] = async (tx, reader, dealId) =>
     heldOf(await lockLeadInScope(tx, reader, dealId));

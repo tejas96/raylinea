@@ -1,9 +1,9 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import {
-  CATALOG_SORTS,
   type CatalogFilter,
   COMPONENT_KINDS,
   type ComponentKind,
+  catalogSortsFor,
   PANEL_TECHNOLOGIES,
   PANEL_WATT_RANGE,
   type PanelTechnology,
@@ -216,7 +216,10 @@ export function catalogKindsChosen(
  * wide one's menu does.
  */
 export function catalogFilterBodyOf(
-  props: Pick<CatalogItemsProps, 'words' | 'schemes' | 'filter' | 'onFilter' | 'sort' | 'onSort'>,
+  props: Pick<
+    CatalogItemsProps,
+    'words' | 'schemes' | 'filter' | 'onFilter' | 'sort' | 'onSort' | 'seesPrices'
+  >,
   narrow: boolean,
 ): ListFilterBody {
   const { words, onFilter } = props;
@@ -228,12 +231,13 @@ export function catalogFilterBodyOf(
     onClear: () => onFilter(catalogFilterOf(clearedFilterValue(dimensions))),
   };
   if (!narrow) return body;
+  const sorts = catalogSortsFor(props.seesPrices);
   return filterWithSortOf(body, {
     title: words.sortLabel,
     chosen: props.sort,
-    choices: CATALOG_SORTS.map((each) => ({ key: each, label: words.sorts[each] })),
+    choices: sorts.map((each) => ({ key: each, label: words.sorts[each] })),
     onChoose: (key) => {
-      const next = CATALOG_SORTS.find((each) => each === key);
+      const next = sorts.find((each) => each === key);
       if (next !== undefined) props.onSort(next);
     },
   });

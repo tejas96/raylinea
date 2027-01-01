@@ -228,6 +228,7 @@ export {
   CATALOG_SORTS,
   catalogFiltersOn,
   catalogLayerOf,
+  catalogSortsFor,
   catalogTeaches,
   NO_CATALOG_FILTER,
   PANEL_WATT_RANGE,

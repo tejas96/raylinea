@@ -1,5 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import { useRef } from 'react';
+import { type RefObject, useRef } from 'react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import { Text } from '../../primitives/Text/Text';
 import { useOwnWidth } from '../../primitives/use-own-width';
@@ -74,11 +74,7 @@ export function CatalogItems(props: CatalogItemsProps) {
       className="hg-cat-items hg-focus-target"
       data-wide={wide ? 'true' : undefined}
     >
-      {loading ? (
-        <LoadingBars label={words.loadingRelease} bars={['row']} />
-      ) : (
-        <CatalogStripBar strip={props.strip} focusRef={stripTitle} />
-      )}
+      <Strip {...props} focusRef={stripTitle} />
       {props.viewOnly === null ? null : (
         <Banner kind="info" density="functional" title={props.viewOnly} />
       )}
@@ -104,6 +100,7 @@ export function CatalogItems(props: CatalogItemsProps) {
         onFilter={props.onFilter}
         sort={props.sort}
         onSort={props.onSort}
+        seesPrices={props.seesPrices}
         schemes={props.schemes}
         kindCounts={props.kindCounts}
         wide={wide}
@@ -124,6 +121,18 @@ export function CatalogItems(props: CatalogItemsProps) {
       {wide || loading ? null : <ListEntries props={props} wide={false} />}
     </div>
   );
+}
+
+/** The release strip, or its bar while it is out. */
+function Strip({
+  strip,
+  read,
+  words,
+  focusRef,
+}: CatalogItemsProps & { focusRef: RefObject<HTMLDivElement | null> }) {
+  if (strip === null) return null;
+  if (read.kind === 'loading') return <LoadingBars label={words.loadingRelease} bars={['row']} />;
+  return <CatalogStripBar strip={strip} focusRef={focusRef} />;
 }
 
 /**
@@ -183,6 +192,7 @@ function CatalogList(
     words,
     schemes: props.schemes,
     administers,
+    seesPrices: props.seesPrices,
     money: (amount: string) => formats.money(amount, prices),
   };
   const foot = (

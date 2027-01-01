@@ -40,6 +40,9 @@ export class CardDealHost implements DealHost, OnModuleInit {
     attachDealHost(this);
   }
 
+  /** A new customer is made in the product: the list starts a proposal on a deal that is here. */
+  startsFromList: DealHost['startsFromList'] = () => true;
+
   hold: DealHost['hold'] = (tx, reader, dealId) => held(tx, reader.tenantId, dealId, reader);
 
   holdOfCompany: DealHost['holdOfCompany'] = (tx, tenantId, dealId) =>

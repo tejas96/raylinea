@@ -5,7 +5,24 @@
 export { keptChange, keptInTab } from './kept-for';
 export { OneToast, type ToastLine } from './one-toast';
 export { pickFile } from './pick-file';
-export { type StudioHost, StudioHostProvider, type StudioPaths } from './studio-host';
+export { tokenFromAround } from './product-host';
+export { ReaderMount } from './reader-mount';
+export {
+  type ProductPaths,
+  type StudioHost,
+  StudioHostProvider,
+  type StudioPaths,
+} from './studio-host';
+export {
+  designPath,
+  designSitePath,
+  proposalBuilderPath,
+  proposalDocumentPath,
+  proposalPath,
+  proposalVersionsPath,
+  SITE_DETAILS_FROM_PROPOSALS,
+  studioPaths,
+} from './studio-paths';
 export { openImagePicker, useImageFile } from './use-image-file';
 export { useSpreadsheetFile } from './use-spreadsheet-file';
 export { inPhoneWebView, tokenFromPhone } from './web-view-host';

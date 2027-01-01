@@ -1,0 +1,37 @@
+/* No pill floats over the foot of a page here, so a page keeps clear of the device's own band alone. */
+.sw-frame .hg-shell-page {
+  --hg-shell-foot-clear: env(safe-area-inset-bottom);
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* The line over a page that this person may only look at, in the page's own column. */
+.sw-look-only {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--sp-4) var(--screen-pad-mobile) 0;
+}
+
+@media (min-width: 968px) {
+  .sw-look-only {
+    padding-inline: var(--screen-pad-desktop);
+  }
+}
+
+/* A page that has the whole window and scrolls inside it gives the line its room. */
+.sw-looks[data-focus="true"] {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.sw-looks[data-focus="true"] > .hg-focus-ground {
+  flex: 1;
+  height: auto;
+}
+
+.sw-looks[data-focus="true"] > .sw-look-only {
+  max-width: none;
+}

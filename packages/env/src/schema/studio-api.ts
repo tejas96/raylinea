@@ -1,8 +1,11 @@
 import type { z } from 'zod';
-import { originSchema, portSchema, studioTemporalNamespaceSchema } from './fragments';
+import {
+  originSchema,
+  portSchema,
+  STUDIO_API_PORT_DEFAULT,
+  studioTemporalNamespaceSchema,
+} from './fragments';
 import { refuseHalfStore, serverEnvObject } from './server';
-
-const STUDIO_API_PORT_DEFAULT = 8085;
 
 /**
  * Everything apps/studio-api reads. Its two addresses and its job space have no default: Raylinea's
