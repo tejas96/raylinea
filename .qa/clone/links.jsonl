@@ -131,3 +131,1059 @@
 {"id":"L-STOCK-2-026","does":"STOCK-2-063","changes":"STOCK-2-080","how":"the supplier's state decides how the tax is split. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
 {"id":"L-STOCK-2-027","does":"PROPOSAL-2-001","changes":"STOCK-2-059","how":"the parts list of an accepted proposal becomes a need. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
 {"id":"L-STOCK-2-028","does":"PROJECT-2-004","changes":"STOCK-2-059","how":"a project in installation no longer counts as a need. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-ALL-LOG","does":"SETTINGS-4-001","changes":"APPROVAL-4-016","how":"the change stands in the log and on the record’s history, with old and new value","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-ALL-TIMELINE","does":"LEAD-4-001","changes":"LEAD-4-042","how":"the action stands on the timeline of the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-ALL-NOTICE","does":"TODO-4-008","changes":"PLATFORM-4-008","how":"the right person gets a line under the bell, and nobody else","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-ALL-HOME","does":"LEAD-4-026","changes":"PLATFORM-4-022","how":"home and its figures show the change at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-ALL-AUTO","does":"LEAD-4-001","changes":"AUTOMATION-4-015","how":"an automation or a task rule can start on it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-ALL-RIGHT","does":"SETTINGS-4-017","changes":"PLATFORM-4-009","how":"menu, page, search, export and server all obey the right","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-001","does":"ACCOUNTS-4-001","changes":"ACCOUNTS-4-003","how":"opening bank and cash balances show, the Set up card goes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-002","does":"ACCOUNTS-4-001","changes":"ACCOUNTS-4-019","how":"customer and supplier dues from before stand with their amounts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-003","does":"ACCOUNTS-4-005","changes":"ACCOUNTS-4-015","how":"the new entry is in the money list with amount and account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-004","does":"ACCOUNTS-4-006","changes":"MONEY-4-039","how":"project cost and profit move by the expense amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-005","does":"ACCOUNTS-4-006","changes":"ACCOUNTS-4-015","how":"paid account goes down, entry listed or gone","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-006","does":"ACCOUNTS-4-011","changes":"ACCOUNTS-4-019","how":"we owe the supplier the bill total with its due date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-007","does":"ACCOUNTS-4-011","changes":"ACCOUNTS-4-018","how":"the goods receipt leaves \"without a bill\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-008","does":"ACCOUNTS-4-013","changes":"STOCK-1-105","how":"the supplier is in the purchase supplier list with tax number and days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-009","does":"ACCOUNTS-4-014","changes":"ACCOUNTS-4-019","how":"the due to the supplier drops by the paid amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-010","does":"ACCOUNTS-4-014","changes":"ACCOUNTS-4-015","how":"the bank or cash account goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-011","does":"ACCOUNTS-4-016","changes":"ACCOUNTS-4-003","how":"account balances move by the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-012","does":"ACCOUNTS-4-016","changes":"ACCOUNTS-4-034","how":"balance sheet and profit show it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-013","does":"ACCOUNTS-4-020","changes":"MONEY-4-004","how":"the due row shows \"reminded\" with the day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-014","does":"ACCOUNTS-4-022","changes":"ACCOUNTS-4-003","how":"the account shows with its balance, a hidden one leaves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-015","does":"ACCOUNTS-4-022","changes":"MONEY-4-023","how":"the usual bank account's details print on invoices","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-016","does":"ACCOUNTS-4-023","changes":"ACCOUNTS-4-025","how":"book and bank balance compared for the statement date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-017","does":"ACCOUNTS-4-023","changes":"MONEY-4-010","how":"matched customer money counts on the project and its invoice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-018","does":"ACCOUNTS-4-024","changes":"MONEY-4-025","how":"invoice balance drops, or comes back on undo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-019","does":"ACCOUNTS-4-024","changes":"ACCOUNTS-4-015","how":"an expense or customer payment is added or removed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-020","does":"ACCOUNTS-4-027","changes":"ACCOUNTS-4-026","how":"periods and figures follow monthly or quarterly and the status","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-021","does":"ACCOUNTS-4-027","changes":"MONEY-4-023","how":"tax lines and legal text on new invoices change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-022","does":"ACCOUNTS-4-030","changes":"MONEY-4-009","how":"a receipt in the closed period is reversed with today's date, not removed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-023","does":"ACCOUNTS-4-030","changes":"MONEY-4-045","how":"expense change is refused with \"books are closed to <date>\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-024","does":"ACCOUNTS-4-031","changes":"ACCOUNTS-4-034","how":"profit and balance sheet are worked out the chosen way, with the warning","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-025","does":"ACCOUNTS-4-031","changes":"ACCOUNTS-1-002","how":"stock shows as owned or as cost","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-026","does":"ACCOUNTS-4-032","changes":"ACCOUNTS-4-006","how":"the category can or cannot be picked on an expense","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-027","does":"ACCOUNTS-4-032","changes":"ACCOUNTS-4-034","how":"opening balances stand in the balance sheet","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-028","does":"ACCOUNTS-4-035","changes":"ACCOUNTS-4-034","how":"the reports move by the debit and credit lines","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-029","does":"ACCOUNTS-4-036","changes":"MONEY-4-010","how":"the step shows paid or part paid with the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-030","does":"ACCOUNTS-4-036","changes":"MONEY-4-025","how":"the invoice balance drops","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-031","does":"ACCOUNTS-4-038","changes":"ACCOUNTS-4-039","how":"the export file carries these ledger names and tax codes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-032","does":"ACCOUNTS-4-039","changes":"MONEY-4-038","how":"exported papers are marked and left out of the next export","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-033","does":"ACCOUNTS-4-043","changes":"ACCOUNTS-4-015","how":"each month an entry \"to confirm\" appears","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-034","does":"ACCOUNTS-4-043","changes":"MONEY-4-052","how":"the coming cost is in cash ahead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-035","does":"ACCOUNTS-4-044","changes":"ACCOUNTS-4-017","how":"each checked file is a bill with its file","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-036","does":"ACCOUNTS-4-044","changes":"ACCOUNTS-4-019","how":"supplier dues go up by the bill total","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-037","does":"ACCOUNTS-4-045","changes":"ACCOUNTS-4-017","how":"a bill with the original XML attached","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-038","does":"ACCOUNTS-4-045","changes":"ACCOUNTS-4-019","how":"supplier due with the date of the invoice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-039","does":"INTEGRATION-4-008","changes":"MONEY-4-029","how":"a payment link can be made instead of the jump to Connections","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-040","does":"INTEGRATION-4-008","changes":"MONEY-4-031","how":"online payments book themselves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-041","does":"INTEGRATION-4-009","changes":"MONEY-4-038","how":"the export file uses these company, tax, bank and customer ledger names","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-042","does":"INTEGRATION-4-009","changes":"ACCOUNTS-4-039","how":"accounts export uses the same names","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-043","does":"INTEGRATION-4-011","changes":"SUBSIDY-4-019","how":"matched applications take the portal's state and numbers, tally shown","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-044","does":"MONEY-4-002","changes":"MONEY-4-004","how":"due and upcoming amounts follow the steps","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-045","does":"MONEY-4-002","changes":"PORTAL-4-063","how":"the customer sees the steps with amounts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-046","does":"MONEY-4-003","changes":"MONEY-4-004","how":"the amount moves to due with its date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-047","does":"MONEY-4-003","changes":"PORTAL-4-063","how":"the step shows as due with a way to pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-048","does":"MONEY-4-006","changes":"MONEY-4-004","how":"the row shows the last reminder day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-049","does":"MONEY-4-007","changes":"MONEY-4-004","how":"the last reminder day and step move on the due row","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-050","does":"MONEY-4-007","changes":"TODO-4-011","how":"the collector gets a to-do when a person must act","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-051","does":"MONEY-4-008","changes":"MONEY-4-004","how":"the due amount drops or the row leaves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-052","does":"MONEY-4-008","changes":"PORTAL-4-064","how":"the payment shows to the customer with amount and date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-053","does":"MONEY-4-009","changes":"MONEY-4-004","how":"the step is due again with the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-054","does":"MONEY-4-009","changes":"ACCOUNTS-4-015","how":"the money leaves the account or a counter entry shows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-055","does":"MONEY-4-011","changes":"MONEY-4-022","how":"a draft with buyer, lines and tax is in the invoice list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-056","does":"MONEY-4-011","changes":"MONEY-4-010","how":"it shows on the project's money tab","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-057","does":"MONEY-4-017","changes":"MONEY-4-004","how":"the invoice total is to collect with its date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-058","does":"MONEY-4-017","changes":"PORTAL-4-065","how":"the numbered invoice shows to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-059","does":"MONEY-4-018","changes":"MONEY-4-022","how":"the draft is listed, changed or gone","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-060","does":"MONEY-4-018","changes":"MONEY-4-010","how":"the project money tab shows the same","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-061","does":"MONEY-4-019","changes":"MONEY-4-022","how":"a tax invoice linked to the request, paid amount moved over","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-062","does":"MONEY-4-019","changes":"MONEY-4-004","how":"the due moves to the tax invoice, counted once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-063","does":"MONEY-4-020","changes":"ACCOUNTS-4-026","how":"sales tax of the period drops","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-064","does":"MONEY-4-020","changes":"MONEY-4-004","how":"balance drops, or money shows as owed to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-065","does":"MONEY-4-021","changes":"MONEY-4-004","how":"the amount leaves the dues","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-066","does":"MONEY-4-021","changes":"TODO-4-011","how":"a task stays until the state e-invoice number is cancelled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-067","does":"MONEY-4-025","changes":"MONEY-4-010","how":"the same receipt shows on the project, once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-068","does":"MONEY-4-025","changes":"MONEY-4-004","how":"the due drops by the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-069","does":"MONEY-4-026","changes":"MONEY-4-004","how":"the invoice balance is due again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-070","does":"MONEY-4-026","changes":"MONEY-4-010","how":"a receipt typed on the invoice leaves the project too","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-071","does":"MONEY-4-027","changes":"MONEY-4-004","how":"that part of the invoice is settled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-072","does":"MONEY-4-027","changes":"MONEY-4-028","how":"a certificate waits with the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-073","does":"MONEY-4-029","changes":"MONEY-4-030","how":"the link is listed with amount and state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-074","does":"MONEY-4-029","changes":"MONEY-4-034","how":"the customer page with pay button works","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-075","does":"MONEY-4-031","changes":"MONEY-4-004","how":"the step and invoice show paid, the due leaves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-076","does":"MONEY-4-031","changes":"PLATFORM-4-043","how":"the bell says amount, customer and project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-077","does":"MONEY-4-032","changes":"MONEY-4-033","how":"the secret link shows the invoice to view, download and pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-078","does":"MONEY-4-035","changes":"MONEY-4-002","how":"the payment plan stands on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-079","does":"MONEY-4-035","changes":"MONEY-4-030","how":"an advance link waits or is sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-080","does":"MONEY-4-036","changes":"MONEY-4-023","how":"number, receipt and signed code print on the invoice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-081","does":"MONEY-4-036","changes":"MONEY-4-022","how":"the row shows e-invoice done or the problems","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-082","does":"MONEY-4-037","changes":"MONEY-4-022","how":"each matched invoice takes its e-invoice number and state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-083","does":"MONEY-4-038","changes":"ACCOUNTS-4-039","how":"the records are marked exported","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-084","does":"MONEY-4-042","changes":"PROJECT-4-046","how":"over budget shows in red on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-085","does":"MONEY-4-042","changes":"PLATFORM-4-034","how":"a warning on home when over","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-086","does":"MONEY-4-043","changes":"MONEY-4-042","how":"cost heads fill with buying prices, unpriced items counted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-087","does":"MONEY-4-044","changes":"MONEY-4-039","how":"project profit drops by the expense","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-088","does":"MONEY-4-044","changes":"ACCOUNTS-4-015","how":"the spend shows in the books","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-089","does":"MONEY-4-045","changes":"MONEY-4-039","how":"project profit and budget spent move","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-090","does":"MONEY-4-045","changes":"ACCOUNTS-4-015","how":"the entry changes or leaves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-091","does":"MONEY-4-050","changes":"MONEY-4-002","how":"contract value and plan change by the accepted price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-092","does":"MONEY-4-050","changes":"PROJECT-1-001","how":"the parts list gains or loses the lines","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-093","does":"MONEY-4-051","changes":"SCHEDULE-4-001","how":"the job says \"Waiting for payment\" with the amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-094","does":"MONEY-4-051","changes":"PROJECT-4-046","how":"the project shows the same; going on needs a reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-095","does":"MONEY-4-054","changes":"MONEY-4-004","how":"row shows promised day or dispute, broken promise goes to the top","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-096","does":"MONEY-4-054","changes":"MONEY-4-007","how":"reminders stop or wait","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-097","does":"MONEY-4-056","changes":"MONEY-4-010","how":"refund or credit shows, received drops","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-098","does":"MONEY-4-056","changes":"ACCOUNTS-4-015","how":"money goes out of the account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-099","does":"PARTNER-4-008","changes":"PARTNER-4-009","how":"a commission line with rate, size and state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-100","does":"PARTNER-4-008","changes":"PARTNER-4-026","how":"the partner sees it with its state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-101","does":"PARTNER-4-010","changes":"PARTNER-4-026","how":"paid totals of the partner change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-102","does":"PARTNER-4-010","changes":"MONEY-4-041","how":"the project cost shows the paid amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-103","does":"PARTNER-4-011","changes":"PARTNER-4-026","how":"all paid lines show paid with date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-104","does":"PARTNER-4-011","changes":"ACCOUNTS-4-015","how":"one payment leaves the account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-105","does":"PLATFORM-4-043","changes":"PLATFORM-4-008","how":"a notice with amount, customer and project, opening the receipt","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-106","does":"PLATFORM-4-045","changes":"PLATFORM-4-008","how":"the salesperson's bell shows the partner's note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-107","does":"PLATFORM-4-045","changes":"LEAD-4-042","how":"the note is on the lead timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-108","does":"PROJECT-4-111","changes":"PROJECT-4-110","how":"the report arrives by mail as link and file on the set day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-109","does":"SETTINGS-4-035","changes":"PARTNER-4-018","how":"the partner login shows only own leads, jobs and commission","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-110","does":"SETTINGS-4-055","changes":"MONEY-4-017","how":"the next issued number uses prefix and money year","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-111","does":"SETTINGS-4-055","changes":"MONEY-4-023","how":"due date and tax set-up on new invoices","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-112","does":"SETTINGS-4-056","changes":"MONEY-4-023","how":"codes, pay-to details, signatory and terms print","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-113","does":"SETTINGS-4-056","changes":"MONEY-4-034","how":"the pay page shows the account or pay code","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-114","does":"SETTINGS-4-065","changes":"MONEY-4-029","how":"pay links are made on the company's Stripe","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-115","does":"SETTINGS-4-065","changes":"MONEY-4-031","how":"its payments book themselves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-116","does":"AUTOMATION-4-045","changes":"PLATFORM-4-008","how":"bell with year, shortfall kWh and penalty amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-117","does":"AUTOMATION-4-045","changes":"MONITORING-4-043","how":"the guarantee alert shows on the plant","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-118","does":"AUTOMATION-4-048","changes":"PLATFORM-4-008","how":"bell: complaint due in hours or overdue","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-119","does":"AUTOMATION-4-048","changes":"SERVICE-4-010","how":"board counts it as due or breached","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-120","does":"AUTOMATION-4-049","changes":"PLATFORM-4-008","how":"bell says offline, no energy or under performing","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-121","does":"AUTOMATION-4-049","changes":"SERVICE-4-009","how":"a ticket is offered with cleaning or fault","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-122","does":"MONITORING-4-001","changes":"MONITORING-4-022","how":"the cloud can be picked when connecting a plant","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-123","does":"MONITORING-4-001","changes":"INTEGRATION-4-001","how":"the account shows linked plants and last sync","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-124","does":"MONITORING-4-022","changes":"MONITORING-4-035","how":"the plant is in the plant table with its project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-125","does":"MONITORING-4-022","changes":"MONITORING-4-027","how":"the project leaves \"not yet monitored\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-126","does":"MONITORING-4-026","changes":"MONITORING-4-037","how":"charts fill back to the plant's start, no alerts for old days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-127","does":"MONITORING-4-026","changes":"MONITORING-4-051","how":"past months count in forecast against real","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-128","does":"MONITORING-4-028","changes":"PORTAL-4-034","how":"the customer's plant health goes away","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-129","does":"MONITORING-4-028","changes":"MONITORING-4-035","how":"plant leaves the table, readings and alerts deleted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-130","does":"MONITORING-4-032","changes":"MONITORING-4-034","how":"plant states and fleet figures are fresh, failures shown","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-131","does":"MONITORING-4-032","changes":"SERVICE-4-010","how":"new faults open tickets","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-132","does":"MONITORING-4-044","changes":"SERVICE-4-010","how":"one ticket with source monitoring, closed or noted on recovery","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-133","does":"MONITORING-4-044","changes":"PORTAL-4-057","how":"the customer sees the request","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-134","does":"MONITORING-4-045","changes":"MONITORING-4-034","how":"open alerts count drops","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-135","does":"MONITORING-4-045","changes":"SERVICE-4-009","how":"the ticket notes who resolved it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-136","does":"MONITORING-4-046","changes":"MONITORING-4-059","how":"monthly reports go or do not go","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-137","does":"MONITORING-4-046","changes":"MONITORING-4-044","how":"tickets open by these thresholds","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-138","does":"MONITORING-4-054","changes":"MONITORING-4-052","how":"accuracy is corrected, else \"not corrected yet\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-139","does":"MONITORING-4-054","changes":"MONITORING-4-047","how":"guarantee months use the corrected figure","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-140","does":"MONITORING-4-056","changes":"PROPOSAL-4-027","how":"the proposal shows accuracy with plant and month counts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-141","does":"MONITORING-4-059","changes":"PORTAL-4-074","how":"the month's report with kWh, saving and CO2","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-142","does":"MONITORING-4-060","changes":"PORTAL-4-074","how":"the report shows to the customer, month marked sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-143","does":"MONITORING-4-064","changes":"MONITORING-4-034","how":"no alerts or customer messages from the plant until the date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-144","does":"MONITORING-4-064","changes":"MONITORING-4-047","how":"those days are treated as expected outage in the guarantee","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-145","does":"PLATFORM-4-041","changes":"PLATFORM-4-008","how":"bell to the person in charge","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-146","does":"PLATFORM-4-041","changes":"PROJECT-4-102","how":"the paper or fact leaves the missing list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-147","does":"PORTAL-4-004","changes":"PORTAL-4-017","how":"the customer lands in the portal, first opening recorded","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-148","does":"PORTAL-4-009","changes":"PORTAL-4-107","how":"staff see the PIN state change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-149","does":"PORTAL-4-010","changes":"PORTAL-4-111","how":"client activity shows the ask with a button to send to the number on file","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-150","does":"PORTAL-4-010","changes":"PLATFORM-4-008","how":"bell for the company","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-151","does":"PORTAL-4-015","changes":"LEAD-4-009","how":"family members with their links show on the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-152","does":"PORTAL-4-040","changes":"PROJECT-4-066","how":"the bill is a file of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-153","does":"PORTAL-4-040","changes":"PORTAL-4-024","how":"savings and amount to pay show from it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-154","does":"PORTAL-4-042","changes":"SERVICE-4-010","how":"'Ask for help' opens a ticket","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-155","does":"PORTAL-4-042","changes":"PORTAL-4-113","how":"an add-on ask for more panels or a battery","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-156","does":"PORTAL-4-043","changes":"PORTAL-4-113","how":"the ask waits with choice and note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-157","does":"PORTAL-4-043","changes":"LEAD-4-023","how":"a lead or upsell on the same customer and site","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-158","does":"PORTAL-4-044","changes":"PORTAL-4-030","how":"the customer sees asked, being planned or booked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-159","does":"PORTAL-4-045","changes":"PORTAL-4-113","how":"a renewal ask waits","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-160","does":"PORTAL-4-045","changes":"PORTAL-4-111","how":"client activity shows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-161","does":"PORTAL-4-046","changes":"PORTAL-4-113","how":"a plan ask waits","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-162","does":"PORTAL-4-046","changes":"PORTAL-4-111","how":"client activity shows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-163","does":"PORTAL-4-048","changes":"PORTAL-4-051","how":"the friend appears in the referrer's list once they enquire","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-164","does":"PORTAL-4-053","changes":"SERVICE-4-010","how":"new ticket, source portal, with photos","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-165","does":"PORTAL-4-053","changes":"PORTAL-4-111","how":"client activity shows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-166","does":"PORTAL-4-059","changes":"SCHEDULE-4-001","how":"the slot is taken on the crew calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-167","does":"PORTAL-4-059","changes":"SERVICE-4-010","how":"ticket marked booked by customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-168","does":"PORTAL-4-061","changes":"SCHEDULE-4-001","how":"the visit moves to the new slot, the old one is free","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-169","does":"PORTAL-4-061","changes":"SERVICE-4-010","how":"the ticket shows the new time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-170","does":"PORTAL-4-062","changes":"SERVICE-4-009","how":"stars and words on the ticket","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-171","does":"PORTAL-4-062","changes":"PORTAL-4-111","how":"a low rating shows in client activity","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-172","does":"PORTAL-4-066","changes":"PORTAL-4-109","how":"the paper turns to received, 'x of y sent'","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-173","does":"PORTAL-4-066","changes":"PROJECT-4-066","how":"the file is in the project documents","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-174","does":"PORTAL-4-083","changes":"PORTAL-4-080","how":"report on the 2nd and visit the evening before reach opted phones","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-175","does":"PORTAL-4-084","changes":"PORTAL-4-034","how":"plant health shows stopped or working again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-176","does":"PORTAL-4-085","changes":"PORTAL-4-020","how":"the event stands in the customer's updates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-177","does":"PORTAL-4-086","changes":"PORTAL-4-019","how":"the customer's to-do shows the paper and its state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-178","does":"PORTAL-4-101","changes":"SERVICE-4-010","how":"new ticket, source portal, with request number","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-179","does":"PORTAL-4-101","changes":"PORTAL-4-111","how":"client activity shows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-180","does":"PORTAL-4-104","changes":"PORTAL-4-105","how":"opens are counted for the sent link","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-181","does":"PORTAL-4-106","changes":"PORTAL-4-001","how":"the old link and its sessions stop at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-182","does":"PORTAL-4-106","changes":"PORTAL-4-088","how":"the old status link stops working","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-183","does":"PORTAL-4-107","changes":"PORTAL-4-001","how":"after reset the customer must choose a new PIN","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-184","does":"PORTAL-4-108","changes":"PORTAL-4-019","how":"the paper is on the customer's to-do, or leaves it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-185","does":"PORTAL-4-108","changes":"PORTAL-4-111","how":"client activity shows waiting for the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-186","does":"PORTAL-4-110","changes":"PORTAL-4-019","how":"sent back shows the reason and asks again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-187","does":"PORTAL-4-110","changes":"SUBSIDY-4-027","how":"the incentive file's missing list updates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-188","does":"PORTAL-4-113","changes":"SERVICE-4-008","how":"renewal gives a new contract term","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-189","does":"PORTAL-4-113","changes":"PORTAL-4-058","how":"the customer sees the new state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-190","does":"PORTAL-4-127","changes":"LEAD-4-009","how":"language and contact change on the customer record","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-191","does":"PORTAL-4-127","changes":"AUTOMATION-4-023","how":"withdrawn consent stops marketing messages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-192","does":"PORTAL-4-128","changes":"SERVICE-4-008","how":"warranties and plan stand under the new owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-193","does":"PORTAL-4-128","changes":"PORTAL-4-001","how":"the old owner's links stop, money stays","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-194","does":"PROPOSAL-4-121","changes":"ACCOUNTS-4-019","how":"a shortfall shows as money owed to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-195","does":"PROPOSAL-4-121","changes":"PROJECT-4-046","how":"the project shows the year's result","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-196","does":"SERVICE-4-001","changes":"SCHEDULE-4-004","how":"visits wait for a day with their dates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-197","does":"SERVICE-4-001","changes":"PORTAL-4-057","how":"the customer sees the planned visits","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-198","does":"SERVICE-4-004","changes":"SERVICE-4-010","how":"visits appear as tickets on the board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-199","does":"SERVICE-4-004","changes":"PORTAL-4-058","how":"the plan with dates shows to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-200","does":"SERVICE-4-005","changes":"PORTAL-4-045","how":"the renew card shows to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-201","does":"SERVICE-4-005","changes":"PORTAL-4-111","how":"client activity lists the ending contract","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-202","does":"SERVICE-4-006","changes":"SERVICE-4-010","how":"undone visits leave on cancel, new ones on renew","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-203","does":"SERVICE-4-006","changes":"PORTAL-4-058","how":"the customer sees new dates or no plan","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-204","does":"SERVICE-4-009","changes":"SCHEDULE-4-001","how":"the visit is on the technician's calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-205","does":"SERVICE-4-009","changes":"PORTAL-4-055","how":"the customer follows it, closed with what was done","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-206","does":"SERVICE-4-012","changes":"PORTAL-4-056","how":"the customer sees name and time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-207","does":"SERVICE-4-013","changes":"PORTAL-4-059","how":"the customer sees these days and slots, or no booking","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-208","does":"SERVICE-4-016","changes":"PROJECT-4-066","how":"the report PDF is a project file, also in the portal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-209","does":"SERVICE-4-016","changes":"PROJECT-1-002","how":"swapped serials show old and new","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-210","does":"SERVICE-4-017","changes":"STOCK-1-004","how":"stock of van or store goes down by the part","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-211","does":"SERVICE-4-017","changes":"PROJECT-1-002","how":"old serial out, new serial in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-212","does":"SERVICE-4-018","changes":"SERVICE-4-008","how":"the claim and its state stand on the warranty record","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-213","does":"SERVICE-4-018","changes":"ACCOUNTS-4-015","how":"cost and money back show in the books","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-214","does":"SERVICE-4-019","changes":"MONEY-4-022","how":"an invoice for the approved price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-215","does":"SERVICE-4-019","changes":"PORTAL-4-065","how":"the customer approves and sees the invoice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-216","does":"SERVICE-4-021","changes":"SERVICE-4-010","how":"one ticket per affected site","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-217","does":"SETTINGS-4-054","changes":"PORTAL-4-047","how":"the review ask opens this link","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-218","does":"SETTINGS-4-054","changes":"AUTOMATION-4-018","how":"review messages carry it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-219","does":"SETTINGS-4-057","changes":"PORTAL-4-001","how":"portal shows logo, name and line","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-220","does":"SETTINGS-4-057","changes":"PORTAL-4-088","how":"status page shows the same","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-221","does":"HR-2-012","changes":"HR-4-222","how":"the returns and filing work of the market appear","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-222","does":"HR-2-012","changes":"HR-4-094","how":"a minimum wage section shows in HR settings","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-223","does":"HR-2-013","changes":"HR-4-094","how":"a pay heads section shows in HR settings","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-224","does":"HR-2-013","changes":"HR-4-127","how":"own heads can be added","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-225","does":"HR-2-014","changes":"HR-4-123","how":"the bonus tool can be used","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-226","does":"HR-2-015","changes":"HR-4-034","how":"the hiring page is in the menu","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-227","does":"HR-2-016","changes":"HR-4-036","how":"helpdesk and policies page appears","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-228","does":"HR-2-016","changes":"HR-4-094","how":"a helpdesk section shows in HR settings","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-229","does":"HR-2-033","changes":"HR-4-071","how":"ID cards can be printed for the chosen people","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-230","does":"HR-2-037","changes":"HR-4-162","how":"balances show the credited days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-231","does":"HR-2-037","changes":"HR-4-163","how":"ledger lines dated the credit day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-232","does":"HR-2-051","changes":"HR-4-047","how":"the person is back in the current list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-233","does":"HR-2-051","changes":"HR-4-013","how":"the person is in pay runs again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-234","does":"HR-2-058","changes":"HR-4-117","how":"monthly pay heads and employer cost show before saving","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-235","does":"HR-2-058","changes":"HR-4-113","how":"after save the salary list shows gross and cost","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-236","does":"HR-2-064","changes":"HR-2-062","how":"the marked days fill the month grid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-237","does":"HR-2-064","changes":"HR-4-013","how":"paid days of the run follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-238","does":"HR-2-066","changes":"HR-4-156","how":"the import is reachable from the attendance page","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-239","does":"HR-2-070","changes":"HR-4-117","how":"the pay head split shows before saving","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-240","does":"HR-4-005","changes":"PLATFORM-4-009","how":"HR shows in the menu for the chosen roles","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-241","does":"HR-4-005","changes":"SETTINGS-4-015","how":"roles show what they can see, salaries too","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-242","does":"HR-4-007","changes":"HR-4-162","how":"balance drops on approval of leave","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-243","does":"HR-4-007","changes":"HR-2-062","how":"the day shows in the month grid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-244","does":"HR-4-008","changes":"HR-4-068","how":"a strip shows what is still missing","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-245","does":"HR-4-008","changes":"HR-4-013","how":"with a salary the person is in the next run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-246","does":"HR-4-011","changes":"MONEY-4-046","how":"after last approval the amount is a project cost","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-247","does":"HR-4-011","changes":"HR-4-013","how":"the amount joins the chosen pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-248","does":"HR-4-012","changes":"HR-4-037","how":"waits in the HR decision inbox","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-249","does":"HR-4-012","changes":"HR-4-219","how":"recovery plan with each deduction","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-250","does":"HR-4-017","changes":"HR-4-196","how":"the settlement shows on the leaver's clearance","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-251","does":"HR-4-017","changes":"HR-4-108","how":"paid amount goes to the books","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-252","does":"HR-4-019","changes":"HR-4-036","how":"the question joins the HR queue with age","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-253","does":"HR-4-019","changes":"HR-4-292","how":"queue count on the HR overview","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-254","does":"HR-4-022","changes":"HR-4-309","how":"their changes are logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-255","does":"HR-4-023","changes":"HR-4-149","how":"marked days change the month grid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-256","does":"HR-4-023","changes":"HR-4-013","how":"paid days of the run follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-257","does":"HR-4-024","changes":"HR-4-037","how":"the person sees requests of anyone to decide","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-258","does":"HR-4-025","changes":"HR-4-184","how":"joiners and leavers page opens","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-259","does":"HR-4-026","changes":"HR-4-245","how":"the register opens, others see only own items","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-260","does":"HR-4-028","changes":"HR-4-036","how":"the ticket queue opens","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-261","does":"HR-4-030","changes":"HR-4-094","how":"settings can be changed, else only read","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-262","does":"HR-4-031","changes":"HR-4-113","how":"without it no amount shows in lists, logs, exports or AI answers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-263","does":"HR-4-032","changes":"HR-4-013","how":"prepare and approve buttons show apart","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-264","does":"HR-4-044","changes":"HR-4-291","how":"the thank-you shows on the HR home if not private","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-265","does":"HR-4-044","changes":"HR-4-072","how":"it stands on the person record","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-266","does":"HR-4-048","changes":"HR-4-047","how":"the list filter moves the person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-267","does":"HR-4-048","changes":"HR-4-013","how":"only joined and not yet left days are paid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-268","does":"HR-4-056","changes":"HR-4-013","how":"deductions of the run follow the choice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-269","does":"HR-4-056","changes":"HR-4-112","how":"payslip shows or drops the line","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-270","does":"HR-4-057","changes":"HR-4-013","how":"tax held back is worked out anew","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-271","does":"HR-4-057","changes":"HR-4-112","how":"payslip tax follows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-272","does":"HR-4-060","changes":"HR-4-146","how":"no check-in button and never absent in today view","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-273","does":"HR-4-060","changes":"HR-4-149","how":"missing days do not count","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-274","does":"HR-4-061","changes":"HR-4-047","how":"new and updated people in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-275","does":"HR-4-061","changes":"HR-4-309","how":"the import is in the HR change log","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-276","does":"HR-4-063","changes":"HR-4-047","how":"they are in the employee list, linked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-277","does":"HR-4-063","changes":"HR-4-002","how":"they can check in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-278","does":"HR-4-067","changes":"HR-4-006","how":"the person gets My HR with payslips","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-279","does":"HR-4-067","changes":"HR-4-002","how":"they can check in and ask leave","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-280","does":"HR-4-069","changes":"HR-4-047","how":"the chosen field changes for all","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-281","does":"HR-4-069","changes":"HR-4-309","how":"who changed what is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-282","does":"HR-4-073","changes":"HR-4-006","how":"files shown to the person appear on My HR","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-283","does":"HR-4-073","changes":"SCHEDULE-4-012","how":"an expired licence or safety paper warns in crew planning","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-284","does":"HR-4-075","changes":"HR-4-072","how":"the PDF is on the person record","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-285","does":"HR-4-075","changes":"HR-4-076","how":"waits for the person to accept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-286","does":"HR-4-076","changes":"HR-4-041","how":"leaves my to-do when accepted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-287","does":"HR-4-076","changes":"HR-4-072","how":"the record shows accepted with day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-288","does":"HR-4-078","changes":"HR-4-047","how":"person is current again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-289","does":"HR-4-078","changes":"HR-4-013","how":"paid from the new start, gap not absent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-290","does":"HR-4-079","changes":"HR-4-047","how":"the person leaves list and count","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-291","does":"HR-4-079","changes":"HR-4-309","how":"the delete is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-292","does":"HR-4-080","changes":"HR-4-149","how":"working days and days off change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-293","does":"HR-4-080","changes":"HR-4-013","how":"leave count and paid days follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-294","does":"HR-4-081","changes":"HR-4-146","how":"a check-in outside shows as away","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-295","does":"HR-4-082","changes":"HR-4-013","how":"the next open period runs between the new days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-296","does":"HR-4-083","changes":"HR-4-291","how":"countdown to pay day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-297","does":"HR-4-083","changes":"HR-4-244","how":"the pay day is among coming dates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-298","does":"HR-4-084","changes":"HR-4-013","how":"the run uses the company choice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-299","does":"HR-4-084","changes":"HR-4-057","how":"employee default tax choice follows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-300","does":"HR-4-085","changes":"HR-4-112","how":"numbers print on payslips","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-301","does":"HR-4-085","changes":"HR-4-132","how":"a missing number warns","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-302","does":"HR-4-086","changes":"HR-4-075","how":"the name and signature print under letters","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-303","does":"HR-4-086","changes":"HR-4-229","how":"and under tax papers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-304","does":"HR-4-087","changes":"HR-4-144","how":"check-in works inside the circle of the pin","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-305","does":"HR-4-087","changes":"HR-4-166","how":"holidays follow the office region","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-306","does":"HR-4-091","changes":"HR-4-075","how":"the template can be picked when issuing","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-307","does":"HR-4-091","changes":"HR-4-286","how":"offers use the offer template","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-308","does":"HR-4-092","changes":"HR-4-117","how":"pay below the lowest warns in the salary window","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-309","does":"HR-4-092","changes":"HR-4-013","how":"and in the run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-310","does":"HR-4-093","changes":"PLATFORM-4-009","how":"menu and pages of the tool show or hide, data kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-311","does":"HR-4-093","changes":"HR-4-094","how":"its settings section shows or hides","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-312","does":"HR-4-097","changes":"HR-4-036","how":"these topics are offered on a ticket","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-313","does":"HR-4-097","changes":"HR-4-257","how":"committee members show where the market asks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-314","does":"HR-4-102","changes":"HR-4-291","how":"the HR overview shows the run state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-315","does":"HR-4-102","changes":"HR-4-244","how":"reminders follow the state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-316","does":"HR-4-103","changes":"HR-4-112","how":"after approval people see payslips, before that none","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-317","does":"HR-4-103","changes":"HR-4-309","how":"lock and unlock with reason are logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-318","does":"HR-4-105","changes":"HR-4-013","how":"the preparer can or cannot approve the run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-319","does":"HR-4-105","changes":"HR-4-309","how":"each override logged with who and why","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-320","does":"HR-4-106","changes":"HR-4-212","how":"claims go back to waiting","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-321","does":"HR-4-106","changes":"HR-4-219","how":"loan parts go back to due","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-322","does":"HR-4-109","changes":"HR-4-112","how":"paid day and bank reference on payslips","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-323","does":"HR-4-109","changes":"HR-4-108","how":"the pay entry goes to the books","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-324","does":"HR-4-111","changes":"HR-4-014","how":"the held person is left out of the bank file","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-325","does":"HR-4-111","changes":"HR-4-112","how":"payslip shows held, later paid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-326","does":"HR-4-114","changes":"HR-4-113","how":"the salary list shows the new pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-327","does":"HR-4-114","changes":"HR-4-013","how":"the next run uses it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-328","does":"HR-4-115","changes":"HR-4-113","how":"the new salary shows from its day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-329","does":"HR-4-115","changes":"HR-4-013","how":"the run splits or uses it by date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-330","does":"HR-4-116","changes":"HR-4-112","how":"a back pay line per paid month","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-331","does":"HR-4-119","changes":"HR-4-013","how":"the year's tax held back is worked out with it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-332","does":"HR-4-119","changes":"HR-4-112","how":"year to date includes it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-333","does":"HR-4-120","changes":"HR-4-013","how":"the amount is in that run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-334","does":"HR-4-120","changes":"HR-4-112","how":"a line on the payslip","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-335","does":"HR-4-123","changes":"HR-4-013","how":"bonus lines join the chosen run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-336","does":"HR-4-124","changes":"HR-4-013","how":"each person has one bonus line","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-337","does":"HR-4-124","changes":"HR-4-112","how":"the line is on the payslip","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-338","does":"HR-4-127","changes":"HR-4-114","how":"the head can be used in a salary","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-339","does":"HR-4-127","changes":"HR-4-112","how":"payslip lines and wage bases follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-340","does":"HR-4-128","changes":"HR-4-114","how":"the structure can be picked to split a yearly cost","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-341","does":"HR-4-129","changes":"HR-4-133","how":"each person shows a payout state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-342","does":"HR-4-129","changes":"HR-4-108","how":"paid money goes to the books","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-343","does":"HR-4-133","changes":"HR-4-112","how":"the payslip shows paid or failed with reference","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-344","does":"HR-4-133","changes":"HR-4-102","how":"the run turns paid when all are paid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-345","does":"HR-4-134","changes":"HR-4-133","how":"states move by themselves","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-346","does":"HR-4-134","changes":"HR-4-102","how":"the run turns paid when all are paid","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-347","does":"HR-4-136","changes":"HR-4-129","how":"sending shows only with a working account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-348","does":"HR-4-137","changes":"HR-4-013","how":"the run is worked out here, or handed over and totals taken back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-349","does":"HR-4-137","changes":"HR-4-138","how":"the hand-over file is used","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-350","does":"HR-4-138","changes":"HR-4-309","how":"what was sent and came back is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-351","does":"HR-4-138","changes":"HR-4-013","how":"errors per person show on the period","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-352","does":"HR-4-140","changes":"HR-4-149","how":"each day shows its colour and letter","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-353","does":"HR-4-140","changes":"HR-4-013","how":"paid days follow the marks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-354","does":"HR-4-142","changes":"HR-4-146","how":"the person shows as in or out with place","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-355","does":"HR-4-142","changes":"HR-4-149","how":"the day gets its times","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-356","does":"HR-4-143","changes":"HR-4-149","how":"the punch lands with its real time, marked sent later","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-357","does":"HR-4-143","changes":"HR-4-146","how":"today view updates on sync","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-358","does":"HR-4-147","changes":"HR-2-062","how":"empty days count present, only unpaid leave or absence cuts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-359","does":"HR-4-147","changes":"HR-4-013","how":"paid days follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-360","does":"HR-4-148","changes":"HR-2-062","how":"empty working days turn absent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-361","does":"HR-4-148","changes":"HR-4-009","how":"the person is told next day and can ask a correction","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-362","does":"HR-4-150","changes":"HR-2-062","how":"the days are written or cleared","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-363","does":"HR-4-150","changes":"HR-4-013","how":"paid days follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-364","does":"HR-4-151","changes":"HR-4-309","how":"the export is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-365","does":"HR-4-152","changes":"HR-4-037","how":"the request waits for a yes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-366","does":"HR-4-152","changes":"HR-4-149","how":"after yes the day takes the asked mark","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-367","does":"HR-4-153","changes":"HR-4-149","how":"the day shows the new mark, old kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-368","does":"HR-4-153","changes":"HR-4-013","how":"paid days follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-369","does":"HR-4-154","changes":"HR-4-162","how":"a comp-off day with end date in the balance","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-370","does":"HR-4-154","changes":"HR-4-163","how":"and in the ledger","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-371","does":"HR-4-156","changes":"HR-2-062","how":"the times and marks fill the month","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-372","does":"HR-4-156","changes":"HR-4-309","how":"the import is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-373","does":"HR-4-157","changes":"HR-4-037","how":"waits with the decider","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-374","does":"HR-4-157","changes":"HR-4-162","how":"balance shows the days as pending","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-375","does":"HR-4-158","changes":"HR-4-162","how":"balance drops","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-376","does":"HR-4-158","changes":"HR-4-010","how":"the leave is in the team calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-377","does":"HR-4-161","changes":"HR-4-162","how":"cancel gives the days back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-378","does":"HR-4-161","changes":"SCHEDULE-4-012","how":"approved leave warns when the person is planned on a job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-379","does":"HR-4-164","changes":"HR-4-163","how":"a ledger line with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-380","does":"HR-4-164","changes":"HR-4-013","how":"paid-out days join the run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-381","does":"HR-4-165","changes":"HR-4-162","how":"balances go up by the credit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-382","does":"HR-4-165","changes":"HR-4-163","how":"one ledger line per credit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-383","does":"HR-4-167","changes":"HR-4-166","how":"the year's public holidays are listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-384","does":"HR-4-167","changes":"HR-4-149","how":"those days show as holiday","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-385","does":"HR-4-168","changes":"HR-4-162","how":"picked days count as holiday, not leave","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-386","does":"HR-4-168","changes":"HR-4-149","how":"the day shows as holiday for that person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-387","does":"HR-4-169","changes":"HR-4-149","how":"off days, overtime and late marks follow the rules","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-388","does":"HR-4-169","changes":"HR-4-144","how":"a photo is asked only when on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-389","does":"HR-4-170","changes":"HR-4-144","how":"check-in at a job is matched by this distance","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-390","does":"HR-4-171","changes":"HR-4-149","how":"late and half days are judged by the shift","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-391","does":"HR-4-171","changes":"HR-4-144","how":"the check-in screen shows the shift","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-392","does":"HR-4-172","changes":"HR-4-149","how":"days from that date follow the new shift","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-393","does":"HR-4-173","changes":"HR-4-162","how":"the kinds show with their balances","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-394","does":"HR-4-173","changes":"HR-4-157","how":"they can be picked when asking","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-395","does":"HR-4-174","changes":"HR-4-157","how":"a request over a limit is refused or asks proof","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-396","does":"HR-4-174","changes":"HR-4-162","how":"carried days are capped","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-397","does":"HR-4-175","changes":"HR-4-162","how":"paid out or not on leaving follows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-398","does":"HR-4-175","changes":"HR-4-013","how":"unpaid kinds cut pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-399","does":"HR-4-176","changes":"HR-4-157","how":"the days counted change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-400","does":"HR-4-176","changes":"HR-4-162","how":"and the balance taken","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-401","does":"HR-4-178","changes":"HR-4-149","how":"punches fill the days, hand marks kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-402","does":"HR-4-178","changes":"HR-4-180","how":"unknown numbers are listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-403","does":"HR-4-180","changes":"HR-4-149","how":"past punches appear on the person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-404","does":"HR-4-185","changes":"HR-4-041","how":"each owner gets their tasks with due days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-405","does":"HR-4-185","changes":"HR-4-048","how":"all ticked makes the person active","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-406","does":"HR-4-186","changes":"HR-4-072","how":"the finished list stays on the record with who and when","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-407","does":"HR-4-188","changes":"HR-4-072","how":"details and papers land on the record to check","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-408","does":"HR-4-188","changes":"HR-4-184","how":"the checklist shows what is left","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-409","does":"HR-4-190","changes":"HR-4-189","how":"the person leaves \"ending soon\" or shows the new end","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-410","does":"HR-4-190","changes":"HR-4-075","how":"the confirm letter is issued","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-411","does":"HR-4-191","changes":"HR-4-037","how":"the resignation waits for the manager","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-412","does":"HR-4-191","changes":"HR-4-184","how":"it shows among leavers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-413","does":"HR-4-192","changes":"HR-4-048","how":"status turns on notice with the last day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-414","does":"HR-4-192","changes":"SCHEDULE-4-001","how":"crew planning knows the last day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-415","does":"HR-4-194","changes":"HR-4-196","how":"clearance starts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-416","does":"HR-4-194","changes":"HR-4-048","how":"status turns on notice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-417","does":"HR-4-195","changes":"HR-4-184","how":"the leaver shows with the state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-418","does":"HR-4-195","changes":"HR-4-197","how":"what is still open shows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-419","does":"HR-4-199","changes":"HR-4-048","how":"the person is active again, login and shifts back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-420","does":"HR-4-199","changes":"HR-4-125","how":"the drafted last pay is removed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-421","does":"HR-4-200","changes":"HR-4-072","how":"the letters are on the record and My HR","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-422","does":"HR-4-201","changes":"HR-4-203","how":"reasons and ratings count in why people leave","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-423","does":"HR-4-206","changes":"HR-4-037","how":"sent claim waits for a yes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-424","does":"HR-4-206","changes":"HR-4-212","how":"its state shows in the claim views","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-425","does":"HR-4-207","changes":"HR-4-212","how":"the claim moves between views","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-426","does":"HR-4-207","changes":"MONEY-4-046","how":"approved or paid shows on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-427","does":"HR-4-209","changes":"MONEY-4-046","how":"the project cost takes the allowed amount","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-428","does":"HR-4-209","changes":"HR-4-212","how":"the claim shows allowed and reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-429","does":"HR-4-210","changes":"HR-4-013","how":"the claim joins the chosen run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-430","does":"HR-4-210","changes":"ACCOUNTS-4-015","how":"or a direct payment leaves the account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-431","does":"HR-4-213","changes":"HR-4-206","how":"a claim over the limit is blocked or flagged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-432","does":"HR-4-214","changes":"HR-4-206","how":"the limit of the person's grade applies","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-433","does":"HR-4-215","changes":"HR-4-037","how":"waits for manager then payroll","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-434","does":"HR-4-215","changes":"HR-4-219","how":"shows each part and the last","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-435","does":"HR-4-216","changes":"HR-4-219","how":"an approved loan gets a recovery plan","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-436","does":"HR-4-216","changes":"HR-4-037","how":"it leaves the inbox","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-437","does":"HR-4-217","changes":"HR-4-219","how":"the plan shows parts left, closed at zero","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-438","does":"HR-4-217","changes":"HR-4-013","how":"open loans deduct in the run","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-439","does":"HR-4-218","changes":"HR-4-013","how":"the run takes the parts back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-440","does":"HR-4-218","changes":"ACCOUNTS-4-015","how":"the money leaves the account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-441","does":"HR-4-221","changes":"HR-4-185","how":"new joiner checklists take these tasks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-442","does":"HR-4-221","changes":"HR-4-196","how":"leavers' clearance takes these items","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-443","does":"HR-4-224","changes":"HR-4-223","how":"the calendar shows done or open again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-444","does":"HR-4-224","changes":"HR-4-309","how":"who did it is logged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-445","does":"HR-4-228","changes":"HR-4-223","how":"the quarter's filing shows its challans","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-446","does":"HR-4-230","changes":"HR-4-006","how":"staff can or cannot download the year paper","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-447","does":"HR-4-232","changes":"HR-4-013","how":"tax of the run follows the choice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-448","does":"HR-4-235","changes":"HR-4-236","how":"the proof waits to be checked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-449","does":"HR-4-236","changes":"HR-4-013","how":"only accepted amounts lower the tax","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-450","does":"HR-4-236","changes":"HR-4-006","how":"the person sees what counts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-451","does":"HR-4-238","changes":"HR-4-232","how":"the choice is open only in the window","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-452","does":"HR-4-238","changes":"HR-4-235","how":"upload is open only in the window","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-453","does":"HR-4-247","changes":"HR-4-245","how":"the register shows the state and condition","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-454","does":"HR-4-247","changes":"HR-4-253","how":"the person's held items follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-455","does":"HR-4-248","changes":"HR-4-253","how":"item shows on or leaves the person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-456","does":"HR-4-248","changes":"HR-4-196","how":"return clears the leaver's list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-457","does":"HR-4-250","changes":"HR-4-252","how":"next due and overdue checks listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-458","does":"HR-4-250","changes":"SCHEDULE-4-012","how":"overdue gear warns when planning the crew","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-459","does":"HR-4-251","changes":"HR-4-245","how":"item in repair or stop use","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-460","does":"HR-4-251","changes":"SCHEDULE-4-012","how":"it cannot be counted for a job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-461","does":"HR-4-254","changes":"HR-4-036","how":"the ticket joins the HR queue","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-462","does":"HR-4-255","changes":"HR-4-036","how":"the queue filters by state and category","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-463","does":"HR-4-256","changes":"HR-4-036","how":"age and state change in the queue","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-464","does":"HR-4-256","changes":"HR-4-041","how":"waiting ones remind the handler","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-465","does":"HR-4-258","changes":"HR-4-291","how":"it shows on the HR home until its date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-466","does":"HR-4-258","changes":"HR-4-006","how":"and on My HR, with optional push","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-467","does":"HR-4-259","changes":"HR-4-041","how":"each person has it to accept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-468","does":"HR-4-259","changes":"HR-4-006","how":"text and PDF open on My HR","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-469","does":"HR-4-261","changes":"HR-4-033","how":"the cycle shows with its due days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-470","does":"HR-4-262","changes":"HR-4-041","how":"each move puts the next step on my to-do","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-471","does":"HR-4-262","changes":"HR-4-033","how":"the cycle shows its stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-472","does":"HR-4-263","changes":"HR-4-266","how":"each person has a review","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-473","does":"HR-4-264","changes":"HR-4-266","how":"final scores show to each person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-474","does":"HR-4-264","changes":"HR-4-072","how":"the score stands on the record","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-475","does":"HR-4-265","changes":"HR-4-041","how":"asked colleagues get a to-do","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-476","does":"HR-4-265","changes":"HR-4-266","how":"the person reads it without names","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-477","does":"HR-4-267","changes":"HR-4-266","how":"goals of the role can be filled in one step","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-478","does":"HR-4-269","changes":"HR-4-266","how":"percent done and history show to the manager","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-479","does":"HR-4-270","changes":"HR-4-271","how":"the manager's review opens with the self ratings","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-480","does":"HR-4-270","changes":"HR-4-041","how":"leaves my to-do","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-481","does":"HR-4-271","changes":"HR-4-266","how":"shown to the person at close","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-482","does":"HR-4-273","changes":"HR-4-266","how":"the adjusted score is the final one, old kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-483","does":"HR-4-274","changes":"HR-4-255","how":"ticket categories follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-484","does":"HR-4-274","changes":"HR-4-270","how":"rating scale and goal sets follow","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-485","does":"HR-4-276","changes":"HR-4-034","how":"the opening shows with its state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-486","does":"HR-4-276","changes":"HR-4-037","how":"it waits for HR's yes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-487","does":"HR-4-280","changes":"HR-4-015","how":"the resume is on the candidate, fields filled to check","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-488","does":"HR-4-281","changes":"HR-4-034","how":"opening counts move","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-489","does":"HR-4-281","changes":"HR-4-015","how":"the candidate moves in the pipeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-490","does":"HR-4-283","changes":"HR-4-015","how":"candidate shows the round","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-491","does":"HR-4-283","changes":"HR-4-041","how":"panel sees it in their own list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-492","does":"HR-4-284","changes":"HR-4-015","how":"the candidate shows the interview state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-493","does":"HR-4-285","changes":"HR-4-015","how":"rating and advice on the candidate","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-494","does":"HR-4-286","changes":"HR-4-281","how":"candidate moves to offer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-495","does":"HR-4-286","changes":"HR-4-288","how":"the offer letter is made","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-496","does":"HR-4-289","changes":"HR-4-047","how":"a joining person with the checklist","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-497","does":"HR-4-289","changes":"HR-4-034","how":"the opening's filled count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-498","does":"HR-4-296","changes":"HR-4-047","how":"rows show linked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-499","does":"HR-4-296","changes":"HR-4-006","how":"the person gets My HR","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-500","does":"HR-4-297","changes":"HR-4-047","how":"they are in the employee list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-501","does":"HR-4-297","changes":"HR-4-002","how":"they can check in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-502","does":"HR-4-298","changes":"HR-4-072","how":"the record takes name, email and phone of the login","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-503","does":"HR-4-300","changes":"PLATFORM-4-009","how":"menus and direct links open only what is ticked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-504","does":"HR-4-301","changes":"HR-4-113","how":"amounts and buttons show only with the pay right","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-505","does":"HR-4-306","changes":"SETTINGS-4-015","how":"the role joins the role list with its menu","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-506","does":"HR-4-307","changes":"PLATFORM-4-009","how":"the people's menus change at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-507","does":"HR-4-308","changes":"PLATFORM-4-009","how":"HR leaves the menu, own payslips stay reachable","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-508","does":"HR-4-311","changes":"HR-4-037","how":"the request waits with the decider","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-509","does":"HR-4-311","changes":"HR-4-010","how":"pending days show in the calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-510","does":"HR-4-314","changes":"HR-4-223","how":"the report clock stands with who and by when","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-511","does":"HR-4-314","changes":"HR-4-315","how":"it counts in the yearly safety summary","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-512","does":"HR-4-316","changes":"HR-4-309","how":"what the clean-up removed is reported","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-513","does":"HR-4-316","changes":"HR-4-072","how":"facts past their time leave the records, holds stop it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-514","does":"INTEGRATION-4-012","changes":"HR-4-129","how":"net pay can be sent from approved runs","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-515","does":"INTEGRATION-4-012","changes":"HR-4-210","how":"claims can be paid through it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-516","does":"INTEGRATION-4-013","changes":"HR-4-178","how":"punches of the machine arrive live","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-517","does":"INTEGRATION-4-013","changes":"INTEGRATION-4-014","how":"the machine is listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-518","does":"AI-4-015","changes":"CATALOG-4-005","how":"the item's values are filled after review","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-519","does":"AI-4-015","changes":"QUOTE-4-020","how":"quotes can use the item","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-520","does":"AI-4-024","changes":"QUOTE-4-001","how":"size and parts change on the quote after Apply, with undo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-521","does":"CI-4-002","changes":"CI-4-001","how":"the study is listed with the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-522","does":"CI-4-003","changes":"CI-4-001","how":"the study is listed with lead facts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-523","does":"CI-4-003","changes":"LEAD-4-042","how":"study shows on the lead timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-524","does":"CI-4-008","changes":"PROPOSAL-4-027","how":"a proposal using it falls back to its own values","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-525","does":"CI-4-009","changes":"PROPOSAL-4-008","how":"a new version with study bills, savings and load page, size and price kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-526","does":"CI-4-010","changes":"PROPOSAL-4-001","how":"a new or newer proposal is listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-527","does":"CI-4-010","changes":"PROPOSAL-4-008","how":"the old version is kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-528","does":"CI-4-019","changes":"CI-4-005","how":"results move with the bills","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-529","does":"CI-4-019","changes":"CI-4-037","how":"the proposal takes them at the next attach","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-530","does":"CI-4-022","changes":"CI-4-027","how":"load heatmap and shape show the readings","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-531","does":"CI-4-022","changes":"CI-4-005","how":"results are worked out again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-532","does":"INBOX-4-007","changes":"INBOX-4-008","how":"the message shows sent, delivered, read or failed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-533","does":"INBOX-4-008","changes":"AUTOMATION-4-032","how":"a flow step shows why it failed or was skipped","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-534","does":"INBOX-4-010","changes":"LEAD-4-042","how":"the file is on the customer's timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-535","does":"INBOX-4-011","changes":"LEAD-4-027","how":"lead moves to \"proposal sent\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-536","does":"INBOX-4-011","changes":"LEAD-4-046","how":"a follow-up date is set","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-537","does":"INBOX-4-012","changes":"LEAD-4-021","how":"the file is among the lead's papers under its kind","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-538","does":"INBOX-4-012","changes":"LEAD-4-019","how":"a read bill fills use and connection","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-539","does":"INBOX-4-013","changes":"INBOX-4-008","how":"the template shows in the thread with state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-540","does":"INBOX-4-014","changes":"INBOX-4-001","how":"chats arrive in the inbox","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-541","does":"INBOX-4-014","changes":"INTEGRATION-4-001","how":"connection shows connected","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-542","does":"INBOX-4-016","changes":"INTEGRATION-4-001","how":"connection shows its state after the test","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-543","does":"INBOX-4-016","changes":"INBOX-4-001","how":"chats arrive through the own app","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-544","does":"INBOX-4-017","changes":"INBOX-4-018","how":"each template turns to in review","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-545","does":"INBOX-4-018","changes":"AUTOMATION-4-029","how":"a step without an approved template is blocked or skipped \"no template\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-546","does":"INBOX-4-019","changes":"AUTOMATION-4-021","how":"messages go out with the mapped own template","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-547","does":"INBOX-4-021","changes":"INBOX-4-029","how":"incoming chats become bot requests, or only inbox messages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-548","does":"INBOX-4-022","changes":"INBOX-4-027","how":"the bot preview and chats use these words","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-549","does":"INBOX-4-023","changes":"INBOX-4-027","how":"the bot asks these questions in this order","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-550","does":"INBOX-4-023","changes":"INBOX-4-030","how":"answers show on the request","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-551","does":"INBOX-4-024","changes":"INBOX-4-028","how":"bot quotes start from these parts and price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-552","does":"INBOX-4-025","changes":"INBOX-4-029","how":"unanswered questions flag the chat for the team","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-553","does":"INBOX-4-026","changes":"INBOX-4-029","how":"old leads who write get bot requests, never those with proposals","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-554","does":"INBOX-4-028","changes":"LEAD-4-023","how":"a lead with the answers and bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-555","does":"INBOX-4-028","changes":"INBOX-4-030","how":"a draft quote waits to be checked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-556","does":"INBOX-4-029","changes":"PLATFORM-4-008","how":"bell for to review or wants a person","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-557","does":"INBOX-4-031","changes":"INBOX-4-029","how":"the bot stops in this chat or goes on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-558","does":"INBOX-4-032","changes":"INBOX-4-029","how":"request folds under the list, counts change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-559","does":"INBOX-4-033","changes":"PROPOSAL-4-001","how":"a sent proposal is listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-560","does":"INBOX-4-033","changes":"LEAD-4-027","how":"lead moves to \"proposal sent\" with a follow-up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-561","does":"INTEGRATION-4-002","changes":"INTEGRATION-4-001","how":"state changes; stopped jobs are named","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-562","does":"INTEGRATION-4-002","changes":"SETTINGS-4-063","how":"last sync and repair way show","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-563","does":"INTEGRATION-4-005","changes":"PLATFORM-4-008","how":"one notice to the owner with the fix","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-564","does":"INTEGRATION-4-005","changes":"SETTINGS-4-063","how":"the connection shows broken","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-565","does":"INTEGRATION-4-006","changes":"LEAD-4-060","how":"ad leads come through the own app","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-566","does":"INTEGRATION-4-006","changes":"INBOX-4-014","how":"chat connects with the own keys","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-567","does":"INTEGRATION-4-007","changes":"LEAD-4-005","how":"bill reading works with the key, else says not connected","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-568","does":"INTEGRATION-4-016","changes":"PROPOSAL-4-001","how":"proposals and reminders go from the company's address","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-569","does":"INTEGRATION-4-016","changes":"PLATFORM-4-003","how":"sign-in and reset mails use it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-570","does":"INTEGRATION-4-017","changes":"SCHEDULE-4-001","how":"visits and installs show in the person's own calendar app","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-571","does":"LEAD-4-060","changes":"LEAD-4-023","how":"each ad lead is a lead with source, campaign and answers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-572","does":"LEAD-4-060","changes":"INTEGRATION-4-001","how":"the card shows state and errors","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-573","does":"LEAD-4-061","changes":"LEAD-4-023","how":"each form lead arrives, test leads not","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-574","does":"LEAD-4-061","changes":"LEAD-4-065","how":"listed in latest enquiries","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-575","does":"LEAD-4-062","changes":"LEAD-4-023","how":"portal leads arrive once, duplicates skipped","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-576","does":"LEAD-4-062","changes":"LEAD-4-065","how":"listed in latest enquiries","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-577","does":"PLAN-4-003","changes":"PLAN-4-017","how":"plan cards show the market's monthly and yearly price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-578","does":"PLAN-4-003","changes":"PLAN-4-016","how":"plan invoice takes that price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-579","does":"PLAN-4-004","changes":"PLAN-4-021","how":"after 7 days paid functions are locked, data kept","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-580","does":"PLAN-4-004","changes":"PLATFORM-4-078","how":"top bar shows days left and kW limit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-581","does":"PLAN-4-008","changes":"PLAN-4-016","how":"pending change shows with its date, can be cancelled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-582","does":"PLAN-4-008","changes":"PLAN-4-021","how":"locks follow the plan from that date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-583","does":"PLAN-4-009","changes":"PLAN-4-016","how":"new plan and an invoice with the credit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-584","does":"PLAN-4-009","changes":"PLAN-4-021","how":"locked pages open on payment","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-585","does":"PLAN-4-010","changes":"PLAN-4-016","how":"end date moves out and an invoice is added","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-586","does":"PLAN-4-011","changes":"PLAN-4-016","how":"plan page shows auto-pay on after the gateway confirms","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-587","does":"PLAN-4-012","changes":"PLAN-4-016","how":"plan page shows auto-pay set up or changed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-588","does":"PLAN-4-013","changes":"PLAN-4-016","how":"shows the end date and no renewal, undo possible","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-589","does":"PLAN-4-013","changes":"PLAN-4-014","how":"renewal reminders stop","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-590","does":"PLAN-4-014","changes":"PLATFORM-4-008","how":"bell with due or overdue and pay link","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-591","does":"PLAN-4-015","changes":"PLAN-4-021","how":"paid functions lock, payment opens them at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-592","does":"PLAN-4-015","changes":"PLATFORM-4-078","how":"top bar shows the plan state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-593","does":"PLAN-4-026","changes":"PLATFORM-4-009","how":"only the notice, data export and support are reachable","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-594","does":"PLAN-4-033","changes":"PLAN-4-017","how":"cards show the new prices and limits","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-595","does":"PLAN-4-033","changes":"PLAN-4-021","how":"locks and limits follow the table","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-596","does":"PLAN-4-034","changes":"PLAN-4-016","how":"after the webhook the plan and invoice show","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-597","does":"PLAN-4-034","changes":"PLAN-4-021","how":"locks open","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-598","does":"PLAN-4-035","changes":"PLAN-4-016","how":"past due with the gateway's reason, retry or change card","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-599","does":"PLAN-4-035","changes":"PLATFORM-4-008","how":"bell about the failed payment","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-600","does":"PLAN-4-036","changes":"PLATFORM-4-078","how":"the smaller limit shows from period end","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-601","does":"PLAN-4-036","changes":"PLAN-4-021","how":"functions and projects above it are locked, nothing deleted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-602","does":"PLATFORM-4-053","changes":"PLATFORM-4-009","how":"the app leaves or returns to the menu, home tiles too","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-603","does":"PLATFORM-4-053","changes":"AUTOMATION-4-031","how":"flows that use it stop with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-604","does":"PLATFORM-4-058","changes":"PLATFORM-4-008","how":"bell and count for a new reply","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-605","does":"PROPOSAL-4-174","changes":"PROPOSAL-4-172","how":"the design is in templates with its preview","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-606","does":"PROPOSAL-4-175","changes":"PROPOSAL-4-172","how":"the preview shows each page as chosen","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-607","does":"PROPOSAL-4-175","changes":"PROPOSAL-4-027","how":"proposals made after use it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-608","does":"PROPOSAL-4-177","changes":"PROPOSAL-4-172","how":"preview shows whole own design or only its frame","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-609","does":"PROPOSAL-4-177","changes":"PROPOSAL-4-027","how":"proposals made after use it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-610","does":"PROPOSAL-4-178","changes":"PROPOSAL-4-027","how":"on delete, proposals even sent fall back to a ready look, count warned first","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-611","does":"PROPOSAL-4-178","changes":"PROPOSAL-4-172","how":"the design changes or leaves the templates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-612","does":"SETTINGS-4-006","changes":"AUTOMATION-4-051","how":"text messages go by the own provider","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-613","does":"SETTINGS-4-006","changes":"INTEGRATION-4-001","how":"state and last use show","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-614","does":"SETTINGS-4-038","changes":"AUTOMATION-4-011","how":"who lacks it cannot switch flows on or off","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-615","does":"SETTINGS-4-058","changes":"PORTAL-4-001","how":"our name is hidden, own web address used","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-616","does":"SETTINGS-4-058","changes":"PROPOSAL-4-027","how":"proposal page and mails carry own sender name","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-617","does":"SETTINGS-4-059","changes":"INTEGRATION-4-001","how":"keys and webhooks listed with a retry log","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-618","does":"TODO-4-018","changes":"TODO-4-010","how":"the reminder comes at the chosen time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-AFTER-619","does":"TODO-4-019","changes":"TODO-4-006","how":"the to-do is added, moved or ticked after confirm, with undo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-001","does":"AUTOMATION-4-002","changes":"PORTAL-4-020","how":"the stage or payment update also shows in the customer's latest updates, e.g. \"Payment received\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-002","does":"AUTOMATION-4-047","changes":"PROJECT-4-046","how":"the project shows \"Needs a look\": days in the stage and who has to act","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-003","does":"PLATFORM-4-073","changes":"PROJECT-1-005","how":"synced photos appear in the files of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-004","does":"PLATFORM-4-073","changes":"SCHEDULE-4-019","how":"the job card shows the synced entries and progress","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-005","does":"SUBSIDY-4-001","changes":"SUBSIDY-4-027","how":"a file with fails stands in the attention list with the count","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-006","does":"SUBSIDY-4-001","changes":"PROJECT-4-046","how":"the project shows the failed checks with \"fix\" jumps","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-007","does":"SUBSIDY-4-017","changes":"MONEY-4-001","how":"the second programme is a payer of the job with its amount, apart from the main one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-008","does":"SUBSIDY-4-017","changes":"PORTAL-4-098","how":"the customer sees the regional incentive and its state apart","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-009","does":"SUBSIDY-4-028","changes":"SUBSIDY-4-027","how":"the file shows \"sent back\" with reason and fix-by date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-010","does":"SUBSIDY-4-028","changes":"TODO-4-016","how":"a task to fix it, due on the fix-by date, on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-011","does":"SUBSIDY-4-029","changes":"SUBSIDY-4-027","how":"open case with kind and reply due date in the attention list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-012","does":"SUBSIDY-4-029","changes":"PROJECT-4-046","how":"the project shows the open case","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-013","does":"SUBSIDY-4-031","changes":"PROJECT-4-069","how":"a snag per defect, due two days before the deadline, needing an after-fix photo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-014","does":"SUBSIDY-4-031","changes":"TODO-4-016","how":"the snag is a task of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-015","does":"SUBSIDY-4-032","changes":"SUBSIDY-4-034","how":"the \"not registered\" flag leaves projects of that grid company once active","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-016","does":"SUBSIDY-4-032","changes":"SUBSIDY-4-026","how":"company health shows the registration and its validity date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-017","does":"SUBSIDY-4-033","changes":"SUBSIDY-4-027","how":"the registration or guarantee stands there with days left, at 30 and 7 days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-018","does":"SUBSIDY-4-038","changes":"SUBSIDY-4-036","how":"matched projects show the official status of the import","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-019","does":"SUBSIDY-4-038","changes":"PROJECT-4-007","how":"cards move forward to the mapped stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-020","does":"SUBSIDY-4-040","changes":"PROJECT-4-007","how":"the next import puts the project card in the mapped stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-021","does":"SUBSIDY-4-040","changes":"SUBSIDY-4-027","how":"sent-back and archived files are marked for attention","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-022","does":"SUBSIDY-4-042","changes":"LEAD-4-023","how":"a won lead appears with name, mobile and size","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-023","does":"SUBSIDY-4-042","changes":"PROJECT-4-007","how":"a project card appears on the board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-024","does":"SUBSIDY-4-046","changes":"SCHEDULE-4-012","how":"planning the blocked work warns until the grid company allows it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-025","does":"SUBSIDY-4-046","changes":"PROJECT-4-035","how":"the project says the grid company has to act, with days counted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-026","does":"SUBSIDY-4-047","changes":"TODO-4-016","how":"a task with the legal deadline for the owner or company","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-027","does":"SUBSIDY-4-047","changes":"PROJECT-4-086","how":"the registration number stands in the handover pack","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-028","does":"TODO-4-020","changes":"TODO-4-023","how":"projects that start later get the changed list; running ones are offered it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-029","does":"TODO-4-023","changes":"TODO-4-016","how":"the project's tasks appear with person and due day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-030","does":"TODO-4-023","changes":"TODO-4-029","how":"each stage shows its tasks and what blocks it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-031","does":"TODO-4-025","changes":"TODO-4-029","how":"the task shows done \"by system\" with the proof, and the stage count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-032","does":"TODO-4-025","changes":"TODO-4-024","how":"tasks that waited for it become free","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-033","does":"TODO-4-026","changes":"TODO-4-016","how":"matching projects get the rule's tasks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-034","does":"TODO-4-028","changes":"TODO-4-029","how":"the task shows \"may not be needed\" with remove and keep","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-035","does":"APPROVAL-4-023","changes":"STOCK-1-101","how":"the order shows \"waits for approval\", then approved or sent back with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-036","does":"APPROVAL-4-023","changes":"APPROVAL-4-001","how":"it waits there with supplier, total and project; the menu count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-037","does":"PROJECT-1-006","changes":"PROJECT-4-007","how":"the card moves to installation","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-038","does":"PROJECT-1-006","changes":"SCHEDULE-4-004","how":"the installation stands in work that waits for a day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-039","does":"PROJECT-4-001","changes":"MONEY-4-002","how":"payment plan with the steps and amounts from the accepted price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-040","does":"PROJECT-4-001","changes":"PARTNER-4-008","how":"the partner's commission appears","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-041","does":"PROJECT-4-001","changes":"TODO-4-023","how":"the task list of this kind of job is added","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-042","does":"PROJECT-4-005","changes":"PROJECT-4-007","how":"cards appear in the stage named in the sheet","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-043","does":"PROJECT-4-005","changes":"PROJECT-4-006","how":"imported projects send no messages and start no tasks","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-044","does":"PROJECT-4-010","changes":"SCHEDULE-4-001","how":"the job of the project shows in that crew's row","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-045","does":"PROJECT-4-010","changes":"SCHEDULE-4-016","how":"the job appears in the crew's own list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-046","does":"PROJECT-4-011","changes":"MONEY-4-003","how":"a payment step tied to the stage becomes due","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-047","does":"PROJECT-4-011","changes":"PROJECT-4-030","how":"the customer gets the stage message if it is switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-048","does":"PROJECT-4-023","changes":"PROJECT-4-007","how":"boards and columns change; projects of a deleted board stand on the fitting one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-049","does":"PROJECT-4-024","changes":"PROJECT-4-007","how":"projects of removed own stages show in the built-in stage before","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-050","does":"PROJECT-4-025","changes":"PROJECT-4-007","how":"columns show the new names, colours and order","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-051","does":"PROJECT-4-025","changes":"PROJECT-4-036","how":"late marks follow the new days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-052","does":"PROJECT-4-026","changes":"PROJECT-4-007","how":"a new column on the board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-053","does":"PROJECT-4-026","changes":"PROJECT-4-034","how":"the project page lists the new stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-054","does":"PROJECT-4-027","changes":"PROJECT-4-007","how":"the ready stage is a new column after the chosen one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-055","does":"PROJECT-4-028","changes":"PROJECT-4-034","how":"the project overview line shows the phases","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-056","does":"PROJECT-4-028","changes":"PLATFORM-4-032","how":"home groups projects by these phases","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-057","does":"PROJECT-4-029","changes":"PROJECT-4-036","how":"late marks use the new usual days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-058","does":"PROJECT-4-029","changes":"MONEY-4-003","how":"the linked payment step becomes due at this stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-059","does":"PROJECT-4-030","changes":"PORTAL-4-085","how":"the customer is told, or not, when the project enters the stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-060","does":"PROJECT-4-036","changes":"PROJECT-4-007","how":"the card and table row are marked late with the days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-061","does":"PROJECT-4-036","changes":"PLATFORM-4-034","how":"home lists it as stuck work","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-062","does":"PROJECT-4-038","changes":"PROJECT-4-046","how":"the project head shows the limit and date, red with what happens next once passed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-063","does":"PROJECT-4-038","changes":"TODO-4-016","how":"a task for the project manager with the limit date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-064","does":"PROJECT-4-049","changes":"MONEY-4-003","how":"a payment step tied to the stage becomes due","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-065","does":"PROJECT-4-049","changes":"PROJECT-4-030","how":"the customer gets the stage message if it is switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-066","does":"PROJECT-4-055","changes":"PORTAL-4-105","how":"the count of opens of the link is shown","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-067","does":"PROJECT-4-056","changes":"PROJECT-4-057","how":"the review request carries this link","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-068","does":"PROJECT-4-058","changes":"PROJECT-1-005","how":"attached files stand in the files of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-069","does":"PROJECT-4-060","changes":"PROJECT-1-005","how":"files of a deleted note stay under documents","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-070","does":"PROJECT-4-062","changes":"STOCK-1-047","how":"the dispatch form lists these parts and quantities","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-071","does":"PROJECT-4-062","changes":"STOCK-1-076","how":"the quantities count as needed in the buying plan","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-072","does":"PROJECT-4-064","changes":"STOCK-1-047","how":"deliveries are checked against the approved version, with who is editing a draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-073","does":"PROJECT-4-064","changes":"STOCK-1-076","how":"the buying plan uses the approved quantities","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-074","does":"PROJECT-4-065","changes":"SCHEDULE-4-004","how":"the installation stands in work that waits for a day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-075","does":"PROJECT-4-066","changes":"SUBSIDY-4-008","how":"the missing-paper check drops what was uploaded","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-076","does":"PROJECT-4-066","changes":"TODO-4-025","how":"a task whose proof is this paper or photo closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-077","does":"PROJECT-4-070","changes":"SCHEDULE-4-001","how":"a defect repair job on the crew calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-078","does":"PROJECT-4-070","changes":"PROJECT-4-069","how":"the defect shows the planned visit and is offered to close when the job is done","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-079","does":"PROJECT-4-072","changes":"SERVICE-4-001","how":"free maintenance visits are planned from this date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-080","does":"PROJECT-4-072","changes":"SERVICE-4-008","how":"warranty records start with the handover date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-081","does":"PROJECT-4-073","changes":"PROJECT-4-107","how":"each paper made appears with state draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-082","does":"PROJECT-4-075","changes":"PROJECT-4-107","how":"the paper state becomes signed, \"signed copy on file\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-083","does":"PROJECT-4-075","changes":"TODO-4-025","how":"the task waiting for this signed paper closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-084","does":"PROJECT-4-091","changes":"PROJECT-4-071","how":"the sign-off is ticked in ready for handover, with name and date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-085","does":"PROJECT-4-093","changes":"STOCK-4-002","how":"taken and returned count in the material balance of the job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-086","does":"PROJECT-4-094","changes":"PROJECT-4-092","how":"the next site list starts from this standard, scaled per kW","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-087","does":"PROJECT-4-096","changes":"PROJECT-4-046","how":"new projects check the changed points; running ones are offered","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-088","does":"PROJECT-4-096","changes":"PROJECT-4-071","how":"must points block or count at handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-089","does":"PROJECT-4-098","changes":"PROJECT-4-097","how":"the template stands in the paper library","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-090","does":"PROJECT-4-100","changes":"PROJECT-4-073","how":"new papers use the published version; made ones keep theirs and offer the newer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-091","does":"PROJECT-4-104","changes":"PROJECT-4-046","how":"failed checks show on the project with a link to fix","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-092","does":"PROJECT-4-105","changes":"PROJECT-1-005","how":"the pack PDF is filed under the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-093","does":"PROJECT-4-106","changes":"TODO-4-016","how":"one task for the right person to check and send the draft","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-094","does":"PROJECT-4-106","changes":"PROJECT-4-107","how":"the draft stands in the paper list of the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-095","does":"PROJECT-4-107","changes":"PROJECT-4-108","how":"the paper moves to its state with days waiting","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-096","does":"PROJECT-4-107","changes":"TODO-4-016","how":"sent back opens a task with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-097","does":"PROJECT-4-109","changes":"PROJECT-4-107","how":"the paper becomes signed, with name and time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-098","does":"PROJECT-4-113","changes":"SUBSIDY-4-027","how":"open item with who must act and last day to answer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-099","does":"PROJECT-4-113","changes":"TODO-4-016","how":"a task dated on the last day to answer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-100","does":"STOCK-2-006","changes":"STOCK-1-037","how":"a new company sees Main store in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-101","does":"STOCK-2-034","changes":"STOCK-1-004","how":"stock of the warehouse goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-102","does":"STOCK-2-034","changes":"PROJECT-1-001","how":"the item shows as sent outside the list, with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-103","does":"STOCK-2-039","changes":"STOCK-1-004","how":"less in one warehouse, more in the other; the total stays","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-104","does":"STOCK-2-039","changes":"STOCK-1-022","how":"movements moved out and moved in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-105","does":"STOCK-2-040","changes":"STOCK-1-004","how":"the quantity and value of the item change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-106","does":"STOCK-2-040","changes":"STOCK-1-022","how":"a correction with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-107","does":"STOCK-2-085","changes":"PROJECT-1-001","how":"received goods count as sent and at the site","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-108","does":"STOCK-2-085","changes":"STOCK-1-119","how":"a receipt at the site; warehouse stock stays the same","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-109","does":"STOCK-2-086","changes":"ACCOUNTS-4-011","how":"the supplier bill has no sales tax on the lines covered, and the certificate is named","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-110","does":"STOCK-2-086","changes":"PROJECT-1-003","how":"material cost of the project is without that tax","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-111","does":"STOCK-4-003","changes":"STOCK-1-004","how":"free stock falls by the held quantity","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-112","does":"STOCK-4-003","changes":"STOCK-1-076","how":"reserved quantity no longer counts as short","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-113","does":"STOCK-4-004","changes":"SCHEDULE-4-012","how":"the job shows the material shortage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-114","does":"STOCK-4-004","changes":"TODO-4-016","how":"a task for the store keeper to order, cleared when covered","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-115","does":"STOCK-4-005","changes":"STOCK-1-004","how":"stock goes down when sent back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-116","does":"STOCK-4-005","changes":"ACCOUNTS-4-012","how":"a credit from the supplier lowers what is left to pay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-117","does":"STOCK-4-006","changes":"STOCK-1-004","how":"items, stock and minimums appear in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-118","does":"STOCK-4-006","changes":"STOCK-1-105","how":"imported suppliers appear in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-119","does":"STOCK-4-008","changes":"SERVICE-4-008","how":"a warranty record for each serial with its end date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-120","does":"STOCK-4-008","changes":"PORTAL-4-033","how":"the customer sees the parts and warranties","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-121","does":"SETTINGS-4-032","changes":"AUTOMATION-4-019","how":"a to-do step can reach only people who have to-dos","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-122","does":"SURVEY-4-002","changes":"SCHEDULE-4-001","how":"the visit stands on the crew calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-123","does":"SURVEY-4-002","changes":"LEAD-4-027","how":"the lead moves to survey scheduled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-124","does":"SURVEY-4-003","changes":"SCHEDULE-4-001","how":"a deleted survey leaves the calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-125","does":"SURVEY-4-004","changes":"SURVEY-4-001","how":"the survey stands in the list, also started offline once synced","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-126","does":"SURVEY-4-025","changes":"LEAD-4-021","how":"photos of papers stand with the customer's papers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-127","does":"SURVEY-4-025","changes":"PROJECT-4-068","how":"stamped photos are ready for the inspection pack","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-128","does":"SURVEY-4-028","changes":"LEAD-4-021","how":"the signed survey is kept as a paper of the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-129","does":"SURVEY-4-029","changes":"LEAD-4-027","how":"the lead moves to survey done","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-130","does":"SURVEY-4-029","changes":"SURVEY-4-030","how":"design, quote and material list read roof and connection facts with their source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-131","does":"SURVEY-4-030","changes":"QUOTE-4-020","how":"the parts list takes cable lengths and roof facts from the survey","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-132","does":"SURVEY-4-030","changes":"PROJECT-4-063","how":"material list lines show survey as the source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-133","does":"SURVEY-4-035","changes":"SURVEY-4-033","how":"a survey cannot start outside the radius","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-134","does":"SURVEY-4-036","changes":"SURVEY-4-037","how":"the lead shows \"made but not opened\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-135","does":"SURVEY-4-036","changes":"INBOX-4-004","how":"the link goes out by the send box in the customer's language","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-136","does":"SURVEY-4-038","changes":"SURVEY-4-044","how":"the old link says it no longer works; the new one opens the form","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-137","does":"SURVEY-4-038","changes":"SURVEY-4-037","how":"the state starts again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-138","does":"SURVEY-4-040","changes":"SURVEY-4-039","how":"the pin appears as the site place","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-139","does":"SURVEY-4-041","changes":"SURVEY-4-039","how":"photos and bill appear with facts read from the bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-140","does":"SURVEY-4-041","changes":"LEAD-4-021","how":"they stand in the papers of the lead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-141","does":"SCHEDULE-4-003","changes":"SCHEDULE-4-016","how":"the crew's job list shows the new day or drops the job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-142","does":"SCHEDULE-4-003","changes":"SCHEDULE-4-015","how":"the customer can be told the new day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-143","does":"SCHEDULE-4-010","changes":"SCHEDULE-4-001","how":"the job on the calendar takes the colour of its state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-144","does":"SCHEDULE-4-010","changes":"SCHEDULE-4-042","how":"the project's job list shows the state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-145","does":"SCHEDULE-4-011","changes":"SCHEDULE-4-001","how":"the job shows on day and crew and the day's load rises","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-146","does":"SCHEDULE-4-011","changes":"SCHEDULE-4-042","how":"the job stands in the project's jobs","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-147","does":"SCHEDULE-4-013","changes":"SCHEDULE-4-004","how":"the work waits for a new day, with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-148","does":"SCHEDULE-4-013","changes":"SCHEDULE-4-001","how":"the day's load falls and the job shows held or cancelled","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-149","does":"SCHEDULE-4-014","changes":"SCHEDULE-4-010","how":"the job state becomes sent out","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-150","does":"SCHEDULE-4-017","changes":"SCHEDULE-4-010","how":"the job becomes in progress on the calendar","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-151","does":"SCHEDULE-4-017","changes":"HR-4-009","how":"the day shows as checked in, if switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-152","does":"SCHEDULE-4-018","changes":"PROJECT-4-071","how":"handover checks count the finished job","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-153","does":"SCHEDULE-4-018","changes":"TODO-4-025","how":"the task tied to this job card closes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-154","does":"SCHEDULE-4-026","changes":"PROJECT-4-071","how":"customer signature is ticked for handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-155","does":"SCHEDULE-4-027","changes":"PROJECT-4-069","how":"one defect per failed point with photo and crew","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-156","does":"SCHEDULE-4-027","changes":"PROJECT-4-071","how":"open defects show before handover","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-157","does":"SCHEDULE-4-028","changes":"PROJECT-1-002","how":"serials from the roof are on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-JOB-158","does":"SCHEDULE-4-028","changes":"PROJECT-4-053","how":"the installation record shows readings, photos and dates with the job as source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-001","does":"AI-4-001","changes":"LEAD-4-019","how":"yearly use, bill, tariff and account number read from the bill stand on the lead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-002","does":"AI-4-001","changes":"QUOTE-4-011","how":"the recommended size is worked out from the units on the bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-003","does":"AI-4-005","changes":"LEAD-4-021","how":"the bill stands in the customer's papers; \"electricity bill\" turns from missing to received","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-004","does":"AI-4-006","changes":"QUOTE-4-011","how":"size uses the real months from all bills, not one month spread over the year","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-005","does":"AI-4-006","changes":"QUOTE-4-038","how":"bill today and with solar show each month from its own bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-006","does":"AI-4-014","changes":"PROPOSAL-4-087","how":"the saved paragraph is the about text on the next proposals","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-007","does":"AI-4-014","changes":"PORTAL-4-001","how":"the customer portal shows the same company text","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-008","does":"AI-4-020","changes":"TODO-4-006","how":"a confirmed to-do or reminder stands under its day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-009","does":"AI-4-020","changes":"LEAD-4-023","how":"a confirmed lead or stage move shows on the board and list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-010","does":"AI-4-022","changes":"QUOTE-4-042","how":"after Apply the price, payback and return are worked out with the new values; undo puts them back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-011","does":"AI-4-022","changes":"APPROVAL-4-004","how":"an applied discount over the limit needs approval like a typed one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-012","does":"AI-4-028","changes":"PROPOSAL-4-028","how":"a question it cannot answer reaches the salesperson with the chat, as a customer question","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-013","does":"AI-4-029","changes":"AI-4-013","how":"off or at the limit, bill read and other AI buttons say so and the manual fields still work","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-014","does":"AI-4-029","changes":"AI-4-028","how":"with AI off, the proposal link and portal offer no assistant","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-015","does":"APPROVAL-4-002","changes":"APPROVAL-4-001","how":"a waiting request stands in the list; a decided one leaves the waiting ones","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-016","does":"APPROVAL-4-002","changes":"APPROVAL-4-013","how":"the proposal banner shows waiting, approved, rejected or withdrawn","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-017","does":"APPROVAL-4-003","changes":"APPROVAL-4-001","how":"a new request with the discount, limit and reason; the waiting count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-018","does":"APPROVAL-4-003","changes":"APPROVAL-4-012","how":"share, PDF, send and accept are locked until it is approved","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-019","does":"APPROVAL-4-005","changes":"APPROVAL-4-004","how":"the next discount over the new percent asks for approval; \"no limit\" roles never ask","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-020","does":"APPROVAL-4-006","changes":"APPROVAL-4-004","how":"a price whose margin is under the percent now asks for approval","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-021","does":"APPROVAL-4-007","changes":"APPROVAL-4-004","how":"an owner's discount goes through at once, with no request","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-022","does":"APPROVAL-4-008","changes":"APPROVAL-4-001","how":"only people with the right get approve and reject, and the notice","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-023","does":"APPROVAL-4-008","changes":"APPROVAL-4-003","how":"a writer with no other approver decides their own request (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-024","does":"APPROVAL-4-010","changes":"APPROVAL-4-012","how":"approve opens share, PDF and send; reject keeps them locked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-025","does":"APPROVAL-4-010","changes":"APPROVAL-4-013","how":"the banner shows approved or rejected with the note or reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-026","does":"APPROVAL-4-011","changes":"APPROVAL-4-001","how":"the request leaves the waiting list, or comes back with the new price and note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-027","does":"APPROVAL-4-011","changes":"APPROVAL-4-013","how":"the banner shows withdrawn or waiting again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-028","does":"APPROVAL-4-020","changes":"APPROVAL-4-016","how":"a new log row says who exported, with which filters","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-029","does":"APPROVAL-4-022","changes":"APPROVAL-4-016","how":"rows older than the days are gone after the nightly clean-up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-030","does":"AUTOMATION-4-001","changes":"INBOX-4-002","how":"the first message stands on the lead timeline, in the customer's language and channel","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-031","does":"AUTOMATION-4-001","changes":"LEAD-4-056","how":"time to first answer counts from this message (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-032","does":"AUTOMATION-4-003","changes":"PORTAL-4-001","how":"the accepting customer gets the portal link and can open their portal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-033","does":"AUTOMATION-4-004","changes":"AUTOMATION-4-006","how":"the opened recipe is a new automation, switched off, with its drawing and sentence","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-034","does":"AUTOMATION-4-007","changes":"AUTOMATION-4-006","how":"the small drawing and the plain sentence follow the new boxes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-035","does":"AUTOMATION-4-011","changes":"AUTOMATION-4-009","how":"switched on, customers start to run through it; off, no new ones start","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-036","does":"AUTOMATION-4-013","changes":"AUTOMATION-4-031","how":"running customers stop with the reason \"switched off\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-037","does":"AUTOMATION-4-014","changes":"AUTOMATION-4-009","how":"running customers stay on their version; new ones take the saved change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-038","does":"AUTOMATION-4-024","changes":"AUTOMATION-4-031","how":"a customer who replies stops with the reason \"replied\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-039","does":"AUTOMATION-4-025","changes":"AUTOMATION-4-031","how":"the run stops and says why: accepted, lost, paid, moved or a newer proposal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-040","does":"AUTOMATION-4-033","changes":"AUTOMATION-4-009","how":"the customer's history shows the send as \"unsure\" with a retry button","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-041","does":"AUTOMATION-4-034","changes":"AUTOMATION-4-009","how":"that customer's run shows \"stopped by hand\" and sends nothing more","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-042","does":"AUTOMATION-4-036","changes":"TODO-4-006","how":"a call to-do for the lead owner stands under its day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-043","does":"AUTOMATION-4-036","changes":"INBOX-4-002","how":"after 2 days the link goes again and stands on the timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-044","does":"AUTOMATION-4-037","changes":"TODO-4-006","how":"a call to-do after 3 days; on accept a site survey to-do","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-045","does":"AUTOMATION-4-039","changes":"TODO-4-006","how":"after 7 days a to-do stands for the lead owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-046","does":"AUTOMATION-4-039","changes":"LEAD-4-053","how":"after 10 days the lead has another owner, with a note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-047","does":"AUTOMATION-4-050","changes":"AUTOMATION-4-007","how":"new starts, questions and actions of a part stand in the step list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-048","does":"AUTOMATION-4-050","changes":"AUTOMATION-4-052","how":"the dry run walks the new boxes too","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-049","does":"CATALOG-4-004","changes":"QUOTE-4-012","how":"the item with the company price can be picked in the next quick quote","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-050","does":"CATALOG-4-005","changes":"QUOTE-4-012","how":"a priced item is offered in quotes with its price and margin","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-051","does":"CATALOG-4-005","changes":"STOCK-1-004","how":"the item can be stocked, with its brand, model and unit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-052","does":"CATALOG-4-008","changes":"QUOTE-4-012","how":"quotes pick only from the chosen items","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-053","does":"CATALOG-4-008","changes":"QUOTE-4-021","how":"a needed kind with no priced item stops the quote, names it and offers to add it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-054","does":"CATALOG-4-009","changes":"QUOTE-4-020","how":"new quotes take rates and items from the imported list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-055","does":"CATALOG-4-010","changes":"CI-4-034","how":"hourly studies use the module data and inverter curve of the file","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-056","does":"CATALOG-4-019","changes":"PROPOSAL-4-095","how":"after Save, new proposals print the filled facts of the item","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-057","does":"CATALOG-4-021","changes":"PROPOSAL-4-096","how":"proposals of quotes with this item carry the new datasheet, manual and warranty","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-058","does":"CATALOG-4-021","changes":"PORTAL-4-033","how":"the customer sees these warranties and manuals","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-059","does":"CATALOG-4-023","changes":"APPROVAL-4-015","how":"a changed entry changes the approval badge and the incentive line of quotes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-060","does":"CATALOG-4-024","changes":"QUOTE-4-036","how":"the panel badge in the quote shows \"ends soon\", \"ended\" or \"not checked\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-061","does":"CATALOG-4-025","changes":"CATALOG-4-024","how":"items warn by the new number of days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-062","does":"CATALOG-4-025","changes":"APPROVAL-4-015","how":"quote badge and incentive follow the rule for that project kind and commissioning date","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-063","does":"CATALOG-4-026","changes":"QUOTE-4-030","how":"a panel that does not pass drops the incentive and the quote names it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-064","does":"CATALOG-4-026","changes":"QUOTE-4-012","how":"the automatic pick takes only panels that pass","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-065","does":"CATALOG-4-027","changes":"QUOTE-4-025","how":"the paper shows the price split with each tax rate of the market","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-066","does":"CATALOG-4-029","changes":"QUOTE-4-001","how":"a new quick quote starts with this grid company and price per kW","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-067","does":"CATALOG-4-029","changes":"PLATFORM-4-019","how":"the price step on home is ticked","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-068","does":"CATALOG-4-030","changes":"QUOTE-4-005","how":"a lead of that group gets this tariff offered first; old quotes keep their values","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-069","does":"CATALOG-4-037","changes":"QUOTE-4-056","how":"the new loan offer can be picked in quotes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-070","does":"CATALOG-4-038","changes":"QUOTE-4-056","how":"the offer, with its rate and tenure, can be picked in quotes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-071","does":"CATALOG-4-041","changes":"QUOTE-4-029","how":"new and re-opened quotes round the price and are valid the set days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-072","does":"CATALOG-4-041","changes":"PROPOSAL-4-036","how":"past that date the customer link says expired and cannot be accepted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-073","does":"CATALOG-4-042","changes":"QUOTE-4-020","how":"new quotes take the new rates from the start date; re-opening an old one offers them","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-074","does":"CATALOG-4-042","changes":"CATALOG-4-043","how":"the price age of the changed items starts again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-075","does":"INBOX-4-002","changes":"LEAD-4-025","how":"last contact and the counts of the lead follow the message (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-076","does":"INBOX-4-003","changes":"LEAD-4-046","how":"last contact is today; timeline says \"opened to send\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-077","does":"INBOX-4-004","changes":"LEAD-4-046","how":"last contact of the lead is today","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-078","does":"INBOX-4-020","changes":"PROJECT-4-007","how":"moving a project on the board into a ticked stage sends the message","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-079","does":"INBOX-4-020","changes":"INBOX-4-002","how":"that message stands on the timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-080","does":"INBOX-4-036","changes":"AUTOMATION-4-031","how":"running flows of this person stop with the reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-081","does":"INBOX-4-036","changes":"INBOX-4-004","how":"the send box blocks the channel and says why","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-082","does":"INBOX-4-039","changes":"INBOX-4-004","how":"mail and text can be picked in the send box","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-083","does":"INBOX-4-039","changes":"AUTOMATION-4-029","how":"message steps can send by mail or text; without a provider they say why not","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-084","does":"INBOX-4-041","changes":"INBOX-4-002","how":"the notice about their data stands on the first message of the timeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-085","does":"INBOX-4-042","changes":"LEAD-4-023","how":"old unsold leads leave the board and list; totals stay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-086","does":"INBOX-4-042","changes":"APPROVAL-4-016","how":"the log says how many were cleared, with no personal data","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-087","does":"INBOX-4-043","changes":"LEAD-4-009","how":"a correction or deletion shows on the customer's page","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-088","does":"INBOX-4-043","changes":"PORTAL-4-001","how":"after deletion the portal of the person no longer opens","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-089","does":"LEAD-4-001","changes":"LEAD-4-023","how":"a new card in stage New with its owner and source","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-090","does":"LEAD-4-001","changes":"LEAD-4-025","how":"the count at the top goes up by one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-091","does":"LEAD-4-005","changes":"LEAD-4-019","how":"confirmed use, bill, tariff and account number fill the energy fields","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-092","does":"LEAD-4-005","changes":"LEAD-4-021","how":"the bill file stands in the lead's papers","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-093","does":"LEAD-4-006","changes":"LEAD-4-007","how":"address and pin show on the lead's map","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-094","does":"LEAD-4-006","changes":"LEAD-4-031","how":"the lead shows at its pin on the map of leads","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-095","does":"LEAD-4-015","changes":"PARTNER-4-022","how":"the lead moves from the old partner's list to the new one's","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-096","does":"LEAD-4-015","changes":"PARTNER-4-008","how":"unpaid commission is worked out again; paid stays and the difference is listed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-097","does":"LEAD-4-020","changes":"QUOTE-4-011","how":"quote and study say which connections they cover and size from their use","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-098","does":"LEAD-4-021","changes":"PORTAL-4-019","how":"an asked paper is a to-do of the customer in the portal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-099","does":"LEAD-4-021","changes":"PROJECT-1-005","how":"the papers are on the project too","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-100","does":"LEAD-4-026","changes":"LEAD-4-027","how":"the stage on the lead and the card changes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-101","does":"LEAD-4-026","changes":"AUTOMATION-4-025","how":"on won or lost the running follow-ups stop","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-102","does":"LEAD-4-027","changes":"PARTNER-4-021","how":"the partner sees the matching simple step","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-103","does":"LEAD-4-027","changes":"LEAD-4-055","how":"won and lost count into the source figures","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-104","does":"LEAD-4-029","changes":"LEAD-4-023","how":"the board shows the new stages, names, order and colours","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-105","does":"LEAD-4-029","changes":"AUTOMATION-4-007","how":"the step list offers the new stages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-106","does":"LEAD-4-034","changes":"LEAD-4-023","how":"imported leads stand on the board; counts go up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-107","does":"LEAD-4-034","changes":"LEAD-4-039","how":"no notices, messages or automations start for them","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-108","does":"LEAD-4-040","changes":"LEAD-4-023","how":"a new lead with the same site type, tariff and use","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-109","does":"LEAD-4-041","changes":"LEAD-4-023","how":"card and row leave; counts go down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-110","does":"LEAD-4-041","changes":"PARTNER-4-022","how":"the lead leaves the partner's list and unpaid commission goes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-111","does":"LEAD-4-043","changes":"LEAD-4-027","how":"the first log moves New to Contacted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-112","does":"LEAD-4-043","changes":"LEAD-4-046","how":"last contact and calls made go up; the call-back time is the follow-up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-113","does":"LEAD-4-045","changes":"LEAD-4-046","how":"the act counts as last contact","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-114","does":"LEAD-4-046","changes":"LEAD-4-030","how":"the board card shows the date, marked when late","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-115","does":"LEAD-4-046","changes":"TODO-4-006","how":"the follow-up stands in the owner's day (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-116","does":"LEAD-4-047","changes":"LEAD-4-030","how":"the card shows the new date and is no longer marked late","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-117","does":"LEAD-4-048","changes":"LEAD-4-030","how":"a late follow-up stays marked on the card","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-118","does":"LEAD-4-049","changes":"LEAD-4-046","how":"a proposal marked sent gets a follow-up after the set days at 10:00, if none is set","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-119","does":"LEAD-4-050","changes":"PROPOSAL-4-029","how":"new proposals of these leads start in this language","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-120","does":"LEAD-4-050","changes":"PORTAL-4-001","how":"messages and the portal speak it to the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-121","does":"LEAD-4-051","changes":"LEAD-4-023","how":"a New card with its source and owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-122","does":"LEAD-4-051","changes":"LEAD-4-065","how":"it stands in the latest enquiries","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-123","does":"LEAD-4-053","changes":"LEAD-4-054","how":"the new owner sees the lead; an old owner with own-only no longer does","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-124","does":"LEAD-4-057","changes":"LEAD-4-023","how":"one card is left; timelines, files, quotes and consents are on it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-125","does":"LEAD-4-057","changes":"PARTNER-4-008","how":"commission follows the kept lead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-126","does":"LEAD-4-059","changes":"LEAD-4-051","how":"a form sent on the company's site becomes a lead with source website","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-127","does":"LEAD-4-059","changes":"LEAD-4-065","how":"the test enquiry shows in the latest ones","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-128","does":"LEAD-4-063","changes":"LEAD-4-051","how":"a post to the address becomes a lead with that source name","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-129","does":"LEAD-4-063","changes":"LEAD-4-065","how":"it shows in the latest enquiries","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-130","does":"LEAD-4-064","changes":"LEAD-4-063","how":"posts with the old key are refused until each tool gets the new one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-131","does":"LEAD-4-064","changes":"LEAD-4-059","how":"the website form needs the new key","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-132","does":"PARTNER-4-003","changes":"PARTNER-4-001","how":"the partner stands in the list; pausing shows there","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-133","does":"PARTNER-4-003","changes":"PARTNER-4-018","how":"the link opens the portal; pausing closes it at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-134","does":"PARTNER-4-023","changes":"LEAD-4-023","how":"a New lead marked with the partner on the company board","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-135","does":"PARTNER-4-023","changes":"PARTNER-4-008","how":"on booking a commission appears for this partner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-136","does":"PARTNER-4-024","changes":"LEAD-4-009","how":"the company's lead page shows the new details","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-137","does":"PARTNER-4-027","changes":"PARTNER-4-012","how":"the pay dialog shows the new account","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-138","does":"PARTNER-4-028","changes":"LEAD-4-021","how":"the paper stands on the lead as received","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-139","does":"PARTNER-4-029","changes":"PARTNER-4-006","how":"the partner's papers show to the team","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-140","does":"PLATFORM-4-001","changes":"SETTINGS-4-013","how":"the device appears in the person's signed-in devices","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-141","does":"PLATFORM-4-002","changes":"PLATFORM-4-019","how":"home of the new company opens with set-up steps","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-142","does":"PLATFORM-4-002","changes":"PLAN-4-004","how":"a 7-day trial starts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-143","does":"PLATFORM-4-003","changes":"SETTINGS-4-013","how":"all other sessions are signed out","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-144","does":"PLATFORM-4-004","changes":"SETTINGS-4-013","how":"the person is signed out on all devices and must change a temporary password","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-145","does":"PLATFORM-4-011","changes":"APPROVAL-4-016","how":"an undo is a new log row and the record shows who changed it last","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-146","does":"PLATFORM-4-020","changes":"LEAD-4-023","how":"sample leads marked \"sample\" stand on the board; one button removes all","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-147","does":"PLATFORM-4-020","changes":"PROPOSAL-4-001","how":"sample proposals stand in the list and go with the same button","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-148","does":"PLATFORM-4-028","changes":"PLATFORM-4-024","how":"all home totals and charts count only the filtered records","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-149","does":"PLATFORM-4-038","changes":"PLATFORM-4-008","how":"a switched-off alert still keeps its copy in the account but does not alert","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-150","does":"PLATFORM-4-042","changes":"LEAD-4-027","how":"the bell opens the lead with its stage and next step","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-151","does":"PLATFORM-4-047","changes":"PROPOSAL-4-027","how":"proposal, PDF and messages use the customer's language, not the person's","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-152","does":"PLATFORM-4-048","changes":"SURVEY-4-020","how":"roof figures show in metres or feet; stored values do not change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-153","does":"PLATFORM-4-050","changes":"SETTINGS-4-013","how":"other sessions are signed out","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-154","does":"PLATFORM-4-051","changes":"SETTINGS-4-013","how":"sessions and membership of the account end","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-155","does":"PLATFORM-4-051","changes":"SETTINGS-4-047","how":"a deleted company's customer links stop","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-156","does":"PROPOSAL-4-003","changes":"PROPOSAL-4-001","how":"a Draft with its number; the list count goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-157","does":"PROPOSAL-4-003","changes":"LEAD-4-009","how":"the lead page shows the proposal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-158","does":"PROPOSAL-4-006","changes":"LEAD-4-027","how":"sent and accepted move the lead's stage","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-159","does":"PROPOSAL-4-006","changes":"PROPOSAL-4-001","how":"the list and its figures show the new state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-160","does":"PROPOSAL-4-007","changes":"LEAD-4-028","how":"the reason counts as a loss reason of the lead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-161","does":"PROPOSAL-4-007","changes":"TODO-4-006","how":"a follow-up to-do stands for the lead owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-162","does":"PROPOSAL-4-008","changes":"PROPOSAL-4-001","how":"the count of versions goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-163","does":"PROPOSAL-4-008","changes":"PROPOSAL-4-009","how":"the same link shows the last sent version until \"Send update\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-164","does":"PROPOSAL-4-011","changes":"PROPOSAL-4-001","how":"it leaves the list and the figures go down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-165","does":"PROPOSAL-4-011","changes":"PROPOSAL-4-036","how":"the customer link shows the closed page","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-166","does":"PROPOSAL-4-013","changes":"PROPOSAL-4-003","how":"the next proposal takes the new prefix and number","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-167","does":"PROPOSAL-4-015","changes":"PROPOSAL-4-016","how":"new proposals get valid-until as send date plus these days","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-168","does":"PROPOSAL-4-017","changes":"TODO-4-006","how":"3 days before valid-until a task stands for the lead owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-169","does":"PROPOSAL-4-020","changes":"PROPOSAL-4-006","how":"state becomes Sent, with who sent what when","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-170","does":"PROPOSAL-4-020","changes":"LEAD-4-046","how":"a follow-up is made by the company's setting","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-171","does":"PROPOSAL-4-021","changes":"PROPOSAL-4-006","how":"state becomes Sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-172","does":"PROPOSAL-4-022","changes":"PROPOSAL-4-006","how":"state becomes Sent; a bounced mail shows on the proposal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-173","does":"PROPOSAL-4-026","changes":"PROPOSAL-4-033","how":"the download counts as a buying signal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-174","does":"PROPOSAL-4-028","changes":"TODO-4-006","how":"the question stands as a task of the lead owner","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-175","does":"PROPOSAL-4-032","changes":"PROPOSAL-4-003","how":"new proposals take this look and language, or the language of the site's region","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-176","does":"PROPOSAL-4-034","changes":"PROPOSAL-4-006","how":"state becomes Opened","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-177","does":"PROPOSAL-4-034","changes":"TODO-4-006","how":"a \"call now\" task stands, if switched on","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-178","does":"PROPOSAL-4-035","changes":"LEAD-4-027","how":"the lead is Won","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-179","does":"PROPOSAL-4-035","changes":"PROJECT-4-007","how":"after one confirm the project stands on the board with payment steps and advance request","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-180","does":"PROPOSAL-4-037","changes":"PROPOSAL-4-036","how":"the old link shows the closed page; a new secret opens the proposal","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-181","does":"PROPOSAL-4-038","changes":"PROPOSAL-4-010","how":"the signed version is locked and the state is Accepted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-182","does":"PROPOSAL-4-038","changes":"LEAD-4-027","how":"the lead is Won","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-183","does":"PROPOSAL-4-042","changes":"PROPOSAL-4-043","how":"the customer sees the options side by side; accepting one closes the others","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-184","does":"PROPOSAL-4-042","changes":"PROJECT-4-002","how":"the project is made from the accepted option only","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-185","does":"PROPOSAL-4-044","changes":"PROPOSAL-4-043","how":"buy, pay-per-unit and mixed show with their own price, saving and terms","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-186","does":"PROPOSAL-4-044","changes":"PROJECT-4-002","how":"the project takes only the accepted option","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-187","does":"PROPOSAL-4-124","changes":"PROPOSAL-4-027","how":"the link and PDF of this proposal show the changes; the company template stays","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-188","does":"PROPOSAL-4-127","changes":"PROPOSAL-4-027","how":"link and PDF of this proposal show or hide the switched sections","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-189","does":"PROPOSAL-4-128","changes":"PROPOSAL-4-027","how":"link and PDF of this proposal gain or lose the switched pages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-190","does":"PROPOSAL-4-145","changes":"PROPOSAL-4-086","how":"the environment page shows petrol and forest equals of the CO2 saved","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-191","does":"PROPOSAL-4-151","changes":"PROPOSAL-4-003","how":"new proposals start with the company's look","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-192","does":"PROPOSAL-4-152","changes":"PROPOSAL-4-054","how":"the cover of new proposals shows this photo","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-193","does":"PROPOSAL-4-153","changes":"PROPOSAL-4-118","how":"new proposals print this letterhead on the chosen pages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-194","does":"PROPOSAL-4-154","changes":"PROPOSAL-4-118","how":"a proposal prints the chosen or default letterhead","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-195","does":"PROPOSAL-4-155","changes":"PROPOSAL-4-027","how":"pages after the cover carry the faint mark","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-196","does":"PROPOSAL-4-156","changes":"PROPOSAL-4-093","how":"the signer's name, signature and stamp print on the terms and signature page","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-197","does":"PROPOSAL-4-158","changes":"PROPOSAL-4-003","how":"new proposals start from this template; old ones keep theirs unless \"update drafts\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-198","does":"PROPOSAL-4-159","changes":"PROPOSAL-4-027","how":"new proposals hold only the switched-on pages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-199","does":"PROPOSAL-4-160","changes":"PROPOSAL-4-027","how":"link and PDF of new proposals follow the page order","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-200","does":"PROPOSAL-4-162","changes":"PROPOSAL-4-087","how":"the team page shows these people with photo and role","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-201","does":"PROPOSAL-4-163","changes":"PROPOSAL-4-027","how":"the past projects page shows these photos, places and sizes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-202","does":"PROPOSAL-4-164","changes":"PROPOSAL-4-087","how":"the about page shows the text, numbers, quotes and photos","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-203","does":"PROPOSAL-4-165","changes":"PROPOSAL-4-089","how":"the warranties page prints these lines","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-204","does":"PROPOSAL-4-166","changes":"PROPOSAL-4-103","how":"payment table of new proposals shows these shares and amounts","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-205","does":"PROPOSAL-4-166","changes":"MONEY-4-035","how":"the advance asked after accept follows the first step","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-206","does":"PROPOSAL-4-167","changes":"PROPOSAL-4-103","how":"bank details and the pay code print by the payment steps","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-207","does":"PROPOSAL-4-168","changes":"PROPOSAL-4-103","how":"the pay code holds the booking sum, or is left open","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-208","does":"PROPOSAL-4-169","changes":"PROPOSAL-4-115","how":"these sums show as paid separately, outside the system price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-209","does":"PROPOSAL-4-170","changes":"PROPOSAL-4-092","how":"the questions page shows these; with none it is off","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-210","does":"PROPOSAL-4-171","changes":"PROPOSAL-4-093","how":"the terms page prints these; empty shows the market's standard terms","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-211","does":"PROPOSAL-4-173","changes":"PROPOSAL-4-027","how":"new proposals gain a page with the full material list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-212","does":"QUOTE-4-008","changes":"LEAD-4-023","how":"a new lead with source walk-in, or the quote joins the matched one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-213","does":"QUOTE-4-009","changes":"LEAD-4-027","how":"the lead moves to proposal and its value counts in the pipeline","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-214","does":"QUOTE-4-009","changes":"PROPOSAL-4-001","how":"a Draft with number and version stands in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-215","does":"QUOTE-4-010","changes":"PROPOSAL-4-019","how":"after a design change the quote and proposal say \"design changed, update?\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-216","does":"QUOTE-4-012","changes":"QUOTE-4-020","how":"the picked panel and inverter stand in the parts list with their rates","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-217","does":"QUOTE-4-023","changes":"APPROVAL-4-001","how":"a waiting discount request","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-218","does":"QUOTE-4-023","changes":"APPROVAL-4-012","how":"share, PDF, send and accept are blocked until approved","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-219","does":"QUOTE-4-026","changes":"QUOTE-4-025","how":"price split on the paper shows each part with its tax rate","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-220","does":"QUOTE-4-030","changes":"PROPOSAL-4-058","how":"the summary shows the incentive and the price after it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-221","does":"QUOTE-4-051","changes":"QUOTE-4-053","how":"the customer view shows the new unit rate and saving","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-222","does":"QUOTE-4-056","changes":"PROPOSAL-4-110","how":"the payment page compares the chosen offers with their instalments","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-223","does":"QUOTE-4-057","changes":"PROPOSAL-4-110","how":"this quote's paper shows the offer marked \"adjusted\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-224","does":"QUOTE-4-088","changes":"PROPOSAL-4-043","how":"the customer compares the options on the link and picks one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-225","does":"SETTINGS-4-002","changes":"PROPOSAL-4-054","how":"proposals and customer pages carry the logo, colour and about text","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-226","does":"SETTINGS-4-002","changes":"PORTAL-4-001","how":"the portal shows the same brand","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-227","does":"SETTINGS-4-003","changes":"APPROVAL-4-016","how":"older log rows are removed by the nightly job and the count is shown","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-228","does":"SETTINGS-4-007","changes":"SETTINGS-4-014","how":"the person counts against the plan's users","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-229","does":"SETTINGS-4-007","changes":"SETTINGS-4-015","how":"the accepted invite is a member with that role in the team list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-230","does":"SETTINGS-4-009","changes":"SETTINGS-4-014","how":"the new user counts against the plan's users","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-231","does":"SETTINGS-4-009","changes":"PLATFORM-4-001","how":"the person can sign in and must change the password","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-232","does":"SETTINGS-4-010","changes":"PLATFORM-4-003","how":"the link opens the reset page, once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-233","does":"SETTINGS-4-012","changes":"SETTINGS-4-013","how":"all sessions of the person end at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-234","does":"SETTINGS-4-012","changes":"LEAD-4-053","how":"open leads, tasks and jobs are offered to hand over; automations stop giving to them","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-235","does":"SETTINGS-4-013","changes":"PLATFORM-4-001","how":"the signed-out device shows the sign-in page","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-236","does":"SETTINGS-4-016","changes":"PLATFORM-4-009","how":"the person's menu shows what the new role may do","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-237","does":"SETTINGS-4-017","changes":"PLATFORM-4-009","how":"signed-in people lose or gain menu entries at once","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-238","does":"SETTINGS-4-022","changes":"APPROVAL-4-016","how":"log rows name both the real person and the one acted as","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-239","does":"SETTINGS-4-026","changes":"PLATFORM-4-024","how":"prices, cost, margin and money figures hide on home without the right","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-240","does":"SETTINGS-4-027","changes":"LEAD-4-054","how":"with own-only, board, list, search and reports show only own and unclaimed leads","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-241","does":"SETTINGS-4-028","changes":"PROPOSAL-4-012","how":"delete of proposals shows only with the right","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-242","does":"SETTINGS-4-039","changes":"SETTINGS-4-041","how":"the person sees only leads and projects of the area, and the ones given to them","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-243","does":"SETTINGS-4-040","changes":"LEAD-4-052","how":"new leads go to the people of their area first, then in turn","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-244","does":"SETTINGS-4-040","changes":"SETTINGS-4-041","how":"these people see the leads of the area","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-245","does":"SETTINGS-4-042","changes":"SETTINGS-4-041","how":"the named people see every area; leads and projects stay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-246","does":"SETTINGS-4-042","changes":"LEAD-4-052","how":"new leads of that place are shared in turn","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-247","does":"SETTINGS-4-044","changes":"QUOTE-4-043","how":"quotes and savings use the company values; reset gives the built-in ones","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-248","does":"SETTINGS-4-045","changes":"QUOTE-4-038","how":"bills and savings use the edited steps and charges","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-249","does":"SETTINGS-4-045","changes":"PROPOSAL-4-134","how":"drafts update their savings; sent ones do not change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-250","does":"SETTINGS-4-046","changes":"LEAD-4-023","how":"the customer leaves lists and search; invoices that law keeps stay","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-251","does":"SETTINGS-4-046","changes":"PORTAL-4-001","how":"the customer's links and portal stop","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-252","does":"SETTINGS-4-048","changes":"PROPOSAL-4-003","how":"the next proposal takes the new prefix, number and digits","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-253","does":"SETTINGS-4-049","changes":"PROPOSAL-4-012","how":"the chosen roles get delete on proposals","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-254","does":"SETTINGS-4-049","changes":"LEAD-4-041","how":"the chosen roles get delete on leads","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-255","does":"SETTINGS-4-050","changes":"QUOTE-4-001","how":"the quote screen shows cost and margin, hides them or shows them on tap, by role","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-256","does":"SETTINGS-4-051","changes":"QUOTE-4-001","how":"the quote opens in the sales or engineer view","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-257","does":"SETTINGS-4-052","changes":"PROPOSAL-4-150","how":"new proposals show metres or feet","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-258","does":"SETTINGS-4-053","changes":"QUOTE-4-012","how":"a manual quote starts with this panel and inverter","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-259","does":"SETTINGS-4-061","changes":"PROJECT-4-007","how":"the board shows the stages in the new order and names","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-260","does":"SETTINGS-4-061","changes":"AUTOMATION-4-007","how":"the step list offers the new stages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-261","does":"SETTINGS-4-066","changes":"PROPOSAL-4-022","how":"proposals go by mail from the company, not the own mail program","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-262","does":"SETTINGS-4-066","changes":"SETTINGS-4-007","how":"invites and reset links go by mail","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-263","does":"SETTINGS-4-067","changes":"INBOX-4-039","how":"texts can be sent from the send box and automations, with stop words honoured","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-264","does":"SETTINGS-4-068","changes":"LEAD-4-006","how":"address search suggests and the pin map shows","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-265","does":"TODO-4-002","changes":"TODO-4-006","how":"the to-do stands under its day","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-266","does":"TODO-4-002","changes":"TODO-4-016","how":"a to-do of a project stands on the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-267","does":"TODO-4-003","changes":"TODO-4-006","how":"the change or removal shows in every to-do list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-268","does":"TODO-4-004","changes":"TODO-4-006","how":"it leaves the open ones and the menu count goes down; reopen brings it back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-269","does":"TODO-4-004","changes":"TODO-4-029","how":"the project stage shows one task less open","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-270","does":"TODO-4-005","changes":"TODO-4-006","how":"the card stands under the new day at the same time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-271","does":"TODO-4-005","changes":"TODO-4-010","how":"the reminder comes at the new time","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-272","does":"TODO-4-008","changes":"TODO-4-007","how":"it stands in the assignee's \"mine\" and the giver's \"given by me\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-SELL-273","does":"TODO-4-009","changes":"TODO-4-007","how":"team view and person picker show only what the rights allow","when":"not tried","tried":"","built":null,"checked":null}
