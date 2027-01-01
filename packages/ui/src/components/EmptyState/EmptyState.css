@@ -1,10 +1,9 @@
-/* EmptyState — the empty/error state, centred on a page and at the start in a list. A soft brand bloom behind a circular icon, a
+/* EmptyState — the empty/error state, centred on a page and at the start in a list. A soft brand bloom behind an icon tile, a
    headline, an encouraging description and one primary action. Never leave a screen blank.
 
    The bloom is `BrandBloom`: the brand's light as atmosphere, never as information. The icon well
    takes the control fill, flat — the well on the page, white in a tile — the opposite of what
-   holds it, as every round control on the page is. The 72px well is off the 4px scale on purpose — they are
-   art dimensions, not layout, and the scale has no step for it. */
+   holds it, as every control on the page is. */
 
 .hg-empty-state {
   display: flex;
@@ -26,9 +25,9 @@
 
 .hg-empty-state-icon {
   position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: var(--r-pill);
+  width: var(--sp-12);
+  height: var(--sp-12);
+  border-radius: var(--r-card);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +44,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-figure);
   line-height: var(--lh-figure);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   letter-spacing: var(--tr-figure);
   color: var(--text-primary);
   text-wrap: balance;

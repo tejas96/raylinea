@@ -8,7 +8,7 @@ type CssVars = CSSProperties & Record<`--${string}`, string>;
 
 type WebProgressRingProps = ProgressRingProps & { className?: string };
 
-/** The web half: a conic arc over a soft track, masked to a ring, its centre at the middle. */
+/** A conic arc over a soft track, masked to a ring, its centre at the middle. */
 export function ProgressRing(props: WebProgressRingProps) {
   const { share, size = 'md', onPanel = false, ink, className } = props;
   const vars: CssVars = { '--hg-ring-share': String(ringShare(share)) };

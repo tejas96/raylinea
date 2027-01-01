@@ -11,8 +11,8 @@ import { gitFiles, lineAt } from './repo-files';
  * So this compares SETS — every string-literal list of three or more members the owners declare (a
  * `z.enum([...])`, an `as const` tuple, a union type) against every literal list any other file
  * declares, exported or not. Three or more, because a pair (`'add' | 'deduct'`) is too often two
- * unrelated concepts sharing words. Tests and generated trees are outside it, and a restatement
- * written as an `===` chain rather than a list is not seen.
+ * unrelated concepts sharing words. Generated trees are outside it, and a restatement written
+ * as an `===` chain rather than a list is not seen.
  */
 const OWNER_ROOTS = ['packages/contracts/src/', 'packages/domain/src/'];
 const SMALLEST_VOCABULARY = 3;
@@ -31,7 +31,7 @@ function scannedFiles(repo: string): string[] {
     (file) =>
       /\.tsx?$/.test(file) &&
       !file.endsWith('.d.ts') &&
-      !['/tests/', '/dist/', '/node_modules/'].some((part) => file.includes(part)),
+      !['/dist/', '/node_modules/'].some((part) => file.includes(part)),
   );
 }
 

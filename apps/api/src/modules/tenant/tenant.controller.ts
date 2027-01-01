@@ -4,38 +4,26 @@ import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
 import { responseOf, setTokenCookie } from '../../common/auth/cookies';
-import { RouteBillingMap } from '../../common/auth/route-billing';
 import { actOf, sessionIdOf, sessionOf, tenantIdOf } from '../../common/auth/session-context';
 import { JoinRequestService } from './tenant.join-request.service';
 import { TenantService } from './tenant.service';
 
 @Controller()
 export class TenantController {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TenantService) private readonly tenants: TenantService,
     @Inject(JoinRequestService) private readonly joins: JoinRequestService,
   ) {}
 
   @TsRestHandler(tenantContract)
-  @RouteBillingMap(tenantContract, {
-    create: 'ungated',
-    updateMyMembership: 'ungated',
-    assignRoles: 'ungated',
-    deactivateMember: 'ungated',
-    joinRequest: 'ungated',
-  })
   @RouteAccessMap(tenantContract, {
     create: 'session',
     me: 'member',
-    myMembership: 'member',
-    updateMyMembership: 'member',
-    owners: 'member',
-    members: { capability: 'onboarding.manage_team' },
+    members: 'owner',
     similar: 'session',
     joinRequest: 'session',
-    assignRoles: { capability: 'onboarding.manage_team' },
-    deactivateMember: { capability: 'onboarding.manage_team' },
+    deactivateMember: 'owner',
   })
   handler(@Req() req: Request) {
     const res = responseOf(req);
@@ -56,19 +44,6 @@ export class TenantController {
         if (body === null) throw new NotFoundException('This company no longer exists.');
         return { status: 200, body };
       },
-      myMembership: async () => ({
-        status: 200,
-        body: await this.tenants.myMembership(tenantIdOf(req), sessionOf(req).actor.userId),
-      }),
-      updateMyMembership: async ({ body }) => ({
-        status: 200,
-        body: await this.tenants.updateMyMembership(
-          tenantIdOf(req),
-          sessionOf(req).actor.userId,
-          body,
-        ),
-      }),
-      owners: async () => ({ status: 200, body: await this.tenants.owners(tenantIdOf(req)) }),
       members: async ({ query }) => ({
         status: 200,
         body: await this.tenants.members(tenantIdOf(req), query),
@@ -80,15 +55,6 @@ export class TenantController {
       joinRequest: async ({ body }) => ({
         status: 200,
         body: await this.joins.request(sessionOf(req), body, new Date()),
-      }),
-      assignRoles: async ({ params, body }) => ({
-        status: 200,
-        body: await this.tenants.assignRoles(
-          tenantIdOf(req),
-          params.membershipId,
-          body,
-          actOf(req),
-        ),
       }),
       deactivateMember: async ({ params }) => ({
         status: 200,

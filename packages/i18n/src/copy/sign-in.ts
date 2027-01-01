@@ -1,9 +1,7 @@
 /**
- * Every sentence the front door says (all states), authored once for both
- * platforms (Law 11) and translated in three languages. A screen reads a KEY here and
- * never types a sentence; the export's frames are the source of the words, and the two places
- * they were corrected (a code lasts 5 minutes; the market's digit count, never a
- * demonym) are ours. Values in braces are the screen's to fill.
+ * Every sentence the front door says (all states), authored once (Law 11) and translated in three
+ * languages. A screen reads a KEY here and never types a sentence. Values in braces are the screen's
+ * to fill.
  */
 export const SIGN_IN = {
   signIn: /*i18n*/ { id: 'Sign in' },
@@ -12,8 +10,7 @@ export const SIGN_IN = {
   digitsMismatch: /*i18n*/ { id: 'That is {typed} digits. A mobile number here has {needed}.' },
   sendCode: /*i18n*/ { id: 'Send code' },
   sendingTheCode: /*i18n*/ { id: 'Sending the code' },
-  newCompany: /*i18n*/ { id: 'New company on Raylinea?' },
-  createCompany: /*i18n*/ { id: 'Create a company account' },
+
   changeLanguage: /*i18n*/ { id: 'Change language' },
   changeNumber: /*i18n*/ { id: 'Change number' },
   codeLabel: /*i18n*/ { id: '{n}-digit code' },
@@ -30,7 +27,7 @@ export const SIGN_IN = {
   sendItAgain: /*i18n*/ { id: 'Send it again' },
   callAgain: /*i18n*/ { id: 'Call again' },
   sendSmsAgain: /*i18n*/ { id: 'Send the SMS again' },
-  resendCode: /*i18n*/ { id: 'Resend code' },
+
   resendIn: /*i18n*/ { id: 'Resend code in {time}' },
   resendInLabel: /*i18n*/ {
     id: 'Resend code, available in {seconds, plural, one {# second} other {# seconds}}',
@@ -71,13 +68,6 @@ export const SIGN_IN = {
   youAreIn: /*i18n*/ { id: 'You are in' },
   takingYouTo: /*i18n*/ { id: 'Taking you to {destination}' },
   companySetup: /*i18n*/ { id: 'company setup' },
-  switchTitle: /*i18n*/ { id: 'Signing in as {name} discards {count} photographs' },
-  switchSubtitle: /*i18n*/ { id: 'Taken on {date} and not uploaded. This cannot be undone.' },
-  uploadFirst: /*i18n*/ { id: 'Upload them first' },
-  uploadArrivesLater: /*i18n*/ {
-    id: 'Uploading held photographs arrives with the survey capture.',
-  },
-  signInAndDiscard: /*i18n*/ { id: 'Sign in and discard' },
   or: /*i18n*/ { id: 'or' },
   continueWithGoogle: /*i18n*/ { id: 'Continue with Google' },
   continueWithGoogleLabel: /*i18n*/ {
@@ -115,5 +105,3 @@ export const SIGN_IN = {
     id: 'SMS codes are paused for {lockMinutes} minutes, so linking waits.',
   },
 } as const;
-
-export type SignInCopyKey = keyof typeof SIGN_IN;

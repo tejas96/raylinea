@@ -33,8 +33,8 @@
 
 .hg-map-surface-marker-hit {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   border-radius: var(--r-pill);
 }
 
@@ -73,7 +73,7 @@
 
 .hg-map-surface-chip {
   padding: var(--sp-0-5) var(--sp-2);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e2);
@@ -95,13 +95,14 @@
   flex-direction: column;
   align-items: center;
   gap: var(--sp-1);
-  /* The pin's tip, not its target's foot, stands on the point: `MapLocationPin` hands the drop. */
-  transform: translate(-50%, calc(-100% + var(--hg-map-pin-tip, 0px)));
+  /* The pin's tip, not its target's foot, stands on the point: the 24px glyph is centred in the press
+     target, and Lucide's pin ends 2px above its own box's foot. */
+  transform: translate(-50%, calc(-100% + (var(--touch-min) - 24px) / 2 + 2px));
   pointer-events: none;
 }
 
 /* The word carries the state; StatusMark supplies the glyph and the tint. The elevation is
-   this component's, because the pill floats over imagery. */
+   this component's, because the tag floats over imagery. */
 .hg-map-surface-pin-label {
   box-shadow: var(--e2);
 }
@@ -110,8 +111,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--touch-min);
+  height: var(--touch-min);
   pointer-events: none;
   touch-action: none;
 }

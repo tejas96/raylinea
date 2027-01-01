@@ -1,4 +1,3 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 
 export interface TenantMarkProps {
@@ -19,16 +18,4 @@ export interface TenantMarkProps {
   /** One line of micro text under the name — a plan, a city, a reference. */
   meta?: string;
   radius?: number;
-}
-
-export type TenantHeaderAlign = 'left' | 'center';
-
-export interface TenantHeaderProps {
-  logo?: string | ReactNode;
-  name: string;
-  /** What this page is, in the customer's words — "Your solar proposal · 8.4 kWp". */
-  caption?: TranslatedText;
-  size?: number;
-  actions?: ReactNode;
-  align?: TenantHeaderAlign;
 }

@@ -1,55 +1,18 @@
 import {
   auditActorKindSchema,
   auditEventTypeSchema,
-  billingCycleSchema,
-  billingNoticeSchema,
-  billingStateSchema,
-  cancellationReasonSchema,
-  catalogAvailabilitySchema,
-  catalogImportConflictAnswerSchema,
-  catalogImportEntryPointSchema,
-  catalogImportRowFailureSchema,
-  catalogImportRowOutcomeSchema,
-  catalogImportRowResultSchema,
-  catalogImportStateSchema,
-  catalogImportUnreadableReasonSchema,
-  catalogProvenanceSchema,
-  collectionKindSchema,
-  componentKindSchema,
-  entitlementLimitKindSchema,
-  entitlementOverrideKindSchema,
-  entitlementSourceSchema,
   fileContentTypeSchema,
   invitationStatusSchema,
-  invoiceKindSchema,
-  invoiceStatusSchema,
   loginProviderSchema,
   measurementSystemSchema,
   membershipStatusSchema,
-  notificationTypeGroupSchema,
   notificationTypeSchema,
   otpChannelSchema,
-  overageAddOnStatusSchema,
   platformKindSchema,
-  priceBookRateBasisSchema,
-  pushPlatformSchema,
-  releaseChangeKindSchema,
-  rolePresetSchema,
   subjectKindSchema,
-  subscriptionCauseSchema,
-  tenantSegmentSchema,
-  tierSchema,
   uiLanguageSchema,
 } from '@raylinea/contracts';
-import { usageRecordWorkflow } from '@raylinea/contracts/workflows';
-import { RETIRED_LEDGER_METERS, SCHEDULED_PLAN_CHANGES } from '@raylinea/domain';
 import postgres from 'postgres';
-import { CRM_ENUMS } from './enum-parity-crm';
-import { PAYMENT_ENUMS } from './enum-parity-payments';
-import { PROJECT_ENUMS } from './enum-parity-projects';
-import { PROPOSAL_ENUMS } from './enum-parity-proposals';
-import { STUDIO_ENUMS } from './enum-parity-studio';
-import { NO_CONTRACT_YET } from './enum-parity-unmapped';
 
 /**
  * Enum parity invariant — closes the highest-risk drift in the repo.
@@ -65,13 +28,11 @@ import { NO_CONTRACT_YET } from './enum-parity-unmapped';
 
 /** pg enum type name → the contract schema whose values it must match, exactly. */
 const MAPPED: Record<string, { options: readonly string[]; contract: string }> = {
-  tenant_segment: { options: tenantSegmentSchema.options, contract: 'tenantSegmentSchema' },
   ui_language: { options: uiLanguageSchema.options, contract: 'uiLanguageSchema' },
   measurement_system: {
     options: measurementSystemSchema.options,
     contract: 'measurementSystemSchema',
   },
-  role_preset: { options: rolePresetSchema.options, contract: 'rolePresetSchema' },
   membership_status: {
     options: membershipStatusSchema.options,
     contract: 'membershipStatusSchema',
@@ -82,55 +43,6 @@ const MAPPED: Record<string, { options: readonly string[]; contract: string }> =
   audit_event_type: { options: auditEventTypeSchema.options, contract: 'auditEventTypeSchema' },
   audit_actor_kind: { options: auditActorKindSchema.options, contract: 'auditActorKindSchema' },
   subject_kind: { options: subjectKindSchema.options, contract: 'subjectKindSchema' },
-  billing_state: { options: billingStateSchema.options, contract: 'billingStateSchema' },
-  subscription_cause: {
-    options: subscriptionCauseSchema.options,
-    contract: 'subscriptionCauseSchema',
-  },
-  tier: { options: tierSchema.options, contract: 'tierSchema' },
-  billing_cycle: { options: billingCycleSchema.options, contract: 'billingCycleSchema' },
-  collection_kind: { options: collectionKindSchema.options, contract: 'collectionKindSchema' },
-  cancellation_reason: {
-    options: cancellationReasonSchema.options,
-    contract: 'cancellationReasonSchema',
-  },
-  billing_notice: { options: billingNoticeSchema.options, contract: 'billingNoticeSchema' },
-  entitlement_source: {
-    options: entitlementSourceSchema.options,
-    contract: 'entitlementSourceSchema',
-  },
-  entitlement_limit_kind: {
-    options: entitlementLimitKindSchema.options,
-    contract: 'entitlementLimitKindSchema',
-  },
-  entitlement_override_kind: {
-    options: entitlementOverrideKindSchema.options,
-    contract: 'entitlementOverrideKindSchema',
-  },
-  invoice_kind: { options: invoiceKindSchema.options, contract: 'invoiceKindSchema' },
-  scheduled_plan_change: {
-    // The billing home carries it as `extensibleEnum(SCHEDULED_PLAN_CHANGES)`, which has no options.
-    options: SCHEDULED_PLAN_CHANGES,
-    contract: 'billingHomeSchema.scheduledChange.kind (SCHEDULED_PLAN_CHANGES)',
-  },
-  invoice_status: { options: invoiceStatusSchema.options, contract: 'invoiceStatusSchema' },
-  overage_addon_status: {
-    options: overageAddOnStatusSchema.options,
-    contract: 'overageAddOnStatusSchema',
-  },
-  usage_meter: {
-    // The stored enum keeps a retired meter no message carries (`RETIRED_LEDGER_METERS`).
-    options: [...usageRecordWorkflow.input.shape.meter.options, ...RETIRED_LEDGER_METERS],
-    contract: 'usageRecordWorkflow.input.meter + RETIRED_LEDGER_METERS',
-  },
-  push_platform: {
-    options: pushPlatformSchema.options,
-    contract: 'pushPlatformSchema',
-  },
-  notification_type_group: {
-    options: notificationTypeGroupSchema.options,
-    contract: 'notificationTypeGroupSchema',
-  },
   notification_type: {
     options: notificationTypeSchema.options,
     contract: 'notificationTypeSchema',
@@ -139,56 +51,15 @@ const MAPPED: Record<string, { options: readonly string[]; contract: string }> =
     options: invitationStatusSchema.options,
     contract: 'invitationStatusSchema',
   },
-  component_kind: { options: componentKindSchema.options, contract: 'componentKindSchema' },
-  catalog_provenance_label: {
-    options: catalogProvenanceSchema.options,
-    contract: 'catalogProvenanceSchema',
-  },
-  catalog_availability: {
-    options: catalogAvailabilitySchema.options,
-    contract: 'catalogAvailabilitySchema',
-  },
-  release_change_kind: {
-    options: releaseChangeKindSchema.options,
-    contract: 'releaseChangeKindSchema',
-  },
-  price_book_rate_basis: {
-    options: priceBookRateBasisSchema.options,
-    contract: 'priceBookRateBasisSchema',
-  },
-  catalog_import_status: {
-    options: catalogImportStateSchema.options,
-    contract: 'catalogImportStateSchema',
-  },
-  catalog_import_entry_point: {
-    options: catalogImportEntryPointSchema.options,
-    contract: 'catalogImportEntryPointSchema',
-  },
-  catalog_import_unreadable_reason: {
-    options: catalogImportUnreadableReasonSchema.options,
-    contract: 'catalogImportUnreadableReasonSchema',
-  },
-  catalog_import_row_outcome: {
-    options: catalogImportRowOutcomeSchema.options,
-    contract: 'catalogImportRowOutcomeSchema',
-  },
-  catalog_import_conflict_answer: {
-    options: catalogImportConflictAnswerSchema.options,
-    contract: 'catalogImportConflictAnswerSchema',
-  },
-  catalog_import_row_result: {
-    options: catalogImportRowResultSchema.options,
-    contract: 'catalogImportRowResultSchema',
-  },
-  catalog_import_row_failure: {
-    options: catalogImportRowFailureSchema.options,
-    contract: 'catalogImportRowFailureSchema',
-  },
-  ...CRM_ENUMS,
-  ...PROJECT_ENUMS,
-  ...PAYMENT_ENUMS,
-  ...PROPOSAL_ENUMS,
-  ...STUDIO_ENUMS,
+};
+
+/**
+ * pg enums that intentionally have NO contract counterpart, each with the reason.
+ * A new pg enum that is neither mapped nor listed here FAILS — which forces a conscious
+ * decision ("does this cross the wire?") instead of a silent omission.
+ */
+const NO_CONTRACT_YET: Record<string, string> = {
+  storage_provider: "where a file's bytes live is server-internal; it never crosses the wire",
 };
 
 /**
@@ -212,8 +83,7 @@ function checkedValues(definition: string): string[] {
 
 /**
  * Deliberately one-directional. A contract enum with no pg counterpart is NOT a failure:
- * under Law 9 its table lands with its owning module (provenanceTier and workflowStatus are
- * wire-only today). The migration that stores a new enum pairs it with its contract.
+ * under Law 9 its table lands with its owning module. The migration that stores a new enum pairs it with its contract.
  */
 
 function assert(cond: unknown, msg: string): asserts cond {

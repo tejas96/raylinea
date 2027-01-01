@@ -9,18 +9,15 @@ import {
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { HttpStatus } from '@nestjs/common';
 import type {
-  DocumentPutRequest,
   DownloadLinkRequest,
   ObjectStore,
-  PutObjectRequest,
   SignedUpload,
   StoredObject,
   UploadLinkRequest,
 } from '@raylinea/contracts';
 import type { StorageProvider } from '@raylinea/domain';
-import { asAttachment } from './file-name';
 
-export interface S3StoreSettings {
+interface S3StoreSettings {
   readonly provider: StorageProvider;
   readonly endpoint: string;
   readonly region: string;
@@ -97,22 +94,12 @@ export class S3ObjectStore implements ObjectStore {
     };
   }
 
-  async signDocumentPut(request: DocumentPutRequest): Promise<SignedUpload> {
-    const command = new PutObjectCommand({
-      Bucket: this.bucket,
-      Key: request.key,
-      ContentType: request.contentType,
-    });
-    const url = await getSignedUrl(this.client, command, { expiresIn: request.expiresInSeconds });
-    return { url, headers: { 'content-type': request.contentType } };
-  }
-
   signDownload(request: DownloadLinkRequest): Promise<string> {
     const command = new GetObjectCommand({
       Bucket: this.bucket,
       Key: request.key,
       ResponseContentType: request.contentType,
-      ResponseContentDisposition: asAttachment(request.fileName),
+      ResponseContentDisposition: `attachment; filename="${request.fileName}"`,
     });
     return getSignedUrl(this.client, command, { expiresIn: request.expiresInSeconds });
   }
@@ -122,7 +109,7 @@ export class S3ObjectStore implements ObjectStore {
       const stored = await this.client.send(
         new HeadObjectCommand({ Bucket: this.bucket, Key: key, ChecksumMode: 'ENABLED' }),
       );
-      return { checksumSha256: stored.ChecksumSHA256 ?? null, byteSize: stored.ContentLength ?? 0 };
+      return { checksumSha256: stored.ChecksumSHA256 ?? null };
     } catch (error) {
       if (isAbsent(error)) return null;
       throw error;
@@ -135,26 +122,6 @@ export class S3ObjectStore implements ObjectStore {
     );
     if (stored.Body === undefined) return new Uint8Array();
     return stored.Body.transformToByteArray();
-  }
-
-  async read(key: string): Promise<Uint8Array> {
-    const stored = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
-    if (stored.Body === undefined) throw new Error(`the store answered no body for ${key}`);
-    return stored.Body.transformToByteArray();
-  }
-
-  async put(request: PutObjectRequest): Promise<void> {
-    await this.client.send(
-      new PutObjectCommand({
-        Bucket: this.bucket,
-        Key: request.key,
-        Body: request.bytes,
-        ContentType: request.contentType,
-        ContentLength: request.bytes.length,
-        ChecksumAlgorithm: 'SHA256',
-        ChecksumSHA256: request.checksumSha256,
-      }),
-    );
   }
 }
 

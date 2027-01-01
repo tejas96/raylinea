@@ -1,7 +1,7 @@
 import { MS_PER_DAY } from '../format/zone';
 /**
  * A team invitation: its states, how long it lives and the one cap on
- * sending, as numbers and decisions both platforms obey. Time enters as `now: number`, epoch
+ * sending, as numbers and decisions. Time enters as `now: number`, epoch
  * milliseconds; nothing here reads a clock or a store.
  *
  * `expired` is a READING, never a write: a pending invitation past its expiry reads as expired,
@@ -18,7 +18,7 @@ export const INVITATION_STATUSES = [
 export type InvitationStatus = (typeof INVITATION_STATUSES)[number];
 
 /** An invitation lives seven days from the send; the Team screen derives its expiry from this. */
-export const INVITATION_EXPIRY_DAYS = 7;
+const INVITATION_EXPIRY_DAYS = 7;
 /** Invite sends are capped per tenant per day. */
 export const INVITATIONS_PER_TENANT_PER_DAY = 50;
 

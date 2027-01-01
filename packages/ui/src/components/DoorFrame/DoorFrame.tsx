@@ -19,7 +19,6 @@ interface WebDoorFrameProps extends DoorFrameProps {
 export function DoorFrame({
   sky = 'band',
   story,
-  ownPanel = false,
   trailing,
   lead,
   identity,
@@ -38,7 +37,6 @@ export function DoorFrame({
     <main
       className={classNames('hg-door', className)}
       data-sky={sky}
-      data-own-panel={ownPanel ? '' : undefined}
       data-measure={taskMeasure}
       data-column={column}
       data-bounded={bounded ? '' : undefined}

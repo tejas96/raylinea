@@ -55,9 +55,7 @@
 }
 
 /* The column: a glass sheet that rides up over the sky's foot, painted over the sky by coming after
-   it. A `position: fixed` overlay inside a door (a `Sheet`, a `Modal`) must still stand on the
-   window: a backdrop-filter or a transform here would make the sheet the box it measures against
-   (it falls below the window), and a z-index would hold it under the door's head. */
+   it. */
 .hg-door-page {
   position: relative;
   flex: 1;
@@ -65,9 +63,9 @@
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
-  margin-top: calc(var(--r-sheet-top) * -1);
+  margin-top: calc(var(--r-panel) * -1);
   padding: var(--sp-2) var(--screen-pad-mobile) 0;
-  border-radius: var(--r-sheet-top) var(--r-sheet-top) 0 0;
+  border-radius: var(--r-panel) var(--r-panel) 0 0;
   border-top: 1px solid color-mix(in srgb, var(--hg-ground) 70%, transparent);
   background: color-mix(in srgb, var(--hg-ground) 94%, transparent);
   box-shadow: var(--e4);
@@ -123,11 +121,6 @@
 /* What a step shows only where the header has room for it beside a way back. */
 .hg-door-wide-only {
   display: none;
-}
-
-/* A finding about the person — a failure, a steer, a number that already has an account. */
-.hg-door-finding {
-  align-self: stretch;
 }
 
 .hg-door[data-column="deep"] .hg-door-identity {
@@ -189,7 +182,7 @@
     min-height: 0;
     max-height: none;
     overflow: hidden;
-    border-radius: var(--r-2xl);
+    border-radius: var(--r-panel);
     box-shadow: var(--e3);
   }
 
@@ -211,9 +204,9 @@
   }
 
   .hg-door-story > :first-child {
-    font-size: var(--fs-hero-phone);
-    line-height: var(--lh-hero-phone);
-    letter-spacing: var(--tr-hero-phone);
+    font-size: var(--fs-hero);
+    line-height: var(--lh-hero);
+    letter-spacing: var(--tr-hero);
   }
 
   .hg-door-header {
@@ -250,7 +243,7 @@
   }
 }
 
-/* `DOOR_BOUNDED_MIN_HEIGHT` (`DoorFrame.logic.ts`): a bounded door is the window's height and its
+/* A bounded door is the window's height and its
    task scrolls inside itself; a shorter window scrolls the column whole. */
 @media (min-height: 560px) {
   .hg-door[data-bounded] {

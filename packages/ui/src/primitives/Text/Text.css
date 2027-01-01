@@ -1,6 +1,6 @@
 /* Text — the type scale. Values are typography tokens only. 12px is the floor; the overline
    (11px/600/uppercase/0.08em) is the one sanctioned exception. Titles and hero figures are set in
-   the display face, Newsreader, at its regular weight. */
+   the display face, Geist; every other word and number is Inter. */
 
 .hg-text {
   margin: 0;
@@ -13,22 +13,14 @@
 .hg-text[data-variant="display"],
 .hg-text[data-variant="h1"] {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-display);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
 .hg-text[data-variant="hero"] {
-  font-size: var(--fs-hero-phone);
-  line-height: var(--lh-hero-phone);
-  letter-spacing: var(--tr-hero-phone);
-}
-
-@media (min-width: 968px) {
-  .hg-text[data-variant="hero"] {
-    font-size: var(--fs-hero);
-    line-height: var(--lh-hero);
-    letter-spacing: var(--tr-hero);
-  }
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--tr-hero);
 }
 
 .hg-text[data-variant="figure"] {
@@ -47,6 +39,12 @@
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--tr-h1);
+}
+
+.hg-text[data-variant="h2"],
+.hg-text[data-variant="h3"],
+.hg-text[data-variant="h4"] {
+  font-family: var(--font-display);
 }
 
 .hg-text[data-variant="h2"] {
@@ -116,18 +114,11 @@
 .hg-text[data-variant="overline"],
 .hg-overline {
   font-size: var(--fs-overline);
-  /* The overline and mono name no line height of their own: like every board, the body's. */
+  /* The overline names no line height of its own: like every board, the body's. */
   line-height: var(--lh-body);
   letter-spacing: var(--tr-overline);
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
-}
-
-.hg-text[data-variant="mono"] {
-  font-family: var(--font-mono);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-body);
-  font-variant-numeric: tabular-nums;
 }
 
 .hg-text[data-color="primary"] {

@@ -3,29 +3,23 @@ import type { JoinRequest, RequestedCompany, SessionProjection } from '@raylinea
 import { formatPhone } from '@raylinea/domain';
 import { joinRequestNotice } from '@raylinea/i18n';
 import { MarketPackService } from '../market/market.public';
-import {
-  NotificationPushService,
-  renderedInEveryLanguage,
-} from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
+import { renderedInEveryLanguage } from '../notification/notification.public';
 import { TenantAdminRepository } from './tenant.admin.repository';
 import { JoinRequestRepository } from './tenant.join-request.repository';
 
 /**
  * The join request: someone signing up asks the company they typed to add them. The
  * company is matched again here from the typed name and city — never taken from the caller — and
- * the oldest match is the one the steer named. The request is a notice to each of its active EPC
- * Owners and nothing else; the invite the owner then sends is the answer.
+ * the oldest match is the one the steer named. The request is a notice to its owner
+ * and nothing else; the invite the owner then sends is the answer.
  */
 @Injectable()
 export class JoinRequestService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TenantAdminRepository) private readonly crossTenant: TenantAdminRepository,
     @Inject(JoinRequestRepository) private readonly joins: JoinRequestRepository,
-    @Inject(SettingsService) private readonly settings: SettingsService,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
-    @Inject(NotificationPushService) private readonly push: NotificationPushService,
   ) {}
 
   async request(
@@ -45,14 +39,7 @@ export class JoinRequestService {
     const wordsIn = await renderedInEveryLanguage((translate) =>
       joinRequestNotice(translate, asker, company.companyName),
     );
-    const written = await this.joins.notifyOwners(
-      company.id,
-      session.actor.userId,
-      wordsIn,
-      await this.settings.quietHoursOf(company.id),
-      now,
-    );
-    await this.push.deliverAfterCommit(company.id, written, now);
+    await this.joins.notifyOwners(company.id, session.actor.userId, wordsIn, now);
     return { companyName: company.companyName, city: company.city };
   }
 }

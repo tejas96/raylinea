@@ -24,15 +24,11 @@ export interface StepperStep {
 /**
  * **Who decides which steps can be jumped to.**
  *
- * `free` (**the default**) — every step is reachable, in any order. This is the rule for the
- * eleven-step proposal builder: *"Free navigation everywhere; validation at Generate ONLY; the
- * Next-disabled rule is killed"*. It is the default because a component that gates by inheritance
- * makes a policy decision no row asked it to make.
+ * `free` (**the default**) — every step is reachable, in any order. It is the default because a
+ * component that gates by itself makes a policy decision nobody asked it to make.
  *
- * **It is not "every flow unless it says otherwise" — the design studio is ruled the other way, at
- * P0.** The studio keeps step gating and adds the clamp — an error-level
- * electrical issue blocks Next and makes the later steps unreachable. A studio surface passes
- * `reachability="entered"` plus per-step `reachable: false`, and says why in words.
+ * A flow whose later steps rest on an earlier one passes `reachability="entered"` plus per-step
+ * `reachable: false`, and says why in words.
  *
  * `entered` — **opt-in gating**: done, in-progress and errors are reachable, not-started is not.
  */
@@ -40,9 +36,9 @@ export type StepReachability = 'free' | 'entered';
 
 /**
  * progress = overline + track (sheets, phone wizards) · numbered = horizontal with connectors ·
- * dots = minimal (onboarding) · **rail** = the desktop step rail · **indicator** = the
- * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a step-list sheet ·
- * **bars** = one thin bar per step, those done and current filled, under a sheet's head — the
+ * dots = minimal · **rail** = the desktop step rail · **indicator** = the
+ * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a list of steps ·
+ * **bars** = one thin bar per step, those done and current filled, under a panel's head — the
  * location only, read by no screen reader (the head names the step) · **numbered-bars** = the same
  * bars with each step's number and name under its bar, the current one marked, a panel's step
  * location.
@@ -134,7 +130,7 @@ export interface StepperProps {
   onStepClick?: (index: number) => void;
   /** `free` (default) or `entered`. Per-step `reachable` overrides it. */
   reachability?: StepReachability;
-  /** `variant="indicator"` only: opens the step-list sheet. Without it the centre button is inert. */
+  /** `variant="indicator"` only: opens the list of steps. Without it the centre button is inert. */
   onOpenStepList?: () => void;
   /**
    * `bars` and `numbered-bars` only: the bar in view fills from its start once as the step opens

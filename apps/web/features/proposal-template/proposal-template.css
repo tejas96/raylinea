@@ -1,8 +1,0 @@
-/* Proposal defaults is a focus screen: its ground is `hg-focus-ground`; it scrolls
-   only its part. */
-.hg-defaults-screen {
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  outline: none;
-}

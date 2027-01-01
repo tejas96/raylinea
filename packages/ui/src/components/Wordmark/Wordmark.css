@@ -2,8 +2,7 @@
    tile. The colours are the logo's own tokens; nothing else is drawn in them but the start
    screen's loading line. */
 
-.hg-wordmark,
-.hg-logo-tile {
+.hg-wordmark {
   display: block;
   flex-shrink: 0;
 }
@@ -22,12 +21,4 @@
 
 .hg-logo-sun {
   fill: var(--logo-sun);
-}
-
-.hg-logo-ground {
-  fill: var(--logo-tile);
-}
-
-.hg-logo-tile .hg-logo-line {
-  stroke: var(--on-logo-tile);
 }

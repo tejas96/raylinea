@@ -3,33 +3,26 @@ import { Button } from '../Button/Button';
 import { EmptyState } from '../EmptyState/EmptyState';
 import type { AccessRemovedProps } from './AccessRemoved.types';
 
-/** Frame 8 — what happened, the one way on, and the grievance contact, centred in the page. */
+/** What happened and the one way on, centred in the page. */
 export function AccessRemoved({
   title,
   description,
   actionLabel,
   onAction,
   pending,
-  grievanceLabel,
-  onGrievance,
 }: AccessRemovedProps) {
   return (
-    <div className="hg-access-removed">
+    <main className="hg-access-removed">
       <EmptyState
         icon={<ShellGlyph name="lock" size="xl" tone="primary" />}
         title={title}
         description={description}
         action={
-          <div className="hg-access-removed-actions">
-            <Button onClick={onAction} disabled={pending}>
-              {actionLabel}
-            </Button>
-            <Button variant="ghost" onClick={onGrievance}>
-              {grievanceLabel}
-            </Button>
-          </div>
+          <Button size="lg" loading={pending} onClick={onAction}>
+            {actionLabel}
+          </Button>
         }
       />
-    </div>
+    </main>
   );
 }

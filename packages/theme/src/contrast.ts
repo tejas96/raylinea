@@ -1,5 +1,4 @@
 import type { ColorToken, ThemePalette } from './tokens/colors';
-import { STRING_COLOURS } from './tokens/scene';
 
 /**
  * The WCAG 2.x contrast pairs the interface draws, each with the floor its role must keep. Floors
@@ -112,11 +111,15 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
   })),
   { fg: 'on-logo-tile', bg: 'logo-tile', role: "the app icon's line (non-text)", floor: 3 },
   { fg: 'logo-sun', bg: 'logo-tile', role: "the app icon's sun (non-text)", floor: 3 },
-  { fg: 'on-nav-active', bg: 'nav-active', role: 'the sidebar item in view', floor: 7 },
+  { fg: 'on-nav', bg: 'nav', role: "a side menu line's words", floor: 7 },
+  { fg: 'on-nav-quiet', bg: 'nav', role: "a side menu group's name", floor: 4.5 },
+  { fg: 'on-nav-active', bg: 'nav', role: "the company's name on the side menu", floor: 7 },
+  { fg: 'on-nav-active', bg: 'nav-hover', role: 'the side menu line under the pointer', floor: 7 },
+  { fg: 'on-nav-active', bg: 'nav-active', role: 'the side menu line in view', floor: 7 },
   {
     fg: 'nav-active-mark',
     bg: 'nav-active',
-    role: "the sidebar item in view's icon (non-text)",
+    role: 'the bar of the side menu line in view (non-text)',
     floor: 3,
   },
   { fg: 'accent', bg: 'surface', role: 'links, focus and selection on a card', floor: 4.5 },
@@ -157,46 +160,7 @@ export const DECLARED_PAIRS: readonly DeclaredPair[] = [
     role: "the note under a chat message's words",
     floor: 4.5,
   },
-  { fg: 'neutral-text', bg: 'fill', role: 'neutral chip words on the control fill', floor: 4.5 },
   { fg: 'text-inverse', bg: 'danger-text', role: 'a destructive button label', floor: 4.5 },
-  { fg: 'scene-mark', bg: 'scene-shade', role: "a tag's words on the studio picture", floor: 7 },
-  {
-    fg: 'scene-mark',
-    bg: 'scene-sun-glass',
-    role: "the sun bar's words on its dark glass",
-    floor: 7,
-  },
-  { fg: 'scene-sun-ink', bg: 'scene-sun-gold', role: "the picked day chip's words", floor: 7 },
-  ...STRING_COLOURS.map((bg) => ({
-    fg: 'scene-string-ink' as const,
-    bg,
-    role: "a string's number on its colour",
-    floor: 4.5,
-  })),
-  {
-    fg: 'scene-sun-ink',
-    bg: 'scene-sun-noon',
-    role: "an hour mark's words on its pill",
-    floor: 4.5,
-  },
-  ...(['success', 'scene-line'] as const).map((fg) => ({
-    fg,
-    bg: 'scene-shade' as const,
-    role: `a length label's ${fg} outline on the studio picture (non-text)`,
-    floor: 3,
-  })),
-  {
-    fg: 'scene-mark',
-    bg: 'scene-bad',
-    role: "a refusal tag's words, and the × that removes a corner",
-    floor: 4.5,
-  },
-  {
-    fg: 'scene-line',
-    bg: 'scene-mark',
-    role: "a roof's line and a corner's ring (non-text)",
-    floor: 3,
-  },
   { fg: 'text-inverse', bg: 'text-primary', role: 'words on the ink fill', floor: 4.5 },
   { fg: 'line-strong', bg: 'surface', role: "a field's resting outline (non-text)", floor: 1.4 },
   { fg: 'on-panel', bg: 'panel', role: 'hero figures and words on the solar glass', floor: 7 },

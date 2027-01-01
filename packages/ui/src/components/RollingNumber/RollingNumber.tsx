@@ -4,7 +4,7 @@ import { DIGITS, figureParts } from './RollingNumber.logic';
 import type { RollingNumberProps } from './RollingNumber.types';
 
 /**
- * The web half: each digit's column is clipped to one digit's box and slides to its digit once the
+ * Each digit's column is clipped to one digit's box and slides to its digit once the
  * figure first comes into view (`RollingNumber.css`). Until then, and ever after, the settled figure
  * is what shows, so the page is complete at rest and a figure below the fold rolls for its reader.
  */

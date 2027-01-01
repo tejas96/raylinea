@@ -12,7 +12,7 @@
 .hg-loading-bar {
   display: block;
   flex-shrink: 0;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   box-shadow: var(--e1);
   /* Drawn in --surface on the white page: the shadow and the sweep are what show the bar. */
   /* biome-ignore lint/plugin/raw-white-css: shimmer — a loading bar's shimmer */
@@ -34,7 +34,7 @@
 /* A paragraph waits as its lines: a text-high bar in a well, flat, the lengths a paragraph's in turn. */
 .hg-loading-bar[data-size="text"] {
   height: var(--sp-3);
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   box-shadow: none;
   background: var(--canvas-sunken);
   width: 70%;
@@ -66,7 +66,7 @@
 .hg-loading-line-bar {
   display: block;
   flex-shrink: 0;
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   background: var(--canvas);
 }
 
@@ -113,14 +113,14 @@
   gap: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
   background: var(--fill);
-  border-radius: var(--r-tile);
+  border-radius: var(--r-card);
 }
 
 .hg-loading-option-mark,
 .hg-loading-option-title > span,
 .hg-loading-option-line > span {
   display: block;
-  border-radius: var(--r-xs);
+  border-radius: var(--r-sm);
   background: var(--canvas);
 }
 
@@ -173,9 +173,8 @@
   width: 55%;
 }
 
-/* 480 sits between the widest sheet's text column (a 430 phone, less the card's padding) and the
-   560 side panel's: below it the description wraps as `m-loading` draws it, above it fits one
-   line as `d-loading` does. Written raw: `@container` cannot read a custom property. */
+/* 480 sits between a phone's text column and a side panel's: below it the description wraps, above
+   it fits one line. Written raw: `@container` cannot read a custom property. */
 @container (min-width: 480px) {
   .hg-loading-option-title > span {
     width: 35%;

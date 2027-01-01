@@ -3,7 +3,7 @@ import type { ReactNode, Ref } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter/FocusAfter.types';
 
 /**
- * A phone page's large title: the page's name in Newsreader under an icon-only
+ * A phone page's large title: the page's name in Geist under an icon-only
  * top bar, with one summary line under it. It scrolls away with the page; the bar then shows the
  * name small.
  */
@@ -17,8 +17,6 @@ export interface LargeTitleProps {
    * lines and the page's work stays in view. A page's translated name never sets it.
    */
   readonly nameTitle?: boolean;
-  /** The title is a record's number (a proposal's): set in the mono face, as an ID reads everywhere. */
-  readonly mono?: boolean;
   /**
    * The page's own acts at the title's end — *Add lead* — in thumb reach beside the name; the
    * summary keeps the full width under both.

@@ -1,15 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { inviteMessageWorkflow } from '@raylinea/contracts/workflows';
-import { invitation, invitationRole, type TenantPool, type TenantScopedDb } from '@raylinea/db';
+import { invitation, type TenantPool, type TenantScopedDb } from '@raylinea/db';
 import {
   type InvitationStatus,
-  inMatrixOrder,
   invitationExpiresAt,
   invitationsSince,
   inviteCapReached,
-  type RolePreset,
 } from '@raylinea/domain';
-import { and, count, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, count, desc, eq, sql } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
 import { lockCreationKey } from '../../common/db/creation-key-lock';
@@ -29,7 +27,6 @@ export interface InvitationRow {
   readonly id: string;
   readonly inviteeName: string;
   readonly phoneE164: string;
-  readonly roles: readonly RolePreset[];
   /** As stored; what it is NOW is domain's reading of this against the clock. */
   readonly status: InvitationStatus;
   readonly inviterUserId: string;
@@ -45,7 +42,6 @@ export interface InviteToSend {
   readonly id: string;
   readonly inviteeName: string;
   readonly phoneE164: string;
-  readonly roles: readonly RolePreset[];
   readonly tokenHash: string;
 }
 
@@ -75,11 +71,11 @@ export type RevokeOutcome =
  */
 @Injectable()
 export class InvitationRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
-   * The send, in ONE tenant transaction under the tenant lock: the three checks, the rows, the
+   * The send, in ONE tenant transaction under the tenant lock: the three checks, the row, the
    * entry, and — last — the handoff of the text, which the worker's run sends only once this
    * commits, so no link leaves for an invite the store does not hold. A send retried with its key
    * answers with the invite the first send made, BEFORE the checks — which would otherwise call
@@ -123,11 +119,6 @@ export class InvitationRepository {
         })
         .returning(invitationColumns());
       if (!row) throw new Error('invitation insert returned no row');
-      // The wire carries a list; the table holds a SET, one row per preset, in matrix order.
-      const roles = inMatrixOrder(invite.roles);
-      await tx
-        .insert(invitationRole)
-        .values(roles.map((rolePreset) => ({ tenantId, invitationId: row.id, rolePreset })));
       await recordAuditEntry(
         tx,
         memberAct('team.invite_sent', tenantId, { kind: 'invitation', ref: row.id }, act),
@@ -137,7 +128,7 @@ export class InvitationRepository {
         tenantId,
         invitationId: row.id,
       });
-      return { outcome: 'created', row: { invitation: { ...row, roles }, eventId } };
+      return { outcome: 'created', row: { invitation: row, eventId } };
     });
   }
 
@@ -161,7 +152,7 @@ export class InvitationRepository {
   ): Promise<{ items: InvitationRow[]; totalCount: number }> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const where = and(eq(invitation.tenantId, tenantId), statusPredicate(filter.status, now));
-      const rows = await tx
+      const items = await tx
         .select(invitationColumns())
         .from(invitation)
         .where(where)
@@ -169,7 +160,7 @@ export class InvitationRepository {
         .limit(page.limit)
         .offset(page.offset);
       const [total] = await tx.select({ n: count() }).from(invitation).where(where);
-      return { items: await withRoles(tx, tenantId, rows), totalCount: total?.n ?? 0 };
+      return { items, totalCount: total?.n ?? 0 };
     });
   }
 
@@ -196,9 +187,7 @@ export class InvitationRepository {
         tx,
         memberAct('team.invite_revoked', tenantId, { kind: 'invitation', ref: id }, act),
       );
-      const [revoked] = await withRoles(tx, tenantId, [row]);
-      if (!revoked) throw new Error('the invitation vanished inside its own transaction');
-      return { outcome: 'done', invitation: revoked };
+      return { outcome: 'done', invitation: row };
     });
   }
 }
@@ -219,9 +208,7 @@ async function refusalFor(
     .limit(1);
   if (!row) return { outcome: 'not-found' };
   if (row.status !== 'revoked') return { outcome: 'not-pending' };
-  const [revoked] = await withRoles(tx, tenantId, [row]);
-  if (!revoked) throw new Error('the invitation vanished inside its own transaction');
-  return { outcome: 'done', invitation: revoked };
+  return { outcome: 'done', invitation: row };
 }
 
 /** The invite an earlier send with this key made, read as that send's answer — or none. */
@@ -237,35 +224,7 @@ async function madeWithKey(
     .limit(1);
   if (!made) return null;
   const { fingerprint, ...row } = made;
-  const [withItsRoles] = await withRoles(tx, tenantId, [row]);
-  if (!withItsRoles) throw new Error('the invitation vanished inside its own transaction');
-  return replayOf({ invitation: withItsRoles, eventId: null }, fingerprint, key);
-}
-
-/** Every preset each invitation carries, in one read over the invitation index, in matrix order. */
-async function withRoles(
-  tx: TenantScopedDb,
-  tenantId: string,
-  rows: readonly Omit<InvitationRow, 'roles'>[],
-): Promise<InvitationRow[]> {
-  const ids = rows.map((row) => row.id);
-  const carried =
-    ids.length === 0
-      ? []
-      : await tx
-          .select({
-            invitationId: invitationRole.invitationId,
-            rolePreset: invitationRole.rolePreset,
-          })
-          .from(invitationRole)
-          .where(
-            and(eq(invitationRole.tenantId, tenantId), inArray(invitationRole.invitationId, ids)),
-          )
-          .orderBy(invitationRole.rolePreset);
-  return rows.map((row) => ({
-    ...row,
-    roles: carried.filter((r) => r.invitationId === row.id).map((r) => r.rolePreset),
-  }));
+  return replayOf({ invitation: row, eventId: null }, fingerprint, key);
 }
 
 function invitationColumns() {

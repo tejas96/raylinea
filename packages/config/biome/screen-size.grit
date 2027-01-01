@@ -61,7 +61,7 @@ or {
         $text <: r"(?s)(?:.*[^\w-])?-?(?:p[xytblrse]?|m[xytblrse]?|w|h|size|gap(?:-[xy])?|space-[xy]|top|left|right|bottom|inset(?:-[xy])?|min-[wh]|max-[wh]|rounded(?:-[a-z]+)?|leading|tracking|basis|translate-[xy]|text)-(?:\[[^\]]+\]|\d+(?:\.\d+)?|px)(?:[^\w-].*)?"
       }
     },
-    register_diagnostic(span=$text, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*) on web, theme.spacing[…] on native.")
+    register_diagnostic(span=$text, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*).")
   },
   or {
     JsPropertyObjectMember(),
@@ -107,6 +107,6 @@ or {
       includes "9"
     },
     $pair <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:width|height|size|strokeWidth|hitSlop|gap|rowGap|columnGap|padding\w*|margin\w*|top|left|right|bottom|inset|fontSize|lineHeight|letterSpacing|border\w*Radius|border\w*Width|minWidth|maxWidth|minHeight|maxHeight|flexBasis|translateX|translateY)[\x22\x27]?\s*[:=]\s*\{?\s*-?(?:\d*[1-9]\d*|\d*\.\d*[1-9]\d*|\d*[1-9]\d*\.\d+)(?:[^\w.%].*)?",
-    register_diagnostic(span=$pair, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*) on web, theme.spacing[…] on native.")
+    register_diagnostic(span=$pair, message="Raw size on a screen — use a token from @raylinea/theme: var(--sp-*), var(--r-*), var(--fs-*).")
   }
 }

@@ -1,110 +1,22 @@
-import type { CSSProperties } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { pressOnEnterOrSpace } from '../../primitives/press-keys';
-import { IconCircle } from '../Card';
-import { renderMarks } from '../ChipGroup';
-import { renderGap } from '../NamedGap';
-import { renderPending } from '../PendingAction';
-import { renderProvenance } from '../Provenance';
-import { renderAttribution } from '../ValueSource';
-import { leadingCircleSize } from './ListRow.logic';
-import { isPendingInFlight } from './ListRow.pending';
+import { Press } from '../../shadcn/press';
+import { IconTile } from '../Card';
 import type { ListRowProps } from './ListRow.types';
 
-interface WebListRowProps extends ListRowProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
-/**
- * List row: circular leading, two-line text, provenance slot, trailing action. No divider lines.
- *
- * At rest it reads `--surface-edge` — `none` in the base scope, the sanctioned hairline in
- * high-contrast field mode. Its edge is **not** hover-only; nothing in this system is.
- *
- * Three slots are law rather than layout: the provenance TIER has a declared slot (the third line
- * of the text column, so a tier never competes with the action in `trailing`), an absent subtitle
- * is a NAMED GAP rather than a blank line, and an act in flight is a LINE rather than a dim.
- */
-export function ListRow({
-  icon,
-  iconColor = 'var(--accent)',
-  iconShape = 'circle',
-  avatar,
-  title,
-  subtitle,
-  subtitleWrap = false,
-  subtitleTone,
-  gap,
-  marks,
-  provenance,
-  attribution,
-  pending,
-  trailing,
-  density = 'expressive',
-  onClick,
-  className,
-  style,
-}: WebListRowProps) {
-  const gapNode = renderGap(gap, { scale: 'field' });
-  const prov = renderProvenance(provenance, { size: 12 });
-  const attr = renderAttribution(attribution, { size: 12 });
-  const pend = renderPending(pending);
-  /* A row with `onClick` is the target itself: a button with a tab stop, Enter and Space acting,
-     as `Card` does. Its `trailing` then holds no control — a chevron, a mark — since a button
-     cannot hold one. A row without it stays the DS's plain div, whose `trailing` may hold
-     controls. */
-  const act = onClick
-    ? { role: 'button', tabIndex: 0, onClick, onKeyDown: pressOnEnterOrSpace(onClick) }
-    : {};
+export function ListRow({ icon, title, subtitle, trailing, onClick }: ListRowProps) {
   return (
-    <div
-      className={classNames('hg-list-row', className)}
-      data-density={density}
-      data-clickable={onClick ? 'true' : undefined}
-      aria-busy={isPendingInFlight(pending) ? 'true' : undefined}
-      style={style}
-      {...act}
+    <Press
+      data-slot="list-row"
+      className="flex min-h-touch w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-[background-color] hover:bg-accent"
+      onClick={onClick}
     >
-      {avatar || (
-        <Leading icon={icon} iconColor={iconColor} iconShape={iconShape} density={density} />
-      )}
-      <div className="hg-list-row-body">
-        <div className="hg-list-row-title">{title}</div>
-        {gapNode ? (
-          <div className="hg-list-row-gap">{gapNode}</div>
-        ) : subtitle ? (
-          <div
-            className="hg-list-row-subtitle"
-            data-wrap={subtitleWrap ? 'whole' : undefined}
-            data-tone={subtitleTone}
-          >
-            {subtitle}
-          </div>
-        ) : null}
-        {marks ? <div className="hg-list-row-marks">{renderMarks(marks)}</div> : null}
-        {attr ? <div className="hg-list-row-attribution">{attr}</div> : null}
-        {prov ? <div className="hg-list-row-provenance">{prov}</div> : null}
-        {pend ? <div className="hg-list-row-pending">{pend}</div> : null}
-      </div>
+      <IconTile size={32}>{icon}</IconTile>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-body-sm font-semibold text-foreground">{title}</span>
+        {subtitle === undefined ? null : (
+          <span className="block truncate text-body-sm text-muted-foreground">{subtitle}</span>
+        )}
+      </span>
       {trailing}
-    </div>
-  );
-}
-
-/** The row's leading mark: the icon in its circle, or in its tile; none without an icon. */
-function Leading({
-  icon,
-  iconColor,
-  iconShape,
-  density,
-}: Required<Pick<ListRowProps, 'iconColor' | 'iconShape' | 'density'>> &
-  Pick<ListRowProps, 'icon'>) {
-  if (icon === undefined || icon === null) return null;
-  if (iconShape === 'tile') return <span className="hg-list-row-icon-tile">{icon}</span>;
-  return (
-    <IconCircle color={iconColor} size={leadingCircleSize(density)}>
-      {icon}
-    </IconCircle>
+    </Press>
   );
 }

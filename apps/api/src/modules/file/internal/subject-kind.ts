@@ -14,7 +14,7 @@ export function ruleOf(kind: SubjectKind): FileSubjectRule {
   return FILE_SUBJECT_RULES[kind];
 }
 
-export function isFileSubjectKind(kind: SubjectKind): kind is FileSubjectKind {
+function isFileSubjectKind(kind: SubjectKind): kind is FileSubjectKind {
   return (FILE_SUBJECT_KINDS as readonly SubjectKind[]).includes(kind);
 }
 

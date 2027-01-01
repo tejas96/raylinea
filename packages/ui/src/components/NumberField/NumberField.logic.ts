@@ -2,23 +2,17 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { readFigure, westernDigits } from '@raylinea/domain';
 import type { MarketFormat } from '../../utils/format';
 /**
- * NumberField's commit rules, once, for both platforms.
+ * NumberField's commit rules, once.
  *
  * Empty or invalid NEVER commits: the field restores the last good value rather than writing a
  * broken one into a 3D model. Out of range has two answers and the caller picks one:
  * `clamp` announces the nearest legal value ("Rounded up to the 0.3 m minimum"), `refuse` writes
  * nothing and states the constraint — because an amount is a record of something
  * that happened, and a clamp puts a figure into a ledger that nobody typed.
- *
- * **Money display is not implemented here.** The design system reads the symbol, the grouping and
- * the fraction digits from the active market pack (`useFormat`), which `@raylinea/ui` does not
- * have — see the folder's port notes. Every number is therefore printed as a plain number, in
- * both modes, rather than in an invented locale.
  */
 
 import type { NumberFieldWords, OutOfRangeMode } from './NumberField.types';
 
-/** The edited representation. Editing is always a plain number — formatting never leaks in; an unset field edits as nothing. */
 /**
  * A money figure while its field rests: whole rupees grouped as the market writes them, paise kept
  * — to the minor unit — wherever the figure has them, so the field never reads a rounded amount.
@@ -33,6 +27,7 @@ export function restingMoney(
 }
 
 /**
+ * The figure as it is edited: a plain number, with no grouping; an unset field edits as nothing.
  * A field with a `precision` shows its figure to that many places: a figure the server worked out
  * (405.52799999999996 kWh) reads as the field would commit it (406), never as a float. Only shown —
  * the figure is sent again only when the person changes the text (`useNumberFieldDraft`).
@@ -74,7 +69,6 @@ export interface NumberCommitInput {
   currency: boolean;
   unit?: string;
   outOfRange: OutOfRangeMode;
-  correctionMessage?: TranslatedText;
   /** `NumberFieldProps.readAs`. */
   readAs?: (typed: number) => number;
   words: Pick<NumberFieldWords, 'roundedUp' | 'capped' | 'refused'>;
@@ -85,7 +79,6 @@ function correctionFor(
   kind: 'min' | 'max',
   input: NumberCommitInput,
 ): TranslatedText {
-  if (input.correctionMessage !== undefined) return input.correctionMessage;
   const shown = formatBound(bound, input.currency, input.unit);
   return kind === 'min' ? input.words.roundedUp(shown) : input.words.capped(shown);
 }
@@ -121,46 +114,7 @@ export function typedFigureOf(edited: string): string {
   return kept;
 }
 
-/** How many digits a figure or a draft holds before its point, leading zeros and grouping left out. */
-export function wholeDigitsOf(draft: string): number {
-  const [whole = ''] = draft.replace(/[,\s\u00a0\u202f]/g, '').split('.');
-  return whole.replace(/\D/g, '').replace(/^0+/, '').length;
-}
-
-/** How many characters two texts share from their start. */
-function sharedHeadLength(a: string, b: string): number {
-  let length = 0;
-  while (length < a.length && length < b.length && a[length] === b[length]) length += 1;
-  return length;
-}
-
-/**
- * The draft a field keeps from one edit. Characters ADDED to the draft never carry it past the
- * field's whole digits — those digits are not taken, however many arrive in one change, because a
- * phone hands `onChangeText` several keystrokes at once when they come faster than a render. Text
- * that REPLACES the draft (a paste over it, a paste into an empty field) is kept as it came, so it
- * can be seen beside the caller's error.
- */
-export function draftWithinWholeDigits(
-  previous: string,
-  next: string,
-  wholeDigits: number,
-): string {
-  if (wholeDigitsOf(next) <= wholeDigits) return next;
-  const head = sharedHeadLength(previous, next);
-  const tail = previous.slice(head);
-  const addedEnd = next.length - tail.length;
-  const replaced = previous === '' || addedEnd < head || !next.endsWith(tail);
-  if (replaced) return next;
-  let taken = '';
-  for (const character of next.slice(head, addedEnd)) {
-    const candidate = previous.slice(0, head) + taken + character + tail;
-    if (wholeDigitsOf(candidate) <= wholeDigits) taken += character;
-  }
-  return previous.slice(0, head) + taken + tail;
-}
-
-/** The whole of blur/Enter, as a decision the platform half only has to render. */
+/** The whole of blur/Enter, as a decision the field only has to render. */
 export function commitDraft(input: NumberCommitInput): NumberCommit {
   const { draft, min, max, precision, outOfRange, currency, readAs } = input;
   const typed = draftFigureOf(draft, currency);
@@ -213,9 +167,3 @@ export function nudgeValue(opts: {
   if (precision !== undefined) v = Number(v.toFixed(precision));
   return v;
 }
-
-/**
- * What a `plain` figure with no value shows: it has no well to read as a field, so an empty one
- * would be nothing at all to tap. A mark, not a word, and no value it was not told.
- */
-export const EMPTY_PLAIN_FIGURE = '—';

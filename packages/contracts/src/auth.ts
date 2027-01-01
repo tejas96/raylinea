@@ -109,7 +109,7 @@ export const signedOutSchema = z.object({ signedIn: z.literal(false) });
 export const refreshSchema = z.object({
   /**
    * Whether this call is foreground authenticated use. Only a foreground call restarts a mobile
-   * session's idle window; background refresh, push handling and scheduled work say `false`.
+   * session's idle window; background refresh and scheduled work say `false`.
    * Web always says `true`: a browser tab is a person.
    */
   foreground: z.boolean(),
@@ -120,7 +120,7 @@ export const refreshSchema = z.object({
  * Every other refusal — signed out, signed out everywhere, expired,
  * unknown — stays `UNAUTHENTICATED`, so a device says "your access was removed" only when it was.
  * A route code, not a base code: the api throws it through `ContractException`. The set stays
- * extensible, so a phone built before it reads it as any other 401 from the refresh — a loss.
+ * extensible, so a client built before it reads it as any other 401 from the refresh — a loss.
  */
 export const ACCESS_REMOVED = 'ACCESS_REMOVED' as const;
 export const refreshRefusalEnvelope = errorEnvelope(
@@ -142,10 +142,7 @@ export const tokenLifeSchema = z.object({
  */
 export const AUTH_PATH_PREFIX = '/auth';
 
-/**
- * The cookie the ten-minute API token rides in. The api sets it; a phone keeps it in its jar and
- * lends the token alone to a page it shows in a web view, never its session.
- */
+/** The cookie the ten-minute API token rides in. The api sets it. */
 export const API_TOKEN_COOKIE = 'hg_token';
 
 export const authContract = c.router({

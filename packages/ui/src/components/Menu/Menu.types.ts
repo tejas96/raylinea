@@ -1,19 +1,18 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactElement, ReactNode } from 'react';
-import type { ActionReasonInput } from '../ActionReason/ActionReason.types';
+import type { OpenerProps } from '../../shadcn/opener';
 
 export interface MenuItem {
   key?: string;
   label?: TranslatedText;
   icon?: ReactNode;
-  /** Right-aligned micro text — a shortcut, a count. **Not a mark**: use `marks`. */
+  /** Right-aligned micro text — a shortcut, a count. */
   meta?: string;
-  /** Marks the entry carries — "Default", "Read-only". Nodes, rendered through `MarkRow`. */
-  marks?: ReactNode | ReactNode[];
+  /** A mark beside the words: what waits there. Never a control. */
+  mark?: ReactNode;
   /**
-   * The current option, under `selection="single"` — the preset switcher, where
-   * `single-preset-trivial` only reads as trivial if the one entry is visibly current. A tick plus
-   * `aria-checked`, never colour alone.
+   * Whether this is the set's option in hand, under `selection="single"`: a tick beside it, never
+   * colour alone. Leave it out on a row that is an act among the options.
    */
   selected?: boolean;
   /**
@@ -23,13 +22,10 @@ export interface MenuItem {
   destructive?: boolean;
   disabled?: boolean;
   /**
-   * **Why the item is off** — rendered by `ActionReason` as the item's **second line, under the
-   * label**. `meta` keeps its own job (a shortcut, a count) and never carries a reason. An item with
-   * a stated reason **stays in the arrow-key walk** and is `aria-disabled` rather than natively
-   * disabled, because a skipped item is one whose reason a keyboard user can never hear; selection
-   * still refuses it.
+   * **Why the item is off** — its **second line, under the label**. An item that is off stays in the
+   * arrow-key walk, so a keyboard user hears why; a press on it does nothing.
    */
-  disabledReason?: ActionReasonInput;
+  disabledReason?: TranslatedText;
   onSelect?: () => void;
   /** Renders a gap instead of an item. */
   separator?: boolean;
@@ -37,32 +33,17 @@ export interface MenuItem {
 
 export type MenuAlign = 'start' | 'end';
 
-/**
- * `single` makes this a **switcher** rather than an action menu: `menuitemradio`, `aria-checked`, a
- * tick as the non-colour channel, and a reserved tick column so labels don't shift when the current
- * option changes. The preset switcher, and every later picker — language, tenant, saved view.
- */
+/** `single`: the list is one set's options, with a tick on the one in hand. */
 export type MenuSelection = 'none' | 'single';
 
 export interface MenuProps {
   items: MenuItem[];
-  /** Custom trigger element. Defaults to a 44×44 overflow button. */
-  trigger?: ReactElement;
-  /**
-   * The default trigger's look: `plain`, the default, bare; `surface`, on the control fill, for an
-   * overflow sitting beside filled icon buttons — a page's top bar.
-   */
-  triggerLook?: 'plain' | 'surface';
-  /** The menu's accessible name, and the default trigger's — "More actions". */
+  /** Draws the button that opens it, a `Button` or an `IconButton` given `opener`. Without one, three dots. */
+  trigger?: (opener: OpenerProps) => ReactElement;
+  /** The list's spoken name, and the three dots' — "More actions". */
   label: TranslatedText;
   align?: MenuAlign;
   width?: number;
-  /**
-   * `single` makes this a **switcher** rather than an action menu: `menuitemradio`, `aria-checked`,
-   * a tick as the non-colour channel, and a reserved tick column so labels don't shift when the
-   * current option changes.
-   */
   selection?: MenuSelection;
   onSelect?: (key: string) => void;
-  disabled?: boolean;
 }

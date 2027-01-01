@@ -38,7 +38,7 @@ import { InvitationRepository, type InvitationRow } from './invitation.repositor
  */
 @Injectable()
 export class InvitationService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(InvitationRepository) private readonly scoped: InvitationRepository,
     @Inject(InvitationAdminRepository) private readonly crossTenant: InvitationAdminRepository,
@@ -124,14 +124,13 @@ export class InvitationService {
       inviterName: row.inviterName ?? '',
       companyName: row.companyName,
       phoneE164: row.phoneE164,
-      roles: [...row.roles],
       status: row.status,
     };
   }
 
   /**
-   * The one-step join, on the session the invite's own phone opened: the membership and
-   * its roles in one transaction, then the session moves to the company and the token carries it.
+   * The one-step join, on the session the invite's own phone opened: the membership in
+   * one transaction, then the session moves to the company and the token carries it.
    */
   async accept(
     session: SessionProjection,
@@ -198,7 +197,6 @@ function toInvitation(row: InvitationRow, now: number): Invitation {
     id: row.id,
     inviteeName: row.inviteeName,
     phoneE164: row.phoneE164,
-    roles: [...row.roles],
     status: invitationStatus({ status: row.status, expiresAt: row.expiresAt.getTime() }, now),
     inviterUserId: row.inviterUserId,
     sentAt: row.sentAt.toISOString(),

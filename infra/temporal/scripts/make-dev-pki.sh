@@ -66,7 +66,7 @@ make_cert "$PKI/client-worker"   "worker"   "$PKI/ca"
 make_cert "$PKI/client-operator" "operator" "$PKI/ca"
 
 # The trust bundle the server and every client read. One CA locally; a rotation adds the next
-# CA here first (README §7).
+# CA here first.
 cp "$PKI/ca/ca.pem" "$PKI/ca-bundle.pem"
 
 # ── JWT material ────────────────────────────────────────────────────────────────────

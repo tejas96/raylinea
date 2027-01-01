@@ -1,5 +1,10 @@
 /* ── the shell's own glyphs ────────────────────────────────────────────────────────────── */
 
+/* An arrow may leave its box for a moment as it moves. */
+.hg-shell-glyph {
+  overflow: visible;
+}
+
 .hg-shell-glyph[data-tone="secondary"] {
   color: var(--text-secondary);
 }

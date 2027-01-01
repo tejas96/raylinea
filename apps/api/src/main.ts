@@ -4,7 +4,7 @@ import { ENV } from './config/env';
 
 /**
  * Production's caller of the one boot path: build the app, listen, then host the workflow steps.
- * Only this process hosts them — a test or a script boots the same app and never polls a queue
+ * Only this process hosts them — a script boots the same modules and never polls a queue
  * (`temporal.activity-host.ts` says why).
  */
 async function bootstrap() {

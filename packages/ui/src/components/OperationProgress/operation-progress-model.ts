@@ -20,9 +20,8 @@ let warned = false;
  * sentence beside it (`words.cancel`) is not optional chrome — it is the difference between a
  * cancel and a lie.
  *
- * An `onCancel` with no `cancelEffect` renders NO cancel and warns once — the same shape as
- * UsageMeter's "no denominator without a rate". A control that cannot say what it does is worse
- * than an absent one.
+ * An `onCancel` with no `cancelEffect` renders NO cancel and warns once. A control that cannot say
+ * what it does is worse than an absent one.
  */
 export function resolveCancel(
   onCancel: (() => void) | undefined,
@@ -45,8 +44,7 @@ export function resolveCancel(
 }
 
 /**
- * NO FIGURE WITHOUT A RESOLVED VALUE — the same rule UsageMeter runs before any billing logic. An
- * indeterminate operation prints no percentage rather than a confident 0%.
+ * NO FIGURE WITHOUT A RESOLVED VALUE. An indeterminate operation prints no percentage rather than a confident 0%.
  */
 export function resolvePercent(
   state: OperationProgressProps['state'],

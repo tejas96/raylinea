@@ -15,7 +15,7 @@ interface StepperRowProps {
   words: StepperWords;
 }
 
-/** One row per step — the body of the mobile step-list sheet, and the desktop rail's row. */
+/** One row per step — the body of the list of steps, and the desktop rail's row. */
 export function StepperRow({
   connector = false,
   current,

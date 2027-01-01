@@ -1,18 +1,13 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { type KeyboardEvent, useEffect, useRef } from 'react';
-import { fieldBox } from '../../primitives/FieldBox';
-import { Pressable } from '../../primitives/Pressable';
 import { useFocusRequest } from '../../primitives/use-focus-request';
-import type { ShellGlyphName } from '../AppShell/AppShell.types';
+import { Button } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
+import { InputAddon, InputBox, InputControl } from '../../shadcn/input';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { useFormat } from '../MarketProvider/market-context';
-import { EMPTY_PLAIN_FIGURE } from './NumberField.logic';
 import type { NumberDraftState } from './NumberField.state';
-import type { NumberFieldWords } from './NumberField.types';
-
-function StepIcon({ glyph }: { glyph: ShellGlyphName }) {
-  return <ShellGlyph name={glyph} size="sm" tone="current" />;
-}
+import type { NumberFieldProps, NumberFieldWords } from './NumberField.types';
 
 /** Enter commits, Escape cancels, and the arrows nudge only where a nudge is the grammar. */
 function onNumberKey(
@@ -37,39 +32,25 @@ function onNumberKey(
   }
 }
 
-export interface NumberFieldBoxProps {
+interface NumberFieldBoxProps
+  extends Pick<NumberFieldProps, 'label' | 'ariaLabel' | 'unit' | 'focusRequest'>,
+    Required<Pick<NumberFieldProps, 'steppers' | 'density' | 'disabled' | 'currency'>> {
   id: string;
   draft: NumberDraftState;
-  steppers: boolean;
-  density: 'expressive' | 'functional';
-  /** `NumberFieldProps.hero`. */
-  hero: boolean;
-  /** `NumberFieldProps.plain`. */
-  plain: boolean;
-  disabled: boolean;
   /** It takes a figure below zero: an iPhone's decimal keys have no minus. */
   signed: boolean;
-  /** Refusal or error — the inset danger ring, which the focus ring is drawn ON TOP of. */
+  /** A refusal or an error rings the box. */
   danger: boolean;
-  label?: TranslatedText;
-  /** The input's own name — set only when no `label` names it (`NumberFieldProps.ariaLabel`). */
-  ariaLabel?: TranslatedText;
-  unit?: string;
-  currency: boolean;
   describedBy?: string;
-  /** `NumberFieldProps.focusRequest`. */
-  focusRequest?: number;
   words: Pick<NumberFieldWords, 'decrease' | 'increase'>;
 }
 
-/** The control itself: the two nudge targets, the figure, and the unit suffix. */
+/** The control itself: the − and the +, the figure, and its unit or its currency. */
 export function NumberFieldBox({
   id,
   draft,
   steppers,
   density,
-  hero,
-  plain,
   disabled,
   signed,
   danger,
@@ -90,40 +71,28 @@ export function NumberFieldBox({
   }, [focusRequest, startedTyped]);
   const name = label ?? ariaLabel;
   return (
-    <div
-      className="hg-number-field-box"
-      data-density={density}
-      data-hero={hero ? '' : undefined}
-      data-plain={plain ? '' : undefined}
-      data-steppers={steppers}
-      {...(plain
-        ? {}
-        : fieldBox({
-            focused: draft.focus,
-            tone: danger ? 'error' : 'none',
-            disabled,
-            density,
-          }))}
+    <InputBox
+      focused={draft.focus}
+      tone={danger ? 'error' : 'none'}
+      disabled={disabled}
+      density={density}
+      // The − and the + reach the box's own edges.
+      className={cn(steppers && 'gap-0 px-0')}
     >
       {steppers ? (
-        <Pressable
-          className="hg-number-field-step"
+        <NudgeButton
+          glyph="minus"
+          label={words.decrease(name)}
           disabled={disabled}
-          accessibilityLabel={words.decrease(name)}
           onPress={() => draft.nudge(-1)}
-        >
-          <StepIcon glyph="minus" />
-        </Pressable>
+        />
       ) : null}
       {currency ? <CurrencyMark side="before" /> : null}
-      <input
+      <InputControl
         ref={control}
         id={id}
-        className="hg-number-field-input"
-        data-steppers={steppers}
-        data-currency={currency}
+        className={cn(steppers && 'text-center')}
         inputMode={signed ? 'text' : 'decimal'}
-        placeholder={plain ? EMPTY_PLAIN_FIGURE : undefined}
         value={draft.draft}
         disabled={disabled}
         aria-label={ariaLabel}
@@ -134,36 +103,61 @@ export function NumberFieldBox({
         onBlur={draft.onBlur}
         onKeyDown={(e) => onNumberKey(e, draft, steppers)}
       />
-      {/* `unit` is the suffix for "m" and "kWp"; under `currency` the market's symbol stands in. */}
       {currency ? <CurrencyMark side="after" /> : null}
-      {unit !== undefined && !currency ? (
-        <span className="hg-number-field-unit">{unit}</span>
-      ) : null}
+      {unit !== undefined && !currency ? <InputAddon>{unit}</InputAddon> : null}
       {steppers ? (
-        <Pressable
-          className="hg-number-field-step"
+        <NudgeButton
+          glyph="plus"
+          label={words.increase(name)}
           disabled={disabled}
-          accessibilityLabel={words.increase(name)}
           onPress={() => draft.nudge(1)}
-        >
-          <StepIcon glyph="plus" />
-        </Pressable>
+        />
       ) : null}
-    </div>
+    </InputBox>
+  );
+}
+
+function NudgeButton({
+  glyph,
+  label,
+  disabled,
+  onPress,
+}: {
+  glyph: 'minus' | 'plus';
+  label: TranslatedText;
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="h-auto self-stretch"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onPress}
+    >
+      <ShellGlyph name={glyph} size="sm" tone="current" />
+    </Button>
   );
 }
 
 /**
- * Money's adornment: the market's currency symbol (`useFormat`, the pack's own), shown always — an
- * empty price field read as any number — on the side the market writes it, with a hairline
- * between it and the amount. The field's name says what it holds, so a reader skips the mark.
+ * Money's mark: the market's currency symbol, always shown, on the side the market writes it, with a
+ * hairline between it and the amount. The field's name says what it holds, so a reader skips the mark.
  */
 function CurrencyMark({ side }: { side: 'before' | 'after' }) {
   const { currencySymbol, symbolPosition } = useFormat();
   if (symbolPosition !== side) return null;
   return (
-    <span className="hg-number-field-currency" data-side={side} aria-hidden="true">
+    <InputAddon
+      className={cn(
+        'border-0 border-solid border-border',
+        side === 'before' ? 'me-1 border-e pe-3' : 'ms-1 border-s ps-3',
+      )}
+      aria-hidden="true"
+    >
       {currencySymbol}
-    </span>
+    </InputAddon>
   );
 }

@@ -1,7 +1,7 @@
 /**
  * The ask: the one information control whose popover holds a screen's teaching. What it
- * may hold and how a reader pages through it are decided here, once, so the web half and the
- * native half page the same way. The words are `packages/i18n`'s; the drawing is `packages/ui`'s.
+ * may hold and how a reader pages through it are decided here, once, so every
+ * screen pages the same way. The words are `packages/i18n`'s; the drawing is `packages/ui`'s.
  */
 
 /** Content needing a fourth page belongs on the screen, in an expandable section, or on a help surface. */
@@ -11,21 +11,21 @@ export const EXPLAINER_MAX_PAGES = 3;
 export type ExplainerPages<P> = P | readonly [P] | readonly [P, P] | readonly [P, P, P];
 
 /** The words a paged ask shows, always the caller's, so a Hindi reader never meets "Next". */
-export interface ExplainerPagerWords {
-  nextLabel: string;
-  backLabel: string;
+export interface ExplainerPagerWords<W = string> {
+  nextLabel: W;
+  backLabel: W;
   /** `(2, 3)` → "2 of 3", in the reader's language. */
-  positionLabel: (page: number, total: number) => string;
+  positionLabel: (page: number, total: number) => W;
 }
 
 /** A single page needs no pager words; two or three pages cannot be written without them. */
 export type ExplainerPaging<P> =
-  | ({ pages: P | readonly [P] } & Partial<ExplainerPagerWords>)
-  | ({ pages: readonly [P, P] | readonly [P, P, P] } & ExplainerPagerWords);
+  | ({ pages: P | readonly [P] } & Partial<ExplainerPagerWords<P>>)
+  | ({ pages: readonly [P, P] | readonly [P, P, P] } & ExplainerPagerWords<P>);
 
 /**
- * The pages that will be shown, and how many past the cap were dropped. An untyped caller can still
- * hand over four; they are cut here and the count lets the component say so, rather than hiding it.
+ * The pages that will be shown. An untyped caller can still hand over four: the fourth is cut here,
+ * and `dropped` counts what was cut.
  */
 export function capExplainerPages<P>(pages: P | readonly P[]): { kept: P[]; dropped: number } {
   const given = (Array.isArray(pages) ? pages : [pages]) as readonly P[];
@@ -49,12 +49,11 @@ export function explainerPageAfter(page: number, move: ExplainerMove, total: num
 
 export interface ExplainerView {
   /**
-   * Null for a single page. Otherwise Back and Next are BOTH offered on every page, one of them
-   * disabled at an edge — a swipe may move pages too, but it cannot be announced.
+   * Null for a single page. Otherwise Back and Next are BOTH offered on every page, one of them off
+   * at an edge.
    */
   pager: { page: number; total: number; canBack: boolean; canNext: boolean } | null;
-  /** The one action waits for the last page, so nobody acts before reading what it teaches. An
-   *  ask with no page offers nothing. */
+  /** Whether this is the last page; `false` with no page. */
   showsAction: boolean;
 }
 

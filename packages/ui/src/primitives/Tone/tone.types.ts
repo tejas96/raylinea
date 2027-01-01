@@ -1,2 +1,2 @@
-/** Every tone a part can take — the six `Tone.css` answers on the web and `TONE` on the phone. */
+/** Every tone a part can take — the six `Tone.css` answers. */
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';

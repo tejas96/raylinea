@@ -1,20 +1,15 @@
 import { z } from 'zod';
-import { measurementSystemSchema, roleSetSchema, uuidSchema } from './common';
+import { measurementSystemSchema, uuidSchema } from './common';
 import { uiLanguageResponseSchema } from './locale';
-import { numberEntryReadSchema, studioHelperReadSchema } from './studio/vocabulary';
 
 /**
  * The Raylinea session PROJECTION — the shape every guard, repository, screen and contract
  * sees, and the reason replacing or upgrading the identity provider changes none of them.
  *
  * It is deliberately NOT the provider's session. Raylinea owns user_account, sessions,
- * tenants, memberships and roles; a wrapped identity library owns only its own tables. This
+ * tenants and memberships; a wrapped identity library owns only its own tables. This
  * type is where the two are joined, once, at the boundary — so a provider upgrade is a
  * mapping change in one adapter rather than a sweep through every handler.
- *
- * Authored before its first consumer on purpose: the roadmap sequences requirements → contract
- * → schema → implementation, and a projection invented alongside its first handler is a
- * projection shaped by that handler.
  */
 
 /**
@@ -38,13 +33,6 @@ export const actorSchema = z.object({
   interfaceLanguage: uiLanguageResponseSchema,
   /** The person's own measurement preference; written by `PATCH /users/me`. */
   unitPreference: measurementSystemSchema,
-  /**
-   * The studio helpers the person turned off; written by `PATCH /users/me`.
-   * Absent from an api older than it: none off. An unknown helper is kept, and helps nothing.
-   */
-  studioHelpersOff: z.array(studioHelperReadSchema).default([]),
-  /** How the person sets a number: the slider first, or a box (*Values*). */
-  numberEntry: numberEntryReadSchema.default('slider'),
 });
 export type Actor = z.infer<typeof actorSchema>;
 
@@ -55,11 +43,11 @@ export type Actor = z.infer<typeof actorSchema>;
  */
 export const membershipSchema = z.object({
   tenantId: uuidSchema,
-  /** Every preset held in THIS tenant. Stacking is the design; OR is the check. */
-  roles: roleSetSchema,
+  /** The person who made THIS company: they alone manage its people and read its log. */
+  isOwner: z.boolean(),
   /**
-   * Bumped whenever anything that changes what this person may do changes — a role granted or
-   * removed, membership suspended, tenant switched, session revoked.
+   * Bumped whenever anything that changes what this person may do changes, a deactivation first of
+   * all.
    *
    * It exists so a cached or token-carried claim can be REJECTED rather than trusted for its
    * remaining lifetime. Without it, "revocation takes effect within ten minutes" is a hope
@@ -74,7 +62,7 @@ export const sessionExpirySchema = z.object({
   expiresAt: z.string().datetime(),
   /**
    * Server-authoritative last FOREGROUND authenticated use. Background
-   * refresh, push handling and scheduled work must never write it: the seven-day mobile idle
+   * refresh and scheduled work must never write it: the seven-day mobile idle
    * clock is only meaningful if background traffic cannot reset it.
    */
   lastForegroundActivityAt: z.string().datetime().nullable(),

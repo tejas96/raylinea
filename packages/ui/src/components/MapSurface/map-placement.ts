@@ -11,7 +11,7 @@ import type {
 
 /**
  * The touch/pointer split is **additive**, not a preference: pointer keeps
- * drag-map-under-fixed-pin with the pill, touch **adds** tap-to-place and direct pin drag.
+ * drag-map-under-fixed-pin with the hint, touch **adds** tap-to-place and direct pin drag.
  * No mode ever removes the fixed-pin reading, so the rule lives in one function.
  */
 
@@ -23,7 +23,7 @@ export interface ResolvedPlacement {
 }
 
 interface PlacementInput {
-  /** True where the pointer is coarse. Always true on React Native. */
+  /** True where the pointer is coarse. */
   coarse: boolean;
   /** Whether the host supplied `onPlace` — a tap that goes nowhere is not an affordance. */
   canPlace: boolean;
@@ -31,7 +31,7 @@ interface PlacementInput {
   canDragPin: boolean;
 }
 
-/** The pill's own words: the pointer reading, and the touch reading that adds tapping. */
+/** The hint's own words: the pointer reading, and the touch reading that adds tapping. */
 type PillWords = Pick<MapSurfaceWords, 'dragMap' | 'tapToPlace'>;
 
 export function normalisePlacement(
@@ -54,13 +54,10 @@ export function normalisePlacement(
   };
 }
 
-/**
- * The imagery's date and source, in words beside the attribution — *"Imagery 12 Mar 2026 · pinned at capture · Bhuvan"*.
- * A promise nobody can see kept is not one.
- */
+/** The imagery's date and source, in words beside the attribution — *"Imagery 12 Mar 2026 · Bhuvan"*. */
 export function imageryWords(
   imagery: MapImagerySpec | TranslatedText,
-  words: Pick<MapSurfaceWords, 'imageryOn' | 'pinnedAtCapture'>,
+  words: Pick<MapSurfaceWords, 'imageryOn'>,
 ): string {
   if (typeof imagery === 'string') {
     return imagery;
@@ -68,9 +65,6 @@ export function imageryWords(
   const parts: string[] = [];
   if (imagery.capturedAt !== undefined && imagery.capturedAt !== '') {
     parts.push(words.imageryOn(imagery.capturedAt));
-  }
-  if (imagery.pinned !== false) {
-    parts.push(words.pinnedAtCapture);
   }
   if (imagery.source !== undefined && imagery.source !== '') {
     parts.push(imagery.source);
@@ -161,10 +155,3 @@ export function pinReadingOf(
     y: fixed ? 50 : (pin.y ?? 50),
   };
 }
-
-/**
- * How far the pin's tip stands above the foot of its 44 target: the 24 glyph is centred in it
- * (10), and Lucide's pin ends 2 above its own box's foot. Both halves drop the pin by this much,
- * so the tip — not the target's foot — stands on the point the surface reports.
- */
-export const MAP_PIN_TIP = 12;

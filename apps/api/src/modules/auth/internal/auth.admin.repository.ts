@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Db, DbTransaction } from '@raylinea/db';
-import { membershipRole, session, tenantMembership, userAccount } from '@raylinea/db';
+import { session, tenantMembership, userAccount } from '@raylinea/db';
 import type { AuditEventType, MeasurementSystem, PlatformKind, UiLanguage } from '@raylinea/domain';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 import { ADMIN_DB } from '../../../common/db/admin.token';
@@ -17,13 +17,13 @@ export interface SessionRow {
   readonly revokedAt: Date | null;
 }
 
-/** A membership with the presets stacked on it — what a token's claims are compared against. */
+/** A membership — what a token's claims are compared against. */
 export interface MembershipRow {
   readonly id: string;
   readonly tenantId: string;
   readonly status: 'invited' | 'active' | 'deactivated';
+  readonly isOwner: boolean;
   readonly authorizationVersion: number;
-  readonly roles: readonly string[];
 }
 
 /**
@@ -34,7 +34,7 @@ export interface MembershipRow {
  */
 @Injectable()
 export class AuthAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async accountByPhone(phoneE164: string): Promise<AccountRow | null> {
@@ -215,13 +215,14 @@ export class AuthAdminRepository {
       );
   }
 
-  /** The membership an account holds in one tenant, with its presets; null when it holds none. */
+  /** The membership an account holds in one tenant; null when it holds none. */
   async membership(userAccountId: string, tenantId: string): Promise<MembershipRow | null> {
     const [row] = await this.db
       .select({
         id: tenantMembership.id,
         tenantId: tenantMembership.tenantId,
         status: tenantMembership.status,
+        isOwner: tenantMembership.isOwner,
         authorizationVersion: tenantMembership.authorizationVersion,
       })
       .from(tenantMembership)
@@ -232,12 +233,7 @@ export class AuthAdminRepository {
         ),
       )
       .limit(1);
-    if (!row) return null;
-    const roles = await this.db
-      .select({ rolePreset: membershipRole.rolePreset })
-      .from(membershipRole)
-      .where(eq(membershipRole.membershipId, row.id));
-    return { ...row, roles: roles.map((r) => r.rolePreset) };
+    return row ?? null;
   }
 
   /** The account's most recent ACTIVE membership — the company a fresh session acts under. */

@@ -5,9 +5,6 @@ import type { MapSurfaceProps } from './MapSurface.types';
  * **Zoom is a level, not two nudges.** `zoom` in, `onZoomChange(level, {reason})` out, clamped to
  * min/max. The *zoom 20 on first pin* is announced through the same callback the moment a
  * first pin appears — never by a hidden reset — and re-centre never touches the level at all.
- *
- * Platform-neutral: this is React and arithmetic, so both halves share it rather than each
- * spelling the clamp themselves.
  */
 
 interface MapZoomInput {

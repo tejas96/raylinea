@@ -1,11 +1,11 @@
 /**
  * What the bundled faces themselves say — read at build time, never transcribed.
  *
- * The brand face has no Devanagari; a browser resolves that per character from the stack and
- * React Native cannot. So the stack's coverage, its order and the room each face needs are
- * emitted as data, and both platform halves resolve one line from the same answer (Law 7).
+ * The brand face has no Devanagari; a browser resolves that per character from the stack.
+ * The stack's coverage, its order and the room each face needs are emitted as data, so `Text`
+ * gives each line the room its faces need.
  *
- * fontkit reads tables here; it never SHAPES text — shaping is the document renderer's.
+ * fontkit reads tables here; it never SHAPES text — shaping is the browser's.
  */
 import * as fontkit from 'fontkit';
 

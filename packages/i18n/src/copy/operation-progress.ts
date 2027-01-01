@@ -1,7 +1,7 @@
 /**
  * The `OperationProgress` words the component composes itself (`packages/ui`'s
  * `OperationProgressWords`): each cancel's button and the honest sentence beside it, the count, the
- * step, the phone's rail name and each stage's state. The work's own name is the caller's.
+ * step and each stage's state. The work's own name is the caller's.
  */
 import type { Translator } from '../runtime';
 
@@ -13,11 +13,9 @@ const OPERATION_PROGRESS = {
   count: /*i18n*/ { id: '{done} of {total}' },
   countOf: /*i18n*/ { id: '{done} of {total} {unit}' },
   step: /*i18n*/ { id: 'Step {step} of {total}' },
-  inProgress: /*i18n*/ { id: '{label}, in progress' },
   done: /*i18n*/ { id: 'done' },
   running: /*i18n*/ { id: 'running' },
   notStarted: /*i18n*/ { id: 'not started' },
-  stageSpoken: /*i18n*/ { id: '{label}, {state}' },
 } as const;
 
 /** Every word `OperationProgress` composes, in the reader's language. */
@@ -38,13 +36,10 @@ export function operationProgressWords(t: Translator['t']) {
         ? t(OPERATION_PROGRESS.count, { done, total })
         : t(OPERATION_PROGRESS.countOf, { done, total, unit }),
     step: (step: number, total: number) => t(OPERATION_PROGRESS.step, { step, total }),
-    inProgress: (label: string) => t(OPERATION_PROGRESS.inProgress, { label }),
     stageState: {
       done: t(OPERATION_PROGRESS.done),
       active: t(OPERATION_PROGRESS.running),
       waiting: t(OPERATION_PROGRESS.notStarted),
     },
-    stageSpoken: (label: string, state: string) =>
-      t(OPERATION_PROGRESS.stageSpoken, { label, state }),
   };
 }

@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react';
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { fieldBox } from '../../primitives/FieldBox';
-import { closingPress, type FocusHandle } from '../../primitives/FocusAfter';
+import type { FocusHandle } from '../../primitives/FocusAfter';
+import { InputBox, InputControl } from '../../shadcn/input';
+import { Pop } from '../../shadcn/pop';
+import { Press } from '../../shadcn/press';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { FiltersButton } from '../FilterBar';
-import { clearActOf, searchName } from './SearchField.logic';
+import { clearActOf } from './SearchField.logic';
 import type { SearchFieldProps } from './SearchField.types';
 
 type WebSearchFieldProps = SearchFieldProps & {
@@ -13,39 +13,8 @@ type WebSearchFieldProps = SearchFieldProps & {
   style?: CSSProperties;
 };
 
-type SearchPillProps = Omit<
-  SearchFieldProps,
-  'onFilterClick' | 'filterCount' | 'filterLabel' | 'filterActiveLabel'
-> & {
-  className?: string;
-  style?: CSSProperties;
-};
-
-/**
- * Borderless search input with a leading magnifier: a well (`FieldBox`) with the system focus
- * ring, never a border. Expressive is the open page's grey pill, 50 tall; functional is the dense
- * 40px box; both clear the 44px touch floor. It is the first control on every records screen:
- * leads, projects, payments, call log. With `onFilterClick` the 50 filter circle rides beside
- * the pill — the one way into the filter sheet on a list screen.
- */
-export function SearchField(props: WebSearchFieldProps) {
-  if (props.onFilterClick === undefined) return <SearchPill {...props} />;
-  const { onFilterClick, filterCount, filterLabel, filterActiveLabel, className, style, ...pill } =
-    props;
-  return (
-    <div className={classNames('hg-search-field-row', className)} style={style}>
-      <SearchPill {...pill} />
-      <FiltersButton
-        onClick={onFilterClick}
-        count={filterCount}
-        label={filterLabel}
-        activeLabel={filterActiveLabel}
-      />
-    </div>
-  );
-}
-
-function SearchPill({
+/** The one search look: a field with a magnifier before its words, and a clear press once it has some. */
+export function SearchField({
   value,
   onChange,
   placeholder,
@@ -57,52 +26,56 @@ function SearchPill({
   ref,
   className,
   style,
-}: SearchPillProps) {
+}: WebSearchFieldProps) {
   const [focus, setFocus] = useState(false);
-  const input = useRef<FocusHandle>(null);
-  /* The clear leaves with the value it cleared: focus goes back to the field, to type again. */
+  const input = useRef<HTMLInputElement>(null);
   const clearAct = clearActOf(value, onClear, clearLabel);
-  useImperativeHandle(ref, () => ({ focus: () => input.current?.focus() }), []);
+  useImperativeHandle(ref, (): FocusHandle => ({ focus: () => input.current?.focus() }), []);
   /* Taken once, as the field arrives: the attribute would take it before an overlay's own focus. */
   // biome-ignore lint/correctness/useExhaustiveDependencies: the field takes the keyboard once, on arrival
   useEffect(() => {
     if (autoFocus) input.current?.focus();
   }, []);
   return (
-    <div
-      className={classNames('hg-search-field', className)}
-      {...fieldBox({ focused: focus, disabled, density: 'expressive' })}
+    <InputBox
+      focused={focus}
+      disabled={disabled}
+      density="expressive"
+      className={className}
       style={style}
     >
-      <span className="hg-search-field-glyph">
+      <span className="inline-flex shrink-0 text-placeholder">
         <ShellGlyph name="search" size="sm" tone="current" />
       </span>
-      <input
-        ref={(element) => {
-          input.current = element;
-        }}
-        className="hg-search-field-input"
+      <InputControl
+        ref={input}
+        // The browser draws a clear press of its own in a search input.
+        className="[&::-webkit-search-cancel-button]:hidden"
         type="search"
         value={value}
         disabled={disabled}
         placeholder={placeholder}
-        aria-label={searchName(ariaLabel, placeholder)}
+        aria-label={ariaLabel ?? placeholder}
         onChange={(event) => onChange?.(event.target.value)}
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
       />
-      {clearAct !== null ? (
-        <button
-          type="button"
-          className="hg-search-field-clear"
-          aria-label={clearAct.label}
-          onClick={closingPress(input)(clearAct.clear)}
+      <Pop show={clearAct !== null} className="-me-3 inline-flex self-stretch">
+        <Press
+          sink="icon"
+          className="group grid min-w-touch cursor-pointer place-items-center rounded-md px-2 text-muted-foreground hover:text-foreground"
+          aria-label={clearAct?.label}
+          onClick={() => {
+            clearAct?.clear();
+            // Now, not once the press has left: it holds the focus while it pops out.
+            input.current?.focus({ preventScroll: true });
+          }}
         >
-          <span className="hg-search-field-clear-pill">
+          <span className="grid size-5 place-items-center rounded-sm bg-muted transition-colors group-hover:bg-accent">
             <ShellGlyph name="close" size="dense" tone="current" />
           </span>
-        </button>
-      ) : null}
-    </div>
+        </Press>
+      </Pop>
+    </InputBox>
   );
 }

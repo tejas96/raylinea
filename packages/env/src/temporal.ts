@@ -8,8 +8,7 @@ import type { ApiEnv } from './schema/api';
  *  - a signed token says WHAT IT MAY DO, read from a FILE because a private credential in an
  *    environment variable is readable by every child process and lands in crash dumps.
  *
- * Node-only, so it is reached through this package's server entry and never from a browser or
- * a phone bundle.
+ * Node-only, so it is reached through this package's server entry and never from a browser.
  */
 
 /**

@@ -6,12 +6,11 @@ import { type LocaleChange, RaylineaI18nProvider } from './provider';
 
 /**
  * The mount follows the signed-in person's language, and a language the person chooses
- * HERE is persisted through the one path both platforms share.
+ * HERE is persisted through one path.
  *
- * Both apps wrote this, and the two copies differed only by web's `<html lang>` half. It lives
- * here rather than in `packages/data` because a provider is i18n's, and the SESSION is passed in
+ * It lives here rather than in `packages/data` because a provider is i18n's, and the SESSION is passed in
  * rather than read here because `packages/i18n` may not import `data` (allowed deps are contracts, domain and config). That boundary is why `follow` and `onChosen`
- * are props: each app still asks its own `useSession()`, which is two lines rather than twenty.
+ * are props: the app asks its own `useSession()`.
  */
 export interface LanguageFollowsUserProps {
   /** The mount's runtime, built in a `useState` initialiser — never at module scope. */
@@ -27,8 +26,8 @@ export interface LanguageFollowsUserProps {
   /** Persist a language the person chose on THIS mount. Never called for a followed change. */
   onChosen: (next: UiLanguage) => void;
   /**
-   * What only web has: `<html lang>` and `dir`, which the server wrote for the source locale and
-   * which assistive technology reads on every switch. Absent on the phone, which has no document.
+   * `<html lang>` and `dir`, which the server wrote for the source locale and which assistive
+   * technology reads on every switch.
    */
   onDocumentLanguage?: (change: LocaleChange) => void;
   children: ReactNode;

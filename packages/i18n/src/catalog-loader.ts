@@ -8,7 +8,6 @@ import type { UiLanguage } from '@raylinea/contracts';
  * only code-split an `import()` they can read at build time. A template literal or a
  * computed path silently collapses every catalog into the initial chunk.
  *
- * There is a `.native.ts` sibling, and the split is NOT stylistic — see its header.
  */
 const CATALOG_LOADERS = {
   en: () => import('./locales/en/messages.js'),

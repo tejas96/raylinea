@@ -1,78 +1,59 @@
 /**
- * `DataTable`'s own words (`packages/ui`'s `DataTableWords`): its loading name, the selection band,
- * the ticks' names, a fixed row's line, a continued caption, the total's scope and verdict, the
- * phone's spoken sort and the pager — authored once for every table, in three languages.
- * `DATA_TABLE` holds the words a table's blocked states said before a caller named its own.
+ * What `DataTable` and `Board` (`packages/ui`) say on their own: two views of one list, so one file. A
+ * column's name, a stage's name and the words of an empty list are their module's.
  */
 import type { Translator } from '../runtime';
-import { CATALOG_SETTINGS } from './catalog-settings';
-import { NOTIFICATION_CENTRE } from './notifications';
-import { SHELL } from './shell';
 
-export const DATA_TABLE = {
-  emptyTitle: /*i18n*/ { id: 'Nothing here yet' },
-  errorTitle: /*i18n*/ { id: "Couldn't load these records" },
-  errorMessage: SHELL.keepsFailing,
-  unavailableTitle: NOTIFICATION_CENTRE.landingTitle,
+const LIST = {
+  acts: /*i18n*/ { id: 'What to do with {name}' },
+  failed: /*i18n*/ { id: 'The list did not come' },
+  failedHint: /*i18n*/ { id: 'Check your internet, then try again. Nothing is lost.' },
+  retry: /*i18n*/ { id: 'Try again' },
 } as const;
 
 const TABLE = {
-  loading: /*i18n*/ { id: 'Loading records' },
-  selected: /*i18n*/ { id: '{count} selected' },
-  clearSelection: /*i18n*/ { id: 'Clear selection' },
-  selectEveryRow: /*i18n*/ { id: 'Select every row' },
-  selectRow: /*i18n*/ { id: 'Select row {key}' },
-  selectNamed: /*i18n*/ { id: 'Select {name}' },
-  choosePlaceholder: /*i18n*/ { id: 'Select an option' },
-  closeList: /*i18n*/ { id: 'Close the list' },
-  fixed: /*i18n*/ { id: 'Fixed.' },
-  openRecord: /*i18n*/ { id: 'Open record' },
-  continued: /*i18n*/ { id: '{caption} (continued)' },
-  allLines: /*i18n*/ { id: '{count, plural, one {all # line} other {all # lines}}' },
-  reconciles: /*i18n*/ { id: 'Reconciles with {label}.' },
-  disagrees: /*i18n*/ {
-    id: '{label} is {amount} — {gap} apart. A disagreement is a defect, not a display difference.',
-  },
-  notSorted: /*i18n*/ { id: '{column}, not sorted' },
-  sortedAscending: /*i18n*/ { id: '{column}, sorted ascending' },
-  sortedDescending: /*i18n*/ { id: '{column}, sorted descending' },
-  sortsAscending: /*i18n*/ { id: 'Sorts ascending' },
-  sortsDescending: /*i18n*/ { id: 'Sorts descending' },
+  range: /*i18n*/ { id: '{from}–{to} of {total}' },
+  previousPage: /*i18n*/ { id: 'Previous page' },
+  nextPage: /*i18n*/ { id: 'Next page' },
 } as const;
 
-/** The span one page shows — "1–20 of 342" is `{ from: 1, to: 20, count: 342 }`. */
-interface PageSpan {
-  readonly from: number;
-  readonly to: number;
-  readonly count: number;
+const BOARD = {
+  columns: /*i18n*/ { id: 'Stages' },
+  moveTo: /*i18n*/ { id: 'Move to {stage}' },
+  moved: /*i18n*/ { id: '{name} moved to {stage}' },
+  more: /*i18n*/ { id: 'Show more ({count} left)' },
+  moreFailed: /*i18n*/ { id: 'The next ones did not come.' },
+} as const;
+
+type Count = (count: number) => string;
+
+function listWords(t: Translator['t']) {
+  return {
+    acts: (name: string) => t(LIST.acts, { name }),
+    failed: t(LIST.failed),
+    failedHint: t(LIST.failedHint),
+    retry: t(LIST.retry),
+  };
 }
 
-/** Every word `DataTable` draws or speaks of its own, in the reader's language. */
-export function dataTableWords(t: Translator['t']) {
+/** `write` puts a count in the company's own digits and grouping. */
+export function dataTableWords(t: Translator['t'], write: Count) {
   return {
-    loading: t(TABLE.loading),
-    selected: (count: number) => t(TABLE.selected, { count }),
-    clearSelection: t(TABLE.clearSelection),
-    selectEveryRow: t(TABLE.selectEveryRow),
-    selectRow: (key: string) => t(TABLE.selectRow, { key }),
-    selectNamed: (name: string) => t(TABLE.selectNamed, { name }),
-    choosePlaceholder: t(TABLE.choosePlaceholder),
-    closeList: t(TABLE.closeList),
-    fixed: t(TABLE.fixed),
-    openRecord: t(TABLE.openRecord),
-    continued: (caption: string) => t(TABLE.continued, { caption }),
-    allLines: (count: number) => t(TABLE.allLines, { count }),
-    reconciles: (label: string) => t(TABLE.reconciles, { label: label.toLowerCase() }),
-    disagrees: (label: string, amount: string, gap: string) =>
-      t(TABLE.disagrees, { label, amount, gap }),
-    notSorted: (column: string) => t(TABLE.notSorted, { column }),
-    sortedAscending: (column: string) => t(TABLE.sortedAscending, { column }),
-    sortedDescending: (column: string) => t(TABLE.sortedDescending, { column }),
-    sortsAscending: t(TABLE.sortsAscending),
-    sortsDescending: t(TABLE.sortsDescending),
-    previousPage: t(CATALOG_SETTINGS.previousPage),
-    nextPage: t(CATALOG_SETTINGS.nextPage),
-    pageRange: ({ from, to, count }: PageSpan) =>
-      t(CATALOG_SETTINGS.pageRange, { from, to, count }),
+    ...listWords(t),
+    range: (from: number, to: number, total: number) =>
+      t(TABLE.range, { from: write(from), to: write(to), total: write(total) }),
+    previousPage: t(TABLE.previousPage),
+    nextPage: t(TABLE.nextPage),
+  };
+}
+
+export function boardWords(t: Translator['t'], write: Count) {
+  return {
+    ...listWords(t),
+    columns: t(BOARD.columns),
+    moveTo: (stage: string) => t(BOARD.moveTo, { stage }),
+    moved: (name: string, stage: string) => t(BOARD.moved, { name, stage }),
+    more: (count: number) => t(BOARD.more, { count: write(count) }),
+    moreFailed: t(BOARD.moreFailed),
   };
 }

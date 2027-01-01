@@ -62,7 +62,7 @@ export interface MapPlacementSpec {
   input?: 'auto' | 'pointer' | 'touch' | 'both';
   /** The fixed centre pin. Default true. */
   fixedPin?: boolean;
-  /** The pill's words — "Drag map to adjust". `null` renders none. */
+  /** The hint's words — "Drag map to adjust". `null` renders none. */
   pill?: TranslatedText | null;
   /** Force tap-to-place on or off, overriding the input reading. */
   tapToPlace?: boolean;
@@ -99,16 +99,15 @@ export interface MapAccuracy {
   r: number;
 }
 
-/** The imagery tile the design is traced on is pinned at capture. */
+/** When the imagery was taken, and by whom. */
 export interface MapImagerySpec {
   capturedAt?: string;
   source?: string;
-  pinned?: boolean;
 }
 
 /**
  * The words the surface says of its own, from `packages/i18n`'s `mapSurfaceWords`: its states and
- * retry, its controls' names, the placement pill, the pin's two states, a marker's name and the
+ * retry, its controls' names, the placement hint, the pin's two states, a marker's name and the
  * imagery line. The surface's own `emptyTitle` … `errorMessage` replace one state's words.
  */
 export interface MapSurfaceWords {
@@ -132,7 +131,7 @@ export interface MapSurfaceWords {
   recentre: TranslatedText;
   /** The tap-to-place layer's name, which also says the keyboard's way. */
   placePin: TranslatedText;
-  /** The placement pill's words: the pointer reading, and the touch reading that adds tapping. */
+  /** The placement hint's words: the pointer reading, and the touch reading that adds tapping. */
   dragMap: TranslatedText;
   tapToPlace: TranslatedText;
   pinPending: TranslatedText;
@@ -146,9 +145,8 @@ export interface MapSurfaceWords {
   lastSeenName: (name: string, time: string) => TranslatedText;
   /** The last-known chip's words — "last seen 10:42 AM". */
   lastSeen: (time: string) => TranslatedText;
-  /** The imagery line's parts — "Imagery 12 Mar 2026 · pinned at capture". */
+  /** The imagery line's date — "Imagery 12 Mar 2026". */
   imageryOn: (date: string) => TranslatedText;
-  pinnedAtCapture: TranslatedText;
 }
 
 /** Every level change travels through one channel, and it says why. */
@@ -205,10 +203,7 @@ export interface MapSurfaceProps {
   /** The zoom a first pin takes, announced through `onZoomChange` when a first pin appears. */
   firstPinZoom?: number;
   showZoomLevel?: boolean;
-  /**
-   * *"the imagery tile the design is traced on is **pinned at capture**"*. Rendered in
-   * words beside the attribution, because a promise nobody can see kept is not one.
-   */
+  /** The imagery's date and source, in words beside the attribution. */
   imagery?: MapImagerySpec | TranslatedText | null;
   /**
    * Node pinned to the bottom of the surface — an address card, a playback scrubber, the Confirm
@@ -220,7 +215,7 @@ export interface MapSurfaceProps {
   attribution?: ReactNode;
 }
 
-/* The inner parts' contracts (Law 7): both halves of a part implement the one interface. */
+/* The inner parts' contracts (Law 7). */
 
 export interface MapNoteProps {
   kind: 'error' | 'empty';

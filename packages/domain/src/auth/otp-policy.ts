@@ -97,7 +97,7 @@ export type OtpVerifyDecision =
   | { readonly kind: 'invalidated'; readonly lockedUntil: number | null };
 
 /** When a code issued at `issuedAt` stops being acceptable. */
-export function otpExpiresAt(issuedAt: number): number {
+function otpExpiresAt(issuedAt: number): number {
   return issuedAt + OTP_EXPIRY_SECONDS * MS_PER_SECOND;
 }
 

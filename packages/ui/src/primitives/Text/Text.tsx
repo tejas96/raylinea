@@ -2,7 +2,7 @@ import { classNames } from '../class-names';
 import { lineHeightFor } from './Text.logic';
 import type { TextProps, TextVariant } from './Text.types';
 
-type TextElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'code' | 'div';
+type TextElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div';
 
 const DEFAULT_ELEMENT: Record<TextVariant, TextElement> = {
   hero: 'p',
@@ -17,7 +17,6 @@ const DEFAULT_ELEMENT: Record<TextVariant, TextElement> = {
   'body-sm': 'p',
   caption: 'p',
   overline: 'p',
-  mono: 'code',
   'field-label': 'span',
   'field-value': 'span',
   'field-helper': 'p',
@@ -30,8 +29,7 @@ interface WebTextBase extends TextProps {
 
 /**
  * `spokenOnly`: words for a screen reader alone — hidden from the eye, kept in the accessibility
- * tree. Web only: React Native has no off-screen text node, so a phone half gives the whole sentence
- * to the element the reader lands on (`accessibilityLabel`). It takes no `className`: a class that
+ * tree. It takes no `className`: a class that
  * sets position, size or margin would outrank the one rule and show the words.
  */
 type WebTextProps = WebTextBase &

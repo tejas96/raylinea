@@ -3,7 +3,7 @@ import { sql } from 'drizzle-orm';
 import { index, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
-import { rolePreset, userAccount } from './identity';
+import { userAccount } from './identity';
 import { tenant } from './tenant';
 
 /** pgEnum hand-mirrors domain's tuple (invariant `enum-parity` proves the pair equal). `expired` is never written. */
@@ -50,42 +50,11 @@ export const invitation = pgTable(
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
     uniqueIndex('invitation_token_hash_key').on(table.tokenHash),
-    /** The pending and expired listings, and the HR home. */
+    /** The pending and expired listings. */
     index('invitation_tenant_status_expires_idx').on(table.tenantId, table.status, table.expiresAt),
     /** The already-invited check before a send. */
     index('invitation_tenant_phone_idx').on(table.tenantId, table.inviteePhoneE164),
     /** The daily cap: every send in the last day, whatever became of it. */
     index('invitation_tenant_sent_idx').on(table.tenantId, table.sentAt.desc()),
-  ],
-);
-
-/**
- * One preset carried by one invitation, at least one per invite — the empty set is
- * refused at the contract, before anything sends. Accept materialises each row as a
- * `membership_role`. Never a foreign key to a role table: presets are code. Tenant-scoped, all
- * four always.
- */
-export const invitationRole = pgTable(
-  'invitation_role',
-  {
-    id: uuid('id')
-      .primaryKey()
-      .$defaultFn(() => uuidv7()),
-    tenantId: uuid('tenant_id')
-      .notNull()
-      .references(() => tenant.id),
-    invitationId: uuid('invitation_id')
-      .notNull()
-      .references(() => invitation.id),
-    rolePreset: rolePreset('role_preset').notNull(),
-  },
-  (table) => [
-    uniqueIndex('invitation_role_tenant_invitation_preset_key').on(
-      table.tenantId,
-      table.invitationId,
-      table.rolePreset,
-    ),
-    /** Every preset one invitation carries — the landing and the accept. */
-    index('invitation_role_invitation_idx').on(table.invitationId),
   ],
 );

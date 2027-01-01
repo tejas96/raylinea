@@ -12,7 +12,7 @@
 
 name: raylinea
 
-# Compose's own include, not a script (CLAUDE.md §1: no new script). It merges the Temporal
+# Compose's own include, not a script. It merges the Temporal
 # stack into THIS project, so one `up` / `down` / `down -v` covers everything.
 #
 # Relative paths inside the included file resolve against ITS directory, so `./config` and
@@ -23,7 +23,7 @@ include:
 services:
   postgres:
     image: postgres:16@sha256:33f923b05f64ca54ac4401c01126a6b92afe839a0aa0a52bc5aeb5cc958e5f20
-    # infra/temporal/ and infra/README.md name this container. Renaming it means editing each.
+    # infra/temporal/ and packages/db/CLAUDE.md name this container. Renaming it means editing each.
     container_name: raylinea-pg-local
     environment:
       POSTGRES_USER: raylinea
@@ -65,10 +65,7 @@ services:
 
   # Creates the files bucket once the store answers, then exits: a signed PUT with curl's own
   # SigV4, so no S3 client image is needed. 200 made it and 409 means it already exists — both
-  # done, so a second `infra:up` is a no-op; anything else is retried for thirty seconds. Then it
-  # sets the bucket's one store rule: what a third party answered for a place (`kept-for-a-place/`,
-  # Google's height data) is deleted 30 days after it was kept (Solar terms §21.2).
-  # Setting it again sets the same rule.
+  # done, so a second `infra:up` is a no-op; anything else is retried for thirty seconds.
   object-store-bucket:
     image: curlimages/curl:8.22.0@sha256:58adaa4e8dca9c988bae2aba4ab3434a0bb2da16bbe3f92dec39ec7785166777
     depends_on: [object-store]
@@ -87,12 +84,7 @@ services:
         case $$code in 200|409) break;; esac; sleep 1;
         done;
         case $$code in 200|409) ;; *) echo "the object store never answered"; exit 1;; esac;
-        rule=$$(curl -s -o /dev/null -w '%{http_code}' --aws-sigv4 'aws:amz:us-east-1:s3'
-        --netrc-file /tmp/store.netrc -X PUT -H 'Content-Type: application/xml'
-        --data '<LifecycleConfiguration><Rule><ID>kept-for-a-place-30-days</ID><Filter><Prefix>kept-for-a-place/</Prefix></Filter><Status>Enabled</Status><Expiration><Days>30</Days></Expiration></Rule></LifecycleConfiguration>'
-        'http://object-store:9000/raylinea-files-local?lifecycle');
-        if [ "$$rule" != 200 ]; then echo "the 30-day rule was refused ($$rule)"; exit 1; fi;
-        echo "bucket ready ($$code), 30-day rule set"
+        echo "bucket ready ($$code)"
 
 volumes:
   raylinea-pgdata:

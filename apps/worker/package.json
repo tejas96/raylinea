@@ -10,18 +10,15 @@
     "build:workflows": "node scripts/build-workflow-bundle.mjs"
   },
   "dependencies": {
-    "@mlightcad/libredwg-web": "0.8.6",
     "@nestjs/common": "11.1.28",
     "@nestjs/core": "11.1.28",
     "@raylinea/contracts": "workspace:*",
-    "@raylinea/domain": "workspace:*",
     "@raylinea/env": "workspace:*",
     "@temporalio/worker": "1.22.0",
     "@temporalio/workflow": "1.22.0",
     "nestjs-pino": "4.6.1",
     "pino": "9.14.0",
     "pino-http": "11.0.0",
-    "playwright": "1.62.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
   },
@@ -29,7 +26,6 @@
     "@raylinea/config": "workspace:*",
     "@types/node": "22.20.1",
     "tsx": "4.23.1",
-    "typescript": "5.8.3",
-    "vitest": "5.0.0"
+    "typescript": "5.8.3"
   }
 }

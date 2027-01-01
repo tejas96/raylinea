@@ -2,7 +2,7 @@ const BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
 
 /**
  * Bytes as canonical base64 — the spare bits of the last character are zero. Written here because
- * the phone's engine and this package's own build name no encoder both can call.
+ * a browser and this package's own build name no encoder both can call.
  */
 export function base64Of(bytes: Uint8Array): string {
   let encoded = '';
@@ -14,22 +14,4 @@ export function base64Of(bytes: Uint8Array): string {
     encoded += third === undefined ? '=' : BASE64.charAt(triple & 63);
   }
   return encoded;
-}
-
-/** The bytes a base64 text holds, as a phone's picker hands a file over. */
-export function bytesOfBase64(base64: string): Uint8Array {
-  const letters = base64.replace(/=+$/, '');
-  const bytes = new Uint8Array(Math.floor((letters.length * 3) / 4));
-  let held = 0;
-  let bits = 0;
-  let at = 0;
-  for (const letter of letters) {
-    held = ((held << 6) | BASE64.indexOf(letter)) & 0xffff;
-    bits += 6;
-    if (bits < 8) continue;
-    bits -= 8;
-    bytes[at] = (held >> bits) & 0xff;
-    at += 1;
-  }
-  return bytes;
 }

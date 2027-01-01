@@ -3,7 +3,6 @@ import type { LoginFrame, LoginPress } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { DoorStory, DoorTaskMeasure } from '../DoorFrame/DoorFrame.types';
 import type { ExplainerProps } from '../Explainer/Explainer.types';
-import type { OtpInputWords } from '../OtpInput/OtpInput.types';
 import type { TintedBlockProps } from '../TintedBlock/TintedBlock.types';
 
 /**
@@ -22,8 +21,6 @@ export interface DoorCodeStepWords {
   links: TranslatedText | null;
   block: Pick<TintedBlockProps, 'tone' | 'title'> | null;
   codeLabel: TranslatedText;
-  /** The code boxes' spoken names. */
-  otp: OtpInputWords;
   codeError: TranslatedText | null;
   primary: TranslatedText | null;
   /** The primary's accessible name where it says more than its label. */
@@ -48,9 +45,8 @@ export interface DoorCodeStepProps {
   /** The desktop sky panel's words about the product; the phone's band shows the scene alone. */
   story?: DoorStory;
   /**
-   * The door's language control. It is page chrome from the door's breakpoint only: under it, and
-   * on the phone, the header row holds the way back alone, so
-   * the native half reads none.
+   * The door's language control. It is page chrome from the door's breakpoint only: under it, the
+   * header row holds the way back alone.
    */
   language: ReactNode;
   words: DoorCodeStepWords;

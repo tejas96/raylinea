@@ -1,2 +1,2 @@
-export { LogoTile, Wordmark } from './Wordmark';
+export { Wordmark } from './Wordmark';
 export * from './Wordmark.types';

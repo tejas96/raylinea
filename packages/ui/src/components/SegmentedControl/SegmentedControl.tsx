@@ -1,13 +1,13 @@
-import type { CSSProperties, KeyboardEvent } from 'react';
+import { ReducedMotionConfig, spring, useTempoTransition } from '@animate-ui/react/utils/motion';
+import { motion } from 'motion/react';
+import type { AriaAttributes, CSSProperties, KeyboardEvent } from 'react';
 import { useId, useRef } from 'react';
-import { classNames } from '../../primitives/class-names';
 import { rovingTargetOf } from '../../primitives/press-keys';
-import { clampCount } from '../../utils/count';
-import { renderActionReason } from '../ActionReason';
+import { Tip } from '../../primitives/Tip';
+import { cn } from '../../shadcn/cn';
+import { ActionReason } from '../ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { renderMarks } from '../ChipGroup';
 import {
-  hasReason,
   isChosen,
   isFieldControl,
   reasonedOptions,
@@ -17,37 +17,51 @@ import type { SegmentedControlProps, SegmentedOption } from './SegmentedControl.
 
 type StyleVars = CSSProperties & Record<`--${string}`, string | number>;
 
-interface WebSegmentedControlProps extends SegmentedControlProps {
+interface WebSegmentedControlProps<Value extends string> extends SegmentedControlProps<Value> {
   className?: string;
   style?: CSSProperties;
 }
 
-/** `fill` as the attribute its CSS keys on: present only when the track runs its holder's width. */
-function fillMark(fill: boolean): 'true' | undefined {
-  return fill ? 'true' : undefined;
+/** The thumb's corner: the track's, less the track's inset. */
+const INNER_CORNER = 'rounded-[calc(var(--r-control)-var(--sp-0-5))]';
+
+/** What a field says of itself: its name, and its error where it has one. */
+function fieldState(
+  id: string,
+  { label, ariaLabel, error }: Pick<SegmentedControlProps, 'label' | 'ariaLabel' | 'error'>,
+): AriaAttributes & { role: 'radiogroup' } {
+  return {
+    role: 'radiogroup',
+    'aria-labelledby': label === undefined ? undefined : `${id}-lbl`,
+    'aria-label': label === undefined ? ariaLabel : undefined,
+    'aria-invalid': error === undefined ? undefined : true,
+    'aria-describedby': error === undefined ? undefined : `${id}-err`,
+  };
 }
 
 /** Arrow keys skip the natively-disabled segments — those are not focusable to land on. */
-function unreachable(options: SegmentedOption[]) {
+function unreachable(options: readonly SegmentedOption[]) {
   return (index: number) => {
     const candidate = options[index];
-    return candidate !== undefined && candidate.disabled === true && !hasReason(candidate);
+    return (
+      candidate !== undefined &&
+      candidate.disabled === true &&
+      candidate.disabledReason === undefined
+    );
   };
 }
 
 /**
- * Pill segmented control on a sunken track; the active accent wash springs between segments.
+ * A sunken track of equal segments; the raised thumb springs to the chosen one.
  *
- * THE SEGMENT IS A 44px TARGET AROUND THE 32px PILL — the button is 44 tall and the extra 12px
- * is taken back as negative margin, so the control still renders 40px tall and the sliding
- * indicator is untouched.
+ * A segment is a press target around the thumb: the track's inset is taken back as negative margin,
+ * so the control is one press tall.
  *
- * A NAMED OR ERRORED CONTROL IS A FIELD, so it is a real `radiogroup` of `radio`s: one tab
- * stop, arrow keys move the selection, `aria-checked` on each. `aria-invalid` is not supported
- * on `role="group"`, so the errored state used to announce nothing. Without `label` or `error`
- * it is a view switcher, and a row of buttons is what a view switcher is.
+ * With a `label`, an `ariaLabel` or an `error` it is a field: a `radiogroup` with one tab stop, whose
+ * arrow keys move the choice. Without them it is a view switcher: a row of buttons, the one in view
+ * pressed.
  */
-export function SegmentedControl({
+export function SegmentedControl<Value extends string>({
   options,
   value,
   onChange,
@@ -58,7 +72,7 @@ export function SegmentedControl({
   fill = false,
   className,
   style,
-}: WebSegmentedControlProps) {
+}: WebSegmentedControlProps<Value>) {
   const index = selectedIndex(options, value);
   const autoId = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -79,26 +93,21 @@ export function SegmentedControl({
     }
   };
 
-  const pillStyle: StyleVars = {
-    '--hg-segmented-control-index': index,
-    '--hg-segmented-control-count': options.length,
-    ...(wrapped ? undefined : style),
-  };
+  const trackStyle: StyleVars = { '--segments': options.length, ...(wrapped ? undefined : style) };
 
   const pill = (
-    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: runtime radiogroup owns them
     <div
-      role={isField ? 'radiogroup' : wrapped ? 'group' : undefined}
-      aria-labelledby={label === undefined ? undefined : `${autoId}-lbl`}
-      aria-label={label === undefined ? ariaLabel : undefined}
-      aria-invalid={error === undefined ? undefined : true}
-      aria-describedby={error === undefined ? undefined : `${autoId}-err`}
-      className={classNames('hg-segmented-control-pill', wrapped ? undefined : className)}
-      data-fill={fillMark(fill)}
-      data-error={error === undefined ? undefined : 'true'}
-      style={pillStyle}
+      role={wrapped ? 'group' : undefined}
+      {...(isField ? fieldState(autoId, { label, ariaLabel, error }) : undefined)}
+      className={cn(
+        'hg-segmented-control-pill relative auto-cols-fr grid-flow-col rounded-md bg-track p-0.5 inset-ring inset-ring-border',
+        fill ? 'grid' : 'inline-grid',
+        error !== undefined && 'inset-ring-2 inset-ring-destructive',
+        !wrapped && className,
+      )}
+      style={trackStyle}
     >
-      {isChosen(options, value) ? <span className="hg-segmented-control-indicator" /> : null}
+      {isChosen(options, value) ? <Thumb at={index} /> : null}
       {options.map((option, position) => (
         <Segment
           key={option.value}
@@ -108,7 +117,7 @@ export function SegmentedControl({
           iconOnly={iconOnly}
           roving={position === index}
           reasonId={
-            option.disabled === true && hasReason(option)
+            option.disabled === true && option.disabledReason !== undefined
               ? `${autoId}-r-${option.value}`
               : undefined
           }
@@ -127,27 +136,50 @@ export function SegmentedControl({
   }
   return (
     <div
-      className={classNames('hg-segmented-control', className)}
-      data-fill={fillMark(fill)}
+      className={cn(
+        'hg-segmented-control flex flex-col gap-1.5',
+        fill ? 'items-stretch' : 'items-start',
+        className,
+      )}
       style={style}
     >
       {label === undefined ? null : (
-        <span id={`${autoId}-lbl`} className="hg-segmented-control-label">
+        <span id={`${autoId}-lbl`} className="text-xs leading-5 font-medium text-muted-foreground">
           {label}
         </span>
       )}
       {pill}
       {reasoned.map((option) => (
-        <span key={option.value}>
-          {renderActionReason(option.disabledReason, { id: `${autoId}-r-${option.value}` })}
-        </span>
+        <ActionReason
+          key={option.value}
+          id={`${autoId}-r-${option.value}`}
+          reason={option.disabledReason}
+        />
       ))}
       {error === undefined ? null : (
-        <span id={`${autoId}-err`} className="hg-segmented-control-error">
+        <span id={`${autoId}-err`} className="text-xs text-pretty text-destructive">
           {error}
         </span>
       )}
     </div>
+  );
+}
+
+/** It slides by its own width, so a move never lays the row out again. */
+function Thumb({ at }: { at: number }) {
+  const slide = useTempoTransition(spring.selection);
+  return (
+    <ReducedMotionConfig>
+      <motion.span
+        className={cn(
+          'hg-segmented-control-indicator absolute inset-y-0.5 start-0.5 w-[calc((100%-2*var(--sp-0-5))/var(--segments))] bg-raised shadow-xs ring ring-border',
+          INNER_CORNER,
+        )}
+        initial={false}
+        animate={{ x: `${at * 100}%` }}
+        transition={slide}
+      />
+    </ReducedMotionConfig>
   );
 }
 
@@ -163,13 +195,11 @@ interface SegmentProps {
   onSelect: () => void;
 }
 
-/** An icon segment: named by its words, and tipped with them (`Tip`). */
-const ICON_SEGMENT = (words: string) => ({
-  className: 'hg-segmented-control-segment hg-tip',
-  'aria-label': words,
-  'data-tip': words,
-  'data-icon': 'true',
-});
+/** One of a field's radios, and its one tab stop while `roving`; else a button that is pressed. */
+const segmentState = (isField: boolean, active: boolean, roving: boolean) =>
+  isField
+    ? { role: 'radio', 'aria-checked': active, tabIndex: roving ? 0 : -1 }
+    : { 'aria-pressed': active };
 
 function Segment({
   option,
@@ -183,33 +213,47 @@ function Segment({
   onSelect,
 }: SegmentProps) {
   const off = option.disabled === true;
+  /* An icon is named by its words, and a tip draws them. */
+  const name = iconOnly ? option.label : undefined;
   return (
-    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: runtime radio owns aria-checked
-    <button
-      type="button"
-      ref={buttonRef}
-      role={isField ? 'radio' : undefined}
-      aria-checked={isField ? active : undefined}
-      tabIndex={isField ? (roving ? 0 : -1) : undefined}
-      onKeyDown={onKeyDown}
-      disabled={off && !hasReason(option)}
-      aria-disabled={off ? true : undefined}
-      aria-describedby={reasonId}
-      data-active={active ? 'true' : undefined}
-      {...(iconOnly ? ICON_SEGMENT(option.label) : { className: 'hg-segmented-control-segment' })}
-      onClick={() => {
-        if (!off) {
-          onSelect();
-        }
+    <Tip
+      name={name}
+      opener={{
+        ref: buttonRef,
+        onKeyDown,
+        onClick: () => {
+          if (!off) {
+            onSelect();
+          }
+        },
       }}
     >
-      {off ? <OffGlyph /> : null}
-      <SegmentFace option={option} active={active} iconOnly={iconOnly} />
-    </button>
+      {(opener) => (
+        <button
+          {...opener}
+          type="button"
+          {...segmentState(isField, active, roving)}
+          disabled={off && option.disabledReason === undefined}
+          aria-disabled={off ? true : undefined}
+          aria-describedby={reasonId}
+          aria-label={name}
+          className={cn(
+            'hg-segmented-control-segment relative z-1 -my-0.5 inline-flex h-touch min-w-touch cursor-pointer items-center justify-center gap-1.5 text-body-sm font-medium whitespace-nowrap transition-colors off:cursor-not-allowed',
+            INNER_CORNER,
+            iconOnly ? 'px-0' : 'px-3',
+            active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+            off && 'hover:text-muted-foreground',
+          )}
+        >
+          {off ? <OffGlyph /> : null}
+          <SegmentFace option={option} active={active} iconOnly={iconOnly} />
+        </button>
+      )}
+    </Tip>
   );
 }
 
-/** What a segment shows: its icon, its words unless the icon stands for them, its count, its marks. */
+/** What a segment shows: its icon, its words unless the icon stands for them, its count. */
 function SegmentFace({
   option,
   active,
@@ -219,32 +263,24 @@ function SegmentFace({
   active: boolean;
   iconOnly: boolean;
 }) {
-  const words =
-    option.lang === undefined ? option.label : <span lang={option.lang}>{option.label}</span>;
   return (
     <>
       {option.glyph === undefined ? null : (
         <ShellGlyph name={option.glyph} size="md" tone={active ? 'primary' : 'secondary'} />
       )}
-      {iconOnly ? null : words}
-      {option.count === undefined ? null : (
-        <span className="hg-segmented-control-count">
-          {clampCount(option.count, option.countMax)}
-        </span>
-      )}
-      {renderMarks(option.marks)}
+      {iconOnly ? null : option.label}
+      {option.count === undefined ? null : <span className="tabular-nums">{option.count}</span>}
     </>
   );
 }
 
 /**
- * Off-ness is a GLYPH, not a colour step. Every non-active segment already lacks the accent wash,
- * and no colour clears 4.5:1 on `--canvas-sunken` while still reading as "off" — so the
- * circle-minus is the second channel, and the label keeps `--text-secondary`.
+ * Off is a glyph, not a colour step: no colour clears 4.5:1 on the track and still reads as off, so
+ * the label keeps the secondary ink.
  */
 function OffGlyph() {
   return (
-    <span className="hg-segmented-control-off-glyph">
+    <span className="inline-flex shrink-0">
       <ShellGlyph name="minus-circle" size="dense" tone="current" />
     </span>
   );

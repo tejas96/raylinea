@@ -1,10 +1,9 @@
-/**
- * The customer messages the product composes: the closed key list and the one
- * composer. Each key's words are tenant content per language, never catalog copy.
- */
+/** `pack.messaging`: the platform's own messages to a phone. The India instance is `IN_MESSAGING`. */
 export {
-  type ComposedMessage,
-  composeMessage,
-  MESSAGE_TEMPLATE_KEYS,
-  type MessageTemplateKey,
-} from './templates';
+  IN_MESSAGING,
+  type MessagingPack,
+  PLATFORM_MESSAGE_KINDS,
+  type PlatformMessageKind,
+  type SenderRegistration,
+} from './pack';
+export { platformMessage } from './platform-message';

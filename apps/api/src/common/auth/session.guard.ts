@@ -8,7 +8,6 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { httpStatusFor, SESSION_RESOLVER, type SessionResolver } from '@raylinea/contracts';
-import { can } from '@raylinea/domain';
 import type { Request } from 'express';
 import { ContractException } from '../errors/contract-exception';
 import { accessOf, matchedRouteKey, ROUTE_ACCESS, type RouteAccess, routeKey } from './access';
@@ -23,7 +22,7 @@ import { attachSession } from './session-context';
  */
 @Injectable()
 export class SessionGuard implements CanActivate {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(Reflector) private readonly reflector: Reflector,
     @Inject(SESSION_RESOLVER) private readonly sessions: SessionResolver,
@@ -76,9 +75,7 @@ export class SessionGuard implements CanActivate {
     const membership = resolved.session.membership;
     if (membership === null) throw new ForbiddenException('This needs a company.');
     if (access === 'member') return true;
-    if (!can(membership.roles, access.capability)) {
-      throw new ForbiddenException('Your roles do not grant this.');
-    }
+    if (!membership.isOwner) throw new ForbiddenException("Only the company's owner can do this.");
     return true;
   }
 }

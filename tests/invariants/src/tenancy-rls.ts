@@ -7,10 +7,10 @@ import {
   assertRlsArmed,
 } from './rls-armed';
 import { assertFileWritePath, seedFiles } from './tenancy-files';
-import { assert, assertSettingsWritePath, expectFail } from './tenancy-write-paths';
+import { assert, expectFail } from './tenancy-write-paths';
 
 /**
- * Tenancy invariant (CLAUDE.md §Testing): with RLS on, tenant A's session cannot
+ * Tenancy invariant: with RLS on, tenant A's session cannot
  * read or write any tenant B row — generated over the schema (every table carrying
  * tenant_id), not hand-listed. Uses SET ROLE app_user to run under the RLS-subject role.
  */
@@ -25,17 +25,14 @@ export async function runTenancyInvariants(adminUrl: string) {
   const membershipB = randomUUID();
   const invitationA = randomUUID();
   const invitationB = randomUUID();
-  const templateA = randomUUID();
   const files = { fileA: randomUUID(), fileB: randomUUID() };
-  const templateB = randomUUID();
   const suffix = tenantA.slice(0, 8);
 
   try {
     // TENANT tables — those carrying tenant_id — identified from the catalog, never by name.
-    // Partition children are excluded STRUCTURALLY via pg_inherits: a `not like 'audit_log_%'`
-    // filter was a guess about naming, and a real tenant table called `usage_events_rollup`
-    // matched the prefix, dropped out of this list, and escaped BOTH the arming check and the
-    // leak loop below while table-tenancy-scan vouched for it as tenant-scoped. relkind
+    // Partition children are excluded STRUCTURALLY via pg_inherits: a filter by name is a guess,
+    // and a real tenant table that matched it would escape BOTH the arming check and the leak loop
+    // below while table-tenancy-scan vouched for it as tenant-scoped. relkind
     // ('r','p') also keeps views out, which information_schema.columns did not.
     //
     // This count, not the count of every public table, is what the greenfield guards below
@@ -101,8 +98,7 @@ export async function runTenancyInvariants(adminUrl: string) {
 
     // This whole suite proves RLS by BECOMING app_user, so the connecting role must be able to
     // `set local role app_user`. app_admin — which .env.example mandates for
-    // DATABASE_ADMIN_URL, and which infra/README tells operators to run this command with —
-    // gets that membership from infra/postgres/init/01-roles.sql. Any other role
+    // DATABASE_ADMIN_URL — gets that membership from infra/postgres/init/01-roles.sql. Any other role
     // still cannot, and without this preflight the failure surfaces as a raw 42501 from deep
     // inside the run with nothing pointing at the cause.
     await sql
@@ -150,13 +146,10 @@ export async function runTenancyInvariants(adminUrl: string) {
       (${userA}, ${`+91900000${suffix.slice(0, 4)}1`}, 'User A', 'en', 'metric', now()),
       (${userB}, ${`+91900000${suffix.slice(0, 4)}2`}, 'User B', 'en', 'metric', now())`;
     await sql`insert into tenant_membership (id, tenant_id, user_account_id, status,
-        coach_marks_dismissed, authorization_version, created_at) values
-      (${membershipA}, ${tenantA}, ${userA}, 'active', 0, 0, now()),
-      (${membershipB}, ${tenantB}, ${userB}, 'active', 0, 0, now())`;
-    await sql`insert into membership_role (id, tenant_id, membership_id, role_preset) values
-      (${randomUUID()}, ${tenantA}, ${membershipA}, 'epc_owner'),
-      (${randomUUID()}, ${tenantB}, ${membershipB}, 'epc_owner')`;
-    // One pending invite per tenant, so the leak loop below reads the invitation tables over
+        is_owner, authorization_version, created_at) values
+      (${membershipA}, ${tenantA}, ${userA}, 'active', true, 0, now()),
+      (${membershipB}, ${tenantB}, ${userB}, 'active', true, 0, now())`;
+    // One pending invite per tenant, so the leak loop below reads the invitation table over
     // real rows rather than over an empty table that is isolated whatever RLS does.
     await sql`insert into invitation (id, tenant_id, inviter_user_id, invitee_name,
         invitee_phone_e164, token_hash, status, sent_at, expires_at) values
@@ -164,21 +157,12 @@ export async function runTenancyInvariants(adminUrl: string) {
        ${`invariant-${invitationA}`}, 'pending', now(), now() + interval '7 days'),
       (${invitationB}, ${tenantB}, ${userB}, 'Invitee B', ${`+91900000${suffix.slice(0, 4)}4`},
        ${`invariant-${invitationB}`}, 'pending', now(), now() + interval '7 days')`;
-    await sql`insert into invitation_role (id, tenant_id, invitation_id, role_preset) values
-      (${randomUUID()}, ${tenantA}, ${invitationA}, 'sales_executive'),
-      (${randomUUID()}, ${tenantB}, ${invitationB}, 'sales_executive')`;
-    // One payment-term template per tenant (migration 0006), so the settings tables are read
-    // over real rows below rather than over an empty table that is isolated whatever RLS does.
-    await sql`insert into tranche_template (id, tenant_id, name, is_default, archived, created_at)
-      values
-      (${templateA}, ${tenantA}, '{"en":"Invariant split A"}'::jsonb, true, false, now()),
-      (${templateB}, ${tenantB}, '{"en":"Invariant split B"}'::jsonb, true, false, now())`;
-    // One stored file per tenant (migration 0013), so the leak loop reads real rows.
+    // One stored file per tenant, so the leak loop reads real rows.
     await seedFiles(sql, { tenantA, tenantB, userA, userB, membershipA, membershipB, ...files });
 
     assert(
       tenantTables.length >= 2,
-      `schema scan found the membership and role tables (got ${tenantTables.length})`,
+      `schema scan found the membership and invitation tables (got ${tenantTables.length})`,
     );
 
     // `tenant` and `user_account` carry no tenant_id, so the scan above never returns them —
@@ -229,36 +213,12 @@ export async function runTenancyInvariants(adminUrl: string) {
     await sql.begin(async (tx) => {
       await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
       await tx`set local role app_user`;
-      const updated = await tx`update tenant_membership set coach_marks_dismissed = 1
+      const updated = await tx`update tenant_membership set authorization_version = 1
         where id = ${membershipB} returning id`;
       assert(updated.length === 0, 'update of tenant B membership affects zero rows');
     });
 
-    // The role-set write path (migration 0003): under tenant A's pin a role row for its own
-    // membership is accepted, and the SAME insert pointed at tenant B is refused by WITH CHECK.
-    // The acceptance comes first, so a missing grant cannot pass as a policy refusal.
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const inserted =
-        await tx`insert into membership_role (id, tenant_id, membership_id, role_preset)
-        values (${randomUUID()}, ${tenantA}, ${membershipA}, 'sales_manager') returning id`;
-      assert(inserted.length === 1, 'membership_role: own-tenant insert accepted under RLS');
-      const removed =
-        await tx`delete from membership_role where tenant_id = ${tenantB} returning id`;
-      assert(removed.length === 0, 'membership_role: a delete aimed at tenant B touches zero rows');
-    });
-    await expectFail(
-      sql.begin(async (tx) => {
-        await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-        await tx`set local role app_user`;
-        await tx`insert into membership_role (id, tenant_id, membership_id, role_preset)
-          values (${randomUUID()}, ${tenantB}, ${membershipB}, 'sales_manager')`;
-      }),
-      'inserting a tenant B role row from tenant A session must fail',
-    );
-
-    // The invite write path (migration 0005): under tenant A's pin an invite for its own tenant
+    // The invite write path: under tenant A's pin an invite for its own tenant
     // is accepted, a revoke aimed at tenant B's invite touches zero rows, and the SAME insert
     // pointed at tenant B is refused by WITH CHECK.
     await sql.begin(async (tx) => {
@@ -288,7 +248,6 @@ export async function runTenancyInvariants(adminUrl: string) {
       'inserting a tenant B invitation from a tenant A session must fail',
     );
 
-    await assertSettingsWritePath(sql, { tenantA, tenantB, templateB });
     await assertFileWritePath(sql, { tenantA, tenantB, userA, userB, ...files });
 
     // The audit log, written on the tenant-scoped path a guarded transition uses.
@@ -297,7 +256,7 @@ export async function runTenancyInvariants(adminUrl: string) {
       await tx`set local role app_user`;
       const written = await tx`insert into audit_log_entry (id, tenant_id, event_type, actor_kind,
         actor_ref, occurred_at, blocked, subject_kind, subject_ref) values
-        (${randomUUID()}, ${tenantA}, 'team.roles_changed', 'tenant_user', ${userA}, now(), false,
+        (${randomUUID()}, ${tenantA}, 'team.member_deactivated', 'tenant_user', ${userA}, now(), false,
          'tenant_membership', ${membershipA}) returning id`;
       assert(written.length === 1, 'audit_log_entry: own-tenant insert accepted under RLS');
     });
@@ -307,7 +266,7 @@ export async function runTenancyInvariants(adminUrl: string) {
         await tx`set local role app_user`;
         await tx`insert into audit_log_entry (id, tenant_id, event_type, actor_kind, actor_ref,
           occurred_at, blocked, subject_kind, subject_ref) values
-          (${randomUUID()}, ${tenantB}, 'team.roles_changed', 'tenant_user', ${userA}, now(), false,
+          (${randomUUID()}, ${tenantB}, 'team.member_deactivated', 'tenant_user', ${userA}, now(), false,
            'tenant_membership', ${membershipB})`;
       }),
       'writing a tenant B audit entry from a tenant A session must fail',
@@ -363,8 +322,7 @@ export async function runTenancyInvariants(adminUrl: string) {
         `no partition-child grants; no RLS-bypassing views or SECURITY DEFINER functions; ` +
         `append-only proven on ${ledgerNames.join(', ')}; ` +
         `isolation behaviourally exercised on tenant, user_account, tenant_membership, ` +
-        `membership_role, invitation, invitation_role, tranche_template, audit_log_entry, file, ` +
-        `member_photo`,
+        `invitation, audit_log_entry, file, member_photo`,
     );
   } finally {
     // The seed rows go, in dependency order, on the admin path; a failure mid-run leaves nothing.
@@ -372,11 +330,7 @@ export async function runTenancyInvariants(adminUrl: string) {
     await sql`delete from audit_log_entry where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from member_photo where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from file where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from tranche_template_line where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from tranche_template where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from invitation_role where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from invitation where tenant_id in ${sql(tenants)}`.catch(() => {});
-    await sql`delete from membership_role where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from tenant_membership where tenant_id in ${sql(tenants)}`.catch(() => {});
     await sql`delete from user_account where id in (${userA}, ${userB})`.catch(() => {});
     await sql`delete from tenant where id in ${sql(tenants)}`.catch(() => {});

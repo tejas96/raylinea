@@ -5,14 +5,7 @@ import {
   UI_SOURCE_LOCALE,
   type UiLanguage,
 } from '@raylinea/contracts';
-import {
-  type FormatPack,
-  inLanguage,
-  type PackLabel,
-  type PackWordKind,
-  packWordOf,
-  withLatinDigits,
-} from '@raylinea/domain';
+import { inLanguage, type PackLabel, withLatinDigits } from '@raylinea/domain';
 import { loadCatalog, SOURCE_CATALOG } from './languages';
 
 /** A sentence as a copy module authors it: the id IS the English source text — THE CONVENTION. */
@@ -45,13 +38,10 @@ function activate(i18n: I18n, locale: UiLanguage, messages: Messages): void {
 }
 
 /**
- * A translator bound to ONE locale, for isolated work: a server render, a background job, a
- * PDF export. Each call builds its own `I18n`, so two concurrent requests in different
+ * A translator bound to ONE locale, for isolated work: a server render, a background job. Each call builds its own `I18n`, so two concurrent requests in different
  * languages cannot see each other's locale.
  *
- * There is deliberately no module-level instance in this package to reach for instead. The
- * previous shape exported one, activated it at import time, and worked only because nothing
- * had two locales at once yet.
+ * There is deliberately no module-level instance in this package to reach for instead.
  *
  * Store message IDs plus their data — never a translated business record. A record
  * translated at write time is wrong for every other reader of it.
@@ -67,7 +57,7 @@ export interface I18nRuntime {
   /** The Lingui instance this mount owns — hand it to `<I18nProvider>`, never share it. */
   readonly i18n: I18n;
   readonly locale: UiLanguage;
-  /** Async because a catalog is fetched. Both platforms get the same signature. */
+  /** Async because a catalog is fetched. */
   setLocale(next: UiLanguage): Promise<void>;
   t(message: string | MessageRef, values?: Record<string, unknown>): TranslatedText;
 }
@@ -83,23 +73,11 @@ function wordsOf(
 
 /**
  * The other source of words: a market pack's own label in the reader's language — a tax id's
- * format line, a routing code's name (the fallback to English where the pack has none).
+ * format line (the fallback to English where the pack has none).
  * The pack authors it per language, so it is words, minted here like the catalog's.
  */
 export function packWords(label: PackLabel, reader: UiLanguage): TranslatedText {
   return inLanguage(label, reader) as TranslatedText;
-}
-
-/**
- * A project's market word — a stage, a waited-on party, a wait's reason, a checklist row, an install
- * step — in the reader's language, minted as words like `packWords`; a key the pack does not
- * declare reads as the key itself, shown as sent.
- */
-export function projectPackWords(
-  pack: FormatPack,
-  reader: UiLanguage,
-): (kind: PackWordKind, key: string) => TranslatedText {
-  return (kind, key) => (packWordOf(pack, kind, key, reader) ?? key) as TranslatedText;
 }
 
 function translatorFor(i18n: I18n, locale: UiLanguage): Translator {

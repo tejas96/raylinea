@@ -47,8 +47,8 @@ interface ProgressRingBare {
 }
 
 /**
- * Smallest first: `face` round a person's face (48), `sm` a count beside its words (56, the figure in
- * the mono face and the caption spoken only — no room to print it), `dial` one part's share (64),
+ * Smallest first: `face` round a person's face (48), `sm` a count beside its words (56, the figure
+ * one step smaller and the caption spoken only — no room to print it), `dial` one part's share (64),
  * `md` beside a card's words (128), `run` a run's count (132), `lg` a hero's figure (160).
  */
 export type ProgressRingSize = 'face' | 'sm' | 'dial' | 'md' | 'run' | 'lg';

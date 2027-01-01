@@ -1,1 +1,0 @@
-export { ProposalsListScreen } from './ProposalsListScreen';

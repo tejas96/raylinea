@@ -26,7 +26,7 @@ function Ctrl({ label, onPress, glyph, disabled = false }: CtrlProps) {
 }
 
 /**
- * The 44px controls. The level is legible on the surface — "Zoom 20" is a fact a surveyor
+ * The map's controls. The level is legible on the surface — "Zoom 20" is a fact a person
  * checks, not chrome — and re-centre hands the current level back rather than changing it.
  */
 export function MapControls({

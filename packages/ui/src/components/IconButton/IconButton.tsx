@@ -1,12 +1,19 @@
 import type { CSSProperties } from 'react';
-import { useId } from 'react';
-import { classNames } from '../../primitives/class-names';
-import { ReasonExplainer } from '../ActionReason';
-import type { ReasonTriggerProps } from '../ActionReason/ActionReason.types';
-import { isStatedOff } from '../Button/Button.logic';
-import type { IconButtonProps } from './IconButton.types';
+import { Tip } from '../../primitives/Tip';
+import { Button as BaseButton } from '../../shadcn/button';
+import { cn } from '../../shadcn/cn';
+import { joinOpeners, type OpenerProps } from '../../shadcn/opener';
+import type { IconButtonProps, IconButtonVariant } from './IconButton.types';
 
-/** The diameter lands as a custom property, so a surface with its own scale (the studio) can size it. */
+const VARIANT = {
+  surface: 'control',
+  dark: 'default',
+  ghost: 'ghost',
+} as const satisfies Record<IconButtonVariant, string>;
+
+const SQUARE = 'hg-icon-button size-(--hg-icon-button-size)';
+
+/** The side lands as a custom property, so a surface with its own scale can size it. */
 type SizeVars = CSSProperties & Record<'--hg-icon-button-size', string>;
 
 const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => ({
@@ -16,84 +23,60 @@ const sizeVars = (size: number, style: CSSProperties | undefined): SizeVars => (
 
 interface WebIconButtonProps extends IconButtonProps {
   className?: string;
-  /** Lands on the circle — the DS contract for `style`. */
+  /** Lands on the button — the DS contract for `style`. */
   style?: CSSProperties;
 }
 
 /**
- * Perfect-circle icon button. White fill + e1 at rest.
- *
- * A DISABLED ICON BUTTON CAN SAY WHY, on the same terms as Button: `disabledReason` opens in the
- * Explainer bubble above the circle (`ReasonExplainer`), the control becomes aria-disabled and stays
- * focusable, and its press opens the bubble instead of the act. A spec with no sentence leaves the
- * circle natively `disabled`.
+ * shadcn's icon button, moved by Animate UI, under this package's contract. It draws no word, so a tip
+ * says its name (`Tip`), or why it is off. Off, it stays focusable with or without a reason.
  */
 export function IconButton({
   children,
-  size = 40,
+  size = 36,
   label,
   variant = 'surface',
   disabled = false,
   disabledReason,
-  reasonOpen,
   pressed,
   busy,
   onClick,
-  href,
   className,
   style,
+  opener,
 }: WebIconButtonProps) {
-  const reasonId = useId();
-  const stated = isStatedOff(disabled, disabledReason);
+  const reason = disabled ? disabledReason : undefined;
 
-  const circle = (reason?: ReasonTriggerProps) => (
-    <button
-      ref={reason?.ref}
-      type="button"
-      className={classNames('hg-icon-button', className)}
+  const held = disabled || busy === true;
+  const press = () => {
+    if (!held) onClick?.();
+  };
+
+  const square = (layer: OpenerProps) => (
+    <BaseButton
+      {...layer}
+      variant={VARIANT[variant]}
+      size="icon"
+      className={cn(SQUARE, className)}
       data-variant={variant}
       style={sizeVars(size, style)}
+      busy={busy}
       aria-label={label}
-      disabled={disabled && !stated}
+      // Never the native attribute: a button with no words must still say what it is.
       aria-disabled={disabled ? true : undefined}
       aria-pressed={pressed}
-      aria-busy={busy}
-      aria-describedby={reason?.describedBy}
-      aria-expanded={reason?.expanded}
-      onClick={() => {
-        if (reason !== undefined) {
-          reason.onPress();
-          return;
-        }
-        if (disabled) {
-          return;
-        }
-        onClick?.();
-      }}
     >
       {children}
-    </button>
+    </BaseButton>
   );
 
-  if (href !== undefined && !disabled) {
-    return (
-      <a
-        href={href}
-        className={classNames('hg-icon-button', className)}
-        data-variant={variant}
-        style={sizeVars(size, style)}
-        aria-label={label}
-      >
-        {children}
-      </a>
-    );
-  }
-  if (!stated) {
-    return circle();
-  }
   return (
-    <ReasonExplainer spec={disabledReason} id={reasonId} open={reasonOpen}>
-      {circle}
-    </ReasonExplainer>
+    <Tip
+      name={label}
+      reason={reason}
+      opener={joinOpeners({ onClick: press }, held ? { ref: opener?.ref } : opener)}
+    >
+      {square}
+    </Tip>
   );
 }

@@ -3,8 +3,8 @@ import { circle, path, rect, type SceneMark } from './EmptyScene.marks';
 import type { EmptySceneName } from './EmptyScene.types';
 
 /**
- * The empty scenes, drawn as data: every number is in the scene's own 120 × 96 box, and both halves
- * draw from here. This is art, not an icon, so `biome.json` lets this file hold path data.
+ * The empty scenes, drawn as data: every number is in the scene's own 120 × 96 box, and the
+ * component draws from here. This is art, not an icon, so `biome.json` lets this file hold path data.
  *
  * Each layer comes in once from where `pace` starts it and rests where it is drawn:
  * - `rise` up a little, fading in · `drop` down from above with a soft bounce · `glide` in from the
@@ -12,9 +12,6 @@ import type { EmptySceneName } from './EmptyScene.types';
  * `step` staggers the layers, a standard duration apart. `faint` draws the layer as a quieter line.
  */
 export const SCENE_BOX = { width: 120, height: 96 } as const;
-
-/** How large each size draws the box. */
-export const SCENE_SCALE = { regular: 1, compact: 0.5 } as const;
 
 export type ScenePace = 'rise' | 'drop' | 'glide';
 

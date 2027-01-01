@@ -9,13 +9,27 @@ import './PageTrail.css';
  * The way back above a page's title: on the desktop every page above it, then the page itself; in
  * a narrow room the last crumb alone, as one back. The page's acts close the row.
  */
-export function PageTrail({ trail, here, label, narrow = false, acts }: PageTrailProps) {
+export function PageTrail({
+  trail,
+  here,
+  label,
+  narrow = false,
+  oneLine = false,
+  acts,
+}: PageTrailProps) {
   const back = backCrumbOf(trail);
   return (
     <div className="hg-page-trail-row">
       {narrow ? (
         back === null ? (
           <span />
+        ) : oneLine ? (
+          <nav className="hg-page-trail" data-one-line="true" aria-label={label}>
+            <Pressable className="hg-page-trail-crumb hg-page-trail-back" onPress={back.onOpen}>
+              <ShellGlyph name="chevron-left" size="sm" tone="current" />
+              {back.label}
+            </Pressable>
+          </nav>
         ) : (
           <Button
             variant="ghost"
@@ -27,7 +41,7 @@ export function PageTrail({ trail, here, label, narrow = false, acts }: PageTrai
           </Button>
         )
       ) : (
-        <nav className="hg-page-trail" aria-label={label}>
+        <nav className="hg-page-trail" data-one-line={oneLine} aria-label={label}>
           <ol>
             {trail.map((crumb, at) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: a trail is a path in order; two pages above may share a name (a lead and its design), never a place

@@ -9,11 +9,11 @@ const UNDELIVERABLE_SUFFIX = '0000';
  * the API log, not to a phone, so anyone running the stack signs in or joins with any number in
  * seconds. It reads no environment itself: `auth.module.ts` binds it, and refuses to in
  * production, so a boot without the SMS adapter fails there, loudly, rather than serving a
- * front door that whispers codes into a log — and a unit test can construct it with a logger alone.
+ * front door that whispers codes into a log.
  */
 @Injectable()
 export class DevelopmentMessageDelivery implements MessageDelivery {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(PinoLogger) private readonly logger: PinoLogger) {
     this.logger.setContext(DevelopmentMessageDelivery.name);
   }

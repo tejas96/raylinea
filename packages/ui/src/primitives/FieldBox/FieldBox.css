@@ -8,6 +8,7 @@
 [data-field-box] {
   background: var(--surface-form);
   border: none;
+  border-radius: var(--r-control);
   /* The resting edge is drawn inside, so a field keeps its box on every ground and in every mode. */
   box-shadow: inset 0 0 0 1px var(--line-strong);
   transition:
@@ -20,20 +21,12 @@
   }
 }
 
-[data-field-box="expressive"] {
-  border-radius: var(--r-input-expressive);
-}
-
-[data-field-box="functional"] {
-  border-radius: var(--r-input-functional);
-}
-
 /* The verdict is an INSET ring, so it never moves the layout and never reads as an outline. */
 [data-field-box][data-fb-tone="error"] {
   box-shadow: inset 0 0 0 1.5px var(--danger);
 }
 
-/* Focus is OneOhm's: the accent edge and a 3 px accent halo at a fifth. The edge is an inset ring,
+/* Focus is the accent edge and a 3 px accent halo at a fifth. The edge is an inset ring,
    as the verdict is — it moves nothing, and on the white page an outer ring's --surface gap would
    vanish. One edge, so focus wins it while the caret is in, even in
    error (focus is never removed); the error's words stay under the field and the danger ring

@@ -25,15 +25,9 @@ const DECIMAL_DIGITS = 10;
  * market's template and the delivery port, verified once, and every refusal is the named state
  * the screen renders. The caps, the lock and the outcome of an attempt are domain decisions.
  */
-/** A code that verified: its phone, and whether a message carried it — a development number's is never sent. */
-export interface CheckedCode {
-  readonly phoneE164: string;
-  readonly sent: boolean;
-}
-
 @Injectable()
 export class OtpService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(OtpAdminRepository) private readonly codes: OtpAdminRepository,
     @Inject(MESSAGE_DELIVERY) private readonly delivery: MessageDelivery,
@@ -72,7 +66,7 @@ export class OtpService {
       await this.delivery.send({
         phoneE164,
         channel,
-        message: platformMessage(pack.callingRules, 'sign_in_code', language, { code }),
+        message: platformMessage(pack.messaging, 'sign_in_code', language, { code }),
       });
     } catch {
       await this.codes.markDeliveryFailed(challengeId, now);
@@ -86,13 +80,13 @@ export class OtpService {
   }
 
   /** The phone a code verified for, or a named refusal. The code is spent once it verifies. */
-  async verify(challengeId: string, code: string, now: number): Promise<CheckedCode> {
-    const checked = await this.check(challengeId, code, now);
+  async verify(challengeId: string, code: string, now: number): Promise<string> {
+    const phoneE164 = await this.check(challengeId, code, now);
     const claimed = await this.codes.claimVerified(challengeId, now);
     if (!claimed) {
       throw codeAlreadyUsed();
     }
-    return checked;
+    return phoneE164;
   }
 
   /** The phone a code request was made for, before any code is checked. */
@@ -107,7 +101,7 @@ export class OtpService {
    * the expiry — but the code is NOT spent: the caller spends it with the act it proves, so a
    * refused act leaves the code usable (the Google bind).
    */
-  async check(challengeId: string, code: string, now: number): Promise<CheckedCode> {
+  async check(challengeId: string, code: string, now: number): Promise<string> {
     const challenge = await this.codes.challengeById(challengeId);
     if (!challenge) throw new NotFoundException('No such code request.');
     const history = await this.history(challenge.phoneE164, now);
@@ -135,10 +129,7 @@ export class OtpService {
     if (decision.kind === 'spent') {
       throw codeAlreadyUsed();
     }
-    return {
-      phoneE164: challenge.phoneE164,
-      sent: developmentCode(challenge.phoneE164) === null,
-    };
+    return challenge.phoneE164;
   }
 
   private async history(phoneE164: string, now: number): Promise<OtpHistory> {
@@ -147,7 +138,7 @@ export class OtpService {
 }
 
 /** The phone's recent traffic as the policy reads it, from rows newest first. */
-export function toHistory(rows: readonly ChallengeRow[]): OtpHistory {
+function toHistory(rows: readonly ChallengeRow[]): OtpHistory {
   let consecutiveInvalidations = 0;
   let lastInvalidatedAt: number | null = null;
   for (const row of rows) {
@@ -190,7 +181,7 @@ function randomCode(): string {
 }
 
 /** Keyed on the server secret, so a leaked table cannot be brute-forced offline. */
-export function hashCode(phoneE164: string, code: string): string {
+function hashCode(phoneE164: string, code: string): string {
   return createHmac('sha256', ENV.AUTH_TOKEN_SECRET).update(`${phoneE164}:${code}`).digest('hex');
 }
 

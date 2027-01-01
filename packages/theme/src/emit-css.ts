@@ -19,11 +19,10 @@ import {
   ELEVATION_LIGHT,
   type ElevationLevel,
   LAYOUT,
-  PRINT,
+  LAYOUT_TOUCH,
   RADIUS,
   type Shadow,
   SPACING,
-  STUDIO_CHROME,
 } from './tokens/layout';
 import {
   AMBIENT,
@@ -31,17 +30,13 @@ import {
   DURATION,
   EASING,
   ENTER,
-  PRESS,
   REDUCED_DURATION,
   SKELETON_DELAY_MS,
   SPRING,
   STAGGER,
-  TIP_DELAY_MS,
 } from './tokens/motion';
 import {
   BUNDLED_FACES,
-  DOCUMENT_PREVIEW_SCALE,
-  DOCUMENT_TYPE,
   FIELD_TYPE,
   FIELD_VALUE_TOUCH,
   FONT_STACKS,
@@ -89,16 +84,10 @@ function elevation(levels: Readonly<Record<ElevationLevel, readonly Shadow[]>>):
   );
 }
 
-/** The soft brand-colour glow at the top of the page, and the lit glass of the one hero. */
+/** The soft brand-colour bloom behind a mark, and the lit glass of the one hero. */
 function glows(scheme: 'light' | 'dark'): Declarations {
-  const a = scheme === 'light' ? [0.1, 0.09, 0.07] : [0.14, 0.08, 0.1];
   const h = scheme === 'light' ? [0.22, 0.24, 0.16] : [0.34, 0.42, 0.34];
   return {
-    'glow-page': [
-      `radial-gradient(52rem 26rem at 88% -9rem,rgba(33,153,140,${a[0]}),transparent 70%)`,
-      `radial-gradient(44rem 22rem at 58% -11rem,rgba(86,189,57,${a[1]}),transparent 70%)`,
-      `radial-gradient(40rem 26rem at 8% -10rem,rgba(0,120,185,${a[2]}),transparent 70%)`,
-    ].join(','),
     'glow-mark': `radial-gradient(circle,rgba(33,153,140,${scheme === 'light' ? 0.18 : 0.24}) 0%,rgba(86,189,57,${scheme === 'light' ? 0.1 : 0.14}) 40%,transparent 70%)`,
     'panel-glow': [
       `radial-gradient(70% 95% at 96% -12%,rgba(86,189,57,${h[0]}) 0%,transparent 58%)`,
@@ -113,7 +102,6 @@ function rootDeclarations(): Declarations {
   const type: Record<string, string | number> = {
     'font-display': stack(FONT_STACKS.display),
     'font-sans': stack(FONT_STACKS.sans),
-    'font-mono': stack(FONT_STACKS.mono),
   };
   for (const [name, w] of Object.entries(WEIGHTS)) type[`fw-${name}`] = w;
   for (const [role, r] of Object.entries(TYPE_ROLES)) {
@@ -122,11 +110,9 @@ function rootDeclarations(): Declarations {
     type[`tr-${role}`] = `${r.tracking}em`;
   }
   for (const [part, size] of Object.entries(FIELD_TYPE)) type[`fs-field-${part}`] = px(size);
-  for (const [role, size] of Object.entries(DOCUMENT_TYPE)) type[role] = px(size);
-  type['doc-preview-scale'] = DOCUMENT_PREVIEW_SCALE;
 
   const sizes: Record<string, string> = {};
-  for (const group of [SPACING, LAYOUT, RADIUS, PRINT, STUDIO_CHROME.desk]) {
+  for (const group of [SPACING, LAYOUT, RADIUS]) {
     for (const [k, v] of Object.entries(group)) sizes[k] = px(v);
   }
 
@@ -138,11 +124,8 @@ function rootDeclarations(): Declarations {
     motion[`dur-spring-${k}`] = `${springCurve(v).durationMs}ms`;
     motion[`ease-spring-${k}`] = cssEasing(EASING['out-quint']);
   }
-  motion['press-scale'] = PRESS.scale;
-  motion['press-scale-icon'] = PRESS.iconScale;
   motion['pop-rise'] = px(ENTER.popPx);
   motion['pop-scale'] = ENTER.popScale;
-  motion['tip-delay'] = `${TIP_DELAY_MS}ms`;
   motion['stagger-step'] = `${STAGGER.stepMs}ms`;
   motion.rise = px(STAGGER.risePx);
   motion['skeleton-delay'] = `${SKELETON_DELAY_MS}ms`;
@@ -156,7 +139,7 @@ function rootDeclarations(): Declarations {
     ...type,
     ...sizes,
     'doc-lh': 1.5,
-    'doc-rule': 'rgba(20,23,26,0.10)',
+    'doc-rule': 'rgba(9,9,11,0.10)',
     e0: 'none',
     ...elevation(ELEVATION_LIGHT),
     'control-edge': 'none',
@@ -178,22 +161,20 @@ const FIELD_DECLS: Declarations = {
   ...palette({ ...LIGHT, ...FIELD }),
   'field-edge': FIELD_EDGE,
   ...glows('light'),
-  'glow-page': 'none',
   'glow-mark': 'none',
-  e1: `0 0 0 1px ${FIELD_EDGE},0 1px 2px rgba(20,23,26,0.10)`,
-  e2: `0 0 0 1px ${FIELD_EDGE},0 2px 6px rgba(20,23,26,0.10)`,
-  e3: `0 0 0 1px ${FIELD_EDGE},0 6px 16px rgba(20,23,26,0.12)`,
-  e4: `0 0 0 1px ${FIELD_EDGE},0 10px 28px rgba(20,23,26,0.14)`,
-  e5: `0 0 0 1.5px ${FIELD_EDGE},0 18px 44px rgba(20,23,26,0.18)`,
+  e1: `0 0 0 1px ${FIELD_EDGE},0 1px 2px rgba(9,9,11,0.10)`,
+  e2: `0 0 0 1px ${FIELD_EDGE},0 2px 6px rgba(9,9,11,0.10)`,
+  e3: `0 0 0 1px ${FIELD_EDGE},0 6px 16px rgba(9,9,11,0.12)`,
+  e4: `0 0 0 1px ${FIELD_EDGE},0 10px 28px rgba(9,9,11,0.14)`,
+  e5: `0 0 0 1.5px ${FIELD_EDGE},0 18px 44px rgba(9,9,11,0.18)`,
   'control-edge': `inset 0 0 0 1.5px ${FIELD_EDGE}`,
   'surface-edge': `0 0 0 1px ${FIELD_EDGE}`,
   'track-edge': `0 0 0 1px ${FIELD_EDGE}`,
 };
 
 /**
- * Paper is always light: a proposal prints on white and its preview shows the same sheet, so a
- * `[data-paper]` subtree — a document, a drawing sheet — takes the light palette in every scheme,
- * and printing takes it for the whole page (a dark scheme's light ink would vanish on white paper).
+ * Paper is always light: printing takes the light palette for the whole page, as a dark scheme's
+ * light ink would vanish on white paper.
  */
 const PAPER_DECLS: Declarations = {
   ...palette(LIGHT),
@@ -204,9 +185,8 @@ const PAPER_DECLS: Declarations = {
 function fontFaces(): string {
   return BUNDLED_FACES.flatMap((face) =>
     face.web.map((w) => {
-      const format = w.file.endsWith('.woff2') ? 'woff2' : 'woff';
       const range = 'unicodeRange' in w ? `unicode-range:${w.unicodeRange};` : '';
-      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("${format}");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
+      return `@font-face{font-family:"${face.family}";src:url("./fonts/${w.file}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;${range}}`;
     }),
   ).join('\n');
 }
@@ -221,12 +201,13 @@ const springEasings = Object.fromEntries(
   Object.entries(SPRING).map(([k, v]) => [`ease-spring-${k}`, springCurve(v).easing]),
 );
 
-/** `dist/tokens.css`: the faces, every token in light, dark and field, and reduced motion. */
-/** The studio's phone chrome: the same names, smaller, below the desktop breakpoint. */
-const studioPhone: Declarations = Object.fromEntries(
-  Object.entries(STUDIO_CHROME.phone).map(([k, v]) => [k, px(v)]),
-);
+/** Under a finger: 44 px controls and presses, and field words a phone browser does not zoom into. */
+const touch: Declarations = {
+  ...Object.fromEntries(Object.entries(LAYOUT_TOUCH).map(([k, v]) => [k, px(v)])),
+  'fs-field-value': px(FIELD_VALUE_TOUCH),
+};
 
+/** `dist/tokens.css`: the faces, every token in light, dark and field, and reduced motion. */
 export function renderTokensCss(keyframes: string, fieldRules: string): string {
   const dark = (selector: string) =>
     block(selector, DARK_DECLS).replace('{\n', '{\n  color-scheme:dark;\n');
@@ -239,12 +220,10 @@ export function renderTokensCss(keyframes: string, fieldRules: string): string {
       '{\n',
       '{\n  color-scheme:light;\n',
     ),
-    block('[data-paper]', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n'),
     `@media print{\n${block(':root,:root[data-theme="dark"],:root:not([data-theme="light"])', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n')}}\n`,
     `@supports (transition-timing-function:linear(0,1)){\n${block(':root', springEasings)}}\n`,
     `@media (prefers-reduced-motion:reduce){\n${block(':root', reducedMotion)}}\n`,
-    `@media (width < ${px(LAYOUT['bp-desktop'])}){\n${block(':root', studioPhone)}}\n`,
-    `@media (pointer:coarse){\n${block(':root', { 'fs-field-value': px(FIELD_VALUE_TOUCH) })}}\n`,
+    `@media (pointer:coarse){\n${block(':root', touch)}}\n`,
     keyframes,
     fieldRules,
   ].join('\n');

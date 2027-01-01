@@ -1,1 +1,0 @@
-export { SetupInviteTeamScreen } from './SetupInviteTeamScreen';

@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 
 /**
- * What a caller holds to send focus to a control or a part: on the web the keyboard's focus (an
- * element is one), on the phone the screen reader's. Shared by every control that hands focus on.
+ * What a caller holds to send focus to a control or a part: the keyboard's focus (an
+ * element is one). Shared by every control that hands focus on.
  */
 export interface FocusHandle {
   focus(options?: { preventScroll?: boolean }): void;

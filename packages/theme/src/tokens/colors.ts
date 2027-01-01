@@ -7,7 +7,7 @@
  * their floors are `contrast.ts`, measured in every mode by `build.ts`.
  */
 import { LOGO_DARK, LOGO_LIGHT, LOGO_TOKENS } from './brand';
-import { DAYLIGHT, SCENE_TOKENS } from './scene';
+import { NAV_DARK, NAV_LIGHT, NAV_TOKENS } from './nav';
 export const COLOR_TOKENS = [
   // The ladder: page → card → raised control, each one brighter than what holds it.
   'canvas',
@@ -32,14 +32,11 @@ export const COLOR_TOKENS = [
   'text-disabled',
   'text-inverse',
   'mark-subtle',
-  // The ink pill: a tooltip. A chosen chip is drawn by an ink outline, quiet, on the card colour.
+  // The ink tag: a tooltip. A chosen chip is not one: it keeps its fill, inside an ink outline.
   'ink',
   'on-ink',
-  // The sidebar item in view: the ink pill on light paper, a soft accent wash in the dark; its icon
-  // is `nav-active-mark`.
-  'nav-active',
-  'on-nav-active',
-  'nav-active-mark',
+  // The side menu (`nav.ts`).
+  ...NAV_TOKENS,
   // The logo and the app icon (`brand.ts`).
   ...LOGO_TOKENS,
   // The brand's light (`brand.ts`).
@@ -71,7 +68,7 @@ export const COLOR_TOKENS = [
   'neutral',
   'neutral-bg',
   'neutral-text',
-  // Category hues: who or what a thing is (a person, a role kind, a rate basis), never status.
+  // Category hues: who or what a thing is (a person, a rate basis), never status.
   'hue-ocean',
   'hue-ocean-bg',
   'hue-ocean-text',
@@ -83,8 +80,6 @@ export const COLOR_TOKENS = [
   'hue-plum-text',
   // The sun on the door's sky: art, never words or status.
   'sun',
-  // The studio's daylight scene, the marks on its picture and a roof's colours (`scene.ts`).
-  ...SCENE_TOKENS,
   // The solar-glass hero.
   'panel',
   'panel-deep',
@@ -108,30 +103,28 @@ export type ThemePalette = Readonly<Record<ColorToken, string>>;
 export type ColorScheme = 'light' | 'dark';
 
 export const LIGHT: ThemePalette = {
-  canvas: '#F5F6F8',
-  'canvas-sunken': '#ECEEF1',
+  canvas: '#FAFAFA',
+  'canvas-sunken': '#F0F0F1',
   surface: '#FFFFFF',
   'surface-form': '#FFFFFF',
-  'surface-alt': '#FAFBFC',
-  fill: '#F0F2F4',
-  'fill-hover': '#E6E9ED',
+  'surface-alt': '#FCFCFC',
+  fill: '#F4F4F5',
+  'fill-hover': '#EBEBED',
   'surface-raised': '#FFFFFF',
-  'line-soft': '#E3E6EA',
-  'line-tile': '#ECEEF1',
-  'line-strong': '#CDD2D8',
-  hairline: 'rgba(20,23,26,0.06)',
-  scrim: 'rgba(20,23,26,0.45)',
-  'text-primary': '#14171A',
-  'text-secondary': '#4D5560',
-  'text-tertiary': '#5D6570',
-  'text-disabled': '#B4BAC1',
+  'line-soft': '#E4E4E7',
+  'line-tile': '#EDEDEF',
+  'line-strong': '#D0D0D5',
+  hairline: 'rgba(9,9,11,0.06)',
+  scrim: 'rgba(9,9,11,0.45)',
+  'text-primary': '#09090B',
+  'text-secondary': '#52525B',
+  'text-tertiary': '#62626B',
+  'text-disabled': '#B4B4BB',
   'text-inverse': '#FFFFFF',
-  'mark-subtle': '#7E8691',
-  ink: '#14171A',
-  'on-ink': '#F5F6F8',
-  'nav-active': '#14171A',
-  'on-nav-active': '#F5F6F8',
-  'nav-active-mark': '#F5F6F8',
+  'mark-subtle': '#808089',
+  ink: '#09090B',
+  'on-ink': '#FAFAFA',
+  ...NAV_LIGHT,
   ...LOGO_LIGHT,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',
@@ -156,9 +149,9 @@ export const LIGHT: ThemePalette = {
   info: '#4D6E96',
   'info-bg': '#E1E9F3',
   'info-text': '#28507A',
-  neutral: '#6A7780',
-  'neutral-bg': '#E4E8EA',
-  'neutral-text': '#3D4850',
+  neutral: '#71717A',
+  'neutral-bg': '#EBEBED',
+  'neutral-text': '#3F3F46',
   'hue-ocean': '#006EAA',
   'hue-ocean-bg': '#E1EEF7',
   'hue-ocean-text': '#00598A',
@@ -169,13 +162,10 @@ export const LIGHT: ThemePalette = {
   'hue-plum-bg': '#F3E6F1',
   'hue-plum-text': '#6A3A65',
   sun: '#F7C548',
-  ...DAYLIGHT,
-  'scene-line': '#006EAA',
-  'scene-steel': '#AAB4BD',
   panel: '#FFFFFF',
   'panel-deep': '#EFF6F8',
-  'on-panel': '#14171A',
-  'on-panel-muted': '#4D5560',
+  'on-panel': '#09090B',
+  'on-panel-muted': '#52525B',
   'panel-line': 'rgba(0,110,170,0.09)',
   'chart-1': '#006EAA',
   'chart-2': '#21998C',
@@ -184,38 +174,36 @@ export const LIGHT: ThemePalette = {
   'chart-5': '#7255C2',
   'chart-6': '#4D6177',
   'chart-7': '#A9583A',
-  'chart-8': '#A1A8B0',
-  'chart-gridline': '#ECEEF1',
+  'chart-8': '#A1A1AA',
+  'chart-gridline': '#EDEDEF',
 };
 
 /** A neutral charcoal with no blue cast; cards lift by tone, and the hero is the deep ocean. */
 export const DARK: ThemePalette = {
-  canvas: '#0F1113',
+  canvas: '#0E0E10',
   /* A well (a track, a skeleton, a disabled box) is a step LIGHTER than the page in dark: one
-     darker than #0F1113 cannot be seen. */
-  'canvas-sunken': '#25292E',
-  surface: '#1A1D21',
-  'surface-form': '#1A1D21',
-  'surface-alt': '#15181B',
-  fill: '#22262B',
-  'fill-hover': '#2A2F35',
-  'surface-raised': '#32373E',
-  'line-soft': '#262A30',
-  'line-tile': '#23272C',
-  'line-strong': '#373C44',
+     darker than the canvas cannot be seen. */
+  'canvas-sunken': '#27272A',
+  surface: '#18181B',
+  'surface-form': '#18181B',
+  'surface-alt': '#131316',
+  fill: '#212124',
+  'fill-hover': '#2A2A2E',
+  'surface-raised': '#34343A',
+  'line-soft': '#27272A',
+  'line-tile': '#232326',
+  'line-strong': '#3F3F46',
   hairline: 'rgba(255,255,255,0.07)',
   scrim: 'rgba(0,0,0,0.62)',
-  'text-primary': '#ECEEF0',
-  'text-secondary': '#AEB4BC',
-  'text-tertiary': '#8E959E',
-  'text-disabled': '#565D66',
+  'text-primary': '#FAFAFA',
+  'text-secondary': '#B0B0B8',
+  'text-tertiary': '#93939C',
+  'text-disabled': '#5A5A63',
   'text-inverse': '#04202F',
-  'mark-subtle': '#7C848E',
-  ink: '#ECEEF0',
-  'on-ink': '#0F1113',
-  'nav-active': '#10283A',
-  'on-nav-active': '#A6D8F4',
-  'nav-active-mark': '#5BB8EC',
+  'mark-subtle': '#7F7F88',
+  ink: '#FAFAFA',
+  'on-ink': '#0E0E10',
+  ...NAV_DARK,
   ...LOGO_DARK,
   'brand-green': '#56BD39',
   'brand-teal': '#21998C',
@@ -240,9 +228,9 @@ export const DARK: ThemePalette = {
   info: '#6F98C8',
   'info-bg': '#142233',
   'info-text': '#9CC0E8',
-  neutral: '#8B969D',
-  'neutral-bg': '#1E2326',
-  'neutral-text': '#BAC3C9',
+  neutral: '#93939C',
+  'neutral-bg': '#232326',
+  'neutral-text': '#C4C4CB',
   'hue-ocean': '#5BB8EC',
   'hue-ocean-bg': '#10283A',
   'hue-ocean-text': '#A6D8F4',
@@ -253,9 +241,6 @@ export const DARK: ThemePalette = {
   'hue-plum-bg': '#2E1A2C',
   'hue-plum-text': '#E7BFE0',
   sun: '#F7C548',
-  ...DAYLIGHT,
-  'scene-line': '#0A84C6',
-  'scene-steel': '#BAC3CB',
   panel: '#062B3F',
   'panel-deep': '#03161F',
   'on-panel': '#EEF5F4',
@@ -268,29 +253,28 @@ export const DARK: ThemePalette = {
   'chart-5': '#9D87E9',
   'chart-6': '#9FB3C8',
   'chart-7': '#E09A78',
-  'chart-8': '#6B737D',
-  'chart-gridline': '#23272C',
+  'chart-8': '#71717A',
+  'chart-gridline': '#232326',
 };
 
 /**
  * Field mode: light pushed up for sunlight on a roof. Words go darker, lines go visible, the page
- * goes white so every card edge is a line, not a shade; the steel under the panels goes dark, so a
- * thin bar reads against a bright roof.
+ * goes white so every card edge is a line, not a shade.
  */
 export const FIELD: Partial<ThemePalette> = {
   canvas: '#FFFFFF',
-  'canvas-sunken': '#E9ECF0',
-  fill: '#EEF0F3',
-  'fill-hover': '#E2E6EA',
-  'line-soft': '#6B727B',
-  'line-tile': '#9AA1A9',
-  'line-strong': '#4A5058',
-  hairline: 'rgba(20,23,26,0.22)',
+  'canvas-sunken': '#EBEBED',
+  fill: '#F0F0F2',
+  'fill-hover': '#E4E4E7',
+  'line-soft': '#6F6F78',
+  'line-tile': '#9D9DA5',
+  'line-strong': '#4C4C54',
+  hairline: 'rgba(9,9,11,0.22)',
   'text-primary': '#000000',
-  'text-secondary': '#262B31',
-  'text-tertiary': '#343A41',
-  'text-disabled': '#8E949B',
-  'mark-subtle': '#4E5459',
+  'text-secondary': '#27272A',
+  'text-tertiary': '#35353B',
+  'text-disabled': '#90909A',
+  'mark-subtle': '#52525A',
   accent: '#00507C',
   'accent-hover': '#003F62',
   'accent-text': '#003F62',
@@ -302,8 +286,7 @@ export const FIELD: Partial<ThemePalette> = {
   'warning-text': '#5A3600',
   'danger-text': '#801F11',
   'info-text': '#1B3B5C',
-  'neutral-text': '#2B343B',
-  'scene-steel': '#28303A',
+  'neutral-text': '#2C2C31',
 };
 
 export const PALETTES: Readonly<Record<ColorScheme, ThemePalette>> = { light: LIGHT, dark: DARK };

@@ -12,7 +12,7 @@ interface DropzoneThumbsProps {
   focusAfter: FocusAfter;
 }
 
-/** The captured files. The remove control is a 28px circle inside a 44px target — two rectangles. */
+/** The captured files. The remove control is a 28px tile inside a press target — two rectangles. */
 export function DropzoneThumbs({ files, onRemove, words, focusAfter }: DropzoneThumbsProps) {
   return (
     <ul className="hg-dropzone-thumbs">

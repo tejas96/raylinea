@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { classNames } from '../../primitives/class-names';
 import { renderGap } from '../NamedGap/NamedGap';
-import { renderProvenance } from '../Provenance/Provenance';
 import {
   contentSignature,
   FACT_DASH,
@@ -18,7 +17,6 @@ import {
   rowShape,
   useAnswerReport,
   useFactGround,
-  useGapDropsTier,
 } from './FactRow.logic';
 import type { FactDensity, FactInkKind, FactRowProps, FactShape } from './FactRow.types';
 
@@ -73,7 +71,7 @@ export function useBoxProbe(ref: RefObject<HTMLElement | null>): {
   return box;
 }
 
-/** One value's own words: a gap's sentence, not the 44px target of its fill act. */
+/** One value's own words: a gap's sentence, not the press target of its fill act. */
 function valueWraps(value: HTMLElement): boolean {
   const words = value.querySelector<HTMLElement>('.hg-named-gap-words') ?? value;
   const line = Number.parseFloat(getComputedStyle(words).lineHeight);
@@ -141,11 +139,8 @@ interface FactRowBodyProps extends WebFactRowProps {
 
 /** One `<dt>`/`<dd>` pair in the shape its group or its own box decided. */
 function FactRowBody(props: FactRowBodyProps) {
-  const { label, value, items, stacked, mark, provenance, gap, fieldName, shape } = props;
+  const { label, value, items, stacked, mark, gap, fieldName, shape } = props;
   const gapNode = gap ? renderGap(gapWithName(gap, fieldName, label), { scale: 'field' }) : null;
-  const tier = gapNode
-    ? null
-    : renderProvenance(provenance, { size: 12, inline: shape === 'flow' });
   const listNode =
     items !== null && items.length > 0 ? <FactList items={items} stacked={stacked} /> : null;
   return (
@@ -171,7 +166,6 @@ function FactRowBody(props: FactRowBodyProps) {
         <span className="hg-fact-value" data-fact-value="">
           {gapNode ?? listNode ?? value}
         </span>
-        {tier ? <span className="hg-fact-provenance">{tier}</span> : null}
       </dd>
     </div>
   );
@@ -235,7 +229,6 @@ function FactRowAlone(props: WebFactRowProps & { ink: FactInkKind }) {
  */
 export function FactRow(props: WebFactRowProps) {
   const ground = useFactGround();
-  useGapDropsTier(props.gap, props.provenance, props.label);
   const group = ground.group;
   if (group === undefined) return <FactRowAlone {...props} ink={ground.ink} />;
   return <FactRowBody {...props} {...groupedRowShape(props, group)} ink={ground.ink} />;

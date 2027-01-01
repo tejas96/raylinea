@@ -5,12 +5,7 @@ import {
   HttpException,
   Inject,
 } from '@nestjs/common';
-import {
-  type EntitlementBlocked,
-  type ErrorDetail,
-  genericErrorCodeByStatus,
-  httpStatusFor,
-} from '@raylinea/contracts';
+import { type ErrorDetail, genericErrorCodeByStatus, httpStatusFor } from '@raylinea/contracts';
 import {
   RequestValidationError,
   ResponseValidationError as TsRestResponseValidationError,
@@ -18,7 +13,6 @@ import {
 import type { Request, Response } from 'express';
 import { PinoLogger } from 'nestjs-pino';
 import { ContractException } from '../errors/contract-exception';
-import { EntitlementBlockedException } from '../errors/entitlement-blocked';
 import { REQUEST_ID_HEADER, resolveRequestId, safeRequestId } from '../request-id';
 import { routeNotDeclaring } from './declared-statuses';
 
@@ -29,9 +23,6 @@ interface Envelope {
   code: string;
   message: string;
   details?: ErrorDetail[];
-  blocked?: EntitlementBlocked;
-  /** What a refusal declared with `errorEnvelopeWithFacts` was refused over. */
-  facts?: unknown;
 }
 
 /**
@@ -53,8 +44,8 @@ const OPAQUE_INTERNAL: Envelope = {
 
 /**
  * Field-addressable `details[]`. `path` is the SCHEMA FIELD path (`phone`, never
- * `body.phone`): clients feed it straight to `applyServerErrors`, where an unmatched path
- * renders nothing at all. Non-body sources are prefixed ONLY when the bare path would be
+ * `body.phone`): a form matches it to its own field, where an unmatched path renders nothing
+ * at all. Non-body sources are prefixed ONLY when the bare path would be
  * ambiguous — empty, or claimed by two sources in the same failure.
  */
 function requestValidationDetails(exception: RequestValidationError): ErrorDetail[] {
@@ -105,30 +96,21 @@ function envelopeFor(exception: unknown): Envelope {
   if (!(exception instanceof HttpException)) return OPAQUE_INTERNAL;
 
   const status = exception.getStatus();
-  if (exception instanceof EntitlementBlockedException) {
-    return {
-      status,
-      code: exception.code,
-      message: exception.message,
-      blocked: exception.blocked,
-    };
-  }
   if (exception instanceof ContractException) {
     // The route's contract declares this exact literal — never overwrite it with the generic
-    // base code for the status (e.g. ALREADY_ONBOARDED must not become CONFLICT).
+    // base code for the status (e.g. LAST_OWNER must not become DOMAIN_RULE_VIOLATION).
     return {
       status,
       code: exception.code,
       message: httpExceptionMessage(exception),
       details: exception.details,
-      facts: exception.facts,
     };
   }
   const code = genericErrorCodeByStatus[status];
   // A status no generic code names is one no framework exception produces — including the
   // 500 ts-rest raises when a handler answers with an undeclared status. Opaque, not guessed.
-  // Read from an EXPLICIT map: several codes share a status, and a reverse lookup over
-  // `errorHttpStatusByCode` returned whichever was declared first.
+  // Read from an EXPLICIT map: several codes share a status, and a reverse lookup would
+  // return whichever was declared first.
   if (code === undefined) return OPAQUE_INTERNAL;
   return status >= SERVER_ERROR_STATUS
     ? { status, code, message: OPAQUE_INTERNAL.message }
@@ -154,9 +136,9 @@ function safeErrorLog(exception: unknown, requestId: string): Record<string, unk
 
 /**
  * Maps everything escaping a controller to the canonical envelope
- * `{ error: { code, message, details?, requestId } }` (apps/api/CLAUDE.md). Typed domain
- * errors (Track A+) will carry their own codes; unknown errors are opaque INTERNAL —
- * never stack traces or SQL.
+ * `{ error: { code, message, details?, requestId } }` (apps/api/CLAUDE.md). A
+ * `ContractException` carries its own code; an unknown error is opaque INTERNAL — never a stack
+ * trace or SQL.
  */
 @Catch()
 export class EnvelopeExceptionFilter implements ExceptionFilter {
@@ -175,7 +157,7 @@ export class EnvelopeExceptionFilter implements ExceptionFilter {
     // ts-rest checks only what a handler RETURNS, so a thrown status meets its contract here or
     // nowhere.
     const undeclaredOn = routeNotDeclaring(req, thrown.status);
-    const { status, code, message, details, blocked, facts } =
+    const { status, code, message, details } =
       undeclaredOn === undefined ? thrown : OPAQUE_INTERNAL;
     if (status >= SERVER_ERROR_STATUS) {
       // The client sees opaque INTERNAL; the log keeps the truth, under the same request id.
@@ -186,6 +168,6 @@ export class EnvelopeExceptionFilter implements ExceptionFilter {
         'Request failed internally',
       );
     }
-    res.status(status).json({ error: { code, message, details, requestId, blocked, facts } });
+    res.status(status).json({ error: { code, message, details, requestId } });
   }
 }

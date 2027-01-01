@@ -1,16 +1,16 @@
 /**
  * The map surface's own words (`packages/ui`'s `MapSurfaceWords`): its states, its 44px controls,
  * the placement pill and the pin's two states, a marker's live or last-seen name, and the imagery
- * line beside the attribution — authored once for both platforms, in three languages.
+ * line beside the attribution — authored once, in three languages.
  */
 import type { Translator } from '../runtime';
-import { CHARTS } from './charts';
+import { SHELL } from './shell';
 import { SIGN_IN } from './sign-in';
 
 export const MAP_SURFACE = {
   loading: /*i18n*/ { id: 'Loading map' },
   emptyTitle: /*i18n*/ { id: 'No sites to show' },
-  emptyMessage: /*i18n*/ { id: 'Assign a job to a technician and their route appears here.' },
+  emptyMessage: /*i18n*/ { id: 'A site shows here once its address is set.' },
   unavailableTitle: /*i18n*/ { id: 'No map imagery for this area' },
   unavailableMessage: /*i18n*/ {
     id: 'This location has no tiles from our provider. The address and the recorded coordinates are still exact.',
@@ -35,7 +35,6 @@ export const MAP_SURFACE = {
   lastSeenName: /*i18n*/ { id: '{name}, last seen {time}' },
   lastSeen: /*i18n*/ { id: 'last seen {time}' },
   imageryOn: /*i18n*/ { id: 'Imagery {date}' },
-  pinnedAtCapture: /*i18n*/ { id: 'pinned at capture' },
 } as const;
 
 /** Every word `MapSurface` draws or speaks of its own, in the reader's language. */
@@ -47,7 +46,7 @@ export function mapSurfaceWords(t: Translator['t']) {
     unavailableTitle: t(MAP_SURFACE.unavailableTitle),
     unavailableMessage: t(MAP_SURFACE.unavailableMessage),
     errorTitle: t(MAP_SURFACE.errorTitle),
-    errorMessage: t(CHARTS.errorMessage),
+    errorMessage: t(SHELL.keepsFailing),
     retry: t(SIGN_IN.tryAgain),
     zoomIn: t(MAP_SURFACE.zoomIn),
     zoomOut: t(MAP_SURFACE.zoomOut),
@@ -66,6 +65,5 @@ export function mapSurfaceWords(t: Translator['t']) {
     lastSeenName: (name: string, time: string) => t(MAP_SURFACE.lastSeenName, { name, time }),
     lastSeen: (time: string) => t(MAP_SURFACE.lastSeen, { time }),
     imageryOn: (date: string) => t(MAP_SURFACE.imageryOn, { date }),
-    pinnedAtCapture: t(MAP_SURFACE.pinnedAtCapture),
   };
 }

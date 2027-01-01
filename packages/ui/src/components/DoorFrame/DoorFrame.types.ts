@@ -45,15 +45,9 @@ export interface DoorFrameProps {
   sky?: SkyFraming;
   /** The desktop sky panel's words about the product. Absent, the panel shows the scene alone. */
   story?: DoorStory;
-  /**
-   * The step draws its own panel beside the column from the desktop width (the company profile's
-   * letterhead), so the frame's sky panel stands down there and the column is the door's own
-   * centred measure. The phone keeps its sky band.
-   */
-  ownPanel?: boolean;
   /** The header row's right-hand control — the language control; on the code step, the change-number ghost before it. */
   trailing?: ReactNode;
-  /** The step's quiet overline (`StepOverline`), above the title. */
+  /** The step's quiet overline, above the title. */
   lead?: ReactNode;
   /** The title, the intro, the verified number. */
   identity?: ReactNode;
@@ -68,13 +62,13 @@ export interface DoorFrameProps {
    * frame's foot (a toast) is placed clear of it, though the action's words wrap by language.
    */
   onFooterHeight?: (height: number) => void;
-  /** Which measure the task column takes. The native half has one column and reads none. */
+  /** Which measure the task column takes. */
   taskMeasure?: DoorTaskMeasure;
   column?: DoorColumn;
   /**
    * The frame is the window's height and never scrolls: the task takes the room left under the
-   * identity, and a part of it that holds more than fits scrolls itself (the role card's rows, whose head and heading stay). On a screen shorter than
-   * `DOOR_BOUNDED_MIN_HEIGHT` the column scrolls whole, as it does when this is omitted.
+   * identity, and a part of it that holds more than fits scrolls itself. On a screen shorter than
+   * 560 px the column scrolls whole, as it does when this is omitted.
    */
   bounded?: boolean;
   children: ReactNode;

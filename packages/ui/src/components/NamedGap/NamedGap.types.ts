@@ -3,12 +3,12 @@ import type { ReactElement } from 'react';
 
 export interface NamedGapSpec {
   /**
-   * The sentence, and it names **what** is missing: "No city yet", "No schedule yet", "No survey
+   * The sentence, and it names **what** is missing: "No city yet", "No schedule yet", "No
    * date yet". Never a dash, never "N/A", never an empty string dressed as a value.
    */
   gap?: TranslatedText | ReactElement;
   /**
-   * `headline` — a stat's value footprint (15px). `field` — under a label (13px). `cell` — a table
+   * `headline` — a stat's value footprint (14px). `field` — under a label (13px). `cell` — a table
    * cell (13px). Never the value's own 32px: a gap states, it does not shout.
    */
   scale?: 'headline' | 'field' | 'cell';
@@ -23,6 +23,3 @@ export interface NamedGapSpec {
 
 /** What every `gap` host prop takes: the sentence, a spec, or a ready node. */
 export type NamedGapInput = TranslatedText | ReactElement | NamedGapSpec;
-
-/** The three scales, and the one place each scale's ring and gap are declared. */
-export type NamedGapScale = NonNullable<NamedGapSpec['scale']>;

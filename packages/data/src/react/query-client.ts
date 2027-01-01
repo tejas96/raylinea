@@ -4,7 +4,7 @@ import { DataError } from '../errors/errors';
 const MAX_QUERY_RETRIES = 2;
 
 /**
- * Query defaults live HERE — one definition for both platforms, which had drifted.
+ * Query defaults live HERE — one definition.
  *
  * Retry is a NAMED policy, not a count. `retry: 1` retried everything: a 403 was re-sent to
  * be refused again, a validation failure was re-submitted, and a user who navigated away had

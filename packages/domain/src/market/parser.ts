@@ -1,41 +1,31 @@
 import { z } from 'zod';
-import { CALLING_RULES_PACK_SCHEMA } from '../calling/pack-schema';
-import { CERTIFICATION_SCHEMES_PACK_SCHEMA } from '../certification/pack-schema';
 import { FORMAT_PACK_SCHEMA } from '../format/pack-schema';
-import { PRICE_BOOK_PACK_SCHEMA } from '../pricing/pack-schema';
-import { isReleaseBeforeEntry } from '../pricing/release-before';
-import { PAYMENT_RAILS_PACK_SCHEMA } from '../rails/pack-schema';
-import { SUBSIDY_PACK_SCHEMA } from '../subsidy/pack-schema';
+import { MESSAGING_PACK_SCHEMA } from '../messaging/pack-schema';
 import { TAX_PACK_SCHEMA } from '../tax/pack-schema';
 import { marketCode } from './code';
 import type { PackEnvelope } from './envelope';
+import type { PackKey } from './keys';
 import type { MarketPack } from './pack';
+import { isRecord } from './stored-values';
 import { packVersion } from './version';
 
-/** The keys a row stores today: `MarketPack`'s own, in `PACK_KEYS` order (`dataRights` waits). */
-export type StoredPackKey = Exclude<keyof MarketPack, 'market' | 'version'>;
-
 /**
- * One schema per stored key, each typed to its key's own type — a key added to `MarketPack`
- * fails to compile here until its schema exists, and a schema whose output drifts from the key's
- * type fails the same way. Key order is `PACK_KEYS`'s.
+ * One schema per `PACK_KEYS` name, each typed to its key's own type: a name without its schema, or a
+ * schema whose output drifts from the key's type, fails to compile here. A key added to `MarketPack`
+ * alone fails where `parseStoredPack` builds the pack.
  */
-export const PACK_SCHEMAS: {
-  readonly [K in StoredPackKey]: z.ZodType<MarketPack[K], z.ZodTypeDef, unknown>;
+const PACK_SCHEMAS: {
+  readonly [K in PackKey]: z.ZodType<MarketPack[K], z.ZodTypeDef, unknown>;
 } = {
   tax: TAX_PACK_SCHEMA,
-  subsidy: SUBSIDY_PACK_SCHEMA,
-  callingRules: CALLING_RULES_PACK_SCHEMA,
-  paymentRails: PAYMENT_RAILS_PACK_SCHEMA,
-  certificationSchemes: CERTIFICATION_SCHEMES_PACK_SCHEMA,
+  messaging: MESSAGING_PACK_SCHEMA,
   formats: FORMAT_PACK_SCHEMA,
-  priceBook: PRICE_BOOK_PACK_SCHEMA,
 };
 
 /** One thing wrong with a stored pack: which key, where inside it, and what was found there. */
 export interface PackIssue {
   readonly key: string;
-  /** Dotted path inside the key — `platformSale.rateBasisPoints`; empty for the key itself. */
+  /** Dotted path inside the key — `phone.dialCode`; empty for the key itself. */
   readonly path: string;
   readonly found: string;
 }
@@ -44,7 +34,7 @@ export type StoredPackRead =
   | { readonly ok: true; readonly pack: MarketPack; readonly dropped: readonly PackIssue[] }
   | { readonly ok: false; readonly issues: readonly PackIssue[] };
 
-/** The seven keys as one object: a missing key is zod's to name; a stranger is dropped (`droppedKeys`). */
+/** The keys as one object: a missing key is zod's to name; a stranger is dropped (`droppedKeys`). */
 const PAYLOAD_SCHEMA = z.object(PACK_SCHEMAS);
 
 /**
@@ -74,8 +64,7 @@ export function parseStoredPack(envelope: PackEnvelope): StoredPackRead {
 
 /**
  * The stored pack, or a throw naming every key and path — for a server read, where a malformed row
- * is a platform fault: the request answers `INTERNAL` and the log carries this message, and no
- * quote is ever priced from a figure the parser refused.
+ * is a platform fault: the request answers `INTERNAL` and the log carries this message.
  */
 export function readStoredPack(envelope: PackEnvelope): {
   readonly pack: MarketPack;
@@ -121,7 +110,6 @@ function droppedKeys(stored: unknown, kept: unknown, path: readonly string[]): P
   if (!isRecord(stored) || !isRecord(kept)) return [];
   return Object.entries(stored).flatMap(([name, value]) => {
     if (Object.hasOwn(kept, name)) return droppedKeys(value, kept[name], [...path, name]);
-    if (isReleaseBeforeEntry([...path, name])) return [];
     return [issueAt([...path, name], 'not declared by this code — dropped')];
   });
 }
@@ -129,8 +117,4 @@ function droppedKeys(stored: unknown, kept: unknown, path: readonly string[]): P
 function issueAt(path: readonly string[], found: string): PackIssue {
   const [key = '', ...inside] = path;
   return { key, path: inside.join('.'), found };
-}
-
-function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

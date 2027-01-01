@@ -1,22 +1,8 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { FIGURE_SLOT } from '@raylinea/domain';
-import { reasonPage } from '../ActionReason/ActionReason.logic';
-import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
 import type { ButtonTone, ButtonVariant } from './Button.types';
 
-/**
- * Off WITH a sentence to hear: the control stays reachable and its press opens the reason — a
- * `Button`'s pill or an `IconButton`'s circle alike. A spec with no sentence opens nothing and
- * describes nothing, so the control stays natively disabled.
- */
-export function isStatedOff(
-  disabled: boolean,
-  disabledReason: ActionReasonSentence | undefined,
-): boolean {
-  return disabled && reasonPage(disabledReason) !== '';
-}
-
-/** A tone colours a secondary or ghost pill's words; the filled pills keep their own. */
+/** A tone colours a secondary or ghost button's words; the filled pills keep their own. */
 export function toneOf(
   variant: ButtonVariant,
   tone: ButtonTone | undefined,
@@ -44,10 +30,10 @@ export function retryOf(
   return { retry: onRetry, label };
 }
 
-/** One stretch of a label: words, or a figure drawn in mono. */
+/** One stretch of a label: words, or a figure, its digits all one width. */
 export interface LabelRun {
   readonly text: string;
-  readonly mono: boolean;
+  readonly figure: boolean;
 }
 
 /** The label's runs, each `FIGURE_SLOT` filled with its figure in the order the words hold them. */
@@ -56,8 +42,8 @@ export function labelRunsOf(label: string, figures: readonly string[]): readonly
   return pieces.flatMap((words, index) => {
     const filled = index < pieces.length - 1 ? figures[index] : undefined;
     return [
-      ...(words === '' ? [] : [{ text: words, mono: false }]),
-      ...(filled === undefined ? [] : [{ text: filled, mono: true }]),
+      ...(words === '' ? [] : [{ text: words, figure: false }]),
+      ...(filled === undefined ? [] : [{ text: filled, figure: true }]),
     ];
   });
 }

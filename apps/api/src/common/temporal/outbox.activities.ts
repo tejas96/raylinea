@@ -16,7 +16,7 @@ const SWEEP_EVERY = '1 minute';
  */
 @Injectable()
 export class OutboxActivityRegistration implements OnModuleInit {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TemporalActivityHost) private readonly host: TemporalActivityHost,
     @Inject(OutboxDispatcher) private readonly dispatcher: OutboxDispatcher,

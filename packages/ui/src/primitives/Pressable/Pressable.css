@@ -1,11 +1,10 @@
 /* Pressable — the interaction floor lives HERE.
-   44px is the product's minimum touch target (WCAG 2.5.5); MIN_TOUCH_TARGET in
-   Pressable.types.ts is the same constant for the native half. Focus ring, pressed
-   scale and disabled treatment are owned here too — components compose, never re-answer. */
+   `touch-min` is the least room a press takes: 36px for a mouse, 44px under a finger (WCAG 2.5.5).
+   Focus ring and disabled treatment are owned here too; the press itself is `shadcn/press`. */
 
 .hg-pressable {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,22 +14,13 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  border-radius: var(--rf-md);
+  border-radius: var(--r-sm);
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-standard);
 }
 
 .hg-pressable:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-}
-
-.hg-pressable:active:not(:disabled) {
-  transform: scale(var(--press-scale));
-}
-
-.hg-pressable[data-sink="icon"]:active:not(:disabled) {
-  transform: scale(var(--press-scale-icon));
 }
 
 .hg-pressable:disabled {

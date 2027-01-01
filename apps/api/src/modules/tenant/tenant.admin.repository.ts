@@ -1,17 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, membershipRole, tenant, tenantMembership, userAccount } from '@raylinea/db';
-import {
-  type Entitlement,
-  FOUNDER_ROLE,
-  type TrancheTemplateDefault,
-  type UiLanguage,
-} from '@raylinea/domain';
+import { type Db, tenant, tenantMembership, userAccount } from '@raylinea/db';
+import type { UiLanguage } from '@raylinea/domain';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { startTrial } from '../billing/billing.public';
-import { seedTenantSettings } from '../settings/settings.public';
 
 export interface TenantRow {
   readonly id: string;
@@ -21,14 +14,12 @@ export interface TenantRow {
   readonly currencyCode: string;
   readonly defaultLanguage: UiLanguage;
   readonly timezone: string;
-  readonly segment: 'residential' | 'ci' | 'both' | null;
-  readonly typicalSystemKwp: string | null;
 }
 
 /**
  * The two writes that cross tenancy by nature, so they ride the admin pool: company signup —
- * the tenant, the owner membership and the owner role in ONE transaction, so the signer is EPC
- * Owner from the first moment — and the likely-existing-workspace read a
+ * the tenant and the owner's membership in ONE transaction, so the signer owns the company from the
+ * first moment — and the likely-existing-workspace read a
  * signup steers on before it has a tenant to be scoped by.
  */
 /** What the steer can meaningfully show; a match beyond this changes no decision. */
@@ -36,7 +27,7 @@ const SIMILAR_TENANT_CEILING = 25;
 
 @Injectable()
 export class TenantAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async createWithOwner(input: {
@@ -46,10 +37,6 @@ export class TenantAdminRepository {
     currencyCode: string;
     defaultLanguage: UiLanguage;
     timezone: string;
-    /** The book's trial limits in the company's market. */
-    trialLimits: readonly Entitlement[];
-    /** The standard payment splits, in the creator's words. */
-    standardSplits: readonly TrancheTemplateDefault[];
     ownerUserId: string;
     ownerName: string;
     now: number;
@@ -87,22 +74,15 @@ export class TenantAdminRepository {
         })
         .returning(tenantColumns());
       if (!created) throw new Error('tenant insert returned no row');
-      const [membership] = await tx
-        .insert(tenantMembership)
-        .values({
-          tenantId: created.id,
-          userAccountId: input.ownerUserId,
-          status: 'active',
-          lastActiveAt: now,
-          coachMarksDismissed: 0,
-          authorizationVersion: 0,
-          createdAt: now,
-        })
-        .returning({ id: tenantMembership.id });
-      if (!membership) throw new Error('tenant_membership insert returned no row');
-      await tx
-        .insert(membershipRole)
-        .values({ tenantId: created.id, membershipId: membership.id, rolePreset: FOUNDER_ROLE });
+      await tx.insert(tenantMembership).values({
+        tenantId: created.id,
+        userAccountId: input.ownerUserId,
+        status: 'active',
+        isOwner: true,
+        lastActiveAt: now,
+        authorizationVersion: 0,
+        createdAt: now,
+      });
       // The signer's name is a signup fact; it lands on the account with the company.
       // Only when it differs: an unchanged name taking the row lock would hold it for the rest
       // of this transaction, and every signup by the same person would queue behind it.
@@ -115,15 +95,6 @@ export class TenantAdminRepository {
             sql`${userAccount.name} is distinct from ${input.ownerName}`,
           ),
         );
-      // What a company has before its owner touches a setting: the corridor, the
-      // empty profile, the two standard splits — in this transaction, so none is ever missing.
-      await seedTenantSettings(tx, {
-        tenantId: created.id,
-        now: input.now,
-        standardSplits: input.standardSplits,
-      });
-      // The trial starts with the company, no card and no billing step.
-      await startTrial(tx, { tenantId: created.id, now: input.now, limits: input.trialLimits });
       return { outcome: 'created', row: created };
     });
   }
@@ -158,7 +129,5 @@ export function tenantColumns() {
     currencyCode: tenant.currencyCode,
     defaultLanguage: tenant.defaultLanguage,
     timezone: tenant.timezone,
-    segment: tenant.segment,
-    typicalSystemKwp: tenant.typicalSystemKwp,
   };
 }

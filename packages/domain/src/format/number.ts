@@ -12,7 +12,7 @@ import type { FormatPack } from './pack';
 /** Everything a caller can hand a formatter at runtime, including from untyped code. */
 export type Numberish = number | string | null | undefined;
 
-/** A blank, a null or a non-number renders as nothing — never as `NaN` on a customer's screen. */
+/** A blank, a null or a non-number renders as nothing — never as `NaN` on a screen. */
 export function isRenderableNumber(value: Numberish): value is number | string {
   return value !== null && value !== undefined && value !== '' && !Number.isNaN(Number(value));
 }

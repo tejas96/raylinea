@@ -27,10 +27,10 @@ export async function createTemporalClient(): Promise<Client> {
 }
 
 /**
- * The client, connected on FIRST USE rather than at boot (owner ruling). The
+ * The client, connected on FIRST USE rather than at boot. The
  * environment is still validated when the process starts — a misconfigured service refuses to
  * boot — but the socket opens only when a workflow is first started, signalled or queried. So an
- * api whose work is reads keeps serving them while Temporal is down, and a test that starts no
+ * api whose work is reads keeps serving them while Temporal is down, and a script that starts no
  * workflow needs no Temporal at all.
  *
  * Still ONE channel per process: the first caller connects and every later one shares it. A
@@ -40,11 +40,6 @@ export async function createTemporalClient(): Promise<Client> {
 @Injectable()
 export class TemporalConnection {
   private opening: Promise<Client> | undefined;
-
-  /** Whether a connect was ever attempted — what a boot test asserts stayed false. */
-  get opened(): boolean {
-    return this.opening !== undefined;
-  }
 
   client(): Promise<Client> {
     if (this.opening === undefined) {

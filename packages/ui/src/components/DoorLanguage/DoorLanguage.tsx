@@ -12,11 +12,16 @@ export function DoorLanguage({ label, current, names, onChoose }: DoorLanguagePr
         align="end"
         selection="single"
         label={label}
-        trigger={
-          <Button variant="ghost" size="sm" icon={<ShellGlyph name="globe" size="sm" />}>
+        trigger={(opener) => (
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={<ShellGlyph name="globe" size="sm" />}
+            opener={opener}
+          >
             {names[current]}
           </Button>
-        }
+        )}
         items={UI_LANGUAGES.map((code) => ({
           key: code,
           label: names[code],

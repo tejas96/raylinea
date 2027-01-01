@@ -1,43 +1,32 @@
-# @raylinea/worker — NestJS standalone: durable orchestration and heavy compute
+# @raylinea/worker — the background jobs, on Temporal
 
-Orchestration is Temporal; the local stack, its runbooks and traps are in
-`infra/temporal/README.md`. No HTTP surface.
+No HTTP. Temporal itself is in `infra/temporal/`.
 
-## Folder shape
+## Where files go
 
-```
-src/{config,common,modules}
-src/worker.workflows.ts                        the bundle's ONE entry: re-exports every area's workflows
-src/modules/<area>/<area>.workflows.ts         DETERMINISTIC. The sequence.
-                   <area>.public.ts            what the root composes; asserts the name match
-                   <area>.activities.types.ts  only where the steps run here: their signatures
-                   <area>.activities.ts        only where the steps run here: the side effects
-src/modules/import/import.phases.ts            the spreadsheet imports' one phase sequence; no workflow of its own
-```
+- `src/worker.workflows.ts`: the one entry of the workflow bundle. It re-exports every area's workflows.
+- `src/modules/<area>/<area>.workflows.ts`: the sequence. Deterministic: no clock, no I/O.
+- `<area>.public.ts`: what the root composes. It asserts that the names match.
+- `<area>.activities.ts` and `<area>.activities.types.ts`: the side effects, only when they run here.
+- Copy `modules/platform/` when the steps run here, `modules/outbox/` when they run in the api.
 
-Model a new area on `modules/platform/` when its steps run here, or on `modules/outbox/` when they
-run in the api beside their data (no activity files, the workflow typed against the contract's
-activity interface, the registration carrying no activities).
+## Rules
 
-## Commands
-
-```
-pnpm --filter @raylinea/worker dev | build | typecheck
-```
-
-## Local conventions
-
-- Every side effect is an activity; idempotent activities and `patched()` for a changed workflow:
-  `infra/temporal/README.md` §5–6.
-- The workflow type name must equal its exported function name — a mismatch starts, then fails
-  every task. Modelling on `modules/platform/` carries the `satisfies` that asserts it.
+- A job starts from an outbox row (`apps/api/CLAUDE.md`). Its workflow id comes from the row's event id, so it never runs twice.
+- Every side effect is an activity, and every activity is safe to run again.
+- A payload carries ids, never a document or a person's data: the history keeps it for 30 days.
+- A payload only grows. Never remove or retype a field.
+- Put a changed workflow behind `patched(id)`. After 30 days ship `deprecatePatch(id)`, then remove the branch. Nothing checks this for you.
+- A job on a clock is a Temporal schedule that the api makes, never a timer in a process.
+- A workflow's type name equals its exported function name.
 
 ## Done means
 
-The workflow driven through the api route that starts it, against the local Temporal · idempotency
-proven for anything that touches money.
+- The workflow ran through the api route that starts it, and a second run changed nothing.
 
 ## Traps
 
-- The local Temporal token from `pnpm infra:token` lives 12 hours; the api and worker re-read its file every minute → re-mint it with `pnpm infra:token` when it runs out; a worker that already logged `Request unauthorized` is restarted.
-- `dev` reloads the source but runs the BUILT `dist/workflow-bundle.js`, and the bundle reads the compiled `dist/`, so until it is built a workflow edit never runs and its handoff completes doing nothing → after any `*.workflows.ts` change, `pnpm --filter @raylinea/worker build` (it compiles, then emits the bundle; `build:workflows` alone is not enough), then restart the worker; the `worker` launch configuration builds before it starts.
+- After a change in a `*.workflows.ts`, run `pnpm --filter @raylinea/worker build` and restart the worker: `dev` runs the built bundle.
+- The local token lives 12 hours. `Request unauthorized` in the log: run `pnpm infra:token`, then restart the worker.
+- Never `rm -rf` `infra/temporal/pki/` while the containers run. Use `infra/temporal/scripts/make-dev-pki.sh`.
+- `temporal workflow list` can be empty right after a start. Ask for a run by its id.

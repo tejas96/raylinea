@@ -1,4 +1,4 @@
-import { asciiDigits } from '../import/text';
+import { asciiDigits } from './digits';
 import type { FormatPack } from './pack';
 
 /**
@@ -34,11 +34,9 @@ function groupNationalNumber(digits: string, groups: readonly number[]): string 
  * The national number, digits only — `+91 98450 27746` → `9845027746`. THIS MARKET's calling code
  * is stripped where the value carries it, and a value without one is already national.
  *
- * Exported because the series a caller line belongs to is a property of the national number,
- * and `calling/routing.ts` reads it. One derivation, so a display and a compliance
- * check can never disagree about where the code ends.
+ * One derivation, so a display and a check can never disagree about where the code ends.
  */
-export function nationalNumber(pack: FormatPack, value: string): string {
+function nationalNumber(pack: FormatPack, value: string): string {
   const raw = value.trim();
   const digits = raw.replace(NON_DIGIT, '');
   const code = pack.phone.dialCode.replace(NON_DIGIT, '');
@@ -135,7 +133,7 @@ function onlyDiallingPrefix(prefix: string, code: string): boolean {
  * number's shape. `null` when the text is not a number this market can store: too few digits, too
  * many, or digits before the national number that are no dialling prefix.
  */
-export function phoneE164Of(pack: FormatPack, raw: string): string | null {
+function phoneE164Of(pack: FormatPack, raw: string): string | null {
   const typed = asciiDigits(raw);
   const code = pack.phone.dialCode.replace(NON_DIGIT, '');
   const { nsnLength } = pack.phone;

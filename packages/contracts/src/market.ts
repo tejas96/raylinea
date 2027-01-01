@@ -25,9 +25,8 @@ const tenantReadableShape = Object.fromEntries(
 
 /**
  * The current version of one market's pack, for tenant use: the envelope and the
- * tenant-readable keys. `priceBook` is not a property here and can never become one by
- * accident — the shape is built from `TENANT_READABLE_KEYS`, and `.strict()` turns a leaked
- * key into a response-validation failure rather than a silently stripped field.
+ * tenant-readable keys. The shape is built from `TENANT_READABLE_KEYS`, and `.strict()` turns a
+ * leaked key into a response-validation failure rather than a silently stripped field.
  */
 export const marketPackReadSchema = z
   .object({
@@ -47,7 +46,7 @@ export const marketPackContract = c.router({
     method: 'GET',
     path: '/market-packs/:marketCode',
     pathParams: z.object({ marketCode: marketCodeSchema }),
-    summary: 'The current published version of one market pack, without the price book',
+    summary: 'The current published version of one market pack',
     responses: {
       200: marketPackReadSchema,
       404: errorEnvelope(baseError('NOT_FOUND')),

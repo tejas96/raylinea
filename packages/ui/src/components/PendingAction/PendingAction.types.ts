@@ -21,9 +21,8 @@ export type PendingActionAlign = 'left' | 'right';
 interface PendingActionOwnSpec {
   /**
    * **The act being awaited, named** — "Assigning to Priya Sharma", "Moving to Installation".
-   * Present tense, because it is happening. This is the prop `Button loading` has no equivalent
-   * of: it replaces its label with a spinner, deleting the name of the thing the reader is
-   * waiting on.
+   * Present tense, because it is happening. `Button`'s `loading` says no such line: its spinner
+   * covers the words, so the eye loses what is awaited.
    */
   label?: ReactNode;
   /**
@@ -69,7 +68,7 @@ interface PendingActionLeaving {
 
 /** A returned line the reader may only try again. */
 interface PendingActionRetried extends PendingActionLeaving {
-  /** A 44px retry on a returned act. The act is the caller's to re-fire, not the row's. */
+  /** A retry on a returned act. The act is the caller's to re-fire, not the row's. */
   onRetry: () => void;
   onDismiss?: undefined;
   dismissLabel?: undefined;
@@ -80,7 +79,7 @@ interface PendingActionRetried extends PendingActionLeaving {
  * pass it — and may try again.
  */
 interface PendingActionClearable extends PendingActionLeaving {
-  /** A 44px retry on a returned act. The act is the caller's to re-fire, not the row's. */
+  /** A retry on a returned act. The act is the caller's to re-fire, not the row's. */
   onRetry?: () => void;
   /** Clears the returned line. */
   onDismiss: () => void;
@@ -88,10 +87,8 @@ interface PendingActionClearable extends PendingActionLeaving {
   dismissLabel: TranslatedText;
 }
 
-export type PendingActionSpec = PendingActionOwnSpec &
+export type PendingActionProps = PendingActionOwnSpec &
   (PendingActionKept | PendingActionRetried | PendingActionClearable);
-
-export type PendingActionProps = PendingActionSpec;
 
 /**
  * The travelling segment on its own — an operation whose end is not known. Under

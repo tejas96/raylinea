@@ -11,7 +11,7 @@ import { MarketPackService } from './market.service';
  */
 @Controller()
 export class MarketPackController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(MarketPackService) private readonly packs: MarketPackService) {}
 
   @TsRestHandler(marketPackContract)

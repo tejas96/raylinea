@@ -1,7 +1,6 @@
-// Reduced motion is read in one place, packages/ui's primitives/use-reduced-motion: its web half asks
-// matchMedia once, its phone half asks React Native once, and each follows every change. A component
-// that asks AccessibilityInfo or prefers-reduced-motion itself is a second answer, and seven of them
-// had drifted — some never stilled, some never woke.
+// Reduced motion is read in one place, packages/ui's primitives/use-reduced-motion: it asks
+// matchMedia once and follows every change. A component that asks prefers-reduced-motion itself is
+// a second answer, and one that drifts never stills or never wakes.
 JsCallExpression() as $call where {
   $call <: or {
     includes "ReduceMotion",
@@ -9,5 +8,5 @@ JsCallExpression() as $call where {
     includes "reduced-motion"
   },
   $call <: r"(?s).*(?:\bisReduceMotionEnabled\s*\(|['\x22]reduceMotionChanged['\x22]|\bmatchMedia\s*\(\s*['\x22`][^'\x22`]*prefers-reduced-motion).*",
-  register_diagnostic(span=$call, message="Read reduced motion through useReducedMotion (packages/ui/src/primitives/use-reduced-motion), never AccessibilityInfo or matchMedia itself.")
+  register_diagnostic(span=$call, message="Read reduced motion through useReducedMotion (packages/ui/src/primitives/use-reduced-motion), never matchMedia itself.")
 }

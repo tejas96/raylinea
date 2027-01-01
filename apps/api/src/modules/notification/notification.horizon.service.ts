@@ -15,7 +15,7 @@ const PURGE_BATCHES_PER_RUN = 100;
  */
 @Injectable()
 export class NotificationHorizonService {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(NotificationHorizonAdminRepository)
     private readonly rows: NotificationHorizonAdminRepository,

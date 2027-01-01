@@ -8,7 +8,7 @@ export interface CaptureLineInput {
   accept: string;
   capture: 'user' | 'environment' | undefined;
   maxSizeMB: number;
-  /** The web takes a drop; a phone only browses. */
+  /** Takes a drop; else it only browses. */
   drop: boolean;
   words: DropzoneWords;
 }
@@ -16,9 +16,8 @@ export interface CaptureLineInput {
 /**
  * The line UNDER the label.
  *
- * THE NAME OF THE ACT SURVIVES THE WAIT: "Uploading…" is this line, never the label — replacing the
- * label is the shape the readme names as a defect on `Button loading`. The spinner is the progress
- * channel; the state goes here, where the hint lives.
+ * THE NAME OF THE ACT SURVIVES THE WAIT: "Uploading…" is this line, never the label. The spinner is
+ * the progress channel; the state goes here, where the hint lives.
  *
  * The browse line names the file types and the ceiling from `maxSizeMB`, never a size of its own: a
  * component that states a limit nobody told it promises one thing while the caller refuses another.

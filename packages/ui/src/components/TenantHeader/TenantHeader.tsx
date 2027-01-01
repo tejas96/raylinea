@@ -1,20 +1,13 @@
-import type { CSSProperties, JSX } from 'react';
-import { createElement, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { useState } from 'react';
 import { classNames } from '../../primitives/class-names';
-import type { TenantHeaderProps, TenantMarkProps } from './TenantHeader.types';
+import type { TenantMarkProps } from './TenantHeader.types';
 import { isLogoUrl, tenantInitials } from './tenant-initials';
 
 /** Per-instance sizes ride into TenantHeader.css as custom properties. */
 type CssVars = CSSProperties & Record<`--${string}`, string>;
 
 interface WebTenantMarkProps extends TenantMarkProps {
-  className?: string;
-  style?: CSSProperties;
-}
-
-interface WebTenantHeaderProps extends TenantHeaderProps {
-  /** Element to render. Default `header`. */
-  as?: keyof JSX.IntrinsicElements;
   className?: string;
   style?: CSSProperties;
 }
@@ -78,14 +71,7 @@ function TenantMarkGlyph({
 /**
  * The mark + name lockup. Inline, one line, sized for a top bar by default.
  *
- * Identity, never theme. The fallback monogram fills with `--tenant-mark`, a token that exists
- * ONLY inside a `CustomerSurface`: on a customer link page it takes the tenant's colour with no
- * prop, and in the operator top bar the token is unset, so it falls back to neutral and the
- * operator chrome looks the same for every tenant.
- *
- * It reads `--tenant-mark`, not the raw `--tenant-brand`, because the monogram is a fill WITH
- * LETTERS ON IT. `CustomerSurface` gates that pair on `bestTextOn(brand).passes`, so this
- * component holds no contrast opinion of its own and cannot disagree with `DocumentPreview`.
+ * Identity, never theme: without a logo the monogram is neutral, the same for every tenant.
  */
 export function TenantMark({
   logo,
@@ -109,44 +95,3 @@ export function TenantMark({
     </span>
   );
 }
-
-/**
- * The page-level identity band for a customer link page: the tenant's identity, then the page's
- * own words. Mount it inside `CustomerSurface` and the tenant's colour arrives through the token
- * scope with no prop.
- */
-export function TenantHeader({
-  logo,
-  name,
-  caption,
-  size = 44,
-  actions,
-  align = 'left',
-  as = 'header',
-  className,
-  style,
-}: WebTenantHeaderProps) {
-  return createElement(
-    as,
-    {
-      className: classNames('hg-tenant-header', className),
-      'data-align': align,
-      style,
-    },
-    <span className="hg-tenant-header-lockup" key="lockup">
-      <TenantMark logo={logo} name={name} size={size} showName={false} />
-      <span className="hg-tenant-header-text">
-        <span className="hg-tenant-header-name">{name}</span>
-        {caption === undefined ? null : <span className="hg-tenant-header-caption">{caption}</span>}
-      </span>
-    </span>,
-    actions ? (
-      <span className="hg-tenant-header-actions" key="actions">
-        {actions}
-      </span>
-    ) : null,
-  );
-}
-
-/** The inline lockup, for a top bar. Same component as `TenantMark`. */
-TenantHeader.Mark = TenantMark;

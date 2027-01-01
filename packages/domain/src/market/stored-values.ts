@@ -1,8 +1,5 @@
 import { z } from 'zod';
-import { clockTimeOfMinutes } from '../calling/clock-time';
 import { UI_LANGUAGES, type UiLanguage } from '../format/languages';
-import { basisPoints } from '../money/basis-points';
-import { minorUnits } from '../money/minor-units';
 import { marketCode } from './code';
 
 /**
@@ -27,15 +24,9 @@ export function minted<In, Out>(
   });
 }
 
-/** An amount a pack declares — a price, a cap, a threshold, a subsidy. Never a credit. */
-export const packAmount = minted(z.number().nonnegative(), minorUnits);
-export const packRate = minted(z.number(), basisPoints);
-export const packClockTime = minted(z.number(), clockTimeOfMinutes);
 export const packMarketCode = minted(z.string(), marketCode);
 
-/** A quantity a pack measures that may be fractional — a width in kWp. */
-export const packCount = z.number().nonnegative();
-/** A number a pack counts in whole units — digits, a length, parts, hours, days, months, years. */
+/** A number a pack counts in whole units — digits, a length, parts. */
 export const packWhole = z.number().int().nonnegative();
 
 /** One of a closed set of numbers, as the type spells them — a month, a weekday. */
@@ -56,3 +47,8 @@ export function perLanguage<T>(value: z.ZodType<T, z.ZodTypeDef, unknown>) {
   return z.object({ ...optional, en: value });
 }
 export const packLabel = perLanguage(z.string());
+
+/** A stored value that is an object with keys, not a list or `null`. */
+export function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}

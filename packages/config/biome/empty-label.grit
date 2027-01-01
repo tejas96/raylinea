@@ -1,4 +1,4 @@
-// An accessible label is never blank: label, aria-label, accessibilityLabel or closeLabel given "", '', ``
+// An accessible label is never blank: label, aria-label or closeLabel given "", '', ``
 // (or the same inside {}), whitespace only — as a JSX attribute, an object property or a default.
 or {
   JsPropertyObjectMember(),
@@ -14,6 +14,6 @@ or {
     includes "label",
     includes "Label"
   },
-  $pair <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:label|aria-label|accessibilityLabel|closeLabel)[\x22\x27]?\s*[:=]\s*(?:(?:\x22\s*\x22|\x27\s*\x27|\x60\s*\x60)|\{\s*(?:\x22\s*\x22|\x27\s*\x27|\x60\s*\x60)\s*\}).*",
+  $pair <: r"(?s)(?:[\w$]+\.)*[\x22\x27]?(?:label|aria-label|closeLabel)[\x22\x27]?\s*[:=]\s*(?:(?:\x22\s*\x22|\x27\s*\x27|\x60\s*\x60)|\{\s*(?:\x22\s*\x22|\x27\s*\x27|\x60\s*\x60)\s*\}).*",
   register_diagnostic(span=$pair, message="An accessible label is empty, so a screen reader reads nothing — give the control its words from @raylinea/i18n.")
 }

@@ -1,22 +1,9 @@
 # @raylinea/theme — every visual value, typed once
 
-- **`src/tokens/` is the one source.** Colours (`colors.ts`: light, dark, and field mode as a light
-  variant), type, spacing, radius, elevation and motion are typed TypeScript. A colour name is
-  declared once in `COLOR_TOKENS`, and each palette is a `Record` over it, so a palette missing one
-  does not compile.
-- **A new colour pair is declared in `src/contrast.ts`** with its floor, in light, dark and field
-  mode.
-- Consumers read `dist/`: after editing `src/`, run `pnpm --filter @raylinea/theme build`.
-- The build's outputs are the `package.json` exports; `dist/android-res/` (the palette as Android
-  `values` and `values-night`) is also added as a resource folder by the phone's `build.gradle`.
-
-## Traps
-
-- A colour on the phone is a system colour (iOS dynamic, Android resource), not a hex: arithmetic
-  on one fails at run time → a style reads `colors` from `packages/ui`'s `Color` primitive, and
-  arithmetic reads `theme.palettes` (`usePalette` for the scheme on screen).
-- The iOS launch screen cannot read the theme → its `SplashCanvas` colour set is kept equal to
-  `--canvas` by hand.
-- A web font file in `assets/fonts` that is not named in `BUNDLED_FACES` is never shipped, and a
-  family whose file reads another name fails the build.
-- A dark well (`canvas-sunken`: a track, a skeleton, a disabled box) darker than the page cannot be seen on it, and no contrast pair catches it, since a track has no floor → in dark a well is a step LIGHTER than `canvas` and darker than `fill-hover`.
+- `src/tokens/` is the one source: colour, type, spacing, corners, shadow, motion.
+- A colour name is declared once in `COLOR_TOKENS`. Light and dark must hold every name, or it does not compile.
+- Field mode is light plus its own changes. No check tells you that a new colour needs one: look at it.
+- A new colour pair joins `src/contrast.ts` with its lowest contrast, for light, dark and field.
+- After an edit, run `pnpm --filter @raylinea/theme build`: consumers read `dist/`.
+- A web font in `assets/fonts` ships only when `BUNDLED_FACES` names it.
+- In dark, a well (`canvas-sunken`) is a step lighter than `canvas` and darker than `fill-hover`, or nobody sees it. No check catches this.

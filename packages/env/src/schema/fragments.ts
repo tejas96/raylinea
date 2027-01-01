@@ -17,51 +17,10 @@ export const databaseUrlSchema = z.string().url().startsWith('postgres');
 export const adminDatabaseUrlSchema = databaseUrlSchema.optional();
 
 /**
- * The TCP/RESP endpoint, never the Upstash REST URL.
- *
- * Redis is NOT the orchestrator any more — that moved to Temporal, which has its own
- * PostgreSQL and never touches this. Redis stays for rate limiting and SSE fan-out,
- * and for the superseded BullMQ scaffold until Track 7 cuts over.
- * Removing BullMQ therefore does not remove this variable.
- *
- * Temporal's own connection variables (address, namespace, mTLS paths, token source) land in
- * Track 7 WITH their first consumer — a validated variable nothing reads is a required
- * setting nobody can explain.
- */
-export const redisUrlSchema = z.string().url().startsWith('redis');
-
-/**
  * Secrets get a length floor and NEVER a default — a dev fallback silently ships a
  * predictable signing key to production. Absent value ⇒ the app refuses to boot.
  */
 export const secretSchema = z.string().min(32);
-
-/**
- * A Google service account, base64 of the JSON the console downloads. Validated HERE rather than
- * at the first send: a truncated paste is a boot failure with the key named, not a push that
- * silently never leaves. Absent is legitimate — the development adapter binds instead and writes
- * what it would have sent to the log, exactly as the message rail does.
- */
-export const serviceAccountJsonBase64Schema = z.string().superRefine((value, ctx) => {
-  let account: unknown;
-  try {
-    account = JSON.parse(Buffer.from(value, 'base64').toString('utf8'));
-  } catch {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'not base64 of a JSON document' });
-    return;
-  }
-  const { type, project_id, client_email, private_key } = (account ?? {}) as Record<
-    string,
-    unknown
-  >;
-  if (type !== 'service_account' || !project_id || !client_email || !private_key) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message:
-        'decodes, but is not a service account with project_id, client_email and private_key',
-    });
-  }
-});
 
 /** Browser origin allowed by CORS and by the auth layer's trusted-origin list. */
 export const originSchema = z.string().url();
@@ -80,20 +39,17 @@ export const portSchema = z.coerce.number().int().min(1).max(65535).default(8080
 
 /**
  * The port apps/api binds when nothing says otherwise. A FRAGMENT rather than a literal in each
- * schema: the api's own default, the web's dev origin and the phone's two platform fallbacks are
- * one fact, and four copies are four places a moved port is half-moved. `CLAUDE.md` §5 fixes the
- * number itself — ports are dedicated and never reassigned.
+ * schema: the api's own default and the web's dev origin are one fact, and two copies are two places
+ * a moved port is half-moved. `CLAUDE.md` §5 fixes the number itself — ports are dedicated and never
+ * reassigned.
  */
 export const API_PORT_DEFAULT = 8084;
 
-/**
- * The port apps/web serves on when nothing says otherwise: the api's default web origin and the
- * phone's two platform fallbacks for the pages it shows in a web view are one fact.
- */
+/** The port the web app serves on when nothing says otherwise: the api's default web origin reads it. */
 export const WEB_PORT_DEFAULT = 3002;
 
 /** Node's conventional lifecycle switch. */
-export const nodeEnvSchema = z.enum(['development', 'test', 'production']).default('development');
+export const nodeEnvSchema = z.enum(['development', 'production']).default('development');
 
 /**
  * Temporal. Shared by apps/api (which STARTS workflows) and apps/worker (which
@@ -115,7 +71,7 @@ export const developmentPhonesSchema = z
   .string()
   .transform((list) => list.split(',').map((phone) => phone.trim()))
   .pipe(z.array(developmentPhoneSchema));
-/** One Google OAuth client id. Public: it ships in every app bundle that signs in with it. */
+/** One Google OAuth client id. Public: it ships in every client that signs in with it. */
 export const googleClientIdSchema = z.string().regex(/^[\w-]+\.apps\.googleusercontent\.com$/);
 /** A comma list of Google OAuth client ids, each trimmed; the ids a Google ID token may be issued for. */
 export const googleClientIdsSchema = z

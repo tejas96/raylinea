@@ -2,14 +2,14 @@
    the caller; the glyph is the non-colour channel. Colours are the semantic -text/-bg
    partners: the -text tokens are the only semantic colours allowed to set words, and every
    warning MARK takes --warning-text because --warning itself clears no contrast floor
-   (packages/theme colors). Weight is --fw-medium, the DS chip weight (StatusChip.jsx). */
+   (packages/theme colors). Weight is --fw-medium. */
 
 .hg-status-mark {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
-  padding: var(--sp-0-5) var(--sp-3);
-  border-radius: var(--r-pill);
+  padding: var(--sp-0-5) var(--sp-2);
+  border-radius: var(--r-sm);
   font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   line-height: var(--lh-body-sm);

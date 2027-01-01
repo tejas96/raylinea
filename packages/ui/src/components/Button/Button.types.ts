@@ -1,7 +1,7 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode, Ref } from 'react';
 import type { FocusAfter, FocusHandle } from '../../primitives/FocusAfter';
-import type { ActionReasonSentence } from '../ActionReason/ActionReason.types';
+import type { OpenerProps } from '../../shadcn/opener';
 
 /** A label's figures, and the whole line as a screen reader hears it. */
 export interface ButtonFigures {
@@ -9,7 +9,7 @@ export interface ButtonFigures {
   readonly spoken: TranslatedText;
 }
 
-/** primary = near-black (default, the identity marker); never make it coloured. */
+/** `primary` is the screen's main act, in the main colour; `secondary` any other act beside it. */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 
 /**
@@ -18,11 +18,8 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
  */
 export type ButtonSize = 'prominent' | 'lg' | 'md' | 'sm';
 
-/**
- * `danger`: the danger words, for a row's act that ends something. `inverse`: the words of an ink
- * surface, for a ghost act inside one — a toast's *Undo*.
- */
-export type ButtonTone = 'danger' | 'inverse';
+/** `danger`: the danger words, for a row's act that ends something. */
+export type ButtonTone = 'danger';
 
 export interface ButtonProps {
   /**
@@ -33,48 +30,38 @@ export interface ButtonProps {
   children: TranslatedText;
   /**
    * The figures the words hold as `FIGURE_SLOT`s — an amount in *Pay ₹3,999.00 now* — each drawn
-   * in mono where the translation placed it. The drawn runs are hidden from a screen
+   * with its digits in step where the translation placed it. The drawn runs are hidden from a screen
    * reader, so the line it hears, figures in place, comes with them.
    */
   figures?: ButtonFigures;
-  /** primary = near-black (default, the identity marker); never make it coloured */
+  /** Default `primary`. */
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
   /**
-   * **Why it is off** — *"when unavailable the control **STATES THE REASON**"*. It opens
-   * in the `Explainer` bubble above the pill (`ReasonExplainer`): a tap or click opens it, a second
-   * one closes it, and keyboard focus or a hover (where the pointer can hover) opens it too; nothing
-   * is drawn under the pill. The sentence stays the button's description for a screen reader.
-   * Renders only when `disabled` is also true: an available act has no reason.
-   *
-   * With a reason the button is `aria-disabled` and **stays focusable**, activation suppressed — a
-   * native `disabled` leaves the tab order, and a description on an unreachable element is never
-   * announced. Where the act is *absent* rather than off, render no button and let the surface carry
-   * a `ScopeNote`.
+   * **Why it is off**, in a tip over the button on a hover, on the keyboard's focus or on a tap
+   * (`Tip`); nothing is drawn under it. Read only while `disabled`: an act that is there has no
+   * reason. The button is then `aria-disabled` and stays focusable. Where the act is *absent* rather
+   * than off, render no button and let the surface say why.
    */
-  disabledReason?: ActionReasonSentence;
-  /** Holds the reason bubble open (`true`) or shut (`false`); unset lets a tap open it. */
-  reasonOpen?: boolean;
+  disabledReason?: TranslatedText;
   /**
-   * Replaces the label with a spinner for the eye; a screen reader still hears the words, and the
-   * button is busy. Web: a `spokenOnly` copy of the words and `aria-busy`. Native:
-   * `accessibilityLabel` and `accessibilityState.busy`. A press while loading sends nothing: the
-   * first press is still out.
+   * Its act is out: a spinner comes over the words, which keep their room and their voice, and the
+   * button is `aria-busy`. A press then sends nothing: the first is still out. Give `true` or `false`
+   * where the act can be out, so the change moves.
    */
   loading?: boolean;
   /**
-   * Leading icon node — a glyph this package draws: 20px at stroke 1.5, and a row act's glyph 16px
-   * at stroke 1.8 (`ShellGlyph` size `sm`).
+   * Leading icon node — a glyph this package draws: 20px, and a row act's glyph 16px
+   * (`ShellGlyph` size `sm`).
    */
   icon?: ReactNode;
   iconRight?: ReactNode;
   fullWidth?: boolean;
   /**
-   * `danger` on a `secondary` or `ghost` pill: the danger words and glyph on the white pill, for a
-   * row's act that ends something (Deactivate). `inverse` on a `ghost` pill inside an ink surface
-   * (a toast): the surface's own words, which the page's would fail on in the dark. Not read on
-   * `primary` or `destructive`; the confirm itself stays `destructive`.
+   * `danger` on a `secondary` or `ghost` button: the danger words and glyph on the white button, for a
+   * row's act that ends something (Deactivate). Not read on `primary` or `destructive`; the confirm
+   * itself stays `destructive`.
    */
   tone?: ButtonTone;
   /**
@@ -86,12 +73,17 @@ export interface ButtonProps {
    * What a screen reader says in place of the words, when the words alone hide a rule the person
    * must hear ("Continue with Google. Signs you in to the same account as your mobile number.").
    * It starts with the visible words, so speech control can still find the button by what it shows.
-   * Web: `aria-label`. Native: `accessibilityLabel`.
+   * Sets `aria-label`.
    */
   spokenName?: TranslatedText;
-  /** A focus handle: web focuses the `<button>`, native moves the screen reader's focus to it. */
+  /** A focus handle: focuses the `<button>`. */
   ref?: Ref<FocusHandle>;
   onClick?: () => void;
+  /**
+   * What the layer it opens adds to it (`Menu`'s `trigger` hands it over). Off or at work, the button
+   * opens nothing.
+   */
+  opener?: OpenerProps;
 }
 
 /**

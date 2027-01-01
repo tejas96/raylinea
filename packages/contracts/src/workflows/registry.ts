@@ -9,34 +9,18 @@ import type { z } from 'zod';
  * **Every name here is permanent once a durable history exists.** A workflow type name is
  * written into history; a task queue is what a running worker polls; a workflow id is the
  * dedupe key the outbox retries against. Renaming any of them after the first execution is a
- * migration, not a rename (`infra/temporal/README.md` §4).
+ * migration, not a rename.
  */
 
 /**
- * Task queues are a scaling and isolation boundary, not a label: a slow PDF render on the
- * same queue as lead assignment starves it. One per business area as modules land.
+ * Task queues are a scaling and isolation boundary, not a label: a slow job on the same
+ * queue as an invite starves it. One per business area as modules land.
  */
 export const TASK_QUEUES = [
   'raylinea-platform',
   'raylinea-outbox',
-  'raylinea-catalog',
   'raylinea-team',
-  'raylinea-billing',
-  'raylinea-billing-reconcile',
-  'raylinea-billing-notices',
-  'raylinea-billing-overage',
-  'raylinea-billing-documents',
-  'raylinea-documents',
-  'raylinea-usage',
-  'raylinea-crm',
   'raylinea-notifications',
-  'raylinea-projects',
-  /** The owner's reports — the monthly summary. */
-  'raylinea-reporting',
-  /** The studio's work off the request: a design's CAD plan read into lines. */
-  'raylinea-studio',
-  /** The CAD reader: only the worker polls it, one plan at a time (`designPlanReadWorkflow`). */
-  'raylinea-cad',
 ] as const;
 export type TaskQueue = (typeof TASK_QUEUES)[number];
 
@@ -70,12 +54,6 @@ export interface WorkflowDefinition<
    * to prevent.
    */
   workflowId(input: z.infer<TInput>): string;
-  /**
-   * A run that FAILED under this id may be started again — for work a person asks for again, never
-   * for an outbox event, whose retry must stay one run. Without it any finished run refuses a new
-   * one (`TemporalGateway.start`).
-   */
-  readonly startsAgainAfterFailure?: true;
 }
 
 /** Narrows a definition to its own literal types while keeping the shape checked. */

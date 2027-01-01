@@ -1,13 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The number step's words, chosen
- * by the facts both doors hold: what the field refuses, what the primary is doing, whether the door
- * offers Google, and which block stands above the number — and the switch decision that stands in
- * the step's place while another person's work is held (`m-switch-discards`).
+ * The number step's words, chosen by the facts both doors hold: what the field refuses, what the
+ * primary is doing, whether the door offers Google, and which block stands above the number.
  */
 import type { DoorNotice, PhoneDigitsMismatch, PhoneGoogle } from '@raylinea/domain';
 import type { Translator } from '../runtime';
-import { phoneFieldWords } from './phone-field';
 import { SHELL } from './shell';
 import { SIGN_IN } from './sign-in';
 import { type DoorBlockWords, type PhoneGoogleWords, phoneGoogleWords } from './sign-in-google';
@@ -24,8 +21,6 @@ export interface NumberStepWords {
   /** Above the number, in reading order: a Google sign-in that did not finish, then the door's notice. */
   readonly blocks: readonly DoorBlockWords[];
   readonly phoneLabel: TranslatedText;
-  /** The number box's spoken name. */
-  readonly phoneField: ReturnType<typeof phoneFieldWords>;
   readonly phoneError: TranslatedText | undefined;
   readonly primary: TranslatedText;
   readonly google: Omit<PhoneGoogleWords, 'failed'> | null;
@@ -44,7 +39,6 @@ export function numberStepWords(
   return {
     blocks,
     phoneLabel: translate(SIGN_IN.mobileNumber),
-    phoneField: phoneFieldWords(translate),
     phoneError:
       problem === null
         ? undefined
@@ -61,7 +55,7 @@ export function numberStepWords(
 export function doorNoticeWords(translate: Translator['t'], notice: DoorNotice): DoorBlockWords {
   switch (notice) {
     case 'access-removed':
-      // The door knows no company: a removal reaches it only through the boot check (`S1.wrong.4`).
+      // The door knows no company: a removal reaches it only through the boot check.
       return { tone: 'info', title: translate(SHELL.accessRemoved), announce: 'status' };
     case 'signed-out':
       return {
@@ -78,37 +72,4 @@ export function doorNoticeWords(translate: Translator['t'], notice: DoorNotice):
         announce: 'alert',
       };
   }
-}
-
-/** What the switch would lose: who is signing in, how many photographs are held, and their date as the reader's market writes it. */
-export interface DoorSwitchFacts {
-  readonly name: string;
-  readonly count: number;
-  readonly date: string;
-}
-
-export interface DoorSwitchWords {
-  readonly title: TranslatedText;
-  readonly subtitle: TranslatedText;
-  readonly upload: TranslatedText;
-  /** Why the upload road cannot be taken yet. */
-  readonly uploadReason: TranslatedText;
-  readonly confirm: TranslatedText;
-  /** The sheet's close label; the sheet cannot be dismissed, and a screen reader still names it. */
-  readonly close: TranslatedText;
-}
-
-/** The switch decision's words: the loss is named before the roads, upload first. */
-export function doorSwitchWords(
-  translate: Translator['t'],
-  { name, count, date }: DoorSwitchFacts,
-): DoorSwitchWords {
-  return {
-    title: translate(SIGN_IN.switchTitle, { name, count }),
-    subtitle: translate(SIGN_IN.switchSubtitle, { date }),
-    upload: translate(SIGN_IN.uploadFirst),
-    uploadReason: translate(SIGN_IN.uploadArrivesLater),
-    confirm: translate(SIGN_IN.signInAndDiscard),
-    close: translate(SHELL.close),
-  };
 }

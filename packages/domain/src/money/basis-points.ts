@@ -2,7 +2,7 @@ import { type MinorUnits, minorUnits } from './minor-units';
 
 /**
  * A rate in basis points: `1800` is 18.00%. Whole numbers, so a rate applied to an amount is
- * exact arithmetic, and one-to-one with the wire's two-decimal percent (`percentSchema`). A
+ * exact arithmetic, and one-to-one with the wire's two-decimal percent. A
  * brand for the reason `MinorUnits` is one: `18` cannot be handed in where `1800` is due.
  */
 declare const BASIS_POINTS: unique symbol;
@@ -32,10 +32,10 @@ const WHOLE_SHARE: Share = { parts: 1, ofParts: 1 };
 
 /**
  * `amount × rate × share`, rounded ONCE to the minor unit, half away from zero. This is the only
- * place money rounds: a second rounding, anywhere, is how a BOM and its proposal come to differ
- * by a paisa.
+ * place money rounds: a second rounding, anywhere, is how two totals of one
+ * sale come to differ by a paisa.
  *
- * BigInt, not float: `amount × rate` passes 2^53 well inside numeric(14,3)'s range, and a float
+ * BigInt, not float: `amount × rate` passes 2^53 well inside a real amount's range, and a float
  * would then carry the wrong paisa without a word.
  */
 export function applyRate(
@@ -50,7 +50,7 @@ export function applyRate(
 }
 
 /**
- * The wire's two-decimal percent (`percentSchema`, `"18.00"`) as whole basis points — read from
+ * The wire's two-decimal percent (`"18.00"`) as whole basis points — read from
  * the text, never through a float, so `10.00` is exactly 1000 and `33.33 × 3` still leaves 1.
  */
 export function percentToBasisPoints(percent: string): BasisPoints {
@@ -82,9 +82,6 @@ export function shareTextOf(rate: number): string {
   return String(shareOfBasisPoints(rate));
 }
 
-/** The most decimals of a percent a person types or reads: a basis point. */
-export const PERCENT_DECIMALS = 2;
-
 /**
  * A percent as a person typed it — `5`, `5.5` — as the wire's two-decimal text (`"5.00"`). Text
  * that is no percent of up to two decimals comes back as typed, so the server's refusal names it.
@@ -99,8 +96,7 @@ export function percentWireOf(typed: string): string {
 
 /**
  * The part of an amount that `parts` is of `ofParts`, rounded ONCE as `applyRate` rounds: a
- * discount pro-rated across two lines by their value, a tax split across its components. The
- * caller gives the last share the remainder, so the shares add up to the amount exactly.
+ * tax split across its components. The caller gives the last share the remainder, so the shares add up to the amount exactly.
  */
 export function proportionOf(amount: MinorUnits, share: Share): MinorUnits {
   return applyRate(amount, basisPoints(WHOLE_RATE), share);

@@ -1,161 +1,97 @@
-# Raylinea — constitution
+# Raylinea — the rules
 
-Multi-tenant SaaS for solar EPC companies — India-first, global-capable: CRM → survey →
-3D design → proposal → customer link → projects → payments; voice follow-up later. The 3D Design
-Studio is the flagship. Light and dark · EN/HI/MR · tenant-currency money (INR v1).
+Software for solar companies in any country, many companies on one system.
+Only what the code cannot tell you is here. How to do the work well is your judgement.
+Code comments name the Laws and sections below: never renumber one.
 
-## 1. Core principles
+## 1. The new app
 
-**The end-user law comes first.** Before a screen is built, say in one
-line who uses it (owners, reps, surveyors, installers — often on a phone, outdoors, in a hurry, in
-their own language), what they came to do and what could frustrate them. The main job is obvious in
-two seconds and takes the fewest taps; nothing is hidden without a reason; a wait feels short
-(skeletons, instant feedback); no words sit in images. A screen that is correct but leaves them
-stuck, slow or unsure is not done.
-
-**A better approach than the task's** is taken and written into the plan with one reason. Never switch silently.
-
-**Verify reality.** A claim about this repo names the file and line that proves it. A bug is
-reproduced on the RUNNING app, never a mock. Read failures, not exit codes, and call sites, not
-declarations.
-
-**A bug found in what this change touches is fixed in this change**, and listed in the PR body by
-its kind; only what §4 keeps for the owner is raised to them. A behaviour fix is proven on the
-running app.
-
-**No new script.** A code fact goes into a type, Biome or dependency-cruiser. A script or
-a `package.json` command is added only when none of those can hold the fact, and the PR says why.
+- Build the whole product new, and better than the reference product named in `.ops/redesign.md`.
+- The feature list and every decision are in `.ops/redesign.md`. What is not on the list is not built.
+- Before a module, walk its whole flow in the reference product: who does what, and why. Never assume it.
+- List its bugs, weak screens and gaps, and solve each one. Carry none over.
+- Never take their code, name, words or pictures. On their site use plain clicks only; at a bot check, stop and note it for the owner.
+- The old code is at `f6cf94f09`: read its maths and edge cases with `git show f6cf94f09:<path>`. Copy no old screen.
+- **A global product, not one for India.** Country, currency, tax, address, phone, units and subsidy come from the company's market (§9).
+- Every part is animated, and calm for a person who asks for less motion. Every screen works in every language, in light and dark.
+- Parts: shadcn/ui on Base UI; coss ui only for a part it lacks.
+- Motion: Animate UI; its skill for a part it lacks.
+- Icons: Lucide only, animated, in one ink.
+- Looks: ideas from Arc UI and Collect UI, in our sizes and colours.
+- Install no other UI, motion or icon library, except `input-otp`, `react-day-picker`, and `lottie-web` for `LottieMoment`.
+- The 3D studio is another app in another repository. Build none of it here.
+- Here now is only the base: sign-in, companies and their people, market facts, files, notices, background jobs (Temporal), the design system, the website.
 
 ## 2. The Laws
 
-Law ids are stable — never reuse or renumber one.
+- **3.** Write the API contract before the code that serves or reads it.
+- **7.** A shared component has one prop contract, its `<Name>.types.ts`.
+- **9.** Add a table, enum, contract or endpoint only when its module begins.
+- **11.** Shared states and flow rules live in a shared package. A screen renders; it holds no policy.
 
-3. **Contracts before code.** The contract comes before its implementation.
-5. **Reuse before creation.** Search first; creating what exists is a defect.
-7. **One prop contract per shared component.** Both platform files implement the one
-   `<Name>.types.ts`; a prop belongs to that contract, never to a single platform.
-8. **Fix the harness your change made wrong** — same commit: `CLAUDE.md`, `.claude/**`, a package
-   `CLAUDE.md`, the configs and `.env.example`. Cleaning up is always allowed — a change that
-   DELETES or MOVES files removes every pointer to them anywhere.
-9. **Incremental schema & API growth.** Tables, enums, contracts and endpoints are authored only
-   when their owning module's slice begins.
-11. **Flows are authored once.** Shared state vocabulary and view-model types live in a shared
-    package before either screen consumes them. Screens render; they don't hold policy.
+## 3. How we work
 
-## 3. Workflow
-
-The owner names the next piece of work. One piece, or one fix series, per PR.
-
-A change that adds or reshapes a screen that no approved design draws starts with three strong
-samples, at phone and desktop width. The owner picks one, the plan names the pick, and the build
-follows it.
-
-**Skills.** Web UI → `frontend-design`. A new phone screen → `mobile-taste`, then
-`mobile-design-review`; a phone redesign → `mobile-redesign-screen`. A library's API, option or
-version → Context7 first. Every change, before its PR →
-`/pr-review-toolkit:review-pr code errors types comments` (never `tests`).
-
-The plan names, for each new route, who may call it and what each other role gets; a tenant route
-also names its other-company 404. Each is checked against the running api before a screen uses
-the route.
-
-**No tests are written or run.** The web and the phone app have none. The api, worker,
-`domain` and `contracts` tests are kept, but none is added and no check runs them. Test files are
-not type-checked either, so a change never edits one to keep it working. Proof is the running app.
-
-**A PR is complete:** every point of the approved plan is met and proven on the running app
-before it opens; `/pr-review-toolkit:review-pr` has reviewed the change, and every finding is fixed
-or closed with one reason in the PR's *Notes*; a later fix that touches money, tenancy or
-permissions is reviewed again; and CI is green — its `quality` job is the full gate, with no
-`SKIP ` line. Before the push the session runs `pnpm check`.
-
-Stale build output keeps a check red on code that is gone after a delete or a branch switch →
-delete the git-ignored `dist/` or `apps/web/.next`, then `pnpm turbo build --force`.
+- **No module starts before the owner says "start".** After that, do not wait for a yes.
+- For each module: plan, pick the look from three samples, build, prove, review, commit, push, open the PR, merge.
+- One module per PR, finished before the next: its whole flow works on the running app, each feature on its list is there, each bug and gap found is fixed, and the modules before it still work.
+- No half screen, and no button that leads nowhere.
+- After the last module, walk the whole product against the feature list and fix what is missing.
+- Write each choice and its reason in `.ops/redesign.md`.
+- Blocked on the owner? Write it there under *Waiting for the owner* and do other work. Never guess past it, never fake it.
+- `chore/frontend-cleanup` is the master branch until PR #576 is merged: branch from it, open PRs into it, never into `main`.
+- Merge a PR into `chore/frontend-cleanup` when CI is green with no `SKIP ` line. Never merge one into `main`. #576 waits until the whole new app is done.
+- To take a change from `main`, merge `origin/main` and push that merge commit, never a squashed PR. The studio stays out.
+- Proof is the running app, never a mock. Write no tests.
+- Before a PR: `/pr-review-toolkit:review-pr code errors types comments`, `pnpm check` and the static invariants.
+- Never weaken a check to pass it.
+- A change that makes a `CLAUDE.md`, a config or `.env.example` wrong fixes it in the same commit.
 
 ## 4. What the owner keeps
 
-- **Every commit** waits for the owner's yes to its file list and message, and the staged list
-  (`git diff --cached --name-only`) is exactly that list; one yes is one commit and its push. A
-  branch behind `origin/main` merges it, never rebases.
-- **The merge.** Every PR is merged by the owner.
-- **The plan:** a block is built only after the owner's yes to its plan.
-- **The look:** the owner picks one of the three samples (§3).
-- **Anything billable or external-account-shaped** (cloud, store accounts, paid APIs): stop and ask.
-- **Their data and machines:** never write the database directly (only the disposable
-  `raylinea_test` is rebuilt, §5), never touch a product volume, and leave what they left as found
-  — their dev servers, devices, browser tabs, and a dirty tree on another branch (never switch it)
-  — except an `api`, `web` or `worker` started from `.claude/launch.json`, stopped as
-  `tests/qa-seed/CLAUDE.md` *Running the app for QA* says.
+- Ask first before anything that costs money, touches an outside account, or reaches `main` or the live product.
+- Ask first before you delete what the session did not make.
+- Only the owner merges into `main`, which is the live product.
+- Never write a database directly. Never touch a product volume.
+- Leave the owner's servers, devices, tabs and uncommitted work as found.
+- **This repository is public.** No secret, customer fact, plan or competitor's name in a tracked file, a commit or a PR.
+- The owner's word is above this file; this file is above a package's `CLAUDE.md`.
 
-Everything else is decided in the session, with one reason written in the plan. Schema or API work
-a later module owns (Law 9) is named in the PR's *Notes*, never built here.
+## 5. Commands and environment
 
-## 5. Commands
-
-- `pnpm infra:up` · `pnpm infra:down` — the local Docker stack.
-- `pnpm check` — the fast check on what differs from `origin/main`; never the proof.
-- `pnpm check:all` — the full gate. CI's `quality` job runs it; run
-  it here only to reproduce a red `quality` job, on the test database, with 3002 and 8084 free and
-  no worker on `raylinea_dev`.
-- `pnpm lint:fix` — format and auto-fix.
-- `pnpm db:migration:new` · `pnpm db:migrate` — every migration starts here; never hand-author one.
-
-The invariants and QA run on `raylinea_test`, never the owner's `raylinea_dev`: put **the
-test-database prefix** in front of the command — it stops when it cannot point both URLs there:
+- `pnpm infra:up` / `pnpm infra:down`: the containers. The servers start from `.claude/launch.json`.
+- `pnpm check`: fast. `pnpm check:all`: CI's main gate. `pnpm lint:fix`: format.
+- `pnpm --filter @raylinea/invariants exec tsx src/run.ts`: the static invariants, with no database.
+- `pnpm db:migration:new`, then `pnpm db:migrate`. Never make a migration by hand.
+- Apps read a package from its `dist/`: rebuild a changed package before you look.
+- Ports are fixed: web 3002 · site 3003 · api 8084 · Postgres 5544 · object store 9000 · Temporal 7233.
+- Reuse a healthy server. Free a foreign port only with the `clean-dev-ports` launch configuration.
+- QA and the database invariants run on `raylinea_test`, never the owner's `raylinea_dev`, one session at a time (`tests/qa-seed/CLAUDE.md`).
+- **The test-database prefix** goes in front of each of those commands:
 
 ```bash
 export DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env.local | sed 's/raylinea_dev/raylinea_test/')" DATABASE_ADMIN_URL="$(sed -n 's/^DATABASE_ADMIN_URL=//p' .env.local | sed 's/raylinea_dev/raylinea_test/')" && [[ "$DATABASE_URL $DATABASE_ADMIN_URL" == *raylinea_test*raylinea_test* ]] &&
 ```
 
-Rebuild it as `infra/README.md` says.
-
-The invariants and the QA seed refuse `raylinea_dev`. An invariant that SKIPs (no
-database) or reports VACUOUS (empty schema) has not passed. Never weaken a check to make a change
-pass. One session at a time uses the test database, the ports, `.qa/` and `.env.local`.
-
-**Ports are dedicated:** web 3002 · site 3003 · api 8084 · Metro 8081 · Postgres 5544 · object store 9000 ·
-Temporal 7233. Reuse a healthy Raylinea service; free a foreign listener
-only through the `clean-dev-ports` launch configuration, never by port or process name.
-
 ## 6. Where everything lives
 
-`README.md` maps the repo, each package's `CLAUDE.md` says what lives in it, and
-`.dependency-cruiser.cjs` holds what it may import. Import a package only through its
-`package.json` `exports`. Never invent a folder; a new category is a plan-time decision.
+- Each app and package has its own `CLAUDE.md`: what goes in it, and its traps.
+- The first start of a clean clone is at the top of `.env.example`.
+- `.qa/` (git-ignored): the session's logs. A `.qa/env.local.dev` left there is the owner's `.env.local`: move it back first.
+- `.ops/` (git-ignored): the owner's private record of accounts, plans and the feature list.
 
-- `.qa/` (git-ignored) — the session's logs and the PR draft, deleted once the PR is ready. A
-  `.qa/env.local.dev` left behind is the owner's `.env.local`: move it back before anything else.
-- `.ops/` (git-ignored) — the owner's private record of external accounts and each environment's
-  values; a console change updates it the same day.
+## 8. Code
 
-## 7. When rules conflict
-
-Higher wins: **the owner's word → this file → a package `CLAUDE.md` → the code.**
-
-## 8. Coding standards
-
-- **A shared fact is unspeakable outside its owner.** If a consumer could type the value itself,
-  make it a branded type in its owner so importing is the only way to get one. Owners: money and policy numbers → `domain` ·
-  user-visible copy → `i18n` · vocabularies → `domain`, derived in `contracts` · visual values →
-  `theme` · schema and pools → `db`, queries → the api's `*.repository.ts` files · wire calls →
-  `data`.
-- **Zero duplication.** A second copy of a definition, formula or shape is a defect even when both
-  are correct — they will diverge.
-- **The simplest code for today's problem.** No speculative abstraction and no config for one
-  caller. A package typechecks with `tsc -p`, never `tsc -b`.
-- **Every boundary has a contract.** Nothing crosses a package or process edge on an inferred or
-  `any` shape; where two sides must agree, the agreement is a type in `packages/contracts`.
-- **A release is safe at every step of its roll.** Old app versions, old machines and running
-  workflows outlive a release. A change to anything stored or sent between runtimes (row, column,
-  enum value, response, workflow message, queued job, cached payload, pack) names its readers and
-  proves both ways: old readers read the new shape, new code reads what the old wrote. If it can't,
-  ship two releases: expand, then contract.
-- **Dependencies change only through `pnpm add`/`pnpm remove`** — never a hand-edited dependency
-  block or lockfile.
+- Search before you create: one definition of each part, formula and shape.
+- Write the simplest code for today's problem.
+- Each fact has one owner: money and policy → `domain` · words → `i18n` · API shapes → `contracts` · visual values → `theme` · schema → `db` · wire calls → `data`.
+- A fact that is easy to mistype is a branded type in its owner, never cast elsewhere.
+- Nothing crosses a package or a process on an `any` or a guessed shape.
+- Old apps, servers, running jobs and the live product must still read what you store or send. If they cannot, ship two releases: expand, then contract.
+- Dependencies change only through `pnpm add` and `pnpm remove`.
 
 ## 9. Product law
 
-- One market and one currency per tenant; market facts (tax, stages, checklists, rails, phone spec)
-  resolve from versioned market packs, never hard-coded.
-- Money renders in the tenant currency's grouping in every locale (INR: lakh/crore); kW/kWh/kWp are
-  never translated.
+- One market and one currency per company.
+- Market facts (tax, stages, checklists, phone rules) come from versioned market packs, never from code.
+- Money shows in the company's currency grouping in every language (INR: lakh/crore).
+- kW, kWh and kWp are never translated.

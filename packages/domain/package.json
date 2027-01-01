@@ -9,14 +9,6 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    },
-    "./server": {
-      "types": "./dist/server.d.ts",
-      "default": "./dist/server.js"
-    },
-    "./studio-kernel": {
-      "types": "./dist/studio-kernel.d.ts",
-      "default": "./dist/studio-kernel.js"
     }
   },
   "scripts": {
@@ -25,13 +17,10 @@
   },
   "devDependencies": {
     "@raylinea/config": "workspace:*",
-    "typescript": "5.8.3",
-    "vitest": "5.0.0"
+    "typescript": "5.8.3"
   },
   "dependencies": {
     "@noble/hashes": "1.8.0",
-    "earcut": "3.2.4",
-    "polygon-clipping": "0.15.7",
     "zod": "3.25.76"
   }
 }

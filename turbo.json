@@ -62,46 +62,9 @@
           "allow": ["ui", "contracts", "domain", "theme", "config"]
         }
       },
-      "forms": {
-        "dependencies": {
-          "allow": ["forms", "config"]
-        }
-      },
       "app-site": {
         "dependencies": {
           "allow": []
-        }
-      },
-      "app-web": {
-        "dependencies": {
-          "allow": [
-            "app-web",
-            "contracts",
-            "data",
-            "domain",
-            "env",
-            "forms",
-            "i18n",
-            "theme",
-            "ui",
-            "config"
-          ]
-        }
-      },
-      "app-mobile": {
-        "dependencies": {
-          "allow": [
-            "app-mobile",
-            "contracts",
-            "data",
-            "domain",
-            "env",
-            "forms",
-            "i18n",
-            "theme",
-            "ui",
-            "config"
-          ]
         }
       },
       "app-api": {

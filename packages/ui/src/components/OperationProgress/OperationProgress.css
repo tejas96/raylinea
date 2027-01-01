@@ -37,7 +37,7 @@
 
 .hg-operation-progress-figure {
   flex-shrink: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
@@ -63,7 +63,7 @@
 }
 
 .hg-operation-progress-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
 }
@@ -176,13 +176,13 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 44px;
+  min-height: var(--touch-min);
 }
 
 /* ── the ring (`size="ring"`) ──────────────────────────────────────────────────
    `ProgressRing` draws the track and the arc; the arc takes `--hg-ring-ink` from what holds it,
-   the accent when nothing does (`ShareFilter` sets a part's hue). The arc never animates: a stroke
-   offset is not a transform. 132px is the board's ring. */
+   the accent when nothing does. The arc never animates: a stroke
+   offset is not a transform. */
 
 .hg-operation-ring {
   align-self: center;
@@ -191,9 +191,10 @@
 }
 
 .hg-operation-ring-figure {
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--text-primary);

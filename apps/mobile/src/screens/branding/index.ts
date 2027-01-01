@@ -1,1 +1,0 @@
-export { BrandingSettingsScreen } from './BrandingSettingsScreen';

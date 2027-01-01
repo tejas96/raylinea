@@ -11,9 +11,8 @@ export interface OperationStage {
 
 /**
  * **What a cancel actually stops.** Required alongside `onCancel`, and an omitted one renders no
- * cancel at all (plus a console warning) — the same shape as `UsageMeter`'s *no denominator
- * without a rate*. `importing-progress` states that *"a connection drop mid-import continues
- * server-side"*, so a button labelled "Cancel" on an import is a lie about a 400-row write.
+ * cancel at all (plus a console warning). Work on the server goes on when the page stops watching, so
+ * a button labelled "Cancel" that only closes the view is a lie.
  */
 export type CancelEffect = 'stops-the-work' | 'stops-watching';
 
@@ -51,12 +50,8 @@ export interface OperationProgressWords {
   count: (done: string, total: string, unit?: string) => TranslatedText;
   /** The step in the narration — *Step 2 of 3*. */
   step: (index: number, total: number) => TranslatedText;
-  /** The phone's indeterminate rail, named — *Importing leads, in progress*. */
-  inProgress: (label: string) => TranslatedText;
   /** Each stage's state, said after its name to a screen reader — *done*, *running*, *not started*. */
   stageState: Readonly<Record<OperationStageState, TranslatedText>>;
-  /** A stage and its state as one name, where the phone reads a row whole — *Reading the roof, done*. */
-  stageSpoken: (label: string, state: string) => TranslatedText;
 }
 
 export interface OperationProgressProps {
@@ -70,7 +65,7 @@ export interface OperationProgressProps {
    * `aria-valuenow`. A bar with an invented number on it is a claim.
    */
   value?: number | null;
-  /** "142 of 400 rows" — the row-by-row import. Printed in mono, under the rail. */
+  /** "142 of 400 rows" — the row-by-row import. Printed under the rail. */
   count?: OperationCount | null;
   /** What the count counts — *rows*. */
   unit?: TranslatedText;
@@ -97,10 +92,10 @@ export interface OperationProgressProps {
   /**
    * **Where the finished thing is** — a real control, not a word: "Open the failure report",
    * "Open the heatmap". A watched computation may have none, because you are already looking at
-   * its subject; a job you left always does (see `JobTray`).
+   * its subject; a job you left always does.
    */
   destination?: ReactNode;
-  /** Brand gradient fill for AI / studio computation, per the one-accent-gesture rule. */
+  /** Brand gradient fill for AI computation, per the one-accent-gesture rule. */
   gradient?: boolean;
   /** `block` (default), `inline` — smaller label, tighter rhythm, for a tray row or a cell — or `ring`. */
   size?: OperationProgressSize;

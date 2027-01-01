@@ -22,17 +22,17 @@ export const storageProvider = pgEnum('storage_provider', STORAGE_PROVIDERS);
 
 /**
  * Every type a stored file may be, held by a CHECK rather than a pgEnum: Postgres caps an enum
- * label at 63 bytes and the `.xlsx` type is 65. Built from domain's tuple; invariant `enum-parity`
- * reads the constraint back against the contract.
+ * label at 63 bytes and many file types are longer. Built from domain's tuple; invariant
+ * `enum-parity` reads the constraint back against the contract.
  */
 const KNOWN_CONTENT_TYPES = sql.raw(FILE_CONTENT_TYPES.map((type) => `'${type}'`).join(', '));
 
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
 /**
- * The one files table: every stored byte-stream in the suite is one row
- * here, and only here are its size, checksum, type and store location kept. A module's own row —
- * a survey photograph, an employee document — holds the domain facts and points at one of these.
+ * The one files table: every stored byte-stream is one row here, and only here are its size,
+ * checksum, type and store location kept. A module's own row (`member_photo`) holds the domain
+ * facts and points at one of these.
  *
  * `provider` + `external_id` is the provider-ref pair, never a path string: a vendor move copies
  * objects and re-points rows, and a row always says which store holds its bytes.
@@ -63,8 +63,9 @@ export const file = pgTable(
     byteSize: bigint('byte_size', { mode: 'number' }).notNull(),
     /** Base64 SHA-256 the store was told to hold the upload to. */
     checksumSha256: text('checksum_sha256').notNull(),
-    /** Null for a file the platform made itself — an invoice's PDF — which no user flow serves. */
-    uploadedBy: uuid('uploaded_by').references(() => userAccount.id),
+    uploadedBy: uuid('uploaded_by')
+      .notNull()
+      .references(() => userAccount.id),
     declaredAt: instant('declared_at').notNull(),
     /** Null until the stored bytes were confirmed; set once, from null, and never back. */
     uploadedAt: instant('uploaded_at'),
@@ -83,7 +84,7 @@ export const file = pgTable(
     uniqueIndex('file_tenant_creation_key')
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
-    /** A subject's files — the carrier reads and M12's gauge per owner. */
+    /** A subject's files. */
     index('file_tenant_subject_idx').on(table.tenantId, table.subjectKind, table.subjectRef),
   ],
 );

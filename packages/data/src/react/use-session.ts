@@ -4,7 +4,7 @@ import type { SessionApi } from '../session/types';
 import { useDataLayer } from './context';
 
 /**
- * The ONLY auth surface either app may see.
+ * The ONLY auth surface an app may see.
  *
  * The return value is MEMOISED on purpose. Spreading into a fresh object each render gave
  * it a new identity every time, which quietly defeated the `useCallback`s that list it as
@@ -28,17 +28,13 @@ export function useSession(): SessionApi {
       retryJoin: session.retryJoin,
       retryBoot: session.retryBoot,
       rereadUser: session.rereadUser,
-      completeSwitch: session.completeSwitch,
       enterKnownAccount: session.enterKnownAccount,
       leaveKnownAccount: session.leaveKnownAccount,
       createCompany: session.createCompany,
       signOut: session.signOut,
-      chooseHome: session.chooseHome,
-      putOffSetup: session.putOffSetup,
       signOutEverywhere: session.signOutEverywhere,
       setInterfaceLanguage: session.setInterfaceLanguage,
       setUnitPreference: session.setUnitPreference,
-      setStudioPicks: session.setStudioPicks,
     }),
     [snapshot, session],
   );

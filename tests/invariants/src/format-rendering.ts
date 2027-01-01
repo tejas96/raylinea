@@ -1,17 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  compactQualified,
   formatCompactMoney,
   formatDate,
   formatLength,
   formatMoney,
   formatPhone,
   IN_FORMATS,
-  PROCUREMENT_SYSTEM,
   packOnTenantTime,
-  qualifiers,
-  qualifyMoney,
 } from '@raylinea/domain';
 import { gitFiles } from './repo-files';
 import { REPO_ROOT } from './repo-root';
@@ -92,7 +88,7 @@ function renderedValues(): Expectation[] {
     {
       // The unit never parts from its value across a line: the space between is a no-break one.
       what: 'procurement quantity stays metric for every user',
-      actual: formatLength(IN_FORMATS, 4.2, PROCUREMENT_SYSTEM),
+      actual: formatLength(IN_FORMATS, 4.2, 'metric'),
       expected: '4.2\u00a0m',
     },
     {
@@ -107,45 +103,7 @@ function renderedValues(): Expectation[] {
       ),
       expected: '11 Mar 2026',
     },
-    {
-      what: 'a qualified amount renders its figure',
-      actual: qualifyMoney(IN_FORMATS, 452471, {
-        tier: 'measured',
-        energySource: null,
-        freshness: null,
-        projection: null,
-      }).text,
-      expected: '₹4,52,471',
-    },
   ];
-}
-
-/**
- * The format layer carries every honesty obligation WITH the value and never drops one
- * to fit. Compact notation is the place it is easiest to lose, so the check is the compaction: a
- * figure that shortens must arrive carrying exactly what the full rendering carried.
- *
- * Checked over the rendering rather than over the type, because a type cannot see a `{...amount}`
- * that rebuilt the object and left a field out.
- */
-function droppedQualifiers(): string[] {
-  const full = qualifyMoney(IN_FORMATS, 9_200_000, {
-    tier: 'estimated',
-    standing: 'provisional',
-    disclosure: 'Excludes subsidy',
-    energySource: null,
-    freshness: null,
-    projection: { horizonYears: 25 },
-  });
-  const compact = compactQualified(IN_FORMATS, full);
-  const failures: string[] = [];
-  const lost = qualifiers(full).filter((word) => !qualifiers(compact).includes(word));
-  if (lost.length > 0) failures.push(`compacting dropped ${lost.join(', ')}`);
-  /* Not in `qualifiers()`, so compared on the value: a rebuilt copy that left it behind would
-     print a projection as money owed. */
-  if (compact.projection !== full.projection) failures.push('compacting dropped the projection');
-  if (compact.text === '') failures.push('compacting rendered no figure at all');
-  return failures;
 }
 
 /**
@@ -214,15 +172,8 @@ export function runFormatInvariants(): void {
     failures.push(`non-Latin digits rendered: ${value}`);
   }
 
-  for (const dropped of droppedQualifiers()) {
-    failures.push(`a qualifier was lost to fit: ${dropped}`);
-  }
-
   if (failures.length > 0) {
     throw new Error(`FORMAT INVARIANT FAILURE\n  ${failures.join('\n  ')}`);
   }
-  console.log(
-    `format invariants green — ${values.length} rendered values, one implementation, ` +
-      'no qualifier lost to compaction',
-  );
+  console.log(`format invariants green — ${values.length} rendered values, one implementation`);
 }

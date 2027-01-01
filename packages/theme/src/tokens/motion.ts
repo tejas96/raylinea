@@ -1,12 +1,12 @@
 /**
- * Motion: calm, quick, and never in the way — OneOhm's web timings. Durations in ms; under reduced
- * motion each falls to a near-instant change, except `fade`. Springs drive the phone's
- * `Animated.spring` and, as a sampled `linear()` curve, the web's CSS.
+ * Motion: calm, quick, and never in the way. Durations in ms; under reduced
+ * motion each falls to a near-instant change, except `fade`. Springs drive
+ * CSS as a sampled `linear()` curve.
  */
 export const DURATION = {
   /** A state answering at once: a hover tint, a check. */
   instant: 80,
-  /** A press sinking and rising; the sidebar folding. */
+  /** A small part answering: a row's fill, a mark growing under the pointer. */
   fast: 140,
   /** Opacity alone, and the one duration reduced motion keeps: a fade carries nothing travelling. */
   fade: 120,
@@ -56,7 +56,7 @@ export const REDUCED_DURATION: Readonly<Record<keyof typeof DURATION, number>> =
   scene: 1,
 };
 
-/** Cubic-bezier control points. `enter` is OneOhm's `outExpo`, `exit` its `in`. */
+/** Cubic-bezier control points. */
 export const EASING = {
   standard: [0.2, 0, 0, 1],
   enter: [0.16, 1, 0.3, 1],
@@ -65,7 +65,7 @@ export const EASING = {
   'in-out': [0.65, 0, 0.35, 1],
 } as const;
 
-/** `snappy` a control's thumb or a row settling; `layout` a sheet, a dialog, a toast; `gentle` a slow settle. */
+/** `snappy` a small mark landing; `layout` a sheet, a dialog, a toast; `gentle` a slow settle. */
 export const SPRING = {
   snappy: { stiffness: 500, damping: 40, mass: 1 },
   layout: { stiffness: 380, damping: 32, mass: 1 },
@@ -75,11 +75,11 @@ export const SPRING = {
 /** A list rises in, item by item, up to `maxItems`; the rest are there at once. */
 export const STAGGER = { stepMs: 30, maxItems: 8, risePx: 6 } as const;
 
-/** Where a menu or a popover starts: it pops from `popPx` below at `popScale`. */
+/** Where a note over the page starts: `popPx` below, unless it sets its own `--pop-rise`, at `popScale`. */
 export const ENTER = { popPx: 4, popScale: 0.98 } as const;
 
-/** How far a pressed control sinks: a button to `scale`, a round icon control further, to `iconScale`. */
-export const PRESS = { scale: 0.98, iconScale: 0.95, liftPx: 2 } as const;
+/** How far a pressed control sinks: a button to `scale`, an icon control further, to `iconScale`. */
+export const PRESS = { scale: 0.97, iconScale: 0.94 } as const;
 
 /** A page skeleton appears only when a load runs longer than this, so a fast load never flashes. */
 export const SKELETON_DELAY_MS = 150;

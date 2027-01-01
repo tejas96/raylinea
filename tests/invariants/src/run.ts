@@ -1,5 +1,4 @@
 import { loadInvariantsEnv } from '@raylinea/env/server';
-import { runBannedWordOtherFiles } from './banned-word-other-files';
 import { runBiomePluginScopes } from './biome-plugin-scopes';
 import { runBrandRegistry } from './brand-registry';
 import { runDockerfileUnprivileged } from './dockerfile-unprivileged';
@@ -14,15 +13,13 @@ import { runTenancyInvariants } from './tenancy-rls';
 import { runTenantIdOnTheWire } from './tenant-id-on-the-wire';
 import { runTenantPin, runTenantPinCallSites } from './tenant-pin';
 import { runUiColourPairs } from './ui-colour-pairs';
-import { runUiHalvesShareParts } from './ui-halves-share-parts';
 import { runVocabularyCopies } from './vocabulary-copies';
 
 /**
- * Locked invariant runner. Sets: tenancy (live), table scoping (live), enum parity (live),
+ * The invariant runner. Sets: tenancy (live), table scoping (live), enum parity (live),
  * schema parity (live), tenant-pin (live, and static over its call sites), tenant-id-on-the-wire
  * (static), format rendering (static), brand-registry (static), and the static repo
- * checks: vocabulary-copies, dockerfile-unprivileged,
- * banned-word-other-files, env-example-complete, language-fonts,
+ * checks: vocabulary-copies, dockerfile-unprivileged, env-example-complete, language-fonts,
  * biome-plugin-scopes, ui-colour-pairs.
  * Requires a migrated database via DATABASE_URL/DATABASE_ADMIN_URL; skips LOUDLY when
  * absent (CI always provides one — see .github/workflows/ci.yml).
@@ -35,17 +32,13 @@ async function main() {
   runTenantPinCallSites(REPO_ROOT); // static — every tenant pin call is transaction-local
   runVocabularyCopies(REPO_ROOT); // static — no package copies an owner's vocabulary
   runDockerfileUnprivileged(REPO_ROOT); // static — every server image drops root
-  runBannedWordOtherFiles(REPO_ROOT); // static — no "quote" in catalogs, SQL or markup
   runEnvExampleComplete(REPO_ROOT); // static — .env.example names every schema variable
   await runLanguageFonts(REPO_ROOT); // static — reads the BUILT i18n and theme packages
   runBiomePluginScopes(REPO_ROOT); // static — every lint plugin covers a place that exists
   runUiColourPairs(REPO_ROOT); // static — every colour ui sets on a background is a declared pair
-  runUiHalvesShareParts(REPO_ROOT); // static — a phone half draws the shared parts its web half does
   const url = env.DATABASE_ADMIN_URL ?? env.DATABASE_URL;
   if (!url) {
-    // Fail CLOSED in CI: a skipped invariant that reports success is worse than no
-    // invariant at all — that is exactly how the tenancy gate went unexecuted for the
-    // whole of the foundation phase, and again because nothing loaded .env.local.
+    // Fail CLOSED in CI: a skipped invariant that reports success is worse than no invariant at all.
     if (env.CI) {
       throw new Error(
         'INVARIANTS NOT RUN: DATABASE_URL/DATABASE_ADMIN_URL missing under CI. ' +
@@ -85,14 +78,13 @@ async function main() {
   }
 
   if (tenantTables === 0) {
-    // A tenant table is one that carries tenant_id. Global reference data (the market pack)
-    // is migrated before any tenant table exists, and it IS inspected below — but a green
-    // tenancy run over zero tenant tables must never read as "isolation is proven".
+    // A tenant table is one that carries tenant_id. A green tenancy run over zero tenant tables must
+    // never read as "isolation is proven".
     console.warn(
       '\n  TENANCY VACUOUS: no table carries tenant_id yet, so cross-tenant isolation has\n' +
         '  nothing to compare and its passing below means NOTHING. The global reference\n' +
         '  tables ARE inspected — readable-global grants and the schema mirror are proven,\n' +
-        "  tenancy is not. Isolation coverage returns with the identity spine's migration.\n",
+        '  tenancy is not.\n',
     );
   }
   await runTenancyInvariants(url);

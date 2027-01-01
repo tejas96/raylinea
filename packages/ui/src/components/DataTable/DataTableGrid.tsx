@@ -1,79 +1,136 @@
-import { rowKeysOf } from './DataTable.logic';
-import type { GridProps } from './DataTable.parts.types';
-import { DataTableHead } from './DataTableHead';
-import { asProvenanceSpec } from './DataTableProvenance.logic';
-import { DataTableRows } from './DataTableRows';
-import { TotalFoot } from './DataTableTotal';
+import { type ReactNode, useEffect, useRef } from 'react';
+import { SlideBox } from '../../primitives/SlideBox';
+import { useHiddenSides } from '../../primitives/use-hidden-sides';
+import { cn } from '../../shadcn/cn';
+import { Table, TableCell, TableHead } from '../../shadcn/table';
+import { CutTip } from './CutTip';
+import type { DataTableColumn, DataTableProps } from './DataTable.types';
+import { DataTableHeadCell } from './DataTableHeadCell';
+import { DataTableRow } from './DataTableRow';
 
-interface WebGridProps<Row> extends GridProps<Row> {
-  /** The quiet head: the labels over one line, the rows on the page between lines. */
-  quiet: boolean;
+const WIDTH: Record<NonNullable<DataTableColumn<unknown>['width']>, string> = {
+  narrow: 'w-28',
+  middle: 'w-44',
+  wide: 'w-64',
+};
+
+/** As many rows as a wait draws, so the card stands near its height before the read comes. */
+const WAITING = ['w-3/4', 'w-1/2', 'w-2/3', 'w-3/5', 'w-1/2', 'w-3/4'];
+
+type DataTableGridProps<Row, Key extends string> = Omit<
+  DataTableProps<Row, Key>,
+  'rows' | 'pager' | 'empty'
+> & {
+  /** `null` before the first rows came. */
+  rows: readonly Row[] | null;
+  waiting: boolean;
+  page: number | undefined;
+};
+
+export function DataTableGrid<Row, Key extends string>({
+  label,
+  rows,
+  waiting,
+  page,
+  keyOf,
+  name,
+  columns,
+  onOpen,
+  sorting,
+  acts,
+  words,
+}: DataTableGridProps<Row, Key>) {
+  return (
+    <Slide from={`${page} ${sorting?.by?.key} ${sorting?.by?.way}`}>
+      <Table
+        aria-label={label}
+        aria-busy={waiting}
+        data-waiting={waiting && rows !== null}
+        className="transition-opacity data-[waiting=true]:opacity-60"
+      >
+        <colgroup>
+          <col className="w-52 md:w-72" />
+          {columns.map(({ key, width = 'middle' }) => (
+            <col key={key} className={WIDTH[width]} />
+          ))}
+          {acts === undefined ? null : <col className="w-13" />}
+        </colgroup>
+        <thead>
+          <tr>
+            <DataTableHeadCell column={name} sorting={sorting} pin="start" />
+            {columns.map((column) => (
+              <DataTableHeadCell
+                key={column.key}
+                column={column}
+                sorting={sorting}
+                figure={column.figure}
+              />
+            ))}
+            {acts === undefined ? null : <TableHead pin="end" aria-hidden="true" />}
+          </tr>
+        </thead>
+        <tbody>
+          {rows === null ? (
+            <WaitingRows columns={columns} acts={acts !== undefined} />
+          ) : (
+            rows.map((row) => (
+              <DataTableRow
+                key={keyOf(row)}
+                row={row}
+                name={name}
+                columns={columns}
+                onOpen={onOpen}
+                acts={acts}
+                words={words}
+              />
+            ))
+          )}
+        </tbody>
+      </Table>
+    </Slide>
+  );
+}
+
+interface WaitingRowsProps {
+  columns: readonly Pick<DataTableColumn<unknown>, 'key' | 'figure'>[];
+  acts: boolean;
+}
+
+function WaitingRows({ columns, acts }: WaitingRowsProps) {
+  return WAITING.map((width, row) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: bars of a wait, all alike
+    <tr key={row}>
+      <TableCell pin="start">
+        <span className={`hg-skeleton block h-3.5 ${width}`} />
+      </TableCell>
+      {columns.map(({ key, figure }) => (
+        <TableCell key={key} end={figure}>
+          <span className={cn('hg-skeleton block h-3.5', width, figure && 'ml-auto')} />
+        </TableCell>
+      ))}
+      {acts ? <TableCell pin="end" /> : null}
+    </tr>
+  ));
 }
 
 /**
- * **The wide form** — header, records, and the one row that is not a record. `totalRow` lives in
- * `<tfoot>`, which is what makes its three prohibitions structural rather than remembered: it
- * cannot sort, cannot paginate away and cannot stack away.
+ * The room the columns slide in. Its head and its ends stay, so it takes no more than the window. A new
+ * page or a new order is read from its first row: `from` names the two.
  */
-export function DataTableGrid<Row>({
-  rows,
-  rowKey,
-  selectable,
-  selected,
-  onToggleRow,
-  onToggleAll,
-  allSelected,
-  sortable,
-  sort,
-  onSort,
-  labelledBy,
-  table,
-  pageSize,
-  quiet,
-}: WebGridProps<Row>) {
-  const { columns, rowActions, totalRow } = table;
-  const hasActions = rowActions !== undefined;
-  /* Resolved once for the whole header: the statement each column's tier is measured against. */
-  const tableSpec = asProvenanceSpec(table.provenance);
-
+function Slide({ from, children }: { from: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useHiddenSides(box);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new page or order is what it waits for
+  useEffect(() => {
+    if (box.current !== null) box.current.scrollTop = 0;
+  }, [from]);
   return (
-    <table className="hg-dt-table" aria-labelledby={labelledBy}>
-      <DataTableHead
-        columns={columns}
-        selectable={selectable}
-        allSelected={allSelected}
-        onToggleAll={() => onToggleAll(rowKeysOf(rows, rowKey))}
-        sortable={sortable}
-        sort={sort}
-        onSort={onSort}
-        hasActions={hasActions}
-        actionsLabel={table.actionsLabel}
-        tableSpec={tableSpec}
-        quiet={quiet}
-        words={table.words}
-      />
-      <DataTableRows
-        rows={rows}
-        columns={columns}
-        rowKey={rowKey}
-        selectable={selectable}
-        selected={selected}
-        onToggleRow={onToggleRow}
-        table={table}
-      />
-      {totalRow === undefined ? null : (
-        <TotalFoot
-          totalRow={totalRow}
-          columns={columns}
-          selectable={selectable}
-          hasActions={hasActions}
-          rowCount={table.rowCount}
-          page={table.page}
-          pageSize={pageSize}
-          renderedRows={table.rows.length}
-          words={table.words}
-        />
-      )}
-    </table>
+    <SlideBox
+      ref={box}
+      className="group/slide relative max-h-[calc(100dvh-var(--header-h)-var(--sp-16)*2)] scroll-pt-10 overflow-auto overscroll-x-contain"
+    >
+      {children}
+      <CutTip within={box} />
+    </SlideBox>
   );
 }

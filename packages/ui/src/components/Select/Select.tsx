@@ -1,14 +1,19 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useId, useRef, useState } from 'react';
-import { classNames } from '../../primitives/class-names';
+import { useId, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
-import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useOverlayLayer } from '../Sheet/use-overlay-dismiss';
-import type { SelectProps } from './Select.types';
-import { SelectListbox } from './SelectListbox';
-import { handleSelectKey } from './select-keys';
-import { committableOption, normaliseOptions, openingIndex, pickedOption } from './select-options';
-import { useSelectPlacement } from './use-select-placement';
+import { cn } from '../../shadcn/cn';
+import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
+import {
+  Select as BaseSelect,
+  SelectContent,
+  SelectItem,
+  SelectItemText,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '../../shadcn/select';
+import { ActionReason } from '../ActionReason';
+import type { SelectOption, SelectProps } from './Select.types';
 
 interface WebSelectProps extends SelectProps {
   className?: string;
@@ -16,18 +21,14 @@ interface WebSelectProps extends SelectProps {
 }
 
 /**
- * Borderless single-select with an e4 popover listbox. Full keyboard: Up/Down/Home/End, Enter or
- * Space to open and commit, Esc to cancel, type-ahead on the first letter.
- *
- * Focus stays on the trigger — arrow keys move a local `active` index — so every option carries an
- * id and the combobox points at the active one with `aria-activedescendant`. Without that a screen
- * reader user walking the list hears nothing: not the option, not its `aria-disabled`, not the
- * reason it cannot be picked.
+ * A field that takes one of a list: shadcn's select, moved by Animate UI, under this package's
+ * contract. The arrows, Home, End and typed letters walk the list, and Escape leaves the value as it
+ * was. An option that is off stays in the walk, so its reason is heard.
  */
 export function Select({
   value,
   onChange,
-  options = [],
+  options,
   label,
   placeholder,
   density = 'expressive',
@@ -40,112 +41,65 @@ export function Select({
   style,
 }: WebSelectProps) {
   const [open, setOpen] = useState(false);
-  useOverlayLayer(open);
-  const [active, setActive] = useState(0);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const place = useSelectPlacement(wrapRef, open);
-  const opts = normaliseOptions(options);
-  const current = pickedOption(opts, value);
-  const autoId = useId();
-  const listId = `${autoId}-list`;
-
-  /** The walk starts at the picked option, read as the list opens: a later change never moves it. */
-  const openTo = (next: boolean) => {
-    if (next) setActive(openingIndex(opts, value));
-    setOpen(next);
-  };
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onDoc = (event: MouseEvent) => {
-      const wrap = wrapRef.current;
-      if (wrap !== null && !wrap.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDoc);
-    return () => document.removeEventListener('mousedown', onDoc);
-  }, [open]);
-
-  const commit = (index: number) => {
-    const option = committableOption(opts, index);
-    if (option === undefined) {
-      return;
-    }
-    onChange?.(option.value);
-    setOpen(false);
-  };
-
+  const noteId = useId();
+  const items = options.map((option) =>
+    typeof option === 'string' ? { value: option, label: option } : option,
+  );
   return (
-    <div className={classNames('hg-select', className)} ref={wrapRef} style={style}>
-      {label !== undefined ? (
-        <label className="hg-select-label" htmlFor={autoId}>
-          {label}
-        </label>
-      ) : null}
-      <button
-        className="hg-select-trigger"
-        type="button"
-        id={autoId}
-        name={name}
-        disabled={disabled}
-        onClick={() => openTo(!open)}
-        onKeyDown={(event) => {
-          if (!disabled) {
-            handleSelectKey(event, open, {
-              active,
-              commit,
-              options: opts,
-              setActive,
-              setOpen: openTo,
-            });
-          }
+    <div className={cn('min-w-0', className)} style={style}>
+      <BaseSelect
+        items={items}
+        // A value the list does not hold is no choice: the field shows its placeholder.
+        value={items.find((item) => item.value === value)?.value ?? null}
+        onValueChange={(next: string | null) => {
+          if (next !== null) onChange?.(next);
         }}
-        role="combobox"
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-controls={listId}
-        aria-activedescendant={
-          open && opts[active] !== undefined ? `${autoId}-o${active}` : undefined
-        }
-        aria-label={label === undefined ? ariaLabel : undefined}
-        data-density={density}
-        data-placeholder={current === undefined}
-        {...fieldBox({
-          focused: open,
-          tone: error === undefined ? 'none' : 'error',
-          disabled,
-          density,
-        })}
+        open={open}
+        onOpenChange={setOpen}
+        modal={false}
+        disabled={disabled}
+        name={name}
       >
-        <span className="hg-select-value">
-          {current === undefined ? placeholder : current.label}
-        </span>
-        <span className="hg-select-chevron">
-          <ShellGlyph name="chevron" size="sm" tone="current" />
-        </span>
-      </button>
-      {helper !== undefined || error !== undefined ? (
-        <p className="hg-select-message" data-error={error !== undefined}>
-          {error ?? helper}
-        </p>
-      ) : null}
-      {open ? (
-        <SelectListbox
-          activeIndex={active}
-          idPrefix={autoId}
-          labelText={label ?? ariaLabel}
-          listId={listId}
-          maxHeight={place.max}
-          onActivate={setActive}
-          onCommit={commit}
-          options={opts}
-          up={place.up}
-          value={value}
-        />
-      ) : null}
+        {label === undefined ? null : <SelectLabel className={FIELD_LABEL}>{label}</SelectLabel>}
+        <SelectTrigger
+          className={cn(density === 'functional' && 'h-control-sm')}
+          aria-label={label === undefined ? ariaLabel : undefined}
+          aria-describedby={(error ?? helper) === undefined ? undefined : noteId}
+          aria-invalid={error === undefined ? undefined : true}
+          {...fieldBox({
+            focused: open,
+            tone: error === undefined ? 'none' : 'error',
+            disabled,
+            density,
+          })}
+          // A letter finds a row in the open list; on the shut field it would change the value unseen.
+          onKeyDown={(event) => {
+            if (!open && event.key.length === 1 && event.key !== ' ') event.preventBaseUIHandler();
+          }}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {items.map((item) => (
+            <Option key={item.value} option={item} />
+          ))}
+        </SelectContent>
+      </BaseSelect>
+      <FieldMessage id={noteId} error={error} helper={helper} />
     </div>
+  );
+}
+
+/** One option; why it is off is its second line, never a tooltip. */
+function Option({ option }: { option: SelectOption }) {
+  const off = option.disabled === true;
+  const reason = off ? option.disabledReason : undefined;
+  return (
+    <SelectItem value={option.value} disabled={off}>
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <SelectItemText>{option.label}</SelectItemText>
+        {reason === undefined ? null : <ActionReason reason={reason} />}
+      </span>
+    </SelectItem>
   );
 }

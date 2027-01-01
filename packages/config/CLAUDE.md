@@ -1,11 +1,5 @@
-# @raylinea/config — shared build config: tsconfig presets and Biome plugins
+# @raylinea/config — shared tsconfig presets and Biome plugins
 
-- A preset is strict JSON (Biome refuses a comment), so a preset's reasons go in this file.
-- Two things the presets do NOT cover: a package with no matching preset extends
-  `tsconfig.base.json` directly (there is no browser or react preset), and `apps/mobile`
-  extends `tsconfig/base.json` here and then `@react-native/typescript-config`, whose settings win where the
-  two overlap.
-
-## Traps
-
-- An `extends` that climbs out of this package resolves against the CONSUMER's `node_modules` for any tool that does not realpath: `tsc` realpaths and hides it, Vite does not, so a green typecheck does not prove these paths resolve → every `extends` here is package-relative (`./base.json`).
+- A preset is strict JSON with no comments. Its reason goes in this file.
+- A package with no matching preset extends `tsconfig.base.json`.
+- Every `extends` in here is package-relative (`./base.json`). One that leaves the package breaks Vite, and `tsc` does not show it.

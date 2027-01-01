@@ -1,4 +1,5 @@
 import type { AriaAttributes, CSSProperties, KeyboardEvent, PointerEvent } from 'react';
+import { Press } from '../../shadcn/press';
 import { classNames } from '../class-names';
 import { useReducedMotion } from '../use-reduced-motion';
 import type {
@@ -13,9 +14,7 @@ interface WebPressableProps extends PressableProps {
   className?: string;
   /**
    * A caller's own frame, when the pressable IS the surface — the `style` a DS component
-   * spreads onto its shell. The native half has always taken one (Law 7: a prop on one
-   * platform only is a defect), so a whole-card target had nowhere to put the caller's frame
-   * on web and silently dropped it.
+   * spreads onto its shell, so a whole-card target keeps the caller's frame.
    */
   style?: CSSProperties;
 }
@@ -98,12 +97,12 @@ function drawInk(event: PointerEvent<HTMLButtonElement>, ripple: PressableRipple
 }
 
 /**
- * The one pressable. Owns the 44px minimum target, the focus ring, the pressed state and
- * the disabled treatment — a component never re-implements any of these.
+ * The one pressable: Animate UI's press, with the minimum press target, the focus ring and the
+ * disabled treatment on it — a component never re-implements any of these.
  *
  * SEMANTICS COME THROUGH IT, NOT AROUND IT. `accessibilityRole` and `accessibilityState` are here
  * so that a checkbox, a radio, a tab or a menu row can say what it is and which one is on WITHOUT
- * dropping to the bare element — which is how four components lost the 44px floor and two lost
+ * dropping to the bare element — which is how four components lost the press floor and two lost
  * their semantics. `hg-pressable` is unconditional: the class carries the floor and the focus
  * ring, and no role can switch either off.
  */
@@ -124,12 +123,11 @@ export function Pressable({
   const reduced = useReducedMotion();
   const inks = ripple !== 'none' && !reduced;
   return (
-    <button
-      type="button"
+    <Press
+      sink={sink}
       /* `button` is the element's own role — naming it again is the redundancy lint's whole point. */
       role={accessibilityRole === 'button' ? undefined : accessibilityRole}
       className={classNames('hg-pressable', className)}
-      data-sink={sink === 'icon' ? sink : undefined}
       style={style}
       disabled={disabled}
       aria-label={accessibilityLabel}
@@ -141,7 +139,7 @@ export function Pressable({
       onPointerDown={inks ? (event) => drawInk(event, ripple) : undefined}
     >
       {children}
-    </button>
+    </Press>
   );
 }
 

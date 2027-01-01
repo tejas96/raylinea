@@ -1,58 +1,16 @@
-/* Raylinea — shared component keyframes (V2 composite layer).
+/* Raylinea — shared component keyframes.
    Additive: no tokens, no rules on elements — only the named animations the composite
-   components reference. Overlays fade toward white and never darken; loops are dropped
-   under prefers-reduced-motion. */
-@keyframes hg-sheet-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes hg-sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes hg-panel-right {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-@keyframes hg-panel-left {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-@keyframes hg-modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+   components reference. Loops are dropped under prefers-reduced-motion. */
 /* A shell page arriving with its route fades in. Opacity only: a transform, even for 320ms, makes
-   the page the box every `position: fixed` overlay inside it measures against, so a sheet or menu
-   opened as the page lands opens inside the page, not the window. */
+   the page the box every `position: fixed` part inside it measures against, so a head or a foot that
+   stands on the window would slide with the page. */
 @keyframes hg-page-enter {
   from {
     opacity: 0;
   }
 }
-/* A menu or a popover arriving: up from a little below, from a touch smaller (OneOhm's pop). */
+/* A note arriving over the page: from `--pop-rise` away (a phone's foot note drops from the head),
+   from a touch smaller. */
 @keyframes hg-pop-in {
   from {
     opacity: 0;
@@ -142,38 +100,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  @keyframes hg-sheet-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes hg-panel-right {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes hg-panel-left {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes hg-modal-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
   @keyframes hg-spin {
     to {
       transform: none;

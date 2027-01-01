@@ -8,15 +8,11 @@ import { AuditService } from './audit.service';
 
 @Controller()
 export class AuditController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(AuditService) private readonly audit: AuditService) {}
 
   @TsRestHandler(auditContract)
-  // The rule gives the log to "a tenant administrator", and in this matrix exactly one preset is
-  // that administrator — the row it already holds. No matrix row is coined for a read.
-  @RouteAccessMap(auditContract, {
-    entries: { capability: 'onboarding.manage_tenant_settings' },
-  })
+  @RouteAccessMap(auditContract, { entries: 'owner' })
   handler(@Req() req: Request) {
     return tsRestHandler(auditContract, {
       entries: async ({ query }) => ({

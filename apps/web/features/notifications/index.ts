@@ -1,1 +1,0 @@
-export { NotificationCentre } from './NotificationCentre';

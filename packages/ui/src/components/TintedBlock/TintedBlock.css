@@ -2,15 +2,15 @@
    belong to the primitives — the ask's box, once; every other value a token var(). */
 
 .hg-tinted-block {
-  /* The ask's box once its inset gives the hit box back (`Explainer.css`: the trigger's 44 less 8
-     a side): a component pixel, written once here. */
+  /* The ask's box once its `inset` gives the press's own room back (`Explainer`): a component pixel,
+     written once here. */
   --hg-tinted-block-ask: 28px;
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--sp-1);
   padding: var(--sp-4);
-  border-radius: var(--r-card-expressive);
+  border-radius: var(--r-card);
 }
 
 /* A block that holds an ask: the ask stands at the far end of the title's row, outside the words —
@@ -55,7 +55,7 @@
   background: var(--neutral-bg);
 }
 
-/* A note a customer reads: the room of a card and its serif title. */
+/* A display note: the room of a card and its larger title. */
 .hg-tinted-block[data-face="display"] {
   gap: var(--sp-2);
   padding: var(--sp-5);
@@ -64,10 +64,10 @@
 .hg-tinted-block-display {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
-  font-size: var(--fs-card-title);
-  line-height: var(--lh-card-title);
-  letter-spacing: var(--tr-card-title);
+  font-weight: var(--fw-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
   color: var(--text-primary);
 }
 

@@ -1,5 +1,4 @@
 import {
-  isBrandFaceRun,
   lineBoxRaisedTo,
   type ScriptRun,
   type ScriptStack,
@@ -10,41 +9,36 @@ import { Children, isValidElement, type ReactNode } from 'react';
 import type { TextVariant } from './Text.types';
 
 /**
- * The type scale's script half, shared by both halves of `Text`.
+ * The type scale's script half.
  *
- * A browser resolves a font stack per character; React Native gives one family to a whole
- * `Text`. Both halves resolve from the ONE answer here, so a mixed line is broken into the same
- * runs and given the same line box on the phone and in the browser (Law 7). Every fact is the
- * theme's, read from the bundled faces at build time — this file decides nothing and states no
+ * A browser resolves a font stack per character; this says which face draws each run of a mixed
+ * line, and so the line box it needs. Every fact is the theme's, read from the bundled faces at build time — this file decides nothing and states no
  * number of its own.
  */
 
 const SANS: ScriptStack = theme.type.scriptStack;
 const DISPLAY: ScriptStack = theme.type.displayScriptStack;
 
-/* A face's floor is its own share of a line: the first face of each stack defines the scale. */
-const LINE_FLOOR_EM = new Map<string, number>(
-  [...theme.type.scriptStack, ...theme.type.displayScriptStack].map((face) => [
-    face.family,
-    face.lineFloorEm,
-  ]),
-);
+/* A face's floor is its own share of a line. It belongs to the stack: the first face of each defines
+   that stack's scale and needs none, and the same face can stand further back in the other. */
+const floorsOf = (stack: readonly { readonly family: string; readonly lineFloorEm: number }[]) =>
+  new Map<string, number>(stack.map((face) => [face.family, face.lineFloorEm]));
+const SANS_FLOOR_EM = floorsOf(theme.type.scriptStack);
+const DISPLAY_FLOOR_EM = floorsOf(theme.type.displayScriptStack);
 
-const DISPLAY_VARIANTS: ReadonlySet<TextVariant> = new Set(['hero', 'figure', 'display', 'h1']);
+const DISPLAY_VARIANTS: ReadonlySet<TextVariant> = new Set([
+  'hero',
+  'figure',
+  'display',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+]);
 
-/** A title or a hero figure: set in the display face, Newsreader, whose stack has its own runs. */
+/** A title or a hero figure: set in the display face, Geist, whose stack has its own runs. */
 export function isDisplay(variant: TextVariant): boolean {
   return DISPLAY_VARIANTS.has(variant);
-}
-
-/** Mono is set in the mono family, which the sans stack does not name, so no run splits. */
-export function isMono(variant: TextVariant): boolean {
-  return variant === 'mono';
-}
-
-/** Whether a run is in its variant's brand face, so it takes the role's tracking (`isBrandFaceRun`). */
-export function isBrandRun(run: ScriptRun, variant: TextVariant): boolean {
-  return isBrandFaceRun(run, isDisplay(variant) ? DISPLAY : SANS);
 }
 
 /** The runs of one string: which bundled family draws each stretch of it in this variant. */
@@ -74,8 +68,7 @@ export interface DrawnAt {
  *
  * The scale keeps its sizes, and a script whose marks sit above and below the baseline
  * takes the room its face asks for. `undefined` means the scale already fits: the brand face
- * imposes no floor, so a Latin line is drawn exactly as it was before and neither half sets
- * anything. Only a line the scale would clip is raised.
+ * imposes no floor, so a Latin line keeps the scale's own box and nothing is set. Only a line the scale would clip is raised.
  */
 export function lineHeightFor(
   variant: TextVariant,
@@ -97,19 +90,16 @@ export function scriptFloorFor(
   children: ReactNode,
   fontSize: number = roleOf(variant).fontSize,
 ): number {
-  /* Mono sets the never-translated set — figures, identifiers and units, Latin in
-     every language — in a family the stack does not name, so no script floor reaches it. */
-  const floorEm = isMono(variant)
-    ? 0
-    : stringsIn(children)
-        .flatMap((text) => runsOfString(text, variant))
-        .reduce((tallest, run) => Math.max(tallest, LINE_FLOOR_EM.get(run.family) ?? 0), 0);
+  const floors = isDisplay(variant) ? DISPLAY_FLOOR_EM : SANS_FLOOR_EM;
+  const floorEm = stringsIn(children)
+    .flatMap((text) => runsOfString(text, variant))
+    .reduce((tallest, run) => Math.max(tallest, floors.get(run.family) ?? 0), 0);
   return Math.ceil(floorEm * fontSize);
 }
 
 /**
  * A field's three parts take the design system's field sizes (`--fs-field-*`) on the line box of
- * the role each stands in for — the label OneOhm's label line, the value a body line, the helper a caption.
+ * the role each stands in for — the label a label line, the value a body line, the helper a caption.
  */
 const FIELD_ROLES = {
   'field-label': {
@@ -124,22 +114,20 @@ const FIELD_ROLES = {
 } as const;
 
 /**
- * The overline and mono name no line height of their own in the design system, so a board draws
- * them at the body's, which `body` sets for the whole page (`--lh-body`): the same ratio, on their
- * own size.
+ * The overline names no line height of its own in the design system, so it is drawn at the body's,
+ * which `body` sets for the whole page (`--lh-body`): the same ratio, on its own size.
  */
 const BODY = theme.type.roles.body;
 const onBodyLeading = (fontSize: number) =>
   Math.round(((fontSize * BODY.lineHeight) / BODY.fontSize) * 10) / 10;
 
-/** The size and line box a variant draws at; `mono` is body-sm in the mono face. */
+/** The size and line box a variant draws at. */
 export function roleOf(variant: TextVariant): { fontSize: number; lineHeight?: number } {
   if (variant === 'field-label' || variant === 'field-value' || variant === 'field-helper') {
     return FIELD_ROLES[variant];
   }
-  if (variant === 'hero') return theme.type.roles['hero-phone'];
-  if (variant === 'overline' || variant === 'mono') {
-    const { fontSize } = theme.type.roles[variant === 'mono' ? 'body-sm' : 'overline'];
+  if (variant === 'overline') {
+    const { fontSize } = theme.type.roles.overline;
     return { fontSize, lineHeight: onBodyLeading(fontSize) };
   }
   return theme.type.roles[variant];

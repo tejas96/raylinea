@@ -1,8 +1,4 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ReactNode } from 'react';
-import type { FieldOverrideSpec } from '../FieldOverride/FieldOverride.types';
-import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance/Provenance.types';
-import type { ValueSourceLevel, ValueSourceSpec } from '../ValueSource/ValueSource.types';
 
 export type NumberFieldCommits = 'on-leave' | 'as-typed';
 
@@ -38,9 +34,8 @@ export interface NumberFieldWords {
  *
  * **Out-of-range has two behaviours and the caller picks one.** `outOfRange="clamp"` (default) is the
  * dimension answer — the nearest legal value is committed and the field says so rather than snapping
- * silently. `outOfRange="refuse"` is the money answer: nothing is committed, the
- * constraint is stated in place, and `refusalPath` names the reversal. Same rule `TimeField` applies
- * to a calling window.
+ * silently. `outOfRange="refuse"` is the money answer: nothing is committed, and
+ * the constraint is stated in place.
  *
  * **Money mode is `currency` plus `outOfRange="refuse"`**, and it also drops the steppers.
  */
@@ -55,9 +50,8 @@ export interface NumberFieldProps {
   focusRequest?: number;
   /**
    * The figure, or none: with no `value` the field is UNSET — an empty box beside its unit, never
-   * `0`. A figure nobody declared has no tier that could qualify it, which is why this
-   * port does not take the design system's `0` default. An empty draft committed on an unset field
-   * leaves it unset; `onCommit` only ever receives a figure.
+   * `0`. An empty draft committed on an unset field leaves it unset; `onCommit` only ever receives a
+   * figure.
    */
   value?: number;
   /** Fires once, on blur or Enter. Never per keystroke, unless `commits` is `as-typed`. */
@@ -70,7 +64,7 @@ export interface NumberFieldProps {
   startDraft?: string;
   /**
    * The person emptied a field that held a figure — a price taken away. Without it an
-   * empty draft restores the last figure, as before.
+   * empty draft restores the last figure.
    */
   onClear?: () => void;
   /**
@@ -105,29 +99,14 @@ export interface NumberFieldProps {
   disabled?: boolean;
   density?: 'expressive' | 'functional';
   /**
-   * The one large figure a step is about — the proposal's price: a taller well and the
-   * display face. Never a second size of ordinary field; `density` keeps that choice.
-   */
-  hero?: boolean;
-  /**
-   * The figure IS the field: no well and no edge — the display face on whatever holds
-   * it, which draws the frame and shows focus. Only where the printed figure is tapped to change.
-   */
-  plain?: boolean;
-  /** Overrides the generated "Rounded up to the 0.3 m minimum." correction line. */
-  correctionMessage?: TranslatedText;
-  /**
    * **The caller's validation failure — this field is why the gate refused.** Danger ring, danger
    * words under the field, `aria-invalid`, and it survives focus: the component never sets or clears
    * it, because a gate's verdict is only revised by re-running the gate.
    *
-   * **Not a correction and not a refusal.** `correctionMessage` is what the field *did* with your
-   * input ("Rounded up to the 0.3 m minimum"); `outOfRange="refuse"` is what it *refused* to do with
-   * it. Both are announced (`role="status"` / `role="alert"`). An `error` is about a value that may be
-   * **perfectly typeable and still be the reason Generate would not run**, so it is *described*
-   * rather than announced. Precedence in the message slot: refusal → error → correction → hint.
+   * It is not the field's own note about the figure just typed, which is announced (`NumberFieldNote`):
+   * an `error` was already true, so it describes the field.
    */
-  error?: ReactNode;
+  error?: TranslatedText;
   /**
    * Display the amount in the active market's currency and grouping. The field is
    * EDITED as a plain number and the committed value is always a number — formatting never leaks
@@ -140,24 +119,18 @@ export interface NumberFieldProps {
    */
   currency?: boolean;
   /**
-   * The most digits the field takes before the point — the caller's limit, an amount's being the
-   * wire's (`AMOUNT_WHOLE_DIGITS_MAX`). A digit typed past it is not taken; a longer figure pasted
-   * at once stays as pasted, unformatted, so the person sees it beside the caller's error.
-   */
-  wholeDigits?: number;
-  /**
    * **What happens to a value outside `min`/`max`.**
    *
    * `clamp` (default) — the dimension behaviour: the nearest legal value is committed and the field
    * says so rather than snapping silently.
    *
-   * `refuse` — **nothing is committed.** The last good value is restored, the constraint is stated in
-   * place in danger words, and `refusalPath` names the honest route. An amount is a
+   * `refuse` — **nothing is committed.** The last good value is restored and the constraint is stated in
+   * place in danger words. An amount is a
    * **record of something that happened**, so a clamp writes a figure the person did not type.
    */
   outOfRange?: OutOfRangeMode;
-  /** Replaces the whole generated refusal sentence, constraint included. */
-  refusalMessage?: ReactNode;
+  /** Said after a refusal's own line: why the bound stands where it does. */
+  refusalWhy?: TranslatedText | undefined;
   /**
    * Told as a figure is refused, in the same act: a *Done* beside the field that leaves it first
    * then knows to stay, so the refusal is read and not closed away.
@@ -169,36 +142,12 @@ export interface NumberFieldProps {
    */
   readAs?: (typed: number) => number;
   /**
-   * **The honest path, named after the constraint** — the caller's words, because only they know the
-   * domain route: *"A wrong amount is recorded and then reversed, never edited."* The component owns
-   * the constraint clause and stops there.
-   */
-  refusalPath?: ReactNode;
-  /**
    * The +/− buttons and the ArrowUp/ArrowDown nudge. Defaults to `!currency`: **`step` and stepper
    * buttons are a dimension's grammar**, and nobody arrives at a received payment by pressing + eleven
    * times. With them the figure sits centred between them; without, it starts at the left in
-   * `Input`'s sans face, an amount in the mono face, and the unit closes the field.
+   * `Input`'s face, and the unit closes the field.
    */
   steppers?: boolean;
-  /**
-   * The provenance of a pre-filled value — "from survey, 12 Mar", or the estimated tier on
-   * the engine-extracted specifications. Renders directly under the field, above the hint.
-   */
-  provenance?: ProvenanceProps | ProvenanceTierSpec;
-  /**
-   * A person replaced a derived default. One treatment, rendered by
-   * `FieldOverride`: the marker, the superseded value and the reset, in that order, **directly under
-   * the field and above its provenance line**, which is a different axis and keeps its own slot.
-   */
-  override?: FieldOverrideSpec | ReactNode;
-  /**
-   * **Which layer supplied this value** — rendered by `ValueSource` in the same place
-   * the override line uses. **Mutually exclusive with `override`, and the field enforces it:** an
-   * overridden value's own line already says "yours, not the layer's", and two markers under one
-   * number make the reader work out which is speaking.
-   */
-  attribution?: ValueSourceSpec | ValueSourceLevel | ReactNode;
 }
 
 export type OutOfRangeMode = 'clamp' | 'refuse';

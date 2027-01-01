@@ -29,8 +29,6 @@ function clockTime(date: Date): string {
  * spinning forever under a user who thinks it is still working. Anything other than an explicit
  * failure or a non-answer is treated as handled — the host unmounts this screen when the app is
  * back, so the component never claims a success it did not observe.
- *
- * Platform-neutral: React state and timers only, so both halves share one lifecycle.
  */
 export function useRetryLifecycle(
   onRetry: NoConnectionProps['onRetry'],

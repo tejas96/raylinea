@@ -3,8 +3,8 @@ import type { MarketFormat } from '../../utils/format';
 import { IN_FORMAT } from '../../utils/format';
 
 /**
- * THE CONTEXT IS AUTHORED ONCE, here, and both platform halves render this same provider — two
- * contexts would mean a native `useFormat()` reading a different default from the web one.
+ * THE CONTEXT IS AUTHORED ONCE, here — two
+ * contexts would mean two `useFormat()` readings with different defaults.
  *
  * The default is the INDIA PACK rather than an empty one: the product is India-first, and a
  * component used outside a provider must still render correct Indian figures rather than

@@ -4,9 +4,7 @@
  * carries information; it pauses off-screen and in the background, stops under reduced motion and
  * is gone in field mode.
  *
- * `door` — the full sky of a door: four large fields of light. A page's top glow is not this: it
- * is still, and has one owner per platform — the web's `body` (`--glow-page`, theme `base.css`),
- * the phone's `BrandBloom placement="page"`.
+ * `door` — the full sky of a door: four large fields of light.
  */
 export type AmbientStrength = 'door';
 

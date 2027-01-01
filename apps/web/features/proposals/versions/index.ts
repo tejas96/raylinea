@@ -1,1 +1,0 @@
-export { ProposalVersionsScreen } from './ProposalVersionsScreen';

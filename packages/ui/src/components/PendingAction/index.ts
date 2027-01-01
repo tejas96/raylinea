@@ -1,3 +1,2 @@
-export { IndeterminateRail } from './IndeterminateRail';
-export { PendingAction, renderPending } from './PendingAction';
+export { PendingAction } from './PendingAction';
 export * from './PendingAction.types';

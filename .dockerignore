@@ -1,6 +1,6 @@
 # Both app Dockerfiles do `COPY . .` in their build stage, so this file is the ONLY thing
 # deciding what leaves the developer's machine. Without it the build context was the whole
-# working tree: ~1.3G node_modules, ~2.3G apps/mobile/ios, ~2.4G apps/mobile/android, .git —
+# working tree: ~1.3G node_modules, .git —
 # and, worse than the size, `.env.local`, which .env.example documents as the local secret
 # store. A secret that reaches any image layer has leaked, even if a later stage discards it.
 #
@@ -17,11 +17,8 @@
 *.key
 *.p8
 *.p12
-*.keystore
 .temporal-token
 .temporal-token.*
-google-services.json
-GoogleService-Info.plist
 
 # Installed and built output. pnpm install runs inside the image; a host node_modules is both
 # huge and wrong (platform-specific binaries, a different lockfile resolution).
@@ -36,10 +33,6 @@ dist
 .turbo
 **/.turbo
 
-# Native mobile toolchains — not part of any server image, and the two largest trees here.
-apps/mobile/ios
-apps/mobile/android
-
 # History, tooling and local state.
 .git
 .gitignore
@@ -50,9 +43,6 @@ apps/mobile/android
 .DS_Store
 coverage
 *.log
-
-# Docs. The server images render none of it.
-README.md
 
 # The pinned tools a gate downloads: large, and not application code.
 .tools

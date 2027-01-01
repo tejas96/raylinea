@@ -1,5 +1,5 @@
-import { AUDIT_ACTOR_KINDS, AUDIT_EVENT_TYPES, type AuditChangePayload } from '@raylinea/domain';
-import { boolean, index, jsonb, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { AUDIT_ACTOR_KINDS, AUDIT_EVENT_TYPES } from '@raylinea/domain';
+import { boolean, index, pgEnum, pgTable, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { subjectKind } from './subject';
 import { tenant } from './tenant';
@@ -20,8 +20,7 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
  *
  * `actor_ref` and `subject_ref` carry NO foreign key. An entry outlives the row it records —
  * attribution survives a deactivation forever — and a platform-staff actor holds no
- * membership in the tenant whose log they appear in. It is never re-pointed: a merge
- * is itself an entry.
+ * membership in the tenant whose log they appear in. It is never re-pointed.
  */
 export const auditLogEntry = pgTable(
   'audit_log_entry',
@@ -37,15 +36,13 @@ export const auditLogEntry = pgTable(
     /** A `user_account` id for both kinds — one identity table for every human. */
     actorRef: uuid('actor_ref').notNull(),
     occurredAt: instant('occurred_at').notNull(),
-    /** The act was REFUSED — the blocked guard-rail attempts the checklist names. */
+    /** The act was REFUSED. */
     blocked: boolean('blocked').notNull(),
     subjectKind: subjectKind('subject_kind').notNull(),
     subjectRef: uuid('subject_ref').notNull(),
-    /** Old → new, as its ENVELOPE; the whole is parsed in `domain`. Null when the event name is the whole change. */
-    changePayload: jsonb('change_payload').$type<AuditChangePayload>(),
   },
   (table) => [
-    /** The listing and the tenant's own export, newest first. */
+    /** The listing, newest first. */
     index('audit_log_entry_tenant_occurred_idx').on(table.tenantId, table.occurredAt.desc()),
   ],
 );

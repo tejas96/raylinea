@@ -1,6 +1,6 @@
 /**
  * `NumberField`'s own words (`packages/ui`'s `NumberFieldWords`): the stepper buttons' names, the
- * two lines a clamp states and the constraint a refusal states — authored once for both platforms.
+ * two lines a clamp states and the constraint a refusal states — authored once.
  * A bound arrives as the field prints it, the figure and its unit ("0.3 m"), and each sentence is
  * one whole message around it.
  */

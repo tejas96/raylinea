@@ -54,7 +54,6 @@ export function DoorNumberStep({
           >
             <PhoneField
               label={words.phoneLabel}
-              words={words.phoneField}
               value={phone}
               onChange={onPhone}
               readOnly={busy}
@@ -89,14 +88,16 @@ export function DoorNumberStep({
               </div>
             )}
           </form>
-          <div className="hg-door-number-road">
-            <Text variant="body-sm" color="secondary">
-              {road.question}
-            </Text>
-            <Button variant="ghost" size="md" onClick={road.onPress}>
-              {road.label}
-            </Button>
-          </div>
+          {road === undefined ? null : (
+            <div className="hg-door-number-road">
+              <Text variant="body-sm" color="secondary">
+                {road.question}
+              </Text>
+              <Button variant="ghost" size="md" onClick={road.onPress}>
+                {road.label}
+              </Button>
+            </div>
+          )}
         </>
       )}
     </DoorFrame>

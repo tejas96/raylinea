@@ -18,7 +18,7 @@ export interface CommitDraft {
 }
 
 /**
- * Commit-once mode, the whole of it, shared by both platform halves.
+ * Commit-once mode, the whole of it.
  *
  * Three rules the DS spells out and this hook is the single home for: EMPTY NEVER COMMITS (the field restores
  * the last committed value instead; where the caller takes an empty one, `onClear`, it stays empty until it is

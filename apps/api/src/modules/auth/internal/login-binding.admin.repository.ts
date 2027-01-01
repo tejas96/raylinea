@@ -29,7 +29,7 @@ class CodeSpent extends Error {}
  */
 @Injectable()
 export class LoginBindingAdminRepository {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(ADMIN_DB) private readonly db: Db,
     @Inject(OtpAdminRepository) private readonly codes: OtpAdminRepository,

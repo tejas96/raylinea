@@ -13,7 +13,7 @@ import { TEMPORAL_CLIENT } from './temporal.tokens';
  */
 @Injectable()
 class TemporalShutdown implements OnApplicationShutdown {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TEMPORAL_CLIENT) private readonly connection: TemporalConnection) {}
 
   onApplicationShutdown(): Promise<void> {
@@ -26,16 +26,15 @@ class TemporalShutdown implements OnApplicationShutdown {
  * provider — `main.ts` stays bootstrap only.
  *
  * The connection is built ONCE per process, on first use — not at boot: reads
- * keep being served while Temporal is unreachable, and a test that starts no workflow needs none.
+ * keep being served while Temporal is unreachable, and a script that starts no workflow needs none.
  * It is a long-lived gRPC channel with its own reconnection: building one per request would open
  * a TLS handshake per call and make Temporal's own backpressure invisible.
  *
  * The api also HOSTS workflow steps (`temporal.activity-host.ts`) and owns the outbox's dispatch
  * (`outbox.dispatcher.ts`): both sit here because both are the one seam to the orchestrator.
  *
- * A module never constructs its own client — it injects `TemporalGateway`. Same rule the
- * `bullmq-fenced` dep-cruiser rule held for queues, and `temporal-client-fenced` now holds it
- * for this.
+ * A module never constructs its own client — it injects `TemporalGateway`; the dep-cruiser rule
+ * `temporal-client-fenced` holds it.
  */
 @Global()
 @Module({

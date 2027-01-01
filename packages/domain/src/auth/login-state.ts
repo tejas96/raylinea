@@ -8,15 +8,10 @@ import type { GoogleEnded, GoogleOutcome, GoogleSheetResult, GoogleToken } from 
 import { OTP_MAX_FAILED_VERIFIES, type OtpChannel } from './otp-policy';
 
 /**
- * The steps of the OTP login flow. `google-link` is a first Google sign-in confirming the number
- * its login will join. `switch` is the shared-device step: a different
- * user verified on a device still holding another user's work, and what will be lost is named
- * before the switch completes. A device holding nothing skips it.
+ * The door's own steps. `google-link` is a first Google sign-in confirming the number its login will
+ * join.
  */
-export type LoginStep = 'phone' | 'google-link' | 'otp' | 'switch' | 'done';
-
-/** The door's own steps — `switch` is the session store's and `done` the navigator's. */
-export type SignInStep = Extract<LoginStep, 'phone' | 'google-link' | 'otp'>;
+export type SignInStep = 'phone' | 'google-link' | 'otp';
 
 /**
  * How a request for a code ended. Every refusal the wire can name has its own word, because

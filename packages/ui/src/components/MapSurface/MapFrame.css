@@ -4,7 +4,7 @@
 .hg-map-surface {
   position: relative;
   overflow: hidden;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-card);
   background: var(--surface-alt);
   box-shadow: var(--e2);
 }
@@ -59,7 +59,7 @@
   z-index: 2;
   transform: translateX(-50%);
   padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-control);
   /* biome-ignore lint/plugin/raw-white-css: over-media — a chip, a thumbnail or a control drawn over a photograph or a map */
   background: var(--surface);
   box-shadow: var(--e3);

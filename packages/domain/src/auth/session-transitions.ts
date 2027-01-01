@@ -1,12 +1,12 @@
 import type { SessionLoss, SessionSnapshot, SessionUser } from './session';
 
 /**
- * Every move of the session both platforms read, as ONE pure decision (Law 11). The store in
+ * Every move of the session, as ONE pure decision (Law 11). The store in
  * `packages/data` only calls this: it holds the snapshot and the wire, never the rule. A move that
  * changes nothing returns the SAME snapshot, which is how the store knows to wake no listener.
  */
 export type SessionEvent =
-  /** A code verified, a known account entered, a switch completed, or the boot check found a session. */
+  /** A code verified, a known account entered, or the boot check found a session. */
   | { readonly kind: 'signed-in'; readonly user: SessionUser; readonly restored: boolean }
   | { readonly kind: 'signed-out' }
   /** The boot check failed for anything but a lost session. After a loss it found, that loss already said everything. */
@@ -16,8 +16,8 @@ export type SessionEvent =
   /** The transport's refresh was refused, and the server named why. */
   | { readonly kind: 'lost'; readonly loss: SessionLoss }
   /**
-   * The person signed in was read again — their name was saved, or their presets changed: by
-   * another device, or by an owner, met when the token renews. An answer about another person, sent
+   * The person signed in was read again — their name was saved, or their token renewed, which
+   * is when a change made on another device is met. An answer about another person, sent
    * under the cookies of the one before, is stale and moves nothing.
    */
   | { readonly kind: 'reread'; readonly user: SessionUser };
@@ -26,11 +26,8 @@ export type SessionEvent =
 export const CHECKING: SessionSnapshot = {
   status: 'checking',
   user: null,
-  switch: null,
   known: null,
   restored: false,
-  chosenHome: null,
-  setupPutOff: [],
   ended: null,
   lost: null,
   unreachable: false,
@@ -65,7 +62,7 @@ export function sessionAfter(current: SessionSnapshot, event: SessionEvent): Ses
 
 /**
  * A removal while signed in HOLDS the person, with its reason, so the shell can say what happened
- * (`S1.wrong.4`) instead of dropping them at a door that says nothing; they leave by signing out.
+ * instead of dropping them at a door that says nothing; they leave by signing out.
  * A removal found by the boot check has nobody to hold, so it goes to the door with the reason.
  * Every other loss opens the door, and names who was inside: they come back to where they were. Once held or at the door, a later loss changes nothing — two
  * reads refused together report twice, and the second refresh can go out with a cookie the first

@@ -1,1 +1,0 @@
-export { FirstRunProfileScreen } from './FirstRunProfileScreen';

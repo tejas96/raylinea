@@ -1,0 +1,93 @@
+import { useId, useState } from 'react';
+import { useOverlay } from '../../primitives/use-overlay';
+import { Drawer, DrawerContent } from '../../shadcn/drawer';
+import { Sidebar } from '../../shadcn/sidebar';
+import { useDesktopShell } from '../AppShell/use-desktop-shell';
+import type { AppFrameProps, SideMenuProps } from './AppFrame.types';
+import { SideMenu } from './SideMenu';
+import { TopBar } from './TopBar';
+
+/** The frame round every page: shadcn's sidebar beside it, or over it where the window has no room for both. */
+export function AppFrame({ menu, bar, folded, onFolded, words, children }: AppFrameProps) {
+  const page = useId();
+  const wide = useDesktopShell();
+  const [out, setOut] = useState(false);
+  // A window made wide has the menu beside the page, so the one over it does not wait to come back.
+  if (wide === true && out) setOut(false);
+  if (wide === null) return null;
+  const button = wide
+    ? {
+        label: folded ? words.unfoldMenu : words.foldMenu,
+        open: !folded,
+        onPress: () => onFolded(!folded),
+      }
+    : { label: words.openMenu, open: out, onPress: () => setOut(true) };
+  return (
+    <div className="flex min-h-dvh">
+      <a
+        href={`#${page}`}
+        className="absolute top-2 left-2 z-30 -translate-y-16 rounded-md bg-card px-4 py-2 text-sm font-medium text-foreground no-underline shadow-md focus-visible:translate-y-0"
+      >
+        {words.skip}
+      </a>
+      {wide ? (
+        <Sidebar
+          open={!folded}
+          onOpenChange={(open) => onFolded(!open)}
+          className="sticky top-0 h-dvh"
+        >
+          <SideMenu {...menu} folded={folded} label={words.menu} />
+        </Sidebar>
+      ) : (
+        <MenuOver menu={menu} open={out} onClose={() => setOut(false)} words={words} />
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopBar bar={bar} menu={button} wide={wide} words={words} />
+        <main
+          id={page}
+          tabIndex={-1}
+          className="flex min-w-0 flex-1 scroll-mt-topbar flex-col px-page-narrow py-6 outline-none! md:px-page"
+        >
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+interface MenuOverProps {
+  menu: SideMenuProps;
+  open: boolean;
+  onClose: () => void;
+  words: AppFrameProps['words'];
+}
+
+/** The menu over a narrow page. All that is pressed in it, a press outside and a swipe put it away. */
+function MenuOver({ menu, open, onClose, words }: MenuOverProps) {
+  const acts = menu.account.acts.map((act) => ({
+    ...act,
+    onSelect: () => {
+      onClose();
+      act.onSelect?.();
+    },
+  }));
+  return (
+    <Drawer {...useOverlay(open, onClose)} swipeDirection="left">
+      <DrawerContent side="left" aria-label={words.menu}>
+        <Sidebar open onOpenChange={onClose} className="h-full flex-1">
+          <SideMenu
+            {...menu}
+            account={{ ...menu.account, acts }}
+            folded={false}
+            label={words.menu}
+            close={{ label: words.closeMenu, onPress: onClose }}
+            onNavigate={(item) => {
+              onClose();
+              menu.onNavigate(item);
+            }}
+          />
+        </Sidebar>
+      </DrawerContent>
+    </Drawer>
+  );
+}

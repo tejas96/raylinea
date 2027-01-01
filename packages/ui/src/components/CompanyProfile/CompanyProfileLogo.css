@@ -1,9 +1,0 @@
-/* The logo's picture in the letterhead's tile (the brief's ruling 48): shown whole,
-   never cropped — a wide logo keeps its sides. */
-.hg-company-profile-sheet-picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: contain;
-}

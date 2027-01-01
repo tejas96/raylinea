@@ -1,7 +1,6 @@
 /**
- * The one box every field draws: a well, darker than the page or sheet that
- * holds it, never white on white and never outlined. Each field keeps its own size and layout and
- * hands its state here; the well, the radius and the rings are decided once.
+ * The one box every field draws: the card colour inside a strong hairline. Each field keeps its own
+ * size and layout and hands its state here; the fill, the radius and the rings are decided once.
  */
 export type FieldBoxDensity = 'expressive' | 'functional';
 

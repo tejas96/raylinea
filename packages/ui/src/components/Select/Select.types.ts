@@ -1,5 +1,4 @@
 import type { TranslatedText } from '@raylinea/contracts';
-import type { ActionReasonInput } from '../ActionReason';
 
 /** Density mode — expressive is the brand's roomy default, functional the dense working set. */
 export type SelectDensity = 'expressive' | 'functional';
@@ -9,17 +8,8 @@ export interface SelectOption {
   // biome-ignore lint/plugin/copy-prop-type: an option's name — words, or a fact such as a file's sheet
   label: string;
   disabled?: boolean;
-  /**
-   * **Why it cannot be picked** — *"disabled options explain why inline"*. Rendered as the **second line of the listbox row**, under the label. Never a tooltip
-   * (a touch user never opens one) and never folded into the label. The row keeps its
-   * `aria-disabled`, the label stays at a readable grey, and the trigger points at the walked option
-   * with `aria-activedescendant` — without that last part focus never leaves the trigger and the
-   * sentence would exist for everyone except the keyboard user law 9 exists for.
-   *
-   * A plain sentence, a spec, or a ready node — all three go through `renderActionReason`, which
-   * is what supplies the barred-circle second channel and the `--text-secondary` words.
-   */
-  disabledReason?: ActionReasonInput;
+  /** **Why it cannot be picked** — the row's **second line, under its label**, never a tooltip. */
+  disabledReason?: TranslatedText;
 }
 
 export interface SelectProps {
@@ -41,9 +31,4 @@ export interface SelectProps {
    * visible name is the column header. Ignored when `label` is set, so the two cannot disagree.
    */
   ariaLabel?: TranslatedText;
-  /**
-   * The phone's name for the scrim behind an open list, which closes it on a tap ("Close the
-   * list"). The web closes on Escape or an outside click and names nothing.
-   */
-  closeLabel: TranslatedText;
 }

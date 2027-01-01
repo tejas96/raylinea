@@ -22,7 +22,7 @@ const PENDING_EVENT = {
  */
 @Injectable()
 export class OutboxAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async pending(eventId: string): Promise<PendingOutboxEvent | undefined> {

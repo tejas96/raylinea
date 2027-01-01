@@ -39,7 +39,7 @@ const PERMISSIONS = {
   // separate "may start workflows" from "may poll a task queue": both are namespace:write.
   // The api and worker identities therefore differ by CERTIFICATE and by token subject, not
   // by privilege. Splitting them for real needs a custom Authorizer plugin or a private
-  // enforcing proxy filtering by gRPC method — not built; README §3 has the measurements.
+  // enforcing proxy filtering by gRPC method; neither is built.
   worker: [`${NAMESPACE}:write`],
   operator: ['temporal-system:admin'],
 };

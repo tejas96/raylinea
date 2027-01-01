@@ -1,26 +1,8 @@
 export type { Admission, MembershipStanding, RefreshVerdict, TokenClaims } from './admission';
 export { admit, refreshVerdict } from './admission';
-export { hasCompany, homeOf } from './company';
+export { hasCompany } from './company';
 export type { DoorNotice, DoorView } from './door-view';
 export { doorNotice, doorView } from './door-view';
-export type {
-  FirstRunCarry,
-  FirstRunPhoto,
-  FirstRunPhotoChoice,
-  FirstRunProfileEvent,
-  FirstRunProfileFrame,
-  FirstRunProfileFrameKind,
-  FirstRunProfileState,
-  SavedPhoto,
-} from './first-run-profile';
-export {
-  firstRunProfileFrame,
-  firstRunProfileReducer,
-  firstRunProfileStart,
-  PROFILE_NAME_MAX_LENGTH,
-  PROFILE_PHOTO_MAX_SIDE_PX,
-  profileEditorStart,
-} from './first-run-profile';
 export type { GoogleLinkFrame, PhoneGoogle } from './google-frame';
 export { googleLinkFrame, phoneGoogle } from './google-frame';
 export type {
@@ -32,7 +14,6 @@ export type {
 } from './google-sign-in';
 export type { InvitationLife, InvitationStatus } from './invitation-policy';
 export {
-  INVITATION_EXPIRY_DAYS,
   INVITATION_STATUSES,
   INVITATIONS_PER_TENANT_PER_DAY,
   invitationExpiresAt,
@@ -41,32 +22,11 @@ export {
   inviteCapReached,
   inviteLandingPath,
 } from './invitation-policy';
-export type {
-  InviteAskOutcome,
-  InviteCall,
-  InviteDeclineOutcome,
-  InviteFacts,
-  InviteJoinOutcome,
-  InviteJoinResult,
-  InviteLandingEvent,
-  InviteLandingState,
-  InviteRead,
-} from './invite-landing';
-export { INITIAL_INVITE_LANDING, inviteLandingReducer } from './invite-landing';
-export type {
-  InviteDeclineFrame,
-  InviteLandingFrame,
-  InviteLandingFrameKind,
-  InviteLandingPress,
-  InvitePrimary,
-  InvitePrimaryLabel,
-} from './invite-landing-frame';
-export { inviteLandingFrame } from './invite-landing-frame';
-export type { SessionLanding, SetupLanding } from './landing';
-export { isSetupLanding, landingFor } from './landing';
+export type { InviteJoinOutcome, InviteJoinResult } from './invite-join';
+
+export { landingFor, type SessionLanding } from './landing';
 export type {
   LoginBindingFacts,
-  LoginBindingRoad,
   LoginBindOutcome,
   LoginProvider,
 } from './login-binding';
@@ -103,7 +63,6 @@ export type {
   LoginEvent,
   LoginPress,
   LoginState,
-  LoginStep,
   OtpRequestOutcome,
   OtpVerifyOutcome,
   PendingCall,
@@ -126,7 +85,6 @@ export {
   OTP_REQUEST_WINDOW_MINUTES,
   OTP_REQUESTS_PER_DAY,
   OTP_REQUESTS_PER_WINDOW,
-  otpExpiresAt,
   otpHistorySince,
   otpLockedUntil,
   otpRequestDecision,
@@ -134,11 +92,9 @@ export {
 } from './otp-policy';
 export type {
   EndedAccess,
-  HeldWorkSummary,
   KnownAccount,
   LostLogin,
   OtpVerifyResult,
-  PendingSwitch,
   ProfilePreference,
   SessionLoss,
   SessionPhase,
@@ -160,7 +116,3 @@ export {
 } from './session-policy';
 export type { SessionEvent } from './session-transitions';
 export { CHECKING, canRenew, SIGNED_OUT, sessionAfter } from './session-transitions';
-export type { DemoDoor, SetupStepOwed } from './setup-step';
-export { managesSetup, setupStepOwed } from './setup-step';
-export type { JoinSteer, SignupView, WriteFailure } from './signup-view';
-export { signupView } from './signup-view';
