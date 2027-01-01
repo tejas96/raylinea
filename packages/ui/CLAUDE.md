@@ -1,5 +1,7 @@
 # @raylinea/ui — the parts every screen is made of
 
+**Load the `frontend-design` skill before any edit here** (root `CLAUDE.md`, "The design").
+
 ## Where files go
 
 - `src/shadcn/`: shadcn's parts on Base UI, moved by Animate UI, and `cn`.
