@@ -1,0 +1,24 @@
+2027-01-01	hr	/hr/settings?s=places	Test Office	office in Pune, Maharashtra, circle 200 m, no map pin; for state rules and holidays
+2027-01-01	hr	/hr/settings?s=org	Departments: Management, Sales, Design, Projects, Installation, Accounts, Store	ready names of theirs, tapped in, for the sheet of test people
+2027-01-01	hr	/hr/settings?s=org	Job titles: Founder, Sales executive, Design engineer, Project manager, Installer, Electrician, Helper, Accountant, Store keeper	ready names of theirs, tapped in; they have no "Manager", so T010 is Founder in the sheet
+2027-01-01	hr	/hr/settings?s=holidays	Republic Day, Independence Day, Gandhi Jayanti 2027	three national holidays, for attendance and pay
+2027-01-01	hr	/hr/settings?s=holidays	Republic Day, Independence Day, Gandhi Jayanti 2026	three national holidays, so that last year is complete
+2027-01-01	hr	/hr/settings?s=tools	HR tools BEFORE our change	ON: joining and leaving, letters, ID cards, assets, birthdays and work years, HR reports. OFF: PF/ESI/tax returns, own pay heads, yearly bonus, paying salaries, hiring, helpdesk and policies, fingerprint machines
+2027-01-01	hr	/hr/settings?s=tools	Switched ON: PF/ESI/tax returns, own pay heads, yearly bonus, hiring, helpdesk and policies	to see these tools; to put back, switch these five off. Paying salaries and fingerprint machines stay off
+2027-01-01	hr	/hr/people	T001 to T008, T010, T011 (10 test people)	by the import of employees.csv; T009 refused, needs the contract end
+2027-01-01	hr	/hr/people	T009 added; T001 to T008, T010, T011 updated	by a second import of the same sheet with more column names: manager, contract end and work location were taken now
+2027-01-01	hr	/hr/people	T006 stands as Active, not Left	the import did not take the status and the last day (30 Nov 2026): set it by the form or by an exit
+2027-01-01	hr	/hr/people/:id	T006 set to Left, last working day 30 Nov 2026	by the edit form; for the case of a person who has left
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T002: 9,00,000 a year from 1 Dec 2026, reason joining, their standard structure	normal pay; gross 75,000 a month
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T004: 3,60,000 a year from 1 Dec 2026, reason joining, their standard structure	person on probation; gross 30,000 a month
+2027-01-01	hr	/hr/payroll?tab=salaries	NO salary yet: T003, T005, T008, T009, T010, T011	T003 was refused three times with no reason (by pay head); T005 was worked out but not saved, as the security check came; the others were not opened. T001, T007 stay without one on purpose; T006 has left and is not in the list
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T005: 4,20,000 a year from 1 Dec 2026, reason joining, their standard structure	person on notice; gross 35,000 a month
+2027-01-01	hr	/hr/attendance	NO attendance for December 2026: attendance-2026-12.csv not imported	the import is only in the tool for fingerprint machines, which is off and not on the owner's list; nothing was marked by hand
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T008: daily wage 700 a day from 1 Dec 2026, reason joining	pay by day; the list shows 2,18,400 a year and 700 a day
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T010: 30,00,000 a year from 1 Dec 2026, reason joining, their standard structure	high pay, no manager; gross 2,50,000 a month
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T009: 4,80,000 a year from 1 Dec 2026, reason joining, their standard structure	contract that ends 28 Feb 2027; gross 40,000 a month
+2027-01-01	hr	/hr/payroll?tab=salaries	STILL no salary: T011 and T003 (this replaces the older line on missing salaries)	T011: 3,00,000 a year from 1 Dec 2026 is typed and "work out" was pressed, NOT saved, as the fourth security check came then; T003: not opened, to do by the structure. T001 and T007 stay without one on purpose
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T011: 3,00,000 a year from 1 Dec 2026, reason joining, their standard structure	name in Hindi letters; gross 25,000 a month
+2027-01-01	hr	/hr/payroll?tab=salaries	Salary of T003: 3,60,000 a year from 1 Dec 2026, reason joining, their standard structure	very long name; gross 30,000 a month. All salaries of the list are in now; T001 and T007 stay without one on purpose
+2027-01-01	hr	/hr/settings?s=tools	Switched ON: fingerprint machines	only for the import of the December sheet; no machine, key or address added. To put back, switch it off
+2027-01-01	hr	/hr/attendance	STOPPED: their server answers every call with 403 WORKSPACE_SUSPENDED ("contact support"); attendance, leave and claims NOT made	seen right after the fingerprint tool was switched on and its section was read; last records that were confirmed are the salaries of T011 and T003 and that switch; cause not known; only the owner can take it up with the maker

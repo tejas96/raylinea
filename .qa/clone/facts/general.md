@@ -1,0 +1,82 @@
+# Facts from general.txt
+
+## Enum lists (key = values in order)
+- leadStage: NEW (New); CONTACTED (Contacted); SURVEY_SCHEDULED (Survey scheduled); SURVEY_DONE (Survey done); PROPOSAL_SENT (Proposal sent); NEGOTIATION (Negotiation); WON (Won); LOST (Lost)
+- projectStage: BOOKED (Booked); PORTAL_APPLIED (Applied on portal); FEASIBILITY_PENDING (DISCOM feasibility); VENDOR_AGREEMENT (Agreement uploaded on portal); MATERIAL_DISPATCH (Material procurement & dispatch); INSTALLATION (Installation); INSTALLATION_SUBMITTED (Installation details on portal); NET_METER_APPLIED (Net meter applied); INSPECTION (DISCOM inspection); NET_METER_INSTALLED (Net meter installed); COMMISSIONED (Commissioning certificate (PCR)); SUBSIDY_REQUESTED (Subsidy requested); COMPLETED (Subsidy credited & handed over); AGREEMENT_CONFIRMATION (Customer approving agreement)
+- stageOwner: EPC; Customer; DISCOM; MNRE; Govt (Govt office); Sales; Designer; Bank; Vendor; —
+- stageGroup: Application; Execution; DISCOM; Subsidy; Handover
+- segment: RESIDENTIAL (Residential); RWA_GHS (Housing society (RWA/GHS)); COMMERCIAL (Commercial); INDUSTRIAL (Industrial); INSTITUTIONAL (Institution (school, hospital, govt, trust))
+- roofType: RCC (RCC flat roof); METAL_SHEET (Metal / tin sheet); ASBESTOS (Asbestos sheet); TILE (Mangalore tile); GROUND (Ground mount)
+- leadSource: Existing customer; Website; IndiaMART; JustDial; Facebook Ads; Google Ads; Referral; Channel partner; Walk-in; Exhibition; Cold call; Unknown; WhatsApp
+- proposalStatus: DRAFT (Draft); SENT (Sent); VIEWED (Viewed); ACCEPTED (Accepted); REJECTED (Rejected)
+- ticketType: COMPLAINT (Complaint); CLEANING (Cleaning); PREVENTIVE_MAINTENANCE (Preventive maintenance); WARRANTY_CLAIM (Warranty claim); MONITORING_ALERT (Monitoring alert)
+- ticketStatus: SCHEDULED (Scheduled); OPEN (Open); IN_PROGRESS (In progress); RESOLVED (Resolved); CLOSED (Closed)
+- ticketSource: PHONE (Phone); WHATSAPP (WhatsApp); PORTAL (Portal); MONITORING (Monitoring); SCHEDULED (Scheduled)
+- priority: LOW (Low); MEDIUM (Medium); HIGH (High); URGENT (Urgent)
+- role: OWNER (Owner); ADMIN (Admin); SALES (Sales); DESIGNER (Designer); PROJECT_MANAGER (Project manager); FIELD_TECH (Field technician); ACCOUNTS (Accounts); CHANNEL_PARTNER (Channel partner)
+- paymentMode: UPI; NEFT; RTGS; CHEQUE (Cheque); CASH (Cash); LOAN_DISBURSAL (Loan disbursal); SUBSIDY (Subsidy); TDS (TDS deducted); OTHER (Other)
+- payer: CUSTOMER (Customer); BANK_LOAN (Bank loan); SUBSIDY (Subsidy)
+- milestoneStatus: PAID (Paid); PARTIAL (Partial); DUE (Due); UPCOMING (Upcoming)
+- milestone: booking (Booking advance); delivery (On material delivery); commissioning (After net meter & commissioning); netMeter (On net meter installation); margin (Margin money (booking)); loan (Bank loan disbursal); instalment (Instalment {{n}})
+- state: Andhra Pradesh; Arunachal Pradesh; Assam; Bihar; Chhattisgarh; Delhi; Goa; Gujarat; Haryana; Himachal Pradesh; Jammu and Kashmir; Jharkhand; Karnataka; Kerala; Ladakh; Madhya Pradesh; Maharashtra; Manipur; Meghalaya; Mizoram; Nagaland; Odisha; Puducherry; Punjab; Rajasthan; Sikkim; Tamil Nadu; Telangana; Tripura; Uttar Pradesh; Uttarakhand; West Bengal; Andaman and Nicobar; Chandigarh; Dadra and Nagar Haveli and Daman and Diu; Lakshadweep
+- subsidyStatus: NOT_APPLIED (Not applied); REQUESTED (Requested); BANK_DETAILS_PENDING (Bank details pending); DISBURSEMENT_INITIATED (Disbursement initiated); CREDITED (Credited); REJECTED (Rejected)
+- loanStatus: APPLIED (Applied); SANCTIONED (Sanctioned); DISBURSEMENT_REQUESTED (Disbursement requested); DISBURSED (Disbursed); REJECTED (Rejected)
+- surveyStatus: SCHEDULED (Scheduled); IN_PROGRESS (In progress); COMPLETED (Completed); CANCELLED (Cancelled)
+- stockMove: PURCHASE_IN (Goods in); ISSUE_TO_SITE (Issued to site); RETURN_FROM_SITE (Returned from site); ADJUSTMENT (Adjustment); TRANSFER_IN (Moved in); TRANSFER_OUT (Moved out); TRANSIT_LOSS (Lost in transit); SCRAP (Scrapped)
+- serialStatus: IN_STOCK (In stock); ALLOCATED (Allocated); INSTALLED (Installed); RETURNED (Returned); FAULTY (Faulty); LOST (Lost); SCRAPPED (Scrapped)
+- productCategory: MODULE (Module); INVERTER (Inverter); STRUCTURE (Structure); CABLE (Cable); BOS (Balance of system); SERVICE (Service); BATTERY (Battery)
+- partnerType: DEALER (Dealer); SUB_INSTALLER (Sub-installer); REFERRER (Referrer)
+- commissionType: PER_KW (₹ per kW); PERCENT (% of contract); FLAT (Flat ₹ per project)
+- phase: SINGLE (Single phase); THREE (Three phase)
+- obstacle: TANK (Water tank); MUMTY (Staircase room (mumty)); TREE (Tree); SOLAR_HEATER (Solar water heater); DISH (Dish / antenna); CHIMNEY (Chimney / kitchen exhaust); AC_UNIT (AC outdoor unit); VENT_PIPE (Vent pipe); SKYLIGHT (Skylight); DORMER (Dormer window); LA_MAST (Lightning arrester mast); MOBILE_TOWER (Mobile tower); CUSTOM (Other obstruction); NEIGHBOUR (Neighbouring building)
+- docGroup: Service; Customer KYC; Portal; Photos; Commissioning; Handover; Other; Survey (Site survey)
+- docKind: TICKET_PHOTO (Photo with a request); SOLAR_BILL (Electricity bill after solar); ELECTRICITY_BILL (Latest electricity bill); AADHAAR (Aadhaar card); PAN (PAN card); BANK_PROOF (Cancelled cheque / passbook); PROPERTY_PROOF (Property proof / NOC); VENDOR_AGREEMENT (Signed vendor–consumer agreement); FEASIBILITY_LETTER (DISCOM feasibility approval); DCR_CERTIFICATE (DCR certificate); SLD (Single line diagram); PHOTO_SITE_BEFORE (Site photo – before installation); PHOTO_ARRAY (Installed array (geotagged)); PHOTO_MODULE_SERIALS (Module serial numbers); PHOTO_INVERTER (Inverter with serial plate); PHOTO_EARTHING (Earthing pits with measurement); PHOTO_LA (Lightning arrester); PHOTO_ACDB_DCDB (ACDB / DCDB / AC combiner internals); PHOTO_CUSTOMER (Customer with installed system); WORK_COMPLETION (Work completion report); NET_METER_AGREEMENT (Net metering agreement); COMMISSIONING_CERT (Commissioning certificate (PCR)); CEIG_APPROVAL (Electrical Inspector (CEIG) approval); WARRANTY_CARD (Warranty cards); PROFORMA_INVOICE (Proforma invoice); INVOICE (Tax invoice); OTHER (Other); PHOTO_ROOF_SURVEY (Roof photos – survey (4 corners)); PHOTO_METER (Meter & main board); PHOTO_OBSTRUCTION (Shadow / obstruction photos); PHOTO_INVERTER_WALL (Proposed inverter & earthing location); ROOF_SKETCH (Roof sketch with dimensions); CUSTOMER_SIGNATURE (Customer signature (site survey)); PHOTO_NET_METER (Net meter installed); JOB_CARD_PHOTO (Job card photo); NET_METER_APPLICATION (Net metering application (signed)); DCR_DECLARATION (DCR self-declaration (signed)); COMMISSIONING_TEST_REPORT (Commissioning test report); HANDOVER_LETTER (Handover letter & warranty summary (signed)); HANDOVER_PACK (Handover pack); REPEATED_SERIAL_UNDERTAKING (Undertaking for repeated module serials); PHOTO_MATERIAL_RECEIPT (Material received at site)
+- activityType: ASSIGN (Assigned); NOTE (Note); CALL (Call); VISIT (Visit); WHATSAPP (WhatsApp); STAGE (Stage); SYSTEM (System); PAYMENT (Payment); DOCUMENT (Document)
+- partnerDocKind: PARTNER_PAN_CARD (PAN card); PARTNER_GST_CERT (GST registration certificate); PARTNER_CHEQUE (Cancelled cheque / passbook); PARTNER_AGREEMENT (Signed partner agreement); PARTNER_ID_PROOF (ID proof (Aadhaar)); PARTNER_OTHER (Other)
+
+## Other fixed lists
+- C&I business models: CAPEX; RESCO/OPEX PPA; group captive / open access. Open access types: group captive; third party.
+- C&I metering: net metering; net billing; gross metering; captive with banking. Settlement: monthly; annual (financial year).
+- Time slot types: peak; normal; off-peak; solar hours.
+- Operating patterns: single shift; two shifts; 24x7; commercial office/mall; cold storage. Working days: 5; 6; 7.
+- HT billed on kVA contract demand; LT on sanctioned load.
+- Battery recommendation reasons: best NPV; not viable; mandate; backup; none.
+- Load source: interval meter data; monthly bills with operating pattern.
+- C&I warnings: missing bill months; solar above limit; net metering over 500 kW; half depreciation; storage mandate; open access below 100 kW; high export; curtailment; clipping; PPA tariff below target; bill mismatch.
+- Automation triggers: new lead; lead stage; proposal sent; opened; accepted; project stage; project stuck; payment overdue; payment received; no work on a lead; follow-up missed; WhatsApp reply; service request.
+- Automation questions: contacted; replied; proposal opened; accepted; paid; same stage; has salesperson; size; city; source; segment; lead stage; project stage; which salesperson; proposal sent; order value; monthly bill; wants loan; request solved.
+- Automation boxes: start; wait; question; WhatsApp; to-do; notification; move lead; give lead; note.
+- Automation messages: ask for bill; proposal link; payment reminder; project update; status link; Google review.
+- Automation fill-ins: name; phone; city; size; project; proposal number; amount.
+- Automation run states: running; finished; stopped. Stop reasons: lead lost; accepted; refused; paid; moved; replied; newer proposal; switched off; not in plan; too late; loop; by hand; taken up; solved.
+- Automation step results: started; done; waited; yes; no; sending; sent; unsure; given; notified; skipped; failed; moved; given to; noted. Skip reasons: nothing due; no proposal; no project; already sent today; no person; WhatsApp not in plan; not connected; no template; no review link; already asked; won or lost; same stage; same owner; stage gone.
+- Automation recipes (9): new lead not contacted (alerts at 2 h and 4 h); proposal not opened (resend after 2 days + to-do); opened not accepted (call to-do after 3 days); accepted (book survey to-do); project stuck (alert after 7 days); payment overdue (WhatsApp + alert after 3 days); no work on lead (to-do at 7 days, reassign at 10); big lead (50 kW or more); service open too long (to-do, alert after 2 days). Recipe groups: leads; proposals; after the sale.
+- To-do views: mine; given; team. Sections: late; today; tomorrow; later; no date; finished; coming up. Link kind: nothing; lead; project.
+- Assistant to-do reminder presets: 1 hour; this evening; tomorrow 10 am; next Monday; picked time.
+- Dashboard charts: money received; sales won; leads and wins; kW sold. Phases: paperwork; installation; net metering; subsidy; done; other.
+- Setup steps: company; look; tariffs; prices; users.
+- Dashboard proof of onboarding steps: quick quote; designer; proposal link; Surya Ghar tracker.
+- Apps areas: sell; projects and site; money; stock; team and control; customers and after-sales; designer and proposal extras. Apps named: HRMS (check-in with site, leave, salary slips with PF/ESI/TDS); Accounts (bills, bank matching, GST and TDS monthly, project profit per kW); WhatsApp inbox; Inverter monitoring; Automations. Features: BOM; engineering checks; more letterheads; sloped roofs; ground mount; lead sync (Facebook, Google, website); Ask AI.
+- Integration categories: messaging; lead sources; payments; accounting and tax; inverter monitoring; AI. States: connected; not connected; error; not tested.
+- Support categories: question; broken; billing or plan; request. Statuses: open; in progress; waiting on you; resolved.
+- Themes: Sunrise (amber); Ocean; Emerald; Indigo; Teal; Graphite. Sidebar: dark; light.
+- Phone notification types (in order): customerRequest; customerDocument; proposalViewed; proposalAccepted; paymentReceived; whatsappMessage; whatsappRequest; newLead; projectFollowUps; selfSurvey; partnerNote; leadAssigned; projectMention; leadMention; todoGiven; teamTodoDue; todoDue; automationAlert.
+- Table filter operators: contains; is exactly; starts with; empty; not empty. Date presets: today; last 7; last 30; this month; last month; this financial year.
+- Create menu: to-do; lead; quick quote; design; job; service ticket; invoice; purchase order; C&I study.
+- Menu entries also present: client activity, office expenses, commissions, tutorials, WhatsApp bot, ready-made and my automations, HR (overview, employees, attendance, leave, expenses, payroll, approvals, goals, hiring, joiners and leavers, assets, PF/ESI/tax, reports, helpdesk, settings), client portal settings, territories, channel partners, loans and finance, plan and usage.
+
+## Formulas and numbers
+- P90 = stated factor of P50; inter-annual sigma and model sigma combined in quadrature.
+- Module degradation: year-1 percent, then yearly percent. Azimuth 180 = due south.
+- Accelerated depreciation: WDV; half rate when used under 180 days in year 1; solar in accelerated block, battery at normal rate.
+- Group captive: 26% customer equity per MW; exempt from cross-subsidy and additional surcharge.
+- Net metering generally up to 500 kW (CEA 2024). Green open access minimum 100 kW contract demand.
+- State storage mandate example: Maharashtra rooftop above 100 kW from April 2026 (threshold, power, hours are settable).
+- Bill estimate: average monthly bill less fixed and demand charges, levies and duty, divided by tariff, fills 12 months of units.
+- Meter CSV: 1 to 60 minute intervals, day-first dates, max 20 MB.
+- C&I report: A4, browser print to PDF.
+- Automations: customer messages 9 am to 8 pm, once a day per customer; wait 1 minute to 90 days; days up to 365; to-do title up to 150 letters; limit on boxes per flow.
+- WhatsApp reply alert: at most one per chat every 10 minutes.
+- Password 8 characters minimum; reset link 1 hour, invite link 7 days, single use. Account deletion within 30 days.
+- Image upload up to 3 MB. Change-limit: devices per person set by company.
+- Quotes apply a 70:30 GST split.

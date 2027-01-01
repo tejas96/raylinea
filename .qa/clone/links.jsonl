@@ -1,0 +1,133 @@
+{"id":"L-STOCK-1-01","does":"STOCK-1-010","changes":"STOCK-1-001","how":"value, panels and serials in stock go up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-02","does":"STOCK-1-010","changes":"STOCK-1-004","how":"the item gets a row or more stock, and a new average cost","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-03","does":"STOCK-1-010","changes":"STOCK-1-021","how":"each serial gets a row, with the certificate number","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-04","does":"STOCK-1-010","changes":"STOCK-1-022","how":"one movement \"goods in\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-05","does":"STOCK-1-014","changes":"STOCK-1-004","how":"less in one warehouse, more in the other; the total stays","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-06","does":"STOCK-1-014","changes":"STOCK-1-022","how":"two movements: moved out and moved in","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-07","does":"STOCK-1-016","changes":"STOCK-1-001","how":"value and pieces change","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-08","does":"STOCK-1-016","changes":"STOCK-1-021","how":"named serials become faulty","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-09","does":"STOCK-1-016","changes":"STOCK-1-022","how":"a correction with the reason in the note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-10","does":"STOCK-1-027","changes":"STOCK-1-004","how":"back in free stock","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-11","does":"STOCK-1-027","changes":"STOCK-1-026","how":"leaves the list of damaged goods","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-12","does":"STOCK-1-028","changes":"STOCK-1-022","how":"a movement \"scrapped\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-13","does":"STOCK-1-028","changes":"STOCK-1-026","how":"leaves the list of damaged goods","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-14","does":"STOCK-1-028","changes":"STOCK-1-001","how":"stock value goes down (guess: if damaged goods count in it)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-15","does":"STOCK-1-053","changes":"STOCK-1-050","how":"the quantities are held: less is free for the next delivery","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-16","does":"STOCK-1-058","changes":"STOCK-1-050","how":"the held stock is free again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-17","does":"STOCK-1-054","changes":"STOCK-1-004","how":"stock of the warehouse goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-18","does":"STOCK-1-054","changes":"STOCK-1-021","how":"serials become allocated to the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-19","does":"STOCK-1-054","changes":"STOCK-1-022","how":"a movement \"sent to site\" with the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-20","does":"STOCK-1-054","changes":"STOCK-1-030","how":"one more delivery that needs an e-way bill, above the limit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-21","does":"STOCK-1-054","changes":"PROJECT-1-001","how":"on the way goes up, still to send goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-22","does":"STOCK-1-054","changes":"PROJECT-1-002","how":"the serials go onto the project","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-23","does":"STOCK-1-054","changes":"STOCK-1-076","how":"needed in the plan goes down by what was sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-24","does":"STOCK-1-054","changes":"PORTAL-1-001","how":"the customer sees the delivery (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-25","does":"STOCK-1-059","changes":"STOCK-1-004","how":"stock comes back","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-26","does":"STOCK-1-059","changes":"STOCK-1-021","how":"serials are in stock again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-27","does":"STOCK-1-059","changes":"PROJECT-1-001","how":"on the way goes down again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-28","does":"STOCK-1-059","changes":"PROJECT-1-002","how":"serials leave the project (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-29","does":"STOCK-1-060","changes":"PROJECT-1-001","how":"sent becomes \"at the site\"; damaged and missing are not counted","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-30","does":"STOCK-1-060","changes":"PROJECT-1-003","how":"goods that arrived are charged to the project; damaged ones are not","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-31","does":"STOCK-1-060","changes":"STOCK-1-026","how":"goods damaged and back on the vehicle join the damaged stock of their warehouse","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-32","does":"STOCK-1-060","changes":"STOCK-1-074","how":"goods damaged and left at the site wait in the return form","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-33","does":"STOCK-1-060","changes":"STOCK-1-022","how":"missing goods: a movement \"lost on the way\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-34","does":"STOCK-1-060","changes":"STOCK-1-021","how":"missing serials become lost, damaged ones faulty (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-35","does":"STOCK-1-060","changes":"PROJECT-1-006","how":"when all is at the site, the next stage is offered","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-36","does":"STOCK-1-063","changes":"PROJECT-1-005","how":"the photo is filed under the project and the customer","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-37","does":"STOCK-1-068","changes":"STOCK-1-030","how":"the count of missing e-way bills goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-38","does":"STOCK-1-068","changes":"STOCK-1-070","how":"the number shows on the delivery note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-39","does":"STOCK-1-069","changes":"STOCK-1-030","how":"many numbers at once, the count goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-40","does":"STOCK-1-071","changes":"STOCK-1-004","how":"good ones are free stock again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-41","does":"STOCK-1-071","changes":"STOCK-1-026","how":"damaged ones join the damaged stock","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-42","does":"STOCK-1-071","changes":"STOCK-1-022","how":"a movement \"returned from site\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-43","does":"STOCK-1-071","changes":"PROJECT-1-001","how":"returned goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-44","does":"STOCK-1-071","changes":"PROJECT-1-003","how":"good and damaged are credited; scrap stays charged","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-45","does":"STOCK-1-071","changes":"STOCK-1-021","how":"serials change their state","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-46","does":"STOCK-1-079","changes":"STOCK-1-101","how":"one draft order for each supplier","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-47","does":"STOCK-1-079","changes":"STOCK-1-076","how":"the quantity shows as \"in drafts\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-48","does":"STOCK-1-085","changes":"STOCK-1-002","how":"the item may become low","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-49","does":"STOCK-1-085","changes":"STOCK-1-092","how":"the count in \"to buy\" changes","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-50","does":"STOCK-1-085","changes":"STOCK-1-008","how":"the \"order now\" link shows and uses these figures","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-51","does":"STOCK-1-085","changes":"STOCK-1-076","how":"a low item is proposed in the plan","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-52","does":"STOCK-1-086","changes":"STOCK-1-092","how":"the item leaves \"to buy\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-53","does":"STOCK-1-024","changes":"STOCK-1-047","how":"the items of the project list are grouped by these stages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-54","does":"STOCK-1-024","changes":"STOCK-1-055","how":"the warning about forgotten items uses the order of the stages","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-55","does":"STOCK-1-033","changes":"STOCK-1-003","how":"a new chip; the warehouse is in every list of warehouses","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-56","does":"STOCK-1-036","changes":"STOCK-1-003","how":"the chip goes away","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-57","does":"STOCK-1-100","changes":"STOCK-1-098","how":"the price joins the known prices","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-58","does":"STOCK-1-112","changes":"STOCK-1-115","how":"the price is compared with the others","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-59","does":"STOCK-1-112","changes":"STOCK-1-123","how":"a new order of this supplier takes this price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-60","does":"STOCK-1-118","changes":"STOCK-1-115","how":"the comparison is worked out again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-61","does":"STOCK-1-106","changes":"STOCK-1-107","how":"the state of the supplier decides the tax split of his next orders","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-62","does":"STOCK-1-110","changes":"STOCK-1-121","how":"the supplier can no longer be chosen","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-63","does":"STOCK-1-094","changes":"STOCK-1-128","how":"new limit for the next orders","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-64","does":"STOCK-1-094","changes":"STOCK-1-132","how":"decides if an order waits for approval","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-65","does":"STOCK-1-095","changes":"STOCK-1-121","how":"the text fills the terms of each new order; old orders keep theirs (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-66","does":"STOCK-1-132","changes":"APPROVAL-1-001","how":"an order above the limit waits there, the count in the menu goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-67","does":"STOCK-1-132","changes":"STOCK-1-092","how":"step 2 counts it","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-68","does":"STOCK-1-133","changes":"STOCK-1-092","how":"moves from step 2 to step 3","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-69","does":"STOCK-1-133","changes":"APPROVAL-1-001","how":"leaves the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-70","does":"STOCK-1-133","changes":"STOCK-1-111","how":"the prices of the order join the price history","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-71","does":"STOCK-1-133","changes":"STOCK-1-123","how":"the prices become \"last price paid\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-72","does":"STOCK-1-133","changes":"STOCK-1-076","how":"the quantity counts as on order","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-73","does":"STOCK-1-134","changes":"STOCK-1-102","how":"an approved order becomes sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-74","does":"STOCK-1-135","changes":"STOCK-1-102","how":"an approved order becomes sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-75","does":"STOCK-1-136","changes":"STOCK-1-102","how":"an approved order becomes sent","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-76","does":"STOCK-1-137","changes":"STOCK-1-102","how":"the order is a draft again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-77","does":"STOCK-1-137","changes":"STOCK-1-076","how":"it no longer counts as on order (guess)","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-78","does":"STOCK-1-138","changes":"STOCK-1-076","how":"the quantity is short again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-79","does":"STOCK-1-139","changes":"STOCK-1-076","how":"the rest is short again","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-80","does":"STOCK-1-138","changes":"STOCK-1-105","how":"value of open orders goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-81","does":"STOCK-1-141","changes":"STOCK-1-004","how":"accepted quantity goes into the warehouse of the order, at the order's price","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-82","does":"STOCK-1-141","changes":"STOCK-1-021","how":"serials with their certificate","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-83","does":"STOCK-1-141","changes":"STOCK-1-022","how":"a movement \"goods in\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-84","does":"STOCK-1-141","changes":"STOCK-1-102","how":"partly received, or received when nothing is open","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-85","does":"STOCK-1-141","changes":"STOCK-1-119","how":"one receipt more","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-86","does":"STOCK-1-141","changes":"STOCK-1-092","how":"step 3 goes down, step 4 goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-87","does":"STOCK-1-141","changes":"STOCK-1-105","how":"bought in total goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-88","does":"STOCK-1-141","changes":"STOCK-1-076","how":"stock goes up, on order goes down","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-89","does":"STOCK-1-141","changes":"ACCOUNTS-1-001","how":"the receipt waits for the supplier's bill","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-90","does":"STOCK-1-141","changes":"ACCOUNTS-1-002","how":"stock as something owned goes up","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-91","does":"STOCK-1-120","changes":"STOCK-1-119","how":"the mark \"invoice missing\" goes away","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-92","does":"STOCK-1-120","changes":"PROJECT-1-005","how":"the invoice is filed under the project, when the order has one","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-93","does":"STOCK-1-054","changes":"ACCOUNTS-1-002","how":"used from stock: counts in the profit","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-94","does":"PROPOSAL-1-001","changes":"STOCK-1-076","how":"its item list counts as needed","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-95","does":"PROJECT-1-004","changes":"STOCK-1-047","how":"deliveries are checked against the approved version","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-96","does":"PROJECT-1-004","changes":"STOCK-1-051","how":"needed and tolerance decide what may be sent without a reason","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-97","does":"SETTINGS-1-001","changes":"STOCK-1-123","how":"price of the item list is the last fallback for the rate","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-98","does":"STOCK-1-103","changes":"STOCK-1-101","how":"the draft is gone","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-99","does":"STOCK-1-140","changes":"STOCK-1-101","how":"the draft is gone","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-100","does":"STOCK-1-121","changes":"STOCK-1-101","how":"a new draft in the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-101","does":"STOCK-1-121","changes":"STOCK-1-076","how":"the quantity shows as \"in drafts\"","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-102","does":"STOCK-1-064","changes":"STOCK-1-070","how":"the facts show on the delivery note","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-103","does":"STOCK-1-064","changes":"STOCK-1-066","how":"the check uses them; changes must be saved first","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-104","does":"STOCK-1-109","changes":"STOCK-1-105","how":"the supplier leaves the list","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-1-105","does":"STOCK-1-035","changes":"STOCK-1-037","how":"the new name shows everywhere the warehouse is named","when":"not tried","tried":"","built":null,"checked":null}
+{"id":"L-STOCK-2-001","does":"STOCK-2-013","changes":"STOCK-2-001","how":"stock and its value go up; without a cost the catalogue price counts. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-002","does":"STOCK-2-024","changes":"STOCK-2-004","how":"dispatch takes the goods out of stock. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-003","does":"STOCK-2-024","changes":"STOCK-2-049","how":"dispatch makes the delivery paper and gives its number. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-004","does":"STOCK-2-024","changes":"PROJECT-2-001","how":"the serials of the trip are put on the project. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-005","does":"STOCK-2-025","changes":"STOCK-2-031","how":"free stock falls by what drafts hold. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-006","does":"STOCK-2-036","changes":"STOCK-2-004","how":"goods in good state go back into stock. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-007","does":"STOCK-2-037","changes":"PROJECT-2-002","how":"scrap stays a cost of the project. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-008","does":"STOCK-2-048","changes":"STOCK-2-038","how":"only a received trip lets goods come back. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-009","does":"STOCK-2-045","changes":"STOCK-2-030","how":"the trip form offers these stages. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-010","does":"STOCK-2-046","changes":"STOCK-2-031","how":"a stage shows the parts of its kinds. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-011","does":"PROJECT-2-003","changes":"STOCK-2-031","how":"an item moved to another stage shows there. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-012","does":"STOCK-2-058","changes":"STOCK-2-004","how":"received goods flow into the stock of the warehouse. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-013","does":"STOCK-2-058","changes":"STOCK-2-008","how":"the serials are taken at the receipt. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-014","does":"STOCK-2-058","changes":"STOCK-2-057","how":"a receipt appears in the list. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-015","does":"STOCK-2-058","changes":"STOCK-2-056","how":"the order shows what has arrived. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-016","does":"STOCK-2-073","changes":"STOCK-2-061","how":"at or below the level an alert comes. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-017","does":"STOCK-2-061","changes":"STOCK-2-055","how":"a ready order is offered. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-018","does":"STOCK-2-076","changes":"STOCK-2-069","how":"prices of placed orders feed the comparison. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-019","does":"STOCK-2-076","changes":"STOCK-2-059","how":"open orders make the shortage smaller. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-020","does":"STOCK-2-076","changes":"STOCK-2-079","how":"the last price paid is the next rate. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-021","does":"STOCK-2-071","changes":"STOCK-2-069","how":"a noted offer feeds the comparison, no order is made. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-022","does":"STOCK-2-084","changes":"STOCK-2-077","how":"the chosen supplier becomes the order's supplier. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-023","does":"STOCK-2-084","changes":"STOCK-2-079","how":"the rates of that supplier fill the lines. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-024","does":"STOCK-2-074","changes":"STOCK-2-056","how":"an order above the limit waits for approval. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-025","does":"STOCK-2-075","changes":"STOCK-2-082","how":"new orders start with these terms. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-026","does":"STOCK-2-063","changes":"STOCK-2-080","how":"the supplier's state decides how the tax is split. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-027","does":"PROPOSAL-2-001","changes":"STOCK-2-059","how":"the parts list of an accepted proposal becomes a need. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
+{"id":"L-STOCK-2-028","does":"PROJECT-2-004","changes":"STOCK-2-059","how":"a project in installation no longer counts as a need. The screen says: at once","when":"not tried","built":null,"checked":null,"tried":""}
