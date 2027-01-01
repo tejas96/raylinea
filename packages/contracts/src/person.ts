@@ -63,6 +63,11 @@ export const meSchema = z.object({
     /** Set while a deletion of the account waits. */
     deletesAt: z.string().datetime().nullable(),
   }),
+  /**
+   * Somebody else chose the password. Until the person chose their own nothing else opens, and this
+   * answer names no company.
+   */
+  mustChoosePassword: z.boolean(),
   /** Every company the person may enter now. */
   companies: z.array(
     z.object({ id: uuidSchema, name: z.string(), role: roleNameSchema, isCurrent: z.boolean() }),

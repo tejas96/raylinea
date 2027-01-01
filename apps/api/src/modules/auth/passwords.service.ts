@@ -40,23 +40,25 @@ export class PasswordsService {
     if (login !== null && this.mailer.isSet) {
       void this.accounts
         .byLogin(login)
-        .then((person) => (person?.email == null ? undefined : this.makeLink(person)))
+        .then(async (person) =>
+          person?.email == null ? undefined : this.mailLink(person, await this.makeLink(person.id)),
+        )
         .catch((error: unknown) => this.logger.error({ err: error }, 'a reset link was not made'));
     }
     return { isMailSet: this.mailer.isSet };
   }
 
-  /** A new one-time link; the last one ends. The mail goes to the person, if they have an address. */
-  async makeLink(person: Person): Promise<SecretLink> {
+  /** A new one-time link; the last one ends. */
+  async makeLink(personId: string): Promise<Omit<SecretLink, 'isMailed'>> {
     const secret = randomSecret();
     const expiresAt = new Date(Date.now() + RESET_LINK_LIFE_MS);
-    await this.accounts.addReset(person.id, hashSecret(secret), expiresAt);
-    const link = webLink('reset', secret);
-    return {
-      link,
-      expiresAt: expiresAt.toISOString(),
-      isMailed: await this.mail(person, link),
-    };
+    await this.accounts.addReset(personId, hashSecret(secret), expiresAt);
+    return { link: webLink('reset', secret), expiresAt: expiresAt.toISOString() };
+  }
+
+  /** The mail goes to the person, if they have an address. */
+  async mailLink(person: Person, made: Omit<SecretLink, 'isMailed'>): Promise<SecretLink> {
+    return { ...made, isMailed: await this.mail(person, made.link) };
   }
 
   isOpen(secret: string): Promise<boolean> {
@@ -75,8 +77,14 @@ export class PasswordsService {
     await this.opener.noteInEach(personId, 'auth.passwordReset', trace);
   }
 
-  async change(signedIn: SignedIn, current: string, next: string): Promise<void> {
-    await this.confirm(signedIn, current);
+  /** Who came with a temporary password has just typed it, and is not asked for it again. */
+  async change(signedIn: SignedIn, current: string | undefined, next: string): Promise<void> {
+    const person = signedIn.mustChoosePassword
+      ? await this.accounts.byId(signedIn.personId)
+      : await this.confirm(signedIn, current ?? '');
+    if (await isPassword(next, person?.passwordHash ?? null)) {
+      return refuse('SAME_PASSWORD', 'Choose another password than the one you have.');
+    }
     await this.accounts.setPassword(signedIn.personId, await hashPassword(next));
     await this.sessions.endAll(signedIn.personId, signedIn.sessionId);
     await this.opener.note(signedIn, 'auth.passwordChanged');

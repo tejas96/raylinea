@@ -47,6 +47,7 @@ export const invitationSchema = z.object({
   invitedByName: z.string(),
   sentAt: z.string().datetime(),
   expiresAt: z.string().datetime(),
+  /** The time is over, or who sent it may not invite to this role any more. A renewal makes it good. */
   isExpired: z.boolean(),
 });
 export type Invitation = z.infer<typeof invitationSchema>;
@@ -68,6 +69,12 @@ export type InviteRequest = z.infer<typeof inviteSchema>;
 
 /** Open work of a person, for the question who takes it over. */
 const workSchema = z.object({ kind: z.string(), count: z.number().int() });
+
+/** Why somebody does not reach the login of another person. `OWN_SEAT`: it is their own. */
+const REACH = ['OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'OWN_SEAT', 'NOT_ACTIVE'] as const;
+const loginRefusal = refusal(...REACH);
+/** The same for what opens it to somebody else. */
+const openingRefusal = refusal(...REACH, 'IN_OTHER_COMPANIES');
 
 /** The people of the company and the links that bring new ones in. */
 export const teamContract = c.router({
@@ -96,7 +103,7 @@ export const teamContract = c.router({
     responses: {
       200: memberSchema,
       ...changeRefusals,
-      422: refusal('BEYOND_OWN_RIGHTS', 'OWNER_STAYS'),
+      422: refusal('BEYOND_OWN_RIGHTS', 'OWNER_STAYS', 'OWN_SEAT'),
     },
   },
   work: {
@@ -118,7 +125,7 @@ export const teamContract = c.router({
     responses: {
       200: memberSchema,
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'NOT_ACTIVE'),
+      422: loginRefusal,
     },
   },
   switchOn: {
@@ -130,7 +137,7 @@ export const teamContract = c.router({
     responses: {
       200: memberSchema,
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS'),
+      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'OWN_SEAT', 'NOT_ACTIVE'),
     },
   },
   makeResetLink: {
@@ -142,8 +149,16 @@ export const teamContract = c.router({
     responses: {
       200: secretLinkSchema,
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'IN_OTHER_COMPANIES', 'NOT_ACTIVE'),
+      422: openingRefusal,
     },
+  },
+  setPassword: {
+    method: 'PUT',
+    path: '/team/members/:id/password',
+    pathParams: byId,
+    body: z.object({ password: passwordSchema }),
+    summary: 'Choose a password for a person, who must choose their own at the next sign-in',
+    responses: { 204: c.noBody(), ...recordRefusals, 422: openingRefusal },
   },
   devices: {
     method: 'GET',
@@ -153,7 +168,7 @@ export const teamContract = c.router({
     responses: {
       200: z.object({ items: z.array(deviceSchema) }),
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'NOT_ACTIVE'),
+      422: loginRefusal,
     },
   },
   signOut: {
@@ -165,7 +180,7 @@ export const teamContract = c.router({
     responses: {
       204: c.noBody(),
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'NOT_ACTIVE'),
+      422: loginRefusal,
     },
   },
   signOutDevice: {
@@ -177,7 +192,7 @@ export const teamContract = c.router({
     responses: {
       204: c.noBody(),
       ...recordRefusals,
-      422: refusal('OWNER_STAYS', 'BEYOND_OWN_RIGHTS', 'NOT_ACTIVE'),
+      422: loginRefusal,
     },
   },
   handOverOwnership: {
@@ -216,7 +231,11 @@ export const teamContract = c.router({
     pathParams: byId,
     body: c.noBody(),
     summary: 'Make a new link for an invite; the old one ends',
-    responses: { 200: sentInvitationSchema, ...recordRefusals },
+    responses: {
+      200: sentInvitationSchema,
+      ...recordRefusals,
+      422: refusal('BEYOND_OWN_RIGHTS'),
+    },
   },
   revokeInvitation: {
     method: 'DELETE',

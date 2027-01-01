@@ -1,12 +1,39 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, membership, passwordReset, person, role, session } from '@raylinea/db';
+import {
+  type Db,
+  invitation,
+  membership,
+  passwordReset,
+  person,
+  role,
+  session,
+} from '@raylinea/db';
 import type { EventChanges } from '@raylinea/domain';
-import { and, eq, isNotNull, isNull, lte } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, lte, or, type SQL } from 'drizzle-orm';
 import { type EventActor, type RequestTrace, systemActor } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import { nextVersion } from '../../common/db/versions';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
+import { endOpenings, type Person } from '../auth/auth.public';
+
+/** An open invite is a company's own question to an address, and can still bring somebody in. */
+const isClosed = or(isNotNull(invitation.acceptedAt), isNotNull(invitation.revokedAt));
+
+/** The invites that hold an address of the person: those they came by, and those to what they sign in with. */
+function namesPerson(
+  { email, phoneE164 }: Pick<Person, 'email' | 'phoneE164'>,
+  seats: readonly { readonly id: string }[],
+): SQL | undefined {
+  return or(
+    inArray(
+      invitation.acceptedBy,
+      seats.map(({ id }) => id),
+    ),
+    email === null ? undefined : eq(invitation.email, email),
+    phoneE164 === null ? undefined : eq(invitation.phoneE164, phoneE164),
+  );
+}
 
 interface Details {
   readonly name?: string;
@@ -14,7 +41,7 @@ interface Details {
   readonly phoneE164?: string | null;
 }
 
-/** A person's own line stands in each of their companies, so a change goes through all of them. */
+/** A person's own line stands in each of their companies, so a change goes through those they are in. */
 @Injectable()
 export class ProfileAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
@@ -27,7 +54,14 @@ export class ProfileAdminRepository {
     trace: RequestTrace,
   ): Promise<readonly string[]> {
     return this.db.transaction(async (tx) => {
-      await tx.update(person).set(details).where(eq(person.id, personId));
+      // The seats first, as everywhere: who holds a seat may go on to its login, never the other way.
+      const isTheirs = eq(membership.personId, personId);
+      await tx
+        .select({ id: membership.id })
+        .from(membership)
+        .where(isTheirs)
+        .orderBy(membership.id)
+        .for('update');
       const seats = await tx
         .select({ member: membership, role })
         .from(membership)
@@ -35,11 +69,14 @@ export class ProfileAdminRepository {
           role,
           and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)),
         )
-        .where(eq(membership.personId, personId))
-        .orderBy(membership.id)
-        .for('update', { of: membership });
+        .where(isTheirs)
+        .orderBy(membership.id);
+      await tx.update(person).set(details).where(eq(person.id, personId));
+      if ('email' in details) await endOpenings(tx, [personId], null);
       for (const seat of seats) {
-        const { id, tenantId, name } = seat.member;
+        const { id, tenantId, name, offAt } = seat.member;
+        // A company that the person left learns nothing new of them.
+        if (offAt !== null) continue;
         const actor: EventActor = {
           kind: 'person',
           companyId: tenantId,
@@ -80,14 +117,14 @@ export class ProfileAdminRepository {
    */
   async erase(personId: string, now: Date): Promise<{ companyId: string; photoFileId: string }[]> {
     return this.db.transaction(async (tx) => {
-      const [found] = await tx.select().from(person).where(eq(person.id, personId)).for('update');
-      if (found?.deleteAfter == null || found.deleteAfter > now) return [];
       const members = await tx
         .select()
         .from(membership)
         .where(eq(membership.personId, personId))
         .orderBy(membership.id)
         .for('update');
+      const [found] = await tx.select().from(person).where(eq(person.id, personId)).for('update');
+      if (found?.deleteAfter == null || found.deleteAfter > now) return [];
       if (members.some(({ isOwner }) => isOwner)) return [];
       for (const member of members) {
         await tx
@@ -109,6 +146,7 @@ export class ProfileAdminRepository {
           facts: { handedTo: null },
         });
       }
+      await tx.delete(invitation).where(and(isClosed, namesPerson(found, members)));
       await tx.delete(session).where(eq(session.personId, personId));
       await tx.delete(passwordReset).where(eq(passwordReset.personId, personId));
       await tx
@@ -118,6 +156,7 @@ export class ProfileAdminRepository {
           email: null,
           phoneE164: null,
           passwordHash: null,
+          temporaryPasswordBy: null,
           deleteAfter: null,
           deletedAt: now,
         })

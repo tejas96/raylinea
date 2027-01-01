@@ -1,4 +1,5 @@
 import { canonicalJson } from '../format/same-content';
+import type { Right } from '../rights';
 
 /** What a log line can hold of a value. */
 export type PlainValue =
@@ -33,6 +34,27 @@ export function changesBetween(
       return to === undefined || sameValue(from, to) ? [] : [[field, { from, to }]];
     }),
   );
+}
+
+/** A field that holds money ends with this, in every module, so that it can be kept from some eyes. */
+const MONEY = /Amount$/;
+
+function moneyless(kept: unknown): unknown {
+  if (Array.isArray(kept)) return kept.map(moneyless);
+  if (typeof kept !== 'object' || kept === null) return kept;
+  return Object.fromEntries(
+    Object.entries(kept).flatMap(([name, value]) =>
+      MONEY.test(name) ? [] : [[name, moneyless(value)]],
+    ),
+  );
+}
+
+/** What an event or a notice keeps, as this reader may see it: without the amounts of money, or whole. */
+export function withoutMoney<Kept extends EventChanges | EventFacts>(
+  kept: Kept,
+  reader: ReadonlySet<Right>,
+): Kept {
+  return reader.has('money.see') ? kept : (moneyless(kept) as Kept);
 }
 
 const SECRET = /password|secret|token/i;

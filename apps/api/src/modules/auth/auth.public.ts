@@ -4,6 +4,7 @@
  */
 export {
   AccountsAdminRepository,
+  endOpenings,
   insertPerson,
   type NewPerson,
   type Person,

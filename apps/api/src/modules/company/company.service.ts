@@ -62,10 +62,8 @@ export class CompanyService implements OnModuleInit {
       name: 'company.erase',
       every: 'hour',
       due: (now) => this.companies.dueForDeletion(now),
-      // The bytes first: after the rows nobody would know of them any more.
       run: async (companyId, now) => {
-        await this.files.removeAll(companyId);
-        await this.companies.erase(companyId, now);
+        await this.companies.erase(companyId, now, () => this.files.removeAll(companyId));
       },
     });
   }
@@ -157,6 +155,10 @@ export class CompanyService implements OnModuleInit {
     await this.db.write(companyId, async (tx) => {
       const before = await lockProfile(tx, companyId);
       if (before.deleteAfter === null) return;
+      // From that day on the job may have begun to take the files away.
+      if (before.deleteAfter.getTime() <= Date.now()) {
+        return refuse('TOO_LATE', 'The waiting time is over, and the company is being deleted.');
+      }
       await changeProfile(tx, companyId, { deleteAfter: null, ...nextVersion(before, actor) });
       await recordEvent(tx, actor, {
         type: 'company.deletionCancelled',

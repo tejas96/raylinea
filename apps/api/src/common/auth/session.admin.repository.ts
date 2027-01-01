@@ -20,7 +20,12 @@ export class SessionAdminRepository {
     const [row] = await this.db
       .select({
         session: { id: session.id, lastSeenAt: session.lastSeenAt },
-        person: { id: person.id, name: person.name, language: person.language },
+        person: {
+          id: person.id,
+          name: person.name,
+          language: person.language,
+          temporaryPasswordBy: person.temporaryPasswordBy,
+        },
         company: tenant,
         timeZone: companyProfile.timeZone,
         member: membership,

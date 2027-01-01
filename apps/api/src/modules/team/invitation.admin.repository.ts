@@ -1,14 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { companyProfile, type Db, invitation, membership, role } from '@raylinea/db';
+import { type Db, invitation, membership } from '@raylinea/db';
 import { and, eq, gt, isNull, lte } from 'drizzle-orm';
 import type { EventActor, RequestTrace } from '../../common/auth/actor';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
-import { insertPerson, type NewPerson, type Person } from '../auth/auth.public';
+import { endOpenings, insertPerson, type NewPerson, type Person } from '../auth/auth.public';
+import {
+  holdInvitation,
+  type InvitationRow,
+  isOpen,
+  readInvitations,
+} from './invitation.repository';
+import { detailsOf, isVouched } from './team.rules';
 
-const isOpen = and(isNull(invitation.acceptedAt), isNull(invitation.revokedAt));
+const isGood = (tokenHash: string, now: Date) =>
+  and(eq(invitation.tokenHash, tokenHash), isOpen, gt(invitation.expiresAt, now));
 
 /** The public side of an invite: who comes with its link is in no company yet. */
 @Injectable()
@@ -16,23 +24,9 @@ export class InvitationAdminRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
-  async byToken(tokenHash: string, now: Date) {
-    const [row] = await this.db
-      .select({
-        invitation,
-        role,
-        companyName: companyProfile.brandName,
-        invitedByName: membership.name,
-      })
-      .from(invitation)
-      .innerJoin(role, and(eq(role.tenantId, invitation.tenantId), eq(role.id, invitation.roleId)))
-      .innerJoin(companyProfile, eq(companyProfile.tenantId, invitation.tenantId))
-      .innerJoin(
-        membership,
-        and(eq(membership.tenantId, invitation.tenantId), eq(membership.id, invitation.invitedBy)),
-      )
-      .where(and(eq(invitation.tokenHash, tokenHash), isOpen, gt(invitation.expiresAt, now)));
-    return row ?? null;
+  async byToken(tokenHash: string, now: Date): Promise<InvitationRow | null> {
+    const [found] = await readInvitations(this.db).where(isGood(tokenHash, now));
+    return found !== undefined && isVouched(found) ? found : null;
   }
 
   /**
@@ -54,15 +48,14 @@ export class InvitationAdminRepository {
   > {
     return this.db.transaction(async (tx) => {
       const now = new Date();
-      const [invite] = await tx
-        .select()
-        .from(invitation)
-        .where(and(eq(invitation.tokenHash, tokenHash), isOpen, gt(invitation.expiresAt, now)))
-        .for('update');
-      if (invite === undefined) return 'over';
+      const [found] = await holdInvitation(tx, isGood(tokenHash, now));
+      if (found === undefined || !isVouched(found)) return 'over';
+      const invite = found.invitation;
       const person = 'id' in joiner ? joiner : await insertPerson(tx, joiner);
       if (person === null) return 'taken';
       const memberId = await this.join(tx, invite, person, now);
+      if (memberId === null) return 'over';
+      await endOpenings(tx, [person.id], null);
       await tx
         .update(invitation)
         .set({ acceptedAt: now, acceptedBy: memberId })
@@ -93,13 +86,16 @@ export class InvitationAdminRepository {
     return rows.map(({ companyId }) => companyId);
   }
 
-  /** A person who was switched off comes back to the same membership, with the role of the invite. */
+  /**
+   * A person who was switched off comes back to the same membership, with the role of the invite. An
+   * invite from before that day is no way back: `null`.
+   */
   private async join(
     tx: AnyTx,
     invite: typeof invitation.$inferSelect,
     person: Person,
     now: Date,
-  ): Promise<string> {
+  ): Promise<string | null> {
     const [before] = await tx
       .select()
       .from(membership)
@@ -107,9 +103,11 @@ export class InvitationAdminRepository {
       .for('update');
     if (before !== undefined) {
       if (before.offAt !== null) {
+        if (invite.renewedAt <= before.offAt) return null;
         await tx
           .update(membership)
           .set({
+            ...detailsOf(person),
             offAt: null,
             roleId: invite.roleId,
             lastSeenAt: now,
@@ -127,9 +125,7 @@ export class InvitationAdminRepository {
         personId: person.id,
         roleId: invite.roleId,
         isOwner: false,
-        name: person.name,
-        email: person.email,
-        phoneE164: person.phoneE164,
+        ...detailsOf(person),
         mutedNotices: [],
         joinedAt: now,
         lastSeenAt: now,

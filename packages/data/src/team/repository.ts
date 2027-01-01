@@ -26,6 +26,8 @@ export function createTeamRepository({ team }: ApiClient) {
       answerOf(team.switchOff({ params: { id }, body }), 200),
     switchOn: (id: string) => answerOf(team.switchOn({ params: { id } }), 200),
     makeResetLink: (id: string) => answerOf(team.makeResetLink({ params: { id } }), 200),
+    setPassword: ({ id, ...body }: { id: string } & Sent['setPassword']['body']) =>
+      answerOf(team.setPassword({ params: { id }, body }), 204),
     devices: async (id: string, signal?: AbortSignal) =>
       (await answerOf(team.devices({ params: { id }, fetchOptions: { signal } }), 200)).items,
     signOut: (id: string) => answerOf(team.signOut({ params: { id } }), 204),

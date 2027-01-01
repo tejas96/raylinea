@@ -16,6 +16,7 @@ export {
   type PlainValue,
   secretNameIn,
   type ValueChange,
+  withoutMoney,
 } from './changes';
 export {
   EVENT_ACTIONS,

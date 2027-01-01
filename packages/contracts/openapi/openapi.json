@@ -1301,6 +1301,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -1612,6 +1615,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -2090,6 +2094,9 @@
                                 "deletesAt"
                               ]
                             },
+                            "mustChoosePassword": {
+                              "type": "boolean"
+                            },
                             "companies": {
                               "type": "array",
                               "items": {
@@ -2401,6 +2408,7 @@
                           },
                           "required": [
                             "person",
+                            "mustChoosePassword",
                             "companies",
                             "member",
                             "company",
@@ -2895,6 +2903,9 @@
                             "deletesAt"
                           ]
                         },
+                        "mustChoosePassword": {
+                          "type": "boolean"
+                        },
                         "companies": {
                           "type": "array",
                           "items": {
@@ -3206,6 +3217,7 @@
                       },
                       "required": [
                         "person",
+                        "mustChoosePassword",
                         "companies",
                         "member",
                         "company",
@@ -4729,6 +4741,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -5040,6 +5055,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -6309,7 +6325,6 @@
                   }
                 },
                 "required": [
-                  "current",
                   "next"
                 ]
               }
@@ -6537,7 +6552,8 @@
                         "code": {
                           "type": "string",
                           "x-extensible-enum": [
-                            "WRONG_PASSWORD"
+                            "WRONG_PASSWORD",
+                            "SAME_PASSWORD"
                           ]
                         },
                         "message": {
@@ -6826,6 +6842,9 @@
                         "measurementSystem",
                         "deletesAt"
                       ]
+                    },
+                    "mustChoosePassword": {
+                      "type": "boolean"
                     },
                     "companies": {
                       "type": "array",
@@ -7138,6 +7157,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -7634,6 +7654,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -7945,6 +7968,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -8332,6 +8356,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -8643,6 +8670,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -11978,6 +12006,74 @@
               }
             }
           },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "TOO_LATE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "500",
             "content": {
@@ -13518,7 +13614,8 @@
                           "type": "string",
                           "x-extensible-enum": [
                             "BEYOND_OWN_RIGHTS",
-                            "OWNER_STAYS"
+                            "OWNER_STAYS",
+                            "OWN_SEAT"
                           ]
                         },
                         "message": {
@@ -14473,6 +14570,7 @@
                           "x-extensible-enum": [
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
                             "NOT_ACTIVE"
                           ]
                         },
@@ -15017,7 +15115,9 @@
                           "type": "string",
                           "x-extensible-enum": [
                             "OWNER_STAYS",
-                            "BEYOND_OWN_RIGHTS"
+                            "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
+                            "NOT_ACTIVE"
                           ]
                         },
                         "message": {
@@ -15476,8 +15576,465 @@
                           "x-extensible-enum": [
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
-                            "IN_OTHER_COMPANIES",
-                            "NOT_ACTIVE"
+                            "OWN_SEAT",
+                            "NOT_ACTIVE",
+                            "IN_OTHER_COMPANIES"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INTERNAL"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/team/members/{id}/password": {
+      "put": {
+        "summary": "Choose a password for a person, who must choose their own at the next sign-in",
+        "tags": [
+          "team"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "204"
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_FAILED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "UNAUTHENTICATED"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "OWNER_STAYS",
+                            "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
+                            "NOT_ACTIVE",
+                            "IN_OTHER_COMPANIES"
                           ]
                         },
                         "message": {
@@ -15961,6 +16518,7 @@
                           "x-extensible-enum": [
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
                             "NOT_ACTIVE"
                           ]
                         },
@@ -16395,6 +16953,7 @@
                           "x-extensible-enum": [
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
                             "NOT_ACTIVE"
                           ]
                         },
@@ -16838,6 +17397,7 @@
                           "x-extensible-enum": [
                             "OWNER_STAYS",
                             "BEYOND_OWN_RIGHTS",
+                            "OWN_SEAT",
                             "NOT_ACTIVE"
                           ]
                         },
@@ -17065,6 +17625,9 @@
                         "measurementSystem",
                         "deletesAt"
                       ]
+                    },
+                    "mustChoosePassword": {
+                      "type": "boolean"
                     },
                     "companies": {
                       "type": "array",
@@ -17377,6 +17940,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -19281,6 +19845,74 @@
               }
             }
           },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "x-extensible-enum": [
+                            "BEYOND_OWN_RIGHTS"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "issue": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "issue"
+                            ]
+                          }
+                        },
+                        "facts": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              }
+                            ]
+                          }
+                        },
+                        "requestId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message",
+                        "requestId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "500",
             "content": {
@@ -20206,6 +20838,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -20517,6 +21152,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -24104,6 +24740,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -24415,6 +25054,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -24810,6 +25450,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -25121,6 +25764,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -25708,6 +26352,9 @@
                         "deletesAt"
                       ]
                     },
+                    "mustChoosePassword": {
+                      "type": "boolean"
+                    },
                     "companies": {
                       "type": "array",
                       "items": {
@@ -26019,6 +26666,7 @@
                   },
                   "required": [
                     "person",
+                    "mustChoosePassword",
                     "companies",
                     "member",
                     "company",
@@ -29267,6 +29915,7 @@
                               "team.switchedOff",
                               "team.switchedOn",
                               "team.resetLinkMade",
+                              "team.passwordSet",
                               "team.signedOut",
                               "team.ownerChanged",
                               "team.detailsChanged",
@@ -29906,6 +30555,7 @@
                               "team.switchedOff",
                               "team.switchedOn",
                               "team.resetLinkMade",
+                              "team.passwordSet",
                               "team.signedOut",
                               "team.ownerChanged",
                               "team.detailsChanged",

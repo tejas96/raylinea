@@ -18,7 +18,7 @@ import type { AnyTx } from '../../common/db/company-db';
 import { hasNumbers, lockNumbers } from '../../common/db/number-series.repository';
 import { recordEvent } from '../../common/events/event.repository';
 import { outboxIdsOf } from '../../common/temporal/outbox.repository';
-import type { Person } from '../auth/auth.public';
+import { endOpenings, type Person } from '../auth/auth.public';
 import { startRolesOf } from '../role/role.public';
 
 interface Founded {
@@ -97,6 +97,7 @@ export class CompanyAdminRepository {
       updatedAt: now,
       updatedBy: memberId,
     });
+    await endOpenings(tx, [owner.id], null);
     const actor: EventActor = {
       kind: 'person',
       companyId,
@@ -174,8 +175,11 @@ export class CompanyAdminRepository {
   /**
    * Deletes every row of a company whose time is over, whatever tables it stands in: a later table is
    * in it without a word here. The logins stay, because a person can work in other companies.
+   *
+   * `removeFiles` takes the bytes away while the profile is held: after the decision is sure, and before
+   * the rows are gone, or nobody would know of the bytes any more.
    */
-  async erase(companyId: string, now: Date): Promise<boolean> {
+  async erase(companyId: string, now: Date, removeFiles: () => Promise<void>): Promise<boolean> {
     return this.db.transaction(async (tx) => {
       const [profile] = await tx
         .select({ deleteAfter: companyProfile.deleteAfter })
@@ -183,6 +187,7 @@ export class CompanyAdminRepository {
         .where(eq(companyProfile.tenantId, companyId))
         .for('update');
       if (profile?.deleteAfter == null || profile.deleteAfter > now) return false;
+      await removeFiles();
       await tx.execute(sql`set constraints all deferred`);
       await tx
         .update(session)

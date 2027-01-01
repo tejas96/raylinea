@@ -63,6 +63,8 @@ export class AccessGuard implements CanActivate {
     if (signedIn !== null) attachSignedIn(req, signedIn);
     if (access === 'public') return true;
     if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
+    if (access === 'own-password') return true;
+    if (signedIn.mustChoosePassword) throw refusal('Choose your own password first.', 'password');
     if (access === 'signed-in') return true;
     // 403 and not 401: the person is signed in, and belongs to no company (now).
     if (signedIn.actor === null) throw refusal('This needs a company.', 'company');

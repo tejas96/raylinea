@@ -1,6 +1,6 @@
 import { Inject, Injectable, type OnApplicationBootstrap } from '@nestjs/common';
 import type { Notice, Paginated, PaginationQuery } from '@raylinea/contracts';
-import { isNoticeWanted } from '@raylinea/domain';
+import { isNoticeWanted, type Right, withoutMoney } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import type { StoredEvent } from '../../common/db/stored-event';
@@ -41,7 +41,7 @@ export class NoticeService implements OnApplicationBootstrap {
   ): Promise<Paginated<Notice>> {
     return this.db.read(actor.companyId, async (tx) => {
       const { rows, totalCount } = await listNotices(tx, actor, query);
-      return { items: rows.map(wireOf), totalCount };
+      return { items: rows.map((row) => wireOf(row, actor.rights)), totalCount };
     });
   }
 
@@ -93,13 +93,13 @@ export class NoticeService implements OnApplicationBootstrap {
   }
 }
 
-function wireOf(row: NoticeRow): Notice {
+function wireOf(row: NoticeRow, reader: ReadonlySet<Right>): Notice {
   return {
     id: row.id,
     kind: row.kind,
     subject: { kind: row.subjectKind, id: row.subjectId, label: row.subjectLabel },
     actorName: row.actorName,
-    facts: row.facts,
+    facts: withoutMoney(row.facts, reader),
     at: row.createdAt.toISOString(),
     isRead: row.readAt !== null,
   };

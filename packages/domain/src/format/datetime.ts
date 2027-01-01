@@ -92,9 +92,16 @@ function dayOf(pack: FormatPack, value: string | Date | number): Day | null {
   return { year, month, day: String(day) };
 }
 
-/** A market's pattern with its parts put in. */
+/** Whether the language puts a dot after a day before a month's name: `31. März`, and `31 March`. */
+function hasDayDot(language: UiLanguage): boolean {
+  const asked = { day: 'numeric', month: 'long', timeZone: 'UTC' } as const;
+  return /\d\./.test(dateFormatOf(`${language}-u-ca-gregory-nu-latn`, asked).format(SUNDAY));
+}
+
+/** A market's pattern with its parts put in. Its dot before a month's name only for who writes it so. */
 function written(pattern: string, day: Day, language: UiLanguage, style: NameStyle): string {
   return pattern
+    .replace('{day}. {month}', () => (hasDayDot(language) ? '{day}. {month}' : '{day} {month}'))
     .replace('{day}', day.day)
     .replace('{dd}', day.day.padStart(2, '0'))
     .replace('{mm}', String(day.month).padStart(2, '0'))

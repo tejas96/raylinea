@@ -1,6 +1,6 @@
 import { createParamDecorator, type ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import type { ActorKind } from '@raylinea/contracts';
-import type { Page, Right, RolePreset, UiLanguage } from '@raylinea/domain';
+import type { Permissions, RolePreset, UiLanguage } from '@raylinea/domain';
 import type { Request } from 'express';
 
 /** Where a request came from, as the log keeps it. */
@@ -25,14 +25,14 @@ export interface EventActor {
 }
 
 /** A signed-in member of a company, with what they may do there. Every service method takes it first. */
-export interface Actor extends EventActor {
+export interface Actor extends EventActor, Permissions {
   readonly kind: 'person';
   readonly memberId: string;
   readonly name: string;
   readonly role: { readonly id: string; readonly name: string | null; readonly preset: RolePreset };
   readonly isOwner: boolean;
-  readonly rights: ReadonlySet<Right>;
-  readonly hiddenPages: ReadonlySet<Page>;
+  /** What they may hand on to anybody: behind the mask of a teammate only what their own role has too. */
+  readonly grants: Permissions;
   readonly language: UiLanguage;
   readonly marketCode: string;
   readonly currencyCode: string;
@@ -46,10 +46,15 @@ export interface SignedIn {
   readonly language: UiLanguage;
   readonly sessionId: string;
   readonly trace: RequestTrace;
+  /** Somebody else chose the password: nothing opens until the person chose their own. */
+  readonly mustChoosePassword: boolean;
   /** The person's own membership here, also while they act as a teammate. */
   readonly ownMemberId: string | null;
   readonly actor: Actor | null;
 }
+
+/** The member who really acts: the one behind the mask, while somebody works as a teammate. */
+export const ownIdOf = (actor: Actor): string => actor.acting?.memberId ?? actor.memberId;
 
 /** The product itself: a job of the clock, or a listener. */
 export function systemActor(companyId: string): EventActor {
@@ -80,12 +85,20 @@ export function attachSignedIn(req: Request, signedIn: SignedIn): void {
   KNOWN.set(req, signedIn);
 }
 
-export function findSignedIn(req: Request): SignedIn | null {
+/** Whoever holds a session, also with a temporary password: for `me`, signing out and the new password. */
+export function findSession(req: Request): SignedIn | null {
   return KNOWN.get(req) ?? null;
 }
 
+/** Who is signed in, for a public route. Somebody with a temporary password is a visitor to it. */
+export function findSignedIn(req: Request): SignedIn | null {
+  const signedIn = findSession(req);
+  return signedIn?.mustChoosePassword === true ? null : signedIn;
+}
+
+/** The same behind the guard, which lets a temporary password through to `own-password` alone. */
 export function signedInOf(req: Request): SignedIn {
-  const signedIn = findSignedIn(req);
+  const signedIn = findSession(req);
   if (signedIn === null) throw new UnauthorizedException('Sign in to continue.');
   return signedIn;
 }

@@ -11,10 +11,19 @@ export interface PageAccess {
 
 /**
  * What a route needs before its handler runs: nothing, a signed-in person, a member of a company, its
- * owner, one right, or a page that the role does not hide. Declared per route, beside the contract it
- * serves, as a COMPLETE map — a route the map does not name is denied, so silence is denial.
+ * owner, one right, or a page that the role does not hide. `own-password` is open to a signed-in person
+ * who has still to choose their own password; everything else but `public` is shut to them. Declared per
+ * route, beside the contract it serves, as a COMPLETE map — a route the map does not name is denied, so
+ * silence is denial.
  */
-export type RouteAccess = Right | PageAccess | 'public' | 'signed-in' | 'member' | 'owner';
+export type RouteAccess =
+  | Right
+  | PageAccess
+  | 'public'
+  | 'own-password'
+  | 'signed-in'
+  | 'member'
+  | 'owner';
 
 export const ROUTE_ACCESS = Symbol('raylinea.RouteAccess');
 

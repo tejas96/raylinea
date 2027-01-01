@@ -3,7 +3,7 @@ import { authContract, type Me } from '@raylinea/contracts';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
-import { actorOf, findSignedIn, signedInOf, traceOf } from '../../common/auth/actor';
+import { actorOf, findSession, signedInOf, traceOf } from '../../common/auth/actor';
 import {
   clearSessionCookie,
   responseOf,
@@ -38,7 +38,7 @@ export class AuthController {
     forgot: 'public',
     readReset: 'public',
     reset: 'public',
-    changePassword: 'signed-in',
+    changePassword: 'own-password',
     actAs: 'member',
     stopActing: 'signed-in',
   })
@@ -56,7 +56,7 @@ export class AuthController {
       },
       me: async () => ({ status: 200, body: { me: await this.whoIsThere(req) } }),
       signOut: async () => {
-        const signedIn = findSignedIn(req);
+        const signedIn = findSession(req);
         if (signedIn !== null) await this.sessions.end(signedIn);
         clearSessionCookie(responseOf(req));
         return { status: 204, body: undefined };
@@ -113,7 +113,7 @@ export class AuthController {
 
   /** A visit renews the cookie too, so it lives as long as the session it names. */
   private async whoIsThere(req: Request): Promise<Me | null> {
-    const signedIn = findSignedIn(req);
+    const signedIn = findSession(req);
     const secret = sessionSecretOf(req);
     if (signedIn === null || secret === null) {
       if (secret !== null) clearSessionCookie(responseOf(req));

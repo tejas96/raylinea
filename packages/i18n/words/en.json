@@ -99,6 +99,7 @@
     "team.invited": "Person invited",
     "team.joined": "Joined the company",
     "team.ownerChanged": "Became the owner",
+    "team.passwordSet": "Temporary password set",
     "team.resetLinkMade": "Password link made",
     "team.roleGiven": "Role changed",
     "team.signedOut": "Signed out by the team",

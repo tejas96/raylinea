@@ -26,7 +26,8 @@ export class MeService {
       this.accounts.companiesOf(signedIn.personId),
     ]);
     if (person === null) throw new UnauthorizedException('Sign in to continue.');
-    const { actor } = signedIn;
+    const { mustChoosePassword } = signedIn;
+    const actor = mustChoosePassword ? null : signedIn.actor;
     return {
       person: {
         id: person.id,
@@ -39,7 +40,8 @@ export class MeService {
         measurementSystem: person.measurementSystem,
         deletesAt: person.deleteAfter?.toISOString() ?? null,
       },
-      companies: companies.map(({ id, name, role }) => ({
+      mustChoosePassword,
+      companies: (mustChoosePassword ? [] : companies).map(({ id, name, role }) => ({
         id,
         name,
         role,

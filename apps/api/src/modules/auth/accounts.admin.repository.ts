@@ -1,7 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { companyProfile, type Db, membership, passwordReset, person, role } from '@raylinea/db';
+import {
+  companyProfile,
+  type Db,
+  membership,
+  passwordReset,
+  person,
+  role,
+  session,
+} from '@raylinea/db';
 import type { Login, UiLanguage } from '@raylinea/domain';
-import { and, desc, eq, gt, isNull, ne, or } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNotNull, isNull, ne, or } from 'drizzle-orm';
 import { ADMIN_DB } from '../../common/db/admin.token';
 import type { AnyTx } from '../../common/db/company-db';
 
@@ -24,6 +32,41 @@ export async function insertPerson(db: Db | AnyTx, values: NewPerson): Promise<P
     .onConflictDoNothing()
     .returning();
   return row ?? null;
+}
+
+/**
+ * A reset link and a temporary password open a login to whoever holds them, and were made for the login
+ * as it was. After a change of its address, its companies or its role nobody gets in by one any more, and
+ * who got in by that password without choosing another is out. `changedBy` is the membership that made
+ * the change: its own temporary password stays.
+ */
+export async function endOpenings(
+  db: Db | AnyTx,
+  personIds: readonly string[],
+  changedBy: string | null,
+): Promise<void> {
+  const ids = [...personIds];
+  if (ids.length === 0) return;
+  const setter = person.temporaryPasswordBy;
+  await db.delete(passwordReset).where(inArray(passwordReset.personId, ids));
+  const ended = await db
+    .update(person)
+    .set({ passwordHash: null })
+    .where(
+      and(
+        inArray(person.id, ids),
+        isNotNull(setter),
+        changedBy === null ? undefined : ne(setter, changedBy),
+      ),
+    )
+    .returning({ id: person.id });
+  if (ended.length === 0) return;
+  await db.delete(session).where(
+    inArray(
+      session.personId,
+      ended.map(({ id }) => id),
+    ),
+  );
 }
 
 /** Logins. They belong to no company, so they are read and written on the admin path alone. */
@@ -80,8 +123,17 @@ export class AccountsAdminRepository {
     return row ?? null;
   }
 
-  async setPassword(personId: string, passwordHash: string): Promise<void> {
-    await this.change(personId, { passwordHash, passwordChangedAt: new Date() });
+  /** `temporaryBy`: the membership of who chose it for the person. */
+  async setPassword(
+    personId: string,
+    passwordHash: string,
+    temporaryBy: string | null = null,
+  ): Promise<void> {
+    await this.change(personId, {
+      passwordHash,
+      passwordChangedAt: new Date(),
+      temporaryPasswordBy: temporaryBy,
+    });
     // A link that was asked for before the change must not undo it.
     await this.db.delete(passwordReset).where(eq(passwordReset.personId, personId));
   }
@@ -102,6 +154,26 @@ export class AccountsAdminRepository {
       .innerJoin(role, and(eq(role.tenantId, membership.tenantId), eq(role.id, membership.roleId)))
       .where(and(eq(membership.personId, personId), isNull(membership.offAt)))
       .orderBy(desc(membership.lastSeenAt), desc(membership.id));
+  }
+
+  /** Every company the person was ever in: one that switched them off can let them in again. */
+  async countCompanies(personId: string): Promise<number> {
+    return this.db.$count(membership, eq(membership.personId, personId));
+  }
+
+  endOpenings(personIds: readonly string[], changedBy: string): Promise<void> {
+    return endOpenings(this.db, personIds, changedBy);
+  }
+
+  async endOpeningsInRole(companyId: string, roleId: string, changedBy: string): Promise<void> {
+    const holders = await this.db
+      .select({ personId: membership.personId })
+      .from(membership)
+      .where(and(eq(membership.tenantId, companyId), eq(membership.roleId, roleId)));
+    await this.endOpenings(
+      holders.map(({ personId }) => personId),
+      changedBy,
+    );
   }
 
   /** Only the newest link works. */

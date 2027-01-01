@@ -1,16 +1,47 @@
 import type { Member } from '@raylinea/contracts';
-import { isRight, mayActAs, permissionsOf, rightBeyond } from '@raylinea/domain';
+import { isRight, mayActAs, permissionsOf, rightBeyond, type StoredRole } from '@raylinea/domain';
 import type { Actor } from '../../common/auth/actor';
 import { refuse } from '../../common/errors/refuse';
 import { refuseBeyond } from '../role/role.public';
-import type { Seat } from './team.repository';
+import type { MemberRow, Seat } from './team.repository';
+
+/** What the company holds of a login, as the login has it now. */
+export const detailsOf = ({
+  name,
+  email,
+  phoneE164,
+}: Pick<MemberRow, 'name' | 'email' | 'phoneE164'>) => ({ name, email, phoneE164 });
+
+const isOwnSeat = (actor: Actor, id: string) =>
+  id === actor.memberId || id === actor.acting?.memberId;
+
+/** What nobody does for themselves, and least of all from behind the mask of a teammate. */
+export function refuseOwnSeat(actor: Actor, id: string): void {
+  if (isOwnSeat(actor, id)) refuse('OWN_SEAT', 'Somebody else does this for you.');
+}
 
 /** The owner keeps the door of the company, and nobody reaches above their own rights. */
 export function refuseUntouchable(actor: Actor, { member, role }: Seat): void {
+  if (actor.acting !== null && isOwnSeat(actor, member.id)) refuseOwnSeat(actor, member.id);
   if (member.isOwner && member.id !== actor.memberId) {
     refuse('OWNER_STAYS', 'Only the owner changes the owner.');
   }
   refuseBeyond(actor, role.rights);
+}
+
+/** An invite counts while its sender is here, looks after the team, and may do all that it gives. */
+export function isVouched(invite: {
+  readonly role: StoredRole;
+  readonly sender: MemberRow;
+  readonly senderRole: StoredRole;
+}): boolean {
+  const { role, sender, senderRole } = invite;
+  const { rights } = permissionsOf(senderRole, sender.isOwner);
+  return (
+    sender.offAt === null &&
+    rights.has('team.manage') &&
+    rightBeyond(rights, role.rights.filter(isRight)) === null
+  );
 }
 
 export function memberWire(actor: Actor, { member, role }: Seat): Member {
@@ -31,10 +62,10 @@ export function memberWire(actor: Actor, { member, role }: Seat): Member {
     version: member.version,
     may: {
       change:
-        !isMe &&
+        !isOwnSeat(actor, member.id) &&
         !member.isOwner &&
         actor.rights.has('team.manage') &&
-        rightBeyond(actor.rights, role.rights.filter(isRight)) === null,
+        rightBeyond(actor.grants.rights, role.rights.filter(isRight)) === null,
       actAs:
         !isMe &&
         member.offAt === null &&

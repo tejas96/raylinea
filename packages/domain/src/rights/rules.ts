@@ -1,5 +1,5 @@
 import { ALL_RIGHTS, isRight, needsOf, type Right } from './catalogue';
-import { isPage, type Page } from './pages';
+import { ALL_PAGES, isPage, type Page } from './pages';
 
 /** A role as it is stored: names, of which a newer or older release may know more or fewer. */
 export interface StoredRole {
@@ -51,6 +51,33 @@ export function brokenNeed(rights: readonly Right[]): { right: Right; needs: Rig
 export function rightBeyond(giver: ReadonlySet<Right>, given: Iterable<Right>): Right | null {
   for (const right of given) if (!giver.has(right)) return right;
   return null;
+}
+
+/** The pages that come back into sight when one set of hidden pages takes the place of another. */
+export function pagesShown(before: readonly string[], after: readonly string[]): readonly Page[] {
+  return ALL_PAGES.filter((page) => before.includes(page) && !after.includes(page));
+}
+
+/** What changes who may do what, and for whom the company speaks. */
+const KEY_RIGHTS: readonly Right[] = ['team.manage', 'role.manage', 'company.edit'];
+
+/**
+ * What a person may do while they work as a teammate: all that the teammate may, but a key only with the
+ * own role's word too. Or what they do behind the mask would stay when the mask is off.
+ */
+export function permissionsAs(own: Permissions, teammate: Permissions): Permissions {
+  const kept = [...teammate.rights].filter(
+    (right) => own.rights.has(right) || !KEY_RIGHTS.includes(right),
+  );
+  return { rights: new Set(kept), hiddenPages: teammate.hiddenPages };
+}
+
+/** What a person may hand on while they work as a teammate: only what both have. */
+export function permissionsShared(own: Permissions, teammate: Permissions): Permissions {
+  return {
+    rights: new Set([...teammate.rights].filter((right) => own.rights.has(right))),
+    hiddenPages: new Set([...own.hiddenPages, ...teammate.hiddenPages]),
+  };
 }
 
 const PAY_RIGHTS: readonly Right[] = ['salary.see', 'payroll.run', 'payroll.approve'];

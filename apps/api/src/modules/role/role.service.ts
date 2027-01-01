@@ -8,18 +8,21 @@ import {
   isPage,
   isRight,
   isRoleOpen,
+  pagesShown,
   type Right,
   rightBeyond,
+  type StoredRole,
   startHiddenPagesOf,
   startRightsOf,
 } from '@raylinea/domain';
-import type { Actor } from '../../common/auth/actor';
+import { type Actor, ownIdOf } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { unlessTaken } from '../../common/db/duplicate';
 import { firstVersion, memberNames, nextVersion, refuseStale } from '../../common/db/versions';
 import { refuse, refuseConflict } from '../../common/errors/refuse';
 import { recordEvent } from '../../common/events/event.repository';
 import { Subjects } from '../../common/subjects/subjects';
+import { AccountsAdminRepository } from '../auth/auth.public';
 import {
   addRole,
   changeRole,
@@ -38,9 +41,19 @@ export const roleLabel = (row: Pick<RoleRow, 'name' | 'preset'>) => row.name ?? 
 
 /** Nobody hands out, and nobody touches, a role that can do more than they can. */
 export function refuseBeyond(actor: Actor, rights: readonly string[]): void {
-  const right = rightBeyond(actor.rights, rights.filter(isRight));
+  const right = rightBeyond(actor.grants.rights, rights.filter(isRight));
   if (right !== null)
     refuse('BEYOND_OWN_RIGHTS', 'You do not have this right yourself.', { right });
+}
+
+/** Nor does anybody bring back a page that their own role hides, to themselves or to others. */
+function refuseShown(actor: Actor, before: StoredRole, after: StoredRole): void {
+  const page = pagesShown(before.hiddenPages, after.hiddenPages).find((each) =>
+    actor.grants.hiddenPages.has(each),
+  );
+  if (page !== undefined) {
+    refuse('BEYOND_OWN_RIGHTS', 'You do not see this page yourself.', { right: `page.${page}` });
+  }
 }
 
 @Injectable()
@@ -49,6 +62,7 @@ export class RoleService implements OnModuleInit {
   constructor(
     @Inject(CompanyDb) private readonly db: CompanyDb,
     @Inject(Subjects) private readonly subjects: Subjects,
+    @Inject(AccountsAdminRepository) private readonly accounts: AccountsAdminRepository,
   ) {}
 
   onModuleInit(): void {
@@ -134,6 +148,8 @@ export class RoleService implements OnModuleInit {
         // There is one owner, and only the owner hands that over.
         if (next.preset === 'owner') return refuseClosed();
         refuseBeyond(actor, next.rights);
+        refuseShown(actor, row, next);
+        await this.endOpenings(actor, row, next);
         await moveToRole(tx, companyId, id, moveToId);
         movedTo = roleLabel(next);
       } else if (await isInUse(tx, companyId, id)) {
@@ -168,6 +184,8 @@ export class RoleService implements OnModuleInit {
       const row = await lockRole(tx, companyId, id);
       await refuseStale(tx, companyId, row, version);
       const { name, rights, hiddenPages } = await next(tx, row);
+      refuseShown(actor, row, { rights, hiddenPages });
+      await this.endOpenings(actor, row, { rights, hiddenPages });
       const changes: EventChanges = changesBetween(
         {
           name: row.name,
@@ -186,6 +204,12 @@ export class RoleService implements OnModuleInit {
       await recordEvent(tx, actor, { type, subject: { id, label: roleLabel(changed) }, changes });
       return this.one(tx, actor, changed);
     });
+  }
+
+  /** Whoever made a way into one of these logins was allowed to for what the role could do until now. */
+  private async endOpenings(actor: Actor, row: RoleRow, next: StoredRole): Promise<void> {
+    if (next.rights.every((right) => row.rights.includes(right))) return;
+    await this.accounts.endOpeningsInRole(actor.companyId, row.id, ownIdOf(actor));
   }
 
   private async one(tx: CompanyTx, actor: Actor, row: RoleRow): Promise<Role> {

@@ -2,7 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   isUiLanguage,
   mayActAs,
+  permissionsAs,
   permissionsOf,
+  permissionsShared,
   SESSION_LIFE_MS,
   SESSION_MARK_EVERY_MS,
   UI_SOURCE_LOCALE,
@@ -46,6 +48,8 @@ function actorIn(
   trace: RequestTrace,
 ): Actor {
   const { member, role } = acting ?? own;
+  const mine = permissionsOf(own.role, own.member.isOwner);
+  const theirs = permissionsOf(role, member.isOwner);
   return {
     kind: 'person',
     companyId: company.id,
@@ -56,7 +60,8 @@ function actorIn(
     acting: acting === null ? null : { memberId: own.member.id, name: own.member.name },
     trace,
     isOwner: member.isOwner,
-    ...permissionsOf(role, member.isOwner),
+    ...permissionsAs(mine, theirs),
+    grants: permissionsShared(mine, theirs),
     language,
     marketCode: company.marketCode,
     currencyCode: company.currencyCode,
@@ -89,6 +94,7 @@ export class SessionReader {
       language,
       sessionId: row.session.id,
       trace,
+      mustChoosePassword: row.person.temporaryPasswordBy !== null,
       ownMemberId: own?.member.id ?? null,
       actor:
         own === null || row.company === null

@@ -1,6 +1,7 @@
-import { Inject, Injectable, NotFoundException, type OnModuleInit } from '@nestjs/common';
-import type { Device, ListQuery, Member, Paginated, SecretLink } from '@raylinea/contracts';
-import type { Actor, SignedIn } from '../../common/auth/actor';
+import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
+import type { ListQuery, Member, Paginated } from '@raylinea/contracts';
+import { changesBetween } from '@raylinea/domain';
+import { type Actor, ownIdOf, type SignedIn } from '../../common/auth/actor';
 import { CompanyDb, type CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 import { nextVersion, refuseStale } from '../../common/db/versions';
@@ -13,11 +14,11 @@ import { Subjects } from '../../common/subjects/subjects';
 import { OpenWork } from '../../common/work/open-work';
 import {
   AccountsAdminRepository,
-  deviceOf,
   PasswordsService,
   SessionsAdminRepository,
 } from '../auth/auth.public';
 import { lockRole, readyRole, refuseBeyond, roleLabel } from '../role/role.public';
+import { revokeInvitationsOf } from './invitation.repository';
 import { memberFacts, personFacts } from './team.facts';
 import {
   changeMember,
@@ -27,7 +28,7 @@ import {
   readMembers,
   type Seat,
 } from './team.repository';
-import { memberWire, refuseUntouchable } from './team.rules';
+import { detailsOf, memberWire, refuseOwnSeat, refuseUntouchable } from './team.rules';
 
 /** The people of a company and what an admin does for them. */
 @Injectable()
@@ -91,6 +92,7 @@ export class TeamService implements OnModuleInit {
 
   giveRole(actor: Actor, id: string, roleId: string, version: number): Promise<Member> {
     const { companyId } = actor;
+    refuseOwnSeat(actor, id);
     return this.db.write(companyId, async (tx) => {
       const next = await lockRole(tx, companyId, roleId);
       const seat = await lockMember(tx, actor, id);
@@ -102,6 +104,7 @@ export class TeamService implements OnModuleInit {
       refuseBeyond(actor, next.rights);
       if (next.id === seat.role.id) return memberWire(actor, seat);
       await changeMember(tx, companyId, id, { roleId, ...nextVersion(seat.member, actor) });
+      await this.accounts.endOpenings([seat.member.personId], ownIdOf(actor));
       await recordEvent(tx, actor, {
         type: 'team.roleGiven',
         subject: { id, label: seat.member.name },
@@ -138,17 +141,7 @@ export class TeamService implements OnModuleInit {
       if (heir !== null) {
         for (const kind of this.openWork.all()) await kind.handOver(tx, actor, id, heir.id);
       }
-      if (seat.member.offAt === null) {
-        await changeMember(tx, companyId, id, {
-          offAt: new Date(),
-          ...nextVersion(seat.member, actor),
-        });
-        await recordEvent(tx, actor, {
-          type: 'team.switchedOff',
-          subject: { id, label: seat.member.name },
-          facts: { handedTo: heir?.name ?? null },
-        });
-      }
+      if (seat.member.offAt === null) await this.close(tx, actor, seat.member, heir);
       return { personId: seat.member.personId, member: await this.one(tx, actor, id) };
     });
     // The guard refuses them already; this ends the sessions themselves.
@@ -162,44 +155,22 @@ export class TeamService implements OnModuleInit {
       const seat = await lockMember(tx, actor, id);
       refuseUntouchable(actor, seat);
       if (seat.member.offAt === null) return memberWire(actor, seat);
-      await changeMember(tx, companyId, id, { offAt: null, ...nextVersion(seat.member, actor) });
+      const person = await this.accounts.byId(seat.member.personId);
+      if (person === null) return refuse('NOT_ACTIVE', 'This person deleted their account.');
+      // What changed while the company had nothing to do with the person, it learns only now.
+      const details = detailsOf(person);
+      await changeMember(tx, companyId, id, {
+        ...details,
+        offAt: null,
+        ...nextVersion(seat.member, actor),
+      });
       await recordEvent(tx, actor, {
         type: 'team.switchedOn',
-        subject: { id, label: seat.member.name },
+        subject: { id, label: person.name },
+        changes: changesBetween(detailsOf(seat.member), details),
       });
       return this.one(tx, actor, id);
     });
-  }
-
-  /**
-   * Only for a person of this company alone. In another company the same login opens other data, which an
-   * admin of this one must not reach: that person asks for a link by themselves.
-   */
-  async makeResetLink(actor: Actor, id: string): Promise<SecretLink> {
-    const person = await this.reachable(actor, id);
-    if ((await this.accounts.companiesOf(person.id)).length > 1) {
-      return refuse('IN_OTHER_COMPANIES', 'This person works in another company too.');
-    }
-    const link = await this.passwords.makeLink(person);
-    await this.note(actor, id, 'team.resetLinkMade');
-    return link;
-  }
-
-  async devices(actor: Actor, id: string): Promise<Device[]> {
-    const { id: personId } = await this.reachable(actor, id);
-    return (await this.sessions.of(personId))
-      .filter((session) => session.activeTenantId === actor.companyId)
-      .map((session) => deviceOf(session, null));
-  }
-
-  /** On one device, or on all. */
-  async signOut(actor: Actor, id: string, deviceId?: string): Promise<void> {
-    const { id: personId } = await this.reachable(actor, id);
-    const ended = await this.sessions.endIn(personId, actor.companyId, deviceId);
-    if (deviceId !== undefined && ended === 0) {
-      throw new NotFoundException('This device is not signed in.');
-    }
-    await this.note(actor, id, 'team.signedOut');
   }
 
   async handOver(signedIn: SignedIn, actor: Actor, toId: string, password: string): Promise<void> {
@@ -226,12 +197,35 @@ export class TeamService implements OnModuleInit {
         roleId: ownerRole.id,
         ...nextVersion(next.member, actor),
       });
+      await this.accounts.endOpenings([old.member.personId, next.member.personId], memberId);
       await recordEvent(tx, actor, {
         type: 'team.ownerChanged',
         subject: { id: toId, label: next.member.name },
         facts: { role: 'owner', before: old.member.name },
       });
     });
+  }
+
+  /** The seat, and with it the invites that stand on the person's word. */
+  private async close(
+    tx: CompanyTx,
+    actor: Actor,
+    member: Seat['member'],
+    heir: Seat['member'] | null,
+  ): Promise<void> {
+    const { companyId } = actor;
+    await changeMember(tx, companyId, member.id, {
+      offAt: new Date(),
+      ...nextVersion(member, actor),
+    });
+    await recordEvent(tx, actor, {
+      type: 'team.switchedOff',
+      subject: { id: member.id, label: member.name },
+      facts: { handedTo: heir?.name ?? null },
+    });
+    for (const { id, name } of await revokeInvitationsOf(tx, companyId, member.id)) {
+      await recordEvent(tx, actor, { type: 'team.inviteRevoked', subject: { id, label: name } });
+    }
   }
 
   private async one(tx: CompanyTx, actor: Actor, id: string): Promise<Member> {
@@ -249,27 +243,5 @@ export class TeamService implements OnModuleInit {
       return refuse('NOT_ACTIVE', 'This person cannot take the work over.');
     }
     return member;
-  }
-
-  /** The login behind an active member whom the actor may manage. */
-  private async reachable(actor: Actor, id: string) {
-    const seat = await this.db.read(actor.companyId, (tx) => lockMember(tx, actor, id));
-    refuseUntouchable(actor, seat);
-    const person = await this.accounts.byId(seat.member.personId);
-    if (person === null || seat.member.offAt !== null) {
-      return refuse('NOT_ACTIVE', 'This person is switched off.');
-    }
-    return person;
-  }
-
-  private async note(
-    actor: Actor,
-    id: string,
-    type: 'team.resetLinkMade' | 'team.signedOut',
-  ): Promise<void> {
-    await this.db.write(actor.companyId, async (tx) => {
-      const { name } = await this.one(tx, actor, id);
-      await recordEvent(tx, actor, { type, subject: { id, label: name } });
-    });
   }
 }

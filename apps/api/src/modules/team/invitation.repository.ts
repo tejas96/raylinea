@@ -1,9 +1,10 @@
-import { invitation, membership, role } from '@raylinea/db';
-import { and, desc, eq, isNull, or, sql } from 'drizzle-orm';
-import type { CompanyTx } from '../../common/db/company-db';
+import { companyProfile, type Db, invitation, membership, role } from '@raylinea/db';
+import { and, desc, eq, isNull, or, type SQL, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
+import type { AnyTx, CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 
-const isOpen = and(isNull(invitation.acceptedAt), isNull(invitation.revokedAt));
+export const isOpen = and(isNull(invitation.acceptedAt), isNull(invitation.revokedAt));
 
 /** An address or a number, as the invite names the person. */
 export interface Contact {
@@ -22,22 +23,42 @@ const sameContact = (
     phoneE164 === null ? undefined : eq(columns.phoneE164, phoneE164),
   );
 
-function joined(tx: CompanyTx) {
-  return tx
-    .select({ invitation, role, invitedByName: membership.name })
+const senderRole = alias(role, 'sender_role');
+
+/** An invite with the role it gives and the person who stands for it, as they are now. */
+export function readInvitations(db: CompanyTx | AnyTx | Db) {
+  return db
+    .select({
+      invitation,
+      role,
+      companyName: companyProfile.brandName,
+      sender: membership,
+      senderRole,
+    })
     .from(invitation)
+    .innerJoin(companyProfile, eq(companyProfile.tenantId, invitation.tenantId))
     .innerJoin(role, and(eq(role.tenantId, invitation.tenantId), eq(role.id, invitation.roleId)))
     .innerJoin(
       membership,
       and(eq(membership.tenantId, invitation.tenantId), eq(membership.id, invitation.invitedBy)),
+    )
+    .innerJoin(
+      senderRole,
+      and(eq(senderRole.tenantId, membership.tenantId), eq(senderRole.id, membership.roleId)),
     );
 }
 export type InvitationRow = Awaited<ReturnType<typeof listInvitations>>[number];
 
 export async function listInvitations(tx: CompanyTx, companyId: string) {
-  return joined(tx)
+  return readInvitations(tx)
     .where(and(eq(invitation.tenantId, companyId), isOpen))
     .orderBy(desc(invitation.renewedAt), desc(invitation.id));
+}
+
+/** Holds the invite first, and only then reads its role and its sender: as they are after the wait. */
+export async function holdInvitation(tx: CompanyTx | AnyTx, isOne: SQL | undefined) {
+  await tx.select({ id: invitation.id }).from(invitation).where(isOne).for('update');
+  return readInvitations(tx).where(isOne);
 }
 
 /** One open invite, held until the transaction ends, or the shared 404. */
@@ -46,11 +67,8 @@ export async function lockInvitation(
   companyId: string,
   id: string,
 ): Promise<InvitationRow> {
-  return foundOne(
-    await joined(tx)
-      .where(and(eq(invitation.tenantId, companyId), eq(invitation.id, id), isOpen))
-      .for('update', { of: invitation }),
-  );
+  const isOne = and(eq(invitation.tenantId, companyId), eq(invitation.id, id), isOpen);
+  return foundOne(await holdInvitation(tx, isOne));
 }
 
 export async function isMember(
@@ -97,6 +115,15 @@ export async function changeInvitation(
     .update(invitation)
     .set(values)
     .where(and(eq(invitation.tenantId, companyId), eq(invitation.id, id)));
+}
+
+/** Takes back what a person who leaves has sent: they stand for nobody any more. */
+export async function revokeInvitationsOf(tx: CompanyTx, companyId: string, memberId: string) {
+  return tx
+    .update(invitation)
+    .set({ revokedAt: new Date() })
+    .where(and(eq(invitation.tenantId, companyId), eq(invitation.invitedBy, memberId), isOpen))
+    .returning({ id: invitation.id, name: invitation.name });
 }
 
 /** The open invites that ran out and of which nobody was told yet. Telling them is once. */

@@ -11,7 +11,7 @@ import { zipOf } from '../../common/files/zip';
 import { NoticeRules } from '../../common/notices/notice-rules';
 import { readProfile } from '../auth/auth.public';
 import { FileService } from '../file/file.public';
-import { readDownload } from './company.repository';
+import { lockProfile, readDownload, readDownloadOf } from './company.repository';
 import { readAllData } from './company-data.repository';
 
 /** The longest a big company's file may take; after it, asking again starts another. */
@@ -69,11 +69,25 @@ export class CompanyDownloadService implements OnModuleInit {
     return this.state(actor);
   }
 
-  /** The file takes the event's id, so a second run of the same event finds it made. */
+  /** It can run again after any step: what the last run did is skipped, and the rest is done. */
   private async make(event: StoredEvent): Promise<void> {
     const { tenantId: companyId, id } = event;
-    const done = await this.db.read(companyId, (tx) => readDownload(tx, companyId));
-    if (done.made?.id === id) return;
+    const before = await this.db.read(companyId, (tx) => readDownloadOf(tx, companyId, id));
+    if (!before.isMade) await this.build(event);
+    await this.db.write(companyId, async (tx) => {
+      // Two runs at once take turns here, and only the first says it.
+      await lockProfile(tx, companyId);
+      if ((await readDownloadOf(tx, companyId, id)).isTold) return;
+      await recordEvent(tx, systemActor(companyId), {
+        type: 'company.downloadReady',
+        subject: { id: companyId, label: event.subjectLabel },
+        facts: { fileId: id, askedById: event.actingId ?? event.actorId },
+      });
+    });
+  }
+
+  private async build(event: StoredEvent): Promise<void> {
+    const { tenantId: companyId, id } = event;
     const entries = await this.db.read(companyId, async (tx) => {
       const made: { name: string; bytes: Uint8Array }[] = [];
       for await (const { table, columns, rows } of readAllData(tx, companyId)) {
@@ -93,12 +107,5 @@ export class CompanyDownloadService implements OnModuleInit {
       contentType: 'application/zip',
       bytes: zipOf(entries),
     });
-    await this.db.write(companyId, (tx) =>
-      recordEvent(tx, systemActor(companyId), {
-        type: 'company.downloadReady',
-        subject: { id: companyId, label: event.subjectLabel },
-        facts: { fileId: id, askedById: event.actingId ?? event.actorId },
-      }),
-    );
   }
 }

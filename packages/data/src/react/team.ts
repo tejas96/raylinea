@@ -39,6 +39,7 @@ export function useMemberActs() {
     switchOff: useWrite(team.switchOff),
     switchOn: useWrite(team.switchOn),
     makeResetLink: useWrite(team.makeResetLink),
+    setPassword: useWrite(team.setPassword),
     signOut: useWrite(team.signOut),
     signOutDevice: useWrite(team.signOutDevice, { key: ({ deviceId }) => deviceId }),
   };

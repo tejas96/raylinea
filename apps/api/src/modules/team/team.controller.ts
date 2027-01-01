@@ -7,6 +7,7 @@ import { actorOf, findSignedIn, signedInOf, traceOf } from '../../common/auth/ac
 import { responseOf, sessionSecretOf, setSessionCookie } from '../../common/auth/cookies';
 import { MeService, SessionsService } from '../auth/auth.public';
 import { InvitationService } from './invitation.service';
+import { MemberLoginService } from './member-login.service';
 import { TeamService } from './team.service';
 
 @Controller()
@@ -14,6 +15,7 @@ export class TeamController {
   // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TeamService) private readonly team: TeamService,
+    @Inject(MemberLoginService) private readonly logins: MemberLoginService,
     @Inject(InvitationService) private readonly invites: InvitationService,
     @Inject(SessionsService) private readonly sessions: SessionsService,
     @Inject(MeService) private readonly me: MeService,
@@ -29,6 +31,7 @@ export class TeamController {
     switchOff: 'team.manage',
     switchOn: 'team.manage',
     makeResetLink: 'team.manage',
+    setPassword: 'team.manage',
     devices: 'team.manage',
     signOut: 'team.manage',
     signOutDevice: 'team.manage',
@@ -68,18 +71,22 @@ export class TeamController {
       }),
       makeResetLink: async ({ params }) => ({
         status: 200,
-        body: await this.team.makeResetLink(actorOf(req), params.id),
+        body: await this.logins.makeResetLink(actorOf(req), params.id),
       }),
+      setPassword: async ({ params, body }) => {
+        await this.logins.setPassword(actorOf(req), params.id, body.password);
+        return { status: 204, body: undefined };
+      },
       devices: async ({ params }) => ({
         status: 200,
-        body: { items: await this.team.devices(actorOf(req), params.id) },
+        body: { items: await this.logins.devices(actorOf(req), params.id) },
       }),
       signOut: async ({ params }) => {
-        await this.team.signOut(actorOf(req), params.id);
+        await this.logins.signOut(actorOf(req), params.id);
         return { status: 204, body: undefined };
       },
       signOutDevice: async ({ params }) => {
-        await this.team.signOut(actorOf(req), params.id, params.deviceId);
+        await this.logins.signOut(actorOf(req), params.id, params.deviceId);
         return { status: 204, body: undefined };
       },
       handOverOwnership: async ({ body }) => {

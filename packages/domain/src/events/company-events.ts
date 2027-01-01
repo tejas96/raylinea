@@ -30,6 +30,7 @@ export const COMPANY_EVENTS = {
   'team.switchedOff': { action: 'update', subject: 'member' },
   'team.switchedOn': { action: 'update', subject: 'member' },
   'team.resetLinkMade': { action: 'other', subject: 'member' },
+  'team.passwordSet': { action: 'update', subject: 'member' },
   'team.signedOut': { action: 'signIn', subject: 'member' },
   'team.ownerChanged': { action: 'update', subject: 'member' },
   'team.detailsChanged': { action: 'update', subject: 'member' },

@@ -9,12 +9,13 @@ import type {
 } from '@raylinea/contracts';
 import {
   dayAt,
-  type EventFacts,
   type EventType,
   formatClockAt,
   isEventType,
   type PlainValue,
   packOnTenantTime,
+  type Right,
+  withoutMoney,
 } from '@raylinea/domain';
 import { createTranslator } from '@raylinea/i18n';
 import type { Actor } from '../../common/auth/actor';
@@ -34,15 +35,8 @@ const PORTION = 1_000;
 /** More rows than any spreadsheet is read with; a narrower filter gets the rest. */
 const ROWS_MAX = 50_000;
 
-/** A field that holds money ends with this, in every module, so that it can be kept from some eyes. */
-const MONEY = /Amount$/;
-
-const withoutMoney = <Value>(kept: Readonly<Record<string, Value>>) =>
-  Object.fromEntries(Object.entries(kept).filter(([name]) => !MONEY.test(name)));
-
-function timelineWire(row: EventRow, seesMoney: boolean): TimelineEvent {
-  const changes = seesMoney ? row.changes : withoutMoney(row.changes);
-  const facts: EventFacts = seesMoney ? row.facts : withoutMoney(row.facts);
+function timelineWire(row: EventRow, reader: ReadonlySet<Right>): TimelineEvent {
+  const changes = withoutMoney(row.changes, reader);
   return {
     id: row.id,
     at: row.at.toISOString(),
@@ -56,13 +50,13 @@ function timelineWire(row: EventRow, seesMoney: boolean): TimelineEvent {
     },
     actingName: row.actingName,
     changes: Object.entries(changes).map(([field, { from, to }]) => ({ field, from, to })),
-    facts,
+    facts: withoutMoney(row.facts, reader),
   };
 }
 
-function logWire(row: EventRow, seesMoney: boolean): LogEntry {
+function logWire(row: EventRow, reader: ReadonlySet<Right>): LogEntry {
   return {
-    ...timelineWire(row, seesMoney),
+    ...timelineWire(row, reader),
     address: row.address,
     device: row.device,
     requestId: row.requestId,
@@ -104,16 +98,14 @@ export class EventService implements OnModuleInit {
         throw new NotFoundException('There is no such record.');
       }
       const { rows, totalCount } = await readTimeline(tx, actor.companyId, subject, query);
-      const seesMoney = actor.rights.has('money.see');
-      return { items: rows.map((row) => timelineWire(row, seesMoney)), totalCount };
+      return { items: rows.map((row) => timelineWire(row, actor.rights)), totalCount };
     });
   }
 
   log(actor: Actor, filter: LogFilter & PaginationQuery): Promise<Paginated<LogEntry>> {
     return this.db.read(actor.companyId, async (tx) => {
       const { rows, totalCount } = await readLog(tx, actor, filter);
-      const seesMoney = actor.rights.has('money.see');
-      return { items: rows.map((row) => logWire(row, seesMoney)), totalCount };
+      return { items: rows.map((row) => logWire(row, actor.rights)), totalCount };
     });
   }
 
@@ -144,7 +136,6 @@ export class EventService implements OnModuleInit {
     if (market === null) throw new Error(`no pack is published for ${actor.marketCode}`);
     const pack = packOnTenantTime(market.pack.formats, actor.timeZone);
     const { t } = await createTranslator(actor.language, pack);
-    const seesMoney = actor.rights.has('money.see');
     // A newer release's event or field has no word here yet: its own name stands in.
     const word = (name: string, fallback: string) => {
       const said = t(name as `event.${EventType}`);
@@ -164,7 +155,7 @@ export class EventService implements OnModuleInit {
         t('log.device'),
       ],
       line: (row: EventRow) => {
-        const { changes } = timelineWire(row, seesMoney);
+        const { changes } = timelineWire(row, actor.rights);
         return [
           `${dayAt(pack, row.at)} ${formatClockAt(pack, row.at.toISOString())}`,
           row.actingName ?? row.actorName ?? (row.actorKind === 'system' ? t('log.system') : ''),

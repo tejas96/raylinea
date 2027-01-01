@@ -101,12 +101,14 @@ export async function findMembers(
 
 /** One person, held until the transaction ends, or the shared 404. */
 export async function lockMember(tx: CompanyTx, actor: Actor, id: string): Promise<Seat> {
+  const isOne = and(seenBy(actor), eq(membership.id, id));
+  await tx.select({ id: membership.id }).from(membership).where(isOne).for('update');
+  // Only now the role: after a wait for the lock, the first read would still see the one from before.
   const rows = await tx
     .select({ member: membership, role })
     .from(membership)
     .innerJoin(role, withRole)
-    .where(and(seenBy(actor), eq(membership.id, id)))
-    .for('update', { of: membership });
+    .where(isOne);
   return foundOne(rows);
 }
 

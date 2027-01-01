@@ -44,8 +44,10 @@ A module adds itself in `onModuleInit`, and `common/` never names one. `modules/
 - A create route takes `createHeadersSchema` and answers a retry through `creationKeyOf`. A row unique by its content needs no key.
 - Read and write a company through `CompanyDb`. `write` starts the jobs that its events ask for after the commit; a write on the admin path calls `start(outboxIds)` itself.
 - A job that is no event's: `recordOutboxEvent(tx, …)` in the same transaction.
-- `RouteAccessMap` takes `public`, `signed-in`, `member`, `owner`, a right, or a page with a right. A refusal is an event too.
-- A field of `changes` or `facts` that holds money ends in `Amount`: it is hidden from who may not see money. A password or a token in one stops the write.
+- `RouteAccessMap` takes `public`, `own-password`, `signed-in`, `member`, `owner`, a right, or a page with a right. A refusal is an event too.
+- What an actor does is checked with `actor.rights`, what they hand on to anybody (a role, an invite, a way into a login) with `actor.grants`. They differ while somebody works as a teammate. Who stands for a thing later (who sent it, who set it) is `ownIdOf(actor)`.
+- What changes a person's login, companies or role ends the ways into that login: `endOpenings` (`modules/auth/auth.public.ts`).
+- A field of `changes` or `facts` that holds money ends in `Amount`. Whatever shows `changes` or `facts` passes them through `withoutMoney` (`domain`) first. A password or a token in one stops the write.
 - No personal data in the log: `common/logging.ts` logs an error through an allowlist. Never make it a denylist.
 
 ## Traps

@@ -1,5 +1,5 @@
 import { companyProfile, event, file, membership } from '@raylinea/db';
-import { and, desc, eq, isNull } from 'drizzle-orm';
+import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 import type { CompanyTx } from '../../common/db/company-db';
 import { foundOne } from '../../common/db/found-one';
 
@@ -43,6 +43,18 @@ export async function readDownload(tx: CompanyTx, companyId: string) {
     .orderBy(desc(file.uploadedAt))
     .limit(1);
   return { asked: asked ?? null, made: made ?? null };
+}
+
+/** How far the download of one request came: the file takes the event's id, and a second event says that it is there. */
+export async function readDownloadOf(tx: CompanyTx, companyId: string, askedId: string) {
+  const isFile = and(eq(file.tenantId, companyId), eq(file.id, askedId));
+  const isNews = and(
+    eq(event.tenantId, companyId),
+    eq(event.type, 'company.downloadReady'),
+    sql`${event.facts} ->> 'fileId' = ${askedId}`,
+  );
+  const [files, news] = [await tx.$count(file, isFile), await tx.$count(event, isNews)];
+  return { isMade: files > 0, isTold: news > 0 };
 }
 
 export async function activeMemberIds(tx: CompanyTx, companyId: string): Promise<string[]> {

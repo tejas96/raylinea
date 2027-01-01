@@ -2,8 +2,13 @@ import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import type { Invitation, InviteRequest, SentInvitation } from '@raylinea/contracts';
 import { emailOf, INVITE_LINK_LIFE_MS, type UiLanguage } from '@raylinea/domain';
 import { createTranslator } from '@raylinea/i18n';
-import type { Actor, RequestTrace, SignedIn } from '../../common/auth/actor';
-import { systemActor } from '../../common/auth/actor';
+import {
+  type Actor,
+  ownIdOf,
+  type RequestTrace,
+  type SignedIn,
+  systemActor,
+} from '../../common/auth/actor';
 import { hashPassword } from '../../common/auth/passwords';
 import { hashSecret, randomSecret } from '../../common/auth/secrets';
 import { ClockJobs } from '../../common/clock/clock-jobs';
@@ -17,7 +22,6 @@ import {
   AccountsAdminRepository,
   type NewPerson,
   type Person,
-  readProfile,
   SessionsAdminRepository,
   SessionsService,
 } from '../auth/auth.public';
@@ -32,6 +36,7 @@ import {
   lockInvitation,
   takeExpired,
 } from './invitation.repository';
+import { isVouched } from './team.rules';
 
 export interface Accept {
   readonly token: string;
@@ -115,7 +120,7 @@ export class InvitationService implements OnModuleInit {
         name: sent.name,
         ...contact,
         roleId: role.id,
-        invitedBy: actor.memberId,
+        invitedBy: ownIdOf(actor),
         createdAt: new Date(),
         ...freshLink(secret),
       });
@@ -135,7 +140,12 @@ export class InvitationService implements OnModuleInit {
     const row = await this.db.write(companyId, async (tx) => {
       const before = await lockInvitation(tx, companyId, id);
       refuseBeyond(actor, before.role.rights);
-      await changeInvitation(tx, companyId, id, { ...freshLink(secret), expiryToldAt: null });
+      // Who renews it stands for it from now on.
+      await changeInvitation(tx, companyId, id, {
+        ...freshLink(secret),
+        invitedBy: ownIdOf(actor),
+        expiryToldAt: null,
+      });
       await recordEvent(tx, actor, {
         type: 'team.inviteRenewed',
         subject: { id, label: before.invitation.name },
@@ -161,12 +171,12 @@ export class InvitationService implements OnModuleInit {
   async open(token: string, signedIn: SignedIn | null) {
     const found = await this.invites.byToken(hashSecret(token), new Date());
     if (found === null) return refuseOver();
-    const { invitation, role, companyName, invitedByName } = found;
+    const { invitation, role, companyName, sender } = found;
     const hasAccount = await this.accounts.isTaken(invitation);
     const withoutSession = hasAccount ? ('signIn' as const) : ('choosePassword' as const);
     return {
       companyName,
-      invitedByName,
+      invitedByName: sender.name,
       name: invitation.name,
       email: invitation.email,
       phoneE164: invitation.phoneE164,
@@ -223,7 +233,7 @@ export class InvitationService implements OnModuleInit {
       secret: {
         link,
         expiresAt: row.invitation.expiresAt.toISOString(),
-        isMailed: await this.mail(actor, row.invitation, link),
+        isMailed: await this.mail(actor, row, link),
       },
     };
   }
@@ -231,18 +241,15 @@ export class InvitationService implements OnModuleInit {
   /** In the language of who invites: the other person's is not known yet. */
   private async mail(
     actor: Actor,
-    { email, name }: InvitationRow['invitation'],
+    { invitation: { email, name }, companyName: company, sender }: InvitationRow,
     link: string,
   ): Promise<boolean> {
     if (email === null || !this.mailer.isSet) return false;
-    const { brandName: company } = await this.db.read(actor.companyId, (tx) =>
-      readProfile(tx, actor.companyId),
-    );
     const { t, ...written } = await createTranslator(actor.language, null);
     return this.mailer.send({
       to: email,
       subject: t('mail.inviteSubject', { company }),
-      lines: [t('mail.hello', { name }), t('mail.inviteText', { inviter: actor.name, company })],
+      lines: [t('mail.hello', { name }), t('mail.inviteText', { inviter: sender.name, company })],
       link: { label: t('mail.inviteButton', { company }), url: link },
       written,
     });
@@ -262,16 +269,17 @@ function refuseTaken(): never {
   return refuseConflict('LOGIN_TAKEN', 'There is an account already. Sign in to join.');
 }
 
-function wireOf({ invitation, role, invitedByName }: InvitationRow): Invitation {
+function wireOf(row: InvitationRow): Invitation {
+  const { invitation, role, sender } = row;
   return {
     id: invitation.id,
     name: invitation.name,
     email: invitation.email,
     phoneE164: invitation.phoneE164,
     role: { id: role.id, name: role.name, preset: role.preset },
-    invitedByName,
+    invitedByName: sender.name,
     sentAt: invitation.renewedAt.toISOString(),
     expiresAt: invitation.expiresAt.toISOString(),
-    isExpired: invitation.expiresAt.getTime() <= Date.now(),
+    isExpired: invitation.expiresAt.getTime() <= Date.now() || !isVouched(row),
   };
 }

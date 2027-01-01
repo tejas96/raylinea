@@ -21,6 +21,8 @@ export const person = pgTable(
     phoneE164: text('phone_e164'),
     passwordHash: text('password_hash'),
     passwordChangedAt: at('password_changed_at'),
+    /** The membership that chose the password; `null` once the person chose their own. */
+    temporaryPasswordBy: uuid('temporary_password_by'),
     language: text('language').notNull(),
     look: text('look').$type<Look>().notNull(),
     menuLook: text('menu_look').$type<MenuLook>().notNull(),

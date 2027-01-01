@@ -115,12 +115,16 @@ export const authContract = c.router(
     changePassword: {
       method: 'PUT',
       path: '/password',
-      body: z.object({ current: typedPasswordSchema, next: passwordSchema }),
+      body: z.object({
+        /** Only somebody who signed in with a temporary password leaves it out. */
+        current: typedPasswordSchema.optional(),
+        next: passwordSchema,
+      }),
       summary: 'Change the password; the other devices are signed out',
       responses: {
         204: c.noBody(),
         ...signedInRefusals,
-        422: refusal('WRONG_PASSWORD'),
+        422: refusal('WRONG_PASSWORD', 'SAME_PASSWORD'),
         429: tooMany,
       },
     },

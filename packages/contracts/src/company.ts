@@ -156,6 +156,6 @@ export const companyContract = c.router({
     path: '/company/deletion',
     body: c.noBody(),
     summary: 'Keep the company',
-    responses: { 204: c.noBody(), ...signedInRefusals },
+    responses: { 204: c.noBody(), ...signedInRefusals, 422: refusal('TOO_LATE') },
   },
 });
