@@ -1,12 +1,12 @@
 # Paper library for solar projects
 
-Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official files (162 MB).
+Read on 2027-01-01. `index.jsonl` has 266 papers; `files/` has 181 official files (171 MB). `maps/` tells how to fill 69 of them: start at `maps/README.md`.
 
 | Country | Papers | To fill or sign | Rules and guides | Files | From an official source | Online only | No file |
 |---|---|---|---|---|---|---|---|
-| India | 146 | 105 | 41 | 91 | 130 | 19 | 15 |
-| Germany | 40 | 32 | 8 | 24 | 35 | 6 | 5 |
-| USA | 60 | 46 | 14 | 48 | 56 | 6 | 4 |
+| India | 160 | 118 | 42 | 102 | 147 | 16 | 12 |
+| Germany | 41 | 33 | 8 | 25 | 36 | 6 | 5 |
+| USA | 65 | 51 | 14 | 52 | 61 | 6 | 4 |
 
 ## How to read index.jsonl
 
@@ -20,6 +20,10 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 
 ## What changed lately
 
+- **Gujarat, 30 October 2026:** new rules of the regulator (notification 11 of 2026) for all five companies. They repeal the rules of 2016 with their agreement (`IN-GERC-NMA`). New application and agreement: `IN-GERC-APP`, `IN-GERC-VNM-APP`, `IN-GERC-IA`. Connectivity fee Rs 1,500 up to 6 kW, Rs 10,000 up to 100 kW, Rs 50,000 above.
+- **Kerala, 2025:** under the new rules the application and the registration are made in the portal of KSEB. It fills most boxes itself and prints the paper; the consumer signs the print and uploads it. A plant behind the meter needs only a letter: `IN-KSERC-BTM`.
+- **Karnataka, 2026:** new rules of the regulator and one procedure for all companies; neither could be opened from here.
+- **Telangana, November 2025:** newer rules are reported. The forms in hand still name rules 6 of 2016: ask the company before use.
 - **Madhya Pradesh, June 2026:** homes under PM Surya Ghar sign no separate agreement and pay no fee. The agreement is part of the online application.
 - **Delhi, July 2026:** the whole process is online, in two stages. The stamp paper rules of BSES in this library are older.
 - **Tamil Nadu:** under PM Surya Ghar the consumer accepts the agreement online.
@@ -27,7 +31,6 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 - **West Bengal, 2025:** new form numbers. The old S3 (completion report) is now S5.
 - **Up to 10 kW** counts as accepted without a feasibility check in Madhya Pradesh, Himachal Pradesh, Punjab, Maharashtra and, under PM Surya Ghar, Tamil Nadu and Jharkhand.
 - **Germany, March 2026:** the new VDE-AR-N 4105 puts the forms in Annex F. The old E.8 protocol is now F.9. Both names are in use.
-- **Gujarat:** a draft of 2026 would replace the 2016 rules.
 
 ## Found, by country and company
 
@@ -43,7 +46,7 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 | Adani Electricity Mumbai | Maharashtra | (not proven) `IN-ADANI-MUM-NMA-APP` | – | 0 |
 | Tata Power Mumbai | Maharashtra | (not proven) `IN-TATA-MUM-NMA-APP` | – | 0 |
 | APCPDCL | Andhra Pradesh | `IN-APCPDCL-APP`, `IN-APCPDCL-GROUP`, `IN-APCPDCL-FEAS`, `IN-APCPDCL-NMA-A`, `IN-APCPDCL-NMA-B`, `IN-APCPDCL-METER`, `IN-APCPDCL-READY`, `IN-APCPDCL-WCR`, `IN-APCPDCL-SYNC` | Rs 100 non-judicial | 1 |
-| GERC (DGVCL, MGVCL, PGVCL, UGVCL, Torrent) | Gujarat | `IN-GERC-NMA` | – | 0 |
+| GERC (DGVCL, MGVCL, PGVCL, UGVCL, Torrent) | Gujarat | `IN-GERC-APP`, `IN-GERC-VNM-APP`, `IN-GERC-IA`, (repealed) `IN-GERC-NMA` | – | 0 |
 | PGVCL | Gujarat | (not proven) `IN-PGVCL-NMA` | Rs 300 (read only in the search index of the official site) | 0 |
 | DHBVN | Haryana | `IN-DHBVN-APP`, `IN-DHBVN-AUTH`, `IN-DHBVN-NMA`, `IN-DHBVN-METER`, `IN-DHBVN-WCR`, `IN-DHBVN-SYNC` | – | 1 |
 | UHBVN | Haryana | `IN-UHBVN-APP-OLD` | – | 2 |
@@ -56,21 +59,22 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 | HPSEBL | Himachal Pradesh | `IN-HPSEBL-NMA`, `IN-HPSEBL-PCR`, `IN-HPSEBL-VENDOR` | affidavit on Rs 100 stamp paper, notarised | 1 |
 | MPPKVVCL East, Central, West | Madhya Pradesh | `IN-MPERC-NM`, `IN-MPERC-GM`, `IN-MPERC-VNM`, `IN-MPERC-GNM`, `IN-MPERC-GNM-U`, `IN-MPERC-VNM-U` | – | 1 |
 | DERC | Delhi | – | – | 3 |
-| BSES Yamuna / Rajdhani | Delhi | `IN-BSES-APP`, `IN-BSES-UNDERTAKING`, `IN-BSES-NMCA`, (not proven) `IN-BSES-STAGE3` | undertaking Rs 10, notarised; consent of owner Rs 10; Rs 10 non-judicial, notarised; Rs 100 non-judicial, notarised | 1 |
+| NDMC | Delhi | `IN-NDMC-NMCA` | – | 0 |
+| BSES Yamuna / Rajdhani | Delhi | `IN-BSES-APP`, `IN-BSES-UNDERTAKING`, `IN-BSES-NMCA`, `IN-BRPL-APP`, `IN-BYPL-APP`, (not proven) `IN-BSES-STAGE3` | undertaking Rs 10, notarised; consent of owner Rs 10; Rs 10 non-judicial, notarised; Rs 100 non-judicial, notarised | 1 |
 | Delhi government | Delhi | `IN-DELHI-OFFLINE` | – | 1 |
 | TPDDL | Delhi | (not proven) `IN-TPDDL-DECL` | – | 0 |
 | Goa Electricity Department | Goa | `IN-GOA-APP`, `IN-GOA-NMA` | – | 0 |
 | JERC | Goa and union territories | – | – | 1 |
 | JBVNL | Jharkhand | `IN-JBVNL-APP`, `IN-JBVNL-FEAS`, `IN-JBVNL-LOA`, `IN-JBVNL-REG`, `IN-JBVNL-NMA`, `IN-JBVNL-VENDOR` | affidavit on Rs 100 stamp paper, notarised; bank guarantee on stamp paper of appropriate value | 1 |
-| TGSPDCL | Telangana | (not proven) `IN-TGSPDCL-NMA` | agreement on Rs 200 non-judicial; Rs 200 non-judicial (stated in the official FAQ) | 1 |
+| TGSPDCL | Telangana | `IN-TGSPDCL-APP`, `IN-TGSPDCL-NMA`, `IN-TGSPDCL-WCR`, `IN-TGSPDCL-SYNC` | agreement on Rs 200 non-judicial | 1 |
 | BESCOM | Karnataka | (not proven) `IN-BESCOM-NMA-APP` | Rs 200 (read only in the search index) | 0 |
 | CESC Mysore | Karnataka | (not proven) `IN-CESC-MYSORE-NMA-APP` | – | 0 |
-| KSEB | Kerala | (not proven) `IN-KSEB-NMA-APP` | Rs 200 Kerala stamp paper, notarised (read only in the search index) | 0 |
-| UPPCL (Dakshinanchal, Madhyanchal, Pashchimanchal, Purvanchal, KESCO) | Uttar Pradesh | (not proven) `IN-UPPCL-NMA-APP` | – | 0 |
+| KSEB, KSERC | Kerala | `IN-KSERC-BTM`, (not proven) `IN-KSEB-NMA-APP` | Rs 200 Kerala stamp paper, notarised (read only in the search index) | 1 |
+| UPPCL (Dakshinanchal, Madhyanchal, Pashchimanchal, Purvanchal, KESCO) | Uttar Pradesh | `IN-UPPCL-NMA`, (not proven) `IN-UPPCL-NMA-APP` | – | 0 |
 | JVVNL, AVVNL, JdVVNL | Rajasthan | (not proven) `IN-RAJ-NMA-APP` | – | 0 |
 | CSPDCL | Chhattisgarh | (not proven) `IN-CSPDCL-NMA-APP` | – | 0 |
-| NBPDCL, SBPDCL | Bihar | (not proven) `IN-BIHAR-NMA-APP` | – | 0 |
-| UPCL | Uttarakhand | (not proven) `IN-UPCL-NMA-APP` | – | 0 |
+| NBPDCL, SBPDCL | Bihar | `IN-BIHAR-NMA-APP`, `IN-SBPDCL-NMA` | agreement: space for a stamp paper, no amount stated | 0 |
+| UPCL | Uttarakhand | `IN-UPCL-NMA-APP`, `IN-UPCL-AFFIDAVIT` | affidavit on Rs 10 non-judicial | 0 |
 | APDCL | Assam | (not proven) `IN-APDCL-NMA-APP` | – | 0 |
 
 ### Germany
@@ -85,6 +89,7 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 | Netze BW | Baden-Württemberg | `DE-NETZEBW-IBN`, `DE-NETZEBW-F1`, `DE-NETZEBW-E3`, `DE-NETZEBW-E11` | – | 0 |
 | Stromnetz Berlin | Berlin | `DE-SNB-ANMELDUNG`, `DE-SNB-ANLAGE`, `DE-SNB-4110` | – | 2 |
 | RheinNETZ | Nordrhein-Westfalen | `DE-RHEINNETZ-IBS` | – | 0 |
+| Pfalzwerke Netz | Rheinland-Pfalz | `DE-PFALZWERKE-ANM` (commissioning only in its portal for installers) | – | 0 |
 | Bundesnetzagentur | Deutschland | `DE-MASTR-SOLAR` | – | 4 |
 | BDEW | Deutschland | – | – | 1 |
 | Bayernwerk Netz | Bayern | (not proven) `DE-BAYERNWERK-PORTAL` | – | 0 |
@@ -109,7 +114,9 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 | Con Edison | New York | – | – | 1 |
 | National Grid (Massachusetts) | Massachusetts | `US-MA-NG-APP`, `US-MA-NG-COC` | – | 0 |
 | Florida Power & Light | Florida | `US-FPL-T1`, `US-FPL-T2` | – | 0 |
-| PSE&G | New Jersey | `US-PSEG-L1` | – | 0 |
+| PSE&G | New Jersey | `US-PSEG-L1`, `US-PSEG-L1-COC` | – | 0 |
+| MidAmerican, ComEd, Ameren (state form) | Illinois | `US-IL-L1` | – | 0 |
+| Consumers Energy | Michigan | `US-CONSUMERS-1219` | – | 0 |
 | Iowa utilities | Iowa | `US-IOWA-L1` | – | 0 |
 | City of Granite Falls (ElectriCities) | North Carolina | `US-NC-20KW-APP` | – | 0 |
 | Greenville Utilities Commission | North Carolina | `US-NC-20KW-COC` | – | 0 |
@@ -117,6 +124,8 @@ Read on 2027-01-01. `index.jsonl` has 246 papers; `files/` has 163 official file
 | National Grid (New York) | New York | (not proven) `US-NGRID-NY-PORTAL` | – | 0 |
 | Ameren | Illinois, Missouri | (not proven) `US-AMEREN-PORTAL` | – | 0 |
 | California (state guidebook) | California | `US-CA-ELIG`, `US-CA-STDPLAN`, `US-CA-INSPECT` | – | 1 |
+| City of Phoenix | Arizona | `US-PHX-PV` | – | 0 |
+| City of Los Angeles | California | `US-LA-ELEC` | – | 0 |
 | City of Santa Barbara | California | `US-SB-PV2` | – | 0 |
 | County of Orange | California | `US-OC-ELIG` | – | 0 |
 | City of Palo Alto | California | `US-PALOALTO` | – | 0 |
@@ -133,27 +142,44 @@ These sites refused or reset the connection from this machine. Nothing was done 
 
 | Answer | Hosts |
 |---|---|
-| Connection reset | BESCOM, HESCOM, MESCOM, GESCOM, CESC Mysore (with both `srtpv` portals), KERC, Rajasthan energy department, RERC, DGVCL, MGVCL, PGVCL, UGVCL, TGNPDCL, TGERC, APEPDCL, APERC, MP West and East, CSPDCL, CSERC, UPCL, `kseb.in`, TNERC, Puducherry, AEDA and AERC (Assam), WBERC, PSERC, TPNODL, BEST (port 82), `solarrooftop.gov.in`, Tripura, MaNIREDA |
-| 502 from the gateway | `www.kseb.in`, `ekiran.kseb.in`, KSERC, `solar.bsesdelhi.com`, HIMURJA, `www.fnn.vde.com`, Karnataka portal, NREL |
-| Certificate error | `gercin.org`, `portal.mpcz.in`, `ilga.gov` |
-| 403 | `pmsuryaghar.gov.in`, UPPCL (two hosts), Adani Electricity, Torrent Power, Bayernwerk, Westnetz, E.DIS, SH Netz, Avacon, Duke Energy, National Grid documents, Ameren, NYSERDA, Newport Beach |
+| Connection reset | BESCOM, HESCOM, MESCOM, GESCOM, CESC Mysore (with both `srtpv` portals), KERC, Rajasthan energy department, RERC, DGVCL, MGVCL, PGVCL, UGVCL, TGNPDCL, TGERC, APEPDCL, APERC, MP West and East, CSPDCL, CSERC, UPCL, `kseb.in`, TNERC, Puducherry, AEDA and AERC (Assam), WBERC, PSERC, TPNODL, BEST (port 82), GUVNL (`suryagujarat.guvnl.in`), `solarrooftop.gov.in`, Tripura, MaNIREDA |
+| 502 from the gateway | `solar.uppcl.org`, `usrp.upcl.org`, UERC, TSERC, MP East (`mppkvvcl.nic.in`), `www.kseb.in`, `ekiran.kseb.in`, KSERC, `solar.bsesdelhi.com`, HIMURJA, `www.fnn.vde.com`, Karnataka portal, NREL |
+| Certificate error | `portal.mpcz.in`, `ilga.gov`. `gercin.org` forgets to send one certificate of its chain: with the official one added, the check passes in full and the file opens |
+| 403 | `pmsuryaghar.gov.in`, UPPCL (two hosts), Adani Electricity, Torrent Power, Bayernwerk, Westnetz, E.DIS, SH Netz, Avacon, Duke Energy, National Grid documents, Ameren, NYSERDA, Newport Beach, Puget Sound Energy, San José, Stuttgart Netze |
 | 406 | TPDDL |
 | 401 (login) | TGSPDCL forms |
 | 404 | SCE 14-957 and 14-923, SDG&E 142-02777, Minnesota state forms, some old links |
 
 Still open:
 
-- **No form in hand:** Karnataka (all five), Kerala, Uttar Pradesh, Rajasthan, Chhattisgarh, Bihar, Uttarakhand, Assam. Their lines hold only the common core of fields and are not proven.
+- **No form in hand, state by state.** A person can open these official pages in a normal browser, save the file under `files/IN/<company>/` and add the link to `files/.sources.tsv`:
+
+| State | What is missing | Where a person can get it |
+|---|---|---|
+| Rajasthan (JVVNL, AVVNL, JdVVNL) | all: application (Form 1(A)), agreement (Format 3), completion | `https://environment.rajasthan.gov.in/content/dam/raj/energy/jaipurdiscom/PDF2022/Dec/UWP_Consumer_Help_Manual_RJ_28.07.2022.pdf` · `https://environment.rajasthan.gov.in/content/dam/raj/energy/jaipurdiscom/PDF2022/Oct/National_Portal_JVVNL_Order.pdf` · `https://environment.rajasthan.gov.in/content/dam/raj/energy/jodhpurvvnl/pdf/Miscellaneous/solar/Rooftop_Inst.pdf` |
+| Karnataka (BESCOM, CESC, HESCOM, MESCOM, GESCOM) | all: application, agreement, completion (Format 5) | `https://bescom.karnataka.gov.in/new-page/SOLAR%20ROOFTOP/en` · `https://bescom.karnataka.gov.in/storage/pdf-files/DSM-Solar/SRTPV2021guidelines05082023.pdf` · `https://srtpv.cescmysore.org/CESCSRTPV/document/Common%20SOP%20of%20DSPV.pdf` · `https://srtpv.bescom.org/SRTPV/document/SOP.pdf` · the rules of 2026 under `https://srtpv.bescom.org/document/` |
+| Kerala (KSEB) | the agreement and the completion papers; the application is printed by the portal | `https://old.kseb.in/index.php?catid=3&id=34693&lang=en&m=0&option=com_jdownloads&task=download.send` · `https://ekiran.kseb.in/` |
+| Assam (APDCL) | all | `https://aerc.assam.gov.in/node/94733` (agreement of 14 May 2015) · `https://aerc.assam.gov.in/node/94732` |
+| Chhattisgarh (CSPDCL) | all; the application is online | `https://cspdcl.co.in/sp/Docs_files/UserManual_Consumer.pdf` · `https://cspdcl.co.in/sp/Docs_files/Chhattisgarh UWP Online Application Process Flow Chart.pdf` · the rules of 2019 on the site of the regulator (`cserc.gov.in`) |
+| Gujarat | completion report and commissioning certificate: the new rules print no form, clauses 11.20 and 11.21 say who signs the certificate and what it must name | `https://pgvcl.com/solar_rooftop`, the other three companies, `https://suryagujarat.guvnl.in/` |
+| Uttar Pradesh | application and completion: online only | `https://www.uppcl.org/`, `https://solar.uppcl.org/` |
+| Madhya Pradesh | completion report; the agreement is part of the online application | `https://portal.mpcz.in/`, MP East, MP West |
+| Telangana (North) | its own copies of the forms; those of the South are the same by rule | `https://tgnpdcl.com/Utilites/31.pdf` |
+| Delhi: Tata Power (TPDDL) | application and agreement | `https://www.tatapower-ddl.com/UploadedDocuments/5.%20Net%20metering%20connection%20Agreement.pdf` · `https://www.tatapower-ddl.com/Editor_UploadedDocuments/Content/DERC_Net_metering_Guidelines_2014.pdf` |
+| Delhi: BSES | agreement and stage 3 papers | `https://solar.bsesdelhi.com/pdf/STAGE_3_FORMS_AND_CHECKLIST_01022024.pdf` · `https://solar.bsesdelhi.com/pdf/FORMS_NET_METERING.pdf` · the state portal `https://solar.delhi.gov.in/` opens from here but has no blank form: the consumer consents online with CA number, phone and one-time code |
+| Punjab | completion report: none found; Forms B and C are filled by PSPCL | `https://pspcl.in/` |
+| Bihar | agreement of the North company, completion report | the sites of NBPDCL and SBPDCL, "Download forms" |
+| Uttarakhand | agreement and completion report | `https://usrp.upcl.org/`, `https://www.upcl.org/` |
+
 - **No form of their own found:** Adani Mumbai, Tata Power Mumbai, BEST and Torrent Bhiwandi use the MERC forms; Torrent Gujarat uses the GERC forms; CESC Kolkata is under the same regulator as WBSEDCL.
-- **Gujarat application form:** Annexure II is an empty page in the official file.
 - **Not confirmed:** PGVCL asks for Rs 300 stamp paper, BESCOM for Rs 200, KSEB for Rs 200 (seen only as text in a search result). The Telangana limit of 56 kWp for the electrical inspector. The report that the national DCR undertaking was stopped in favour of the DCR portal certificate.
-- **Germany:** the five biggest E.ON and Westenergie companies answered 403. They use portals that must follow the FNN data set, so that Excel file is the thing to build from.
-- **USA:** the Duke Energy forms. Two North Carolina city forms are near to them. The Massachusetts tariff (2021) may have a newer edition.
+- **Germany:** the five biggest E.ON and Westenergie companies answered 403. N-ERGIE Netz takes everything online, Stuttgart Netze asks for a bot check. They use portals that must follow the FNN data set, so that Excel file is the thing to build from.
+- **USA:** the certificate of completion of Illinois (Appendix B of rule 466, on `ilga.gov`), Puget Sound Energy (Schedule 150, Attachment A) and the permit papers of San José (bulletin 282) and San Diego (only online). The Duke Energy forms. Two North Carolina city forms are near to them. The Massachusetts tariff (2021) may have a newer edition.
 - **SolarAPP+:** the sections of its inspection checklist are known; no blank checklist was found.
 
 ## Common data fields over the Indian forms
 
-Counted over the 84 Indian papers whose blanks were read: 22 applications, 21 agreements, 13 declarations, 8 completion reports, 7 inspection and commissioning papers, 13 others. "Companies" counts the grid companies, regulators or schemes that ask for the field at least once.
+Counted in the first round over the 84 Indian papers whose blanks were read: 22 applications, 21 agreements, 13 declarations, 8 completion reports, 7 inspection and commissioning papers, 13 others. "Companies" counts the grid companies, regulators or schemes that ask for the field at least once.
 
 | Field | Key | Papers | Companies |
 |---|---|---|---|
@@ -291,7 +317,7 @@ What differs from state to state, so keep it as data and not as text:
 | MNRE model | 25 | 30 days | 30 days | not stated | 2 |
 | Maharashtra (Annexure 3) | 20 | 90 days | 30 days | not stated | none |
 | Andhra Pradesh | 25 | 90 days | 30 days | Rs 100 non-judicial | 2 |
-| Gujarat | 25 | 90 days | 30 days | not stated | 2 per side |
+| Gujarat (2026) | 25, or the life of the plant | 90 days | 90 days | not stated | 2 per side |
 | Haryana | not found in the text | 30 days | 30 days | not stated | none |
 | Himachal Pradesh | not found in the text | 90 days | 30 days | not stated | none |
 | Jharkhand | not found in the text | 90 days | 30 days | not stated | none |
@@ -299,6 +325,11 @@ What differs from state to state, so keep it as data and not as text:
 | Odisha | 25 | 90 days | 30 days | not stated | 2 per side |
 | Goa | 25 | 60 days | 60 days | not stated | 2 |
 | West Bengal (S2) | 25 | 90 days | 30 days | not stated | 2 |
+| Telangana | 25 | 30 days | 30 days | Rs 200 non-judicial | 1 per side |
+| Uttar Pradesh | not found in the text | 90 days | 30 days | not stated | none |
+| Bihar (South) | not printed | as in the supply code | as in the supply code | space on page 1, no amount | none |
+| Punjab (Form D) | not printed | 30 days | 30 days | not stated | none |
+| Delhi (NDMC) | not found in the text | 90 days | 30 days | not stated | 2 |
 | Virtual and group (MNRE) | 25 | see the text | see the text | Rs 100, notarised | yes |
 
 #### Family A, full text (MNRE Annexure 4)

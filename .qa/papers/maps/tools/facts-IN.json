@@ -305,5 +305,7 @@
  "connection.groupName": "Sample Society group",
  "document.groupConsent": "consent.pdf",
  "connection.groupDemandKw": 7,
- "system.exceedsGroupDemand": "NO"
+ "system.exceedsGroupDemand": "NO",
+ "system.suppliedLoad": "ENTIRE",
+ "connection.isParallel": "YES"
 }

@@ -1,6 +1,6 @@
 import sys,re,pdfplumber
-sys.path.insert(0,'/tmp/claude-0/s/934884919360/scratchpad/papers-maps')
-F='/home/user/raylinea/.qa/papers/files/'
+import os
+F='' if os.path.exists(sys.argv[1]) else '/home/user/raylinea/.qa/papers/files/'
 def blanks(p):
     H=p.height; out=[]
     ch=sorted(p.chars,key=lambda c:(round(c['bottom'],0),c['x0']))

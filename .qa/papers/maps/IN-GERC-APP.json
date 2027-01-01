@@ -1121,9 +1121,9 @@
    "label": "C7 RE attribute: strike \"for RPO\"",
    "fact": "connection.renewableAttribute",
    "page": 29,
-   "x": 181.4,
+   "x": 372.3,
    "y": 97.4,
-   "w": 33.5,
+   "w": 38.8,
    "h": 10.0,
    "kind": "strike",
    "rule": "show only if connection.renewableAttribute is known and connection.renewableAttribute != GRID_COMPANY"
