@@ -47,19 +47,6 @@ describe('S3ObjectStore links', () => {
     expect(url.pathname).toBe('/raylinea-files-local/tenant/file');
     expect(signed.headers['x-amz-checksum-sha256']).toBe(CHECKSUM);
   });
-
-  it('a download link forces the stored type as an attachment', async () => {
-    const url = new URL(
-      await store.signDownload({
-        key: 'tenant/file',
-        contentType: 'image/png',
-        expiresInSeconds: 300,
-      }),
-    );
-    expect(url.searchParams.get('response-content-type')).toBe('image/png');
-    expect(url.searchParams.get('response-content-disposition')).toBe('attachment');
-    expect(url.searchParams.get('X-Amz-Expires')).toBe('300');
-  });
 });
 
 describe('S3ObjectStore outage', () => {

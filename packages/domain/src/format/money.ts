@@ -42,7 +42,7 @@ export function moneySymbol(
     }).formatToParts(0);
     for (const part of parts) if (part.type === 'currency') return part.value;
   } catch {
-    /* Hermes ships without `formatToParts` unless the polyfill loaded, and an invalid locale
+    /* An engine may lack `formatToParts`, and an invalid locale
        tag throws RangeError at construction. Neither is a reason to render nothing. */
   }
   return pack.currency;
@@ -51,7 +51,7 @@ export function moneySymbol(
 export interface MoneyOptions {
   /**
    * Decimal places. Omit for the market's screen default; pass `pack.minorUnitDigits` on
-   * anything that must reconcile — an invoice, a tranche, a payment.
+   * anything that must reconcile.
    */
   readonly digits?: number;
 }
@@ -91,7 +91,7 @@ export function formatMinorUnits(pack: FormatPack, amount: MinorUnits): string {
  * A minor-unit amount as a headline reads it: printed to the minor unit, but a zero
  * fraction is left unsaid — `₹1,90,575`, `₹19,057.50`. NEVER rounded: an amount with a fraction
  * prints all of it, so the figure still reconciles. `beside` names the other amounts of
- * the same column — a payment plan's parts — which share one form: all whole, or all to the minor
+ * the same column, which share one form: all whole, or all to the minor
  * unit, so a column never reads ragged.
  */
 export function formatMinorUnitsPlainly(
@@ -107,7 +107,7 @@ export function formatMinorUnitsPlainly(
 }
 
 /**
- * The same headline form for a figure held in MAJOR units — a `QualifiedAmount`'s `value`, which
+ * The same headline form for a figure held in MAJOR units, which
  * the server already brought to the minor unit: its zero fraction is left unsaid, and a real
  * fraction is printed whole.
  */

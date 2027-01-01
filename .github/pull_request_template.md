@@ -1,6 +1,6 @@
 ## What
 
-<!-- The module and its block, and the task ids: one line on what was built. -->
+<!-- One line on what was built or changed. -->
 
 ## User impact
 
@@ -16,7 +16,7 @@ flowchart LR
 
 ## Proof
 
-<!-- One line per DONE WHEN line: ✓ and the live check that ran on the running app. -->
+<!-- One line per thing that must work: ✓ and the live check that ran on the running app. -->
 
 ## Notes
 

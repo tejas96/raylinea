@@ -34,25 +34,6 @@ const GLOBAL_TABLES: Record<string, string> = {
   session:
     'a device session, the refresh grant — unreachable, the admin path alone; the token every ' +
     'call carries is verified, never looked up',
-  push_device:
-    'the handsets a person is pushed on \u2014 unreachable, the admin path alone. A phone belongs to a ' +
-    'PERSON, not a company: tenant-scoping it would give someone in two companies two rows for ' +
-    'one handset and two pushes for one notification',
-  plan_price:
-    'one tier on one cycle as the gateway sells it — unreachable: no company owns a ' +
-    'price; the publish command writes it and the checkout and charge paths read it, all on the ' +
-    'admin path',
-  billing_gateway_event:
-    'the transport dedupe of the gateway\u2019s signed messages — unreachable: a message names no ' +
-    'company until it is read, so the webhook writes it on the admin path',
-  invoice_sequence:
-    'the last number of each market\u2019s invoice series in each fiscal year — ' +
-    'unreachable: the series is the platform\u2019s across every company, taken in the charge ' +
-    'transaction on the admin path',
-  credit_note_sequence:
-    'the last number of each market\u2019s credit-note series in each fiscal year — ' +
-    'unreachable: the series is the platform\u2019s across every company, taken in the refund ' +
-    'transaction on the admin path',
   schema_migrations: 'the migration ledger; server-internal, sha256-locked by the runner',
 };
 
@@ -67,83 +48,19 @@ const GLOBAL_READABLE_TABLES: Record<string, string> = {
     'the market registry: the versioned unit of a market’s configuration and the source of a ' +
     'tenant’s market; every tenant reads it, the publish command alone writes it',
   market_pack_version:
-    'one published, dated pack revision as ONE jsonb payload; pinned by every priced ' +
-    'output, superseded and never deleted, written only by the publish command',
-  catalog_item:
-    'the platform master catalog: every tenant reads its market’s slice and none ' +
-    'writes it — curation is internal platform operations on the admin path, and a ' +
-    'platform item carries no price',
-  catalog_item_market_availability:
-    'one platform item’s availability in one market, the join every market-scoped ' +
-    'list goes through; written only by the publish command',
-  catalog_item_certification:
-    'one scheme-keyed certification held by one platform item: the row is the ' +
-    'claim, read by every picker and by M06’s gate, written only by the publish command',
-  energy_estimate:
-    'what the energy source of record answered for one point on the map: it ' +
-    'belongs to no company and holds nothing of one; every company reads it, and only the ' +
-    'server’s own fill writes it, on the admin path',
-  energy_plane_yield:
-    'what the same source answered for one tilt and direction at one point: it ' +
-    'belongs to no company and holds nothing of one; every company reads it, and only the ' +
-    'server’s own fill writes it, on the admin path',
-  site_weather:
-    'what an outside weather source answered for a place on the map, the pin rounded to a tenth ' +
-    'of a degree: it belongs to no company and holds nothing of one; every company ' +
-    'reads it, and only the server’s own fill writes it, on the admin path',
-  storm_point:
-    'one point of a cyclone’s track as IBTrACS gives it: no company’s, read by every ' +
-    'company’s weather view, written only by the server’s own load, on the admin path',
-  coastline:
-    'OpenStreetMap’s coast cut into cells: no company’s, read by every company’s ' +
-    'weather view, written only by the server’s own load, on the admin path',
-  weather_table_load:
-    'when each weather table was last loaded: no company’s, read by every company’s ' +
-    'weather view, written only by the server’s own load, on the admin path',
+    'one published, dated pack revision as ONE jsonb payload; superseded and never deleted, ' +
+    'written only by the publish command',
 };
 
 /**
  * UNIQUE indexes on a tenant table that deliberately do NOT lead with tenant_id, by index name
- * with a written reason. Empty: an exemption is listed by its real index name in the change
- * that lands the table, never ahead of it. The shape a reason takes: a login phone is one
- * platform identity, so its unique is global; a customer phone is (tenant_id, phone), because
- * two EPCs may legitimately serve the same homeowner.
+ * with a written reason. An exemption is listed by its real index name in the change that lands
+ * the table, never ahead of it.
  */
 const GLOBAL_UNIQUES: Record<string, string> = {
   invitation_token_hash_key:
     'the hash of the secret in an invite link: the landing resolves a link before any tenant is ' +
     'known, and the secret is 32 random bytes, so no two tenants can meet on it',
-  link_token_hash_key:
-    'the hash of the secret in a customer link: the customer’s page resolves a link before any ' +
-    'tenant is known, and the secret is 32 random bytes, so no two tenants can meet on it',
-  catalog_rate_entry_sequence_key:
-    'the rate ledger’s insertion order, an identity column the database alone numbers: ' +
-    'its uniqueness is what settles two entries on one date, and no tenant ever supplies a ' +
-    'value, so no two tenants can meet on one',
-  subscription_payment_charge_ref_key:
-    'the gateway’s own charge reference, the one idempotency key of a collected charge: ' +
-    'the gateway alone mints it, unique across our one platform account, and a webhook names the ' +
-    'charge before any tenant is known — scoped per tenant, one charge could be recorded on two ' +
-    'companies',
-  billing_checkout_gateway_ref_key:
-    'the gateway\u2019s own subscription or payment-link id for a hosted checkout: the ' +
-    'gateway alone mints it, and its message names it before any tenant is known',
-  credit_note_number_key:
-    'the platform\u2019s credit-note number within a market: one consecutive series ' +
-    'across every company per fiscal year, as the tax scheme asks — scoped per tenant, two ' +
-    'companies could hold one number',
-  subscription_invoice_number_key:
-    'the platform\u2019s invoice number within a market: one consecutive series across ' +
-    'every company per fiscal year, as the tax scheme asks — scoped per tenant, two companies ' +
-    'could hold one number',
-  subscription_gateway_ref_key:
-    'the gateway\u2019s own subscription or payment-link id a converted subscription is collected ' +
-    'on: the gateway alone mints it, and the reconcile and the webhook find the row by it ' +
-    'before any tenant is known',
-  subscription_invoice_gateway_ref_key:
-    'the gateway\u2019s own payment-link id a renewal invoice is collected on: the gateway ' +
-    'alone mints it, and the webhook and the reconcile find the invoice by it before any tenant is ' +
-    'known',
 };
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -205,7 +122,7 @@ export async function runTableTenancyScan(adminUrl: string) {
   try {
     // Base tables and partitioned parents only. Partition CHILDREN are excluded via
     // pg_inherits: they inherit the parent's columns and policies, so scanning them would
-    // double-report audit_log_*.
+    // report one table twice.
     const tables = (
       await sql<{ table_name: string }[]>`
         select c.relname as table_name

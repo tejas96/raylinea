@@ -1,16 +1,9 @@
 import { z } from 'zod';
-import { catalogImportWorkflow } from './catalog-import';
-import { creditNoteDocumentWorkflow } from './credit-note-document';
-import { handoverPackWorkflow } from './handover-pack';
 import { inviteMessageWorkflow } from './invite-message';
-import { invoiceDocumentWorkflow } from './invoice-document';
-import { leadImportWorkflow } from './lead-import';
-import { paymentReceiptWorkflow } from './payment-receipt';
 import { defineWorkflow, type WorkflowDefinition, type WorkflowResult } from './registry';
-import { usageRecordWorkflow } from './usage-ledger';
 
 /**
- * The outbox sweep — the second of the two dispatch paths (`infra/temporal/README.md` §5). A
+ * The outbox sweep — the second of the two dispatch paths. A
  * product change writes its event in its own transaction; the api starts the workflow at once
  * after the commit, and this workflow, run by a Temporal Schedule every minute, starts every event
  * the fast path missed. A dispatcher that dies between the commit and the start costs a minute,
@@ -50,16 +43,7 @@ export interface OutboxActivities {
  * of these inputs must still parse every payload already stored, or it ships as expand, then
  * contract (`CLAUDE.md` §8).
  */
-const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [
-  catalogImportWorkflow,
-  creditNoteDocumentWorkflow,
-  handoverPackWorkflow,
-  inviteMessageWorkflow,
-  invoiceDocumentWorkflow,
-  leadImportWorkflow,
-  paymentReceiptWorkflow,
-  usageRecordWorkflow,
-];
+const OUTBOX_WORKFLOWS: readonly WorkflowDefinition[] = [inviteMessageWorkflow];
 
 export const OUTBOX_WORKFLOW_NAMES: readonly string[] = OUTBOX_WORKFLOWS.map(
   (definition) => definition.name,

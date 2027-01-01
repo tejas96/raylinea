@@ -18,7 +18,6 @@ import {
   setSessionCookie,
   setTokenCookie,
 } from '../../common/auth/cookies';
-import { RouteBillingMap } from '../../common/auth/route-billing';
 import { sessionIdOf, sessionOf } from '../../common/auth/session-context';
 import { ContractException } from '../../common/errors/contract-exception';
 import { AuthService } from './auth.service';
@@ -36,7 +35,7 @@ function languageOf(req: Request): UiLanguage {
 
 @Controller()
 export class AuthController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(AuthService) private readonly auth: AuthService,
     @Inject(OtpService) private readonly otp: OtpService,
@@ -44,14 +43,6 @@ export class AuthController {
   ) {}
 
   @TsRestHandler(authContract)
-  @RouteBillingMap(authContract, {
-    requestOtp: 'ungated',
-    verifyOtp: 'ungated',
-    signInWithProvider: 'ungated',
-    refresh: 'ungated',
-    signOut: 'ungated',
-    signOutEverywhere: 'ungated',
-  })
   @RouteAccessMap(authContract, {
     requestOtp: 'public',
     verifyOtp: 'public',

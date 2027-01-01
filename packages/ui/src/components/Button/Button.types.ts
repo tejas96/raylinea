@@ -42,7 +42,7 @@ export interface ButtonProps {
    * **Why it is off**, in a tip over the button on a hover, on the keyboard's focus or on a tap
    * (`Tip`); nothing is drawn under it. Read only while `disabled`: an act that is there has no
    * reason. The button is then `aria-disabled` and stays focusable. Where the act is *absent* rather
-   * than off, render no button and let the surface carry a `ScopeNote`.
+   * than off, render no button and let the surface say why.
    */
   disabledReason?: TranslatedText;
   /**

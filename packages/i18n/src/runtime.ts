@@ -38,13 +38,10 @@ function activate(i18n: I18n, locale: UiLanguage, messages: Messages): void {
 }
 
 /**
- * A translator bound to ONE locale, for isolated work: a server render, a background job, a
- * PDF export. Each call builds its own `I18n`, so two concurrent requests in different
+ * A translator bound to ONE locale, for isolated work: a server render, a background job. Each call builds its own `I18n`, so two concurrent requests in different
  * languages cannot see each other's locale.
  *
- * There is deliberately no module-level instance in this package to reach for instead. The
- * previous shape exported one, activated it at import time, and worked only because nothing
- * had two locales at once yet.
+ * There is deliberately no module-level instance in this package to reach for instead.
  *
  * Store message IDs plus their data — never a translated business record. A record
  * translated at write time is wrong for every other reader of it.
@@ -76,7 +73,7 @@ function wordsOf(
 
 /**
  * The other source of words: a market pack's own label in the reader's language — a tax id's
- * format line, a routing code's name (the fallback to English where the pack has none).
+ * format line (the fallback to English where the pack has none).
  * The pack authors it per language, so it is words, minted here like the catalog's.
  */
 export function packWords(label: PackLabel, reader: UiLanguage): TranslatedText {

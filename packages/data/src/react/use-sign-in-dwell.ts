@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 export type SignInDwell = 'none' | 'holding' | 'over';
 
 /**
- * ONE timer for the beat, so both doors and both navigators agree to the frame (Law 11). It
+ * ONE timer for the beat, so both doors agree to the frame (Law 11). It
  * holds `DONE_DWELL_MS` only for a session that turned authenticated in THIS mount after being
  * signed out — a mount that opens already signed in has no door to dwell on and is `over` at once.
  */

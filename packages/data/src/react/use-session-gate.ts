@@ -1,5 +1,5 @@
 'use client';
-import { isSetupLanding, type SessionLanding, type SetupLanding } from '@raylinea/domain';
+import type { SessionLanding } from '@raylinea/domain';
 import { useLanding } from './use-landing';
 import { useSession } from './use-session';
 import { useSessionPhase } from './use-session-phase';
@@ -18,10 +18,8 @@ export interface SessionGateView {
   readonly landing: SessionLanding;
   /** The visitor belongs in another group: the gate sends them to their landing's route. */
   readonly leaves: boolean;
-  /** The landing opens the link a person followed while signed out: the home, and a setup step before it. */
+  /** The landing opens the link a person followed while signed out. */
   readonly opensTheLink: boolean;
-  /** The setup step drawn in the group's place; `null` draws the group's page. */
-  readonly setupStep: SetupLanding | null;
   /** Who is inside; `null` at the door. */
   readonly insideId: string | null;
   /** Whose login was lost here, at the door; `null` when nobody's was. */
@@ -39,15 +37,10 @@ export function useSessionGate(need: GateNeed): SessionGateView {
     unreachable,
     landing,
     leaves: leavesFor(need, landing),
-    opensTheLink: opensTheLink(landing),
-    setupStep: isSetupLanding(landing) ? landing : null,
+    opensTheLink: landing === 'home',
     insideId: user?.id ?? null,
     lostId: lost?.userId ?? null,
   };
-}
-
-function opensTheLink(landing: SessionLanding): boolean {
-  return landing === 'home' || isSetupLanding(landing);
 }
 
 /**
@@ -58,7 +51,6 @@ function leavesFor(need: GateNeed, landing: SessionLanding): boolean {
   if (landing === 'wait') return false;
   // A group for signed-OUT visitors keeps anyone still at the door and moves anyone past it.
   if (need === 'signed-out') return landing !== 'door';
-  // A signed-IN group keeps a person who belongs inside with a company, one held there, and one
-  // who owes a setup step, which is drawn here.
-  return !(opensTheLink(landing) || landing === 'access-removed');
+  // A signed-IN group keeps a person who belongs inside with a company, and one held there.
+  return !(landing === 'home' || landing === 'access-removed');
 }

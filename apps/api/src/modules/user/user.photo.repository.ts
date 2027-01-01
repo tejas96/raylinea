@@ -6,7 +6,7 @@ import { TENANT_DB } from '../../common/db/tenant.token';
 /** A person's photo in the company they act under (`member_photo`), on the runtime pool under RLS. */
 @Injectable()
 export class UserPhotoRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /** The file my membership in this company points at, or `null` for my initials. */

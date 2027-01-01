@@ -1,10 +1,10 @@
 import { MS_PER_DAY } from '../format/zone';
 /**
- * Session lifetimes, as the numbers and the two decisions both platforms obey. Time
+ * Session lifetimes, as the numbers and the two decisions about them. Time
  * enters as `now: number` (epoch milliseconds); nothing here reads a clock.
  *
  * Web rolls: every use pushes the expiry a full window out. Mobile idles: only FOREGROUND use
- * restarts its window — background refresh, push handling and scheduled work never do — and
+ * restarts its window — background refresh and scheduled work never do — and
  * the API token every call carries lives at most `API_TOKEN_MINUTES`, which is what bounds a
  * revocation: a revoked session cannot mint another token, so the old one dies with its life.
  */

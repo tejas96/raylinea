@@ -31,10 +31,7 @@ openapi/openapi.json        emitted, committed, checked by `pnpm check:openapi` 
   to compile.
 - **A set that GROWS with the slices (Law 9) — audit events, notification types — is
   `extensibleEnum(...)` where a RESPONSE carries it**, its reader keeps a fallback, and the closed
-  `z.enum` stays beside it for writes and the pgEnum mirror. A write that sends back what it read
-  (the price book's publish) takes any string on the wire, with the set the api takes now as
-  the spec's `enum`; a page holds such a value only as the branded one its read's split helper made,
-  and the api refuses anything else. A FIXED set stays closed on both sides.
+  `z.enum` stays beside it for writes and the pgEnum mirror. A FIXED set stays closed on both sides.
 - Every route declares its error union via `errorEnvelope(z.enum([...]))`; codes are UPPER_SNAKE.
   The shared 400, 403 and 500 reach every route from `sharedRefusals`; a route's own entry for one
   of those statuses REPLACES the shared one, so it names the shared code beside its own.
@@ -46,7 +43,7 @@ openapi/openapi.json        emitted, committed, checked by `pnpm check:openapi` 
   domain is the bottom layer. Two things that are NOT that: a MARKET fact (calling code,
   national-number grouping and length) belongs to `pack.formats`; and a WIRE fact no screen ever
   sees belongs HERE, because contracts is the wire truth and domain is business truth.
-- Pagination is offset + `totalCount`; a cursor-based route is a decision the plan records.
+- Pagination is offset + `totalCount`; a cursor-based route is a decision `.ops/redesign.md` records.
 
 ## Done means
 
@@ -55,8 +52,7 @@ The change builds, OpenAPI emits, AND the consuming app slice ships against it i
 
 ## Traps
 
-- A new BASE error code that no route's union names is invisible to the emitted OpenAPI, so "spec unchanged" is not evidence that nothing happened → add it to `baseErrorCodes` by hand; `HTTP_STATUS_BY_CODE` (`src/error.ts`) and the i18n copy `Record` then fail to compile until the code is there.
+- A new BASE error code that no route's union names is invisible to the emitted OpenAPI, so "spec unchanged" is not evidence that nothing happened → add it to `baseErrorCodes` by hand; `HTTP_STATUS_BY_CODE` (`src/error.ts`) then fails to compile until the code is there.
 - Zod 3 runs a `.refine` even after an earlier check on the same string failed, so a refine that can THROW on malformed input (`toISOString()` on an invalid date, `JSON.parse`) turns a 400 into an opaque 500 → guard the refine so it returns false instead of throwing.
 - `oasdiff` (in `pnpm check:openapi`), at the version CI pins, fails a value added to a response enum, a response property made nullable, and a request bound (`max`, `min`, a new required field); a request rule that refuses what the base accepted is breaking wherever it is held → a response set that grows is `extensibleEnum`; grow a response with a NEW property; a break is a versioned route the PR names, or on the owner's yes its exact findings as lines of `openapi/accepted-breaks.txt`, which the next change to that file empties once the break is on `main`.
-- A value taken out of an enum inside the 403 `blocked` union reads to oasdiff 1.31 as a NEW `oneOf` member on every route (it cannot match unnamed members), so the judge goes red on a change no reader feels → keep the value on the wire in `RETIRED_ON_THE_WIRE` (`src/error.ts`).
 - Every name in `src/workflows/` is permanent once a durable history exists: a type name is written into history, a task queue is what a running worker polls, a workflow id is an outbox dedupe key → choose each once; renaming one later is a migration, not a rename.

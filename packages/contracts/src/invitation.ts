@@ -1,4 +1,4 @@
-import { type FormatPack, INVITATION_STATUSES, phoneDigitsMismatch } from '@raylinea/domain';
+import { INVITATION_STATUSES } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import {
@@ -37,19 +37,6 @@ export const createInvitationSchema = z.object({
 });
 export type CreateInvitation = z.infer<typeof createInvitationSchema>;
 
-/**
- * Invite Teammate's form: the invite, with the number held to this market's digit
- * count — the door's rule — so a short number is answered on its field and never sent. The api
- * reads the market itself (`deliverablePack`); this is the screens' and their spec's one build.
- */
-export function inviteFormSchema(pack: FormatPack) {
-  return createInvitationSchema.extend({
-    phoneE164: createInvitationSchema.shape.phoneE164.refine(
-      (phone) => phoneDigitsMismatch(pack, phone) === null,
-    ),
-  });
-}
-
 /** One invitation as the Team screen lists it: who was asked, for what, and where it stands. */
 export const invitationSchema = z.object({
   id: uuidSchema,
@@ -80,8 +67,8 @@ export const invitationLandingSchema = z.object({
 export type InvitationLanding = z.infer<typeof invitationLandingSchema>;
 
 /**
- * The refusals only the invite flow raises, each a state the surface renders in its own words
- * (`packages/i18n` keeps copy as a `Record` over this enum): the phone is already on this team,
+ * The refusals only the invite flow raises, each a state the surface renders in its own words: the
+ * phone is already on this team,
  * a live invite already went to it, the day's cap is reached, the link ran out.
  */
 export const invitationErrorCodes = [

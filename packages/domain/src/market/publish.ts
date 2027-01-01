@@ -32,9 +32,9 @@ function revised(pack: MarketPack, revision: number): MarketPack {
 }
 
 /**
- * `next` with each property of the current row that this code does not declare. The 3D studio, an
- * app of its own, publishes its facts into the same row, and would read its defaults in silence if a
- * publish from here dropped them. A list is replaced whole, and so is a row that does not parse.
+ * `next` with each property of the current row that this code does not declare: a row newer code
+ * published while a release rolls keeps its facts. A list is replaced whole, and so is a row that
+ * does not parse.
  */
 function withUndeclared(next: PackPayload, current: PackEnvelope): PackPayload {
   const read = parseStoredPack(current);

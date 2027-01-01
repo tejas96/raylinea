@@ -11,9 +11,6 @@ import type { z } from 'zod';
 import type { TemporalConnection } from './temporal.client';
 import { TEMPORAL_CLIENT } from './temporal.tokens';
 
-/** How long an ask waits for a run a person is watching before it answers "not yet". */
-const PERSON_WAIT_MS = 15_000;
-
 /**
  * The ONE seam through which this app starts, signals, queries and schedules workflows.
  *
@@ -28,18 +25,16 @@ const PERSON_WAIT_MS = 15_000;
  */
 @Injectable()
 export class TemporalGateway {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TEMPORAL_CLIENT) private readonly connection: TemporalConnection) {}
 
   /**
    * Starts a workflow, or attaches to the one already started under the same id.
    *
    * Called from a retryable dispatcher, so a second attempt for the SAME durable event must never
-   * be a second run. `USE_EXISTING` joins a run still in flight
-   * (`infra/temporal/README.md` §5); it says nothing about a run that has already
-   * FINISHED, which Temporal would start afresh — so `REJECT_DUPLICATE` refuses that, and the
-   * refusal is read as "already started", the answer a retry wants. A definition that
-   * `startsAgainAfterFailure` lets a FAILED run's id start afresh: a person asking again.
+   * be a second run. `USE_EXISTING` joins a run still in flight; it says nothing about a run that
+   * has already FINISHED, which Temporal would start afresh — so `REJECT_DUPLICATE` refuses that, and the
+   * refusal is read as "already started", the answer a retry wants.
    */
   async start<D extends WorkflowDefinition>(
     definition: D,
@@ -54,9 +49,7 @@ export class TemporalGateway {
         workflowId,
         args: [parsed],
         workflowIdConflictPolicy: 'USE_EXISTING',
-        workflowIdReusePolicy: definition.startsAgainAfterFailure
-          ? 'ALLOW_DUPLICATE_FAILED_ONLY'
-          : 'REJECT_DUPLICATE',
+        workflowIdReusePolicy: 'REJECT_DUPLICATE',
       });
     } catch (error) {
       if (!(error instanceof WorkflowExecutionAlreadyStartedError)) throw error;
@@ -136,29 +129,5 @@ export class TemporalGateway {
   ): Promise<z.infer<D['result']>> {
     const client = await this.connection.client();
     return definition.result.parse(await client.workflow.getHandle(workflowId).result());
-  }
-
-  /**
-   * Starts a workflow — or joins its run — and waits for its result while a person is watching
-   * (`PERSON_WAIT_MS`): a run still going after the wait answers null, and the next ask joins the same
-   * run (its id is the record's). A run that fails inside the wait throws, and so does a
-   * Temporal that cannot be reached.
-   */
-  async resultWhileAPersonWaits<D extends WorkflowDefinition>(
-    definition: D,
-    input: z.infer<D['input']>,
-  ): Promise<z.infer<D['result']> | null> {
-    await this.start(definition, input);
-    const result = this.result(definition, definition.workflowId(definition.input.parse(input)));
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const waited = new Promise<null>((resolve) => {
-      timer = setTimeout(() => resolve(null), PERSON_WAIT_MS);
-    });
-    try {
-      // The race hears both to their end: a run that fails after the wait is let go, never unhandled.
-      return await Promise.race([result, waited]);
-    } finally {
-      clearTimeout(timer);
-    }
   }
 }

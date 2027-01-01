@@ -210,17 +210,6 @@ export function useAnswerReport<T>(
   }, [info, key, onFormChange]);
 }
 
-/** A tier answers how a figure was arrived at; beside a gap there is no figure, so it is dropped. */
-export function useGapDropsTier(gap: unknown, provenance: unknown, label: TranslatedText): void {
-  useEffect(() => {
-    if (gap && provenance) {
-      console.warn(
-        `FactRow ${JSON.stringify(label)}: a named gap takes no provenance tier (law 10) — the tier was dropped.`,
-      );
-    }
-  }, [gap, provenance, label]);
-}
-
 /** The group's answer every row in it lands on. */
 export interface FactGroupAnswer {
   form: FactForm;

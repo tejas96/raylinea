@@ -26,7 +26,7 @@ export function inviteLinkSecret(invitationId: string): string {
  */
 @Injectable()
 export class InvitationMessageService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(InvitationRepository) private readonly scoped: InvitationRepository,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
@@ -40,7 +40,7 @@ export class InvitationMessageService {
     const facts = await this.scoped.awaitingMessage(step.tenantId, step.invitationId, now);
     if (facts === null) return { sent: false };
     const pack = await this.markets.deliverablePack(facts.phoneE164);
-    const message = platformMessage(pack.callingRules, 'team_invite', facts.defaultLanguage, {
+    const message = platformMessage(pack.messaging, 'team_invite', facts.defaultLanguage, {
       inviter: facts.inviterName,
       company: facts.companyName,
       link: `${ENV.WEB_ORIGIN}${inviteLandingPath(inviteLinkSecret(step.invitationId))}`,

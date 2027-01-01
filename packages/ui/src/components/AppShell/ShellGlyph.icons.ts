@@ -131,7 +131,6 @@ export const SHELL_GLYPHS = {
   redo: Lucide.Redo2Icon,
   retry: Lucide.RotateCwIcon,
   ring: Lucide.CircleIcon,
-  rupee: Lucide.IndianRupeeIcon,
   scales: Lucide.ScaleIcon,
   search: Lucide.SearchIcon,
   send: Lucide.SendIcon,

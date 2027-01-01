@@ -17,11 +17,8 @@
 *.key
 *.p8
 *.p12
-*.keystore
 .temporal-token
 .temporal-token.*
-google-services.json
-GoogleService-Info.plist
 
 # Installed and built output. pnpm install runs inside the image; a host node_modules is both
 # huge and wrong (platform-specific binaries, a different lockfile resolution).
@@ -46,9 +43,6 @@ dist
 .DS_Store
 coverage
 *.log
-
-# Docs. The server images render none of it.
-README.md
 
 # The pinned tools a gate downloads: large, and not application code.
 .tools

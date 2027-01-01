@@ -1,7 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { ReactNode } from 'react';
 import type { NamedGapSpec } from '../NamedGap/NamedGap.types';
-import type { ProvenanceProps, ProvenanceTierSpec } from '../Provenance/Provenance.types';
 
 /** `pair` — label and value on one line inside a reading measure. `lead` — full width: the mark,
  *  the row's word leading the line, the value flowing on from it and wrapping under the word. */
@@ -50,11 +49,7 @@ export interface FactRowProps {
   /** The optional leading mark — never the only carrier of a fact. Where any row in a group has
    *  one, every row in that group reserves the column, so the words keep one left edge. */
   mark?: ReactNode;
-  /** Under the value, in the value's own column, in `pair`; inline at the end of the line in
-   *  `lead`. Never a ready node: a caller's element could print a fifth tier. */
-  provenance?: ProvenanceProps | ProvenanceTierSpec;
-  /** A named absence in the value's place. Takes the place of `provenance`: passing both drops
-   *  the tier and warns. */
+  /** A named absence in the value's place. */
   gap?: NamedGapSpec;
   /** Named in the gap action's accessible label. Defaults to this row's own label. */
   fieldName?: TranslatedText;

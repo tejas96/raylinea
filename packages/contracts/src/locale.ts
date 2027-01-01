@@ -14,14 +14,11 @@ import { extensibleEnum } from './common';
  * This file still exists rather than folding into `common.ts` because its consumers are not all
  * contracts: `packages/i18n` derives its catalog loaders and its Lingui CLI
  * configuration from these exports, and a `lingui.config.js` reaching into a grab-bag of
- * pagination and money schemas to find a locale list is how a second list gets written instead.
+ * pagination schemas to find a locale list is how a second list gets written instead.
  *
  * Per-USER, not per-tenant. Distinct from the tenant's MARKET, which decides currency
- * grouping, tax scheme and paperwork — a Marathi-reading user in an Indian tenant still
+ * grouping and tax scheme — a Marathi-reading user in an Indian tenant still
  * sees INR in lakh/crore grouping. Never derive one from the other.
- *
- * The agent/voice language set is broader (it includes languages we have no UI catalog
- * for) and lives with the agent contract.
  */
 export { LANGUAGES, type LanguageFacts, UI_LANGUAGES, UI_SOURCE_LOCALE };
 
@@ -29,7 +26,7 @@ export const uiLanguageSchema = z.enum(UI_LANGUAGES);
 export type UiLanguage = z.infer<typeof uiLanguageSchema>;
 
 /**
- * A language as a RESPONSE carries it. Adding a language is configuration, so a phone
+ * A language as a RESPONSE carries it. Adding a language is configuration, so a client
  * built before it must still read the session, the profile or a notification that names it: the
  * wire accepts any language a newer server has learned, and the reader resolves one it has no
  * catalog for with `uiLanguageOrSource`. A request stays `uiLanguageSchema` — the server stores

@@ -24,10 +24,8 @@ export interface StepperStep {
 /**
  * **Who decides which steps can be jumped to.**
  *
- * `free` (**the default**) — every step is reachable, in any order. This is the rule for the
- * eleven-step proposal builder: *"Free navigation everywhere; validation at Generate ONLY; the
- * Next-disabled rule is killed"*. It is the default because a component that gates by inheritance
- * makes a policy decision no row asked it to make.
+ * `free` (**the default**) — every step is reachable, in any order. It is the default because a
+ * component that gates by itself makes a policy decision nobody asked it to make.
  *
  * A flow whose later steps rest on an earlier one passes `reachability="entered"` plus per-step
  * `reachable: false`, and says why in words.
@@ -38,7 +36,7 @@ export type StepReachability = 'free' | 'entered';
 
 /**
  * progress = overline + track (sheets, phone wizards) · numbered = horizontal with connectors ·
- * dots = minimal (onboarding) · **rail** = the desktop step rail · **indicator** = the
+ * dots = minimal · **rail** = the desktop step rail · **indicator** = the
  * compact mobile bar ("3 / 9 · Panel layout ‹ ›") that opens a list of steps ·
  * **bars** = one thin bar per step, those done and current filled, under a panel's head — the
  * location only, read by no screen reader (the head names the step) · **numbered-bars** = the same

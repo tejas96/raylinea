@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { envelopeOf, type PackEnvelope } from '../../src/market/envelope';
-import { PACK_KEYS } from '../../src/market/keys';
-import { unauthoredKeys } from '../../src/market/launch';
 import { IN_PACK } from '../../src/market/pack';
-import { PACK_SCHEMAS, parseStoredPack, readStoredPack } from '../../src/market/parser';
+import { parseStoredPack, readStoredPack } from '../../src/market/parser';
 import { packVersion } from '../../src/market/version';
 
 /**
@@ -37,11 +35,6 @@ function thrownBy(construct: () => unknown): string {
 describe('parseStoredPack — a stored pack read whole', () => {
   it('gives the India pack back whole, every brand re-minted', () => {
     expect(parseStoredPack(envelope)).toEqual({ ok: true, pack: IN_PACK, dropped: [] });
-  });
-
-  it('reports the same unauthored keys for a stored pack as for the literal', () => {
-    const parsed = parseStoredPack(envelope);
-    expect(parsed.ok && unauthoredKeys(parsed.pack)).toEqual(unauthoredKeys(IN_PACK));
   });
 
   it('mints the version from the row, so revision 3 reads IN.3 whatever the literal said', () => {
@@ -86,33 +79,6 @@ describe('parseStoredPack — a stored pack read whole', () => {
       'platformSale.rateBasisPoints',
     ],
     [
-      'a negative subsidy ceiling',
-      (pack: Record<string, unknown>) => {
-        inside(pack, 'subsidy').slabs = [{ kw: 2, perKw: -3_000_000 }] as never;
-      },
-      'subsidy',
-      'slabs.0.perKw',
-    ],
-    [
-      'an amount that is not whole minor units',
-      (pack: Record<string, unknown>) => {
-        inside(pack, 'subsidy').slabs = [{ kw: 2, perKw: 30.5 }] as never;
-      },
-      'subsidy',
-      'slabs.0.perKw',
-    ],
-    [
-      'a send hour past midnight',
-      (pack: Record<string, unknown>) => {
-        inside(inside(pack, 'callingRules'), 'messaging').scheduledSendHour = {
-          enforcement: 'default',
-          value: 1_500,
-        } as never;
-      },
-      'callingRules',
-      'messaging.scheduledSendHour.value',
-    ],
-    [
       'a key missing from the row',
       (pack: Record<string, unknown>) => {
         delete pack.tax;
@@ -127,17 +93,6 @@ describe('parseStoredPack — a stored pack read whole', () => {
       },
       'formats',
       'id',
-    ],
-    [
-      'a calling window that closes before it opens',
-      (pack: Record<string, unknown>) => {
-        inside(inside(pack, 'callingRules'), 'messaging').statutoryWindow = {
-          enforcement: 'floor',
-          value: { opens: 1_260, closes: 540 },
-        } as never;
-      },
-      'callingRules',
-      'messaging.statutoryWindow.value',
     ],
     [
       'a whole-number length stored as a fraction',
@@ -182,14 +137,6 @@ describe('parseStoredPack — a stored pack read whole', () => {
       'registrationTypes.0.format.xx',
     ],
     [
-      'a property at the top of a key',
-      (pack: Record<string, unknown>) => {
-        inside(pack, 'priceBook').legacyTiers = [] as never;
-      },
-      'priceBook',
-      'legacyTiers',
-    ],
-    [
       'a top-level property that is not a pack key',
       (pack: Record<string, unknown>) => {
         pack.demoProject = {};
@@ -215,10 +162,6 @@ describe('parseStoredPack — a stored pack read whole', () => {
       ]);
     },
   );
-
-  it('keys its schemas by the stored keys, in the pack order', () => {
-    expect(Object.keys(PACK_SCHEMAS)).toEqual(PACK_KEYS.filter((key) => key !== 'dataRights'));
-  });
 });
 
 describe('readStoredPack — a server read, which throws rather than serves', () => {
@@ -228,52 +171,10 @@ describe('readStoredPack — a server read, which throws rather than serves', ()
 
   it('throws for a malformed row, naming every key and path', () => {
     const malformed = withPayload((pack) => {
-      inside(pack, 'subsidy').slabs = [{ kw: 2, perKw: -1 }] as never;
+      inside(pack, 'tax').platformSale = { serviceCode: '998434', rateBasisPoints: -1 } as never;
       delete pack.tax;
     });
-    expect(() => readStoredPack(malformed)).toThrow(/subsidy\.slabs\.0\.perKw: /);
+    expect(() => readStoredPack(malformed)).toThrow(/tax\.platformSale\.rateBasisPoints: /);
     expect(() => readStoredPack(malformed)).toThrow(/tax: /);
-  });
-});
-
-/** A stored value one level further in — the row is JSON, so its shape is read, never assumed. */
-const deeper = (value: unknown): Record<string, unknown> => value as Record<string, unknown>;
-const listOf = (value: unknown): unknown[] => value as unknown[];
-
-describe('parseStoredPack — a row stored before proposals still reads (expand, then contract)', () => {
-  const before = withPayload((pack) => {
-    delete inside(pack, 'formats').areas;
-    delete inside(pack, 'formats').proposal;
-    delete inside(pack, 'tax').systemSupplyRates;
-    delete deeper(inside(pack, 'tax').placeOfSupply).placeByArea;
-    delete inside(pack, 'subsidy').paidTo;
-    delete deeper(inside(pack, 'subsidy').eligibility).systemTypes;
-    for (const scheme of listOf(inside(pack, 'certificationSchemes').schemes)) {
-      delete deeper(scheme).binds;
-    }
-  });
-  const parsed = parseStoredPack(before);
-  const pack = parsed.ok ? parsed.pack : null;
-
-  it('reads whole, with nothing refused', () => {
-    expect(parsed.ok).toBe(true);
-  });
-
-  it('offers no area and no proposal facts, so the size checks and the forecast say so', () => {
-    expect(pack?.formats.areas).toEqual([]);
-    expect(pack?.formats.proposal).toBeNull();
-    expect(pack?.tax.systemSupplyRates).toBeNull();
-    expect(pack?.tax.placeOfSupply.placeByArea).toEqual([]);
-  });
-
-  it('never takes the incentive off a payable, and restricts no system type', () => {
-    expect(pack?.subsidy).toMatchObject({
-      paidTo: 'customer',
-      eligibility: { systemTypes: ['on_grid', 'hybrid', 'off_grid'] },
-    });
-  });
-
-  it('binds every category to each scheme, so a line is never passed unchecked', () => {
-    expect(pack?.certificationSchemes.schemes.map((scheme) => scheme.binds)).toEqual([null, null]);
   });
 });

@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 
 export interface NamedGapSpec {
   /**
-   * The sentence, and it names **what** is missing: "No city yet", "No schedule yet", "No survey
+   * The sentence, and it names **what** is missing: "No city yet", "No schedule yet", "No
    * date yet". Never a dash, never "N/A", never an empty string dressed as a value.
    */
   gap?: TranslatedText | ReactElement;

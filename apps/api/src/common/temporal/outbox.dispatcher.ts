@@ -11,6 +11,9 @@ import { TemporalGateway } from './temporal.gateway';
  */
 const SWEEP_GRACE_SECONDS = 30;
 
+/** How long the person whose change wrote the event waits for its start; Temporal's own retries take 20 s. */
+const FAST_PATH_WAIT_MS = 2_000;
+
 /** At most this many events per sweep, so one run stays inside its step's one-minute timeout. */
 const SWEEP_BATCH = 100;
 
@@ -22,7 +25,7 @@ const SWEEP_BATCH = 100;
  */
 @Injectable()
 export class OutboxDispatcher {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TemporalGateway) private readonly gateway: TemporalGateway,
     @Inject(OutboxAdminRepository) private readonly outbox: OutboxAdminRepository,
@@ -32,10 +35,21 @@ export class OutboxDispatcher {
   }
 
   /**
-   * The fast path. It never throws: the caller's change has already committed, and the sweep
-   * starts the workflow a minute later if Temporal is unreachable now.
+   * The fast path. It never throws and never holds the caller long: the change has already
+   * committed, and the sweep starts the workflow a minute later if Temporal is unreachable now. A
+   * start still trying when the wait ends goes on behind the answer.
    */
   async dispatchNow(eventId: string): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const waited = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, FAST_PATH_WAIT_MS);
+    });
+    await Promise.race([this.startOrLeave(eventId), waited]);
+    clearTimeout(timer);
+  }
+
+  /** One start of the event; a failure is logged and left to the sweep. */
+  private async startOrLeave(eventId: string): Promise<void> {
     try {
       const event = await this.outbox.pending(eventId);
       if (event) await this.dispatch(event);

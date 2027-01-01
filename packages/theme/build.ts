@@ -2,7 +2,7 @@
  * packages/theme build — the typed tokens in `src/tokens/` are the one source. It emits:
  *   dist/tokens.css             the faces, every token in light, dark and field, reduced motion,
  *                               the keyframes and field mode's rules
- *   dist/base.css · print.css   the element base and the print surface
+ *   dist/base.css               the element base
  *   dist/theme.js + .d.ts       the theme object, and the tokens and contrast pairs as code
  *   dist/tokens.json            the flat `--name` → light value map
  *   dist/contrast.pairs.json    every declared pair measured in every mode
@@ -80,7 +80,6 @@ function main() {
     renderTokensCss(css('keyframes.css'), css('field-rules.css')),
   );
   writeFileSync(join(distDir, 'base.css'), css('base.css'));
-  writeFileSync(join(distDir, 'print.css'), css('print.css'));
   writeFileSync(join(distDir, 'tokens.json'), `${JSON.stringify(lightTokenMap(), null, 2)}\n`);
   writeFileSync(
     join(distDir, 'contrast.pairs.json'),

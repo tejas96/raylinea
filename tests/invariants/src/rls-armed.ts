@@ -51,9 +51,7 @@ const CANONICAL_POLICY_EXPRESSIONS: Record<string, string> = {
  * SECURITY DEFINER functions in `public`, each with a written reason. Empty today.
  *
  * Every table is owned by the migration role, which holds BYPASSRLS, and FORCE cannot restrain
- * a role that bypasses. A SECURITY DEFINER function therefore reads through RLS entirely. The
- * customer link plans exactly such a path for its public reads, so this list exists before
- * that module does.
+ * a role that bypasses. A SECURITY DEFINER function therefore reads through RLS entirely.
  */
 const SECURITY_DEFINER_ALLOWED: Record<string, string> = {};
 
@@ -176,10 +174,9 @@ export async function assertRlsArmed(sql: postgres.Sql, tables: string[]) {
 /**
  * Partition CHILDREN inherit columns from their parent — they do NOT inherit RLS.
  *
- * Postgres evaluates a direct child query against the CHILD's own settings, and every
- * audit_log_* child here has relrowsecurity=false and zero policies. That is
- * safe ONLY while app_user holds no grant on any child, and nothing enforced that: a
- * retention or rollover migration doing `grant select on audit_log_2027_07 to app_user` is a
+ * Postgres evaluates a direct child query against the CHILD's own settings, and a child is
+ * made with relrowsecurity=false and zero policies. That is safe ONLY while app_user holds no
+ * grant on any child: a rollover migration doing `grant select on <child> to app_user` is a
  * complete, silent tenancy bypass. So assert the grant is absent rather than assuming the
  * caller always goes through the parent.
  */

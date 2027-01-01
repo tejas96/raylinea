@@ -29,7 +29,7 @@ export interface TintedBlockProps {
   explainer?: ExplainerProps;
   /**
    * The title's face: `sans` (default) the tone's ink at the small bold size; `display` a note's
-   * larger card title in the primary ink, as `CardHeader`'s `display` face (a page a customer reads).
+   * larger card title in the primary ink.
    */
   face?: 'sans' | 'display';
   /** What the note holds under its words — a list, a moment; drawn after `body`. */

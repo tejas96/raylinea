@@ -1,4 +1,3 @@
-import { withReleaseBeforeDetections } from '../pricing/release-before';
 import { PACK_KEYS, type PackKey, TENANT_READABLE_KEYS, type TenantReadableKey } from './keys';
 import type { MarketPack } from './pack';
 
@@ -16,11 +15,10 @@ export function payloadOf(pack: MarketPack): PackPayload {
   for (const key of PACK_KEYS) {
     if (authored.has(key)) payload[key] = authored.get(key);
   }
-  payload.priceBook = withReleaseBeforeDetections(pack.priceBook);
   return payload;
 }
 
-/** The part of a payload a tenant-facing read may serve: never the book. */
+/** The part of a payload a tenant-facing read may serve (`TENANT_READABLE_KEYS`). */
 export function tenantReadablePayload(
   payload: PackPayload,
 ): Partial<Record<TenantReadableKey, unknown>> {

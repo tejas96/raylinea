@@ -1,5 +1,5 @@
-// A UI script types no motion value: a `duration` or `delay` opened by a non-zero number, an
-// `Easing.bezier(` given numbers (or renamed, so a later call hides them), or a string holding a cubic-bezier() of numbers or a non-zero `ms`.
+// A UI script types no motion value: a `duration` or `delay` opened by a non-zero number, a
+// `bezier(` given numbers (or renamed, so a later call hides them), or a string holding a cubic-bezier() of numbers or a non-zero `ms`.
 // Every one is theme.motion's (durations, ambient, easings, springs, stagger). 0 passes; comments
 // are trivia and never read. Each regex sits behind `includes` checks that are cheaper and never
 // narrower.
@@ -15,12 +15,12 @@ or {
   JsCallExpression() as $call where {
     $call <: includes "bezier",
     $call <: r"(?s)(?:[\w$]+\.)*bezier\(\s*(?:\d|\.\d).*",
-    register_diagnostic(span=$call, message="Raw motion in a UI path — a curve is theme.motion.easings, spread into Easing.bezier(...), or a spring is theme.motion.springs.")
+    register_diagnostic(span=$call, message="Raw motion in a UI path — a curve is theme.motion.easings, or a spring is theme.motion.springs.")
   },
   JsVariableDeclarator() as $alias where {
     $alias <: includes "bezier",
     $alias <: r"(?s)[\w$]+\s*(?::[^=]*)?=\s*(?:[\w$]+\.)*bezier\s*",
-    register_diagnostic(span=$alias, message="Raw motion in a UI path — Easing.bezier is called with theme.motion.easings spread in, never renamed.")
+    register_diagnostic(span=$alias, message="Raw motion in a UI path — a bezier() takes theme.motion.easings and is never renamed.")
   },
   or {
     JsStringLiteralExpression(),

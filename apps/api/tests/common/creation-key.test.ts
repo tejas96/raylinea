@@ -15,7 +15,7 @@ import {
  * in each create route's own suite.
  */
 
-const ROUTE = { method: 'POST', path: '/settings/tranche-templates' };
+const ROUTE = { method: 'POST', path: '/invitations' };
 const OTHER_ROUTE = { method: 'POST', path: '/invitations' };
 const BODY = { name: 'Half and half', lines: [] };
 const key = randomUUID();
@@ -80,7 +80,7 @@ describe('the answer a keyed create gives', () => {
     expect(replies.rowOf({ outcome: 'replayed', row: 'made' }, ROUTE, 'tenant-1')).toBe('made');
     expect(logger.info).toHaveBeenCalledTimes(1);
     expect(logger.info).toHaveBeenCalledWith(
-      { route: 'POST /settings/tranche-templates', tenantId: 'tenant-1' },
+      { route: 'POST /invitations', tenantId: 'tenant-1' },
       'a create replayed',
     );
   });

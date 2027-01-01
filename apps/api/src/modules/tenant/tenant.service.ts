@@ -7,35 +7,23 @@ import {
 } from '@nestjs/common';
 import {
   type AssignRoles,
-  type CoachMarks,
   type CreateHeaders,
   type CreateTenant,
   type Member,
-  type MyMembership,
   type Paginated,
   type PaginationQuery,
   type SessionProjection,
   type Tenant,
-  type TenantOwners,
   tenantContract,
 } from '@raylinea/contracts';
-import {
-  bookEntitlements,
-  marketOfPhone,
-  ROLE_CARD_OWNERS_SHOWN,
-  UI_SOURCE_LOCALE,
-  uiLanguageOrSource,
-} from '@raylinea/domain';
+import { marketOfPhone, UI_SOURCE_LOCALE } from '@raylinea/domain';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { ContractException } from '../../common/errors/contract-exception';
 import { AuthService } from '../auth/auth.public';
 import { MarketPackService } from '../market/market.public';
-import { documentDefaultsIn } from '../settings/settings.public';
 import { TenantAdminRepository, type TenantRow } from './tenant.admin.repository';
 import type { MemberRow } from './tenant.members.repository';
-import { MyMembershipRepository } from './tenant.my-membership.repository';
-import { TenantOwnersRepository } from './tenant.owners.repository';
 import { TenantRepository, type TransitionOutcome } from './tenant.repository';
 
 /**
@@ -45,12 +33,10 @@ import { TenantRepository, type TransitionOutcome } from './tenant.repository';
  */
 @Injectable()
 export class TenantService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TenantAdminRepository) private readonly crossTenant: TenantAdminRepository,
     @Inject(TenantRepository) private readonly scoped: TenantRepository,
-    @Inject(MyMembershipRepository) private readonly mine: MyMembershipRepository,
-    @Inject(TenantOwnersRepository) private readonly ownersRead: TenantOwnersRepository,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(AuthService) private readonly auth: AuthService,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
@@ -73,7 +59,6 @@ export class TenantService {
         HttpStatus.UNPROCESSABLE_ENTITY,
       );
     }
-    const creator = await documentDefaultsIn(uiLanguageOrSource(session.actor.interfaceLanguage));
     const keyed = await this.crossTenant.createWithOwner({
       companyName: body.companyName,
       city: body.city,
@@ -81,8 +66,6 @@ export class TenantService {
       currencyCode: pack.formats.currency,
       defaultLanguage: UI_SOURCE_LOCALE,
       timezone: pack.formats.timeZone,
-      trialLimits: bookEntitlements(pack.priceBook, null),
-      standardSplits: creator.trancheTemplates,
       ownerUserId: session.actor.userId,
       ownerName: body.ownerName,
       now,
@@ -96,43 +79,6 @@ export class TenantService {
   async me(tenantId: string): Promise<Tenant | null> {
     const row = await this.scoped.me(tenantId);
     return row === null ? null : toTenant(row);
-  }
-
-  /** My own membership's first-run count and who last set my roles. */
-  async myMembership(tenantId: string, userId: string): Promise<MyMembership> {
-    const row = await this.mine.read(tenantId, userId);
-    if (row === null) throw new NotFoundException('You are not on this team.');
-    return {
-      coachMarksDismissed: row.coachMarksDismissed,
-      rolesSetBy: row.rolesSetByName === null ? null : { name: row.rolesSetByName },
-    };
-  }
-
-  /** The company's EPC Owners by name, the first two and a count. */
-  async owners(tenantId: string): Promise<TenantOwners> {
-    const { names, total } = await this.ownersRead.owners(tenantId, ROLE_CARD_OWNERS_SHOWN);
-    return { owners: names.map((name) => ({ name })), more: total - names.length };
-  }
-
-  /** Raises my first-run count; a count below the stored one is refused, never applied. */
-  async updateMyMembership(
-    tenantId: string,
-    userId: string,
-    body: CoachMarks,
-  ): Promise<CoachMarks> {
-    const written = await this.mine.passCoachMarks(tenantId, userId, body.coachMarksDismissed);
-    switch (written.outcome) {
-      case 'done':
-        return { coachMarksDismissed: written.count };
-      case 'not-found':
-        throw new NotFoundException('You are not on this team.');
-      case 'lower':
-        throw new ContractException(
-          'DOMAIN_RULE_VIOLATION',
-          `You have already passed ${written.count} of the first-run tips; a passed tip stays passed.`,
-          HttpStatus.UNPROCESSABLE_ENTITY,
-        );
-    }
   }
 
   async members(tenantId: string, query: PaginationQuery): Promise<Paginated<Member>> {
@@ -203,8 +149,6 @@ function toTenant(row: TenantRow): Tenant {
     currencyCode: row.currencyCode,
     defaultLanguage: row.defaultLanguage,
     timezone: row.timezone,
-    segment: row.segment,
-    typicalSystemKwp: row.typicalSystemKwp === null ? null : Number(row.typicalSystemKwp),
   };
 }
 

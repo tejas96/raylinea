@@ -5,7 +5,7 @@ import {
   temporalTlsFrom,
   watchIdentityToken,
 } from '@raylinea/env/server';
-import { ApplicationFailure, type IntervalSpec } from '@temporalio/client';
+import { type IntervalSpec } from '@temporalio/client';
 import { NativeConnection, Worker } from '@temporalio/worker';
 import { PinoLogger } from 'nestjs-pino';
 import { ENV } from '../../config/env';
@@ -28,14 +28,6 @@ export interface ActivityRegistration {
 }
 
 /**
- * A step that can never succeed — the record it works on is gone — fails for good, so its workflow
- * ends; any other error a step throws is retried by Temporal.
- */
-export function stepCannotSucceed(message: string): Error {
-  return ApplicationFailure.nonRetryable(message);
-}
-
-/**
  * Every queue's steps in one object: a second worker on a queue, holding only some of its steps,
  * would take tasks for the others and fail them.
  */
@@ -51,8 +43,7 @@ function stepsByQueue(registrations: readonly ActivityRegistration[]): Map<TaskQ
 const RECONNECT_AFTER_MS = 15_000;
 
 /**
- * Runs workflow STEPS (activities) inside the api, beside the tables and repositories they write
- * (owner ruling): the worker holds each workflow's sequence, this holds its steps, so
+ * Runs workflow STEPS (activities) inside the api, beside the tables and repositories they write: the worker holds each workflow's sequence, this holds its steps, so
  * no step needs a second copy of a module's repositories, audit entries or rules.
  *
  * One activities-only Temporal worker per registered queue — no workflow bundle, so it never polls
@@ -74,7 +65,7 @@ export class TemporalActivityHost implements OnApplicationShutdown {
   private reconnect?: NodeJS.Timeout;
   private stopping = false;
 
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TemporalGateway) private readonly gateway: TemporalGateway,
     @Inject(PinoLogger) private readonly logger: PinoLogger,

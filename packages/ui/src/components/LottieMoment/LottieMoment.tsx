@@ -8,9 +8,7 @@ const MOMENTS: Readonly<Record<LottieMomentName, () => Promise<{ default: unknow
   saved: () => import('./moments/saved.json'),
   celebrate: () => import('./moments/celebrate.json'),
   sunrise: () => import('./moments/sunrise.json'),
-  published: () => import('./moments/published.json'),
   sent: () => import('./moments/sent.json'),
-  plan: () => import('./moments/plan.json'),
 };
 
 interface Player {

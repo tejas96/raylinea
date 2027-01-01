@@ -58,7 +58,7 @@ coverage/
 # Tools installed locally by hand (never committed).
 .tools/
 
-# Local runtime output: the api, web and Metro logs and the component pictures (`CLAUDE.md` §6).
+# Local runtime output: the session's logs (`CLAUDE.md` §6).
 .qa/
 
 # The owner's private infra record: every external account, project, client id and what is still owed.

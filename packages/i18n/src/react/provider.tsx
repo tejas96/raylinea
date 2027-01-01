@@ -40,9 +40,7 @@ const I18nControlsContext = createContext<I18nControls | null>(null);
 
 export interface RaylineaI18nProviderProps {
   /**
-   * The mount's runtime, built in a `useState` initialiser. Passed IN rather than created
-   * here so the app can also hand it to `installFormsErrorMap` — zod's error map is a
-   * process global and cannot come out of a React context.
+   * The mount's runtime, built in a `useState` initialiser. Passed IN, never created here.
    */
   runtime: I18nRuntime;
   /**

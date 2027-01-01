@@ -7,62 +7,43 @@ import {
   activeOwnersOf,
   type NoticeWords,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { lifeOf, lockedByToken } from './invitation.admin.repository';
 
-/** The notice an answer raises: its words in each language, and when its push may go. */
-export interface AnswerNotice {
-  readonly wordsIn: (language: UiLanguage) => NoticeWords;
-  readonly quietHours: TenantQuietHours;
-}
+/** The words of the notice an answer raises, in each language. */
+export type WordsIn = (language: UiLanguage) => NoticeWords;
 
-/** An answer that landed; `notified` holds the notices it wrote, empty on a repeat. */
-interface Answered {
-  readonly outcome: 'done';
-  readonly tenantId: string;
-  readonly notified: readonly string[];
+export interface DeclineOutcome {
+  readonly outcome: 'done' | 'not-found' | 'not-pending';
 }
-export type DeclineOutcome =
-  | Answered
-  | { readonly outcome: 'not-found' }
-  | { readonly outcome: 'not-pending' };
-export type ReinviteOutcome =
-  | Answered
-  | { readonly outcome: 'not-found' }
-  | { readonly outcome: 'not-expired' };
+export interface ReinviteOutcome {
+  readonly outcome: 'done' | 'not-found' | 'not-expired';
+}
 
 /**
- * The invited person's two answers (`M01.2` S1.wrong.1, S1.wrong.2), on the admin pool because the
+ * The invited person's two answers, on the admin pool because the
  * person holds no membership. Each answer and the notice it raises commit together, and
  * each is written once: a repeat answers as the first did and tells nobody again.
  */
 @Injectable()
 export class InvitationAnswersAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   /** The wrong person got the invite: it is voided, and the company's EPC Owners are told. */
-  async decline(tokenHash: string, now: number, notice: AnswerNotice): Promise<DeclineOutcome> {
+  async decline(tokenHash: string, now: number, wordsIn: WordsIn): Promise<DeclineOutcome> {
     return this.db.transaction(async (tx) => {
       const row = await lockedByToken(tx, tokenHash);
       if (!row) return { outcome: 'not-found' };
-      if (row.status === 'declined')
-        return { outcome: 'done', tenantId: row.tenantId, notified: [] };
+      if (row.status === 'declined') return { outcome: 'done' };
       if (invitationStatus(lifeOf(row), now) !== 'pending') return { outcome: 'not-pending' };
       await tx
         .update(invitation)
         .set({ status: 'declined', declinedAt: new Date(now) })
         .where(eq(invitation.id, row.id));
       const owners = await activeOwnersOf(tx, row.tenantId);
-      const notified = await recordNotificationsTo(
-        tx,
-        owners,
-        aboutThe(row, 'invite_declined', now),
-        notice.wordsIn,
-        notice.quietHours,
-      );
-      return { outcome: 'done', tenantId: row.tenantId, notified };
+      await recordNotificationsTo(tx, owners, aboutThe(row, 'invite_declined', now), wordsIn);
+      return { outcome: 'done' };
     });
   }
 
@@ -74,29 +55,26 @@ export class InvitationAnswersAdminRepository {
   async requestReinvite(
     tokenHash: string,
     now: number,
-    notice: AnswerNotice,
+    wordsIn: WordsIn,
   ): Promise<ReinviteOutcome> {
     return this.db.transaction(async (tx) => {
       const row = await lockedByToken(tx, tokenHash);
       if (!row) return { outcome: 'not-found' };
       if (invitationStatus(lifeOf(row), now) !== 'expired') return { outcome: 'not-expired' };
-      if (row.reinviteRequestedAt !== null) {
-        return { outcome: 'done', tenantId: row.tenantId, notified: [] };
-      }
+      if (row.reinviteRequestedAt !== null) return { outcome: 'done' };
       await tx
         .update(invitation)
         .set({ reinviteRequestedAt: new Date(now) })
         .where(eq(invitation.id, row.id));
       const owners = await activeOwnersOf(tx, row.tenantId);
       const inviter = owners.filter((owner) => owner.userId === row.inviterUserId);
-      const notified = await recordNotificationsTo(
+      await recordNotificationsTo(
         tx,
         inviter.length > 0 ? inviter : owners,
         aboutThe(row, 'reinvite_requested', now),
-        notice.wordsIn,
-        notice.quietHours,
+        wordsIn,
       );
-      return { outcome: 'done', tenantId: row.tenantId, notified };
+      return { outcome: 'done' };
     });
   }
 }

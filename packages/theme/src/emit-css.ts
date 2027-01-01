@@ -20,7 +20,6 @@ import {
   type ElevationLevel,
   LAYOUT,
   LAYOUT_TOUCH,
-  PRINT,
   RADIUS,
   type Shadow,
   SPACING,
@@ -38,8 +37,6 @@ import {
 } from './tokens/motion';
 import {
   BUNDLED_FACES,
-  DOCUMENT_PREVIEW_SCALE,
-  DOCUMENT_TYPE,
   FIELD_TYPE,
   FIELD_VALUE_TOUCH,
   FONT_STACKS,
@@ -113,11 +110,9 @@ function rootDeclarations(): Declarations {
     type[`tr-${role}`] = `${r.tracking}em`;
   }
   for (const [part, size] of Object.entries(FIELD_TYPE)) type[`fs-field-${part}`] = px(size);
-  for (const [role, size] of Object.entries(DOCUMENT_TYPE)) type[role] = px(size);
-  type['doc-preview-scale'] = DOCUMENT_PREVIEW_SCALE;
 
   const sizes: Record<string, string> = {};
-  for (const group of [SPACING, LAYOUT, RADIUS, PRINT]) {
+  for (const group of [SPACING, LAYOUT, RADIUS]) {
     for (const [k, v] of Object.entries(group)) sizes[k] = px(v);
   }
 
@@ -178,9 +173,8 @@ const FIELD_DECLS: Declarations = {
 };
 
 /**
- * Paper is always light: a proposal prints on white and its preview shows the same sheet, so a
- * `[data-paper]` subtree — a document, a drawing sheet — takes the light palette in every scheme,
- * and printing takes it for the whole page (a dark scheme's light ink would vanish on white paper).
+ * Paper is always light: printing takes the light palette for the whole page, as a dark scheme's
+ * light ink would vanish on white paper.
  */
 const PAPER_DECLS: Declarations = {
   ...palette(LIGHT),
@@ -226,7 +220,6 @@ export function renderTokensCss(keyframes: string, fieldRules: string): string {
       '{\n',
       '{\n  color-scheme:light;\n',
     ),
-    block('[data-paper]', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n'),
     `@media print{\n${block(':root,:root[data-theme="dark"],:root:not([data-theme="light"])', PAPER_DECLS).replace('{\n', '{\n  color-scheme:light;\n')}}\n`,
     `@supports (transition-timing-function:linear(0,1)){\n${block(':root', springEasings)}}\n`,
     `@media (prefers-reduced-motion:reduce){\n${block(':root', reducedMotion)}}\n`,

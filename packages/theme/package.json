@@ -12,7 +12,6 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
-    "./print.css": "./dist/print.css",
     "./theme": {
       "types": "./dist/theme.d.ts",
       "default": "./dist/theme.js"

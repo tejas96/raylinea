@@ -59,13 +59,6 @@ describe('sessionAfter — why a session ended, and what the device keeps of it 
     expect(back).toEqual(signedIn);
   });
 
-  it('drops a setup step put off for the session at the next sign-in and at a sign-out', () => {
-    const putOff: SessionSnapshot = { ...signedIn, setupPutOff: ['what_you_sell'] };
-    const again = sessionAfter(putOff, { kind: 'signed-in', user: priya, restored: false });
-    expect(again.setupPutOff).toEqual([]);
-    expect(sessionAfter(putOff, { kind: 'signed-out' }).setupPutOff).toEqual([]);
-  });
-
   it('drops every refused preference save at the next sign-in and at a sign-out, and keeps them on a re-read', () => {
     const refused: SessionSnapshot = { ...signedIn, refusedPreferences: ['language', 'units'] };
     expect(
@@ -76,16 +69,6 @@ describe('sessionAfter — why a session ended, and what the device keeps of it 
       'language',
       'units',
     ]);
-  });
-
-  it('takes a re-read person in place, keeping the home chosen and the steps put off', () => {
-    const held: SessionSnapshot = {
-      ...signedIn,
-      chosenHome: 'sales_executive',
-      setupPutOff: ['what_you_sell'],
-    };
-    const fewer: SessionUser = { ...priya, tenant: { id: TENANT_ID, roles: ['finance'] } };
-    expect(sessionAfter(held, { kind: 'reread', user: fewer })).toEqual({ ...held, user: fewer });
   });
 
   it.each([

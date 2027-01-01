@@ -8,7 +8,7 @@ import { userOf } from './wire-answers';
  * A refused refresh ends the session — where it goes, and whether a refused call is worth a refresh
  * at all, are domain's (`sessionAfter`, `canRenew`). A refresh that RENEWS may carry new roles: an
  * owner's role change makes the old token stale, so the next call renews it, and the person is read
- * again — or the device would keep the old home and roles until a restart.
+ * again — or the page would keep the old roles until a reload.
  */
 export function createRenewal(config: {
   auth: AuthRepository;

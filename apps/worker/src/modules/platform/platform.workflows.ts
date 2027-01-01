@@ -14,7 +14,7 @@ import type { PlatformActivities } from './platform.activities.types';
  * It therefore imports NOTHING from Node, Nest, the database, HTTP or the environment — no
  * `Date.now()`, no `Math.random()`, no `process.env`, no `fetch`. Time comes from the
  * workflow clock, randomness from the workflow's seeded source, and every side effect from an
- * ACTIVITY. `workflows-deterministic-imports` in `.dependency-cruiser.cjs` enforces the import
+ * ACTIVITY. `workflows-are-deterministic` in `.dependency-cruiser.cjs` enforces the import
  * half; no check replays a recorded history, so the rest is for review.
  *
  * The activity TYPES are imported type-only from a types file that itself imports nothing —

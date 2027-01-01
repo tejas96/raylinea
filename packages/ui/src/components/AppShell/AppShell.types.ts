@@ -4,7 +4,7 @@ import type { ShellGlyphName } from './ShellGlyph.icons';
 
 export type { ShellGlyphName };
 
-/** The size ladder, after OneOhm's web: 12 · 14 · 16 · 18 · 20 · 24 · 32 (`GLYPH_SIZE`). */
+/** The size ladder: 12 · 14 · 16 · 18 · 20 · 24 · 32 (`GLYPH_SIZE`). */
 export type ShellGlyphSize = 'xs' | 'dense' | 'sm' | 'nav' | 'md' | 'lg' | 'xl';
 
 export interface ShellGlyphProps {
@@ -20,7 +20,7 @@ export interface ShellGlyphProps {
    * round shell button, `accent` in a settings row's icon tile (*More*), `danger`
    * on a `Button` whose `tone` is `danger`, so the glyph matches its words, `info` in an info icon
    * circle, `success` on a granted line,
-   * `warning` on the billing strip's `Paused` mark. `current` takes the colour of
+   * `warning` on a mark that something is paused. `current` takes the colour of
    * what holds it — the words beside it.
    */
   tone?:

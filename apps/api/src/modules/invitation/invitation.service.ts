@@ -38,7 +38,7 @@ import { InvitationRepository, type InvitationRow } from './invitation.repositor
  */
 @Injectable()
 export class InvitationService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(InvitationRepository) private readonly scoped: InvitationRepository,
     @Inject(InvitationAdminRepository) private readonly crossTenant: InvitationAdminRepository,

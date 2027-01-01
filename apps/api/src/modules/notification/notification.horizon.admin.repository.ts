@@ -6,12 +6,12 @@ import { ADMIN_DB } from '../../common/db/admin.token';
 /**
  * The centre's horizon, enforced on the rows themselves: every company's notices
  * emitted before it are deleted, on the ADMIN pool — the path that crosses companies and owns the
- * table, since no grant lets `app_user` delete a notice. Nothing is lost: the inbox is an inbox, and
- * every fact lives on its record's timeline.
+ * table, since no grant lets `app_user` delete a notice. The centre is an inbox, never a
+ * record.
  */
 @Injectable()
 export class NotificationHorizonAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   /** Deletes at most `limit` notices emitted before `horizon`, and answers how many went. */

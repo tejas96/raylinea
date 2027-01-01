@@ -153,5 +153,5 @@ pnpm --filter @raylinea/site build && docker build --tag raylinea-site apps/site
 ## Going live
 
 The build is plain files (`output: 'export'`), so no route may need a server. A merge to `main`
-that changes this folder runs `.github/workflows/deploy-site.yml`, and `infra/README.md` says
-how the server takes the image.
+that changes this folder runs `.github/workflows/deploy-site.yml`, and `infra/server/`
+holds how the server takes the image.

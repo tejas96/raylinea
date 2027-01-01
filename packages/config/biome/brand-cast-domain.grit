@@ -7,12 +7,9 @@ or {
   $type <: or {
     includes "MarketCode",
     includes "PackVersion",
-    includes "Freshness",
-    includes "ObservationWindow",
     includes "MinorUnits",
-    includes "BasisPoints",
-    includes "ClockTime"
+    includes "BasisPoints"
   },
-  $type <: r"(?s)(?:MarketCode|PackVersion|Freshness|ObservationWindow|MinorUnits|BasisPoints|ClockTime)\b.*",
+  $type <: r"(?s)(?:MarketCode|PackVersion|MinorUnits|BasisPoints)\b.*",
   register_diagnostic(span=$cast, message="A brand is never obtained by a cast — call its constructor in packages/domain instead.")
 }

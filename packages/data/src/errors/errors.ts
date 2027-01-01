@@ -14,8 +14,7 @@ interface EnvelopeFields {
 /**
  * Stable base for failures crossing the data-layer boundary. `failure` is `null` only when the
  * server described the refusal itself; otherwise it names why no readable answer came,
- * and the screen words it with `attemptFailureMessageId` — never as "failed", because none of
- * these knows whether a write landed.
+ * and a screen never words that as "failed", because none of these knows whether a write landed.
  */
 export class DataError extends Error {
   constructor(
@@ -94,7 +93,7 @@ export class UnauthorizedError extends ApiError {
 /**
  * Parse with the contract's OWN schema so no caller hand-declares the envelope shape.
  * The human-safe copy is on the thrown ApiError; code/details/requestId ride along for
- * attemptFailureMessageId (i18n) and applyServerErrors (forms).
+ * the screen that words the refusal.
  */
 export function toApiError(res: { status: number; body: unknown }): ApiError {
   const parsed = openErrorEnvelopeSchema.safeParse(res.body);
@@ -119,97 +118,4 @@ export function normalizeClientError(error: unknown): DataError {
     return new InvalidResponseError();
   }
   return new InvalidResponseError();
-}
-
-/**
- * A read by its id alone that has nothing there for this reader: 404, or an id refused as no id at all — a
- * link cut short or typed wrong. Never the network's failure, which a second try may heal.
- */
-export function isGone(error: unknown): boolean {
-  return error instanceof ApiError && (error.status === 404 || error.code === 'VALIDATION_FAILED');
-}
-
-/** What the api answered to a write, as a screen's rule reads it; null when no answer came back. */
-export function answerOf(error: unknown): { status: number; code: string } | null {
-  return error instanceof ApiError ? { status: error.status, code: error.code } : null;
-}
-
-/**
- * One call's body at its expected status; every other answer, and every client fault, leaves as
- * a `DataError`. The status narrows the body, so the repository's type stays the contract's.
- */
-export async function bodyAt<R extends { status: number; body: unknown }, S extends R['status']>(
-  send: () => Promise<R>,
-  expected: S,
-): Promise<Extract<R, { status: S }>['body']> {
-  try {
-    const res = await send();
-    if (!answeredAt(res, expected)) throw toApiError(res);
-    return res.body;
-  } catch (error) {
-    throw normalizeClientError(error);
-  }
-}
-
-/**
- * One call's answer at its expected status, or the one refusal a screen answers in place — the
- * record a number already belongs to, the owner who won a race — carried with its own facts, so
- * the screen draws it in one round trip. Every other answer leaves as a `DataError`.
- */
-export async function bodyOrRefusalAt<
-  R extends { status: number; body: unknown },
-  S extends R['status'],
-  F extends R['status'],
->(
-  send: () => Promise<R>,
-  expected: S,
-  refusal: F,
-): Promise<
-  | { readonly answered: true; readonly body: Extract<R, { status: S }>['body'] }
-  | { readonly answered: false; readonly refusal: Extract<R, { status: F }>['body'] }
-> {
-  try {
-    const res = await send();
-    if (answeredAt(res, expected)) return { answered: true, body: res.body };
-    if (answeredAt(res, refusal)) return { answered: false, refusal: res.body };
-    throw toApiError(res);
-  } catch (error) {
-    throw normalizeClientError(error);
-  }
-}
-
-/**
- * One call's answer at its expected status, or one of several refusals a screen answers in place —
- * a draft changed on another device at 409, an act the record does not allow at 422 — each carried
- * whole with its status, so the caller tells them apart. Every other answer leaves as a `DataError`.
- */
-export async function bodyOrRefusalsAt<
-  R extends { status: number; body: unknown },
-  S extends R['status'],
-  F extends R['status'],
->(
-  send: () => Promise<R>,
-  expected: S,
-  refusals: readonly F[],
-): Promise<
-  | { readonly answered: true; readonly body: Extract<R, { status: S }>['body'] }
-  | { readonly answered: false; readonly refused: Extract<R, { status: F }> }
-> {
-  try {
-    const res = await send();
-    if (answeredAt(res, expected)) return { answered: true, body: res.body };
-    for (const refusal of refusals) {
-      if (answeredAt(res, refusal)) return { answered: false, refused: res };
-    }
-    throw toApiError(res);
-  } catch (error) {
-    throw normalizeClientError(error);
-  }
-}
-
-function answeredAt<R extends { status: number }, S extends R['status']>(
-  res: R,
-  expected: S,
-): res is Extract<R, { status: S }> {
-  return res.status === expected;
 }

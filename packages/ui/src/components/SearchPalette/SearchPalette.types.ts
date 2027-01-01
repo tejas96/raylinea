@@ -5,7 +5,7 @@ import type { ShellGlyphName } from '../AppShell/AppShell.types';
 /** One row: a record that was found, a page, or something to make new. */
 export interface SearchHit {
   readonly key: string;
-  // biome-ignore lint/plugin: a fact — a customer's name, a proposal's number, or a page's translated name
+  // biome-ignore lint/plugin: a fact — a person's name, a record's number, or a page's translated name
   readonly label: string;
   /** What tells two alike apart: a place, a phone number, a stage. */
   readonly about?: string;

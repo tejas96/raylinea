@@ -10,12 +10,12 @@ import { IN_FORMATS } from '../../src/format/pack';
 
 describe('packLabel — the one fallback', () => {
   it('reads the reader’s language where the pack authored it', () => {
-    expect(packLabel({ en: 'Subsidy claimed', mr: 'अनुदान' }, 'mr')).toBe('अनुदान');
+    expect(packLabel({ en: 'Registration', mr: 'नोंदणी' }, 'mr')).toBe('नोंदणी');
   });
 
   it('falls back to English where it did not — never a bare key, never a blank', () => {
-    const label = packLabel({ en: 'Subsidy claimed' }, 'hi');
-    expect(label).toBe('Subsidy claimed');
+    const label = packLabel({ en: 'Registration' }, 'hi');
+    expect(label).toBe('Registration');
     expect(label).not.toBe('');
   });
 

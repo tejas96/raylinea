@@ -23,7 +23,7 @@ export interface ChallengeRow {
  */
 @Injectable()
 export class OtpAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   /** This phone's challenges since an instant, newest first — the rolling windows read these. */

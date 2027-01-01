@@ -1,31 +1,17 @@
 import { Writable } from 'node:stream';
 import type { ObjectStore } from '@raylinea/contracts';
-import {
-  can,
-  FILE_SUBJECT_RULES,
-  FOUNDER_ROLE,
-  ROLE_PRESETS,
-  type RolePreset,
-} from '@raylinea/domain';
+import { FOUNDER_ROLE, type RolePreset } from '@raylinea/domain';
 import { PinoLogger } from 'nestjs-pino';
 import { CreationReplies } from '../../src/common/creation-key';
 import { FileRepository } from '../../src/modules/file/file.repository';
 import { FileService } from '../../src/modules/file/file.service';
-import { FileSubjectRegistry } from '../../src/modules/file/file.subject.registry';
 import { MemoryObjectStore, sha256Of } from '../../src/modules/file/internal/object-store.memory';
-import { usageServiceOf } from '../billing/support';
 import type { openPools } from '../support/fixture';
 
 type Pools = ReturnType<typeof openPools>;
 
-/**
- * Who may store the logo and who may not, read from the capability matrix rather than named — so
- * a change to the matrix moves these with it instead of leaving a test proving the old rule.
- */
+/** Any role: a person's photo is theirs to store, whatever they hold. */
 export const UPLOADER: readonly RolePreset[] = [FOUNDER_ROLE];
-const withoutUpload = ROLE_PRESETS.find((role) => !can([role], FILE_SUBJECT_RULES.tenant.upload));
-if (withoutUpload === undefined) throw new Error('every preset may upload the logo');
-export const NON_UPLOADER: readonly RolePreset[] = [withoutUpload];
 
 /** The eight bytes every PNG starts with, as the format writes them in hex. */
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex');
@@ -48,16 +34,16 @@ export function alteredCopyOf(bytes: Uint8Array): Uint8Array {
   return altered;
 }
 
-/** A page, which must never be kept as a logo whatever it is declared as. */
+/** A page, which must never be kept as a photo whatever it is declared as. */
 export function htmlOf(): Uint8Array {
   return new TextEncoder().encode('<html><script>alert(1)</script></html>');
 }
 
-/** What a client declares for these bytes. */
-export function declarationOf(tenantId: string, bytes: Uint8Array) {
+/** What a person declares for these bytes: their own photo. */
+export function declarationOf(userId: string, bytes: Uint8Array) {
   return {
-    subjectKind: 'tenant' as const,
-    subjectRef: tenantId,
+    subjectKind: 'user_account' as const,
+    subjectRef: userId,
     contentType: 'image/png' as const,
     byteSize: bytes.length,
     checksumSha256: sha256Of(bytes),
@@ -85,9 +71,7 @@ export function fileServiceOf(
     new FileRepository(pools.tenants),
     wrap(store),
     new CreationReplies(logger),
-    usageServiceOf(pools),
     logger,
-    new FileSubjectRegistry(),
   );
   return { service, store, logged };
 }

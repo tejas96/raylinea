@@ -18,12 +18,6 @@ export type MinorUnits = number & { readonly [MINOR_UNITS]: 'money' };
  */
 export const AMOUNT_WHOLE_DIGITS_MAX = 12;
 
-/** The most whole digits of one price: what a rate's own columns and the ledger's hold. */
-export const PRICE_WHOLE_DIGITS_MAX = 11;
-
-/** Why a typed amount is held on the device and never sent: it has more whole digits than the wire carries. */
-export const AMOUNT_TOO_LARGE = 'amount_too_large';
-
 /** Whether a typed major-unit figure fits the wire's whole digits — a form asks before it sends. */
 export function amountFitsWire(figure: number): boolean {
   return Math.abs(figure) < 10 ** AMOUNT_WHOLE_DIGITS_MAX;
@@ -47,7 +41,7 @@ export function sumMinorUnits(amounts: readonly MinorUnits[]): MinorUnits {
 /**
  * What a quantity costs at a per-unit amount, rounded ONCE to the minor unit, half away from
  * zero — `applyRate`'s law for the case a rate cannot express, because a quantity is not
- * a fraction of anything and runs past 100%. A subsidy ladder's `₹30,000 per kW × 2.5 kWp` is
+ * a fraction of anything and runs past 100%. `₹30,000 per kW × 2.5 kWp` is
  * this and not a rate.
  *
  * The quantity is read by its decimal digits, as a person wrote it (2.5 kWp), and the maths is exact: a
@@ -73,8 +67,8 @@ function decimalDigits(quantity: number): string {
 
 /**
  * An estimate to the whole major unit of its currency — the currency's own `minorUnitDigits`, never
- * a typed 100: a projected saving to the paisa claims a precision no estimate has. Half a major
- * unit rounds away from zero. Money owed — a price, a tax, a part, an instalment — never comes here.
+ * a typed 100: an estimate to the paisa claims a precision no estimate has. Half a major
+ * unit rounds away from zero. Money owed — a price, a tax — never comes here.
  */
 export function wholeMajorUnits(amount: number, minorUnitDigits: number): MinorUnits {
   const perMajorUnit = 10 ** minorUnitDigits;
@@ -84,9 +78,9 @@ export function wholeMajorUnits(amount: number, minorUnitDigits: number): MinorU
 const DECIMAL_TEXT = /^(-?)(\d+)(?:\.(\d+))?$/;
 
 /**
- * Decimal text — the wire's `amountSchema`, or a `numeric(14,3)` column read back — as whole
+ * Decimal text — off the wire, or a `numeric` column read back — as whole
  * minor units of a currency with `fractionDigits` (INR: 2). Digits past the currency's are
- * accepted only as zeros: the column keeps three, the rupee two, and a non-zero third digit is a
+ * accepted only as zeros: the rupee keeps two, and a non-zero third digit is a
  * fraction of a paisa nobody can be charged — refused, never rounded.
  */
 export function minorUnitsOfDecimal(text: string, fractionDigits: number): MinorUnits {

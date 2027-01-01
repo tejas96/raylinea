@@ -4,10 +4,8 @@ import { classNames } from '../../primitives/class-names';
 import { progressPercent, refusalLine, takesImages } from './Dropzone.logic';
 import type { DropzoneProps, PickedFile } from './Dropzone.types';
 import { CameraGlyph, DropzoneSpinner, FileGlyph } from './DropzoneGlyphs';
-import { DropzoneHeld } from './DropzoneHeld';
 import { DropzoneThumbs } from './DropzoneThumbs';
 import { captureLine } from './dropzone-copy';
-import { HELD_RETRY_TIMEOUT, heldCountWords, heldTotal } from './dropzone-held';
 import { pickedFileOf } from './picked-file';
 
 interface WebDropzoneProps extends DropzoneProps {
@@ -45,16 +43,6 @@ export function Dropzone({
   state = 'idle',
   errorMessage,
   progress = null,
-  heldOnDevice = false,
-  heldCount,
-  onRetry,
-  retryLabel = words.tryUploadingNow,
-  heldMessage,
-  heldNoun,
-  heldNounPlural,
-  failedMessage = words.flushFailed,
-  timeoutMessage = words.flushTimedOut,
-  retryTimeout = HELD_RETRY_TIMEOUT,
   density = 'expressive',
   disabled = false,
   className,
@@ -67,18 +55,7 @@ export function Dropzone({
   const isError = state === 'error';
   const busy = state === 'uploading';
   const isImage = takesImages(accept);
-  const heldId = `${autoId}-held`;
   const errorId = `${autoId}-err`;
-  const countWords = heldCountWords(
-    heldTotal(heldCount, files.length),
-    { accept, heldNoun, heldNounPlural },
-    words,
-  );
-  /* Both notes describe the surface, and the held queue is one of them: the input is the control a
-     screen reader lands on, so it is what has to carry "eleven photos are waiting". */
-  const notes = [isError ? errorId : null, heldOnDevice ? heldId : null].filter(
-    (note) => note !== null,
-  );
 
   const pick = (list: FileList | null) => {
     if (onFiles !== undefined && list !== null && list.length > 0) {
@@ -135,7 +112,7 @@ export function Dropzone({
           multiple={multiple}
           capture={capture}
           disabled={disabled}
-          aria-describedby={notes.length === 0 ? undefined : notes.join(' ')}
+          aria-describedby={isError ? errorId : undefined}
           onChange={(event) => pick(event.target.files)}
         />
       </label>
@@ -150,21 +127,6 @@ export function Dropzone({
         <p className="hg-dropzone-error" id={errorId} role="alert">
           {refusalLine(errorMessage, words, maxSizeMB)}
         </p>
-      ) : null}
-
-      {heldOnDevice ? (
-        <DropzoneHeld
-          busy={busy}
-          countWords={countWords}
-          failedMessage={failedMessage}
-          held={words.held}
-          heldMessage={heldMessage}
-          id={heldId}
-          onRetry={onRetry}
-          retryLabel={retryLabel}
-          retryTimeout={retryTimeout}
-          timeoutMessage={timeoutMessage}
-        />
       ) : null}
 
       {files.length > 0 ? (

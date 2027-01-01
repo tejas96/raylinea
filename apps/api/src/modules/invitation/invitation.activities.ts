@@ -9,7 +9,7 @@ import { InvitationMessageService } from './invitation.message.service';
  */
 @Injectable()
 export class InvitationActivityRegistration implements OnModuleInit {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(TemporalActivityHost) private readonly host: TemporalActivityHost,
     @Inject(InvitationMessageService) private readonly messages: InvitationMessageService,

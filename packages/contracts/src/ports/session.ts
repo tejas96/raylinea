@@ -6,7 +6,7 @@ import type { SessionProjection } from '../session';
  * It lives in contracts, not in the auth module, for the reason `common/` may never import a
  * module: the guard is framework plumbing beneath the modules, so it depends on this
  * INTERFACE and the auth module provides the implementation. Declaring the guard's dependency
- * on a service class instead is what made the previous attempt fail at boot.
+ * on a service class instead would fail at boot.
  *
  * Returning `null` means "no valid session", never "an anonymous one" — there is no anonymous
  * actor in this product. A route that genuinely needs no session is marked public explicitly;

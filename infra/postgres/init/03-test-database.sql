@@ -1,10 +1,9 @@
 -- The test database. Runs after 02-databases.sql on an empty data directory (first start, after
--- `pnpm infra:reset`); on an existing volume it is applied ONCE by hand, as infra/README.md says.
+-- `pnpm infra:reset`); on an existing volume it is applied ONCE by hand, as packages/db/CLAUDE.md says.
 -- CI names 01 and 02 by file and never runs this: its lane has one database, raylinea_ci.
 --
--- SAME container, SEPARATE database: live QA, local api tests and the invariants run here, and
--- raylinea_dev keeps only the owner's own development data.
--- vitest.config.mts skips the api tests unless both URLs name raylinea_test.
+-- SAME container, SEPARATE database: live QA and the invariants run here, and raylinea_dev keeps
+-- only the owner's own development data.
 -- Switching is the database name in DATABASE_URL and
 -- DATABASE_ADMIN_URL in .env.local, then an api restart. No data is copied.
 CREATE DATABASE raylinea_test;

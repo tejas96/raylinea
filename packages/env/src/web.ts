@@ -1,18 +1,11 @@
 /**
- * The browser/Next entry. Like ./native and UNLIKE ./server, it takes the raw source as a
- * parameter instead of reading one.
+ * The browser entry. Unlike ./server, it takes the raw source as a parameter instead of reading one.
  *
- * That is not symmetry for its own sake — Next.js forces it. `NEXT_PUBLIC_*` inlining is a
- * build-time TEXTUAL substitution applied to code Next COMPILES. This package ships pre-built
- * CJS into node_modules, so Next never transforms it: a `process.env.NEXT_PUBLIC_API_URL`
- * written HERE survives verbatim into the client bundle, evaluates to `undefined` in the
- * browser, and falls through to the schema default — so a production URL would be ignored with
- * no error anywhere. That is exactly what the first version of this file did, and it was only
- * visible by grepping the built chunks.
- *
- * So the literal read lives in the web app's `lib/env.ts`, inside code Next compiles, and this
- * function owns the schema and the validation. The rule that survives: only the SOURCE of raw
- * values differs per platform — never the schema, never the validator.
+ * Next.js forces it: `NEXT_PUBLIC_*` is replaced as TEXT, at build time, in code Next COMPILES. This
+ * package ships pre-built, so a `process.env.NEXT_PUBLIC_API_URL` written HERE reaches the browser
+ * as it stands, reads `undefined` and falls through to the schema default — a production URL
+ * ignored with no error anywhere. So the web app reads the literal in its own code, and this function
+ * owns the schema and the validation.
  */
 import { parseEnv } from './parse';
 import { type WebEnv, webEnvSchema } from './schema/web';

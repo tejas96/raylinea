@@ -4,15 +4,15 @@ import { sql } from 'drizzle-orm';
 
 /**
  * Writes one handoff to Temporal in the CALLER's transaction — the product change and its event
- * commit together or not at all (`infra/temporal/README.md` §5). Never a transaction of its own:
+ * commit together or not at all. Never a transaction of its own:
  * an event committed apart from its change is the dual write the outbox exists to prevent.
  *
  * The input is parsed against its workflow's contract here, where the caller still has a stack,
  * not at dispatch a minute later. Its `eventId` is the row's id and the stem of the workflow id.
  * The caller then hands that id to `OutboxDispatcher.dispatchNow` after its commit.
  *
- * Either pool's transaction: a tenant one, or the admin path's — a charge crosses tenants — whose
- * event this check still holds to the tenant it names.
+ * Either pool's transaction: a tenant one, or the admin path's, whose event this check still holds
+ * to the tenant it names.
  */
 export async function recordOutboxEvent<D extends WorkflowDefinition>(
   tx: DbTransaction,

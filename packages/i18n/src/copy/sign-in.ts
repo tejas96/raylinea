@@ -1,9 +1,7 @@
 /**
- * Every sentence the front door says (all states), authored once
- * (Law 11) and translated in three languages. A screen reads a KEY here and
- * never types a sentence; the export's frames are the source of the words, and the two places
- * they were corrected (a code lasts 5 minutes; the market's digit count, never a
- * demonym) are ours. Values in braces are the screen's to fill.
+ * Every sentence the front door says (all states), authored once (Law 11) and translated in three
+ * languages. A screen reads a KEY here and never types a sentence. Values in braces are the screen's
+ * to fill.
  */
 export const SIGN_IN = {
   signIn: /*i18n*/ { id: 'Sign in' },
@@ -70,13 +68,6 @@ export const SIGN_IN = {
   youAreIn: /*i18n*/ { id: 'You are in' },
   takingYouTo: /*i18n*/ { id: 'Taking you to {destination}' },
   companySetup: /*i18n*/ { id: 'company setup' },
-  switchTitle: /*i18n*/ { id: 'Signing in as {name} discards {count} photographs' },
-  switchSubtitle: /*i18n*/ { id: 'Taken on {date} and not uploaded. This cannot be undone.' },
-  uploadFirst: /*i18n*/ { id: 'Upload them first' },
-  uploadArrivesLater: /*i18n*/ {
-    id: 'Uploading held photographs arrives with the survey capture.',
-  },
-  signInAndDiscard: /*i18n*/ { id: 'Sign in and discard' },
   or: /*i18n*/ { id: 'or' },
   continueWithGoogle: /*i18n*/ { id: 'Continue with Google' },
   continueWithGoogleLabel: /*i18n*/ {

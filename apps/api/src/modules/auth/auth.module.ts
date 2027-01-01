@@ -7,7 +7,6 @@ import {
 } from '@raylinea/contracts';
 import { PinoLogger } from 'nestjs-pino';
 import { ENV } from '../../config/env';
-import { BillingModule } from '../billing/billing.public';
 import { MarketModule } from '../market/market.public';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
@@ -28,7 +27,7 @@ import { TokenService } from './internal/token.service';
  * module sends through the same rail — and `IDENTITY_PROVIDERS`, each sign-in provider's token check and client ids.
  */
 @Module({
-  imports: [MarketModule, BillingModule],
+  imports: [MarketModule],
   controllers: [AuthController],
   providers: [
     AuthService,

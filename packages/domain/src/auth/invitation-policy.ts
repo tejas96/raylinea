@@ -1,7 +1,7 @@
 import { MS_PER_DAY } from '../format/zone';
 /**
  * A team invitation: its states, how long it lives and the one cap on
- * sending, as numbers and decisions both platforms obey. Time enters as `now: number`, epoch
+ * sending, as numbers and decisions. Time enters as `now: number`, epoch
  * milliseconds; nothing here reads a clock or a store.
  *
  * `expired` is a READING, never a write: a pending invitation past its expiry reads as expired,

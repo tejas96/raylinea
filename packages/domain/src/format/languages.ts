@@ -50,12 +50,9 @@ export const UI_LANGUAGES = Object.keys(LANGUAGES) as unknown as readonly [
  */
 export const UI_SOURCE_LOCALE = 'en' satisfies UiLanguage;
 
-/** The one language our own papers and the files we make are written in, whoever reads them. */
-export const PAPER_LANGUAGE: UiLanguage = 'en';
-
 /**
- * A language as a response carries it, read by a build that may be older than the server: a
- * phone in the field meets the language a later release added. It reads the source language —
+ * A language as a response carries it, read by a build that may be older than the server: an
+ * older client meets the language a later release added. It reads the source language —
  * the one every catalog falls back to — and the person's stored choice is untouched,
  * so the next build that knows the language shows it. Never a refusal of the whole response.
  */
@@ -81,8 +78,8 @@ export function uiLanguageOfTag(tag: string | undefined): UiLanguage | null {
  * Hindi label is a content gap to be filled, not a failure state — so a market may author a label
  * the day it has English for it, and the pack revision that adds Marathi is a data update.
  *
- * Statutory and operator names take one value, not three: `DISCOM`, `ALMM` and `GSTIN` are in the
- * never-translated set, so their label carries `en` alone and reads identically in every
+ * Statutory and operator names take one value, not three: `GSTIN` is in the
+ * never-translated set, so its label carries `en` alone and reads identically in every
  * language by construction rather than by three identical strings.
  */
 export type PerLanguage<T> = Readonly<{ en: T } & Partial<Record<UiLanguage, T>>>;

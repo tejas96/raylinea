@@ -50,7 +50,7 @@ export const invitation = pgTable(
       .on(table.tenantId, table.creationKey)
       .where(sql`${table.creationKey} is not null`),
     uniqueIndex('invitation_token_hash_key').on(table.tokenHash),
-    /** The pending and expired listings, and the HR home. */
+    /** The pending and expired listings. */
     index('invitation_tenant_status_expires_idx').on(table.tenantId, table.status, table.expiresAt),
     /** The already-invited check before a send. */
     index('invitation_tenant_phone_idx').on(table.tenantId, table.inviteePhoneE164),

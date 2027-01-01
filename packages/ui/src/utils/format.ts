@@ -25,8 +25,6 @@ import {
   monthNames,
   type Numberish,
   type NumberOptions,
-  type PackWordKind,
-  packWordOf,
   parseNumber,
   weekdayNames,
 } from '@raylinea/domain';
@@ -39,25 +37,20 @@ import {
  * slice (one rendering implementation per capability, product-wide). This file only
  * BINDS a pack to those functions so a component can call `format.money(n)` without carrying
  * the pack through every prop.
- *
- * It used to hold the implementation itself, plus its own India pack. That was written before
- * the domain slice existed and was the second copy the rule forbids; the pack values moved to
- * `domain/format/pack.ts` and the maths beside them.
  */
 
 export type { FormatPack };
 export { IN_FORMATS };
 
 export interface MarketFormat {
-  /** The bound pack, so a consumer reads `pack.taxIdLabel` or `pack.phone` without a fallback. */
+  /** The bound pack, so a consumer reads `pack.phone` without a fallback. */
   pack: FormatPack;
   number: (value: Numberish, options?: NumberOptions) => string;
   /** A figure with a unit every reader reads alike, never parted from it: `585 W`, `24 kWp`, `50 mm`. */
   withUnit: (value: Numberish, unit: string, options?: NumberOptions) => string;
   money: (value: Numberish, options?: { fractionDigits?: number }) => string;
   /**
-   * A whole-minor-unit amount (`MinorUnits`) printed TO the minor unit — the equation's figures, a
-   * tranche, a receipt. `money` is for a major-unit figure that makes no minor-unit claim.
+   * A whole-minor-unit amount (`MinorUnits`) printed TO the minor unit. `money` is for a major-unit figure that makes no minor-unit claim.
    */
   amount: (value: MinorUnits) => string;
   /**
@@ -66,7 +59,7 @@ export interface MarketFormat {
    * column, which then share one form.
    */
   amountPlain: (value: MinorUnits, beside?: readonly MinorUnits[]) => string;
-  /** The same headline form for a figure held in major units — a `QualifiedAmount`'s `value`. */
+  /** The same headline form for a figure held in major units. */
   moneyPlain: (value: Numberish, beside?: readonly Numberish[]) => string;
   /**
    * **The resolved symbol** — the pack's if it writes one, else Intl's, else the ISO code.
@@ -106,11 +99,6 @@ export interface MarketFormat {
   weekdayNames: (style?: 'narrow' | 'short' | 'long') => string[];
   /** Strips grouping and symbols so a typed amount parses back to a number. */
   parseNumber: (input: string | number) => number | null;
-  /**
-   * A market word in the reader's language — a project stage, a waited-on party, a wait's reason,
-   * a checklist row, an install step — or the key itself where the pack declares none.
-   */
-  word: (kind: PackWordKind, key: string) => string;
 }
 
 /**
@@ -146,7 +134,6 @@ export function createFormat(
     monthNames: (style) => monthNames(pack, language, style),
     weekdayNames: (style) => weekdayNames(pack, language, style),
     parseNumber,
-    word: (kind, key) => packWordOf(pack, kind, key, language) ?? key,
   };
 }
 

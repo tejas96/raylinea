@@ -23,7 +23,7 @@ interface WebOperationProgressProps extends OperationProgressProps {
 
 /**
  * WORK THAT TAKES TIME, WITH ITS NAME, ITS SHAPE AND AN HONEST CANCEL — a computation you are
- * WATCHING, in place, in the surface that started it. The one you LEFT is `JobTray`.
+ * WATCHING, in place, in the surface that started it.
  *
  * STAGE NARRATION IS NOT DECORATION: a percentage says how far, only words say what.
  * INDETERMINATE IS A REAL STATE: no percentage is printed and `role="progressbar"` carries no

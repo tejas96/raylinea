@@ -131,15 +131,3 @@ export const ELEVATION_DARK: Readonly<Record<ElevationLevel, readonly Shadow[]>>
   e4: [{ x: 0, y: 16, blur: 32, spread: -8, rgb: black, opacity: 0.7 }],
   e5: [{ x: 0, y: 24, blur: 56, spread: -12, rgb: black, opacity: 0.8 }],
 };
-
-/** Paper geometry: A4 and Letter at 96 dpi, and the reading floor of 12 pt. */
-export const PRINT = {
-  'page-w-a4': 794,
-  'page-h-a4': 1123,
-  'page-w-letter': 816,
-  'page-h-letter': 1056,
-  'page-margin': 48,
-  'page-margin-tight': 32,
-  'sheet-gap': 24,
-  'sheet-radius': 4,
-} as const;

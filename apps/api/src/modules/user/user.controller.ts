@@ -3,17 +3,15 @@ import { userContract } from '@raylinea/contracts';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
 import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
 import { actOf, sessionOf, tenantIdOf } from '../../common/auth/session-context';
 import { UserService } from './user.service';
 
 @Controller()
 export class UserController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(UserService) private readonly users: UserService) {}
 
   @TsRestHandler(userContract)
-  @RouteBillingMap(userContract, { updateMe: 'ungated', setMyPhoto: 'ungated' })
   @RouteAccessMap(userContract, { updateMe: 'session', getMyPhoto: 'member', setMyPhoto: 'member' })
   handler(@Req() req: Request) {
     return tsRestHandler(userContract, {

@@ -1,37 +1,19 @@
 import type { RolePreset } from '../authz/roles';
 import type { UiLanguage } from '../format/languages';
 import type { MeasurementSystem } from '../format/pack';
-import type { OnboardingStep } from '../tenancy/onboarding-steps';
 import type { OtpVerifyOutcome } from './login-state';
 
 /**
- * The session as both platforms READ it — the flow view-model, kept
- * here beside the lifetimes `session-policy.ts` decides. The STORE that produces a snapshot is
- * `packages/data`'s (a session store is data access); these are the shapes its readers
- * branch on, so a screen never learns the session's vocabulary from the layer that fetches it.
- *
- * `HeldWorkSummary` travels with `PendingSwitch` because it is part of what the switch asks the
- * person. The PORT that reads it — `HeldWork`, with its promises — stays in `packages/data`:
- * this package holds no storage.
+ * The session as a client READS it — the flow view-model, kept here beside the lifetimes
+ * `session-policy.ts` decides. The STORE that produces a snapshot is `packages/data`'s; these are
+ * the shapes its readers branch on, so a screen never learns the session's vocabulary from the layer
+ * that fetches it.
  */
-
-/**
- * What a device still holds for a user that has not reached the server: captured
- * work waiting to upload. The sign-in flow consults it before it lets a DIFFERENT user in, so
- * the person whose work would be lost is told first. No capture feature has landed, so the
- * default answers empty; the first task that holds a capture implements this and the warning
- * gains its count.
- */
-export interface HeldWorkSummary {
-  readonly count: number;
-  readonly capturedByUserId: string;
-  readonly capturedAt: string;
-}
 
 export type SessionStatus = 'checking' | 'anonymous' | 'authenticated';
 
 /**
- * The three phases both navigators partition the session into: `booting` while the store is
+ * The three phases of a session: `booting` while the store is
  * still asking who the cookies belong to, `signedIn` once a session is settled, `signedOut` for
  * the anonymous visitor AND the sign-in beat — the door stays mounted while its done step plays.
  */
@@ -47,17 +29,6 @@ export interface SessionUser {
   unitPreference: MeasurementSystem;
   /** Null until a company exists — the signup that resumes at the company step. */
   tenant: { id: string; roles: readonly RolePreset[] } | null;
-}
-
-/**
- * A different user verified on a device still holding another user's work: the
- * switch waits here until the person whose work is named confirms it, and no data of the new
- * user loads before then.
- */
-export interface PendingSwitch {
-  readonly previousUserId: string;
-  readonly heldWork: HeldWorkSummary;
-  readonly next: SessionUser;
 }
 
 /**
@@ -79,13 +50,13 @@ export interface KnownAccount {
 /**
  * Why the server stopped a session this device held. The SERVER names it — only it
  * knows a membership was deactivated — so a device never guesses: `access-removed` only when the
- * company removed this person (`S1.wrong.4`), `signed-out` for everything else (their own sign-out,
+ * company removed this person, `signed-out` for everything else (their own sign-out,
  * "sign out everywhere", another tab, an expiry).
  */
 export type SessionLoss = 'access-removed' | 'signed-out';
 
 /**
- * The company removed this person's access (`S1.wrong.4`). Found while signed in, the snapshot
+ * The company removed this person's access. Found while signed in, the snapshot
  * stays `authenticated` with this set — the person held in the shell, which says so — until they
  * sign out; found by the boot check, it is `anonymous`, at the door. `tenantId` is null when the
  * removal was found by the boot check, before the device knew who was signed in.
@@ -96,7 +67,7 @@ export interface EndedAccess {
 
 /**
  * A login that ended without this person pressing *Sign out* here: it ran out, or another tab or
- * device ended it. The door says so, and what this device held for them waits for them alone.
+ * device ended it. The door says so.
  */
 export interface LostLogin {
   readonly userId: string;
@@ -105,23 +76,12 @@ export interface LostLogin {
 export interface SessionSnapshot {
   status: SessionStatus;
   user: SessionUser | null;
-  switch: PendingSwitch | null;
   known: KnownAccount | null;
   /**
    * The boot check found a live session on this device — the person is BACK, not newly signed
    * in — which is what a resumed signup greets. False once a code verifies here.
    */
   restored: boolean;
-  /**
-   * The home the person switched to for THIS session, or null for the ladder's. Held in
-   * memory only and gone with the session, so the next sign-in lands on the ladder's home again.
-   */
-  chosenHome: RolePreset | null;
-  /**
-   * The setup steps the person went past without an answer saved. Held in memory only and gone
-   * with the session, so the next sign-in asks for each again.
-   */
-  setupPutOff: readonly OnboardingStep[];
   /** Set when the server removed this person's access: held while signed in, else at the door. */
   ended: EndedAccess | null;
   /** Set at the door while the login that was open here was lost, not left; the next sign-in clears it. */

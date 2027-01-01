@@ -16,7 +16,7 @@ import { assertWorkflowBundle } from './workflow-bundle';
  * platform kills what this is trying to drain.
  *
  * ONE Worker per task queue, because a task queue is a scaling and isolation boundary: a slow
- * PDF render sharing a queue with lead assignment starves it. The registrations arrive from
+ * job sharing a queue with quick ones starves them. The registrations arrive from
  * the business modules — `common/` never imports one (`common-imports-no-modules`).
  */
 @Injectable()
@@ -44,9 +44,6 @@ export class TemporalWorkerHost implements OnModuleInit, OnApplicationShutdown {
         taskQueue: registration.taskQueue,
         workflowBundle: { codePath },
         activities: registration.activities,
-        ...(registration.maxConcurrentActivities === undefined
-          ? {}
-          : { maxConcurrentActivityTaskExecutions: registration.maxConcurrentActivities }),
         // Identifies the BUILD holding this queue. "Which build is stuck on this queue" is the
         // first question during a bad deploy, and a default identity cannot answer it.
         identity: `raylinea-worker@${ENV.NODE_ENV}`,

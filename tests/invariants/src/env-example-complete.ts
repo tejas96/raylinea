@@ -7,8 +7,8 @@ import { join } from 'node:path';
  * It is the only record of what the app needs to boot. A schema variable it never mentions is one
  * the next person cannot know to set, and the failure surfaces as a boot crash with no clue what is
  * absent. The test is "named in the file", not "assigned in it": a variable deliberately left unset
- * is documented by the comment explaining WHY — API_URL is platform-determined and says so, CI is
- * set by the runner. An assignment-only test would fire on exactly the variables whose absence is
+ * is documented by the comment explaining WHY — CI is set by the
+ * runner. An assignment-only test would fire on exactly the variables whose absence is
  * most considered. WHERE `process.env` may be read is Biome's `noProcessEnv`.
  */
 const SCHEMA_DIR = 'packages/env/src/schema';

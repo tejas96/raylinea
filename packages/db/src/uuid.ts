@@ -28,8 +28,8 @@ function nextStamp(seed: number): { ms: number; counter: number } {
 }
 
 /**
- * UUIDv7 — time-ordered, generated APP-SIDE: no Postgres extension
- * dependency on postgres-flex. Layout per RFC 9562: 48-bit unix-ms timestamp, ver 7 with a 12-bit
+ * UUIDv7 — time-ordered, generated APP-SIDE: no Postgres extension is
+ * needed. Layout per RFC 9562: 48-bit unix-ms timestamp, ver 7 with a 12-bit
  * counter, variant 10, 62 bits randomness.
  */
 export function uuidv7(): string {

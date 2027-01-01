@@ -2,9 +2,7 @@ import { z } from 'zod';
 import { defineWorkflow } from './registry';
 
 /**
- * The platform healthcheck — the same fact the `platform.healthcheck` BullMQ job carried,
- * re-expressed as a workflow. It is deliberately the FIRST and only one: the cutover proves
- * the path end to end without a product module depending on an unproven mechanism.
+ * The platform healthcheck: proves the path from the api to the worker end to end.
  *
  * It is signal-driven on purpose. A workflow that completes instantly cannot be caught
  * mid-flight, and every durability proof needs one that is still running when a worker is

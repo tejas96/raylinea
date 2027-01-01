@@ -9,9 +9,8 @@ import {
   type CreateHeaders,
   type DeclaredFile,
   type DeclareFile,
-  type FileContentType,
+  type FileDownload,
   fileContract,
-  type NamedDownload,
   OBJECT_STORE,
   type ObjectStore,
   type StoredFile,
@@ -32,12 +31,9 @@ import { PinoLogger } from 'nestjs-pino';
 import type { Act } from '../../common/auth/session-context';
 import { CreationReplies, creationKeyOf } from '../../common/creation-key';
 import { ContractException } from '../../common/errors/contract-exception';
-import { UsageService } from '../billing/billing.public';
 import { FileRepository, type FileRow } from './file.repository';
-import { FileSubjectRegistry } from './file.subject.registry';
-import { expiresAt, savedNameOf, signedLink } from './internal/signed-link';
-import { isFileSubjectKind, isTheCaller, ruleOf } from './internal/subject-kind';
-import { SUBJECT_LOOKUPS } from './internal/subject-lookup';
+import { expiresAt, signedLink } from './internal/signed-link';
+import { isTheCaller, ruleOf } from './internal/subject-kind';
 
 /**
  * The one files table's three acts: declare a file and hand back a link the
@@ -47,14 +43,12 @@ import { SUBJECT_LOOKUPS } from './internal/subject-lookup';
  */
 @Injectable()
 export class FileService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(FileRepository) private readonly files: FileRepository,
     @Inject(OBJECT_STORE) private readonly store: ObjectStore,
     @Inject(CreationReplies) private readonly replies: CreationReplies,
-    @Inject(UsageService) private readonly usage: UsageService,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
-    @Inject(FileSubjectRegistry) private readonly subjects: FileSubjectRegistry,
   ) {
     this.logger.setContext(FileService.name);
   }
@@ -67,28 +61,12 @@ export class FileService {
     act: Act,
   ): Promise<DeclaredFile> {
     const rule = FILE_SUBJECT_RULES[body.subjectKind];
-    const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
-      body.subjectKind,
-      body.subjectRef,
-      act,
-      'upload',
-      null,
-    );
-    if (!mayUploadFile(roles, rule, subject)) {
+    if (!mayUploadFile(roles, rule, isTheCaller(body.subjectRef, act))) {
       throw new ForbiddenException('You may not store files against this.');
     }
     refuseUnlessAccepted(judgeFileDeclaration(rule, body.contentType, body.byteSize), rule);
-    if (!(await SUBJECT_LOOKUPS[body.subjectKind](tenantId, body.subjectRef))) {
-      throw new NotFoundException();
-    }
     const route = fileContract.declare;
     const key = creationKeyOf(headers, act.actorUserId, route, body);
-    // Issuing a NEW upload is storage's one gate; a retry answers what it made first.
-    if (key === null || !(await this.files.declaredWithKey(tenantId, key))) {
-      await this.usage.refuseUploadOverStorage(tenantId);
-    }
     const declared = await this.files.declare(
       tenantId,
       { ...body, provider: this.store.provider },
@@ -126,17 +104,7 @@ export class FileService {
   ): Promise<StoredFile> {
     const row = await this.files.find(tenantId, id);
     if (row === null || row.uploadedBy !== act.actorUserId) throw new NotFoundException();
-    if (!isFileSubjectKind(row.subjectKind)) throw new NotFoundException();
-    const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
-      row.subjectKind,
-      row.subjectRef,
-      act,
-      'upload',
-      null,
-    );
-    if (!mayUploadFile(roles, ruleOf(row.subjectKind), subject)) {
+    if (!mayUploadFile(roles, ruleOf(row.subjectKind), isTheCaller(row.subjectRef, act))) {
       throw new ForbiddenException('You may no longer store files against this.');
     }
     if (row.uploadedAt !== null) return toWire(row);
@@ -149,35 +117,14 @@ export class FileService {
     roles: readonly RolePreset[],
     id: string,
     now: number,
-    reader: Pick<Act, 'actorUserId'>,
-  ): Promise<NamedDownload> {
+  ): Promise<FileDownload> {
     const row = await this.files.find(tenantId, id);
-    // A document the platform made is served by its own record's route, never this one.
-    if (row === null || !isFileSubjectKind(row.subjectKind)) throw new NotFoundException();
-    const subject = await this.subjects.answerFor(
-      tenantId,
-      roles,
-      row.subjectKind,
-      row.subjectRef,
-      reader,
-      'read',
-      row.id,
-    );
-    if (!mayReadFile(roles, ruleOf(row.subjectKind), subject)) {
+    if (row === null) throw new NotFoundException();
+    if (!mayReadFile(roles, ruleOf(row.subjectKind))) {
       throw new ForbiddenException('You may not read this file.');
     }
     if (row.uploadedAt === null) throw notUploaded();
-    const name = await this.files.typedNameOf(tenantId, id);
-    const link = await signedLink(this.store, row, name, now);
-    return { ...link, name: savedNameOf(row, name), type: row.contentType };
-  }
-
-  /**
-   * A confirmed file of the kind asked, for a module that starts work on it: another company's, or
-   * one stored against another kind, is not found; one not yet confirmed has nothing to read.
-   */
-  async confirmed(tenantId: string, id: string, kind: FileSubjectKind): Promise<StoredFile> {
-    return toWire(await this.confirmedRow(tenantId, id, kind));
+    return signedLink(this.store, row, now);
   }
 
   /**
@@ -190,23 +137,9 @@ export class FileService {
     kind: FileSubjectKind,
     act: Act,
   ): Promise<StoredFile> {
-    const stored = await this.confirmed(tenantId, id, kind);
+    const stored = toWire(await this.confirmedRow(tenantId, id, kind));
     if (!isTheCaller(stored.subjectRef, act)) throw new NotFoundException();
     return stored;
-  }
-
-  /**
-   * Every byte of a confirmed file — for a workflow step only, never a request (the port says why);
-   * the subject's rule has already bounded its size. An outage throws, and the step is retried.
-   */
-  async readStored(
-    tenantId: string,
-    id: string,
-    kind: FileSubjectKind,
-  ): Promise<{ readonly contentType: FileContentType; readonly bytes: Uint8Array }> {
-    const row = await this.confirmedRow(tenantId, id, kind);
-    const bytes = await this.fromStore(() => this.store.read(row.externalId));
-    return { contentType: row.contentType, bytes };
   }
 
   private async confirmedRow(tenantId: string, id: string, kind: FileSubjectKind) {

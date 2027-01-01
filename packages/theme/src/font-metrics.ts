@@ -5,7 +5,7 @@
  * The stack's coverage, its order and the room each face needs are emitted as data, so `Text`
  * gives each line the room its faces need.
  *
- * fontkit reads tables here; it never SHAPES text — shaping is the document renderer's.
+ * fontkit reads tables here; it never SHAPES text — shaping is the browser's.
  */
 import * as fontkit from 'fontkit';
 

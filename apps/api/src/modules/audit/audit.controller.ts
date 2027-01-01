@@ -8,7 +8,7 @@ import { AuditService } from './audit.service';
 
 @Controller()
 export class AuditController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(AuditService) private readonly audit: AuditService) {}
 
   @TsRestHandler(auditContract)

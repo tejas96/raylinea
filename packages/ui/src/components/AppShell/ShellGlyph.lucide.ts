@@ -57,7 +57,6 @@ export {
   HouseIcon,
   ImageIcon,
   ImageOffIcon,
-  IndianRupeeIcon,
   InfoIcon,
   ItalicIcon,
   KeyboardIcon,

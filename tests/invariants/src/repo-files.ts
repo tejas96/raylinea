@@ -21,7 +21,7 @@ export function gitFiles(repo: string, paths: readonly string[]): string[] {
 
 /**
  * Every file under `folder` (relative to `repo`), never descending into a folder `skip` names. A
- * link whose target is gone (a generated header CocoaPods points at before a build) is no file.
+ * link whose target is gone is no file.
  */
 export function walkFiles(repo: string, folder: string, skip: ReadonlySet<string>): string[] {
   const full = join(repo, folder);

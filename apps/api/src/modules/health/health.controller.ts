@@ -15,7 +15,7 @@ const VERSION = ENV.APP_VERSION;
  */
 @Controller()
 export class HealthController {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(HealthRepository) private readonly repo: HealthRepository) {}
 
   @TsRestHandler(healthContract)
