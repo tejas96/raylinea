@@ -38,6 +38,7 @@
 
 .rl-empty-state-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: var(--fs-heading);
   line-height: var(--lh-heading);
   font-weight: var(--fw-medium);

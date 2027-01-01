@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
 /**
- * The type scale. Set large, in Geist: `hero` the one figure a screen is about, `figure` a tile's
- * figure, `display` the title of a page that is one task. In Inter: `title` a page's title, `heading`
- * a panel's, a dialog's, a section's and a card's, then `body`, `label` and `caption`. The three
+ * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
+ * `display` the title of a page that is one task, `title` a page's title, `heading` a panel's, a
+ * dialog's, a section's and a card's. In Inter: `body`, `label` and `caption`. The three
  * `field-` variants are a field's label, typed value and helper or error line, at the field sizes
  * (`--fs-field-*`).
  */

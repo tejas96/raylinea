@@ -3,7 +3,7 @@
 - `src/tokens/` is the one source: colour, type, spacing, corners, shadow, motion.
 - A colour name is declared once in `COLOR_TOKENS`. Light and dark must hold every name, or it does not compile.
 - A new colour pair joins `src/contrast.ts` with its lowest contrast, for light and dark.
-- Inter sets every word, titles too. Geist sets only `hero`, `figure` and `display`. Two weights: 400 and 500.
+- Geist sets every title and every large figure (in a part: `font-heading`). Inter sets every other word. Two weights: 400 and 500.
 - A web font in `assets/fonts` ships only when `BUNDLED_FACES` names it.
 - The main colour is graphite, all of it in `tokens/main-colour.ts`. A part uses those names, never a grey of its own, so another main colour can take its place.
 - Words on `action-primary` are `on-action`, which is dark in dark. Words on `action-danger` are `on-danger`, always white. No words go on `danger`.

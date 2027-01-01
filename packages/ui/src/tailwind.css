@@ -74,6 +74,8 @@
   --color-control: var(--rl-control-fill);
   --color-control-off: var(--rl-control-fill-disabled);
 
+  /* Every title. */
+  --font-heading: var(--font-display);
   /* Two weights, so `font-semibold` and `font-bold` draw nothing. */
   --font-weight-*: initial;
   --font-weight-normal: var(--fw-regular);

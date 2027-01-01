@@ -45,17 +45,17 @@ export function BoardColumnView({ id, column, drop, home, words, children }: Boa
         <h3
           id={id}
           className={cn(
-            'm-0 flex items-center gap-2 text-sm font-medium whitespace-nowrap',
+            'm-0 flex items-center gap-2 font-heading text-sm font-medium whitespace-nowrap',
             narrow && '[writing-mode:vertical-rl]',
           )}
         >
           <ToneDot tone={tone} />
           <span className="min-h-0 min-w-0 truncate">{label}</span>
-          <span className="shrink-0 text-xs font-normal text-muted-foreground tabular-nums">
+          <span className="shrink-0 font-sans text-xs font-normal text-muted-foreground tabular-nums">
             {format.number(count)}
           </span>
           {sum === undefined || narrow ? null : (
-            <span className="ml-auto shrink-0 text-xs font-normal text-muted-foreground tabular-nums">
+            <span className="ml-auto shrink-0 font-sans text-xs font-normal text-muted-foreground tabular-nums">
               {sum}
             </span>
           )}

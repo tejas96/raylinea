@@ -7,7 +7,7 @@ import { LANGUAGES, UI_LANGUAGES } from '@raylinea/domain';
  * Every language in the set renders in a face we ship.
  *
  * Every character its catalog and its endonym draw is covered by a family in the sans stack AND in
- * the display stack (the hero and large figures) — never a system fallback.
+ * the display stack (titles and large figures) — never a system fallback.
  *
  * It reads the BUILT i18n and theme packages — the compiled catalogs and the generated type
  * tokens — by path, since neither is a dependency of this package, so they must be built first:

@@ -1,6 +1,5 @@
 /**
- * Two faces: Inter for every word and number, titles too, and Geist only for what is set large: a
- * hero figure, a tile's figure and the title of a page that is one task. Neither
+ * Two faces: Geist for every title and every large figure, Inter for every other word and number. Neither
  * carries Devanagari, so both stacks name Noto Sans Devanagari, and Hindi and Marathi read as
  * designed. Each face closes the other's stack for the letters and symbols it lacks (Inter draws no
  * → or ≥, Geist no Greek). A browser falls back per character.
@@ -72,8 +71,8 @@ export interface TypeRole {
 
 /**
  * The type scale. In Geist: `hero` the one figure a screen is about, `figure` a tile's figure,
- * `display` the title of a page that is one task. In Inter: `title` a page's title, `heading` a
- * panel's, a dialog's, a section's and a card's, `body` every line, option and table cell, `label` a
+ * `display` the title of a page that is one task, `title` a page's title, `heading` a panel's, a
+ * dialog's, a section's and a card's. In Inter: `body` every line, option and table cell, `label` a
  * name over a thing, `caption` the small line under it. Every line leaves room for matras and conjuncts.
  */
 export const TYPE_ROLES = {

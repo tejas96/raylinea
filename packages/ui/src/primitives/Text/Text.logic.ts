@@ -26,9 +26,15 @@ const floorsOf = (stack: readonly { readonly family: string; readonly lineFloorE
 const SANS_FLOOR_EM = floorsOf(theme.type.scriptStack);
 const DISPLAY_FLOOR_EM = floorsOf(theme.type.displayScriptStack);
 
-const DISPLAY_VARIANTS: ReadonlySet<TextVariant> = new Set(['hero', 'figure', 'display']);
+const DISPLAY_VARIANTS: ReadonlySet<TextVariant> = new Set([
+  'hero',
+  'figure',
+  'display',
+  'title',
+  'heading',
+]);
 
-/** What is set large: in the display face, Geist, whose stack has its own runs. */
+/** A title or a large figure: in the display face, Geist, whose stack has its own runs. */
 export function isDisplay(variant: TextVariant): boolean {
   return DISPLAY_VARIANTS.has(variant);
 }

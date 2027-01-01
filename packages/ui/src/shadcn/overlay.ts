@@ -10,4 +10,4 @@ export const OVERLAY_FOCUS = 'outline-none!';
 /** The surface: a step over the card colour, its hairline and its shadow. `rl-float` is its ground (`primitives/Ground`). */
 export const OVERLAY = `rl-float bg-popover text-popover-foreground shadow-2xl ring ring-border ${OVERLAY_FOCUS}`;
 
-export const OVERLAY_TITLE = 'm-0 text-base font-medium text-pretty';
+export const OVERLAY_TITLE = 'm-0 font-heading text-base font-medium text-pretty';
