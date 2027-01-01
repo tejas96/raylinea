@@ -1,6 +1,6 @@
 -- The test database. Runs after 02-databases.sql on an empty data directory (first start, after
 -- `pnpm infra:reset`); on an existing volume it is applied ONCE by hand, as infra/README.md says.
--- CI names 01 and 02 by file and never runs this: its lane has one database, raylinea_ci.
+-- CI names its files and never runs this one: its product database is raylinea_ci.
 --
 -- SAME container, SEPARATE database: live QA, local api tests and the invariants run here, and
 -- raylinea_dev keeps only the owner's own development data.

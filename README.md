@@ -345,6 +345,7 @@ every test) — CI's `quality` job runs it. See
 |---|---|
 | `packages/contracts` (any endpoint, schema, or type) | Run `pnpm check:openapi` and commit the fresh `packages/contracts/openapi/openapi.json`; CI refuses a breaking change |
 | `packages/db` (new table, new/changed column, pgEnum) | `pnpm db:migration:new`, review the draft, `pnpm db:migrate`; never edit an applied migration. The invariants check it against a real database |
+| A table of the studio (`packages/db/src/schema/studio.ts`) | The row above, and the same change in `packages/db/studio-migrations` (`packages/db/CLAUDE.md`) |
 | A `z.enum` that's also a Postgres `pgEnum` | Both of the above, same slice — `tests/invariants/src/enum-parity.ts` catches drift |
 
 ## Git workflow

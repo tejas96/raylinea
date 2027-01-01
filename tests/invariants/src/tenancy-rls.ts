@@ -6,7 +6,8 @@ import {
   assertPartitionChildrenUngranted,
   assertRlsArmed,
 } from './rls-armed';
-import { assertFileWritePath, seedFiles } from './tenancy-files';
+import { assertFileWritePath, seedFiles, seedMemberPhotos } from './tenancy-files';
+import { assertInvitationWritePath, seedInvitations } from './tenancy-invitations';
 import { assert, assertSettingsWritePath, expectFail } from './tenancy-write-paths';
 
 /**
@@ -23,12 +24,15 @@ export async function runTenancyInvariants(adminUrl: string) {
   const userB = randomUUID();
   const membershipA = randomUUID();
   const membershipB = randomUUID();
-  const invitationA = randomUUID();
-  const invitationB = randomUUID();
   const templateA = randomUUID();
   const files = { fileA: randomUUID(), fileB: randomUUID() };
   const templateB = randomUUID();
   const suffix = tenantA.slice(0, 8);
+  const invites = {
+    ...{ tenantA, tenantB, userA, userB, suffix },
+    invitationA: randomUUID(),
+    invitationB: randomUUID(),
+  };
 
   try {
     // TENANT tables — those carrying tenant_id — identified from the catalog, never by name.
@@ -52,6 +56,9 @@ export async function runTenancyInvariants(adminUrl: string) {
           and not exists (select 1 from pg_inherits i where i.inhrelid = c.oid)
         order by c.relname`
     ).map((r) => r.table_name as string);
+    // The studio's own database has neither; the product's without one fails schema parity.
+    const hasInvitations = tenantTables.includes('invitation');
+    const hasMemberPhotos = tenantTables.includes('member_photo');
 
     const roleRow =
       await sql`select rolbypassrls, rolsuper from pg_roles where rolname = 'app_user'`;
@@ -156,17 +163,7 @@ export async function runTenancyInvariants(adminUrl: string) {
     await sql`insert into membership_role (id, tenant_id, membership_id, role_preset) values
       (${randomUUID()}, ${tenantA}, ${membershipA}, 'epc_owner'),
       (${randomUUID()}, ${tenantB}, ${membershipB}, 'epc_owner')`;
-    // One pending invite per tenant, so the leak loop below reads the invitation tables over
-    // real rows rather than over an empty table that is isolated whatever RLS does.
-    await sql`insert into invitation (id, tenant_id, inviter_user_id, invitee_name,
-        invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-      (${invitationA}, ${tenantA}, ${userA}, 'Invitee A', ${`+91900000${suffix.slice(0, 4)}3`},
-       ${`invariant-${invitationA}`}, 'pending', now(), now() + interval '7 days'),
-      (${invitationB}, ${tenantB}, ${userB}, 'Invitee B', ${`+91900000${suffix.slice(0, 4)}4`},
-       ${`invariant-${invitationB}`}, 'pending', now(), now() + interval '7 days')`;
-    await sql`insert into invitation_role (id, tenant_id, invitation_id, role_preset) values
-      (${randomUUID()}, ${tenantA}, ${invitationA}, 'sales_executive'),
-      (${randomUUID()}, ${tenantB}, ${invitationB}, 'sales_executive')`;
+    if (hasInvitations) await seedInvitations(sql, invites);
     // One payment-term template per tenant (migration 0006), so the settings tables are read
     // over real rows below rather than over an empty table that is isolated whatever RLS does.
     await sql`insert into tranche_template (id, tenant_id, name, is_default, archived, created_at)
@@ -174,7 +171,9 @@ export async function runTenancyInvariants(adminUrl: string) {
       (${templateA}, ${tenantA}, '{"en":"Invariant split A"}'::jsonb, true, false, now()),
       (${templateB}, ${tenantB}, '{"en":"Invariant split B"}'::jsonb, true, false, now())`;
     // One stored file per tenant (migration 0013), so the leak loop reads real rows.
-    await seedFiles(sql, { tenantA, tenantB, userA, userB, membershipA, membershipB, ...files });
+    const fileSeed = { tenantA, tenantB, userA, userB, membershipA, membershipB, ...files };
+    await seedFiles(sql, fileSeed);
+    if (hasMemberPhotos) await seedMemberPhotos(sql, fileSeed);
 
     assert(
       tenantTables.length >= 2,
@@ -258,36 +257,7 @@ export async function runTenancyInvariants(adminUrl: string) {
       'inserting a tenant B role row from tenant A session must fail',
     );
 
-    // The invite write path (migration 0005): under tenant A's pin an invite for its own tenant
-    // is accepted, a revoke aimed at tenant B's invite touches zero rows, and the SAME insert
-    // pointed at tenant B is refused by WITH CHECK.
-    await sql.begin(async (tx) => {
-      await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-      await tx`set local role app_user`;
-      const invited = await tx`insert into invitation (id, tenant_id, inviter_user_id,
-          invitee_name, invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-        (${randomUUID()}, ${tenantA}, ${userA}, 'Invitee A2', ${`+91900000${suffix.slice(0, 4)}5`},
-         ${`invariant-${randomUUID()}`}, 'pending', now(), now() + interval '7 days') returning id`;
-      assert(invited.length === 1, 'invitation: own-tenant insert accepted under RLS');
-      const revoked = await tx`update invitation set status = 'revoked'
-        where id = ${invitationB} returning id`;
-      assert(
-        revoked.length === 0,
-        "invitation: a revoke aimed at tenant B's invite touches zero rows",
-      );
-    });
-    await expectFail(
-      sql.begin(async (tx) => {
-        await tx`select set_config('app.tenant_id', ${tenantA}, true)`;
-        await tx`set local role app_user`;
-        await tx`insert into invitation (id, tenant_id, inviter_user_id, invitee_name,
-          invitee_phone_e164, token_hash, status, sent_at, expires_at) values
-          (${randomUUID()}, ${tenantB}, ${userB}, 'Invitee B2', ${`+91900000${suffix.slice(0, 4)}6`},
-           ${`invariant-${randomUUID()}`}, 'pending', now(), now() + interval '7 days')`;
-      }),
-      'inserting a tenant B invitation from a tenant A session must fail',
-    );
-
+    if (hasInvitations) await assertInvitationWritePath(sql, invites);
     await assertSettingsWritePath(sql, { tenantA, tenantB, templateB });
     await assertFileWritePath(sql, { tenantA, tenantB, userA, userB, ...files });
 
@@ -363,8 +333,8 @@ export async function runTenancyInvariants(adminUrl: string) {
         `no partition-child grants; no RLS-bypassing views or SECURITY DEFINER functions; ` +
         `append-only proven on ${ledgerNames.join(', ')}; ` +
         `isolation behaviourally exercised on tenant, user_account, tenant_membership, ` +
-        `membership_role, invitation, invitation_role, tranche_template, audit_log_entry, file, ` +
-        `member_photo`,
+        `membership_role, ${hasInvitations ? 'invitation, invitation_role, ' : ''}tranche_template, ` +
+        `audit_log_entry, file${hasMemberPhotos ? ', member_photo' : ''}`,
     );
   } finally {
     // The seed rows go, in dependency order, on the admin path; a failure mid-run leaves nothing.

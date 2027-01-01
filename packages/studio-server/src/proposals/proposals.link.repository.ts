@@ -1,4 +1,4 @@
-import { type DbTransaction, proposal, proposalVersion } from '@raylinea/db';
+import { type DbTransaction, proposal, proposalVersion } from '@raylinea/db/studio';
 import {
   answerProposal,
   type Freshness,

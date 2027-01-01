@@ -23,6 +23,12 @@ export interface Rights {
   readonly designs: LeadScope;
 }
 
+/**
+ * What a person of a connected product is in the studio, and there is no third: an editor does
+ * everything in it, a viewer looks and downloads.
+ */
+export const STUDIO_ACCESS = ['editor', 'viewer'] as const;
+
 /** The rights that Raylinea's own roles give. */
 export function rightsOfRoles(roles: readonly RolePreset[]): Rights {
   const held = grantedCapabilities(roles);

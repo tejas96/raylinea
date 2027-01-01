@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { BomRateWrite } from '@raylinea/contracts';
-import { bomRate, designBomRate, type TenantPool, type TenantScopedDb } from '@raylinea/db';
+import { bomRate, designBomRate, type TenantPool, type TenantScopedDb } from '@raylinea/db/studio';
 import {
   type BoughtTerms,
   type BoughtThing,

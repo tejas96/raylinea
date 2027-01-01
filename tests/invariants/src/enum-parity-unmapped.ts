@@ -22,6 +22,12 @@ export const NO_CONTRACT_YET: Record<string, string> = {
   acceptance_challenge:
     'whether a challenge ran at Accept is the acceptance record’s own evidence, read by the company ' +
     'in words; the value never crosses the wire',
+  deal_card_state:
+    'where a deal stands for a product that connects to the studio; its contract lands with the ' +
+    'call that carries the card',
+  studio_access:
+    'whether a person of a connected product edits or only looks; its contract lands with the call ' +
+    'that carries the card',
   tenant_counter_kind:
     'which number series a company counter keeps is server-internal; only the formatted number ' +
     '(PRJ-0042) crosses the wire',

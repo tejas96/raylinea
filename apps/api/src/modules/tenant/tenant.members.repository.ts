@@ -1,5 +1,6 @@
 import { membershipRole, type TenantScopedDb, tenantMembership, userAccount } from '@raylinea/db';
 import type { MembershipStatus, RolePreset } from '@raylinea/domain';
+import { loginPhoneOf } from '@raylinea/server/db/members.repository';
 import { and, eq, inArray } from 'drizzle-orm';
 
 /**
@@ -24,7 +25,7 @@ export function memberQuery(tx: TenantScopedDb) {
       membershipId: tenantMembership.id,
       userId: userAccount.id,
       name: userAccount.name,
-      phoneE164: userAccount.phoneE164,
+      phoneE164: loginPhoneOf(userAccount),
       status: tenantMembership.status,
       lastActiveAt: tenantMembership.lastActiveAt,
     })

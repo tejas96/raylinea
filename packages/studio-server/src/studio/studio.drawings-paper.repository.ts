@@ -12,7 +12,7 @@ import {
   designSign,
   designVersionDrawings,
   type TenantPool,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   DESIGN_SIGN_KINDS,
   type DesignSignKind,

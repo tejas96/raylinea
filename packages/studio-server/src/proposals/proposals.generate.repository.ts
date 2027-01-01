@@ -1,5 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type DbTransaction, proposal, proposalVersion, type TenantPool } from '@raylinea/db';
+import {
+  type DbTransaction,
+  proposal,
+  proposalVersion,
+  type TenantPool,
+} from '@raylinea/db/studio';
 import {
   type FormatPack,
   type GenerateVerdict,

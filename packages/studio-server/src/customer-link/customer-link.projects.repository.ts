@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { CustomerPage, FileDownload } from '@raylinea/contracts';
-import type { DbTransaction } from '@raylinea/db';
+import type { DbTransaction } from '@raylinea/db/studio';
 import type { ProjectStage, UiLanguage } from '@raylinea/domain';
 
 /** What a link reads of the project its deal became, to know its phase and whom to name. */

@@ -6,7 +6,7 @@ import {
   roofType,
   supplyPhase,
   uiLanguage,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { LeadScope } from '@raylinea/domain';
 import {
   type AnyColumn,

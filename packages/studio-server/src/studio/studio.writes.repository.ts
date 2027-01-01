@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { CreateDesign, SaveSite } from '@raylinea/contracts';
-import { type DbTransaction, design, type TenantPool } from '@raylinea/db';
+import { type DbTransaction, design, type TenantPool } from '@raylinea/db/studio';
 import {
   type DesignActRefusal,
   type DesignMount,

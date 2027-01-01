@@ -10,6 +10,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "default": "./dist/studio.js"
+    },
     "./uuid": {
       "types": "./dist/uuid.d.ts",
       "default": "./dist/uuid.js"
@@ -18,8 +22,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "migrate": "tsx src/migrate.ts \"${DATABASE_ADMIN_URL:-$DATABASE_URL}\"",
-    "migration:new": "drizzle-kit generate"
+    "migrate": "tsx src/migrate.ts migrations \"${DATABASE_ADMIN_URL:-$DATABASE_URL}\"",
+    "migrate:studio": "tsx src/migrate.ts studio-migrations \"${DATABASE_ADMIN_URL:-$DATABASE_URL}\"",
+    "migration:new": "drizzle-kit generate",
+    "migration:new:studio": "drizzle-kit generate --config drizzle.studio.config.ts"
   },
   "dependencies": {
     "@raylinea/domain": "workspace:*",

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, linkToken } from '@raylinea/db';
+import { type Db, linkToken } from '@raylinea/db/studio';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { eq } from 'drizzle-orm';
 import { linkTokenHash } from './internal/link-secret';

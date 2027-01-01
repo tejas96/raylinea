@@ -4,7 +4,7 @@ import {
   customerQuestion,
   type DbTransaction,
   linkEvent,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   LINK_CEILINGS,
   type LinkServing,
@@ -37,7 +37,8 @@ const ANSWERS = ['accepted', 'negotiate_requested', 'declined'] as const;
 export interface NamedMember {
   readonly userId: string;
   readonly name: string;
-  readonly phoneE164: string;
+  /** `null` for a person who came from a product without one. */
+  readonly phoneE164: string | null;
 }
 
 export interface LinkVisit {

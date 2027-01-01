@@ -1,4 +1,4 @@
-import { customerLink, type DbTransaction, linkToken } from '@raylinea/db';
+import { customerLink, type DbTransaction, linkToken } from '@raylinea/db/studio';
 import { uuidv7 } from '@raylinea/db/uuid';
 import { DEFAULT_LINK_SCOPES } from '@raylinea/domain';
 import { recordAuditEntry } from '@raylinea/server/audit';

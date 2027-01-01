@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { AuditLogEntry, Paginated } from '@raylinea/contracts';
-import { auditLogEntry, type DbTransaction, type TenantPool } from '@raylinea/db';
+import { auditLogEntry, type DbTransaction, type TenantPool } from '@raylinea/db/studio';
 import type {
   AuditActorKind,
   AuditChangePayload,

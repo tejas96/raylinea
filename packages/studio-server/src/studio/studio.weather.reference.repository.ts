@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { coastline, type Db, siteWeather, stormPoint, weatherTableLoad } from '@raylinea/db';
+import { coastline, type Db, siteWeather, stormPoint, weatherTableLoad } from '@raylinea/db/studio';
 import type { CoastLevel } from '@raylinea/domain';
 import { REFERENCE_DB } from '@raylinea/server/db/reference.token';
 import { and, eq, gte, inArray, lt } from 'drizzle-orm';

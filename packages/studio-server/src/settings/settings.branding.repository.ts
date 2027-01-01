@@ -6,7 +6,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { BrandingSettings } from '@raylinea/domain';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

@@ -3,7 +3,7 @@ import {
   designVersion,
   designVersionHouse,
   designVersionSun,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { type HouseWanted, type PicturedHouse, picturedHouseOf } from '@raylinea/domain';
 import { and, desc, eq, inArray } from 'drizzle-orm';
 

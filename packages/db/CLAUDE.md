@@ -12,8 +12,10 @@
 ## Where files go
 
 ```
-migrations/NNNN_<what>.sql  four-digit, zero-padded, next free number
+migrations/NNNN_<what>.sql  the product's database: four-digit, zero-padded, next free number
+studio-migrations/NNNN_…    the studio's own database, with its own numbers
 src/schema/<area>.ts        the Drizzle mirror of what the migrations built
+src/schema/studio.ts        the list of the tables the studio's database holds
 src/client.ts               connection factory + the tenant door (`tenantPool`)
 src/migrate.ts              the sha256-locked runner
 ```
@@ -21,20 +23,29 @@ src/migrate.ts              the sha256-locked runner
 ## Commands
 
 ```
-pnpm --filter @raylinea/db build | migrate
+pnpm --filter @raylinea/db build | migrate | migrate:studio
 pnpm db:migration:new                # drizzle-kit DRAFT into the git-ignored drizzle-draft/
+pnpm --filter @raylinea/db migration:new:studio   # the same for the studio, drizzle-draft-studio/
 ```
 
 A draft takes drizzle's own number and a random name (`0011_pink_yellowjacket.sql`): review it,
 then move it to `migrations/` as the next free `NNNN_<what>.sql`.
 
 `pnpm db:migrate` migrates the database `$DATABASE_ADMIN_URL` (else `$DATABASE_URL`) names in the
-shell. A session migrates only `raylinea_test`, with the test-database prefix (`CLAUDE.md` §5);
+shell. A session migrates only the two test databases: `raylinea_test`, with the test-database prefix
+(`CLAUDE.md` §5), and `raylinea_test_studio`, with the studio's line in `infra/README.md`.
 `raylinea_dev` is the owner's — tell them when it lags. It prints the database before it applies
 anything, and refuses a URL typed after it.
 
 ## Rules
 
+- **The studio's tables are in both databases until the studio leaves the product's**, all but the
+  cards a product sends (`src/schema/studio-cards.ts`), which only the studio's has. A change to a
+  shared one is a migration in each folder, in one change; the invariants, run on each database, fail on
+  the one left out for a table, a column, an index or an enum value. They do not compare a type, a
+  default, a foreign key or a CHECK's text: read both files side by side for those.
+- `packages/server` and `packages/studio-server` import `@raylinea/db/studio`, never the root entry. A
+  table joins `src/schema/studio.ts` only when the studio owns it.
 - Migrations are append-only: add a new file; the runner refuses an edited applied one.
 - A migration runs in one transaction. One that cannot (`CREATE INDEX CONCURRENTLY`) starts with
   `-- raylinea:no-transaction`, separates its statements with `--> statement-breakpoint` (the
@@ -66,7 +77,8 @@ anything, and refuses a URL typed after it.
 
 ## Done means
 
-`pnpm db:migrate` run twice on `raylinea_test` (the second applies nothing), then the invariants.
+`pnpm db:migrate` run twice on `raylinea_test` (the second applies nothing), then the invariants. A
+change to a studio table: the same with `migrate:studio` on `raylinea_test_studio`.
 
 ## Traps
 

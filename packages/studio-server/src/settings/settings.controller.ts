@@ -39,7 +39,6 @@ export class SettingsController {
     restoreTrancheTemplate: 'ungated',
     makeDefaultTrancheTemplate: 'ungated',
     previewTrancheSchedule: 'ungated',
-    saveHolidays: 'ungated',
   })
   @RouteAccessMap(documentSettingsContract, {
     effective: 'member',
@@ -60,8 +59,6 @@ export class SettingsController {
     restoreTrancheTemplate: MANAGE,
     makeDefaultTrancheTemplate: MANAGE,
     previewTrancheSchedule: MANAGE,
-    holidays: MANAGE,
-    saveHolidays: MANAGE,
   })
   handler(@Req() req: Request) {
     const tenantId = () => tenantIdOf(req);
@@ -144,11 +141,6 @@ export class SettingsController {
       makeDefaultTrancheTemplate: async ({ params }) => ({
         status: 200,
         body: await this.templates.makeDefaultTrancheTemplate(tenantId(), params.id, actOf(req)),
-      }),
-      holidays: async () => ({ status: 200, body: await this.settings.holidays(tenantId()) }),
-      saveHolidays: async ({ body }) => ({
-        status: 200,
-        body: await this.settings.saveHolidays(tenantId(), body, actOf(req)),
       }),
     });
   }

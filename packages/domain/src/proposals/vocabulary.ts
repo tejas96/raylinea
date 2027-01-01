@@ -113,3 +113,7 @@ export const PROPOSAL_LIMITS = {
  * it. A sentence of the terms, never a field: no expiry is stored or acted on.
  */
 export const PROPOSAL_VALIDITY_DAYS = 30;
+
+/** Where a deal stands for a product that connects to the studio: it knows no funnel of ours. */
+export const DEAL_CARD_STATES = ['open', 'closed', 'won'] as const;
+export type DealCardState = (typeof DEAL_CARD_STATES)[number];

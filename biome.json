@@ -412,10 +412,6 @@
       ]
     },
     {
-      "path": "./packages/config/biome/studio-side-reads-no-host-table.grit",
-      "includes": ["**/packages/server/src/**/*.ts", "**/packages/studio-server/src/**/*.ts"]
-    },
-    {
       "path": "./packages/config/biome/rights-not-roles.grit",
       "includes": [
         "**/packages/studio-server/src/**/*.ts",
@@ -999,6 +995,10 @@
                   "@raylinea/db": {
                     "importNames": ["createDb"],
                     "message": "A repository is given a DOOR, not a pool: the tenant handle is the only way to a tenant row. Building a second pool with createDb walks around the tenant handle and around the one holder with a shutdown hook, so a command that opens one never exits. Ask for TENANT_DB, REFERENCE_DB or ADMIN_DB. The two places that legitimately open a pool carry a biome-ignore at the call site naming why — it folds in HERE rather than into an override of its own, because an override REPLACES this rule's config for the files it matches and would switch the two bans above off."
+                  },
+                  "@raylinea/db/studio": {
+                    "importNames": ["createDb"],
+                    "message": "Ask for TENANT_DB, REFERENCE_DB or ADMIN_DB, as for the same name of @raylinea/db."
                   }
                 }
               }

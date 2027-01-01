@@ -7,7 +7,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   listFilterOf,
   PROPOSAL_STATUSES,

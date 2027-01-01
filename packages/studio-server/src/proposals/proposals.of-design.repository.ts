@@ -1,5 +1,5 @@
 import type { DesignProposalWrite } from '@raylinea/contracts';
-import { type DbTransaction, designVersion, proposal } from '@raylinea/db';
+import { type DbTransaction, designVersion, proposal } from '@raylinea/db/studio';
 import {
   designMonthsStated,
   type HouseWanted,

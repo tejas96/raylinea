@@ -17,19 +17,23 @@ interface FileIds {
   readonly membershipB: string;
 }
 
-/**
- * Migration 0013 — one pending file per tenant, on the admin path; and migration 0027 — one
- * person's photo per tenant pointing at it, so the leak loop reads `member_photo` over real rows
- * rather than an empty table isolated whatever RLS does.
- */
+/** Migration 0013 — one pending file per tenant, on the admin path. */
 export async function seedFiles(sql: postgres.Sql, ids: FileIds): Promise<void> {
-  const { tenantA, tenantB, userA, userB, fileA, fileB, membershipA, membershipB } = ids;
+  const { tenantA, tenantB, userA, userB, fileA, fileB } = ids;
   await sql`insert into file (id, tenant_id, subject_kind, subject_ref, provider, external_id,
       content_type, byte_size, checksum_sha256, uploaded_by, declared_at) values
     (${fileA}, ${tenantA}, 'tenant', ${tenantA}, 'local', ${`${tenantA}/${fileA}`},
      'image/png', 1, 'invariant', ${userA}, now()),
     (${fileB}, ${tenantB}, 'tenant', ${tenantB}, 'local', ${`${tenantB}/${fileB}`},
      'image/png', 1, 'invariant', ${userB}, now())`;
+}
+
+/**
+ * Migration 0027 — one person's photo per tenant pointing at the seeded file, so the leak loop
+ * reads `member_photo` over real rows rather than an empty table isolated whatever RLS does.
+ */
+export async function seedMemberPhotos(sql: postgres.Sql, ids: FileIds): Promise<void> {
+  const { tenantA, tenantB, fileA, fileB, membershipA, membershipB } = ids;
   await sql`insert into member_photo (membership_id, tenant_id, file_id, updated_at) values
     (${membershipA}, ${tenantA}, ${fileA}, now()),
     (${membershipB}, ${tenantB}, ${fileB}, now())`;

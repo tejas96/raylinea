@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type RoofPaperContent, roofPaperContentSchema } from '@raylinea/contracts';
-import { type DbTransaction, designPaper, type TenantPool } from '@raylinea/db';
+import { type DbTransaction, designPaper, type TenantPool } from '@raylinea/db/studio';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';

@@ -5,7 +5,7 @@ import {
   type DbTransaction,
   linkEvent,
   type TenantPool,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, desc, eq, gte, inArray } from 'drizzle-orm';
 import { dealHost } from '../deal/deal.public';

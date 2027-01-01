@@ -4,7 +4,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   tenant,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   CatalogAvailability,
   CatalogProvenanceLabel,

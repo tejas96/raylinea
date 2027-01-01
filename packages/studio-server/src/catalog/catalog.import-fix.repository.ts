@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { catalogImportRow, type TenantPool, type TenantScopedDb } from '@raylinea/db';
+import { catalogImportRow, type TenantPool, type TenantScopedDb } from '@raylinea/db/studio';
 import type {
   CatalogImportOutcomeCounts,
   CatalogImportState,

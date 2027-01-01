@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { DesignProposalWrite } from '@raylinea/contracts';
-import { type DbTransaction, proposal, type TenantPool } from '@raylinea/db';
+import { type DbTransaction, proposal, type TenantPool } from '@raylinea/db/studio';
 import {
   type FormatPack,
   type HouseWanted,

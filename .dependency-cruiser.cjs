@@ -474,6 +474,14 @@ module.exports = {
       to: { path: '^packages/db/', pathNot: '(^|/)uuid\\.' },
     },
     {
+      name: 'studio-side-reads-no-host-table',
+      severity: 'error',
+      comment:
+        'the studio side and the server base under it take their tables from @raylinea/db/studio, which has no table of the product around the studio. A deal, its customer and its contacts are joined through dealRows() and dealContactRows(), or asked of dealHost() (deal.public.ts); the base asks a registry the host fills.',
+      from: { path: '^packages/(server|studio-server)/src/' },
+      to: { path: '^@raylinea/db$|^packages/db/(src|dist)/', pathNot: '/(studio|uuid)\\.[a-z.]+$' },
+    },
+    {
       name: 'drizzle-in-repositories-only',
       severity: 'error',
       comment: 'the ORM itself is fenced with the same boundary as packages/db.',

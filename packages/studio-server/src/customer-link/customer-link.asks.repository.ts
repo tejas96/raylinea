@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { callbackRequest, customerQuestion, type TenantPool } from '@raylinea/db';
+import { callbackRequest, customerQuestion, type TenantPool } from '@raylinea/db/studio';
 import {
   callBackDueAt,
   callRequestDueAt,

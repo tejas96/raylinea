@@ -6,7 +6,7 @@ import {
   designVersion,
   type TenantPool,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   type DrawingStage,
   type RoofFacts,

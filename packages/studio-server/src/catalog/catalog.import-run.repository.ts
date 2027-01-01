@@ -7,7 +7,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   uuidv7,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   CATALOG_IMPORT_OPEN_RESULTS,
   CATALOG_IMPORT_RUN_BATCH_ROWS,

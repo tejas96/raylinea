@@ -3,7 +3,6 @@ import type {
   BusinessProfileRead,
   BusinessProfileWrite,
   EffectiveSettings as EffectiveSettingsWire,
-  Holidays,
   TaxRegistrations,
 } from '@raylinea/contracts';
 import {
@@ -38,7 +37,7 @@ export interface ProposalSettings {
 
 /**
  * Tenant settings: the one resolved read, and the
- * writes to the profile, the registrations, the branding and the calendar. Every decision is
+ * writes to the profile, the registrations and the branding. Every decision is
  * domain's — what a missing setting means, whether a registration reads as one, which shade
  * carries words — and this orders the reads and writes around them. A per-setting read serves
  * the setting IN FORCE, so a screen edits what a document would print.
@@ -129,16 +128,6 @@ export class SettingsService {
     });
     const saved = await this.scoped.replaceTaxRegistrations(tenantId, body.registrations, act);
     return { registrations: [...saved] };
-  }
-
-  async holidays(tenantId: string): Promise<Holidays> {
-    const read = await this.scoped.everything(tenantId);
-    if (read === null) throw notVisible();
-    return { holidays: [...read.settings.holidays] };
-  }
-
-  async saveHolidays(tenantId: string, body: Holidays, act: Act): Promise<Holidays> {
-    return { holidays: [...(await this.scoped.replaceHolidays(tenantId, body.holidays, act))] };
   }
 
   /**

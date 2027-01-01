@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { SavedPartWrite } from '@raylinea/contracts';
-import { type DbTransaction, savedPart, type TenantPool } from '@raylinea/db';
+import { type DbTransaction, savedPart, type TenantPool } from '@raylinea/db/studio';
 import type { AuditEventType, SavedPartKind } from '@raylinea/domain';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

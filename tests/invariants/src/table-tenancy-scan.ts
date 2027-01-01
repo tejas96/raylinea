@@ -53,6 +53,10 @@ const GLOBAL_TABLES: Record<string, string> = {
     'the last number of each market\u2019s credit-note series in each fiscal year — ' +
     'unreachable: the series is the platform\u2019s across every company, taken in the refund ' +
     'transaction on the admin path',
+  product:
+    'a product that connects to the studio — unreachable: it is read before any company is known, ' +
+    'on the admin path alone. Only the studio’s own database has it',
+  product_key: 'the hash of a product’s secret key — unreachable, as `product`',
   schema_migrations: 'the migration ledger; server-internal, sha256-locked by the runner',
 };
 
@@ -120,6 +124,9 @@ const GLOBAL_UNIQUES: Record<string, string> = {
     'the rate ledger’s insertion order, an identity column the database alone numbers: ' +
     'its uniqueness is what settles two entries on one date, and no tenant ever supplies a ' +
     'value, so no two tenants can meet on one',
+  company_card_product_ref_key:
+    'the product’s own id of a company, which its card names before any tenant is known — one ' +
+    'company of one product is one tenant',
   subscription_payment_charge_ref_key:
     'the gateway’s own charge reference, the one idempotency key of a collected charge: ' +
     'the gateway alone mints it, unique across our one platform account, and a webhook names the ' +

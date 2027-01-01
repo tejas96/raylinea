@@ -5,7 +5,7 @@ import {
   bomItemsSchema,
   bomOwnSchema,
 } from '@raylinea/contracts';
-import { bomItem, designDocument, type TenantPool } from '@raylinea/db';
+import { bomItem, designDocument, type TenantPool } from '@raylinea/db/studio';
 import { BOM_OWN_MAX, type BomOwn, ownItemKeyOf } from '@raylinea/domain';
 import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
 import type { Act } from '@raylinea/server/auth/session-context';

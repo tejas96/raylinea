@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { proposal, type TenantPool } from '@raylinea/db';
+import { proposal, type TenantPool } from '@raylinea/db/studio';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, eq, sql } from 'drizzle-orm';
 

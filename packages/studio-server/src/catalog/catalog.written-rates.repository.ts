@@ -1,4 +1,4 @@
-import type { TenantScopedDb } from '@raylinea/db';
+import type { TenantScopedDb } from '@raylinea/db/studio';
 import { type SQL, sql } from 'drizzle-orm';
 import type { ItemRate } from './catalog.rates.repository';
 

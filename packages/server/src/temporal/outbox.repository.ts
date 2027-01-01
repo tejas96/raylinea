@@ -1,5 +1,5 @@
 import type { WorkflowDefinition, WorkflowInput } from '@raylinea/contracts/workflows';
-import { type DbTransaction, orchestrationOutbox } from '@raylinea/db';
+import { type DbTransaction, orchestrationOutbox } from '@raylinea/db/studio';
 import { sql } from 'drizzle-orm';
 
 /**

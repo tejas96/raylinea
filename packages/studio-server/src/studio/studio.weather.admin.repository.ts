@@ -7,7 +7,7 @@ import {
   stormPoint,
   type WeatherTable,
   weatherTableLoad,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { inArray, sql } from 'drizzle-orm';
 import type { CoastRow } from './internal/coast-load';

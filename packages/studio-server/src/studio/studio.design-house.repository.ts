@@ -7,7 +7,7 @@ import {
   designVersionHouse,
   designVersionSun,
   type TenantPool,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type {
   House3d,
   HousePictureKind,

@@ -5,7 +5,7 @@ import {
   proposalShare,
   proposalVersion,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { type DeviceClass, type LinkSection } from '@raylinea/domain';
 import { versionSnapshotOf } from '@raylinea/domain/server';
 import { memberNameOf } from '@raylinea/server/db/members.repository';

@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
-import type { TenantPool } from '@raylinea/db';
+import type { TenantPool } from '@raylinea/db/studio';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { type ProposalLinks, ProposalLinksRegistry } from '../proposals/proposals.public';
 import {

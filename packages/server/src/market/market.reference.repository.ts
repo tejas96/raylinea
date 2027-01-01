@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type Db, marketPack, marketPackVersion } from '@raylinea/db';
+import { type Db, marketPack, marketPackVersion } from '@raylinea/db/studio';
 import type { PackEnvelope } from '@raylinea/domain';
 import { desc, eq } from 'drizzle-orm';
 import { REFERENCE_DB } from '../db/reference.token';

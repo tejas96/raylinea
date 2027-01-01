@@ -114,7 +114,7 @@ export const effectiveSettingsSchema = z.object({
   defaultTrancheTemplate: resolved(
     trancheTemplateWriteSchema.extend({ id: uuidSchema.nullable() }),
   ),
-  /** The days in force: the pack's floor plus the tenant's additions, sorted. */
+  /** The market's own days. No document reads a holiday; installed apps refuse an answer without them. */
   holidays: resolved(z.array(calendarDateSchema)),
   locale: resolved(localeSchema),
   /**
@@ -234,19 +234,6 @@ export const documentSettingsContract = c.router({
     responses: { 200: timelineTemplateReadSchema, ...guarded },
   },
   ...trancheTemplateRoutes,
-  holidays: {
-    method: 'GET',
-    path: '/settings/holidays',
-    summary: 'The tenant’s own holidays — its additions to the pack calendar',
-    responses: { 200: holidaysSchema, ...guarded },
-  },
-  saveHolidays: {
-    method: 'PUT',
-    path: '/settings/holidays',
-    body: holidaysSchema,
-    summary: 'Replace the tenant’s additions; the pack’s days stay in force whatever is sent',
-    responses: { 200: holidaysSchema, ...guarded },
-  },
 });
 
 /** The company's settings that no document reads: the product around the studio serves these. */
@@ -263,6 +250,19 @@ export const companySettingsContract = c.router({
     body: quietHoursSchema.strict(),
     summary: 'Set this company’s own quiet window — the record always lands either way',
     responses: { 200: resolved(quietHoursSchema), ...guarded },
+  },
+  holidays: {
+    method: 'GET',
+    path: '/settings/holidays',
+    summary: 'The tenant’s own holidays — its additions to the pack calendar',
+    responses: { 200: holidaysSchema, ...guarded },
+  },
+  saveHolidays: {
+    method: 'PUT',
+    path: '/settings/holidays',
+    body: holidaysSchema,
+    summary: 'Replace the tenant’s additions; the pack’s days stay in force whatever is sent',
+    responses: { 200: holidaysSchema, ...guarded },
   },
   ...collectionsSettingsRoutes,
 });

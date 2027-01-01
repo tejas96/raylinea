@@ -7,7 +7,7 @@ import {
   designVersion,
   type TenantPool,
   userAccount,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import { type DesignSignKind, type RoofFacts } from '@raylinea/domain';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { memberNameOf } from '@raylinea/server/db/members.repository';

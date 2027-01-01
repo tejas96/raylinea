@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Task } from '@raylinea/contracts';
-import { acceptanceRecord, proposalVersion, type TenantPool } from '@raylinea/db';
+import { acceptanceRecord, proposalVersion, type TenantPool } from '@raylinea/db/studio';
 import type { FormatPack } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import {

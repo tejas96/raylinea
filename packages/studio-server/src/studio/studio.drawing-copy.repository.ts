@@ -1,5 +1,5 @@
 import { studioDocumentSchema } from '@raylinea/contracts';
-import { type DbTransaction, designDocument } from '@raylinea/db';
+import { type DbTransaction, designDocument } from '@raylinea/db/studio';
 import { drawingCopied, type RoofFacts } from '@raylinea/domain';
 import type { Act } from '@raylinea/server/auth/session-context';
 import { and, eq } from 'drizzle-orm';

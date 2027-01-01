@@ -1,5 +1,5 @@
 import type { MemberRef } from '@raylinea/contracts';
-import { type DbTransaction, design, designDocument } from '@raylinea/db';
+import { type DbTransaction, design, designDocument } from '@raylinea/db/studio';
 import { activeMembersHolding, activeOwnersOf } from '@raylinea/server/db/members.repository';
 import { and, eq } from 'drizzle-orm';
 import { deal, dealRows, itsDeal, memberWhoMay } from '../deal/deal.public';

@@ -1,5 +1,5 @@
 import { MAX_RATES_PER_VERSION } from '@raylinea/contracts';
-import { catalogRateEntry, type TenantScopedDb, userAccount } from '@raylinea/db';
+import { catalogRateEntry, type TenantScopedDb, userAccount } from '@raylinea/db/studio';
 import {
   type BoughtThing,
   basisPointsToPercent,

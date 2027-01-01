@@ -1,4 +1,4 @@
-import { catalogImportRow, type TenantScopedDb } from '@raylinea/db';
+import { catalogImportRow, type TenantScopedDb } from '@raylinea/db/studio';
 import type { CatalogImportCells, ImportNamedItem } from '@raylinea/domain';
 import { and, eq, inArray } from 'drizzle-orm';
 import { type NamedItem, namedIn } from './catalog.slice.repository';

@@ -1,5 +1,5 @@
 import type { CustomerLink } from '@raylinea/contracts';
-import { customerLink, type DbTransaction, linkEvent, userAccount } from '@raylinea/db';
+import { customerLink, type DbTransaction, linkEvent, userAccount } from '@raylinea/db/studio';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { memberRefOf } from '@raylinea/server/wire-parts';

@@ -1,6 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { catalogImportWorkflow } from '@raylinea/contracts/workflows';
-import { catalogImportJob, type TenantPool, type TenantScopedDb, uuidv7 } from '@raylinea/db';
+import {
+  catalogImportJob,
+  type TenantPool,
+  type TenantScopedDb,
+  uuidv7,
+} from '@raylinea/db/studio';
 import {
   CATALOG_IMPORT_MAPPABLE_STATES,
   type CatalogImportEntryPoint,

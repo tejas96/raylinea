@@ -4,7 +4,7 @@ import {
   type TenantPool,
   type TenantScopedDb,
   tenantCatalogOverride,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import type { Act } from '@raylinea/server/auth/session-context';
 import type { CreationKey } from '@raylinea/server/creation-key';
 import { TENANT_DB } from '@raylinea/server/db/tenant.token';

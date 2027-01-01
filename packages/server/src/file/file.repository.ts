@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { file, type TenantPool, type TenantScopedDb, uuidv7 } from '@raylinea/db';
+import { file, type TenantPool, type TenantScopedDb, uuidv7 } from '@raylinea/db/studio';
 import type { FileContentType, StorageProvider, SubjectKind } from '@raylinea/domain';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Act } from '../auth/session-context';

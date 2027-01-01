@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { type DbTransaction, design, type TenantPool, userAccount } from '@raylinea/db';
+import { type DbTransaction, design, type TenantPool, userAccount } from '@raylinea/db/studio';
 import type { DesignMount } from '@raylinea/domain';
 import { type Reader } from '@raylinea/server/auth/reader';
 import { memberNameOf } from '@raylinea/server/db/members.repository';

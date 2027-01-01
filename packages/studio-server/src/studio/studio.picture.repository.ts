@@ -8,7 +8,7 @@ import {
   type TenantPool,
   userAccount,
   uuidv7,
-} from '@raylinea/db';
+} from '@raylinea/db/studio';
 import {
   type DesignActRefusal,
   type DesignPictureFileRole,

@@ -1,6 +1,6 @@
 import { Injectable, type OnApplicationShutdown, type Provider } from '@nestjs/common';
 // biome-ignore lint/style/noRestrictedImports: this file IS the one holder that opens the pools
-import { createDb, tenantPool } from '@raylinea/db';
+import { createDb, tenantPool } from '@raylinea/db/studio';
 import { ENV } from '../env';
 import { ADMIN_DB } from './admin.token';
 import { REFERENCE_DB } from './reference.token';
@@ -17,10 +17,15 @@ import { TENANT_DB } from './tenant.token';
  */
 @Injectable()
 export class DbPools implements OnApplicationShutdown {
-  readonly runtime = createDb(ENV.DATABASE_URL, { max: ENV.DB_POOL_MAX });
-  readonly admin = createDb(ENV.DATABASE_ADMIN_URL ?? ENV.DATABASE_URL, {
-    max: ENV.DB_ADMIN_POOL_MAX,
+  readonly runtime: ReturnType<typeof createDb> = createDb(ENV.DATABASE_URL, {
+    max: ENV.DB_POOL_MAX,
   });
+  readonly admin: ReturnType<typeof createDb> = createDb(
+    ENV.DATABASE_ADMIN_URL ?? ENV.DATABASE_URL,
+    {
+      max: ENV.DB_ADMIN_POOL_MAX,
+    },
+  );
 
   async onApplicationShutdown(): Promise<void> {
     await Promise.all([this.runtime.client.end(), this.admin.client.end()]);

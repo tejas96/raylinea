@@ -1,5 +1,5 @@
 import type { MemberRef } from '@raylinea/contracts';
-import type { DbTransaction } from '@raylinea/db';
+import type { DbTransaction } from '@raylinea/db/studio';
 import { type Capability, type LeadScope, may } from '@raylinea/domain';
 import type { Reader } from '@raylinea/server/auth/reader';
 import { activeMemberOf } from '@raylinea/server/db/members.repository';

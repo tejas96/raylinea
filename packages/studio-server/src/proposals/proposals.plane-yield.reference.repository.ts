@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { PlaneAnswer } from '@raylinea/contracts';
-import { type Db, energyPlaneYield } from '@raylinea/db';
+import { type Db, energyPlaneYield } from '@raylinea/db/studio';
 import type { Coordinate } from '@raylinea/domain';
 import { REFERENCE_DB } from '@raylinea/server/db/reference.token';
 import { and, desc, eq } from 'drizzle-orm';

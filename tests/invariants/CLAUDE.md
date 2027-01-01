@@ -20,6 +20,8 @@ pnpm turbo test
 
 - A check that needs no database goes above the `DATABASE_URL` early return in `run.ts`, so it
   never skips.
+- The db checks run on the product's database or on the studio's own: its migration history says
+  which (`src/which-database.ts`), and each is held to its own model.
 - Db checks target the EXISTING local container. Never create a container or clone a database.
 
 ## Traps
