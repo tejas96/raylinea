@@ -187,11 +187,13 @@ export {
 export { PROPOSAL_START_MODES, type ProposalStartMode } from './start-mode';
 export {
   answerProposal,
+  type DealStanding,
   liveOnItsLead,
   PROPOSAL_ACT_REFUSALS,
   PROPOSAL_STATUSES_ON_A_LINK,
   type ProposalActRefusal,
   type ProposalActResult,
+  type ProposalShareResult,
   type ProposalStatusFacts,
   shareProposal,
   statusWhenLeadCloses,

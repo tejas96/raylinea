@@ -5,7 +5,7 @@ import {
   storageGaugeWorkflow,
   type UsageRecordActivities,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { UsageService } from './usage.service';
 
 /** Storage is a nightly gauge. */

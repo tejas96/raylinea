@@ -5,10 +5,10 @@ import {
   type Merged,
   type MergePreview,
 } from '@raylinea/contracts';
-import type { Act } from '../../common/auth/session-context';
-import { ContractException, refusalWithFacts } from '../../common/errors/contract-exception';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { ContractException, refusalWithFacts } from '@raylinea/server/errors/contract-exception';
 import { CrmMergeRepository } from './crm.merge.repository';
-import type { LeadReader } from './internal/reader';
 
 const notFound = () => new NotFoundException('No such customer.');
 
@@ -23,7 +23,7 @@ export class CrmMergeService {
   constructor(@Inject(CrmMergeRepository) private readonly merges: CrmMergeRepository) {}
 
   async preview(
-    reader: LeadReader,
+    reader: Reader,
     pair: { readonly survivorId: string; readonly loserId: string },
   ): Promise<MergePreview> {
     if (pair.survivorId === pair.loserId) {
@@ -39,7 +39,7 @@ export class CrmMergeService {
     return preview;
   }
 
-  async merge(reader: LeadReader, input: MergeCustomers, act: Act): Promise<Merged> {
+  async merge(reader: Reader, input: MergeCustomers, act: Act): Promise<Merged> {
     const outcome = await this.merges.merge(reader, input, act);
     const declared = customerMergeContract.merge.responses;
     switch (outcome.kind) {

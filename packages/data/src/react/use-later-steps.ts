@@ -1,10 +1,10 @@
 'use client';
 import {
   type History,
-  holdsOutright,
   isBoxId,
   isCableName,
   isStringId,
+  mayFully,
   STEPS_IN_HAND,
   type StepInHand,
   type StudioDocument,
@@ -26,8 +26,8 @@ import { useEnergyHand } from './use-energy-hand';
 import { useObjectsFeet } from './use-objects-feet';
 import { usePointing } from './use-pointing';
 import { useResultWindow } from './use-result-window';
+import { useRights } from './use-rights';
 import { useRowsHeld } from './use-rows-held';
-import { useSession } from './use-session';
 import { type StepsInHand, stepTaken, useStepIn3d } from './use-step-in-hand';
 import { useStepsRail } from './use-steps-rail';
 import { useStudioMeasure } from './use-studio-measure';
@@ -107,7 +107,7 @@ export function useLaterSteps(
   const look = useCustomerLook(steps.step);
   const window = useResultWindow(steps.step);
   // Who may sign is told there how many things are to check, before the window stands open.
-  const signer = holdsOutright(useSession().user?.tenant?.roles ?? [], SIGNS_DESIGNS);
+  const signer = mayFully(useRights(), SIGNS_DESIGNS);
   const signing = signer && steps.step === 'result';
   const customer = look.stands === 'open' || look.house.on || look.house.aside;
   // The step that opened another one, to change what is in its way there: *Back to* leads to it.

@@ -1,6 +1,6 @@
 import { HttpStatus } from '@nestjs/common';
 import { type FormatPack, phoneE164Of } from '@raylinea/domain';
-import { ContractException } from '../../../common/errors/contract-exception';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
 
 /**
  * A typed number read the market's way. A number the pack cannot read whole is refused

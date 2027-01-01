@@ -13,11 +13,11 @@ import {
   formatTime,
 } from '@raylinea/domain';
 import { createTranslator, crmMessageTemplate } from '@raylinea/i18n';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmMessagesRepository, type MessageFacts } from './crm.messages.repository';
-import type { LeadReader } from './internal/reader';
 
 /**
  * Customer messages as copy-paste text: the message's
@@ -35,7 +35,7 @@ export class CrmMessagesService {
   ) {}
 
   async compose(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: ComposeMessage,
     headers: CreateHeaders,

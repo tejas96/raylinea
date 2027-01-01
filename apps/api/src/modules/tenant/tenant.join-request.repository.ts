@@ -1,14 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { notification, type TenantPool } from '@raylinea/db';
-import type { UiLanguage } from '@raylinea/domain';
+import type { TenantQuietHours, UiLanguage } from '@raylinea/domain';
+import { activeOwnersOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, inArray } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import {
-  activeOwnersOf,
-  type NoticeWords,
-  recordNotificationsTo,
-  type TenantQuietHours,
-} from '../notification/notification.public';
+import { type NoticeWords, recordNotificationsTo } from '../notification/notification.public';
 
 /**
  * The join request's write, inside the MATCHED company's own transaction: the asker

@@ -20,8 +20,8 @@ import {
   wake,
   wakeInstantOf,
 } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, desc, eq, isNull, lte, max, ne, or, type SQL, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { raiseTask } from './crm.raised-tasks.repository';
 import { leadLifecycleColumns, recordLeadMoves } from './crm.timeline.repository';
 import {

@@ -11,6 +11,7 @@ import * as crmDailySweep from './crm-daily-sweep';
 import * as customer from './customer';
 import * as customerLink from './customer-link';
 import * as dashboard from './dashboard';
+import * as deal from './deal';
 import * as design from './design';
 import * as designDrawings from './design-drawings';
 import * as designHouse from './design-house';
@@ -96,6 +97,7 @@ export const schema = {
   ...leadImport,
   ...crmDailySweep,
   ...dashboard,
+  ...deal,
   ...proposal,
   ...design,
   ...bomRates,
@@ -128,6 +130,7 @@ export * from './crm-daily-sweep';
 export * from './customer';
 export * from './customer-link';
 export * from './dashboard';
+export * from './deal';
 export * from './design';
 export * from './design-drawings';
 export * from './design-house';

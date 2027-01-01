@@ -24,6 +24,7 @@ import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
 import { type PaymentTermsScreen, usePaymentTermsScreen } from './use-payment-terms-screen';
 import { useProposalMarketNames } from './use-proposal-market-names';
 import { type ProposalTemplatePage, useProposalTemplate } from './use-proposal-template';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { useTenantId } from './use-tenant-id';
 
@@ -153,6 +154,7 @@ export function useProposalTemplateScreen(
   said: TemplateSampleWords,
 ): ProposalTemplateScreen {
   const { user } = useSession();
+  const rights = useRights();
   const tenantId = useTenantId();
   const page = useProposalTemplate(defaults);
   const plans = usePaymentTermsScreen(standard);
@@ -172,7 +174,7 @@ export function useProposalTemplateScreen(
     (picture) => page.edit({ kind: 'coverPicture', picture }),
   );
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'proposal_templates'),
+    allowed: opensSettingsRow(rights, 'proposal_templates'),
     page,
     view: templateViewOf(page.draft, page.unreadSections.length),
     part,

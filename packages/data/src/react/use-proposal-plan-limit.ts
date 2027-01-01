@@ -1,8 +1,9 @@
 'use client';
-import { can } from '@raylinea/domain';
+import { may } from '@raylinea/domain';
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../cache/keys';
 import { useRepositories } from './context';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 
 /** This cycle's proposal count against the plan, and when the count starts again. */
@@ -21,8 +22,9 @@ export interface ProposalPlanLimit {
 export function useProposalPlanLimit(open: boolean): ProposalPlanLimit | null {
   const repositories = useRepositories();
   const { user } = useSession();
+  const rights = useRights();
   const tenantId = user?.tenant?.id ?? '';
-  const mayRead = can(user?.tenant?.roles ?? [], 'billing.view_usage_and_invoices');
+  const mayRead = may(rights, 'billing.view_usage_and_invoices');
   const usage = useQuery({
     queryKey: queryKeys.billing.usage(tenantId),
     queryFn: ({ signal }) => repositories.billingUsage.usage(signal),

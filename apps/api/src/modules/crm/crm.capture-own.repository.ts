@@ -1,7 +1,7 @@
 import { type DbTransaction, lead } from '@raylinea/db';
 import { assign } from '@raylinea/domain';
+import type { Act } from '@raylinea/server/auth/session-context';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
 import { memberRefOf, openLeadCountOf } from './crm.assign-load.repository';
 import { assignedLeadColumns, recordHandOver } from './crm.assignment.repository';
 import type { MadeLead } from './crm.new-lead.repository';

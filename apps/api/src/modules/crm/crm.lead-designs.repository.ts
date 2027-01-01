@@ -13,6 +13,6 @@ export async function designCountOf(
   const [row] = await tx
     .select({ designs: count() })
     .from(design)
-    .where(and(eq(design.tenantId, tenantId), eq(design.leadId, leadId)));
+    .where(and(eq(design.tenantId, tenantId), eq(design.dealId, leadId)));
   return row?.designs ?? 0;
 }

@@ -8,8 +8,8 @@ import {
   type PlanPick,
 } from '@raylinea/contracts';
 import { platformSaleTotal } from '@raylinea/domain/server';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { PinoLogger } from 'nestjs-pino';
-import { ContractException } from '../../common/errors/contract-exception';
 import { CheckoutService } from './checkout.service';
 import { EntitlementService } from './entitlement.service';
 import { atGateway } from './internal/at-gateway';

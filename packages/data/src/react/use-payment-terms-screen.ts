@@ -1,7 +1,7 @@
 'use client';
 import { opensSettingsRow, type TrancheCard, type TrancheTemplateDefault } from '@raylinea/domain';
 import { useState } from 'react';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { type PaymentTermsPage, useTrancheTemplates } from './use-tranche-templates';
 
 /**
@@ -46,7 +46,7 @@ export interface PaymentTermsScreen {
 
 /** Fills `PaymentTermsScreen`; `standard` is the default split in the reader's words (`documentDefaults`). */
 export function usePaymentTermsScreen(standard: TrancheTemplateDefault): PaymentTermsScreen {
-  const { user } = useSession();
+  const rights = useRights();
   const page = useTrancheTemplates(standard);
   const [archived, setArchived] = useState(false);
   const [picking, setPicking] = useState<number | null>(null);
@@ -69,7 +69,7 @@ export function usePaymentTermsScreen(standard: TrancheTemplateDefault): Payment
   };
 
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'payment_terms'),
+    allowed: opensSettingsRow(rights, 'payment_terms'),
     page,
     archived,
     cards: archived ? page.cards.archived : page.cards.inUse,

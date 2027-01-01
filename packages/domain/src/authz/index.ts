@@ -33,6 +33,8 @@ export {
   roleReference,
   visibilityScope,
 } from './reference';
+export type { Rights } from './rights';
+export { may, mayFully, rightsOfRoles } from './rights';
 export type { RoleCard, RoleCardDecider, RoleCardLineKey, RoleCardNames } from './role-card';
 export {
   ROLE_CARD_LIMITS,

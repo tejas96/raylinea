@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 // biome-ignore lint/style/noRestrictedImports: one throwaway connection, no tenant data — see below
 import { createDb, ping } from '@raylinea/db';
-import { ENV } from '../../config/env';
+import { ENV } from '@raylinea/server/env';
 
 /**
  * Readiness probe's database check. It lives in a repository because it touches Postgres —

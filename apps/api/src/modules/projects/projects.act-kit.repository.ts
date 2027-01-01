@@ -10,7 +10,7 @@ import {
   stepsProve,
   type VersionInForceRefusal,
 } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
+import type { Act } from '@raylinea/server/auth/session-context';
 import type { ProjectReader } from './internal/reader';
 import { type LockedProject, proofFactsOf, standingOfLocked } from './projects.lock.repository';
 import {

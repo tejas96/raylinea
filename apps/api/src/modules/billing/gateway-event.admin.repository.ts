@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { billingGatewayEvent, type Db } from '@raylinea/db';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** The transport dedupe of the gateway's messages: a global table, on the admin path. */
 @Injectable()

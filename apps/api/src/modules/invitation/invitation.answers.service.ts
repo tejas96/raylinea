@@ -1,12 +1,12 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { inviteDeclinedNotice, reinviteRequestedNotice, type Translator } from '@raylinea/i18n';
-import { hashSecret } from '../../common/auth/secrets';
+import { hashSecret } from '@raylinea/server/auth/secrets';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   type NoticeWords,
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { InvitationAdminRepository } from './invitation.admin.repository';
 import {
   type AnswerNotice,
@@ -27,7 +27,7 @@ export class InvitationAnswersService {
     @Inject(InvitationAdminRepository) private readonly landings: InvitationAdminRepository,
     @Inject(InvitationAnswersAdminRepository)
     private readonly answers: InvitationAnswersAdminRepository,
-    @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
   ) {}
 
@@ -69,7 +69,7 @@ export class InvitationAnswersService {
       wordsIn: await renderedInEveryLanguage((translate) =>
         words(translate, row.inviteeName, row.companyName),
       ),
-      quietHours: await this.settings.quietHoursOf(row.tenantId),
+      quietHours: await this.quiet.of(row.tenantId),
     };
   }
 }

@@ -9,9 +9,9 @@ import {
   userAccount,
 } from '@raylinea/db';
 import type { CalendarDate } from '@raylinea/domain';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, gt, isNotNull, isNull, lte, or, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from '../crm/crm.public';
 
 /** What a payment's receipt prints: the payment, its part, and the ledger as it stood. */
 export interface ReceiptFacts {

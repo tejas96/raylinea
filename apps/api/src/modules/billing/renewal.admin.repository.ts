@@ -15,9 +15,9 @@ import {
   OVERAGE_SETTLE_DAYS,
   type Tier,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, isNotNull, lte, or, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { ADMIN_DB } from '../../common/db/admin.token';
 import { lockSubscription, subscriptionRail } from './charge-standing.admin.repository';
 import { type InvoiceFor, issueInvoice, workOutInvoice } from './invoice.admin.repository';
 import { addOnsForLink } from './overage-invoicing.admin.repository';

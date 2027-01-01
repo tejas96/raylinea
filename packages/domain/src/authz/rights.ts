@@ -1,0 +1,42 @@
+import { designScopeOf, type LeadScope, leadScopeOf } from '../crm/lead-scope';
+import type { Capability } from './capabilities';
+import { holdsOutright } from './outright';
+import { grantedCapabilities } from './policy';
+import { signsAsOwnWork } from './role-kinds';
+import type { RolePreset } from './roles';
+
+/**
+ * What a person may do and see, with no word about their role. The studio, the proposals, the
+ * customer's link and the catalog ask this alone, so a product with other roles than ours can say it
+ * for its own people.
+ */
+export interface Rights {
+  /** Every act the person may do, also where a limit stands on it: enough to read. */
+  readonly held: ReadonlySet<Capability>;
+  /** The acts with no limit: what a write asks. */
+  readonly outright: ReadonlySet<Capability>;
+  /** A design waits for this person's sign first, and not for the owner's, who may sign too. */
+  readonly signsAsOwnWork: boolean;
+  /** The deals the person may see and act on. */
+  readonly leads: LeadScope;
+  /** The deals whose designs the person may read. */
+  readonly designs: LeadScope;
+}
+
+/** The rights that Raylinea's own roles give. */
+export function rightsOfRoles(roles: readonly RolePreset[]): Rights {
+  const held = grantedCapabilities(roles);
+  return {
+    held: new Set(held),
+    outright: new Set(held.filter((one) => holdsOutright(roles, one))),
+    signsAsOwnWork: signsAsOwnWork(roles),
+    leads: leadScopeOf(roles),
+    designs: designScopeOf(roles),
+  };
+}
+
+/** Whether the person may do this, with or without a limit: opens a read, never a write. */
+export const may = (rights: Rights, act: Capability): boolean => rights.held.has(act);
+
+/** Whether the person may do this with no limit: every write, and every act a screen offers. */
+export const mayFully = (rights: Rights, act: Capability): boolean => rights.outright.has(act);

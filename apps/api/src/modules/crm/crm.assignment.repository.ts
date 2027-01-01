@@ -1,13 +1,12 @@
 import type { MemberRef } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead, leadAssignment } from '@raylinea/db';
-import type { LeadActResult, UiLanguage } from '@raylinea/domain';
+import type { LeadActResult, TenantQuietHours, UiLanguage } from '@raylinea/domain';
+import type { Act } from '@raylinea/server/auth/session-context';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
 import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { leadCustomerJoin } from './crm.lead-columns.repository';
 import { handOverOpenTasks } from './crm.raised-tasks.repository';

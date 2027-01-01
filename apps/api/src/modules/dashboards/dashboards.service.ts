@@ -13,11 +13,12 @@ import {
   WIN_RATE_WINDOW_DAYS,
 } from '@raylinea/domain';
 import { minorUnitsToDecimal, pipelineForecast, sumMinorUnits } from '@raylinea/domain/server';
-import type { Act } from '../../common/auth/session-context';
-import { ContractException } from '../../common/errors/contract-exception';
-import { minorUnitsOnField } from '../../common/errors/minor-units-on-field';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { minorUnitsOnField } from '@raylinea/server/errors/minor-units-on-field';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import { ProjectsPaymentsService } from '../projects/projects.public';
-import { SettingsService } from '../settings/settings.public';
 import { DashboardsRepository } from './dashboards.repository';
 import { DashboardsTargetRepository } from './dashboards.target.repository';
 import { firstDayOf, monthOf } from './internal/clock';
@@ -72,13 +73,14 @@ export class DashboardsService {
     @Inject(DashboardsTargetRepository) private readonly targets: DashboardsTargetRepository,
     @Inject(ProjectsPaymentsService) private readonly payments: ProjectsPaymentsService,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
   ) {}
 
   async owner(reader: DashboardReader, now: number): Promise<OwnerDashboard> {
     const { tenantId } = reader.leads;
     const [pack, { timezone }] = await Promise.all([
       this.settings.packOf(tenantId),
-      this.settings.quietHoursOf(tenantId),
+      this.quiet.of(tenantId),
     ]);
     const today = localDate(now, timezone);
     const month = monthOf(today);
@@ -197,7 +199,7 @@ export class DashboardsService {
     const { tenantId } = reader.leads;
     const [pack, { timezone }] = await Promise.all([
       this.settings.packOf(tenantId),
-      this.settings.quietHoursOf(tenantId),
+      this.quiet.of(tenantId),
     ]);
     if (body.month !== monthOf(localDate(act.now, timezone))) {
       throw new ContractException(

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { TenantPool } from '@raylinea/db';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { meterUsage } from './usage-meter.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { meterUsage } from '@raylinea/server/usage-meter.repository';
 
 /** A sign-in code that opened a session into a company, as the ledger meters it. */
 export interface SignInCode {

@@ -1,8 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { formatMoneyPlainly } from '@raylinea/domain';
 import { paymentDueNotice } from '@raylinea/i18n';
+import { SettingsService } from '@raylinea/studio-server/settings';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import { renderedInEveryLanguage } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import type { PaymentNoticeWords } from './projects.payment-notices.repository';
 
 /**
@@ -11,13 +12,16 @@ import type { PaymentNoticeWords } from './projects.payment-notices.repository';
  */
 @Injectable()
 export class ProjectsPaymentWordsService {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
-  constructor(@Inject(SettingsService) private readonly settings: SettingsService) {}
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  constructor(
+    @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
+  ) {}
 
   async wordsOf(tenantId: string): Promise<PaymentNoticeWords> {
     const [pack, quietHours] = await Promise.all([
       this.settings.packOf(tenantId),
-      this.settings.quietHoursOf(tenantId),
+      this.quiet.of(tenantId),
     ]);
     const formats = pack.formats;
     return {

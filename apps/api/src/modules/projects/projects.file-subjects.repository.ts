@@ -1,9 +1,9 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
 import { file, project, projectFile, projectPayment, type TenantPool } from '@raylinea/db';
 import { can, moneyScopeOf, projectScopeOf, seesOnlyTheJob } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { FileSubjectRegistry, type SubjectPerson } from '@raylinea/server/file';
 import { and, eq, isNotNull, like, type SQL } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { FileSubjectRegistry, type SubjectPerson } from '../file/file.public';
 import { projectScopeWhere } from './projects.scope.repository';
 
 /**
@@ -45,6 +45,15 @@ export class ProjectFileSubjects implements OnModuleInit {
       act === 'read' && !seesOnlyTheJob(projectScopeOf(person.roles))
         ? this.reaches(tenantId, eq(project.leadId, leadId), person)
         : false,
+    );
+    this.registry.registerNamer('project', (tenantId, _projectId, fileId) =>
+      this.db.withTenantTransaction(tenantId, async (tx) => {
+        const [listed] = await tx
+          .select({ name: projectFile.name })
+          .from(projectFile)
+          .where(and(eq(projectFile.tenantId, tenantId), eq(projectFile.fileId, fileId)));
+        return listed?.name ?? null;
+      }),
     );
   }
 

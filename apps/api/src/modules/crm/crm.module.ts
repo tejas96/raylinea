@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
-import { FileModule } from '../file/file.public';
+import { FileModule } from '@raylinea/server/file';
+import { DealModule } from '@raylinea/studio-server/deal';
+import { SettingsModule } from '@raylinea/studio-server/settings';
+import { CompanySettingsModule } from '../company-settings/company-settings.public';
 import { NotificationModule } from '../notification/notification.public';
-import { SettingsModule } from '../settings/settings.public';
 import { CrmActivitiesController } from './crm.activities.controller';
 import { CrmActivitiesRepository } from './crm.activities.repository';
 import { CrmActivitiesService } from './crm.activities.service';
@@ -21,6 +23,7 @@ import { CrmDailySweepActivityRegistration } from './crm.daily-sweep.activities'
 import { CrmDailySweepAdminRepository } from './crm.daily-sweep.admin.repository';
 import { CrmDailySweepRepository } from './crm.daily-sweep.repository';
 import { CrmDailySweepService } from './crm.daily-sweep.service';
+import { CrmDealHost } from './crm.deal-host.repository';
 import { CrmEditsController } from './crm.edits.controller';
 import { CrmEditsRepository } from './crm.edits.repository';
 import { CrmEditsService } from './crm.edits.service';
@@ -64,10 +67,11 @@ import { CrmVisitsService } from './crm.visits.service';
  * edits, the timeline, contacts, the lead's files and the lead import, whose steps run here beside
  * the tables they write. It reads the tenant's market pack and quiet hours through the settings
  * module, a stored spreadsheet through the file module, and raises its notices through the
- * notification module, never the other way.
+ * notification module, never the other way. It is the product behind the studio's door
+ * (`CrmDealHost`): a deal there is a lead here.
  */
 @Module({
-  imports: [SettingsModule, NotificationModule, FileModule],
+  imports: [CompanySettingsModule, SettingsModule, NotificationModule, FileModule, DealModule],
   controllers: [
     CrmLeadsController,
     CrmCaptureController,
@@ -86,6 +90,7 @@ import { CrmVisitsService } from './crm.visits.service';
     CrmMessagesController,
   ],
   providers: [
+    CrmDealHost,
     CrmFileSubjects,
     CrmLeadFilesService,
     CrmLeadFilesRepository,

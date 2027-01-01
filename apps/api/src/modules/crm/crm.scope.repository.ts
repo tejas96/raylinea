@@ -1,34 +1,39 @@
 import { type DbTransaction, lead, leadAssignment, leadVisitBooking } from '@raylinea/db';
 import { type LeadReach, type LeadScope, leadScopeOf } from '@raylinea/domain';
-import { and, eq, isNull, ne, type SQL, sql } from 'drizzle-orm';
+import { type AnyColumn, and, eq, isNull, ne, type SQL, sql } from 'drizzle-orm';
 import type { MayRead } from '../notification/notification.public';
 
-/**
- * Each reach as its SQL clause over `lead`, given the lead's owner. A `Record`, so a reach domain
- * adds fails to compile here until it says what it reaches. A booked visit names its surveyor
- * until a reschedule replaces it: the visit moved to someone else takes the lead with it.
- */
-const REACH_CLAUSE: Readonly<Record<LeadReach, (actorId: string, ownerId: SQL) => SQL>> = {
-  owned_by_me: (actorId, ownerId) => sql`${ownerId} = ${actorId}`,
-  unassigned_queue: (_actorId, ownerId) => sql`${ownerId} is null`,
-  my_unassigned_captures: (actorId, ownerId) =>
-    sql`(${ownerId} is null and ${lead.createdBy} = ${actorId})`,
-  my_booked_visits: (actorId) =>
-    sql`exists (select 1 from ${leadVisitBooking} where ${leadVisitBooking.tenantId} = ${lead.tenantId} and ${leadVisitBooking.leadId} = ${lead.id} and ${leadVisitBooking.surveyorUserId} = ${actorId} and not exists (select 1 from ${leadVisitBooking} replacing where replacing.tenant_id = ${leadVisitBooking.tenantId} and replacing.rescheduled_from_id = ${leadVisitBooking.id}))`,
-};
-
-function scopeWhere(scope: LeadScope, actorId: string, ownerId: SQL): SQL {
-  if (scope.kind === 'all') return sql`true`;
-  if (scope.reaches.length === 0) return sql`false`;
-  const clauses = scope.reaches.map((reach) => REACH_CLAUSE[reach](actorId, ownerId));
-  return sql`(${sql.join(clauses, sql` or `)})`;
+/** The columns a reach is judged over: a lead's own, or those of a set that reads as one. */
+export interface ReachedColumns {
+  readonly id: AnyColumn;
+  readonly tenantId: AnyColumn;
+  readonly ownerUserId: AnyColumn;
+  readonly createdBy: AnyColumn;
 }
 
 /**
- * The ONE visibility predicate every lead read and act applies: every lead at
- * `all`, else the OR of the reaches — and no lead at all when the presets reach none, so a scope
- * fails closed. It names `lead` unaliased, so a query applying it reads `from lead`.
+ * Each reach as its SQL clause, given the lead's owner. A `Record`, so a reach domain
+ * adds fails to compile here until it says what it reaches. A booked visit names its surveyor
+ * until a reschedule replaces it: the visit moved to someone else takes the lead with it.
  */
+const REACH_CLAUSE: Readonly<
+  Record<LeadReach, (actorId: string, ownerId: SQL, of: ReachedColumns) => SQL>
+> = {
+  owned_by_me: (actorId, ownerId) => sql`${ownerId} = ${actorId}`,
+  unassigned_queue: (_actorId, ownerId) => sql`${ownerId} is null`,
+  my_unassigned_captures: (actorId, ownerId, of) =>
+    sql`(${ownerId} is null and ${of.createdBy} = ${actorId})`,
+  my_booked_visits: (actorId, _ownerId, of) =>
+    sql`exists (select 1 from ${leadVisitBooking} where ${leadVisitBooking.tenantId} = ${of.tenantId} and ${leadVisitBooking.leadId} = ${of.id} and ${leadVisitBooking.surveyorUserId} = ${actorId} and not exists (select 1 from ${leadVisitBooking} replacing where replacing.tenant_id = ${leadVisitBooking.tenantId} and replacing.rescheduled_from_id = ${leadVisitBooking.id}))`,
+};
+
+function scopeWhere(scope: LeadScope, actorId: string, ownerId: SQL, of: ReachedColumns): SQL {
+  if (scope.kind === 'all') return sql`true`;
+  if (scope.reaches.length === 0) return sql`false`;
+  const clauses = scope.reaches.map((reach) => REACH_CLAUSE[reach](actorId, ownerId, of));
+  return sql`(${sql.join(clauses, sql` or `)})`;
+}
+
 /**
  * An active lead: not parked or closed, and not yet won — a won deal is a project. My Day
  * and the owner dashboard's "on your My Day" count read the same rule, so they always agree.
@@ -46,8 +51,14 @@ export const awaitingTriage = and(
   eq(lead.stage, 'new'),
 ) as SQL;
 
-export function leadScopeWhere(scope: LeadScope, actorId: string): SQL {
-  return scopeWhere(scope, actorId, sql`${lead.ownerUserId}`);
+/**
+ * The ONE visibility predicate every lead read and act applies: every lead at
+ * `all`, else the OR of the reaches — and no lead at all when the presets reach none, so a scope
+ * fails closed. It names `lead` unaliased, so a query applying it reads `from lead`; one over a set
+ * of leads gives that set's columns.
+ */
+export function leadScopeWhere(scope: LeadScope, actorId: string, of: ReachedColumns = lead): SQL {
+  return scopeWhere(scope, actorId, sql`${of.ownerUserId}`, of);
 }
 
 /**
@@ -76,7 +87,7 @@ export function leadScopeAsSeenWhere(
 ): SQL {
   const heldAsShown =
     seenOwnerId === null ? wentFromTheQueueToItsOwner : onceAssignedTo(seenOwnerId);
-  return sql`(${heldAsShown} and ${scopeWhere(scope, actorId, sql`${seenOwnerId}::uuid`)})`;
+  return sql`(${heldAsShown} and ${scopeWhere(scope, actorId, sql`${seenOwnerId}::uuid`, lead)})`;
 }
 
 /**

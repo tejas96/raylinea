@@ -16,13 +16,14 @@ import {
   myDayDayOf,
   nextUpOf,
 } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, asc, eq, gte, lt, type SQL, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { leadCustomerJoin, leadOwner, leadSummaryColumns } from './crm.lead-columns.repository';
 import { activeLead, leadScopeWhere } from './crm.scope.repository';
 import { taskAssigneeJoin, taskOfRow, taskWireColumns } from './crm.tasks.repository';
-import { type LeadMoney, leadSummaryOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
+import { leadSummaryOf } from './internal/lead-wire';
 
 /** The lead's task join: the task's own lead in its own company; a task with no lead joins none. */
 const taskLeadJoin = and(eq(lead.id, task.leadId), eq(lead.tenantId, task.tenantId));
@@ -55,7 +56,7 @@ export class CrmMyDayRepository {
   // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
-  read(reader: LeadReader, now: number, money: LeadMoney): Promise<MyDayRead> {
+  read(reader: Reader, now: number, money: TenantMoney): Promise<MyDayRead> {
     const { tenantId, actorId } = reader;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const timeZone = await timeZoneOf(tx, tenantId);

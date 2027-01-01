@@ -11,11 +11,12 @@ import {
   task,
 } from '@raylinea/db';
 import type { MergeCustomer } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, asc, count, eq, inArray, or, type SQL } from 'drizzle-orm';
 import { customerIdsOf, customerInScope, lockCustomers } from './crm.customers.repository';
-import { leadOwner, memberNameOf } from './crm.lead-columns.repository';
+import { leadOwner } from './crm.lead-columns.repository';
 import { CURRENT_LEAD_FIRST } from './crm.sheet-facts.repository';
-import type { LeadReader } from './internal/reader';
 
 /*
  * The two customers a merge names, as domain's `merge-plan.ts` compares them, and what would move
@@ -47,7 +48,7 @@ export type MergePairRead =
  */
 export async function mergePairOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   pair: { readonly survivorId: string; readonly loserId: string },
   lock: boolean,
 ): Promise<MergePairRead> {
@@ -110,7 +111,7 @@ export async function mergePairOf(
 /** The first of these customers outside the reader's lead scope, or `null` when both are in it. */
 async function outOfScopeOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   customerIds: readonly string[],
 ): Promise<string | null> {
   for (const customerId of customerIds) {

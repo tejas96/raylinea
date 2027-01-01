@@ -7,14 +7,15 @@ import {
   moneyScopeOf,
   type OpenProposalValue,
 } from '@raylinea/domain';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { leadScopeWhere } from '../crm/crm.public';
-import { collectedIn, projectScopeWhere } from '../projects/projects.public';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { dealInReach } from '@raylinea/studio-server/deal';
 import {
   type OpenProposalStageValue,
   openProposalStageValues,
   openProposalValues,
-} from '../proposals/proposals.public';
+} from '@raylinea/studio-server/proposals';
+import { leadScopeWhere } from '../crm/crm.public';
+import { collectedIn, projectScopeWhere } from '../projects/projects.public';
 import { lostIn, pipelineOf, targetOf, wonIn, wonSince } from './dashboards.figures.repository';
 import {
   blockedOnUsOf,
@@ -66,6 +67,7 @@ export class DashboardsRepository {
     const { tenantId, actorId } = reader.leads;
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const leads = leadScopeWhere(reader.leads.scope, actorId);
+      const deals = dealInReach(reader.leads.scope, actorId);
       const projects = projectScopeWhere(reader.projects.scope, actorId);
       const money = projectScopeWhere(moneyScopeOf(reader.projects.scope), actorId);
       const lastMonth = monthBefore(clock.month);
@@ -81,9 +83,9 @@ export class DashboardsRepository {
         wonInWindow: await wonSince(tx, tenantId, money, windowStart),
         target: await targetOf(tx, tenantId, firstDayOf(clock.month)),
         pipeline: await pipelineOf(tx, tenantId, leads),
-        openProposals: await openProposalValues(tx, tenantId, leads),
-        openByStage: await openProposalStageValues(tx, tenantId, leads),
-        proposalsUnopened: await proposalsUnopenedOf(tx, tenantId, leads),
+        openProposals: await openProposalValues(tx, tenantId, deals),
+        openByStage: await openProposalStageValues(tx, tenantId, deals),
+        proposalsUnopened: await proposalsUnopenedOf(tx, tenantId, deals),
         lostInWindow: await lostIn(tx, tenantId, leads, { from: windowStart }),
       };
     });

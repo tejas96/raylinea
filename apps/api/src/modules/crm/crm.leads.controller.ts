@@ -1,10 +1,10 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { leadsContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { readerOf } from '@raylinea/server/auth/reader';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
 import { CrmLeadsService } from './crm.leads.service';
-import { readerOf } from './internal/reader';
 
 /**
  * The leads reads. Every member reads through their lead scope — a preset

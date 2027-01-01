@@ -8,19 +8,19 @@ import {
   nextNotice,
   pushDueAt,
   SETTINGS_SEGMENT,
+  type TenantQuietHours,
   type UiLanguage,
 } from '@raylinea/domain';
 import { billingNoticeWords } from '@raylinea/i18n';
+import { ENV } from '@raylinea/server/env';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { ENV } from '../../config/env';
-import { MarketPackService } from '../market/market.public';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   type NoticeWords,
   NotificationPushService,
   renderedInEveryLanguage,
-  type TenantQuietHours,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import {
   BillingNoticeAdminRepository,
   type NoticeStanding,
@@ -53,7 +53,7 @@ export class BillingNoticeService {
     @Inject(BillingNoticeCandidatesAdminRepository)
     private readonly candidates: BillingNoticeCandidatesAdminRepository,
     @Inject(BillingNoticeAdminRepository) private readonly notices: BillingNoticeAdminRepository,
-    @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(MESSAGE_DELIVERY) private readonly delivery: MessageDelivery,
@@ -83,7 +83,7 @@ export class BillingNoticeService {
     wordsOf: WordsOf,
     pack: MarketPack,
   ): Promise<boolean> {
-    const quietHours = await this.settings.quietHoursOf(candidate.tenantId);
+    const quietHours = await this.quiet.of(candidate.tenantId);
     const told = await this.notices.look(
       candidate,
       now,

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { OutboxDispatcher } from '@raylinea/server/temporal/outbox.dispatcher';
 import { PinoLogger } from 'nestjs-pino';
-import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
 import { OtpUsageRepository, type SignInCode } from './otp-usage.repository';
 
 /**
@@ -22,7 +22,7 @@ export class OtpUsageService {
 
   /**
    * Meters the code after the session stands. A metering failure never fails the sign-in it
-   * records (`usage-meter.repository.ts`): the count misses one code, and the log says which.
+   * records (`@raylinea/server/usage-meter.repository`): the count misses one code, and the log says which.
    */
   async meterSignIn(code: SignInCode): Promise<void> {
     try {

@@ -1,7 +1,7 @@
 import { type DbTransaction, projectTranche, proposalVersion, userAccount } from '@raylinea/db';
 import type { ProjectStage } from '@raylinea/domain';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, asc, desc, eq, isNotNull } from 'drizzle-orm';
-import { memberNameOf } from '../crm/crm.public';
 
 /*
  * The plans a newer version put in force replaced: a replaced part keeps

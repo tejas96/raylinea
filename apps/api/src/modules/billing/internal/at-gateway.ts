@@ -1,6 +1,6 @@
 import { HttpStatus } from '@nestjs/common';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
 import type { PinoLogger } from 'nestjs-pino';
-import { ContractException } from '../../../common/errors/contract-exception';
 
 /**
  * An Owner's act at the gateway: one that does not answer is a 502 with nothing changed, and the

@@ -1,11 +1,11 @@
 'use client';
 import type { ProposalRow } from '@raylinea/contracts';
-import { can, type ProposalStartMode, type Read } from '@raylinea/domain';
+import { may, type ProposalStartMode, type Read } from '@raylinea/domain';
 import { useEffect, useInsertionEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ProposalActFailure } from './proposal-cache';
 import { type DesignActFailure, designActFailureOf, useCreateDesign } from './use-create-design';
 import { useProposalStart } from './use-proposal-start';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 
 /** The ways a proposal starts on a lead: four steps, all eleven, or a 3D design. */
 export type LeadStartMode = ProposalStartMode;
@@ -55,8 +55,8 @@ export function useProposalStartSheet(
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<LeadStartMode | null>(null);
   const start = useProposalStart(open);
-  const { user } = useSession();
-  const canDesign = can(user?.tenant?.roles ?? [], 'studio.create_edit_designs');
+  const rights = useRights();
+  const canDesign = may(rights, 'studio.create_edit_designs');
   const latestMoves = useRef(moves);
   useLayoutEffect(() => {
     latestMoves.current = moves;

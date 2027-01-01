@@ -23,6 +23,7 @@ import {
 } from './home-reads';
 import { readOf } from './read';
 import { billingHomeRead } from './use-billing-strip';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { useSidebar } from './use-sidebar';
 import { membersRead } from './use-team';
@@ -53,6 +54,7 @@ export interface HomeToday {
 export function useHomeToday(): HomeToday {
   const repositories = useRepositories();
   const { user } = useSession();
+  const rights = useRights();
   const { counts } = useSidebar();
   const [part] = useState(() => {
     const now = new Date();
@@ -62,7 +64,7 @@ export function useHomeToday(): HomeToday {
   const roles = user?.tenant?.roles ?? [];
   const reading = tenantId !== '';
   const opens = (row: Parameters<typeof opensSettingsRow>[1]) =>
-    reading && opensSettingsRow(roles, row);
+    reading && opensSettingsRow(rights, row);
   const company = opens('company_profile') || opens('branding');
   const profile = useQuery(profileFactRead(repositories, tenantId, company));
   const registrations = useQuery(registrationsFactRead(repositories, tenantId, company));

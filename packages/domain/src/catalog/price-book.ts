@@ -36,7 +36,7 @@ export function isPriceBookRateBasis(basis: string): basis is PriceBookRateBasis
  * offered in #529. A phone build from before #528 refuses a version holding one; it is kept out
  * because the release ships a phone build from #528 or later with a version above 1.0 and sets the
  * api's `MOBILE_MIN_VERSION` environment value to it before #529 deploys
- * (`apps/api/src/common/client-version.ts`); a web tab from before reloads.
+ * (`packages/server/src/client-version.ts`); a web tab from before reloads.
  */
 const RATE_BASES_NOT_OFFERED_YET = [] as const satisfies readonly PriceBookRateBasis[];
 export type OfferedRateBasis = Exclude<

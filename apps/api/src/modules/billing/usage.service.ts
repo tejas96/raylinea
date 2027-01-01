@@ -12,7 +12,7 @@ import {
   storageRefuses,
   usagePeriodKey,
 } from '@raylinea/domain';
-import { EntitlementBlockedException } from '../../common/errors/entitlement-blocked';
+import { EntitlementBlockedException } from '@raylinea/server/errors/entitlement-blocked';
 import { billingRefusal } from './billing-state.guard';
 import { BillingStateRepository } from './billing-state.repository';
 import { EntitlementService } from './entitlement.service';

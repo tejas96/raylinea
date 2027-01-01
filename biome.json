@@ -241,6 +241,8 @@
       "path": "./packages/config/biome/app-vocabulary.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/server/src/**/*.ts",
+        "**/packages/studio-server/src/**/*.ts",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "!**/*.d.ts",
         "!**/node_modules/**",
@@ -290,6 +292,13 @@
       ]
     },
     {
+      "path": "./packages/config/biome/brand-cast-studio-server.grit",
+      "includes": [
+        "**/packages/studio-server/src/**/*.ts",
+        "!**/packages/studio-server/src/studio/internal/weather-source.ts"
+      ]
+    },
+    {
       "path": "./packages/config/biome/brand-cast-i18n.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
@@ -318,6 +327,8 @@
       "path": "./packages/config/biome/inline-message.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
+        "**/packages/server/src/**/*.ts",
+        "**/packages/studio-server/src/**/*.ts",
         "**/packages/studio/src/**/*.{ts,tsx}",
         "**/packages/ui/src/**/*.{ts,tsx}",
         "**/packages/data/src/**/*.{ts,tsx}",
@@ -382,7 +393,9 @@
       "includes": [
         "**/apps/api/src/**/*.ts",
         "**/apps/worker/src/**/*.ts",
-        "!**/apps/api/src/common/errors/entitlement-blocked.ts"
+        "**/packages/server/src/**/*.ts",
+        "**/packages/studio-server/src/**/*.ts",
+        "!**/packages/server/src/errors/entitlement-blocked.ts"
       ]
     },
     {
@@ -396,6 +409,32 @@
         "!**/packages/db/**",
         "!**/apps/api/src/modules/billing/usage.repository.ts",
         "!**/apps/api/src/modules/billing/usage.admin.repository.ts"
+      ]
+    },
+    {
+      "path": "./packages/config/biome/studio-side-reads-no-host-table.grit",
+      "includes": ["**/packages/server/src/**/*.ts", "**/packages/studio-server/src/**/*.ts"]
+    },
+    {
+      "path": "./packages/config/biome/rights-not-roles.grit",
+      "includes": [
+        "**/packages/studio-server/src/**/*.ts",
+        "**/packages/studio/src/**/*.{ts,tsx}",
+        "**/packages/data/src/react/use-steel-views.ts",
+        "**/packages/data/src/react/use-approval.ts",
+        "**/packages/data/src/react/use-proposal-start-sheet.ts",
+        "**/packages/data/src/react/use-steel-frames.ts",
+        "**/packages/data/src/react/use-studio-result.ts",
+        "**/packages/data/src/react/use-payment-terms-screen.ts",
+        "**/packages/data/src/react/use-catalog-settings-screen.ts",
+        "**/packages/data/src/react/use-branding-screen.ts",
+        "**/packages/data/src/react/use-proposal-template-screen.ts",
+        "**/packages/data/src/react/use-proposal-plan-limit.ts",
+        "**/packages/data/src/react/use-catalog-items.ts",
+        "**/packages/data/src/react/use-later-steps.ts",
+        "**/packages/data/src/react/use-design-proposal.ts",
+        "**/packages/data/src/react/use-panel-rights.ts",
+        "!**/*.test.ts"
       ]
     },
     {
@@ -417,8 +456,10 @@
       "includes": [
         "**/apps/**/*.{ts,tsx}",
         "**/packages/studio/src/**/*.{ts,tsx}",
+        "**/packages/server/src/**/*.ts",
+        "**/packages/studio-server/src/**/*.ts",
         "!**/*.repository.ts",
-        "!**/apps/*/src/common/db/**",
+        "!**/packages/server/src/db/**",
         "!**/apps/*/src/scripts/**",
         "!**/apps/*/tests/**",
         "!**/node_modules/**",
@@ -716,6 +757,8 @@
       "includes": [
         "apps/**/*.ts",
         "apps/**/*.tsx",
+        "packages/server/src/**/*.ts",
+        "packages/studio-server/src/**/*.ts",
         "packages/studio/src/**/*.ts",
         "packages/studio/src/**/*.tsx"
       ],
@@ -750,7 +793,12 @@
       }
     },
     {
-      "includes": ["apps/api/**", "apps/worker/**"],
+      "includes": [
+        "apps/api/**",
+        "apps/worker/**",
+        "packages/server/**",
+        "packages/studio-server/**"
+      ],
       "linter": {
         "rules": {
           "style": {
@@ -927,6 +975,8 @@
       "includes": [
         "apps/api/src/**",
         "apps/worker/src/**",
+        "packages/server/src/**",
+        "packages/studio-server/src/**",
         "!apps/worker/src/common/temporal/workflow-bundle.ts"
       ],
       "linter": {
@@ -938,7 +988,7 @@
                 "paths": {
                   "@nestjs/common": {
                     "importNames": ["Get", "Post", "Put", "Patch", "Delete", "Res"],
-                    "message": "A route is a ts-rest contract handled with @TsRestHandler, never a hand-written Nest route; cookies go through responseOf(req) (common/auth/cookies.ts), never an injected @Res()."
+                    "message": "A route is a ts-rest contract handled with @TsRestHandler, never a hand-written Nest route; cookies go through responseOf(req) (@raylinea/server/auth/cookies), never an injected @Res()."
                   },
                   "node:fs": "A service reads no file of its own. Its identity — the signed token and the mTLS certificates — is read by @raylinea/env/server, the one reader both services use, so a rotation that works for one works for the other. The single exception is the boot assertion that a BUILD artifact exists, and it is excluded by path.",
                   "fs": "A service reads no file of its own. Its identity — the signed token and the mTLS certificates — is read by @raylinea/env/server, the one reader both services use. Use 'node:fs' inside @raylinea/env, never a bare specifier.",

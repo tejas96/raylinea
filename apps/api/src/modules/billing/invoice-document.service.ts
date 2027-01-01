@@ -8,8 +8,8 @@ import type {
   InvoiceDocumentStepResult,
 } from '@raylinea/contracts/workflows';
 import { createTranslator } from '@raylinea/i18n';
-import { FileDocumentService, pdfBytesOf } from '../file/file.public';
-import { MarketPackService } from '../market/market.public';
+import { FileDocumentService, pdfBytesOf } from '@raylinea/server/file';
+import { MarketPackService } from '@raylinea/server/market';
 import { invoiceDocumentHtml } from './internal/invoice-document.html';
 import { InvoiceDocumentAdminRepository } from './invoice-document.admin.repository';
 

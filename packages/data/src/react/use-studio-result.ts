@@ -1,9 +1,9 @@
 'use client';
 import type { DesignDetail } from '@raylinea/contracts';
 import {
-  can,
   type FormatPack,
-  holdsOutright,
+  may,
+  mayFully,
   type StepInHand,
   type StudioDocument,
 } from '@raylinea/domain';
@@ -35,7 +35,7 @@ import { type HouseSunGround, useHouseSun } from './use-house-sun';
 import type { PanelSuns } from './use-panel-suns';
 import { printedFor, useResultPapers } from './use-result-papers';
 import type { ResultWindow } from './use-result-window';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { siteSeenOf } from './use-site-form';
 
 type Approval = Parameters<typeof useApproval>[0];
@@ -123,8 +123,8 @@ export function useStudioResult(
   const counted = { ...counts, bom: listed ? counts.bom : null };
   const sections = useMemo(() => legOffersOf(formats.steel), [formats.steel]);
   // Who may see what things cost: without it no price is asked for, and none is shown.
-  const roles = useSession().user?.tenant?.roles ?? [];
-  const prices = can(roles, 'onboarding.manage_catalog');
+  const rights = useRights();
+  const prices = may(rights, 'onboarding.manage_catalog');
   /** The two cables of the open card, as their rates stand: those are asked for the list the card is of. */
   const [apart, setApart] = useState(false);
   const bom = useBomChanges({
@@ -141,7 +141,7 @@ export function useStudioResult(
     ...{
       card: held.card?.line.key ?? null,
       opening: bom.opening,
-      types: holdsOutright(roles, 'onboarding.manage_catalog'),
+      types: mayFully(rights, 'onboarding.manage_catalog'),
     },
   });
   const pair = held.card?.twin && ([held.card.line.key, held.card.twin.line.key] as const);
@@ -231,7 +231,7 @@ export function useStudioResult(
   const { screens, back } = useResultPapers({
     ...{ ...input, window, size, drawings, year, sunOf, now: countedOn },
     stageComing: () => stage.sending.kind === 'sending',
-    may: { edit: input.editable, sign: holdsOutright(roles, SIGNS_DESIGNS) },
+    may: { edit: input.editable, sign: mayFully(rights, SIGNS_DESIGNS) },
     signs: { signed: approval.screen.signed, again: approval.screen.moves.readAgain },
     bom: { empty, make, money, counting, list: held.bom },
     house: input.customer.house,

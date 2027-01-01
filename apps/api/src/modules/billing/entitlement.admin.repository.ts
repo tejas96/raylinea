@@ -16,8 +16,8 @@ import {
   type Tier,
   withCredits,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, inArray, notInArray, sql } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** The book's limits for a tier, or for the trial (`null`), in the company's market. */
 export type LimitsFor = (tier: Tier | null) => Entitlement[];

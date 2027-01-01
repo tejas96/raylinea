@@ -3,16 +3,16 @@ import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { billingContract, httpStatusFor, REQUEST_BODY_MAX_BYTES } from '@raylinea/contracts';
+import { readMinimumClientVersion, refuseClientsBelow } from '@raylinea/server/client-version';
+import { assertTenancyPrecondition } from '@raylinea/server/db/tenancy-precondition';
+import { ENV } from '@raylinea/server/env';
+import { assignRequestId, REQUEST_ID_HEADER } from '@raylinea/server/request-id';
+import { trustProxyHops } from '@raylinea/server/trusted-proxy';
+import { refuseUnstorableText } from '@raylinea/server/unstorable-text';
 import type { NextFunction, Request, Response } from 'express';
 import { json, raw, urlencoded } from 'express';
 import { Logger, PinoLogger } from 'nestjs-pino';
 import { AppModule } from './app.module';
-import { readMinimumClientVersion, refuseClientsBelow } from './common/client-version';
-import { assertTenancyPrecondition } from './common/db/tenancy-precondition';
-import { assignRequestId, REQUEST_ID_HEADER } from './common/request-id';
-import { trustProxyHops } from './common/trusted-proxy';
-import { refuseUnstorableText } from './common/unstorable-text';
-import { ENV } from './config/env';
 
 function isPayloadTooLarge(error: unknown): error is Error {
   if (!(error instanceof Error)) return false;

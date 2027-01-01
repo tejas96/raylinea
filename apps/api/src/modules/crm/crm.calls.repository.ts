@@ -2,11 +2,13 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { CallOutcome, LeadDetail } from '@raylinea/contracts';
 import { type DbTransaction, lead, type TenantPool } from '@raylinea/db';
 import { activityRecorded, callAnswered, type MessagingWindow } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey, Keyed } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, eq, sql } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey, Keyed } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import {
   detailAfterAct,
   type LockedLead,
@@ -15,8 +17,6 @@ import {
 } from './crm.lead-lock.repository';
 import { closeTasksRaisedBy, keepOneRetry } from './crm.raised-tasks.repository';
 import { activityMadeWith, recordActivity, recordLeadMoves } from './crm.timeline.repository';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** A call as logged: what happened, the person's words, and when their device logged it. */
 export interface LoggedCall {
@@ -45,11 +45,11 @@ export class CrmCallsRepository {
    * may still dial and is working.
    */
   async logCall(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     call: LoggedCall,
     window: MessagingWindow,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
   ): Promise<LeadWorkOutcome> {
@@ -84,10 +84,10 @@ export class CrmCallsRepository {
 
   /** A note on the lead's timeline. */
   async addNote(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     note: { readonly text: string; readonly capturedAt: Date },
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
   ): Promise<LeadWorkOutcome> {
@@ -111,9 +111,9 @@ export class CrmCallsRepository {
    * reader's scope is not found.
    */
   private keyedWork(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
-    money: LeadMoney,
+    money: TenantMoney,
     key: CreationKey | null,
     work: (tx: DbTransaction, locked: LockedLead) => Promise<void>,
   ): Promise<LeadWorkOutcome> {

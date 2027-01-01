@@ -1,3 +1,4 @@
+import { rightsOfRoles } from '../authz/rights';
 import type { RolePreset } from '../authz/roles';
 import { opensSettingsRow, type SettingsRow } from './settings-rows';
 
@@ -71,7 +72,8 @@ const JUDGE: Record<SetupStep, (facts: SetupFacts) => boolean | null> = {
 
 /** Where this person's company stands before its first proposal, from what the pages read. */
 export function setupReadiness(roles: readonly RolePreset[], facts: SetupFacts): SetupReadiness {
-  const steps = SETUP_STEPS.filter((step) => opensSettingsRow(roles, step)).map((step) => ({
+  const rights = rightsOfRoles(roles);
+  const steps = SETUP_STEPS.filter((step) => opensSettingsRow(rights, step)).map((step) => ({
     step,
     done: JUDGE[step](facts),
   }));

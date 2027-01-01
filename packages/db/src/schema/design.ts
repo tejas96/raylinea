@@ -25,9 +25,9 @@ import {
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
 import { creationKeyColumns } from './creation-key';
+import { deal } from './deal';
 import { file } from './file';
 import { userAccount } from './identity';
-import { lead } from './lead';
 import { tenant } from './tenant';
 
 /** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
@@ -38,14 +38,13 @@ const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'd
 const person = (name: string) => uuid(name).references(() => userAccount.id);
 
 /**
- * One design of the studio. `lead_id` is the one place a design points at the CRM: the site it is
- * made for is the lead's own (`lead.site_*`), read and written through the CRM module, and nothing
- * else of the lead is copied here.
+ * One design of the studio, of one deal. The site it is made for is the host's own, read and written
+ * through the api's `deal` module, and nothing else of the deal is copied here.
  *
- * `ordinal` is the N of "Design N", counted per lead by the server under the lead's row lock, so
+ * `ordinal` is the N of "Design N", counted per deal by the server under the deal's lock, so
  * two people starting a design at once never share a number; a number is never used twice.
  * `mount` is where the panels go — the design's own fact, because one site can carry a roof design
- * and a ground design. At most one design of a lead is `recommended`. `duplicated_from` keeps a
+ * and a ground design. At most one design of a deal is `recommended`. `duplicated_from` keeps a
  * copy's lineage. `job_number` is the design's place in the company's own series, given with its first
  * version (`design_version`) and never changed; a copy of a design gets one of its own. Creating one
  * carries its retry key.
@@ -62,9 +61,9 @@ export const design = pgTable(
     tenantId: uuid('tenant_id')
       .notNull()
       .references(() => tenant.id),
-    leadId: uuid('lead_id')
+    dealId: uuid('deal_id')
       .notNull()
-      .references(() => lead.id),
+      .references(() => deal.id),
     ordinal: integer('ordinal').notNull(),
     mount: designMount('mount').notNull(),
     status: designStatus('status').notNull(),
@@ -78,11 +77,11 @@ export const design = pgTable(
     ...creationKeyColumns(),
   },
   (table) => [
-    /** A lead's designs, newest change first. */
-    index('design_tenant_lead_idx').on(table.tenantId, table.leadId, table.updatedAt.desc()),
-    uniqueIndex('design_lead_ordinal_key').on(table.tenantId, table.leadId, table.ordinal),
-    uniqueIndex('design_one_recommended_per_lead_key')
-      .on(table.tenantId, table.leadId)
+    /** A deal's designs, newest change first. */
+    index('design_tenant_deal_idx').on(table.tenantId, table.dealId, table.updatedAt.desc()),
+    uniqueIndex('design_deal_ordinal_key').on(table.tenantId, table.dealId, table.ordinal),
+    uniqueIndex('design_one_recommended_per_deal_key')
+      .on(table.tenantId, table.dealId)
       .where(sql`${table.recommended}`),
     uniqueIndex('design_tenant_creation_key')
       .on(table.tenantId, table.creationKey)

@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { monthlyTarget, type TenantPool } from '@raylinea/db';
 import type { MinorUnits } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
 
 /**
  * The company's monthly target: set, changed or cleared by the EPC Owner, each change

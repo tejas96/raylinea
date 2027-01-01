@@ -1,12 +1,12 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { leadCaptureContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { actorNameOf, readerOf } from '@raylinea/server/auth/reader';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { actOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { actOf } from '../../common/auth/session-context';
 import { CrmCaptureService } from './crm.capture.service';
-import { actorNameOf, readerOf } from './internal/reader';
 
 const ADD_EDIT = { capability: 'crm.add_edit_leads' } as const;
 

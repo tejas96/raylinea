@@ -5,9 +5,9 @@ import {
   type TaskKind,
   type TaskProvenance,
 } from '@raylinea/domain';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey } from '@raylinea/server/creation-key';
 import { and, desc, eq, inArray } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey } from '../../common/creation-key';
 
 /*
  * The follow-up tasks a rule or a person raises on a lead, written on the

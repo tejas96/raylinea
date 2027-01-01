@@ -2,9 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Assignee, BulkAssignResult, LeadDetail, MemberRef } from '@raylinea/contracts';
 import { type DbTransaction, lead, type TenantPool } from '@raylinea/db';
 import { assign, type LeadActRefusal, type LeadActResult } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import type { TenantMoney } from '@raylinea/server/wire-parts';
 import { and, asc, eq, inArray, or, sql } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import {
   leadHoldersOf,
   memberRefOf,
@@ -24,8 +26,6 @@ import { loadLeadDetail } from './crm.lead-detail.repository';
 import { lockLead, lockLeads } from './crm.lead-lock.repository';
 import { leadScopeAsSeenWhere, leadScopeWhere } from './crm.scope.repository';
 import { lifecycleOf } from './internal/lead-lifecycle';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** One assign as sent: to whom, the owner the screen showed, and why on a reassignment. */
 export interface AssignOrder {
@@ -106,11 +106,11 @@ export class CrmAssignRepository {
    * of the reader's scope now, so it answers who holds it and nothing more.
    */
   async assign(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     order: AssignOrder,
     notice: AssignNotice,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
   ): Promise<AssignOutcome> {
     const { tenantId } = reader;
@@ -165,7 +165,7 @@ export class CrmAssignRepository {
    * the rest. The new owner is told once for the batch.
    */
   async bulkAssign(
-    reader: LeadReader,
+    reader: Reader,
     order: BulkAssignOrder,
     notice: AssignNotice,
     act: Act,
@@ -244,7 +244,7 @@ export class CrmAssignRepository {
  */
 function reachedLeads(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   leadIds: readonly string[],
   seenOwnerId: string | null,
 ) {

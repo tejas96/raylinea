@@ -8,8 +8,8 @@ import {
   type TenantPool,
 } from '@raylinea/db';
 import { projectNumberOf } from '@raylinea/domain/server';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, desc, eq, inArray } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /** One file going into the pack, in the pack's order. */
 export interface PackFile {

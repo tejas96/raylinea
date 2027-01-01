@@ -2,12 +2,13 @@ import { Inject, Injectable } from '@nestjs/common';
 import { formatMoneyPlainly, formatMonthYear, formatNumber, minorUnits } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
 import { monthlySummaryNotice } from '@raylinea/i18n';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { PinoLogger } from 'nestjs-pino';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguageWith,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { DashboardsSummaryAdminRepository } from './dashboards.summary.admin.repository';
 import { DashboardsSummaryRepository, type MonthFigures } from './dashboards.summary.repository';
 import { monthSpan } from './internal/clock';
@@ -32,6 +33,7 @@ export class DashboardsSummaryService {
     private readonly due: DashboardsSummaryAdminRepository,
     @Inject(DashboardsSummaryRepository) private readonly summaries: DashboardsSummaryRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {
@@ -61,7 +63,7 @@ export class DashboardsSummaryService {
   async summariseTenant(tenantId: string, now: number): Promise<boolean> {
     const [{ formats }, quietHours] = await Promise.all([
       this.settings.packOf(tenantId),
-      this.settings.quietHoursOf(tenantId),
+      this.quiet.of(tenantId),
     ]);
     /* Money received or owed prints to its minor unit, never rounded (§9). */
     const money = (amount: number) =>

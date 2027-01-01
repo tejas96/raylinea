@@ -15,8 +15,8 @@ import {
   type ProjectStage,
   type ProjectStanding,
 } from '@raylinea/domain';
+import type { Act } from '@raylinea/server/auth/session-context';
 import { and, asc, desc, eq } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
 import type { ProjectReader } from './internal/reader';
 import { projectScopeWhere } from './projects.scope.repository';
 

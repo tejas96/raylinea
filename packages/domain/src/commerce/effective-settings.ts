@@ -5,11 +5,7 @@ import type { FormatPack } from '../format/pack';
 import type { BasisPoints } from '../money/basis-points';
 import type { ProjectChainStage } from '../projects/stages';
 import type { CoverPicture } from '../proposals/vocabulary';
-import {
-  type PromptPointFact,
-  type PromptPointStates,
-  pendingPromptPoints,
-} from '../tenancy/onboarding-steps';
+import type { PromptPointFact } from '../tenancy/onboarding-steps';
 import type { TenantSegment } from '../tenancy/segment';
 import {
   DEFAULT_SECTIONS_INCLUDED,
@@ -179,8 +175,6 @@ export interface EffectiveSettings {
   /** The days in force: the pack's floor plus the tenant's additions, sorted. */
   readonly holidays: Resolved<readonly CalendarDate[]>;
   readonly locale: Resolved<LocaleInForce>;
-  /** The skipped facts still owed their one prompt-point. */
-  readonly pendingPromptPoints: readonly PromptPointFact[];
 }
 
 /**
@@ -198,7 +192,6 @@ export interface EffectiveSettingsInput {
   readonly formats: FormatPack;
   readonly tenant: TenantFacts;
   readonly settings: TenantSettings;
-  readonly promptPoints: PromptPointStates;
   readonly defaults: DocumentDefaults;
 }
 
@@ -291,7 +284,7 @@ function localeInForce(formats: FormatPack, tenant: TenantFacts): Resolved<Local
 
 /** Every setting in force for one tenant — the platform default wherever the tenant set nothing. */
 export function resolveEffectiveSettings(input: EffectiveSettingsInput): EffectiveSettings {
-  const { formats, tenant, settings, promptPoints, defaults } = input;
+  const { formats, tenant, settings, defaults } = input;
   return {
     companyIdentity: identityInForce(tenant, settings.businessProfile),
     taxRegistrations:
@@ -317,6 +310,5 @@ export function resolveEffectiveSettings(input: EffectiveSettingsInput): Effecti
     defaultTrancheTemplate: trancheTemplateInForce(settings.trancheTemplates, defaults),
     holidays: holidaysResolved(formats, settings.holidays),
     locale: localeInForce(formats, tenant),
-    pendingPromptPoints: pendingPromptPoints(promptPoints, absentFacts(settings)),
   };
 }

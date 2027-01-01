@@ -14,11 +14,11 @@ import type {
   LeadImportProblem,
 } from '@raylinea/domain';
 import { readLeadImportRow } from '@raylinea/domain/server';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, isNull } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { currentLeadOf, lockPhone } from './crm.customers.repository';
-import { memberNameOf } from './crm.lead-columns.repository';
 import { handOff, lockedLeadImport } from './crm.lead-import.repository';
 import {
   type ImportEnquiryNotice,

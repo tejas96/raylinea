@@ -24,12 +24,10 @@ export {
   renderedInEveryLanguageWith,
 } from './notification.words';
 export {
-  activeOwnersOf,
   type NoticeRecipient,
   type NoticeToEach,
   type NotificationToWrite,
   recordNotification,
   recordNotificationsOnceTo,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from './notification.writes.repository';

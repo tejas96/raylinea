@@ -9,11 +9,11 @@ import {
 import { companyAddress, packLabel, type UiLanguage } from '@raylinea/domain';
 import { receiptNumberOf } from '@raylinea/domain/server';
 import { createTranslator } from '@raylinea/i18n';
+import { FileDocumentService, pdfBytesOf } from '@raylinea/server/file';
+import { fileNames } from '@raylinea/server/file-names';
+import { TemporalGateway } from '@raylinea/server/temporal/temporal.gateway';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { PinoLogger } from 'nestjs-pino';
-import { fileNames } from '../../common/file-names';
-import { TemporalGateway } from '../../common/temporal/temporal.gateway';
-import { FileDocumentService, pdfBytesOf } from '../file/file.public';
-import { SettingsService } from '../settings/settings.public';
 import { paymentReceiptHtml, type ReceiptIssuer } from './internal/payment-receipt.html';
 import { languageOfCustomer } from './internal/payments-view';
 import type { ProjectReader } from './internal/reader';

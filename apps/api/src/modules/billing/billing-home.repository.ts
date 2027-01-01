@@ -9,8 +9,8 @@ import {
   tenant,
 } from '@raylinea/db';
 import type { ScheduledPlanChange, StandingRow } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, desc, eq, isNotNull, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /** The company's newest subscription row, with what the home reads beside its clock. */
 export interface HomeRow extends StandingRow {

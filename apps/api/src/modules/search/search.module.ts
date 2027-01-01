@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { CatalogModule } from '../catalog/catalog.public';
-import { SettingsModule } from '../settings/settings.public';
+import { CatalogModule } from '@raylinea/studio-server/catalog';
+import { SettingsModule } from '@raylinea/studio-server/settings';
 import { SearchController } from './search.controller';
 import { SearchRepository } from './search.repository';
 import { SearchService } from './search.service';

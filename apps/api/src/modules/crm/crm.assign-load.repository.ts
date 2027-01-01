@@ -1,8 +1,8 @@
 import type { MemberRef } from '@raylinea/contracts';
 import { type DbTransaction, lead, task, userAccount } from '@raylinea/db';
 import { isOpenLead, type TaskStatus } from '@raylinea/domain';
+import { activeMembersHolding, memberName } from '@raylinea/server/db/members.repository';
 import { and, count, eq, inArray, lt } from 'drizzle-orm';
-import { activeMembersHolding, memberName } from './crm.member-roles.repository';
 
 /*
  * Who a lead can go to, and the load beside each face: read on the

@@ -1,12 +1,12 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { paymentsContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { actorNameOf } from '@raylinea/server/auth/reader';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { actOf } from '@raylinea/server/auth/session-context';
+import { creationKeyOf } from '@raylinea/server/creation-key';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { actOf } from '../../common/auth/session-context';
-import { creationKeyOf } from '../../common/creation-key';
-import { actorNameOf } from '../crm/crm.public';
 import { projectReaderOf } from './internal/reader';
 import { ProjectsPaymentReceiptService } from './projects.payment-receipt.service';
 import { ProjectsPaymentsService } from './projects.payments.service';

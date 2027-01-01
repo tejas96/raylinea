@@ -26,12 +26,12 @@ import {
   UI_SOURCE_LOCALE,
   uiLanguageOrSource,
 } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { ContractException } from '../../common/errors/contract-exception';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
+import { MarketPackService } from '@raylinea/server/market';
+import { documentDefaultsIn } from '@raylinea/studio-server/settings';
 import { AuthService } from '../auth/auth.public';
-import { MarketPackService } from '../market/market.public';
-import { documentDefaultsIn } from '../settings/settings.public';
 import { TenantAdminRepository, type TenantRow } from './tenant.admin.repository';
 import type { MemberRow } from './tenant.members.repository';
 import { MyMembershipRepository } from './tenant.my-membership.repository';

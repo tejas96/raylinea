@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { Activity, ActivityActor, ActivityKind, ActivityPage } from '@raylinea/contracts';
 import { activity, type DbTransaction, lead, type TenantPool, userAccount } from '@raylinea/db';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, desc, eq, exists, inArray, isNull, or, type SQL } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { customerNamesInScope } from './crm.customer-record.repository';
 import { customerIdsOf, customerInScope } from './crm.customers.repository';
 import { findLeadInScope } from './crm.lead-detail.repository';
 import { leadScopeWhere } from './crm.scope.repository';
 import type { Page } from './internal/page';
-import type { LeadReader } from './internal/reader';
 
 const entryColumns = {
   id: activity.id,
@@ -69,7 +69,7 @@ export class CrmActivitiesRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /** One lead's entries; `null` when the lead is not one the reader may see. */
-  async leadTimeline(reader: LeadReader, leadId: string, page: Page): Promise<ActivityPage | null> {
+  async leadTimeline(reader: Reader, leadId: string, page: Page): Promise<ActivityPage | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
       if ((await findLeadInScope(tx, reader, leadId)) === null) return null;
       return pageOf(
@@ -87,7 +87,7 @@ export class CrmActivitiesRepository {
    * the reader's scope.
    */
   async customerTimeline(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     page: Page,
   ): Promise<ActivityPage | null> {
@@ -118,7 +118,7 @@ export class CrmActivitiesRepository {
 
 async function pageOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   where: SQL | undefined,
   page: Page,
 ): Promise<ActivityPage> {

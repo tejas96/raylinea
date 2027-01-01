@@ -112,7 +112,38 @@
       },
       "app-api": {
         "dependencies": {
-          "allow": ["app-api", "contracts", "domain", "db", "env", "i18n", "theme", "config"]
+          "allow": [
+            "app-api",
+            "contracts",
+            "domain",
+            "db",
+            "env",
+            "i18n",
+            "server",
+            "studio-server",
+            "theme",
+            "config"
+          ]
+        }
+      },
+      "server": {
+        "dependencies": {
+          "allow": ["server", "contracts", "domain", "db", "env", "i18n", "config"]
+        }
+      },
+      "studio-server": {
+        "dependencies": {
+          "allow": [
+            "studio-server",
+            "server",
+            "contracts",
+            "domain",
+            "db",
+            "env",
+            "i18n",
+            "theme",
+            "config"
+          ]
         }
       },
       "app-worker": {

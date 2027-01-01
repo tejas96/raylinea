@@ -1,9 +1,9 @@
 import type { Visit } from '@raylinea/contracts';
 import { type DbTransaction, leadVisitBooking, tenant, userAccount } from '@raylinea/db';
 import { clockTimeHhmm, clockTimeOfMinutes, localDate, localMinutes } from '@raylinea/domain';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, desc, eq, notExists } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import { memberNameOf } from './crm.lead-columns.repository';
 
 const surveyor = alias(userAccount, 'surveyor');
 

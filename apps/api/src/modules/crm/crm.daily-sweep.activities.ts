@@ -4,7 +4,7 @@ import {
   type CrmDailySweepActivities,
   crmDailySweepWorkflow,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { CrmDailySweepService } from './crm.daily-sweep.service';
 
 /**

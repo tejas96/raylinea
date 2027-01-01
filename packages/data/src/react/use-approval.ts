@@ -1,10 +1,10 @@
 'use client';
 import {
   type DesignSignKind,
-  holdsOutright,
   localDate,
+  mayFully,
+  type Rights,
   type StepInHand,
-  signsAsOwnWork,
 } from '@raylinea/domain';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -34,6 +34,7 @@ import type { EngineerScreen } from './steel-follow-view';
 import type { StepRead } from './step-read';
 import { useApprovalSends } from './use-approval-sends';
 import { approvalAt, type ResultWindow, type ResultWindowAt } from './use-result-window';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { useSignLists } from './use-sign-list';
 import { type SignsHouse, useSignsHouse, useSignsOnHouse } from './use-signs-on-house';
@@ -106,14 +107,10 @@ const signsOpenOf = ({ at }: ResultWindow): SignsOpen | null =>
   at?.tab === 'approval' ? at : null;
 
 /** The person asked for a sign, and an engineer, find it as the first thing to do. */
-const isCalled = (
-  known: SignsKnown | null,
-  me: string,
-  roles: Parameters<typeof signsAsOwnWork>[0],
-): boolean =>
+const isCalled = (known: SignsKnown | null, me: string, rights: Rights): boolean =>
   known !== null &&
   Object.values(known.signs).some(wantsSign) &&
-  (known.ask?.to.userId === me || signsAsOwnWork(roles));
+  (known.ask?.to.userId === me || rights.signsAsOwnWork);
 
 /** No sign was ever given: none counts after a change either, so nothing waits for the answer. */
 const isBare = ({ signs }: SignsKnown): boolean =>
@@ -151,9 +148,9 @@ export function useApproval(
   const { window, document, engineer, steel, wiring } = input;
   const here = input.has && input.here;
   const { user } = useSession();
-  const roles = user?.tenant?.roles ?? [];
+  const rights = useRights();
   const me = useSameData({ userId: user?.id ?? '', name: user?.name ?? '' });
-  const maySign = holdsOutright(roles, SIGNS_DESIGNS);
+  const maySign = mayFully(rights, SIGNS_DESIGNS);
   const [hand, setHand] = useState(NOTHING);
   const open = here ? signsOpenOf(window) : null;
   if (open === null && hand !== NOTHING) setHand(NOTHING);
@@ -200,7 +197,7 @@ export function useApproval(
   const sure = isSure(now, known);
   const unread = sure ? null : sends.unread;
   const said = firstLineOf(known, unread, (sign) => (maySign ? lists[sign].left : null));
-  const calls = maySign && here && sure && isCalled(known, me.userId, roles);
+  const calls = maySign && here && sure && isCalled(known, me.userId, rights);
 
   const { about } = hand;
   const tables = tablesOf(engineer);

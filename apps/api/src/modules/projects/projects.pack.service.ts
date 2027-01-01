@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { HandoverPackStepInput, HandoverPackStepResult } from '@raylinea/contracts/workflows';
+import { FileDocumentService, FileService } from '@raylinea/server/file';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { PinoLogger } from 'nestjs-pino';
-import { FileDocumentService, FileService } from '../file/file.public';
-import { SettingsService } from '../settings/settings.public';
 import { packPdfOf } from './internal/pack-pdf';
 import { ProjectsPackRepository } from './projects.pack.repository';
 

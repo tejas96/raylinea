@@ -15,9 +15,9 @@ import {
   provenStages,
   rowsWaitingForHandover,
 } from '@raylinea/domain';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { recordOutboxEvent } from '../../common/temporal/outbox.repository';
-import { memberAct, recordAuditEntry } from '../audit/audit.public';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { recordOutboxEvent } from '@raylinea/server/temporal/outbox.repository';
 import {
   type ActContext,
   movedAs,

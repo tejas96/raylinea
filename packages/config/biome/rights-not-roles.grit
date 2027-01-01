@@ -1,0 +1,12 @@
+// The studio side asks what a person may do (may, mayFully and Rights of packages/domain), never
+// which role they hold: another product has other roles, and says the same rights for its people.
+or {
+  JsImport() as $read where {
+    $read <: r"(?s).*\b(?:can|holdsOutright|limitsOn|visibilityIn|rolesOf|rightsOfRoles|leadScopeOf|designScopeOf|signsAsOwnWork|RolePreset|RoleSet|ROLE_PRESETS|FOUNDER_ROLE|roleKind|grantedCapabilities)\b.*"
+  },
+  JsStaticMemberExpression() as $read where { $read <: r"(?s).*\.\s*roles" },
+  JsObjectBindingPatternShorthandProperty() as $read where { $read <: r"(?s)\s*roles\b.*" },
+  JsObjectBindingPatternProperty() as $read where { $read <: r"(?s)\s*roles\s*:.*" }
+} where {
+  register_diagnostic(span=$read, message="The studio side knows no role. Ask the person's rights: may(rights, …) or mayFully(rights, …) from @raylinea/domain, with rightsOf(req) on the server and useRights() in a hook.")
+}

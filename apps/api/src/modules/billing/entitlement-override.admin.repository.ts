@@ -13,9 +13,9 @@ import {
   LIVE_BILLING_STATES,
   type Tier,
 } from '@raylinea/domain';
+import { recordAuditEntry } from '@raylinea/server/audit';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, eq, inArray } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
-import { recordAuditEntry } from '../audit/audit.public';
 import { type LimitsFor, recomputeEntitlements } from './entitlement.admin.repository';
 
 /** A live subscription, held for the rest of its transaction. */

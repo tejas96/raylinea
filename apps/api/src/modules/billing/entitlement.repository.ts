@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { entitlement, type TenantPool } from '@raylinea/db';
 import type { EntitlementLimitKind, EntitlementSource } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 export interface StoredEntitlement {
   readonly key: string;

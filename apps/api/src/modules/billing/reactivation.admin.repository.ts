@@ -7,8 +7,8 @@ import {
   uuidv7,
 } from '@raylinea/db';
 import type { ChargeSucceeded, MarketPack, MinorUnits } from '@raylinea/domain';
+import { recordAuditEntry } from '@raylinea/server/audit';
 import { and, eq, isNull } from 'drizzle-orm';
-import { recordAuditEntry } from '../audit/audit.public';
 import { clearOpenNotices } from './billing-notice.admin.repository';
 import type { LockedSubscription } from './charge-standing.admin.repository';
 import type { Conversion } from './collected-on.admin.repository';

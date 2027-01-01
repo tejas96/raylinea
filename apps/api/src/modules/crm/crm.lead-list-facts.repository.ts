@@ -1,8 +1,9 @@
 import type { LeadListRow, LeadPipeline } from '@raylinea/contracts';
 import { type DbTransaction, lead, task } from '@raylinea/db';
 import { LEAD_STAGES, type TaskKind } from '@raylinea/domain';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { count, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
-import { type LeadMoney, type LeadSummaryRow, leadSummaryOf } from './internal/lead-wire';
+import { type LeadSummaryRow, leadSummaryOf } from './internal/lead-wire';
 
 /*
  * What the Leads list reads beyond a lead summary: each row's wake day, failed tries
@@ -33,7 +34,7 @@ export interface LeadListFactRow extends LeadSummaryRow {
 }
 
 /** A list row on the wire; the task's moment as the API states every instant, in UTC. */
-export function leadListRowOf(row: LeadListFactRow, money: LeadMoney): LeadListRow {
+export function leadListRowOf(row: LeadListFactRow, money: TenantMoney): LeadListRow {
   return {
     ...leadSummaryOf(row, money),
     wakeOn: row.wakeOn,

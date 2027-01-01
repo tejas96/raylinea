@@ -30,6 +30,12 @@ export interface QuietWindow {
   readonly end: ClockTime;
 }
 
+/** The tenant's own clock, which decides when a push may sound. */
+export interface TenantQuietHours {
+  readonly window: QuietWindow;
+  readonly timezone: string;
+}
+
 /** No quiet hours at all: a window with no length holds nothing. */
 const ALWAYS_AUDIBLE: QuietWindow = { start: clockTime('00:00'), end: clockTime('00:00') };
 

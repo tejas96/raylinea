@@ -5,10 +5,10 @@ import type {
   InviteMessageStepResult,
 } from '@raylinea/contracts/workflows';
 import { inviteLandingPath, platformMessage } from '@raylinea/domain';
+import { keyedSecret } from '@raylinea/server/auth/secrets';
+import { ENV } from '@raylinea/server/env';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { keyedSecret } from '../../common/auth/secrets';
-import { ENV } from '../../config/env';
-import { MarketPackService } from '../market/market.public';
 import { InvitationRepository } from './invitation.repository';
 
 /**

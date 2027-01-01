@@ -9,12 +9,15 @@ import {
   localInstant,
   visitBooked,
 } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { activeMembersHolding } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, eq, isNull, notExists } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import {
   detailAfterAct,
   type LockedLead,
@@ -22,11 +25,8 @@ import {
   personOf,
   todayOf,
 } from './crm.lead-lock.repository';
-import { activeMembersHolding } from './crm.member-roles.repository';
 import { cancelOpenTasks, raiseTask } from './crm.raised-tasks.repository';
 import { recordActivity, recordLeadMoves } from './crm.timeline.repository';
-import type { LeadMoney } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 /** When and where a visit is, and who goes — on a reschedule, absent where it carries over. */
 export interface VisitSlot {
@@ -80,10 +80,10 @@ export class CrmVisitsRepository {
   }
 
   async book(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     slot: VisitSlot,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
   ): Promise<VisitOutcome> {
@@ -97,10 +97,10 @@ export class CrmVisitsRepository {
 
   /** A no-show's successor: the slot's surveyor and address carry over unless sent. */
   async reschedule(
-    reader: LeadReader,
+    reader: Reader,
     visitId: string,
     slot: VisitSlot,
-    money: LeadMoney,
+    money: TenantMoney,
     act: Act,
     key: CreationKey | null,
   ): Promise<VisitOutcome> {
@@ -125,8 +125,8 @@ export class CrmVisitsRepository {
 
   /** A send whose key already booked answers that booking's lead; a reused key answers so. */
   private keyed(
-    reader: LeadReader,
-    money: LeadMoney,
+    reader: Reader,
+    money: TenantMoney,
     key: CreationKey | null,
     write: (tx: DbTransaction) => Promise<VisitWrite>,
   ): Promise<VisitOutcome> {

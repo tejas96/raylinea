@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ResolvedSession, SessionResolver } from '@raylinea/contracts';
 import { admit, isSessionLive } from '@raylinea/domain';
+import { bearerOrTokenCookie } from '@raylinea/server/auth/cookies';
 import type { Request } from 'express';
-import { bearerOrTokenCookie } from '../../../common/auth/cookies';
 import { AuthAdminRepository } from './auth.admin.repository';
 import { lifeOf, projectionOf } from './session.projection';
 import { TokenService } from './token.service';

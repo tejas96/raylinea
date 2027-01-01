@@ -8,9 +8,11 @@ import type {
 } from '@raylinea/contracts';
 import { customer, lead, type TenantPool } from '@raylinea/db';
 import { type LeadSource, type LeadStage, UNASSIGNED_ESCALATES_AFTER_MS } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { prefixQueryOf } from '@raylinea/server/db/prefix-query';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
+import { type TenantMoney } from '@raylinea/server/wire-parts';
 import { and, asc, count, desc, eq, gte, isNull, lte, min, or, type SQL, sql } from 'drizzle-orm';
-import { prefixQueryOf } from '../../common/db/prefix-query';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { leadCustomerJoin, leadOwner, leadSummaryColumns } from './crm.lead-columns.repository';
 import { findLeadInScope, loadLeadDetail } from './crm.lead-detail.repository';
 import {
@@ -20,9 +22,8 @@ import {
   readPipeline,
 } from './crm.lead-list-facts.repository';
 import { awaitingTriage, leadScopeWhere } from './crm.scope.repository';
-import { type LeadMoney, leadSummaryOf } from './internal/lead-wire';
+import { leadSummaryOf } from './internal/lead-wire';
 import type { Page } from './internal/page';
-import type { LeadReader } from './internal/reader';
 
 /** The Leads list's filters as the repository reads them: the bill already in minor units. */
 export interface LeadListFilters {
@@ -102,10 +103,10 @@ export class CrmLeadsRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async list(
-    reader: LeadReader,
+    reader: Reader,
     filters: LeadListFilters,
     page: Page,
-    money: LeadMoney,
+    money: TenantMoney,
   ): Promise<Omit<LeadList, 'currencyCode'>> {
     const owned = and(
       eq(lead.tenantId, reader.tenantId),
@@ -155,9 +156,9 @@ export class CrmLeadsRepository {
    * escalation's own rule (domain's `isUnassignedOverdue`).
    */
   async inbox(
-    reader: LeadReader,
+    reader: Reader,
     page: Page,
-    money: LeadMoney,
+    money: TenantMoney,
     now: number,
   ): Promise<Omit<LeadInbox, 'currencyCode'>> {
     const where = and(
@@ -205,7 +206,7 @@ export class CrmLeadsRepository {
   }
 
   /** One lead in the reader's scope; `null` for another company's, one outside the scope, or none. */
-  async detail(reader: LeadReader, leadId: string, money: LeadMoney): Promise<LeadDetail | null> {
+  async detail(reader: Reader, leadId: string, money: TenantMoney): Promise<LeadDetail | null> {
     return this.db.withTenantTransaction(reader.tenantId, async (tx) => {
       const found = await findLeadInScope(tx, reader, leadId);
       return found === null ? null : loadLeadDetail(tx, reader, leadId, money);

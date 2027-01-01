@@ -11,8 +11,8 @@ import {
   type TenantScopedDb,
 } from '@raylinea/db';
 import { basisPoints, type MinorUnits, minorUnits, type StoredInvoiceLine } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, count, desc, eq, ilike, inArray, type SQL, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 export interface PageWindow {
   readonly limit: number;

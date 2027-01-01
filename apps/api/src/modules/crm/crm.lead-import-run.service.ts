@@ -3,15 +3,16 @@ import type { LeadImport, LeadImportRun } from '@raylinea/contracts';
 import type { LeadImportStepInput, LeadImportStepResult } from '@raylinea/contracts/workflows';
 import { type FormatPack, formatPhone, hasImportRun } from '@raylinea/domain';
 import { leadEnquiryNotice } from '@raylinea/i18n';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { OutboxDispatcher } from '@raylinea/server/temporal/outbox.dispatcher';
+import { stepCannotSucceed } from '@raylinea/server/temporal/temporal.activity-host';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { PinoLogger } from 'nestjs-pino';
-import type { Act } from '../../common/auth/session-context';
-import { OutboxDispatcher } from '../../common/temporal/outbox.dispatcher';
-import { stepCannotSucceed } from '../../common/temporal/temporal.activity-host';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { CrmLeadImportRepository } from './crm.lead-import.repository';
 import { CrmLeadImportService, stepResult } from './crm.lead-import.service';
 import type { ImportEnquiryNotice } from './crm.lead-import-notices.repository';
@@ -40,6 +41,7 @@ export class CrmLeadImportRunService {
     @Inject(CrmLeadImportRunRepository) private readonly runs: CrmLeadImportRunRepository,
     @Inject(CrmLeadImportService) private readonly imports: CrmLeadImportService,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(OutboxDispatcher) private readonly dispatcher: OutboxDispatcher,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
@@ -149,7 +151,7 @@ export class CrmLeadImportRunService {
               })
             : leadEnquiryNotice(translate, { count: leads.count, asker: importer }),
         ),
-      quietHours: await this.settings.quietHoursOf(tenantId),
+      quietHours: await this.quiet.of(tenantId),
     };
   }
 }

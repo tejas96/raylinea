@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Db, DbTransaction } from '@raylinea/db';
 import { membershipRole, session, tenantMembership, userAccount } from '@raylinea/db';
 import type { AuditEventType, MeasurementSystem, PlatformKind, UiLanguage } from '@raylinea/domain';
+import { memberAct, recordAuditEntry } from '@raylinea/server/audit';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
-import { ADMIN_DB } from '../../../common/db/admin.token';
-import { memberAct, recordAuditEntry } from '../../audit/audit.public';
 import { type AccountRow, accountColumns } from './account.admin.repository';
 
 export interface SessionRow {

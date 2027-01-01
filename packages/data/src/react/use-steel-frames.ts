@@ -2,10 +2,10 @@
 import type { SteelFrameRow } from '@raylinea/contracts';
 import {
   engineerFrameOf,
-  holdsOutright,
   landNamesOf,
   limitLinesOf,
   mapRead,
+  mayFully,
   type RoofHere,
   rowsOnFrames,
   type SteelFrame,
@@ -32,7 +32,7 @@ import type {
   FrameTyped,
   OwnFrameShown,
 } from './steel-frames-view';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { ownFrameOf, useCompanyFrames } from './use-steel-makers';
 
 /**
@@ -116,8 +116,8 @@ export function useSteelFrames(input: {
 }): FramesScreen | null {
   const { open, document, editable, here, land } = input;
   const repositories = useRepositories();
-  const roles = useSession().user?.tenant?.roles;
-  const approver = useMemo(() => holdsOutright(roles ?? [], 'studio.approve_designs'), [roles]);
+  const rights = useRights();
+  const approver = useMemo(() => mayFully(rights, 'studio.approve_designs'), [rights]);
   const { query, reread } = useCompanyFrames(open);
   const [page, setPage] = useState<FramesPage>({ kind: 'list' });
   const [said, setSaid] = useState<FramesScreen['said']>(null);

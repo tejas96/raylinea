@@ -191,7 +191,12 @@ export const proposalsContract = c.router({
     path: '/proposals/:id/share-message',
     pathParams: proposalParamsSchema,
     summary: 'The words the share sheet shows before the tap, in the customer’s language',
-    responses: { 200: shareableMessageSchema, 401: unauthenticatedEnvelope, 404: notFound },
+    responses: {
+      200: shareableMessageSchema,
+      401: unauthenticatedEnvelope,
+      404: notFound,
+      422: proposalActRefusedEnvelope,
+    },
   },
   share: {
     method: 'POST',

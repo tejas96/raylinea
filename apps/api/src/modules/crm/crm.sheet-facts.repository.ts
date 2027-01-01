@@ -1,10 +1,11 @@
 import type { DedupeMatchWire } from '@raylinea/contracts';
 import { contact, customer, type DbTransaction, lead } from '@raylinea/db';
 import { dedupeSheetOf } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
 import { and, asc, desc, eq, inArray, type SQL, sql } from 'drizzle-orm';
-import { leadCustomerJoin, leadOwner, memberNameOf } from './crm.lead-columns.repository';
+import { leadCustomerJoin, leadOwner } from './crm.lead-columns.repository';
 import { leadScopeWhere } from './crm.scope.repository';
-import type { LeadReader } from './internal/reader';
 
 /*
  * Who a number belongs to and the dedupe sheet's facts about them,
@@ -63,7 +64,7 @@ export async function currentHoldersOf(
  * What the sheet reads of a lead and its customer, the reader's scope deciding `inScope`; read
  * `from lead` with its customer joined (`leadCustomerJoin`) and its owner left-joined (`leadOwner`).
  */
-export function sheetFactColumns(reader: LeadReader) {
+export function sheetFactColumns(reader: Reader) {
   return {
     customerId: customer.id,
     leadId: lead.id,
@@ -89,7 +90,7 @@ interface SheetFactRow {
 }
 
 /** One lead's facts as this reader may see them: only the three outside their scope. */
-export function sheetFactsOf(top: SheetFactRow, reader: LeadReader): DedupeMatchWire {
+export function sheetFactsOf(top: SheetFactRow, reader: Reader): DedupeMatchWire {
   const { record } = dedupeSheetOf(
     { ...top, lastContactAt: top.lastContactAt.getTime() },
     reader.roles,
@@ -117,7 +118,7 @@ export function sheetFactsOf(top: SheetFactRow, reader: LeadReader): DedupeMatch
  */
 export async function sheetFactsOfCustomers(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   customerIds: readonly string[],
 ): Promise<ReadonlyMap<string, DedupeMatchWire>> {
   if (customerIds.length === 0) return new Map();

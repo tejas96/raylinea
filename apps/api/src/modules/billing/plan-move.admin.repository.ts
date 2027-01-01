@@ -14,8 +14,8 @@ import {
   type Tier,
   tierBand,
 } from '@raylinea/domain';
+import { recordAuditEntry } from '@raylinea/server/audit';
 import { and, eq } from 'drizzle-orm';
-import { recordAuditEntry } from '../audit/audit.public';
 import type { LockedSubscription } from './charge-standing.admin.repository';
 import { type LimitsFor, recomputeEntitlements } from './entitlement.admin.repository';
 

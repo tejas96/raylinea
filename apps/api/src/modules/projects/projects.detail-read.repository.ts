@@ -2,8 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ProjectDetail } from '@raylinea/contracts';
 import { type TenantPool, tenant } from '@raylinea/db';
 import type { CrewMessageRules, FormatPack } from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import type { ProjectReader } from './internal/reader';
 import { loadProjectDetail } from './projects.detail.repository';
 

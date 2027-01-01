@@ -7,11 +7,12 @@ import {
   type DbTransaction,
   type TenantPool,
 } from '@raylinea/db';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, eq, sql } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import { contactColumns, contactOf, customerRecordOf } from './crm.customer-record.repository';
 import {
   customerInScope,
@@ -19,7 +20,6 @@ import {
   lockPhone,
   phoneMatchOf,
 } from './crm.customers.repository';
-import type { LeadReader } from './internal/reader';
 
 /** A contact as typed, the number pack-normalised; `roleLabelId: null` is no label. */
 export interface ContactInput {
@@ -48,7 +48,7 @@ export class CrmContactsRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async add(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     input: ContactInput,
     act: Act,
@@ -90,7 +90,7 @@ export class CrmContactsRepository {
 
   /** A contact's facts changed; a new number is held to the dedupe as an added one is. */
   async edit(
-    reader: LeadReader,
+    reader: Reader,
     contactId: string,
     edit: Partial<ContactInput>,
   ): Promise<ContactOutcome<{ readonly outcome: 'done'; readonly contact: Contact }>> {
@@ -126,7 +126,7 @@ export class CrmContactsRepository {
    * themself. The same choice again writes nothing.
    */
   async setPrimary(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     contactId: string | null,
   ): Promise<Customer | null> {

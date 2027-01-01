@@ -1,7 +1,7 @@
-import { customer, type DbTransaction, lead } from '@raylinea/db';
+import { customer, type DbTransaction, deal, lead } from '@raylinea/db';
 import type { DealSegment, LeadSource } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import type { CreationKey } from '../../common/creation-key';
+import type { Act } from '@raylinea/server/auth/session-context';
+import type { CreationKey } from '@raylinea/server/creation-key';
 import { recordActivity } from './crm.timeline.repository';
 
 /** What a new customer and their first lead are made of; the number already pack-normalised. */
@@ -66,6 +66,8 @@ export async function writeNewLead(tx: DbTransaction, input: NewLead, act: Act):
     })
     .returning({ id: lead.id });
   if (written === undefined) throw new Error('the lead insert returned no row');
+  // What the studio's rows hang on: the deal that this lead is, under the same id.
+  await tx.insert(deal).values({ id: written.id, tenantId, createdAt: now });
   await recordActivity(tx, {
     tenantId,
     customerId: made.id,

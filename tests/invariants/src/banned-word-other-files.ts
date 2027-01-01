@@ -26,6 +26,8 @@ const WORD_DIRS = [
   'apps/web/features',
   'apps/web/lib',
   'packages/db/migrations',
+  'packages/server/src',
+  'packages/studio-server/src',
 ];
 const WORD_FILES = [
   'apps/mobile/app.json',

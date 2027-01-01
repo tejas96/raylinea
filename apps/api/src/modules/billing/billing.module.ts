@@ -1,8 +1,8 @@
 import { Module, type Provider } from '@nestjs/common';
 import { BILLING_GATEWAY } from '@raylinea/contracts';
+import { ENV } from '@raylinea/server/env';
+import { MarketModule } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { ENV } from '../../config/env';
-import { MarketModule } from '../market/market.public';
 import { BillingActivityRegistration } from './billing.activities';
 import { BillingAdminRepository } from './billing.admin.repository';
 import { BillingController } from './billing.controller';

@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { formatPhone } from '@raylinea/domain';
 import { leadUnassignedNotice } from '@raylinea/i18n';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { PinoLogger } from 'nestjs-pino';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { CrmDailySweepAdminRepository } from './crm.daily-sweep.admin.repository';
 import { CrmDailySweepRepository } from './crm.daily-sweep.repository';
 
@@ -26,6 +27,7 @@ export class CrmDailySweepService {
     @Inject(CrmDailySweepAdminRepository) private readonly due: CrmDailySweepAdminRepository,
     @Inject(CrmDailySweepRepository) private readonly sweeps: CrmDailySweepRepository,
     @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
     @Inject(PinoLogger) private readonly logger: PinoLogger,
   ) {
@@ -52,7 +54,7 @@ export class CrmDailySweepService {
   async sweepTenant(tenantId: string, now: number): Promise<boolean> {
     const [{ formats }, quietHours] = await Promise.all([
       this.settings.packOf(tenantId),
-      this.settings.quietHoursOf(tenantId),
+      this.quiet.of(tenantId),
     ]);
     const notice = {
       quietHours,

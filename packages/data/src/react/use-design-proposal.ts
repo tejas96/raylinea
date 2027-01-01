@@ -5,9 +5,9 @@ import type {
   DesignProposalWrite,
 } from '@raylinea/contracts';
 import {
-  can,
   type History,
   type HouseWanted,
+  may,
   NOTHING_WANTED,
   type StudioDocument,
   wantsAny,
@@ -39,7 +39,7 @@ import { useStableMoves } from './stable-moves';
 import type { StudioSaveQueue, StudioSaveState } from './studio-save-queue';
 import type { useHouseCamera } from './use-house-camera';
 import type { ReadHouseSun } from './use-house-sun';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 import { useTenantId } from './use-tenant-id';
 
 const NOT_THERE = 404;
@@ -129,7 +129,7 @@ export function useDesignProposal(input: {
   const tenantId = useTenantId();
   const client = useQueryClient();
   const proposals = useProposalCache();
-  const roles = useSession().user?.tenant?.roles ?? [];
+  const rights = useRights();
   const now = useStableMoves(input.now);
   const key = queryKeys.studio.proposal(tenantId, designId);
   const query = useQuery({
@@ -282,13 +282,13 @@ export function useDesignProposal(input: {
     data !== undefined && saved && !past ? behindOf(data, input.now) : null,
   );
   return useSameFields<DesignProposalScreen>({
-    act: on ? actOf(query, can(roles, 'proposals.create_edit_proposals')) : null,
+    act: on ? actOf(query, may(rights, 'proposals.create_edit_proposals')) : null,
     behind: on ? behind : null,
     ...{ sending: send.pending, house },
     trouble: send.failure === null ? null : troubleOf(send.failure),
     maySend:
       data?.mayMake === true &&
-      can(roles, 'proposals.send_proposals') &&
+      may(rights, 'proposals.send_proposals') &&
       (proposal === null || proposal.sentVersion === null),
     asks: asks?.of ?? null,
     moves,

@@ -1,9 +1,9 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { projectsContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { readerOf } from '@raylinea/server/auth/reader';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { readerOf } from '../crm/crm.public';
 import { projectReaderOf } from './internal/reader';
 import { ProjectsHandoffService } from './projects.handoff.service';
 import { ProjectsService } from './projects.service';

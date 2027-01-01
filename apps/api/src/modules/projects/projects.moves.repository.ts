@@ -6,6 +6,7 @@ import {
   localDate,
   localInstant,
   type ProjectMove,
+  type TenantQuietHours,
   type UiLanguage,
 } from '@raylinea/domain';
 import type { ProjectMoveWhy } from '@raylinea/i18n';
@@ -15,7 +16,6 @@ import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import type { LockedProject } from './projects.lock.repository';
 import { noticePartsNowDue, type PaymentNoticeWords } from './projects.payment-notices.repository';

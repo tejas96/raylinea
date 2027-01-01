@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
+import { MarketModule } from '@raylinea/server/market';
 import { AuthModule } from '../auth/auth.public';
-import { MarketModule } from '../market/market.public';
+import { CompanySettingsModule } from '../company-settings/company-settings.public';
 import { NotificationModule } from '../notification/notification.public';
-import { SettingsModule } from '../settings/settings.public';
 import { InvitationActivityRegistration } from './invitation.activities';
 import { InvitationAdminRepository } from './invitation.admin.repository';
 import { InvitationAnswersAdminRepository } from './invitation.answers.admin.repository';
@@ -19,7 +19,7 @@ import { InvitationService } from './invitation.service';
  * is opened or moved.
  */
 @Module({
-  imports: [AuthModule, MarketModule, NotificationModule, SettingsModule],
+  imports: [AuthModule, MarketModule, NotificationModule, CompanySettingsModule],
   controllers: [InvitationController],
   providers: [
     InvitationService,

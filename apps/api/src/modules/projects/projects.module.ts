@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
+import { FileModule } from '@raylinea/server/file';
+import { CustomerLinkModule } from '@raylinea/studio-server/customer-link';
+import { SettingsModule } from '@raylinea/studio-server/settings';
 import { BillingModule } from '../billing/billing.public';
-import { CustomerLinkModule } from '../customer-link/customer-link.public';
-import { FileModule } from '../file/file.public';
+import { CompanySettingsModule } from '../company-settings/company-settings.public';
 import { NotificationModule } from '../notification/notification.public';
-import { SettingsModule } from '../settings/settings.public';
 import { ProjectsActsController } from './projects.acts.controller';
 import { ProjectsActsRepository } from './projects.acts.repository';
 import { ProjectsActsService } from './projects.acts.service';
@@ -39,7 +40,14 @@ import { ProjectsWonBasisRepository } from './projects.won-basis.repository';
  * is exported so the owner dashboard reads the very figures the Money due screen shows.
  */
 @Module({
-  imports: [BillingModule, CustomerLinkModule, FileModule, NotificationModule, SettingsModule],
+  imports: [
+    BillingModule,
+    CustomerLinkModule,
+    FileModule,
+    NotificationModule,
+    CompanySettingsModule,
+    SettingsModule,
+  ],
   controllers: [ProjectsController, ProjectsActsController, ProjectsPaymentsController],
   providers: [
     ProjectFileSubjects,

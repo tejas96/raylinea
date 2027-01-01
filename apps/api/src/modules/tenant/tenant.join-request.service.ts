@@ -2,12 +2,12 @@ import { ConflictException, Inject, Injectable, NotFoundException } from '@nestj
 import type { JoinRequest, RequestedCompany, SessionProjection } from '@raylinea/contracts';
 import { formatPhone } from '@raylinea/domain';
 import { joinRequestNotice } from '@raylinea/i18n';
-import { MarketPackService } from '../market/market.public';
+import { MarketPackService } from '@raylinea/server/market';
+import { QuietHoursService } from '../company-settings/company-settings.public';
 import {
   NotificationPushService,
   renderedInEveryLanguage,
 } from '../notification/notification.public';
-import { SettingsService } from '../settings/settings.public';
 import { TenantAdminRepository } from './tenant.admin.repository';
 import { JoinRequestRepository } from './tenant.join-request.repository';
 
@@ -23,7 +23,7 @@ export class JoinRequestService {
   constructor(
     @Inject(TenantAdminRepository) private readonly crossTenant: TenantAdminRepository,
     @Inject(JoinRequestRepository) private readonly joins: JoinRequestRepository,
-    @Inject(SettingsService) private readonly settings: SettingsService,
+    @Inject(QuietHoursService) private readonly quiet: QuietHoursService,
     @Inject(MarketPackService) private readonly markets: MarketPackService,
     @Inject(NotificationPushService) private readonly push: NotificationPushService,
   ) {}
@@ -49,7 +49,7 @@ export class JoinRequestService {
       company.id,
       session.actor.userId,
       wordsIn,
-      await this.settings.quietHoursOf(company.id),
+      await this.quiet.of(company.id),
       now,
     );
     await this.push.deliverAfterCommit(company.id, written, now);

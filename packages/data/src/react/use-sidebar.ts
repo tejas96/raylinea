@@ -15,6 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useRepositories } from './context';
 import { billingHomeRead, billingStandingRead } from './use-billing-strip';
 import { catalogCountRead } from './use-catalog-items';
+import { useRights } from './use-rights';
 import { useSession } from './use-session';
 import { membersRead } from './use-team';
 
@@ -67,16 +68,17 @@ function isWork(destination: StandingDestination): destination is WorkDestinatio
 function useShellCounts(): ShellCounts {
   const repositories = useRepositories();
   const { user } = useSession();
+  const rights = useRights();
   const tenantId = user?.tenant?.id ?? '';
   const roles = user?.tenant?.roles ?? [];
   const reading = tenantId !== '';
   const audience = billingStripAudienceOf(roles);
   const owner = audience === 'owner';
   const catalog = useQuery(
-    catalogCountRead(repositories, tenantId, 'all', reading && opensSettingsRow(roles, 'catalog')),
+    catalogCountRead(repositories, tenantId, 'all', reading && opensSettingsRow(rights, 'catalog')),
   );
   const people = useQuery(
-    membersRead(repositories, tenantId, reading && opensSettingsRow(roles, 'team')),
+    membersRead(repositories, tenantId, reading && opensSettingsRow(rights, 'team')),
   );
   const home = useQuery(billingHomeRead(repositories, tenantId, reading && owner));
   const standing = useQuery(billingStandingRead(repositories, tenantId, reading && !owner));

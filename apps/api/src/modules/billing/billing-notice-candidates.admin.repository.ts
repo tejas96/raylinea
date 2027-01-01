@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, dunningEvent, subscription, tenant } from '@raylinea/db';
 import { MS_PER_DAY, TRIAL_NUDGE_LEAD_DAYS } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gte, isNotNull, lte, notExists, type SQL, sql } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** A subscription whose ladder the sweep looks at, and the company it belongs to. */
 export interface NoticeCandidate {

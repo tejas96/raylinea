@@ -1,9 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, subscription, subscriptionStateHistory, tenant } from '@raylinea/db';
 import type { BillingCycle, BillingState, CancellationReason, Tier } from '@raylinea/domain';
+import { recordAuditEntry } from '@raylinea/server/audit';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, desc, eq } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
-import { recordAuditEntry } from '../audit/audit.public';
 
 /** The row an Owner's billing act starts from: the company's latest subscription. */
 export interface ActedOn {

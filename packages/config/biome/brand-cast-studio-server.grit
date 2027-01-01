@@ -1,0 +1,11 @@
+// A brand owned by packages/studio-server is never obtained by a cast — `x as B`, `x as unknown as B`
+// or `<B>x` — outside the file that mints it. A brand added to packages/studio-server joins both
+// lists below.
+or {
+  TsAsExpression(ty=$type),
+  TsTypeAssertionExpression(ty=$type)
+} as $cast where {
+  $type <: or { includes "WeatherPlace" },
+  $type <: r"(?s)(?:WeatherPlace)\b.*",
+  register_diagnostic(span=$cast, message="A brand is never obtained by a cast — call its constructor in packages/studio-server instead.")
+}

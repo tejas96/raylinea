@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
+import { SettingsModule } from '@raylinea/studio-server/settings';
+import { CompanySettingsModule } from '../company-settings/company-settings.public';
 import { NotificationModule } from '../notification/notification.public';
 import { ProjectsModule } from '../projects/projects.public';
-import { SettingsModule } from '../settings/settings.public';
 import { DashboardsController } from './dashboards.controller';
 import { DashboardsRepository } from './dashboards.repository';
 import { DashboardsService } from './dashboards.service';
@@ -17,7 +18,7 @@ import { DashboardsTargetRepository } from './dashboards.target.repository';
  * summary's claim are its own.
  */
 @Module({
-  imports: [NotificationModule, ProjectsModule, SettingsModule],
+  imports: [NotificationModule, ProjectsModule, CompanySettingsModule, SettingsModule],
   controllers: [DashboardsController],
   providers: [
     DashboardsRepository,

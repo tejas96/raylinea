@@ -6,12 +6,13 @@ import {
   type TrancheTemplateDefault,
   type UiLanguage,
 } from '@raylinea/domain';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { seedTenantSettings } from '@raylinea/studio-server/settings';
 import { and, asc, eq, sql } from 'drizzle-orm';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { ADMIN_DB } from '../../common/db/admin.token';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
 import { startTrial } from '../billing/billing.public';
-import { seedTenantSettings } from '../settings/settings.public';
+import { seedCompanySettings } from '../company-settings/company-settings.public';
 
 export interface TenantRow {
   readonly id: string;
@@ -122,6 +123,7 @@ export class TenantAdminRepository {
         now: input.now,
         standardSplits: input.standardSplits,
       });
+      await seedCompanySettings(tx, { tenantId: created.id, now: input.now });
       // The trial starts with the company, no card and no billing step.
       await startTrial(tx, { tenantId: created.id, now: input.now, limits: input.trialLimits });
       return { outcome: 'created', row: created };

@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, file, storageGaugeSnapshot, tenant, usageEvent } from '@raylinea/db';
 import type { LedgerMeter, SubjectKind } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, asc, eq, gt, inArray, isNotNull, sql } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** One ledger row as its writer hands it over: the period key already derived from `occurredAt`. */
 export interface LedgerRow {

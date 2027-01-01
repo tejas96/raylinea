@@ -1,5 +1,6 @@
 import type { DedupeMatchWire } from '@raylinea/contracts';
 import { customer, type DbTransaction, lead } from '@raylinea/db';
+import { type Reader } from '@raylinea/server/auth/reader';
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { leadCustomerJoin, leadOwner } from './crm.lead-columns.repository';
 import { leadScopeWhere } from './crm.scope.repository';
@@ -10,7 +11,6 @@ import {
   sheetFactsOf,
 } from './crm.sheet-facts.repository';
 import { phoneLockKey } from './internal/phone-lock';
-import type { LeadReader } from './internal/reader';
 
 /*
  * The customer reads and locks the CRM's slices share: who a number belongs
@@ -105,7 +105,7 @@ export interface PhoneMatch {
  */
 export async function phoneMatchOf(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   phoneE164: string,
 ): Promise<PhoneMatch | null> {
   const holders = sql`(select customer_id from ${holdersOf(reader.tenantId, [phoneE164])} held)`;
@@ -127,7 +127,7 @@ export async function phoneMatchOf(
 /** A customer this reader may see: one not merged away, with a lead in their scope. */
 export async function customerInScope(
   tx: DbTransaction,
-  reader: LeadReader,
+  reader: Reader,
   customerId: string,
 ): Promise<boolean> {
   const [found] = await tx

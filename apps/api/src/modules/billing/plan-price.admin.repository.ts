@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type Db, planPrice } from '@raylinea/db';
 import { type BillingCycle, type MinorUnits, minorUnits, type Tier } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, desc, eq, inArray, type SQLWrapper } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** One plan price: a tier on a cycle as the gateway sells it. */
 export interface PlanPriceRow {

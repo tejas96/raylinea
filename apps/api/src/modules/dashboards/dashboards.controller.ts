@@ -1,10 +1,10 @@
 import { Controller, Inject, Req } from '@nestjs/common';
 import { dashboardsContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { RouteBillingMap } from '@raylinea/server/auth/route-billing';
+import { actOf } from '@raylinea/server/auth/session-context';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { RouteBillingMap } from '../../common/auth/route-billing';
-import { actOf } from '../../common/auth/session-context';
 import { DashboardsService } from './dashboards.service';
 import { COMPANY_REPORTS, dashboardReaderOf } from './internal/reader';
 

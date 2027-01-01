@@ -1,7 +1,7 @@
 import { type LeadField, type LeadFields, leadFieldSchema } from '@raylinea/contracts';
 import { minorUnits, minorUnitsOfDecimal, pinRecordText } from '@raylinea/domain';
 import { minorUnitsToDecimal } from '@raylinea/domain/server';
-import { sitePinOf } from './site-pin';
+import { sitePinOf } from '@raylinea/server/wire-parts';
 
 /**
  * A lead's editable facts, each as the timeline records it — text,

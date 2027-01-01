@@ -2,18 +2,17 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Task, TaskKind } from '@raylinea/contracts';
 import { type DbTransaction, lead, type TenantPool, task, tenant, userAccount } from '@raylinea/db';
 import { isClosed, localDate } from '@raylinea/domain';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { type CreationKey, type Keyed, replayOf } from '@raylinea/server/creation-key';
+import { lockCreationKey } from '@raylinea/server/db/creation-key-lock';
+import { activeMemberOf, memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq, or } from 'drizzle-orm';
-import type { Act } from '../../common/auth/session-context';
-import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
-import { lockCreationKey } from '../../common/db/creation-key-lock';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from './crm.lead-columns.repository';
 import { lockLead, lockLeadInScope, personOf, todayOf } from './crm.lead-lock.repository';
-import { activeMemberOf } from './crm.member-roles.repository';
 import { raiseTask } from './crm.raised-tasks.repository';
 import { leadScopeWhere } from './crm.scope.repository';
 import { recordActivity } from './crm.timeline.repository';
-import type { LeadReader } from './internal/reader';
 
 /** A task a person adds: its kind, when it falls due, a custom one's words, and whose it is. */
 export interface TaskInput {
@@ -49,7 +48,7 @@ export class CrmTasksRepository {
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async create(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     input: TaskInput,
     act: Act,
@@ -84,12 +83,7 @@ export class CrmTasksRepository {
   }
 
   /** Done: the lead's timeline records it; a task already done answers as it stands. */
-  async done(
-    reader: LeadReader,
-    taskId: string,
-    capturedAt: Date,
-    act: Act,
-  ): Promise<TaskActOutcome> {
+  async done(reader: Reader, taskId: string, capturedAt: Date, act: Act): Promise<TaskActOutcome> {
     return this.closeOrOpen(reader, taskId, async (tx, held) => {
       if (held.status !== 'open') return;
       await tx
@@ -109,7 +103,7 @@ export class CrmTasksRepository {
   }
 
   /** Reopen a done task: open again, and overdue once its due time has passed. */
-  async reopen(reader: LeadReader, taskId: string): Promise<TaskActOutcome> {
+  async reopen(reader: Reader, taskId: string): Promise<TaskActOutcome> {
     return this.closeOrOpen(reader, taskId, async (tx, held) => {
       if (held.status !== 'done') return;
       await tx
@@ -123,12 +117,7 @@ export class CrmTasksRepository {
    * Move: an open task takes its new due moment, and overdue follows it at once; the
    * same moment again writes nothing, and no timeline entry is written — it is the person's plan.
    */
-  async move(
-    reader: LeadReader,
-    taskId: string,
-    dueAt: Date,
-    now: number,
-  ): Promise<TaskActOutcome> {
+  async move(reader: Reader, taskId: string, dueAt: Date, now: number): Promise<TaskActOutcome> {
     const moveOpen = async (tx: DbTransaction, held: HeldTask) => {
       if (held.dueAt.getTime() === dueAt.getTime()) return;
       await tx
@@ -148,7 +137,7 @@ export class CrmTasksRepository {
    * the lead — a hand-over, a wrong number — locks the lead and then changes its tasks.
    */
   private closeOrOpen(
-    reader: LeadReader,
+    reader: Reader,
     taskId: string,
     change: (tx: DbTransaction, held: HeldTask) => Promise<void>,
     /** The one status the act is for; any other answers `not-open`. */

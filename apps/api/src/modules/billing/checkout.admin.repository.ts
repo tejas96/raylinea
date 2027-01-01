@@ -7,8 +7,8 @@ import {
   type MinorUnits,
   minorUnits,
 } from '@raylinea/domain';
+import { ADMIN_DB } from '@raylinea/server/db/admin.token';
 import { and, desc, eq, isNull } from 'drizzle-orm';
-import { ADMIN_DB } from '../../common/db/admin.token';
 
 /** A company's latest subscription, with what a checkout needs to know about the company. */
 export interface CheckoutStanding {

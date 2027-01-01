@@ -42,6 +42,20 @@ type IndexRow = {
 type IndexShape = { method: string; unique: boolean; partial: boolean; columns: string };
 type ModelKey = { name: string; indexConfig?: { order?: string; nulls?: string } };
 
+/**
+ * Columns the code has let go of and the database still holds: an update ships in two releases
+ * (`CLAUDE.md` §8), and the query builder names each column of the model in every insert, so the
+ * model forgets a column one release before its migration drops it. The release of before still
+ * writes it, so it is nullable. Each line goes in the change that drops its column.
+ */
+const LEAVING_COLUMNS: ReadonlySet<string> = new Set([
+  'callback_request.lead_id',
+  'customer_link.lead_id',
+  'customer_question.lead_id',
+  'design.lead_id',
+  'proposal.lead_id',
+]);
+
 const EXPRESSION = '(expression)';
 
 /** One key as both sides print it: `sent_at desc nulls last`. The SQL below builds the same text. */
@@ -108,6 +122,29 @@ function compareTableIndexes(
   }
 }
 
+/** What the database holds and the model does not: only a listed column may, while it is leaving. */
+function compareLeavingColumns(
+  table: string,
+  modelCols: ReadonlySet<string>,
+  liveCols: ReadonlyMap<string, boolean>,
+  problems: string[],
+): void {
+  for (const [name, nullable] of liveCols) {
+    if (modelCols.has(name)) continue;
+    if (!LEAVING_COLUMNS.has(`${table}.${name}`)) {
+      problems.push(`${table}.${name} is in the database but not in the Drizzle model`);
+    } else if (!nullable) {
+      problems.push(`${table}.${name} is leaving, and a row without it is refused`);
+    }
+  }
+  for (const leaving of LEAVING_COLUMNS) {
+    const [of, name = ''] = leaving.split('.');
+    if (of === table && (!liveCols.has(name) || modelCols.has(name))) {
+      problems.push(`${leaving} is listed as leaving, and it has left or is still in use`);
+    }
+  }
+}
+
 /** One table's worth of the comparison — split out so the caller stays a flat loop. */
 function compareTableColumns(
   table: string,
@@ -134,11 +171,7 @@ function compareTableColumns(
   const modelCols = new Set(
     Object.values(getTableColumns(exported)).map((c) => (c as { name: string }).name),
   );
-  for (const name of liveCols.keys()) {
-    if (!modelCols.has(name)) {
-      problems.push(`${table}.${name} is in the database but not in the Drizzle model`);
-    }
-  }
+  compareLeavingColumns(table, modelCols, liveCols, problems);
 }
 
 export async function runSchemaParity(adminUrl: string) {

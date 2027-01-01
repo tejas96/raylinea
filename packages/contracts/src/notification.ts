@@ -136,7 +136,7 @@ export type MarkAllRead = z.infer<typeof markAllReadSchema>;
  * A handset registering itself for push.
  *
  * The token travels in the BODY and never in a path or query: it is long, it identifies a
- * device, and `common/logging.ts` redacts structured fields while a raw URL keeps whatever was
+ * device, and the server's `logging.ts` redacts structured fields while a raw URL keeps whatever was
  * in it. Registering the same token twice replaces the row rather than adding one, so a handset
  * that signs in again does not collect duplicates and a person is not pushed twice.
  */

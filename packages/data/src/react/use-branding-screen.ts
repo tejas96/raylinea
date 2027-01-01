@@ -3,7 +3,7 @@ import { type BrandingPart, type BrandingPreview, opensSettingsRow } from '@rayl
 import { useState } from 'react';
 import { type BrandingPage, useBranding } from './use-branding';
 import { type LeaveAsk, useLeaveAsk } from './use-leave-ask';
-import { useSession } from './use-session';
+import { useRights } from './use-rights';
 
 /**
  * Branding as both screens draw it, assembled once: the
@@ -30,7 +30,7 @@ export interface BrandingScreen {
 }
 
 export function useBrandingScreen(): BrandingScreen {
-  const { user } = useSession();
+  const rights = useRights();
   const page = useBranding();
   const [preview, setPreview] = useState<BrandingPreview>('proposal');
   const [part, setPart] = useState<BrandingPart>('logo');
@@ -38,7 +38,7 @@ export function useBrandingScreen(): BrandingScreen {
   const [removeAsked, setRemoveAsked] = useState(false);
   const leave = useLeaveAsk(page.discard);
   return {
-    allowed: opensSettingsRow(user?.tenant?.roles ?? [], 'branding'),
+    allowed: opensSettingsRow(rights, 'branding'),
     page,
     preview,
     part,

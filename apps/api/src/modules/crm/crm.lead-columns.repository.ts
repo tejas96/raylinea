@@ -1,5 +1,6 @@
 import { customer, lead, userAccount } from '@raylinea/db';
-import { type AnyColumn, and, eq, type SQL, sql } from 'drizzle-orm';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { and, eq } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 /*
@@ -9,17 +10,6 @@ import { alias } from 'drizzle-orm/pg-core';
 
 /** The lead's owner, as a second `user_account` beside any other a query joins. */
 export const leadOwner = alias(userAccount, 'lead_owner');
-
-/**
- * How a member reads on a CRM record: their name, else their number — never blank. `null` only
- * where the account is left-joined and absent.
- */
-export function memberNameOf(account: {
-  name: AnyColumn;
-  phoneE164: AnyColumn;
-}): SQL<string | null> {
-  return sql<string | null>`coalesce(${account.name}, ${account.phoneE164})`;
-}
 
 /** The lead's customer, in the lead's own company — the join every lead read makes. */
 export const leadCustomerJoin = and(

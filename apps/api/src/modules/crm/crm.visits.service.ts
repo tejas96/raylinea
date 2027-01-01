@@ -9,13 +9,13 @@ import {
   visitsContract,
 } from '@raylinea/contracts';
 import { clockTime } from '@raylinea/domain';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { ContractException, refusalWithFacts } from '../../common/errors/contract-exception';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { ContractException, refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { moneyOf } from '@raylinea/server/wire-parts';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { CrmVisitsRepository, type VisitOutcome, type VisitSlot } from './crm.visits.repository';
-import { moneyOf } from './internal/lead-wire';
-import type { LeadReader } from './internal/reader';
 
 type VisitRoute = (typeof visitsContract)['book' | 'reschedule'];
 
@@ -50,7 +50,7 @@ export class CrmVisitsService {
   }
 
   async book(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: BookVisit,
     headers: CreateHeaders,
@@ -64,7 +64,7 @@ export class CrmVisitsService {
   }
 
   async reschedule(
-    reader: LeadReader,
+    reader: Reader,
     visitId: string,
     body: RescheduleVisit,
     headers: CreateHeaders,

@@ -6,8 +6,8 @@ import {
   failureMoves,
   successEffect,
 } from '@raylinea/domain';
+import { MarketPackService } from '@raylinea/server/market';
 import { PinoLogger } from 'nestjs-pino';
-import { MarketPackService } from '../market/market.public';
 import { ChargeAdminRepository } from './charge.admin.repository';
 import type { Conversion, PlanChangePaid, Renewal } from './collected-on.admin.repository';
 import { EntitlementService } from './entitlement.service';

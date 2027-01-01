@@ -19,9 +19,9 @@ import {
   type RolePreset,
 } from '@raylinea/domain';
 import { projectNumberOf } from '@raylinea/domain/server';
+import { memberNameOf } from '@raylinea/server/db/members.repository';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, asc, count, eq, inArray, notInArray } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
-import { memberNameOf } from '../crm/crm.public';
 import type { ProjectReader } from './internal/reader';
 
 const LIVE_EXCLUDED = ['handed_over', 'cancelled'] as const;

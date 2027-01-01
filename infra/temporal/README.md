@@ -135,7 +135,7 @@ start, then retries — twice — yields **exactly one** workflow and **exactly 
 effects.
 
 The table is `orchestration_outbox` (migration 0018). A repository writes the row in its own
-tenant transaction (`recordOutboxEvent`, `apps/api/src/common/temporal/`); the service starts the
+tenant transaction (`recordOutboxEvent`, `packages/server/src/temporal/`); the service starts the
 workflow right after the commit (`OutboxDispatcher.dispatchNow`); the `outbox-sweep` schedule runs
 `outboxSweep` every minute, whose step starts every event still undispatched after 30 seconds.
 The start joins a running workflow (`USE_EXISTING`) and refuses to restart a finished one

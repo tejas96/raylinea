@@ -17,8 +17,8 @@ import {
   type UiLanguage,
 } from '@raylinea/domain';
 import { createTranslator, handoverMessage } from '@raylinea/i18n';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import type { z } from 'zod';
-import { SettingsService } from '../settings/settings.public';
 import type { ProjectReader } from './internal/reader';
 import { ProjectsBoardRepository } from './projects.board.repository';
 import { ProjectsDetailReadRepository } from './projects.detail-read.repository';

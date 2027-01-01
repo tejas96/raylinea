@@ -14,6 +14,7 @@ import {
   lightestHolderOf,
   UNASSIGNED_ESCALATES_AFTER_MS,
 } from '@raylinea/domain';
+import { unopenedProposals } from '@raylinea/studio-server/proposals';
 import { and, asc, count, eq, isNull, lt, min, type SQL, sql } from 'drizzle-orm';
 import {
   activeLead,
@@ -23,7 +24,6 @@ import {
   leadHoldersOf,
   openLeadCountsOf,
 } from '../crm/crm.public';
-import { unopenedProposals } from '../proposals/proposals.public';
 
 /*
  * "What needs you" on the caller's transaction: each item a bounded read — a count, an
@@ -183,7 +183,7 @@ export async function myOverdueTasksOf(
 export async function proposalsUnopenedOf(
   tx: DbTransaction,
   tenantId: string,
-  scope: SQL,
+  deals: SQL,
 ): Promise<{
   readonly count: number;
   readonly oldest: {
@@ -192,14 +192,14 @@ export async function proposalsUnopenedOf(
     readonly sharedAt: Date;
   } | null;
 }> {
-  const waiting = await unopenedProposals(tx, tenantId, scope);
+  const waiting = await unopenedProposals(tx, tenantId, deals);
   const first = waiting.oldest;
   if (first === null) return { count: 0, oldest: null };
   const [named] = await tx
     .select({ name: customer.name })
     .from(lead)
     .innerJoin(customer, leadCustomerJoin)
-    .where(and(eq(lead.tenantId, tenantId), eq(lead.id, first.leadId)));
+    .where(and(eq(lead.tenantId, tenantId), eq(lead.id, first.dealId)));
   return {
     count: waiting.count,
     oldest: { proposalId: first.proposalId, name: named?.name ?? null, sharedAt: first.sharedAt },

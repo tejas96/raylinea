@@ -1,9 +1,9 @@
 import { Controller, HttpStatus, Inject } from '@nestjs/common';
 import { type CheckVerdict, healthContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { ENV } from '@raylinea/server/env';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
-import { RouteAccessMap } from '../../common/auth/access';
-import { ContractException } from '../../common/errors/contract-exception';
-import { ENV } from '../../config/env';
 import { HealthRepository } from './health.repository';
 
 const SERVICE = 'raylinea-api';

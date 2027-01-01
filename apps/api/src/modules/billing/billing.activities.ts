@@ -10,7 +10,7 @@ import {
   billingReconcileWorkflow,
   billingTimersWorkflow,
 } from '@raylinea/contracts/workflows';
-import { TemporalActivityHost } from '../../common/temporal/temporal.activity-host';
+import { TemporalActivityHost } from '@raylinea/server/temporal/temporal.activity-host';
 import { BillingService } from './billing.service';
 import { OverageService } from './overage.service';
 import { ReconcileService } from './reconcile.service';

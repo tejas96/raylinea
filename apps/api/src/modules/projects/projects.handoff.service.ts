@@ -15,8 +15,8 @@ import {
 } from '@raylinea/domain';
 import { chatRequestUri, minorUnitsToDecimal, proportionOf } from '@raylinea/domain/server';
 import { createTranslator, installDurationWords, proposalMessageTemplate } from '@raylinea/i18n';
-import type { LeadReader } from '../crm/crm.public';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { languageOfCustomer } from './internal/payments-view';
 import type { ProjectReader } from './internal/reader';
 import { ProjectsDetailReadRepository } from './projects.detail-read.repository';
@@ -57,7 +57,7 @@ export class ProjectsHandoffService {
   ) {}
 
   /** What *Mark won* opens on for a lead the reader may see. */
-  async wonBasis(reader: LeadReader, leadId: string): Promise<WonBasisWire> {
+  async wonBasis(reader: Reader, leadId: string): Promise<WonBasisWire> {
     const [facts, pack] = await Promise.all([
       this.basis.wonBasis(reader, leadId),
       this.settings.packOf(reader.tenantId),

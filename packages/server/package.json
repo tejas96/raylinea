@@ -1,0 +1,63 @@
+{
+  "name": "@raylinea/server",
+  "version": "0.0.1",
+  "private": true,
+  "description": "What every Nest server of this repo stands on: session, database doors, errors, workflow steps, files, audit, market packs",
+  "exports": {
+    "./audit": {
+      "types": "./dist/audit/audit.public.d.ts",
+      "default": "./dist/audit/audit.public.js"
+    },
+    "./file": {
+      "types": "./dist/file/file.public.d.ts",
+      "default": "./dist/file/file.public.js"
+    },
+    "./market": {
+      "types": "./dist/market/market.public.d.ts",
+      "default": "./dist/market/market.public.js"
+    },
+    "./audit/*": null,
+    "./file/*": null,
+    "./market/*": null,
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1141.0",
+    "@aws-sdk/s3-request-presigner": "3.1141.0",
+    "@nestjs/common": "11.1.28",
+    "@nestjs/core": "11.1.28",
+    "@nestjs/platform-express": "11.1.28",
+    "@raylinea/contracts": "workspace:*",
+    "@raylinea/db": "workspace:*",
+    "@raylinea/domain": "workspace:*",
+    "@raylinea/env": "workspace:*",
+    "@raylinea/i18n": "workspace:*",
+    "@temporalio/client": "1.22.0",
+    "@temporalio/worker": "1.22.0",
+    "@ts-rest/core": "3.52.1",
+    "@ts-rest/nest": "3.52.1",
+    "drizzle-orm": "0.44.7",
+    "exceljs": "4.4.0",
+    "express": "5.2.1",
+    "nestjs-pino": "4.6.1",
+    "pdf-lib": "1.17.1",
+    "pino": "9.14.0",
+    "pino-http": "11.0.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@raylinea/config": "workspace:*",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.1",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { memberPhoto, type TenantPool, tenantMembership } from '@raylinea/db';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { and, eq } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 
 /** A person's photo in the company they act under (`member_photo`), on the runtime pool under RLS. */
 @Injectable()

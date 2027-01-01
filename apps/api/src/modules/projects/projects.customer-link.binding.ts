@@ -1,5 +1,5 @@
 import { Inject, Injectable, type OnModuleInit } from '@nestjs/common';
-import { CustomerProjectsRegistry } from '../customer-link/customer-link.public';
+import { CustomerProjectsRegistry } from '@raylinea/studio-server/customer-link';
 import { ProjectsCustomerService } from './projects.customer.service';
 
 /**

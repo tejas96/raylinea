@@ -13,11 +13,11 @@ import {
   type TaskAct,
   tasksContract,
 } from '@raylinea/contracts';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { ContractException } from '../../common/errors/contract-exception';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { ContractException } from '@raylinea/server/errors/contract-exception';
 import { CrmTasksRepository, type TaskActOutcome } from './crm.tasks.repository';
-import type { LeadReader } from './internal/reader';
 
 /**
  * Follow-up tasks: added on a lead for its owner or a named person, and
@@ -32,7 +32,7 @@ export class CrmTasksService {
   ) {}
 
   async create(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     body: CreateTask,
     headers: CreateHeaders,
@@ -77,15 +77,15 @@ export class CrmTasksService {
     return this.replies.rowOf(outcome, route, reader.tenantId);
   }
 
-  async done(reader: LeadReader, taskId: string, body: TaskAct, act: Act): Promise<Task> {
+  async done(reader: Reader, taskId: string, body: TaskAct, act: Act): Promise<Task> {
     return taskOf(await this.tasks.done(reader, taskId, new Date(body.capturedAt), act));
   }
 
-  async move(reader: LeadReader, taskId: string, body: MoveTask, act: Act): Promise<Task> {
+  async move(reader: Reader, taskId: string, body: MoveTask, act: Act): Promise<Task> {
     return taskOf(await this.tasks.move(reader, taskId, new Date(body.dueAt), act.now));
   }
 
-  async reopen(reader: LeadReader, taskId: string): Promise<Task> {
+  async reopen(reader: Reader, taskId: string): Promise<Task> {
     return taskOf(await this.tasks.reopen(reader, taskId));
   }
 }

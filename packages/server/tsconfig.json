@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@raylinea/config/tsconfig/nest-package.json",
+  "include": ["src/**/*.ts"]
+}

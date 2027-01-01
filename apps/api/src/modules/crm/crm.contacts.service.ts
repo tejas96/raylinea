@@ -10,13 +10,13 @@ import {
   contactsContract,
   type EditContact,
 } from '@raylinea/contracts';
-import type { Act } from '../../common/auth/session-context';
-import { CreationReplies, creationKeyOf } from '../../common/creation-key';
-import { refusalWithFacts } from '../../common/errors/contract-exception';
-import { SettingsService } from '../settings/settings.public';
+import { type Reader } from '@raylinea/server/auth/reader';
+import type { Act } from '@raylinea/server/auth/session-context';
+import { CreationReplies, creationKeyOf } from '@raylinea/server/creation-key';
+import { refusalWithFacts } from '@raylinea/server/errors/contract-exception';
+import { SettingsService } from '@raylinea/studio-server/settings';
 import { type ContactRefusal, CrmContactsRepository } from './crm.contacts.repository';
 import { marketPhoneOf } from './internal/market-phone';
-import type { LeadReader } from './internal/reader';
 
 const notFound = () => new NotFoundException('No such customer, contact or label.');
 
@@ -34,7 +34,7 @@ export class CrmContactsService {
   ) {}
 
   async add(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     body: AddContact,
     headers: CreateHeaders,
@@ -48,7 +48,7 @@ export class CrmContactsService {
     return this.replies.rowOf(outcome, route, reader.tenantId);
   }
 
-  async edit(reader: LeadReader, contactId: string, body: EditContact): Promise<Contact> {
+  async edit(reader: Reader, contactId: string, body: EditContact): Promise<Contact> {
     const phoneE164 =
       body.phoneE164 === undefined
         ? undefined
@@ -60,7 +60,7 @@ export class CrmContactsService {
   }
 
   async setPrimary(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     contactId: string | null,
   ): Promise<Customer> {

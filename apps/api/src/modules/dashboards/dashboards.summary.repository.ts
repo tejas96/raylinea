@@ -1,13 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { monthlySummary, type TenantPool, tenant } from '@raylinea/db';
-import { type MinorUnits, type UiLanguage, type WinRate, winRateOf } from '@raylinea/domain';
+import {
+  type MinorUnits,
+  type TenantQuietHours,
+  type UiLanguage,
+  type WinRate,
+  winRateOf,
+} from '@raylinea/domain';
+import { TENANT_DB } from '@raylinea/server/db/tenant.token';
 import { eq, sql } from 'drizzle-orm';
-import { TENANT_DB } from '../../common/db/tenant.token';
 import {
   type NoticeWords,
   recipientsFor,
   recordNotificationsTo,
-  type TenantQuietHours,
 } from '../notification/notification.public';
 import { collectedIn } from '../projects/projects.public';
 import { lostIn, wonIn, wonSince } from './dashboards.figures.repository';

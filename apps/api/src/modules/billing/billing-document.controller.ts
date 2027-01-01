@@ -1,11 +1,11 @@
 import { Controller, Inject, NotFoundException, Req } from '@nestjs/common';
 import { billingDocumentContract } from '@raylinea/contracts';
+import { RouteAccessMap } from '@raylinea/server/auth/access';
+import { tenantIdOf } from '@raylinea/server/auth/session-context';
+import { FileDocumentService } from '@raylinea/server/file';
+import { fileNames } from '@raylinea/server/file-names';
 import { TsRestHandler, tsRestHandler } from '@ts-rest/nest';
 import type { Request } from 'express';
-import { RouteAccessMap } from '../../common/auth/access';
-import { tenantIdOf } from '../../common/auth/session-context';
-import { fileNames } from '../../common/file-names';
-import { FileDocumentService } from '../file/file.public';
 import { BillingDocumentRepository } from './billing-document.repository';
 
 @Controller()

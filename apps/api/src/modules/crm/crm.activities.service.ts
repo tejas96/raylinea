@@ -1,8 +1,8 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { ActivityPage, PaginationQuery } from '@raylinea/contracts';
+import { type Reader } from '@raylinea/server/auth/reader';
 import { CrmActivitiesRepository } from './crm.activities.repository';
 import { pageOf } from './internal/page';
-import type { LeadReader } from './internal/reader';
 
 /** The timeline's two reads: a lead's entries, and a customer's one stream. */
 @Injectable()
@@ -13,7 +13,7 @@ export class CrmActivitiesService {
   ) {}
 
   async leadTimeline(
-    reader: LeadReader,
+    reader: Reader,
     leadId: string,
     query: PaginationQuery,
   ): Promise<ActivityPage> {
@@ -23,7 +23,7 @@ export class CrmActivitiesService {
   }
 
   async customerTimeline(
-    reader: LeadReader,
+    reader: Reader,
     customerId: string,
     query: PaginationQuery,
   ): Promise<ActivityPage> {
