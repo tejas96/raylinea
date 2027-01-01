@@ -3,8 +3,8 @@ import { defineWorkflow, type WorkflowResult } from './registry';
 
 /**
  * The centre's horizon: every read is bounded by the horizon, and this workflow,
- * run daily by a Temporal Schedule, deletes the notification rows past it. Nothing is lost — the
- * inbox is an inbox, and every fact lives on its record's timeline.
+ * run daily by a Temporal Schedule, deletes the notification rows past it. The centre is an
+ * inbox, never a record.
  *
  * Its step runs in the API process, beside the notification table; the worker holds only this
  * sequence.

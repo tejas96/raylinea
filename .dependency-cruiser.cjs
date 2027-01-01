@@ -8,7 +8,7 @@
  * A rule here is only real once you have injected the violation it names and watched it
  * fail. Match the RESOLVED node_modules path for installed packages AND the bare specifier
  * for ones the importer does not declare — a pattern covering only one form is inert in
- * exactly the case it exists to catch. Four rules in this file were inert on that basis.
+ * exactly the case it exists to catch.
  */
 /* The packages a unit test may live in, from the one file that states the corpus — so this rule
  * cannot fence a different set than the runner collects or the guard admits. */
@@ -36,7 +36,7 @@ module.exports = {
         'but were caught only by the ACCIDENTAL absence of @types/node — adding that one ' +
         'devDependency (i18n and contracts both have it) would have made them compile clean. ' +
         'dependencyTypes core is the one matcher that fires on a builtin whether or not its ' +
-        'types are installed. Isomorphic means it runs in a browser and on RN too.',
+        'types are installed. Isomorphic means it runs in a browser too.',
       from: { path: '^packages/domain/' },
       to: { dependencyTypes: ['core'] },
     },
@@ -44,17 +44,17 @@ module.exports = {
       name: 'domain-purity-no-layers',
       severity: 'error',
       comment:
-        'packages/domain is pure isomorphic TS: no db, no contracts, no apps, no ui (CLAUDE.md hard rule)',
+        'packages/domain is pure isomorphic TS: no db, no contracts, no apps, no ui (packages/domain/CLAUDE.md)',
       from: { path: '^packages/domain/' },
       to: {
-        path: '^(packages/(db|contracts|ui|i18n|adapters|theme)|apps)/',
+        path: '^(packages/(db|contracts|ui|i18n|theme|data|env)|apps)/',
       },
     },
     {
       name: 'domain-purity-no-frameworks',
       severity: 'error',
       comment:
-        'domain may not import NestJS, React, zustand, fetch clients or storage (CLAUDE.md hard rules — domain purity)',
+        'domain may not import NestJS, React, zustand, fetch clients or storage (packages/domain/CLAUDE.md)',
       from: { path: '^packages/domain/' },
       to: {
         // 'npm-dev' is included on purpose: this package ships SOURCE (main → src/index.ts),
@@ -63,7 +63,7 @@ module.exports = {
         dependencyTypes: ['npm', 'npm-dev'],
         // pnpm resolves to node_modules/.pnpm/<pkg>@<ver>_<hash>/node_modules/<pkg>/… —
         // a bare '^react' anchor never matches. Always anchor on the node_modules segment.
-        path: '(^|/)node_modules/(@nestjs|react|react-dom|react-native|zustand|axios|drizzle-orm|@powersync)/',
+        path: '(^|/)node_modules/(@nestjs|react|react-dom|zustand|axios|drizzle-orm)/',
       },
     },
     {
@@ -71,14 +71,14 @@ module.exports = {
       severity: 'error',
       comment: 'contracts depend on zod/ts-rest/domain types only — never db or apps',
       from: { path: '^packages/contracts/' },
-      to: { path: '^(packages/(db|ui|adapters)|apps)/' },
+      to: { path: '^(packages/(db|ui)|apps)/' },
     },
     {
       name: 'db-no-upward',
       severity: 'error',
       comment: 'db never imports contracts, ui or apps',
       from: { path: '^packages/db/' },
-      to: { path: '^(packages/(contracts|ui|adapters)|apps)/' },
+      to: { path: '^(packages/(contracts|ui)|apps)/' },
     },
     {
       name: 'data-lean',
@@ -94,10 +94,7 @@ module.exports = {
        * Verified by probe: matching the path alone left this rule inert.
        */
       to: {
-        path: [
-          '^@raylinea/(db|ui|theme|i18n|adapters)',
-          '^(packages/(db|ui|theme|i18n|adapters)|apps)/',
-        ].join('|'),
+        path: ['^@raylinea/(db|ui|theme|i18n)', '^(packages/(db|ui|theme|i18n)|apps)/'].join('|'),
       },
     },
     {
@@ -107,10 +104,10 @@ module.exports = {
         'React Query is an ADAPTER over the repositories, confined to packages/data/src/react. Repositories that know no framework are what let the query library be replaced without touching a repository or a screen. The boundary is a DIRECTORY prefix on purpose — a filename pattern would rot.',
       from: {
         path: '^packages/data/src/',
-        pathNot: '^packages/data/src/(react|server)/',
+        pathNot: '^packages/data/src/react/',
       },
       /*
-       * Matches the RESOLVED node_modules path, like `no-raw-http-clients` above — not the
+       * Matches the RESOLVED node_modules path, like `no-raw-http-clients` below — not the
        * bare specifier. Two ways this rule was silently inert before it was probed:
        * `dependencyTypes: ['npm']` skipped React Query (a dev + peer dependency here), and
        * `'^@tanstack/react-query$'` never matches an INSTALLED package, whose graph path is
@@ -124,37 +121,27 @@ module.exports = {
       name: 'apps-never-touch-the-wire',
       severity: 'error',
       comment:
-        'Screens reach the network through @raylinea/data and nothing else. One screen calling the ts-rest client or an auth client directly "just this once" is how a layered data architecture erodes — so it is a build failure, not a review note. initClient is called exactly ONCE in this repository, in packages/data/src/client/client.ts.',
+        'Screens reach the network through @raylinea/data and nothing else. One screen calling the ts-rest client directly "just this once" is how a layered data architecture erodes — so it is a build failure, not a review note. initClient is called exactly ONCE in this repository, in packages/data/src/client/client.ts.',
       from: { path: WEB_APP },
       /*
-       * BOTH forms on purpose. These packages are no longer in the app's manifest, so an
-       * import resolves to nothing and appears in the graph as the bare specifier — that is
-       * the `^(@ts-rest/|better-auth)` half. If one is ever re-added to a manifest it would
-       * resolve to a real file instead, which only the node_modules half catches. Matching
-       * one form alone leaves the rule inert in exactly the case that matters.
+       * BOTH forms on purpose. The package is not in an app's manifest, so an import
+       * resolves to nothing and appears in the graph as the bare specifier — that is the
+       * `^@ts-rest/` half. One added to a manifest resolves to a real file
+       * instead, which only the node_modules half catches.
        */
       to: {
-        path: '(^|/)node_modules/(@ts-rest|better-auth)/|^(@ts-rest/|better-auth)',
+        path: '(^|/)node_modules/@ts-rest/|^@ts-rest/',
       },
     },
     {
       name: 'theme-standalone',
       severity: 'error',
-      comment:
-        'theme is GENERATED from the live design system and depends on nothing in the workspace. Renamed from tokens-standalone; the v1 packages/tokens was deleted with the v1 design system.',
+      comment: 'theme holds every visual value and depends on nothing in the workspace.',
       from: { path: '^packages/theme/' },
-      // `[^/]+` after the lookahead is load-bearing. The obvious `^(packages/(?!tokens)|apps)/`
-      // is DEAD: its first branch already ends in `/`, so the trailing `/` demanded
-      // `packages//` and the rule matched nothing for years. Unlike its sibling layer rules
-      // this one lists no package names — "depends on nothing in the workspace" must keep
-      // holding for packages that do not exist yet.
-      //
-      // The single-form pattern WAS
-      // inert for the likely violation: an import of a workspace package theme does not
-      // declare cannot resolve, so it sits in the graph as the bare `@raylinea/…` specifier
-      // the packages/ pattern never sees (the same class data-lean documents). Both forms,
-      // like every proven rule in this file. @raylinea/config stays a dev-only tsconfig
-      // preset — resolved by `extends`, never imported, so it needs no exemption here.
+      // `[^/]+` after the lookahead is load-bearing: without it the pattern demands
+      // `packages//` and matches nothing. It lists no package names, so it also holds for a
+      // package that does not exist yet. Both forms, as data-lean. @raylinea/config is a
+      // tsconfig preset — resolved by `extends`, never imported — so it needs no exemption.
       to: {
         path: ['^@raylinea/(?!theme($|/))', '^(packages/(?!theme/)[^/]+|apps)/'].join('|'),
       },
@@ -183,9 +170,6 @@ module.exports = {
        * @raylinea/db, so an import of it CANNOT resolve and sits in the graph as the
        * literal string `@raylinea/db` — a `^packages/db/` pattern never sees it, and a rule
        * written with only that pattern is inert.
-       * The uuid subpath exemption is retired (no app ever imported it; node:crypto is
-       * Node-only and cannot resolve in a browser bundle). UUID generation from the
-       * frontend is not a use-case; IDs are generated server-side or in repositories.
        */
       to: { path: '^@raylinea/db|^packages/db/' },
     },
@@ -206,8 +190,8 @@ module.exports = {
         'feature. A deep import re-creates the scattering the feature folder exists to remove, ' +
         'and makes the barrel a lie. The screen barrel is not a loophole, it is required: a ' +
         "barrel that re-exports both a Server Component and a 'use client' screen puts the " +
-        "client one's whole chunk into every page reaching the barrel (/design was 147 kB " +
-        'instead of 102 kB), and no tree-shaking removes it. Two levels only — ' +
+        "client one's whole chunk into every page reaching the barrel, " +
+        'and no tree-shaking removes it. Two levels only — ' +
         '`<feature>/index` and `<feature>/<screen>/index`; `<screen>/components/index` and ' +
         'anything deeper stay internal.',
       from: { path: `${WEB_APP}app/` },
@@ -225,10 +209,7 @@ module.exports = {
         'A web app’s app/ is ROUTING ONLY — no component, hook, or style may live under ' +
         'it. web-app-imports-feature-barrel-only (above) stops a page reaching INTO features/ ' +
         'the wrong way, but says nothing about a NEW satellite file created directly under app/ ' +
-        'and imported locally — the old one-folder-per-route shape (page.tsx + components.tsx + ' +
-        'styles.css) degraded silently exactly that way once already (388-line ' +
-        'app/login/page.tsx) before this repo had a mechanism to stop it re-forming. This rule ' +
-        'is that mechanism: app/ may import from app/ ONLY the Next.js reserved files that ' +
+        'and imported locally. app/ may import from app/ ONLY the Next.js reserved files that ' +
         'legitimately live there.',
       from: { path: `${WEB_APP}app/` },
       to: {
@@ -258,25 +239,13 @@ module.exports = {
         "One feature may not reach INTO another. Import the other feature's index " +
         'barrel, or — if the thing is genuinely shared — move it to packages/ui (visual), ' +
         'packages/domain (logic) or the app’s own lib/ (app infrastructure).',
-      // `pathNot` carries the $1 backreference, NOT a lookahead inside `path`. This mirrors the
-      // proven `no-app-to-app` rule twenty lines up. A backreference inside a negative lookahead
-      // is the shape that silently matches nothing — a rule on a renamed package dies of exactly
-      // that class of reason, so verify this one fires (Step 3a) rather than
-      // assuming it does.
+      // `pathNot` carries the $1 backreference, NOT a lookahead inside `path`: a backreference
+      // inside a negative lookahead silently matches nothing.
       from: { path: `${WEB_APP}features/([^/]+)/` },
       to: {
         path: `${WEB_APP}features/[^/]+/.+`,
         pathNot: `${WEB_APP}features/($1/|[^/]+/index\\.(ts|tsx)$)`,
       },
-    },
-    {
-      name: 'devices-never-compute-money',
-      severity: 'error',
-      comment:
-        'every money figure is computed on the server. The computations live on @raylinea/domain/server, and no package a browser bundles may import it — a web app and every shared package it carries. apps/api and apps/worker are the only callers. Listing every device package rather than following imports matters: packages resolve through dist/, which is never followed, so a transitive rule would not see a shared package reaching the entry.',
-      from: { path: `${WEB_APP}|^packages/(ui|i18n|theme|contracts|data|env)/` },
-      // Same two-form match as `web-no-db`: the bare specifier before a build, the dist path after.
-      to: { path: '^@raylinea/domain/server|^packages/domain/(src|dist)/server\\.' },
     },
     {
       name: 'no-raw-http-clients',
@@ -286,10 +255,8 @@ module.exports = {
         'initClient call is packages/data/src/client/client.ts. A third-party ' +
         'HTTP client bypasses the contract, so contract drift stops being a compile error ' +
         'and becomes a runtime surprise. Complements — does NOT replace — the Biome fetch ban ' +
-        'in apps/** (noRestrictedGlobals): a native fetch() via an untyped api<T>() has no ' +
-        'import for a bundler graph to catch. No exemptions: the four app-local ' +
-        'client files this rule once anchored were deleted (better-auth is ' +
-        'banned outright by apps-never-touch-the-wire, not exempt).',
+        'in apps/** (noRestrictedGlobals): a native fetch() has no import for a bundler graph ' +
+        'to catch. No exemptions.',
       from: {
         path: WEB_APP,
       },
@@ -312,12 +279,12 @@ module.exports = {
       name: 'package-index-only',
       severity: 'error',
       comment:
-        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. Generalises the former ui-index-only. theme is omitted deliberately: every one of its entry points is a declared subpath export. @raylinea/ui declares a `./styles.css` subpath export (resolved to `src/styles.css`) and a `./print` one (`src/print.ts`, the web print parts), so both are permitted alongside index. @raylinea/i18n declares `.` and `./react`. `packages/contracts/src/locale.ts` needs no subpath: it is re-exported from index, which is how `lingui.config.js` reads the language set. The `@raylinea/*/src/` arm is LOAD-BEARING, not belt-and-braces: every package restricts its `exports`, so a deep source import does NOT resolve to a file — `resolved` stays the BARE SPECIFIER and a `^packages/` regex can never match it. With only the path arms this rule was INERT in exactly the case it exists to catch (found by injection, Track 9) — the same failure mode as the old `bullmq-fenced`.',
+        'apps reach a package ONLY through a path its package.json `exports` declares — never a deep source path. theme is omitted: every one of its entry points is a declared subpath export. The `@raylinea/*/src/` arm is LOAD-BEARING: every package restricts its `exports`, so a deep source import does NOT resolve to a file — it stays the BARE SPECIFIER, which a `^packages/` regex can never match.',
       from: { path: '^apps/' },
       to: {
         path: [
-          '^packages/ui/src/(?!index|print\\.ts$|styles\\.css$)',
-          '^packages/(theme|db|domain|adapters)/src/(?!index|styles\\.css$)',
+          '^packages/ui/src/(?!index|styles\\.css$|tailwind\\.css$)',
+          '^packages/(theme|db|domain)/src/(?!index)',
           '^packages/contracts/src/(?!index|workflows/index)',
           '^packages/data/src/(?!index|react/index)',
           '^packages/i18n/src/(?!index|react/index)',
@@ -327,9 +294,7 @@ module.exports = {
     },
 
     /* ---- Structure standard --------------------------------------------
-     * Every rule in this file is `error`. The former `warn` tier — "a rule today's code
-     * still violates, flipping to error in the slice that fixes it" — is gone: the
-     * restructure landed, and a permanently-warning rule is one nobody acts on. */
+     * Every rule in this file is `error`: a permanently-warning rule is one nobody acts on. */
     {
       name: 'db-access-in-repositories-only',
       severity: 'error',
@@ -357,7 +322,7 @@ module.exports = {
       name: 'admin-pool-fenced',
       severity: 'error',
       comment:
-        'the cross-tenant ADMIN pool bypasses RLS — only *.admin.repository.ts and common/db itself may reach it. Inert until migration step 4 creates common/db/; landed now so the fence exists BEFORE the code does.',
+        'the cross-tenant ADMIN pool bypasses RLS — only *.admin.repository.ts and common/db itself may reach it.',
       from: {
         path: '^apps/',
         pathNot: '(\\.admin\\.repository\\.ts$|^apps/[^/]+/src/common/db/)',
@@ -421,8 +386,7 @@ module.exports = {
       comment:
         'The same rule as workflows-are-deterministic, for Node BUILTINS specifically. ' +
         '`dependencyTypes: core` is the one matcher that fires on `node:fs`/`node:crypto` ' +
-        'whether or not @types/node is installed — the exact class of inertness that made four ' +
-        'rules in this file silently match nothing (see domain-purity-no-core-modules).',
+        'whether or not @types/node is installed (see domain-purity-no-core-modules).',
       from: { path: '\\.workflows\\.ts$' },
       to: { dependencyTypes: ['core'] },
     },
@@ -432,8 +396,7 @@ module.exports = {
       comment:
         'The Temporal SDK is constructed in ONE place per app — apps/api/src/common/temporal ' +
         'and apps/worker/src/common/temporal. A feature module injects the gateway or the ' +
-        'worker host; it never opens its own connection. Same shape as bullmq-fenced, and the ' +
-        'same reason: a second connection is a second identity, a second reconnection policy ' +
+        'worker host; it never opens its own connection: a second connection is a second identity, a second reconnection policy ' +
         'and a second thing to shut down. Workflow and activity files are exempt for @temporalio ' +
         'PACKAGES they legitimately use (workflow/activity), which this pattern does not match.',
       from: {
@@ -441,22 +404,6 @@ module.exports = {
         pathNot: '^apps/[^/]+/src/common/temporal/',
       },
       to: { path: '(^|/)node_modules/@temporalio/(client|worker)/' },
-    },
-    {
-      name: 'no-bullmq',
-      severity: 'error',
-      comment:
-        'BullMQ is REMOVED (Track 7) — orchestration is Temporal. This replaced ' +
-        '`bullmq-fenced`, which confined queue construction to processors and common/queue. ' +
-        'That rule went inert the moment the packages were uninstalled: it filtered on ' +
-        "dependencyTypes 'npm', and an uninstalled import resolves to nothing, so the one case " +
-        'that matters — someone re-adding it — would have cruised clean. This matches BOTH the ' +
-        'resolved path and the bare specifier, with no dependencyTypes filter, for exactly ' +
-        'that reason. The compatibility `@raylinea/contracts/jobs` export is GONE (Track 9).',
-      from: { path: '^apps/' },
-      to: {
-        path: '(^|/)node_modules/(bullmq|@nestjs/bullmq)/|^(bullmq|@nestjs/bullmq)($|/)',
-      },
     },
     {
       name: 'no-tests-outside-the-tests-tree',
@@ -469,14 +416,6 @@ module.exports = {
         numberOfDependentsLessThan: 100,
       },
       from: {},
-    },
-    {
-      name: 'adapters-no-domain-internals',
-      severity: 'error',
-      comment:
-        'adapters implement ports (contracts/src/ports) and may use domain only through its index — never reach into an engine. INERT until the adapters package exists: it is created by the first module that needs a provider adapter. Kept so the rule lands with the package rather than after it.',
-      from: { path: '^packages/adapters/' },
-      to: { path: '^packages/domain/src/(?!index)' },
     },
 
     {

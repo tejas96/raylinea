@@ -23,8 +23,10 @@ This file holds only what you cannot know from the code. How to do the work well
   Check these first.
 - **Global.** No field, word, rule or format assumes India: country, currency, tax, address, phone,
   units and subsidy come from the company's market (§9).
-- **The 3D studio is its own app, in its own repository.** None of it is built here. Its tables stay in
-  `packages/db` until the owner says to drop them.
+- **The 3D studio is its own app, in its own repository.** None of it is built here.
+- **What is here now is the base:** sign-in, companies and their people, market facts, files, notices,
+  background jobs (Temporal), the design system and the website. A module brings its own tables,
+  contracts, jobs and rights when it begins (Law 9).
 - **The feature list** is `.ops/redesign.md`. What is not on it goes under *Waiting for the owner*
   there and is not built.
 
@@ -87,7 +89,8 @@ export DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env.local | sed 's/raylinea
 
 ## 6. Where everything lives
 
-- `README.md` maps the repo; each package's `CLAUDE.md` says what lives in it and its traps.
+- Each app's and package's `CLAUDE.md` says what lives in it and its traps. The first start of a clean
+  clone is at the top of `.env.example`.
 - `.qa/` (git-ignored): the session's logs. A `.qa/env.local.dev` left behind is the owner's
   `.env.local`: move it back first.
 - `.ops/` (git-ignored): the owner's private record of accounts, plans and the feature list.

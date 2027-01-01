@@ -113,7 +113,6 @@ export const GLYPH_MOVES: Readonly<Record<ShellGlyphName, readonly GlyphMove[]>>
   redo: [slide(2, 0)],
   retry: [turn(360)],
   ring: [pop()],
-  rupee: [pop()],
   scales: [lean([12, 5], 8, [2]), slide(0, 1.1, [1]), slide(0, -1.1, [3])],
   search: [swing([21, 21], 15)],
   send: [slide(2, -2)],

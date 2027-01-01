@@ -5,9 +5,7 @@ import type { TranslatedText } from '@raylinea/contracts';
  *
  * It is a drawing, not an operation: no label, no determinate/indeterminate distinction, no
  * "n of m", no stage, no cancel and no destination. Anything that has those — an import, a
- * solar-access computation, a render — takes **`OperationProgress`**, which draws with this. A
- * long-running operation reduced to a bare rail is the defect that component was raised about;
- * `UsageMeter` owns the billing meter, and this owns the rail.
+ * long job — takes **`OperationProgress`**, which draws with this.
  */
 export interface ProgressBarProps {
   /** 0–100 */

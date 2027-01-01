@@ -12,7 +12,7 @@ export type HueTileTone = 'danger' | 'warning' | 'success' | 'accent' | 'neutral
 
 /**
  * **A glyph on its tint**: one of the system's glyphs, by name, on the wash of a category hue
- * (`Avatar`'s `hg-hue`, `hueTintOf`) or of a status tone, with its words' colour — so every kind
+ * (`Avatar`'s `hg-hue`) or of a status tone, with its words' colour — so every kind
  * tile, card head, waited-on party and step tile tints one way. Decorative: the words beside it
  * say what it is.
  */

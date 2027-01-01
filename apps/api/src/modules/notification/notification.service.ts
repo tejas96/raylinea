@@ -5,20 +5,18 @@ import type {
   NotificationInboxQuery,
   Paginated,
 } from '@raylinea/contracts';
-import { centreHorizonStart, type NotificationTypeGroup, typesInGroups } from '@raylinea/domain';
-import { type CentreView, NotificationRepository } from './notification.repository';
+import { centreHorizonStart } from '@raylinea/domain';
+import { NotificationRepository } from './notification.repository';
 
 /**
- * A person's own notifications, read back. Their records: the inbox and the badge both
- * derive from the same rows, so a push that never arrived changes nothing about what they see,
- * and both answer in every billing state.
+ * A person's own notifications, read back: the inbox and the badge both derive from the same rows.
  *
  * Every read is bounded by the centre's horizon, taken at the moment of the request, so
  * the list, its count and the badge always agree on what the centre holds.
  */
 @Injectable()
 export class NotificationService {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(NotificationRepository) private readonly records: NotificationRepository) {}
 
   async inbox(
@@ -26,7 +24,7 @@ export class NotificationService {
     recipientUserRef: string,
     query: NotificationInboxQuery,
   ): Promise<Paginated<Notification>> {
-    const view = centreView(query.typeGroups, query.readState === 'unread');
+    const view = { since: horizonNow(), unreadOnly: query.readState === 'unread' };
     return this.records.inbox(tenantId, recipientUserRef, view, {
       limit: query.limit,
       offset: (query.page - 1) * query.limit,
@@ -59,7 +57,7 @@ export class NotificationService {
     return this.records.markAllRead(
       tenantId,
       recipientUserRef,
-      centreView(request.typeGroups, true),
+      horizonNow(),
       new Date(request.seenThrough),
       new Date(),
     );
@@ -68,15 +66,4 @@ export class NotificationService {
 
 function horizonNow(): Date {
   return new Date(centreHorizonStart(Date.now()));
-}
-
-function centreView(
-  typeGroups: readonly NotificationTypeGroup[] | undefined,
-  unreadOnly: boolean,
-): CentreView {
-  return {
-    since: horizonNow(),
-    unreadOnly,
-    types: typeGroups === undefined ? undefined : typesInGroups(typeGroups),
-  };
 }

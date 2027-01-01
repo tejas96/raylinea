@@ -2,7 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import { useEffect, useRef } from 'react';
 import type { ShellGlyphName } from '../AppShell/AppShell.types';
 import { isNeverDismissible } from './Banner.kinds';
-import type { BannerForm, BannerGlyph, BannerKind, BannerProps } from './Banner.types';
+import type { BannerForm, BannerGlyph, BannerProps } from './Banner.types';
 
 /** The design system's default: a phone-width banner (343 inside 375) stacks, a 600 strip does not. */
 export const ACTION_BELOW = 400;
@@ -23,7 +23,6 @@ export function actionStacks(
 export const BANNER_GLYPH: Record<BannerGlyph, ShellGlyphName> = {
   alert: 'alert-circle',
   info: 'info',
-  rupee: 'rupee',
   review: 'alert-triangle',
   spark: 'spark',
 };
@@ -40,17 +39,6 @@ export function useFormReport(
     reported.current = stacked;
     onFormChange({ actionStacked: stacked, width });
   }, [stacked, width, onFormChange]);
-}
-
-/** `disclaimer` still renders, never dismissible, and says in the console where it belongs now. */
-export function useDisclaimerWarning(kind: BannerKind): void {
-  useEffect(() => {
-    if (kind === 'disclaimer') {
-      console.warn(
-        'Banner kind="disclaimer" is superseded by <Disclosure>. The line belongs in the reading flow at the weight of the figures it qualifies, on the customer\'s own surface — a banner is operator chrome, it can be capped by BannerStack, and its strip is the wrong weight. This banner is never dismissible, but move it.',
-      );
-    }
-  }, [kind]);
 }
 
 /**

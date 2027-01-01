@@ -7,7 +7,7 @@
 import type { BundledFace } from './font-metrics';
 import { BRAND, BRAND_GRADIENT_STOPS } from './tokens/brand';
 import { DARK, FIELD_PALETTE, LIGHT } from './tokens/colors';
-import { LAYOUT, PRINT, RADIUS, SPACING } from './tokens/layout';
+import { LAYOUT, RADIUS, SPACING } from './tokens/layout';
 import {
   AMBIENT,
   DURATION,
@@ -20,15 +20,7 @@ import {
   STAGGER,
   TIP_DELAY_MS,
 } from './tokens/motion';
-import {
-  DISPLAY_WEIGHTS,
-  DOCUMENT_PREVIEW_SCALE,
-  DOCUMENT_TYPE,
-  FIELD_TYPE,
-  FONT_STACKS,
-  TYPE_ROLES,
-  WEIGHTS,
-} from './tokens/typography';
+import { DISPLAY_WEIGHTS, FIELD_TYPE, FONT_STACKS, TYPE_ROLES, WEIGHTS } from './tokens/typography';
 
 function roles() {
   return Object.fromEntries(
@@ -63,13 +55,10 @@ export function buildThemeObject(scriptStacks: { sans: BundledFace[]; display: B
       displayWeights: DISPLAY_WEIGHTS,
       roles: roles(),
       field: FIELD_TYPE,
-      document: DOCUMENT_TYPE,
-      documentPreviewScale: DOCUMENT_PREVIEW_SCALE,
     },
     spacing: SPACING,
     layout: LAYOUT,
     radius: RADIUS,
-    print: PRINT,
     motion: {
       durations: DURATION,
       ambient: AMBIENT,

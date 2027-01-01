@@ -18,8 +18,6 @@ import { isUnanswered, UnauthorizedError } from '../errors/errors';
 import type { InvitationRepository } from '../invitation/repository';
 import type { TenantRepository } from '../tenant/repository';
 import type { UserRepository } from '../user/repository';
-import { createFirstRunHold, firstRunCalls } from './first-run';
-import type { HeldWork } from './held-work';
 import { type CodeCheck, createInviteJoin } from './invite-join';
 import { createRenewal } from './renewal';
 import type { SessionStore } from './types';
@@ -35,8 +33,7 @@ import {
 /**
  * The real session store, authored ONCE. It starts `checking` and asks the
  * server who the cookies belong to; the credentials themselves never pass through here — the
- * transport carries them. `verifyOtp`, `signInWithGoogle` and the invite's join are where a shared
- * device changes hands.
+ * transport carries them.
  */
 export function createSessionStore(config: {
   auth: AuthRepository;
@@ -44,7 +41,6 @@ export function createSessionStore(config: {
   tenant: TenantRepository;
   invitation: InvitationRepository;
   platform: PlatformKind;
-  heldWork: HeldWork;
 }): SessionStore {
   let snapshot: SessionSnapshot = CHECKING;
   let challengeId: string | null = null;
@@ -64,7 +60,7 @@ export function createSessionStore(config: {
    * `refusedPreferences` for the control that made the choice, beside any other refused one, and
    * the next save of it that lands clears it. A queued write whose person signed out meanwhile never goes out under the next
    * person's cookies. Two quick taps whose answers came back out of order would otherwise show the
-   * refusal on a value that was stored (`packages/data/CLAUDE.md`, Traps).
+   * refusal on a value that was stored.
    */
   const preferenceSaves: Record<ProfilePreference, { latest: number; queue: Promise<unknown> }> = {
     language: { latest: 0, queue: Promise.resolve() },
@@ -113,18 +109,10 @@ export function createSessionStore(config: {
   const renewal = createRenewal({ auth: config.auth, snapshot: () => snapshot, apply });
 
   /**
-   * Where a verified account goes: behind the switch on a shared device still holding another
-   * user's work; held back at the signup door when it already has a company, so the
-   * person chooses; otherwise straight in.
+   * Where a verified account goes: held back at the signup door when it already has a company, so
+   * the person chooses; otherwise straight in.
    */
-  const admit = async (next: SessionUser, door: SignInDoor): Promise<void> => {
-    const previous = snapshot.user;
-    const heldWork =
-      previous !== null && previous.id !== next.id ? await config.heldWork.summary() : null;
-    if (previous !== null && heldWork !== null) {
-      emit({ ...SIGNED_OUT, switch: { previousUserId: previous.id, heldWork, next } });
-      return;
-    }
+  const admit = (next: SessionUser, door: SignInDoor): void => {
     if (door === 'signup' && next.tenant !== null) {
       emit({ ...SIGNED_OUT, known: { next } });
       return;
@@ -147,12 +135,10 @@ export function createSessionStore(config: {
       return { kind: 'refused', outcome, triesLeft: triesLeft() };
     }
   };
-  const firstRun = createFirstRunHold();
   const inviteJoin = createInviteJoin({
     invitation: config.invitation,
     checkCode,
     admit: (user) => admit(user, 'sign-in'),
-    firstRun,
   });
 
   // The boot check runs on the FIRST subscription, never at construction: a cookie the server
@@ -209,16 +195,11 @@ export function createSessionStore(config: {
     async verifyOtp(code, door = 'sign-in'): Promise<OtpVerifyResult> {
       const check = await checkCode(code);
       if (check.kind === 'refused') return { outcome: check.outcome, triesLeft: check.triesLeft };
-      try {
-        await admit(check.user, door);
-        return { outcome: 'verified', triesLeft: triesLeft() };
-      } catch {
-        return { outcome: 'failed', triesLeft: triesLeft() };
-      }
+      admit(check.user, door);
+      return { outcome: 'verified', triesLeft: triesLeft() };
     },
     joinWithInvite: inviteJoin.joinWithInvite,
     retryJoin: inviteJoin.retryJoin,
-    ...firstRunCalls(firstRun, () => snapshot.user),
     retryBoot: checkSession,
     rereadUser: renewal.rereadUser,
     async signInWithGoogle(token, code): Promise<GoogleResult> {
@@ -232,19 +213,13 @@ export function createSessionStore(config: {
           googleSignInBody(token, config.platform, link),
         );
         if (link !== undefined) challengeId = null;
-        await admit(userOf(projection), 'sign-in');
+        admit(userOf(projection), 'sign-in');
         return { outcome: 'signed-in', triesLeft: triesLeft() };
       } catch (error) {
         const outcome = GOOGLE_OUTCOME_BY_CODE[codeOf(error)] ?? 'failed';
         if (outcome === 'mismatch') wrongTries += 1;
         return { outcome, triesLeft: triesLeft() };
       }
-    },
-    async completeSwitch() {
-      const pending = snapshot.switch;
-      if (pending === null) return;
-      await config.heldWork.discard();
-      signedIn(pending.next);
     },
     enterKnownAccount() {
       if (snapshot.known !== null) signedIn(snapshot.known.next);
@@ -282,13 +257,6 @@ export function createSessionStore(config: {
         emit({ ...snapshot, user: { ...user, unitPreference: next } });
       }
       return savePreference('units', { unitPreference: next });
-    },
-    chooseHome(preset) {
-      if (snapshot.status === 'authenticated') emit({ ...snapshot, chosenHome: preset });
-    },
-    putOffSetup(step) {
-      if (snapshot.status !== 'authenticated' || snapshot.setupPutOff.includes(step)) return;
-      emit({ ...snapshot, setupPutOff: [...snapshot.setupPutOff, step] });
     },
     async signOutEverywhere() {
       await config.auth.signOutEverywhere().catch(() => undefined);

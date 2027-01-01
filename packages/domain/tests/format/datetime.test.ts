@@ -6,7 +6,6 @@ import {
   formatMonthYear,
   formatTime,
   formatWeekday,
-  isTenantToday,
   monthNames,
   weekdayNames,
 } from '../../src/format/datetime';
@@ -170,22 +169,5 @@ describe('formatDayMonth — a date in this year, without the year', () => {
 
   it('renders nothing it cannot parse', () => {
     expect(formatDayMonth(IN_FORMATS, 'not a date', 'en')).toBe('');
-  });
-});
-
-describe('isTenantToday — the same calendar day on the tenant clock', () => {
-  /* 31 Aug 2026, 09:20 in Asia/Kolkata. */
-  const now = Date.parse('2026-08-31T03:50:00Z');
-  it.each<[string, string, boolean]>([
-    ['local midnight that began today', '2026-08-30T18:30:00Z', true],
-    ['the minute before it', '2026-08-30T18:29:00Z', false],
-    ['the last minute of today', '2026-08-31T18:29:00Z', true],
-    ['local midnight that ends today', '2026-08-31T18:30:00Z', false],
-  ])('%s → %s', (_, value, expected) => {
-    expect(isTenantToday(IN_FORMATS, value, now)).toBe(expected);
-  });
-
-  it('is never today for a stamp it cannot parse', () => {
-    expect(isTenantToday(IN_FORMATS, 'not a date', now)).toBe(false);
   });
 });

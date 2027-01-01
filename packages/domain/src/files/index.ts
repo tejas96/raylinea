@@ -3,7 +3,7 @@
  * may own a file and who may store or read it.
  */
 
-export { base64Of, bytesOfBase64 } from '../format/base64';
+export { base64Of } from '../format/base64';
 export { checksumSha256Of } from './checksum';
 export { FILE_SIGNATURE_BYTES, matchesFileSignature } from './file-signature';
 export type { FileDeclarationVerdict, FileSubjectKind, FileSubjectRule } from './rules';
@@ -17,12 +17,8 @@ export {
   FILE_SUBJECT_RULES,
   FILE_UPLOAD_LINK_SECONDS,
   judgeFileDeclaration,
-  MADE_DOCUMENT_MAX_BYTES,
   mayReadFile,
   mayUploadFile,
-  PAPER_CONTENT_TYPES,
-  SPREADSHEET_CONTENT_TYPES,
-  type SubjectAnswer,
 } from './rules';
 export type { FileContentType, StorageProvider } from './vocabulary';
 export { FILE_CONTENT_TYPES, STORAGE_PROVIDERS } from './vocabulary';

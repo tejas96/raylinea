@@ -22,7 +22,7 @@ export const DECLARED: ReadonlyMap<string, ReadonlySet<number>> = new Map(
 
 /**
  * The matched route's key when that route does not declare `status`; otherwise `undefined` — also
- * when no route matched (an unknown path, the body parser, the version gate), since no contract
+ * when no route matched (an unknown path, the body parser), since no contract
  * speaks for that request.
  */
 export function routeNotDeclaring(req: Request, status: number): string | undefined {

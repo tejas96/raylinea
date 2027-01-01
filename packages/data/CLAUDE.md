@@ -20,8 +20,7 @@
   cancellation a lie all the way up.
 - **`session/store.ts` is the one session store**: a `subscribe`/`getSnapshot`
   store read via `useSyncExternalStore`. It never holds a credential (the transport carries the
-  cookies), and every move goes through domain's `sessionAfter`, which the store only calls. A
-  device changing hands consults `HeldWork` before the new user's data loads.
+  cookies), and every move goes through domain's `sessionAfter`, which the store only calls.
 
 ## Done means
 
@@ -33,4 +32,3 @@ Consumed by a frontend; transport, error and retry behaviour checked on the runn
 - ts-rest runs client response validation INSIDE the fetcher, so a contract mismatch reaches the transport's own `catch` as a raw `ZodError` that looks exactly like a failed request, and classified as network it becomes retryable → the transport rethrows `ZodError` untouched.
 - `lib: ["ES2023", "DOM"]` in this package's tsconfig is load-bearing: without DOM, `Headers` is unknown and ts-rest's `FetchOptions` collapses to `never`, typing every fetch option `undefined` → keep the lib entry.
 - A browser slows or stops the timers of a hidden tab → a countdown or elapsed time is wall-clock timestamp maths, never an interval decrement.
-- iOS CFNetwork merges its own cookie copy into our header and the server answers 401 → React Native sends `credentials: 'omit'`, set in the transport, never per client.

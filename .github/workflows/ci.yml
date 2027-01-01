@@ -62,15 +62,26 @@ jobs:
       - name: Migrations are append-only (packages/db/CLAUDE.md)
         if: github.event_name == 'pull_request'
         run: |
-          git fetch --no-tags origin ${{ github.base_ref }}
+          base="refs/remotes/origin/${{ github.base_ref }}"
+          file=packages/db/migrations/0001_base.sql
+          git fetch --no-tags origin "+refs/heads/${{ github.base_ref }}:$base"
+          # The history starts anew at 0001_base.sql: only a change that brings that file into a base
+          # without it may drop the ones before it, so this passes once and never again. `ls-tree`
+          # stops the step on a base it cannot read; a missing file answers an empty line.
+          in_base="$(git ls-tree --name-only "$base" -- "$file")"
+          if [ -z "$in_base" ]; then
+            git cat-file -e "HEAD:$file" || { echo "::error::Neither the base branch nor this change has $file."; exit 1; }
+            echo "::notice::The base branch has no 0001_base.sql: this change starts the migration history anew."
+            exit 0
+          fi
           # Scoped to *.sql to match what the runner actually locks: migrate.ts reads
           # `readdirSync(...).filter(f => f.endsWith('.sql'))` and hashes only those.
           # Every .sql file is covered; nothing is exempted.
-          if ! git diff --diff-filter=MDR --no-renames --quiet origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql'; then
+          if ! git diff --diff-filter=MDR --no-renames --quiet "$base"...HEAD -- 'packages/db/migrations/*.sql'; then
             echo "::error::An APPLIED migration was modified, deleted or RENAMED. Migrations are"
             echo "::error::append-only and sha256-locked by the runner — editing one makes"
             echo "::error::the db migrate step refuse to run. Add a new file instead."
-            git diff --diff-filter=MDR --no-renames --name-only origin/${{ github.base_ref }}...HEAD -- 'packages/db/migrations/*.sql'
+            git diff --diff-filter=MDR --no-renames --name-only "$base"...HEAD -- 'packages/db/migrations/*.sql'
             exit 1
           fi
           echo "migrations append-only: OK"

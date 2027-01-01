@@ -23,10 +23,9 @@ const REMEMBERED_KEYS = 1024;
  * use in `INSERT … ON CONFLICT DO NOTHING`, so the shape of the guarantee is the shape the
  * first product activity will implement.
  *
- * **The store is in memory, and that is a stated limit, not an oversight.** Product database
- * work is out of scope by owner ruling, so this proves the retry/idempotency
- * SHAPE and not durable idempotency across a process restart. The first product activity
- * replaces the map with its table.
+ * **The store is in memory, and that is a stated limit.** This proves the retry/idempotency SHAPE
+ * and not durable idempotency across a process restart. The first product activity replaces the map
+ * with its table.
  *
  * The bound is a PARAMETER so the eviction edge can be proven at a store of two rather than by
  * writing a thousand keys, and so no two cases share one process-wide map.

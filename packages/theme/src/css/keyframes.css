@@ -1,4 +1,4 @@
-/* Raylinea — shared component keyframes (V2 composite layer).
+/* Raylinea — shared component keyframes.
    Additive: no tokens, no rules on elements — only the named animations the composite
    components reference. Loops are dropped under prefers-reduced-motion. */
 /* A shell page arriving with its route fades in. Opacity only: a transform, even for 320ms, makes

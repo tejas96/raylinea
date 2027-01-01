@@ -7,8 +7,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
     "start": "node --env-file-if-exists=../../.env.local dist/main.js",
-    "pack:publish": "tsx --env-file-if-exists=../../.env.local src/scripts/publish-pack.ts",
-    "billing:override": "tsx --env-file-if-exists=../../.env.local src/scripts/issue-override.ts"
+    "pack:publish": "tsx --env-file-if-exists=../../.env.local src/scripts/publish-pack.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1141.0",
@@ -26,12 +25,9 @@
     "@ts-rest/core": "3.52.1",
     "@ts-rest/nest": "3.52.1",
     "drizzle-orm": "0.44.7",
-    "exceljs": "4.4.0",
     "express": "5.2.1",
-    "google-auth-library": "11.1.0",
     "jose": "6.2.12",
     "nestjs-pino": "4.6.1",
-    "pdf-lib": "1.17.1",
     "pino": "9.14.0",
     "pino-http": "11.0.0",
     "reflect-metadata": "0.2.2",

@@ -14,8 +14,8 @@ interface WebProgressBarProps extends ProgressBarProps {
  * Linear progress. 6px pill track; fill accent, or brand gradient for AI work.
  *
  * IT IS A DRAWING, NOT AN OPERATION. No label, no indeterminate form, no "n of m", no stage, no
- * cancel, no destination — so anything that has those (an import, a solar-access run, a render)
- * takes OperationProgress, which draws with this. UsageMeter owns the billing meter.
+ * cancel, no destination — so anything that has those (an import, a long job) takes
+ * OperationProgress, which draws with this.
  */
 export function ProgressBar({
   value = 0,

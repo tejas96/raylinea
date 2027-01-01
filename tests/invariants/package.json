@@ -2,7 +2,7 @@
   "name": "@raylinea/invariants",
   "version": "0.0.1",
   "private": true,
-  "description": "The locked invariant set (tests/invariants/CLAUDE.md) \u2014 additions require explicit owner approval",
+  "description": "The locked invariant set (tests/invariants/CLAUDE.md)",
   "scripts": {
     "test": "tsx --env-file-if-exists=../../.env.local src/run.ts",
     "typecheck": "tsc -p tsconfig.json"

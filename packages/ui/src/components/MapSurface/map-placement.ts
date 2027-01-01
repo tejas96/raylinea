@@ -54,13 +54,10 @@ export function normalisePlacement(
   };
 }
 
-/**
- * The imagery's date and source, in words beside the attribution — *"Imagery 12 Mar 2026 · pinned at capture · Bhuvan"*.
- * A promise nobody can see kept is not one.
- */
+/** The imagery's date and source, in words beside the attribution — *"Imagery 12 Mar 2026 · Bhuvan"*. */
 export function imageryWords(
   imagery: MapImagerySpec | TranslatedText,
-  words: Pick<MapSurfaceWords, 'imageryOn' | 'pinnedAtCapture'>,
+  words: Pick<MapSurfaceWords, 'imageryOn'>,
 ): string {
   if (typeof imagery === 'string') {
     return imagery;
@@ -68,9 +65,6 @@ export function imageryWords(
   const parts: string[] = [];
   if (imagery.capturedAt !== undefined && imagery.capturedAt !== '') {
     parts.push(words.imageryOn(imagery.capturedAt));
-  }
-  if (imagery.pinned !== false) {
-    parts.push(words.pinnedAtCapture);
   }
   if (imagery.source !== undefined && imagery.source !== '') {
     parts.push(imagery.source);

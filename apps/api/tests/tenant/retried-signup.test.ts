@@ -4,15 +4,10 @@ import {
   type CreateTenant,
   IDEMPOTENCY_KEY_HEADER,
   type SessionProjection,
-  tenantContract,
 } from '@raylinea/contracts';
 import { tenant } from '@raylinea/db';
-import { bookEntitlements, IN_PACK } from '@raylinea/domain';
 import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { creationKeyOf } from '../../src/common/creation-key';
-import { documentDefaultsIn } from '../../src/modules/settings/internal/document-defaults';
-import { TenantAdminRepository } from '../../src/modules/tenant/tenant.admin.repository';
 import { openPools } from '../support/fixture';
 import { holdLock } from '../support/held-lock';
 import { bootHttp, type Http, skipWithoutHarness } from '../support/http';
@@ -95,30 +90,6 @@ describe.skipIf(skip)('a retried company signup, over HTTP', () => {
     expect(reused.status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
     expect(reused.body).toMatchObject({ error: { code: 'IDEMPOTENCY_KEY_REUSED' } });
     expect(await companiesNamed(`Refused ${key}`)).toBe(0);
-  });
-
-  it('finishes a signup whose company committed before the session moved onto it', async () => {
-    const key = randomUUID();
-    const body = signup(`Half Finished ${key}`);
-    // The first send's transaction, committed, and then nothing: the process died before the
-    // session adopted the company, so the person never heard back.
-    const committed = await new TenantAdminRepository(pools.admin.db).createWithOwner({
-      ...body,
-      marketCode: 'IN',
-      currencyCode: 'INR',
-      defaultLanguage: 'en',
-      timezone: 'Asia/Kolkata',
-      trialLimits: bookEntitlements(IN_PACK.priceBook, null),
-      standardSplits: (await documentDefaultsIn('en')).trancheTemplates,
-      ownerUserId: userId,
-      now: Date.now(),
-      key: creationKeyOf({ [IDEMPOTENCY_KEY_HEADER]: key }, userId, tenantContract.create, body),
-    });
-    if (committed.outcome !== 'created') throw new Error('the first send must create');
-    const retried = await create(body, key);
-    expect(retried.status).toBe(HttpStatus.CREATED);
-    expect(retried.body.membership?.tenantId).toBe(committed.row.id);
-    expect(await companiesNamed(body.companyName)).toBe(1);
   });
 
   async function companiesNamed(companyName: string): Promise<number> {

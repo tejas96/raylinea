@@ -17,7 +17,9 @@
 # loopback only. They are not a secret and must not become the shape production uses:
 # there they come from secret files.
 #
-# Pinned set — see infra/temporal/README.md for why these move together:
+# Pinned set. They move together: the schema belongs to a server version, the CLI speaks a server
+# API version, and the SDK negotiates with the server it connects to. Upgrade ONE minor at a time,
+# the schema first (with the new version's temporal-sql-tool), then the server:
 #   server            temporalio/server:1.30.6
 #   admin-tools       temporalio/admin-tools:1.30.6   (temporal-sql-tool 1.30.6, CLI 1.6.1)
 #   TypeScript SDK    @temporalio/* 1.22.0
@@ -32,7 +34,7 @@ persistence:
   # new cluster and a migration of every workflow. 512 is the smallest value that does not cap
   # a single-machine deployment's throughput before the machine itself does; going lower is a
   # decision that cannot be revisited, and going higher costs shard-management overhead on one
-  # machine for parallelism it cannot use. Decision procedure: infra/temporal/README.md §4.
+  # machine for parallelism it cannot use.
   numHistoryShards: 512
   defaultStore: default
   visibilityStore: visibility
@@ -83,7 +85,8 @@ global:
         requireClientAuth: true
         clientCaFiles:
           # A BUNDLE, not a single CA: rotation is "trust both, rotate the server, move clients,
-          # drop the old" (README §7), and the overlap window is this line. Locally it holds the one development CA.
+          # drop the old", and the overlap window is this line. Dropping the old CA while the server
+          # still shows an old certificate refuses every client. Locally it holds the one development CA.
           - /etc/temporal/pki/ca-bundle.pem
       client:
         serverName: temporal
@@ -113,7 +116,7 @@ global:
   # Identities and their least-privilege claims are minted by scripts/mint-token.mjs:
   #   api      raylinea:write        start, signal
   #   worker   raylinea:write        poll, complete — the same role: the authorizer cannot
-  #                                  separate the two (infra/temporal/README.md §3)
+  #                                  separate the two (scripts/mint-token.mjs)
   #   operator temporal-system:admin  cluster administration, a human, never a service
   authorization:
     jwtKeyProvider:

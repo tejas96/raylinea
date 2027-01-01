@@ -10,8 +10,8 @@ or {
 } as $import where {
   $import <: includes "lucide",
   $import <: or {
-    r"(?s).*from\s*['\x22]lucide-react(?:-native)?(?:/[^'\x22]*)?['\x22].*",
-    r"(?s)\s*(?:require|import)\s*\(\s*['\x22`]lucide-react(?:-native)?(?:/[^'\x22`]*)?['\x22`].*"
+    r"(?s).*from\s*['\x22]lucide-react(?:/[^'\x22]*)?['\x22].*",
+    r"(?s)\s*(?:require|import)\s*\(\s*['\x22`]lucide-react(?:/[^'\x22`]*)?['\x22`].*"
   },
   register_diagnostic(span=$import, message="Draw an icon by name with ShellGlyph (@raylinea/ui). Only AppShell/ShellGlyph.lucide imports Lucide; a new icon joins SHELL_GLYPHS in AppShell/ShellGlyph.icons.ts.")
 }

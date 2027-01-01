@@ -1,5 +1,4 @@
 import {
-  FIRST_RUN_COACH_MARKS,
   LOGIN_PROVIDERS,
   MEASUREMENT_SYSTEMS,
   MEMBERSHIP_STATUSES,
@@ -7,15 +6,12 @@ import {
   PLATFORM_KINDS,
   ROLE_PRESETS,
 } from '@raylinea/domain';
-import { sql } from 'drizzle-orm';
 import {
-  check,
   index,
   integer,
   pgEnum,
   pgTable,
   primaryKey,
-  smallint,
   text,
   timestamp,
   unique,
@@ -23,21 +19,15 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { uuidv7 } from '../uuid';
-import { NUMBER_ENTRIES, STUDIO_HELPERS } from './studio-words';
 import { tenant, uiLanguage } from './tenant';
 
-/**
- * pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal), but for the
- * 3D studio's two, whose words are `studio-words.ts`'s.
- */
+/** pgEnums hand-mirror domain's tuples (invariant `enum-parity` proves each pair equal). */
 export const measurementSystem = pgEnum('measurement_system', MEASUREMENT_SYSTEMS);
 export const rolePreset = pgEnum('role_preset', ROLE_PRESETS);
 export const membershipStatus = pgEnum('membership_status', MEMBERSHIP_STATUSES);
 export const platformKind = pgEnum('platform_kind', PLATFORM_KINDS);
 export const otpChannel = pgEnum('otp_channel', OTP_CHANNELS);
 export const loginProvider = pgEnum('login_provider', LOGIN_PROVIDERS);
-export const studioHelper = pgEnum('studio_helper', STUDIO_HELPERS);
-export const numberEntry = pgEnum('number_entry', NUMBER_ENTRIES);
 
 const instant = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 
@@ -57,10 +47,6 @@ export const userAccount = pgTable('user_account', {
   name: text('name'),
   interfaceLanguage: uiLanguage('interface_language').notNull(),
   unitPreference: measurementSystem('unit_preference').notNull(),
-  /** The studio helpers the person turned off: none, at first. */
-  studioHelpersOff: studioHelper('studio_helpers_off').array().notNull().default([]),
-  /** How the person sets a number: the slider first, at first (*Values*). */
-  numberEntry: numberEntry('number_entry').notNull().default('slider'),
   createdAt: instant('created_at').notNull(),
 });
 
@@ -170,15 +156,8 @@ export const tenantMembership = pgTable(
       .references(() => userAccount.id),
     status: membershipStatus('status').notNull(),
     lastActiveAt: instant('last_active_at'),
-    /** The first-run coach marks dismissed so far, at most three. */
-    coachMarksDismissed: smallint('coach_marks_dismissed').notNull(),
     authorizationVersion: integer('authorization_version').notNull(),
     createdAt: instant('created_at').notNull(),
-    /**
-     * Who last wrote this person's roles — the inviter at the join, the owner at a role change —
-     * written in the same transaction as the roles. Null for the founder.
-     */
-    rolesSetByUserId: uuid('roles_set_by_user_id').references(() => userAccount.id),
   },
   (table) => [
     uniqueIndex('tenant_membership_tenant_user_key').on(table.tenantId, table.userAccountId),
@@ -190,18 +169,14 @@ export const tenantMembership = pgTable(
     ),
     /** An account's memberships, read on the admin path when a session is resolved. */
     index('tenant_membership_user_account_idx').on(table.userAccountId),
-    check(
-      'tenant_membership_coach_marks_range',
-      sql`${table.coachMarksDismissed} between 0 and ${sql.raw(String(FIRST_RUN_COACH_MARKS))}`,
-    ),
   ],
 );
 
 /**
  * One preset stacked onto one membership: a person's grants OR across
  * their rows, and stacking is the only way to widen access. Rows are replaced only through the
- * guarded role-set transition, which judges the lock-out guard rails inside the same transaction; migration 0003
- * grants that path INSERT and DELETE under the policy. Tenant-scoped, all four always.
+ * guarded role-set transition, which judges the lock-out guard rails inside the same transaction, and that
+ * path holds INSERT and DELETE under the policy. Tenant-scoped, all four always.
  */
 export const membershipRole = pgTable(
   'membership_role',

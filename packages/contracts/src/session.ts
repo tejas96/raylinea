@@ -10,10 +10,6 @@ import { uiLanguageResponseSchema } from './locale';
  * tenants, memberships and roles; a wrapped identity library owns only its own tables. This
  * type is where the two are joined, once, at the boundary — so a provider upgrade is a
  * mapping change in one adapter rather than a sweep through every handler.
- *
- * Authored before its first consumer on purpose: the roadmap sequences requirements → contract
- * → schema → implementation, and a projection invented alongside its first handler is a
- * projection shaped by that handler.
  */
 
 /**
@@ -66,7 +62,7 @@ export const sessionExpirySchema = z.object({
   expiresAt: z.string().datetime(),
   /**
    * Server-authoritative last FOREGROUND authenticated use. Background
-   * refresh, push handling and scheduled work must never write it: the seven-day mobile idle
+   * refresh and scheduled work must never write it: the seven-day mobile idle
    * clock is only meaningful if background traffic cannot reset it.
    */
   lastForegroundActivityAt: z.string().datetime().nullable(),

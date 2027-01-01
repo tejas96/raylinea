@@ -1,7 +1,5 @@
 /**
- * @raylinea/ui — the V2 design system. ONE package.
- * Every export below is a primitive; components compose them and land in
- * src/components/<Name>/, one folder each.
+ * @raylinea/ui — the design system. ONE package: a component is one folder in src/components/<Name>/.
  */
 
 export { AnimatePresence } from 'motion/react';
@@ -12,15 +10,11 @@ export * from './components/AppFrame';
 export * from './components/AppShell';
 export * from './components/Avatar';
 export * from './components/Banner';
-export * from './components/BillingDenial';
 export * from './components/Board';
 export * from './components/BootSplash';
 export * from './components/BrandBloom';
 export * from './components/Button';
 export * from './components/Card';
-export * from './components/CatalogImport';
-export * from './components/CatalogItemForm';
-export * from './components/CatalogItems';
 export * from './components/Checkbox';
 export * from './components/Chip';
 export * from './components/CoachMark';
@@ -29,27 +23,26 @@ export * from './components/ConfirmDialog';
 export * from './components/DataTable';
 export * from './components/DatePicker';
 export * from './components/Dialog';
-export * from './components/Disclosure';
 export * from './components/DoorCodeStep';
 export * from './components/DoorFrame';
 export * from './components/DoorLanguage';
 export * from './components/DoorLinkStep';
 export * from './components/DoorNumberStep';
-export * from './components/DoorSwitch';
 export * from './components/Dropzone';
 export * from './components/EmptyScene';
 export * from './components/EmptyState';
+export * from './components/Explainer';
 export * from './components/FactRow';
 export * from './components/FigureTile';
 export * from './components/FileChip';
 export * from './components/FileChooser';
+export * from './components/HueTile';
 export * from './components/IconButton';
-export * from './components/Import';
 export * from './components/Input';
 export * from './components/LargeTitle';
-export * from './components/LeadDetailStates';
 export * from './components/ListRow';
 export * from './components/LoadingBars';
+export * from './components/LottieMoment';
 export * from './components/MapSurface';
 export * from './components/MarketProvider';
 export { useFormat } from './components/MarketProvider';
@@ -59,11 +52,11 @@ export * from './components/NoConnection';
 export * from './components/NumberField';
 export * from './components/OperationProgress';
 export * from './components/OtpInput';
+export * from './components/PageTrail';
 export * from './components/PendingAction';
 export * from './components/PhoneField';
 export * from './components/ProgressBar';
 export * from './components/ProgressRing';
-export * from './components/Provenance';
 export * from './components/RangeField';
 export * from './components/RankedBars';
 export * from './components/ReadFrame';
@@ -73,12 +66,10 @@ export * from './components/SearchPalette';
 export * from './components/SegmentBar';
 export * from './components/SegmentedControl';
 export * from './components/Select';
-export * from './components/ShareFilter';
 export * from './components/SidePanel';
 export * from './components/Slider';
 export * from './components/SolarSky';
 export * from './components/StateBody';
-export * from './components/StatusChip';
 export * from './components/Stepper';
 export * from './components/SuccessDwell';
 export * from './components/Switch';
@@ -96,7 +87,5 @@ export { Text } from './primitives/Text';
 export { TipProvider } from './primitives/Tip';
 export { useOwnWidth } from './primitives/use-own-width';
 export { useReducedMotion } from './primitives/use-reduced-motion';
-// END COMPONENT EXPORTS
-export * from './proposal-after';
 /* The market's formats; `MarketProvider` hands them out. */
 export * from './utils/format';

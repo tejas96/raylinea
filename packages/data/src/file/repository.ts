@@ -1,10 +1,4 @@
-import type {
-  DeclareFile,
-  FileDownload,
-  FileErrorCode,
-  FileUpload,
-  StoredFile,
-} from '@raylinea/contracts';
+import type { DeclareFile, FileDownload, FileUpload, StoredFile } from '@raylinea/contracts';
 import { checksumSha256Of, FILE_UPLOAD_LINK_SECONDS } from '@raylinea/domain';
 import type { ApiClient } from '../client/client';
 import { type CreationKeys, createCreationKeys } from '../client/creation-key';
@@ -15,12 +9,6 @@ import {
   RequestTimeoutError,
   toApiError,
 } from '../errors/errors';
-
-/** The store's answers that mean a file's bytes are not the type the device named. */
-export const REFUSED_AS_ANOTHER_TYPE: readonly string[] = [
-  'FILE_CONTENT_MISMATCH',
-  'FILE_TYPE_NOT_TAKEN',
-] satisfies readonly FileErrorCode[];
 
 /** A file as a device holds it before it is stored. */
 export interface FileToStore
@@ -102,7 +90,7 @@ function fileKeys() {
 /**
  * The store is not the api: it takes no session and answers no envelope, and it refuses any header
  * the link was not signed with. A refusal reads as no answer, so the save can be sent again. The
- * send is given the link's own life — one slow mobile upload — and no longer: past it the store
+ * send is given the link's own life — one slow upload — and no longer: past it the store
  * refuses the bytes, and a save must never wait with no end.
  */
 async function sendToStore(upload: FileUpload, bytes: Uint8Array): Promise<void> {

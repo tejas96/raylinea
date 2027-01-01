@@ -42,7 +42,7 @@ export function loginReducer(state: LoginState, event: LoginEvent): LoginState {
   }
 }
 
-/** Google pressed on the number step while its code is sending takes the door (`m-loading`). */
+/** Google pressed on the number step while its code is sending takes the door. */
 function googleTakesOverSend(state: LoginState, event: PressEvent): boolean {
   return event.type === 'google' && state.step === 'phone' && state.pending?.kind === 'request';
 }

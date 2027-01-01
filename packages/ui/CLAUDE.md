@@ -70,7 +70,7 @@ src/components/<Name>/
                       through the index
   <Part>.tsx          a sub-part of <Name>, kept beside it
   <Name>.<concern>.ts a pure helper split from .logic.ts (.words.ts, .shapes.ts …)
-  <helper>.ts         a pure helper named for what it does (iso-day.ts, commit-draft.ts)
+  <helper>.ts         a pure helper named for what it does (slider-math.ts, dropzone-copy.ts)
   moments/            LottieMoment's JSON files
   <Name>.parts.types.ts  the inner parts' contracts, only when <Name>.types.ts would pass 300 lines
   use-<thing>.ts      a hook only this component uses
@@ -78,7 +78,7 @@ src/components/<Name>/
 src/shadcn/           the base parts and `cn`
 src/tailwind.css      the class names, each a token
 src/primitives/       the atoms every component is built from
-src/utils/            shared helpers with no markup (format.ts, page-size.ts …)
+src/utils/            shared helpers with no markup (format.ts)
 ```
 
 ## Local conventions
@@ -113,13 +113,12 @@ src/utils/            shared helpers with no markup (format.ts, page-size.ts …
 - A native `<dialog>` shown by `showModal()` stands over the page's root, so a float of a control inside it opens unseen behind it → wrap the controls in `FloatHost` with the dialog's own ref.
 - `Button`'s `ref` is a focus handle, not the element, so a menu or a bubble that opens from it by `ref` stands in the window's corner → hand it the layer's props through `opener`.
 - Classes sit in Tailwind's layer, and the CSS files here and an app's own sit in none, so a rule there that sets a part's `background` or `color` also beats its hover and off looks → end the rule with `:not(:disabled, [aria-disabled="true"])`, or say the hover again beside it.
-- The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function, as the import's `ofRows` does.
+- The word guards read types and JSX only, so English a `.ts` helper builds — a counter, a plural, `` `${n} dates` `` — passes them and reaches a Hindi reader → build it in `packages/i18n` and take it as a words function.
 - On touch a tap on a button never leaves the focused field first, so a field that commits on blur has not reported its edit when a ✕, *Cancel*, Back or *Save* in the same press reads the draft, and the edit is lost with no ask → a field in a form with a way out commits as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A web layout sized from the window (`vw`, `@media` widths) assumes it owns the page, but inside the shell a side list or a panel takes part of it, so a two-column component squeezes a column to nothing at mid widths → size it from its own room (`container` + `cqw`, `@container`).
-- A page's `data-layout="narrow"` holds every width under its wide breakpoint (a 673 px editor at 1280), not only 375, so a squeeze written for 375 under it — 2 px segment sides — shows on a roomy editor once the part stops stretching → size a tight-room rule from the part's own room (`@container`).
 - A category wash with its words (a hue tile, a kind badge, a face) mixed by hand is a pair `ui-colour-pairs` cannot measure and a colour dark mode cannot follow → take the token pair: `hg-hue` with `data-hue` (`Avatar.css`).
 - An ask stands beside the panel it covers, not inside it, so Android's Back still reaches the panel under it, which then closes or asks again → open and close a layer through `useOverlay`, where the top one answers.
-- A focus handle that returns what it calls (a timer id, `focus()`'s result) becomes an effect's cleanup when a caller writes `useEffect(() => ref.focus())`, and React crashes the page on unmount (the merge's done page) → a focus handle returns nothing.
+- A focus handle that returns what it calls (a timer id, `focus()`'s result) becomes an effect's cleanup when a caller writes `useEffect(() => ref.focus())`, and React crashes the page on unmount → a focus handle returns nothing.
 - `backdrop-filter`, a `transform` or a `filter` on a host — even for the length of an entrance animation — makes it the box every `position: fixed` part inside it is placed by, so the part moves with it (a dialog, a panel and a float do not: they are drawn on the page's root) → put the blur on a `::before` layer, and animate the host by opacity only.
 - A hand-written arrow-key walk in a one-tab-stop group (radios, tabs, chips) is too short for jscpd to catch, and five copies had drifted on Home, End and disabled options → walk the keys through `rovingTargetOf` (`primitives/press-keys.ts`); a `Pressable` option joins the group through `focusGroup`.
-- A press that unmounts a field's step (a builder's Next, Back or ✕) leaves before the field blurs, so a field that commits on blur drops its edit even outside a form → hold it with `useCommitOnUnmount` (`primitives/use-commit-on-unmount.ts`), as `NumberField` does.
+- A press that unmounts a field's step (Next, Back or ✕ in a form of steps) leaves before the field blurs, so a field that commits on blur drops its edit even outside a form → hold it with `useCommitOnUnmount` (`primitives/use-commit-on-unmount.ts`), as `NumberField` does.

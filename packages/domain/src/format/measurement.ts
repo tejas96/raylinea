@@ -8,13 +8,6 @@ import type { FormatPack, MeasurementSystem } from './pack';
  * reads `4.2 m` in Marathi, joined by a non-breaking space so a narrow card cannot split it.
  */
 
-/**
- * Procurement, BOM and supplier-facing quantities are metric for EVERY user, whatever their
- * preference says. It is a constant rather than a parameter because there is no
- * caller that may vary it: a supplier order in feet is a wrong order.
- */
-export const PROCUREMENT_SYSTEM: MeasurementSystem = 'metric';
-
 export const METRES_PER_FOOT = 0.3048;
 /** NON-BREAKING: the rule forbids a value and its unit separating across a line. */
 const NBSP = '\u00a0';
@@ -26,17 +19,6 @@ export const formatWithUnit = (
   unit: string,
   options?: NumberOptions,
 ): string => `${formatNumber(pack, value, options)}${NBSP}${unit}`;
-
-/**
- * The system a reader sees — their own preference where they have one, else the market's
- * default. Pass `PROCUREMENT_SYSTEM` instead on any supplier-facing quantity.
- */
-export function resolveMeasurementSystem(
-  pack: FormatPack,
-  preference?: MeasurementSystem,
-): MeasurementSystem {
-  return preference ?? pack.measurementSystem;
-}
 
 /**
  * A length held in METRES, rendered in the reader's system. Storage stays metric always, so

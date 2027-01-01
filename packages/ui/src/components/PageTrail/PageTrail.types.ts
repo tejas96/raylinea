@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 /** One page above this one: its name and how to go there. */
 export interface PageCrumb {
-  /** A page's words, or a record's own name as the catalog hands a fact on — a proposal's number, a person. */
+  /** A page's words, or a record's own name — a number, a person. */
   readonly label: TranslatedText;
   readonly onOpen: () => void;
 }

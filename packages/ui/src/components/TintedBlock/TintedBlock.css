@@ -55,7 +55,7 @@
   background: var(--neutral-bg);
 }
 
-/* A note a customer reads: the room of a card and its larger title. */
+/* A display note: the room of a card and its larger title. */
 .hg-tinted-block[data-face="display"] {
   gap: var(--sp-2);
   padding: var(--sp-5);

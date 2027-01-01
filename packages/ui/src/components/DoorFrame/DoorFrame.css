@@ -243,7 +243,7 @@
   }
 }
 
-/* `DOOR_BOUNDED_MIN_HEIGHT` (`DoorFrame.logic.ts`): a bounded door is the window's height and its
+/* A bounded door is the window's height and its
    task scrolls inside itself; a shorter window scrolls the column whole. */
 @media (min-height: 560px) {
   .hg-door[data-bounded] {

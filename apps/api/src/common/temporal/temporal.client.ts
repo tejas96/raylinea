@@ -27,7 +27,7 @@ export async function createTemporalClient(): Promise<Client> {
 }
 
 /**
- * The client, connected on FIRST USE rather than at boot (owner ruling). The
+ * The client, connected on FIRST USE rather than at boot. The
  * environment is still validated when the process starts — a misconfigured service refuses to
  * boot — but the socket opens only when a workflow is first started, signalled or queried. So an
  * api whose work is reads keeps serving them while Temporal is down, and a test that starts no

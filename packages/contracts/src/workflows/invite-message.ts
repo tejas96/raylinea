@@ -6,7 +6,7 @@ import { defineWorkflow, type WorkflowResult } from './registry';
  * text leaves only for an invite the store holds. Its id is the INVITATION's, not the event's, so
  * however often the event is dispatched an invite gets one run.
  *
- * The input is ids only (`infra/temporal/README.md` §4): the link's secret is made again from the
+ * The input is ids only, because a workflow's history is kept in plain text: the link's secret is made again from the
  * invitation id inside the step, never carried here. The worker holds the sequence; the step runs
  * in the api, beside the invitation's tables.
  */

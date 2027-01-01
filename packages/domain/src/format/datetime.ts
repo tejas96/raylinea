@@ -1,6 +1,6 @@
 import type { UiLanguage } from './languages';
 import type { FormatPack } from './pack';
-import { localDate, localMinutes } from './zone';
+import { localMinutes } from './zone';
 
 /**
  * The ONE date and time implementation. No surface composes a date string,
@@ -15,8 +15,8 @@ import { localDate, localMinutes } from './zone';
  * pattern would print `12 मार्च, २०२६`.
  *
  * `timeZone` is passed to every Intl call on purpose. Omit it and the value renders in the
- * DEVICE's zone, which is the bug the rule names: an 09:00 slot read as 03:30 by a rep whose
- * phone is abroad.
+ * DEVICE's zone, which is the bug the rule names: an 09:00 slot read as 03:30 by a person whose
+ * device is abroad.
  */
 
 /** Reference dates for NAMES ONLY, read in UTC so no zone can shift them by a day. */
@@ -95,16 +95,9 @@ export function formatDayMonth(
   return withReaderMonth(pack, language, value, { day: 'numeric', month: 'short' }) ?? '';
 }
 
-/** Whether an instant falls on the tenant's calendar day that `now` falls on — never the device's. */
-export function isTenantToday(pack: FormatPack, value: string | number, now: number): boolean {
-  const epoch = toEpoch(value);
-  return epoch !== null && localDate(epoch, zoneOf(pack, value)) === localDate(now, pack.timeZone);
-}
-
 /**
  * `2026-08-17` → `Monday`, the day's name in the reader's words, on the tenant's zone. A name alone
- * has no order to keep, so it is formatted whole: iOS's Hermes labels a lone weekday's part as no
- * `weekday`, and a swap by part would leave the market's English name.
+ * has no order to keep, so it is formatted whole.
  */
 export function formatWeekday(
   pack: FormatPack,
@@ -143,7 +136,7 @@ export function formatMonthYear(
 /**
  * `17:00` → `17:00` or `5:00 PM`, by the pack's clock. Storage stays 24-hour either way.
  *
- * Takes wall-clock digits rather than an instant: a calling window or a send hour IS a wall
+ * Takes wall-clock digits rather than an instant: an opening hour IS a wall
  * clock on the tenant's zone, and converting it through an instant would move it.
  */
 export function formatTime(pack: FormatPack, hhmm: string): string {

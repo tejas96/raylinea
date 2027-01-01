@@ -20,7 +20,7 @@ const PUBLISH_LOCK_KEY = 827_012_502;
  */
 @Injectable()
 export class MarketPackAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   /**

@@ -12,20 +12,7 @@ export type StorageProvider = (typeof STORAGE_PROVIDERS)[number];
 /**
  * Every type a stored file may be. It GROWS with the slice that first stores a new type (Law 9),
  * and each kind in `rules.ts` takes a subset of it. Held in the database by the CHECK
- * `file_content_type_known` — the `.xlsx` type is longer than a pgEnum label may be — and read back
- * against the contract by invariant `enum-parity`.
+ * `file_content_type_known`, and read back against the contract by invariant `enum-parity`.
  */
-export const FILE_CONTENT_TYPES = [
-  'image/png',
-  'image/jpeg',
-  /** This one, the JSON and the two CAD types below are on rows the 3D studio stored: no upload rule takes them. */
-  'image/webp',
-  'text/csv',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  /** A document the platform renders — an invoice's PDF; no upload rule takes it. */
-  'application/pdf',
-  'application/json',
-  'image/vnd.dwg',
-  'image/vnd.dxf',
-] as const;
+export const FILE_CONTENT_TYPES = ['image/png', 'image/jpeg'] as const;
 export type FileContentType = (typeof FILE_CONTENT_TYPES)[number];

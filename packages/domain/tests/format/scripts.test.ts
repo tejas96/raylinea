@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  isBrandFaceRun,
-  lineBoxRaisedTo,
-  type ScriptStack,
-  splitScriptRuns,
-} from '../../src/format/scripts';
+import { lineBoxRaisedTo, type ScriptStack, splitScriptRuns } from '../../src/format/scripts';
 
 /**
  * A line that mixes scripts is normal, and on a platform with no
@@ -83,16 +78,6 @@ describe('splitScriptRuns — which face draws which run', () => {
 
   it('draws a script no bundled face covers in the brand face rather than dropping it', () => {
     expect(splitScriptRuns('বাংলা', STACK)).toEqual([{ text: 'বাংলা', family: LATIN }]);
-  });
-});
-
-describe('isBrandFaceRun — only the brand face is tracked', () => {
-  it.each([
-    [{ text: '5 kW ', family: LATIN }, true],
-    [{ text: 'सिस्टम', family: DEVANAGARI }, false],
-    [{ text: '', family: 'Unbundled' }, false],
-  ])('%o is the brand face: %s', (run, brand) => {
-    expect(isBrandFaceRun(run, STACK)).toBe(brand);
   });
 });
 

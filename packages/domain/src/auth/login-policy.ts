@@ -1,6 +1,5 @@
 /**
- * OTP login policy — the behavioural numbers both platforms obey. One definition, held
- * in parity across web and RN (Law 7).
+ * OTP login policy — the behavioural numbers every client obeys.
  */
 
 /** Seconds before "Resend code" becomes available again (the ruled 30 s). */
@@ -8,8 +7,7 @@ export const RESEND_SECONDS = 30;
 
 /**
  * How long the success beat holds before handing off to the home, so "You are in" is READ on a
- * slow hand-off — a silent beat is indistinguishable from a stall. One value for both platforms
- * (the brief's 1.2 s). Changing the dwell changes this line and nothing else.
+ * slow hand-off — a silent beat is indistinguishable from a stall.
  */
 export const DONE_DWELL_MS = 1200;
 

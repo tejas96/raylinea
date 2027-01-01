@@ -13,7 +13,7 @@ export interface TemporalWorkerRegistration {
   readonly taskQueue: TaskQueue;
   /**
    * The activity implementations for this queue — absent when the queue's steps run in the api
-   * beside their data (the outbox sweep, the catalog import): this process then holds the workflow
+   * beside their data (the outbox sweep): this process then holds the workflow
    * alone and polls no activity task.
    *
    * `object` is what the SDK itself accepts, and narrowing it here would be a lie dressed as
@@ -22,12 +22,6 @@ export interface TemporalWorkerRegistration {
    * narrower shape here only produced an unsound `as` at the one call site.
    */
   readonly activities?: object;
-  /**
-   * How many of this queue's steps one process runs at once; absent, the SDK's default. Set it
-   * where a step is heavy — a render holds a Chromium page of hundreds of MB — so a burst queues
-   * at Temporal instead of running the process out of memory.
-   */
-  readonly maxConcurrentActivities?: number;
 }
 
 export const TEMPORAL_WORKER_REGISTRATIONS = Symbol.for('raylinea.TemporalWorkerRegistrations');

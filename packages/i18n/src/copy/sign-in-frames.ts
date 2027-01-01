@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The words of each code-step frame (the `m-*` code family), keyed by the
+ * The words of each code-step frame, keyed by the
  * vocabularies `packages/domain`'s `loginFrame` decides. Nothing here chooses: a frame's
  * structure is domain's, a sentence is looked up by its key, and the policy numbers a sentence
  * names arrive under one placeholder each.

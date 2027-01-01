@@ -18,7 +18,7 @@ const MARKET_CODE_CEILING = 500;
 
 @Injectable()
 export class MarketPackReferenceRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(REFERENCE_DB) private readonly db: Db) {}
 
   /**

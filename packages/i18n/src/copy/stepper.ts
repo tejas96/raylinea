@@ -5,7 +5,6 @@
  * sentence joined from parts.
  */
 import type { MessageRef, Translator } from '../runtime';
-import { FILTER_PANEL } from './filter-panel';
 
 /** The four states a step can be in — `packages/ui`'s `StepState`. */
 type StepState = 'not-started' | 'in-progress' | 'done' | 'errors';
@@ -27,7 +26,7 @@ const STEPPER = {
 
 /** A step's state as drawn under its name. */
 const STATE: Record<StepState, MessageRef> = {
-  done: FILTER_PANEL.done,
+  done: /*i18n*/ { id: 'Done' },
   'in-progress': /*i18n*/ { id: 'In progress' },
   errors: /*i18n*/ { id: 'Needs fixing' },
   'not-started': /*i18n*/ { id: 'Not started' },

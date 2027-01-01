@@ -3,14 +3,14 @@
 # Deliberately small. Every entry here is a decision someone must be able to find, and a
 # dynamic-config file that mirrors defaults is a file nobody reads.
 
-# Retention is set per namespace at creation (30 days — README §4), not here. This raises the
+# Retention is set per namespace at creation (30 days), not here. This raises the
 # per-namespace RPS ceiling above the conservative default for a single-machine deployment
 # that has no other tenant to protect.
 frontend.namespaceRPS:
   - value: 2400
 
 # Payload size. Temporal's own hard limit is 4 MB per gRPC message; the WARN threshold is
-# where a growing payload becomes visible before it becomes a failure. Our rule (README §4)
+# where a growing payload becomes visible before it becomes a failure. Our rule
 # is that a workflow argument carries IDs and never a document, so anything approaching this
 # is a design error, not a tuning opportunity.
 limit.blobSize.warn:

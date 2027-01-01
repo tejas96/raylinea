@@ -15,7 +15,7 @@ import { TokenService } from './token.service';
  */
 @Injectable()
 export class SessionResolverService implements SessionResolver {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(AuthAdminRepository) private readonly store: AuthAdminRepository,
     @Inject(TokenService) private readonly tokens: TokenService,

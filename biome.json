@@ -212,17 +212,6 @@
       ]
     },
     {
-      "path": "./packages/config/biome/brand-cast-contracts.grit",
-      "includes": [
-        "**/apps/**/*.{ts,tsx}",
-        "**/packages/**/*.{ts,tsx}",
-        "!**/packages/contracts/**",
-        "!**/node_modules/**",
-        "!**/dist/**",
-        "!**/.next/**"
-      ]
-    },
-    {
       "path": "./packages/config/biome/brand-cast-db.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
@@ -304,28 +293,6 @@
       "includes": ["**/apps/*/features/**/*.{ts,tsx}"]
     },
     {
-      "path": "./packages/config/biome/entitlement-blocked-literal.grit",
-      "includes": [
-        "**/apps/api/src/**/*.ts",
-        "**/apps/worker/src/**/*.ts",
-        "!**/apps/api/src/common/errors/entitlement-blocked.ts"
-      ]
-    },
-    {
-      "path": "./packages/config/biome/usage-ledger-reader.grit",
-      "includes": [
-        "**/apps/*/src/**/*.{ts,tsx}",
-        "**/apps/*/app/**/*.{ts,tsx}",
-        "**/apps/*/features/**/*.{ts,tsx}",
-        "**/apps/*/lib/**/*.{ts,tsx}",
-        "**/packages/*/src/**/*.{ts,tsx}",
-        "!**/apps/site/**",
-        "!**/packages/db/**",
-        "!**/apps/api/src/modules/billing/usage.repository.ts",
-        "!**/apps/api/src/modules/billing/usage.admin.repository.ts"
-      ]
-    },
-    {
       "path": "./packages/config/biome/role-literal.grit",
       "includes": [
         "**/apps/**/*.{ts,tsx}",
@@ -396,53 +363,6 @@
       ]
     },
     {
-      "path": "./packages/config/biome/banned-word.grit",
-      "includes": [
-        "**/apps/api/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/worker/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/*/app/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/*/features/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/*/lib/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/packages/*/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
-        "**/apps/*/next.config.ts",
-        "!**/apps/site/**",
-        "!**/packages/i18n/src/locales/*/messages.ts",
-        "!**/node_modules/**",
-        "!**/dist/**",
-        "!**/.next/**"
-      ]
-    },
-    {
-      "path": "./packages/config/biome/banned-word-css.grit",
-      "includes": [
-        "**/apps/api/src/**/*.{css}",
-        "**/apps/worker/src/**/*.{css}",
-        "**/apps/*/app/**/*.{css}",
-        "**/apps/*/features/**/*.{css}",
-        "**/apps/*/lib/**/*.{css}",
-        "**/packages/*/src/**/*.{css}",
-        "!**/apps/site/**",
-        "!**/node_modules/**",
-        "!**/dist/**",
-        "!**/.next/**"
-      ]
-    },
-    {
-      "path": "./packages/config/biome/banned-word-json.grit",
-      "includes": [
-        "**/apps/api/src/**/*.{json}",
-        "**/apps/worker/src/**/*.{json}",
-        "**/apps/*/app/**/*.{json}",
-        "**/apps/*/features/**/*.{json}",
-        "**/apps/*/lib/**/*.{json}",
-        "**/packages/*/src/**/*.{json}",
-        "!**/apps/site/**",
-        "!**/node_modules/**",
-        "!**/dist/**",
-        "!**/.next/**"
-      ]
-    },
-    {
       "path": "./packages/config/biome/raw-white.grit",
       "includes": [
         "**/apps/*/app/**/*.{ts,tsx}",
@@ -503,10 +423,6 @@
         "!**/packages/ui/src/components/SolarSky/SolarSky.tsx",
         "!**/packages/ui/src/components/SolarSky/SkyScene.tsx"
       ]
-    },
-    {
-      "path": "./packages/config/biome/folded-control.grit",
-      "includes": ["**/packages/ui/src/**/*.{ts,tsx}"]
     },
     {
       "path": "./packages/config/biome/progressbar-value.grit",
@@ -571,7 +487,7 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client. Zero apps called it when this was added."
+                  "fetch": "The wire is packages/data's, and an app that calls fetch has its own transport: no cookie mode, no timeout, no error envelope, no retry policy. Use the typed client."
                 }
               }
             }
@@ -673,11 +589,11 @@
               "level": "error",
               "options": {
                 "elements": {
-                  "button": "Use Button or IconButton from @raylinea/ui. A hand-rolled button loses the design system's focus ring, loading state and 44px target (Law 5). The Pressable primitive owns the 44px floor.",
-                  "input": "Use Input, Checkbox, Radio, Switch or OtpInput from @raylinea/ui (Law 5).",
-                  "a": "Use TextAction from @raylinea/ui for text links, or next/link for navigation (Law 5).",
-                  "select": "Use Select from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here (Law 5).",
-                  "textarea": "Use Textarea from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here (Law 5)."
+                  "button": "Use Button or IconButton from @raylinea/ui. A hand-rolled button loses the design system's focus ring, loading state and press target. The Pressable primitive owns the smallest target.",
+                  "input": "Use Input, Checkbox, Radio, Switch or OtpInput from @raylinea/ui.",
+                  "a": "Use TextAction from @raylinea/ui for text links, or next/link for navigation.",
+                  "select": "Use Select from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here.",
+                  "textarea": "Use Textarea from @raylinea/ui; if it is not built yet, BUILD it there rather than inlining one here."
                 }
               }
             }
@@ -730,16 +646,13 @@
                 "paths": {
                   "react": {
                     "importNames": ["useReducer"],
-                    "message": "A state machine is a packages/domain reducer, driven by the packages/data hook both platforms import (Law 11). A screen or a route keeps a purely visual fact in useState and nothing more."
+                    "message": "A state machine is a packages/domain reducer, driven by a packages/data hook (Law 11). A screen or a route keeps a purely visual fact in useState and nothing more."
                   },
                   "zod/v4": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "zod/v4-mini": "Zod 4 is banned until ts-rest ships stable Zod-4 support. Import from 'zod' only.",
                   "@lingui/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
                   "@lingui/react/macro": "Explicit-id <Trans id=…> only — the macro pipeline is blocked on the swc plugin (packages/i18n/CLAUDE.md, THE CONVENTION). Mixing macro and explicit ids corrupts translations.",
-                  "react-hook-form": "Import useZodForm/Controller from '@raylinea/forms' — the fenced form layer.",
-                  "@hookform/resolvers/zod": "zodResolver is wired inside @raylinea/forms' useZodForm — import that instead.",
-                  "zod": "Import z from '@raylinea/forms' — the app bundler's zod is a DIFFERENT instance (dual ESM/CJS), so installFormsErrorMap's translated defaults never apply to schemas built with it. Real schemas live in @raylinea/contracts.",
-                  "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList, usePagedList and the rest): a list is never a hand-wired useInfiniteQuery, and React Query imported by an app as well as by the package loads twice under Metro, splitting its context."
+                  "@tanstack/react-query": "Apps reach data only through @raylinea/data's hooks (usePaginatedList and the rest): a list is never a hand-wired useInfiniteQuery."
                 }
               }
             }

@@ -8,8 +8,8 @@ import {
   tenantMembership,
 } from '@raylinea/db';
 import {
-  type AuditChangePayload,
   type AuditEventType,
+  type AuditRoleSetChange,
   acceptsAdministration,
   inMatrixOrder,
   keepsControl,
@@ -41,7 +41,7 @@ type Refusal = 'last-owner' | 'own-admin';
  * refused. A change to what is already held changed nothing, and nothing records it.
  */
 type ChangeOutcome =
-  | { readonly outcome: 'done' | Refusal; readonly changePayload: AuditChangePayload | null }
+  | { readonly outcome: 'done' | Refusal; readonly changePayload: AuditRoleSetChange | null }
   | { readonly outcome: 'unchanged' };
 
 /**
@@ -52,7 +52,7 @@ type ChangeOutcome =
  */
 @Injectable()
 export class TenantRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async me(tenantId: string): Promise<TenantRow | null> {
@@ -125,11 +125,7 @@ export class TenantRepository {
           .values(to.map((rolePreset) => ({ tenantId, membershipId, rolePreset })));
         await tx
           .update(tenantMembership)
-          .set({
-            authorizationVersion: nextAuthorizationVersion(),
-            // The credit line's person, in the same write as the roles.
-            rolesSetByUserId: act.actorUserId,
-          })
+          .set({ authorizationVersion: nextAuthorizationVersion() })
           .where(
             and(eq(tenantMembership.tenantId, tenantId), eq(tenantMembership.id, membershipId)),
           );

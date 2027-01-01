@@ -1,22 +1,63 @@
-GET /catalog/imports/{id}/rows added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `items/items/named/items/spec` response property `oneOf` list for the response status `200`
-PUT /catalog/imports/{id}/rows/{rowNumber} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `rows/items/named/items/spec` response property `oneOf` list for the response status `200`
-GET /catalog/items added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `items/items/spec` response property `oneOf` list for the response status `200`
-POST /catalog/items removed `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` from the `spec` request property `oneOf` list
-POST /catalog/items added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `201`
-GET /catalog/items/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-PUT /catalog/items/{id} removed `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` from the `spec` request property `oneOf` list
-PUT /catalog/items/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-POST /catalog/items/{id}/archive added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-DELETE /catalog/items/{id}/override added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-PUT /catalog/items/{id}/override added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-POST /catalog/items/{id}/rate-entries added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `201`
-POST /catalog/items/{id}/unarchive added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `spec` response property `oneOf` list for the response status `200`
-GET /catalog/release-preview added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/after/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
-GET /catalog/release-preview added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/before/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
-GET /catalog/releases/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/after/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
-GET /catalog/releases/{id} added `subschema #1, subschema #2, subschema #3, subschema #4, subschema #5` to the `lines/items/items/before/oneOf[subschema #1]/spec` response property `oneOf` list for the response status `200`
+POST /billing/cancel api path removed without deprecation
+POST /billing/checkout api path removed without deprecation
+GET /billing/documents api path removed without deprecation
+GET /billing/documents/{id}/download-url api path removed without deprecation
+POST /billing/gateway-events api path removed without deprecation
+GET /billing/history api path removed without deprecation
+GET /billing/home api path removed without deprecation
+POST /billing/plan-change api path removed without deprecation
+GET /billing/plan-change/preview api path removed without deprecation
+POST /billing/plan-change/withdraw api path removed without deprecation
+POST /billing/refund api path removed without deprecation
+GET /billing/reminders api path removed without deprecation
+GET /billing/standing api path removed without deprecation
+GET /billing/usage api path removed without deprecation
+GET /billing/usage/events api path removed without deprecation
+GET /billing/usage/signals api path removed without deprecation
 GET /bom/items api path removed without deprecation
 PUT /bom/items api path removed without deprecation
+GET /catalog/imports api path removed without deprecation
+POST /catalog/imports api path removed without deprecation
+GET /catalog/imports/{id} api path removed without deprecation
+PUT /catalog/imports/{id}/mapping api path removed without deprecation
+GET /catalog/imports/{id}/rows api path removed without deprecation
+PUT /catalog/imports/{id}/rows/{rowNumber} api path removed without deprecation
+POST /catalog/imports/{id}/run api path removed without deprecation
+GET /catalog/items api path removed without deprecation
+POST /catalog/items api path removed without deprecation
+GET /catalog/items/{id} api path removed without deprecation
+PUT /catalog/items/{id} api path removed without deprecation
+POST /catalog/items/{id}/archive api path removed without deprecation
+DELETE /catalog/items/{id}/override api path removed without deprecation
+PUT /catalog/items/{id}/override api path removed without deprecation
+GET /catalog/items/{id}/rate-entries api path removed without deprecation
+POST /catalog/items/{id}/rate-entries api path removed without deprecation
+POST /catalog/items/{id}/unarchive api path removed without deprecation
+GET /catalog/release-preview api path removed without deprecation
+GET /catalog/releases api path removed without deprecation
+POST /catalog/releases api path removed without deprecation
+GET /catalog/releases/{id} api path removed without deprecation
+GET /contact-role-labels api path removed without deprecation
+POST /contact-role-labels api path removed without deprecation
+PATCH /contacts/{id} api path removed without deprecation
+GET /customer-link/{token} api path removed without deprecation
+POST /customer-link/{token}/accept api path removed without deprecation
+POST /customer-link/{token}/call-requests api path removed without deprecation
+POST /customer-link/{token}/decline api path removed without deprecation
+GET /customer-link/{token}/files/{fileId} api path removed without deprecation
+POST /customer-link/{token}/negotiate api path removed without deprecation
+POST /customer-link/{token}/opened api path removed without deprecation
+GET /customer-link/{token}/pdf api path removed without deprecation
+POST /customer-link/{token}/questions api path removed without deprecation
+POST /customer-link/{token}/viewed api path removed without deprecation
+GET /customers/match api path removed without deprecation
+POST /customers/merge api path removed without deprecation
+GET /customers/merge-preview api path removed without deprecation
+GET /customers/{id}/activities api path removed without deprecation
+POST /customers/{id}/contacts api path removed without deprecation
+PUT /customers/{id}/primary-contact api path removed without deprecation
+GET /dashboards/owner api path removed without deprecation
+PUT /dashboards/target api path removed without deprecation
 GET /designs/{id} api path removed without deprecation
 POST /designs/{id}/bom/cost api path removed without deprecation
 POST /designs/{id}/bom/papers api path removed without deprecation
@@ -42,15 +83,174 @@ GET /designs/{id}/steel-cost api path removed without deprecation
 GET /designs/{id}/sun-yield api path removed without deprecation
 GET /designs/{id}/versions/{number}/drawing api path removed without deprecation
 GET /designs/{id}/weather api path removed without deprecation
+POST /files removed the enum value `application/json` of the request property `contentType`
+POST /files removed the enum value `application/pdf` of the request property `contentType`
+POST /files removed the enum value `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` of the request property `contentType`
+POST /files removed the enum value `catalog` of the request property `subjectKind`
 POST /files removed the enum value `design` of the request property `subjectKind`
+POST /files removed the enum value `image/vnd.dwg` of the request property `contentType`
+POST /files removed the enum value `image/vnd.dxf` of the request property `contentType`
+POST /files removed the enum value `image/webp` of the request property `contentType`
+POST /files removed the enum value `lead_import` of the request property `subjectKind`
+POST /files removed the enum value `lead` of the request property `subjectKind`
+POST /files removed the enum value `project_payment` of the request property `subjectKind`
+POST /files removed the enum value `project` of the request property `subjectKind`
+POST /files removed the enum value `proposal_version` of the request property `subjectKind`
+POST /files removed the enum value `tenant` of the request property `subjectKind`
+POST /files removed the enum value `text/csv` of the request property `contentType`
+GET /lead-assignees api path removed without deprecation
+POST /lead-imports api path removed without deprecation
+GET /lead-imports/{id} api path removed without deprecation
+PUT /lead-imports/{id}/mapping api path removed without deprecation
+GET /lead-imports/{id}/rows api path removed without deprecation
+POST /lead-imports/{id}/run api path removed without deprecation
+GET /lead-inbox api path removed without deprecation
+GET /leads api path removed without deprecation
+POST /leads api path removed without deprecation
+POST /leads/assign api path removed without deprecation
+GET /leads/{id} api path removed without deprecation
+PATCH /leads/{id} api path removed without deprecation
+GET /leads/{id}/activities api path removed without deprecation
+POST /leads/{id}/assign api path removed without deprecation
+POST /leads/{id}/calls api path removed without deprecation
 GET /leads/{id}/designs api path removed without deprecation
 POST /leads/{id}/designs api path removed without deprecation
+POST /leads/{id}/disqualify api path removed without deprecation
+POST /leads/{id}/enquiries api path removed without deprecation
+GET /leads/{id}/files api path removed without deprecation
+POST /leads/{id}/files api path removed without deprecation
+POST /leads/{id}/junk api path removed without deprecation
+GET /leads/{id}/links api path removed without deprecation
+POST /leads/{id}/links api path removed without deprecation
+POST /leads/{id}/lost api path removed without deprecation
+POST /leads/{id}/messages api path removed without deprecation
+POST /leads/{id}/notes api path removed without deprecation
+POST /leads/{id}/owner-requests api path removed without deprecation
+POST /leads/{id}/proposals api path removed without deprecation
+POST /leads/{id}/qualified api path removed without deprecation
+POST /leads/{id}/reopen api path removed without deprecation
+POST /leads/{id}/snooze api path removed without deprecation
+POST /leads/{id}/tasks api path removed without deprecation
+POST /leads/{id}/visits api path removed without deprecation
+POST /leads/{id}/wake api path removed without deprecation
+POST /leads/{id}/won api path removed without deprecation
+GET /leads/{id}/won-basis api path removed without deprecation
+POST /links/{id}/address api path removed without deprecation
+PUT /links/{id}/label api path removed without deprecation
+POST /links/{id}/remint api path removed without deprecation
+POST /links/{id}/revoke api path removed without deprecation
+GET /my-day api path removed without deprecation
+GET /notifications removed the required property `items/items/groupKey` from the response with the `200` status
+GET /notifications removed the required property `items/items/pushSentAt` from the response with the `200` status
+POST /notifications/devices api path removed without deprecation
+POST /notifications/devices/forget api path removed without deprecation
+GET /notifications/preferences api path removed without deprecation
+PUT /notifications/preferences/{group} api path removed without deprecation
+POST /notifications/{id}/read removed the required property `groupKey` from the response with the `200` status
+POST /notifications/{id}/read removed the required property `pushSentAt` from the response with the `200` status
+GET /onboarding/progress api path removed without deprecation
+PUT /onboarding/progress/{step} api path removed without deprecation
+PUT /onboarding/prompt-points/{fact} api path removed without deprecation
 GET /paper-print/{paperId} api path removed without deprecation
+GET /payments/due api path removed without deprecation
+GET /payments/references api path removed without deprecation
 GET /places/at api path removed without deprecation
 GET /places/details api path removed without deprecation
 GET /places/suggestions api path removed without deprecation
+GET /price-book/active api path removed without deprecation
+GET /price-book/versions api path removed without deprecation
+POST /price-book/versions api path removed without deprecation
+GET /price-book/versions/{id} api path removed without deprecation
+GET /pricing/{marketCode} api path removed without deprecation
+GET /projects/board api path removed without deprecation
+GET /projects/closed api path removed without deprecation
+GET /projects/jobs api path removed without deprecation
+GET /projects/people api path removed without deprecation
+GET /projects/{id} api path removed without deprecation
+POST /projects/{id}/cancel api path removed without deprecation
+POST /projects/{id}/confirm-proof api path removed without deprecation
+GET /projects/{id}/crew-message api path removed without deprecation
+POST /projects/{id}/details api path removed without deprecation
+POST /projects/{id}/dispatch api path removed without deprecation
+POST /projects/{id}/documents/not-needed api path removed without deprecation
+POST /projects/{id}/documents/reopen api path removed without deprecation
+POST /projects/{id}/files api path removed without deprecation
+POST /projects/{id}/files/show api path removed without deprecation
+GET /projects/{id}/handover api path removed without deprecation
+POST /projects/{id}/handover api path removed without deprecation
+POST /projects/{id}/move api path removed without deprecation
+POST /projects/{id}/move-back api path removed without deprecation
+POST /projects/{id}/parts/{partId}/shared api path removed without deprecation
+POST /projects/{id}/parts/{partId}/waive api path removed without deprecation
+GET /projects/{id}/payments api path removed without deprecation
+POST /projects/{id}/payments api path removed without deprecation
+GET /projects/{id}/payments/{entryId}/receipt api path removed without deprecation
+GET /projects/{id}/payments/{entryId}/receipt-pdf api path removed without deprecation
+POST /projects/{id}/payments/{entryId}/reverse api path removed without deprecation
+POST /projects/{id}/steps/tick api path removed without deprecation
+POST /projects/{id}/steps/untick api path removed without deprecation
+POST /projects/{id}/undo api path removed without deprecation
+POST /projects/{id}/version-in-force api path removed without deprecation
+GET /projects/{id}/version-in-force/{version} api path removed without deprecation
+POST /projects/{id}/wait api path removed without deprecation
+POST /projects/{id}/wait/end api path removed without deprecation
 GET /proposal-entries api path removed without deprecation
+GET /proposal-print/{versionId} api path removed without deprecation
+GET /proposals api path removed without deprecation
+GET /proposals/{id} api path removed without deprecation
+PATCH /proposals/{id} api path removed without deprecation
+GET /proposals/{id}/acceptance-message api path removed without deprecation
+POST /proposals/{id}/discard api path removed without deprecation
+POST /proposals/{id}/energy api path removed without deprecation
+POST /proposals/{id}/generate api path removed without deprecation
+POST /proposals/{id}/reset api path removed without deprecation
+POST /proposals/{id}/share api path removed without deprecation
+GET /proposals/{id}/share-message api path removed without deprecation
+GET /proposals/{id}/versions api path removed without deprecation
+GET /proposals/{id}/versions/{version} api path removed without deprecation
+GET /proposals/{id}/versions/{version}/pdf api path removed without deprecation
+POST /proposals/{id}/withdraw api path removed without deprecation
+GET /saved-parts api path removed without deprecation
+POST /saved-parts api path removed without deprecation
+PUT /saved-parts/{id} api path removed without deprecation
+POST /saved-parts/{id}/archive api path removed without deprecation
+POST /saved-parts/{id}/restore api path removed without deprecation
+GET /search api path removed without deprecation
+GET /settings/branding api path removed without deprecation
+PUT /settings/branding api path removed without deprecation
+GET /settings/business-profile api path removed without deprecation
+PUT /settings/business-profile api path removed without deprecation
+GET /settings/collections api path removed without deprecation
+PUT /settings/collections api path removed without deprecation
+GET /settings/effective api path removed without deprecation
+GET /settings/holidays api path removed without deprecation
+PUT /settings/holidays api path removed without deprecation
+GET /settings/proposal-template api path removed without deprecation
+PUT /settings/proposal-template api path removed without deprecation
+GET /settings/quiet-hours api path removed without deprecation
+PUT /settings/quiet-hours api path removed without deprecation
+GET /settings/tax-registrations api path removed without deprecation
+PUT /settings/tax-registrations api path removed without deprecation
+GET /settings/timeline-template api path removed without deprecation
+PUT /settings/timeline-template api path removed without deprecation
+GET /settings/tranche-templates api path removed without deprecation
+POST /settings/tranche-templates api path removed without deprecation
+POST /settings/tranche-templates/preview api path removed without deprecation
+PUT /settings/tranche-templates/{id} api path removed without deprecation
+POST /settings/tranche-templates/{id}/archive api path removed without deprecation
+POST /settings/tranche-templates/{id}/make-default api path removed without deprecation
+POST /settings/tranche-templates/{id}/restore api path removed without deprecation
 GET /studio/steel-frames api path removed without deprecation
 POST /studio/steel-frames api path removed without deprecation
 DELETE /studio/steel-frames/{id} api path removed without deprecation
 PATCH /studio/steel-frames/{id} api path removed without deprecation
+PATCH /tasks/{id} api path removed without deprecation
+POST /tasks/{id}/done api path removed without deprecation
+POST /tasks/{id}/reopen api path removed without deprecation
+GET /tenants/me removed the required property `segment` from the response with the `200` status
+GET /tenants/me removed the required property `typicalSystemKwp` from the response with the `200` status
+GET /tenants/me/membership api path removed without deprecation
+PATCH /tenants/me/membership api path removed without deprecation
+GET /tenants/me/owners api path removed without deprecation
+GET /visit-surveyors api path removed without deprecation
+POST /visits/{id}/reschedule api path removed without deprecation

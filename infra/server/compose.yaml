@@ -1,4 +1,9 @@
-# What runs on the production server, in /opt/raylinea. How to set it up: infra/README.md.
+# What runs on the production server, in /opt/raylinea: the public website alone.
+#
+# One Caddy owns ports 80 and 443 and passes each domain to its own container; the product joins as
+# another container and another block in caddy/Caddyfile. The website's image goes live by itself
+# (raylinea-site.timer pulls it); this folder does not: after a change here, copy it to the server,
+# then `docker compose --project-directory /opt/raylinea up --detach` and reload Caddy.
 name: raylinea-prod
 
 services:

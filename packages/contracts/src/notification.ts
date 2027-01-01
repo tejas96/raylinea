@@ -1,9 +1,4 @@
-import {
-  NOTIFICATION_READ_FILTERS,
-  NOTIFICATION_TYPE_GROUPS,
-  NOTIFICATION_TYPES,
-  PUSH_PLATFORMS,
-} from '@raylinea/domain';
+import { NOTIFICATION_READ_FILTERS, NOTIFICATION_TYPES } from '@raylinea/domain';
 import { initContract } from '@ts-rest/core';
 import { z } from 'zod';
 import {
@@ -29,8 +24,8 @@ export const notificationTypeSchema = z.enum(NOTIFICATION_TYPES);
 export type NotificationType = z.infer<typeof notificationTypeSchema>;
 
 /**
- * One notification, as its recipient reads it — the record IS the truth, so a dropped
- * push loses nothing and this shape is what the inbox and the badge are both derived from.
+ * One notification, as its recipient reads it — the record IS the truth, and this shape is what
+ * the inbox and the badge are both derived from.
  *
  * `title` and `body` are the words as they were RENDERED at emit, and `language` is the language
  * they were rendered in: a reader who later switches language keeps the words their old
@@ -49,13 +44,6 @@ export const notificationSchema = z.object({
   emittedAt: z.string().datetime(),
   /** Null until it is read. It only ever moves from null, and only once. */
   readAt: z.string().datetime().nullable(),
-  /** Whether a push was sent — best-effort, and never what the inbox depends on. */
-  pushSentAt: z.string().datetime().nullable(),
-  /**
-   * Items with equal keys are drawn as one group; null never groups. Opaque: the server
-   * decides what groups, and the screen only collects equal keys.
-   */
-  groupKey: z.string().nullable(),
 });
 export type Notification = z.infer<typeof notificationSchema>;
 
@@ -65,49 +53,9 @@ export const unreadCountSchema = z.object({
 });
 export type UnreadCount = z.infer<typeof unreadCountSchema>;
 
-/**
- * The five groups a person may switch push off for. Derived from the domain tuple like
- * every other vocabulary; the migration mirrors the same list as a pgEnum. Closed on the
- * WRITE side so an unknown group is refused before any query runs, and growing on the read, which
- * is the same pair `notificationTypeSchema` and `notificationSchema` already use above.
- */
-export const notificationTypeGroupSchema = z.enum(NOTIFICATION_TYPE_GROUPS);
-export type NotificationTypeGroup = z.infer<typeof notificationTypeGroupSchema>;
-
-/**
- * One group as its owner sees it. `mutable` is the server's answer, not the screen's to work out:
- * the rule withholds the billing group from a holder of the EPC Owner preset, and a client that
- * re-derived that rule would be a second copy of it.
- */
-export const notificationPreferenceSchema = z.object({
-  group: extensibleEnum(NOTIFICATION_TYPE_GROUPS),
-  /** True when this person has switched push off for the group. The record still lands. */
-  pushMuted: z.boolean(),
-  /** False where the rule refuses the mute however it is asked for. */
-  mutable: z.boolean(),
-});
-export type NotificationPreference = z.infer<typeof notificationPreferenceSchema>;
-
-export const notificationPreferencesSchema = z.object({
-  preferences: z.array(notificationPreferenceSchema),
-});
-
 /** Everything, or only the unread. Derived from the domain tuple, never restated. */
 export const notificationReadFilterSchema = z.enum(NOTIFICATION_READ_FILTERS);
 export type NotificationReadFilter = z.infer<typeof notificationReadFilterSchema>;
-
-/**
- * One or more type groups, comma-separated: `sales,payments`. A comma list and not an array,
- * because the typed client encodes an array as `typeGroups[0]=…` and Express 5's query parser
- * does not read that back as an array — the filter would silently match nothing.
- */
-const oneTypeGroup = NOTIFICATION_TYPE_GROUPS.join('|');
-const typeGroupListSchema = z
-  .string()
-  .regex(new RegExp(`^(${oneTypeGroup})(,(${oneTypeGroup}))*$`))
-  .transform((list) => [
-    ...new Set(list.split(',').map((group) => notificationTypeGroupSchema.parse(group))),
-  ]);
 
 /**
  * The centre's list: newest first, inside the horizon, and filtered.
@@ -115,57 +63,25 @@ const typeGroupListSchema = z
  */
 export const notificationInboxQuerySchema = paginationQuerySchema.extend({
   readState: notificationReadFilterSchema.default('all'),
-  typeGroups: typeGroupListSchema.optional(),
 });
 export type NotificationInboxQuery = z.infer<typeof notificationInboxQuerySchema>;
 
 /**
  * Mark all read. `seenThrough` is the newest `emittedAt` the reader's list showed, so a
- * notification that lands between the render and the tap stays unread. `typeGroups` is the list's
- * own filter, so the act reaches exactly the list the reader is looking at.
+ * notification that lands between the render and the tap stays unread.
  */
-export const markAllReadSchema = z
-  .object({
-    seenThrough: z.string().datetime(),
-    typeGroups: typeGroupListSchema.optional(),
-  })
-  .strict();
+export const markAllReadSchema = z.object({ seenThrough: z.string().datetime() }).strict();
 export type MarkAllRead = z.infer<typeof markAllReadSchema>;
 
 /**
- * A handset registering itself for push.
- *
- * The token travels in the BODY and never in a path or query: it is long, it identifies a
- * device, and `common/logging.ts` redacts structured fields while a raw URL keeps whatever was
- * in it. Registering the same token twice replaces the row rather than adding one, so a handset
- * that signs in again does not collect duplicates and a person is not pushed twice.
- */
-/** Derived from the domain tuple; the migration mirrors the same list as a pgEnum (invariant `enum-parity`). */
-export const pushPlatformSchema = z.enum(PUSH_PLATFORMS);
-export type PushPlatform = z.infer<typeof pushPlatformSchema>;
-
-export const registerDeviceSchema = z
-  .object({
-    platform: pushPlatformSchema,
-    /** Opaque to us — FCM mints it and only FCM reads it. */
-    token: z.string().min(1).max(4096),
-  })
-  .strict();
-export type RegisterDevice = z.infer<typeof registerDeviceSchema>;
-
-export const forgetDeviceSchema = z.object({ token: z.string().min(1).max(4096) }).strict();
-
-/**
- * The reader's own notifications. Every route is `member` access and none is billing-gated:
- * the inbox, the badge and the history are reads, and reads always work.
+ * The reader's own notifications. Every route is `member` access.
  */
 export const notificationContract = c.router({
   inbox: {
     method: 'GET',
     path: '/notifications',
     query: notificationInboxQuerySchema,
-    summary:
-      "The reader's own notifications inside the centre's horizon, newest first, filtered — in every billing state",
+    summary: "The reader's own notifications inside the centre's horizon, newest first, filtered",
     responses: {
       200: paginated(notificationSchema),
       401: unauthenticatedEnvelope,
@@ -178,50 +94,6 @@ export const notificationContract = c.router({
     responses: {
       200: unreadCountSchema,
       401: unauthenticatedEnvelope,
-    },
-  },
-  registerDevice: {
-    method: 'POST',
-    path: '/notifications/devices',
-    body: registerDeviceSchema,
-    summary: 'Register this handset for push — the same token twice replaces, never duplicates',
-    responses: {
-      200: z.object({ registered: z.literal(true) }),
-      401: unauthenticatedEnvelope,
-    },
-  },
-  forgetDevice: {
-    method: 'POST',
-    path: '/notifications/devices/forget',
-    body: forgetDeviceSchema,
-    /** Idempotent: forgetting a token that is already gone is a success, not a 404. */
-    summary: 'Stop pushing to this handset — on sign-out, or when the person declines',
-    responses: {
-      200: z.object({ registered: z.literal(false) }),
-      401: unauthenticatedEnvelope,
-    },
-  },
-  preferences: {
-    method: 'GET',
-    path: '/notifications/preferences',
-    summary: "The reader's own push mutes, one row per group, with which of them may be changed",
-    responses: {
-      200: notificationPreferencesSchema,
-      401: unauthenticatedEnvelope,
-    },
-  },
-  setPreference: {
-    method: 'PUT',
-    path: '/notifications/preferences/:group',
-    /** Declared, so an unknown group is refused as bad input before any query runs. */
-    pathParams: z.object({ group: notificationTypeGroupSchema }),
-    body: z.object({ pushMuted: z.boolean() }).strict(),
-    summary: 'Switch push on or off for one group — never the record, which always lands',
-    responses: {
-      200: notificationPreferenceSchema,
-      401: unauthenticatedEnvelope,
-      // The shared 403: a group the reader is not shown — billing, to anyone but the
-      // EPC Owner — or the Owner's own billing mute.
     },
   },
   markAllRead: {

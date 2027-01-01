@@ -70,7 +70,7 @@ export function replayOf<Row>(
  */
 @Injectable()
 export class CreationReplies {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(PinoLogger) private readonly logger: PinoLogger) {
     this.logger.setContext(CreationReplies.name);
   }

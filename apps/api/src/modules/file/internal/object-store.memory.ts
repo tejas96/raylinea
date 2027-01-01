@@ -1,9 +1,7 @@
 import { createHash } from 'node:crypto';
 import type {
-  DocumentPutRequest,
   DownloadLinkRequest,
   ObjectStore,
-  PutObjectRequest,
   SignedUpload,
   StoredObject,
   UploadLinkRequest,
@@ -25,8 +23,7 @@ const LINK_PREFIX = 'memory://files/';
  */
 export class MemoryObjectStore implements ObjectStore {
   readonly provider = 'local' as const;
-  /** `null`: a document PUT, which takes any bytes — its keeper checks them after. */
-  private readonly expected = new Map<string, Expected | null>();
+  private readonly expected = new Map<string, Expected>();
   private readonly objects = new Map<string, Uint8Array>();
   private down = false;
 
@@ -41,14 +38,6 @@ export class MemoryObjectStore implements ObjectStore {
     };
   }
 
-  async signDocumentPut(request: DocumentPutRequest): Promise<SignedUpload> {
-    this.expected.set(request.key, null);
-    return {
-      url: `${LINK_PREFIX}${request.key}`,
-      headers: { 'content-type': request.contentType },
-    };
-  }
-
   async signDownload(request: DownloadLinkRequest): Promise<string> {
     const asked = new URLSearchParams({ type: request.contentType, name: request.fileName });
     return `${LINK_PREFIX}${request.key}?${asked}`;
@@ -58,7 +47,7 @@ export class MemoryObjectStore implements ObjectStore {
     this.answer();
     const bytes = this.objects.get(key);
     if (bytes === undefined) return null;
-    return { checksumSha256: sha256Of(bytes), byteSize: bytes.length };
+    return { checksumSha256: sha256Of(bytes) };
   }
 
   async readFirstBytes(key: string, count: number): Promise<Uint8Array> {
@@ -66,30 +55,12 @@ export class MemoryObjectStore implements ObjectStore {
     return (this.objects.get(key) ?? new Uint8Array()).slice(0, count);
   }
 
-  async read(key: string): Promise<Uint8Array> {
-    this.answer();
-    const bytes = this.objects.get(key);
-    if (bytes === undefined) throw new Error(`nothing is stored under ${key}`);
-    return bytes.slice();
-  }
-
-  async put(request: PutObjectRequest): Promise<void> {
-    this.answer();
-    if (sha256Of(request.bytes) !== request.checksumSha256) {
-      throw new Error(`the store refused ${request.key}: its checksum does not match`);
-    }
-    this.objects.set(request.key, request.bytes.slice());
-  }
-
   /** The client's PUT through a signed link. False where a real store would refuse the bytes. */
   receive(url: string, bytes: Uint8Array): boolean {
     const key = url.slice(LINK_PREFIX.length);
     const expected = this.expected.get(key);
     if (expected === undefined) return false;
-    if (
-      expected !== null &&
-      (bytes.length !== expected.byteSize || sha256Of(bytes) !== expected.checksumSha256)
-    ) {
+    if (bytes.length !== expected.byteSize || sha256Of(bytes) !== expected.checksumSha256) {
       return false;
     }
     this.objects.set(key, bytes);

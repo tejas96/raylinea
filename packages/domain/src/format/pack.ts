@@ -1,26 +1,16 @@
 import { IN_MARKET, type MarketCode } from '../market/code';
-import type { AdministrativeArea } from './areas';
-import { IN_AREAS } from './areas-in';
-import { type ChecklistRow, IN_DOCUMENT_CHECKLIST } from './checklist';
-import type { CalendarDate } from './holidays';
-import { IN_INSTALL_STEPS, type InstallStepRow } from './install-steps';
 import type { PackLabel } from './languages';
-import { IN_PROPOSAL_FACTS, type ProposalMarketFacts } from './proposal-facts';
-import { IN_UTILITIES, type UtilityDirectory } from './utility';
-import { type DisplayVocabulary, IN_VOCABULARY } from './vocabulary';
 
 /**
- * `pack.formats` — the market's format values. F1 owns these VALUES; F3 owns the
- * single rendering implementation that consumes them, and it sits beside this file.
+ * `pack.formats` — the market's format values. The single rendering implementation that consumes
+ * them sits beside this file.
  *
  * The split is the point: a module that needs a market fact names this key and reads it here,
  * so "no market fact is ever a module-level constant" holds mechanically.
  *
  * **The shape is FLAT because `packages/ui`'s `MarketProvider` takes it flat:** `id`, `locale`,
  * `currency`, `currencyFractionDigits`, `clock` and `taxIdLabel` are its prop names. Grouping them
- * into sub-objects here would mean the provider and this package each declaring their own pack —
- * the second copy this slice exists to remove. The added fields (the minor unit, the timezone, the phone spec)
- * sit beside them.
+ * into sub-objects here would mean the provider and this package each declaring their own pack.
  *
  * A pack is DATA. Nothing here reads a clock, an environment or a request — the tenant's own
  * values (its timezone above all) are substituted by the caller that resolves the pack.
@@ -71,13 +61,13 @@ export interface FormatPack {
   readonly currencySymbol: string | null;
   readonly symbolPosition: 'before' | 'after';
   /**
-   * What an ordinary screen shows. India reads whole rupees on a dashboard and paise on an
-   * invoice, so a document asks for `minorUnitDigits` explicitly rather than inheriting this.
+   * What an ordinary screen shows. India reads whole rupees on a screen and paise
+   * where it must reconcile, so a total asks for `minorUnitDigits` explicitly rather than inheriting this.
    */
   readonly currencyFractionDigits: number;
   /**
    * The currency's minor unit (paise, two decimals). This is the RECONCILIATION unit —
-   * the one proposal ↔ tranches ↔ payments must agree to. Never lower it to fit a screen.
+   * the one every total must agree to. Never lower it to fit a screen.
    */
   readonly minorUnitDigits: number;
   /** Largest rung first. An empty ladder means the market does not compact. */
@@ -91,47 +81,18 @@ export interface FormatPack {
   /** ISO-numbered: 1 = Monday … 7 = Sunday. Declared, never probed — India's week starts Sunday. */
   readonly firstDayOfWeek: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   /**
-   * What a customer document calls the tax number — `GSTIN` in IN. A statutory identifier's
-   * name, so it belongs to the never-translated set alongside operator names.
+   * What the market calls the tax number — `GSTIN` in IN. A statutory identifier's
+   * name, never translated.
    */
   readonly taxIdLabel: string;
-  /**
-   * What a customer document calls the bank's routing code — `IFSC` in IN. A statutory
-   * identifier's name, never translated, as `taxIdLabel` is.
-   */
-  readonly bankRoutingLabel: string;
   readonly phone: PhoneFormats;
-  /** The market's default. A per-user preference may override it — never for procurement. */
+  /** The market's default. A per-user preference may override it. */
   readonly measurementSystem: MeasurementSystem;
-  /**
-   * The market's own holiday days. A tenant ADDS to this and never
-   * subtracts; `holidays.ts` is the one place the two are combined.
-   */
-  readonly holidayCalendar: readonly CalendarDate[];
   /**
    * The calling codes an OTP may be SENT to, per this market's rollout.
    * A switch, never a code change: enabling a country is a pack revision.
    */
   readonly otpDestinationDialCodes: readonly string[];
-  /** What a user reads for a canonical machine value. */
-  readonly vocabulary: DisplayVocabulary;
-  /** The project document rows; the projects module seeds and states them. */
-  readonly documentChecklist: readonly ChecklistRow[];
-  /** The standard installation steps; the projects module seeds and ticks them (`install-steps.ts`). */
-  readonly installSteps: readonly InstallStepRow[];
-  /** Regions, their network operators, and how long the operator's queue runs. */
-  readonly utilities: UtilityDirectory;
-  /**
-   * The administrative areas a site sits in, each with a point an energy
-   * estimate is asked for. Empty on a pack stored before proposals: step 3 then offers none.
-   */
-  readonly areas: readonly AdministrativeArea[];
-  /**
-   * What a proposal built without a design reads of the market.
-   * `null` on a pack stored before proposals: its size checks say they were skipped, and nothing
-   * is forecast.
-   */
-  readonly proposal: ProposalMarketFacts | null;
 }
 
 /**
@@ -168,23 +129,10 @@ export const IN_FORMATS: FormatPack = {
   /** CLDR territory IN. Declared rather than probed, so the shipped answer is readable. */
   firstDayOfWeek: 7,
   taxIdLabel: 'GSTIN',
-  bankRoutingLabel: 'IFSC',
   /** `+91`, E.164 identity, 10-digit national number read in two groups of five. */
   phone: { dialCode: '+91', nsnGroups: [5, 5], nsnLength: 10 },
   /** Metric. */
   measurementSystem: 'metric',
-  /**
-   * India declares NONE. TCCCPR states no holiday rule and names no
-   * date, so every IN holiday is the tenant's own working calendar. An authored
-   * empty value, never a missing one.
-   */
-  holidayCalendar: [],
   /** `+91` by default; another country code is a pack revision, not a release. */
   otpDestinationDialCodes: ['+91'],
-  vocabulary: IN_VOCABULARY,
-  documentChecklist: IN_DOCUMENT_CHECKLIST,
-  installSteps: IN_INSTALL_STEPS,
-  utilities: IN_UTILITIES,
-  areas: IN_AREAS,
-  proposal: IN_PROPOSAL_FACTS,
 };

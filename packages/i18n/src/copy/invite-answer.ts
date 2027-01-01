@@ -1,6 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 /**
- * The notices the invited person's two answers raise (`M01.2` S1.wrong.1, S1.wrong.2). The api
+ * The notices the invited person's two answers raise. The api
  * renders each in the RECIPIENT's language when the answer arrives and stores it as written,
  * so these words are the record's, never re-translated on read. The invitee is named as
  * the inviter typed them; their number is not shown, because the name is what Team lists.

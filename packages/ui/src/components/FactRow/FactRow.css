@@ -113,7 +113,7 @@
   min-width: 0;
 }
 
-/* pair — label and value on one line; the provenance under the value, in its column. */
+/* pair — label and value on one line. */
 .hg-fact-row[data-fact-form="pair"] {
   display: grid;
   align-items: baseline;
@@ -173,7 +173,7 @@
 }
 
 /* flow — ONE LINE THAT WRAPS: the word leads, the value flows on from it, and the continuation
-   lines start under the word's left edge; the provenance ends the line. */
+   lines start under the word's left edge. */
 .hg-fact-row[data-fact-form="flow"] {
   display: block;
   position: relative;
@@ -200,10 +200,6 @@
   font-weight: var(--fw-regular);
 }
 
-.hg-fact-row[data-fact-form="flow"] .hg-fact-provenance {
-  margin-inline-start: var(--sp-2);
-}
-
 /* stack — the word, then each long item on its own line under it. */
 .hg-fact-row[data-fact-form="stack"] {
   display: grid;
@@ -225,8 +221,7 @@
 
 /* On a tinted ground the row takes the ground's ink: label and value separate by weight. */
 .hg-fact-row[data-ink="inherit"] .hg-fact-term,
-.hg-fact-row[data-ink="inherit"] .hg-fact-dash,
-.hg-fact-row[data-ink="inherit"] .hg-provenance {
+.hg-fact-row[data-ink="inherit"] .hg-fact-dash {
   color: inherit;
 }
 

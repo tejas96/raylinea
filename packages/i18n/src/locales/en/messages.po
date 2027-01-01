@@ -13,64 +13,9 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:14
-msgid "{amount} to collect. Share the pay request."
-msgstr "{amount} to collect. Share the pay request."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:68
-msgid "{applied, plural, one {# price applied} other {# prices applied}} · {created, plural, one {# product created} other {# products created}}"
-msgstr "{applied, plural, one {# price applied} other {# prices applied}} · {created, plural, one {# product created} other {# products created}}"
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:27
-msgid "{asker} asked for this lead."
-msgstr "{asker} asked for this lead."
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:28
-msgid "{asker} imported them from a spreadsheet. The next calls are yours."
-msgstr "{asker} imported them from a spreadsheet. The next calls are yours."
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:26
-msgid "{asker} logged a new enquiry. The next call is yours."
-msgstr "{asker} logged a new enquiry. The next call is yours."
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:23
-msgid "{assigner} assigned it to you."
-msgstr "{assigner} assigned it to you."
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:24
-msgid "{assigner} assigned them to you."
-msgstr "{assigner} assigned them to you."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:67
+#: src/copy/sign-in.ts:65
 msgid "{chain} codes were invalidated in a row"
 msgstr "{chain} codes were invalidated in a row"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:21
-msgid "{count, plural, one {# file waiting} other {# files waiting}}"
-msgstr "{count, plural, one {# file waiting} other {# files waiting}}"
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:12
-msgid "{count, plural, one {# lead assigned to you} other {# leads assigned to you}}"
-msgstr "{count, plural, one {# lead assigned to you} other {# leads assigned to you}}"
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:17
-msgid "{count, plural, one {# new enquiry on your leads} other {# new enquiries on your leads}}"
-msgstr "{count, plural, one {# new enquiry on your leads} other {# new enquiries on your leads}}"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:20
-msgid "{count, plural, one {# photo waiting} other {# photos waiting}}"
-msgstr "{count, plural, one {# photo waiting} other {# photos waiting}}"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:24
@@ -78,54 +23,19 @@ msgid "{count, plural, one {# result} other {# results}}"
 msgstr "{count, plural, one {# result} other {# results}}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:76
-msgid "{count, plural, one {# row} other {# rows}}"
-msgstr "{count, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:95
-msgid "{count, plural, one {Fix this spec} other {Fix these specs}} in your file, or leave this row out."
-msgstr "{count, plural, one {Fix this spec} other {Fix these specs}} in your file, or leave this row out."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:39
-msgid "{count, plural, one {One sheet.} other {# sheets. We read the one with a header row.}}"
-msgstr "{count, plural, one {One sheet.} other {# sheets. We read the one with a header row.}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:74
-msgid "{count} {label}"
-msgstr "{count} {label}"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:22
-msgid "{count} {noun} waiting"
-msgstr "{count} {noun} waiting"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:20
+#: src/copy/stepper.ts:19
 msgid "{count} to fix"
 msgstr "{count} to fix"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:24
+#: src/copy/stepper.ts:23
 msgid "{current} of {total}, {name}"
 msgstr "{current} of {total}, {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:25
+#: src/copy/stepper.ts:24
 msgid "{current} of {total}, {name}, {errors} to fix"
 msgstr "{current} of {total}, {name}, {errors} to fix"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:125
-msgid "{days, plural, one {# day} other {# days}}"
-msgstr "{days, plural, one {# day} other {# days}}"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:12
-msgid "{document} · sheet {sheet} of {sheets}"
-msgstr "{document} · sheet {sheet} of {sheets}"
 
 #. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:13
@@ -136,36 +46,6 @@ msgstr "{done} of {total}"
 #: src/copy/operation-progress.ts:14
 msgid "{done} of {total} {unit}"
 msgstr "{done} of {total} {unit}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:17
-msgid "{field} must be at least {other}."
-msgstr "{field} must be at least {other}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:18
-msgid "{field} must be from {min, number} to {max, number} {unit}."
-msgstr "{field} must be from {min, number} to {max, number} {unit}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:16
-msgid "{field} must be more than {other}."
-msgstr "{field} must be more than {other}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:112
-msgid "{field}: {file} in your file, {catalog} in the catalog"
-msgstr "{field}: {file} in your file, {catalog} in the catalog"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:137
-msgid "{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
-msgstr "{field}: your file said {file}; the product we carry is {catalog}. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:71
-msgid "{field}: your file says {file}; the product we carry is {catalog} — which is right?"
-msgstr "{field}: your file says {file}; the product we carry is {catalog} — which is right?"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:25
@@ -208,35 +88,9 @@ msgid "{figure} can't be recorded — the value is out of range."
 msgstr "{figure} can't be recorded — the value is out of range."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:33
-msgid "{file} · {rows, plural, one {# row} other {# rows}}"
-msgstr "{file} · {rows, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:34
-msgid "{file} · {rows, plural, one {# row} other {# rows}} · imported {date}, {time}"
-msgstr "{file} · {rows, plural, one {# row} other {# rows}} · imported {date}, {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:59
-#: src/copy/list-join.ts:12
-msgid "{first} and {second}"
-msgstr "{first} and {second}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:84
-msgid "{fixed} of {of} fixed"
-msgstr "{fixed} of {of} fixed"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:17
+#: src/copy/stepper.ts:16
 msgid "{flow} · Step {current} of {total}"
 msgstr "{flow} · Step {current} of {total}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:81
-msgid "{found} of {rows} rows match “{query}”"
-msgstr "{found} of {rows} rows match “{query}”"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:15
@@ -244,24 +98,9 @@ msgid "{from}–{to} of {total}"
 msgstr "{from}–{to} of {total}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:75
-msgid "{group} · {count}"
-msgstr "{group} · {count}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:73
-msgid "{label}, {count, plural, one {# row} other {# rows}}"
-msgstr "{label}, {count, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:44
+#: src/copy/sign-in.ts:42
 msgid "{left, plural, one {# try left} other {# tries left}} on this code."
 msgstr "{left, plural, one {# try left} other {# tries left}} on this code."
-
-#. js-lingui-explicit-id
-#: src/copy/list-join.ts:13
-msgid "{list} and {last}"
-msgstr "{list} and {last}"
 
 #. js-lingui-explicit-id
 #: src/copy/connection.ts:15
@@ -269,69 +108,9 @@ msgid "{message} Last tried at {time}."
 msgstr "{message} Last tried at {time}."
 
 #. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:16
-msgid "{meter} limit reached"
-msgstr "{meter} limit reached"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:34
-msgid "{meter}: {quantity} beyond the bundle at {rate} each"
-msgstr "{meter}: {quantity} beyond the bundle at {rate} each"
-
-#. js-lingui-explicit-id
-#: src/copy/monthly-summary-notice.ts:11
-msgid "{month} in four figures"
-msgstr "{month} in four figures"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:18
-msgid "{mover} cancelled it: {reason}"
-msgstr "{mover} cancelled it: {reason}"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:19
-msgid "{mover} cancelled it: {reason} · {note}"
-msgstr "{mover} cancelled it: {reason} · {note}"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:21
-msgid "{mover} handed it over."
-msgstr "{mover} handed it over."
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:16
-msgid "{mover} moved it back."
-msgstr "{mover} moved it back."
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:15
-msgid "{mover} moved it."
-msgstr "{mover} moved it."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:18
+#: src/copy/sign-in.ts:16
 msgid "{n}-digit code"
 msgstr "{n}-digit code"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:14
-msgid "{name} accepted proposal {number}"
-msgstr "{name} accepted proposal {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:24
-msgid "{name} asked a question"
-msgstr "{name} asked a question"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:25
-msgid "{name} asked for a call"
-msgstr "{name} asked for a call"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:23
-msgid "{name} asked for a change to proposal {number}"
-msgstr "{name} asked for a change to proposal {number}"
 
 #. js-lingui-explicit-id
 #: src/copy/invite-answer.ts:15
@@ -344,40 +123,14 @@ msgid "{name} asks to join"
 msgstr "{name} asks to join"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:21
-msgid "{name} declined proposal {number}"
-msgstr "{name} declined proposal {number}"
-
-#. js-lingui-explicit-id
 #: src/copy/invite-answer.ts:11
 msgid "{name} declined the invite"
 msgstr "{name} declined the invite"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:31
-msgid "{name} has waited a day with no owner"
-msgstr "{name} has waited a day with no owner"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:23
-#: src/copy/project-notices.ts:13
 msgid "{name} moved to {stage}"
 msgstr "{name} moved to {stage}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:12
-msgid "{name} opened proposal {number}"
-msgstr "{name} opened proposal {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:17
-msgid "{name} was cancelled"
-msgstr "{name} was cancelled"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:20
-msgid "{name} was handed over"
-msgstr "{name} was handed over"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:35
@@ -390,37 +143,12 @@ msgid "{name}, live"
 msgstr "{name}, live"
 
 #. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:15
-msgid "{name}: {amount} received"
-msgstr "{name}: {amount} received"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:13
-msgid "{name}: {part} is due"
-msgstr "{name}: {part} is due"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:17
-msgid "{name}: a payment was reversed"
-msgstr "{name}: a payment was reversed"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:16
-msgid "{note} · saved, not printed"
-msgstr "{note} · saved, not printed"
-
-#. js-lingui-explicit-id
 #: src/copy/explainer.ts:9
 msgid "{page} of {total}"
 msgstr "{page} of {total}"
 
 #. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:21
-msgid "{part} of your solar project {number} is due: {amount}."
-msgstr "{part} of your solar project {number} is due: {amount}."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:65
+#: src/copy/sign-in.ts:63
 msgid "{perWindow} codes in {windowMinutes} minutes is the limit"
 msgstr "{perWindow} codes in {windowMinutes} minutes is the limit"
 
@@ -435,374 +163,44 @@ msgid "{pin}, draggable"
 msgstr "{pin}, draggable"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:66
-msgid "{ready} ready"
-msgstr "{ready} ready"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:67
-msgid "{ready} ready to import · {needYou} need you"
-msgstr "{ready} ready to import · {needYou} need you"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:16
-msgid "{recorder} recorded it against {part}."
-msgstr "{recorder} recorded it against {part}."
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:18
-msgid "{recorder} reversed {amount}: {reason}"
-msgstr "{recorder} reversed {amount}: {reason}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:65
-msgid "{rows, plural, one {# row} other {# rows}}"
-msgstr "{rows, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:29
-msgid "{rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}"
-msgstr "{rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:61
-msgid "{scheme} compliant"
-msgstr "{scheme} compliant"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:62
-msgid "{scheme} list reference"
-msgstr "{scheme} list reference"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:60
-msgid "{scheme} listed"
-msgstr "{scheme} listed"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:56
-msgid "{schemes} are not copied: your variant isn't the listed model."
-msgstr "{schemes} are not copied: your variant isn't the listed model."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:103
-msgid "{spec} “{text}”"
-msgstr "{spec} “{text}”"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:19
+#: src/copy/stepper.ts:18
 msgid "{state} · optional"
 msgstr "{state} · optional"
 
 #. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:36
-msgid "{supplier} is the supplier of record for this sale. The payment gateway only collects the payment."
-msgstr "{supplier} is the supplier of record for this sale. The payment gateway only collects the payment."
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:33
-msgid "{tier} plan, {cycle}"
-msgstr "{tier} plan, {cycle}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:48
+#: src/copy/sign-in.ts:46
 msgid "{tries} wrong tries use a code up"
 msgstr "{tries} wrong tries use a code up"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:163
-msgid "{value} chosen — ready to import."
-msgstr "{value} chosen — ready to import."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:42
-msgid "{volts, number} V × {amps, number} A is {makes, number} W, not {given, number} W. Check the datasheet."
-msgstr "{volts, number} V × {amps, number} A is {makes, number} W, not {given, number} W. Check the datasheet."
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:47
-msgid "{years, plural, one {over # year} other {over # years}}"
-msgstr "{years, plural, one {over # year} other {over # years}}"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:91
-msgid "7 days left in your trial"
-msgstr "7 days left in your trial"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:46
+#: src/copy/sign-in.ts:44
 msgid "A code lasts {codeMinutes} minutes"
 msgstr "A code lasts {codeMinutes} minutes"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:13
-msgid "A good moment to call. No message delivery is claimed."
-msgstr "A good moment to call. No message delivery is claimed."
+#: src/copy/map-surface.ts:13
+msgid "A site shows here once its address is set."
+msgstr "A site shows here once its address is set."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:64
-msgid "A platform item carries no price to copy."
-msgstr "A platform item carries no price to copy."
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:43
-msgid "A projection"
-msgstr "A projection"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:77
-msgid "A row that matches a product you carry becomes a price override — never a second copy."
-msgstr "A row that matches a product you carry becomes a price override — never a second copy."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:64
-msgid "A separate box"
-msgstr "A separate box"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:60
+#: src/copy/sign-in.ts:58
 msgid "About code limits"
 msgstr "About code limits"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:90
+#: src/copy/sign-in.ts:81
 msgid "About linking your number"
 msgstr "About linking your number"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:47
-msgid "About the optional values"
-msgstr "About the optional values"
+#: src/copy/shell.ts:16
+msgid "Ask your admin to restore your access, or sign in with another account."
+msgstr "Ask your admin to restore your access, or sign in with another account."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:24
-msgid "AC power"
-msgstr "AC power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:56
-msgid "AC surge protection"
-msgstr "AC surge protection"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:53
-msgid "AC voltage"
-msgstr "AC voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:52
-msgid "Account halted"
-msgstr "Account halted"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:93
-msgid "Add a battery"
-msgstr "Add a battery"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:94
-msgid "Add a micro-inverter"
-msgstr "Add a micro-inverter"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:91
-msgid "Add a panel"
-msgstr "Add a panel"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:92
-msgid "Add an inverter"
-msgstr "Add an inverter"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:95
-msgid "Add an optimiser"
-msgstr "Add an optimiser"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:67
-msgid "Add and select"
-msgstr "Add and select"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:25
-msgid "Add many at once from a spreadsheet"
-msgstr "Add many at once from a spreadsheet"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:45
-msgid "Add optional values"
-msgstr "Add optional values"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:66
-msgid "Add to catalog"
-msgstr "Add to catalog"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:70
-msgid "Adds it to your catalog and selects it in the picker."
-msgstr "Adds it to your catalog and selects it in the picker."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:69
-msgid "Adds it to your catalog, then shows its row in Items."
-msgstr "Adds it to your catalog, then shows its row in Items."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:68
-msgid "Adds it to your catalog, then shows its row in this list."
-msgstr "Adds it to your catalog, then shows its row in this list."
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:76
-msgid "Advance on signing"
-msgstr "Advance on signing"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:53
-msgid "after {value} of incentive"
-msgstr "after {value} of incentive"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:17
-msgid "Against invoice"
-msgstr "Against invoice"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:30
-msgid "Amount"
-msgstr "Amount"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:9
-msgid "Amount received"
-msgstr "Amount received"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:161
-msgid "Answered — ready to import."
-msgstr "Answered — ready to import."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:36
-#: src/copy/catalog-add-item.ts:37
-msgid "As printed"
-msgstr "As printed"
-
-#. js-lingui-explicit-id
-#: src/copy/map-surface.ts:13
-msgid "Assign a job to a technician and their route appears here."
-msgstr "Assign a job to a technician and their route appears here."
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:15
-msgid "Assumed"
-msgstr "Assumed"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:51
-msgid "at {value}% a year"
-msgstr "at {value}% a year"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:14
 #: src/copy/explainer.ts:8
 msgid "Back"
 msgstr "Back"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:61
-msgid "Backup power"
-msgstr "Backup power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:75
-msgid "Backup switch"
-msgstr "Backup switch"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:23
-msgid "Bank transfer: {accountName}, account {accountNumber}, {routingLabel} {routing}, {bankName}."
-msgstr "Bank transfer: {accountName}, account {accountNumber}, {routingLabel} {routing}, {bankName}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:8
-#: src/copy/catalog-spec-words.ts:186
-#: src/copy/customer-messages.ts:104
-msgid "Battery"
-msgstr "Battery"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:58
-msgid "Battery high voltage"
-msgstr "Battery high voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:57
-msgid "Battery low voltage"
-msgstr "Battery low voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:59
-msgid "Battery max current"
-msgstr "Battery max current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:60
-msgid "Battery max power"
-msgstr "Battery max power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:98
-msgid "becomes"
-msgstr "becomes"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:77
-msgid "Before dispatch"
-msgstr "Before dispatch"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:27
-msgid "Bifacial"
-msgstr "Bifacial"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:21
-msgid "Bifaciality"
-msgstr "Bifaciality"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:43
-msgid "billed monthly"
-msgstr "billed monthly"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:23
-msgid "Billed to"
-msgstr "Billed to"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:44
-msgid "billed yearly"
-msgstr "billed yearly"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:26
-msgid "billing"
-msgstr "billing"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:30
-msgid "Billing is paused"
-msgstr "Billing is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:33
-#: src/copy/catalog-import-fields.ts:15
-msgid "Brand"
-msgstr "Brand"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:14
@@ -810,55 +208,19 @@ msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
 #. js-lingui-explicit-id
-#: src/copy/energy-source.ts:12
-msgid "Built-in estimate ±{tolerance}%"
-msgstr "Built-in estimate ±{tolerance}%"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:16
-msgid "By {name}, {date} at {time}"
-msgstr "By {name}, {date} at {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:28
-msgid "calculation method"
-msgstr "calculation method"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:30
+#: src/copy/sign-in.ts:28
 msgid "Call again"
 msgstr "Call again"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:38
+#: src/copy/sign-in.ts:36
 msgid "Call me with the code"
 msgstr "Call me with the code"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:22
-msgid "Call them, then mark the lead lost or share again."
-msgstr "Call them, then mark the lead lost or share again."
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:34
-msgid "calling rules"
-msgstr "calling rules"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:15
-msgid "Campaigns"
-msgstr "Campaigns"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:65
 #: src/copy/operation-progress.ts:9
 msgid "Cancel"
 msgstr "Cancel"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:102
-msgid "Cannot be used: {specs}"
-msgstr "Cannot be used: {specs}"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:15
@@ -866,47 +228,17 @@ msgid "Capped at the {bound} maximum."
 msgstr "Capped at the {bound} maximum."
 
 #. js-lingui-explicit-id
-#: src/copy/freshness.ts:26
-msgid "catalog"
-msgstr "catalog"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:24
-msgid "Catalog settings · items"
-msgstr "Catalog settings · items"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:10
-msgid "Cell technology"
-msgstr "Cell technology"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:49
-msgid "Central"
-msgstr "Central"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:29
-msgid "Certification"
-msgstr "Certification"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:36
-msgid "certification schemes"
-msgstr "certification schemes"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:16
+#: src/copy/sign-in.ts:14
 msgid "Change language"
 msgstr "Change language"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:17
+#: src/copy/sign-in.ts:15
 msgid "Change number"
 msgstr "Change number"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:43
+#: src/copy/sign-in.ts:41
 msgid "Check the SMS, or send a new code."
 msgstr "Check the SMS, or send a new code."
 
@@ -917,54 +249,17 @@ msgid "Check your internet, then try again. Nothing is lost."
 msgstr "Check your internet, then try again. Nothing is lost."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:35
-msgid "Chemistry"
-msgstr "Chemistry"
-
-#. js-lingui-explicit-id
 #: src/copy/date-picker.ts:14
 msgid "Choose a date"
 msgstr "Choose a date"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:60
-msgid "Choose a field"
-msgstr "Choose a field"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:94
-msgid "Choose a kind"
-msgstr "Choose a kind"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:92
-msgid "Choose a product"
-msgstr "Choose a product"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:140
-msgid "Choose a spreadsheet first."
-msgstr "Choose a spreadsheet first."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:8
-msgid "Choose an Excel or CSV file."
-msgstr "Choose an Excel or CSV file."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:24
-msgid "Choose your price list"
-msgstr "Choose your price list"
-
-#. js-lingui-explicit-id
-#: src/copy/team.ts:6
+#: src/copy/search-field.ts:6
 msgid "Clear search"
 msgstr "Clear search"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:87
-#: src/copy/catalog-import.ts:13
-#: src/copy/shell.ts:15
+#: src/copy/shell.ts:13
 msgid "Close"
 msgstr "Close"
 
@@ -974,189 +269,39 @@ msgid "Close the menu"
 msgstr "Close the menu"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:40
+#: src/copy/sign-in.ts:38
 msgid "Code filled from your SMS"
 msgstr "Code filled from your SMS"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:61
+#: src/copy/sign-in.ts:59
 msgid "Code limits"
 msgstr "Code limits"
 
 #. js-lingui-explicit-id
-#: src/copy/monthly-summary-notice.ts:15
-msgid "Collected {collected} · won {wonCount} worth {wonAmount} · {lostCount} lost · too few closed deals for a win rate yet"
-msgstr "Collected {collected} · won {wonCount} worth {wonAmount} · {lostCount} lost · too few closed deals for a win rate yet"
-
-#. js-lingui-explicit-id
-#: src/copy/monthly-summary-notice.ts:12
-msgid "Collected {collected} · won {wonCount} worth {wonAmount} · {lostCount} lost · win rate {rate}%"
-msgstr "Collected {collected} · won {wonCount} worth {wonAmount} · {lostCount} lost · win rate {rate}%"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:16
-msgid "Columns"
-msgstr "Columns"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:57
-msgid "Commissioning"
-msgstr "Commissioning"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:72
+#: src/copy/sign-in.ts:70
 msgid "company setup"
 msgstr "company setup"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:88
+#: src/copy/sign-in.ts:79
 msgid "Confirm your mobile number"
 msgstr "Confirm your mobile number"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:23
-msgid "Confirmed"
-msgstr "Confirmed"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:73
-msgid "Connects on"
-msgstr "Connects on"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:103
-msgid "Continue"
-msgstr "Continue"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:81
+#: src/copy/sign-in.ts:72
 msgid "Continue with Google"
 msgstr "Continue with Google"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:82
+#: src/copy/sign-in.ts:73
 msgid "Continue with Google. Signs you in to the same account as your mobile number."
 msgstr "Continue with Google. Signs you in to the same account as your mobile number."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:36
-msgid "Continuous power"
-msgstr "Continuous power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:39
-msgid "Copied — rename it if your variant differs."
-msgstr "Copied — rename it if your variant differs."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:38
-msgid "Copied from the selected item."
-msgstr "Copied from the selected item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:32
-msgid "Could not be opened"
-msgstr "Could not be opened"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:18
-msgid "Couldn't build this document"
-msgstr "Couldn't build this document"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:18
 msgid "Couldn't load the map"
 msgstr "Couldn't load the map"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:71
-msgid "Creates your own SKU; the platform item stays unchanged."
-msgstr "Creates your own SKU; the platform item stays unchanged."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:27
-msgid "creating and editing records"
-msgstr "creating and editing records"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:31
-msgid "Creating and editing records is paused"
-msgstr "Creating and editing records is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:15
-msgid "Credit note"
-msgstr "Credit note"
-
-#. js-lingui-explicit-id
-#: src/copy/file-names.ts:9
-msgid "Credit note {number}"
-msgstr "Credit note {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:18
-msgid "Credit note number"
-msgstr "Credit note number"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:26
-msgid "CSV or Excel file"
-msgstr "CSV or Excel file"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:39
-msgid "Custom"
-msgstr "Custom"
-
-#. js-lingui-explicit-id
-#: src/copy/project-cancel.ts:9
-msgid "Customer backed out"
-msgstr "Customer backed out"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:25
-msgid "customer links"
-msgstr "customer links"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:29
-msgid "Customer links are paused"
-msgstr "Customer links are paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:37
-msgid "Cycle life"
-msgstr "Cycle life"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:95
-msgid "cycles"
-msgstr "cycles"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:38
-msgid "data rights"
-msgstr "data rights"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:20
-msgid "Date of issue"
-msgstr "Date of issue"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:77
-msgid "DC breaker inside"
-msgstr "DC breaker inside"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:55
-msgid "DC surge protection"
-msgstr "DC surge protection"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:54
-msgid "DC switch inside"
-msgstr "DC switch inside"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:10
@@ -1171,92 +316,12 @@ msgid "Decrease value"
 msgstr "Decrease value"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:13
-msgid "Depth"
-msgstr "Depth"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:13
-msgid "Derived"
-msgstr "Derived"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:28
-msgid "Description"
-msgstr "Description"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:25
-msgid "design"
-msgstr "design"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:19
-msgid "Design Queue"
-msgstr "Design Queue"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:85
-msgid "Discard"
-msgstr "Discard"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:116
-msgid "Discard and leave"
-msgstr "Discard and leave"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:101
-msgid "Discard this battery?"
-msgstr "Discard this battery?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:100
-msgid "Discard this inverter?"
-msgstr "Discard this inverter?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:102
-msgid "Discard this micro-inverter?"
-msgstr "Discard this micro-inverter?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:103
-msgid "Discard this optimiser?"
-msgstr "Discard this optimiser?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:99
-msgid "Discard this panel?"
-msgstr "Discard this panel?"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:105
-msgid "Discount"
-msgstr "Discount"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:78
-msgid "Dismiss"
-msgstr "Dismiss"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:41
-msgid "Dispatched"
-msgstr "Dispatched"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:66
-msgid "Documents, warranties and the monitoring login are handed over to you."
-msgstr "Documents, warranties and the monitoring login are handed over to you."
-
-#. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:16
 msgid "done"
 msgstr "done"
 
 #. js-lingui-explicit-id
-#: src/copy/filter-panel.ts:6
+#: src/copy/stepper.ts:29
 msgid "Done"
 msgstr "Done"
 
@@ -1266,69 +331,24 @@ msgid "Drag map to adjust"
 msgstr "Drag map to adjust"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:26
-msgid "Drop a different spreadsheet here"
-msgstr "Drop a different spreadsheet here"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:31
+#: src/copy/dropzone.ts:22
 msgid "Drop files here or tap to browse · JPG or PNG up to {size} MB"
 msgstr "Drop files here or tap to browse · JPG or PNG up to {size} MB"
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:32
+#: src/copy/dropzone.ts:23
 msgid "Drop files here or tap to browse · PDF up to {size} MB"
 msgstr "Drop files here or tap to browse · PDF up to {size} MB"
 
 #. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:28
-msgid "editing designs"
-msgstr "editing designs"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:32
-msgid "Editing designs is paused"
-msgstr "Editing designs is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:27
-msgid "Efficiency"
-msgstr "Efficiency"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:49
-msgid "Electrical work and metering"
-msgstr "Electrical work and metering"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:42
+#: src/copy/sign-in.ts:40
 msgid "Enter all {n} digits."
 msgstr "Enter all {n} digits."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:19
-msgid "Enter the {scheme} list reference, or switch it off."
-msgstr "Enter the {scheme} list reference, or switch it off."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:19
+#: src/copy/sign-in.ts:17
 msgid "Enter the code"
 msgstr "Enter the code"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:29
-msgid "Equipment warranties are the manufacturers’ and are handed over at commissioning."
-msgstr "Equipment warranties are the manufacturers’ and are handed over at commissioning."
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:14
-msgid "Estimated"
-msgstr "Estimated"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:17
-msgid "every other feature"
-msgstr "every other feature"
 
 #. js-lingui-explicit-id
 #: src/copy/door-story.ts:6
@@ -1336,143 +356,17 @@ msgid "Every rooftop, from the first call to the last payment."
 msgstr "Every rooftop, from the first call to the last payment."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:25
-msgid "Excel or CSV · up to {size} MB · one row per item"
-msgstr "Excel or CSV · up to {size} MB · one row per item"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:27
-msgid "Excel or CSV · up to {size} MB · or browse for it"
-msgstr "Excel or CSV · up to {size} MB · or browse for it"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:19
-msgid "export"
-msgstr "export"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:28
-msgid "Export is paused"
-msgstr "Export is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:24
-msgid "exports"
-msgstr "exports"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:128
-#: src/copy/catalog-import.ts:136
-msgid "Failed"
-msgstr "Failed"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:87
-msgid "Fewest in a string"
-msgstr "Fewest in a string"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:15
-msgid "File"
-msgstr "File"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:40
-msgid "Filled in from {name}"
-msgstr "Filled in from {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:16
-msgid "Finance Home"
-msgstr "Finance Home"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:80
-msgid "Find in this list"
-msgstr "Find in this list"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:108
-msgid "Fix the {count, plural, one {# row} other {# rows}}"
-msgstr "Fix the {count, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:86
-msgid "Fixed string voltage"
-msgstr "Fixed string voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:10
-msgid "For"
-msgstr "For"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:68
-msgid "For outdoors"
-msgstr "For outdoors"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:63
-msgid "Free space above"
-msgstr "Free space above"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:65
-msgid "Free space at the sides"
-msgstr "Free space at the sides"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:64
-msgid "Free space below"
-msgstr "Free space below"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:66
-msgid "Free space in front"
-msgstr "Free space in front"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:18
-msgid "From the link named {label}, for {contact}. Call to confirm, then mark the deal won."
-msgstr "From the link named {label}, for {contact}. Call to confirm, then mark the deal won."
-
-#. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:15
-msgid "From the link named {label}. Call to confirm, then mark the deal won."
-msgstr "From the link named {label}. Call to confirm, then mark the deal won."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:49
-msgid "Full power from"
-msgstr "Full power from"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:50
-msgid "Full power up to"
-msgstr "Full power up to"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:183
-msgid "General"
-msgstr "General"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:37
+#: src/copy/sign-in.ts:35
 msgid "Get the code by call"
 msgstr "Get the code by call"
 
 #. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:32
-msgid "Give this lead to someone so it gets its first call."
-msgstr "Give this lead to someone so it gets its first call."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:27
+#: src/copy/shell.ts:23
 msgid "Go to home"
 msgstr "Go to home"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:26
+#: src/copy/shell.ts:22
 msgid "Go to sign in"
 msgstr "Go to sign in"
 
@@ -1497,140 +391,27 @@ msgid "Good morning"
 msgstr "Good morning"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:86
+#: src/copy/sign-in.ts:77
 msgid "Google sign-in did not finish"
 msgstr "Google sign-in did not finish"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:185
-msgid "Grid side"
-msgstr "Grid side"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:65
-msgid "Handover"
-msgstr "Handover"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:42
-msgid "Header row"
-msgstr "Header row"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:14
-msgid "Height"
-msgstr "Height"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:19
-msgid "Hello {customer},"
-msgstr "Hello {customer},"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:36
-msgid "Hello {customer}, this is {sender} from {company}, following up on your solar enquiry. When is a good time to talk? You can reach me on {senderPhone}."
-msgstr "Hello {customer}, this is {sender} from {company}, following up on your solar enquiry. When is a good time to talk? You can reach me on {senderPhone}."
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:77
-msgid ""
-"Hello {customer}, your {capacity} solar proposal from {company} is ready.\n"
-"Price {price}. You can read it and answer here:\n"
-"{link}\n"
-"— {sender}, {senderPhone}"
-msgstr ""
-"Hello {customer}, your {capacity} solar proposal from {company} is ready.\n"
-"Price {price}. You can read it and answer here:\n"
-"{link}\n"
-"— {sender}, {senderPhone}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:33
-msgid "Hello {customer}, your solar site visit with {company} is booked for {date} at {time}. {surveyor} will come to {address}. You can reach them on {surveyorPhone}."
-msgstr "Hello {customer}, your solar site visit with {company} is booked for {date} at {time}. {surveyor} will come to {address}. You can reach them on {surveyorPhone}."
-
-#. js-lingui-explicit-id
-#: src/copy/project-handover.ts:15
-msgid "Hello {customer}! Your solar system is now handed over to you. Thank you for choosing us. — {company}"
-msgstr "Hello {customer}! Your solar system is now handed over to you. Thank you for choosing us. — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/project-handover.ts:9
-msgid "Hello {customer}! Your solar system is now handed over to you. Your documents: {documents}. Thank you for choosing us. — {company}"
-msgstr "Hello {customer}! Your solar system is now handed over to you. Your documents: {documents}. Thank you for choosing us. — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:88
-msgid ""
-"Hello {customer}. Our crew comes on {date} at {time}.\n"
-"{crew}. The work takes {duration}.\n"
-"{disturbance}\n"
-"Crew lead: {crewLead}, {crewLeadPhone}.\n"
-"— {company}"
-msgstr ""
-"Hello {customer}. Our crew comes on {date} at {time}.\n"
-"{crew}. The work takes {duration}.\n"
-"{disturbance}\n"
-"Crew lead: {crewLead}, {crewLeadPhone}.\n"
-"— {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:20
-msgid "Hello,"
-msgstr "Hello,"
-
-#. js-lingui-explicit-id
-#: src/copy/project-handover.ts:18
-msgid "Hello! Your solar system is now handed over to you. Thank you for choosing us. — {company}"
-msgstr "Hello! Your solar system is now handed over to you. Thank you for choosing us. — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/project-handover.ts:12
-msgid "Hello! Your solar system is now handed over to you. Your documents: {documents}. Thank you for choosing us. — {company}"
-msgstr "Hello! Your solar system is now handed over to you. Your documents: {documents}. Thank you for choosing us. — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:54
-msgid "High"
-msgstr "High"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:70
-msgid "Highest voltage"
-msgstr "Highest voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:29
-msgid "HJT"
-msgstr "HJT"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:91
+#: src/copy/sign-in.ts:82
 msgid "How linking works"
 msgstr "How linking works"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:48
-msgid "Hybrid"
-msgstr "Hybrid"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:69
+#: src/copy/sign-in.ts:67
 msgid "If it keeps failing, tell your company admin."
 msgstr "If it keeps failing, tell your company admin."
 
 #. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:75
-msgid "If the payment stays unpaid, your plan halts within a day. Your data stays safe and readable."
-msgstr "If the payment stays unpaid, your plan halts within a day. Your data stays safe and readable."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:95
+#: src/copy/sign-in.ts:86
 msgid "If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door."
 msgstr "If this number already has an account, the Google login joins it. If it does not, the code takes you into company signup with the number carried in — the same rule as the front door."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:112
+#: src/copy/sign-in.ts:103
 msgid "If you've signed in with Google before, it still works."
 msgstr "If you've signed in with Google before, it still works."
 
@@ -1640,64 +421,9 @@ msgid "Imagery {date}"
 msgstr "Imagery {date}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:18
-msgid "Imp"
-msgstr "Imp"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:99
-msgid "Import {count, plural, one {# row} other {# rows}}"
-msgstr "Import {count, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:12
-msgid "Import a price list"
-msgstr "Import a price list"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:89
-msgid "Import as your own SKU"
-msgstr "Import as your own SKU"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:18
-msgid "Import report"
-msgstr "Import report"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:19
-msgid "Import steps"
-msgstr "Import steps"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:61
-msgid "Import the column “{header}” as"
-msgstr "Import the column “{header}” as"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:124
-msgid "Imported"
-msgstr "Imported"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:37
-msgid "Imported {date}, {time}"
-msgstr "Imported {date}, {time}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:104
-msgid "Importing"
-msgstr "Importing"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:31
+#: src/copy/stepper.ts:30
 msgid "In progress"
 msgstr "In progress"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:61
-msgid "Incentive claim"
-msgstr "Incentive claim"
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:11
@@ -1712,155 +438,9 @@ msgid "Increase value"
 msgstr "Increase value"
 
 #. js-lingui-explicit-id
-#: src/copy/disclosure.ts:27
-msgid "Indicative"
-msgstr "Indicative"
-
-#. js-lingui-explicit-id
-#: src/copy/document-basis.ts:11
-msgid "Indicative proposal. Generation and savings are estimated from system size and location. A site survey and shadow analysis will confirm the final figures."
-msgstr "Indicative proposal. Generation and savings are estimated from system size and location. A site survey and shadow analysis will confirm the final figures."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:63
-msgid "Inside"
-msgstr "Inside"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:45
-msgid "Installation"
-msgstr "Installation"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:22
-msgid "Installer Job Home"
-msgstr "Installer Job Home"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:13
-msgid "Internal copy"
-msgstr "Internal copy"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:14
-msgid "Internal copy — not for the customer."
-msgstr "Internal copy — not for the customer."
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:22
-msgid "Internal design name · {name}"
-msgstr "Internal design name · {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:15
-msgid "Internal note"
-msgstr "Internal note"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:7
-msgid "Inverter"
-msgstr "Inverter"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:47
-msgid "Inverter type"
-msgstr "Inverter type"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:37
-msgid "Inviting a teammate is paused"
-msgstr "Inviting a teammate is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:12
-msgid "Invoice"
-msgstr "Invoice"
-
-#. js-lingui-explicit-id
-#: src/copy/file-names.ts:8
-msgid "Invoice {number}"
-msgstr "Invoice {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:19
-msgid "Invoice number"
-msgstr "Invoice number"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:67
-msgid "IP rating"
-msgstr "IP rating"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:17
-msgid "Isc"
-msgstr "Isc"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:25
-msgid "Issued"
-msgstr "Issued"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:65
-msgid "It has none"
-msgstr "It has none"
-
-#. js-lingui-explicit-id
 #: src/copy/connection.ts:12
 msgid "It may be your connection or ours. Try again in a moment."
 msgstr "It may be your connection or ours. Try again in a moment."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:52
-msgid "It may have no rows, or be damaged. Choose another file to import."
-msgstr "It may have no rows, or be damaged. Choose another file to import."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:12
-msgid "It was run or changed elsewhere. Here is where it stands now."
-msgstr "It was run or changed elsewhere. Here is where it stands now."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:84
-msgid "Keep filling it in"
-msgstr "Keep filling it in"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:117
-msgid "Keep matching"
-msgstr "Keep matching"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:88
-msgid "Keep the catalog’s spec, set the price"
-msgstr "Keep the catalog’s spec, set the price"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:109
-msgid "Kept — reopen it from Import a file."
-msgstr "Kept — reopen it from Import a file."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:47
-msgid "Kept reports"
-msgstr "Kept reports"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:14
-#: src/copy/catalog-import.ts:93
-msgid "Kind"
-msgstr "Kind"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:162
-msgid "Kind set to {value} — ready to import."
-msgstr "Kind set to {value} — ready to import."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:80
-msgid "Largest panel"
-msgstr "Largest panel"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:36
@@ -1868,73 +448,12 @@ msgid "last seen {time}"
 msgstr "last seen {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/paged-document.ts:17
-msgid "Laying out the document"
-msgstr "Laying out the document"
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:22
-msgid "Lead assigned to you: {name}"
-msgstr "Lead assigned to you: {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:38
-msgid "Lead-acid"
-msgstr "Lead-acid"
-
-#. js-lingui-explicit-id
 #: src/copy/door-story.ts:7
 msgid "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
 msgstr "Leads, surveys, 3D design, proposals and payments in one calm place, on the phone and at the desk."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:55
-msgid "Leave {schemes} off and the item shows no badges."
-msgstr "Leave {schemes} off and the item shows no badges."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:87
-msgid "Leave out"
-msgstr "Leave out"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:63
-msgid "Leave this column out"
-msgstr "Leave this column out"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:111
-msgid "Leave without saving your columns?"
-msgstr "Leave without saving your columns?"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:19
-msgid "Left"
-msgstr "Left"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:127
-#: src/copy/catalog-import.ts:135
-msgid "Left out"
-msgstr "Left out"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:165
-msgid "Left out — nothing changes for this item."
-msgstr "Left out — nothing changes for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:11
-msgid "Length"
-msgstr "Length"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:36
-msgid "LFP"
-msgstr "LFP"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:104
+#: src/copy/sign-in.ts:95
 msgid "Links {email}"
 msgstr "Links {email}"
 
@@ -1944,29 +463,9 @@ msgid "Loading map"
 msgstr "Loading map"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:81
-msgid "Loading the {kind} specification"
-msgstr "Loading the {kind} specification"
-
-#. js-lingui-explicit-id
 #: src/copy/map-surface.ts:31
 msgid "Location confirmed"
 msgstr "Location confirmed"
-
-#. js-lingui-explicit-id
-#: src/copy/project-cancel.ts:12
-msgid "Lost to another company"
-msgstr "Lost to another company"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:53
-msgid "Low"
-msgstr "Low"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:69
-msgid "Lowest voltage"
-msgstr "Lowest voltage"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:9
@@ -1984,139 +483,9 @@ msgid "Make the menu wide"
 msgstr "Make the menu wide"
 
 #. js-lingui-explicit-id
-#: src/copy/freshness.ts:39
-msgid "market prices"
-msgstr "market prices"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:50
-msgid "Marketing sends"
-msgstr "Marketing sends"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:59
-msgid "Matched automatically — check them"
-msgstr "Matched automatically — check them"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:64
-msgid "Matching your rows to products we carry"
-msgstr "Matching your rows to products we carry"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:37
-msgid "Material ordered"
-msgstr "Material ordered"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:42
-msgid "Materials leave the warehouse for your site."
-msgstr "Materials leave the warehouse for your site."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:52
-msgid "Max AC current"
-msgstr "Max AC current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:72
-msgid "Max batteries together"
-msgstr "Max batteries together"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:71
-msgid "Max current"
-msgstr "Max current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:81
-msgid "Max DC current"
-msgstr "Max DC current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:26
-msgid "Max DC voltage"
-msgstr "Max DC voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:51
-msgid "Max panel power"
-msgstr "Max panel power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:41
-msgid "Max series fuse"
-msgstr "Max series fuse"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:82
-msgid "Max short circuit"
-msgstr "Max short circuit"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:76
-msgid "Max solar in a power cut"
-msgstr "Max solar in a power cut"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:89
-msgid "Max string power"
-msgstr "Max string power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:40
-msgid "Max system voltage"
-msgstr "Max system voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:83
-msgid "Max units on one AC line"
-msgstr "Max units on one AC line"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:12
-msgid "Measured"
-msgstr "Measured"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:9
-msgid "Micro-inverter"
-msgstr "Micro-inverter"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:101
-msgid "Missing: {specs}"
-msgstr "Missing: {specs}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:11
+#: src/copy/sign-in.ts:9
 msgid "Mobile number"
 msgstr "Mobile number"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:35
-msgid "Model"
-msgstr "Model"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:16
-msgid "Model / SKU"
-msgstr "Model / SKU"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:30
-msgid "Mono"
-msgstr "Mono"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:25
-msgid "Mono PERC"
-msgstr "Mono PERC"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:88
-msgid "Most in a string"
-msgstr "Most in a string"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:22
@@ -2124,131 +493,9 @@ msgid "Move to {stage}"
 msgstr "Move to {stage}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:32
-msgid "MPPT high voltage"
-msgstr "MPPT high voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:31
-msgid "MPPT low voltage"
-msgstr "MPPT low voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:30
-msgid "MPPT max current"
-msgstr "MPPT max current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:42
-msgid "MPPT max short circuit"
-msgstr "MPPT max short circuit"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:28
-msgid "MPPT trackers"
-msgstr "MPPT trackers"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:52
-msgid "MPPT voltage window"
-msgstr "MPPT voltage window"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:15
-msgid "Must be a whole number above 0."
-msgstr "Must be a whole number above 0."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:12
-msgid "Must be below 0."
-msgstr "Must be below 0."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:14
-msgid "Must be more than 0 and at most 100."
-msgstr "Must be more than 0 and at most 100."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:13
-msgid "Must be more than 0 and below 100."
-msgstr "Must be more than 0 and below 100."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:11
-msgid "Must be more than 0."
-msgstr "Must be more than 0."
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:18
-#: src/copy/homes.ts:21
-msgid "My Day"
-msgstr "My Day"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:20
-msgid "My Visits Today"
-msgstr "My Visits Today"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:82
-#: src/copy/catalog-import.ts:123
-msgid "Need you"
-msgstr "Need you"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:80
-msgid "Needed"
-msgstr "Needed"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:85
-msgid "Needed under every panel"
-msgstr "Needed under every panel"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:9
-msgid "Needed."
-msgstr "Needed."
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:32
+#: src/copy/stepper.ts:31
 msgid "Needs fixing"
 msgstr "Needs fixing"
-
-#. js-lingui-explicit-id
-#: src/copy/lead-notices.ts:25
-msgid "New enquiry on {name}’s lead"
-msgstr "New enquiry on {name}’s lead"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:30
-msgid "new file uploads"
-msgstr "new file uploads"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:34
-msgid "New file uploads are paused"
-msgstr "New file uploads are paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:133
-msgid "New price on your item"
-msgstr "New price on your item"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:134
-msgid "New product"
-msgstr "New product"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:122
-msgid "New products"
-msgstr "New products"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:21
-msgid "New uploads"
-msgstr "New uploads"
 
 #. js-lingui-explicit-id
 #: src/copy/explainer.ts:7
@@ -2266,34 +513,9 @@ msgid "Next page"
 msgstr "Next page"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:23
+#: src/copy/stepper.ts:22
 msgid "Next step"
 msgstr "Next step"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:101
-msgid "Next: match columns to catalog fields."
-msgstr "Next: match columns to catalog fields."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:102
-msgid "Next: see what happens to each row."
-msgstr "Next: see what happens to each row."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:37
-msgid "NMC"
-msgstr "NMC"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:44
-msgid "No"
-msgstr "No"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:19
-msgid "No document for this proposal"
-msgstr "No document for this proposal"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:14
@@ -2301,34 +523,9 @@ msgid "No map imagery for this area"
 msgstr "No map imagery for this area"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:59
+#: src/copy/sign-in.ts:57
 msgid "No more codes for {windowMinutes} minutes"
 msgstr "No more codes for {windowMinutes} minutes"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:96
-msgid "No price"
-msgstr "No price"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:72
-msgid "No price yet; a catalog manager adds it later."
-msgstr "No price yet; a catalog manager adds it later."
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:21
-msgid "No project name yet"
-msgstr "No project name yet"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:142
-msgid "No readable file"
-msgstr "No readable file"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:146
-msgid "No row is ready to import yet."
-msgstr "No row is ready to import yet."
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:12
@@ -2336,74 +533,19 @@ msgid "No sites to show"
 msgstr "No sites to show"
 
 #. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:35
-msgid "No tax is charged on this invoice."
-msgstr "No tax is charged on this invoice."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:34
-msgid "Nominal voltage"
-msgstr "Nominal voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:56
-msgid "None inside"
-msgstr "None inside"
-
-#. js-lingui-explicit-id
-#: src/copy/disclosure.ts:29
-msgid "Not a structural certification"
-msgstr "Not a structural certification"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:75
-msgid "Not added — everything you typed is still here."
-msgstr "Not added — everything you typed is still here."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:76
-msgid "Not added or selected — everything you typed is still here."
-msgstr "Not added or selected — everything you typed is still here."
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:17
-msgid "Not checked"
-msgstr "Not checked"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:41
-msgid "Not known"
-msgstr "Not known"
-
-#. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:18
 msgid "not started"
 msgstr "not started"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:33
+#: src/copy/stepper.ts:32
 msgid "Not started"
 msgstr "Not started"
 
 #. js-lingui-explicit-id
-#: src/copy/provenance.ts:26
-msgid "Not yet calculated"
-msgstr "Not yet calculated"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:99
+#: src/copy/sign-in.ts:90
 msgid "Not you? Use a different Google account"
 msgstr "Not you? Use a different Google account"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:14
-msgid "Nothing changed. Try again."
-msgstr "Nothing changed. Try again."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:46
-msgid "Nothing changes in your catalog until you import."
-msgstr "Nothing changes in your catalog until you import."
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:26
@@ -2411,67 +553,12 @@ msgid "Nothing found for “{query}”"
 msgstr "Nothing found for “{query}”"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:82
-msgid "Nothing has been created."
-msgstr "Nothing has been created."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:112
-msgid "Nothing has been imported."
-msgstr "Nothing has been imported."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:62
-msgid "Nothing in it reaches your catalog."
-msgstr "Nothing in it reaches your catalog."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:18
-msgid "Nothing you captured on this device is lost. Ask your admin to restore your access, or sign in with another account."
-msgstr "Nothing you captured on this device is lost. Ask your admin to restore your access, or sign in with another account."
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:37
-msgid "number formats"
-msgstr "number formats"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:105
-msgid "of {total, plural, one {# row} other {# rows}}"
-msgstr "of {total, plural, one {# row} other {# rows}}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:50
-msgid "Off-grid"
-msgstr "Off-grid"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:79
-msgid "On commissioning"
-msgstr "On commissioning"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:78
-msgid "On installation"
-msgstr "On installation"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:69
-msgid "Only shuts off"
-msgstr "Only shuts off"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:12
 msgid "Open the menu"
 msgstr "Open the menu"
 
 #. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:22
-msgid "opening and downloading existing files"
-msgstr "opening and downloading existing files"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:85
+#: src/copy/sign-in.ts:76
 msgid "Opening Google sign-in"
 msgstr "Opening Google sign-in"
 
@@ -2481,176 +568,19 @@ msgid "Opening Raylinea"
 msgstr "Opening Raylinea"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:110
-msgid "Opening the report you kept."
-msgstr "Opening the report you kept."
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:13
-msgid "Operations Home"
-msgstr "Operations Home"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:10
-msgid "Optimiser"
-msgstr "Optimiser"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:46
-#: src/copy/stepper.ts:18
+#: src/copy/stepper.ts:17
 msgid "Optional"
 msgstr "Optional"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:48
-msgid "Optional values"
-msgstr "Optional values"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:80
+#: src/copy/sign-in.ts:71
 msgid "or"
 msgstr "or"
 
 #. js-lingui-explicit-id
-#: src/copy/freshness.ts:15
-msgid "Out of date: {changes} changed"
-msgstr "Out of date: {changes} changed"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:11
-#: src/copy/homes.ts:12
-msgid "Owner Dashboard"
-msgstr "Owner Dashboard"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:12
-msgid "Paid by"
-msgstr "Paid by"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:32
-msgid "Paid by {mode} on {date}, reference {reference}."
-msgstr "Paid by {mode} on {date}, reference {reference}."
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:31
-msgid "Paid by {mode} on {date}."
-msgstr "Paid by {mode} on {date}."
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:21
-msgid "Paid period ends"
-msgstr "Paid period ends"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:18
-msgid "Paid so far"
-msgstr "Paid so far"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-settings.ts:6
-msgid "Panel"
-msgstr "Panel"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:184
-msgid "Panel side"
-msgstr "Panel side"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:78
-msgid "Panels per unit"
-msgstr "Panels per unit"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:38
-msgid "Panels, inverter and structure are ordered for your site."
-msgstr "Panels, inverter and structure are ordered for your site."
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:11
-msgid "Part {position} of {count} · {part}"
-msgstr "Part {position} of {count} · {part}"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:13
-msgid "Paused"
-msgstr "Paused"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:26
+#: src/copy/sign-in.ts:24
 msgid "Paused for"
 msgstr "Paused for"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:22
-msgid "Pay by any UPI app to {upiId} ({payee}). Note: {note}"
-msgstr "Pay by any UPI app to {upiId} ({payee}). Note: {note}"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:71
-msgid "Pay in Billing to turn them back on."
-msgstr "Pay in Billing to turn them back on."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:78
-msgid "Pay now in Billing."
-msgstr "Pay now in Billing."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:52
-msgid "Pay or update your payment method in Billing."
-msgstr "Pay or update your payment method in Billing."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:57
-msgid "Payment failed"
-msgstr "Payment failed"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:23
-msgid "Payment falls due in the tranches listed in the payment schedule. Work at each stage starts once the tranche for that stage is received."
-msgstr "Payment falls due in the tranches listed in the payment schedule. Work at each stage starts once the tranche for that stage is received."
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:35
-msgid "payment methods"
-msgstr "payment methods"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:44
-msgid "Payment overdue"
-msgstr "Payment overdue"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:7
-msgid "Payment receipt"
-msgstr "Payment receipt"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:62
-msgid "Payment still due"
-msgstr "Payment still due"
-
-#. js-lingui-explicit-id
-#: src/copy/homes.ts:17
-msgid "People Today"
-msgstr "People Today"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:25
-msgid "Phases"
-msgstr "Phases"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:53
-msgid "Pick a plan in Billing to keep creating."
-msgstr "Pick a plan in Billing to keep creating."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:93
-msgid "Pick a plan in Billing to keep going."
-msgstr "Pick a plan in Billing to keep going."
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:30
@@ -2658,54 +588,14 @@ msgid "Pin pending"
 msgstr "Pin pending"
 
 #. js-lingui-explicit-id
-#: src/copy/map-surface.ts:38
-msgid "pinned at capture"
-msgstr "pinned at capture"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:143
-msgid "Place brand, model and price on a column each."
-msgstr "Place brand, model and price on a column each."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:144
-msgid "Place each field on one column only."
-msgstr "Place each field on one column only."
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:26
-msgid "Place of supply"
-msgstr "Place of supply"
-
-#. js-lingui-explicit-id
 #: src/copy/map-surface.ts:25
 msgid "Place the pin — tap the map, or press Enter to place it at the centre"
 msgstr "Place the pin — tap the map, or press Enter to place it at the centre"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:20
-msgid "Pmax temp. coefficient"
-msgstr "Pmax temp. coefficient"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:28
-msgid "Poly"
-msgstr "Poly"
-
-#. js-lingui-explicit-id
 #: src/copy/map-surface.ts:33
 msgid "Position"
 msgstr "Position"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:23
-msgid "Prepared by {person}"
-msgstr "Prepared by {person}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:17
-msgid "Preview"
-msgstr "Preview"
 
 #. js-lingui-explicit-id
 #: src/copy/date-picker.ts:8
@@ -2718,107 +608,17 @@ msgid "Previous page"
 msgstr "Previous page"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:22
+#: src/copy/stepper.ts:21
 msgid "Previous step"
 msgstr "Previous step"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:30
-msgid "Price"
-msgstr "Price"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:27
-msgid "price book"
-msgstr "price book"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:132
-msgid "Price override"
-msgstr "Price override"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:121
-msgid "Price overrides"
-msgstr "Price overrides"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-fields.ts:17
-msgid "Price per unit"
-msgstr "Price per unit"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:160
-msgid "Price set to {value} — ready to import."
-msgstr "Price set to {value} — ready to import."
-
-#. js-lingui-explicit-id
-#: src/copy/disclosure.ts:30
-msgid "Prices and subsidy move"
-msgstr "Prices and subsidy move"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:125
-msgid "Prices applied"
-msgstr "Prices applied"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:126
-msgid "Products created"
-msgstr "Products created"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:15
+#: src/copy/stepper.ts:14
 msgid "Progress"
 msgstr "Progress"
 
 #. js-lingui-explicit-id
-#: src/copy/homes.ts:14
-msgid "Project Board"
-msgstr "Project Board"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:17
-msgid "Project total"
-msgstr "Project total"
-
-#. js-lingui-explicit-id
-#: src/copy/file-names.ts:6
-msgid "Proposal {number}, version {version}"
-msgstr "Proposal {number}, version {version}"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:24
-msgid "Proposal no."
-msgstr "Proposal no."
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:24
-msgid "Provisional"
-msgstr "Provisional"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:68
-msgid "Raises each panel"
-msgstr "Raises each panel"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:38
-msgid "Rated AC power"
-msgstr "Rated AC power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:39
-msgid "Rated input power"
-msgstr "Rated input power"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:9
-msgid "Rated power"
-msgstr "Rated power"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:92
+#: src/copy/sign-in.ts:83
 msgid "Raylinea accounts are mobile numbers. Google never makes a second account."
 msgstr "Raylinea accounts are mobile numbers. Google never makes a second account."
 
@@ -2828,74 +628,9 @@ msgid "Raylinea could not be reached"
 msgstr "Raylinea could not be reached"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:58
+#: src/copy/sign-in.ts:56
 msgid "Raylinea could not be reached, from your side or ours."
 msgstr "Raylinea could not be reached, from your side or ours."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:88
-msgid "Reactivate any time with one payment, at today’s prices, in Billing."
-msgstr "Reactivate any time with one payment, at today’s prices, in Billing."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:83
-msgid "Reactivate with one payment in Billing."
-msgstr "Reactivate with one payment in Billing."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:18
-msgid "reading"
-msgstr "reading"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:23
-msgid "reading and search"
-msgstr "reading and search"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:27
-msgid "Reading is paused"
-msgstr "Reading is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:83
-msgid "Ready to import"
-msgstr "Ready to import"
-
-#. js-lingui-explicit-id
-#: src/copy/energy-source.ts:11
-msgid "Real · PVGIS ({database})"
-msgstr "Real · PVGIS ({database})"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:16
-msgid "Recalculating"
-msgstr "Recalculating"
-
-#. js-lingui-explicit-id
-#: src/copy/file-names.ts:7
-msgid "Receipt {number}"
-msgstr "Receipt {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:27
-msgid "Receipt {number} — {company}"
-msgstr "Receipt {number} — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:28
-msgid "Received {amount} from {customer} for {part} of project {project}."
-msgstr "Received {amount} from {customer} for {part} of project {project}."
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:8
-msgid "Received from {customer} for project {number}"
-msgstr "Received from {customer} for project {number}"
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:14
-msgid "Received on"
-msgstr "Received on"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:24
@@ -2903,64 +638,24 @@ msgid "Recentre — keeps this zoom"
 msgstr "Recentre — keeps this zoom"
 
 #. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:15
-msgid "Recorded"
-msgstr "Recorded"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:33
-msgid "Recorded by {recorder}."
-msgstr "Recorded by {recorder}."
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:13
-msgid "Reference"
-msgstr "Reference"
-
-#. js-lingui-explicit-id
-#: src/copy/price-book.ts:3
+#: src/copy/dropzone.ts:16
 msgid "Remove {name}"
 msgstr "Remove {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:16
+#: src/copy/dropzone.ts:15
 msgid "Remove photo"
 msgstr "Remove photo"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:28
-msgid "Replace"
-msgstr "Replace"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:25
-msgid "Reported"
-msgstr "Reported"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:33
+#: src/copy/sign-in.ts:31
 msgid "Resend code in {time}"
 msgstr "Resend code in {time}"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:34
+#: src/copy/sign-in.ts:32
 msgid "Resend code, available in {seconds, plural, one {# second} other {# seconds}}"
 msgstr "Resend code, available in {seconds, plural, one {# second} other {# seconds}}"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:26
-msgid "Revision"
-msgstr "Revision"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:50
-msgid "rising {value}% a year"
-msgstr "rising {value}% a year"
-
-#. js-lingui-explicit-id
-#: src/copy/document-basis.ts:14
-msgid "Roof measured from satellite imagery. A site visit will confirm dimensions, shading and electrical access."
-msgstr "Roof measured from satellite imagery. A site visit will confirm dimensions, shading and electrical access."
 
 #. js-lingui-explicit-id
 #: src/copy/number-field.ts:14
@@ -2968,80 +663,9 @@ msgid "Rounded up to the {bound} minimum."
 msgstr "Rounded up to the {bound} minimum."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:50
-#: src/copy/catalog-import.ts:43
-msgid "Row {row}"
-msgstr "Row {row}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:44
-msgid "Row {row} · matched to {product}"
-msgstr "Row {row} · matched to {product}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:45
-msgid "Row {row} · matched to your {product}"
-msgstr "Row {row} · matched to your {product}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:48
-msgid "Row {row} · matches {product}"
-msgstr "Row {row} · matches {product}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:46
-msgid "Row {row} · no match — it becomes your own SKU"
-msgstr "Row {row} · no match — it becomes your own SKU"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:47
-msgid "Row {row} · no match — not created"
-msgstr "Row {row} · no match — not created"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:49
-msgid "Row {row} · several products match"
-msgstr "Row {row} · several products match"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:143
-msgid "Row {row} had the same item at {price}. Nothing was changed for this item."
-msgstr "Row {row} had the same item at {price}. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:86
-msgid "Row {row} has the same item — which price is right?"
-msgstr "Row {row} has the same item — which price is right?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:75
-msgid "Row {row} has the same item at {price} — which price is right?"
-msgstr "Row {row} has the same item at {price} — which price is right?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:45
-msgid "Row {row} of the file"
-msgstr "Row {row} of the file"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:44
-msgid "Row {row} reads"
-msgstr "Row {row} reads"
-
-#. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:17
 msgid "running"
 msgstr "running"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:48
-msgid "saved {date}"
-msgstr "saved {date}"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:17
-msgid "Saved on this phone. They upload once there's a connection — nothing captured is lost."
-msgstr "Saved on this phone. They upload once there's a connection — nothing captured is lost."
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:15
@@ -3074,89 +698,39 @@ msgid "Select an option"
 msgstr "Select an option"
 
 #. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:29
-msgid "selling and delivery"
-msgstr "selling and delivery"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:33
-msgid "Selling and delivery are paused"
-msgstr "Selling and delivery are paused"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:28
+#: src/copy/sign-in.ts:26
 msgid "Send a new code"
 msgstr "Send a new code"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:13
+#: src/copy/sign-in.ts:11
 msgid "Send code"
 msgstr "Send code"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:29
+#: src/copy/sign-in.ts:27
 msgid "Send it again"
 msgstr "Send it again"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:103
+#: src/copy/sign-in.ts:94
 msgid "Send the code by SMS and link this Google login"
 msgstr "Send the code by SMS and link this Google login"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:31
+#: src/copy/sign-in.ts:29
 msgid "Send the SMS again"
 msgstr "Send the SMS again"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:14
+#: src/copy/sign-in.ts:12
 msgid "Sending the code"
 msgstr "Sending the code"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:20
+#: src/copy/sign-in.ts:18
 msgid "Sent by SMS to"
 msgstr "Sent by SMS to"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:27
-msgid "Service code"
-msgstr "Service code"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:73
-msgid "Set by Catalog settings."
-msgstr "Set by Catalog settings."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:86
-msgid "Set price"
-msgstr "Set price"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:74
-msgid "Several products we carry match this row — which one is it?"
-msgstr "Several products we carry match this row — which one is it?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:140
-msgid "Several products we carry matched this row. Nothing was created."
-msgstr "Several products we carry matched this row. Nothing was created."
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:11
-msgid "Sheet {sheet} of {sheets}"
-msgstr "Sheet {sheet} of {sheets}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:38
-msgid "Sheet in the file"
-msgstr "Sheet in the file"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:49
-msgid "Show more"
-msgstr "Show more"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:24
@@ -3164,22 +738,17 @@ msgid "Show more ({count} left)"
 msgstr "Show more ({count} left)"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:9
+#: src/copy/sign-in.ts:7
 msgid "Sign in"
 msgstr "Sign in"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:57
+#: src/copy/sign-in.ts:55
 msgid "Sign in again to go on from where you were."
 msgstr "Sign in again to go on from where you were."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:79
-msgid "Sign in and discard"
-msgstr "Sign in and discard"
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:21
+#: src/copy/shell.ts:19
 msgid "Sign in with another account"
 msgstr "Sign in with another account"
 
@@ -3189,109 +758,34 @@ msgid "Sign in with this number"
 msgstr "Sign in with this number"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:109
+#: src/copy/sign-in.ts:100
 msgid "Sign in with this number. The code is already verified."
 msgstr "Sign in with this number. The code is already verified."
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:8
+#: src/copy/shell.ts:6
 msgid "Sign out"
 msgstr "Sign out"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:73
-msgid "Signing in as {name} discards {count} photographs"
-msgstr "Signing in as {name} discards {count} photographs"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:98
+#: src/copy/sign-in.ts:89
 msgid "Signing in with Google"
 msgstr "Signing in with Google"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:20
-msgid "Single phase"
-msgstr "Single phase"
-
-#. js-lingui-explicit-id
-#: src/copy/project-cancel.ts:11
-msgid "Site not suitable"
-msgstr "Site not suitable"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:45
-msgid "Smaller MPPT max current"
-msgstr "Smaller MPPT max current"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:46
-msgid "Smaller MPPT max short circuit"
-msgstr "Smaller MPPT max short circuit"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:43
-msgid "Smaller MPPT trackers"
-msgstr "Smaller MPPT trackers"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:79
-msgid "Smallest panel"
-msgstr "Smallest panel"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:113
+#: src/copy/sign-in.ts:104
 msgid "SMS codes are paused for {lockMinutes} minutes, so linking waits."
 msgstr "SMS codes are paused for {lockMinutes} minutes, so linking waits."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:66
+#: src/copy/sign-in.ts:64
 msgid "SMS codes paused for {lockMinutes} minutes"
 msgstr "SMS codes paused for {lockMinutes} minutes"
 
 #. js-lingui-explicit-id
-#: src/copy/paged-document.ts:20
-msgid "Solar proposal"
-msgstr "Solar proposal"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:67
-msgid "Some features are paused"
-msgstr "Some features are paused"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:134
-msgid "Some specs of this new product did not read or cannot be right. Nothing was created."
-msgstr "Some specs of this new product did not read or cannot be right. Nothing was created."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:68
-msgid "Some specs of this new product do not read or cannot be right — fix them in your file, or leave it out."
-msgstr "Some specs of this new product do not read or cannot be right — fix them in your file, or leave it out."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:131
-msgid "Some specs of this new product were missing. Nothing was created."
-msgstr "Some specs of this new product were missing. Nothing was created."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:65
-msgid "Some specs this new product needs are missing — fix them in your file, or leave it out."
-msgstr "Some specs this new product needs are missing — fix them in your file, or leave it out."
-
-#. js-lingui-explicit-id
-#: src/copy/project-cancel.ts:13
-msgid "Something else"
-msgstr "Something else"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:55
+#: src/copy/sign-in.ts:53
 msgid "Something on our side failed"
 msgstr "Something on our side failed"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:28
-msgid "Specification"
-msgstr "Specification"
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:21
@@ -3299,42 +793,32 @@ msgid "Stages"
 msgstr "Stages"
 
 #. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:73
-msgid "Standard {split}"
-msgstr "Standard {split}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:48
-msgid "Start voltage"
-msgstr "Start voltage"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:16
+#: src/copy/stepper.ts:15
 msgid "Step {current} of {total}"
 msgstr "Step {current} of {total}"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:21
+#: src/copy/stepper.ts:20
 msgid "Step {current} of {total}, {name}, {count} to fix"
 msgstr "Step {current} of {total}, {name}, {count} to fix"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:38
+#: src/copy/stepper.ts:37
 msgid "Step {current} of {total}, {name}, done"
 msgstr "Step {current} of {total}, {name}, done"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:39
+#: src/copy/stepper.ts:38
 msgid "Step {current} of {total}, {name}, in progress"
 msgstr "Step {current} of {total}, {name}, in progress"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:40
+#: src/copy/stepper.ts:39
 msgid "Step {current} of {total}, {name}, needs fixing"
 msgstr "Step {current} of {total}, {name}, needs fixing"
 
 #. js-lingui-explicit-id
-#: src/copy/stepper.ts:41
+#: src/copy/stepper.ts:40
 msgid "Step {current} of {total}, {name}, not started"
 msgstr "Step {current} of {total}, {name}, not started"
 
@@ -3344,17 +828,7 @@ msgid "Step {step} of {total}"
 msgstr "Step {step} of {total}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:20
-msgid "Step {step} of 4 · {name}"
-msgstr "Step {step} of 4 · {name}"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:21
-msgid "Step {step} of 4, {name} — show every step"
-msgstr "Step {step} of 4, {name} — show every step"
-
-#. js-lingui-explicit-id
-#: src/copy/stepper.ts:14
+#: src/copy/stepper.ts:13
 msgid "Steps"
 msgstr "Steps"
 
@@ -3364,17 +838,6 @@ msgid "Still no answer from Raylinea."
 msgstr "Still no answer from Raylinea."
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:24
-msgid "Still nothing to upload over — they stay on this phone."
-msgstr "Still nothing to upload over — they stay on this phone."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:14
-msgid "Still works"
-msgstr "Still works"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:106
 #: src/copy/operation-progress.ts:11
 msgid "Stop watching"
 msgstr "Stop watching"
@@ -3385,77 +848,22 @@ msgid "Stops the work — nothing further is computed."
 msgstr "Stops the work — nothing further is computed."
 
 #. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:20
-msgid "Storage"
-msgstr "Storage"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:47
-msgid "String"
-msgstr "String"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:29
-msgid "Strings per MPPT"
-msgstr "Strings per MPPT"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:44
-msgid "Strings per smaller MPPT"
-msgstr "Strings per smaller MPPT"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:54
-msgid "Subscription ended"
-msgstr "Subscription ended"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:33
-msgid "subsidy rules"
-msgstr "subsidy rules"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:31
-msgid "Subtotal"
-msgstr "Subtotal"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:22
-msgid "Supplier"
-msgstr "Supplier"
-
-#. js-lingui-explicit-id
-#: src/copy/disclosure.ts:28
-msgid "Surveyed remotely"
-msgstr "Surveyed remotely"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:103
-msgid "System"
-msgstr "System"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:74
-msgid "Taken on {date} and not uploaded. This cannot be undone."
-msgstr "Taken on {date} and not uploaded. This cannot be undone."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:71
+#: src/copy/sign-in.ts:69
 msgid "Taking you to {destination}"
 msgstr "Taking you to {destination}"
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:35
+#: src/copy/dropzone.ts:26
 msgid "Tap to browse · JPG or PNG up to {size} MB"
 msgstr "Tap to browse · JPG or PNG up to {size} MB"
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:36
+#: src/copy/dropzone.ts:27
 msgid "Tap to browse · PDF up to {size} MB"
 msgstr "Tap to browse · PDF up to {size} MB"
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:11
+#: src/copy/dropzone.ts:10
 msgid "Tap to capture or upload"
 msgstr "Tap to capture or upload"
 
@@ -3465,89 +873,27 @@ msgid "Tap to place, or drag the map"
 msgstr "Tap to place, or drag the map"
 
 #. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:14
-msgid "Tax credit note"
-msgstr "Tax credit note"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:11
-msgid "Tax invoice"
-msgstr "Tax invoice"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:29
-msgid "Tax rate"
-msgstr "Tax rate"
-
-#. js-lingui-explicit-id
-#: src/copy/freshness.ts:32
-msgid "tax rates"
-msgstr "tax rates"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:25
-msgid "Tax registration"
-msgstr "Tax registration"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:33
-msgid "team invites"
-msgstr "team invites"
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:26
-msgid "Thank you — {company}"
-msgstr "Thank you — {company}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:84
-msgid ""
-"Thank you {customer}. We have your acceptance for the {capacity} system at {price}.\n"
-"{person} will call you to confirm the next steps.\n"
-"— {sender}, {senderPhone}"
-msgstr ""
-"Thank you {customer}. We have your acceptance for the {capacity} system at {price}.\n"
-"{person} will call you to confirm the next steps.\n"
-"— {sender}, {senderPhone}"
-
-#. js-lingui-explicit-id
-#: src/copy/customer-messages.ts:81
-msgid ""
-"Thank you {customer}. We have your acceptance for the {capacity} system at {price}.\n"
-"Your advance of {amount} is requested once {person} confirms on a call with you.\n"
-"— {sender}, {senderPhone}"
-msgstr ""
-"Thank you {customer}. We have your acceptance for the {capacity} system at {price}.\n"
-"Your advance of {amount} is requested once {person} confirms on a call with you.\n"
-"— {sender}, {senderPhone}"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:41
+#: src/copy/sign-in.ts:39
 msgid "That code did not match"
 msgstr "That code did not match"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:45
+#: src/copy/sign-in.ts:43
 msgid "That code has expired"
 msgstr "That code has expired"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:47
+#: src/copy/sign-in.ts:45
 msgid "That code is used up"
 msgstr "That code is used up"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:13
-msgid "That did not go through"
-msgstr "That did not go through"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:12
+#: src/copy/dropzone.ts:11
 msgid "That file is over {size} MB. Retake the photo at a lower resolution or pick a smaller file."
 msgstr "That file is over {size} MB. Retake the photo at a lower resolution or pick a smaller file."
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:12
+#: src/copy/sign-in.ts:10
 msgid "That is {typed} digits. A mobile number here has {needed}."
 msgstr "That is {typed} digits. A mobile number here has {needed}."
 
@@ -3557,44 +903,24 @@ msgid "That is taking too long to answer."
 msgstr "That is taking too long to answer."
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:25
-msgid "That's taking too long to answer — they stay on this phone."
-msgstr "That's taking too long to answer — they stay on this phone."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:187
-msgid "The box and its place"
-msgstr "The box and its place"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:51
+#: src/copy/sign-in.ts:49
 msgid "The call did not go through"
 msgstr "The call did not go through"
 
 #. js-lingui-explicit-id
-#: src/copy/customer-link-notices.ts:26
-msgid "The call is on your tasks. They asked for it themselves."
-msgstr "The call is on your tasks. They asked for it themselves."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:49
+#: src/copy/sign-in.ts:47
 msgid "The code did not send"
 msgstr "The code did not send"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:107
+#: src/copy/sign-in.ts:98
 msgid "The code was correct for"
 msgstr "The code was correct for"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:25
+#: src/copy/sign-in.ts:23
 msgid "The code we checked was for"
 msgstr "The code we checked was for"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:54
-msgid "The electricity utility inspects and approves the installation."
-msgstr "The electricity utility inspects and approves the installation."
 
 #. js-lingui-explicit-id
 #: src/copy/charts.ts:5
@@ -3602,69 +928,9 @@ msgid "The figures did not come"
 msgstr "The figures did not come"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:10
-msgid "The file did not upload. Try again."
-msgstr "The file did not upload. Try again."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:141
-msgid "The file is still being read."
-msgstr "The file is still being read."
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:22
-msgid "the first install step was ticked"
-msgstr "the first install step was ticked"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:60
-msgid "The house (AC)"
-msgstr "The house (AC)"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:107
-msgid "The import keeps running. Its report waits in Import a file."
-msgstr "The import keeps running. Its report waits in Import a file."
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:62
-msgid "The incentive claim is filed on your behalf."
-msgstr "The incentive claim is filed on your behalf."
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:26
-msgid "The installation follows the design agreed in this proposal. A change to the design after acceptance may change the price, and a revised proposal is issued before work continues."
-msgstr "The installation follows the design agreed in this proposal. A change to the design after acceptance may change the price, and a revised proposal is issued before work continues."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:59
-msgid "The inverter (DC)"
-msgstr "The inverter (DC)"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:50
-msgid "The inverter is connected and the meter application is filed."
-msgstr "The inverter is connected and the meter application is filed."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:27
-msgid "The item"
-msgstr "The item"
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:23
-msgid "the last install step was ticked"
-msgstr "the last install step was ticked"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:9
 msgid "The list did not come"
 msgstr "The list did not come"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:74
-msgid "The list you came from shows only this kind."
-msgstr "The list you came from shows only this kind."
 
 #. js-lingui-explicit-id
 #: src/copy/data-table.ts:25
@@ -3672,94 +938,9 @@ msgid "The next ones did not come."
 msgstr "The next ones did not come."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:49
-msgid "The panel saves without them. Without the Pmax temp. coefficient, string sizing marks its window estimated. Without bifaciality, the panel's back counts as producing nothing."
-msgstr "The panel saves without them. Without the Pmax temp. coefficient, string sizing marks its window estimated. Without bifaciality, the panel's back counts as producing nothing."
-
-#. js-lingui-explicit-id
-#: src/copy/proposal-document-notice.ts:10
-msgid "The PDF of proposal {number} could not be made"
-msgstr "The PDF of proposal {number} could not be made"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:52
+#: src/copy/sign-in.ts:50
 msgid "The phone network turned it away"
 msgstr "The phone network turned it away"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:145
-msgid "The preview opens when matching ends."
-msgstr "The preview opens when matching ends."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:121
-msgid "The price cell was empty. Nothing was changed for this item."
-msgstr "The price cell was empty. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:59
-msgid "The price is empty — what does it cost you?"
-msgstr "The price is empty — what does it cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:82
-msgid "The price is empty — what does one {unit} cost you?"
-msgstr "The price is empty — what does one {unit} cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:122
-msgid "The price read “{text}” — not a number. Nothing was changed for this item."
-msgstr "The price read “{text}” — not a number. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:125
-msgid "The price read {text} — below zero. Nothing was changed for this item."
-msgstr "The price read {text} — below zero. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:128
-msgid "The price read {text} — finer than your currency allows. Nothing was changed for this item."
-msgstr "The price read {text} — finer than your currency allows. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:60
-msgid "The price reads “{text}” — what does it cost you?"
-msgstr "The price reads “{text}” — what does it cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:83
-msgid "The price reads “{text}” — what does one {unit} cost you?"
-msgstr "The price reads “{text}” — what does one {unit} cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:61
-msgid "The price reads {text} — below zero. What does it cost you?"
-msgstr "The price reads {text} — below zero. What does it cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:62
-msgid "The price reads {text} — finer than your currency allows. What does it cost you?"
-msgstr "The price reads {text} — finer than your currency allows. What does it cost you?"
-
-#. js-lingui-explicit-id
-#: src/copy/disclosure.ts:11
-msgid "The prices and the subsidy in this document were current on the issue date. Both change, so confirm them before you pay."
-msgstr "The prices and the subsidy in this document were current on the issue date. Both change, so confirm them before you pay."
-
-#. js-lingui-explicit-id
-#: src/copy/project-notices.ts:14
-msgid "The proof moved it: {proof}."
-msgstr "The proof moved it: {proof}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:23
-msgid "The report opens after the import runs."
-msgstr "The report opens after the import runs."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:117
-msgid "The row named no brand or model. Nothing was created."
-msgstr "The row named no brand or model. Nothing was created."
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:28
@@ -3767,24 +948,9 @@ msgid "The search did not answer"
 msgstr "The search did not answer"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:50
+#: src/copy/sign-in.ts:48
 msgid "The SMS network turned it away"
 msgstr "The SMS network turned it away"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:46
-msgid "The structure, panels and wiring are installed on your roof."
-msgstr "The structure, panels and wiring are installed on your roof."
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:58
-msgid "The system is switched on and starts generating."
-msgstr "The system is switched on and starts generating."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:32
-msgid "the voice agent"
-msgstr "the voice agent"
 
 #. js-lingui-explicit-id
 #: src/copy/operation-progress.ts:12
@@ -3802,49 +968,9 @@ msgid "They said the invite to {company} was not for them. The link no longer wo
 msgstr "They said the invite to {company} was not for them. The link no longer works."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:31
-msgid "Thin-film"
-msgstr "Thin-film"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:9
-msgid "This file is empty. Choose a file with rows in it."
-msgstr "This file is empty. Choose a file with rows in it."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:7
-msgid "This file is over {size} MB. Choose a smaller one."
-msgstr "This file is over {size} MB. Choose a smaller one."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:106
+#: src/copy/sign-in.ts:97
 msgid "This Google login cannot be linked"
 msgstr "This Google login cannot be linked"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-notes.ts:11
-msgid "This import moved on"
-msgstr "This import moved on"
-
-#. js-lingui-explicit-id
-#: src/copy/structure-disclaimer.ts:9
-msgid "This is a material estimate and a visual model, not a structural check. An engineer must verify the structure."
-msgstr "This is a material estimate and a visual model, not a structural check. An engineer must verify the structure."
-
-#. js-lingui-explicit-id
-#: src/copy/payment-messages.ts:34
-msgid "This is a payment receipt, not a tax invoice."
-msgstr "This is a payment receipt, not a tax invoice."
-
-#. js-lingui-explicit-id
-#: src/copy/receipt-document.ts:21
-msgid "This is a payment receipt, not a tax invoice. {company} recorded it from the customer’s payment; no bank confirmed it."
-msgstr "This is a payment receipt, not a tax invoice. {company} recorded it from the customer’s payment; no bank confirmed it."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:41
-msgid "This is paused"
-msgstr "This is paused"
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:15
@@ -3852,49 +978,14 @@ msgid "This location has no tiles from our provider. The address and the recorde
 msgstr "This location has no tiles from our provider. The address and the recorded coordinates are still exact."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:98
-msgid "This new product needed {count, plural, one {this spec} other {these specs}}. Nothing was created."
-msgstr "This new product needed {count, plural, one {this spec} other {these specs}}. Nothing was created."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:108
+#: src/copy/sign-in.ts:99
 msgid "This number is linked to another Google account"
 msgstr "This number is linked to another Google account"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:25
+#: src/copy/shell.ts:21
 msgid "This page does not exist"
 msgstr "This page does not exist"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:149
-msgid "This product changed in your catalog after the preview, so the row was not written."
-msgstr "This product changed in your catalog after the preview, so the row was not written."
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:18
-msgid "This proposal is valid for {days} days from its date. Prices and taxes are as itemised in it."
-msgstr "This proposal is valid for {days} days from its date. Prices and taxes are as itemised in it."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:55
-msgid "This row names no brand or model — fix it in your file, or leave it out."
-msgstr "This row names no brand or model — fix it in your file, or leave it out."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:164
-msgid "This row’s price is used — ready to import."
-msgstr "This row’s price is used — ready to import."
-
-#. js-lingui-explicit-id
-#: src/copy/shell.ts:23
-msgid "This screen arrives in a later update."
-msgstr "This screen arrives in a later update."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:21
-msgid "Three phase"
-msgstr "Three phase"
 
 #. js-lingui-explicit-id
 #: src/copy/app-frame.ts:22
@@ -3907,42 +998,20 @@ msgid "to open"
 msgstr "to open"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:26
-msgid "TOPCon"
-msgstr "TOPCon"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:32
-msgid "Total"
-msgstr "Total"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:51
-msgid "Tracked field seats"
-msgstr "Tracked field seats"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:43
-msgid "Trial ended"
-msgstr "Trial ended"
-
-#. js-lingui-explicit-id
 #: src/copy/app-frame.ts:29
-#: src/copy/catalog-add-item.ts:77
-#: src/copy/catalog-import.ts:50
 #: src/copy/charts.ts:7
 #: src/copy/data-table.ts:11
-#: src/copy/sign-in.ts:39
+#: src/copy/sign-in.ts:37
 msgid "Try again"
 msgstr "Try again"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:87
+#: src/copy/sign-in.ts:78
 msgid "Try again, or use your number."
 msgstr "Try again, or use your number."
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:10
+#: src/copy/shell.ts:8
 msgid "Try again. If it keeps failing, tell your admin what you were doing."
 msgstr "Try again. If it keeps failing, tell your admin what you were doing."
 
@@ -3952,234 +1021,79 @@ msgid "Try fewer letters, or a phone number."
 msgstr "Try fewer letters, or a phone number."
 
 #. js-lingui-explicit-id
-#: src/copy/dropzone.ts:23
-msgid "Try uploading now"
-msgstr "Try uploading now"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:62
-msgid "Two can share the backup"
-msgstr "Two can share the backup"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:53
-msgid "Type 1+2"
-msgstr "Type 1+2"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:54
-msgid "Type 2"
-msgstr "Type 2"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:55
-msgid "Type 3"
-msgstr "Type 3"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:97
-msgid "Unchanged"
-msgstr "Unchanged"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:95
-msgid "Undo"
-msgstr "Undo"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:100
-msgid "Undo overrides and new SKUs in Catalog settings."
-msgstr "Undo overrides and new SKUs in Catalog settings."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item-fields.ts:10
-msgid "Up to 120 characters."
-msgstr "Up to 120 characters."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:75
-msgid "Upload them first"
-msgstr "Upload them first"
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:15
+#: src/copy/dropzone.ts:14
 msgid "Uploaded photo"
 msgstr "Uploaded photo"
 
 #. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:31
-msgid "uploading field photos already taken"
-msgstr "uploading field photos already taken"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:35
-msgid "Uploading field photos is paused"
-msgstr "Uploading field photos is paused"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:76
-msgid "Uploading held photographs arrives with the survey capture."
-msgstr "Uploading held photographs arrives with the survey capture."
-
-#. js-lingui-explicit-id
-#: src/copy/dropzone.ts:10
+#: src/copy/dropzone.ts:9
 msgid "Uploading…"
 msgstr "Uploading…"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:33
-msgid "Usable energy"
-msgstr "Usable energy"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:100
+#: src/copy/sign-in.ts:91
 msgid "Use a different Google account"
 msgstr "Use a different Google account"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:101
+#: src/copy/sign-in.ts:92
 msgid "Use my number instead"
 msgstr "Use my number instead"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:102
+#: src/copy/sign-in.ts:93
 msgid "Use my number instead. Goes back to the phone step."
 msgstr "Use my number instead. Goes back to the phone step."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:90
-msgid "Use this row’s price"
-msgstr "Use this row’s price"
-
-#. js-lingui-explicit-id
-#: src/copy/document-defaults.ts:53
-msgid "Utility inspection"
-msgstr "Utility inspection"
-
-#. js-lingui-explicit-id
-#: src/copy/paged-document.ts:27
-msgid "Valid until"
-msgstr "Valid until"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:27
+#: src/copy/sign-in.ts:25
 msgid "Verify and sign in"
 msgstr "Verify and sign in"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:105
+#: src/copy/sign-in.ts:96
 msgid "Verify the code, link this Google login and sign in"
 msgstr "Verify the code, link this Google login and sign in"
 
 #. js-lingui-explicit-id
-#: src/copy/proposal-document-notice.ts:11
-msgid "Version {version} did not print after two tries. The customer’s page still shows every figure. Ask for the PDF again to try once more."
-msgstr "Version {version} did not print after two tries. The customer’s page still shows every figure. Ask for the PDF again to try once more."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:16
-msgid "Vmp"
-msgstr "Vmp"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:15
-msgid "Voc"
-msgstr "Voc"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:19
-msgid "Voc temp. coefficient"
-msgstr "Voc temp. coefficient"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:36
-msgid "Voice calls are paused"
-msgstr "Voice calls are paused"
-
-#. js-lingui-explicit-id
-#: src/copy/invoice-document.ts:49
-msgid "Voice minutes"
-msgstr "Voice minutes"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:22
-msgid "Warranty"
-msgstr "Warranty"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:24
+#: src/copy/sign-in.ts:22
 msgid "We call and read the code out to"
 msgstr "We call and read the code out to"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:58
-msgid "We cannot tell what kind of item this is — what is it?"
-msgstr "We cannot tell what kind of item this is — what is it?"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:58
-msgid "We could not collect your plan payment."
-msgstr "We could not collect your plan payment."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:51
-msgid "We could not open this file"
-msgstr "We could not open this file"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:54
+#: src/copy/sign-in.ts:52
 msgid "We could not place the call"
 msgstr "We could not place the call"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:53
+#: src/copy/sign-in.ts:51
 msgid "We could not send the code"
 msgstr "We could not send the code"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:68
+#: src/copy/sign-in.ts:66
 msgid "We could not sign you in"
 msgstr "We could not sign you in"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:118
-msgid "We could not tell what kind of item this was. Nothing was created."
-msgstr "We could not tell what kind of item this was. Nothing was created."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:55
-msgid "We matched {matched} of your {columns} columns; {open, plural, one {# still needs you} other {# still need you}}."
-msgstr "We matched {matched} of your {columns} columns; {open, plural, one {# still needs you} other {# still need you}}."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:58
-msgid "We matched all {columns} of your columns."
-msgstr "We matched all {columns} of your columns."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:23
+#: src/copy/sign-in.ts:21
 msgid "We read the code out to"
 msgstr "We read the code out to"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:22
+#: src/copy/sign-in.ts:20
 msgid "We tried to call"
 msgstr "We tried to call"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:21
+#: src/copy/sign-in.ts:19
 msgid "We tried to send by SMS to"
 msgstr "We tried to send by SMS to"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:89
+#: src/copy/sign-in.ts:80
 msgid "We'll link this Google login to your number."
 msgstr "We'll link this Google login to your number."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:23
-msgid "Weight"
-msgstr "Weight"
 
 #. js-lingui-explicit-id
 #: src/copy/door-greeting.ts:14
@@ -4192,249 +1106,34 @@ msgid "Welcome back"
 msgstr "Welcome back"
 
 #. js-lingui-explicit-id
-#: src/copy/billing-denial.ts:15
-msgid "What is paused and what still works"
-msgstr "What is paused and what still works"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:84
-msgid "What it does"
-msgstr "What it does"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:32
-msgid "What it is"
-msgstr "What it is"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:109
-msgid "What one battery costs you, before tax."
-msgstr "What one battery costs you, before tax."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:108
-msgid "What one inverter costs you, before tax."
-msgstr "What one inverter costs you, before tax."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:110
-msgid "What one micro-inverter costs you, before tax."
-msgstr "What one micro-inverter costs you, before tax."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:111
-msgid "What one optimiser costs you, before tax."
-msgstr "What one optimiser costs you, before tax."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:107
-msgid "What one panel costs you, before tax."
-msgstr "What one panel costs you, before tax."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:72
-msgid "What the import did"
-msgstr "What the import did"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:71
-msgid "What the import will do"
-msgstr "What the import will do"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:79
-msgid "What this form needs"
-msgstr "What this form needs"
-
-#. js-lingui-explicit-id
 #: src/copy/data-table.ts:8
 msgid "What to do with {name}"
 msgstr "What to do with {name}"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:83
-msgid "What you typed has no undo."
-msgstr "What you typed has no undo."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:22
-msgid "Where you are"
-msgstr "Where you are"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:91
-msgid "Which product is it?"
-msgstr "Which product is it?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:34
-msgid "Who makes it"
-msgstr "Who makes it"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:12
-msgid "Width"
-msgstr "Width"
-
-#. js-lingui-explicit-id
-#: src/copy/provenance.ts:52
-msgid "with a {value}% margin"
-msgstr "with a {value}% margin"
-
-#. js-lingui-explicit-id
-#: src/copy/project-cancel.ts:10
-msgid "Won by mistake"
-msgstr "Won by mistake"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:74
-msgid "Works with these brands"
-msgstr "Works with these brands"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-spec-words.ts:94
-msgid "years"
-msgstr "years"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-choice-words.ts:43
-msgid "Yes"
-msgstr "Yes"
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:70
+#: src/copy/sign-in.ts:68
 msgid "You are in"
 msgstr "You are in"
 
 #. js-lingui-explicit-id
-#: src/copy/sign-in.ts:62
+#: src/copy/sign-in.ts:60
 msgid "You can ask for {perWindow} codes every {windowMinutes} minutes, and {day} a day."
 msgstr "You can ask for {perWindow} codes every {windowMinutes} minutes, and {day} a day."
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:155
-msgid "You left this row out. Nothing was changed for this item."
-msgstr "You left this row out. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:56
+#: src/copy/sign-in.ts:54
 msgid "You were signed out"
 msgstr "You were signed out"
 
 #. js-lingui-explicit-id
-#: src/copy/shell.ts:17
+#: src/copy/shell.ts:15
 msgid "Your access was removed"
 msgstr "Your access was removed"
 
 #. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:152
-msgid "Your catalog could not be reached, so the row was not written."
-msgstr "Your catalog could not be reached, so the row was not written."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:86
-msgid "Your data is safe"
-msgstr "Your data is safe"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:87
-msgid "Your data is safe and readable."
-msgstr "Your data is safe and readable."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:109
-msgid "Your file and the product we carry did not agree. Nothing was changed for this item."
-msgstr "Your file and the product we carry did not agree. Nothing was changed for this item."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import-rows.ts:108
-msgid "Your file and the product we carry do not agree — which is right?"
-msgstr "Your file and the product we carry do not agree — which is right?"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:113
-msgid "Your file stays in Kept reports. What you chose for its columns does not."
-msgstr "Your file stays in Kept reports. What you chose for its columns does not."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:97
-msgid "Your free trial ends in 2 days."
-msgstr "Your free trial ends in 2 days."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:92
-msgid "Your free trial has 7 days left."
-msgstr "Your free trial has 7 days left."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:102
-msgid "Your free trial has ended. Still working: {working}."
-msgstr "Your free trial has ended. Still working: {working}."
-
-#. js-lingui-explicit-id
-#: src/copy/sign-in.ts:10
+#: src/copy/sign-in.ts:8
 msgid "Your mobile number is your Raylinea account."
 msgstr "Your mobile number is your Raylinea account."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:31
-msgid "Your own"
-msgstr "Your own"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:74
-msgid "Your plan halts within a day"
-msgstr "Your plan halts within a day"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:81
-msgid "Your plan is halted"
-msgstr "Your plan is halted"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:82
-msgid "Your plan is halted because it is unpaid. Still working: {working}."
-msgstr "Your plan is halted because it is unpaid. Still working: {working}."
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:68
-msgid "Your plan is unpaid. Paused until you pay: {paused}. Still working: {working}."
-msgstr "Your plan is unpaid. Paused until you pay: {paused}. Still working: {working}."
-
-#. js-lingui-explicit-id
-#: src/copy/plan-selection.ts:17
-msgid "Your plan moved to {plan}"
-msgstr "Your plan moved to {plan}"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:63
-msgid "Your plan payment is still due. Everything works for now."
-msgstr "Your plan payment is still due. Everything works for now."
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-import.ts:85
-msgid "Your price"
-msgstr "Your price"
-
-#. js-lingui-explicit-id
-#: src/copy/catalog-add-item.ts:63
-msgid "Your price (optional)"
-msgstr "Your price (optional)"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:96
-msgid "Your trial ends in 2 days"
-msgstr "Your trial ends in 2 days"
-
-#. js-lingui-explicit-id
-#: src/copy/billing-notices.ts:101
-msgid "Your trial has ended"
-msgstr "Your trial has ended"
-
-#. js-lingui-explicit-id
-#: src/copy/plan-selection.ts:18
-msgid "Your usage changed after you confirmed. Billing shows what the new plan blocks. Reading and exporting stay open."
-msgstr "Your usage changed after you confirmed. Billing shows what the new plan blocks. Reading and exporting stay open."
 
 #. js-lingui-explicit-id
 #: src/copy/map-surface.ts:23

@@ -7,7 +7,7 @@ import { UserPhotoRepository } from './user.photo.repository';
 
 @Injectable()
 export class UserService {
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(UserAdminRepository) private readonly accounts: UserAdminRepository,
     @Inject(UserPhotoRepository) private readonly photos: UserPhotoRepository,

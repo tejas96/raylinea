@@ -2,7 +2,7 @@ import type { SliderNudge } from './Slider.types';
 
 /**
  * Snap to the step, keeping the step's own decimal precision — 0.1 steps must not accumulate
- * float dust into "1.7000000000000002" on a value a surveyor reads.
+ * float dust into "1.7000000000000002" on a value a person reads.
  */
 export function roundToStep(value: number, step: number): number {
   const decimals = (String(step).split('.')[1] ?? '').length;

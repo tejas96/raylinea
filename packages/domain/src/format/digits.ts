@@ -20,7 +20,7 @@ export function decimalPoints(text: string): string {
   );
 }
 
-/** A loss as it is meant: always below zero, and often typed as a datasheet prints it, without its minus. */
-export function lossMeant(typed: number): number {
-  return 0 - Math.abs(typed);
+/** The text in its plain compatibility form with its digits in ASCII, so `१३२००` reads as `13200`. */
+export function asciiDigits(text: string): string {
+  return westernDigits(text.normalize('NFKC'));
 }

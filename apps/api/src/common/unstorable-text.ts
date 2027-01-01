@@ -6,8 +6,7 @@ const NUL = '\u0000';
 
 /**
  * The schema-field path of every string under `value` that holds a NUL, as `details[]` names it.
- * Bytes are no text: a webhook's raw body is verified as bytes, and walking a megabyte of them one
- * entry at a time would spend the server on every unsigned post.
+ * Bytes are no text, so they are never walked.
  */
 export function nulPaths(value: unknown, path: readonly string[] = []): string[] {
   if (typeof value === 'string') return value.includes(NUL) ? [path.join('.')] : [];
@@ -17,8 +16,7 @@ export function nulPaths(value: unknown, path: readonly string[] = []): string[]
 
 /**
  * Refuses a body or query string holding a NUL character as a field-addressed 400 before any
- * route reads it — once for every route, so a new route is covered with no line of its own. A
- * webhook's raw body is a Buffer and passes untouched: it is verified as bytes, never stored as text.
+ * route reads it — once for every route, so a new route is covered with no line of its own.
  */
 export function refuseUnstorableText(req: Request, res: Response, next: NextFunction): void {
   const paths = [...nulPaths(req.body), ...nulPaths(req.query)];

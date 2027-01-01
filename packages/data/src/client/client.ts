@@ -11,9 +11,7 @@ import {
  * dependency-cruiser rule `apps-never-touch-the-wire` fails the build if an app reaches for
  * @ts-rest directly. This is @ts-rest/core, NOT @ts-rest/react-query: a framework-free core
  * client is what lets the React Query layer be replaced without touching a repository.
- *
- * `credentials` is deliberately NOT set here — a cookie session and a token jar need
- * OPPOSITE values, and the transport is the layer that knows which one it is. See createTransport.
+ * `credentials` is the transport's (`createTransport`), never set here.
  */
 /**
  * What the one client is built with. Named, with its two literal flags, so the client's type can be

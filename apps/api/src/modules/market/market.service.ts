@@ -29,7 +29,7 @@ export class MarketPackService {
   /** The versions whose undeclared properties are logged: once each, never on every read. */
   private readonly named = new Set<string>();
 
-  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit tokens: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(
     @Inject(MarketPackReferenceRepository) private readonly packs: MarketPackReferenceRepository,
     @Inject(MarketPackAdminRepository) private readonly publisher: MarketPackAdminRepository,
@@ -41,7 +41,7 @@ export class MarketPackService {
   /**
    * Every authored market's current pack, whole, for the server's own use — the market a phone
    * resolves to, the currency a signup assigns, the template a code message uses. Never served
-   * to a tenant as is: the book rides inside.
+   * to a tenant as is: the messaging rules ride inside.
    */
   async currentPacks(): Promise<MarketPack[]> {
     const codes = await this.packs.marketCodes();
@@ -76,16 +76,7 @@ export class MarketPackService {
     );
   }
 
-  /** A market's current pack and the instant it was published, or `null` when none is published. */
-  async currentPublished(
-    marketCode: string,
-  ): Promise<{ readonly pack: MarketPack; readonly publishedAt: string } | null> {
-    const envelope = await this.packs.currentEnvelope(marketCode);
-    if (envelope === null) return null;
-    return { pack: this.stored(envelope), publishedAt: envelope.publishedAt };
-  }
-
-  /** The tenant-facing read: the envelope and the tenant-readable keys, never the book. */
+  /** The tenant-facing read: the envelope and the tenant-readable keys. */
   async current(marketCode: string): Promise<MarketPackRead | null> {
     const envelope = await this.packs.currentEnvelope(marketCode);
     if (envelope === null) return null;
@@ -102,8 +93,8 @@ export class MarketPackService {
 
   /**
    * The stored row, parsed whole. A malformed row throws, so the request answers
-   * `INTERNAL`; a property this code does not declare — the 3D studio's facts, or a row
-   * newer than the code during a rolling release — is dropped, never served, and logged once.
+   * `INTERNAL`; a property this code does not declare — a row newer than the code during a
+   * rolling release — is dropped, never served, and logged once.
    */
   private stored(envelope: PackEnvelope): MarketPack {
     const { pack, dropped } = readStoredPack(envelope);
@@ -120,8 +111,7 @@ export class MarketPackService {
   /**
    * Publishes a typed literal as its market's next revision: revision 1 for a market
    * with none, the next number when the payload differs, nothing when it does not.
-   */
-  /**
+   *
    * The decision is domain's `nextEnvelope`; the ordering is the repository's, which holds the
    * read and the write under one per-market lock. Reading here and writing there would leave two
    * publishers computing the same revision — the race this shape exists to close.

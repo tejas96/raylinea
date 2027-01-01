@@ -13,22 +13,11 @@ export {
   shareOfBasisPoints,
   shareTextOf,
 } from './basis-points';
-export type {
-  EquationSign,
-  PayableLine,
-  PayableReconcileSpec,
-  PayableReconciliation,
-  PayableSpec,
-  ResolvedPayable,
-  ResolvedPayableLine,
-} from './equation';
+
 export {
-  AMOUNT_TOO_LARGE,
   AMOUNT_WHOLE_DIGITS_MAX,
   amountFitsWire,
   type MinorUnits,
   minorUnits,
   minorUnitsOfDecimal,
-  PRICE_WHOLE_DIGITS_MAX,
 } from './minor-units';
-export type { CyclePrice, PartCycle } from './part-cycle';

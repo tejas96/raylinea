@@ -31,12 +31,12 @@ export interface StatusMarkProps {
   mark?: boolean;
   /**
    * The glyph and word in the tone's ink with no wash behind them — a quiet line that already
-   * sits on a card (a lead's stage on its list card). The mark and the words always stay.
+   * sits on a card (a record's stage on its list card). The mark and the words always stay.
    */
   bare?: boolean;
   /**
-   * The state's own mark, drawn in place of the tone's glyph — a proposal's eye for *Opened*, its
-   * star for *Won*. The tone still picks the wash and the words still say the state: this
+   * The state's own mark, drawn in place of the tone's glyph — an eye for *Opened*, a star for
+   * *Won*. The tone still picks the wash and the words still say the state: this
    * only makes the mark say more, never less.
    */
   glyph?: ReactNode;

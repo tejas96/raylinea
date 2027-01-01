@@ -1,20 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { type APIRequestContext, expect, test } from '@playwright/test';
-import type {
-  Invitation,
-  Member,
-  OnboardingProgress,
-  SessionProjection,
-} from '@raylinea/contracts';
-import { ONBOARDING_STEPS } from '@raylinea/domain';
+import type { Invitation, Member, SessionProjection } from '@raylinea/contracts';
 import { API_LOG } from './api-log';
 import { QA_COMPANIES, type QaCompany, type QaPerson } from './qa-accounts';
 
 /**
- * The QA companies (`qa-accounts.ts`), made through the api as people make them: the owner
- * signs up and answers every setup step (skipped), invites each member, and each member signs in
- * and accepts from the link the invite message carries. Run again, it adds what is missing and puts
- * back roles a QA row changed. Runs with the worker and Temporal up — the invite message is the worker's step — on the test database.
+ * The QA companies (`qa-accounts.ts`), made through the api as people make them: the owner signs up
+ * and invites each member, and each member signs in and accepts from the link the invite message
+ * carries. Run again, it adds what is missing and puts back roles a QA row changed. Runs with the
+ * worker and Temporal up — the invite message is the worker's step — on the test database.
  */
 const LINK = /\/invite\/([A-Za-z0-9_-]{43})\b/;
 const LINK_WAIT_MS = 30_000;
@@ -36,7 +30,6 @@ for (const qa of QA_COMPANIES) {
     await putBack(second, qa.owner, qa);
     const owner = await as(qa.owner);
     if (owner.session.membership === null) await signUp(owner.context, qa);
-    await answerSetup(owner.context);
     const roster = await rosterOf(owner.context);
     for (const member of qa.members) {
       const row = roster.get(member.phoneE164);
@@ -80,22 +73,6 @@ async function signUp(context: APIRequestContext, qa: QaCompany): Promise<void> 
     data: { companyName: qa.companyName, ownerName: qa.owner.name, city: 'Pune' },
   });
   expect(made.status(), `${qa.companyName} is made`).toBe(201);
-}
-
-/** Every setup step answered (skipped), so a seeded owner lands on home, never in setup. */
-async function answerSetup(context: APIRequestContext): Promise<void> {
-  const read = await context.get('/onboarding/progress');
-  expect(read.status(), 'the owner reads setup progress').toBe(200);
-  const { steps } = (await read.json()) as OnboardingProgress;
-  for (const step of ONBOARDING_STEPS) {
-    if (steps[step] !== undefined) continue;
-    const answered = await context.put(`/onboarding/progress/${step}`, {
-      data: { state: 'skipped' },
-    });
-    expect(answered.status(), `setup step ${step} answered`).toBe(200);
-  }
-  const after = (await (await context.get('/onboarding/progress')).json()) as OnboardingProgress;
-  expect(after.resumeStep, 'no setup step is owed').toBeNull();
 }
 
 async function rosterOf(context: APIRequestContext): Promise<Map<string, Member>> {

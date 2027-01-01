@@ -1,19 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
-import {
-  file,
-  leadFile,
-  projectFile,
-  type TenantPool,
-  type TenantScopedDb,
-  uuidv7,
-} from '@raylinea/db';
+import { file, type TenantPool, type TenantScopedDb, uuidv7 } from '@raylinea/db';
 import type { FileContentType, StorageProvider, SubjectKind } from '@raylinea/domain';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { type CreationKey, type Keyed, replayOf } from '../../common/creation-key';
 import { lockCreationKey } from '../../common/db/creation-key-lock';
 import { TENANT_DB } from '../../common/db/tenant.token';
-import { documentKeyOf, objectKeyOf } from './internal/object-key';
+import { objectKeyOf } from './internal/object-key';
 
 export interface FileRow {
   readonly id: string;
@@ -24,8 +17,7 @@ export interface FileRow {
   readonly contentType: FileContentType;
   readonly byteSize: number;
   readonly checksumSha256: string;
-  /** Null for a document the platform made itself. */
-  readonly uploadedBy: string | null;
+  readonly uploadedBy: string;
   readonly uploadedAt: Date | null;
 }
 
@@ -53,7 +45,7 @@ const fileColumns = () => ({
 /** The one files table, on the runtime pool inside the tenant transaction. */
 @Injectable()
 export class FileRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   /**
@@ -91,14 +83,6 @@ export class FileRepository {
     });
   }
 
-  /** Whether a declaration with this key was already made — a retry, which no gate refuses. */
-  async declaredWithKey(tenantId: string, key: CreationKey): Promise<boolean> {
-    const earlier = await this.db.withTenantTransaction(tenantId, (tx) =>
-      madeWithKey(tx, tenantId, key),
-    );
-    return earlier !== null;
-  }
-
   async find(tenantId: string, id: string): Promise<FileRow | null> {
     return this.db.withTenantTransaction(tenantId, async (tx) => {
       const [row] = await tx
@@ -107,82 +91,6 @@ export class FileRepository {
         .where(and(eq(file.tenantId, tenantId), eq(file.id, id)))
         .limit(1);
       return row ?? null;
-    });
-  }
-
-  /** What a person called the file on the lead or the project that lists it; `null` where nothing does. */
-  async typedNameOf(tenantId: string, id: string): Promise<string | null> {
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const [onLead] = await tx
-        .select({ name: leadFile.name })
-        .from(leadFile)
-        .where(and(eq(leadFile.tenantId, tenantId), eq(leadFile.fileId, id)));
-      if (onLead !== undefined) return onLead.name;
-      const [onProject] = await tx
-        .select({ name: projectFile.name })
-        .from(projectFile)
-        .where(and(eq(projectFile.tenantId, tenantId), eq(projectFile.fileId, id)));
-      return onProject?.name ?? null;
-    });
-  }
-
-  /** The row of the document kept for this record, if any: its id, else `null`. */
-  async documentOf(
-    tenantId: string,
-    provider: StorageProvider,
-    subjectKind: SubjectKind,
-    subjectRef: string,
-  ): Promise<string | null> {
-    const externalId = documentKeyOf(tenantId, subjectKind, subjectRef);
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const [kept] = await tx
-        .select({ id: file.id })
-        .from(file)
-        .where(
-          and(
-            eq(file.tenantId, tenantId),
-            eq(file.provider, provider),
-            eq(file.externalId, externalId),
-          ),
-        )
-        .limit(1);
-      return kept?.id ?? null;
-    });
-  }
-
-  /**
-   * The row of a document the platform made and already stored: no uploader, confirmed as it is
-   * written. Its key is its record's, so a step run again finds the row the first run wrote.
-   */
-  async keepDocument(tenantId: string, toKeep: DocumentToKeep, now: number): Promise<string> {
-    const externalId = documentKeyOf(tenantId, toKeep.subjectKind, toKeep.subjectRef);
-    return this.db.withTenantTransaction(tenantId, async (tx) => {
-      const [kept] = await tx
-        .insert(file)
-        .values({
-          tenantId,
-          ...toKeep,
-          externalId,
-          uploadedBy: null,
-          declaredAt: new Date(now),
-          uploadedAt: new Date(now),
-        })
-        .onConflictDoNothing({ target: [file.tenantId, file.provider, file.externalId] })
-        .returning({ id: file.id });
-      if (kept) return kept.id;
-      const [earlier] = await tx
-        .select({ id: file.id })
-        .from(file)
-        .where(
-          and(
-            eq(file.tenantId, tenantId),
-            eq(file.provider, toKeep.provider),
-            eq(file.externalId, externalId),
-          ),
-        )
-        .limit(1);
-      if (!earlier) throw new Error(`no file row kept for ${externalId}`);
-      return earlier.id;
     });
   }
 
@@ -207,16 +115,6 @@ export class FileRepository {
       return already;
     });
   }
-}
-
-/** A document the platform made, kept under its record's one key. */
-export interface DocumentToKeep {
-  readonly subjectKind: SubjectKind;
-  readonly subjectRef: string;
-  readonly provider: StorageProvider;
-  readonly contentType: FileContentType;
-  readonly byteSize: number;
-  readonly checksumSha256: string;
 }
 
 async function madeWithKey(

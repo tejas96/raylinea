@@ -3,7 +3,6 @@ import {
   auditLogEntry,
   authIdentity,
   createDb,
-  customer,
   type Db,
   file,
   invitation,
@@ -12,11 +11,8 @@ import {
   memberPhoto,
   membershipRole,
   notification,
-  notificationPreference,
-  notificationSettings,
   orchestrationOutbox,
   otpChallenge,
-  pushDevice,
   session,
   tenant,
   tenantMembership,
@@ -29,12 +25,6 @@ import { type Challenge, seedChallenges } from './challenges';
 import { type Device, seedDevices } from './devices';
 import { seedLinkedLogins } from './logins';
 import { adminUrl, databaseUrl } from './preconditions';
-import {
-  TENANT_BILLING_TABLES,
-  TENANT_CATALOG_TABLES,
-  TENANT_CRM_TABLES,
-  TENANT_SETTING_TABLES,
-} from './tenant-tables';
 
 export { aChallenge, type Challenge } from './challenges';
 export { aDevice, type Device } from './devices';
@@ -187,7 +177,6 @@ export async function seed(db: Db, fixture: Fixture): Promise<void> {
         userAccountId: membership.held.userId,
         status: 'active' as const,
         lastActiveAt: now,
-        coachMarksDismissed: 0,
         authorizationVersion: 0,
         createdAt: now,
       })),
@@ -245,35 +234,14 @@ export async function unseed(db: Db, fixture: Fixture): Promise<void> {
   if (companies.length === 0 && people.length === 0) return;
   if (companies.length === 0) {
     await db.delete(session).where(inArray(session.userAccountId, people));
-    await db.delete(pushDevice).where(inArray(pushDevice.userRef, people));
     await db.delete(authIdentity).where(inArray(authIdentity.userAccountId, people));
     await db.delete(userAccount).where(inArray(userAccount.id, people));
     return;
   }
   await db.delete(auditLogEntry).where(inArray(auditLogEntry.tenantId, companies));
-  for (const billingTable of TENANT_BILLING_TABLES) {
-    await db.delete(billingTable).where(inArray(billingTable.tenantId, companies));
-  }
-  for (const catalogTable of TENANT_CATALOG_TABLES) {
-    await db.delete(catalogTable).where(inArray(catalogTable.tenantId, companies));
-  }
-  await db
-    .update(customer)
-    .set({ primaryContactId: null })
-    .where(inArray(customer.tenantId, companies));
-  for (const crmTable of TENANT_CRM_TABLES) {
-    await db.delete(crmTable).where(inArray(crmTable.tenantId, companies));
-  }
   await db.delete(orchestrationOutbox).where(inArray(orchestrationOutbox.tenantId, companies));
   await db.delete(notification).where(inArray(notification.tenantId, companies));
-  await db
-    .delete(notificationPreference)
-    .where(inArray(notificationPreference.tenantId, companies));
-  await db.delete(notificationSettings).where(inArray(notificationSettings.tenantId, companies));
-  for (const setting of TENANT_SETTING_TABLES) {
-    await db.delete(setting).where(inArray(setting.tenantId, companies));
-  }
-  // After the settings and the members' photos: a profile and a photo point at their file.
+  // After the members' photos: a photo points at its file.
   await db.delete(memberPhoto).where(inArray(memberPhoto.tenantId, companies));
   await db.delete(file).where(inArray(file.tenantId, companies));
   await db.delete(invitationRole).where(inArray(invitationRole.tenantId, companies));
@@ -288,8 +256,6 @@ export async function unseed(db: Db, fixture: Fixture): Promise<void> {
   if (people.length > 0) await db.delete(session).where(inArray(session.userAccountId, people));
   await db.delete(tenantMembership).where(inArray(tenantMembership.tenantId, companies));
   if (people.length > 0) {
-    // A phone a person registered for push hangs on them alone, and blocks their removal.
-    await db.delete(pushDevice).where(inArray(pushDevice.userRef, people));
     await db.delete(authIdentity).where(inArray(authIdentity.userAccountId, people));
     await db.delete(userAccount).where(inArray(userAccount.id, people));
   }

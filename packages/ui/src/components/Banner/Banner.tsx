@@ -11,7 +11,6 @@ import {
   actionStacks,
   BANNER_GLYPH,
   bannerDismissal,
-  useDisclaimerWarning,
   useFormReport,
 } from './Banner.logic';
 import type { BannerGlyph, BannerProps } from './Banner.types';
@@ -79,7 +78,6 @@ export function Banner({
   const width = useOwnWidth(variant === 'block');
   const stacked = actionStacks(action !== undefined, width.value, actionBelow);
   useFormReport(stacked, width.value, onFormChange);
-  useDisclaimerWarning(kind);
 
   if (variant === 'pill') {
     return (

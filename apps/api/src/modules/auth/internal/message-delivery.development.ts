@@ -13,7 +13,7 @@ const UNDELIVERABLE_SUFFIX = '0000';
  */
 @Injectable()
 export class DevelopmentMessageDelivery implements MessageDelivery {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(PinoLogger) private readonly logger: PinoLogger) {
     this.logger.setContext(DevelopmentMessageDelivery.name);
   }

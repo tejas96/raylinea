@@ -1,6 +1,6 @@
 import type { ShellGlyphSize } from './AppShell.types';
 
-/** Each size in px — OneOhm's web steps (`size-3` … `size-8`). */
+/** Each size in px (`size-3` … `size-8`). */
 export const GLYPH_SIZE: Record<ShellGlyphSize, number> = {
   xs: 12,
   dense: 14,

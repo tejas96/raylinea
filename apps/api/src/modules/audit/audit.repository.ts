@@ -3,15 +3,13 @@ import type { AuditLogEntry, Paginated } from '@raylinea/contracts';
 import { auditLogEntry, type DbTransaction, type TenantPool } from '@raylinea/db';
 import type {
   AuditActorKind,
-  AuditChangePayload,
   AuditEventType,
+  AuditRoleSetChange,
   SubjectKind,
 } from '@raylinea/domain';
 import { count, desc, eq } from 'drizzle-orm';
 import type { Act } from '../../common/auth/session-context';
 import { TENANT_DB } from '../../common/db/tenant.token';
-
-/** Any transaction, on either pool: an entry rides the one that carries its change. */
 
 /**
  * One act, as the log will record it. The caller states the tenant whose log it is —
@@ -28,14 +26,10 @@ export interface AuditEntryToWrite {
   readonly blocked: boolean;
   readonly subjectKind: SubjectKind;
   readonly subjectRef: string;
-  readonly changePayload: AuditChangePayload | null;
+  readonly changePayload: AuditRoleSetChange | null;
 }
 
-/**
- * A member's change as the log records it: settings, branding, tranche and catalog acts
- * are covered events. The event name says the whole change, so no payload rides with it; the row
- * itself holds what was saved.
- */
+/** A member's act as the log records it. The event name says the whole change, so no payload rides with it. */
 export function memberAct(
   eventType: AuditEventType,
   tenantId: string,
@@ -72,7 +66,7 @@ export async function recordAuditEntry(tx: DbTransaction, entry: AuditEntryToWri
  */
 @Injectable()
 export class AuditRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(TENANT_DB) private readonly db: TenantPool) {}
 
   async entries(
@@ -114,12 +108,6 @@ export class AuditRepository {
 }
 
 /** The stored envelope as the wire declares it: domain holds the lists readonly, the body does not. */
-function toChangePayload(stored: AuditChangePayload | null): AuditLogEntry['changePayload'] {
-  if (stored === null) return null;
-  if ('mergedId' in stored) {
-    return { mergedId: stored.mergedId, choices: stored.choices.map((choice) => ({ ...choice })) };
-  }
-  if ('keptBesideId' in stored) return { reason: stored.reason, keptBesideId: stored.keptBesideId };
-  if ('amount' in stored) return { ...stored };
-  return { from: [...stored.from], to: [...stored.to] };
+function toChangePayload(stored: AuditRoleSetChange | null): AuditLogEntry['changePayload'] {
+  return stored === null ? null : { from: [...stored.from], to: [...stored.to] };
 }

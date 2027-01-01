@@ -3,7 +3,7 @@ import type { ApiClient } from '../client/client';
 import { createCreationKeys } from '../client/creation-key';
 import { normalizeClientError, toApiError } from '../errors/errors';
 
-/** Company signup, the tenant reads and role administration. */
+/** Company signup and the company's own facts. */
 export interface TenantRepository {
   create(input: CreateTenant): Promise<SessionProjection>;
   me(signal?: AbortSignal): Promise<Tenant>;

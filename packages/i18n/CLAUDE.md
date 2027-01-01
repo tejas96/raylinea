@@ -6,8 +6,7 @@
   `/*i18n*/` descriptors. Where a closed set exists the module is a `Record` over the contract
   enum. All user-visible words live in `src/copy/`, screen-specific ones included; a screen passes
   the descriptor.
-- NEVER: a per-app catalog, WhatsApp or message templates (tenant data), or a raw Intl currency
-  format.
+- NEVER: a per-app catalog, a company's own words (tenant data), or a raw Intl currency format.
 
 ## Where files go
 

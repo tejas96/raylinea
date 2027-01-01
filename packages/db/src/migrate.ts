@@ -15,7 +15,7 @@ import postgres from 'postgres';
  */
 
 /**
- * Advisory-lock key. Two deploys (or an api and a worker release_command) can start
+ * Advisory-lock key. Two deploys (or an api's and a worker's release) can start
  * migrating at the same moment; without this they both enter the apply loop and race.
  * Transactionality alone does not save a `no-transaction` file. Arbitrary but FIXED —
  * changing it silently disables mutual exclusion for anyone running the old value.
@@ -34,11 +34,9 @@ const MIGRATION_LOCK_KEY = 8_270_125_001;
  * (IF NOT EXISTS / IF EXISTS). Default to a normal transactional migration.
  */
 const NO_TRANSACTION_DIRECTIVE = '-- raylinea:no-transaction';
-/* 0059 was applied under the old name; its bytes are hashed in schema_migrations and never change. */
-const NO_TRANSACTION_DIRECTIVES = [NO_TRANSACTION_DIRECTIVE, '-- heliogrid:no-transaction'];
 
 function isNoTransaction(body: string): boolean {
-  return NO_TRANSACTION_DIRECTIVES.includes(body.split('\n', 1)[0]?.trim() ?? '');
+  return body.split('\n', 1)[0]?.trim() === NO_TRANSACTION_DIRECTIVE;
 }
 
 /**
@@ -93,13 +91,11 @@ export async function runMigrations(url: string) {
     await sql`set statement_timeout = 0`;
 
     /**
-     * LOCK FIRST, then create the ledger. The order used to be reversed, and it crashed real
-     * deploys: each app runs its release step, so apps/api and apps/worker migrate at
+     * LOCK FIRST, then create the ledger. Each app runs its release step, so apps/api and apps/worker migrate at
      * the same instant against a fresh database. `create table if not exists` is NOT atomic
      * against a concurrent creator — both sessions find no table, both attempt the CREATE, and
      * the loser dies on a duplicate-key violation in pg_type (23505), which is not the
-     * "already exists" case the IF NOT EXISTS clause handles. Measured before this change:
-     * 2 of 3 concurrent first-deploys failed.
+     * "already exists" case the IF NOT EXISTS clause handles.
      *
      * The advisory lock lives on the SESSION, not a table, so it works before any table does —
      * which is precisely why it has to be taken first.
@@ -118,6 +114,14 @@ export async function runMigrations(url: string) {
         r.sha256 as string,
       ]),
     );
+
+    const [first] = files;
+    if (applied.size > 0 && first !== undefined && !applied.has(first)) {
+      console.error(
+        `REFUSED: this database holds an older migration history, from before ${first}. Nothing was changed. Use a new, empty database.`,
+      );
+      process.exit(1);
+    }
 
     for (const file of files) {
       const body = readFileSync(join(migrationsDir, file), 'utf8');

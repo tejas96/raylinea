@@ -20,7 +20,7 @@ interface RequestDeadline {
  * Binds one request to a timeout and to the caller's signal, and remembers which of the two
  * fired. A rejected fetch says only "aborted" — asking the DOM afterwards cannot tell a user
  * navigating away from a server that never answered, and the two must not retry alike.
- * `release()` is unconditional: an un-cleared timer keeps a mobile app awake, and a listener
+ * `release()` is unconditional: an un-cleared timer outlives its call, and a listener
  * left on a long-lived caller signal accumulates one entry per request.
  */
 export function openRequestDeadline(callerSignal: AbortSignal | null | undefined): RequestDeadline {

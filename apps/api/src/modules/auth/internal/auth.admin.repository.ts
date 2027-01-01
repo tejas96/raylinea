@@ -34,7 +34,7 @@ export interface MembershipRow {
  */
 @Injectable()
 export class AuthAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async accountByPhone(phoneE164: string): Promise<AccountRow | null> {

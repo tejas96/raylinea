@@ -11,9 +11,8 @@ export interface OperationStage {
 
 /**
  * **What a cancel actually stops.** Required alongside `onCancel`, and an omitted one renders no
- * cancel at all (plus a console warning) — the same shape as `UsageMeter`'s *no denominator
- * without a rate*. `importing-progress` states that *"a connection drop mid-import continues
- * server-side"*, so a button labelled "Cancel" on an import is a lie about a 400-row write.
+ * cancel at all (plus a console warning). Work on the server goes on when the page stops watching, so
+ * a button labelled "Cancel" that only closes the view is a lie.
  */
 export type CancelEffect = 'stops-the-work' | 'stops-watching';
 
@@ -93,7 +92,7 @@ export interface OperationProgressProps {
   /**
    * **Where the finished thing is** — a real control, not a word: "Open the failure report",
    * "Open the heatmap". A watched computation may have none, because you are already looking at
-   * its subject; a job you left always does (see `JobTray`).
+   * its subject; a job you left always does.
    */
   destination?: ReactNode;
   /** Brand gradient fill for AI computation, per the one-accent-gesture rule. */

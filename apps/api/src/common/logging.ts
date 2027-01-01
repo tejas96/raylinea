@@ -7,8 +7,7 @@ import { REQUEST_ID_HEADER, resolveRequestId, safeRequestId } from './request-id
  * there is no shared `packages/config/logging.ts`, and a package holding it would have to
  * depend on pino to be useful, which no shared package may.
  *
- * Redaction is DPDP hygiene for the Indian launch market and the equivalent regime in every
- * market added after it.
+ * Redaction keeps personal data out of the logs, as every market's privacy law asks.
  */
 const REDACTED_PATHS = [
   'req.headers.authorization',
@@ -27,13 +26,6 @@ const REDACTED_PATHS = [
   '*.phoneE164',
   '*.refreshToken',
   '*.token',
-  // The business profile's financial and business-PII parts, and the regulated tax
-  // identifiers, wherever a serializer nests them (the sensitive-data register).
-  '*.address',
-  '*.postalCode',
-  '*.bankDetails',
-  '*.bankDetailsTyped',
-  '*.registrations',
   'req.body.email',
   'req.body.otp',
   'req.body.password',
@@ -43,16 +35,6 @@ const REDACTED_PATHS = [
   'req.params.phone',
   'req.query.email',
   'req.query.phone',
-  // What a person typed into a search — a name, a number's digits — is theirs, not the log's.
-  'req.query.q',
-  // An address or a point in a query: the point of a home and a place's id name it as surely as its
-  // words do.
-  'req.query.query',
-  'req.query.latitude',
-  'req.query.longitude',
-  'req.query.placeId',
-  // The print read's grant opens a frozen proposal version on its own (`/proposal-print/:versionId`).
-  'req.query.grant',
   // A Temporal activity's task token completes or fails that activity; the SDK's lines carry
   // it at the top level (`temporal.sdk-logger.ts`).
   'taskToken',
@@ -60,13 +42,10 @@ const REDACTED_PATHS = [
 
 /**
  * Each path whose segment after the prefix IS a credential, so it never reaches a log line: the
- * invite link's token opens a stranger's invite (`landingParamsSchema`), and a customer link's
- * token is that link's whole authority. A new credential-bearing path joins by one line.
+ * invite link's token opens a stranger's invite (`landingParamsSchema`). A new credential-bearing
+ * path joins by one line.
  */
-const SECRET_IN_PATH: readonly RegExp[] = [
-  /^(\/invitations\/landing\/)[^/]+/i,
-  /^(\/customer-link\/)[^/]+/i,
-];
+const SECRET_IN_PATH: readonly RegExp[] = [/^(\/invitations\/landing\/)[^/]+/i];
 
 /**
  * `redact` reaches STRUCTURED fields only, so `req.query.phone` is censored while the same

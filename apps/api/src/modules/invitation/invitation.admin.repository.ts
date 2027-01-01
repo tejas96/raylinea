@@ -44,7 +44,7 @@ export type AcceptOutcome =
  */
 @Injectable()
 export class InvitationAdminRepository {
-  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md landmine).
+  // Explicit token: tsx (esbuild) emits no decorator metadata (apps/api/CLAUDE.md, Traps).
   constructor(@Inject(ADMIN_DB) private readonly db: Db) {}
 
   async byTokenHash(tokenHash: string): Promise<LandingRow | null> {
@@ -115,11 +115,8 @@ export async function acceptInvitation(
       userAccountId: input.userId,
       status: 'active',
       lastActiveAt: at,
-      coachMarksDismissed: 0,
       authorizationVersion: 0,
       createdAt: at,
-      // The inviter set these roles, in the same write as the roles.
-      rolesSetByUserId: row.inviterUserId,
     })
     .returning({ id: tenantMembership.id });
   if (!membership) throw new Error('tenant_membership insert returned no row');

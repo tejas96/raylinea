@@ -99,11 +99,10 @@ export interface MapAccuracy {
   r: number;
 }
 
-/** The imagery tile the design is traced on is pinned at capture. */
+/** When the imagery was taken, and by whom. */
 export interface MapImagerySpec {
   capturedAt?: string;
   source?: string;
-  pinned?: boolean;
 }
 
 /**
@@ -146,9 +145,8 @@ export interface MapSurfaceWords {
   lastSeenName: (name: string, time: string) => TranslatedText;
   /** The last-known chip's words — "last seen 10:42 AM". */
   lastSeen: (time: string) => TranslatedText;
-  /** The imagery line's parts — "Imagery 12 Mar 2026 · pinned at capture". */
+  /** The imagery line's date — "Imagery 12 Mar 2026". */
   imageryOn: (date: string) => TranslatedText;
-  pinnedAtCapture: TranslatedText;
 }
 
 /** Every level change travels through one channel, and it says why. */
@@ -205,10 +203,7 @@ export interface MapSurfaceProps {
   /** The zoom a first pin takes, announced through `onZoomChange` when a first pin appears. */
   firstPinZoom?: number;
   showZoomLevel?: boolean;
-  /**
-   * *"the imagery tile the design is traced on is **pinned at capture**"*. Rendered in
-   * words beside the attribution, because a promise nobody can see kept is not one.
-   */
+  /** The imagery's date and source, in words beside the attribution. */
   imagery?: MapImagerySpec | TranslatedText | null;
   /**
    * Node pinned to the bottom of the surface — an address card, a playback scrubber, the Confirm

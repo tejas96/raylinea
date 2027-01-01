@@ -1,5 +1,5 @@
 /**
- * Motion: calm, quick, and never in the way — OneOhm's web timings. Durations in ms; under reduced
+ * Motion: calm, quick, and never in the way. Durations in ms; under reduced
  * motion each falls to a near-instant change, except `fade`. Springs drive
  * CSS as a sampled `linear()` curve.
  */
@@ -56,7 +56,7 @@ export const REDUCED_DURATION: Readonly<Record<keyof typeof DURATION, number>> =
   scene: 1,
 };
 
-/** Cubic-bezier control points. `enter` is OneOhm's `outExpo`, `exit` its `in`. */
+/** Cubic-bezier control points. */
 export const EASING = {
   standard: [0.2, 0, 0, 1],
   enter: [0.16, 1, 0.3, 1],

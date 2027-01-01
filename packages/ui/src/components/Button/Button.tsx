@@ -44,7 +44,7 @@ interface WebButtonProps extends ButtonProps {
  * it. `disabled` with no reason keeps the native attribute; there is nothing to go and hear.
  *
  * Where the act is ABSENT rather than off, this is the wrong component: don't render a button at all
- * and let the surface carry a `ScopeNote`.
+ * and let the surface say why.
  */
 export function Button({
   children,

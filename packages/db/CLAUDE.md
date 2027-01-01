@@ -2,12 +2,12 @@
 
 > Migration numbers go in LANDING order: a branch whose merge of `origin/main` brings a migration
 > renumbers its own after it, fixes every pointer that names it, and rebuilds `raylinea_test`
-> (`infra/README.md`).
+> (below).
 
 ## What lives here / what must never live here
 
 - This package holds the schema: the migrations and `src/schema/` are the record.
-- The `./uuid` subpath is backend-only; `node:crypto` cannot resolve in a browser or Metro bundle.
+- The `./uuid` subpath is backend-only; `node:crypto` cannot resolve in a browser bundle.
 
 ## Where files go
 
@@ -32,6 +32,18 @@ then move it to `migrations/` as the next free `NNNN_<what>.sql`.
 shell. A session migrates only `raylinea_test`, with the test-database prefix (`CLAUDE.md` §5);
 `raylinea_dev` is the owner's — tell them when it lags. It prints the database before it applies
 anything, and refuses a URL typed after it.
+
+**`0001_base.sql` is the first file, and the history starts there.** A database made by the files
+before it is refused, and nothing in it changes: give the app a new, empty one, and a new Temporal
+namespace with it. An older one still holds schedules whose jobs are gone, and they start every
+minute with nobody to answer (`temporal schedule list`, then `temporal schedule delete`).
+
+Rebuild `raylinea_test` empty when another branch's migrations are in it, after asking any other
+session that uses it. Then migrate it and publish the pack:
+
+```bash
+docker exec raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -c 'DROP DATABASE IF EXISTS raylinea_test WITH (FORCE)' && docker exec -i raylinea-pg-local psql -U raylinea -d raylinea_dev -v ON_ERROR_STOP=1 -f - < infra/postgres/init/03-test-database.sql
+```
 
 ## Rules
 
@@ -72,3 +84,4 @@ anything, and refuses a URL typed after it.
 
 - A door opened INSIDE another door is a SEPARATE transaction, not a nested one: `withTenantTransaction` runs on the pool, so the inner call takes a second connection, its work COMMITS even when the outer rolls back, and a deep nest under load starves the pool → pass the `TenantScopedDb` you already hold down to the helper; open a second door only for a truly independent unit of work.
 - A `TenantScopedDb` kept past its callback still runs and reads NOTHING: the transaction has ended, so `app.tenant_id` is gone and every tenant policy matches zero rows — an empty result, never an error → do the work inside the callback and return VALUES from it, never the `tx`.
+- `qa_readonly` reads through `app_user`'s policies, so a query that names no tenant returns zero rows from every tenant table, which looks like an empty table → `SET LOCAL app.tenant_id = '<uuid>'` first, inside a transaction.
