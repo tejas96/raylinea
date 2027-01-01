@@ -1,18 +1,19 @@
+import type { Translate } from '@raylinea/i18n';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { BoardColumn, BoardWords } from './Board.types';
+import type { BoardColumn } from './Board.types';
 
 /** The menu's moves: every other column the card may go to, in the board's order. */
 export function moveItems<Stage extends string>(
   columns: readonly BoardColumn<unknown, Stage>[],
   to: readonly Stage[],
-  words: BoardWords,
+  t: Translate,
   onMove: (column: Stage) => void,
 ): MenuItem[] {
   return columns
     .filter(({ key }) => to.includes(key))
     .map(({ key, label }) => ({
       key,
-      label: words.moveTo(label),
+      label: t('board.moveTo', { stage: label }),
       onSelect: () => onMove(key),
     }));
 }

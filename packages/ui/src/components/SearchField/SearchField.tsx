@@ -1,10 +1,10 @@
+import { useT } from '@raylinea/i18n/react';
 import type { CSSProperties } from 'react';
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { FocusHandle } from '../../primitives/FocusAfter';
 import { ClearPress } from '../../shadcn/clear-press';
 import { InputBox, InputControl } from '../../shadcn/input';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { clearActOf } from './SearchField.logic';
 import type { SearchFieldProps } from './SearchField.types';
 
 type WebSearchFieldProps = SearchFieldProps & {
@@ -18,7 +18,6 @@ export function SearchField({
   onChange,
   placeholder,
   onClear,
-  clearLabel,
   disabled = false,
   ariaLabel,
   autoFocus = false,
@@ -26,9 +25,10 @@ export function SearchField({
   className,
   style,
 }: WebSearchFieldProps) {
+  const t = useT();
   const [focus, setFocus] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const clearAct = clearActOf(value, onClear, clearLabel);
+  const clears = onClear !== undefined && value !== undefined && value !== '';
   useImperativeHandle(ref, (): FocusHandle => ({ focus: () => input.current?.focus() }), []);
   /* Taken once, as the field arrives: the attribute would take it before an overlay's own focus. */
   // biome-ignore lint/correctness/useExhaustiveDependencies: the field takes the keyboard once, on arrival
@@ -60,10 +60,10 @@ export function SearchField({
         onBlur={() => setFocus(false)}
       />
       <ClearPress
-        label={clearAct?.label}
+        label={clears ? t('search.clear') : undefined}
         className="-me-3"
         onPress={() => {
-          clearAct?.clear();
+          onClear?.();
           // Now, not once the press has left: it holds the focus while it pops out.
           input.current?.focus({ preventScroll: true });
         }}

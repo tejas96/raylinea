@@ -1,24 +1,14 @@
 /**
  * The ask: the one information control whose popover holds a screen's teaching. What it
  * may hold and how a reader pages through it are decided here, once, so every
- * screen pages the same way. The words are `packages/i18n`'s; the drawing is `packages/ui`'s.
+ * screen pages the same way. The drawing is `packages/ui`'s.
  */
 
 /** Content needing a fourth page belongs on the screen, in an expandable section, or on a help surface. */
 export const EXPLAINER_MAX_PAGES = 3;
 
-/** The words a paged ask shows, always the caller's, so a Hindi reader never meets "Next". */
-export interface ExplainerPagerWords<W = string> {
-  nextLabel: W;
-  backLabel: W;
-  /** `(2, 3)` → "2 of 3", in the reader's language. */
-  positionLabel: (page: number, total: number) => W;
-}
-
-/** A single page needs no pager words; two or three pages cannot be written without them. */
-export type ExplainerPaging<P> =
-  | ({ pages: P | readonly [P] } & Partial<ExplainerPagerWords<P>>)
-  | ({ pages: readonly [P, P] | readonly [P, P, P] } & ExplainerPagerWords<P>);
+/** One page, or two or three to turn. */
+export type ExplainerPages<P> = P | readonly [P] | readonly [P, P] | readonly [P, P, P];
 
 /**
  * The pages that will be shown. An untyped caller can still hand over four: the fourth is cut here,

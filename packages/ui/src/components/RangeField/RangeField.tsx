@@ -9,7 +9,7 @@ import type { RangeEnd, RangeFieldProps } from './RangeField.types';
 type Knob = 0 | 1;
 
 export function RangeField(props: RangeFieldProps) {
-  const { label, low, high, min, max, step, unit, hint, disabled = false, words } = props;
+  const { label, low, high, min, max, step, unit, hint, disabled = false } = props;
   const id = useId();
   const { held, ...knobs } = useRangeKnobs(props);
   const box = (end: RangeEnd, sliding: number | null) => (
@@ -20,7 +20,7 @@ export function RangeField(props: RangeFieldProps) {
       focusRequest={end.focusRequest}
       onCommit={end.onCommit}
       onClear={end.onClear}
-      {...{ words, unit, disabled }}
+      {...{ unit, disabled }}
       commits="as-typed"
       steppers={false}
       density="functional"

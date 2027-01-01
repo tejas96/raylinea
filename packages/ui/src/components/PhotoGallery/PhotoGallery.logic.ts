@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Photo } from './PhotoGallery.types';
 
 /** The side a photo comes from: 1 from the next one's, -1 from the last one's, 0 from its tile. */
-export type PhotoWay = 1 | -1 | 0;
+type PhotoWay = 1 | -1 | 0;
 
 /** The photo in the window, and how it stands there. The next photo starts at rest. */
 export interface PhotoAt {

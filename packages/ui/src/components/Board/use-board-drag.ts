@@ -70,13 +70,13 @@ export function useBoardDrag<Stage extends string>(board: RefObject<HTMLElement 
 function slideNearEdge(box: HTMLElement | null, x: number, step: number): void {
   if (box === null) return;
   const { left, right } = box.getBoundingClientRect();
-  if (x < left + EDGE) {
-    box.scrollLeft -= step;
-  } else if (x > right - EDGE) {
-    // To the last column's end, not the box's own: the card held past it makes the box longer.
-    const end = box.lastElementChild?.getBoundingClientRect().right ?? right;
-    box.scrollLeft += Math.min(step, end - right);
-  }
+  // To the last column's end, not the box's own: the card held past it makes the box longer.
+  const last = box.lastElementChild?.getBoundingClientRect();
+  const isLastLeft = getComputedStyle(box).direction === 'rtl';
+  const room = last === undefined ? 0 : isLastLeft ? left - last.left : last.right - right;
+  const toLast = Math.max(0, Math.min(step, room));
+  if (x < left + EDGE) box.scrollLeft -= isLastLeft ? toLast : step;
+  else if (x > right - EDGE) box.scrollLeft += isLastLeft ? step : toLast;
 }
 
 function dropUnder({ x, y }: Point): string | null {

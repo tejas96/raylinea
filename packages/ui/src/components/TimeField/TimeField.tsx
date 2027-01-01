@@ -1,3 +1,5 @@
+import { formatTime } from '@raylinea/domain';
+import { useT } from '@raylinea/i18n/react';
 import { useId, useRef, useState } from 'react';
 import { useCommitOnUnmount } from '../../primitives/use-commit-on-unmount';
 import {
@@ -11,12 +13,11 @@ import {
   ComboboxOpener,
 } from '../../shadcn/combobox';
 import { FieldLabel, FieldMessage } from '../../shadcn/field';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { TimeFieldProps } from './TimeField.types';
 
 export function TimeField({
   label,
-  words,
   value,
   onChange,
   step = 30,
@@ -27,6 +28,7 @@ export function TimeField({
   helper,
   error,
 }: TimeFieldProps) {
+  const t = useT();
   const format = useFormat();
   const id = useId();
   const [focus, setFocus] = useState(false);
@@ -51,7 +53,7 @@ export function TimeField({
         filter={null}
         autoHighlight
         value={value}
-        itemToStringLabel={format.time}
+        itemToStringLabel={(time) => formatTime(format.pack, time)}
         onValueChange={(next) => {
           meant.current = null;
           onChange(next);
@@ -79,7 +81,8 @@ export function TimeField({
         >
           <ComboboxInput
             id={id}
-            placeholder={words.selectTime}
+            dir={value === null && typed === '' ? undefined : 'ltr'}
+            placeholder={t('time.select')}
             aria-invalid={error === undefined ? undefined : true}
             aria-describedby={(error ?? helper) === undefined ? undefined : `${id}-note`}
             onFocus={() => setFocus(true)}
@@ -92,11 +95,11 @@ export function TimeField({
               if (event.key === 'Escape' && !open) event.preventBaseUIHandler();
             }}
           />
-          <ComboboxOpener aria-label={words.open} glyph="clock" />
+          <ComboboxOpener aria-label={t('time.open')} glyph="clock" />
         </ComboboxBox>
         <ComboboxContent className="min-w-36">
           <ComboboxEmpty className="text-sm text-pretty text-muted-foreground not-empty:px-2.5 not-empty:py-2">
-            {words.none(format.time(from), format.time(to))}
+            {t('time.none', { from: format.time(from), to: format.time(to) })}
           </ComboboxEmpty>
           <ComboboxList className="outline-none">
             {(time: string) => (

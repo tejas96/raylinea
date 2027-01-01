@@ -1,74 +1,126 @@
 /**
  * The UI language set, and what a pack-declared label looks like in it.
  *
- * **The set lives HERE, not in contracts**. A pack label is per-language data on the
- * pack (the pack declares it, which makes a label change a data update rather than a release),
- * so `packages/domain` must be able to name a language — and this package imports nothing in the
- * workspace, so it cannot reach the contract's `UiLanguage`. Contracts derives `z.enum` from this
- * tuple and re-exports it, so no consumer moved.
+ * **The set lives HERE, not in contracts**: this package imports nothing in the workspace, and a date
+ * needs the reader's language. Contracts re-exports it.
  *
  * Per-USER, not per-tenant, and distinct from the tenant's MARKET: a Marathi-reading user
  * in an Indian tenant still reads INR in lakh/crore grouping. Never derive one from the other.
  *
- * Adding a language is ONE entry below plus its catalog. `pnpm check:all` refuses it until the language is ready:
- * the typecheck names every loader still missing it, `check:catalogs` every
- * untranslated line, and the invariant `language-fonts` every glyph no bundled face draws.
+ * **A new language is one line in `LANGUAGES` and one file, `packages/i18n/words/<code>.json`.**
  */
+
+/** How a script is written. A language names its script, so one of an unlisted script adds a line here. */
+const SCRIPTS = {
+  Arab: { dir: 'rtl' },
+  Armn: { dir: 'ltr' },
+  Beng: { dir: 'ltr' },
+  Cyrl: { dir: 'ltr' },
+  Deva: { dir: 'ltr' },
+  Ethi: { dir: 'ltr' },
+  Geor: { dir: 'ltr' },
+  Grek: { dir: 'ltr' },
+  Gujr: { dir: 'ltr' },
+  Guru: { dir: 'ltr' },
+  Hans: { dir: 'ltr' },
+  Hant: { dir: 'ltr' },
+  Hebr: { dir: 'rtl' },
+  Jpan: { dir: 'ltr' },
+  Khmr: { dir: 'ltr' },
+  Knda: { dir: 'ltr' },
+  Kore: { dir: 'ltr' },
+  Laoo: { dir: 'ltr' },
+  Latn: { dir: 'ltr' },
+  Mlym: { dir: 'ltr' },
+  Mymr: { dir: 'ltr' },
+  Olck: { dir: 'ltr' },
+  Orya: { dir: 'ltr' },
+  Sinh: { dir: 'ltr' },
+  Taml: { dir: 'ltr' },
+  Telu: { dir: 'ltr' },
+  Thaa: { dir: 'rtl' },
+  Thai: { dir: 'ltr' },
+  Tibt: { dir: 'ltr' },
+} as const satisfies Readonly<Record<string, { readonly dir: 'ltr' | 'rtl' }>>;
+
+export type Script = keyof typeof SCRIPTS;
 
 /** What the product knows about a language beyond its code. */
 export interface LanguageFacts {
   /** The language's own name, for a picker. NEVER translated: a reader finds it in their script. */
-  readonly endonym: string;
-  /** Writing direction, so a right-to-left language is a data edit, not a layout rewrite. */
-  readonly dir: 'ltr' | 'rtl';
+  readonly name: string;
+  /** Its direction comes from it (`directionOf`). */
+  readonly script: Script;
+  /** `draft` is for us alone: no reader is offered it and no device is matched to it. */
+  readonly status: 'live' | 'draft';
+  /** Other codes a device gives for it: `no` for `nb`, `zh-TW` for `zh-Hant`. */
+  readonly also?: readonly string[];
 }
 
 /**
- * THE language set, keyed by BCP-47 tag — the key is what `<html lang>`, `Intl` and the catalog
- * folder receive. Key order is the picker's order and `UI_LANGUAGES`' order.
+ * THE language set, keyed by BCP-47 tag — the key is what `<html lang>`, `Intl` and the word file
+ * receive. Its order is the picker's.
  */
 export const LANGUAGES = {
-  en: { endonym: 'English', dir: 'ltr' },
-  hi: { endonym: 'हिन्दी', dir: 'ltr' },
-  mr: { endonym: 'मराठी', dir: 'ltr' },
+  en: { name: 'English', script: 'Latn', status: 'live' },
+  hi: { name: 'हिन्दी', script: 'Deva', status: 'live' },
+  mr: { name: 'मराठी', script: 'Deva', status: 'live' },
 } as const satisfies Readonly<Record<string, LanguageFacts>>;
 
 export type UiLanguage = keyof typeof LANGUAGES;
 
-/**
- * The set as a tuple, for `z.enum` and the database enum. `Object.keys` keeps insertion order, and
- * `LANGUAGES` is non-empty by construction, so the tuple type is exact.
- */
-export const UI_LANGUAGES = Object.keys(LANGUAGES) as unknown as readonly [
-  UiLanguage,
-  ...UiLanguage[],
-];
+/** The same set, each line read as plain facts. */
+const FACTS: Readonly<Record<UiLanguage, LanguageFacts>> = LANGUAGES;
 
-/**
- * The language message ids are authored in — Lingui's `sourceLocale`, whose catalog needs no
- * translation because the id IS the English text.
- */
+/** Every code of the set. `Object.keys` keeps the order the lines are written in. */
+export const UI_LANGUAGES = Object.keys(LANGUAGES) as readonly UiLanguage[];
+
+/** The languages a reader is offered. */
+export const LIVE_LANGUAGES = UI_LANGUAGES.filter((code) => FACTS[code].status === 'live');
+
+/** The language a developer writes, and the one shown where a translation is missing. */
 export const UI_SOURCE_LOCALE = 'en' satisfies UiLanguage;
 
-/**
- * One pack-declared label, per language.
- *
- * **English is REQUIRED and the others are not**, which is the rule in the type: a missing
- * translation falls back to English at runtime, never a bare key and never a blank. An unauthored
- * Hindi label is a content gap to be filled, not a failure state — so a market may author a label
- * the day it has English for it, and the pack revision that adds Marathi is a data update.
- *
- * Statutory and operator names take one value, not three: `GSTIN` is in the
- * never-translated set, so its label carries `en` alone and reads identically in every
- * language by construction rather than by three identical strings.
- */
-export type PerLanguage<T> = Readonly<{ en: T } & Partial<Record<UiLanguage, T>>>;
-export type PackLabel = PerLanguage<string>;
+/** A code from a stored row, a request or an older or newer app can be any text. */
+export function isUiLanguage(code: string): code is UiLanguage {
+  return Object.hasOwn(LANGUAGES, code);
+}
+
+export function scriptOf(language: UiLanguage): Script {
+  return FACTS[language].script;
+}
+
+export function directionOf(language: UiLanguage): 'ltr' | 'rtl' {
+  return SCRIPTS[scriptOf(language)].dir;
+}
+
+const codesOf = (code: UiLanguage) =>
+  [code, ...(FACTS[code].also ?? [])].map((c) => c.toLowerCase());
 
 /**
- * The one SILENT fallback, so no surface writes `value[lang] ?? value.en` for itself.
- * For a pack label, English in place of an unauthored Hindi is right and needs no note. A tenant's own words never come here: they are one value, shown as written.
+ * The live language for the codes a device or a browser asks for, the first wish first, or `null` when
+ * none fits. For each code: the code itself, then each shorter one (`hi-IN` → `hi`), then a live
+ * language of the same family (`es-MX` → `es-419`).
  */
-export function inLanguage<T>(value: PerLanguage<T>, language: UiLanguage): T {
-  return value[language] ?? value.en;
+export function matchLanguage(
+  asked: readonly string[],
+  live: readonly UiLanguage[] = LIVE_LANGUAGES,
+): UiLanguage | null {
+  for (const wish of asked) {
+    const parts = wish.toLowerCase().split('-');
+    for (let length = parts.length; length > 0; length -= 1) {
+      const code = parts.slice(0, length).join('-');
+      const found = live.find((each) => codesOf(each).includes(code));
+      if (found !== undefined) return found;
+    }
+    const family = live.find((each) => codesOf(each).some((c) => c.split('-')[0] === parts[0]));
+    if (family !== undefined) return family;
+  }
+  return null;
 }
+
+/**
+ * A label a pack declares, in English. Its translations are words in `packages/i18n` (`marketWords`), so
+ * a new language never changes a pack.
+ */
+export type PackLabel = Readonly<{ en: string }>;

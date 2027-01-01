@@ -89,6 +89,7 @@ export function Input({
           // A number takes the decimal pad on a phone's browser:
           // digits and a point, never the symbols keyboard that `type="number"` alone brings.
           inputMode={type === 'number' || type === 'decimal' ? 'decimal' : undefined}
+          dir={EXACT_INPUT.has(type) ? 'ltr' : undefined}
           autoCapitalize={EXACT_INPUT.has(type) ? 'off' : undefined}
           spellCheck={EXACT_INPUT.has(type) ? false : undefined}
           placeholder={placeholder}

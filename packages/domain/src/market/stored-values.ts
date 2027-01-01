@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { UI_LANGUAGES, type UiLanguage } from '../format/languages';
 import { marketCode } from './code';
 
 /**
@@ -36,17 +35,8 @@ export function oneOf<const T extends readonly number[]>(values: T) {
   });
 }
 
-/**
- * A value per language, English required, no language outside the set — built from the
- * set itself, so a new language is accepted here without an edit.
- */
-export function perLanguage<T>(value: z.ZodType<T, z.ZodTypeDef, unknown>) {
-  const optional = Object.fromEntries(
-    UI_LANGUAGES.map((language) => [language, value.optional()]),
-  ) as Record<UiLanguage, z.ZodOptional<typeof value>>;
-  return z.object({ ...optional, en: value });
-}
-export const packLabel = perLanguage(z.string());
+/** A label: its English. An older pack holds other languages beside it, and they are dropped. */
+export const packLabel = z.object({ en: z.string() });
 
 /** A stored value that is an object with keys, not a list or `null`. */
 export function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {

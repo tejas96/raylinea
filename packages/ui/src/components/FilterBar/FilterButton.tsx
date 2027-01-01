@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { cn } from '../../shadcn/cn';
 import {
   Menu,
@@ -10,26 +11,23 @@ import {
 import type { OpenerProps } from '../../shadcn/opener';
 import { Toggle } from '../../shadcn/toggle';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useFormat } from '../MarketProvider';
+import { useFormat } from '../LanguageProvider/use-format';
 import { answersOf, toggled } from './FilterBar.logic';
-import type { Filter, FilterBarWords, FilterOption } from './FilterBar.types';
+import type { Filter, FilterOption } from './FilterBar.types';
 
 /** The value of the line that takes a filter off: no option of the caller's can have it. */
 const ANY = Symbol('any');
 
 /** One question. Its button shows the answer beside the question, and takes the chosen look with it. */
-export function FilterButton({ filter, words }: { filter: Filter; words: FilterBarWords }) {
+export function FilterButton({ filter }: { filter: Filter }) {
   const { count, names } = answersOf(filter);
+  const t = useT();
   const on = count > 0;
-  const allNamed = names.length === count;
+  const answers = names.length === count ? names.join(', ') : t('filter.many', { count });
   return (
     <Menu modal={false}>
       <MenuTrigger
-        aria-label={
-          on
-            ? words.chosen(filter.label, allNamed ? names.join(', ') : words.many(count))
-            : filter.label
-        }
+        aria-label={on ? t('filter.chosen', { filter: filter.label, answers }) : filter.label}
         render={(opener: OpenerProps) => (
           <Toggle
             {...opener}
@@ -43,7 +41,7 @@ export function FilterButton({ filter, words }: { filter: Filter; words: FilterB
             <span className={cn('shrink-0', on && 'text-muted-foreground')}>{filter.label}</span>
             {on ? (
               <span className="min-w-0 truncate font-medium">
-                {allNamed && count === 1 ? names[0] : words.many(count)}
+                {count === 1 ? answers : t('filter.many', { count })}
               </span>
             ) : null}
             <ShellGlyph name="chevron" size="dense" tone="current" still />

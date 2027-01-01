@@ -6,7 +6,6 @@ import { isSame, nameOf, useOptions } from './use-options';
 /** What `Combobox` and `MultiCombobox` share: each part's props, by the part they go to. */
 export function useComboboxField({
   options,
-  words,
   add,
   disabled = false,
   helper,
@@ -59,7 +58,7 @@ export function useComboboxField({
       onBlur: () => setFocus(false),
       onKeyDown,
     },
-    list: { query, found, add, words, input },
+    list: { query, found, add, input },
     note: { id: `${id}-note`, error, helper },
   } as const;
 }

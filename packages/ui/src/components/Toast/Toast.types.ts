@@ -22,14 +22,7 @@ export interface ToastSay {
   readonly close: (id: string) => void;
 }
 
-export interface ToastWords {
-  /** The corner's spoken name. */
-  readonly region: TranslatedText;
-  readonly close: TranslatedText;
-}
-
 /** **The corner the app answers in.** Put once round the app; any part in it speaks through `useToast`. */
 export interface ToastHostProps {
-  readonly words: ToastWords;
   readonly children: ReactNode;
 }

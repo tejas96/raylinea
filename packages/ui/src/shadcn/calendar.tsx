@@ -4,6 +4,7 @@ import {
   useShouldReduceMotion,
   useTempoTransition,
 } from '@animate-ui/react/utils/motion';
+import { useDirection } from '@base-ui/react/direction-provider';
 import { motion, useAnimate } from 'motion/react';
 import { type ComponentProps, useEffect, useLayoutEffect, useRef } from 'react';
 import {
@@ -14,6 +15,7 @@ import {
   useDayPicker,
 } from 'react-day-picker';
 import { ShellGlyph } from '../components/AppShell/ShellGlyph';
+import { onward } from '../primitives/along-line';
 import { Button } from './button';
 import { cn } from './cn';
 import { Press, type PressProps } from './press';
@@ -48,15 +50,16 @@ function Weeks(props: ComponentProps<'tbody'>) {
   const { months } = useDayPicker();
   const month = months[0]?.date.getTime() ?? 0;
   const drawn = useRef(month);
+  const on = onward(useDirection());
   const [weeks, animate] = useAnimate<HTMLTableSectionElement>();
   const calm = useShouldReduceMotion();
   const slide = useTempoTransition(spring.selection);
   useLayoutEffect(() => {
     if (month === drawn.current) return;
-    const from = month > drawn.current ? MONTH_SLIDE_PX : -MONTH_SLIDE_PX;
+    const from = (month > drawn.current ? on : -on) * MONTH_SLIDE_PX;
     drawn.current = month;
     animate(weeks.current, { opacity: [0, 1], ...(calm ? {} : { x: [from, 0] }) }, slide);
-  }, [month, weeks, animate, calm, slide]);
+  }, [month, weeks, animate, calm, slide, on]);
   return <tbody ref={weeks} {...props} />;
 }
 

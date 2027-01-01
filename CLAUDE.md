@@ -58,6 +58,7 @@ Only what the code cannot tell you is here. How to do the work well is your judg
 - `pnpm infra:up` / `pnpm infra:down`: the containers. The servers start from `.claude/launch.json`.
 - `pnpm check`: fast. `pnpm check:all`: CI's main gate. `pnpm lint:fix`: format.
 - `pnpm --filter @raylinea/invariants exec tsx src/run.ts`: the static invariants, with no database.
+- `pnpm words`: after a change to a word file (`packages/i18n`).
 - `pnpm db:migration:new` drafts a migration. `pnpm db:migrate` runs it.
 - Apps read a package from its `dist/`: rebuild a changed package before you look.
 - Ports are fixed: web 3002 · site 3003 · api 8084 · Postgres 5544 · object store 9000 · Temporal 7233.

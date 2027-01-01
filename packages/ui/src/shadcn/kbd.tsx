@@ -1,7 +1,7 @@
 /** Keys as a keyboard prints them. A picture for the eye: what they do is said by what they stand beside. */
 export function Keys({ of }: { of: readonly string[] }) {
   return (
-    <span aria-hidden="true" className="inline-flex shrink-0 gap-1">
+    <span dir="ltr" aria-hidden="true" className="inline-flex shrink-0 gap-1">
       {of.map((key) => (
         <kbd
           key={key}

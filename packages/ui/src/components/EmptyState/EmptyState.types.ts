@@ -33,7 +33,6 @@ export interface EmptyStateProps {
 export interface FailedReadProps {
   title: TranslatedText;
   message: TranslatedText;
-  retryLabel: TranslatedText;
   onRetry: () => void;
   focusAfter: FocusAfter;
 }

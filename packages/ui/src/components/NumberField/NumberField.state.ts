@@ -1,8 +1,10 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import type { Translate } from '@raylinea/i18n';
+import { useT } from '@raylinea/i18n/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFieldCommits } from '../../primitives/FieldCommits';
 import { useCommitOnUnmount } from '../../primitives/use-commit-on-unmount';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import {
   commitDraft,
   displayNumber,
@@ -10,12 +12,7 @@ import {
   restingMoney,
   typedFigureOf,
 } from './NumberField.logic';
-import type {
-  NumberFieldCommits,
-  NumberFieldProps,
-  NumberFieldWords,
-  OutOfRangeMode,
-} from './NumberField.types';
+import type { NumberFieldCommits, NumberFieldProps, OutOfRangeMode } from './NumberField.types';
 
 export interface NumberDraftOptions {
   /** None: the field is unset and edits as an empty draft. */
@@ -34,7 +31,7 @@ export interface NumberDraftOptions {
   onRefused?: () => void;
   readAs?: (typed: number) => number;
   commits: NumberFieldCommits;
-  words: NumberFieldWords;
+  t: Translate;
   /** How a figure reads while the field is not being edited — a money field, in the market's
    *  money format. Editing always shows the plain figure, which is what is parsed back. */
   idle?: (value: number) => string;
@@ -253,10 +250,10 @@ export function useNumberField(props: NumberFieldProps): {
     onRefused,
     readAs,
     commits,
-    words,
     steppers,
     error,
   } = props;
+  const t = useT();
   const format = useFormat();
   const formCommits = useFieldCommits();
   const draft = useNumberFieldDraft({
@@ -275,7 +272,7 @@ export function useNumberField(props: NumberFieldProps): {
     onRefused,
     readAs,
     commits: commits ?? formCommits,
-    words,
+    t,
   });
   return {
     draft,

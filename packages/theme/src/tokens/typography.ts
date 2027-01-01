@@ -86,6 +86,12 @@ export const TYPE_ROLES = {
   caption: { size: 12, lineHeight: 16, tracking: 0 },
 } as const satisfies Record<string, TypeRole>;
 
+/**
+ * The scripts that the tracking above is for: their letters stand apart. In any other (`data-script` on
+ * `<html>`) it is 0, for letters that join or hang from one line must not be pushed into each other.
+ */
+export const TIGHT_SCRIPTS = ['Latn', 'Cyrl', 'Grek'] as const;
+
 export type TypeRoleName = keyof typeof TYPE_ROLES;
 
 /** The three sizes every field shares: its label, its value, its helper or error line. */

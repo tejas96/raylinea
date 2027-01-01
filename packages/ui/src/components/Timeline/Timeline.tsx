@@ -1,29 +1,36 @@
+import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence } from 'motion/react';
 import { useId, useRef } from 'react';
 import { type FocusAfter, useFocusWhenLeaving } from '../../primitives/FocusAfter';
 import { useOwnWidth } from '../../primitives/use-own-width';
 import { Unfold } from '../../shadcn/unfold';
 import { MoreButton } from '../Button/MoreButton';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import { ReadFrame } from '../ReadFrame/ReadFrame';
 import { dayBefore, daysOf, hoursApart, type TimelineDay } from './Timeline.logic';
-import type { TimelineProps, TimelineWords } from './Timeline.types';
+import type { TimelineProps } from './Timeline.types';
 import { TimelineRow } from './TimelineRow';
 import { TimelineWait } from './TimelineWait';
 
-export function Timeline({ label, entries, today, earlier, empty, words }: TimelineProps) {
+export function Timeline({ label, entries, today, earlier, empty }: TimelineProps) {
+  const t = useT();
   const format = useFormat();
   const [room, width] = useOwnWidth();
   const list = useRef<HTMLElement>(null);
   const apart = hoursApart(width);
   const names = new Map([
-    [dayBefore(today), words.yesterday],
-    [today, words.today],
+    [dayBefore(today), t('timeline.yesterday')],
+    [today, t('timeline.today')],
   ]);
   return (
     <section ref={list} tabIndex={-1} aria-label={label} className="rl-focus-target">
       <div ref={room}>
-        <ReadFrame read={entries} isNone={(all) => all.length === 0} empty={empty} words={words}>
+        <ReadFrame
+          read={entries}
+          isNone={(all) => all.length === 0}
+          empty={empty}
+          failed={t('list.failed')}
+        >
           {(all) =>
             all === null ? (
               <TimelineWait apart={apart} />
@@ -35,7 +42,6 @@ export function Timeline({ label, entries, today, earlier, empty, words }: Timel
                       <Day
                         {...day}
                         name={names.get(day.day) ?? format.date(day.day)}
-                        words={words}
                         apart={apart}
                         focusAfter={list}
                       />
@@ -46,9 +52,8 @@ export function Timeline({ label, entries, today, earlier, empty, words }: Timel
                   <div className="-ms-3 flex">
                     <MoreButton
                       more={earlier}
-                      label={words.earlier}
-                      failedLabel={words.earlierFailed}
-                      retryLabel={words.retry}
+                      label={t('timeline.earlier')}
+                      failedLabel={t('timeline.earlierFailed')}
                       focusAfter={list}
                     />
                   </div>
@@ -64,13 +69,12 @@ export function Timeline({ label, entries, today, earlier, empty, words }: Timel
 
 interface DayProps extends TimelineDay {
   name: string;
-  words: TimelineWords;
   apart: boolean;
   focusAfter: FocusAfter;
 }
 
 /** One day: its name, and its entries on one wire. */
-function Day({ name, entries, words, apart, focusAfter }: DayProps) {
+function Day({ name, entries, apart, focusAfter }: DayProps) {
   const id = useId();
   const part = useRef<HTMLDivElement>(null);
   // A day goes with its last entry.
@@ -86,7 +90,6 @@ function Day({ name, entries, words, apart, focusAfter }: DayProps) {
             <TimelineRow
               key={entry.key}
               entry={entry}
-              words={words}
               apart={apart}
               last={index === entries.length - 1}
               focusAfter={focusAfter}

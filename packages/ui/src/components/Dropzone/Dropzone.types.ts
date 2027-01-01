@@ -38,34 +38,12 @@ export interface DropzoneLimits {
   readonly files: number;
 }
 
-/** The part's own words: `dropzoneWords`. */
-export interface DropzoneWords {
-  /** *Drag files here*, or *a file* where it takes one. Not drawn for a finger, which drags none. */
-  readonly drop: (most: number) => TranslatedText;
-  /** While files are over it: *Let go to add*. */
-  readonly letGo: TranslatedText;
-  readonly choose: (most: number) => TranslatedText;
-  /** *JPG, PNG or PDF, up to 20 MB each*. */
-  readonly takes: (kinds: string, size: string) => TranslatedText;
-  /** Why one was not added. */
-  readonly wrongKind: (kinds: string) => TranslatedText;
-  readonly tooBig: (size: string) => TranslatedText;
-  readonly tooMany: (files: number) => TranslatedText;
-  readonly waiting: TranslatedText;
-  /** *45%*. */
-  readonly share: (share: number) => TranslatedText;
-  readonly sent: TranslatedText;
-  readonly retry: (name: string) => TranslatedText;
-  readonly remove: (name: string) => TranslatedText;
-}
-
 /**
  * **A place to add files**, and the files that were added with how far each has come. The caller sends
  * them. A file it cannot take is listed with the reason, and never reaches the caller.
  */
 export interface DropzoneProps {
   readonly label: TranslatedText;
-  readonly words: DropzoneWords;
   readonly limits: DropzoneLimits;
   readonly files: readonly DropzoneFile[];
   readonly onAdd: (files: readonly File[]) => void;

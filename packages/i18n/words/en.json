@@ -1,0 +1,151 @@
+{
+  "board": {
+    "columns": "Stages",
+    "more": "Show more ({count, number} left)",
+    "moreFailed": "The next ones did not come.",
+    "moveTo": "Move to {stage}",
+    "moved": "{name} moved to {stage}"
+  },
+  "chart": {
+    "failed": "The figures did not come"
+  },
+  "combobox": {
+    "clear": "Clear the choice",
+    "empty": "Nothing here yet",
+    "failed": "The list did not load",
+    "open": "Show the list"
+  },
+  "common": {
+    "checkInternet": "Check your internet, then try again. Nothing is lost.",
+    "close": "Close",
+    "decrease": "Decrease {name}",
+    "decreaseValue": "Decrease value",
+    "increase": "Increase {name}",
+    "increaseValue": "Increase value",
+    "nothingFound": "Nothing found for “{query}”",
+    "remove": "Remove {name}",
+    "retry": "Try again",
+    "searching": "Searching"
+  },
+  "date": {
+    "choose": "Choose a date",
+    "firstDay": "Choose the first day",
+    "lastDay": "Choose the last day",
+    "nextMonth": "Next month",
+    "previousMonth": "Previous month",
+    "select": "Select a date",
+    "selectRange": "Select dates"
+  },
+  "explainer": {
+    "back": "Back",
+    "next": "Next",
+    "position": "{page, number} of {total, number}"
+  },
+  "files": {
+    "choose": "{most, plural, one {Choose a file} other {Choose files}}",
+    "drop": "{most, plural, one {Drag a file here} other {Drag files here}}",
+    "letGo": "Let go to add",
+    "retry": "Send {name} again",
+    "sent": "Uploaded",
+    "share": "{share, number}%",
+    "takes": "{kinds}, up to {size} each",
+    "tooBig": "Not added. It is bigger than {size}",
+    "tooMany": "Not added. There is room for {files, plural, one {# file} other {# files}}",
+    "waiting": "Waiting",
+    "wrongKind": "Not added. Use {kinds}"
+  },
+  "filter": {
+    "chosen": "{filter}: {answers}",
+    "clear": "Clear filters",
+    "many": "{count, number} chosen"
+  },
+  "frame": {
+    "closeMenu": "Close the menu",
+    "foldMenu": "Make the menu narrow",
+    "menu": "Main menu",
+    "openMenu": "Open the menu",
+    "search": "Search",
+    "skip": "Go to the page",
+    "trail": "Breadcrumb",
+    "unfoldMenu": "Make the menu wide"
+  },
+  "list": {
+    "acts": "What to do with {name}",
+    "failed": "The list did not come"
+  },
+  "number": {
+    "amountAtLeast": "{figure} can't be recorded — the amount has to be {min} or more.",
+    "amountAtMost": "{figure} can't be recorded — the amount can't be more than {max}.",
+    "amountBetween": "{figure} can't be recorded — the amount has to be between {min} and {max}.",
+    "amountOutOfRange": "{figure} can't be recorded — the amount is out of range.",
+    "capped": "Capped at the {bound} maximum.",
+    "roundedUp": "Rounded up to the {bound} minimum.",
+    "valueAtLeast": "{figure} can't be recorded — the value has to be {min} or more.",
+    "valueAtMost": "{figure} can't be recorded — the value can't be more than {max}.",
+    "valueBetween": "{figure} can't be recorded — the value has to be between {min} and {max}.",
+    "valueOutOfRange": "{figure} can't be recorded — the value is out of range."
+  },
+  "pages": {
+    "name": "Pages",
+    "next": "Next page",
+    "page": "Page {page, number}",
+    "previous": "Previous page",
+    "range": "{from, number}–{to, number} of {total, number}"
+  },
+  "photos": {
+    "all": "All photos",
+    "broken": "This photo did not come",
+    "failed": "The photos did not come",
+    "more": "{count, plural, one {# more photo} other {# more photos}}",
+    "next": "Next photo",
+    "open": "Open {name}",
+    "place": "{at, number} of {total, number}",
+    "previous": "Previous photo",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "search": {
+    "clear": "Clear search",
+    "count": "{count, plural, one {# result} other {# results}}",
+    "failed": "The search did not answer",
+    "move": "to move",
+    "noneHint": "Try fewer letters, or a phone number.",
+    "open": "to open",
+    "placeholder": "Search a name, a phone number or a page",
+    "title": "Search everything"
+  },
+  "select": {
+    "placeholder": "Select an option"
+  },
+  "signature": {
+    "clear": "Clear the signature",
+    "draw": "Draw it",
+    "drawHint": "Sign here",
+    "empty": "Not signed yet",
+    "signed": "Signed",
+    "type": "Type it",
+    "typeHint": "Full name",
+    "undo": "Take back the last line",
+    "way": "How to sign"
+  },
+  "stepper": {
+    "done": "Done",
+    "later": "Not started",
+    "now": "In progress"
+  },
+  "time": {
+    "none": "Type a time from {from} to {to}",
+    "open": "Show the times",
+    "select": "Select a time"
+  },
+  "timeline": {
+    "acts": "What to do with this: {title}",
+    "earlier": "Show earlier",
+    "earlierFailed": "The earlier ones did not come.",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "toast": {
+    "region": "Messages"
+  }
+}

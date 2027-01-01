@@ -3,7 +3,7 @@ import { cn } from '../../shadcn/cn';
 import { Glide } from '../../shadcn/glide';
 import { SidebarLink } from '../../shadcn/sidebar';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
-import { useFormat } from '../MarketProvider';
+import { useFormat } from '../LanguageProvider/use-format';
 import { countDrawn } from './AppFrame.logic';
 import type { SideMenuItem, SideMenuProps } from './AppFrame.types';
 
@@ -38,6 +38,7 @@ export function SideMenuLine({ item, current, folded, lit, onNavigate }: SideMen
           {waits === undefined ? null : (
             <span className="shrink-0">
               <span
+                dir="ltr"
                 aria-hidden="true"
                 className={cn(
                   'text-xs font-normal tabular-nums',

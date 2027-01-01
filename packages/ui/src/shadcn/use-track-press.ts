@@ -1,4 +1,6 @@
+import { useDirection } from '@base-ui/react/direction-provider';
 import { type PointerEvent, type RefObject, useEffect, useRef, useState } from 'react';
+import { fromStart } from '../primitives/along-line';
 
 /** A finger or the mouse on a slider's track, from its press to its lift. */
 interface Press {
@@ -43,6 +45,7 @@ export function useTrackPress(
   disabled: boolean,
   { onTake, onKeep, onDrop }: TrackPressMoves,
 ) {
+  const direction = useDirection();
   const area = useRef<HTMLDivElement>(null);
   const press = useRef<Press | null>(null);
   /** From the press to the lift: the knob's own CSS transition is off, so it keeps up with the finger. */
@@ -60,7 +63,7 @@ export function useTrackPress(
   const shareAt = (x: number) => {
     const box = rail.current?.getBoundingClientRect();
     if (box === undefined || box.width === 0) return 0;
-    return Math.max(0, Math.min(1, (x - box.left) / box.width));
+    return Math.max(0, Math.min(1, fromStart(box, x, direction) / box.width));
   };
   const take = (now: Press, event: PointerEvent) => {
     const first = !now.taken;

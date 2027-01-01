@@ -3,14 +3,14 @@ import {
   useShouldReduceMotion,
   useTempoTransition,
 } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type PointerEvent, useRef, useState } from 'react';
 import { cn } from '../../shadcn/cn';
 import { drawOn, pointIn, SIGNATURE_BOX, SIGNATURE_INK, strokePath } from './SignaturePad.logic';
-import type { SignaturePadWords, SignatureStroke } from './SignaturePad.types';
+import type { SignatureStroke } from './SignaturePad.types';
 
 interface DrawnLineProps {
-  words: SignaturePadWords;
   strokes: readonly SignatureStroke[];
   onStroke: (stroke: SignatureStroke) => void;
   disabled: boolean;
@@ -42,7 +42,8 @@ function follow(event: PointerEvent<SVGSVGElement>, line: SignatureStroke): Sign
 }
 
 /** The ink. A line taken back runs back along the way it was drawn. */
-export function DrawnLine({ words, strokes, onStroke, disabled }: DrawnLineProps) {
+export function DrawnLine({ strokes, onStroke, disabled }: DrawnLineProps) {
+  const t = useT();
   const calm = useShouldReduceMotion();
   const back = useTempoTransition(motionTokens.transition.uncheck);
   /** Two events can come before React draws again, so the line is kept here and only shown from state. */
@@ -79,7 +80,7 @@ export function DrawnLine({ words, strokes, onStroke, disabled }: DrawnLineProps
     // biome-ignore lint/plugin/inline-svg-mark: a person's ink, no icon
     <svg
       role="img"
-      aria-label={strokes.length === 0 ? words.empty : words.signed}
+      aria-label={strokes.length === 0 ? t('signature.empty') : t('signature.signed')}
       viewBox={`0 0 ${SIGNATURE_BOX.width} ${SIGNATURE_BOX.height}`}
       // A finger draws here; it does not scroll the page.
       className={cn('absolute inset-0 size-full', disabled || 'cursor-crosshair touch-none')}

@@ -9,7 +9,7 @@
 export { IN_MARKET, type MarketCode } from './code';
 export { envelopeOf, type PackEnvelope } from './envelope';
 export { PACK_KEYS, type PackKey } from './keys';
-export { IN_PACK, type MarketPack } from './pack';
+export { IN_PACK, type MarketPack, packLabels } from './pack';
 export { type PackIssue, parseStoredPack, readStoredPack, type StoredPackRead } from './parser';
 export { type PackPayload, payloadOf } from './payload';
 export { nextEnvelope } from './publish';

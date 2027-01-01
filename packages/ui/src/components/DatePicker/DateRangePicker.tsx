@@ -1,9 +1,10 @@
+import { useT } from '@raylinea/i18n/react';
 import { useId, useRef, useState } from 'react';
 import { FIELD_LABEL, FieldMessage } from '../../shadcn/field';
 import { Glide } from '../../shadcn/glide';
 import { Popover, PopoverContent, PopoverTitle } from '../../shadcn/popover';
 import { Press } from '../../shadcn/press';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import type { DateRange, DateRangePickerProps, DateRangePreset, ISODate } from './DatePicker.types';
 import { DateTrigger, dayInHand } from './DateTrigger';
 import { between, RangeCalendar } from './RangeCalendar';
@@ -17,6 +18,7 @@ export function DateRangePicker({
   onChange,
   ...choices
 }: DateRangePickerProps) {
+  const t = useT();
   const format = useFormat();
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -30,7 +32,7 @@ export function DateRangePicker({
         <DateTrigger
           id={id}
           shown={value === null ? null : format.dateRange(value.from, value.to)}
-          placeholder={choices.words.selectDates}
+          placeholder={t('date.selectRange')}
           labelled
           noted={(error ?? helper) !== undefined}
           wrong={error !== undefined}
@@ -58,7 +60,8 @@ export function DateRangePicker({
 type ChoicesProps = Omit<DateRangePickerProps, 'label' | 'disabled' | 'helper' | 'error'>;
 
 /** The ranges by name, and the calendar for any other. */
-function Choices({ words, value, onChange, presets = [], min, max }: ChoicesProps) {
+function Choices({ value, onChange, presets = [], min, max }: ChoicesProps) {
+  const t = useT();
   const [first, setFirst] = useState<ISODate | null>(null);
   return (
     <div className="flex max-md:flex-col">
@@ -77,10 +80,10 @@ function Choices({ words, value, onChange, presets = [], min, max }: ChoicesProp
       )}
       <div className="flex flex-col gap-2 p-3">
         <PopoverTitle aria-live="polite" className="px-2 pt-1 text-muted-foreground">
-          {first === null ? words.firstDay : words.lastDay}
+          {first === null ? t('date.firstDay') : t('date.lastDay')}
         </PopoverTitle>
         <RangeCalendar
-          {...{ words, value, first, min, max }}
+          {...{ value, first, min, max }}
           onPick={(day) => {
             if (first === null) setFirst(day);
             else onChange(between(first, day));

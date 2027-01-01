@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { useState } from 'react';
 import { ClearPress } from '../../shadcn/clear-press';
 import {
@@ -31,7 +32,8 @@ export function Combobox({
   disabled = false,
   ...shared
 }: ComboboxProps) {
-  const { words, add } = shared;
+  const t = useT();
+  const { add } = shared;
   const { id, input, root, box, field, list, note } = useComboboxField({ ...shared, disabled });
   return (
     <div className="min-w-0">
@@ -47,13 +49,13 @@ export function Combobox({
         <ComboboxBox {...box}>
           <ComboboxInput {...field} placeholder={placeholder} />
           <ClearPress
-            label={value === null || disabled ? undefined : words.clear}
+            label={value === null || disabled ? undefined : t('combobox.clear')}
             onPress={() => {
               onChange(null);
               input.current?.focus({ preventScroll: true });
             }}
           />
-          <ComboboxOpener aria-label={words.open} />
+          <ComboboxOpener aria-label={t('combobox.open')} />
         </ComboboxBox>
         <ComboboxRows {...list} />
       </BaseCombobox>

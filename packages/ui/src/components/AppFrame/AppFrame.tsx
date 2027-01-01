@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { useId, useState } from 'react';
 import { useOverlay } from '../../primitives/use-overlay';
 import { cn } from '../../shadcn/cn';
@@ -12,7 +13,8 @@ import { TopBar } from './TopBar';
  * The frame round every page: shadcn's sidebar beside it, or over it where the window has no room for
  * both. Beside the menu the page is a white card on the menu's grey, and the window scrolls it.
  */
-export function AppFrame({ menu, bar, folded, onFolded, words, children }: AppFrameProps) {
+export function AppFrame({ menu, bar, folded, onFolded, children }: AppFrameProps) {
+  const t = useT();
   const page = useId();
   const wide = useDesktopShell();
   const [out, setOut] = useState(false);
@@ -21,18 +23,18 @@ export function AppFrame({ menu, bar, folded, onFolded, words, children }: AppFr
   if (wide === null) return null;
   const button = wide
     ? {
-        label: folded ? words.unfoldMenu : words.foldMenu,
+        label: folded ? t('frame.unfoldMenu') : t('frame.foldMenu'),
         open: !folded,
         onPress: () => onFolded(!folded),
       }
-    : { label: words.openMenu, open: out, onPress: () => setOut(true) };
+    : { label: t('frame.openMenu'), open: out, onPress: () => setOut(true) };
   return (
     <div className="flex min-h-dvh bg-sidebar">
       <a
         href={`#${page}`}
         className="absolute start-2 top-2 z-skip -translate-y-16 rounded-md bg-card px-4 py-2 text-sm font-medium text-foreground no-underline shadow-md focus-visible:translate-y-0"
       >
-        {words.skip}
+        {t('frame.skip')}
       </a>
       {wide ? (
         <Sidebar
@@ -40,13 +42,13 @@ export function AppFrame({ menu, bar, folded, onFolded, words, children }: AppFr
           onOpenChange={(open) => onFolded(!open)}
           className="sticky top-0 h-dvh"
         >
-          <SideMenu {...menu} folded={folded} label={words.menu} />
+          <SideMenu {...menu} folded={folded} label={t('frame.menu')} />
         </Sidebar>
       ) : (
-        <MenuOver menu={menu} open={out} onClose={() => setOut(false)} words={words} />
+        <MenuOver menu={menu} open={out} onClose={() => setOut(false)} />
       )}
       <div className={cn('rl-page flex min-w-0 flex-1 flex-col', wide && 'pe-2 pb-2')}>
-        <TopBar bar={bar} menu={button} wide={wide} words={words} />
+        <TopBar bar={bar} menu={button} wide={wide} />
         <main
           id={page}
           tabIndex={-1}
@@ -66,11 +68,11 @@ interface MenuOverProps {
   menu: SideMenuProps;
   open: boolean;
   onClose: () => void;
-  words: AppFrameProps['words'];
 }
 
 /** The menu over a narrow page. All that is pressed in it, a press outside and a swipe put it away. */
-function MenuOver({ menu, open, onClose, words }: MenuOverProps) {
+function MenuOver({ menu, open, onClose }: MenuOverProps) {
+  const t = useT();
   const acts = menu.account.acts.map((act) => ({
     ...act,
     onSelect: () => {
@@ -80,14 +82,14 @@ function MenuOver({ menu, open, onClose, words }: MenuOverProps) {
   }));
   return (
     <Drawer {...useOverlay(open, onClose)} swipeDirection="left">
-      <DrawerContent side="left" aria-label={words.menu}>
+      <DrawerContent side="left" aria-label={t('frame.menu')}>
         <Sidebar open onOpenChange={onClose} className="h-full flex-1">
           <SideMenu
             {...menu}
             account={{ ...menu.account, acts }}
             folded={false}
-            label={words.menu}
-            close={{ label: words.closeMenu, onPress: onClose }}
+            label={t('frame.menu')}
+            close={{ label: t('frame.closeMenu'), onPress: onClose }}
             onNavigate={(item) => {
               onClose();
               menu.onNavigate(item);

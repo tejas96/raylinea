@@ -1,4 +1,4 @@
-import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { Button } from '../../shadcn/button';
 import { Spinner } from '../../shadcn/spinner';
@@ -19,29 +19,25 @@ import { TONE_GLYPH, TONE_INK } from '../AppShell/tone-glyph';
 import type { ToastHostProps, ToastMessage, ToastTone } from './Toast.types';
 
 /** Holds the app, and the corner its messages come up in. */
-export function ToastHost({ words, children }: ToastHostProps) {
+export function ToastHost({ children }: ToastHostProps) {
+  const t = useT();
   return (
     <ToastProvider>
       {children}
-      <ToastViewport aria-label={words.region}>
-        <Toasts closeLabel={words.close} />
+      <ToastViewport aria-label={t('toast.region')}>
+        <Toasts />
       </ToastViewport>
     </ToastProvider>
   );
 }
 
-function Toasts({ closeLabel }: { closeLabel: TranslatedText }) {
+function Toasts() {
   const { toasts } = useToastManager<ToastMessage>();
-  return toasts.map((toast) => <OneToast key={toast.id} toast={toast} closeLabel={closeLabel} />);
+  return toasts.map((toast) => <OneToast key={toast.id} toast={toast} />);
 }
 
-function OneToast({
-  toast,
-  closeLabel,
-}: {
-  toast: ToastObject & { data?: ToastMessage };
-  closeLabel: TranslatedText;
-}) {
+function OneToast({ toast }: { toast: ToastObject & { data?: ToastMessage } }) {
+  const t = useT();
   const calm = useReducedMotion();
   const { close } = useToastManager();
   const { data } = toast;
@@ -70,7 +66,7 @@ function OneToast({
           </ToastAction>
         )}
         <ToastClose
-          aria-label={closeLabel}
+          aria-label={t('common.close')}
           render={<Button variant="ghost" size="icon" className="size-control-sm" />}
         >
           <ShellGlyph name="close" size="sm" tone="current" />

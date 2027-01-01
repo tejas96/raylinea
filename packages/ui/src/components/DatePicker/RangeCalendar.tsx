@@ -5,7 +5,7 @@ import type { CalendarProps, DateRange, ISODate } from './DatePicker.types';
 import { dayOf, isoOf } from './iso-day';
 import { useMarketCalendar } from './use-market-calendar';
 
-interface RangeCalendarProps extends Pick<CalendarProps, 'words' | 'min' | 'max'> {
+interface RangeCalendarProps extends Pick<CalendarProps, 'min' | 'max'> {
   value: DateRange | null;
   /** The end that was pressed first, until the other one is. */
   first: ISODate | null;
@@ -20,8 +20,8 @@ export const between = (one: ISODate, other: ISODate): DateRange =>
  * Two months where the window has the room, else one. With one end in hand, the band runs to the day
  * under the pointer or the keyboard, so the range is seen before it is chosen.
  */
-export function RangeCalendar({ words, min, max, value, first, onPick }: RangeCalendarProps) {
-  const market = useMarketCalendar({ words, min, max });
+export function RangeCalendar({ min, max, value, first, onPick }: RangeCalendarProps) {
+  const market = useMarketCalendar({ min, max });
   const wide = useWindowStep('--bp-tablet') === true;
   const [over, setOver] = useState<ISODate | null>(null);
   const shown = first === null ? value : between(first, over ?? first);

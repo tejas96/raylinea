@@ -4,7 +4,7 @@ import { isPlainPress } from '../../primitives/plain-press';
 import { useHiddenSides } from '../../primitives/use-hidden-sides';
 import { useReducedMotion } from '../../primitives/use-reduced-motion';
 import { Tabs as BaseTabs, TabsList, TabsPanel, TabsTab } from '../../shadcn/tabs';
-import { useFormat } from '../MarketProvider';
+import { useFormat } from '../LanguageProvider/use-format';
 import { keyOf, slideTo } from './Tabs.logic';
 import type { TabItem, TabsProps } from './Tabs.types';
 

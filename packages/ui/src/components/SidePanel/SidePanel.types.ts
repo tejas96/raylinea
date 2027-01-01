@@ -11,7 +11,6 @@ export interface SidePanelProps {
   open: boolean;
   /** The close, Escape, a swipe or a press outside. The panel stays until `open` is false. */
   onClose: () => void;
-  closeLabel: TranslatedText;
   title: TranslatedText;
   subtitle?: TranslatedText;
   /** Under the head, in view while the content scrolls: a wizard's steps. */

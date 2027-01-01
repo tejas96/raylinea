@@ -1,11 +1,12 @@
+import type { TranslatedText } from '@raylinea/contracts';
 import { cn } from '../../shadcn/cn';
 import { Press } from '../../shadcn/press';
-import { useFormat } from '../MarketProvider';
-import type { BoardColumn, BoardWords } from './Board.types';
+import { useFormat } from '../LanguageProvider/use-format';
+import type { BoardColumn } from './Board.types';
 import { DROP } from './use-board-drag';
 
 interface BoardStripProps<Stage extends string> {
-  label: BoardWords['columns'];
+  label: TranslatedText;
   columns: readonly Pick<BoardColumn<unknown, Stage>, 'key' | 'label' | 'count' | 'tone'>[];
   shown: ReadonlySet<string>;
   /** The column a card in hand stands over. */

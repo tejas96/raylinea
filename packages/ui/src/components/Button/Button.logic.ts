@@ -1,4 +1,3 @@
-import type { TranslatedText } from '@raylinea/contracts';
 import { FIGURE_SLOT } from '@raylinea/domain';
 import type { ButtonTone, ButtonVariant } from './Button.types';
 
@@ -8,26 +7,6 @@ export function toneOf(
   tone: ButtonTone | undefined,
 ): ButtonTone | undefined {
   return variant === 'secondary' || variant === 'ghost' ? tone : undefined;
-}
-
-/** A retry the error state can draw: its act and its words. */
-export interface RetryAct {
-  retry: () => void;
-  label: TranslatedText;
-}
-
-/**
- * A retry is drawn only with BOTH the act and the words — blank words are no words, since a button
- * with none has no accessible name.
- */
-export function retryOf(
-  onRetry: (() => void) | undefined,
-  label: TranslatedText | undefined,
-): RetryAct | null {
-  if (onRetry === undefined || label === undefined || label.trim() === '') {
-    return null;
-  }
-  return { retry: onRetry, label };
 }
 
 /** One stretch of a label: words, or a figure, its digits all one width. */

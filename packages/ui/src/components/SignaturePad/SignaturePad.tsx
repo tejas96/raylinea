@@ -1,3 +1,4 @@
+import { useT } from '@raylinea/i18n/react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { fieldBox } from '../../primitives/FieldBox';
 import { cn } from '../../shadcn/cn';
@@ -13,13 +14,13 @@ const NO_INK: readonly SignatureStroke[] = [];
 
 export function SignaturePad({
   label,
-  words,
   value,
   onChange,
   disabled = false,
   helper,
   error,
 }: SignaturePadProps) {
+  const t = useT();
   const id = useId();
   const pad = useRef<HTMLDivElement>(null);
   /** The way in view while nothing is signed. */
@@ -62,12 +63,12 @@ export function SignaturePad({
         </span>
         {disabled ? null : (
           <SegmentedControl
-            ariaLabel={words.way}
+            ariaLabel={t('signature.way')}
             value={way}
             onChange={turnTo}
             options={[
-              { value: 'drawn', label: words.draw, glyph: 'signature' },
-              { value: 'typed', label: words.type, glyph: 'keyboard' },
+              { value: 'drawn', label: t('signature.draw'), glyph: 'signature' },
+              { value: 'typed', label: t('signature.type'), glyph: 'keyboard' },
             ]}
             className="mb-1.5"
           />
@@ -99,24 +100,23 @@ export function SignaturePad({
                 strokes.length > 0 && 'opacity-0',
               )}
             >
-              {disabled ? null : words.drawHint}
+              {disabled ? null : t('signature.drawHint')}
             </span>
             <DrawnLine
-              {...{ words, strokes, disabled }}
+              {...{ strokes, disabled }}
               onStroke={(stroke) => send(drawn([...strokes, stroke]), 'drawn')}
             />
             <InkActs
               show={strokes.length > 0 && !disabled}
               pad={pad}
-              words={words}
               onUndo={() => send(drawn(strokes.slice(0, -1)), 'drawn')}
               onClear={() => send(null, 'drawn')}
             />
           </>
         ) : (
           <input
-            aria-label={words.typeHint}
-            placeholder={words.typeHint}
+            aria-label={t('signature.typeHint')}
+            placeholder={t('signature.typeHint')}
             autoComplete="name"
             value={name}
             disabled={disabled}

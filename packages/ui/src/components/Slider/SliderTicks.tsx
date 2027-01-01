@@ -30,14 +30,14 @@ export function SliderTicks({
     if (box === null) return;
     const words = [...box.children].filter((node) => node instanceof HTMLElement);
     // The row is as long as the knob's way; a word may run past it as far as the rail does.
-    const lefts = wordsApart(
+    const starts = wordsApart(
       named.map(({ percent }) => KNOB_HALF_PX + (percent / 100) * box.clientWidth),
       words.map((word) => word.offsetWidth),
       box.clientWidth + 2 * KNOB_HALF_PX,
       WORDS_GAP_PX,
     );
     words.forEach((word, i) => {
-      word.style.left = `${(lefts[i] ?? 0) - KNOB_HALF_PX}px`;
+      word.style.insetInlineStart = `${(starts[i] ?? 0) - KNOB_HALF_PX}px`;
       word.style.translate = 'none';
     });
   }, [placesKey, width]);
@@ -52,8 +52,8 @@ export function SliderTicks({
         <span
           key={tick.value}
           data-slot="slider-tick-word"
-          className="absolute top-0 -translate-x-1/2 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
-          style={{ left: `${percent}%` }}
+          className="absolute top-0 -translate-x-1/2 rtl:translate-x-1/2 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+          style={{ insetInlineStart: `${percent}%` }}
         >
           {tick.label}
         </span>

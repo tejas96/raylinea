@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import { oneOf, packLabel, packMarketCode, packWhole } from '../market/stored-values';
-import { type FormatPack, MEASUREMENT_SYSTEMS } from './pack';
+import { DAY_FIRST, type FormatPack, MEASUREMENT_SYSTEMS } from './pack';
 
 /** `pack.formats` as a row stores it, validated whole and re-minted. */
 export const FORMAT_PACK_SCHEMA: z.ZodType<FormatPack, z.ZodTypeDef, unknown> = z.object({
   id: packMarketCode,
   name: packLabel,
   locale: z.string(),
+  datePatterns: z
+    .object({ full: z.string(), dayMonth: z.string(), monthYear: z.string() })
+    .default(DAY_FIRST),
   currency: z.string(),
   currencySymbol: z.string().nullable(),
   symbolPosition: z.enum(['before', 'after']),

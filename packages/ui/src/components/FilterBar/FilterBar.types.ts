@@ -35,15 +35,6 @@ export interface FilterSearch {
   readonly onChange: (value: string) => void;
   /** What can be typed: "Name, phone or city". */
   readonly placeholder: TranslatedText;
-  readonly clearLabel: TranslatedText;
-}
-
-export interface FilterBarWords {
-  readonly clear: TranslatedText;
-  /** A filter's button as it is said: its name, then what is chosen. */
-  readonly chosen: (filter: string, answers: string) => TranslatedText;
-  /** What the button shows once more than one is chosen: "3 chosen". */
-  readonly many: (count: number) => TranslatedText;
 }
 
 /**
@@ -57,5 +48,4 @@ export interface FilterBarProps {
   readonly filters: readonly Filter[];
   /** Takes every filter off at once, the letters too. It is there only while one is on. */
   readonly onClear: () => void;
-  readonly words: FilterBarWords;
 }

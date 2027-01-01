@@ -26,26 +26,31 @@ function attachSymbol(symbol: string, body: string, position: 'before' | 'after'
   return position === 'after' ? `${body}${NBSP}${trimmed}` : `${trimmed}${gap}${body}`;
 }
 
+/** What stands round the symbol of a printed zero: the digit, spaces and a right-to-left line's marks. */
+const NOT_SYMBOL = /[\d\s\u200e\u200f\u061c]/g;
+
 /**
  * The symbol on its own — a field EDITED as a plain number still has to say which currency it
  * is in. Derived here so no component ever owns a currency again. Falls back to Intl's symbol
- * for the market's grouping locale, then to the ISO code.
+ * for the market's grouping locale, then to the ISO code. Read off a printed zero: the iPhone's engine
+ * has no `formatToParts` for a number.
  */
 export function moneySymbol(
   pack: Pick<FormatPack, 'locale' | 'currency' | 'currencySymbol'>,
 ): string {
   if (pack.currencySymbol !== null) return pack.currencySymbol.trim();
   try {
-    const parts = numberFormatOf(pack.locale, {
+    const zero = numberFormatOf(pack.locale, {
       style: 'currency',
       currency: pack.currency,
-    }).formatToParts(0);
-    for (const part of parts) if (part.type === 'currency') return part.value;
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(0);
+    return zero.replace(NOT_SYMBOL, '') || pack.currency;
   } catch {
-    /* An engine may lack `formatToParts`, and an invalid locale
-       tag throws RangeError at construction. Neither is a reason to render nothing. */
+    /* An invalid locale tag throws RangeError at construction: no reason to render nothing. */
+    return pack.currency;
   }
-  return pack.currency;
 }
 
 export interface MoneyOptions {

@@ -12,20 +12,6 @@ export interface ComboboxOption {
   readonly disabledReason?: TranslatedText;
 }
 
-/** The field's own words: `comboboxWords`. */
-export interface ComboboxWords {
-  /** The mark that opens the list. */
-  readonly open: TranslatedText;
-  readonly clear: TranslatedText;
-  /** Nothing fits the words; with none typed, the list itself is empty. */
-  readonly none: (query: string) => TranslatedText;
-  readonly waiting: TranslatedText;
-  readonly failed: TranslatedText;
-  readonly retry: TranslatedText;
-  /** The × of one that is chosen: *Remove Priya Shah*. */
-  readonly remove: (name: string) => TranslatedText;
-}
-
 /** A list too long to send whole: the server finds in it. */
 export interface ComboboxSearch {
   /** Each change of the typed words, and `''` once one is chosen. */
@@ -47,7 +33,6 @@ export interface ComboboxShared {
   readonly options: readonly ComboboxOption[] | ComboboxSearch;
   /** What to type: *Name, phone or city*. */
   readonly placeholder: TranslatedText;
-  readonly words: ComboboxWords;
   readonly add?: ComboboxAdd;
   readonly disabled?: boolean;
   readonly helper?: TranslatedText;

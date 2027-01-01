@@ -2,8 +2,7 @@ import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { Pager, PaginationWords } from '../Pagination/Pagination.types';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
+import type { Pager } from '../Pagination/Pagination.types';
 
 /** `up` is A to Z, the smallest or the oldest first. */
 export type SortWay = 'up' | 'down';
@@ -36,11 +35,6 @@ export interface DataTableSort<Key extends string = string> {
   readonly way: SortWay;
 }
 
-export interface DataTableWords extends ReadFrameWords, PaginationWords {
-  /** A row's three dots, by the record's name. */
-  readonly acts: (name: string) => TranslatedText;
-}
-
 /** **A list of records, a column to a fact.** What it sorts, filters and pages is the caller's read. */
 export interface DataTableProps<Row, Key extends string = string> {
   /** The table's spoken name. */
@@ -59,5 +53,4 @@ export interface DataTableProps<Row, Key extends string = string> {
   readonly pager?: Pager;
   /** In place of the rows when there are none: an `EmptyState`. */
   readonly empty: ReactNode;
-  readonly words: DataTableWords;
 }

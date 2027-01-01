@@ -1,9 +1,23 @@
 import { Drawer as DrawerPrimitive } from '@animate-ui/react/primitives/base-ui/drawer';
+import { useDirection } from '@base-ui/react/direction-provider';
 import { cn, type Styled } from './cn';
 import { OVERLAY, OVERLAY_PLACE, OVERLAY_TITLE, SCRIM } from './overlay';
 
-/** Base UI's drawer, moved by Animate UI: it slides in from an edge, and a finger throws it back. */
-export const Drawer = DrawerPrimitive.Root;
+const TURNED = { left: 'right', right: 'left', up: 'up', down: 'down' } as const;
+
+/**
+ * Base UI's drawer, moved by Animate UI: it slides in from an edge, and a finger throws it back. Its
+ * `swipeDirection` is named as `side` is: where words run from the right, left and right change places.
+ */
+export function Drawer({ swipeDirection = 'down', ...props }: DrawerPrimitive.Root.Props) {
+  const turned = useDirection() === 'rtl';
+  return (
+    <DrawerPrimitive.Root
+      swipeDirection={turned ? TURNED[swipeDirection] : swipeDirection}
+      {...props}
+    />
+  );
+}
 
 interface DrawerContentProps extends Styled<DrawerPrimitive.Popup.Props> {
   /**

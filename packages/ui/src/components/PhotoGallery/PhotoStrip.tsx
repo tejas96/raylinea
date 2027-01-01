@@ -1,19 +1,20 @@
 import { useShouldReduceMotion } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { useEffect, useRef } from 'react';
 import { cn } from '../../shadcn/cn';
 import { Press } from '../../shadcn/press';
-import type { Photo, PhotoWords } from './PhotoGallery.types';
+import type { Photo } from './PhotoGallery.types';
 import { PhotoPicture } from './PhotoPicture';
 
 interface PhotoStripProps {
   photos: readonly Photo[];
   place: number;
   onPlace: (place: number) => void;
-  words: PhotoWords;
 }
 
 /** All the photos, small, the open one in a ring and in the middle where there is the room. */
-export function PhotoStrip({ photos, place, onPlace, words }: PhotoStripProps) {
+export function PhotoStrip({ photos, place, onPlace }: PhotoStripProps) {
+  const t = useT();
   const calm = useShouldReduceMotion();
   const row = useRef<HTMLUListElement>(null);
   const first = useRef(true);
@@ -33,13 +34,13 @@ export function PhotoStrip({ photos, place, onPlace, words }: PhotoStripProps) {
   return (
     <ul
       ref={row}
-      aria-label={words.all}
+      aria-label={t('photos.all')}
       className="m-0 flex max-w-full list-none gap-1.5 overflow-x-auto overscroll-contain p-1"
     >
       {photos.map((photo, index) => (
         <li key={photo.key} className="shrink-0">
           <Press
-            aria-label={words.open(photo.name)}
+            aria-label={t('photos.open', { name: photo.name })}
             aria-current={index === place ? 'true' : undefined}
             // One stop for the Tab key: the arrows do the rest.
             tabIndex={index === place ? 0 : -1}

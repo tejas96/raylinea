@@ -1,5 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import { capExplainerPages, explainerPageAfter, explainerView } from '@raylinea/domain';
+import { useT } from '@raylinea/i18n/react';
 import { theme } from '@raylinea/theme';
 import { useState } from 'react';
 import { Button } from '../../shadcn/button';
@@ -14,15 +15,8 @@ import { ExplainerPage } from './ExplainerPage';
  * The ask: a press opens it, and a mouse that rests on it. It holds back nothing on the page, and it
  * opens on its first page each time.
  */
-export function Explainer({
-  label,
-  title,
-  pages,
-  inset = false,
-  nextLabel,
-  backLabel,
-  positionLabel,
-}: ExplainerProps) {
+export function Explainer({ label, title, pages, inset = false }: ExplainerProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(0);
   const { kept } = capExplainerPages(pages);
@@ -59,12 +53,16 @@ export function Explainer({
         {pager === null ? null : (
           <div className="mt-3 flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-placeholder tabular-nums">
-              {positionLabel?.(pager.page, pager.total)}
+              {t('explainer.position', { page: pager.page, total: pager.total })}
             </span>
             <span className="flex gap-1.5">
-              <PagerButton label={backLabel} off={!pager.canBack} onPress={() => turn('back')} />
               <PagerButton
-                label={nextLabel}
+                label={t('explainer.back')}
+                off={!pager.canBack}
+                onPress={() => turn('back')}
+              />
+              <PagerButton
+                label={t('explainer.next')}
                 off={!pager.canNext}
                 onPress={() => turn('next')}
                 main
@@ -84,7 +82,7 @@ function PagerButton({
   main = false,
   onPress,
 }: {
-  label: TranslatedText | undefined;
+  label: TranslatedText;
   off: boolean;
   main?: boolean;
   onPress: () => void;

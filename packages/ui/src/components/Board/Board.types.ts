@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import type { Tone } from '../../primitives/Tone/tone.types';
 import type { ListMore } from '../Button/Button.types';
 import type { MenuItem } from '../Menu/Menu.types';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 export interface BoardColumn<Card, Stage extends string = string> {
   readonly key: Stage;
@@ -17,18 +16,6 @@ export interface BoardColumn<Card, Stage extends string = string> {
   readonly cards: readonly Card[];
   /** Drawn while `cards` holds fewer than `count`. */
   readonly more?: ListMore;
-}
-
-export interface BoardWords extends ReadFrameWords {
-  /** The spoken name of the row that says every column with its count. */
-  readonly columns: TranslatedText;
-  /** A card's three dots, by its name. */
-  readonly acts: (name: string) => TranslatedText;
-  readonly moveTo: (column: string) => TranslatedText;
-  /** Said once a card stands in its new column. */
-  readonly moved: (name: string, column: string) => TranslatedText;
-  readonly more: (count: number) => TranslatedText;
-  readonly moreFailed: TranslatedText;
 }
 
 /**
@@ -53,5 +40,4 @@ export interface BoardProps<Card, Stage extends string = string> {
   readonly acts?: (card: Card) => MenuItem[];
   /** In place of the board when no column has a card: an `EmptyState`. */
   readonly empty: ReactNode;
-  readonly words: BoardWords;
 }

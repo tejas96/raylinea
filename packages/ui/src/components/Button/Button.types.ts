@@ -87,13 +87,11 @@ export interface ButtonProps {
 }
 
 /**
- * The one *Try again* every component's failed state draws. It renders only with both the act and
- * the words; it leaves with the failed state it sits in, so it names where focus lands then — the
- * part that reloads, which stays.
+ * The one *Try again* every component's failed state draws. It leaves with the failed state it sits
+ * in, so it names where focus lands then — the part that reloads, which stays.
  */
 export interface RetryButtonProps {
-  onRetry?: () => void;
-  label?: TranslatedText;
+  onRetry: () => void;
   focusAfter: FocusAfter;
   /** Default `md`; a whole panel's failure draws it at `lg`, a quiet card's at `sm`. */
   size?: ButtonSize;

@@ -1,6 +1,8 @@
 import { spring, useShouldReduceMotion } from '@animate-ui/react/utils/motion';
+import { useDirection } from '@base-ui/react/direction-provider';
 import { motion } from 'motion/react';
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react';
+import { alongLine, fromStart } from '../../primitives/along-line';
 import { rovingTargetOf } from '../../primitives/press-keys';
 import { useOwnWidth } from '../../primitives/use-own-width';
 import { cn } from '../../shadcn/cn';
@@ -27,6 +29,7 @@ export function ChartPlot<Key extends string>({
 }: ChartPlotProps<Key>) {
   const [plot, width] = useOwnWidth();
   const [at, setAt] = useState<number | null>(null);
+  const direction = useDirection();
   const bands = useRef<(HTMLDivElement | null)[]>([]);
   const highest = Math.max(0, ...columns.flatMap(({ values }) => series.map((s) => values[s.key])));
   const { top, ticks } = scaleOf(highest, whole);
@@ -44,7 +47,7 @@ export function ChartPlot<Key extends string>({
   };
   const point = ({ clientX, currentTarget }: PointerEvent<HTMLElement>) => {
     const box = currentTarget.getBoundingClientRect();
-    setAt(columnAt(clientX - box.left, box.width, columns.length));
+    setAt(columnAt(fromStart(box, clientX, direction), box.width, columns.length));
   };
   const walk = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && at !== null) {
@@ -53,9 +56,10 @@ export function ChartPlot<Key extends string>({
       setAt(null);
       return;
     }
-    // From none, the right arrow reads the first column and the left arrow the last.
-    const from = at ?? (event.key === 'ArrowRight' ? -1 : columns.length);
-    const target = rovingTargetOf(event.key, from, columns.length, 'row');
+    const key = alongLine(event.key, direction);
+    // From none, the arrow that goes on reads the first column, and the one that goes back the last.
+    const from = at ?? (key === 'ArrowRight' ? -1 : columns.length);
+    const target = rovingTargetOf(key, from, columns.length, 'row');
     if (target === null) return;
     event.preventDefault();
     setAt(target);

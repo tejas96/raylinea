@@ -11,7 +11,7 @@
 
 ## The parts that exist
 
-- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`. Round the app: `MarketProvider`, or `useFormat` throws.
+- The frame round a page: `AppFrame`. Search over everything: `SearchPalette`. Round the app, inside a `Suspense`: `LanguageProvider`, or `useT` and `useFormat` throw.
 - A list of records: `DataTable`. The same list by stage: `Board`. One row with a mark: `ListRow`. A face: `Avatar`.
 - To choose: a few, all in view: `RadioGroup` for one, `CheckboxGroup` for many. One of a short list: `Select`. Found by typing, in a long list or at the server: `Combobox`, `MultiCombobox`.
 - When: `DatePicker`, `DateRangePicker`, `TimeField`. Files: `Dropzone`. A name under a paper: `SignaturePad`; a paper prints it with `strokePath`.
@@ -30,13 +30,14 @@
 - Sizes and corners come from the theme: control `control-h-*` and `r-control`, a side menu's line `r-md`, card or menu `r-card`, sheet or dialog `r-panel`, a badge is a pill. A press is at least `touch-min`, which grows under a finger.
 - Lint stops a value typed by hand, in a part and on a screen: a colour, a size, a corner, a weight, a time, a layer (`z-50`), or one inside a class (`p-[13px]`). If a name is missing, add it to the theme.
 - A width is `max-w-dialog`, `max-w-panel`. A layer is `z-bar`, `z-over`, `z-float`, `z-toast`. The window's steps are `md:` and `lg:`, and `useWindowStep` in code.
-- Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`.
+- Write `start` and `end`, never `left` and `right` (`ms-`, `text-start`), so a language read from the right works. An icon that points along the line joins `GLYPH_TURNS`. Code that counts from a side or hears a side arrow asks `primitives/along-line.ts`. A phone, a code or keys take `dir="ltr"`.
 - A field's box is `FieldBox`. Every other control takes its fill from `Ground` (`--rl-control-fill`): the card colour, so a hairline must draw its edge (`ring-edge`).
 - An icon is a name in `SHELL_GLYPHS`, drawn by `ShellGlyph`. Its move is in `GLYPH_MOVES`.
 - No router: a part takes its items and `onNavigate` from the app.
 - Arrow keys in a group: `rovingTargetOf` (`primitives/press-keys.ts`).
 - A tone is the class `rl-tone` with `data-tone`, and a message's own icon is `TONE_GLYPH`. A category colour is `rl-hue` with `data-hue`.
-- No English here: a word is a `TranslatedText` prop, or a `<Name>Words` prop built in `packages/i18n`. A fact is a `string` with a `biome-ignore` that says so.
+- No English here. A word that a part always says: `useT()`, its text in `packages/i18n/words/en.json`. A word about the caller's own thing: a `TranslatedText` prop. A fact is a `string` with a `biome-ignore` that says so.
+- A number, money or a date: `useFormat()`. In a word, a count goes in as a number and a date as text.
 - A part that closes or removes itself says where the focus goes: `focusAfter` with `useFocusAfter`. A row that its own menu deletes: `useFocusWhenLeaving`.
 
 ## Traps
@@ -52,7 +53,6 @@
 - Inside a native `<dialog>` a float opens behind it: wrap the controls in `FloatHost` with the dialog's ref.
 - `Button`'s `ref` is only a focus handle. Open a menu from it through `opener`.
 - A plain CSS rule beats the Tailwind classes, hover and off looks too. End it with `:not(:disabled, [aria-disabled="true"])`.
-- The word checks do not read a `.ts` helper: build a counter or a plural in `packages/i18n`.
 - A field that reports on blur loses its edit when the same press closes the form. Commit as typed (`NumberField` `commits="as-typed"`, `Input` `onChange`).
 - A step that unmounts its field loses the edit too: hold it with `useCommitOnUnmount`.
 - Size a part from its own room (`@container`, `cqw`), never from the window: a side panel takes part of the page.

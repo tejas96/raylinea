@@ -5,8 +5,7 @@
 
 export type {
   ExplainerMove,
-  ExplainerPagerWords,
-  ExplainerPaging,
+  ExplainerPages,
   ExplainerView,
 } from './explainer';
 export {

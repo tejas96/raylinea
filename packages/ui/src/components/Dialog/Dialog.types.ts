@@ -6,7 +6,6 @@ export interface DialogProps {
   open: boolean;
   /** The close, Escape or a press outside. The dialog stays until `open` is false. */
   onClose: () => void;
-  closeLabel: TranslatedText;
   title: TranslatedText;
   children: ReactNode;
 }

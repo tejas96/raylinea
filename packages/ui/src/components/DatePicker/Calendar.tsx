@@ -4,8 +4,8 @@ import { dayOf, isoOf } from './iso-day';
 import { useMarketCalendar } from './use-market-calendar';
 
 /** One month. The market says the week's first day, and names the months and the days. */
-export function Calendar({ words, value, onChange, min, max }: CalendarProps) {
-  const market = useMarketCalendar({ words, min, max });
+export function Calendar({ value, onChange, min, max }: CalendarProps) {
+  const market = useMarketCalendar({ min, max });
   const chosen = dayOf(value);
   return (
     <BaseCalendar

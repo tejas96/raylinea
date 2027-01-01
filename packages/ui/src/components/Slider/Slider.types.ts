@@ -1,13 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
 
-/** The steppers' spoken names, in the reader's language. */
-export interface SliderWords {
-  /** The minus's name — the slider's `label` in it, or the bare value's when it has none. */
-  decrease: (name?: TranslatedText) => TranslatedText;
-  /** The plus's name, the same way. */
-  increase: (name?: TranslatedText) => TranslatedText;
-}
-
 /** A named point on the track: a roof's floor, G, G+1… */
 export interface SliderTick {
   readonly value: number;
@@ -46,8 +38,6 @@ export interface SliderProps {
   label?: TranslatedText;
   /** The label is spoken, not shown, nor the value beside it: the caller draws both in its own head. */
   labelSpokenOnly?: boolean;
-  /** The steppers' names — `sliderWords(t)`. */
-  words: SliderWords;
   /**
    * The system's own value, marked on the track (*Values*): the picture's length, the
    * storey height — a tick a person can slide back to. Outside the ends, no mark.

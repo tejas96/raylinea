@@ -1,36 +1,40 @@
 import type { Read } from '@raylinea/domain';
+import { useT } from '@raylinea/i18n/react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import { ComboboxContent, ComboboxEmpty, ComboboxItem, ComboboxList } from '../../shadcn/combobox';
 import { ActionReason } from '../ActionReason';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { RetryButton } from '../Button/RetryButton';
 import { FoundName } from '../SearchPalette/FoundName';
-import type { ComboboxAdd, ComboboxOption, ComboboxWords } from './Combobox.types';
+import type { ComboboxAdd, ComboboxOption } from './Combobox.types';
 import { isAdd } from './use-options';
 
 interface ComboboxRowsProps {
   query: string;
   found: Read<readonly ComboboxOption[]>;
   add: ComboboxAdd | undefined;
-  words: ComboboxWords;
   /** Where the keyboard goes once *Try again* has left. */
   input: FocusAfter;
 }
 
 /** The list under the field: what fits, or why nothing is there. */
-export function ComboboxRows({ query, found, add, words, input }: ComboboxRowsProps) {
+export function ComboboxRows({ query, found, add, input }: ComboboxRowsProps) {
+  const t = useT();
   return (
     <ComboboxContent>
       <ComboboxEmpty className="text-sm text-pretty text-muted-foreground not-empty:px-2.5 not-empty:py-2">
         {found.kind === 'failed' ? (
           <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            {words.failed}
-            <RetryButton size="sm" label={words.retry} onRetry={found.retry} focusAfter={input} />
+            {t('combobox.failed')}
+            <RetryButton size="sm" onRetry={found.retry} focusAfter={input} />
           </span>
         ) : found.kind === 'loading' ? (
-          words.waiting
+          t('common.searching')
+        ) : query === '' ? (
+          // With nothing typed, the list itself is empty.
+          t('combobox.empty')
         ) : (
-          words.none(query)
+          t('common.nothingFound', { query })
         )}
       </ComboboxEmpty>
       <ComboboxList

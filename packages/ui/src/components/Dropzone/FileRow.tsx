@@ -1,4 +1,5 @@
 import type { TranslatedText } from '@raylinea/contracts';
+import { useT } from '@raylinea/i18n/react';
 import { useRef } from 'react';
 import type { FocusAfter } from '../../primitives/FocusAfter';
 import { useFocusAfter } from '../../primitives/FocusAfter';
@@ -7,13 +8,12 @@ import { Progress, ProgressIndicator, ProgressTrack } from '../../shadcn/progres
 import { Unfold } from '../../shadcn/unfold';
 import { ShellGlyph } from '../AppShell/ShellGlyph';
 import { IconButton } from '../IconButton/IconButton';
-import { useFormat } from '../MarketProvider/market-context';
+import { useFormat } from '../LanguageProvider/use-format';
 import { markOf } from './Dropzone.logic';
-import type { DropzoneFile, DropzoneWords } from './Dropzone.types';
+import type { DropzoneFile } from './Dropzone.types';
 
 interface FileRowProps {
   file: Omit<DropzoneFile, 'key'>;
-  words: DropzoneWords;
   /** It can only be read. */
   locked: boolean;
   onRemove: () => void;
@@ -21,8 +21,11 @@ interface FileRowProps {
   focusAfter: FocusAfter;
 }
 
+const percentOf = (share: number) => Math.round(share * 100);
+
 /** One file: what it is, how far it has come, and its acts at the end. */
-export function FileRow({ file, words, locked, onRemove, focusAfter }: FileRowProps) {
+export function FileRow({ file, locked, onRemove, focusAfter }: FileRowProps) {
+  const t = useT();
   const leaving = useFocusAfter(focusAfter);
   const row = useRef<HTMLDivElement>(null);
   const { name, progress, preview, href } = file;
@@ -51,25 +54,25 @@ export function FileRow({ file, words, locked, onRemove, focusAfter }: FileRowPr
           ) : (
             <span className="truncate text-sm text-foreground">{name}</span>
           )}
-          <FileStand file={file} words={words} />
+          <FileStand file={file} />
         </div>
         <span className="flex shrink-0 items-center">
           {state === 'sending' ? (
             <span aria-hidden="true" className="px-1 text-xs text-muted-foreground tabular-nums">
-              {words.share(progress.share)}
+              {t('files.share', { share: percentOf(progress.share) })}
             </span>
           ) : null}
           <Pop show={state === 'sent'} className="inline-flex px-1 text-success">
-            <ShellGlyph name="check" size="sm" tone="current" label={words.sent} />
+            <ShellGlyph name="check" size="sm" tone="current" label={t('files.sent')} />
           </Pop>
           {onRetry === undefined ? null : (
-            <RetryPress label={words.retry(name)} onRetry={onRetry} focusAfter={row} />
+            <RetryPress label={t('files.retry', { name })} onRetry={onRetry} focusAfter={row} />
           )}
           {locked ? null : (
             <IconButton
               variant="ghost"
               size={32}
-              label={words.remove(name)}
+              label={t('common.remove', { name })}
               onClick={leaving(onRemove)}
             >
               <ShellGlyph name="close" size="sm" tone="current" />
@@ -98,15 +101,16 @@ function RetryPress({ label, onRetry, focusAfter }: RetryPressProps) {
 }
 
 /** Under the name: its size, how far it has come, or what is wrong. */
-function FileStand({ file, words }: Pick<FileRowProps, 'file' | 'words'>) {
+function FileStand({ file }: Pick<FileRowProps, 'file'>) {
+  const t = useT();
   const format = useFormat();
   const { name, size, progress } = file;
   if (progress.state === 'sending')
     return (
       <Progress
-        value={Math.round(progress.share * 100)}
+        value={percentOf(progress.share)}
         aria-label={name}
-        getAriaValueText={() => words.share(progress.share)}
+        getAriaValueText={() => t('files.share', { share: percentOf(progress.share) })}
         className="flex h-lh items-center text-xs"
       >
         <ProgressTrack waiting={false}>
@@ -118,7 +122,7 @@ function FileStand({ file, words }: Pick<FileRowProps, 'file' | 'words'>) {
     return <span className="text-xs text-pretty text-destructive">{progress.error}</span>;
   return (
     <span className="text-xs text-muted-foreground tabular-nums">
-      {progress.state === 'waiting' ? words.waiting : format.fileSize(size)}
+      {progress.state === 'waiting' ? t('files.waiting') : format.fileSize(size)}
     </span>
   );
 }

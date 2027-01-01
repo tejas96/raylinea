@@ -1,17 +1,17 @@
 import { spring, useShouldReduceMotion, useTempoTransition } from '@animate-ui/react/utils/motion';
+import { useT } from '@raylinea/i18n/react';
 import { motion } from 'motion/react';
 import type { RefObject } from 'react';
 import { cn } from '../../shadcn/cn';
-import { fitOf, type PhotoWay } from './PhotoGallery.logic';
-import type { Photo, PhotoWords } from './PhotoGallery.types';
+import { fitOf } from './PhotoGallery.logic';
+import type { Photo } from './PhotoGallery.types';
 import { PhotoPicture } from './PhotoPicture';
 import { type PhotoHold, usePhotoHold } from './use-photo-hold';
 
 interface PhotoSlideProps {
   photo: Photo;
-  words: PhotoWords;
-  /** The side it comes from, and the one before it leaves to: 1 on, -1 back, in the window's own way. */
-  way: PhotoWay;
+  /** The side it comes from; the one before it leaves to the other: 1 the right, -1 the left, 0 neither. */
+  side: number;
   near: boolean;
   onNear: (near: boolean) => void;
   /** To the photo beside it: whether there is one. Left out where this is the only one. */
@@ -24,14 +24,15 @@ interface PhotoSlideProps {
 const ASIDE = 12;
 
 const SLIDE = {
-  in: (way: number) => ({ opacity: 0, x: `${way * ASIDE}%` }),
+  in: (side: number) => ({ opacity: 0, x: `${side * ASIDE}%` }),
   here: { opacity: 1, x: '0%' },
-  out: (way: number) => ({ opacity: 0, x: `${way * -ASIDE}%` }),
+  out: (side: number) => ({ opacity: 0, x: `${side * -ASIDE}%` }),
 };
 const FADE = { in: { opacity: 0 }, here: { opacity: 1 }, out: { opacity: 0 } };
 
 /** The photo in the window, as big as its room lets it be. */
-export function PhotoSlide({ photo, words, way, onStep, ...held }: PhotoSlideProps) {
+export function PhotoSlide({ photo, side, onStep, ...held }: PhotoSlideProps) {
+  const t = useT();
   const calm = useShouldReduceMotion();
   const slide = useTempoTransition(spring.slide);
   const { near } = held;
@@ -42,7 +43,7 @@ export function PhotoSlide({ photo, words, way, onStep, ...held }: PhotoSlidePro
   return (
     <motion.div
       ref={room}
-      custom={way}
+      custom={side}
       variants={calm ? FADE : SLIDE}
       initial="in"
       animate="here"
@@ -75,7 +76,7 @@ export function PhotoSlide({ photo, words, way, onStep, ...held }: PhotoSlidePro
         )}
       >
         <PhotoPicture src={photo.thumb} alt="" whole />
-        <PhotoPicture src={photo.src} alt={photo.name} broken={words.broken} whole />
+        <PhotoPicture src={photo.src} alt={photo.name} broken={t('photos.broken')} whole />
       </motion.div>
     </motion.div>
   );

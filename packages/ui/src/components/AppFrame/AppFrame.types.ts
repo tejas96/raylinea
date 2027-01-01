@@ -62,20 +62,6 @@ export interface TopBarProps {
   };
 }
 
-export interface AppFrameWords {
-  /** The menu's spoken name. */
-  readonly menu: TranslatedText;
-  /** The button beside the page's name, by what it does now. */
-  readonly foldMenu: TranslatedText;
-  readonly unfoldMenu: TranslatedText;
-  readonly openMenu: TranslatedText;
-  readonly closeMenu: TranslatedText;
-  readonly trail: TranslatedText;
-  readonly search: TranslatedText;
-  /** The first stop of the keyboard: it leaves the menu out. */
-  readonly skip: TranslatedText;
-}
-
 /**
  * What stands round every page of a signed-in person: the side menu, the bar over the page, the page.
  * On a narrow window the menu waits behind a button and comes in over the page.
@@ -86,6 +72,5 @@ export interface AppFrameProps {
   /** Whether the menu is folded to its icons; the app keeps the person's choice. */
   readonly folded: boolean;
   readonly onFolded: (folded: boolean) => void;
-  readonly words: AppFrameWords;
   readonly children: ReactNode;
 }

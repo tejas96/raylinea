@@ -1,7 +1,9 @@
 import { ReducedMotionConfig, spring, useTempoTransition } from '@animate-ui/react/utils/motion';
+import { useDirection } from '@base-ui/react/direction-provider';
 import { motion } from 'motion/react';
 import type { AriaAttributes, CSSProperties, KeyboardEvent } from 'react';
 import { useId, useRef } from 'react';
+import { alongLine, onward } from '../../primitives/along-line';
 import { rovingTargetOf } from '../../primitives/press-keys';
 import { Tip } from '../../primitives/Tip';
 import { cn } from '../../shadcn/cn';
@@ -73,6 +75,7 @@ export function SegmentedControl<Value extends string>({
   className,
   style,
 }: WebSegmentedControlProps<Value>) {
+  const direction = useDirection();
   const index = selectedIndex(options, value);
   const autoId = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -81,7 +84,13 @@ export function SegmentedControl<Value extends string>({
   const wrapped = isField || reasoned.length > 0;
 
   const onKeyDown = (from: number) => (event: KeyboardEvent<HTMLButtonElement>) => {
-    const target = rovingTargetOf(event.key, from, options.length, 'both', unreachable(options));
+    const target = rovingTargetOf(
+      alongLine(event.key, direction),
+      from,
+      options.length,
+      'both',
+      unreachable(options),
+    );
     if (target === null) {
       return;
     }
@@ -163,6 +172,7 @@ export function SegmentedControl<Value extends string>({
 
 /** It slides by its own width, so a move never lays the row out again. */
 function Thumb({ at }: { at: number }) {
+  const way = onward(useDirection());
   const slide = useTempoTransition(spring.selection);
   return (
     <ReducedMotionConfig>
@@ -172,7 +182,7 @@ function Thumb({ at }: { at: number }) {
           INNER_CORNER,
         )}
         initial={false}
-        animate={{ x: `${at * 100}%` }}
+        animate={{ x: `${way * at * 100}%` }}
         transition={slide}
       />
     </ReducedMotionConfig>

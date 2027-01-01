@@ -1,3 +1,4 @@
+import type { PackLabel } from '../format/languages';
 import { type FormatPack, IN_FORMATS } from '../format/pack';
 import { IN_TAX, type TaxPack } from '../tax/pack';
 import { IN_MARKET, type MarketCode } from './code';
@@ -34,3 +35,16 @@ export const IN_PACK: MarketPack = {
   formats: IN_FORMATS,
   tax: IN_TAX,
 };
+
+/**
+ * The pack's labels that a language translates, each by the name its translation has in a word file
+ * (`packages/i18n/words`). A statutory name, as `GSTIN`, is never translated and is not among them.
+ */
+export function packLabels(pack: MarketPack): Readonly<Record<string, PackLabel>> {
+  return {
+    [`market.${pack.market}.name`]: pack.formats.name,
+    ...Object.fromEntries(
+      pack.tax.registrationTypes.map(({ type, format }) => [`market.${type}.format`, format]),
+    ),
+  };
+}

@@ -1,7 +1,6 @@
 import type { TranslatedText } from '@raylinea/contracts';
 import type { Read } from '@raylinea/domain';
 import type { ReactNode } from 'react';
-import type { ReadFrameWords } from '../ReadFrame/ReadFrame.types';
 
 export interface RankedRow {
   readonly key: string;
@@ -26,5 +25,4 @@ export interface RankedBarsProps {
     readonly onOpen: (key: string) => void;
   };
   readonly empty: ReactNode;
-  readonly words: ReadFrameWords;
 }
